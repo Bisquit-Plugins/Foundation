@@ -1,0 +1,7 @@
+{
+  "death.attack.bisquitspace.oxygen_suffocation": "%1$slta loppui happi!",
+  "death.attack.bisquitspace.thermal": "%1$s forgot thermal protection ##NEEDS TRANSLATE##",
+  "hud.bisquitspace.invalid_thermal": "Invalid Thermal Protection! ##NEEDS TRANSLATE##",
+  "hud.bisquitspace.oxygen_invalid": "Happijärjestelmäsi on kelpaamaton!",
+  "hud.bisquitspace.warning": "VAROITUS!"
+}

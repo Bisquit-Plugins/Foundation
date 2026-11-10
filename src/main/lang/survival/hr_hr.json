@@ -1,0 +1,7 @@
+{
+  "death.attack.bisquitspace.oxygen_suffocation": "%1$s je nestao bez kisika!",
+  "death.attack.bisquitspace.thermal": "%1$s je zaboravio termalnu zaštitu!",
+  "hud.bisquitspace.invalid_thermal": "Nepoznata Termalna Zaštita!",
+  "hud.bisquitspace.oxygen_invalid": "Postavljane kisika pogrešno!",
+  "hud.bisquitspace.warning": "OPASNOST!"
+}

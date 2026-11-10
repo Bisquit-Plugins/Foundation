@@ -1,0 +1,8 @@
+{
+  "death.attack.bisquitspace.oxygen_suffocation": "%1$s a manqué d'oxygène!",
+  "death.attack.bisquitspace.thermal": "%1$s forgot thermal protection ##NEEDS TRANSLATE##",
+  "hud.bisquitspace.invalid_thermal": "Invalid Thermal Protection! ##NEEDS TRANSLATE##",
+  "hud.bisquitspace.oxygen_invalid": "Oxygen Setup is Invalid!",
+  "hud.bisquitspace.warning": "WARNING!",
+  "message.bisquitspace.shield_broken": "Your shield controller was destroyed!"
+}

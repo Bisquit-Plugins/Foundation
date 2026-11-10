@@ -1,5 +1,6 @@
 {
   "values": [
-    "bisquitspace:shield_controller"
+    "bisquitspace:shield_controller",
+    "bisquitspace:temp_shield_control"
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "death.attack.bisquitspace.cold": "%1$s froze to death",
+  "death.attack.bisquitspace.heat": "%1$s overheated",
+  "death.attack.bisquitspace.oxygen_suffocation": "%1$s ran out of oxygen!",
+  "death.attack.bisquitspace.pressure": "%1$s was killed by atmospheric pressure.",
+  "death.attack.bisquitspace.solar": "%1$s was killed by solar radiation.",
+  "death.attack.bisquitspace.thermal": "%1$s forgot thermal protection",
+  "effect.bisquitspace.hypothermia": "Hypothermia",
+  "effect.bisquitspace.overheat": "Overheat",
+  "effect.bisquitspace.radiation": "Radiation",
+  "hud.bisquitspace.high_pressure": "High atmospheric pressure!",
+  "hud.bisquitspace.high_radiation": "High radiation level!",
+  "hud.bisquitspace.high_water_pressure": "High water pressure!",
+  "hud.bisquitspace.invalid_thermal": "Invalid Thermal Protection!",
+  "hud.bisquitspace.oxygen_invalid": "Oxygen Setup is Invalid!",
+  "hud.bisquitspace.warning": "WARNING!",
+  "message.bisquitspace.shield_broken": "Your shield controller broke!"
+}

@@ -1,0 +1,7 @@
+{
+  "death.attack.bisquitspace.oxygen_suffocation": "%1$s zemřel/a na hypoxii.",
+  "death.attack.bisquitspace.thermal": "%1$s zapoměl skafandr.",
+  "hud.bisquitspace.invalid_thermal": "Nefunkční tepelná ochrana!",
+  "hud.bisquitspace.oxygen_invalid": "Chybné uspořádání kyslíku!",
+  "hud.bisquitspace.warning": "Varování!"
+}
