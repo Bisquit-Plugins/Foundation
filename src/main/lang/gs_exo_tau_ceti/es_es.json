@@ -1,5 +1,24 @@
 {
+  "block.bisquitspace.tauceti_f_algae": "Alga",
+  "block.bisquitspace.tauceti_f_algae_base": "Alga (base)",
+  "block.bisquitspace.tauceti_f_algae_top": "Alga",
+  "block.bisquitspace.tauceti_f_brain_coral": "Coral cerebro",
+  "block.bisquitspace.tauceti_f_brain_coral_fan": "Abanico de coral cerebro",
+  "block.bisquitspace.tauceti_f_bubble_coral": "Coral burbuja",
+  "block.bisquitspace.tauceti_f_bubble_coral_fan": "Abanico de coral burbuja",
   "block.bisquitspace.tauceti_f_dirt": "Tierra de Tau Ceti F",
+  "block.bisquitspace.tauceti_f_fire_coral": "Coral de fuego",
+  "block.bisquitspace.tauceti_f_fire_coral_fan": "Abanico de coral de fuego",
   "block.bisquitspace.tauceti_f_grass": "Césped de Tau Ceti F",
-  "block.bisquitspace.tauceti_f_stone": "Piedra de Tau Ceti F"
+  "block.bisquitspace.tauceti_f_horn_coral": "Coral cuerno",
+  "block.bisquitspace.tauceti_f_horn_coral_fan": "Abanico de coral cuerno",
+  "block.bisquitspace.tauceti_f_red_algae": "Alga roja",
+  "block.bisquitspace.tauceti_f_slime_algae_base": "Alga de slime",
+  "block.bisquitspace.tauceti_f_slime_algae_top": "Alga de slime",
+  "block.bisquitspace.tauceti_f_small_kelp": "Alga pequeña",
+  "block.bisquitspace.tauceti_f_sponge_coral": "Coral esponja",
+  "block.bisquitspace.tauceti_f_stone": "Piedra de Tau Ceti F",
+  "block.bisquitspace.tauceti_f_thick_algae": "Alga grande",
+  "block.bisquitspace.tauceti_f_tube_coral": "Coral tubo",
+  "block.bisquitspace.tauceti_f_tube_coral_fan": "Abanico de coral tubo"
 }

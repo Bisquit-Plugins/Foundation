@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "particle": "bisquitspace:block/proximasystem/proxima_b/mushroom_skin",
+    "down": "bisquitspace:block/proximasystem/proxima_b/mushroom_skin",
+    "up": "bisquitspace:block/proximasystem/proxima_b/mushroom_geyser",
+    "north": "bisquitspace:block/proximasystem/proxima_b/mushroom_skin",
+    "east": "bisquitspace:block/proximasystem/proxima_b/mushroom_skin",
+    "south": "bisquitspace:block/proximasystem/proxima_b/mushroom_skin",
+    "west": "bisquitspace:block/proximasystem/proxima_b/mushroom_skin"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "bisquitspace:block/proxima_b_log_2"
+    },
+    "axis=z": {
+      "model": "bisquitspace:block/proxima_b_log_2",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "bisquitspace:block/proxima_b_log_2",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

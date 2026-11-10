@@ -1,5 +1,24 @@
 {
+  "block.bisquitspace.tauceti_f_algae": "藻株",
+  "block.bisquitspace.tauceti_f_algae_base": "藻株底部",
+  "block.bisquitspace.tauceti_f_algae_top": "藻株頂部",
+  "block.bisquitspace.tauceti_f_brain_coral": "腦紋珊瑚",
+  "block.bisquitspace.tauceti_f_brain_coral_fan": "腦紋珊瑚扇",
+  "block.bisquitspace.tauceti_f_bubble_coral": "氣泡珊瑚",
+  "block.bisquitspace.tauceti_f_bubble_coral_fan": "氣泡珊瑚扇",
   "block.bisquitspace.tauceti_f_dirt": "天倉五F泥土",
+  "block.bisquitspace.tauceti_f_fire_coral": "火珊瑚",
+  "block.bisquitspace.tauceti_f_fire_coral_fan": "火珊瑚扇",
   "block.bisquitspace.tauceti_f_grass": "天倉五F草地",
-  "block.bisquitspace.tauceti_f_stone": "天倉五F石頭"
+  "block.bisquitspace.tauceti_f_horn_coral": "鹿角珊瑚",
+  "block.bisquitspace.tauceti_f_horn_coral_fan": "鹿角珊瑚扇",
+  "block.bisquitspace.tauceti_f_red_algae": "紅藻",
+  "block.bisquitspace.tauceti_f_slime_algae_base": "粘性藻株底部",
+  "block.bisquitspace.tauceti_f_slime_algae_top": "粘性藻株頂部",
+  "block.bisquitspace.tauceti_f_small_kelp": "小型海帶",
+  "block.bisquitspace.tauceti_f_sponge_coral": "海綿珊瑚",
+  "block.bisquitspace.tauceti_f_stone": "天倉五F石頭",
+  "block.bisquitspace.tauceti_f_thick_algae": "褐藻",
+  "block.bisquitspace.tauceti_f_tube_coral": "管珊瑚",
+  "block.bisquitspace.tauceti_f_tube_coral_fan": "管珊瑚扇"
 }

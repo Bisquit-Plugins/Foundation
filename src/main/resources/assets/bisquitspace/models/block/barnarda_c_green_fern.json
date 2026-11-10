@@ -1,0 +1,7 @@
+{
+  "parent": "block/tinted_cross",
+  "textures": {
+    "cross": "bisquitspace:block/barnardssystem/barnarda_c/green_fern"
+  },
+  "render_type": "minecraft:cutout"
+}

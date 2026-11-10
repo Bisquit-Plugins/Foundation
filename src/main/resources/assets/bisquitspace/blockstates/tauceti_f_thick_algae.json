@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "bisquitspace:block/tauceti_f_thick_algae"
+    },
+    "waterlogged=true": {
+      "model": "bisquitspace:block/tauceti_f_thick_algae"
+    }
+  }
+}

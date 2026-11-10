@@ -1,5 +1,24 @@
 {
+  "block.bisquitspace.tauceti_f_algae": "Algues de τ Ceti f",
+  "block.bisquitspace.tauceti_f_algae_base": "Base D'Algues de τ Ceti f",
+  "block.bisquitspace.tauceti_f_algae_top": "Haut D'Algues de τ Ceti f",
+  "block.bisquitspace.tauceti_f_brain_coral": "Corail Cerveau (τ Ceti f)",
+  "block.bisquitspace.tauceti_f_brain_coral_fan": "Gorgone De Corail Cerveau (τ Ceti f)",
+  "block.bisquitspace.tauceti_f_bubble_coral": "Corail Bulles (τ Ceti f)",
+  "block.bisquitspace.tauceti_f_bubble_coral_fan": "Gorgone De Corail Bulles (τ Ceti f)",
   "block.bisquitspace.tauceti_f_dirt": "Terre De τ Ceti f",
+  "block.bisquitspace.tauceti_f_fire_coral": "Corail De Feu (τ Ceti f)",
+  "block.bisquitspace.tauceti_f_fire_coral_fan": "Gorgone De Corail De Feu (τ Ceti f)",
   "block.bisquitspace.tauceti_f_grass": "Bloc D'Herbe De τ Ceti",
-  "block.bisquitspace.tauceti_f_stone": "Roche De τ Ceti f"
+  "block.bisquitspace.tauceti_f_horn_coral": "Corail Corné (τ Ceti f)",
+  "block.bisquitspace.tauceti_f_horn_coral_fan": "Gorgone De Corail Corné (τ Ceti f)",
+  "block.bisquitspace.tauceti_f_red_algae": "Algue Écarlate de τ Ceti f",
+  "block.bisquitspace.tauceti_f_slime_algae_base": "Base D'Algues Slime de τ Ceti f",
+  "block.bisquitspace.tauceti_f_slime_algae_top": "Haut D'Algues Slime de τ Ceti f",
+  "block.bisquitspace.tauceti_f_small_kelp": "Varech de τ Ceti f",
+  "block.bisquitspace.tauceti_f_sponge_coral": "Corail Éponges (τ Ceti f)",
+  "block.bisquitspace.tauceti_f_stone": "Roche De τ Ceti f",
+  "block.bisquitspace.tauceti_f_thick_algae": "Algues Épaisses de τ Ceti f",
+  "block.bisquitspace.tauceti_f_tube_coral": "Corail Tubulaire (τ Ceti f)",
+  "block.bisquitspace.tauceti_f_tube_coral_fan": "Gorgone De Corail Tubulaire (τ Ceti f)"
 }

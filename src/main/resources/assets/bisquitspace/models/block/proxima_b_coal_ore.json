@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "bisquitspace:block/proximasystem/proxima_b/coal_ore"
+  }
+}

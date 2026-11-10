@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "bisquitspace:block/barnarda_c_yellow_grass_bottom"
+    },
+    "half=upper": {
+      "model": "bisquitspace:block/barnarda_c_yellow_grass_top"
+    }
+  }
+}

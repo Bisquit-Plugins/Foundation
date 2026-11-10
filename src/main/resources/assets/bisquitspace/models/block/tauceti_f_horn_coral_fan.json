@@ -1,0 +1,7 @@
+{
+  "parent": "block/tinted_cross",
+  "textures": {
+    "cross": "bisquitspace:block/taucetisystem/tauceti_f/horn_coral_fan"
+  },
+  "render_type": "minecraft:cutout"
+}

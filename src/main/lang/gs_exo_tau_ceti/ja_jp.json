@@ -1,5 +1,24 @@
 {
+  "block.bisquitspace.tauceti_f_algae": "藻",
+  "block.bisquitspace.tauceti_f_algae_base": "藻ベース",
+  "block.bisquitspace.tauceti_f_algae_top": "藻のてっぺん",
+  "block.bisquitspace.tauceti_f_brain_coral": "脳サンゴ",
+  "block.bisquitspace.tauceti_f_brain_coral_fan": "脳サンゴの扇",
+  "block.bisquitspace.tauceti_f_bubble_coral": "泡サンゴ",
+  "block.bisquitspace.tauceti_f_bubble_coral_fan": "泡サンゴの扇",
   "block.bisquitspace.tauceti_f_dirt": "τケチF星の土",
+  "block.bisquitspace.tauceti_f_fire_coral": "炎サンゴ",
+  "block.bisquitspace.tauceti_f_fire_coral_fan": "炎サンゴの扇",
   "block.bisquitspace.tauceti_f_grass": "τケチF星の草",
-  "block.bisquitspace.tauceti_f_stone": "τケチF星の石"
+  "block.bisquitspace.tauceti_f_horn_coral": "角サンゴ",
+  "block.bisquitspace.tauceti_f_horn_coral_fan": "角サンゴの扇",
+  "block.bisquitspace.tauceti_f_red_algae": "赤藻",
+  "block.bisquitspace.tauceti_f_slime_algae_base": "スライム藻ベース",
+  "block.bisquitspace.tauceti_f_slime_algae_top": "スライム藻のてっぺん",
+  "block.bisquitspace.tauceti_f_small_kelp": "小型ケルプ",
+  "block.bisquitspace.tauceti_f_sponge_coral": "スポンジサンゴ",
+  "block.bisquitspace.tauceti_f_stone": "τケチF星の石",
+  "block.bisquitspace.tauceti_f_thick_algae": "厚い藻",
+  "block.bisquitspace.tauceti_f_tube_coral": "管サンゴ",
+  "block.bisquitspace.tauceti_f_tube_coral_fan": "管サンゴの扇"
 }
