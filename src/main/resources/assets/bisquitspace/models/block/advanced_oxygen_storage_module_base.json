@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/advanced/machine",
+    "down": "bisquitspace:block/advanced/machine",
+    "up": "bisquitspace:block/advanced/machine",
+    "east": "bisquitspace:block/machine_oxygen_input_planets",
+    "west": "bisquitspace:block/machine_oxygen_output_planets"
+  }
+}

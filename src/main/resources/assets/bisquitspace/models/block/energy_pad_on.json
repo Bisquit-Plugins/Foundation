@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/energy_pad",
+  "textures": {
+    "top": "bisquitspace:block/overworld/energy_pad_top_on"
+  }
+}

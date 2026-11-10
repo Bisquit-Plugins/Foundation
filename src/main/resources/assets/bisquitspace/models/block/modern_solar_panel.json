@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/overworld/machine",
+    "down": "bisquitspace:block/overworld/machine",
+    "up": "bisquitspace:block/overworld/modern_solarpanel_top",
+    "north": "bisquitspace:block/overworld/machine_output",
+    "east": "bisquitspace:block/overworld/modern_solarpanel_side",
+    "south": "bisquitspace:block/overworld/machine",
+    "west": "bisquitspace:block/overworld/modern_solarpanel_side"
+  }
+}

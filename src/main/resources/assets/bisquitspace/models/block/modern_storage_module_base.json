@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/overworld/machine",
+    "down": "bisquitspace:block/overworld/machine",
+    "up": "bisquitspace:block/overworld/machine",
+    "east": "bisquitspace:block/overworld/machine_input",
+    "west": "bisquitspace:block/overworld/machine_output"
+  }
+}

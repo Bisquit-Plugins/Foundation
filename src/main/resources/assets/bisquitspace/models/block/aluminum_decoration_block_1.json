@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "down": "bisquitspace:block/overworld/blocks_decometals/deco_aluminum_down",
+    "up": "bisquitspace:block/overworld/blocks_decometals/deco_aluminum_block",
+    "north": "bisquitspace:block/overworld/blocks_decometals/deco_aluminum_side",
+    "south": "bisquitspace:block/overworld/blocks_decometals/deco_aluminum_side",
+    "west": "bisquitspace:block/overworld/blocks_decometals/deco_aluminum_side",
+    "east": "bisquitspace:block/overworld/blocks_decometals/deco_aluminum_side",
+    "particle": "bisquitspace:block/overworld/blocks_decometals/deco_aluminum_side"
+  }
+}
