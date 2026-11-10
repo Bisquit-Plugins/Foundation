@@ -1,0 +1,20 @@
+{
+  "block.bisquitspace.desh_block": "Bloco de Desh",
+  "block.bisquitspace.mars_cobblestone": "Empedrado",
+  "block.bisquitspace.mars_copper_ore": "Minério de Cobre",
+  "block.bisquitspace.mars_desh_ore": "Minério de Desh",
+  "block.bisquitspace.mars_dungeon_brick": "Parede de Calabouço Marciano",
+  "block.bisquitspace.mars_fine_regolith": "Rocha Superficial Marciana",
+  "block.bisquitspace.mars_iron_ore": "Minério de Ferro",
+  "block.bisquitspace.mars_regolith": "Rocha Subsuperficial Marciana",
+  "block.bisquitspace.mars_stone": "Pedra Marciana",
+  "block.bisquitspace.mars_tin_ore": "Minério de Estanho",
+  "item.bisquitspace.carbon_fragments": "Carbono Fragmentado",
+  "item.bisquitspace.compressed_desh": "Desh Prensado",
+  "item.bisquitspace.desh_ingot": "Barra de Desh",
+  "item.bisquitspace.desh_stick": "Graveto de Desh",
+  "item.bisquitspace.fluid_manipulator": "Manipulador de Fluidos",
+  "item.bisquitspace.heavy_duty_plate_t2": "Blindagem Pesada",
+  "item.bisquitspace.raw_desh": "Desh Bruto",
+  "item.bisquitspace.slimeling_cargo": "Mochila-Inventário para Slimeling"
+}

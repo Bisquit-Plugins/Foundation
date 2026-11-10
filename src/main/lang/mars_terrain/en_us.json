@@ -1,0 +1,20 @@
+{
+  "block.bisquitspace.desh_block": "Block of Desh",
+  "block.bisquitspace.mars_cobblestone": "Mars Cobblestone",
+  "block.bisquitspace.mars_copper_ore": "Copper Ore",
+  "block.bisquitspace.mars_desh_ore": "Desh Ore",
+  "block.bisquitspace.mars_dungeon_brick": "Mars Dungeon Brick",
+  "block.bisquitspace.mars_fine_regolith": "Mars Fine Regolith",
+  "block.bisquitspace.mars_iron_ore": "Iron Ore",
+  "block.bisquitspace.mars_regolith": "Mars Regolith",
+  "block.bisquitspace.mars_stone": "Mars Stone",
+  "block.bisquitspace.mars_tin_ore": "Tin Ore",
+  "item.bisquitspace.carbon_fragments": "Fragmented Carbon",
+  "item.bisquitspace.compressed_desh": "Compressed Desh",
+  "item.bisquitspace.desh_ingot": "Desh Ingot",
+  "item.bisquitspace.desh_stick": "Desh Stick",
+  "item.bisquitspace.fluid_manipulator": "Fluid Manipulator",
+  "item.bisquitspace.heavy_duty_plate_t2": "Heavy-Duty Plate",
+  "item.bisquitspace.raw_desh": "Unrefined Desh",
+  "item.bisquitspace.slimeling_cargo": "Slimeling Inventory Bag"
+}

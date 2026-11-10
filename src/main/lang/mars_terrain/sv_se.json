@@ -1,0 +1,20 @@
+{
+  "block.bisquitspace.desh_block": "Deshblock",
+  "block.bisquitspace.mars_cobblestone": "Marsiansk kullersten",
+  "block.bisquitspace.mars_copper_ore": "Kopparmalm",
+  "block.bisquitspace.mars_desh_ore": "Deshmalm",
+  "block.bisquitspace.mars_dungeon_brick": "Marsianskt håletegel",
+  "block.bisquitspace.mars_fine_regolith": "Marsianskt sedimentberg",
+  "block.bisquitspace.mars_iron_ore": "Järnmalm",
+  "block.bisquitspace.mars_regolith": "Marianskt ytberg",
+  "block.bisquitspace.mars_stone": "Marsianskt djupberg",
+  "block.bisquitspace.mars_tin_ore": "Tennmalm",
+  "item.bisquitspace.carbon_fragments": "Kolflis",
+  "item.bisquitspace.compressed_desh": "Deshplåt",
+  "item.bisquitspace.desh_ingot": "Deshtacka",
+  "item.bisquitspace.desh_stick": "Deshpinne",
+  "item.bisquitspace.fluid_manipulator": "Flödeshanterare",
+  "item.bisquitspace.heavy_duty_plate_t2": "Förstärkt plåt",
+  "item.bisquitspace.raw_desh": "Deshflis",
+  "item.bisquitspace.slimeling_cargo": "Last"
+}

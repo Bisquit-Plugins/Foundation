@@ -1,0 +1,20 @@
+{
+  "block.bisquitspace.desh_block": "Sisustuskuutio",
+  "block.bisquitspace.mars_cobblestone": "Mukulakivi",
+  "block.bisquitspace.mars_copper_ore": "Kuparimalmi",
+  "block.bisquitspace.mars_desh_ore": "Desh-malmi",
+  "block.bisquitspace.mars_dungeon_brick": "Vankityrmän seinä",
+  "block.bisquitspace.mars_fine_regolith": "Ruoho",
+  "block.bisquitspace.mars_iron_ore": "Iron Ore ##NEEDS TRANSLATE##",
+  "block.bisquitspace.mars_regolith": "Multa",
+  "block.bisquitspace.mars_stone": "Kivi",
+  "block.bisquitspace.mars_tin_ore": "Tinamalmi",
+  "item.bisquitspace.carbon_fragments": "Fragmented Carbon ##NEEDS TRANSLATE##",
+  "item.bisquitspace.compressed_desh": "Compressed Desh ##NEEDS TRANSLATE##",
+  "item.bisquitspace.desh_ingot": "Desh-harkko",
+  "item.bisquitspace.desh_stick": "Desh-tikku",
+  "item.bisquitspace.fluid_manipulator": "Fluid Manipulator ##NEEDS TRANSLATE##",
+  "item.bisquitspace.heavy_duty_plate_t2": "Heavy-Duty Plate ##NEEDS TRANSLATE##",
+  "item.bisquitspace.raw_desh": "Puhdistamaton desh",
+  "item.bisquitspace.slimeling_cargo": "Slimeling Inventory Bag ##NEEDS TRANSLATE##"
+}

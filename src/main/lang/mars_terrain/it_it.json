@@ -1,0 +1,20 @@
+{
+  "block.bisquitspace.desh_block": "Blocco Di Desh",
+  "block.bisquitspace.mars_cobblestone": "Pietrisco Di Marte",
+  "block.bisquitspace.mars_copper_ore": "Minerale Di Rame",
+  "block.bisquitspace.mars_desh_ore": "Minerale Di Desh",
+  "block.bisquitspace.mars_dungeon_brick": "Mattoni Delle Segrete Di Marte",
+  "block.bisquitspace.mars_fine_regolith": "Roccia Di Marte",
+  "block.bisquitspace.mars_iron_ore": "Minerale Di Ferro",
+  "block.bisquitspace.mars_regolith": "Roccia Sotterranea Di Marte",
+  "block.bisquitspace.mars_stone": "Pietra Di Marte",
+  "block.bisquitspace.mars_tin_ore": "Minerale Di Stagno",
+  "item.bisquitspace.carbon_fragments": "Carbone frammentato",
+  "item.bisquitspace.compressed_desh": "Desh Compresso",
+  "item.bisquitspace.desh_ingot": "Lingotto Di Desh",
+  "item.bisquitspace.desh_stick": "Bastoncino di Desh",
+  "item.bisquitspace.fluid_manipulator": "Manipolatore di Fluidi",
+  "item.bisquitspace.heavy_duty_plate_t2": "Piastra Rinforzata",
+  "item.bisquitspace.raw_desh": "Desh Non Lavorato",
+  "item.bisquitspace.slimeling_cargo": "Zaino per Slimeling"
+}

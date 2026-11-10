@@ -1,0 +1,20 @@
+{
+  "block.bisquitspace.desh_block": "Блок деш",
+  "block.bisquitspace.mars_cobblestone": "Марсианский булыжник",
+  "block.bisquitspace.mars_copper_ore": "Медная руда",
+  "block.bisquitspace.mars_desh_ore": "Руда деш",
+  "block.bisquitspace.mars_dungeon_brick": "Кирпич марсианской сокровищницы",
+  "block.bisquitspace.mars_fine_regolith": "Марсианский мелкодисперсный реголит",
+  "block.bisquitspace.mars_iron_ore": "Железная руда",
+  "block.bisquitspace.mars_regolith": "Марсианский реголит",
+  "block.bisquitspace.mars_stone": "Марсианский камень",
+  "block.bisquitspace.mars_tin_ore": "Оловянная руда",
+  "item.bisquitspace.carbon_fragments": "Раздробленный уголь",
+  "item.bisquitspace.compressed_desh": "Сжатая деш",
+  "item.bisquitspace.desh_ingot": "Слиток деш",
+  "item.bisquitspace.desh_stick": "Палка из деш",
+  "item.bisquitspace.fluid_manipulator": "Жидкостный манипулятор",
+  "item.bisquitspace.heavy_duty_plate_t2": "Сверхпрочная пластина",
+  "item.bisquitspace.raw_desh": "Необработанная деш",
+  "item.bisquitspace.slimeling_cargo": "Сумка слаймлинга"
+}

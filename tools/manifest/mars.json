@@ -1,0 +1,164 @@
+{
+  "blocks": [
+    {
+      "id": "mars_copper_ore",
+      "source": "galacticraftplanets:mars",
+      "meta": 0,
+      "class": "BlockBasicMars",
+      "todo": []
+    },
+    {
+      "id": "mars_tin_ore",
+      "source": "galacticraftplanets:mars",
+      "meta": 1,
+      "class": "BlockBasicMars",
+      "todo": []
+    },
+    {
+      "id": "mars_desh_ore",
+      "source": "galacticraftplanets:mars",
+      "meta": 2,
+      "class": "BlockBasicMars",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "mars_iron_ore",
+      "source": "galacticraftplanets:mars",
+      "meta": 3,
+      "class": "BlockBasicMars",
+      "todo": []
+    },
+    {
+      "id": "mars_cobblestone",
+      "source": "galacticraftplanets:mars",
+      "meta": 4,
+      "class": "BlockBasicMars",
+      "todo": []
+    },
+    {
+      "id": "mars_fine_regolith",
+      "source": "galacticraftplanets:mars",
+      "meta": 5,
+      "class": "BlockBasicMars",
+      "todo": []
+    },
+    {
+      "id": "mars_regolith",
+      "source": "galacticraftplanets:mars",
+      "meta": 6,
+      "class": "BlockBasicMars",
+      "todo": []
+    },
+    {
+      "id": "mars_dungeon_brick",
+      "source": "galacticraftplanets:mars",
+      "meta": 7,
+      "class": "BlockBasicMars",
+      "todo": []
+    },
+    {
+      "id": "desh_block",
+      "source": "galacticraftplanets:mars",
+      "meta": 8,
+      "class": "BlockBasicMars",
+      "todo": []
+    },
+    {
+      "id": "mars_stone",
+      "source": "galacticraftplanets:mars",
+      "meta": 9,
+      "class": "BlockBasicMars",
+      "todo": ["behavior"]
+    },
+    {
+      "id": "mars_cobblestone_stairs",
+      "source": "galacticraftplanets:mars_stairs_cobblestone",
+      "meta": 0,
+      "class": "BlockStairsGC",
+      "todo": []
+    },
+    {
+      "id": "mars_dungeon_brick_stairs",
+      "source": "galacticraftplanets:mars_stairs_brick",
+      "meta": 0,
+      "class": "BlockStairsGC",
+      "todo": []
+    }
+  ],
+  "items": [
+    {
+      "id": "raw_desh",
+      "source": "galacticraftplanets:item_basic_mars",
+      "meta": 0,
+      "class": "ItemBasicMars",
+      "todo": []
+    },
+    {
+      "id": "desh_stick",
+      "source": "galacticraftplanets:item_basic_mars",
+      "meta": 1,
+      "class": "ItemBasicMars",
+      "todo": []
+    },
+    {
+      "id": "desh_ingot",
+      "source": "galacticraftplanets:item_basic_mars",
+      "meta": 2,
+      "class": "ItemBasicMars",
+      "todo": []
+    },
+    {
+      "id": "heavy_duty_plate_t2",
+      "source": "galacticraftplanets:item_basic_mars",
+      "meta": 3,
+      "class": "ItemBasicMars",
+      "todo": []
+    },
+    {
+      "id": "slimeling_cargo",
+      "source": "galacticraftplanets:item_basic_mars",
+      "meta": 4,
+      "class": "ItemBasicMars",
+      "todo": []
+    },
+    {
+      "id": "compressed_desh",
+      "source": "galacticraftplanets:item_basic_mars",
+      "meta": 5,
+      "class": "ItemBasicMars",
+      "todo": []
+    },
+    {
+      "id": "fluid_manipulator",
+      "source": "galacticraftplanets:item_basic_mars",
+      "meta": 6,
+      "class": "ItemBasicMars",
+      "todo": []
+    },
+    {
+      "id": "carbon_fragments",
+      "source": "galacticraftplanets:carbon_fragments",
+      "meta": 0,
+      "class": "ItemCarbonFragments",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "tier_2_dungeon_key",
+      "source": "galacticraftplanets:key",
+      "meta": 0,
+      "class": "ItemKeyMars",
+      "todo": ["behavior"]
+    },
+    {
+      "id": "bacterial_sludge_bucket",
+      "source": "galacticraftplanets:bucket_sludge",
+      "meta": 0,
+      "class": "ItemBucketGC",
+      "todo": ["fluid", "behavior"]
+    }
+  ]
+}

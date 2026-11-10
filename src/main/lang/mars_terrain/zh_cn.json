@@ -1,0 +1,20 @@
+{
+  "block.bisquitspace.desh_block": "戴斯块",
+  "block.bisquitspace.mars_cobblestone": "火星圆石",
+  "block.bisquitspace.mars_copper_ore": "铜矿石",
+  "block.bisquitspace.mars_desh_ore": "戴斯矿石",
+  "block.bisquitspace.mars_dungeon_brick": "火星地牢砖",
+  "block.bisquitspace.mars_fine_regolith": "火星表层岩",
+  "block.bisquitspace.mars_iron_ore": "铁矿石",
+  "block.bisquitspace.mars_regolith": "火星浅层岩",
+  "block.bisquitspace.mars_stone": "火星石头",
+  "block.bisquitspace.mars_tin_ore": "锡矿石",
+  "item.bisquitspace.carbon_fragments": "碳片",
+  "item.bisquitspace.compressed_desh": "致密戴斯",
+  "item.bisquitspace.desh_ingot": "戴斯锭",
+  "item.bisquitspace.desh_stick": "戴斯棒",
+  "item.bisquitspace.fluid_manipulator": "流体控制仪",
+  "item.bisquitspace.heavy_duty_plate_t2": "二阶重装防护板",
+  "item.bisquitspace.raw_desh": "原生戴斯",
+  "item.bisquitspace.slimeling_cargo": "黏滑兽背包"
+}

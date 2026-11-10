@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "bisquitspace:block/brick_planets",
+    "top": "bisquitspace:block/brick_planets",
+    "side": "bisquitspace:block/brick_planets"
+  }
+}

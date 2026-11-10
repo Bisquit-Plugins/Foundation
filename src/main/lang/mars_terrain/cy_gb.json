@@ -1,0 +1,20 @@
+{
+  "block.bisquitspace.desh_block": "Block of Desh ##NEEDS TRANSLATE##",
+  "block.bisquitspace.mars_cobblestone": "Cobblestone ##NEEDS TRANSLATE##",
+  "block.bisquitspace.mars_copper_ore": "Copper Ore ##NEEDS TRANSLATE##",
+  "block.bisquitspace.mars_desh_ore": "Desh Ore ##NEEDS TRANSLATE##",
+  "block.bisquitspace.mars_dungeon_brick": "Dungeon Wall ##NEEDS TRANSLATE##",
+  "block.bisquitspace.mars_fine_regolith": "Mars Surface Rock ##NEEDS TRANSLATE##",
+  "block.bisquitspace.mars_iron_ore": "Iron Ore ##NEEDS TRANSLATE##",
+  "block.bisquitspace.mars_regolith": "Mars Sub-Surface Rock ##NEEDS TRANSLATE##",
+  "block.bisquitspace.mars_stone": "Mars Stone ##NEEDS TRANSLATE##",
+  "block.bisquitspace.mars_tin_ore": "Tin Ore ##NEEDS TRANSLATE##",
+  "item.bisquitspace.carbon_fragments": "Fragmented Carbon ##NEEDS TRANSLATE##",
+  "item.bisquitspace.compressed_desh": "Compressed Desh ##NEEDS TRANSLATE##",
+  "item.bisquitspace.desh_ingot": "Desh Ingot ##NEEDS TRANSLATE##",
+  "item.bisquitspace.desh_stick": "Desh Stick ##NEEDS TRANSLATE##",
+  "item.bisquitspace.fluid_manipulator": "Fluid Manipulator ##NEEDS TRANSLATE##",
+  "item.bisquitspace.heavy_duty_plate_t2": "Heavy-Duty Plate ##NEEDS TRANSLATE##",
+  "item.bisquitspace.raw_desh": "Unrefined Desh ##NEEDS TRANSLATE##",
+  "item.bisquitspace.slimeling_cargo": "Slimeling Inventory Bag ##NEEDS TRANSLATE##"
+}

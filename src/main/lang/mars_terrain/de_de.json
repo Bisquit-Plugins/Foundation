@@ -1,0 +1,20 @@
+{
+  "block.bisquitspace.desh_block": "Desh-Block",
+  "block.bisquitspace.mars_cobblestone": "Marsbruchstein",
+  "block.bisquitspace.mars_copper_ore": "Kupfererz",
+  "block.bisquitspace.mars_desh_ore": "Desh-Erz",
+  "block.bisquitspace.mars_dungeon_brick": "Marsdungeonziegel",
+  "block.bisquitspace.mars_fine_regolith": "Marsoberflächengestein",
+  "block.bisquitspace.mars_iron_ore": "Eisenerz",
+  "block.bisquitspace.mars_regolith": "Marsunteroberflächengestein",
+  "block.bisquitspace.mars_stone": "Marsgestein",
+  "block.bisquitspace.mars_tin_ore": "Zinnerz",
+  "item.bisquitspace.carbon_fragments": "Fragmentierter Kohlenstoff",
+  "item.bisquitspace.compressed_desh": "Gepresstes Desh",
+  "item.bisquitspace.desh_ingot": "Desh-Barren",
+  "item.bisquitspace.desh_stick": "Desh-Stock",
+  "item.bisquitspace.fluid_manipulator": "Flüssigkeitsmanipulator",
+  "item.bisquitspace.heavy_duty_plate_t2": "Robuste Platte",
+  "item.bisquitspace.raw_desh": "Unraffiniertes Desh",
+  "item.bisquitspace.slimeling_cargo": "Schleimling-Inventarbeutel"
+}
