@@ -1,0 +1,1345 @@
+{
+  "blocks": [],
+  "items": [
+    {
+      "id": "module_smallcanister",
+      "source": "galaxyspace:gs_basic",
+      "meta": 0,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "part_solarflares",
+      "source": "galaxyspace:gs_basic",
+      "meta": 1,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "solarflares",
+      "source": "galaxyspace:gs_basic",
+      "meta": 2,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "dolomite_crystal",
+      "source": "galaxyspace:gs_basic",
+      "meta": 3,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "dolomite_meal",
+      "source": "galaxyspace:gs_basic",
+      "meta": 4,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "wafer_modern",
+      "source": "galaxyspace:gs_basic",
+      "meta": 5,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "hematite",
+      "source": "galaxyspace:gs_basic",
+      "meta": 6,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "sulfur",
+      "source": "galaxyspace:gs_basic",
+      "meta": 7,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "unknow_crystal",
+      "source": "galaxyspace:gs_basic",
+      "meta": 8,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "antiradiation_tablets",
+      "source": "galaxyspace:gs_basic",
+      "meta": 9,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "schematic_box",
+      "source": "galaxyspace:gs_basic",
+      "meta": 10,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "module_base",
+      "source": "galaxyspace:gs_basic",
+      "meta": 11,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "volcanic_stone",
+      "source": "galaxyspace:gs_basic",
+      "meta": 12,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "meteoric_iron_fragments",
+      "source": "galaxyspace:gs_basic",
+      "meta": 13,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "blank_schematic",
+      "source": "galaxyspace:gs_basic",
+      "meta": 14,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "uranium_fragments",
+      "source": "galaxyspace:gs_basic",
+      "meta": 15,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "temp_shield_control",
+      "source": "galaxyspace:gs_basic",
+      "meta": 16,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "ice_bucket",
+      "source": "galaxyspace:gs_basic",
+      "meta": 17,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "emergency_portable_teleport",
+      "source": "galaxyspace:gs_basic",
+      "meta": 18,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "guide_book",
+      "source": "galaxyspace:gs_basic",
+      "meta": 19,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "advanced_emergency_kit",
+      "source": "galaxyspace:gs_basic",
+      "meta": 20,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "thermal_cloth_t3",
+      "source": "galaxyspace:gs_basic",
+      "meta": 21,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "thermal_cloth_t4",
+      "source": "galaxyspace:gs_basic",
+      "meta": 22,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "oxygen_ice_crystal",
+      "source": "galaxyspace:gs_basic",
+      "meta": 23,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "nitrogen_ice_crystal",
+      "source": "galaxyspace:gs_basic",
+      "meta": 24,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "methane_ice_crystal",
+      "source": "galaxyspace:gs_basic",
+      "meta": 25,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "hydrogen_ice_crystal",
+      "source": "galaxyspace:gs_basic",
+      "meta": 26,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "dry_ice_crystal",
+      "source": "galaxyspace:gs_basic",
+      "meta": 27,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "colonist_kit",
+      "source": "galaxyspace:gs_basic",
+      "meta": 28,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "empty_plasma_cell",
+      "source": "galaxyspace:gs_basic",
+      "meta": 29,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "filled_plasma_cell",
+      "source": "galaxyspace:gs_basic",
+      "meta": 30,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "wolf_thermal_suit",
+      "source": "galaxyspace:gs_basic",
+      "meta": 31,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "animal_cage",
+      "source": "galaxyspace:gs_basic",
+      "meta": 32,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "iron_fan",
+      "source": "galaxyspace:gs_basic",
+      "meta": 33,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "steel_fan",
+      "source": "galaxyspace:gs_basic",
+      "meta": 34,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "plastic_fan",
+      "source": "galaxyspace:gs_basic",
+      "meta": 35,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "carbon_fan",
+      "source": "galaxyspace:gs_basic",
+      "meta": 36,
+      "class": "ItemBasicGS",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "raw_plastic",
+      "source": "galaxyspace:gs_basic",
+      "meta": 37,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "plastic",
+      "source": "galaxyspace:gs_basic",
+      "meta": 38,
+      "class": "ItemBasicGS",
+      "todo": []
+    },
+    {
+      "id": "cobaltum_ingot",
+      "source": "galaxyspace:ingots",
+      "meta": 0,
+      "class": "ItemIngots",
+      "todo": []
+    },
+    {
+      "id": "cobaltum_nugget",
+      "source": "galaxyspace:nuggets",
+      "meta": 0,
+      "class": "ItemNuggets",
+      "todo": []
+    },
+    {
+      "id": "magnesium_ingot",
+      "source": "galaxyspace:ingots",
+      "meta": 1,
+      "class": "ItemIngots",
+      "todo": []
+    },
+    {
+      "id": "magnesium_nugget",
+      "source": "galaxyspace:nuggets",
+      "meta": 1,
+      "class": "ItemNuggets",
+      "todo": []
+    },
+    {
+      "id": "nickel_ingot",
+      "source": "galaxyspace:ingots",
+      "meta": 2,
+      "class": "ItemIngots",
+      "todo": []
+    },
+    {
+      "id": "nickel_nugget",
+      "source": "galaxyspace:nuggets",
+      "meta": 2,
+      "class": "ItemNuggets",
+      "todo": []
+    },
+    {
+      "id": "heavy_duty_plate_tier_4",
+      "source": "galaxyspace:hdp",
+      "meta": 0,
+      "class": "ItemHeavyDutyPlates",
+      "todo": []
+    },
+    {
+      "id": "heavy_duty_plate_tier_5",
+      "source": "galaxyspace:hdp",
+      "meta": 1,
+      "class": "ItemHeavyDutyPlates",
+      "todo": []
+    },
+    {
+      "id": "heavy_duty_plate_tier_6",
+      "source": "galaxyspace:hdp",
+      "meta": 2,
+      "class": "ItemHeavyDutyPlates",
+      "todo": []
+    },
+    {
+      "id": "compressed_coal",
+      "source": "galaxyspace:compressed_plates",
+      "meta": 0,
+      "class": "ItemCompressedPlates",
+      "todo": []
+    },
+    {
+      "id": "compressed_cobaltum",
+      "source": "galaxyspace:compressed_plates",
+      "meta": 1,
+      "class": "ItemCompressedPlates",
+      "todo": []
+    },
+    {
+      "id": "compressed_magnesium",
+      "source": "galaxyspace:compressed_plates",
+      "meta": 2,
+      "class": "ItemCompressedPlates",
+      "todo": []
+    },
+    {
+      "id": "compressed_nickel",
+      "source": "galaxyspace:compressed_plates",
+      "meta": 3,
+      "class": "ItemCompressedPlates",
+      "todo": []
+    },
+    {
+      "id": "compressed_sdhd120",
+      "source": "galaxyspace:compressed_plates",
+      "meta": 4,
+      "class": "ItemCompressedPlates",
+      "todo": []
+    },
+    {
+      "id": "module_lander_1",
+      "source": "galaxyspace:rocket_modules",
+      "meta": 0,
+      "class": "ItemRocketModules",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "module_lander_2",
+      "source": "galaxyspace:rocket_modules",
+      "meta": 1,
+      "class": "ItemRocketModules",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "module_lander_3",
+      "source": "galaxyspace:rocket_modules",
+      "meta": 2,
+      "class": "ItemRocketModules",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "module_small_fuelcanister",
+      "source": "galaxyspace:rocket_modules",
+      "meta": 3,
+      "class": "ItemRocketModules",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "ion_engine",
+      "source": "galaxyspace:rocket_modules",
+      "meta": 4,
+      "class": "ItemRocketModules",
+      "todo": []
+    },
+    {
+      "id": "plasma_engine",
+      "source": "galaxyspace:rocket_modules",
+      "meta": 5,
+      "class": "ItemRocketModules",
+      "todo": []
+    },
+    {
+      "id": "sublight_engine",
+      "source": "galaxyspace:rocket_modules",
+      "meta": 6,
+      "class": "ItemRocketModules",
+      "todo": []
+    },
+    {
+      "id": "blackhole_engine",
+      "source": "galaxyspace:rocket_modules",
+      "meta": 7,
+      "class": "ItemRocketModules",
+      "todo": []
+    },
+    {
+      "id": "license_t4",
+      "source": "galaxyspace:rocket_modules",
+      "meta": 8,
+      "class": "ItemRocketModules",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "license_t5",
+      "source": "galaxyspace:rocket_modules",
+      "meta": 9,
+      "class": "ItemRocketModules",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "license_t6",
+      "source": "galaxyspace:rocket_modules",
+      "meta": 10,
+      "class": "ItemRocketModules",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "rocket_cone_tier_3",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 0,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_body_tier_3",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 1,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_engine_tier_3",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 2,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_booster_tier_3",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 3,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_stabiliser_tier_3",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 4,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_cone_tier_4",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 5,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_body_tier_4",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 6,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_engine_tier_4",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 7,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_booster_tier_4",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 8,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_stabiliser_tier_4",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 9,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_cone_tier_5",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 10,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_body_tier_5",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 11,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_engine_tier_5",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 12,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_booster_tier_5",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 13,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_stabiliser_tier_5",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 14,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_cone_tier_6",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 15,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_body_tier_6",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 16,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_engine_tier_6",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 17,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_booster_tier_6",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 18,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "rocket_stabiliser_tier_6",
+      "source": "galaxyspace:rocket_parts",
+      "meta": 19,
+      "class": "ItemRocketParts",
+      "todo": []
+    },
+    {
+      "id": "schematic_cone",
+      "source": "galaxyspace:schematics",
+      "meta": 0,
+      "class": "ItemSchematics",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "schematic_body",
+      "source": "galaxyspace:schematics",
+      "meta": 1,
+      "class": "ItemSchematics",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "schematic_engine",
+      "source": "galaxyspace:schematics",
+      "meta": 2,
+      "class": "ItemSchematics",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "schematic_booster",
+      "source": "galaxyspace:schematics",
+      "meta": 3,
+      "class": "ItemSchematics",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "schematic_stabiliser",
+      "source": "galaxyspace:schematics",
+      "meta": 4,
+      "class": "ItemSchematics",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "schematic_oxygen_tank",
+      "source": "galaxyspace:schematics",
+      "meta": 5,
+      "class": "ItemSchematics",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "schematic_port_nuclear_reactor",
+      "source": "galaxyspace:schematics",
+      "meta": 6,
+      "class": "ItemSchematics",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "dungeon_key_tier_4",
+      "source": "galaxyspace:dungeon_keys",
+      "meta": 0,
+      "class": "ItemTierKeysChest",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "dungeon_key_tier_5",
+      "source": "galaxyspace:dungeon_keys",
+      "meta": 1,
+      "class": "ItemTierKeysChest",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "module_expander",
+      "source": "galaxyspace:upgrades",
+      "meta": 0,
+      "class": "ItemUpgrades",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "module_stabiliser",
+      "source": "galaxyspace:upgrades",
+      "meta": 1,
+      "class": "ItemUpgrades",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "module_speed",
+      "source": "galaxyspace:upgrades",
+      "meta": 2,
+      "class": "ItemUpgrades",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "module_energy",
+      "source": "galaxyspace:upgrades",
+      "meta": 3,
+      "class": "ItemUpgrades",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "thermal_helm_tier_3",
+      "source": "galaxyspace:thermal_padding_t3",
+      "meta": 0,
+      "class": "ItemThermalPaddingBase",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "thermal_chestplate_tier_3",
+      "source": "galaxyspace:thermal_padding_t3",
+      "meta": 1,
+      "class": "ItemThermalPaddingBase",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "thermal_leggings_tier_3",
+      "source": "galaxyspace:thermal_padding_t3",
+      "meta": 2,
+      "class": "ItemThermalPaddingBase",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "thermal_boots_tier_3",
+      "source": "galaxyspace:thermal_padding_t3",
+      "meta": 3,
+      "class": "ItemThermalPaddingBase",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "thermal_helm_tier_4",
+      "source": "galaxyspace:thermal_padding_t4",
+      "meta": 0,
+      "class": "ItemThermalPaddingBase",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "thermal_chestplate_tier_4",
+      "source": "galaxyspace:thermal_padding_t4",
+      "meta": 1,
+      "class": "ItemThermalPaddingBase",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "thermal_leggings_tier_4",
+      "source": "galaxyspace:thermal_padding_t4",
+      "meta": 2,
+      "class": "ItemThermalPaddingBase",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "thermal_boots_tier_4",
+      "source": "galaxyspace:thermal_padding_t4",
+      "meta": 3,
+      "class": "ItemThermalPaddingBase",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "advanced_battery",
+      "source": "galaxyspace:advanced_battery",
+      "meta": 0,
+      "class": "ItemBattery",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "modern_battery",
+      "source": "galaxyspace:modern_battery",
+      "meta": 0,
+      "class": "ItemBattery",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "extra_battery",
+      "source": "galaxyspace:extra_battery",
+      "meta": 0,
+      "class": "ItemBattery",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "ultimate_battery",
+      "source": "galaxyspace:ultimate_battery",
+      "meta": 0,
+      "class": "ItemBattery",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "hydrogen_canister",
+      "source": "galaxyspace:hydrogen_canister",
+      "meta": 0,
+      "class": "ItemFluidCanisterGS",
+      "todo": [
+        "fluid",
+        "model"
+      ]
+    },
+    {
+      "id": "ethane_canister",
+      "source": "galaxyspace:ethane_canister",
+      "meta": 0,
+      "class": "ItemFluidCanisterGS",
+      "todo": [
+        "fluid",
+        "model"
+      ]
+    },
+    {
+      "id": "em_canister",
+      "source": "galaxyspace:em_canister",
+      "meta": 0,
+      "class": "ItemFluidCanisterGS",
+      "todo": [
+        "fluid",
+        "model"
+      ]
+    },
+    {
+      "id": "helium_canister",
+      "source": "galaxyspace:helium_canister",
+      "meta": 0,
+      "class": "ItemFluidCanisterGS",
+      "todo": [
+        "fluid",
+        "model"
+      ]
+    },
+    {
+      "id": "hh_canister",
+      "source": "galaxyspace:hh_canister",
+      "meta": 0,
+      "class": "ItemFluidCanisterGS",
+      "todo": [
+        "fluid",
+        "model"
+      ]
+    },
+    {
+      "id": "naturegas_canister",
+      "source": "galaxyspace:naturegas_canister",
+      "meta": 0,
+      "class": "ItemFluidCanisterGS",
+      "todo": [
+        "fluid",
+        "model"
+      ]
+    },
+    {
+      "id": "oxygen_tank_4",
+      "source": "galaxyspace:oxygen_tank_4",
+      "meta": 0,
+      "class": "ItemGSOxygenTank",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "oxygen_tank_5",
+      "source": "galaxyspace:oxygen_tank_5",
+      "meta": 0,
+      "class": "ItemGSOxygenTank",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "oxygen_tank_6",
+      "source": "galaxyspace:oxygen_tank_6",
+      "meta": 0,
+      "class": "ItemGSOxygenTank",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "oxygen_tank_epp_1",
+      "source": "galaxyspace:oxygen_tank_epp_1",
+      "meta": 0,
+      "class": "ItemGSOxygenTank",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "geo_scanner",
+      "source": "galaxyspace:geo_scanner",
+      "meta": 0,
+      "class": "ItemGeologicalScanner",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "gas_extractor",
+      "source": "galaxyspace:gas_extractor",
+      "meta": 0,
+      "class": "ItemGasExtractor",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_4",
+      "source": "galaxyspace:rocket_tier_4",
+      "meta": 0,
+      "class": "ItemTier4Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_4_inventory_27",
+      "source": "galaxyspace:rocket_tier_4",
+      "meta": 1,
+      "class": "ItemTier4Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_4_inventory_36",
+      "source": "galaxyspace:rocket_tier_4",
+      "meta": 2,
+      "class": "ItemTier4Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_4_inventory_54",
+      "source": "galaxyspace:rocket_tier_4",
+      "meta": 3,
+      "class": "ItemTier4Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_4_prefueled",
+      "source": "galaxyspace:rocket_tier_4",
+      "meta": 4,
+      "class": "ItemTier4Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_5",
+      "source": "galaxyspace:rocket_tier_5",
+      "meta": 0,
+      "class": "ItemTier5Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_5_inventory_27",
+      "source": "galaxyspace:rocket_tier_5",
+      "meta": 1,
+      "class": "ItemTier5Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_5_inventory_36",
+      "source": "galaxyspace:rocket_tier_5",
+      "meta": 2,
+      "class": "ItemTier5Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_5_inventory_54",
+      "source": "galaxyspace:rocket_tier_5",
+      "meta": 3,
+      "class": "ItemTier5Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_5_prefueled",
+      "source": "galaxyspace:rocket_tier_5",
+      "meta": 4,
+      "class": "ItemTier5Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_6",
+      "source": "galaxyspace:rocket_tier_6",
+      "meta": 0,
+      "class": "ItemTier6Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_6_inventory_27",
+      "source": "galaxyspace:rocket_tier_6",
+      "meta": 1,
+      "class": "ItemTier6Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_6_inventory_36",
+      "source": "galaxyspace:rocket_tier_6",
+      "meta": 2,
+      "class": "ItemTier6Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_6_inventory_54",
+      "source": "galaxyspace:rocket_tier_6",
+      "meta": 3,
+      "class": "ItemTier6Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "rocket_tier_6_prefueled",
+      "source": "galaxyspace:rocket_tier_6",
+      "meta": 4,
+      "class": "ItemTier6Rocket",
+      "todo": [
+        "entity",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "cobalt_sword",
+      "source": "galaxyspace:cobalt_sword",
+      "meta": 0,
+      "class": "ItemSwordGS",
+      "todo": []
+    },
+    {
+      "id": "cobalt_axe",
+      "source": "galaxyspace:cobalt_axe",
+      "meta": 0,
+      "class": "ItemAxeGS",
+      "todo": []
+    },
+    {
+      "id": "cobalt_spade",
+      "source": "galaxyspace:cobalt_spade",
+      "meta": 0,
+      "class": "ItemSpadeGS",
+      "todo": []
+    },
+    {
+      "id": "cobalt_hoe",
+      "source": "galaxyspace:cobalt_hoe",
+      "meta": 0,
+      "class": "ItemHoeGS",
+      "todo": []
+    },
+    {
+      "id": "cobalt_pickaxe",
+      "source": "galaxyspace:cobalt_pickaxe",
+      "meta": 0,
+      "class": "ItemPickaxeGS",
+      "todo": []
+    },
+    {
+      "id": "plasma_sword",
+      "source": "galaxyspace:plasma_sword",
+      "meta": 0,
+      "class": "ItemPlasmaSword",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "plasma_axe",
+      "source": "galaxyspace:plasma_axe",
+      "meta": 0,
+      "class": "ItemPlasmaAxe",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "plasma_pickaxe",
+      "source": "galaxyspace:plasma_pickaxe",
+      "meta": 0,
+      "class": "ItemPlasmaPickaxe",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "space_suit_head",
+      "source": "galaxyspace:space_suit_head",
+      "meta": 0,
+      "class": "ItemSpaceSuitTier1",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "space_suit_chest",
+      "source": "galaxyspace:space_suit_chest",
+      "meta": 0,
+      "class": "ItemSpaceSuitTier1",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "space_suit_legs",
+      "source": "galaxyspace:space_suit_legs",
+      "meta": 0,
+      "class": "ItemSpaceSuitTier1",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "space_suit_feet",
+      "source": "galaxyspace:space_suit_feet",
+      "meta": 0,
+      "class": "ItemSpaceSuitTier1",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "space_suit_light_head",
+      "source": "galaxyspace:space_suit_light_head",
+      "meta": 0,
+      "class": "ItemSpaceSuitLight",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "space_suit_light_chest",
+      "source": "galaxyspace:space_suit_light_chest",
+      "meta": 0,
+      "class": "ItemSpaceSuitLight",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "space_suit_light_legs",
+      "source": "galaxyspace:space_suit_light_legs",
+      "meta": 0,
+      "class": "ItemSpaceSuitLight",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "space_suit_light_feet",
+      "source": "galaxyspace:space_suit_light_feet",
+      "meta": 0,
+      "class": "ItemSpaceSuitLight",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "cobalt_helmet",
+      "source": "galaxyspace:cobalt_helmet",
+      "meta": 0,
+      "class": "ItemArmorGS",
+      "todo": [
+        "renderer"
+      ]
+    },
+    {
+      "id": "cobalt_chest",
+      "source": "galaxyspace:cobalt_chest",
+      "meta": 0,
+      "class": "ItemArmorGS",
+      "todo": [
+        "renderer"
+      ]
+    },
+    {
+      "id": "cobalt_legs",
+      "source": "galaxyspace:cobalt_legs",
+      "meta": 0,
+      "class": "ItemArmorGS",
+      "todo": [
+        "renderer"
+      ]
+    },
+    {
+      "id": "cobalt_boots",
+      "source": "galaxyspace:cobalt_boots",
+      "meta": 0,
+      "class": "ItemArmorGS",
+      "todo": [
+        "renderer"
+      ]
+    },
+    {
+      "id": "jetpack",
+      "source": "galaxyspace:jetpack",
+      "meta": 0,
+      "class": "ItemJetpack",
+      "todo": [
+        "behavior",
+        "renderer",
+        "model"
+      ]
+    }
+  ]
+}
