@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:item/fluid/fuel_canister_0",
+  "textures": {
+    "layer0": "bisquitspace:item/fuel_canister_partial_2"
+  }
+}

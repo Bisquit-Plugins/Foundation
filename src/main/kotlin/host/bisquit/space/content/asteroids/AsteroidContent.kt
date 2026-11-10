@@ -76,9 +76,9 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val TIER_3_ROCKET_CARGO_36 = item("tier_3_rocket_cargo_36", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
     val TIER_3_ROCKET_CARGO_54 = item("tier_3_rocket_cargo_54", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
     val TIER_3_ROCKET_PREFUELED = item("tier_3_rocket_prefueled", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
-    val METHANE_CANISTER = item("methane_canister", Item.Properties().rarity(Rarity.RARE).durability(1001), Tab.ITEMS)
-    val LIQUID_OXYGEN_CANISTER = item("liquid_oxygen_canister", Item.Properties().rarity(Rarity.RARE).durability(1001), Tab.ITEMS)
-    val LIQUID_NITROGEN_CANISTER = item("liquid_nitrogen_canister", Item.Properties().rarity(Rarity.RARE).durability(1001), Tab.ITEMS)
+    val METHANE_CANISTER = item("methane_canister", Tab.ITEMS) { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.METHANE, Item.Properties().rarity(Rarity.RARE)) }
+    val LIQUID_OXYGEN_CANISTER = item("liquid_oxygen_canister", Tab.ITEMS) { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.LIQUID_OXYGEN, Item.Properties().rarity(Rarity.RARE)) }
+    val LIQUID_NITROGEN_CANISTER = item("liquid_nitrogen_canister", Tab.ITEMS) { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.LIQUID_NITROGEN, Item.Properties().rarity(Rarity.RARE)) }
     val ATMOSPHERIC_VALVE = item("atmospheric_valve", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
     val HEAVY_NOSE_CONE = item("heavy_nose_cone", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
     val ORION_DRIVE = item("orion_drive", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)

@@ -1,0 +1,21 @@
+{
+  "block.bisquitspace.bacterial_sludge": "Bakterijska Sluz",
+  "block.bisquitspace.fuel": "Raketsko Gorivo",
+  "block.bisquitspace.oil": "Ulje",
+  "fluid_type.bisquitspace.argon": "Argon",
+  "fluid_type.bisquitspace.atmospheric_gases": "Atmosferni Plinovi",
+  "fluid_type.bisquitspace.bacterial_sludge": "Bakterijska Sluz",
+  "fluid_type.bisquitspace.carbon_dioxide": "CO2 ",
+  "fluid_type.bisquitspace.fuel": "Gorivo",
+  "fluid_type.bisquitspace.fuel_gc": "Gorivo",
+  "fluid_type.bisquitspace.helium": "Helij",
+  "fluid_type.bisquitspace.hydrogen": "Vodik",
+  "fluid_type.bisquitspace.liquid_argon": "Tekuči Argon",
+  "fluid_type.bisquitspace.liquid_methane": "Tekuči Metan",
+  "fluid_type.bisquitspace.liquid_nitrogen": "Tekuči Dušik",
+  "fluid_type.bisquitspace.liquid_oxygen": "Tekuči Kisik",
+  "fluid_type.bisquitspace.methane": "Metan ",
+  "fluid_type.bisquitspace.nitrogen": "Dušik",
+  "fluid_type.bisquitspace.oxygen": "Kisik",
+  "item.bisquitspace.empty_canister": "Prazan Spremnik"
+}
