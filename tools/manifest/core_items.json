@@ -495,7 +495,6 @@
       "class": "ItemOilCanister",
       "todo": [
         "behavior",
-        "fluid",
         "model"
       ]
     },
@@ -506,7 +505,6 @@
       "class": "ItemFuelCanister",
       "todo": [
         "behavior",
-        "fluid",
         "model"
       ]
     },
@@ -516,8 +514,7 @@
       "meta": 0,
       "class": "ItemBucketGC",
       "todo": [
-        "behavior",
-        "fluid"
+        "behavior"
       ]
     },
     {
@@ -526,8 +523,7 @@
       "meta": 0,
       "class": "ItemBucketGC",
       "todo": [
-        "behavior",
-        "fluid"
+        "behavior"
       ]
     },
     {

@@ -1,0 +1,21 @@
+{
+  "block.bisquitspace.bacterial_sludge": "Infikované bláto",
+  "block.bisquitspace.fuel": "Palivo",
+  "block.bisquitspace.oil": "Ropa",
+  "fluid_type.bisquitspace.argon": "Plynný argon",
+  "fluid_type.bisquitspace.atmospheric_gases": "Atmosferické plyny",
+  "fluid_type.bisquitspace.bacterial_sludge": "Infikované bláto",
+  "fluid_type.bisquitspace.carbon_dioxide": "Plynný oxid uhličitý",
+  "fluid_type.bisquitspace.fuel": "Palivo",
+  "fluid_type.bisquitspace.fuel_gc": "Palivo",
+  "fluid_type.bisquitspace.helium": "Plynné helium",
+  "fluid_type.bisquitspace.hydrogen": "Plynný vodík",
+  "fluid_type.bisquitspace.liquid_argon": "Kapalný Argon",
+  "fluid_type.bisquitspace.liquid_methane": "Kapalný metan",
+  "fluid_type.bisquitspace.liquid_nitrogen": "Kapalný dusík",
+  "fluid_type.bisquitspace.liquid_oxygen": "Kapalný kyslík",
+  "fluid_type.bisquitspace.methane": "Plynný metan",
+  "fluid_type.bisquitspace.nitrogen": "Plynný dusík",
+  "fluid_type.bisquitspace.oxygen": "Plynný kyslík",
+  "item.bisquitspace.empty_canister": "Prázdná plechovka"
+}

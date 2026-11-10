@@ -1,0 +1,21 @@
+{
+  "block.bisquitspace.bacterial_sludge": "Lodo Bacterial",
+  "block.bisquitspace.fuel": "Combustível",
+  "block.bisquitspace.oil": "Petróleo",
+  "fluid_type.bisquitspace.argon": "Gás Árgon",
+  "fluid_type.bisquitspace.atmospheric_gases": "Gases Atmosféricos",
+  "fluid_type.bisquitspace.bacterial_sludge": "Lodo Bacterial",
+  "fluid_type.bisquitspace.carbon_dioxide": "Gás Carbónico",
+  "fluid_type.bisquitspace.fuel": "Combustível",
+  "fluid_type.bisquitspace.fuel_gc": "Combustível",
+  "fluid_type.bisquitspace.helium": "Gás Hélio",
+  "fluid_type.bisquitspace.hydrogen": "Gás Hidrogénio",
+  "fluid_type.bisquitspace.liquid_argon": "Árgon Líquido",
+  "fluid_type.bisquitspace.liquid_methane": "Metano Líquido",
+  "fluid_type.bisquitspace.liquid_nitrogen": "Nitrogénio Líquido",
+  "fluid_type.bisquitspace.liquid_oxygen": "Oxigénio Líquido",
+  "fluid_type.bisquitspace.methane": "Gás Metano",
+  "fluid_type.bisquitspace.nitrogen": "Gás Nitrogénio",
+  "fluid_type.bisquitspace.oxygen": "Gás Oxigénio",
+  "item.bisquitspace.empty_canister": "Lata Vazia"
+}

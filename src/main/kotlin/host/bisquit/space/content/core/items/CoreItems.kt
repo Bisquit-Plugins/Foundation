@@ -135,10 +135,10 @@ object CoreItems : ContentModule("core_items") {
     val INFINITE_OXYGEN = item("infinite_oxygen", properties().durability(1001)
         .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true), Tab.GEAR)
     val STANDARD_WRENCH = item("standard_wrench", properties().durability(256), Tab.GEAR)
-    val OIL_CANISTER = item("oil_canister", properties().durability(1001))
-    val FUEL_CANISTER = item("fuel_canister", properties().durability(1001))
-    val OIL_BUCKET = item("oil_bucket", properties().stacksTo(1).craftRemainder(Items.BUCKET))
-    val FUEL_BUCKET = item("fuel_bucket", properties().stacksTo(1).craftRemainder(Items.BUCKET))
+    val OIL_CANISTER = item("oil_canister") { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.OIL, properties()) }
+    val FUEL_CANISTER = item("fuel_canister") { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.FUEL, properties()) }
+    val OIL_BUCKET = item("oil_bucket") { net.minecraft.world.item.BucketItem(host.bisquit.space.fluid.SpaceFluids.OIL.source.get(), properties().stacksTo(1).craftRemainder(Items.BUCKET)) }
+    val FUEL_BUCKET = item("fuel_bucket") { net.minecraft.world.item.BucketItem(host.bisquit.space.fluid.SpaceFluids.FUEL.source.get(), properties().stacksTo(1).craftRemainder(Items.BUCKET)) }
     val BATTERY = item("battery", properties().durability(100))
     val INFINITE_BATTERY = item("infinite_battery", properties().durability(100)
         .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true))

@@ -1,0 +1,27 @@
+{
+  "fluids": [
+    {"id": "oil", "source": "oil", "gaseous": false, "block": true, "bucket": "oil_bucket", "canister": "oil_canister"},
+    {"id": "fuel", "source": "fuel", "gaseous": false, "block": true, "bucket": "fuel_bucket", "canister": "fuel_canister"},
+    {"id": "oil_gc", "source": "oilgc", "gaseous": false, "block": false, "bucket": null, "canister": null},
+    {"id": "fuel_gc", "source": "fuelgc", "gaseous": false, "block": false, "bucket": null, "canister": null},
+    {"id": "oxygen", "source": "oxygen", "gaseous": true, "block": false, "bucket": null, "canister": null},
+    {"id": "hydrogen", "source": "hydrogen", "gaseous": true, "block": false, "bucket": null, "canister": "hydrogen_canister"},
+    {"id": "bacterial_sludge", "source": "bacterialsludge", "gaseous": false, "block": true, "bucket": "bacterial_sludge_bucket", "canister": null},
+    {"id": "methane", "source": "methane", "gaseous": true, "block": false, "bucket": null, "canister": "methane_canister"},
+    {"id": "atmospheric_gases", "source": "atmosphericgases", "gaseous": true, "block": false, "bucket": null, "canister": null},
+    {"id": "liquid_methane", "source": "liquidmethane", "gaseous": false, "block": false, "bucket": null, "canister": null},
+    {"id": "liquid_oxygen", "source": "liquidoxygen", "gaseous": false, "block": false, "bucket": null, "canister": "liquid_oxygen_canister"},
+    {"id": "liquid_nitrogen", "source": "liquidnitrogen", "gaseous": false, "block": false, "bucket": null, "canister": "liquid_nitrogen_canister"},
+    {"id": "nitrogen", "source": "nitrogen", "gaseous": true, "block": false, "bucket": null, "canister": null},
+    {"id": "carbon_dioxide", "source": "carbondioxide", "gaseous": true, "block": false, "bucket": null, "canister": null},
+    {"id": "argon", "source": "argon", "gaseous": true, "block": false, "bucket": null, "canister": null},
+    {"id": "liquid_argon", "source": "liquidargon", "gaseous": false, "block": false, "bucket": null, "canister": null},
+    {"id": "helium", "source": "helium", "gaseous": true, "block": false, "bucket": null, "canister": null},
+    {"id": "sulphuric_acid", "source": "sulphuricacid", "gaseous": false, "block": true, "bucket": "sulphuric_acid_bucket", "canister": null},
+    {"id": "liquid_ethane_methane", "source": "liquidethanemethane", "gaseous": false, "block": true, "bucket": "liquid_ethane_methane_bucket", "canister": "em_canister"},
+    {"id": "helium_3", "source": "helium3", "gaseous": true, "block": true, "bucket": "helium_3_bucket", "canister": "helium_canister"},
+    {"id": "ethane", "source": "ethane", "gaseous": true, "block": true, "bucket": "ethane_bucket", "canister": "ethane_canister"},
+    {"id": "helium_hydrogen", "source": "heliumhydrogen", "gaseous": false, "block": true, "bucket": "helium_hydrogen_bucket", "canister": "hh_canister"},
+    {"id": "natural_gas", "source": "naturegas", "gaseous": true, "block": true, "bucket": "natural_gas_bucket", "canister": "naturegas_canister"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "block.bisquitspace.bacterial_sludge": "Bakteriell sörja",
+  "block.bisquitspace.fuel": "Bränsle",
+  "block.bisquitspace.oil": "Oil ##NEEDS TRANSLATE##",
+  "fluid_type.bisquitspace.argon": "Argon",
+  "fluid_type.bisquitspace.atmospheric_gases": "Atmosfärsgaser",
+  "fluid_type.bisquitspace.bacterial_sludge": "Bakteriell sörja",
+  "fluid_type.bisquitspace.carbon_dioxide": "Koldioxid",
+  "fluid_type.bisquitspace.fuel": "Bränsle",
+  "fluid_type.bisquitspace.fuel_gc": "Bränsle",
+  "fluid_type.bisquitspace.helium": "Helium",
+  "fluid_type.bisquitspace.hydrogen": "Vätgas",
+  "fluid_type.bisquitspace.liquid_argon": "Flytande argon",
+  "fluid_type.bisquitspace.liquid_methane": "Flytande metan",
+  "fluid_type.bisquitspace.liquid_nitrogen": "Flytande kväve",
+  "fluid_type.bisquitspace.liquid_oxygen": "Flytande syre",
+  "fluid_type.bisquitspace.methane": "Metangas",
+  "fluid_type.bisquitspace.nitrogen": "Kvävgas",
+  "fluid_type.bisquitspace.oxygen": "Syrgas",
+  "item.bisquitspace.empty_canister": "Tom tank"
+}

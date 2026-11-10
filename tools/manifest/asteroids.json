@@ -360,7 +360,6 @@
       "meta": 0,
       "class": "ItemCanisterMethane",
       "todo": [
-        "fluid",
         "behavior"
       ]
     },
@@ -370,7 +369,6 @@
       "meta": 0,
       "class": "ItemCanisterLiquidOxygen",
       "todo": [
-        "fluid",
         "behavior"
       ]
     },
@@ -380,7 +378,6 @@
       "meta": 0,
       "class": "ItemCanisterLiquidNitrogen",
       "todo": [
-        "fluid",
         "behavior"
       ]
     },

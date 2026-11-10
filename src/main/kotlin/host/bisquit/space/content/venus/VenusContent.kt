@@ -67,7 +67,7 @@ internal object VenusContent : ContentModule("venus") {
     val VOLCANIC_PICKAXE = item("volcanic_pickaxe", Tab.GEAR) { PickaxeItem(VolcanicTier, Item.Properties().rarity(Rarity.RARE).attributes(DiggerItem.createAttributes(VolcanicTier, 1f, -2.8f))) }
     val TIER_3_DUNGEON_KEY = item("tier_3_dungeon_key", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.ITEMS)
     val ATOMIC_BATTERY = item("atomic_battery", Item.Properties().rarity(Rarity.RARE).durability(100), Tab.ITEMS)
-    val SULPHURIC_ACID_BUCKET = item("sulphuric_acid_bucket", Item.Properties().rarity(Rarity.RARE).stacksTo(1).craftRemainder(Items.BUCKET), Tab.ITEMS)
+    val SULPHURIC_ACID_BUCKET = item("sulphuric_acid_bucket", Tab.ITEMS) { net.minecraft.world.item.BucketItem(host.bisquit.space.fluid.SpaceFluids.SULPHURIC_ACID.source.get(), Item.Properties().rarity(Rarity.RARE).stacksTo(1).craftRemainder(Items.BUCKET)) }
     private fun rareBlock(id: String, properties: Properties, tab: Tab? = Tab.BLOCKS) =
         rareBlock(id, tab) { Block(properties) }
 

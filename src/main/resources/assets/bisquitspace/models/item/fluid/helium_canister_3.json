@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:item/fluid/helium_canister_0",
+  "textures": {
+    "layer0": "bisquitspace:item/canisters/helium_canister_3"
+  }
+}

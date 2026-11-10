@@ -1,41 +1,41 @@
 {
-  "parent": "bisquitspace:item/asteroids/methane_canister_partial_6",
+  "parent": "bisquitspace:item/fluid/methane_canister_0",
   "overrides": [
     {
       "predicate": {
-        "damage": 0.14285714285714285
+        "bisquitspace:fill": 0.001
       },
-      "model": "bisquitspace:item/asteroids/methane_canister_partial_5"
+      "model": "bisquitspace:item/fluid/methane_canister_1"
     },
     {
       "predicate": {
-        "damage": 0.2857142857142857
+        "bisquitspace:fill": 0.167
       },
-      "model": "bisquitspace:item/asteroids/methane_canister_partial_4"
+      "model": "bisquitspace:item/fluid/methane_canister_2"
     },
     {
       "predicate": {
-        "damage": 0.42857142857142855
+        "bisquitspace:fill": 0.334
       },
-      "model": "bisquitspace:item/asteroids/methane_canister_partial_3"
+      "model": "bisquitspace:item/fluid/methane_canister_3"
     },
     {
       "predicate": {
-        "damage": 0.5714285714285714
+        "bisquitspace:fill": 0.501
       },
-      "model": "bisquitspace:item/asteroids/methane_canister_partial_2"
+      "model": "bisquitspace:item/fluid/methane_canister_4"
     },
     {
       "predicate": {
-        "damage": 0.7142857142857143
+        "bisquitspace:fill": 0.668
       },
-      "model": "bisquitspace:item/asteroids/methane_canister_partial_1"
+      "model": "bisquitspace:item/fluid/methane_canister_5"
     },
     {
       "predicate": {
-        "damage": 0.8571428571428571
+        "bisquitspace:fill": 0.835
       },
-      "model": "bisquitspace:item/asteroids/methane_canister_partial"
+      "model": "bisquitspace:item/fluid/methane_canister_6"
     }
   ]
 }

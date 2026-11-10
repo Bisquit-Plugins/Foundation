@@ -1,0 +1,21 @@
+{
+  "block.bisquitspace.bacterial_sludge": "Bakteriyelli Çamur",
+  "block.bisquitspace.fuel": "Yakıt",
+  "block.bisquitspace.oil": "Ham Petrol",
+  "fluid_type.bisquitspace.argon": "Argon Gazı",
+  "fluid_type.bisquitspace.atmospheric_gases": "Atmosferik Gazlar",
+  "fluid_type.bisquitspace.bacterial_sludge": "Bakteriyel Çamur",
+  "fluid_type.bisquitspace.carbon_dioxide": "CO2 Gazı",
+  "fluid_type.bisquitspace.fuel": "Yakıt",
+  "fluid_type.bisquitspace.fuel_gc": "Yakıt",
+  "fluid_type.bisquitspace.helium": "Helyum Gazı",
+  "fluid_type.bisquitspace.hydrogen": "Hidrojen Gazı",
+  "fluid_type.bisquitspace.liquid_argon": "Sıvı Argon",
+  "fluid_type.bisquitspace.liquid_methane": "Sıvı Metan",
+  "fluid_type.bisquitspace.liquid_nitrogen": "Sıvı Nitrojen",
+  "fluid_type.bisquitspace.liquid_oxygen": "Sıvı Oksijen",
+  "fluid_type.bisquitspace.methane": "Metan Gazı",
+  "fluid_type.bisquitspace.nitrogen": "Nitrojen Gazı",
+  "fluid_type.bisquitspace.oxygen": "Oksijen Gazı",
+  "item.bisquitspace.empty_canister": "Boş Sıvı Silindiri"
+}

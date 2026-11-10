@@ -1,41 +1,41 @@
 {
-  "parent": "bisquitspace:item/asteroids/canister_partial_ln2_6",
+  "parent": "bisquitspace:item/fluid/liquid_nitrogen_canister_0",
   "overrides": [
     {
       "predicate": {
-        "damage": 0.14285714285714285
+        "bisquitspace:fill": 0.001
       },
-      "model": "bisquitspace:item/asteroids/canister_partial_ln2_5"
+      "model": "bisquitspace:item/fluid/liquid_nitrogen_canister_1"
     },
     {
       "predicate": {
-        "damage": 0.2857142857142857
+        "bisquitspace:fill": 0.167
       },
-      "model": "bisquitspace:item/asteroids/canister_partial_ln2_4"
+      "model": "bisquitspace:item/fluid/liquid_nitrogen_canister_2"
     },
     {
       "predicate": {
-        "damage": 0.42857142857142855
+        "bisquitspace:fill": 0.334
       },
-      "model": "bisquitspace:item/asteroids/canister_partial_ln2_3"
+      "model": "bisquitspace:item/fluid/liquid_nitrogen_canister_3"
     },
     {
       "predicate": {
-        "damage": 0.5714285714285714
+        "bisquitspace:fill": 0.501
       },
-      "model": "bisquitspace:item/asteroids/canister_partial_ln2_2"
+      "model": "bisquitspace:item/fluid/liquid_nitrogen_canister_4"
     },
     {
       "predicate": {
-        "damage": 0.7142857142857143
+        "bisquitspace:fill": 0.668
       },
-      "model": "bisquitspace:item/asteroids/canister_partial_ln2_1"
+      "model": "bisquitspace:item/fluid/liquid_nitrogen_canister_5"
     },
     {
       "predicate": {
-        "damage": 0.8571428571428571
+        "bisquitspace:fill": 0.835
       },
-      "model": "bisquitspace:item/asteroids/canister_partial_ln2"
+      "model": "bisquitspace:item/fluid/liquid_nitrogen_canister_6"
     }
   ]
 }
