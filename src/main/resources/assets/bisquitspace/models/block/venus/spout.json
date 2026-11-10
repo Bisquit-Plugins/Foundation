@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "particle": "bisquitspace:block/venus_rock_0",
+    "down": "bisquitspace:block/venus_rock_0",
+    "up": "bisquitspace:block/spout",
+    "north": "bisquitspace:block/venus_rock_0",
+    "east": "bisquitspace:block/venus_rock_0",
+    "south": "bisquitspace:block/venus_rock_0",
+    "west": "bisquitspace:block/venus_rock_0"
+  }
+}

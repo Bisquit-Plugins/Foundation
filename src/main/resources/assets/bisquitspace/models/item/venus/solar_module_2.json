@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bisquitspace:item/solar_module_2"
+  },
+  "display": {}
+}

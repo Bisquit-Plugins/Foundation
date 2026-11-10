@@ -1,0 +1,488 @@
+{
+  "blocks": [
+    {
+      "id": "asteroid_rock",
+      "source": "galacticraftplanets:asteroids_block",
+      "meta": 0,
+      "class": "BlockBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "asteroid_rock_1",
+      "source": "galacticraftplanets:asteroids_block",
+      "meta": 1,
+      "class": "BlockBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "asteroid_rock_2",
+      "source": "galacticraftplanets:asteroids_block",
+      "meta": 2,
+      "class": "BlockBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "asteroid_aluminum_ore",
+      "source": "galacticraftplanets:asteroids_block",
+      "meta": 3,
+      "class": "BlockBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "asteroid_ilmenite_ore",
+      "source": "galacticraftplanets:asteroids_block",
+      "meta": 4,
+      "class": "BlockBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "asteroid_iron_ore",
+      "source": "galacticraftplanets:asteroids_block",
+      "meta": 5,
+      "class": "BlockBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "asteroid_decoration",
+      "source": "galacticraftplanets:asteroids_block",
+      "meta": 6,
+      "class": "BlockBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "titanium_block",
+      "source": "galacticraftplanets:asteroids_block",
+      "meta": 7,
+      "class": "BlockBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "walkway",
+      "source": "galacticraftplanets:walkway",
+      "meta": 0,
+      "class": "BlockWalkway",
+      "todo": []
+    },
+    {
+      "id": "walkway_wire",
+      "source": "galacticraftplanets:walkway",
+      "meta": 1,
+      "class": "BlockWalkway",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "walkway_pipe",
+      "source": "galacticraftplanets:walkway",
+      "meta": 2,
+      "class": "BlockWalkway",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "beam_reflector",
+      "source": "galacticraftplanets:beam_reflector",
+      "meta": 0,
+      "class": "BlockBeamReflector",
+      "todo": [
+        "block_entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "beam_receiver",
+      "source": "galacticraftplanets:beam_receiver",
+      "meta": 0,
+      "class": "BlockBeamReceiver",
+      "todo": [
+        "block_entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "short_range_telepad",
+      "source": "galacticraftplanets:telepad_short",
+      "meta": 0,
+      "class": "BlockShortRangeTelepad",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "short_range_telepad_part",
+      "source": "galacticraftplanets:telepad_fake",
+      "meta": 0,
+      "class": "BlockTelepadFake",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "dense_ice",
+      "source": "galacticraftplanets:dense_ice",
+      "meta": 0,
+      "class": "BlockIceAsteroids",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "miner_base",
+      "source": "galacticraftplanets:miner_base",
+      "meta": 0,
+      "class": "BlockMinerBase",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "miner_base_full",
+      "source": "galacticraftplanets:miner_base_full",
+      "meta": 0,
+      "class": "BlockMinerBaseFull",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "space_wart",
+      "source": "galacticraftplanets:spacewart",
+      "meta": 0,
+      "class": "BlockSpaceWart",
+      "todo": []
+    }
+  ],
+  "items": [
+    {
+      "id": "titanium_ingot",
+      "source": "galacticraftplanets:item_basic_asteroids",
+      "meta": 0,
+      "class": "ItemBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "tier_3_rocket_engine",
+      "source": "galacticraftplanets:item_basic_asteroids",
+      "meta": 1,
+      "class": "ItemBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "tier_3_rocket_fins",
+      "source": "galacticraftplanets:item_basic_asteroids",
+      "meta": 2,
+      "class": "ItemBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "iron_shard",
+      "source": "galacticraftplanets:item_basic_asteroids",
+      "meta": 3,
+      "class": "ItemBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "titanium_shard",
+      "source": "galacticraftplanets:item_basic_asteroids",
+      "meta": 4,
+      "class": "ItemBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "tier_3_heavy_duty_plate",
+      "source": "galacticraftplanets:item_basic_asteroids",
+      "meta": 5,
+      "class": "ItemBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "compressed_titanium",
+      "source": "galacticraftplanets:item_basic_asteroids",
+      "meta": 6,
+      "class": "ItemBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "thermal_cloth",
+      "source": "galacticraftplanets:item_basic_asteroids",
+      "meta": 7,
+      "class": "ItemBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "beam_core",
+      "source": "galacticraftplanets:item_basic_asteroids",
+      "meta": 8,
+      "class": "ItemBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "titanium_dust",
+      "source": "galacticraftplanets:item_basic_asteroids",
+      "meta": 9,
+      "class": "ItemBasicAsteroids",
+      "todo": []
+    },
+    {
+      "id": "thermal_padding_helmet",
+      "source": "galacticraftplanets:thermal_padding",
+      "meta": 0,
+      "class": "ItemThermalPadding",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "thermal_padding_chestplate",
+      "source": "galacticraftplanets:thermal_padding",
+      "meta": 1,
+      "class": "ItemThermalPadding",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "thermal_padding_leggings",
+      "source": "galacticraftplanets:thermal_padding",
+      "meta": 2,
+      "class": "ItemThermalPadding",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "thermal_padding_boots",
+      "source": "galacticraftplanets:thermal_padding",
+      "meta": 3,
+      "class": "ItemThermalPadding",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "grapple",
+      "source": "galacticraftplanets:grapple",
+      "meta": 0,
+      "class": "ItemGrappleHook",
+      "todo": [
+        "entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "astro_miner",
+      "source": "galacticraftplanets:astro_miner",
+      "meta": 0,
+      "class": "ItemAstroMiner",
+      "todo": [
+        "entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "tier_3_rocket",
+      "source": "galacticraftplanets:rocket_t3",
+      "meta": 0,
+      "class": "ItemTier3Rocket",
+      "todo": [
+        "entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "tier_3_rocket_cargo_18",
+      "source": "galacticraftplanets:rocket_t3",
+      "meta": 1,
+      "class": "ItemTier3Rocket",
+      "todo": [
+        "entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "tier_3_rocket_cargo_36",
+      "source": "galacticraftplanets:rocket_t3",
+      "meta": 2,
+      "class": "ItemTier3Rocket",
+      "todo": [
+        "entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "tier_3_rocket_cargo_54",
+      "source": "galacticraftplanets:rocket_t3",
+      "meta": 3,
+      "class": "ItemTier3Rocket",
+      "todo": [
+        "entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "tier_3_rocket_prefueled",
+      "source": "galacticraftplanets:rocket_t3",
+      "meta": 4,
+      "class": "ItemTier3Rocket",
+      "todo": [
+        "entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "methane_canister",
+      "source": "galacticraftplanets:methane_canister_partial",
+      "meta": 0,
+      "class": "ItemCanisterMethane",
+      "todo": [
+        "fluid",
+        "behavior"
+      ]
+    },
+    {
+      "id": "liquid_oxygen_canister",
+      "source": "galacticraftplanets:canister_partial_lox",
+      "meta": 0,
+      "class": "ItemCanisterLiquidOxygen",
+      "todo": [
+        "fluid",
+        "behavior"
+      ]
+    },
+    {
+      "id": "liquid_nitrogen_canister",
+      "source": "galacticraftplanets:canister_partial_ln2",
+      "meta": 0,
+      "class": "ItemCanisterLiquidNitrogen",
+      "todo": [
+        "fluid",
+        "behavior"
+      ]
+    },
+    {
+      "id": "atmospheric_valve",
+      "source": "galacticraftplanets:atmospheric_valve",
+      "meta": 0,
+      "class": "ItemAtmosphericValve",
+      "todo": []
+    },
+    {
+      "id": "heavy_nose_cone",
+      "source": "galacticraftplanets:heavy_nose_cone",
+      "meta": 0,
+      "class": "ItemHeavyNoseCone",
+      "todo": []
+    },
+    {
+      "id": "orion_drive",
+      "source": "galacticraftplanets:orion_drive",
+      "meta": 0,
+      "class": "ItemOrionDrive",
+      "todo": []
+    },
+    {
+      "id": "titanium_helmet",
+      "source": "galacticraftplanets:titanium_helmet",
+      "meta": 0,
+      "class": "ItemArmorAsteroids",
+      "todo": []
+    },
+    {
+      "id": "titanium_chestplate",
+      "source": "galacticraftplanets:titanium_chestplate",
+      "meta": 0,
+      "class": "ItemArmorAsteroids",
+      "todo": []
+    },
+    {
+      "id": "titanium_leggings",
+      "source": "galacticraftplanets:titanium_leggings",
+      "meta": 0,
+      "class": "ItemArmorAsteroids",
+      "todo": []
+    },
+    {
+      "id": "titanium_boots",
+      "source": "galacticraftplanets:titanium_boots",
+      "meta": 0,
+      "class": "ItemArmorAsteroids",
+      "todo": []
+    },
+    {
+      "id": "titanium_axe",
+      "source": "galacticraftplanets:titanium_axe",
+      "meta": 0,
+      "class": "ItemAxeAsteroids",
+      "todo": []
+    },
+    {
+      "id": "titanium_pickaxe",
+      "source": "galacticraftplanets:titanium_pickaxe",
+      "meta": 0,
+      "class": "ItemPickaxeAsteroids",
+      "todo": []
+    },
+    {
+      "id": "titanium_shovel",
+      "source": "galacticraftplanets:titanium_shovel",
+      "meta": 0,
+      "class": "ItemSpadeAsteroids",
+      "todo": []
+    },
+    {
+      "id": "titanium_hoe",
+      "source": "galacticraftplanets:titanium_hoe",
+      "meta": 0,
+      "class": "ItemHoeAsteroids",
+      "todo": []
+    },
+    {
+      "id": "titanium_sword",
+      "source": "galacticraftplanets:titanium_sword",
+      "meta": 0,
+      "class": "ItemSwordAsteroids",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "strange_seed",
+      "source": "galacticraftplanets:strange_seed",
+      "meta": 0,
+      "class": "ItemStrangeSeed",
+      "todo": []
+    },
+    {
+      "id": "strange_seed_1",
+      "source": "galacticraftplanets:strange_seed",
+      "meta": 1,
+      "class": "ItemStrangeSeed",
+      "todo": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:builtin/generated",
+  "textures": {
+    "layer0": "bisquitspace:item/dust_titanium"
+  },
+  "display": {}
+}

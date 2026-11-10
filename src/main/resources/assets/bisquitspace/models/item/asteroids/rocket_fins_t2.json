@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bisquitspace:item/rocket_fins_t2"
+  },
+  "display": {}
+}

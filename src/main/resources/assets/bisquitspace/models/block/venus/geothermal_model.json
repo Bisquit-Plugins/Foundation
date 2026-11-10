@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/machine",
+    "down": "bisquitspace:block/machine",
+    "up": "bisquitspace:block/geothermal_vent",
+    "north": "bisquitspace:block/geothermal",
+    "east": "bisquitspace:block/machine_output",
+    "south": "bisquitspace:block/geothermal",
+    "west": "bisquitspace:block/machine_side"
+  }
+}
