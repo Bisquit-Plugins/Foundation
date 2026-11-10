@@ -1,0 +1,19 @@
+{
+  "entities": [
+    {"id": "evolved_skeleton_boss", "source": "galacticraftcore:evolved_skeleton_boss", "meta": 0, "class": "EntitySkeletonBoss", "todo": []},
+    {"id": "evolved_creeper_boss", "source": "galacticraftplanets:creeper_boss", "meta": 0, "class": "EntityCreeperBoss", "todo": []},
+    {"id": "spider_queen", "source": "galacticraftplanets:spider_queen", "meta": 0, "class": "EntitySpiderQueen", "todo": []},
+    {"id": "blaze_boss", "source": "galacticraftcore:evolved_boss_blaze", "meta": 0, "class": "EntityBossBlaze", "todo": []},
+    {"id": "ghast_boss", "source": "galacticraftcore:evolved_boss_ghast", "meta": 0, "class": "EntityBossGhast", "todo": []},
+    {"id": "tnt_projectile", "source": "galacticraftplanets:projectile_tnt", "meta": 0, "class": "EntityProjectileTNT", "todo": []},
+    {"id": "web_shot", "source": "galacticraftplanets:web_shot", "meta": 0, "class": "EntityWebShot", "todo": []},
+    {"id": "ice_spike", "source": "galacticraftcore:ice_spike", "meta": 0, "class": "EntityIceSpike", "todo": []}
+  ],
+  "items": [
+    {"id": "evolved_skeleton_boss_spawn_egg", "source": "minecraft:spawn_egg", "meta": 0, "class": "ItemMonsterPlacer", "entity": "galacticraftcore:evolved_skeleton_boss", "todo": []},
+    {"id": "evolved_creeper_boss_spawn_egg", "source": "minecraft:spawn_egg", "meta": 0, "class": "ItemMonsterPlacer", "entity": "galacticraftplanets:creeper_boss", "todo": []},
+    {"id": "spider_queen_spawn_egg", "source": "minecraft:spawn_egg", "meta": 0, "class": "ItemMonsterPlacer", "entity": "galacticraftplanets:spider_queen", "todo": []},
+    {"id": "blaze_boss_spawn_egg", "source": "minecraft:spawn_egg", "meta": 0, "class": "ItemMonsterPlacer", "entity": "galacticraftcore:evolved_boss_blaze", "todo": []},
+    {"id": "ghast_boss_spawn_egg", "source": "minecraft:spawn_egg", "meta": 0, "class": "ItemMonsterPlacer", "entity": "galacticraftcore:evolved_boss_ghast", "todo": []}
+  ]
+}

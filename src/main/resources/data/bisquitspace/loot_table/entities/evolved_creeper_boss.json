@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:entity",
+  "pools": [{
+    "rolls": 1,
+    "entries": [
+      {"type": "minecraft:item", "name": "bisquitspace:cargo_rocket_schematic"},
+      {"type": "minecraft:item", "name": "bisquitspace:tier_3_rocket_schematic"},
+      {"type": "minecraft:item", "name": "bisquitspace:astro_miner_schematic"},
+      {"type": "minecraft:item", "name": "bisquitspace:schematic_box"}
+    ]
+  }]
+}

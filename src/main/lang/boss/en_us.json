@@ -1,0 +1,11 @@
+{
+  "boss.bisquitspace.room_abandoned": "Boss despawned, don't leave the boss room while fighting! Re-enter room to respawn boss.",
+  "entity.bisquitspace.blaze_boss": "Evolved Blaze Boss",
+  "entity.bisquitspace.evolved_creeper_boss": "Evolved Creeper Boss",
+  "entity.bisquitspace.evolved_skeleton_boss": "Evolved Skeleton Boss",
+  "entity.bisquitspace.ghast_boss": "Evolved Ghast Boss",
+  "entity.bisquitspace.ice_spike": "Ice Spike",
+  "entity.bisquitspace.spider_queen": "Spider Queen",
+  "entity.bisquitspace.tnt_projectile": "Projectile TNT",
+  "entity.bisquitspace.web_shot": "Web Shot"
+}
