@@ -1,5 +1,6 @@
 package host.bisquit.space.survival
 
+import host.bisquit.space.mob.Breathless
 import host.bisquit.space.oxygen.Air
 import host.bisquit.space.oxygen.Breathability
 import host.bisquit.space.player.GearSlot
@@ -37,9 +38,11 @@ internal object OxygenRules {
         return state.copy(oxygenValid = false, nextSuffocation = level.gameTime + SUFFOCATION_INTERVAL)
     }
 
-    /** Mobs that are not [Protection.BREATHLESS] lose one health every [SUFFOCATION_INTERVAL] ticks outside breathable air. */
+    /** Mobs that are neither [Breathless] nor tagged [Protection.BREATHLESS] lose one health every [SUFFOCATION_INTERVAL] ticks outside breathable air. */
     fun tickMob(entity: LivingEntity, environment: Environment?) {
-        if (entity is Player || entity.tickCount % SUFFOCATION_INTERVAL != 0 || entity.type.`is`(Protection.BREATHLESS)) return
+        if (entity is Player || entity.tickCount % SUFFOCATION_INTERVAL != 0 || entity.type.`is`(Protection.BREATHLESS) ||
+            (entity as? Breathless)?.canBreatheWithoutOxygen == true
+        ) return
         if (!Breathability.isBreathable(entity.level(), entity.eyePosition, environment)) {
             entity.hurt(HazardDamage.OXYGEN_SUFFOCATION, SUFFOCATION_DAMAGE / 2)
         }
