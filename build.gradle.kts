@@ -84,6 +84,35 @@ val mergeLang by tasks.registering {
 }
 sourceSets.main { resources.srcDir(mergeLang) }
 
+// The block atlas only stitches textures/block and textures/item. Models that use a texture from
+// elsewhere (chests and OBJ models use textures/model) need it listed in the atlas, so collect those.
+val blockAtlas by tasks.registering {
+    val assets = layout.projectDirectory.dir("src/main/resources/assets/$modId")
+    val output = layout.buildDirectory.dir("generated/atlas")
+    inputs.dir(assets.dir("models"))
+    outputs.dir(output)
+    doLast {
+        val textures = sortedSetOf<String>()
+        fun consider(reference: String) {
+            val path = reference.removePrefix("$modId:")
+            if (path != reference && !path.startsWith("block/") && !path.startsWith("item/") &&
+                assets.file("textures/$path.png").asFile.isFile
+            ) textures += path
+        }
+        val mtlTexture = Regex("""map_K[da]\s+(\S+)""")
+        assets.dir("models").asFile.walkTopDown().filter { it.isFile }.forEach { file ->
+            when (file.extension) {
+                "mtl" -> mtlTexture.findAll(file.readText()).forEach { consider(it.groupValues[1]) }
+                "json" -> ((JsonSlurper().parse(file) as? Map<*, *>)?.get("textures") as? Map<*, *>)?.values?.forEach { consider(it.toString()) }
+            }
+        }
+        val sources = textures.map { mapOf("type" to "single", "resource" to "$modId:$it") }
+        output.get().file("assets/minecraft/atlases/blocks.json").asFile.apply { parentFile.mkdirs() }
+            .writeText(JsonOutput.prettyPrint(JsonOutput.toJson(mapOf("sources" to sources))))
+    }
+}
+sourceSets.main { resources.srcDir(blockAtlas) }
+
 tasks.processResources {
     val props = mapOf("mod_id" to modId, "mod_version" to modVersion)
     inputs.properties(props)

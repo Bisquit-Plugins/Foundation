@@ -1,8 +1,5 @@
 {
   "variants": {
-    "": {
-      "model": "bisquitspace:block/gc/deco_block_1_model"
-    },
     "moon=false": {
       "model": "bisquitspace:block/gc/deco_block_1_model"
     },

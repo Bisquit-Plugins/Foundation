@@ -92,7 +92,11 @@ def main(wanted):
             if state is None:
                 found.append("missing blockstate")
             else:
-                for model in blockstate_models(json.loads(state.read_text())):
+                definition = json.loads(state.read_text())
+                variants = definition.get("variants", {})
+                if "" in variants and len(variants) > 1:
+                    found.append('blockstate has the catch-all variant "" next to others; the client rejects that as overlapping')
+                for model in blockstate_models(definition):
                     check_model(model, found, set())
             if block["item"]:
                 check_model(f"{MOD_ID}:item/{name}", found, set())
