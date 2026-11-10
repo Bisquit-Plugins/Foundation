@@ -1,0 +1,5 @@
+newmtl Connector
+map_Kd bisquitspace:block/telepad_short0
+
+newmtl Main
+map_Kd bisquitspace:block/telepad_short

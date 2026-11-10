@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Checks that every registered block and item has what it needs to show up correctly in game:
+a blockstate, models that resolve, textures that exist, an item model, an en_us name and a loot table.
+
+usage: validate_assets.py [module ...]     (no arguments: all modules)
+
+Reads src/generated/content-report.json, so run `./gradlew runData` first. Exits 1 if anything is missing."""
+import json
+import sys
+from pathlib import Path
+
+from assetlib import MOD_ID, ROOT
+
+RESOURCE_ROOTS = [ROOT / "src/main/resources", ROOT / "src/generated/resources"]
+
+
+def find(relative):
+    return next((root / relative for root in RESOURCE_ROOTS if (root / relative).is_file()), None)
+
+
+def split(ref):
+    namespace, _, path = ref.rpartition(":")
+    return namespace or "minecraft", path
+
+
+def check_model(ref, problems, seen):
+    """Follows a model and its parents, reporting missing model files and textures in our namespace."""
+    namespace, path = split(ref)
+    if namespace != MOD_ID or ref in seen:
+        return
+    seen.add(ref)
+    file = find(f"assets/{MOD_ID}/models/{path}.json")
+    if file is None:
+        problems.append(f"missing model {ref}")
+        return
+    model = json.loads(file.read_text())
+    if model.get("loader", "").endswith(":obj"):
+        obj_namespace, obj_path = split(model.get("model", ""))
+        if obj_namespace == MOD_ID and find(f"assets/{MOD_ID}/{obj_path}") is None:
+            problems.append(f"missing obj {model['model']} (from {ref})")
+    for texture in model.get("textures", {}).values():
+        texture_namespace, texture_path = split(texture)
+        if not texture.startswith("#") and texture_namespace == MOD_ID and find(f"assets/{MOD_ID}/textures/{texture_path}.png") is None:
+            problems.append(f"missing texture {texture} (from {ref})")
+    if "parent" in model:
+        check_model(model["parent"], problems, seen)
+    for override in model.get("overrides", []):
+        check_model(override["model"], problems, seen)
+
+
+def blockstate_models(state):
+    def models(value):
+        return [entry["model"] for entry in (value if isinstance(value, list) else [value])]
+    for variant in state.get("variants", {}).values():
+        yield from models(variant)
+    for part in state.get("multipart", []):
+        yield from models(part["apply"])
+
+
+def main(wanted):
+    report = json.loads((ROOT / "src/generated/content-report.json").read_text())
+    lang = {}
+    for fragment in sorted((ROOT / "src/main/lang").glob("*/en_us.json")):
+        lang.update(json.loads(fragment.read_text()))
+    total = 0
+    for module, content in report.items():
+        if wanted and module not in wanted:
+            continue
+        problems = []
+        for block in content["blocks"]:
+            name, found = block["id"], []
+            state = find(f"assets/{MOD_ID}/blockstates/{name}.json")
+            if state is None:
+                found.append("missing blockstate")
+            else:
+                for model in blockstate_models(json.loads(state.read_text())):
+                    check_model(model, found, set())
+            if block["item"]:
+                check_model(f"{MOD_ID}:item/{name}", found, set())
+            if f"block.{MOD_ID}.{name}" not in lang:
+                found.append("missing en_us name")
+            if block["loot"] and find(f"data/{MOD_ID}/loot_table/blocks/{name}.json") is None:
+                found.append("missing loot table")
+            problems += [f"block {name}: {problem}" for problem in dict.fromkeys(found)]
+        for name in content["items"]:
+            found = []
+            check_model(f"{MOD_ID}:item/{name}", found, set())
+            if f"item.{MOD_ID}.{name}" not in lang:
+                found.append("missing en_us name")
+            problems += [f"item {name}: {problem}" for problem in dict.fromkeys(found)]
+        print(f"{module}: {len(content['blocks'])} blocks, {len(content['items'])} items, {len(problems)} problems")
+        for problem in problems:
+            print("  " + problem)
+        total += len(problems)
+    sys.exit(1 if total else 0)
+
+
+if __name__ == "__main__":
+    main(set(sys.argv[1:]))

@@ -1,0 +1,26 @@
+#!/bin/sh
+# Full verification: compile, generate data, validate assets, then boot a headless server and run the game tests.
+# usage: tools/check.sh [module ...]   (modules limit the asset validation only)
+set -e
+cd "$(dirname "$0")/.."
+
+LOG=build/check.log
+mkdir -p build
+
+echo "== runData"
+tools/gradle.sh runData >"$LOG" 2>&1 || { grep -E "^e: |ERROR|Exception|Caused by|What went wrong" -A3 "$LOG" | head -60; exit 1; }
+if grep -E "\[.*/ERROR\]" "$LOG" | head -20 | grep .; then echo "runData logged errors"; exit 1; fi
+
+echo "== validate assets"
+python3 tools/validate_assets.py "$@"
+
+echo "== game tests"
+tools/gradle.sh runGameTestServer >"$LOG" 2>&1 || true
+grep -E "tests? (passed|failed)|required tests|optional tests" "$LOG" | sed 's/^.*GameTestServer]: //' || true
+if grep -q "All [0-9]* required tests passed" "$LOG"; then
+    if grep -E "\[.*/ERROR\]" "$LOG" | grep -v "server.properties" | head -20 | grep .; then echo "server logged errors"; exit 1; fi
+    echo "OK"
+else
+    grep -E "ERROR|Exception|Caused by|failed" -A2 "$LOG" | head -60
+    exit 1
+fi

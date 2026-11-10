@@ -1,0 +1,27 @@
+package host.bisquit.space
+
+import host.bisquit.space.content.Modules
+import host.bisquit.space.core.datagen.DataGen
+import host.bisquit.space.core.registry.CreativeTabs
+import host.bisquit.space.core.test.CoreGameTests
+import net.minecraft.resources.ResourceLocation
+import net.neoforged.fml.common.Mod
+import net.neoforged.neoforge.event.RegisterGameTestsEvent
+import org.apache.logging.log4j.LogManager
+import org.apache.logging.log4j.Logger
+import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
+
+@Mod(BisquitSpace.ID)
+object BisquitSpace {
+    const val ID = "bisquitspace"
+    val LOGGER: Logger = LogManager.getLogger(ID)
+
+    init {
+        Modules.all.forEach { it.register(MOD_BUS) }
+        CreativeTabs.register(MOD_BUS)
+        MOD_BUS.addListener(DataGen::gather)
+        MOD_BUS.addListener { event: RegisterGameTestsEvent -> event.register(CoreGameTests::class.java) }
+    }
+
+    fun id(path: String): ResourceLocation = ResourceLocation.fromNamespaceAndPath(ID, path)
+}

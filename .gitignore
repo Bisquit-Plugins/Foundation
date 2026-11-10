@@ -1,0 +1,22 @@
+# Reference sources (1.12.2 originals, read-only)
+/Galacticraft-Legacy/
+/GalaxySpace/
+/AsmodeusCore-src/
+/AsmodeusCore-decompiled/
+
+.gradle/
+build/
+run/
+runs/
+out/
+.kotlin/
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+
+# Datagen output, regenerate with ./gradlew runData
+/src/generated/
+
+# Decompiled Minecraft + NeoForge sources for API lookup
+/mc-sources/

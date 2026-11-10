@@ -1,0 +1,9 @@
+# Blender MTL File: 'modernsolar.blend'
+# Material Count: 1
+
+newmtl None
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.000000 0.000000 0.000000
+d 1.000000
+map_Kd bisquitspace:model/modern_solarpanel
