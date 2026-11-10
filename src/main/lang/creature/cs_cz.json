@@ -1,0 +1,22 @@
+{
+  "entity.bisquitspace.alien_villager": "Mimozemšťan",
+  "entity.bisquitspace.slimeling": "Slizoun",
+  "gui.message.breed.name": "Rodit",
+  "gui.message.grow.name": "Růst",
+  "gui.message.heal.name": "Léčit",
+  "gui.message.strengthen.name": "Posílit",
+  "gui.message.thermal_status.name": "Teplotní regulátor",
+  "gui.message.unnamed.name": "Nepojmenováno",
+  "gui.oxygen_storage.desc.1": "Kyslík",
+  "gui.slimeling.button.follow": "Následuj me!",
+  "gui.slimeling.button.sit": "Sedni!",
+  "gui.slimeling.chat.wrong_player": "Tohle není muj slizoun!",
+  "gui.slimeling.damage": "Poškození",
+  "gui.slimeling.following": "Sleduje",
+  "gui.slimeling.food": "Oblíbené jídlo",
+  "gui.slimeling.kills": "Zabil",
+  "gui.slimeling.name": "Jméno",
+  "gui.slimeling.owner": "Vlastník",
+  "gui.slimeling.scale": "Merítko",
+  "gui.slimeling.sitting": "Sedí"
+}

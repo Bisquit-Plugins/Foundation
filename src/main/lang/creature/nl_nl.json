@@ -1,0 +1,22 @@
+{
+  "entity.bisquitspace.alien_villager": "Alien Dorpeling",
+  "entity.bisquitspace.slimeling": "Slimeling ##NEEDS TRANSLATE##",
+  "gui.message.breed.name": "Paren",
+  "gui.message.grow.name": "Groeien",
+  "gui.message.heal.name": "Genezen",
+  "gui.message.strengthen.name": "Versterken",
+  "gui.message.thermal_status.name": "Temperatuur controle",
+  "gui.message.unnamed.name": "naamloos",
+  "gui.oxygen_storage.desc.1": "Zuurstof",
+  "gui.slimeling.button.follow": "Volg",
+  "gui.slimeling.button.sit": "Zit",
+  "gui.slimeling.chat.wrong_player": "This isn't my Slimeling! ##NEEDS TRANSLATE##",
+  "gui.slimeling.damage": "Aanval Schade",
+  "gui.slimeling.following": "Volgen",
+  "gui.slimeling.food": "Favoriete Voedsel",
+  "gui.slimeling.kills": "Kills",
+  "gui.slimeling.name": "Naam",
+  "gui.slimeling.owner": "Eigenaar",
+  "gui.slimeling.scale": "Schaal",
+  "gui.slimeling.sitting": "Zitten"
+}

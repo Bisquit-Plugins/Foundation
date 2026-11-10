@@ -96,33 +96,21 @@
       "source": "galacticraftplanets:slimeling_egg",
       "meta": 0,
       "class": "BlockSlimelingEgg",
-      "todo": [
-        "block_entity",
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "blue_slimeling_egg",
       "source": "galacticraftplanets:slimeling_egg",
       "meta": 1,
       "class": "BlockSlimelingEgg",
-      "todo": [
-        "block_entity",
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "yellow_slimeling_egg",
       "source": "galacticraftplanets:slimeling_egg",
       "meta": 2,
       "class": "BlockSlimelingEgg",
-      "todo": [
-        "block_entity",
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "mars_creeper_egg",

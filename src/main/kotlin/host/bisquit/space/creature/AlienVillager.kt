@@ -1,0 +1,131 @@
+package host.bisquit.space.creature
+
+import host.bisquit.space.BisquitSpace
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.InteractionResult
+import net.minecraft.world.damagesource.DamageSource
+import net.minecraft.world.entity.AgeableMob
+import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.ExperienceOrb
+import net.minecraft.world.entity.Mob
+import net.minecraft.world.entity.ai.goal.*
+import net.minecraft.world.entity.monster.Zombie
+import net.minecraft.world.entity.npc.AbstractVillager
+import net.minecraft.world.entity.npc.InventoryCarrier
+import net.minecraft.world.entity.item.ItemEntity
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.trading.ItemCost
+import net.minecraft.world.item.trading.MerchantOffer
+import net.minecraft.core.component.DataComponents
+import net.minecraft.world.level.Level
+import java.util.Optional
+
+class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : AbstractVillager(type, level), Breathless {
+    override val canBreatheWithoutOxygen = true
+    private var restockDelay = 0
+
+    init { setCanPickUpLoot(true) }
+
+    override fun registerGoals() {
+        (navigation as? GroundPathNavigation)?.setCanOpenDoors(true)
+        goalSelector.addGoal(0, FloatGoal(this))
+        goalSelector.addGoal(1, AvoidEntityGoal(this, Zombie::class.java, 8f, 0.6, 0.6))
+        goalSelector.addGoal(1, TradeWithPlayerGoal(this))
+        goalSelector.addGoal(1, LookAtTradingPlayerGoal(this))
+        goalSelector.addGoal(2, object : FleeSunGoal(this, 0.6) {
+            override fun canUse() = !level().isDay && level().canSeeSky(blockPosition()) && setWantedPos()
+            override fun getHidePos(): net.minecraft.world.phys.Vec3? {
+                repeat(10) {
+                    val pos = blockPosition().offset(random.nextInt(20) - 10, random.nextInt(6) - 3, random.nextInt(20) - 10)
+                    if (!level().canSeeSky(pos) && level().getBlockState(pos.below()).isSolid) return net.minecraft.world.phys.Vec3.atBottomCenterOf(pos)
+                }
+                return null
+            }
+        })
+        goalSelector.addGoal(4, OpenDoorGoal(this, true))
+        goalSelector.addGoal(5, MoveTowardsRestrictionGoal(this, 0.6))
+        goalSelector.addGoal(9, InteractGoal(this, Player::class.java, 3f, 1f))
+        goalSelector.addGoal(9, RandomStrollGoal(this, 0.6))
+        goalSelector.addGoal(10, LookAtPlayerGoal(this, Mob::class.java, 8f))
+    }
+
+    override fun mobInteract(player: Player, hand: InteractionHand): InteractionResult {
+        if (!isAlive || isTrading || isBaby || player.getItemInHand(hand).item is net.minecraft.world.item.SpawnEggItem) {
+            return super.mobInteract(player, hand)
+        }
+        if (!level().isClientSide) {
+            tradingPlayer = player
+            openTradingScreen(player, displayName, 1)
+        }
+        return InteractionResult.sidedSuccess(level().isClientSide)
+    }
+
+    override fun updateTrades() {
+        val trades = offers ?: return
+        fun item(id: String) = BuiltInRegistries.ITEM.get(BisquitSpace.id(id))
+        fun price(min: Int, max: Int) = min + random.nextInt(max - min + 1)
+        fun sell(id: String, min: Int, max: Int, damage: Int = 0) {
+            val result = ItemStack(item(id)).apply { if (isDamageableItem) damageValue = damage }
+            trades.add(MerchantOffer(ItemCost(item("lunar_sapphire"), price(min, max)), result, 7, 1, 0f))
+        }
+        fun exchange(input: String, count: Int, min: Int, max: Int, output: String, damage: Int? = null) {
+            val cost = ItemCost(item(input), count).let { cost ->
+                if (damage == null) cost else cost.withComponents { it.expect(DataComponents.DAMAGE, damage) }
+            }
+            trades.add(MerchantOffer(cost, Optional.of(ItemCost(item("lunar_sapphire"), price(min, max))),
+                ItemStack(item(output)), 7, 1, 0f))
+        }
+        exchange("tier_2_rocket_schematic", 1, 40, 55, "schematic_box")
+        sell("oxygen_mask", 1, 2)
+        sell("light_oxygen_tank", 3, 4, 235)
+        sell("oxygen_gear", 3, 4)
+        sell("fuel_canister", 3, 4, 317)
+        sell("parachute", 1, 2)
+        sell("battery", 2, 4, 58)
+        exchange("oil_canister", 1, 1, 1, "dehydrated_carrot", 1001)
+        sell("basic_wafer", 3, 4)
+        exchange("buggy_schematic", 1, 3, 5, "tier_2_rocket_schematic")
+        exchange("tier_2_rocket_schematic", 1, 3, 5, "buggy_schematic")
+        exchange("tin_ingot", 2, 1, 1, "compressed_tin")
+        exchange("copper_ingot", 2, 1, 1, "compressed_copper")
+        trades.add(MerchantOffer(ItemCost(Items.JUNGLE_SAPLING, price(11, 39)), ItemStack(item("lunar_sapphire")), 7, 1, 0f))
+    }
+
+    override fun rewardTradeXp(offer: MerchantOffer) {
+        playSound(SoundEvents.VILLAGER_YES, 1f, voicePitch)
+        if (offer.uses == 1 || random.nextInt(5) == 0) restockDelay = 40
+        if (offer.shouldRewardExp()) level().addFreshEntity(ExperienceOrb(level(), x, y + 0.5, z, 3 + random.nextInt(4)))
+    }
+
+    override fun aiStep() {
+        super.aiStep()
+        if (!level().isClientSide && !isTrading && restockDelay > 0 && --restockDelay == 0) getOffers().forEach { it.resetUses() }
+    }
+
+    override fun addAdditionalSaveData(tag: CompoundTag) {
+        super.addAdditionalSaveData(tag)
+        tag.putInt("RestockDelay", restockDelay)
+    }
+
+    override fun readAdditionalSaveData(tag: CompoundTag) {
+        super.readAdditionalSaveData(tag)
+        restockDelay = tag.getInt("RestockDelay")
+    }
+
+    override fun getBreedOffspring(level: ServerLevel, partner: AgeableMob) = CreatureFeature.alienVillager.get().create(level)
+    override fun wantsToPickUp(stack: ItemStack) = stack.item in listOf(Items.BREAD, Items.POTATO, Items.CARROT, Items.WHEAT, Items.WHEAT_SEEDS)
+    override fun pickUpItem(entity: ItemEntity) = InventoryCarrier.pickUpItem(this, this, entity)
+    override fun showProgressBar() = false
+    override fun removeWhenFarAway(distance: Double) = false
+    override fun getVoicePitch() = (random.nextFloat() - random.nextFloat()) * 0.2f + 0.5f
+    override fun getAmbientSound() = if (isTrading) SoundEvents.VILLAGER_TRADE else SoundEvents.VILLAGER_AMBIENT
+    override fun getHurtSound(source: DamageSource) = SoundEvents.VILLAGER_HURT
+    override fun getDeathSound() = SoundEvents.VILLAGER_DEATH
+}

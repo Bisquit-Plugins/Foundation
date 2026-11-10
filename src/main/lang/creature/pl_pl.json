@@ -1,0 +1,23 @@
+{
+  "container.slimeling_inventory.name": "Ekwipunek szlamelinga",
+  "entity.bisquitspace.alien_villager": "Kosmita osadnik",
+  "entity.bisquitspace.slimeling": "Szlameling",
+  "gui.message.breed.name": "Rozmnażanie",
+  "gui.message.grow.name": "Rośnięcie",
+  "gui.message.heal.name": "Leczenie",
+  "gui.message.strengthen.name": "Wzmocnienie",
+  "gui.message.thermal_status.name": "Kontrola termalna",
+  "gui.message.unnamed.name": "Bez nazwy",
+  "gui.oxygen_storage.desc.1": "Tlen",
+  "gui.slimeling.button.follow": "Podążaj",
+  "gui.slimeling.button.sit": "Siedź",
+  "gui.slimeling.chat.wrong_player": "To nie jest mój szlameling!",
+  "gui.slimeling.damage": "Obrażenia",
+  "gui.slimeling.following": "Podąża",
+  "gui.slimeling.food": "Ulubione jedzenie",
+  "gui.slimeling.kills": "Zabójstwa",
+  "gui.slimeling.name": "Nazwa",
+  "gui.slimeling.owner": "Właściciel",
+  "gui.slimeling.scale": "Wielkość",
+  "gui.slimeling.sitting": "Siedzi"
+}

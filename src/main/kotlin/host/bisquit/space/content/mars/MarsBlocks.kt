@@ -10,9 +10,9 @@ import net.minecraft.world.level.material.MapColor
 
 object MarsBlocks : MarsBlockModule("mars_blocks") {
     val CAVERNOUS_VINE = marsBlock("mars_cavernous_vine") { CavernousVineBlock() }
-    val RED_SLIMELING_EGG = marsBlock("red_slimeling_egg") { SlimelingEggBlock() }.pickaxe(ToolLevel.DIAMOND)
-    val BLUE_SLIMELING_EGG = marsBlock("blue_slimeling_egg") { SlimelingEggBlock() }.pickaxe(ToolLevel.DIAMOND)
-    val YELLOW_SLIMELING_EGG = marsBlock("yellow_slimeling_egg") { SlimelingEggBlock() }.pickaxe(ToolLevel.DIAMOND)
+    val RED_SLIMELING_EGG = marsBlock("red_slimeling_egg") { host.bisquit.space.creature.SlimelingEggBlock(0xff0000) }.pickaxe(ToolLevel.DIAMOND)
+    val BLUE_SLIMELING_EGG = marsBlock("blue_slimeling_egg") { host.bisquit.space.creature.SlimelingEggBlock(0x0000ff) }.pickaxe(ToolLevel.DIAMOND)
+    val YELLOW_SLIMELING_EGG = marsBlock("yellow_slimeling_egg") { host.bisquit.space.creature.SlimelingEggBlock(0xffff00) }.pickaxe(ToolLevel.DIAMOND)
     val CREEPER_EGG = marsBlock("mars_creeper_egg") { CreeperEggBlock() }
     val TREASURE_CHEST = marsBlock("tier_2_treasure_chest") {
         ShapedFacingBlock(Properties.of().mapColor(MapColor.STONE).strength(100000f).noOcclusion(), Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0))
