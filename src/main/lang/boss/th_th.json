@@ -1,0 +1,8 @@
+{
+  "boss.bisquitspace.room_abandoned": "บอสหายไปแล้ว อย่าออกจากห้องระหว่างต่อสู้! กลับเข้าห้องเพื่อให้บอสเกิดใหม่",
+  "entity.bisquitspace.evolved_creeper_boss": "บอสคริปเปอร์กลายพันธุ์",
+  "entity.bisquitspace.evolved_skeleton_boss": "บอสโครงกระดูกกลายพันธุ์",
+  "entity.bisquitspace.spider_queen": "ราชินีแมงมุม",
+  "entity.bisquitspace.tnt_projectile": "โพรเจกไทล์ TNT",
+  "entity.bisquitspace.web_shot": "ลูกกระสุนใยแมงมุม"
+}

@@ -1,0 +1,10 @@
+{
+  "boss.bisquitspace.room_abandoned": "Босс пропал, не покидайте комнату с боссом, когда сражаетесь с ним! Зайдите в комнату заново, чтобы босс снова появился.",
+  "entity.bisquitspace.blaze_boss": "Эволюционировавший Босс Ледяной Ифрит",
+  "entity.bisquitspace.evolved_creeper_boss": "Эволюционировавший крипер-босс",
+  "entity.bisquitspace.evolved_skeleton_boss": "Эволюционировавший скелет-босс",
+  "entity.bisquitspace.ghast_boss": "Эволюционировавший Босс Гаст",
+  "entity.bisquitspace.spider_queen": "Королева пауков",
+  "entity.bisquitspace.tnt_projectile": "Снаряд TNT",
+  "entity.bisquitspace.web_shot": "Паутина"
+}

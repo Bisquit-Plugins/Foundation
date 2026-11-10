@@ -1,0 +1,8 @@
+{
+  "boss.bisquitspace.room_abandoned": "Der Boss ist verschwunden, verlasse den Boss-Raum nicht, während du kämpfst! Betrete den Raum erneut, um von vorne zu beginnen.",
+  "entity.bisquitspace.evolved_creeper_boss": "Entwickelter Creeper-Boss",
+  "entity.bisquitspace.evolved_skeleton_boss": "Entwickelter Skelett-Boss",
+  "entity.bisquitspace.spider_queen": "Spinnenkönigin",
+  "entity.bisquitspace.tnt_projectile": "Projektil TNT",
+  "entity.bisquitspace.web_shot": "Spinnennetzschuss"
+}

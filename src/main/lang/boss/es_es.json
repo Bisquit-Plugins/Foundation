@@ -1,0 +1,8 @@
+{
+  "boss.bisquitspace.room_abandoned": "Jefe despawneado, ¡no dejes la habitación del jefe mientras luchas! Vuelve a entrar para spawnear al jefe",
+  "entity.bisquitspace.blaze_boss": "Jefe Blaze evolucionado",
+  "entity.bisquitspace.evolved_creeper_boss": "Jefe creeper evolucionado",
+  "entity.bisquitspace.evolved_skeleton_boss": "Jefe esqueleto evolucionado",
+  "entity.bisquitspace.ghast_boss": "Jefe Ghast evolucionado",
+  "entity.bisquitspace.tnt_projectile": "Proyectil TNT"
+}
