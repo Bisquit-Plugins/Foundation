@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/titan_grunt",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/titan/titan_grunt"
+  }
+}

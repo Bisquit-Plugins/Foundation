@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/ganymede_stone",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/ganymede/ganymede_stone"
+  }
+}

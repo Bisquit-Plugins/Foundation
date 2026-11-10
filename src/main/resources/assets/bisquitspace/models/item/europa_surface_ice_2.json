@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/europa_surface_ice_2",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/europa/europa_surface_ice_2"
+  }
+}

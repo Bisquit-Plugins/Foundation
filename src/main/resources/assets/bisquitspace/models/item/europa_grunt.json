@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/europa_grunt",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/europa/europa_grunt"
+  }
+}

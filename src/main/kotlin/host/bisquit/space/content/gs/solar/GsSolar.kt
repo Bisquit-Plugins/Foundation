@@ -1,6 +1,18 @@
 package host.bisquit.space.content.gs.solar
 
-import host.bisquit.space.core.registry.ContentModule
-
-/** GalaxySpace content for Solar System planets and moons. */
-val gsSolarModules: List<ContentModule> = listOf()
+val gsSolarModules = listOf(
+    MercuryContent,
+    CeresContent,
+    PlutoContent,
+    HaumeaContent,
+    MarsContent,
+    PhobosContent,
+    IoContent,
+    EuropaContent,
+    GanymedeContent,
+    CallistoContent,
+    EnceladusContent,
+    TitanContent,
+    MirandaContent,
+    TritonContent,
+)

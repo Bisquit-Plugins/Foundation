@@ -1,0 +1,5 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bisquitspace:models/obj/mars_rover.obj",
+  "flip_v": true
+}

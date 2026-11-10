@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/solarsystem/europa/europa_grunt",
+    "down": "bisquitspace:block/solarsystem/europa/europa_grunt",
+    "up": "bisquitspace:block/solarsystem/europa/europa_geyser",
+    "north": "bisquitspace:block/solarsystem/europa/europa_grunt",
+    "east": "bisquitspace:block/solarsystem/europa/europa_grunt",
+    "south": "bisquitspace:block/solarsystem/europa/europa_grunt",
+    "west": "bisquitspace:block/solarsystem/europa/europa_grunt"
+  }
+}

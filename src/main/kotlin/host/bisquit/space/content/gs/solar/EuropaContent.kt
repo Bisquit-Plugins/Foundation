@@ -1,0 +1,19 @@
+package host.bisquit.space.content.gs.solar
+
+import host.bisquit.space.core.registry.ContentModule
+import host.bisquit.space.core.registry.ToolLevel
+import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.state.BlockBehaviour.Properties
+import net.minecraft.world.level.material.MapColor
+
+object EuropaContent : ContentModule("gs_europa") {
+    val EUROPA_GRUNT = block("europa_grunt", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+    val EUROPA_STONE = block("europa_stone", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+    val EUROPA_BROWN_ICE = block("europa_brown_ice", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops().friction(0.8f)).pickaxe(ToolLevel.IRON)
+    val EUROPA_EMERALD_ORE = block("europa_emerald_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "minecraft:emerald") }.drops(solarDrops).pickaxe(ToolLevel.IRON)
+    val EUROPA_SILICON_ORE = block("europa_silicon_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "bisquitspace:silicon") }.drops(solarDrops).pickaxe(ToolLevel.IRON)
+    val EUROPA_ALUMINUM_ORE = block("europa_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+    val EUROPA_SURFACE_ICE_2 = block("europa_surface_ice_2", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+    val EUROPA_GEYSER = block("europa_geyser") { EuropaGeyserBlock(Properties.of().mapColor(MapColor.GRASS).strength(0.5f, 0.5f).sound(SoundType.GLASS), 0.5) }
+    val EUROPA_UWGEYSER = block("europa_uwgeyser") { EuropaGeyserBlock(Properties.of().mapColor(MapColor.GRASS).strength(0.5f, 0.5f).sound(SoundType.GLASS), 0.8) }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/io_grunt",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/io/io_grunt"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/europa_aluminum_ore",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/europa/europa_aluminum_ore"
+  }
+}

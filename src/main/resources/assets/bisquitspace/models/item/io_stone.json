@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/io_stone",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/io/io_stone"
+  }
+}

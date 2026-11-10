@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/mercury_subsurface",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/mercury/mercury_subsurface"
+  }
+}

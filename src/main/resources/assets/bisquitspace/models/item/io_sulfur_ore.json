@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/io_sulfur_ore",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/io/io_sulfur_ore"
+  }
+}
