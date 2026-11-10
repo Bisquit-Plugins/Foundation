@@ -3,6 +3,7 @@ package host.bisquit.space.world
 import host.bisquit.space.core.Feature
 import host.bisquit.space.world.asteroids.AsteroidFields
 import host.bisquit.space.world.engine.WorldEngine
+import host.bisquit.space.world.exo.ExoWorlds
 import host.bisquit.space.world.physics.Physics
 import host.bisquit.space.world.station.Stations
 import host.bisquit.space.world.structure.Structures
@@ -12,7 +13,7 @@ import net.neoforged.bus.api.IEventBus
 
 /** Dimensions, world generation, structures and travel between worlds. Each part is its own [Feature] in a subpackage. */
 object WorldFeature : Feature {
-    private val parts = listOf(WorldEngine, SurfaceWorlds, AsteroidFields, Structures, Travel, Stations, Physics)
+    private val parts = listOf(WorldEngine, ExoWorlds, SurfaceWorlds, AsteroidFields, Structures, Travel, Stations, Physics)
 
     override fun register(modBus: IEventBus) = parts.forEach { it.register(modBus) }
 
