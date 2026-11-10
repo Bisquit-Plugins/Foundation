@@ -1,0 +1,7 @@
+{
+  "parent": "block/tinted_cross",
+  "textures": {
+    "cross": "bisquitspace:block/taucetisystem/tauceti_f/watergrass_slime_top"
+  },
+  "render_type": "minecraft:cutout"
+}

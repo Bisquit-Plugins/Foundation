@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "fruits=false": {
+      "model": "bisquitspace:block/barnarda_c_reeds"
+    },
+    "fruits=true": {
+      "model": "bisquitspace:block/barnarda_c_reeds_fruits"
+    }
+  }
+}

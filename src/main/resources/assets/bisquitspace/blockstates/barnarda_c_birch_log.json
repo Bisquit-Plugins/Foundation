@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "bisquitspace:block/barnarda_c_birch_log"
+    },
+    "axis=z": {
+      "model": "bisquitspace:block/barnarda_c_birch_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "bisquitspace:block/barnarda_c_birch_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "block/cactus",
+  "textures": {
+    "particle": "bisquitspace:block/barnardssystem/barnarda_c/cactus_side",
+    "bottom": "bisquitspace:block/barnardssystem/barnarda_c/cactus_bottom",
+    "top": "bisquitspace:block/barnardssystem/barnarda_c/cactus_top",
+    "side": "bisquitspace:block/barnardssystem/barnarda_c/cactus_side"
+  },
+  "render_type": "minecraft:cutout"
+}

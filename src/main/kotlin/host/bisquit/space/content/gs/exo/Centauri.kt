@@ -1,0 +1,43 @@
+package host.bisquit.space.content.gs.exo
+
+import host.bisquit.space.core.registry.ContentModule
+import net.minecraft.world.level.block.Block
+import host.bisquit.space.core.registry.BlockEntry
+import host.bisquit.space.core.registry.ToolLevel
+import net.minecraft.world.item.Items
+import net.minecraft.world.level.block.RotatedPillarBlock
+import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.state.BlockBehaviour.Properties
+import net.minecraft.world.level.material.MapColor
+
+/** Alpha Centauri system: the planet Proxima B. */
+object Centauri : ContentModule("gs_exo_centauri") {
+    val SURFACE = terrain("surface")
+    val SUBSURFACE = terrain("subsurface")
+    val STONE = terrain("stone")
+    val ICE_SURFACE = terrain("ice_surface")
+    val ASH_ROCK = terrain("ash_rock")
+    val GOLD_ORE = terrain("gold_ore")
+    val TIN_ORE = terrain("tin_ore")
+    val COPPER_ORE = terrain("copper_ore")
+    val COAL_ORE = terrain("coal_ore").dropsOre({ Items.COAL })
+    val SILICON_ORE = terrain("silicon_ore").dropsOre(RAW_SILICON)
+    val DIAMOND_ORE = terrain("diamond_ore").dropsOre({ Items.DIAMOND })
+    val ROCKY_SURFACE = terrain("rocky_surface")
+    val MUSHROOM_SKIN = terrain("mushroom_skin")
+    val MUSHROOM_GEYSER = terrain("mushroom_geyser")
+    val MUD: BlockEntry<Block> = terrain("mud")
+
+    val BURNT_LOG = block("proxima_b_log_1") { RotatedPillarBlock(logProperties()) }.log(ToolLevel.IRON)
+    val FROZEN_LOG = block("proxima_b_log_2") { RotatedPillarBlock(logProperties()) }.log(ToolLevel.IRON)
+    val MUSHROOM_LOG = block("proxima_b_mushroom_log") { RotatedPillarBlock(logProperties()) }.log(ToolLevel.IRON)
+
+    val GRASS: BlockEntry<ExoGrassBlock> = block("proxima_b_grass") {
+        ExoGrassBlock(MUD, TALLGRASS_2, null, Properties.of().mapColor(MapColor.GRASS).strength(0.8f).sound(SoundType.GRAVEL).randomTicks())
+    }.shovel().dropsOther(MUD)
+    private val soil = soilOf(GRASS)
+    val TALLGRASS = block("proxima_b_tallgrass") { ExoPlantBlock(soil, plantProperties().replaceable()) }.dropsNothing()
+    val TALLGRASS_2: BlockEntry<ExoPlantBlock> = block("proxima_b_tallgrass_2") { ExoPlantBlock(soil, plantProperties().replaceable()) }.dropsNothing()
+
+    private fun terrain(name: String) = block("proxima_b_$name", rockProperties(3f, 3f)).pickaxe(ToolLevel.IRON)
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "bisquitspace:block/tauceti_f_tube_coral_fan"
+    },
+    "waterlogged=true": {
+      "model": "bisquitspace:block/tauceti_f_tube_coral_fan"
+    }
+  }
+}

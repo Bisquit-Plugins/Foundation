@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/grass_block",
+  "textures": {
+    "particle": "bisquitspace:block/proximasystem/proxima_b/mud",
+    "bottom": "bisquitspace:block/proximasystem/proxima_b/mud",
+    "top": "bisquitspace:block/proximasystem/proxima_b/grass_mud_top",
+    "side": "bisquitspace:block/proximasystem/proxima_b/mud",
+    "overlay": "bisquitspace:block/proximasystem/proxima_b/grass_mud_side_overlay"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}
