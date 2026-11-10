@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bisquitspace:block/fuel_loader"
+    },
+    "facing=east": {
+      "model": "bisquitspace:block/fuel_loader",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "bisquitspace:block/fuel_loader",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "bisquitspace:block/fuel_loader",
+      "y": 180
+    }
+  }
+}

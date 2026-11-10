@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "bisquitspace:block/gc/half_slab_asteroid"
+    },
+    "type=top": {
+      "model": "bisquitspace:block/gc/upper_slab_asteroid"
+    },
+    "type=double": {
+      "model": "bisquitspace:block/gc_planets/asteroid_deco_model"
+    }
+  }
+}

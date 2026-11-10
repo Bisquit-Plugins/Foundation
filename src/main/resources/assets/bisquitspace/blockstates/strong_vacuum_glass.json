@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "bisquitspace:block/strong_vacuum_glass"
+    },
+    "axis=x": {
+      "model": "bisquitspace:block/strong_vacuum_glass",
+      "y": 90
+    }
+  }
+}

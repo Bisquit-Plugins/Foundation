@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/machine",
+    "down": "bisquitspace:block/machine",
+    "up": "bisquitspace:block/machine",
+    "north": "bisquitspace:block/compressor",
+    "east": "bisquitspace:block/machine_side",
+    "south": "bisquitspace:block/machine_side",
+    "west": "bisquitspace:block/machine_side"
+  }
+}

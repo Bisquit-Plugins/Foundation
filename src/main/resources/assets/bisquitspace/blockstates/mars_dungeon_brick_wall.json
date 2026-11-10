@@ -1,0 +1,51 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "bisquitspace:block/mars_dungeon_brick_wall_post"
+      }
+    },
+    {
+      "when": {
+        "north": "low|tall"
+      },
+      "apply": {
+        "model": "bisquitspace:block/mars_dungeon_brick_wall_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "low|tall"
+      },
+      "apply": {
+        "model": "bisquitspace:block/mars_dungeon_brick_wall_side",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "low|tall"
+      },
+      "apply": {
+        "model": "bisquitspace:block/mars_dungeon_brick_wall_side",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "low|tall"
+      },
+      "apply": {
+        "model": "bisquitspace:block/mars_dungeon_brick_wall_side",
+        "uvlock": true,
+        "y": 270
+      }
+    }
+  ]
+}

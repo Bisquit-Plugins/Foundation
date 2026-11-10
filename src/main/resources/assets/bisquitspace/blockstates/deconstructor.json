@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bisquitspace:block/deconstructor"
+    },
+    "facing=east": {
+      "model": "bisquitspace:block/deconstructor",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "bisquitspace:block/deconstructor",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "bisquitspace:block/deconstructor",
+      "y": 180
+    }
+  }
+}

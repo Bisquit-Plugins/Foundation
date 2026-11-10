@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.air_lock_seal": "Ilmalukon sinetti",
+  "block.bisquitspace.buggy_fueling_pad_full": "Vaunun täyttöalusta",
+  "block.bisquitspace.landing_pad_full": "Rocket Launch Pad ##NEEDS TRANSLATE##",
+  "block.bisquitspace.space_station_base": "Space Station Arrival Block ##NEEDS TRANSLATE##",
+  "block.bisquitspace.unlit_torch": "Soihtu",
+  "block.bisquitspace.unlit_torch_lit": "Soihtu",
+  "block.bisquitspace.unlit_wall_torch": "Soihtu",
+  "block.bisquitspace.unlit_wall_torch_lit": "Soihtu"
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "bisquitspace:block/gc/machine_tiered_lr",
+  "textures": {
+    "particle": "bisquitspace:block/machine",
+    "front": "bisquitspace:block/circuit_fabricator",
+    "rear": "bisquitspace:block/machine_side",
+    "side": "bisquitspace:block/machine_side",
+    "el_in": "bisquitspace:block/machine_input",
+    "el_out": "bisquitspace:block/machine_side",
+    "top": "bisquitspace:block/machine",
+    "base": "bisquitspace:block/machine"
+  }
+}

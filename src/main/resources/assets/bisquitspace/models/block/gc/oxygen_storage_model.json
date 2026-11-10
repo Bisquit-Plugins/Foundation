@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/machine",
+    "down": "bisquitspace:block/machine",
+    "up": "bisquitspace:block/machine",
+    "north": "bisquitspace:block/oxygen_storage_module_full",
+    "east": "bisquitspace:block/machine_oxygen_input",
+    "south": "bisquitspace:block/oxygen_storage_module_full",
+    "west": "bisquitspace:block/machine_oxygen_output"
+  }
+}

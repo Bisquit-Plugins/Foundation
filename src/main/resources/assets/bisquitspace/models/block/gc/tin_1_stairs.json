@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "bisquitspace:block/deco_block_up",
+    "top": "bisquitspace:block/deco_block",
+    "side": "bisquitspace:block/deco_block_side"
+  }
+}

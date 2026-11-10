@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "bisquitspace:block/gc/half_slab_mars_cobblestone"
+    },
+    "type=top": {
+      "model": "bisquitspace:block/gc/upper_slab_mars_cobblestone"
+    },
+    "type=double": {
+      "model": "bisquitspace:block/gc_planets/cobblestone_model"
+    }
+  }
+}

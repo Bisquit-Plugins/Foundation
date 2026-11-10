@@ -1,0 +1,13 @@
+{
+  "parent": "bisquitspace:block/gc/machine_tiered_lr",
+  "textures": {
+    "particle": "bisquitspace:block/advanced/machine",
+    "front": "bisquitspace:block/advanced/electric_furnace",
+    "rear": "bisquitspace:block/advanced/machine_side",
+    "side": "bisquitspace:block/advanced/machine_side",
+    "el_in": "bisquitspace:block/advanced/machine_input",
+    "el_out": "bisquitspace:block/advanced/machine_side",
+    "top": "bisquitspace:block/advanced/machine",
+    "base": "bisquitspace:block/advanced/machine"
+  }
+}

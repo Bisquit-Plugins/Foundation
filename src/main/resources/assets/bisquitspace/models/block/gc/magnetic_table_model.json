@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/crafting_table_top",
+    "down": "bisquitspace:block/crafting_table_base",
+    "up": "bisquitspace:block/crafting_table_top",
+    "north": "bisquitspace:block/crafting_table_side",
+    "east": "bisquitspace:block/crafting_table_side",
+    "south": "bisquitspace:block/crafting_table_side",
+    "west": "bisquitspace:block/crafting_table_side"
+  }
+}

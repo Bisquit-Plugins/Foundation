@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.air_lock_seal": "Vzduchový uzávěr",
+  "block.bisquitspace.buggy_fueling_pad_full": "Čerpací stanice pro buginu",
+  "block.bisquitspace.landing_pad_full": "Startovací rampa",
+  "block.bisquitspace.space_station_base": "Příchozí blok vesmírné stanice",
+  "block.bisquitspace.unlit_torch": "Pochodeň",
+  "block.bisquitspace.unlit_torch_lit": "Pochodeň",
+  "block.bisquitspace.unlit_wall_torch": "Pochodeň",
+  "block.bisquitspace.unlit_wall_torch_lit": "Pochodeň"
+}

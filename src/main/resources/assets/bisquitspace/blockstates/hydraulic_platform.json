@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "corner=none": {
+      "model": "bisquitspace:block/gc/platform_unset"
+    },
+    "corner=nw": {
+      "model": "bisquitspace:block/gc/platform",
+      "y": 270
+    },
+    "corner=ne": {
+      "model": "bisquitspace:block/gc/platform",
+      "y": 180
+    },
+    "corner=se": {
+      "model": "bisquitspace:block/gc/platform",
+      "y": 90
+    },
+    "corner=sw": {
+      "model": "bisquitspace:block/gc/platform"
+    }
+  }
+}

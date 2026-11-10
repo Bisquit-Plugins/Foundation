@@ -1,0 +1,8 @@
+{
+  "parent": "bisquitspace:block/gc/glass/glass_ns",
+  "textures": {
+    "0": "bisquitspace:block/space_glass_clear",
+    "particle": "bisquitspace:block/space_glass_clear"
+  },
+  "render_type": "minecraft:translucent"
+}

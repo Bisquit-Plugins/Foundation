@@ -1,0 +1,7 @@
+{
+  "parent": "bisquitspace:block/gc/alu_wire_nu",
+  "textures": {
+    "aluminum_wire": "bisquitspace:block/aluminum_wire_switch",
+    "particle": "bisquitspace:block/aluminum_wire_switch"
+  }
+}

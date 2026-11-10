@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.air_lock_seal": "Hava Kilidi Mühürü",
+  "block.bisquitspace.buggy_fueling_pad_full": "Buggy Akaryakıt Pedi",
+  "block.bisquitspace.landing_pad_full": "Roket Fırlatma Pedi",
+  "block.bisquitspace.space_station_base": "Uzay İstasyonu Ana Komuta",
+  "block.bisquitspace.unlit_torch": "Meşale",
+  "block.bisquitspace.unlit_torch_lit": "Meşale",
+  "block.bisquitspace.unlit_wall_torch": "Meşale",
+  "block.bisquitspace.unlit_wall_torch_lit": "Meşale"
+}

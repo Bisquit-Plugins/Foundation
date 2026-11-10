@@ -1,0 +1,65 @@
+package host.bisquit.space.content.core.blocks
+
+import host.bisquit.space.core.registry.BlockEntry
+import host.bisquit.space.core.registry.ContentModule
+import host.bisquit.space.core.registry.Drops
+import net.minecraft.core.Direction
+import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.world.item.StandingAndWallBlockItem
+import net.minecraft.world.level.block.AirBlock
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.TorchBlock
+import net.minecraft.world.level.block.WallTorchBlock
+import net.minecraft.world.level.block.state.BlockBehaviour.Properties
+import net.minecraft.world.level.material.MapColor
+import net.minecraft.world.level.material.PushReaction
+import java.util.function.Supplier
+
+private fun gas(light: Int = 0): Properties =
+    Properties.of().replaceable().noCollission().noLootTable().air().pushReaction(PushReaction.DESTROY).lightLevel { light }
+
+private fun torch(light: Int): Properties =
+    Properties.of().noCollission().instabreak().sound(SoundType.WOOD).lightLevel { light }.pushReaction(PushReaction.DESTROY)
+
+private fun unbreakable(): Properties = Properties.of().strength(-1f, 3600000f)
+
+/** Blocks the game places by itself: oxygen, torches in vacuum, multiblock fillers. None are in a creative tab. */
+object CoreTechnical : ContentModule("core_technical") {
+    val BREATHABLE_AIR = block("breathable_air", tab = null, blockItem = null) { BreathableAirBlock(gas()) }.dropsNothing()
+    val BRIGHT_AIR = block("bright_air", tab = null, blockItem = null) { AirBlock(gas(15)) }.dropsNothing()
+    val BRIGHT_BREATHABLE_AIR = block("bright_breathable_air", tab = null, blockItem = null) { BreathableAirBlock(gas(15)) }.dropsNothing()
+
+    val UNLIT_WALL_TORCH = block("unlit_wall_torch", tab = null, blockItem = null) { WallTorchBlock(ParticleTypes.SMOKE, torch(3)) }
+        .dropsOther(Supplier { UNLIT_TORCH_LIT.get() })
+    val UNLIT_WALL_TORCH_LIT = block("unlit_wall_torch_lit", tab = null, blockItem = null) { WallTorchBlock(ParticleTypes.FLAME, torch(14)) }
+        .dropsOther(Supplier { UNLIT_TORCH_LIT.get() })
+    val UNLIT_TORCH = block(
+        "unlit_torch",
+        tab = null,
+        blockItem = { block, properties -> StandingAndWallBlockItem(block, UNLIT_WALL_TORCH.get(), properties, Direction.DOWN) },
+    ) { TorchBlock(ParticleTypes.SMOKE, torch(3)) }.dropsOther(Supplier { UNLIT_TORCH_LIT.get() })
+    val UNLIT_TORCH_LIT: BlockEntry<TorchBlock> = block(
+        "unlit_torch_lit",
+        tab = null,
+        blockItem = { block, properties -> StandingAndWallBlockItem(block, UNLIT_WALL_TORCH_LIT.get(), properties, Direction.DOWN) },
+    ) { TorchBlock(ParticleTypes.FLAME, torch(14)) }
+
+    val LANDING_PAD_FULL = block("landing_pad_full", tab = null, blockItem = null) {
+        ShapedBlock(metal(1f, 6f).noOcclusion(), Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0))
+    }.pickaxe().drops(Drops.Custom { fixedLoot(CoreMachines.LANDING_PAD, 9f) })
+    val BUGGY_FUELING_PAD_FULL = block("buggy_fueling_pad_full", tab = null, blockItem = null) {
+        ShapedBlock(metal(1f, 6f).noOcclusion(), Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0))
+    }.pickaxe().drops(Drops.Custom { fixedLoot(CoreMachines.BUGGY_FUELING_PAD, 9f) })
+
+    val MULTIBLOCK_PART = block("multiblock_part", tab = null, blockItem = null) {
+        MultiblockPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 3600000f).sound(SoundType.METAL).noOcclusion())
+    }.dropsNothing()
+    val SPACE_STATION_BASE = block("space_station_base", tab = null, blockItem = null) { Block(unbreakable()) }.dropsNothing()
+    val BOSS_SPAWNER = block("boss_spawner", tab = null, blockItem = null) { Block(unbreakable().noCollission().noOcclusion()) }.dropsNothing()
+    val AIR_LOCK_SEAL = block("air_lock_seal", tab = null, blockItem = null) {
+        AirLockSealBlock(Properties.of().mapColor(MapColor.METAL).strength(1000f, 1000f).sound(SoundType.METAL).noOcclusion())
+    }.dropsNothing()
+    val PULL_FLUID_PIPE = block("pull_fluid_pipe", tab = null, blockItem = null) { ConduitBlock("fluid", 0.15f, fluidPipe()) }
+        .dropsOther(CoreMachines.FLUID_PIPE)
+}

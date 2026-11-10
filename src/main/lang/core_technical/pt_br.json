@@ -1,0 +1,11 @@
+{
+  "block.bisquitspace.air_lock_seal": "Porta Pressurizada",
+  "block.bisquitspace.buggy_fueling_pad_full": "Base de Carregador de Combustível",
+  "block.bisquitspace.landing_pad_full": "Base de Abastecimento de Buggy",
+  "block.bisquitspace.pull_fluid_pipe": "Cano de Fluidos",
+  "block.bisquitspace.space_station_base": "Bloco de Chegada da Estação Espacial",
+  "block.bisquitspace.unlit_torch": "Tocha",
+  "block.bisquitspace.unlit_torch_lit": "Tocha",
+  "block.bisquitspace.unlit_wall_torch": "Tocha",
+  "block.bisquitspace.unlit_wall_torch_lit": "Tocha"
+}

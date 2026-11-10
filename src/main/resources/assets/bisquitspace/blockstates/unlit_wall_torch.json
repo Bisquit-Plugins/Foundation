@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "bisquitspace:block/gc/unlit_torch_wall_model"
+    },
+    "facing=south": {
+      "model": "bisquitspace:block/gc/unlit_torch_wall_model",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "bisquitspace:block/gc/unlit_torch_wall_model",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "bisquitspace:block/gc/unlit_torch_wall_model",
+      "y": 270
+    }
+  }
+}

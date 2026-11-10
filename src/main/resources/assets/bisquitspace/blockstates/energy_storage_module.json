@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bisquitspace:block/energy_storage_module"
+    },
+    "facing=east": {
+      "model": "bisquitspace:block/energy_storage_module",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "bisquitspace:block/energy_storage_module",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "bisquitspace:block/energy_storage_module",
+      "y": 180
+    }
+  }
+}

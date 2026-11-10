@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "bisquitspace:block/cobblestone",
+    "top": "bisquitspace:block/cobblestone",
+    "side": "bisquitspace:block/cobblestone"
+  }
+}

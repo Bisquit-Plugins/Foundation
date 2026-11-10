@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "bites=0": {
+      "model": "bisquitspace:block/gc/cheese_uneaten_model"
+    },
+    "bites=1": {
+      "model": "bisquitspace:block/gc/cheese_slice1_model"
+    },
+    "bites=2": {
+      "model": "bisquitspace:block/gc/cheese_slice2_model"
+    },
+    "bites=3": {
+      "model": "bisquitspace:block/gc/cheese_slice3_model"
+    },
+    "bites=4": {
+      "model": "bisquitspace:block/gc/cheese_slice4_model"
+    },
+    "bites=5": {
+      "model": "bisquitspace:block/gc/cheese_slice5_model"
+    },
+    "bites=6": {
+      "model": "bisquitspace:block/gc/cheese_slice6_model"
+    }
+  }
+}

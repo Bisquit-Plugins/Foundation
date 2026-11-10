@@ -1,0 +1,11 @@
+{
+  "block.bisquitspace.air_lock_seal": "에어락 봉인",
+  "block.bisquitspace.buggy_fueling_pad_full": "월면차 연료패드",
+  "block.bisquitspace.landing_pad_full": "로켓 발사대",
+  "block.bisquitspace.pull_fluid_pipe": "유체 파이프",
+  "block.bisquitspace.space_station_base": "우주정거장 도착 블록",
+  "block.bisquitspace.unlit_torch": "횃불",
+  "block.bisquitspace.unlit_torch_lit": "횃불",
+  "block.bisquitspace.unlit_wall_torch": "횃불",
+  "block.bisquitspace.unlit_wall_torch_lit": "횃불"
+}

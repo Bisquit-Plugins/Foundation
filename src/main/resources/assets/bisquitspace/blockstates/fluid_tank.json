@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "down=false,up=false": {
+      "model": "bisquitspace:block/gc/tank_ud"
+    },
+    "down=true,up=false": {
+      "model": "bisquitspace:block/gc/tank_u"
+    },
+    "down=false,up=true": {
+      "model": "bisquitspace:block/gc/tank_d"
+    },
+    "down=true,up=true": {
+      "model": "bisquitspace:block/gc/tank"
+    }
+  }
+}

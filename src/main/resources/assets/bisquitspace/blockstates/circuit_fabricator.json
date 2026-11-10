@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bisquitspace:block/circuit_fabricator"
+    },
+    "facing=east": {
+      "model": "bisquitspace:block/circuit_fabricator",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "bisquitspace:block/circuit_fabricator",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "bisquitspace:block/circuit_fabricator",
+      "y": 180
+    }
+  }
+}
