@@ -1,0 +1,13 @@
+{
+  "kind": "star",
+  "parent": "bisquitspace:sol_system",
+  "icon": "bisquitspace:textures/gui/celestialbodies/sun.png",
+  "star": {
+    "type": "dwarf",
+    "color": "yellow",
+    "habitable_zone": [
+      0.78,
+      1.22
+    ]
+  }
+}

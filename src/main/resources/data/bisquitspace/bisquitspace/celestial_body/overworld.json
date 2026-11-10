@@ -1,0 +1,37 @@
+{
+  "kind": "planet",
+  "parent": "bisquitspace:sun",
+  "orbit": {
+    "distance": 1.0,
+    "period": 1.0
+  },
+  "icon": "bisquitspace:textures/gui/celestialbodies/earth.png",
+  "ring_color": "#1AE699",
+  "destination": {
+    "dimension": "minecraft:overworld",
+    "tier": 1,
+    "exit_height": 1200,
+    "fuel_usage": 1.0,
+    "gravity": 1.0,
+    "arrow_gravity": 1.0,
+    "fall_damage": 1.0,
+    "day_length": 24000,
+    "temperature": 0.0,
+    "solar_energy": 1.0,
+    "radiation": false,
+    "meteor_frequency": 0.0,
+    "atmosphere": {
+      "gases": [
+        "nitrogen",
+        "oxygen",
+        "argon",
+        "water"
+      ],
+      "breathable": true,
+      "pressure": 1,
+      "precipitation": true,
+      "wind": 1.0,
+      "sound_volume": 1.0
+    }
+  }
+}
