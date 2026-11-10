@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:advanced_circuit_fabricator",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "ZCZ",
+    "XBX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/desh"
+    },
+    "B": {
+      "item": "bisquitspace:wafer_modern"
+    },
+    "C": {
+      "item": "bisquitspace:advanced_machine_frame"
+    },
+    "Z": {
+      "item": "bisquitspace:dolomite_crystal"
+    },
+    "Y": {
+      "item": "bisquitspace:circuit_fabricator"
+    }
+  }
+}

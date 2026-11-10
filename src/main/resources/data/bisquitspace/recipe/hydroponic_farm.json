@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:hydroponic_farm",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "XCX",
+    "VBV"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "bisquitspace:basic_machine_frame"
+    },
+    "C": {
+      "tag": "minecraft:dirt"
+    },
+    "V": {
+      "item": "bisquitspace:heavy_aluminum_wire"
+    }
+  }
+}

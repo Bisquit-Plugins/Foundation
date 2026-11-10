@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:nickel_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "bisquitspace:barnarda_c_nickel_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

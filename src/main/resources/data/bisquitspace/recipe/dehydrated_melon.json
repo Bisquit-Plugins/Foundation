@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:dehydrated_melon",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "bisquitspace:tin_canister"
+    },
+    {
+      "item": "minecraft:melon_slice"
+    },
+    {
+      "item": "minecraft:melon_slice"
+    }
+  ]
+}

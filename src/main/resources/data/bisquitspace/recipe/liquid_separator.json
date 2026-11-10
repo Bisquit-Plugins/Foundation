@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:liquid_separator",
+    "count": 1
+  },
+  "pattern": [
+    "XZX",
+    "ZCZ",
+    "VBV"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:fluid_manipulator"
+    },
+    "Z": {
+      "item": "bisquitspace:fluid_tank"
+    },
+    "C": {
+      "item": "bisquitspace:basic_machine_frame"
+    },
+    "V": {
+      "item": "bisquitspace:wafer_modern"
+    },
+    "B": {
+      "item": "bisquitspace:heavy_aluminum_wire"
+    }
+  }
+}

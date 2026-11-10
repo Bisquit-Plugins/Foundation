@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:cobaltum_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "bisquitspace:cobalt_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

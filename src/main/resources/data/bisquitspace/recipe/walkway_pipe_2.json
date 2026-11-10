@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:walkway_pipe",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "bisquitspace:walkway"
+    },
+    {
+      "item": "bisquitspace:fluid_pipe"
+    }
+  ]
+}

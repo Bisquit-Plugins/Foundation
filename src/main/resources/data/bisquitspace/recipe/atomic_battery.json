@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:atomic_battery",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "XYX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:lead_ingot"
+    },
+    "Y": {
+      "item": "bisquitspace:radioisotope_core"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:sealable_fluid_pipe",
+    "count": 1
+  },
+  "pattern": [
+    "XYX"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:tin_decoration_block_2"
+    },
+    "Y": {
+      "item": "bisquitspace:fluid_pipe"
+    }
+  }
+}

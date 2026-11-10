@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:brown_futuristic_glass",
+    "count": 8
+  },
+  "pattern": [
+    "XXX",
+    "XWX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:futuristic_glass"
+    },
+    "W": {
+      "item": "minecraft:cocoa_beans"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:miner_base",
+    "count": 4
+  },
+  "pattern": [
+    "XCX",
+    "W W",
+    "XBX"
+  ],
+  "key": {
+    "B": {
+      "item": "bisquitspace:energy_storage_module"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "W": {
+      "item": "bisquitspace:beam_core"
+    },
+    "X": {
+      "item": "bisquitspace:compressed_desh"
+    }
+  }
+}

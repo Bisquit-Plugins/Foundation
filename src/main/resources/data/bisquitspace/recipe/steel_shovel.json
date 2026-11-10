@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:steel_shovel",
+    "count": 1
+  },
+  "pattern": [
+    " Y ",
+    " X ",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:rods/wooden"
+    },
+    "Y": {
+      "tag": "c:plates/steel"
+    }
+  }
+}

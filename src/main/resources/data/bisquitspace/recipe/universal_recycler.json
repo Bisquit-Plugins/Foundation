@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:universal_recycler",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "MZM",
+    "CVC"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:ingots/cobalt"
+    },
+    "Y": {
+      "item": "bisquitspace:fluid_tank"
+    },
+    "V": {
+      "item": "bisquitspace:electric_furnace"
+    },
+    "C": {
+      "item": "bisquitspace:heavy_aluminum_wire"
+    },
+    "Z": {
+      "item": "bisquitspace:basic_machine_frame"
+    },
+    "M": {
+      "item": "bisquitspace:wafer_modern"
+    }
+  }
+}

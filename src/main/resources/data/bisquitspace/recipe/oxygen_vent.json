@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:oxygen_vent",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "tag": "c:plates/tin"
+    },
+    {
+      "tag": "c:plates/tin"
+    },
+    {
+      "tag": "c:plates/tin"
+    },
+    {
+      "tag": "c:plates/steel"
+    }
+  ]
+}

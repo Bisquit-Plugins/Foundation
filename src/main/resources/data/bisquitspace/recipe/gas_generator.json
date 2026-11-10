@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:gas_generator",
+    "count": 1
+  },
+  "pattern": [
+    "WYW",
+    "WZW",
+    "XVX"
+  ],
+  "key": {
+    "W": {
+      "item": "bisquitspace:tin_canister"
+    },
+    "X": {
+      "item": "bisquitspace:compressed_meteoric_iron"
+    },
+    "Y": {
+      "item": "bisquitspace:clear_vacuum_glass"
+    },
+    "Z": {
+      "item": "bisquitspace:fuel_generator"
+    },
+    "V": {
+      "item": "bisquitspace:wafer_modern"
+    }
+  }
+}

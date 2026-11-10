@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:sensor_lens",
+    "count": 1
+  },
+  "pattern": [
+    "ZXZ",
+    "XYX",
+    "ZXZ"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:glass_pane"
+    },
+    "Y": {
+      "item": "bisquitspace:compressed_meteoric_iron"
+    },
+    "Z": {
+      "tag": "c:dusts/redstone"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:lead_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "bisquitspace:venus_galena_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

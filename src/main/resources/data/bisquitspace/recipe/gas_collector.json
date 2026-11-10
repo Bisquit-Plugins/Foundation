@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:gas_collector",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "ZCV",
+    "XWX"
+  ],
+  "key": {
+    "W": {
+      "item": "bisquitspace:tin_canister"
+    },
+    "Z": {
+      "item": "bisquitspace:oxygen_fan"
+    },
+    "C": {
+      "item": "bisquitspace:advanced_machine_frame"
+    },
+    "X": {
+      "tag": "c:plates/desh"
+    },
+    "Y": {
+      "item": "bisquitspace:oxygen_vent"
+    },
+    "V": {
+      "item": "bisquitspace:fluid_manipulator"
+    }
+  }
+}

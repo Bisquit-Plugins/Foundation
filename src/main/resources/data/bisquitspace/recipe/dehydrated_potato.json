@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:dehydrated_potato",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "bisquitspace:tin_canister"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:potato"
+    }
+  ]
+}

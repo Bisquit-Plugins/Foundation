@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:modern_storage_module",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "WVW",
+    "XYX"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:magnesium_ingot"
+    },
+    "Y": {
+      "item": "bisquitspace:energy_storage_cluster"
+    },
+    "W": {
+      "item": "bisquitspace:wafer_modern"
+    },
+    "V": {
+      "item": "bisquitspace:modern_machine_frame"
+    }
+  }
+}

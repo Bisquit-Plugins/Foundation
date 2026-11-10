@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:compressor",
+    "count": 1
+  },
+  "pattern": [
+    "WXW",
+    "WYW",
+    "WZW"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:ingots/aluminum"
+    },
+    "X": {
+      "item": "minecraft:anvil"
+    },
+    "Y": {
+      "tag": "c:ingots/copper"
+    },
+    "Z": {
+      "tag": "bisquitspace:wafer_basic"
+    }
+  }
+}

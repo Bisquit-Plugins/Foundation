@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:oxygen_gear",
+    "count": 1
+  },
+  "pattern": [
+    " Y ",
+    "YXY",
+    "Y Y"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:oxygen_concentrator"
+    },
+    "Y": {
+      "item": "bisquitspace:fluid_pipe"
+    }
+  }
+}

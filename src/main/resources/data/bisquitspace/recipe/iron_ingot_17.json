@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "minecraft:iron_ingot",
+    "count": 2
+  },
+  "ingredient": {
+    "item": "bisquitspace:hematite"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

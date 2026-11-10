@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:rocket_assembler",
+    "count": 1
+  },
+  "pattern": [
+    "VWV",
+    "XYZ",
+    "BNB"
+  ],
+  "key": {
+    "V": {
+      "item": "bisquitspace:advanced_wafer"
+    },
+    "W": {
+      "item": "bisquitspace:nasa_workbench"
+    },
+    "X": {
+      "item": "bisquitspace:electric_compressor"
+    },
+    "Y": {
+      "item": "bisquitspace:basic_machine_frame"
+    },
+    "Z": {
+      "item": "bisquitspace:circuit_fabricator"
+    },
+    "B": {
+      "item": "bisquitspace:heavy_aluminum_wire"
+    },
+    "N": {
+      "item": "bisquitspace:assembly_machine"
+    }
+  }
+}

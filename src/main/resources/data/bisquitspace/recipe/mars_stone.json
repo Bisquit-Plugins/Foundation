@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:mars_stone",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "bisquitspace:mars_cobblestone"
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

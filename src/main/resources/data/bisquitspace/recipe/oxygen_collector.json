@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:oxygen_collector",
+    "count": 1
+  },
+  "pattern": [
+    "WWW",
+    "YXZ",
+    "UVU"
+  ],
+  "key": {
+    "U": {
+      "tag": "c:plates/aluminum"
+    },
+    "V": {
+      "item": "bisquitspace:oxygen_concentrator"
+    },
+    "W": {
+      "tag": "c:plates/steel"
+    },
+    "X": {
+      "item": "bisquitspace:tin_canister"
+    },
+    "Y": {
+      "item": "bisquitspace:oxygen_fan"
+    },
+    "Z": {
+      "item": "bisquitspace:oxygen_vent"
+    }
+  }
+}

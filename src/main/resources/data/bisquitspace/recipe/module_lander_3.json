@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:module_lander_3",
+    "count": 1
+  },
+  "pattern": [
+    "ZXZ",
+    "YWY",
+    "ZZZ"
+  ],
+  "key": {
+    "Z": {
+      "tag": "c:plates/steel"
+    },
+    "X": {
+      "item": "minecraft:chest"
+    },
+    "Y": {
+      "item": "bisquitspace:steel_pole"
+    },
+    "W": {
+      "item": "bisquitspace:buggy_seat"
+    }
+  }
+}

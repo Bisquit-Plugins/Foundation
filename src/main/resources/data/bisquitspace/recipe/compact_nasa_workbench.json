@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:compact_nasa_workbench",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "bisquitspace:nasa_workbench"
+    }
+  ]
+}

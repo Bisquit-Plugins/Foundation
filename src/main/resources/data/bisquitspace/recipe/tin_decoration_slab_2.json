@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:tin_decoration_slab_2",
+    "count": 6
+  },
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:tin_decoration_block_2"
+    }
+  }
+}

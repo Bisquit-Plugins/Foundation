@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:canned_beef",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "bisquitspace:tin_canister"
+    },
+    {
+      "item": "bisquitspace:raw_beef_patty"
+    },
+    {
+      "item": "bisquitspace:raw_beef_patty"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:hydraulic_platform",
+    "count": 4
+  },
+  "pattern": [
+    "PAP",
+    "BXB",
+    "PAP"
+  ],
+  "key": {
+    "X": {
+      "tag": "bisquitspace:wafer_basic"
+    },
+    "A": {
+      "tag": "c:dusts/glowstone"
+    },
+    "B": {
+      "tag": "c:plates/steel"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    }
+  }
+}

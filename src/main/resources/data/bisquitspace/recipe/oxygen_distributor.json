@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:oxygen_distributor",
+    "count": 1
+  },
+  "pattern": [
+    "WXW",
+    "YZY",
+    "WXW"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:plates/steel"
+    },
+    "X": {
+      "item": "bisquitspace:oxygen_fan"
+    },
+    "Y": {
+      "item": "bisquitspace:oxygen_vent"
+    },
+    "Z": {
+      "tag": "c:plates/aluminum"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "minecraft:slime_ball",
+    "count": 1
+  },
+  "pattern": [
+    "XFX",
+    "FEF",
+    "XFX"
+  ],
+  "key": {
+    "E": {
+      "item": "bisquitspace:cheese_curd"
+    },
+    "F": {
+      "item": "minecraft:sugar"
+    },
+    "X": {
+      "item": "minecraft:green_dye"
+    }
+  }
+}

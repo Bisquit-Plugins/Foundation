@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:telemetry_unit",
+    "count": 1
+  },
+  "pattern": [
+    "XFX",
+    "XWX",
+    "YYY"
+  ],
+  "key": {
+    "F": {
+      "item": "bisquitspace:frequency_module"
+    },
+    "W": {
+      "tag": "bisquitspace:wafer_basic"
+    },
+    "X": {
+      "tag": "c:plates/tin"
+    },
+    "Y": {
+      "tag": "c:plates/copper"
+    }
+  }
+}

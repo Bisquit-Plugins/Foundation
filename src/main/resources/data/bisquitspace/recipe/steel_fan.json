@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:steel_fan",
+    "count": 1
+  },
+  "pattern": [
+    " X ",
+    "YZY",
+    " W "
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:advanced_wafer"
+    },
+    "Y": {
+      "item": "bisquitspace:heavy_duty_plate_tier_2"
+    },
+    "Z": {
+      "item": "bisquitspace:oxygen_fan"
+    },
+    "W": {
+      "item": "minecraft:redstone"
+    }
+  }
+}

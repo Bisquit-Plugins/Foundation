@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:tin_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "bisquitspace:barnarda_c1_tin_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

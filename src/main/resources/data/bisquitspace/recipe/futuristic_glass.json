@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:futuristic_glass",
+    "count": 8
+  },
+  "pattern": [
+    "XXX",
+    "XWX",
+    "XXX"
+  ],
+  "key": {
+    "W": {
+      "item": "bisquitspace:steel_pole"
+    },
+    "X": {
+      "item": "minecraft:glass"
+    }
+  }
+}

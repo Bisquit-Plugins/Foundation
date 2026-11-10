@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:planet_shield",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "VCV",
+    "ZZZ"
+  ],
+  "key": {
+    "V": {
+      "item": "bisquitspace:heavy_aluminum_wire"
+    },
+    "X": {
+      "item": "bisquitspace:fluid_manipulator"
+    },
+    "C": {
+      "item": "bisquitspace:modern_machine_frame"
+    },
+    "Z": {
+      "item": "bisquitspace:heavy_duty_plate_tier_4"
+    },
+    "Y": {
+      "item": "bisquitspace:gravitation_module"
+    }
+  }
+}

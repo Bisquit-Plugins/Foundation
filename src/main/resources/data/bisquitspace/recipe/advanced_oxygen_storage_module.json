@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:advanced_oxygen_storage_module",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "WVW",
+    "XZX"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:oxygen_storage_module"
+    },
+    "Y": {
+      "item": "bisquitspace:oxygen_concentrator"
+    },
+    "W": {
+      "item": "bisquitspace:fluid_pipe"
+    },
+    "V": {
+      "item": "bisquitspace:advanced_machine_frame"
+    },
+    "Z": {
+      "item": "bisquitspace:wafer_modern"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "minecraft:iron_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "bisquitspace:mars_iron_ore"
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}

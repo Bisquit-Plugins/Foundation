@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:nasa_workbench",
+    "count": 1
+  },
+  "pattern": [
+    "XZX",
+    "UWU",
+    "YVY"
+  ],
+  "key": {
+    "U": {
+      "item": "minecraft:lever"
+    },
+    "V": {
+      "item": "minecraft:redstone_torch"
+    },
+    "W": {
+      "tag": "bisquitspace:wafer_advanced"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "tag": "c:plates/steel"
+    },
+    "Z": {
+      "item": "minecraft:crafting_table"
+    }
+  }
+}

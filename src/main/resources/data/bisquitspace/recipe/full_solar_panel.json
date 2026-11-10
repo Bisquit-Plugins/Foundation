@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:full_solar_panel",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "YYY",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:single_solar_module"
+    },
+    "Y": {
+      "item": "bisquitspace:aluminum_wire"
+    }
+  }
+}
