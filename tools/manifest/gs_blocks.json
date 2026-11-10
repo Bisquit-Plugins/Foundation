@@ -1,0 +1,616 @@
+{
+  "blocks": [
+    {
+      "id": "assembly_machine",
+      "source": "galaxyspace:assembly_machine",
+      "meta": 0,
+      "class": "BlockAssembler",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "advanced_circuit_fabricator",
+      "source": "galaxyspace:adv_circuit_fabricator",
+      "meta": 0,
+      "class": "BlockAdvCircuitFabricator",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "fuel_generator",
+      "source": "galaxyspace:fuel_generator",
+      "meta": 0,
+      "class": "BlockFuelGenerator",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "gas_generator",
+      "source": "galaxyspace:gas_generator",
+      "meta": 0,
+      "class": "BlockGasGenerator",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "wind_generator",
+      "source": "galaxyspace:wind_generator",
+      "meta": 0,
+      "class": "BlockWindGenerator",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "advanced_wind_generator",
+      "source": "galaxyspace:adv_wind_generator",
+      "meta": 0,
+      "class": "BlockAdvWindGenerator",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "solar_wind_panel",
+      "source": "galaxyspace:solarwind_panel",
+      "meta": 0,
+      "class": "BlockSolarWindPanel",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "modern_solar_panel",
+      "source": "galaxyspace:modern_solarpanel",
+      "meta": 0,
+      "class": "BlockModernSolarPanel",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "universal_recycler",
+      "source": "galaxyspace:universal_recycler",
+      "meta": 0,
+      "class": "BlockUniversalRecycler",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "rocket_assembler",
+      "source": "galaxyspace:rocket_assembler",
+      "meta": 0,
+      "class": "BlockRocketAssembler",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "liquid_extractor",
+      "source": "galaxyspace:liquid_extractor",
+      "meta": 0,
+      "class": "BlockLiquidExtractor",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "liquid_separator",
+      "source": "galaxyspace:liquid_separator",
+      "meta": 0,
+      "class": "BlockLiquidSeparator",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "gas_collector",
+      "source": "galaxyspace:gas_collector",
+      "meta": 0,
+      "class": "BlockGasCollector",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "gas_burner",
+      "source": "galaxyspace:gas_burner",
+      "meta": 0,
+      "class": "BlockGasBurner",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "hydroponic_base",
+      "source": "galaxyspace:hydroponic_base",
+      "meta": 0,
+      "class": "BlockHydroponicBase",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "hydroponic_farm",
+      "source": "galaxyspace:hydroponic_farm",
+      "meta": 0,
+      "class": "BlockHydroponicFarm",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "radiation_stabiliser",
+      "source": "galaxyspace:radiation_stabiliser",
+      "meta": 0,
+      "class": "BlockRadiationStabiliser",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "modification_table",
+      "source": "galaxyspace:modification_table",
+      "meta": 0,
+      "class": "BlockModificationTable",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "panel_controller",
+      "source": "galaxyspace:panel_controller",
+      "meta": 0,
+      "class": "BlockPanelController",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "planet_shield",
+      "source": "galaxyspace:planet_shield",
+      "meta": 0,
+      "class": "BlockPlanetShield",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "modern_storage_module",
+      "source": "galaxyspace:modern_storage_module",
+      "meta": 0,
+      "class": "BlockModernStorageModule",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "advanced_oxygen_storage_module",
+      "source": "galaxyspace:oxygen_storage_module_1",
+      "meta": 0,
+      "class": "BlockOxygenStorageModule",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "gravitation_module",
+      "source": "galaxyspace:gravitation_module",
+      "meta": 0,
+      "class": "BlockGravitationModule",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "energy_pad",
+      "source": "galaxyspace:energy_pad",
+      "meta": 0,
+      "class": "BlockEnergyPad",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "single_solar_panel",
+      "source": "galaxyspace:single_solarpanel",
+      "meta": 0,
+      "class": "BlockSingleSolarPanel",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "modern_single_solar_panel",
+      "source": "galaxyspace:modern_single_solarpanel",
+      "meta": 0,
+      "class": "BlockSingleSolarPanel",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "advanced_landing_pad",
+      "source": "galaxyspace:advanced_landing_pad",
+      "meta": 0,
+      "class": "BlockAdvancedLandingPad",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "advanced_landing_pad_full",
+      "source": "galaxyspace:advanced_landing_pad_full",
+      "meta": 0,
+      "class": "BlockAdvancedLandingPadFull",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "advanced_landing_pad_part",
+      "source": "galaxyspace:fake_block",
+      "meta": 0,
+      "class": "GSBlockMulti",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "cobalt_ore",
+      "source": "galaxyspace:gsores",
+      "meta": 0,
+      "class": "BlockOres",
+      "todo": []
+    },
+    {
+      "id": "nickel_ore",
+      "source": "galaxyspace:gsores",
+      "meta": 1,
+      "class": "BlockOres",
+      "todo": []
+    },
+    {
+      "id": "uranium_ore",
+      "source": "galaxyspace:gsores",
+      "meta": 2,
+      "class": "BlockOres",
+      "todo": []
+    },
+    {
+      "id": "cobalt_block",
+      "source": "galaxyspace:blocksmetals",
+      "meta": 0,
+      "class": "BlockMetals",
+      "todo": []
+    },
+    {
+      "id": "nickel_block",
+      "source": "galaxyspace:blocksmetals",
+      "meta": 1,
+      "class": "BlockMetals",
+      "todo": []
+    },
+    {
+      "id": "magnesium_block",
+      "source": "galaxyspace:blocksmetals",
+      "meta": 2,
+      "class": "BlockMetals",
+      "todo": []
+    },
+    {
+      "id": "cobalt_decoration_block_1",
+      "source": "galaxyspace:decoblocks",
+      "meta": 0,
+      "class": "BlockDecoMetals",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_block_1",
+      "source": "galaxyspace:decoblocks",
+      "meta": 1,
+      "class": "BlockDecoMetals",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_block_1",
+      "source": "galaxyspace:decoblocks",
+      "meta": 2,
+      "class": "BlockDecoMetals",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_block_1",
+      "source": "galaxyspace:decoblocks",
+      "meta": 3,
+      "class": "BlockDecoMetals",
+      "todo": []
+    },
+    {
+      "id": "cobalt_decoration_block_2",
+      "source": "galaxyspace:decoblocks",
+      "meta": 4,
+      "class": "BlockDecoMetals",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_block_2",
+      "source": "galaxyspace:decoblocks",
+      "meta": 5,
+      "class": "BlockDecoMetals",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_block_2",
+      "source": "galaxyspace:decoblocks",
+      "meta": 6,
+      "class": "BlockDecoMetals",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_block_2",
+      "source": "galaxyspace:decoblocks",
+      "meta": 7,
+      "class": "BlockDecoMetals",
+      "todo": []
+    },
+    {
+      "id": "aluminum_decoration_block_1",
+      "source": "galaxyspace:decoblocks",
+      "meta": 8,
+      "class": "BlockDecoMetals",
+      "todo": []
+    },
+    {
+      "id": "aluminum_decoration_block_2",
+      "source": "galaxyspace:decoblocks",
+      "meta": 9,
+      "class": "BlockDecoMetals",
+      "todo": []
+    },
+    {
+      "id": "basic_machine_frame",
+      "source": "galaxyspace:machineframes",
+      "meta": 0,
+      "class": "BlockMachineFrames",
+      "todo": []
+    },
+    {
+      "id": "advanced_machine_frame",
+      "source": "galaxyspace:machineframes",
+      "meta": 1,
+      "class": "BlockMachineFrames",
+      "todo": []
+    },
+    {
+      "id": "modern_machine_frame",
+      "source": "galaxyspace:machineframes",
+      "meta": 2,
+      "class": "BlockMachineFrames",
+      "todo": []
+    },
+    {
+      "id": "oxygen_ice",
+      "source": "galaxyspace:surface_ice",
+      "meta": 0,
+      "class": "BlockSurfaceIce",
+      "todo": []
+    },
+    {
+      "id": "nitrogen_ice",
+      "source": "galaxyspace:surface_ice",
+      "meta": 1,
+      "class": "BlockSurfaceIce",
+      "todo": []
+    },
+    {
+      "id": "methane_ice",
+      "source": "galaxyspace:surface_ice",
+      "meta": 2,
+      "class": "BlockSurfaceIce",
+      "todo": []
+    },
+    {
+      "id": "hydrogen_ice",
+      "source": "galaxyspace:surface_ice",
+      "meta": 3,
+      "class": "BlockSurfaceIce",
+      "todo": []
+    },
+    {
+      "id": "dry_ice",
+      "source": "galaxyspace:surface_ice",
+      "meta": 4,
+      "class": "BlockSurfaceIce",
+      "todo": []
+    },
+    {
+      "id": "dry_leaves",
+      "source": "galaxyspace:dry_leaves",
+      "meta": 0,
+      "class": "BlockDryLeaves",
+      "todo": []
+    },
+    {
+      "id": "futuristic_glass",
+      "source": "galaxyspace:futureglass_none",
+      "meta": 0,
+      "class": "BlockFutureGlass",
+      "todo": []
+    },
+    {
+      "id": "black_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 0,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "red_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 1,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "green_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 2,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "brown_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 3,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "blue_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 4,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "purple_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 5,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "cyan_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 6,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "light_gray_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 7,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "gray_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 8,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "pink_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 9,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "lime_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 10,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "yellow_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 11,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "light_blue_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 12,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "magenta_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 13,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "orange_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 14,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    },
+    {
+      "id": "white_futuristic_glass",
+      "source": "galaxyspace:futureglass",
+      "meta": 15,
+      "class": "BlockFutureGlasses",
+      "todo": []
+    }
+  ],
+  "items": []
+}

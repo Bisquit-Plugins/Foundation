@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/overworld/machine",
+    "down": "bisquitspace:block/overworld/machine",
+    "up": "bisquitspace:block/overworld/machine",
+    "north": "bisquitspace:block/overworld/panel_controller",
+    "east": "bisquitspace:block/overworld/machine",
+    "south": "bisquitspace:block/overworld/machine_output",
+    "west": "bisquitspace:block/overworld/machine"
+  }
+}

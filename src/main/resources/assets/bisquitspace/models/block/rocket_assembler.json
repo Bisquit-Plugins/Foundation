@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/machine",
+    "down": "bisquitspace:block/machine",
+    "up": "bisquitspace:block/machine",
+    "north": "bisquitspace:block/overworld/rocket_assembler",
+    "east": "bisquitspace:block/machine_input",
+    "south": "bisquitspace:block/overworld/rocket_assembler",
+    "west": "bisquitspace:block/machine"
+  }
+}

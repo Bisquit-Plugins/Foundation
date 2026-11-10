@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/advanced/machine",
+    "down": "bisquitspace:block/advanced/machine_input",
+    "up": "bisquitspace:block/overworld/gas_collector_top",
+    "north": "bisquitspace:block/overworld/gas_collector",
+    "east": "bisquitspace:block/advanced/machine",
+    "south": "bisquitspace:block/overworld/gas_collector",
+    "west": "bisquitspace:block/overworld/machine_advanced_water_output"
+  }
+}
