@@ -1,0 +1,23 @@
+{
+  "entity.bisquitspace.alien_villager": "Aldeano alien",
+  "entity.bisquitspace.astro_wolf": "Astrolobo",
+  "entity.bisquitspace.slimeling": "Slimeling",
+  "gui.message.breed.name": "Criar",
+  "gui.message.grow.name": "Crecer",
+  "gui.message.heal.name": "Curar",
+  "gui.message.strengthen.name": "Fortalecer",
+  "gui.message.thermal_status.name": "Control térmico",
+  "gui.message.unnamed.name": "Sin nombre",
+  "gui.oxygen_storage.desc.1": "Oxígeno",
+  "gui.slimeling.button.follow": "Seguir",
+  "gui.slimeling.button.sit": "Sentar",
+  "gui.slimeling.chat.wrong_player": "¡Este es mi slimeling!",
+  "gui.slimeling.damage": "Daño de ataque",
+  "gui.slimeling.following": "Siguiendo",
+  "gui.slimeling.food": "Comida favorita",
+  "gui.slimeling.kills": "Asesinatos",
+  "gui.slimeling.name": "Nombre",
+  "gui.slimeling.owner": "Dueño",
+  "gui.slimeling.scale": "Tamaño",
+  "gui.slimeling.sitting": "Sentando"
+}

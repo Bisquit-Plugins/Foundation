@@ -1,0 +1,23 @@
+{
+  "container.slimeling_inventory.name": "Інвентар слаймлінга",
+  "entity.bisquitspace.alien_villager": "Інопланетний житель",
+  "entity.bisquitspace.slimeling": "Слаймлінг",
+  "gui.message.breed.name": "Розмножувати",
+  "gui.message.grow.name": "Рости",
+  "gui.message.heal.name": "лікувати",
+  "gui.message.strengthen.name": "зміцнювати",
+  "gui.message.thermal_status.name": "Тепловий контроль",
+  "gui.message.unnamed.name": "Без імені",
+  "gui.oxygen_storage.desc.1": "Кисень",
+  "gui.slimeling.button.follow": "Йди",
+  "gui.slimeling.button.sit": "Сиди",
+  "gui.slimeling.chat.wrong_player": "Це не мій слаймлінг !",
+  "gui.slimeling.damage": "Втрати",
+  "gui.slimeling.following": "Слідує",
+  "gui.slimeling.food": "Улюблена їжа",
+  "gui.slimeling.kills": "Вбивств",
+  "gui.slimeling.name": "Ім'я",
+  "gui.slimeling.owner": "Власник",
+  "gui.slimeling.scale": "Розмір",
+  "gui.slimeling.sitting": "Сидить"
+}

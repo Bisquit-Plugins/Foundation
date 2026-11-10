@@ -1,0 +1,22 @@
+{
+  "entity.bisquitspace.alien_villager": "Utomjordisk bybo",
+  "entity.bisquitspace.slimeling": "Slemvarelse",
+  "gui.message.breed.name": "Avla",
+  "gui.message.grow.name": "Väx",
+  "gui.message.heal.name": "Hela",
+  "gui.message.strengthen.name": "Stärk",
+  "gui.message.thermal_status.name": "Thermal Control ##NEEDS TRANSLATE##",
+  "gui.message.unnamed.name": "Odöpt",
+  "gui.oxygen_storage.desc.1": "Mängd",
+  "gui.slimeling.button.follow": "Följ",
+  "gui.slimeling.button.sit": "Sitt",
+  "gui.slimeling.chat.wrong_player": "Detta är inte min slemvarelse!",
+  "gui.slimeling.damage": "Attackskada",
+  "gui.slimeling.following": "Följer",
+  "gui.slimeling.food": "Favoritmat",
+  "gui.slimeling.kills": "Dräpta",
+  "gui.slimeling.name": "Namn",
+  "gui.slimeling.owner": "Ägare",
+  "gui.slimeling.scale": "Storlek",
+  "gui.slimeling.sitting": "Sitter"
+}
