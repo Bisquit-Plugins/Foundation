@@ -74,7 +74,7 @@ object GsDecoration : ContentModule("gs_decoration") {
                 .isValidSpawn { _, _, _, _ -> false }.isRedstoneConductor { _, _, _ -> false }
                 .isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _ -> false },
         )
-    }.dropsNothing().tag(Tags.Blocks.GLASS_BLOCKS).itemTag(Tags.Items.GLASS_BLOCKS)
+    }.dropsWithSilkTouch().tag(Tags.Blocks.GLASS_BLOCKS).itemTag(Tags.Items.GLASS_BLOCKS)
 
     val FUTURISTIC_GLASS = glass("futuristic_glass")
     val COLORED_FUTURISTIC_GLASS = listOf(

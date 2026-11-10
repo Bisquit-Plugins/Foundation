@@ -1,0 +1,72 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/armor/jetpack"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/armor/spacesuit"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/buggy_main"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/buggy_storage"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/buggy_wheels"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/cargo_rocket"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/flag0"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/frequency_module"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/hydroponic_farm"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/mars_rover"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/modern_solarpanel"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/rocket_t1"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/rocket_tier_4"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/rocket_tier_4_launch"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/rocket_tier_5"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/rocket_tier_6"
+    },
+    {
+      "type": "single",
+      "resource": "bisquitspace:model/windmill_straight"
+    }
+  ]
+}

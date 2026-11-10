@@ -109,7 +109,9 @@ object DataGen {
                 Drops.Self -> dropSelf(block)
                 Drops.Nothing -> Unit
                 is Drops.Other -> dropOther(block, drops.item.get())
+                Drops.SilkTouchOnly -> dropWhenSilkTouch(block)
                 is Drops.Custom -> add(block, drops.table(block))
+                is Drops.WithLookup -> add(block, drops.table(block, lookup))
                 is Drops.Ore -> add(block, ore(block, drops))
             }
         }

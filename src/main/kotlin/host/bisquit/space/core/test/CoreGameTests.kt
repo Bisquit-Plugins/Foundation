@@ -5,6 +5,7 @@ import host.bisquit.space.content.Modules
 import host.bisquit.space.core.registry.Drops
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.world.item.Items
 import net.minecraft.world.level.storage.loot.LootTable
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
@@ -26,6 +27,21 @@ object CoreGameTests {
             .filter { it.drops != Drops.Nothing && tables.getLootTable(it.get().lootTable) === LootTable.EMPTY }
             .map { it.id.path }
         helper.assertTrue(missing.isEmpty(), "Blocks without a loot table (run ./gradlew runData): $missing")
+        helper.succeed()
+    }
+
+    /** Drops that name another group's item by id resolve to air when the id is wrong. */
+    @GameTest(template = EMPTY)
+    @JvmStatic
+    fun everyDropReferenceResolves(helper: GameTestHelper) {
+        val broken = Modules.all.flatMap { it.blocks }.filter { entry ->
+            when (val drops = entry.drops) {
+                is Drops.Ore -> drops.item.get().asItem() === Items.AIR
+                is Drops.Other -> drops.item.get().asItem() === Items.AIR
+                else -> false
+            }
+        }.map { it.id.path }
+        helper.assertTrue(broken.isEmpty(), "Blocks whose drop item does not exist: $broken")
         helper.succeed()
     }
 }

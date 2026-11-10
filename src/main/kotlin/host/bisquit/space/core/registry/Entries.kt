@@ -1,5 +1,6 @@
 package host.bisquit.space.core.registry
 
+import net.minecraft.core.HolderLookup
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.BlockTags
 import net.minecraft.tags.TagKey
@@ -36,7 +37,13 @@ sealed interface Drops {
     /** Drops another item or block instead of itself. */
     class Other(val item: Supplier<out ItemLike>) : Drops
 
+    /** Drops nothing unless mined with silk touch, like glass. */
+    data object SilkTouchOnly : Drops
+
     class Custom(val table: (Block) -> LootTable.Builder) : Drops
+
+    /** Like [Custom], with registry access for enchantment and other holder lookups. */
+    class WithLookup(val table: (Block, HolderLookup.Provider) -> LootTable.Builder) : Drops
 }
 
 /**
@@ -58,6 +65,7 @@ class BlockEntry<T : Block>(val holder: DeferredBlock<T>, val item: DeferredItem
     fun dropsNothing() = drops(Drops.Nothing)
     fun dropsOre(item: Supplier<out ItemLike>, min: Float = 1f, max: Float = 1f) = drops(Drops.Ore(item, min, max))
     fun dropsOther(item: Supplier<out ItemLike>) = drops(Drops.Other(item))
+    fun dropsWithSilkTouch() = drops(Drops.SilkTouchOnly)
 
     fun tag(vararg tags: TagKey<Block>) = apply { this.tags += tags }
     fun itemTag(vararg tags: TagKey<Item>) = apply { itemTags += tags }
