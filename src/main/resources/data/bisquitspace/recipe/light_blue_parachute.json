@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:light_blue_parachute",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:light_blue_dye"
+    },
+    {
+      "item": "bisquitspace:parachute"
+    }
+  ]
+}

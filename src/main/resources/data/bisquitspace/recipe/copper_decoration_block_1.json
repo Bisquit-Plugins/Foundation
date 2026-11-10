@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:copper_decoration_block_1",
+    "count": 4
+  },
+  "pattern": [
+    "YY ",
+    "YYX",
+    "   "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/copper"
+    },
+    "Y": [
+      {
+        "item": "minecraft:andesite"
+      },
+      {
+        "item": "minecraft:diorite"
+      },
+      {
+        "item": "minecraft:granite"
+      },
+      {
+        "item": "minecraft:polished_andesite"
+      },
+      {
+        "item": "minecraft:polished_diorite"
+      },
+      {
+        "item": "minecraft:polished_granite"
+      },
+      {
+        "item": "minecraft:stone"
+      }
+    ]
+  }
+}

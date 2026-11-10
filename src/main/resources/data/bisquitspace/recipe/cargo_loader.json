@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:cargo_loader",
+    "count": 1
+  },
+  "pattern": [
+    "XWX",
+    "YZY",
+    "XXX"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:hopper"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "tag": "c:plates/aluminum"
+    },
+    "Z": {
+      "item": "minecraft:chest"
+    }
+  }
+}

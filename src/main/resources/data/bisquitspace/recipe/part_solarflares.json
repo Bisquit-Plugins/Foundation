@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:part_solarflares",
+    "count": 1
+  },
+  "pattern": [
+    "X  ",
+    "YX ",
+    "VZX"
+  ],
+  "key": {
+    "Y": {
+      "tag": "c:plates/steel"
+    },
+    "X": {
+      "item": "bisquitspace:steel_pole"
+    },
+    "V": {
+      "item": "bisquitspace:single_solar_module"
+    },
+    "Z": {
+      "tag": "c:plates/iron"
+    }
+  }
+}

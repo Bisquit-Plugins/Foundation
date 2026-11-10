@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:solar_wind_panel",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "XZX",
+    "VWV"
+  ],
+  "key": {
+    "V": {
+      "item": "bisquitspace:aluminum_wire"
+    },
+    "W": {
+      "item": "bisquitspace:basic_machine_frame"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "item": "bisquitspace:solarflares"
+    },
+    "Z": {
+      "item": "bisquitspace:steel_pole"
+    }
+  }
+}

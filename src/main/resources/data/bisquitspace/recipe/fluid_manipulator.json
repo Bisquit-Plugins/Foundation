@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:fluid_manipulator",
+    "count": 1
+  },
+  "pattern": [
+    "MXM",
+    "SWS",
+    "MXM"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:slime_balls"
+    },
+    "W": {
+      "item": "bisquitspace:advanced_wafer"
+    },
+    "X": {
+      "item": "bisquitspace:oxygen_fan"
+    },
+    "M": {
+      "item": "bisquitspace:meteoric_iron_ingot"
+    }
+  }
+}

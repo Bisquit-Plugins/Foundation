@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:liquid_extractor",
+    "count": 1
+  },
+  "pattern": [
+    "XZX",
+    "MCM",
+    "VBV"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Z": {
+      "item": "bisquitspace:fluid_tank"
+    },
+    "M": {
+      "item": "bisquitspace:heavy_aluminum_wire"
+    },
+    "C": {
+      "item": "bisquitspace:basic_machine_frame"
+    },
+    "V": {
+      "item": "bisquitspace:advanced_wafer"
+    },
+    "B": {
+      "item": "bisquitspace:fluid_pipe"
+    }
+  }
+}

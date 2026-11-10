@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:frequency_module",
+    "count": 1
+  },
+  "pattern": [
+    " X ",
+    "YUY",
+    "ZWZ"
+  ],
+  "key": {
+    "U": {
+      "item": "minecraft:repeater"
+    },
+    "W": {
+      "tag": "bisquitspace:wafer_basic"
+    },
+    "X": {
+      "tag": "c:plates/aluminum"
+    },
+    "Y": {
+      "tag": "c:plates/iron"
+    },
+    "Z": {
+      "tag": "c:dusts/redstone"
+    }
+  }
+}

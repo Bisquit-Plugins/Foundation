@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:license_t6",
+    "count": 1
+  },
+  "pattern": [
+    "XY ",
+    "   ",
+    "   "
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:blank_schematic"
+    },
+    "Y": [
+      {
+        "item": "bisquitspace:rocket_tier_5"
+      },
+      {
+        "item": "bisquitspace:rocket_tier_5_inventory_27"
+      },
+      {
+        "item": "bisquitspace:rocket_tier_5_inventory_36"
+      },
+      {
+        "item": "bisquitspace:rocket_tier_5_inventory_54"
+      },
+      {
+        "item": "bisquitspace:rocket_tier_5_prefueled"
+      }
+    ]
+  }
+}

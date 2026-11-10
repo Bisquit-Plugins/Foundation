@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:electric_compressor",
+    "count": 1
+  },
+  "pattern": [
+    "WXW",
+    "WYW",
+    "VZV"
+  ],
+  "key": {
+    "V": {
+      "item": "bisquitspace:aluminum_wire"
+    },
+    "W": {
+      "tag": "c:plates/steel"
+    },
+    "X": {
+      "item": "minecraft:anvil"
+    },
+    "Y": {
+      "tag": "c:plates/bronze"
+    },
+    "Z": {
+      "tag": "bisquitspace:wafer_advanced"
+    }
+  }
+}

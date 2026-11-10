@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:desh_sword",
+    "count": 1
+  },
+  "pattern": [
+    "X",
+    "X",
+    "Y"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:desh_ingot"
+    },
+    "Y": {
+      "item": "bisquitspace:desh_stick"
+    }
+  }
+}

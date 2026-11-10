@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:barnarda_c_oak_planks",
+    "count": 4
+  },
+  "pattern": [
+    "X"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:barnarda_c_test_log"
+    }
+  }
+}

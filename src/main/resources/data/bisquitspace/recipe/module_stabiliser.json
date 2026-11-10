@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:module_stabiliser",
+    "count": 1
+  },
+  "pattern": [
+    " Z ",
+    "XYX",
+    "BCB"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:heavy_aluminum_wire"
+    },
+    "Y": {
+      "item": "bisquitspace:module_base"
+    },
+    "Z": {
+      "item": "bisquitspace:dolomite_crystal"
+    },
+    "C": {
+      "item": "bisquitspace:unknow_crystal"
+    },
+    "B": {
+      "tag": "c:ingots/magnesium"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:lunar_sapphire",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "bisquitspace:moon_sapphire_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

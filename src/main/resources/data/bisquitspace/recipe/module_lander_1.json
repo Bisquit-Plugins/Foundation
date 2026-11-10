@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:module_lander_1",
+    "count": 1
+  },
+  "pattern": [
+    "ZXX",
+    "XYV",
+    "BNB"
+  ],
+  "key": {
+    "Z": {
+      "item": "bisquitspace:frequency_module"
+    },
+    "X": {
+      "item": "bisquitspace:compressed_steel"
+    },
+    "Y": {
+      "item": "bisquitspace:buggy_seat"
+    },
+    "V": {
+      "item": "bisquitspace:compressed_copper"
+    },
+    "B": {
+      "item": "bisquitspace:steel_pole"
+    },
+    "N": {
+      "item": "bisquitspace:tier_1_rocket_engine"
+    }
+  }
+}

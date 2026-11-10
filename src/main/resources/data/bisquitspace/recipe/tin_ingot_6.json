@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:tin_ingot",
+    "count": 3
+  },
+  "ingredient": {
+    "item": "bisquitspace:tin_canister"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

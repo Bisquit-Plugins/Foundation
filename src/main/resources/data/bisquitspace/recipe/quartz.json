@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "minecraft:quartz",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "bisquitspace:venus_quartz_ore"
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}

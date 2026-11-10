@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:meteoric_iron_ingot",
+    "count": 9
+  },
+  "pattern": [
+    "X"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:meteoric_iron_block"
+    }
+  }
+}

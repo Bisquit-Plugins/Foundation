@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:nose_cone",
+    "count": 1
+  },
+  "pattern": [
+    " Y ",
+    " X ",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:heavy_plating"
+    },
+    "Y": {
+      "item": "minecraft:redstone_torch"
+    }
+  }
+}

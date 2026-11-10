@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:square_lighting_panel",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "XYX",
+    "XZX"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:glass_pane"
+    },
+    "Y": {
+      "item": "bisquitspace:glowstone_torch"
+    },
+    "Z": {
+      "tag": "c:plates/steel"
+    }
+  }
+}

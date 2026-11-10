@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:advanced_solar_panel",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "XZX",
+    "VWV"
+  ],
+  "key": {
+    "V": {
+      "item": "bisquitspace:heavy_aluminum_wire"
+    },
+    "W": {
+      "tag": "bisquitspace:wafer_advanced"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "item": "bisquitspace:full_solar_panel"
+    },
+    "Z": {
+      "item": "bisquitspace:steel_pole"
+    }
+  }
+}

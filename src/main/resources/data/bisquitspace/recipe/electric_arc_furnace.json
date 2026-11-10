@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:electric_arc_furnace",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "XZX",
+    "WYW"
+  ],
+  "key": {
+    "W": {
+      "item": "bisquitspace:meteoric_iron_ingot"
+    },
+    "X": {
+      "item": "bisquitspace:heavy_plating"
+    },
+    "Y": {
+      "tag": "bisquitspace:wafer_advanced"
+    },
+    "Z": {
+      "item": "bisquitspace:electric_furnace"
+    }
+  }
+}

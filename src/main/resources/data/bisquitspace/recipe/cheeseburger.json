@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:cheeseburger",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "bisquitspace:cheese_slice"
+    },
+    {
+      "item": "bisquitspace:cooked_beef_patty"
+    },
+    {
+      "item": "bisquitspace:burger_bun"
+    }
+  ]
+}

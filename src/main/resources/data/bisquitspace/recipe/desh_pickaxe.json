@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:desh_pickaxe",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    " Y ",
+    " Y "
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:desh_ingot"
+    },
+    "Y": {
+      "item": "bisquitspace:desh_stick"
+    }
+  }
+}

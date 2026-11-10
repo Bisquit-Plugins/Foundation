@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:modern_machine_frame",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "WVW",
+    "XYX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/magnesium"
+    },
+    "Y": {
+      "item": "bisquitspace:wafer_modern"
+    },
+    "W": {
+      "item": "bisquitspace:heavy_aluminum_wire"
+    },
+    "V": {
+      "item": "bisquitspace:advanced_machine_frame"
+    }
+  }
+}

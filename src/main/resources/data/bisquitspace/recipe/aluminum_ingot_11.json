@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:aluminum_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "bisquitspace:europa_aluminum_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

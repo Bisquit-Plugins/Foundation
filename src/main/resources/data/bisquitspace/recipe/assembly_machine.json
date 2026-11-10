@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:assembly_machine",
+    "count": 1
+  },
+  "pattern": [
+    "VWV",
+    "XYX",
+    "ZWC"
+  ],
+  "key": {
+    "V": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "bisquitspace:aluminum_wire"
+    },
+    "X": {
+      "item": "bisquitspace:basic_wafer"
+    },
+    "Y": {
+      "item": "minecraft:crafting_table"
+    },
+    "Z": {
+      "item": "bisquitspace:compressor"
+    },
+    "C": {
+      "item": "bisquitspace:circuit_fabricator"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:cobalt_spade",
+    "count": 1
+  },
+  "pattern": [
+    " X ",
+    " Y ",
+    " Y "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:ingots/cobalt"
+    },
+    "Y": {
+      "tag": "c:rods/wooden"
+    }
+  }
+}

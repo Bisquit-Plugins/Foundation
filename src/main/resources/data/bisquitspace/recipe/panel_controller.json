@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:panel_controller",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "ZCV",
+    "NBN"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/titanium"
+    },
+    "B": {
+      "item": "bisquitspace:dolomite_crystal"
+    },
+    "C": {
+      "item": "bisquitspace:modern_machine_frame"
+    },
+    "N": {
+      "item": "bisquitspace:heavy_aluminum_wire"
+    },
+    "Z": {
+      "item": "bisquitspace:wafer_modern"
+    },
+    "V": {
+      "item": "bisquitspace:display_screen"
+    }
+  }
+}
