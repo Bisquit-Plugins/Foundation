@@ -1,0 +1,55 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bisquitspace:models/obj/buggy_inv.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "gui_light": "front",
+  "textures": {
+    "particle": "bisquitspace:model/buggy_main"
+  },
+  "transform": {
+    "translation": [
+      0.5,
+      0.228093,
+      0.442716
+    ],
+    "scale": [
+      0.09972324583209465,
+      0.09972324583209465,
+      0.09972324583209465
+    ],
+    "origin": [
+      -0.5,
+      -0.5,
+      -0.5
+    ]
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    }
+  },
+  "visibility": {
+    "CargoLeft": false,
+    "CargoMid": false,
+    "CargoRight": false
+  }
+}

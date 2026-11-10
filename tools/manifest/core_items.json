@@ -1,0 +1,930 @@
+{
+  "blocks": [],
+  "items": [
+    {
+      "id": "single_solar_module",
+      "source": "galacticraftcore:basic_item",
+      "meta": 0,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "full_solar_panel",
+      "source": "galacticraftcore:basic_item",
+      "meta": 1,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "raw_silicon",
+      "source": "galacticraftcore:basic_item",
+      "meta": 2,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "copper_ingot",
+      "source": "galacticraftcore:basic_item",
+      "meta": 3,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "tin_ingot",
+      "source": "galacticraftcore:basic_item",
+      "meta": 4,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "aluminum_ingot",
+      "source": "galacticraftcore:basic_item",
+      "meta": 5,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "compressed_copper",
+      "source": "galacticraftcore:basic_item",
+      "meta": 6,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "compressed_tin",
+      "source": "galacticraftcore:basic_item",
+      "meta": 7,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "compressed_aluminum",
+      "source": "galacticraftcore:basic_item",
+      "meta": 8,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "compressed_steel",
+      "source": "galacticraftcore:basic_item",
+      "meta": 9,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "compressed_bronze",
+      "source": "galacticraftcore:basic_item",
+      "meta": 10,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "compressed_iron",
+      "source": "galacticraftcore:basic_item",
+      "meta": 11,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "solar_wafer",
+      "source": "galacticraftcore:basic_item",
+      "meta": 12,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "basic_wafer",
+      "source": "galacticraftcore:basic_item",
+      "meta": 13,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "advanced_wafer",
+      "source": "galacticraftcore:basic_item",
+      "meta": 14,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "frequency_module",
+      "source": "galacticraftcore:basic_item",
+      "meta": 19,
+      "class": "ItemBasic",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "ambient_thermal_controller",
+      "source": "galacticraftcore:basic_item",
+      "meta": 20,
+      "class": "ItemBasic",
+      "todo": []
+    },
+    {
+      "id": "meteoric_iron_ingot",
+      "source": "galacticraftcore:item_basic_moon",
+      "meta": 0,
+      "class": "ItemMoon",
+      "todo": []
+    },
+    {
+      "id": "compressed_meteoric_iron",
+      "source": "galacticraftcore:item_basic_moon",
+      "meta": 1,
+      "class": "ItemMoon",
+      "todo": []
+    },
+    {
+      "id": "lunar_sapphire",
+      "source": "galacticraftcore:item_basic_moon",
+      "meta": 2,
+      "class": "ItemMoon",
+      "todo": []
+    },
+    {
+      "id": "raw_meteoric_iron",
+      "source": "galacticraftcore:meteoric_iron_raw",
+      "meta": 0,
+      "class": "ItemMeteoricIron",
+      "todo": []
+    },
+    {
+      "id": "tin_canister",
+      "source": "galacticraftcore:canister",
+      "meta": 0,
+      "class": "ItemCanister",
+      "todo": []
+    },
+    {
+      "id": "copper_canister",
+      "source": "galacticraftcore:canister",
+      "meta": 1,
+      "class": "ItemCanister",
+      "todo": []
+    },
+    {
+      "id": "oxygen_vent",
+      "source": "galacticraftcore:air_vent",
+      "meta": 0,
+      "class": "ItemBase",
+      "todo": []
+    },
+    {
+      "id": "oxygen_fan",
+      "source": "galacticraftcore:air_fan",
+      "meta": 0,
+      "class": "ItemBase",
+      "todo": []
+    },
+    {
+      "id": "oxygen_concentrator",
+      "source": "galacticraftcore:oxygen_concentrator",
+      "meta": 0,
+      "class": "ItemBase",
+      "todo": []
+    },
+    {
+      "id": "heavy_plating",
+      "source": "galacticraftcore:heavy_plating",
+      "meta": 0,
+      "class": "ItemBase",
+      "todo": []
+    },
+    {
+      "id": "rocket_fins",
+      "source": "galacticraftcore:rocket_fins",
+      "meta": 0,
+      "class": "ItemBase",
+      "todo": []
+    },
+    {
+      "id": "nose_cone",
+      "source": "galacticraftcore:nose_cone",
+      "meta": 0,
+      "class": "ItemBase",
+      "todo": []
+    },
+    {
+      "id": "sensor_lens",
+      "source": "galacticraftcore:sensor_lens",
+      "meta": 0,
+      "class": "ItemBase",
+      "todo": []
+    },
+    {
+      "id": "steel_pole",
+      "source": "galacticraftcore:steel_pole",
+      "meta": 0,
+      "class": "ItemBase",
+      "todo": []
+    },
+    {
+      "id": "canvas",
+      "source": "galacticraftcore:canvas",
+      "meta": 0,
+      "class": "ItemBase",
+      "todo": []
+    },
+    {
+      "id": "tier_1_rocket_engine",
+      "source": "galacticraftcore:engine",
+      "meta": 0,
+      "class": "ItemRocketEngineGC",
+      "todo": []
+    },
+    {
+      "id": "tier_1_booster",
+      "source": "galacticraftcore:engine",
+      "meta": 1,
+      "class": "ItemRocketEngineGC",
+      "todo": []
+    },
+    {
+      "id": "buggy_wheel",
+      "source": "galacticraftcore:buggymat",
+      "meta": 0,
+      "class": "ItemBuggyMaterial",
+      "todo": []
+    },
+    {
+      "id": "buggy_seat",
+      "source": "galacticraftcore:buggymat",
+      "meta": 1,
+      "class": "ItemBuggyMaterial",
+      "todo": []
+    },
+    {
+      "id": "buggy_storage",
+      "source": "galacticraftcore:buggymat",
+      "meta": 2,
+      "class": "ItemBuggyMaterial",
+      "todo": []
+    },
+    {
+      "id": "dehydrated_apple",
+      "source": "galacticraftcore:food",
+      "meta": 0,
+      "class": "ItemFood",
+      "todo": []
+    },
+    {
+      "id": "dehydrated_carrot",
+      "source": "galacticraftcore:food",
+      "meta": 1,
+      "class": "ItemFood",
+      "todo": []
+    },
+    {
+      "id": "dehydrated_melon",
+      "source": "galacticraftcore:food",
+      "meta": 2,
+      "class": "ItemFood",
+      "todo": []
+    },
+    {
+      "id": "dehydrated_potato",
+      "source": "galacticraftcore:food",
+      "meta": 3,
+      "class": "ItemFood",
+      "todo": []
+    },
+    {
+      "id": "cheese_slice",
+      "source": "galacticraftcore:food",
+      "meta": 4,
+      "class": "ItemFood",
+      "todo": []
+    },
+    {
+      "id": "burger_bun",
+      "source": "galacticraftcore:food",
+      "meta": 5,
+      "class": "ItemFood",
+      "todo": []
+    },
+    {
+      "id": "raw_beef_patty",
+      "source": "galacticraftcore:food",
+      "meta": 6,
+      "class": "ItemFood",
+      "todo": []
+    },
+    {
+      "id": "cooked_beef_patty",
+      "source": "galacticraftcore:food",
+      "meta": 7,
+      "class": "ItemFood",
+      "todo": []
+    },
+    {
+      "id": "cheeseburger",
+      "source": "galacticraftcore:food",
+      "meta": 8,
+      "class": "ItemFood",
+      "todo": []
+    },
+    {
+      "id": "canned_beef",
+      "source": "galacticraftcore:food",
+      "meta": 9,
+      "class": "ItemFood",
+      "todo": []
+    },
+    {
+      "id": "cheese_curd",
+      "source": "galacticraftcore:cheese_curd",
+      "meta": 0,
+      "class": "ItemCheese",
+      "todo": []
+    },
+    {
+      "id": "steel_pickaxe",
+      "source": "galacticraftcore:steel_pickaxe",
+      "meta": 0,
+      "class": "ItemPickaxeGC",
+      "todo": []
+    },
+    {
+      "id": "steel_axe",
+      "source": "galacticraftcore:steel_axe",
+      "meta": 0,
+      "class": "ItemAxeGC",
+      "todo": []
+    },
+    {
+      "id": "steel_hoe",
+      "source": "galacticraftcore:steel_hoe",
+      "meta": 0,
+      "class": "ItemHoeGC",
+      "todo": []
+    },
+    {
+      "id": "steel_shovel",
+      "source": "galacticraftcore:steel_shovel",
+      "meta": 0,
+      "class": "ItemSpadeGC",
+      "todo": []
+    },
+    {
+      "id": "steel_sword",
+      "source": "galacticraftcore:steel_sword",
+      "meta": 0,
+      "class": "ItemSwordGC",
+      "todo": []
+    },
+    {
+      "id": "steel_helmet",
+      "source": "galacticraftcore:steel_helmet",
+      "meta": 0,
+      "class": "ItemArmorGC",
+      "todo": []
+    },
+    {
+      "id": "steel_chestplate",
+      "source": "galacticraftcore:steel_chestplate",
+      "meta": 0,
+      "class": "ItemArmorGC",
+      "todo": []
+    },
+    {
+      "id": "steel_leggings",
+      "source": "galacticraftcore:steel_leggings",
+      "meta": 0,
+      "class": "ItemArmorGC",
+      "todo": []
+    },
+    {
+      "id": "steel_boots",
+      "source": "galacticraftcore:steel_boots",
+      "meta": 0,
+      "class": "ItemArmorGC",
+      "todo": []
+    },
+    {
+      "id": "sensor_glasses",
+      "source": "galacticraftcore:sensor_glasses",
+      "meta": 0,
+      "class": "ItemSensorGlasses",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "oxygen_mask",
+      "source": "galacticraftcore:oxygen_mask",
+      "meta": 0,
+      "class": "ItemOxygenMask",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "oxygen_gear",
+      "source": "galacticraftcore:oxygen_gear",
+      "meta": 0,
+      "class": "ItemOxygenGear",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "light_oxygen_tank",
+      "source": "galacticraftcore:oxygen_tank_light_full",
+      "meta": 0,
+      "class": "ItemOxygenTank",
+      "todo": [
+        "behavior",
+        "fluid",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "medium_oxygen_tank",
+      "source": "galacticraftcore:oxygen_tank_med_full",
+      "meta": 0,
+      "class": "ItemOxygenTank",
+      "todo": [
+        "behavior",
+        "fluid",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "heavy_oxygen_tank",
+      "source": "galacticraftcore:oxygen_tank_heavy_full",
+      "meta": 0,
+      "class": "ItemOxygenTank",
+      "todo": [
+        "behavior",
+        "fluid",
+        "renderer",
+        "model"
+      ]
+    },
+    {
+      "id": "infinite_oxygen",
+      "source": "galacticraftcore:infinite_oxygen",
+      "meta": 0,
+      "class": "ItemCanisterOxygenInfinite",
+      "todo": [
+        "behavior",
+        "fluid"
+      ]
+    },
+    {
+      "id": "standard_wrench",
+      "source": "galacticraftcore:standard_wrench",
+      "meta": 0,
+      "class": "ItemUniversalWrench",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "oil_canister",
+      "source": "galacticraftcore:oil_canister_partial",
+      "meta": 0,
+      "class": "ItemOilCanister",
+      "todo": [
+        "behavior",
+        "fluid",
+        "model"
+      ]
+    },
+    {
+      "id": "fuel_canister",
+      "source": "galacticraftcore:fuel_canister_partial",
+      "meta": 0,
+      "class": "ItemFuelCanister",
+      "todo": [
+        "behavior",
+        "fluid",
+        "model"
+      ]
+    },
+    {
+      "id": "oil_bucket",
+      "source": "galacticraftcore:bucket_oil",
+      "meta": 0,
+      "class": "ItemBucketGC",
+      "todo": [
+        "behavior",
+        "fluid"
+      ]
+    },
+    {
+      "id": "fuel_bucket",
+      "source": "galacticraftcore:bucket_fuel",
+      "meta": 0,
+      "class": "ItemBucketGC",
+      "todo": [
+        "behavior",
+        "fluid"
+      ]
+    },
+    {
+      "id": "battery",
+      "source": "galacticraftcore:battery",
+      "meta": 0,
+      "class": "ItemBattery",
+      "notes": "Durability represents charge. The default charged battery stacks to 1; stacking discharged batteries to 4 needs the deferred charge behavior.",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "infinite_battery",
+      "source": "galacticraftcore:infinite_battery",
+      "meta": 0,
+      "class": "ItemBatteryInfinite",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "meteor_chunk",
+      "source": "galacticraftcore:meteor_chunk",
+      "meta": 0,
+      "class": "ItemMeteorChunk",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "hot_meteor_chunk",
+      "source": "galacticraftcore:meteor_chunk",
+      "meta": 1,
+      "class": "ItemMeteorChunk",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "tier_1_dungeon_key",
+      "source": "galacticraftcore:key",
+      "meta": 0,
+      "class": "ItemKey",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "buggy_schematic",
+      "source": "galacticraftcore:schematic",
+      "meta": 0,
+      "class": "ItemSchematic",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "tier_2_rocket_schematic",
+      "source": "galacticraftcore:schematic",
+      "meta": 1,
+      "class": "ItemSchematic",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "prelaunch_checklist",
+      "source": "galacticraftcore:prelaunch_checklist",
+      "meta": 0,
+      "class": "ItemPreLaunchChecklist",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "dungeon_finder",
+      "source": "galacticraftcore:dungeonfinder",
+      "meta": 0,
+      "class": "ItemBase",
+      "todo": [
+        "behavior",
+        "model"
+      ]
+    },
+    {
+      "id": "emergency_kit",
+      "source": "galacticraftcore:emergency_kit",
+      "meta": 0,
+      "class": "ItemEmergencyKit",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "tier_1_rocket",
+      "source": "galacticraftcore:rocket_t1",
+      "meta": 0,
+      "class": "ItemTier1Rocket",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "tier_1_rocket_18_cargo",
+      "source": "galacticraftcore:rocket_t1",
+      "meta": 1,
+      "class": "ItemTier1Rocket",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "tier_1_rocket_36_cargo",
+      "source": "galacticraftcore:rocket_t1",
+      "meta": 2,
+      "class": "ItemTier1Rocket",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "tier_1_rocket_54_cargo",
+      "source": "galacticraftcore:rocket_t1",
+      "meta": 3,
+      "class": "ItemTier1Rocket",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "prefueled_tier_1_rocket",
+      "source": "galacticraftcore:rocket_t1",
+      "meta": 4,
+      "class": "ItemTier1Rocket",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "buggy",
+      "source": "galacticraftcore:buggy",
+      "meta": 0,
+      "class": "ItemBuggy",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "buggy_18_cargo",
+      "source": "galacticraftcore:buggy",
+      "meta": 1,
+      "class": "ItemBuggy",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "buggy_36_cargo",
+      "source": "galacticraftcore:buggy",
+      "meta": 2,
+      "class": "ItemBuggy",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "buggy_54_cargo",
+      "source": "galacticraftcore:buggy",
+      "meta": 3,
+      "class": "ItemBuggy",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "flag",
+      "source": "galacticraftcore:flag",
+      "meta": 0,
+      "class": "ItemFlag",
+      "todo": [
+        "behavior",
+        "entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 0,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "black_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 1,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "light_blue_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 2,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "lime_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 3,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "brown_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 4,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "blue_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 5,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "gray_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 6,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "green_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 7,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "light_gray_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 8,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "magenta_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 9,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "orange_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 10,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "pink_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 11,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "purple_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 12,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "red_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 13,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "cyan_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 14,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "yellow_parachute",
+      "source": "galacticraftcore:parachute",
+      "meta": 15,
+      "class": "ItemParaChute",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "source": "galacticraftcore:ic2compat",
+      "meta": [
+        0,
+        1,
+        2,
+        7
+      ],
+      "reason": "Only registered for IC2 and related aluminum-dust compatibility."
+    },
+    {
+      "source": "galacticraftcore:basic_item",
+      "meta": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "reason": "Obsolete food aliases migrated by GCItems.itemChanges to food metadata 0 through 3; represented by the canonical food items."
+    },
+    {
+      "source": "GCItems.cheeseBlock",
+      "reason": "Registration is commented out; cheese block items belong to the core blocks slice."
+    }
+  ]
+}

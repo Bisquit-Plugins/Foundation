@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bisquitspace:item/emergency_kit"
+  },
+  "display": {}
+}

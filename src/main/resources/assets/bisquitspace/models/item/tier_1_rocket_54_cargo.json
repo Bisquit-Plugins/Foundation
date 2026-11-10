@@ -1,0 +1,50 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bisquitspace:models/obj/rocket_t1.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "gui_light": "front",
+  "textures": {
+    "particle": "bisquitspace:model/rocket_t1"
+  },
+  "transform": {
+    "translation": [
+      0.5,
+      0.052891,
+      0.5
+    ],
+    "scale": [
+      0.11565486224606368,
+      0.11565486224606368,
+      0.11565486224606368
+    ],
+    "origin": [
+      -0.5,
+      -0.5,
+      -0.5
+    ]
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    }
+  }
+}
