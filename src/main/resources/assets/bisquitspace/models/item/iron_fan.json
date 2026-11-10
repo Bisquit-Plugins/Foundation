@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "bisquitspace:item/basic/iron_fan"
+  }
+}
