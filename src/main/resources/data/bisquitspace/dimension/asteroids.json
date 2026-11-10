@@ -1,0 +1,7 @@
+{
+  "type": "bisquitspace:asteroids",
+  "generator": {
+    "type": "bisquitspace:asteroid_field",
+    "field": "bisquitspace:asteroids"
+  }
+}

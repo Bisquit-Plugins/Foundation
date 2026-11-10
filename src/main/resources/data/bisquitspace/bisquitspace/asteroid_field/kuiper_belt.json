@@ -1,0 +1,170 @@
+{
+  "geometry": {
+    "min_radius": 5,
+    "max_radius": 25,
+    "min_y": 48,
+    "max_y": 208,
+    "chance": 800,
+    "skew": 8,
+    "shell_chance": 2,
+    "hollow_chance": 10,
+    "min_hollow_radius": 15,
+    "min_hollow": 0.6,
+    "max_hollow": 0.8
+  },
+  "rock": {
+    "Name": "bisquitspace:asteroid_rock"
+  },
+  "shells": [
+    {
+      "block": {
+        "Name": "bisquitspace:asteroid_rock"
+      },
+      "weight": 1,
+      "thickness": 0.15
+    },
+    {
+      "block": {
+        "Name": "bisquitspace:asteroid_rock_1"
+      },
+      "weight": 3,
+      "thickness": 0.15
+    },
+    {
+      "block": {
+        "Name": "bisquitspace:asteroid_rock_2"
+      },
+      "weight": 1,
+      "thickness": 0.15
+    },
+    {
+      "block": {
+        "Name": "bisquitspace:dense_ice"
+      },
+      "weight": 1,
+      "thickness": 0.15
+    }
+  ],
+  "hollow_shell": {
+    "block": {
+      "Name": "bisquitspace:dense_ice"
+    },
+    "weight": 1,
+    "thickness": 0.15
+  },
+  "interior": {
+    "air": {
+      "Name": "minecraft:air"
+    },
+    "dirt": {
+      "Name": "minecraft:dirt"
+    },
+    "grass": {
+      "Name": "minecraft:grass_block"
+    },
+    "light": {
+      "Name": "minecraft:glowstone"
+    },
+    "log": {
+      "Name": "minecraft:oak_log"
+    },
+    "leaves": {
+      "Name": "minecraft:oak_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "tall_grass": {
+      "Name": "minecraft:short_grass"
+    },
+    "flowers": [
+      {
+        "Name": "minecraft:allium"
+      },
+      {
+        "Name": "minecraft:red_tulip"
+      },
+      {
+        "Name": "minecraft:orange_tulip"
+      },
+      {
+        "Name": "minecraft:pink_tulip"
+      }
+    ],
+    "water": {
+      "Name": "minecraft:water"
+    },
+    "lava": {
+      "Name": "minecraft:lava"
+    },
+    "lake_stone": {
+      "Name": "minecraft:stone"
+    }
+  },
+  "biome": "bisquitspace:kuiper_belt",
+  "fill": {
+    "Name": "bisquitspace:dense_ice"
+  },
+  "cores": [
+    {
+      "block": {
+        "Name": "bisquitspace:asteroid_rock_2"
+      },
+      "weight": 5,
+      "thickness": 0.3
+    },
+    {
+      "block": {
+        "Name": "bisquitspace:asteroid_rock_1"
+      },
+      "weight": 7,
+      "thickness": 0.3
+    },
+    {
+      "block": {
+        "Name": "bisquitspace:asteroid_rock"
+      },
+      "weight": 11,
+      "thickness": 0.25
+    },
+    {
+      "block": {
+        "Name": "bisquitspace:cobalt_ore"
+      },
+      "weight": 3,
+      "thickness": 0.12
+    },
+    {
+      "block": {
+        "Name": "bisquitspace:nickel_ore"
+      },
+      "weight": 2,
+      "thickness": 0.5
+    },
+    {
+      "block": {
+        "Name": "bisquitspace:uranium_ore"
+      },
+      "weight": 1,
+      "thickness": 0.2
+    },
+    {
+      "block": {
+        "Name": "minecraft:coal_ore"
+      },
+      "weight": 2,
+      "thickness": 0.5
+    }
+  ],
+  "debris": {
+    "block": {
+      "Name": "bisquitspace:dense_ice"
+    },
+    "ores": []
+  },
+  "lit_air": {
+    "Name": "minecraft:air"
+  }
+}
