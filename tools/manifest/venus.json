@@ -224,9 +224,7 @@
       "source": "galacticraftplanets:basic_item_venus",
       "meta": 0,
       "class": "ItemBasicVenus",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "lead_ingot",
@@ -276,7 +274,6 @@
       "meta": 0,
       "class": "ItemThermalPaddingTier2",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -286,7 +283,6 @@
       "meta": 1,
       "class": "ItemThermalPaddingTier2",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -296,7 +292,6 @@
       "meta": 2,
       "class": "ItemThermalPaddingTier2",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -306,7 +301,6 @@
       "meta": 3,
       "class": "ItemThermalPaddingTier2",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },

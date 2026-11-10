@@ -126,9 +126,7 @@
       "source": "galaxyspace:gs_basic",
       "meta": 16,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "ice_bucket",
@@ -757,72 +755,56 @@
       "source": "galaxyspace:thermal_padding_t3",
       "meta": 0,
       "class": "ItemThermalPaddingBase",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_chestplate_tier_3",
       "source": "galaxyspace:thermal_padding_t3",
       "meta": 1,
       "class": "ItemThermalPaddingBase",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_leggings_tier_3",
       "source": "galaxyspace:thermal_padding_t3",
       "meta": 2,
       "class": "ItemThermalPaddingBase",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_boots_tier_3",
       "source": "galaxyspace:thermal_padding_t3",
       "meta": 3,
       "class": "ItemThermalPaddingBase",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_helm_tier_4",
       "source": "galaxyspace:thermal_padding_t4",
       "meta": 0,
       "class": "ItemThermalPaddingBase",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_chestplate_tier_4",
       "source": "galaxyspace:thermal_padding_t4",
       "meta": 1,
       "class": "ItemThermalPaddingBase",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_leggings_tier_4",
       "source": "galaxyspace:thermal_padding_t4",
       "meta": 2,
       "class": "ItemThermalPaddingBase",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_boots_tier_4",
       "source": "galaxyspace:thermal_padding_t4",
       "meta": 3,
       "class": "ItemThermalPaddingBase",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "advanced_battery",
@@ -924,7 +906,6 @@
       "meta": 0,
       "class": "ItemGSOxygenTank",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -934,7 +915,6 @@
       "meta": 0,
       "class": "ItemGSOxygenTank",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -944,7 +924,6 @@
       "meta": 0,
       "class": "ItemGSOxygenTank",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -954,7 +933,6 @@
       "meta": 0,
       "class": "ItemGSOxygenTank",
       "todo": [
-        "behavior",
         "model"
       ]
     },

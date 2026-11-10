@@ -1,0 +1,55 @@
+package host.bisquit.space.survival
+
+import host.bisquit.space.oxygen.Air
+import host.bisquit.space.oxygen.Breathability
+import host.bisquit.space.player.GearSlot
+import host.bisquit.space.space.Environment
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
+
+internal object OxygenRules {
+    const val DRAIN_INTERVAL = 9
+    const val SUFFOCATION_INTERVAL = 100
+    const val SUFFOCATION_DAMAGE = 2f
+    private const val RECHARGE_INTERVAL = 10
+    private const val RECHARGE_AMOUNT = 2
+
+    /**
+     * Outside breathable air a player drains one unit of oxygen every [DRAIN_INTERVAL] ticks, left tank
+     * first, and is fine while wearing a mask, oxygen gear and a tank with oxygen left. Otherwise they take
+     * [SUFFOCATION_DAMAGE] every [SUFFOCATION_INTERVAL] ticks.
+     */
+    fun tick(player: Player, environment: Environment?, air: Air, state: SurvivalState): SurvivalState {
+        val level = player.level()
+        val gear = gear(player)
+        val tanks = listOf(gear[GearSlot.LEFT_TANK], gear[GearSlot.RIGHT_TANK])
+        val atmosphere = Breathability.atmosphereBreathable(level, player.eyePosition, environment)
+        if ((atmosphere || air != Air.NONE) && player.tickCount % RECHARGE_INTERVAL == 0) tanks.forEach(::recharge)
+
+        val exempt = player.isCreative || player.isSpectator || Protection.lifeSupported(player)
+        if (atmosphere || exempt) return state.copy(oxygenValid = true)
+        if (air == Air.NONE && (player.tickCount - 1) % DRAIN_INTERVAL == 0) tanks.firstOrNull(Protection::hasOxygen)?.let(::drain)
+
+        val valid = air != Air.NONE || !gear[GearSlot.MASK].isEmpty && !gear[GearSlot.GEAR].isEmpty && tanks.any(Protection::hasOxygen)
+        if (valid || level.gameTime < state.nextSuffocation) return state.copy(oxygenValid = valid)
+        player.hurt(HazardDamage.OXYGEN_SUFFOCATION, SUFFOCATION_DAMAGE)
+        return state.copy(oxygenValid = false, nextSuffocation = level.gameTime + SUFFOCATION_INTERVAL)
+    }
+
+    /** Mobs that are not [Protection.BREATHLESS] lose one health every [SUFFOCATION_INTERVAL] ticks outside breathable air. */
+    fun tickMob(entity: LivingEntity, environment: Environment?) {
+        if (entity is Player || entity.tickCount % SUFFOCATION_INTERVAL != 0 || entity.type.`is`(Protection.BREATHLESS)) return
+        if (!Breathability.isBreathable(entity.level(), entity.eyePosition, environment)) {
+            entity.hurt(HazardDamage.OXYGEN_SUFFOCATION, SUFFOCATION_DAMAGE / 2)
+        }
+    }
+
+    private fun drain(tank: ItemStack) {
+        if (!tank.`is`(Protection.INFINITE_OXYGEN)) tank.damageValue += 1
+    }
+
+    private fun recharge(tank: ItemStack) {
+        if (tank.`is`(Protection.RECHARGING_OXYGEN)) tank.damageValue -= RECHARGE_AMOUNT
+    }
+}

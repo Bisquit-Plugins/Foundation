@@ -1,0 +1,224 @@
+package host.bisquit.space.survival.client
+
+import com.mojang.blaze3d.systems.RenderSystem
+import com.mojang.blaze3d.vertex.BufferUploader
+import com.mojang.blaze3d.vertex.DefaultVertexFormat
+import com.mojang.blaze3d.vertex.Tesselator
+import com.mojang.blaze3d.vertex.VertexFormat
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.oxygen.Air
+import host.bisquit.space.oxygen.environment
+import host.bisquit.space.player.GearSlot
+import host.bisquit.space.player.client.gearOf
+import host.bisquit.space.space.Atmosphere
+import host.bisquit.space.space.Environment
+import host.bisquit.space.survival.RadiationRules
+import host.bisquit.space.survival.SurvivalFeature
+import host.bisquit.space.survival.SurvivalState
+import host.bisquit.space.survival.ThermalRules
+import host.bisquit.space.survival.displayedTemperature
+import host.bisquit.space.survival.protectedFromPressure
+import host.bisquit.space.survival.thermalModifier
+import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.LayeredDraw
+import net.minecraft.client.gui.screens.ChatScreen
+import net.minecraft.client.player.LocalPlayer
+import net.minecraft.client.renderer.GameRenderer
+import net.minecraft.network.chat.Component
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.util.Mth
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
+import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+import kotlin.math.abs
+import kotlin.math.sin
+
+/**
+ * Oxygen tank gauges, the thermal gauge, the oxygen warning, and the pressure, radiation and temperature
+ * detectors, drawn from client-side state only: the synced [SurvivalState], gear and armor.
+ */
+internal object SurvivalHud {
+    private val GUI = BisquitSpace.id("textures/gui/gui.png")
+    private val DETECTORS = BisquitSpace.id("textures/gui/gui_ac.png")
+    private const val WHITE = -1
+    private const val RED = 0xFFFF0000.toInt()
+    private const val WARNING_RED = 0xFFFF0A0A.toInt()
+
+    fun register(modBus: IEventBus) {
+        modBus.addListener { event: RegisterGuiLayersEvent ->
+            event.registerAboveAll(BisquitSpace.id("oxygen_tanks"), layer { it.tanks() })
+            event.registerAboveAll(BisquitSpace.id("environment_detectors"), layer { it.detectors() })
+            event.registerAboveAll(BisquitSpace.id("oxygen_warning"), layer { it.oxygenWarning() })
+        }
+    }
+
+    private class View(val graphics: GuiGraphics, val player: LocalPlayer, val environment: Environment) {
+        val minecraft: Minecraft = Minecraft.getInstance()
+        val state: SurvivalState = player.getData(SurvivalFeature.state)
+        val width = graphics.guiWidth()
+        val height = graphics.guiHeight()
+        val vacuum = Atmosphere.Gas.OXYGEN !in environment.atmosphere.gases && !environment.atmosphere.breathable
+        val inGame = minecraft.screen == null
+    }
+
+    /** A layer that draws only in space outside the Overworld, with the HUD shown and no screen but chat open. */
+    private fun layer(draw: (View) -> Unit) = LayeredDraw.Layer { graphics, _ ->
+        val minecraft = Minecraft.getInstance()
+        val player = minecraft.player ?: return@Layer
+        val environment = player.level().environment ?: return@Layer
+        val screen = minecraft.screen
+        if (player.level().dimension() == Level.OVERWORLD || player.isSpectator || minecraft.options.hideGui) return@Layer
+        if (minecraft.debugOverlay.showDebugScreen() || screen != null && screen !is ChatScreen) return@Layer
+        draw(View(graphics, player, environment))
+    }
+
+    private fun View.tanks() {
+        if (!vacuum || player.isCreative) return
+        val heat = state.thermalLevel + ThermalRules.LIMIT
+        val invalid = abs(state.thermalLevel) >= 10 && !state.thermalNormalising
+        val top = 10.5f
+        val bottom = 57f
+        val thermal = width - 59f
+        val scaled = heat.coerceIn(1, 45)
+        val markerTop = minOf(scaled + 2, 45)
+        val markerBottom = maxOf(markerTop - 2, 0)
+        graphics.quad(GUI, thermal, top, thermal + 9, bottom, 66f, 94f, 75f, 47f)
+        graphics.quad(GUI, thermal + 1, bottom - markerTop, thermal + 8, bottom - markerBottom, 76f, 93f - scaled, 83f, 93f - scaled)
+        if (invalid) graphics.quad(GUI, thermal - 5, bottom - markerTop - 3, thermal - 1, bottom - markerBottom + 3, 84f, 56f, 89f, 47f, RED)
+
+        val gear = gearOf(player)
+        val left = width - 49f
+        val right = width - 29f
+        graphics.quad(GUI, right, top, right + 19, bottom, 85f, 0f, 104f, 47f)
+        graphics.quad(GUI, left, top, left + 19, bottom, 85f, 0f, 104f, 47f)
+        tankFill(left, top, emptiness(gear[GearSlot.LEFT_TANK]), lineFromTop = true)
+        tankFill(right, top, emptiness(gear[GearSlot.RIGHT_TANK]), lineFromTop = false)
+
+        if (invalid) {
+            val text = Component.translatable("hud.bisquitspace.invalid_thermal")
+            val font = minecraft.font
+            graphics.drawString(font, text, left.toInt() - 18 - font.width(text), bottom.toInt() - scaled - font.lineHeight / 2 - 1, WARNING_RED, false)
+        }
+    }
+
+    /** The empty part of a tank gauge, 0 (full) to 90 (empty). */
+    private fun emptiness(tank: ItemStack): Int {
+        if (tank.isEmpty || tank.maxDamage == 0) return 90
+        val shown = Mth.floor((tank.maxDamage - tank.damageValue) / (tank.maxDamage / 90f))
+        return if (shown <= 0) 90 else 90 - shown
+    }
+
+    private fun View.tankFill(x: Float, top: Float, empty: Int, lineFromTop: Boolean) {
+        if (empty <= 0) return
+        val half = (empty / 2).toFloat()
+        graphics.quad(GUI, x + 1, top + 1, x + 18, top + 1 + half, 105f, 1f, 122f, half)
+        graphics.quad(GUI, x, top + half, x + 18, top + 1 + half, 66f, if (lineFromTop) 1f else half, 83f, half)
+    }
+
+    private fun View.oxygenWarning() {
+        if (state.oxygenValid || !vacuum || !inGame || player.isCreative) return
+        val font = minecraft.font
+        val warning = Component.translatable("hud.bisquitspace.warning")
+        val invalid = Component.translatable("hud.bisquitspace.oxygen_invalid")
+        val alpha = (200 * (sin(player.tickCount / 1.5f) * 0.5f + 0.5f)).toInt() + 5
+        graphics.pose().pushPose()
+        graphics.pose().scale(2f, 2f, 1f)
+        graphics.drawString(font, warning, width / 4 - font.width(warning) / 2, height / 8 - 20, RED, false)
+        graphics.drawString(font, invalid, width / 4 - font.width(invalid) / 2, height / 8, (alpha shl 24) or 0xFF0000, false)
+        graphics.pose().popPose()
+    }
+
+    private fun View.detectors() {
+        if (!player.isCreative) {
+            val pressure = environment.atmosphere.pressure
+            if (pressure != 0f) pressureIndicator(pressure, pressure > 25 && !protectedFromPressure(player))
+            if (environment.radiation) radiationIndicator(state.radiation, state.radiation > RadiationRules.WARNING)
+            if (environment.waterPressure > 0 && player.isInWater) {
+                val water = waterPressure()
+                waterPressureIndicator(water, water > 40 && !protectedFromPressure(player))
+            }
+        }
+        temperaturePanel()
+    }
+
+    private fun View.pressureIndicator(pressure: Float, invalid: Boolean) {
+        val y = if (vacuum) 57.5f else 5.5f
+        val x = width - 59f
+        val fill = minOf(pressure, 48f) * 0.5f
+        graphics.quad(DETECTORS, x, y + 1, x + 49, y + 10, 0f, 0f, 64f, 9f)
+        graphics.quad(DETECTORS, x, y + 2, x + fill, y + 8, 0f, 9f, fill + 14, 15f)
+        graphics.quad(DETECTORS, x, y + 4, x + 50, y + 9, 0f, 15f, 64f, 20f)
+        if (invalid) warning("hud.bisquitspace.high_pressure", width - 9, y.toInt() + 14, WARNING_RED)
+    }
+
+    private fun View.radiationIndicator(radiation: Int, invalid: Boolean) {
+        val y = if (vacuum) 10.5f else 5.5f
+        val x = width - 69f
+        graphics.quad(DETECTORS, x, y, x + 8, y + 56, 65f, 0f, 73f, 56f)
+        graphics.quad(DETECTORS, x, y + 56 - radiation, x + 8, y + 56, 73f, 56f - radiation, 81f, 56f)
+        if (invalid) warning("hud.bisquitspace.high_radiation", width - 71, y.toInt() + 14, 0xFFFFFF0A.toInt())
+    }
+
+    private fun View.waterPressureIndicator(pressure: Float, invalid: Boolean) {
+        val top = 10f
+        val x = width - 79f
+        val marker = minOf(pressure, 52f)
+        graphics.quad(DETECTORS, x, top + 0.5f, x + 16, top + 56.5f, 73f, 55f, 89f, 111f)
+        graphics.quad(DETECTORS, x + 1, top + 1.5f + marker, x + 7, top + 2.5f + marker, 16f, 9f, 17f, 10f, RED)
+        if (invalid) warning("hud.bisquitspace.high_water_pressure", width - 89, 54, WARNING_RED)
+    }
+
+    /** Pressure of the water above the player: a tenth of the body's water pressure per block. */
+    private fun View.waterPressure(): Float {
+        val level = player.level()
+        val blocks = generateSequence(player.blockPosition()) { it.above() }
+            .takeWhile { it.y < level.maxBuildHeight && !level.getBlockState(it).isAir }
+            .count()
+        return blocks * 0.1f * environment.waterPressure
+    }
+
+    private fun View.temperaturePanel() {
+        val y = if (vacuum) 67f else 15.5f
+        val x = width - 72f
+        val modifier = environment.thermalModifier(player.level())
+        val extreme = modifier > 2f || modifier < -1.2f
+        val comfortable = state.air == Air.CONDITIONED || state.air == Air.BREATHABLE && !extreme
+        graphics.quad(DETECTORS, x, y + 1, x + 65, y + 27, 0f, 21f, 65f, 43f)
+        graphics.quad(DETECTORS, x + 53, y + 6, x + 65, y + 21, 81f, 0f, 93f, 14f)
+        val font = minecraft.font
+        if (comfortable) {
+            graphics.drawString(font, "20.0°C", x.toInt() + 10, y.toInt() + 10, 0xFF00FF00.toInt(), false)
+        } else {
+            graphics.drawString(font, "%.1f°C".format(displayedTemperature(modifier)), x.toInt() + 5, y.toInt() + 10, WHITE, false)
+        }
+    }
+
+    /** Draws a warning whose right edge is at [right], vertically centred on [centre]. */
+    private fun View.warning(key: String, right: Int, centre: Int, color: Int) {
+        val text = Component.translatable(key)
+        val font = minecraft.font
+        graphics.drawString(font, text, right - font.width(text), centre - font.lineHeight / 2 - 1, color, false)
+    }
+
+    /** Draws [texture] (256 units square) from (u0, v0)-(u1, v1) onto (x0, y0)-(x1, y1); swapped coordinates flip it. */
+    private fun GuiGraphics.quad(
+        texture: ResourceLocation,
+        x0: Float, y0: Float, x1: Float, y1: Float,
+        u0: Float, v0: Float, u1: Float, v1: Float,
+        color: Int = WHITE,
+    ) {
+        RenderSystem.setShaderTexture(0, texture)
+        RenderSystem.setShader(GameRenderer::getPositionTexColorShader)
+        RenderSystem.enableBlend()
+        RenderSystem.defaultBlendFunc()
+        val matrix = pose().last().pose()
+        val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR)
+        buffer.addVertex(matrix, x0, y0, 0f).setUv(u0 / 256, v0 / 256).setColor(color)
+        buffer.addVertex(matrix, x0, y1, 0f).setUv(u0 / 256, v1 / 256).setColor(color)
+        buffer.addVertex(matrix, x1, y1, 0f).setUv(u1 / 256, v1 / 256).setColor(color)
+        buffer.addVertex(matrix, x1, y0, 0f).setUv(u1 / 256, v0 / 256).setColor(color)
+        BufferUploader.drawWithShader(buffer.buildOrThrow())
+    }
+}

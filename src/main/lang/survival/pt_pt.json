@@ -1,0 +1,7 @@
+{
+  "death.attack.bisquitspace.oxygen_suffocation": "%1$s ficou sem oxigénio!",
+  "death.attack.bisquitspace.thermal": "%1$s se esqueceu da proteção térmica.",
+  "hud.bisquitspace.invalid_thermal": "Proteção Térmica Inválida",
+  "hud.bisquitspace.oxygen_invalid": "Sistema de Oxigénio Inválido!",
+  "hud.bisquitspace.warning": "ATENÇÃO!"
+}

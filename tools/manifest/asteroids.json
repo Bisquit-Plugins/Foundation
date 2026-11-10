@@ -243,7 +243,6 @@
       "meta": 0,
       "class": "ItemThermalPadding",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -253,7 +252,6 @@
       "meta": 1,
       "class": "ItemThermalPadding",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -263,7 +261,6 @@
       "meta": 2,
       "class": "ItemThermalPadding",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -273,7 +270,6 @@
       "meta": 3,
       "class": "ItemThermalPadding",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },

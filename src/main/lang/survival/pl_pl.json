@@ -1,0 +1,7 @@
+{
+  "death.attack.bisquitspace.oxygen_suffocation": "%1$s udusił się z braku tlenu!",
+  "death.attack.bisquitspace.thermal": "%1$s zapomniał ochrony termalnej!",
+  "hud.bisquitspace.invalid_thermal": "Niewłaściwa ochrona termalna!",
+  "hud.bisquitspace.oxygen_invalid": "Konfiguracja tlenowa jest nieprawidłowa!",
+  "hud.bisquitspace.warning": "OSTRZEŻENIE!"
+}
