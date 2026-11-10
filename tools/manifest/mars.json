@@ -297,7 +297,6 @@
       "meta": 0,
       "class": "ItemBucketGC",
       "todo": [
-        "fluid",
         "behavior"
       ]
     },
