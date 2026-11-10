@@ -25,7 +25,7 @@
     {"id": "barnarda_c_desert_flower", "source": "galaxyspace:barnarda_c_dandelions", "meta": 6, "class": "Barnarda_C_Dandelions", "todo": []},
     {"id": "barnarda_c_yellow_grass", "source": "galaxyspace:barnarda_c_dandelions", "meta": 8, "class": "Barnarda_C_Dandelions", "todo": []},
     {"id": "barnarda_c_reeds", "source": "galaxyspace:barnarda_c_dandelions", "meta": 10, "class": "Barnarda_C_Dandelions", "todo": []},
-    {"id": "barnarda_c_violet_sapling", "source": "galaxyspace:barnarda_c_dandelions", "meta": 12, "class": "Barnarda_C_Dandelions", "todo": ["behavior"]},
+    {"id": "barnarda_c_violet_sapling", "source": "galaxyspace:barnarda_c_dandelions", "meta": 12, "class": "Barnarda_C_Dandelions", "todo": []},
     {"id": "barnarda_c_tallgrass_dark", "source": "galaxyspace:barnarda_c_dandelions", "meta": 13, "class": "Barnarda_C_Dandelions", "todo": []},
     {"id": "barnarda_c_glow_plant_1", "source": "galaxyspace:barnarda_c_glow_dandelions", "meta": 0, "class": "Barnarda_C_Glow_Dandelions", "todo": []},
     {"id": "barnarda_c_glow_plant_2", "source": "galaxyspace:barnarda_c_glow_dandelions", "meta": 1, "class": "Barnarda_C_Glow_Dandelions", "todo": []},

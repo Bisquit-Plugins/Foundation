@@ -1,0 +1,9 @@
+{
+  "type": "bisquitspace:proxima_b_rocky_plants",
+  "config": {
+    "attempts": {
+      "grass": 80,
+      "mushroom_chance": 2
+    }
+  }
+}

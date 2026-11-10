@@ -1,0 +1,39 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "sky_color": 10588847,
+    "fog_color": 10528702,
+    "water_color": 16777215,
+    "water_fog_color": 329011,
+    "grass_color": 52224,
+    "foliage_color": 52224
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "bisquitspace:barnarda_c1_icy_subsurface_blob",
+      "bisquitspace:barnarda_c1_snowy_subsurface_blob",
+      "bisquitspace:barnarda_c1_ice_blob",
+      "bisquitspace:barnarda_c1_onyx_ore",
+      "bisquitspace:barnarda_c1_iron_ore",
+      "bisquitspace:barnarda_c1_copper_ore",
+      "bisquitspace:barnarda_c1_tin_ore"
+    ],
+    [],
+    [],
+    [
+      "bisquitspace:barnarda_c1_lowlands_plants"
+    ],
+    []
+  ]
+}

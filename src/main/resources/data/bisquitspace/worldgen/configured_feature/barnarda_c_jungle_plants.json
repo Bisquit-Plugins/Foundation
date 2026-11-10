@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:barnarda_c_jungle_plants",
+  "config": {
+    "attempts": {
+      "trees": 5,
+      "bushes": 16,
+      "small_trees": 2,
+      "grass": 20,
+      "glow_chance_percent": 10,
+      "glow_plants": 15,
+      "hanging_plants": 8,
+      "glowing_logs": 36,
+      "vines": 12
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "sky_color": 14848346,
+    "fog_color": 14848346,
+    "water_color": 15654212,
+    "water_fog_color": 329011,
+    "grass_color": 65280,
+    "foliage_color": 65280
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "bisquitspace:proxima_b_subsurface_blob",
+      "bisquitspace:proxima_b_gold_ore",
+      "bisquitspace:proxima_b_tin_ore",
+      "bisquitspace:proxima_b_copper_ore",
+      "bisquitspace:proxima_b_coal_ore",
+      "bisquitspace:proxima_b_silicon_ore",
+      "bisquitspace:proxima_b_diamond_ore"
+    ],
+    [],
+    [],
+    [
+      "bisquitspace:proxima_b_surface_plants"
+    ],
+    []
+  ]
+}

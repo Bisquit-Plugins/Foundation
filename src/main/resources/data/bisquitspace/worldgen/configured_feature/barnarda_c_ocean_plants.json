@@ -1,0 +1,9 @@
+{
+  "type": "bisquitspace:barnarda_c_ocean_plants",
+  "config": {
+    "attempts": {
+      "clay_chance": 5,
+      "gravel_chance": 2
+    }
+  }
+}

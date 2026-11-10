@@ -1,0 +1,10 @@
+{
+  "type": "bisquitspace:barnarda_c_plains_plants",
+  "config": {
+    "attempts": {
+      "water_lake_chance": 8,
+      "grass": 180,
+      "tree_chance": 5
+    }
+  }
+}

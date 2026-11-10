@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "discard_chance_on_air_exposure": 0,
+    "size": 25,
+    "targets": [
+      {
+        "state": {
+          "Name": "bisquitspace:barnarda_c_stone"
+        },
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "bisquitspace:barnarda_c_grass"
+        }
+      },
+      {
+        "state": {
+          "Name": "bisquitspace:barnarda_c_stone"
+        },
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "bisquitspace:barnarda_c_dirt"
+        }
+      },
+      {
+        "state": {
+          "Name": "bisquitspace:barnarda_c_stone"
+        },
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "bisquitspace:barnarda_c_dirt_1"
+        }
+      },
+      {
+        "state": {
+          "Name": "bisquitspace:barnarda_c_stone"
+        },
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "bisquitspace:barnarda_c_stone"
+        }
+      }
+    ]
+  }
+}
