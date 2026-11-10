@@ -4,6 +4,7 @@ import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.Feature
 import host.bisquit.space.player.client.GearClient
 import host.bisquit.space.player.test.GearGameTests
+import host.bisquit.space.player.test.GearRenderGameTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.flag.FeatureFlags
@@ -40,5 +41,5 @@ object PlayerFeature : Feature {
         if (FMLEnvironment.dist.isClient) GearClient.register(modBus)
     }
 
-    override val gameTests = listOf(GearGameTests::class.java)
+    override val gameTests = listOf(GearGameTests::class.java, GearRenderGameTests::class.java)
 }
