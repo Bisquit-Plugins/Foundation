@@ -19,9 +19,7 @@
       "source": "galacticraftplanets:mars",
       "meta": 2,
       "class": "BlockBasicMars",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "mars_iron_ore",
@@ -70,7 +68,7 @@
       "source": "galacticraftplanets:mars",
       "meta": 9,
       "class": "BlockBasicMars",
-      "todo": ["behavior"]
+      "todo": []
     },
     {
       "id": "mars_cobblestone_stairs",
@@ -85,6 +83,146 @@
       "meta": 0,
       "class": "BlockStairsGC",
       "todo": []
+    },
+    {
+      "id": "mars_cavernous_vine",
+      "source": "galacticraftplanets:cavern_vines",
+      "meta": 0,
+      "class": "BlockCavernousVine",
+      "todo": []
+    },
+    {
+      "id": "red_slimeling_egg",
+      "source": "galacticraftplanets:slimeling_egg",
+      "meta": 0,
+      "class": "BlockSlimelingEgg",
+      "todo": [
+        "block_entity",
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "blue_slimeling_egg",
+      "source": "galacticraftplanets:slimeling_egg",
+      "meta": 1,
+      "class": "BlockSlimelingEgg",
+      "todo": [
+        "block_entity",
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "yellow_slimeling_egg",
+      "source": "galacticraftplanets:slimeling_egg",
+      "meta": 2,
+      "class": "BlockSlimelingEgg",
+      "todo": [
+        "block_entity",
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "mars_creeper_egg",
+      "source": "galacticraftplanets:creeper_egg",
+      "meta": 0,
+      "class": "BlockCreeperEgg",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "tier_2_treasure_chest",
+      "source": "galacticraftplanets:treasure_t2",
+      "meta": 0,
+      "class": "BlockTier2TreasureChest",
+      "todo": [
+        "block_entity",
+        "menu",
+        "renderer",
+        "behavior"
+      ]
+    },
+    {
+      "id": "terraformer",
+      "source": "galacticraftplanets:mars_machine",
+      "meta": 0,
+      "class": "BlockMachineMars",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "cryogenic_chamber",
+      "source": "galacticraftplanets:mars_machine",
+      "meta": 4,
+      "class": "BlockMachineMars",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "launch_controller",
+      "source": "galacticraftplanets:mars_machine",
+      "meta": 8,
+      "class": "BlockMachineMars",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "gas_liquefier",
+      "source": "galacticraftplanets:mars_machine_t2",
+      "meta": 0,
+      "class": "BlockMachineMarsT2",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "methane_synthesizer",
+      "source": "galacticraftplanets:mars_machine_t2",
+      "meta": 4,
+      "class": "BlockMachineMarsT2",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "water_electrolyzer",
+      "source": "galacticraftplanets:mars_machine_t2",
+      "meta": 8,
+      "class": "BlockMachineMarsT2",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "mars_boss_spawner",
+      "source": "galacticraftplanets:boss_spawner_mars",
+      "meta": 0,
+      "class": "BlockBossSpawnerMars",
+      "todo": [
+        "block_entity",
+        "entity",
+        "behavior"
+      ]
     }
   ],
   "items": [
@@ -110,7 +248,7 @@
       "todo": []
     },
     {
-      "id": "heavy_duty_plate_t2",
+      "id": "heavy_duty_plate_tier_2",
       "source": "galacticraftplanets:item_basic_mars",
       "meta": 3,
       "class": "ItemBasicMars",
@@ -142,23 +280,232 @@
       "source": "galacticraftplanets:carbon_fragments",
       "meta": 0,
       "class": "ItemCarbonFragments",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "tier_2_dungeon_key",
       "source": "galacticraftplanets:key",
       "meta": 0,
       "class": "ItemKeyMars",
-      "todo": ["behavior"]
+      "todo": [
+        "behavior"
+      ]
     },
     {
       "id": "bacterial_sludge_bucket",
       "source": "galacticraftplanets:bucket_sludge",
       "meta": 0,
       "class": "ItemBucketGC",
-      "todo": ["fluid", "behavior"]
+      "todo": [
+        "fluid",
+        "behavior"
+      ]
+    },
+    {
+      "id": "desh_pickaxe",
+      "source": "galacticraftplanets:desh_pick",
+      "meta": 0,
+      "class": "ItemPickaxeMars",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "sticky_desh_pickaxe",
+      "source": "galacticraftplanets:desh_pick_slime",
+      "meta": 0,
+      "class": "ItemPickaxeStickyMars",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "desh_axe",
+      "source": "galacticraftplanets:desh_axe",
+      "meta": 0,
+      "class": "ItemAxeMars",
+      "todo": []
+    },
+    {
+      "id": "desh_hoe",
+      "source": "galacticraftplanets:desh_hoe",
+      "meta": 0,
+      "class": "ItemHoeMars",
+      "todo": []
+    },
+    {
+      "id": "desh_shovel",
+      "source": "galacticraftplanets:desh_spade",
+      "meta": 0,
+      "class": "ItemSpadeMars",
+      "todo": []
+    },
+    {
+      "id": "desh_sword",
+      "source": "galacticraftplanets:desh_sword",
+      "meta": 0,
+      "class": "ItemSwordMars",
+      "todo": []
+    },
+    {
+      "id": "desh_helmet",
+      "source": "galacticraftplanets:desh_helmet",
+      "meta": 0,
+      "class": "ItemArmorMars",
+      "todo": []
+    },
+    {
+      "id": "desh_chestplate",
+      "source": "galacticraftplanets:desh_chestplate",
+      "meta": 0,
+      "class": "ItemArmorMars",
+      "todo": []
+    },
+    {
+      "id": "desh_leggings",
+      "source": "galacticraftplanets:desh_leggings",
+      "meta": 0,
+      "class": "ItemArmorMars",
+      "todo": []
+    },
+    {
+      "id": "desh_boots",
+      "source": "galacticraftplanets:desh_boots",
+      "meta": 0,
+      "class": "ItemArmorMars",
+      "todo": []
+    },
+    {
+      "id": "tier_2_rocket",
+      "source": "galacticraftplanets:rocket_t2",
+      "meta": 0,
+      "class": "ItemTier2Rocket",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "tier_2_rocket_18_slots",
+      "source": "galacticraftplanets:rocket_t2",
+      "meta": 1,
+      "class": "ItemTier2Rocket",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "tier_2_rocket_36_slots",
+      "source": "galacticraftplanets:rocket_t2",
+      "meta": 2,
+      "class": "ItemTier2Rocket",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "tier_2_rocket_54_slots",
+      "source": "galacticraftplanets:rocket_t2",
+      "meta": 3,
+      "class": "ItemTier2Rocket",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "tier_2_rocket_prefueled",
+      "source": "galacticraftplanets:rocket_t2",
+      "meta": 4,
+      "class": "ItemTier2Rocket",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "cargo_rocket_18_slots",
+      "source": "galacticraftplanets:rocket_t2",
+      "meta": 11,
+      "class": "ItemTier2Rocket",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "cargo_rocket_36_slots",
+      "source": "galacticraftplanets:rocket_t2",
+      "meta": 12,
+      "class": "ItemTier2Rocket",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "cargo_rocket_54_slots",
+      "source": "galacticraftplanets:rocket_t2",
+      "meta": 13,
+      "class": "ItemTier2Rocket",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "cargo_rocket_prefueled",
+      "source": "galacticraftplanets:rocket_t2",
+      "meta": 14,
+      "class": "ItemTier2Rocket",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "tier_3_rocket_schematic",
+      "source": "galacticraftplanets:schematic",
+      "meta": 0,
+      "class": "ItemSchematicTier2",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "cargo_rocket_schematic",
+      "source": "galacticraftplanets:schematic",
+      "meta": 1,
+      "class": "ItemSchematicTier2",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "astro_miner_schematic",
+      "source": "galacticraftplanets:schematic",
+      "meta": 2,
+      "class": "ItemSchematicTier2",
+      "todo": [
+        "entity",
+        "behavior"
+      ]
     }
+  ],
+  "skipped": [
+    {
+      "source": "galacticraftplanets:sludge",
+      "class": "BlockSludge",
+      "reason": "Fluid block is outside this wave. The separately registered sludge bucket is retained as a plain item."
+    }
+  ],
+  "notes": [
+    "The registration files contain no commented-out or compatibility-only registrations.",
+    "Rocket metadata 10 has no creative variant. Cargo rocket creative variants are metadata 11 through 14.",
+    "GCRarity Space is represented by RARE. Exact custom rarity registration requires shared NeoForge enum-extension metadata outside this slice."
   ]
 }

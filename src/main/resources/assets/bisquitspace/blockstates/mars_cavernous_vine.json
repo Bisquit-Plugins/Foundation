@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "segment=0": {
+      "model": "bisquitspace:block/mars_cavernous_vine_0"
+    },
+    "segment=1": {
+      "model": "bisquitspace:block/mars_cavernous_vine_1"
+    },
+    "segment=2": {
+      "model": "bisquitspace:block/mars_cavernous_vine_2"
+    }
+  }
+}

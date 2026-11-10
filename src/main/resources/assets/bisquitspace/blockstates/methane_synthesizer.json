@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bisquitspace:block/methane_synthesizer",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "bisquitspace:block/methane_synthesizer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bisquitspace:block/methane_synthesizer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bisquitspace:block/methane_synthesizer",
+      "y": 270
+    }
+  }
+}

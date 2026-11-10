@@ -1,37 +1,36 @@
 package host.bisquit.space.content.mars
 
 import host.bisquit.space.core.registry.ContentModule
+import host.bisquit.space.core.registry.Tab
 import host.bisquit.space.core.registry.ToolLevel
-import net.minecraft.world.item.Item
+import net.minecraft.world.item.BlockItem
+import net.minecraft.world.item.Rarity
+import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 
-object MarsTerrain : ContentModule("mars_terrain") {
-    private fun rock() = Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f).requiresCorrectToolForDrops()
-    val RAW_DESH = item("raw_desh")
-    val DESH_STICK = item("desh_stick")
-    val DESH_INGOT = item("desh_ingot")
-    val HEAVY_DUTY_PLATE_T2 = item("heavy_duty_plate_t2")
-    val SLIMELING_CARGO = item("slimeling_cargo")
-    val COMPRESSED_DESH = item("compressed_desh")
-    val FLUID_MANIPULATOR = item("fluid_manipulator")
-    val CARBON_FRAGMENTS = item("carbon_fragments")
-    val DUNGEON_KEY = item("tier_2_dungeon_key", Item.Properties().stacksTo(1))
-    val SLUDGE_BUCKET = item("bacterial_sludge_bucket", Item.Properties().stacksTo(1))
+abstract class MarsBlockModule(name: String) : ContentModule(name) {
+    protected fun <T : Block> marsBlock(id: String, tab: Tab = Tab.BLOCKS, factory: () -> T) =
+        block(id, tab, { block, properties -> BlockItem(block, properties.rarity(Rarity.RARE)) }, factory)
 
-    val COPPER_ORE = block("mars_copper_ore", rock()).pickaxe(ToolLevel.STONE)
-    val TIN_ORE = block("mars_tin_ore", rock()).pickaxe(ToolLevel.STONE)
-    val DESH_ORE = block("mars_desh_ore", rock()).pickaxe(ToolLevel.DIAMOND).dropsOre(RAW_DESH)
-    val IRON_ORE = block("mars_iron_ore", rock()).pickaxe(ToolLevel.STONE)
-    val COBBLESTONE = block("mars_cobblestone", rock()).pickaxe()
-    val SURFACE = block("mars_fine_regolith", Properties.of().mapColor(MapColor.DIRT).strength(2.2f).requiresCorrectToolForDrops()).shovel()
-    val MIDDLE = block("mars_regolith", Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f).requiresCorrectToolForDrops()).shovel()
-    val DUNGEON_BRICK = block("mars_dungeon_brick", Properties.of().mapColor(MapColor.COLOR_GREEN).strength(4f, 40f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.DIAMOND)
-    val DESH_BLOCK = block("desh_block", Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f, 60f).requiresCorrectToolForDrops()).pickaxe()
-    val STONE = block("mars_stone", rock()).pickaxe(ToolLevel.STONE).dropsOther(COBBLESTONE)
-    val COBBLESTONE_STAIRS = block("mars_cobblestone_stairs") { StairBlock(COBBLESTONE.get().defaultBlockState(), Properties.of().mapColor(MapColor.COLOR_RED).strength(1.5f).requiresCorrectToolForDrops()) }.pickaxe()
-    val BRICK_STAIRS = block("mars_dungeon_brick_stairs") { StairBlock(DUNGEON_BRICK.get().defaultBlockState(), Properties.of().mapColor(MapColor.COLOR_GREEN).strength(4f, 40f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.DIAMOND)
+    protected fun marsBlock(id: String, properties: Properties) = marsBlock(id) { Block(properties) }
 }
 
-val marsModules: List<ContentModule> = listOf(MarsTerrain)
+object MarsTerrain : MarsBlockModule("mars_terrain") {
+    private fun rock() = Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f).requiresCorrectToolForDrops()
+    val COPPER_ORE = marsBlock("mars_copper_ore", rock()).pickaxe(ToolLevel.STONE)
+    val TIN_ORE = marsBlock("mars_tin_ore", rock()).pickaxe(ToolLevel.STONE)
+    val DESH_ORE = marsBlock("mars_desh_ore") { DeshOreBlock(rock()) }.pickaxe(ToolLevel.DIAMOND).dropsOther(MarsItems.RAW_DESH)
+    val IRON_ORE = marsBlock("mars_iron_ore", rock()).pickaxe(ToolLevel.STONE)
+    val COBBLESTONE = marsBlock("mars_cobblestone", rock()).pickaxe()
+    val SURFACE = marsBlock("mars_fine_regolith", Properties.of().mapColor(MapColor.DIRT).strength(2.2f).requiresCorrectToolForDrops()).shovel()
+    val MIDDLE = marsBlock("mars_regolith", Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f).requiresCorrectToolForDrops()).shovel()
+    val DUNGEON_BRICK = marsBlock("mars_dungeon_brick", Properties.of().mapColor(MapColor.COLOR_GREEN).strength(4f, 40f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.DIAMOND)
+    val DESH_BLOCK = marsBlock("desh_block", Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f, 60f).requiresCorrectToolForDrops()).pickaxe()
+    val STONE = marsBlock("mars_stone") { MarsStoneBlock(rock()) }.pickaxe(ToolLevel.STONE).dropsOther(COBBLESTONE)
+    val COBBLESTONE_STAIRS = marsBlock("mars_cobblestone_stairs") { StairBlock(COBBLESTONE.get().defaultBlockState(), Properties.of().mapColor(MapColor.COLOR_RED).strength(1.5f, 2.2f).requiresCorrectToolForDrops()) }.pickaxe()
+    val BRICK_STAIRS = marsBlock("mars_dungeon_brick_stairs") { StairBlock(DUNGEON_BRICK.get().defaultBlockState(), Properties.of().mapColor(MapColor.COLOR_GREEN).strength(4f, 2.2f).requiresCorrectToolForDrops()) }.pickaxe()
+}
+
+val marsModules: List<ContentModule> = listOf(MarsTerrain, MarsItems, MarsBlocks)
