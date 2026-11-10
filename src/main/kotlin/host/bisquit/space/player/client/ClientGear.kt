@@ -1,0 +1,29 @@
+package host.bisquit.space.player.client
+
+import host.bisquit.space.player.GearPayload
+import host.bisquit.space.player.GearSlot
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
+import java.util.UUID
+
+/** An equipment snapshot for renderers. Returned stacks can be changed without modifying the cache. */
+class EquippedGear internal constructor(private val stacks: List<ItemStack>) {
+    operator fun get(slot: GearSlot): ItemStack = stacks[slot.ordinal].copy()
+}
+
+fun gearOf(player: Player): EquippedGear = ClientGear.of(player.uuid)
+
+internal object ClientGear {
+    private val players = mutableMapOf<UUID, EquippedGear>()
+    private val empty = EquippedGear(GearSlot.entries.map { ItemStack.EMPTY })
+
+    fun of(player: UUID) = players[player] ?: empty
+
+    fun update(payload: GearPayload) {
+        players[payload.player] = EquippedGear(payload.stacks.map { it.copy() })
+    }
+
+    fun remove(player: UUID) { players.remove(player) }
+
+    fun clear() = players.clear()
+}

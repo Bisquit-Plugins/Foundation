@@ -1,0 +1,134 @@
+package host.bisquit.space.player.test
+
+import com.mojang.authlib.GameProfile
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.player.GearInventory
+import host.bisquit.space.player.GearInventorySlot
+import host.bisquit.space.player.GearMenu
+import host.bisquit.space.player.GearSlot
+import host.bisquit.space.player.PlayerFeature
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.gametest.framework.GameTest
+import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.server.level.ClientInformation
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.entity.item.ItemEntity
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.GameRules
+import net.minecraft.world.level.GameType
+import net.neoforged.neoforge.attachment.AttachmentHolder
+import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent
+import net.neoforged.neoforge.event.entity.player.PlayerEvent
+import net.neoforged.neoforge.gametest.GameTestHolder
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import java.util.UUID
+
+@GameTestHolder(BisquitSpace.ID)
+@PrefixGameTestTemplate(false)
+object GearGameTests {
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun maskSlotRules(helper: GameTestHelper) {
+        val gear = GearInventory()
+        val mask = stack("oxygen_mask")
+        val maskSlot = GearInventorySlot(gear, GearSlot.MASK)
+        val tankSlot = GearInventorySlot(gear, GearSlot.LEFT_TANK)
+        helper.assertTrue(maskSlot.mayPlace(mask), "Mask must fit the mask slot")
+        helper.assertTrue(!tankSlot.mayPlace(mask), "Mask must not fit a tank slot")
+        helper.assertTrue(!gear.canPlaceItem(GearSlot.RIGHT_TANK.ordinal, mask), "Both tank slots must reject masks")
+        maskSlot.safeInsert(mask.copyWithCount(2))
+        helper.assertTrue(gear[GearSlot.MASK].count == 1, "Gear slots must hold only one item")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun attachmentSaveAndLoad(helper: GameTestHelper) {
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        val gear = player.getData(PlayerFeature.gear)
+        gear[GearSlot.MASK] = stack("oxygen_mask")
+        val tank = stack("heavy_oxygen_tank").apply { damageValue = 137 }
+        gear[GearSlot.RIGHT_TANK] = tank
+        val saved = player.saveWithoutId(CompoundTag())
+        helper.assertTrue(saved.getCompound(AttachmentHolder.ATTACHMENTS_NBT_KEY).contains("bisquitspace:player_gear"),
+            "The player save must contain the registered attachment")
+        val restored = helper.makeMockPlayer(GameType.SURVIVAL)
+        restored.load(saved)
+        val loaded = restored.getData(PlayerFeature.gear)
+        helper.assertTrue(ItemStack.matches(loaded[GearSlot.MASK], gear[GearSlot.MASK]), "Mask lost during attachment round trip")
+        helper.assertTrue(ItemStack.matches(loaded[GearSlot.RIGHT_TANK], tank), "Tank components or slot lost during attachment round trip")
+        helper.assertTrue(loaded[GearSlot.LEFT_TANK].isEmpty, "Empty slots must stay empty")
+        loaded[GearSlot.RIGHT_TANK].damageValue = 200
+        helper.assertTrue(tank.damageValue == 137, "Loaded stacks must not share their source inventory")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun deathAndEndReturn(helper: GameTestHelper) {
+        val rules = helper.level.gameRules
+        val keepInventory = rules.getRule(GameRules.RULE_KEEPINVENTORY)
+        val previous = keepInventory.get()
+        try {
+            for (keep in listOf(false, true)) {
+                keepInventory.set(keep, helper.level.server)
+                val player = ServerPlayer(helper.level.server, helper.level,
+                    GameProfile(UUID.randomUUID(), "gear-death-test"), ClientInformation.createDefault())
+                val gear = player.getData(PlayerFeature.gear)
+                gear[GearSlot.MASK] = stack("oxygen_mask")
+                gear[GearSlot.LEFT_TANK] = stack("light_oxygen_tank")
+                val drops = mutableListOf<ItemEntity>()
+                NeoForge.EVENT_BUS.post(LivingDropsEvent(player, player.damageSources().generic(), drops, false))
+                helper.assertTrue(drops.size == if (keep) 0 else 2, "Unexpected gear drops with keepInventory=$keep")
+                helper.assertTrue(drops.all { helper.level.getEntity(it.uuid) == null }, "Death drops must stay in the event collection until it is accepted")
+                helper.assertTrue(player.captureDrops() == null, "Death handling must restore drop capture")
+                helper.assertTrue(gear.isEmpty == !keep, "Death must clear gear only when keepInventory is false")
+                val respawned = helper.makeMockPlayer(GameType.SURVIVAL)
+                NeoForge.EVENT_BUS.post(PlayerEvent.Clone(respawned, player, true))
+                helper.assertTrue(respawned.getData(PlayerFeature.gear).isEmpty == !keep, "Respawn gear disagrees with keepInventory=$keep")
+                if (keep) {
+                    respawned.getData(PlayerFeature.gear).clearContent()
+                    helper.assertTrue(!gear.isEmpty, "Respawn must copy the gear inventory")
+                } else {
+                    helper.assertTrue(drops.any { it.item.`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("oxygen_mask"))) }, "Dropped mask is missing")
+                }
+            }
+            keepInventory.set(false, helper.level.server)
+            val original = helper.makeMockPlayer(GameType.SURVIVAL)
+            original.getData(PlayerFeature.gear)[GearSlot.MASK] = stack("oxygen_mask")
+            val returned = helper.makeMockPlayer(GameType.SURVIVAL)
+            NeoForge.EVENT_BUS.post(PlayerEvent.Clone(returned, original, false))
+            helper.assertTrue(!returned.getData(PlayerFeature.gear)[GearSlot.MASK].isEmpty, "End return must preserve gear without keepInventory")
+            returned.getData(PlayerFeature.gear).clearContent()
+            helper.assertTrue(!original.getData(PlayerFeature.gear).isEmpty, "End return must deep copy the attachment")
+        } finally {
+            keepInventory.set(previous, helper.level.server)
+        }
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun shiftClickGear(helper: GameTestHelper) {
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        val gear = player.getData(PlayerFeature.gear)
+        val menu = GearMenu(1, player.inventory, gear)
+        player.inventory.setItem(9, stack("oxygen_mask").copyWithCount(3))
+        menu.quickMoveStack(player, 0)
+        helper.assertTrue(gear[GearSlot.MASK].count == 1 && player.inventory.getItem(9).count == 2,
+            "Shift click must equip exactly one mask")
+        player.inventory.setItem(10, stack("light_oxygen_tank"))
+        player.inventory.setItem(11, stack("heavy_oxygen_tank"))
+        menu.quickMoveStack(player, 1)
+        menu.quickMoveStack(player, 2)
+        helper.assertTrue(!gear[GearSlot.LEFT_TANK].isEmpty && !gear[GearSlot.RIGHT_TANK].isEmpty, "Shift click must fill both tank slots")
+        menu.quickMoveStack(player, 40 + GearSlot.MASK.ordinal)
+        helper.assertTrue(gear[GearSlot.MASK].isEmpty && player.inventory.countItem(stack("oxygen_mask").item) == 3,
+            "Shift click must return equipped items without duplication")
+        helper.succeed()
+    }
+
+    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id)))
+}
