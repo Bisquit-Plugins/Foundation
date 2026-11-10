@@ -1,0 +1,38 @@
+{
+  "kind": "planet",
+  "parent": "bisquitspace:barnarda_a",
+  "orbit": {
+    "distance": 0.7,
+    "period": 6.9,
+    "phase": 6.2832
+  },
+  "icon": "bisquitspace:textures/gui/celestialbodies/barnards/barnarda_c.png",
+  "ring_color": "#0066E6",
+  "destination": {
+    "dimension": "bisquitspace:barnarda_c",
+    "tier": 6,
+    "exit_height": 1000,
+    "fuel_usage": 1.0,
+    "gravity": 0.8625,
+    "arrow_gravity": 0.1,
+    "fall_damage": 1.0,
+    "day_length": 24500,
+    "temperature": 0.0,
+    "thermal_swing": 0.05,
+    "solar_energy": 3.0816,
+    "radiation": false,
+    "meteor_frequency": 0.0,
+    "atmosphere": {
+      "gases": [
+        "carbon_dioxide",
+        "oxygen",
+        "argon"
+      ],
+      "breathable": true,
+      "pressure": 3,
+      "precipitation": true,
+      "wind": 1.0,
+      "sound_volume": 1.0
+    }
+  }
+}

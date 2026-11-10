@@ -1,0 +1,31 @@
+{
+  "kind": "station",
+  "parent": "bisquitspace:mars",
+  "orbit": {
+    "distance": 5.5,
+    "period": 20.0
+  },
+  "size": 0.2667,
+  "icon": "bisquitspace:textures/gui/celestialbodies/space_station.png",
+  "destination": {
+    "dimension": "bisquitspace:mars_station",
+    "tier": 3,
+    "exit_height": 1000,
+    "fuel_usage": 0.5,
+    "gravity": 0.0625,
+    "arrow_gravity": 0.1,
+    "zero_gravity": true,
+    "fall_damage": 0.4,
+    "day_length": 24000,
+    "temperature": -1.8,
+    "solar_energy": 1.024,
+    "radiation": true,
+    "meteor_frequency": 0.0,
+    "atmosphere": {
+      "breathable": false,
+      "pressure": 0.0,
+      "wind": 0.0,
+      "sound_volume": 0.05
+    }
+  }
+}

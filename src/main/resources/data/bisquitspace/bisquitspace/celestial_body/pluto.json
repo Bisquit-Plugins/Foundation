@@ -1,0 +1,39 @@
+{
+  "kind": "planet",
+  "parent": "bisquitspace:sun",
+  "orbit": {
+    "distance": 3.0,
+    "period": 250.0,
+    "offset": [
+      25.0,
+      0.0
+    ]
+  },
+  "size": 0.5,
+  "icon": "bisquitspace:textures/gui/celestialbodies/sol/pluto.png",
+  "ring_color": "#0066E6",
+  "destination": {
+    "dimension": "bisquitspace:pluto",
+    "tier": 6,
+    "exit_height": 1000,
+    "fuel_usage": 0.8,
+    "gravity": 0.225,
+    "arrow_gravity": 0.1,
+    "fall_damage": 0.16,
+    "day_length": 98000,
+    "temperature": -7.8,
+    "thermal_swing": 0.02,
+    "solar_energy": 0.0,
+    "radiation": true,
+    "meteor_frequency": 3.0,
+    "atmosphere": {
+      "gases": [
+        "nitrogen"
+      ],
+      "breathable": false,
+      "pressure": 0.0,
+      "wind": 0.0,
+      "sound_volume": 0.0
+    }
+  }
+}

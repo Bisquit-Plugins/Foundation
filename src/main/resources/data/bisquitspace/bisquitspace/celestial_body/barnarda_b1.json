@@ -1,0 +1,11 @@
+{
+  "kind": "moon",
+  "parent": "bisquitspace:barnarda_b",
+  "orbit": {
+    "distance": 15.0,
+    "period": 105.5,
+    "phase": 1.5708
+  },
+  "icon": "bisquitspace:textures/gui/celestialbodies/barnards/moons/barnarda_b1.png",
+  "ring_color": "#FF0000"
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "star",
+  "parent": "bisquitspace:tauceti_system",
+  "size": 0.75,
+  "icon": "bisquitspace:textures/gui/celestialbodies/tauceti/tauceti.png",
+  "star": {
+    "type": "dwarf",
+    "color": "yellow",
+    "habitable_zone": [
+      0.88,
+      1.32
+    ]
+  }
+}

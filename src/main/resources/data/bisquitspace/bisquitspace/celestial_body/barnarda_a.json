@@ -1,0 +1,14 @@
+{
+  "kind": "star",
+  "parent": "bisquitspace:barnards_system",
+  "size": 0.8,
+  "icon": "bisquitspace:textures/gui/celestialbodies/barnards/barnarda_a.png",
+  "star": {
+    "type": "dwarf",
+    "color": "orange",
+    "habitable_zone": [
+      0.6,
+      0.8
+    ]
+  }
+}

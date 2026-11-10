@@ -1,0 +1,37 @@
+{
+  "kind": "moon",
+  "parent": "bisquitspace:saturn",
+  "orbit": {
+    "distance": 35.0,
+    "period": 280.0,
+    "phase": 0.6283
+  },
+  "size": 0.0017,
+  "icon": "bisquitspace:textures/gui/celestialbodies/sol/moons/titan.png",
+  "ring_color": "#0066E6",
+  "destination": {
+    "dimension": "bisquitspace:titan",
+    "tier": 5,
+    "exit_height": 1000,
+    "fuel_usage": 0.8,
+    "gravity": 0.275,
+    "arrow_gravity": 0.1,
+    "fall_damage": 0.16,
+    "day_length": 105500,
+    "temperature": -5.9,
+    "thermal_swing": 0.001,
+    "solar_energy": 0.0,
+    "radiation": false,
+    "meteor_frequency": 0.0,
+    "atmosphere": {
+      "gases": [
+        "nitrogen"
+      ],
+      "breathable": false,
+      "pressure": 0.0,
+      "precipitation": true,
+      "wind": 1.0,
+      "sound_volume": 0.0
+    }
+  }
+}

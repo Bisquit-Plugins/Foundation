@@ -1,0 +1,32 @@
+{
+  "kind": "station",
+  "parent": "bisquitspace:overworld",
+  "orbit": {
+    "distance": 9.0,
+    "period": 20.0
+  },
+  "size": 0.2667,
+  "icon": "bisquitspace:textures/gui/celestialbodies/space_station.png",
+  "ring_color": "#0066E6",
+  "destination": {
+    "dimension": "bisquitspace:overworld_station",
+    "tier": 1,
+    "exit_height": 750,
+    "fuel_usage": 0.5,
+    "gravity": 0.0625,
+    "arrow_gravity": 0.1,
+    "zero_gravity": true,
+    "fall_damage": 0.4,
+    "day_length": 24000,
+    "temperature": 0.0,
+    "solar_energy": 2.0,
+    "radiation": false,
+    "meteor_frequency": 0.0,
+    "atmosphere": {
+      "breathable": false,
+      "pressure": 0.0,
+      "wind": 0.1,
+      "sound_volume": 0.02
+    }
+  }
+}

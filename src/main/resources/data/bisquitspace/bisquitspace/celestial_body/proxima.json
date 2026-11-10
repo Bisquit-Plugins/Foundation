@@ -1,0 +1,14 @@
+{
+  "kind": "star",
+  "parent": "bisquitspace:proxima_system",
+  "size": 0.8,
+  "icon": "bisquitspace:textures/gui/celestialbodies/proxima/proxima.png",
+  "star": {
+    "type": "dwarf",
+    "color": "orange",
+    "habitable_zone": [
+      0.3,
+      0.5
+    ]
+  }
+}

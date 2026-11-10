@@ -1,0 +1,33 @@
+{
+  "kind": "moon",
+  "parent": "bisquitspace:mars",
+  "orbit": {
+    "distance": 8.0,
+    "period": 100.0,
+    "phase": 1.0
+  },
+  "size": 0.0017,
+  "icon": "bisquitspace:textures/gui/celestialbodies/sol/moons/phobos.png",
+  "ring_color": "#0066E6",
+  "destination": {
+    "dimension": "bisquitspace:phobos",
+    "tier": 2,
+    "exit_height": 1000,
+    "fuel_usage": 0.8,
+    "gravity": 0.175,
+    "arrow_gravity": 0.1,
+    "fall_damage": 0.16,
+    "day_length": 12000,
+    "temperature": -1.6,
+    "thermal_swing": 0.01,
+    "solar_energy": 0.78,
+    "radiation": true,
+    "meteor_frequency": 3.0,
+    "atmosphere": {
+      "breathable": false,
+      "pressure": 0.0,
+      "wind": 0.0,
+      "sound_volume": 0.0
+    }
+  }
+}
