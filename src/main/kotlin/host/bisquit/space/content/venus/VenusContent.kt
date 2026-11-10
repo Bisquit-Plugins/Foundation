@@ -1,0 +1,80 @@
+package host.bisquit.space.content.venus
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.block.FacingBlock
+import host.bisquit.space.core.registry.ContentModule
+import host.bisquit.space.core.registry.Drops
+import host.bisquit.space.core.registry.Tab
+import host.bisquit.space.core.registry.ToolLevel
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.world.item.*
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.state.BlockBehaviour.Properties
+import net.minecraft.world.level.material.MapColor
+import java.util.function.Supplier
+import net.minecraft.world.level.block.DropExperienceBlock
+import net.minecraft.util.valueproviders.UniformInt
+import net.neoforged.neoforge.data.event.GatherDataEvent
+import net.neoforged.neoforge.event.RegisterGameTestsEvent
+import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
+
+internal object VenusContent : ContentModule("venus") {
+    init {
+        MOD_BUS.addListener { event: GatherDataEvent ->
+            VenusLoot.prepare(event.lookupProvider.join())
+        }
+        MOD_BUS.addListener { event: RegisterGameTestsEvent ->
+            event.register(VenusGameTests::class.java)
+        }
+    }
+    val VENUS_SOFT_ROCK = rareBlock("venus_soft_rock", Properties.of().mapColor(MapColor.STONE).strength(0.9f, 0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.STONE)
+    val VENUS_HARD_ROCK = rareBlock("venus_hard_rock", Properties.of().mapColor(MapColor.STONE).strength(1.5f, 6f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.STONE)
+    val VENUS_VOLCANIC_ROCK = rareBlock("venus_volcanic_rock", Properties.of().mapColor(MapColor.STONE).strength(2.2f, 0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.STONE)
+    val VENUS_PUMICE = rareBlock("venus_pumice", Properties.of().mapColor(MapColor.STONE).strength(2.2f, 0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.STONE)
+    val VENUS_DUNGEON_BRICKS_1 = rareBlock("venus_dungeon_bricks_1", Properties.of().mapColor(MapColor.STONE).strength(4f, 40f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
+    val VENUS_DUNGEON_BRICKS_2 = rareBlock("venus_dungeon_bricks_2", Properties.of().mapColor(MapColor.STONE).strength(4f, 40f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
+    val VENUS_ALUMINUM_ORE = rareBlock("venus_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(5f, 3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
+    val VENUS_COPPER_ORE = rareBlock("venus_copper_ore", Properties.of().mapColor(MapColor.STONE).strength(5f, 3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
+    val VENUS_GALENA_ORE = rareBlock("venus_galena_ore", Properties.of().mapColor(MapColor.STONE).strength(5f, 3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
+    val VENUS_QUARTZ_ORE = rareBlock("venus_quartz_ore") { DropExperienceBlock(UniformInt.of(2, 5), Properties.of().mapColor(MapColor.STONE).strength(5f, 3f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.ANY).drops(Drops.Custom { VenusLoot.instance.mineral(it, Items.QUARTZ) })
+    val VENUS_SILICON_ORE = rareBlock("venus_silicon_ore") { DropExperienceBlock(UniformInt.of(2, 5), Properties.of().mapColor(MapColor.STONE).strength(5f, 3f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.ANY).dropsOre(Supplier { BuiltInRegistries.ITEM.get(BisquitSpace.id("raw_silicon")) })
+    val VENUS_TIN_ORE = rareBlock("venus_tin_ore", Properties.of().mapColor(MapColor.STONE).strength(5f, 3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
+    val LEAD_BLOCK = rareBlock("lead_block", Properties.of().mapColor(MapColor.STONE).strength(2.2f, 0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
+    val VENUS_SOLAR_ORE = rareBlock("venus_solar_ore", Properties.of().mapColor(MapColor.STONE).strength(5f, 3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY).drops(Drops.Custom { VenusLoot.instance.mineral(it, SOLAR_DUST) })
+    val VENUS_VAPOR_SPOUT = rareBlock("venus_vapor_spout", Properties.of().mapColor(MapColor.STONE).strength(4.5f, 0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.STONE).dropsOther(VENUS_SOFT_ROCK)
+    val VENUS_BOSS_SPAWNER = rareBlock("venus_boss_spawner", Properties.of().mapColor(MapColor.STONE).strength(1000000f, 200000f).requiresCorrectToolForDrops().noOcclusion(), null).dropsNothing()
+    val TIER_3_TREASURE_CHEST = rareBlock("tier_3_treasure_chest", Tab.BLOCKS) { VenusFacingBlock(Properties.of().mapColor(MapColor.STONE).strength(100000f).requiresCorrectToolForDrops().noOcclusion(), Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0)) }.pickaxe()
+    val VENUS_WEB_STRING = rareBlock("venus_web_string") { VenusShapeBlock(Properties.of().mapColor(MapColor.NONE).noCollission().instabreak().lightLevel { 0 }, Block.box(5.6, 0.0, 5.6, 10.4, 16.0, 10.4)) }.drops(Drops.Custom { VenusLoot.instance.web(it) })
+    val VENUS_GLOWING_WEB_STRING = rareBlock("venus_glowing_web_string") { VenusShapeBlock(Properties.of().mapColor(MapColor.NONE).noCollission().instabreak().lightLevel { 15 }, Block.box(5.6, 4.0, 5.6, 10.4, 16.0, 10.4)) }.drops(Drops.Custom { VenusLoot.instance.web(it) })
+    val GEOTHERMAL_GENERATOR = rareBlock("geothermal_generator", Tab.MACHINES) { GeothermalBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops()) }.pickaxe()
+    val VENUS_CRASHED_PROBE = rareBlock("venus_crashed_probe", Tab.MACHINES) { FacingBlock(Properties.of().mapColor(MapColor.METAL).strength(4.5f, 0.5f).sound(SoundType.METAL).requiresCorrectToolForDrops()) }.pickaxe()
+    val VENUS_SCORCHED_ROCK = rareBlock("venus_scorched_rock", Properties.of().mapColor(MapColor.STONE).strength(0.9f, 0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
+    val SOLAR_ARRAY_MODULE = rareBlock("solar_array_module", Tab.MACHINES) { VenusShapeBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), Block.box(0.0, 6.0, 0.0, 16.0, 10.0, 16.0)) }.pickaxe()
+    val SOLAR_ARRAY_CONTROLLER = rareBlock("solar_array_controller", Tab.MACHINES) { VenusFacingBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), Block.box(0.0, 4.0, 0.0, 16.0, 12.5, 16.0)) }.pickaxe()
+    val LASER_TURRET = rareBlock("laser_turret", Tab.MACHINES) { FacingBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops()) }.pickaxe()
+    val SHIELD_CONTROLLER = item("shield_controller", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
+    val LEAD_INGOT = item("lead_ingot", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
+    val RADIOISOTOPE_CORE = item("radioisotope_core", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
+    val THERMAL_FABRIC = item("thermal_fabric", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
+    val SOLAR_DUST = item("solar_dust", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
+    val SOLAR_MODULE_2 = item("solar_module_2", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
+    val THIN_SOLAR_WAFER = item("thin_solar_wafer", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
+    val ISOTHERMAL_HELMET = item("isothermal_helmet", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
+    val ISOTHERMAL_CHESTPLATE = item("isothermal_chestplate", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
+    val ISOTHERMAL_LEGGINGS = item("isothermal_leggings", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
+    val ISOTHERMAL_BOOTS = item("isothermal_boots", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
+    val VOLCANIC_PICKAXE = item("volcanic_pickaxe", Tab.GEAR) { PickaxeItem(VolcanicTier, Item.Properties().rarity(Rarity.RARE).attributes(DiggerItem.createAttributes(VolcanicTier, 1f, -2.8f))) }
+    val TIER_3_DUNGEON_KEY = item("tier_3_dungeon_key", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.ITEMS)
+    val ATOMIC_BATTERY = item("atomic_battery", Item.Properties().rarity(Rarity.RARE).durability(100), Tab.ITEMS)
+    val SULPHURIC_ACID_BUCKET = item("sulphuric_acid_bucket", Item.Properties().rarity(Rarity.RARE).stacksTo(1).craftRemainder(Items.BUCKET), Tab.ITEMS)
+    private fun rareBlock(id: String, properties: Properties, tab: Tab? = Tab.BLOCKS) =
+        rareBlock(id, tab) { Block(properties) }
+
+    private fun <T : Block> rareBlock(
+        id: String,
+        tab: Tab? = Tab.BLOCKS,
+        blockItem: ((T, Item.Properties) -> BlockItem)? = { block, properties -> BlockItem(block, properties.rarity(Rarity.RARE)) },
+        factory: () -> T,
+    ) = block(id, tab, blockItem, factory)
+}

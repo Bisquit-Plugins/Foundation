@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "bisquitspace:block/asteroids/ore_ilmenite_asteroids_model"
+    }
+  }
+}

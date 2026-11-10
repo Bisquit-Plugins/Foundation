@@ -1,0 +1,351 @@
+{
+  "blocks": [
+    {
+      "id": "venus_soft_rock",
+      "source": "galacticraftplanets:venus",
+      "meta": 0,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "venus_hard_rock",
+      "source": "galacticraftplanets:venus",
+      "meta": 1,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "venus_volcanic_rock",
+      "source": "galacticraftplanets:venus",
+      "meta": 2,
+      "class": "BlockBasicVenus",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "venus_pumice",
+      "source": "galacticraftplanets:venus",
+      "meta": 3,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "venus_dungeon_bricks_1",
+      "source": "galacticraftplanets:venus",
+      "meta": 4,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "venus_dungeon_bricks_2",
+      "source": "galacticraftplanets:venus",
+      "meta": 5,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "venus_aluminum_ore",
+      "source": "galacticraftplanets:venus",
+      "meta": 6,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "venus_copper_ore",
+      "source": "galacticraftplanets:venus",
+      "meta": 7,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "venus_galena_ore",
+      "source": "galacticraftplanets:venus",
+      "meta": 8,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "venus_quartz_ore",
+      "source": "galacticraftplanets:venus",
+      "meta": 9,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "venus_silicon_ore",
+      "source": "galacticraftplanets:venus",
+      "meta": 10,
+      "class": "BlockBasicVenus",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "venus_tin_ore",
+      "source": "galacticraftplanets:venus",
+      "meta": 11,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "lead_block",
+      "source": "galacticraftplanets:venus",
+      "meta": 12,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "venus_solar_ore",
+      "source": "galacticraftplanets:venus",
+      "meta": 13,
+      "class": "BlockBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "venus_vapor_spout",
+      "source": "galacticraftplanets:spout",
+      "meta": 0,
+      "class": "BlockSpout",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "venus_boss_spawner",
+      "source": "galacticraftplanets:boss_spawner_venus",
+      "meta": 0,
+      "class": "BlockBossSpawnerVenus",
+      "todo": [
+        "block_entity",
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "tier_3_treasure_chest",
+      "source": "galacticraftplanets:treasure_t3",
+      "meta": 0,
+      "class": "BlockTier3TreasureChest",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "venus_web_string",
+      "source": "galacticraftplanets:web_torch",
+      "meta": 0,
+      "class": "BlockTorchWeb",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "venus_glowing_web_string",
+      "source": "galacticraftplanets:web_torch",
+      "meta": 1,
+      "class": "BlockTorchWeb",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "geothermal_generator",
+      "source": "galacticraftplanets:geothermal_generator",
+      "meta": 0,
+      "class": "BlockGeothermalGenerator",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "venus_crashed_probe",
+      "source": "galacticraftplanets:crashed_probe",
+      "meta": 0,
+      "class": "BlockCrashedProbe",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "venus_scorched_rock",
+      "source": "galacticraftplanets:venus_rock_scorched",
+      "meta": 0,
+      "class": "BlockScorchedRock",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "solar_array_module",
+      "source": "galacticraftplanets:solar_array_module",
+      "meta": 0,
+      "class": "BlockSolarArrayModule",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "solar_array_controller",
+      "source": "galacticraftplanets:solar_array_controller",
+      "meta": 0,
+      "class": "BlockSolarArrayController",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "laser_turret",
+      "source": "galacticraftplanets:laser_turret",
+      "meta": 0,
+      "class": "BlockLaserTurret",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "shield_controller",
+      "source": "galacticraftplanets:basic_item_venus",
+      "meta": 0,
+      "class": "ItemBasicVenus",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "lead_ingot",
+      "source": "galacticraftplanets:basic_item_venus",
+      "meta": 1,
+      "class": "ItemBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "radioisotope_core",
+      "source": "galacticraftplanets:basic_item_venus",
+      "meta": 2,
+      "class": "ItemBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "thermal_fabric",
+      "source": "galacticraftplanets:basic_item_venus",
+      "meta": 3,
+      "class": "ItemBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "solar_dust",
+      "source": "galacticraftplanets:basic_item_venus",
+      "meta": 4,
+      "class": "ItemBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "solar_module_2",
+      "source": "galacticraftplanets:basic_item_venus",
+      "meta": 5,
+      "class": "ItemBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "thin_solar_wafer",
+      "source": "galacticraftplanets:basic_item_venus",
+      "meta": 6,
+      "class": "ItemBasicVenus",
+      "todo": []
+    },
+    {
+      "id": "isothermal_helmet",
+      "source": "galacticraftplanets:thermal_padding_t2",
+      "meta": 0,
+      "class": "ItemThermalPaddingTier2",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "isothermal_chestplate",
+      "source": "galacticraftplanets:thermal_padding_t2",
+      "meta": 1,
+      "class": "ItemThermalPaddingTier2",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "isothermal_leggings",
+      "source": "galacticraftplanets:thermal_padding_t2",
+      "meta": 2,
+      "class": "ItemThermalPaddingTier2",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "isothermal_boots",
+      "source": "galacticraftplanets:thermal_padding_t2",
+      "meta": 3,
+      "class": "ItemThermalPaddingTier2",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "volcanic_pickaxe",
+      "source": "galacticraftplanets:volcanic_pickaxe",
+      "meta": 0,
+      "class": "ItemVolcanicPickaxe",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "tier_3_dungeon_key",
+      "source": "galacticraftplanets:key_t3",
+      "meta": 0,
+      "class": "ItemKeyVenus",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "atomic_battery",
+      "source": "galacticraftplanets:atomic_battery",
+      "meta": 0,
+      "class": "ItemBatteryAtomic",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "sulphuric_acid_bucket",
+      "source": "galacticraftplanets:bucket_sulphuric_acid",
+      "meta": 0,
+      "class": "ItemBucketGC",
+      "todo": [
+        "fluid",
+        "behavior"
+      ]
+    }
+  ]
+}

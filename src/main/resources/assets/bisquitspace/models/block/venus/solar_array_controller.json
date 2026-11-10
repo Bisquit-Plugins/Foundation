@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "elements": [
+    {
+      "from": [
+        0,
+        4,
+        0
+      ],
+      "to": [
+        16,
+        12.5,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#east",
+          "cullface": "east"
+        }
+      }
+    }
+  ],
+  "textures": {
+    "particle": "bisquitspace:block/solar_controller_top",
+    "down": "bisquitspace:block/solar_controller_top",
+    "up": "bisquitspace:block/solar_controller_top",
+    "north": "bisquitspace:block/solar_controller_side",
+    "east": "bisquitspace:block/solar_controller_output",
+    "south": "bisquitspace:block/solar_controller_side",
+    "west": "bisquitspace:block/solar_controller_side"
+  }
+}

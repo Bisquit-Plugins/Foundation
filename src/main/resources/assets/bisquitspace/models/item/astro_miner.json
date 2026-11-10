@@ -1,0 +1,64 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bisquitspace:models/obj/astro_miner_inv.obj",
+  "flip_v": true,
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        135,
+        0
+      ],
+      "translation": [
+        0,
+        -2,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.15,
+        0.15,
+        0.15
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "thirdperson_righthand": {
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "firstperson_righthand": {
+      "scale": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    }
+  },
+  "transform": {
+    "origin": [
+      -0.5,
+      -0.5,
+      -0.5
+    ],
+    "translation": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  }
+}

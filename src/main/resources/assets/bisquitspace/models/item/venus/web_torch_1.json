@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bisquitspace:block/web_torch_1"
+  },
+  "display": {},
+  "render_type": "minecraft:cutout"
+}

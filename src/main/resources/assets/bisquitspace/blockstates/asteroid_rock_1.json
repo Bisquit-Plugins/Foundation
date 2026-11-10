@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "bisquitspace:block/asteroids/asteroid_rock_1_model"
+      },
+      {
+        "model": "bisquitspace:block/asteroids/asteroid_rock_1_model",
+        "y": 90
+      },
+      {
+        "model": "bisquitspace:block/asteroids/asteroid_rock_1_model",
+        "y": 180
+      },
+      {
+        "model": "bisquitspace:block/asteroids/asteroid_rock_1_model",
+        "y": 270
+      }
+    ]
+  }
+}
