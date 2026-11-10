@@ -4,7 +4,41 @@
     "layer0": "bisquitspace:item/carbon_fragments"
   },
   "display": {
-    "thirdperson": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -135,
+        25
+      ],
+      "translation": [
+        0,
+        4,
+        2
+      ],
+      "scale": [
+        1.7,
+        1.7,
+        1.7
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -135,
+        25
+      ],
+      "translation": [
+        0,
+        4,
+        2
+      ],
+      "scale": [
+        1.7,
+        1.7,
+        1.7
+      ]
+    },
+    "thirdperson_righthand": {
       "rotation": [
         -90,
         0,
@@ -21,21 +55,21 @@
         0.55
       ]
     },
-    "firstperson": {
+    "thirdperson_lefthand": {
       "rotation": [
+        -90,
         0,
-        -135,
-        25
+        0
       ],
       "translation": [
         0,
-        4,
-        2
+        1,
+        -3
       ],
       "scale": [
-        1.7,
-        1.7,
-        1.7
+        0.55,
+        0.55,
+        0.55
       ]
     }
   }

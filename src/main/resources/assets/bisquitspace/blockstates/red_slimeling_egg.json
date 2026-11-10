@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "broken=false": {
+      "model": "bisquitspace:block/red_slimeling_egg"
+    },
+    "broken=true": {
+      "model": "bisquitspace:block/red_slimeling_egg_broken"
+    }
+  }
+}

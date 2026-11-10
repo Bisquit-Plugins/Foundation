@@ -1,0 +1,43 @@
+package host.bisquit.space.content.mars
+
+import host.bisquit.space.BisquitSpace
+import net.minecraft.core.BlockPos
+import net.minecraft.core.registries.Registries
+import net.minecraft.gametest.framework.GameTest
+import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.enchantment.Enchantments
+import net.minecraft.world.level.block.Block
+import net.neoforged.neoforge.gametest.GameTestHolder
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+
+@GameTestHolder(BisquitSpace.ID)
+@PrefixGameTestTemplate(false)
+object MarsGameTests {
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun silkTouchAndDeshFortune(helper: GameTestHelper) {
+        val enchantments = helper.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+        val pick = ItemStack(MarsItems.DESH_PICKAXE.get())
+        val silk = pick.copy().apply { enchant(enchantments.getOrThrow(Enchantments.SILK_TOUCH), 1) }
+        val fortune = pick.copy().apply { enchant(enchantments.getOrThrow(Enchantments.FORTUNE), 20) }
+        fun drops(block: Block, tool: ItemStack) = Block.getDrops(block.defaultBlockState(), helper.level, BlockPos.ZERO, null, null, tool)
+
+        val stone = MarsTerrain.STONE.get()
+        val ore = MarsTerrain.DESH_ORE.get()
+        fun assertDrop(block: Block, tool: ItemStack, item: net.minecraft.world.level.ItemLike, count: Int) {
+            val loot = drops(block, tool)
+            helper.assertTrue(loot.size == 1 && loot.single().`is`(item.asItem()) && loot.single().count == count, "Unexpected drops for $block: $loot")
+        }
+        assertDrop(stone, pick, MarsTerrain.COBBLESTONE, 1)
+        assertDrop(stone, silk, MarsTerrain.STONE, 1)
+        assertDrop(stone, fortune, MarsTerrain.COBBLESTONE, 1)
+        assertDrop(ore, pick, MarsItems.RAW_DESH, 1)
+        assertDrop(ore, silk, MarsTerrain.DESH_ORE, 1)
+        repeat(16) { assertDrop(ore, fortune, MarsItems.RAW_DESH, 2) }
+        repeat(16) {
+            helper.assertTrue(ore.getExpDrop(ore.defaultBlockState(), helper.level, BlockPos.ZERO, null, null, pick) in 2..5, "Desh experience must be 2..5")
+        }
+        helper.succeed()
+    }
+}
