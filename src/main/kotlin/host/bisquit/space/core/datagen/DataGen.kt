@@ -11,6 +11,7 @@ import net.minecraft.data.CachedOutput
 import net.minecraft.data.DataProvider
 import java.nio.file.Files
 import net.minecraft.data.PackOutput
+import net.minecraft.resources.ResourceKey
 import net.minecraft.data.loot.BlockLootSubProvider
 import net.minecraft.data.loot.LootTableProvider
 import net.minecraft.data.recipes.RecipeOutput
@@ -81,6 +82,7 @@ object DataGen {
         BlockTagsProvider(output, lookup, BisquitSpace.ID, files) {
         override fun addTags(provider: HolderLookup.Provider) {
             Modules.all.flatMap { it.blocks }.forEach { entry -> entry.tags.forEach { tag(it).add(entry.get()) } }
+            ExtraTags.blocks.forEach { (key, ids) -> ids.forEach { tag(key).add(ResourceKey.create(Registries.BLOCK, it)) } }
         }
     }
 
@@ -95,6 +97,7 @@ object DataGen {
                 module.blocks.filter { it.item != null }.map { it.asItem() to it.itemTags } + module.items.map { it.get() to it.tags }
             }
             tagged.forEach { (item, tags) -> tags.forEach { tag(it).add(item) } }
+            ExtraTags.items.forEach { (key, ids) -> ids.forEach { tag(key).add(ResourceKey.create(Registries.ITEM, it)) } }
         }
     }
 
