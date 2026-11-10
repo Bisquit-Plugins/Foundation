@@ -310,10 +310,7 @@
       "source": "galacticraftcore:enclosed",
       "meta": 1,
       "class": "BlockEnclosed",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "fallen_meteor",
@@ -826,11 +823,7 @@
       "source": "galacticraftcore:fluid_tank",
       "meta": 0,
       "class": "BlockFluidTank",
-      "todo": [
-        "block_entity",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "landing_pad",
@@ -947,10 +940,7 @@
       "source": "galacticraftcore:fluid_pipe",
       "meta": 0,
       "class": "BlockFluidPipe",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "breathable_air",
@@ -1081,10 +1071,7 @@
       "source": "galacticraftcore:fluid_pipe_pull",
       "meta": 0,
       "class": "BlockFluidPipe",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     }
   ],
   "items": []

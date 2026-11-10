@@ -9,10 +9,12 @@ import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
 
 object FluidFeature : Feature {
-    override val gameTests = listOf(FluidGameTests::class.java)
+    override val gameTests = listOf(FluidGameTests::class.java, host.bisquit.space.fluid.test.FluidPipeGameTests::class.java)
 
     override fun register(modBus: IEventBus) {
         SpaceFluids.register(modBus)
+        host.bisquit.space.fluid.pipe.FluidPipes.register(modBus)
+        if (FMLEnvironment.dist.isClient) host.bisquit.space.fluid.client.FluidStorageClient.register(modBus)
         CanisterItem.components.register(modBus)
         modBus.addListener(CanisterItem::registerCapabilities)
         modBus.addListener(FluidData::gather)
