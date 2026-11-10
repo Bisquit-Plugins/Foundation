@@ -1,0 +1,293 @@
+{
+  "stone": {
+    "Name": "bisquitspace:mars_stone"
+  },
+  "sea_level": 64,
+  "biome_map": {
+    "height": 0,
+    "persistence": 1.5,
+    "octaves": 4,
+    "scale": 2000.0,
+    "amplitude": 1.0
+  },
+  "biomes": [
+    {
+      "biome": "bisquitspace:mars_plains",
+      "min": -0.5,
+      "max": 0.0,
+      "terrain": {
+        "height": 80,
+        "persistence": 1.5,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 30,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:mars_regolith"
+          },
+          "replace": "bisquitspace:mars_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -2
+          }
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:mars_fine_regolith"
+          },
+          "replace": "bisquitspace:mars_regolith",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:mars_high_plains",
+      "min": -0.9,
+      "max": 0.4,
+      "terrain": {
+        "height": 100,
+        "persistence": 1.5,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 15,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:mars_regolith"
+          },
+          "replace": "bisquitspace:mars_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -2
+          }
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:mars_fine_regolith"
+          },
+          "replace": "bisquitspace:mars_regolith",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:mars_mountains",
+      "min": -1.7,
+      "max": 1.2,
+      "terrain": {
+        "height": 140,
+        "persistence": 1.8,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 8,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:mars_regolith"
+          },
+          "replace": "bisquitspace:mars_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -6
+          }
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:mars_fine_regolith"
+          },
+          "replace": "bisquitspace:mars_regolith",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:mars_high_plains",
+      "min": -2.5,
+      "max": 2.0,
+      "terrain": {
+        "height": 100,
+        "persistence": 1.5,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 15,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:mars_regolith"
+          },
+          "replace": "bisquitspace:mars_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -2
+          }
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:mars_fine_regolith"
+          },
+          "replace": "bisquitspace:mars_regolith",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:mars_highlands",
+      "min": -3.3,
+      "max": 2.8,
+      "terrain": {
+        "height": 180,
+        "persistence": 2.4,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.5
+      },
+      "blend_radius": 30,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:mars_regolith"
+          },
+          "replace": "bisquitspace:mars_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -6
+          }
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:mars_fine_regolith"
+          },
+          "replace": "bisquitspace:mars_regolith",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    }
+  ],
+  "caves": {
+    "replace": [
+      "bisquitspace:mars_stone"
+    ]
+  },
+  "caverns": {
+    "replace": [
+      "bisquitspace:mars_stone",
+      "bisquitspace:mars_regolith",
+      "bisquitspace:mars_fine_regolith"
+    ]
+  },
+  "craters": 2000
+}

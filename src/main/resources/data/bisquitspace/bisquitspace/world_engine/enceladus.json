@@ -1,0 +1,179 @@
+{
+  "stone": {
+    "Name": "bisquitspace:enceladus_grunt"
+  },
+  "sea_level": 64,
+  "biome_map": {
+    "height": 0,
+    "persistence": 1.2,
+    "octaves": 4,
+    "scale": 1200.0,
+    "amplitude": 5.0
+  },
+  "biomes": [
+    {
+      "biome": "bisquitspace:enceladus_plains",
+      "min": -0.4,
+      "max": 0.0,
+      "terrain": {
+        "height": 80,
+        "persistence": 1.4,
+        "octaves": 5,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 15,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:packed_ice"
+          },
+          "replace": "bisquitspace:enceladus_grunt",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -25,
+            "jitter": -2
+          }
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:enceladus_snow"
+          },
+          "replace": "minecraft:packed_ice",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:enceladus_mountains",
+      "min": 0.0,
+      "max": 2.0,
+      "terrain": {
+        "height": 120,
+        "persistence": 1.6,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 10,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:packed_ice"
+          },
+          "replace": "bisquitspace:enceladus_grunt",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -40,
+            "jitter": -2
+          }
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:enceladus_snow"
+          },
+          "replace": "minecraft:packed_ice",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:enceladus_ravine",
+      "min": -4.4,
+      "max": -4.0,
+      "terrain": {
+        "height": 60,
+        "persistence": 1.0,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 5,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:packed_ice"
+          },
+          "replace": "bisquitspace:enceladus_grunt",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -10,
+            "jitter": -2
+          }
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:enceladus_snow"
+          },
+          "replace": "minecraft:packed_ice",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    }
+  ],
+  "caves": {
+    "replace": [
+      "bisquitspace:enceladus_grunt"
+    ]
+  }
+}
