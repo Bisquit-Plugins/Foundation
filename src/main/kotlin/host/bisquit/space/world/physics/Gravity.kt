@@ -1,0 +1,123 @@
+@file:JvmName("Gravity")
+
+package host.bisquit.space.world.physics
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.core.blocks.BreathableAirBlock
+import host.bisquit.space.space.Environment
+import host.bisquit.space.space.celestialBody
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.ai.attributes.AttributeModifier
+import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.entity.animal.Chicken
+import net.minecraft.world.entity.item.ItemEntity
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.entity.projectile.AbstractArrow
+import net.minecraft.world.level.Level
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent
+import net.neoforged.neoforge.event.entity.player.PlayerEvent
+import net.neoforged.neoforge.event.tick.EntityTickEvent
+
+internal const val LIVING_GRAVITY = 0.08
+internal val GRAVITY_MODIFIER = BisquitSpace.id("celestial_gravity")
+
+/** Entities with their own propulsion ignore gravity outside celestial dimensions. */
+interface AntiGravity
+
+/** Armor offsets a percentage of a body's difference from Overworld gravity, summed across worn pieces. */
+interface GravityArmor {
+    fun gravityOverrideIfLow(player: Player): Int
+    fun gravityOverrideIfHigh(player: Player): Int
+}
+
+internal enum class GravityKind { LIVING, ITEM, ARROW, OTHER }
+
+/** Environment gravity values are Overworld multipliers; items retain their distinct acceleration curve. */
+internal fun gravityMultiplier(environment: Environment?, kind: GravityKind): Double {
+    if (environment == null) return 1.0
+    return when (kind) {
+        GravityKind.LIVING -> if (environment.zeroGravity) 0.0 else environment.gravity.toDouble()
+        GravityKind.ITEM -> if (environment.zeroGravity) 0.0 else {
+            val reduction = LIVING_GRAVITY * (1.0 - environment.gravity)
+            maxOf(0.002, 0.04 - reduction / 1.75) / 0.04
+        }
+        GravityKind.ARROW -> environment.arrowGravity.toDouble()
+        GravityKind.OTHER -> 1.0
+    }
+}
+
+/** The body's living acceleration divided by vanilla's 0.08, including the zero-gravity override. */
+fun gravityScale(level: Level): Double = gravityMultiplier(level.celestialBody?.value()?.environment, GravityKind.LIVING)
+
+internal fun entityGravity(entity: Entity, vanillaGravity: Double): Double {
+    val kind = when (entity) {
+        is LivingEntity -> return vanillaGravity
+        is ItemEntity -> GravityKind.ITEM
+        is AbstractArrow -> GravityKind.ARROW
+        else -> return vanillaGravity
+    }
+    return vanillaGravity * gravityMultiplier(entity.level().celestialBody?.value()?.environment, kind)
+}
+
+internal fun livingGravityMultiplier(
+    environment: Environment?,
+    antiGravity: Boolean = false,
+    chickenWithoutAir: Boolean = false,
+    armorOverride: Int = 0,
+): Double = when {
+    environment == null -> if (antiGravity) 0.0 else 1.0
+    environment.zeroGravity -> 0.0
+    chickenWithoutAir -> 1.0
+    else -> 1.0 + (gravityMultiplier(environment, GravityKind.LIVING) - 1.0) * (100 - armorOverride.coerceIn(0, 100)) / 100
+}
+
+/** Vanilla player travel already preserves vertical motion during flight; the attribute also leaves no-gravity entities alone. */
+internal fun applyGravity(entity: LivingEntity, environment: Environment?, chickenHasAir: Boolean = false) {
+    val attribute = entity.getAttribute(Attributes.GRAVITY) ?: return
+    val armorOverride = if (entity is Player && environment != null) entity.armorSlots.sumOf { stack ->
+        val armor = stack.item as? GravityArmor ?: return@sumOf 0
+        if (environment.gravity < 1f) armor.gravityOverrideIfLow(entity) else armor.gravityOverrideIfHigh(entity)
+    } else 0
+    val scale = livingGravityMultiplier(
+        environment,
+        antiGravity = entity is AntiGravity,
+        chickenWithoutAir = entity is Chicken && !chickenHasAir,
+        armorOverride = armorOverride,
+    )
+    if (scale == 1.0) {
+        attribute.removeModifier(GRAVITY_MODIFIER)
+    } else {
+        attribute.addOrUpdateTransientModifier(
+            AttributeModifier(GRAVITY_MODIFIER, scale - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
+        )
+    }
+}
+
+internal object GravityEvents {
+    fun onJoin(event: EntityJoinLevelEvent) {
+        if (event.level.isClientSide) return
+        val entity = event.entity as? LivingEntity ?: return
+        applyGravity(entity, event.level.celestialBody?.value()?.environment)
+    }
+
+    fun onDimensionChange(event: PlayerEvent.PlayerChangedDimensionEvent) {
+        applyGravity(event.entity, event.entity.level().celestialBody?.value()?.environment)
+    }
+
+    fun onTick(event: EntityTickEvent.Pre) {
+        val entity = event.entity as? LivingEntity ?: return
+        if (entity.level().isClientSide) return
+        val environment = entity.level().celestialBody?.value()?.environment
+        val chickenHasAir = entity is Chicken && environment != null && !environment.zeroGravity &&
+            entity.level().getBlockStatesIfLoaded(entity.boundingBox.deflate(0.001)).anyMatch { it.block is BreathableAirBlock }
+        applyGravity(entity, environment, chickenHasAir)
+    }
+
+    fun onFall(event: LivingFallEvent) {
+        event.distance = fallDistance(event.distance, event.entity.level().celestialBody?.value()?.environment)
+    }
+}
+
+internal fun fallDistance(distance: Float, environment: Environment?): Float = distance * (environment?.fallDamage ?: 1f)
