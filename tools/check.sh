@@ -8,6 +8,8 @@ LOG=build/check.log
 mkdir -p build
 
 echo "== runData"
+# Regenerate from scratch: a stale generated file that a module has since replaced by hand breaks the build.
+rm -rf src/generated
 tools/gradle.sh runData >"$LOG" 2>&1 || { grep -E "^e: |ERROR|Exception|Caused by|What went wrong" -A3 "$LOG" | head -60; exit 1; }
 if grep -E "\[.*/ERROR\]" "$LOG" | head -20 | grep .; then echo "runData logged errors"; exit 1; fi
 
