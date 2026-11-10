@@ -1,5 +1,8 @@
 package host.bisquit.space.creature
 
+import host.bisquit.space.fluid.CanisterItem
+import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.SimpleFluidContent
 import host.bisquit.space.BisquitSpace
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
@@ -72,7 +75,15 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         fun item(id: String) = BuiltInRegistries.ITEM.get(BisquitSpace.id(id))
         fun price(min: Int, max: Int) = min + random.nextInt(max - min + 1)
         fun sell(id: String, min: Int, max: Int, damage: Int = 0) {
-            val result = ItemStack(item(id)).apply { if (isDamageableItem) damageValue = damage }
+            val result = ItemStack(item(id)).apply {
+                val canister = this.item as? CanisterItem
+                if (canister != null) {
+                    // A 1.12 canister stored its level as damage: 1001 is empty, 1 is full.
+                    set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(canister.fluid.source.get(), 1001 - damage)))
+                } else if (isDamageableItem) {
+                    damageValue = damage
+                }
+            }
             trades.add(MerchantOffer(ItemCost(item("lunar_sapphire"), price(min, max)), result, 7, 1, 0f))
         }
         fun exchange(input: String, count: Int, min: Int, max: Int, output: String, damage: Int? = null) {
@@ -89,7 +100,7 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         sell("fuel_canister", 3, 4, 317)
         sell("parachute", 1, 2)
         sell("battery", 2, 4, 58)
-        exchange("oil_canister", 1, 1, 1, "dehydrated_carrot", 1001)
+        exchange("oil_canister", 1, 1, 1, "dehydrated_carrot")
         sell("basic_wafer", 3, 4)
         exchange("buggy_schematic", 1, 3, 5, "tier_2_rocket_schematic")
         exchange("tier_2_rocket_schematic", 1, 3, 5, "buggy_schematic")
