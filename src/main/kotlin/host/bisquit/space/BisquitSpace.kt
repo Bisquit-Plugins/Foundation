@@ -4,6 +4,7 @@ import host.bisquit.space.content.Modules
 import host.bisquit.space.core.Features
 import host.bisquit.space.core.datagen.DataGen
 import host.bisquit.space.core.registry.CreativeTabs
+import host.bisquit.space.core.registry.ModSounds
 import host.bisquit.space.core.test.CoreGameTests
 import net.minecraft.resources.ResourceLocation
 import net.neoforged.fml.common.Mod
@@ -20,6 +21,7 @@ object BisquitSpace {
     init {
         Modules.all.forEach { it.register(MOD_BUS) }
         CreativeTabs.register(MOD_BUS)
+        ModSounds.register(MOD_BUS)
         Features.all.forEach { it.register(MOD_BUS) }
         MOD_BUS.addListener(DataGen::gather)
         MOD_BUS.addListener { event: RegisterGameTestsEvent -> 

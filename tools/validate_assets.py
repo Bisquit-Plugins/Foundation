@@ -7,11 +7,24 @@ usage: validate_assets.py [module ...]     (no arguments: all modules)
 Reads src/generated/content-report.json, so run `./gradlew runData` first. Exits 1 if anything is missing."""
 import json
 import sys
+import zipfile
 from pathlib import Path
 
-from assetlib import MOD_ID, ROOT
+from assetlib import MOD_ID, REFERENCE, ROOT
 
 RESOURCE_ROOTS = [ROOT / "src/main/resources", ROOT / "src/generated/resources"]
+VANILLA_JAR = "build/moddev/artifacts/neoforge-21.1.265-client-extra-aka-minecraft-resources.jar"
+
+_vanilla = None
+
+
+def vanilla_has(relative):
+    """Whether a file exists in the vanilla client resources, so 1.12 texture and model names that were renamed are caught."""
+    global _vanilla
+    if _vanilla is None:
+        jar = next((root / VANILLA_JAR for root in (ROOT, REFERENCE) if (root / VANILLA_JAR).is_file()), None)
+        _vanilla = set(zipfile.ZipFile(jar).namelist()) if jar else set()
+    return not _vanilla or f"assets/minecraft/{relative}" in _vanilla
 
 
 def find(relative):
@@ -26,6 +39,8 @@ def split(ref):
 def check_model(ref, problems, seen):
     """Follows a model and its parents, reporting missing model files and textures in our namespace."""
     namespace, path = split(ref)
+    if namespace == "minecraft" and not path.startswith("builtin/") and not vanilla_has(f"models/{path}.json"):
+        problems.append(f"missing vanilla model {ref}")
     if namespace != MOD_ID or ref in seen:
         return
     seen.add(ref)
@@ -40,8 +55,12 @@ def check_model(ref, problems, seen):
             problems.append(f"missing obj {model['model']} (from {ref})")
     for texture in model.get("textures", {}).values():
         texture_namespace, texture_path = split(texture)
-        if not texture.startswith("#") and texture_namespace == MOD_ID and find(f"assets/{MOD_ID}/textures/{texture_path}.png") is None:
+        if texture.startswith("#"):
+            continue
+        if texture_namespace == MOD_ID and find(f"assets/{MOD_ID}/textures/{texture_path}.png") is None:
             problems.append(f"missing texture {texture} (from {ref})")
+        if texture_namespace == "minecraft" and not vanilla_has(f"textures/{texture_path}.png"):
+            problems.append(f"missing vanilla texture {texture} (from {ref}); it was probably renamed since 1.12")
     if "parent" in model:
         check_model(model["parent"], problems, seen)
     for override in model.get("overrides", []):

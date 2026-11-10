@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "particle": "minecraft:block/ice_packed",
-    "down": "minecraft:block/ice_packed",
+    "particle": "minecraft:block/packed_ice",
+    "down": "minecraft:block/packed_ice",
     "up": "bisquitspace:block/solarsystem/europa/europa_uwgeyser",
-    "north": "minecraft:block/ice_packed",
-    "east": "minecraft:block/ice_packed",
-    "south": "minecraft:block/ice_packed",
-    "west": "minecraft:block/ice_packed"
+    "north": "minecraft:block/packed_ice",
+    "east": "minecraft:block/packed_ice",
+    "south": "minecraft:block/packed_ice",
+    "west": "minecraft:block/packed_ice"
   }
 }
