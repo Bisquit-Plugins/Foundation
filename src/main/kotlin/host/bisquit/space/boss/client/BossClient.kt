@@ -40,7 +40,6 @@ object BossClient {
             }
             event.registerEntityRenderer(BossFeature.TNT.get()) { BlockProjectileRenderer(it, false) }
             event.registerEntityRenderer(BossFeature.WEB.get()) { BlockProjectileRenderer(it, true) }
-            event.registerEntityRenderer(BossFeature.ICE.get(), ::IceSpikeRenderer)
         }
         bus.addListener { event: RegisterColorHandlersEvent.Item ->
             for (entry in listOf(BossEggs.SKELETON, BossEggs.CREEPER, BossEggs.QUEEN, BossEggs.BLAZE, BossEggs.GHAST)) {

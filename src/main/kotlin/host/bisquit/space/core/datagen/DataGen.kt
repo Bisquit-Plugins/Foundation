@@ -30,6 +30,7 @@ import net.neoforged.neoforge.client.model.generators.BlockStateProvider
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider
 import net.neoforged.neoforge.common.data.BlockTagsProvider
 import net.neoforged.neoforge.common.data.ExistingFileHelper
+import net.minecraft.data.tags.EntityTypeTagsProvider
 import net.minecraft.data.tags.ItemTagsProvider
 import net.minecraft.tags.TagKey
 import net.neoforged.neoforge.data.event.GatherDataEvent
@@ -48,6 +49,7 @@ object DataGen {
             event.includeServer(),
             LootTableProvider(output, emptySet(), listOf(LootTableProvider.SubProviderEntry(::BlockLoot, LootContextParamSets.BLOCK)), lookup),
         )
+        event.generator.addProvider(event.includeServer(), EntityTags(output, lookup, files))
         event.generator.addProvider(event.includeServer(), Recipes(output, lookup))
         event.generator.addProvider(event.includeClient(), BlockStates(output, files))
         event.generator.addProvider(event.includeClient(), ItemModels(output, files))
@@ -98,6 +100,13 @@ object DataGen {
             }
             tagged.forEach { (item, tags) -> tags.forEach { tag(it).add(item) } }
             ExtraTags.items.forEach { (key, ids) -> ids.forEach { tag(key).add(ResourceKey.create(Registries.ITEM, it)) } }
+        }
+    }
+
+    private class EntityTags(output: PackOutput, lookup: CompletableFuture<HolderLookup.Provider>, files: ExistingFileHelper) :
+        EntityTypeTagsProvider(output, lookup, BisquitSpace.ID, files) {
+        override fun addTags(provider: HolderLookup.Provider) {
+            ExtraTags.entities.forEach { (key, ids) -> ids.forEach { tag(key).add(ResourceKey.create(Registries.ENTITY_TYPE, it)) } }
         }
     }
 

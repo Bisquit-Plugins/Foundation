@@ -1,5 +1,6 @@
 package host.bisquit.space.boss
 
+import host.bisquit.space.core.datagen.ExtraTags
 import host.bisquit.space.core.Feature
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.boss.client.BossClient
@@ -9,15 +10,12 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.entity.ai.attributes.Attributes
-import net.minecraft.data.tags.EntityTypeTagsProvider
-import net.minecraft.core.HolderLookup
 import net.minecraft.tags.EntityTypeTags
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.data.event.GatherDataEvent
 import net.neoforged.neoforge.event.entity.EntityMountEvent
 
 /** Dungeon bosses and their projectiles. */
@@ -52,10 +50,6 @@ object BossFeature : Feature {
         EntityType.Builder.of(::WebShot, MobCategory.MISC).sized(0.5f, 0.5f)
             .clientTrackingRange(10).updateInterval(1).build("bisquitspace:web_shot")
     }
-    val ICE = entities.register("ice_spike") { ->
-        EntityType.Builder.of(::IceSpike, MobCategory.MISC).sized(0.25f, 0.25f)
-            .clientTrackingRange(3).updateInterval(100).build("bisquitspace:ice_spike")
-    }
 
     override val gameTests = listOf(BossGameTests::class.java)
 
@@ -69,17 +63,9 @@ object BossFeature : Feature {
             event.put(BLAZE.get(), Boss.attributes(200.0, 0.05).add(Attributes.ATTACK_DAMAGE, 4.0).build())
             event.put(GHAST.get(), Boss.attributes(300.0, 0.05).add(Attributes.FOLLOW_RANGE, 100.0).build())
         }
-        modBus.addListener { event: GatherDataEvent ->
-            event.generator.addProvider(event.includeServer(), object : EntityTypeTagsProvider(
-                event.generator.packOutput, event.lookupProvider, BisquitSpace.ID, event.existingFileHelper,
-            ) {
-                override fun addTags(provider: HolderLookup.Provider) {
-                    tag(EntityTypeTags.SKELETONS).add(SKELETON.get())
-                    tag(EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS).add(QUEEN.get())
-                    tag(EntityTypeTags.REDIRECTABLE_PROJECTILE).add(TNT.get())
-                }
-            })
-        }
+        ExtraTags.entity(EntityTypeTags.SKELETONS, SKELETON.id.path)
+        ExtraTags.entity(EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS, QUEEN.id.path)
+        ExtraTags.entity(EntityTypeTags.REDIRECTABLE_PROJECTILE, TNT.id.path)
         NeoForge.EVENT_BUS.addListener { event: EntityMountEvent ->
             val skeleton = event.entityBeingMounted as? SkeletonBoss
             if (event.isDismounting && skeleton != null && skeleton.throwTimer > 0 && skeleton.isAlive) event.isCanceled = true

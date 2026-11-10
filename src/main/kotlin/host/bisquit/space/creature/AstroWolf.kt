@@ -1,5 +1,6 @@
 package host.bisquit.space.creature
 
+import host.bisquit.space.mob.Breathless
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData

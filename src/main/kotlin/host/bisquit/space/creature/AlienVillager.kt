@@ -1,5 +1,6 @@
 package host.bisquit.space.creature
 
+import host.bisquit.space.mob.Breathless
 import host.bisquit.space.fluid.CanisterItem
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.SimpleFluidContent

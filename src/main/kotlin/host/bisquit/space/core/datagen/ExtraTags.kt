@@ -3,6 +3,7 @@ package host.bisquit.space.core.datagen
 import host.bisquit.space.BisquitSpace
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.TagKey
+import net.minecraft.world.entity.EntityType
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 
@@ -15,6 +16,7 @@ import net.minecraft.world.level.block.Block
 object ExtraTags {
     internal val items = linkedMapOf<TagKey<Item>, MutableSet<ResourceLocation>>()
     internal val blocks = linkedMapOf<TagKey<Block>, MutableSet<ResourceLocation>>()
+    internal val entities = linkedMapOf<TagKey<EntityType<*>>, MutableSet<ResourceLocation>>()
 
     /** [ids] are paths in this mod's namespace, or full ids containing a colon. */
     fun item(tag: TagKey<Item>, vararg ids: String) {
@@ -23,6 +25,11 @@ object ExtraTags {
 
     fun block(tag: TagKey<Block>, vararg ids: String) {
         blocks.getOrPut(tag, ::linkedSetOf) += ids.map(::resolve)
+    }
+
+    /** Entity type tags always go through here: the data generator allows only one entity tag provider per mod. */
+    fun entity(tag: TagKey<EntityType<*>>, vararg ids: String) {
+        entities.getOrPut(tag, ::linkedSetOf) += ids.map(::resolve)
     }
 
     private fun resolve(id: String) = if (':' in id) ResourceLocation.parse(id) else BisquitSpace.id(id)

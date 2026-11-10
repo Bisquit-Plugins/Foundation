@@ -1,5 +1,6 @@
 package host.bisquit.space.mob
 
+import host.bisquit.space.boss.QueenMinion
 import host.bisquit.space.BisquitSpace
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
@@ -57,14 +58,14 @@ class Sludgeling(type: EntityType<out Sludgeling>, level: Level) : Monster(type,
     }
 }
 
-class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level), Breathless {
+class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level), Breathless, QueenMinion {
     override val canBreatheWithoutOxygen = true
     private var jumpTarget: BlockPos? = null
     private var jumpCooldown = random.nextInt(200) + 50
 
-    var hanging: Boolean
+    override var hanging: Boolean
         get() = entityData.get(HANGING)
-        private set(value) { entityData.set(HANGING, value) }
+        set(value) { entityData.set(HANGING, value) }
     var falling: Boolean
         get() = entityData.get(FALLING)
         private set(value) { entityData.set(FALLING, value) }

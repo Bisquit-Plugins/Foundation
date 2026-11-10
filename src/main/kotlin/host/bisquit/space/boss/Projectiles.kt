@@ -81,25 +81,3 @@ class WebShot(type: EntityType<out WebShot>, level: Level) : Projectile(type, le
     }
 }
 
-class IceSpike(type: EntityType<out IceSpike>, level: Level) : ThrowableProjectile(type, level) {
-    override fun defineSynchedData(builder: SynchedEntityData.Builder) {}
-    override fun getDefaultGravity() = 0.0003
-
-    override fun tick() {
-        super.tick()
-        if (level().isClientSide && tickCount > 2) repeat(tickCount.coerceAtMost(20)) {
-            level().addParticle(ParticleTypes.ITEM_SNOWBALL, x, y, z, random.nextGaussian() * 0.0025 * tickCount,
-                random.nextDouble() * 0.025 * tickCount.coerceAtMost(25), random.nextGaussian() * 0.0025 * tickCount)
-        }
-    }
-
-    override fun onHit(result: HitResult) {
-        if (level().isClientSide) return
-        if (result is EntityHitResult) {
-            val shooter = owner as? LivingEntity
-            val victim = result.entity
-            victim.hurt(if (shooter != null) damageSources().mobAttack(shooter) else damageSources().thrown(this, owner), 10f)
-            if (victim is Player) victim.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120))
-        } else discard()
-    }
-}

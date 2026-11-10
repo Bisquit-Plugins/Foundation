@@ -1,5 +1,6 @@
 package host.bisquit.space.creature
 
+import host.bisquit.space.mob.Breathless
 import host.bisquit.space.core.registry.ModSounds
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag

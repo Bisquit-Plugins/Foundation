@@ -1,5 +1,7 @@
 package host.bisquit.space.boss.test
 
+import host.bisquit.space.mob.IceSpike
+import host.bisquit.space.mob.MobEntities
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.boss.*
 import host.bisquit.space.core.test.CoreGameTests
@@ -133,7 +135,7 @@ object BossGameTests {
     fun iceSpikeDamagesTarget(helper: GameTestHelper) {
         val target = helper.spawnWithNoFreeWill(EntityType.COW, 0, 20, 0)
         target.isNoGravity = true
-        val projectile = helper.spawn(BossFeature.ICE.get(), Vec3(-1.0, 20.3, 0.5))
+        val projectile = helper.spawn(MobEntities.ICE_SPIKE.get(), Vec3(-1.0, 20.3, 0.5))
         projectile.deltaMovement = Vec3(1.0, 0.0, 0.0)
         helper.succeedWhen { helper.assertTrue(target.health < target.maxHealth, "Ice spike impact must deal 10 damage") }
     }

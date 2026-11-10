@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.math.Axis
 import host.bisquit.space.BisquitSpace
-import host.bisquit.space.boss.IceSpike
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.entity.EntityRenderer
@@ -37,39 +36,3 @@ class BlockProjectileRenderer<T : Projectile>(context: EntityRendererProvider.Co
     }
 }
 
-class IceSpikeRenderer(context: EntityRendererProvider.Context) : EntityRenderer<IceSpike>(context) {
-    private val texture = BisquitSpace.id("textures/model/particles/ice_spike.png")
-    override fun getTextureLocation(entity: IceSpike) = texture
-    override fun render(entity: IceSpike, yaw: Float, partial: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
-        pose.pushPose()
-        pose.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partial, entity.yRotO, entity.yRot) - 90))
-        pose.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partial, entity.xRotO, entity.xRot)))
-        pose.mulPose(Axis.XP.rotationDegrees(45f))
-        pose.scale(0.05625f, 0.05625f, 0.05625f)
-        pose.translate(-4f, 0f, 0f)
-        val vertices = buffers.getBuffer(RenderType.entityCutout(texture))
-        for (reverse in listOf(false, true)) {
-            val positions = listOf(-2f to -2f, -2f to 2f, 2f to 2f, 2f to -2f)
-            val points = if (reverse) positions.reversed() else positions
-            points.forEachIndexed { index, (y, z) ->
-                vertex(pose.last(), vertices, -7f, y, z, if (index == 1 || index == 2) 0.15625f else 0f,
-                    if (index >= 2) 0.3125f else 0.15625f, if (reverse) 1f else -1f, 0f, 0f)
-            }
-        }
-        repeat(4) {
-            pose.mulPose(Axis.XP.rotationDegrees(90f))
-            vertex(pose.last(), vertices, -8f, -2f, 0f, 0f, 0f, 0f, 1f, 0f)
-            vertex(pose.last(), vertices, 8f, -2f, 0f, 0.5f, 0f, 0f, 1f, 0f)
-            vertex(pose.last(), vertices, 8f, 2f, 0f, 0.5f, 0.15625f, 0f, 1f, 0f)
-            vertex(pose.last(), vertices, -8f, 2f, 0f, 0f, 0.15625f, 0f, 1f, 0f)
-        }
-        pose.popPose()
-        super.render(entity, yaw, partial, pose, buffers, light)
-    }
-
-    private fun vertex(pose: PoseStack.Pose, vertices: VertexConsumer, x: Float, y: Float, z: Float,
-        u: Float, v: Float, nx: Float, ny: Float, nz: Float) {
-        vertices.addVertex(pose, x, y, z).setColor(-1).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
-            .setLight(15728880).setNormal(pose, nx, ny, nz)
-    }
-}

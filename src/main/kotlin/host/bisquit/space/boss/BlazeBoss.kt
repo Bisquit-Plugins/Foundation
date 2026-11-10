@@ -1,5 +1,7 @@
 package host.bisquit.space.boss
 
+import host.bisquit.space.mob.IceSpike
+import host.bisquit.space.mob.MobEntities
 import host.bisquit.space.BisquitSpace
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
@@ -74,7 +76,7 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
     }
 
     fun fireSpike(pitch: Float = xRot, yaw: Float = yHeadRot, height: Double = 1.6, pitchOffset: Float = 1f) {
-        val spike = IceSpike(BossFeature.ICE.get(), level())
+        val spike = IceSpike(MobEntities.ICE_SPIKE.get(), level())
         spike.owner = this
         spike.setPos(x, y + bbHeight / 2 + height, z)
         spike.shootFromRotation(this, pitch, yaw, pitchOffset, 0.8f, 1f)

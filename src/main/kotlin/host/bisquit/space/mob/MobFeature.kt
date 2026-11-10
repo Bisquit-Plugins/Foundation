@@ -18,7 +18,7 @@ object MobFeature : Feature {
         if (MobEggs !in Modules.all) MobEggs.register(modBus)
         modBus.addListener(MobEntities::attributes)
         modBus.addListener(MobEntities::spawnPlacements)
-        modBus.addListener(MobData::gather)
+        MobData.registerTags()
         if (FMLEnvironment.dist.isClient) MobClient.register(modBus)
     }
 }

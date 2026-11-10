@@ -70,6 +70,8 @@ yours; `content/Modules.kt` already includes every group.
 - Recipes, and blockstates or models you prefer to generate, go in the module's `recipes`,
   `blockStates` and `itemModels` overrides. Hand-written or converted JSON under
   `src/main/resources` is equally fine; use whichever is less work for the block at hand.
+- Tags for content you do not own, and all entity type tags, go through `core/datagen/ExtraTags`. The data
+  generator allows one tag provider per registry per mod, so never add your own tags provider.
 - Other registries (block entity types, entity types, menus, sounds, armor materials, fluids) come
   from `registry(Registries.X)` inside the module.
 - To refer to content owned by another group, look it up lazily by id, since groups are built in

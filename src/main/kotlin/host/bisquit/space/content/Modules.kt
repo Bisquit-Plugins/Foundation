@@ -11,6 +11,7 @@ import host.bisquit.space.content.gs.solar.gsSolarModules
 import host.bisquit.space.content.mars.marsModules
 import host.bisquit.space.content.venus.venusModules
 import host.bisquit.space.core.registry.ContentModule
+import host.bisquit.space.mob.mobModules
 import host.bisquit.space.creature.CreatureEggs
 
 /** Every content module, in creative tab order. Each group list lives in a file owned by that group. */
@@ -18,5 +19,5 @@ object Modules {
     val all: List<ContentModule> =
         coreBlockModules + coreItemModules + marsModules + asteroidsModules + venusModules +
             gsBlockModules + gsItemModules + gsSolarModules + gsExoModules +
-            listOf(CreatureEggs, BossEggs)
+            mobModules + listOf(CreatureEggs, BossEggs)
 }
