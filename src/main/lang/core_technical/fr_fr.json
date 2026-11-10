@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.air_lock_seal": "Joint de sas",
+  "block.bisquitspace.buggy_fueling_pad_full": "Sol de ravitaillement de boghei",
+  "block.bisquitspace.landing_pad_full": "Sol de fusée de lancement",
+  "block.bisquitspace.space_station_base": "Bloc d'arrivée de station spatiale",
+  "block.bisquitspace.unlit_torch": "Torche",
+  "block.bisquitspace.unlit_torch_lit": "Torche",
+  "block.bisquitspace.unlit_wall_torch": "Torche",
+  "block.bisquitspace.unlit_wall_torch_lit": "Torche"
+}

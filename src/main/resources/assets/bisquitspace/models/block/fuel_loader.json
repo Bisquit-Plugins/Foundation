@@ -1,0 +1,13 @@
+{
+  "parent": "bisquitspace:block/gc/machine_tiered_lr",
+  "textures": {
+    "particle": "bisquitspace:block/machine",
+    "front": "bisquitspace:block/machine_fuelloader",
+    "rear": "bisquitspace:block/machine_fuelloader",
+    "side": "bisquitspace:block/machine_side",
+    "el_in": "bisquitspace:block/machine_input",
+    "el_out": "bisquitspace:block/machine_oil_input",
+    "top": "bisquitspace:block/machine",
+    "base": "bisquitspace:block/machine"
+  }
+}

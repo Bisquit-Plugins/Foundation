@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "bisquitspace:block/gc/enclosed_fluid_pipe_model"
+    }
+  }
+}

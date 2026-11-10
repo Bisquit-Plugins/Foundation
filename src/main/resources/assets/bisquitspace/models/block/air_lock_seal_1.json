@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/gc/air_lock_seal_flat_model",
+  "textures": {
+    "all": "bisquitspace:block/air_lock_seal"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.air_lock_seal": "Awyr Lock Seal",
+  "block.bisquitspace.buggy_fueling_pad_full": "Bygi Tanio Pad",
+  "block.bisquitspace.landing_pad_full": "Roced Pad Lansio",
+  "block.bisquitspace.space_station_base": "Space Station Arrival Block ##NEEDS TRANSLATE##",
+  "block.bisquitspace.unlit_torch": "Torch",
+  "block.bisquitspace.unlit_torch_lit": "Torch",
+  "block.bisquitspace.unlit_wall_torch": "Torch",
+  "block.bisquitspace.unlit_wall_torch_lit": "Torch"
+}

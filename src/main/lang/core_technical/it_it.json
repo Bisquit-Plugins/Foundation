@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.air_lock_seal": "Chiusura ad aria",
+  "block.bisquitspace.buggy_fueling_pad_full": "Caricatore del Rover",
+  "block.bisquitspace.landing_pad_full": "Piattaforma di lancio del razzo",
+  "block.bisquitspace.space_station_base": "Space Station Arrival Block",
+  "block.bisquitspace.unlit_torch": "Torcia",
+  "block.bisquitspace.unlit_torch_lit": "Torcia",
+  "block.bisquitspace.unlit_wall_torch": "Torcia",
+  "block.bisquitspace.unlit_wall_torch_lit": "Torcia"
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "bisquitspace:block/gc/panel_lighting",
+  "textures": {
+    "texture": "bisquitspace:block/panel_light_off",
+    "lights": "bisquitspace:block/panel_light_spots",
+    "particle": "minecraft:block/glass"
+  }
+}

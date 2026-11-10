@@ -1,0 +1,8 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bisquitspace:models/obj/block/workbench.obj",
+  "flip_v": true,
+  "textures": {
+    "particle": "bisquitspace:block/workbench/side"
+  }
+}

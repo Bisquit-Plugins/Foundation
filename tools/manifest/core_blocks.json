@@ -1,0 +1,1091 @@
+{
+  "blocks": [
+    {
+      "id": "tin_decoration_block_1",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 3,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "tin_decoration_block_2",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 4,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "copper_ore",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 5,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "tin_ore",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 6,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "aluminum_ore",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 7,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "silicon_ore",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 8,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "copper_block",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 9,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "tin_block",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 10,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "aluminum_block",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 11,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "meteoric_iron_block",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 12,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "silicon_block",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 13,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "tin_decoration_slab_1",
+      "source": "galacticraftcore:slab_gc_half",
+      "meta": 0,
+      "class": "BlockSlabGC",
+      "todo": []
+    },
+    {
+      "id": "tin_decoration_slab_2",
+      "source": "galacticraftcore:slab_gc_half",
+      "meta": 1,
+      "class": "BlockSlabGC",
+      "todo": []
+    },
+    {
+      "id": "moon_rock_slab",
+      "source": "galacticraftcore:slab_gc_half",
+      "meta": 2,
+      "class": "BlockSlabGC",
+      "todo": []
+    },
+    {
+      "id": "moon_dungeon_brick_slab",
+      "source": "galacticraftcore:slab_gc_half",
+      "meta": 3,
+      "class": "BlockSlabGC",
+      "todo": []
+    },
+    {
+      "id": "mars_cobblestone_slab",
+      "source": "galacticraftcore:slab_gc_half",
+      "meta": 4,
+      "class": "BlockSlabGC",
+      "todo": []
+    },
+    {
+      "id": "mars_dungeon_brick_slab",
+      "source": "galacticraftcore:slab_gc_half",
+      "meta": 5,
+      "class": "BlockSlabGC",
+      "todo": []
+    },
+    {
+      "id": "dark_decoration_slab",
+      "source": "galacticraftcore:slab_gc_half",
+      "meta": 6,
+      "class": "BlockSlabGC",
+      "todo": []
+    },
+    {
+      "id": "tin_decoration_stairs_1",
+      "source": "galacticraftcore:tin_stairs_1",
+      "meta": 0,
+      "class": "BlockStairsGC",
+      "todo": []
+    },
+    {
+      "id": "tin_decoration_stairs_2",
+      "source": "galacticraftcore:tin_stairs_2",
+      "meta": 0,
+      "class": "BlockStairsGC",
+      "todo": []
+    },
+    {
+      "id": "moon_rock_stairs",
+      "source": "galacticraftcore:moon_stairs_stone",
+      "meta": 0,
+      "class": "BlockStairsGC",
+      "todo": []
+    },
+    {
+      "id": "moon_dungeon_brick_stairs",
+      "source": "galacticraftcore:moon_stairs_brick",
+      "meta": 0,
+      "class": "BlockStairsGC",
+      "todo": []
+    },
+    {
+      "id": "tin_decoration_wall_1",
+      "source": "galacticraftcore:wall_gc",
+      "meta": 0,
+      "class": "BlockWallGC",
+      "todo": []
+    },
+    {
+      "id": "tin_decoration_wall_2",
+      "source": "galacticraftcore:wall_gc",
+      "meta": 1,
+      "class": "BlockWallGC",
+      "todo": []
+    },
+    {
+      "id": "moon_rock_wall",
+      "source": "galacticraftcore:wall_gc",
+      "meta": 2,
+      "class": "BlockWallGC",
+      "todo": []
+    },
+    {
+      "id": "moon_dungeon_brick_wall",
+      "source": "galacticraftcore:wall_gc",
+      "meta": 3,
+      "class": "BlockWallGC",
+      "todo": []
+    },
+    {
+      "id": "mars_cobblestone_wall",
+      "source": "galacticraftcore:wall_gc",
+      "meta": 4,
+      "class": "BlockWallGC",
+      "todo": []
+    },
+    {
+      "id": "mars_dungeon_brick_wall",
+      "source": "galacticraftcore:wall_gc",
+      "meta": 5,
+      "class": "BlockWallGC",
+      "todo": []
+    },
+    {
+      "id": "vacuum_glass",
+      "source": "galacticraftcore:space_glass_vanilla",
+      "meta": 0,
+      "class": "BlockSpaceGlass",
+      "todo": [
+        "model"
+      ]
+    },
+    {
+      "id": "clear_vacuum_glass",
+      "source": "galacticraftcore:space_glass_clear",
+      "meta": 0,
+      "class": "BlockSpaceGlass",
+      "todo": [
+        "model"
+      ]
+    },
+    {
+      "id": "strong_vacuum_glass",
+      "source": "galacticraftcore:space_glass_strong",
+      "meta": 0,
+      "class": "BlockSpaceGlass",
+      "todo": [
+        "model"
+      ]
+    },
+    {
+      "id": "tin_vacuum_glass",
+      "source": "galacticraftcore:space_glass_vanilla_tin",
+      "meta": 0,
+      "class": "BlockSpaceGlass",
+      "todo": [
+        "model"
+      ]
+    },
+    {
+      "id": "tin_clear_vacuum_glass",
+      "source": "galacticraftcore:space_glass_clear_tin",
+      "meta": 0,
+      "class": "BlockSpaceGlass",
+      "todo": [
+        "model"
+      ]
+    },
+    {
+      "id": "tin_strong_vacuum_glass",
+      "source": "galacticraftcore:space_glass_strong_tin",
+      "meta": 0,
+      "class": "BlockSpaceGlass",
+      "todo": [
+        "model"
+      ]
+    },
+    {
+      "id": "grating",
+      "source": "galacticraftcore:grating",
+      "meta": 0,
+      "class": "BlockGrating",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "concealed_redstone",
+      "source": "galacticraftcore:concealed_redstone",
+      "meta": 0,
+      "class": "BlockConcealedRedstone",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "concealed_repeater",
+      "source": "galacticraftcore:concealed_repeater",
+      "meta": 0,
+      "class": "BlockConcealedRepeater",
+      "todo": []
+    },
+    {
+      "id": "concealed_detector",
+      "source": "galacticraftcore:concealed_detector",
+      "meta": 0,
+      "class": "BlockConcealedDetector",
+      "todo": [
+        "behavior",
+        "block_entity"
+      ]
+    },
+    {
+      "id": "sealable_aluminum_wire",
+      "source": "galacticraftcore:enclosed",
+      "meta": 14,
+      "class": "BlockEnclosed",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "sealable_heavy_aluminum_wire",
+      "source": "galacticraftcore:enclosed",
+      "meta": 15,
+      "class": "BlockEnclosed",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "sealable_fluid_pipe",
+      "source": "galacticraftcore:enclosed",
+      "meta": 1,
+      "class": "BlockEnclosed",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "fallen_meteor",
+      "source": "galacticraftcore:fallen_meteor",
+      "meta": 0,
+      "class": "BlockFallenMeteor",
+      "todo": [
+        "block_entity",
+        "renderer"
+      ]
+    },
+    {
+      "id": "square_lighting_panel",
+      "source": "galacticraftcore:panel_lighting",
+      "meta": 0,
+      "class": "BlockPanelLighting",
+      "todo": [
+        "block_entity",
+        "renderer",
+        "behavior"
+      ]
+    },
+    {
+      "id": "spotlight_lighting_panel",
+      "source": "galacticraftcore:panel_lighting",
+      "meta": 1,
+      "class": "BlockPanelLighting",
+      "todo": [
+        "block_entity",
+        "renderer",
+        "behavior"
+      ]
+    },
+    {
+      "id": "linear_lighting_panel",
+      "source": "galacticraftcore:panel_lighting",
+      "meta": 2,
+      "class": "BlockPanelLighting",
+      "todo": [
+        "block_entity",
+        "renderer",
+        "behavior"
+      ]
+    },
+    {
+      "id": "dark_lighting_panel",
+      "source": "galacticraftcore:panel_lighting",
+      "meta": 3,
+      "class": "BlockPanelLighting",
+      "todo": [
+        "block_entity",
+        "renderer",
+        "behavior"
+      ]
+    },
+    {
+      "id": "dark_diagonal_lighting_panel",
+      "source": "galacticraftcore:panel_lighting",
+      "meta": 4,
+      "class": "BlockPanelLighting",
+      "todo": [
+        "block_entity",
+        "renderer",
+        "behavior"
+      ]
+    },
+    {
+      "id": "glowstone_torch",
+      "source": "galacticraftcore:glowstone_torch",
+      "meta": 0,
+      "class": "BlockGlowstoneTorch",
+      "todo": []
+    },
+    {
+      "id": "glowstone_wall_torch",
+      "source": "galacticraftcore:glowstone_torch",
+      "meta": 0,
+      "class": "BlockGlowstoneTorch",
+      "todo": []
+    },
+    {
+      "id": "moon_copper_ore",
+      "source": "galacticraftcore:basic_block_moon",
+      "meta": 0,
+      "class": "BlockBasicMoon",
+      "todo": []
+    },
+    {
+      "id": "moon_tin_ore",
+      "source": "galacticraftcore:basic_block_moon",
+      "meta": 1,
+      "class": "BlockBasicMoon",
+      "todo": []
+    },
+    {
+      "id": "moon_cheese_ore",
+      "source": "galacticraftcore:basic_block_moon",
+      "meta": 2,
+      "class": "BlockBasicMoon",
+      "todo": []
+    },
+    {
+      "id": "moon_dirt",
+      "source": "galacticraftcore:basic_block_moon",
+      "meta": 3,
+      "class": "BlockBasicMoon",
+      "todo": []
+    },
+    {
+      "id": "moon_rock",
+      "source": "galacticraftcore:basic_block_moon",
+      "meta": 4,
+      "class": "BlockBasicMoon",
+      "todo": []
+    },
+    {
+      "id": "moon_turf",
+      "source": "galacticraftcore:basic_block_moon",
+      "meta": 5,
+      "class": "BlockBasicMoon",
+      "todo": []
+    },
+    {
+      "id": "moon_sapphire_ore",
+      "source": "galacticraftcore:basic_block_moon",
+      "meta": 6,
+      "class": "BlockBasicMoon",
+      "todo": []
+    },
+    {
+      "id": "moon_dungeon_brick",
+      "source": "galacticraftcore:basic_block_moon",
+      "meta": 14,
+      "class": "BlockBasicMoon",
+      "todo": []
+    },
+    {
+      "id": "cheese_block",
+      "source": "galacticraftcore:cheese",
+      "meta": 0,
+      "class": "BlockCheese",
+      "todo": []
+    },
+    {
+      "id": "coal_generator",
+      "source": "galacticraftcore:machine",
+      "meta": 0,
+      "class": "BlockMachine",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "compressor",
+      "source": "galacticraftcore:machine",
+      "meta": 12,
+      "class": "BlockMachine",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "energy_storage_module",
+      "source": "galacticraftcore:machine_tiered",
+      "meta": 0,
+      "class": "BlockMachineTiered",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "electric_furnace",
+      "source": "galacticraftcore:machine_tiered",
+      "meta": 4,
+      "class": "BlockMachineTiered",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "energy_storage_cluster",
+      "source": "galacticraftcore:machine_tiered",
+      "meta": 8,
+      "class": "BlockMachineTiered",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "electric_arc_furnace",
+      "source": "galacticraftcore:machine_tiered",
+      "meta": 12,
+      "class": "BlockMachineTiered",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "electric_compressor",
+      "source": "galacticraftcore:machine2",
+      "meta": 0,
+      "class": "BlockMachine2",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "circuit_fabricator",
+      "source": "galacticraftcore:machine2",
+      "meta": 4,
+      "class": "BlockMachine2",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "oxygen_storage_module",
+      "source": "galacticraftcore:machine2",
+      "meta": 8,
+      "class": "BlockMachine2",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "deconstructor",
+      "source": "galacticraftcore:machine2",
+      "meta": 12,
+      "class": "BlockMachine2",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "chromatic_applicator",
+      "source": "galacticraftcore:machine3",
+      "meta": 0,
+      "class": "BlockMachine3",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "advanced_compressor",
+      "source": "galacticraftcore:machine4",
+      "meta": 0,
+      "class": "BlockMachine4",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "oxygen_distributor",
+      "source": "galacticraftcore:distributor",
+      "meta": 0,
+      "class": "BlockOxygenDistributor",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "oxygen_collector",
+      "source": "galacticraftcore:collector",
+      "meta": 0,
+      "class": "BlockOxygenCollector",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "oxygen_compressor",
+      "source": "galacticraftcore:oxygen_compressor",
+      "meta": 0,
+      "class": "BlockOxygenCompressor",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "oxygen_decompressor",
+      "source": "galacticraftcore:oxygen_compressor",
+      "meta": 4,
+      "class": "BlockOxygenCompressor",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "oxygen_sealer",
+      "source": "galacticraftcore:sealer",
+      "meta": 0,
+      "class": "BlockOxygenSealer",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "refinery",
+      "source": "galacticraftcore:refinery",
+      "meta": 0,
+      "class": "BlockRefinery",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "fuel_loader",
+      "source": "galacticraftcore:fuel_loader",
+      "meta": 0,
+      "class": "BlockFuelLoader",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "cargo_loader",
+      "source": "galacticraftcore:cargo",
+      "meta": 0,
+      "class": "BlockCargoLoader",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "cargo_unloader",
+      "source": "galacticraftcore:cargo",
+      "meta": 4,
+      "class": "BlockCargoLoader",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "basic_solar_panel",
+      "source": "galacticraftcore:solar",
+      "meta": 0,
+      "class": "BlockSolar",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "advanced_solar_panel",
+      "source": "galacticraftcore:solar",
+      "meta": 4,
+      "class": "BlockSolar",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "compact_nasa_workbench",
+      "source": "galacticraftcore:compact_workbench",
+      "meta": 0,
+      "class": "BlockCompactNasaWorkbench",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "parachest",
+      "source": "galacticraftcore:parachest",
+      "meta": 0,
+      "class": "BlockParaChest",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "tier_1_treasure_chest",
+      "source": "galacticraftcore:treasure_chest",
+      "meta": 0,
+      "class": "BlockTier1TreasureChest",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "oxygen_detector",
+      "source": "galacticraftcore:oxygen_detector",
+      "meta": 0,
+      "class": "BlockOxygenDetector",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "communications_dish",
+      "source": "galacticraftcore:dishbase",
+      "meta": 0,
+      "class": "BlockDish",
+      "todo": [
+        "block_entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "telemetry_unit",
+      "source": "galacticraftcore:telemetry",
+      "meta": 0,
+      "class": "BlockTelemetry",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "display_screen",
+      "source": "galacticraftcore:view_screen",
+      "meta": 0,
+      "class": "BlockScreen",
+      "todo": [
+        "block_entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "spin_thruster",
+      "source": "galacticraftcore:spin_thruster",
+      "meta": 0,
+      "class": "BlockSpinThruster",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "nasa_workbench",
+      "source": "galacticraftcore:rocket_workbench",
+      "meta": 0,
+      "class": "BlockNasaWorkbench",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "magnetic_crafting_table",
+      "source": "galacticraftcore:magnetic_table",
+      "meta": 0,
+      "class": "BlockCrafting",
+      "todo": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ]
+    },
+    {
+      "id": "fluid_tank",
+      "source": "galacticraftcore:fluid_tank",
+      "meta": 0,
+      "class": "BlockFluidTank",
+      "todo": [
+        "block_entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "landing_pad",
+      "source": "galacticraftcore:landing_pad",
+      "meta": 0,
+      "class": "BlockLandingPad",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "buggy_fueling_pad",
+      "source": "galacticraftcore:landing_pad",
+      "meta": 1,
+      "class": "BlockLandingPad",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "air_lock_frame",
+      "source": "galacticraftcore:air_lock_frame",
+      "meta": 0,
+      "class": "BlockAirLockFrame",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "air_lock_controller",
+      "source": "galacticraftcore:air_lock_frame",
+      "meta": 1,
+      "class": "BlockAirLockFrame",
+      "todo": [
+        "block_entity",
+        "behavior",
+        "menu"
+      ]
+    },
+    {
+      "id": "emergency_post",
+      "source": "galacticraftcore:emergency_box",
+      "meta": 0,
+      "class": "BlockEmergencyBox",
+      "todo": [
+        "block_entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "hydraulic_platform",
+      "source": "galacticraftcore:platform",
+      "meta": 0,
+      "class": "BlockPlatform",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "arc_lamp",
+      "source": "galacticraftcore:arclamp",
+      "meta": 0,
+      "class": "BlockBrightLamp",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "aluminum_wire",
+      "source": "galacticraftcore:aluminum_wire",
+      "meta": 0,
+      "class": "BlockAluminumWire",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "heavy_aluminum_wire",
+      "source": "galacticraftcore:aluminum_wire",
+      "meta": 1,
+      "class": "BlockAluminumWire",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "switchable_aluminum_wire",
+      "source": "galacticraftcore:aluminum_wire",
+      "meta": 2,
+      "class": "BlockAluminumWire",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "switchable_heavy_aluminum_wire",
+      "source": "galacticraftcore:aluminum_wire",
+      "meta": 3,
+      "class": "BlockAluminumWire",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "fluid_pipe",
+      "source": "galacticraftcore:fluid_pipe",
+      "meta": 0,
+      "class": "BlockFluidPipe",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "breathable_air",
+      "source": "galacticraftcore:breatheable_air",
+      "meta": 0,
+      "class": "BlockBreathableAir",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "bright_air",
+      "source": "galacticraftcore:bright_air",
+      "meta": 0,
+      "class": "BlockBrightAir",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "bright_breathable_air",
+      "source": "galacticraftcore:bright_breathable_air",
+      "meta": 0,
+      "class": "BlockBrightBreathableAir",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "unlit_torch",
+      "source": "galacticraftcore:unlit_torch",
+      "meta": 0,
+      "class": "BlockUnlitTorch",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "unlit_wall_torch",
+      "source": "galacticraftcore:unlit_torch",
+      "meta": 0,
+      "class": "BlockUnlitTorch",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "unlit_torch_lit",
+      "source": "galacticraftcore:unlit_torch_lit",
+      "meta": 0,
+      "class": "BlockUnlitTorch",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "unlit_wall_torch_lit",
+      "source": "galacticraftcore:unlit_torch_lit",
+      "meta": 0,
+      "class": "BlockUnlitTorch",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "landing_pad_full",
+      "source": "galacticraftcore:landing_pad_full",
+      "meta": 0,
+      "class": "BlockLandingPadFull",
+      "todo": [
+        "block_entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "buggy_fueling_pad_full",
+      "source": "galacticraftcore:landing_pad_full",
+      "meta": 1,
+      "class": "BlockLandingPadFull",
+      "todo": [
+        "block_entity",
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "multiblock_part",
+      "source": "galacticraftcore:block_multi",
+      "meta": 0,
+      "class": "BlockMulti",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "space_station_base",
+      "source": "galacticraftcore:space_station_base",
+      "meta": 0,
+      "class": "BlockSpaceStationBase",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "boss_spawner",
+      "source": "galacticraftcore:boss_spawner",
+      "meta": 0,
+      "class": "BlockBossSpawner",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "air_lock_seal",
+      "source": "galacticraftcore:air_lock_seal",
+      "meta": 0,
+      "class": "BlockAirLockWall",
+      "todo": [
+        "behavior"
+      ]
+    },
+    {
+      "id": "pull_fluid_pipe",
+      "source": "galacticraftcore:fluid_pipe_pull",
+      "meta": 0,
+      "class": "BlockFluidPipe",
+      "todo": [
+        "block_entity",
+        "behavior"
+      ]
+    }
+  ],
+  "items": []
+}

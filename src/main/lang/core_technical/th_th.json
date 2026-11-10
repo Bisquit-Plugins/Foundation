@@ -1,0 +1,11 @@
+{
+  "block.bisquitspace.air_lock_seal": "กำแพงแอร์ล็อค",
+  "block.bisquitspace.buggy_fueling_pad_full": "ฐานเติมเชื้อเพลิงรถบั๊กกี้",
+  "block.bisquitspace.landing_pad_full": "ฐานปล่อยจรวด",
+  "block.bisquitspace.pull_fluid_pipe": "ท่อของเหลว",
+  "block.bisquitspace.space_station_base": "ฐานสถานีอวกาศ",
+  "block.bisquitspace.unlit_torch": "คบเพลิง",
+  "block.bisquitspace.unlit_torch_lit": "คบเพลิง",
+  "block.bisquitspace.unlit_wall_torch": "คบเพลิง",
+  "block.bisquitspace.unlit_wall_torch_lit": "คบเพลิง"
+}

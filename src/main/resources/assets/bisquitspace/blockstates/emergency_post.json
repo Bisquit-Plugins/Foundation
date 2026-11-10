@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": {
+      "model": "bisquitspace:block/gc/emergency_box"
+    },
+    "kit=true": {
+      "model": "bisquitspace:block/gc/emergency_box"
+    },
+    "kit=false": {
+      "model": "bisquitspace:block/gc/emergency_box"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "bisquitspace:block/gc/fluid_pipe_neud",
+  "textures": {
+    "particle": "bisquitspace:block/pipe_oxygen_white",
+    "pipeTex": "bisquitspace:block/pipe_oxygen_white"
+  }
+}

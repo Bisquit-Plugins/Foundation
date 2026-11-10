@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bisquitspace:block/gc/advanced_solar_model"
+    },
+    "facing=east": {
+      "model": "bisquitspace:block/gc/advanced_solar_model",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "bisquitspace:block/gc/advanced_solar_model",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "bisquitspace:block/gc/advanced_solar_model",
+      "y": 180
+    }
+  }
+}

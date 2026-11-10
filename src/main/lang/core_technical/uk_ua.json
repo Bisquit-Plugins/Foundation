@@ -1,0 +1,11 @@
+{
+  "block.bisquitspace.air_lock_seal": "Ущільнювач повітряного шлюзу",
+  "block.bisquitspace.buggy_fueling_pad_full": "Заправна платформа для баггі",
+  "block.bisquitspace.landing_pad_full": "Взлітний майданчик",
+  "block.bisquitspace.pull_fluid_pipe": "Рідинна труба",
+  "block.bisquitspace.space_station_base": "Підстава космічної станції",
+  "block.bisquitspace.unlit_torch": "Смолоскип",
+  "block.bisquitspace.unlit_torch_lit": "Смолоскип",
+  "block.bisquitspace.unlit_wall_torch": "Смолоскип",
+  "block.bisquitspace.unlit_wall_torch_lit": "Смолоскип"
+}

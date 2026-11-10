@@ -1,0 +1,13 @@
+{
+  "parent": "bisquitspace:block/gc/machine_tiered_lr",
+  "textures": {
+    "particle": "bisquitspace:block/machine",
+    "front": "bisquitspace:block/oxygen_storage_module_full",
+    "rear": "bisquitspace:block/oxygen_storage_module_full",
+    "side": "bisquitspace:block/machine_side",
+    "el_in": "bisquitspace:block/machine_oxygen_input",
+    "el_out": "bisquitspace:block/machine_oxygen_output",
+    "top": "bisquitspace:block/machine",
+    "base": "bisquitspace:block/machine"
+  }
+}

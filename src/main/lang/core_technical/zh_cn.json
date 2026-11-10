@@ -1,0 +1,11 @@
+{
+  "block.bisquitspace.air_lock_seal": "气密闸",
+  "block.bisquitspace.buggy_fueling_pad_full": "星球车补给台",
+  "block.bisquitspace.landing_pad_full": "火箭发射平台",
+  "block.bisquitspace.pull_fluid_pipe": "流体管道接口",
+  "block.bisquitspace.space_station_base": "空间站登入点",
+  "block.bisquitspace.unlit_torch": "阴燃火把",
+  "block.bisquitspace.unlit_torch_lit": "火把",
+  "block.bisquitspace.unlit_wall_torch": "阴燃火把",
+  "block.bisquitspace.unlit_wall_torch_lit": "火把"
+}

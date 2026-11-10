@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "bisquitspace:block/advanced/machine",
+    "down": "bisquitspace:block/advanced/machine",
+    "up": "bisquitspace:block/advanced/machine",
+    "north": "bisquitspace:block/advanced/electric_compressor",
+    "east": "bisquitspace:block/advanced/machine_input",
+    "south": "bisquitspace:block/advanced/machine_side",
+    "west": "bisquitspace:block/advanced/machine_side"
+  }
+}

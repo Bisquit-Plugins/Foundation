@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.air_lock_seal": "Sellado de la esclusa de aire",
+  "block.bisquitspace.buggy_fueling_pad_full": "Plataforma de carga del buggy",
+  "block.bisquitspace.landing_pad_full": "Plataforma de lanzamiento",
+  "block.bisquitspace.space_station_base": "Bloque de entrada de estación espacial",
+  "block.bisquitspace.unlit_torch": "Antorcha",
+  "block.bisquitspace.unlit_torch_lit": "Antorcha",
+  "block.bisquitspace.unlit_wall_torch": "Antorcha",
+  "block.bisquitspace.unlit_wall_torch_lit": "Antorcha"
+}

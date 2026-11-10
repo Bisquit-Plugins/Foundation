@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "bisquitspace:block/gc/ore_silicon_model"
+    }
+  }
+}

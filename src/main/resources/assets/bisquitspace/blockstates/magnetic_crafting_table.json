@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "bisquitspace:block/gc/magnetic_table_model",
+      "x": 180
+    },
+    "facing=up": {
+      "model": "bisquitspace:block/gc/magnetic_table_model"
+    },
+    "facing=north": {
+      "model": "bisquitspace:block/gc/magnetic_table_model",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "bisquitspace:block/gc/magnetic_table_model",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bisquitspace:block/gc/magnetic_table_model",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "bisquitspace:block/gc/magnetic_table_model",
+      "x": 90,
+      "y": 90
+    }
+  }
+}
