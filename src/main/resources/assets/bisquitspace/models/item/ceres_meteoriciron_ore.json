@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/ceres_meteoriciron_ore",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/ceres/ceres_meteoriciron_ore"
+  }
+}

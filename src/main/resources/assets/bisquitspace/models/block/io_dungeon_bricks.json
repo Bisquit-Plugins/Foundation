@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/io/io_dungeon_bricks"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/europa_brown_ice",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/europa/europa_brown_ice"
+  }
+}

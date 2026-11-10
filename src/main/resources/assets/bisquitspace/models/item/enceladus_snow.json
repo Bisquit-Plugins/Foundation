@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/enceladus_snow",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/enceladus/enceladus_snow"
+  }
+}

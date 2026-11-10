@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/io_copper_ore",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/io/io_copper_ore"
+  }
+}

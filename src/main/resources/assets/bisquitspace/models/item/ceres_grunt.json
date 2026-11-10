@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/ceres_grunt",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/ceres/ceres_grunt"
+  }
+}

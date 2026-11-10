@@ -1,0 +1,809 @@
+{
+  "ownership": {
+    "GSBlocks": [
+      "MERCURY_BLOCKS", "MARS_ORES", "CERES_BLOCKS", "PLUTO_BLOCKS", "HAUMEA_BLOCKS",
+      "PHOBOS_BLOCKS", "IO_BLOCKS", "EUROPA_BLOCKS", "GANYMEDE_BLOCKS", "CALLISTO_BLOCKS",
+      "ENCELADUS_BLOCKS", "TITAN_BLOCKS", "MIRANDA_BLOCKS", "TRITON_BLOCKS",
+      "DUNGEON_BLOCKS", "TREASURE_CHEST_TIER_4", "TREASURE_CHEST_TIER_5",
+      "BOSS_SPAWNER_CERES", "BOSS_SPAWNER_IO", "EUROPA_GEYSER", "EUROPA_UWGEYSER", "ENCELADUS_CRYSTAL"
+    ],
+    "GSItems": ["MARS_ROVER"]
+  },
+  "external_item_dependencies": [
+    "dolomite_crystal", "raw_meteoric_iron", "silicon", "iron_shard", "raw_desh",
+    "sulfur", "volcanic_stone", "titanium_shard", "unknow_crystal", "lunar_sapphire"
+  ],
+  "integration_notes": [
+    "External item ids must match the owning groups after merge. Those items are absent in this checkout and their drops cannot yet be verified.",
+    "The shared ore loot helper multiplies the entire drop count with Fortune. Local dynamic loot entries preserve fixed bonuses and resolve cross-module items at runtime.",
+    "Boss spawners have no block items or creative entries, matching the source registration.",
+    "Pluto metadata 0 through 4 share the source item translation key pluto_grunt. Miranda metadata 9 through 14 share the base terrain translation keys.",
+    "The crystal uses the supplied static item model in-world until its special renderer is implemented. Its ceiling attachment and translucent full-bright rendering remain deferred."
+  ],
+  "skipped": [
+    {"source": "GSFluids.BLOCK_LEMETHANE", "class": "BlockLiquidEthaneMethane", "reason": "Titan fluid block; fluids are out of scope"},
+    {"source": "planets/kuiperbelt", "reason": "No body-specific block or item registrations; world generation uses shared Overworld and Galacticraft asteroid blocks"},
+    {"source": "planets/test", "reason": "Explicitly excluded"}
+  ],
+  "blocks": [
+    {
+      "id": "mercury_surface",
+      "source": "galaxyspace:mercuryblocks",
+      "meta": 0,
+      "class": "MercuryBlocks",
+      "todo": []
+    },
+    {
+      "id": "mercury_subsurface",
+      "source": "galaxyspace:mercuryblocks",
+      "meta": 1,
+      "class": "MercuryBlocks",
+      "todo": []
+    },
+    {
+      "id": "mercury_stone",
+      "source": "galaxyspace:mercuryblocks",
+      "meta": 2,
+      "class": "MercuryBlocks",
+      "todo": []
+    },
+    {
+      "id": "mercury_nickel_ore",
+      "source": "galaxyspace:mercuryblocks",
+      "meta": 3,
+      "class": "MercuryBlocks",
+      "todo": []
+    },
+    {
+      "id": "mercury_iron_ore",
+      "source": "galaxyspace:mercuryblocks",
+      "meta": 4,
+      "class": "MercuryBlocks",
+      "todo": []
+    },
+    {
+      "id": "mercury_magnesium_ore",
+      "source": "galaxyspace:mercuryblocks",
+      "meta": 5,
+      "class": "MercuryBlocks",
+      "todo": []
+    },
+    {
+      "id": "ceres_grunt",
+      "source": "galaxyspace:ceresblocks",
+      "meta": 0,
+      "class": "CeresBlocks",
+      "todo": []
+    },
+    {
+      "id": "ceres_subgrunt",
+      "source": "galaxyspace:ceresblocks",
+      "meta": 1,
+      "class": "CeresBlocks",
+      "todo": []
+    },
+    {
+      "id": "ceres_dolomite_ore",
+      "source": "galaxyspace:ceresblocks",
+      "meta": 2,
+      "class": "CeresBlocks",
+      "todo": [],
+      "drop": "dolomite_crystal"
+    },
+    {
+      "id": "ceres_meteoriciron_ore",
+      "source": "galaxyspace:ceresblocks",
+      "meta": 3,
+      "class": "CeresBlocks",
+      "todo": [],
+      "drop": "raw_meteoric_iron"
+    },
+    {
+      "id": "ceres_dungeon_top",
+      "source": "galaxyspace:ceresblocks",
+      "meta": 4,
+      "class": "CeresBlocks",
+      "todo": []
+    },
+    {
+      "id": "ceres_dungeon_floor",
+      "source": "galaxyspace:ceresblocks",
+      "meta": 5,
+      "class": "CeresBlocks",
+      "todo": []
+    },
+    {
+      "id": "ceres_bricks",
+      "source": "galaxyspace:dungeon_blocks",
+      "meta": 0,
+      "class": "DungeonBlocks",
+      "todo": []
+    },
+    {
+      "id": "ceres_treasure_chest",
+      "source": "galaxyspace:treasure_t4",
+      "meta": 0,
+      "class": "BlockTier4TreasureChest",
+      "todo": [
+        "block_entity",
+        "menu",
+        "renderer",
+        "behavior"
+      ]
+    },
+    {
+      "id": "ceres_boss_spawner",
+      "source": "galaxyspace:boss_spawner_ceres",
+      "meta": 0,
+      "class": "BlockBossSpawnerCeres",
+      "todo": [
+        "block_entity",
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "pluto_grunt_1",
+      "source": "galaxyspace:plutoblocks",
+      "meta": 0,
+      "class": "PlutoBlocks",
+      "todo": []
+    },
+    {
+      "id": "pluto_grunt_2",
+      "source": "galaxyspace:plutoblocks",
+      "meta": 1,
+      "class": "PlutoBlocks",
+      "todo": []
+    },
+    {
+      "id": "pluto_grunt_3",
+      "source": "galaxyspace:plutoblocks",
+      "meta": 2,
+      "class": "PlutoBlocks",
+      "todo": []
+    },
+    {
+      "id": "pluto_grunt_4",
+      "source": "galaxyspace:plutoblocks",
+      "meta": 3,
+      "class": "PlutoBlocks",
+      "todo": []
+    },
+    {
+      "id": "pluto_subgrunt",
+      "source": "galaxyspace:plutoblocks",
+      "meta": 4,
+      "class": "PlutoBlocks",
+      "todo": []
+    },
+    {
+      "id": "pluto_stone",
+      "source": "galaxyspace:plutoblocks",
+      "meta": 5,
+      "class": "PlutoBlocks",
+      "todo": []
+    },
+    {
+      "id": "haumea_cobblestone",
+      "source": "galaxyspace:haumeablocks",
+      "meta": 2,
+      "class": "HaumeaBlocks",
+      "todo": []
+    },
+    {
+      "id": "haumea_ground",
+      "source": "galaxyspace:haumeablocks",
+      "meta": 0,
+      "class": "HaumeaBlocks",
+      "todo": []
+    },
+    {
+      "id": "haumea_stone",
+      "source": "galaxyspace:haumeablocks",
+      "meta": 1,
+      "class": "HaumeaBlocks",
+      "todo": [],
+      "drop": "haumea_cobblestone"
+    },
+    {
+      "id": "haumea_aluminum_ore",
+      "source": "galaxyspace:haumeablocks",
+      "meta": 3,
+      "class": "HaumeaBlocks",
+      "todo": []
+    },
+    {
+      "id": "mars_diamond_ore",
+      "source": "galaxyspace:marsores",
+      "meta": 0,
+      "class": "MarsOresBlocks",
+      "todo": [],
+      "drop": "minecraft:diamond"
+    },
+    {
+      "id": "mars_gold_ore",
+      "source": "galaxyspace:marsores",
+      "meta": 1,
+      "class": "MarsOresBlocks",
+      "todo": []
+    },
+    {
+      "id": "mars_coal_ore",
+      "source": "galaxyspace:marsores",
+      "meta": 2,
+      "class": "MarsOresBlocks",
+      "todo": [],
+      "drop": "minecraft:coal"
+    },
+    {
+      "id": "mars_redstone_ore",
+      "source": "galaxyspace:marsores",
+      "meta": 3,
+      "class": "MarsOresBlocks",
+      "todo": [],
+      "drop": "minecraft:redstone"
+    },
+    {
+      "id": "mars_silicon_ore",
+      "source": "galaxyspace:marsores",
+      "meta": 4,
+      "class": "MarsOresBlocks",
+      "todo": [],
+      "drop": "silicon"
+    },
+    {
+      "id": "mars_aluminum_ore",
+      "source": "galaxyspace:marsores",
+      "meta": 5,
+      "class": "MarsOresBlocks",
+      "todo": []
+    },
+    {
+      "id": "phobos_regolite",
+      "source": "galaxyspace:phobosblocks",
+      "meta": 0,
+      "class": "PhobosBlocks",
+      "todo": []
+    },
+    {
+      "id": "phobos_stone",
+      "source": "galaxyspace:phobosblocks",
+      "meta": 1,
+      "class": "PhobosBlocks",
+      "todo": []
+    },
+    {
+      "id": "phobos_iron_ore",
+      "source": "galaxyspace:phobosblocks",
+      "meta": 2,
+      "class": "PhobosBlocks",
+      "todo": [],
+      "drop": "iron_shard"
+    },
+    {
+      "id": "phobos_meteoriciron_ore",
+      "source": "galaxyspace:phobosblocks",
+      "meta": 3,
+      "class": "PhobosBlocks",
+      "todo": [],
+      "drop": "raw_meteoric_iron"
+    },
+    {
+      "id": "phobos_nickel_ore",
+      "source": "galaxyspace:phobosblocks",
+      "meta": 4,
+      "class": "PhobosBlocks",
+      "todo": []
+    },
+    {
+      "id": "phobos_desh_ore",
+      "source": "galaxyspace:phobosblocks",
+      "meta": 5,
+      "class": "PhobosBlocks",
+      "todo": [],
+      "drop": "raw_desh"
+    },
+    {
+      "id": "io_grunt",
+      "source": "galaxyspace:ioblocks",
+      "meta": 0,
+      "class": "IoBlocks",
+      "todo": []
+    },
+    {
+      "id": "io_stone",
+      "source": "galaxyspace:ioblocks",
+      "meta": 1,
+      "class": "IoBlocks",
+      "todo": []
+    },
+    {
+      "id": "io_ash",
+      "source": "galaxyspace:ioblocks",
+      "meta": 2,
+      "class": "IoBlocks",
+      "todo": []
+    },
+    {
+      "id": "io_copper_ore",
+      "source": "galaxyspace:ioblocks",
+      "meta": 3,
+      "class": "IoBlocks",
+      "todo": []
+    },
+    {
+      "id": "io_sulfur_ore",
+      "source": "galaxyspace:ioblocks",
+      "meta": 4,
+      "class": "IoBlocks",
+      "todo": [],
+      "drop": "sulfur"
+    },
+    {
+      "id": "io_volcanic_ore",
+      "source": "galaxyspace:ioblocks",
+      "meta": 5,
+      "class": "IoBlocks",
+      "todo": [],
+      "drop": "volcanic_stone"
+    },
+    {
+      "id": "io_lava_geyser",
+      "source": "galaxyspace:ioblocks",
+      "meta": 6,
+      "class": "IoBlocks",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "io_sulfur_geyser",
+      "source": "galaxyspace:ioblocks",
+      "meta": 7,
+      "class": "IoBlocks",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "io_top",
+      "source": "galaxyspace:ioblocks",
+      "meta": 8,
+      "class": "IoBlocks",
+      "todo": []
+    },
+    {
+      "id": "io_floor",
+      "source": "galaxyspace:ioblocks",
+      "meta": 9,
+      "class": "IoBlocks",
+      "todo": []
+    },
+    {
+      "id": "io_dungeon_bricks",
+      "source": "galaxyspace:ioblocks",
+      "meta": 10,
+      "class": "IoBlocks",
+      "todo": []
+    },
+    {
+      "id": "io_bricks",
+      "source": "galaxyspace:dungeon_blocks",
+      "meta": 1,
+      "class": "DungeonBlocks",
+      "todo": []
+    },
+    {
+      "id": "io_treasure_chest",
+      "source": "galaxyspace:treasure_t5",
+      "meta": 0,
+      "class": "BlockTier5TreasureChest",
+      "todo": [
+        "block_entity",
+        "menu",
+        "renderer",
+        "behavior"
+      ]
+    },
+    {
+      "id": "io_boss_spawner",
+      "source": "galaxyspace:boss_spawner_io",
+      "meta": 0,
+      "class": "BlockBossSpawnerIo",
+      "todo": [
+        "block_entity",
+        "entity",
+        "behavior"
+      ]
+    },
+    {
+      "id": "europa_grunt",
+      "source": "galaxyspace:europablocks",
+      "meta": 0,
+      "class": "EuropaBlocks",
+      "todo": []
+    },
+    {
+      "id": "europa_stone",
+      "source": "galaxyspace:europablocks",
+      "meta": 1,
+      "class": "EuropaBlocks",
+      "todo": []
+    },
+    {
+      "id": "europa_brown_ice",
+      "source": "galaxyspace:europablocks",
+      "meta": 2,
+      "class": "EuropaBlocks",
+      "todo": []
+    },
+    {
+      "id": "europa_emerald_ore",
+      "source": "galaxyspace:europablocks",
+      "meta": 3,
+      "class": "EuropaBlocks",
+      "todo": [],
+      "drop": "minecraft:emerald"
+    },
+    {
+      "id": "europa_silicon_ore",
+      "source": "galaxyspace:europablocks",
+      "meta": 4,
+      "class": "EuropaBlocks",
+      "todo": [],
+      "drop": "silicon"
+    },
+    {
+      "id": "europa_aluminum_ore",
+      "source": "galaxyspace:europablocks",
+      "meta": 5,
+      "class": "EuropaBlocks",
+      "todo": []
+    },
+    {
+      "id": "europa_surface_ice_2",
+      "source": "galaxyspace:europablocks",
+      "meta": 6,
+      "class": "EuropaBlocks",
+      "todo": []
+    },
+    {
+      "id": "europa_geyser",
+      "source": "galaxyspace:europa_geyser",
+      "meta": 0,
+      "class": "EuropaBlockGeyser",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "europa_uwgeyser",
+      "source": "galaxyspace:europa_uwgeyser",
+      "meta": 0,
+      "class": "EuropaBlockUWGeyser",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "ganymede_grunt",
+      "source": "galaxyspace:ganymedeblocks",
+      "meta": 0,
+      "class": "GanymedeBlocks",
+      "todo": []
+    },
+    {
+      "id": "ganymede_stone",
+      "source": "galaxyspace:ganymedeblocks",
+      "meta": 1,
+      "class": "GanymedeBlocks",
+      "todo": []
+    },
+    {
+      "id": "ganymede_magnesium_ore",
+      "source": "galaxyspace:ganymedeblocks",
+      "meta": 2,
+      "class": "GanymedeBlocks",
+      "todo": []
+    },
+    {
+      "id": "ganymede_titanium_ore",
+      "source": "galaxyspace:ganymedeblocks",
+      "meta": 3,
+      "class": "GanymedeBlocks",
+      "todo": [],
+      "drop": "titanium_shard"
+    },
+    {
+      "id": "callisto_grunt",
+      "source": "galaxyspace:callistoblocks",
+      "meta": 0,
+      "class": "CallistoBlocks",
+      "todo": []
+    },
+    {
+      "id": "callisto_stone",
+      "source": "galaxyspace:callistoblocks",
+      "meta": 1,
+      "class": "CallistoBlocks",
+      "todo": []
+    },
+    {
+      "id": "enceladus_snow",
+      "source": "galaxyspace:enceladusblocks",
+      "meta": 0,
+      "class": "EnceladusBlocks",
+      "todo": []
+    },
+    {
+      "id": "enceladus_grunt",
+      "source": "galaxyspace:enceladusblocks",
+      "meta": 1,
+      "class": "EnceladusBlocks",
+      "todo": []
+    },
+    {
+      "id": "enceladus_coal_ore",
+      "source": "galaxyspace:enceladusblocks",
+      "meta": 2,
+      "class": "EnceladusBlocks",
+      "todo": [],
+      "drop": "minecraft:coal"
+    },
+    {
+      "id": "enceladus_crystal",
+      "source": "galaxyspace:enceladus_crystal",
+      "meta": 0,
+      "class": "EnceladusCrystal",
+      "todo": [
+        "block_entity",
+        "renderer"
+      ],
+      "drop": "unknow_crystal"
+    },
+    {
+      "id": "titan_grunt",
+      "source": "galaxyspace:titanblocks",
+      "meta": 0,
+      "class": "TitanBlocks",
+      "todo": []
+    },
+    {
+      "id": "titan_subgrunt",
+      "source": "galaxyspace:titanblocks",
+      "meta": 1,
+      "class": "TitanBlocks",
+      "todo": []
+    },
+    {
+      "id": "titan_stone",
+      "source": "galaxyspace:titanblocks",
+      "meta": 2,
+      "class": "TitanBlocks",
+      "todo": []
+    },
+    {
+      "id": "titan_sapphire_ore",
+      "source": "galaxyspace:titanblocks",
+      "meta": 3,
+      "class": "TitanBlocks",
+      "todo": [],
+      "drop": "lunar_sapphire"
+    },
+    {
+      "id": "titan_emerald_ore",
+      "source": "galaxyspace:titanblocks",
+      "meta": 4,
+      "class": "TitanBlocks",
+      "todo": [],
+      "drop": "minecraft:emerald"
+    },
+    {
+      "id": "titan_diamond_ore",
+      "source": "galaxyspace:titanblocks",
+      "meta": 5,
+      "class": "TitanBlocks",
+      "todo": [],
+      "drop": "minecraft:diamond"
+    },
+    {
+      "id": "titan_coal_ore",
+      "source": "galaxyspace:titanblocks",
+      "meta": 6,
+      "class": "TitanBlocks",
+      "todo": [],
+      "drop": "minecraft:coal"
+    },
+    {
+      "id": "titan_lapis_ore",
+      "source": "galaxyspace:titanblocks",
+      "meta": 7,
+      "class": "TitanBlocks",
+      "todo": [],
+      "drop": "minecraft:lapis_lazuli"
+    },
+    {
+      "id": "titan_redstone_ore",
+      "source": "galaxyspace:titanblocks",
+      "meta": 8,
+      "class": "TitanBlocks",
+      "todo": [],
+      "drop": "minecraft:redstone"
+    },
+    {
+      "id": "miranda_grunt",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 0,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_subgrunt",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 1,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_stone",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 2,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_iron_ore",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 3,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_dolomite_ore",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 4,
+      "class": "MirandaBlocks",
+      "todo": [],
+      "drop": "dolomite_crystal"
+    },
+    {
+      "id": "miranda_diamond_ore",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 5,
+      "class": "MirandaBlocks",
+      "todo": [],
+      "drop": "minecraft:diamond"
+    },
+    {
+      "id": "miranda_quartz_ore",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 6,
+      "class": "MirandaBlocks",
+      "todo": [],
+      "drop": "minecraft:quartz"
+    },
+    {
+      "id": "miranda_cobalt_ore",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 7,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_nickel_ore",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 8,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_grunt_2",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 9,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_grunt_3",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 10,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_subgrunt_2",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 11,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_subgrunt_3",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 12,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_stone_2",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 13,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_stone_3",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 14,
+      "class": "MirandaBlocks",
+      "todo": []
+    },
+    {
+      "id": "miranda_ice",
+      "source": "galaxyspace:mirandablocks",
+      "meta": 15,
+      "class": "MirandaBlocks",
+      "todo": [],
+      "drop": "minecraft:air"
+    },
+    {
+      "id": "triton_grunt",
+      "source": "galaxyspace:tritonblocks",
+      "meta": 0,
+      "class": "TritonBlocks",
+      "todo": []
+    },
+    {
+      "id": "triton_subgrunt",
+      "source": "galaxyspace:tritonblocks",
+      "meta": 1,
+      "class": "TritonBlocks",
+      "todo": []
+    },
+    {
+      "id": "triton_stone",
+      "source": "galaxyspace:tritonblocks",
+      "meta": 2,
+      "class": "TritonBlocks",
+      "todo": []
+    },
+    {
+      "id": "triton_geyser",
+      "source": "galaxyspace:tritonblocks",
+      "meta": 3,
+      "class": "TritonBlocks",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    },
+    {
+      "id": "triton_geyser_2",
+      "source": "galaxyspace:tritonblocks",
+      "meta": 4,
+      "class": "TritonBlocks",
+      "todo": [
+        "behavior",
+        "renderer"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "mars_rover",
+      "source": "galaxyspace:mars_rover",
+      "meta": 0,
+      "class": "ItemMarsRover",
+      "todo": [
+        "entity",
+        "behavior",
+        "renderer"
+      ]
+    }
+  ]
+}

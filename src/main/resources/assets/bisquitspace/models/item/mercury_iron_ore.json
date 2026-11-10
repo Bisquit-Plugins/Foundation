@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/mercury_iron_ore",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/mercury/mercury_iron_ore"
+  }
+}

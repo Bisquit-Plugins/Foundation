@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/mars_aluminum_ore",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/mars/mars_aluminum"
+  }
+}

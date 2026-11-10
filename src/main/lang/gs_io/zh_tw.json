@@ -1,0 +1,15 @@
+{
+  "block.bisquitspace.io_grunt": "木衛一地表岩石",
+  "block.bisquitspace.io_stone": "木衛一石頭",
+  "block.bisquitspace.io_ash": "木衛一灰燼",
+  "block.bisquitspace.io_copper_ore": "木衛一銅礦",
+  "block.bisquitspace.io_sulfur_ore": "木衛一硫礦",
+  "block.bisquitspace.io_volcanic_ore": "木衛一火山岩礦",
+  "block.bisquitspace.io_lava_geyser": "木衛一岩漿噴泉",
+  "block.bisquitspace.io_sulfur_geyser": "木衛一硫噴泉",
+  "block.bisquitspace.io_top": "木衛一地牢天花板",
+  "block.bisquitspace.io_floor": "木衛一地牢地板",
+  "block.bisquitspace.io_dungeon_bricks": "木衛一地牢磚",
+  "block.bisquitspace.io_bricks": "木衛一地牢磚",
+  "block.bisquitspace.io_treasure_chest": "五階宝箱"
+}

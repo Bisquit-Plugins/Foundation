@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/enceladus_coal_ore",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/enceladus/enceladus_coal_ore"
+  }
+}

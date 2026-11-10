@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/callisto_grunt",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/callisto/callisto_grunt"
+  }
+}

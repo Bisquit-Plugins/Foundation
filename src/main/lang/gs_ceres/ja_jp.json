@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.ceres_grunt": "ケレス地表の土壌",
+  "block.bisquitspace.ceres_subgrunt": "ケレス地中の土壌",
+  "block.bisquitspace.ceres_dolomite_ore": "ドロマイト鉱石",
+  "block.bisquitspace.ceres_meteoriciron_ore": "流星鉄鉱石",
+  "block.bisquitspace.ceres_dungeon_top": "ケレスダンジョンの天井",
+  "block.bisquitspace.ceres_dungeon_floor": "ケレスダンジョンの床",
+  "block.bisquitspace.ceres_bricks": "ケレスダンジョンのレンガ",
+  "block.bisquitspace.ceres_treasure_chest": "レベル4 宝箱"
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/enceladus_grunt",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/enceladus/enceladus_grunt"
+  }
+}

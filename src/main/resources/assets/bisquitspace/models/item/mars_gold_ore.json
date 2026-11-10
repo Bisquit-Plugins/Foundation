@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/mars_gold_ore",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/mars/mars_gold"
+  }
+}

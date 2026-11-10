@@ -1,0 +1,6 @@
+{
+  "parent": "bisquitspace:block/ganymede_magnesium_ore",
+  "textures": {
+    "all": "bisquitspace:block/solarsystem/ganymede/ganymede_magnesium_ore"
+  }
+}
