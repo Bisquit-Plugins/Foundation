@@ -1,0 +1,7 @@
+{
+  "type": "bisquitspace:triton",
+  "generator": {
+    "type": "bisquitspace:world_engine",
+    "planet": "bisquitspace:triton"
+  }
+}

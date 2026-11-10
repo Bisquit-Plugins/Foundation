@@ -1,0 +1,180 @@
+{
+  "stone": {
+    "Name": "bisquitspace:triton_stone"
+  },
+  "sea_level": 64,
+  "biome_map": {
+    "height": 0,
+    "persistence": 1.2,
+    "octaves": 4,
+    "scale": 1800.0,
+    "amplitude": 1.0
+  },
+  "biomes": [
+    {
+      "biome": "bisquitspace:triton_plains",
+      "min": -0.8,
+      "max": 0.0,
+      "terrain": {
+        "height": 74,
+        "persistence": 1.4,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 16,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:triton_subgrunt"
+          },
+          "replace": "bisquitspace:triton_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -6
+          }
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:triton_grunt"
+          },
+          "replace": "bisquitspace:triton_subgrunt",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:triton_plains",
+      "min": -0.3,
+      "max": 0.6,
+      "terrain": {
+        "height": 95,
+        "persistence": 1.9,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 5,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:triton_subgrunt"
+          },
+          "replace": "bisquitspace:triton_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -6
+          }
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:triton_grunt"
+          },
+          "replace": "bisquitspace:triton_subgrunt",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:triton_mountains",
+      "min": 0.0,
+      "max": 0.8,
+      "terrain": {
+        "height": 120,
+        "persistence": 2.5,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 25,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:triton_subgrunt"
+          },
+          "replace": "bisquitspace:triton_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -6
+          }
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:triton_grunt"
+          },
+          "replace": "bisquitspace:triton_subgrunt",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    }
+  ],
+  "caves": {
+    "replace": [
+      "bisquitspace:triton_stone"
+    ]
+  },
+  "craters": 400
+}
