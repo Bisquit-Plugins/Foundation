@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "bisquitspace:block/proximasystem/proxima_b/mushroom_log_top",
+    "side": "bisquitspace:block/proximasystem/proxima_b/mushroom_log_side"
+  }
+}

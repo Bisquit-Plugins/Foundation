@@ -1,0 +1,14 @@
+{
+  "blocks": [
+    {"id":"barnarda_c_test_log","source":"galaxyspace:barnarda_c_test_log","meta":0,"class":"Barnarda_C_Logs","todo":[]},
+    {"id":"barnarda_c_test_glow_log","source":"galaxyspace:barnarda_c_test_glow_log","meta":0,"class":"Barnarda_C_Logs","todo":["behavior"]},
+    {"id":"barnarda_c_birch_log","source":"galaxyspace:barnarda_c_birch_log","meta":0,"class":"Barnarda_C_Logs","todo":[]},
+    {"id":"proxima_b_log_1","source":"galaxyspace:proxima_b_log_1","meta":0,"class":"Proxima_B_Logs","todo":[]},
+    {"id":"proxima_b_log_2","source":"galaxyspace:proxima_b_log_2","meta":0,"class":"Proxima_B_Logs","todo":[]},
+    {"id":"proxima_b_mushroom_log","source":"galaxyspace:proxima_b_mushroom_log","meta":0,"class":"Proxima_B_Logs","todo":[]},
+    {"id":"tauceti_f_dirt","source":"galaxyspace:tauceti_f_blocks","meta":0,"class":"TauCeti_F_Blocks","todo":[]},
+    {"id":"tauceti_f_grass","source":"galaxyspace:tauceti_f_blocks","meta":1,"class":"TauCeti_F_Blocks","todo":[]},
+    {"id":"tauceti_f_stone","source":"galaxyspace:tauceti_f_blocks","meta":2,"class":"TauCeti_F_Blocks","todo":[]}
+  ],
+  "items": []
+}

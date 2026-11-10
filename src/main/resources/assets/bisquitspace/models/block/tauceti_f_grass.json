@@ -1,0 +1,11 @@
+{
+  "parent": "block/grass_block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "bisquitspace:block/taucetisystem/tauceti_f/dirt",
+    "bottom": "bisquitspace:block/taucetisystem/tauceti_f/dirt",
+    "top": "bisquitspace:block/taucetisystem/tauceti_f/grass_top",
+    "side": "bisquitspace:block/taucetisystem/tauceti_f/grass_side",
+    "overlay": "bisquitspace:block/taucetisystem/tauceti_f/grass_side_overlay"
+  }
+}
