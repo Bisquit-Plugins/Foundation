@@ -28,6 +28,7 @@ In this repository:
 - `src/main/kotlin/host/bisquit/space/core` - shared framework. Change it only if your task says so.
 - `src/main/kotlin/host/bisquit/space/content/<group>` - content, one directory per group.
 - `src/main/kotlin/host/bisquit/space/<feature>` - systems (`space`, `energy`, `fluid`, `oxygen`, `player`, `machine`,
+  `survival`,
   `mob`, `boss`, `creature`, `rocket`, `world`), each a `Feature` object listed in `core/Features.kt`. See `core/Feature.kt`.
 - `src/main/resources/assets/bisquitspace` - assets. Textures, sounds and OBJ models from all three
   mods are already imported; `tools/asset_map.json` says where each old file went.

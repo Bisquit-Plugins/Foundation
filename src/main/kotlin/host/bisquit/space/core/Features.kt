@@ -10,11 +10,12 @@ import host.bisquit.space.oxygen.OxygenFeature
 import host.bisquit.space.player.PlayerFeature
 import host.bisquit.space.rocket.RocketFeature
 import host.bisquit.space.space.SpaceFeature
+import host.bisquit.space.survival.SurvivalFeature
 import host.bisquit.space.world.WorldFeature
 
 object Features {
     val all: List<Feature> = listOf(
-        SpaceFeature, EnergyFeature, FluidFeature, OxygenFeature, PlayerFeature, MachineFeature, MobFeature, BossFeature, CreatureFeature,
+        SpaceFeature, EnergyFeature, FluidFeature, OxygenFeature, PlayerFeature, SurvivalFeature, MachineFeature, MobFeature, BossFeature, CreatureFeature,
         RocketFeature, WorldFeature,
     )
 }
