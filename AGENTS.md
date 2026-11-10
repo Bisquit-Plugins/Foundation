@@ -30,6 +30,8 @@ In this repository:
 - `src/main/kotlin/host/bisquit/space/<feature>` - systems (`space`, `energy`, `fluid`, `oxygen`, `player`, `machine`,
   `survival`,
   `mob`, `boss`, `creature`, `rocket`, `world`), each a `Feature` object listed in `core/Features.kt`. See `core/Feature.kt`.
+- `src/main/java/host/bisquit/space/mixin` - mixins, the only Java in the project. Use one only when no
+  NeoForge event or vanilla hook does the job; see the package's `package-info.java`.
 - `src/main/resources/assets/bisquitspace` - assets. Textures, sounds and OBJ models from all three
   mods are already imported; `tools/asset_map.json` says where each old file went.
 - `src/main/lang/<module>/<locale>.json` - language fragments, merged at build time.
