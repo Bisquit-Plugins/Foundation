@@ -1,0 +1,50 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bisquitspace:models/obj/flag.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "gui_light": "front",
+  "textures": {
+    "particle": "bisquitspace:model/flag0"
+  },
+  "transform": {
+    "translation": [
+      0.293878,
+      0.05,
+      0.5
+    ],
+    "scale": [
+      0.21951219512195125,
+      0.21951219512195125,
+      0.21951219512195125
+    ],
+    "origin": [
+      -0.5,
+      -0.5,
+      -0.5
+    ]
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    }
+  }
+}
