@@ -1,0 +1,123 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "name": "main",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:string",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "bisquitspace:mob_drop_count",
+                "roll": "STRING"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spider_eye",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "bisquitspace:mob_drop_count",
+                "roll": "SPIDER_EYE"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance_with_enchanted_bonus",
+          "enchantment": "minecraft:looting",
+          "unenchanted_chance": 0.025,
+          "enchanted_chance": {
+            "type": "minecraft:linear",
+            "base": 0.045,
+            "per_level_above_first": 0.02
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bisquitspace:cheese_curd",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:fermented_spider_eye",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bisquitspace:medium_oxygen_tank",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "type": "bisquitspace:mob_drop_count",
+                "roll": "MEDIUM_TANK"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bisquitspace:oxygen_gear"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bisquitspace:oxygen_concentrator"
+        },
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:nether_wart",
+              "weight": 4,
+              "conditions": [
+                {
+                  "condition": "minecraft:value_check",
+                  "value": {
+                    "type": "bisquitspace:mob_drop_count",
+                    "roll": "CHALLENGE"
+                  },
+                  "range": 1
+                }
+              ]
+            },
+            {
+              "type": "minecraft:empty",
+              "weight": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
