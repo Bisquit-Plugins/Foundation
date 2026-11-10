@@ -1,9 +1,20 @@
 package host.bisquit.space.world
 
 import host.bisquit.space.core.Feature
+import host.bisquit.space.world.asteroids.AsteroidFields
+import host.bisquit.space.world.engine.WorldEngine
+import host.bisquit.space.world.physics.Physics
+import host.bisquit.space.world.station.Stations
+import host.bisquit.space.world.structure.Structures
+import host.bisquit.space.world.terrain.SurfaceWorlds
+import host.bisquit.space.world.travel.Travel
 import net.neoforged.bus.api.IEventBus
 
-/** Dimensions, world generation, structures and travel between worlds. */
+/** Dimensions, world generation, structures and travel between worlds. Each part is its own [Feature] in a subpackage. */
 object WorldFeature : Feature {
-    override fun register(modBus: IEventBus) {}
+    private val parts = listOf(WorldEngine, SurfaceWorlds, AsteroidFields, Structures, Travel, Stations, Physics)
+
+    override fun register(modBus: IEventBus) = parts.forEach { it.register(modBus) }
+
+    override val gameTests: List<Class<*>> get() = parts.flatMap { it.gameTests }
 }
