@@ -1,5 +1,7 @@
 package host.bisquit.space.core
 
+import host.bisquit.space.boss.BossFeature
+import host.bisquit.space.creature.CreatureFeature
 import host.bisquit.space.energy.EnergyFeature
 import host.bisquit.space.fluid.FluidFeature
 import host.bisquit.space.machine.MachineFeature
@@ -12,6 +14,7 @@ import host.bisquit.space.world.WorldFeature
 
 object Features {
     val all: List<Feature> = listOf(
-        SpaceFeature, EnergyFeature, FluidFeature, OxygenFeature, PlayerFeature, MachineFeature, MobFeature, RocketFeature, WorldFeature,
+        SpaceFeature, EnergyFeature, FluidFeature, OxygenFeature, PlayerFeature, MachineFeature, MobFeature, BossFeature, CreatureFeature,
+        RocketFeature, WorldFeature,
     )
 }
