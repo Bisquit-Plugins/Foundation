@@ -1,3 +1,8 @@
 {
-  "values": ["bisquitspace:thermal_boots_tier_3", "bisquitspace:thermal_boots_tier_4"]
+  "values": [
+    "bisquitspace:thermal_padding_boots",
+    "bisquitspace:isothermal_boots",
+    "bisquitspace:thermal_boots_tier_3",
+    "bisquitspace:thermal_boots_tier_4"
+  ]
 }
