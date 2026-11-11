@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Сжижение",
   "gui.bisquitspace.refining.liquid_output": "резервуар сжиженного газа",
   "gui.bisquitspace.refining.load_fuel": "Загрузить топливо",
+  "gui.bisquitspace.refining.low_energy": "Мало энергии",
   "gui.bisquitspace.refining.methane_output": "резервуар метана",
   "gui.bisquitspace.refining.needs_carbon": "Нужен уголь",
   "gui.bisquitspace.refining.no_bonemeal": "Недостаточно костной муки",

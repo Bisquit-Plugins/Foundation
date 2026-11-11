@@ -15,7 +15,8 @@ import net.minecraft.world.phys.Vec3
 internal class TelepadParticle(level: ClientLevel, position: Vec3, motion: Vec3, private val pad: Telepad, private val sending: Boolean) :
     PortalParticle(level, position.x, position.y, position.z, motion.x, motion.y, motion.z) {
     init {
-        setSprite(Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_PARTICLES).apply(ResourceLocation.withDefaultNamespace("generic_${random.nextInt(8)}")))
+        val particles = Minecraft.getInstance().textureManager.getTexture(TextureAtlas.LOCATION_PARTICLES) as TextureAtlas
+        setSprite(particles.getSprite(ResourceLocation.withDefaultNamespace("generic_${random.nextInt(8)}")))
         hasPhysics = false
     }
 

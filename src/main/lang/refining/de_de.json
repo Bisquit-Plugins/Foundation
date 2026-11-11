@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Verflüssigen",
   "gui.bisquitspace.refining.liquid_output": "Flüssiggastank",
   "gui.bisquitspace.refining.load_fuel": "Treibstoff laden",
+  "gui.bisquitspace.refining.low_energy": "Zu wenig Energie",
   "gui.bisquitspace.refining.methane_output": "Methantank",
   "gui.bisquitspace.refining.needs_carbon": "Benötigt Kohlenstoff",
   "gui.bisquitspace.refining.no_bonemeal": "Nicht genügend Knochenmehl",

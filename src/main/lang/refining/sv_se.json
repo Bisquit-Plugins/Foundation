@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Kondenserar",
   "gui.bisquitspace.refining.liquid_output": "kondenskärl",
   "gui.bisquitspace.refining.load_fuel": "Tanka",
+  "gui.bisquitspace.refining.low_energy": "Strömbrist",
   "gui.bisquitspace.refining.methane_output": "metankärl",
   "gui.bisquitspace.refining.needs_carbon": "Kol saknas",
   "gui.bisquitspace.refining.no_bonemeal": "Benmjöl saknas",

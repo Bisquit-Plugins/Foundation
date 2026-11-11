@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "액화 중",
   "gui.bisquitspace.refining.liquid_output": "액체화된 가스 탱크",
   "gui.bisquitspace.refining.load_fuel": "연료 채우기",
+  "gui.bisquitspace.refining.low_energy": "에너지 적음",
   "gui.bisquitspace.refining.methane_output": "메탄 탱크",
   "gui.bisquitspace.refining.needs_carbon": "탄소 필요",
   "gui.bisquitspace.refining.no_bonemeal": "뼛가루가 부족합니다",

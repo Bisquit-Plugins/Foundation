@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Skraplanie",
   "gui.bisquitspace.refining.liquid_output": "lub zbiornikiem ze skroplonym gazem",
   "gui.bisquitspace.refining.load_fuel": "Zatankuj",
+  "gui.bisquitspace.refining.low_energy": "Mało energii",
   "gui.bisquitspace.refining.methane_output": "ze zbiornika z metanem",
   "gui.bisquitspace.refining.needs_carbon": "Potrzeba węgla",
   "gui.bisquitspace.refining.no_bonemeal": "Za mało mączki kostnej",

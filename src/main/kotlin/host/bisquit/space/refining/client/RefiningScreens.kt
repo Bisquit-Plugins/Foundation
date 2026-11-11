@@ -1,8 +1,8 @@
 package host.bisquit.space.refining.client
 
 import host.bisquit.space.machine.MachineMenu
+import host.bisquit.space.machine.client.GcCheckbox
 import host.bisquit.space.machine.client.MachineScreen
-import host.bisquit.space.machine.client.ScreenElement
 import host.bisquit.space.machine.client.guiTexture
 import host.bisquit.space.machine.gui
 import host.bisquit.space.refining.FluidMachine
@@ -13,6 +13,7 @@ import host.bisquit.space.refining.Refinery
 import host.bisquit.space.refining.RefiningControl
 import host.bisquit.space.refining.Terraformer
 import host.bisquit.space.refining.WaterElectrolyzer
+import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
 import net.minecraft.network.chat.Component
@@ -27,6 +28,10 @@ abstract class ProcessingScreen<T : FluidMachine>(menu: MachineMenu<T>, inventor
         graphics.text(gui("refining.status").append(":"), x, 50)
         graphics.text(value, valueX, valueY)
     }
+
+    /** The Mars and Venus machines say "Low energy" where the core machines say they lack power. */
+    protected fun planetStatus(value: Component): Component =
+        if (!machine.redstoneOff && !machine.hasEnoughEnergyToRun) gui("refining.low_energy").withStyle(ChatFormatting.RED) else value
 }
 
 class RefineryScreen(menu: MachineMenu<Refinery>, inventory: Inventory, title: Component) :
@@ -47,14 +52,9 @@ class RefineryScreen(menu: MachineMenu<Refinery>, inventory: Inventory, title: C
 }
 
 class FuelLoaderScreen(menu: MachineMenu<FuelLoader>, inventory: Inventory, title: Component) :
-    MachineScreen<FuelLoader>(menu, inventory, title, guiTexture("fuel_loader"), 180) {
+    MachineScreen<FuelLoader>(menu, inventory, title, guiTexture("fuel_loader"), 180, textureY = 5) {
     init {
-        inventoryLabelY = 78
-        add(object : ScreenElement {
-            override fun draw(graphics: GuiGraphics, texture: net.minecraft.resources.ResourceLocation, left: Int, top: Int) {
-                graphics.blit(texture, left, top + 5, 0, 0, 176, 181)
-            }
-        })
+        inventoryLabelY = 75
         fluidGauge(7, 33, 16, 38)
         batteryInfo(51, 55)
         energyGauge(113, 66, 192, 0, 99, 65, 192, 7)
@@ -82,7 +82,7 @@ class LiquefierScreen(menu: MachineMenu<GasLiquefier>, inventory: Inventory, tit
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         graphics.text(title, 40, 5)
         graphics.text(playerInventoryTitle, 8, inventoryLabelY)
-        status(graphics, machine.liquefyingStatus())
+        status(graphics, planetStatus(machine.liquefyingStatus()))
     }
 }
 
@@ -103,7 +103,7 @@ class SynthesizerScreen(menu: MachineMenu<MethaneSynthesizer>, inventory: Invent
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         graphics.text(title, 47, 5)
         graphics.text(playerInventoryTitle, 8, inventoryLabelY)
-        status(graphics, machine.synthesizingStatus(), 72, 75)
+        status(graphics, planetStatus(machine.synthesizingStatus()), 72, 75)
     }
 }
 
@@ -121,7 +121,7 @@ class ElectrolyzerScreen(menu: MachineMenu<WaterElectrolyzer>, inventory: Invent
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         graphics.text(title, 30, 5)
         graphics.text(playerInventoryTitle, 8, inventoryLabelY)
-        status(graphics, machine.electrolyzingStatus())
+        status(graphics, planetStatus(machine.electrolyzingStatus()))
     }
 }
 
@@ -150,9 +150,9 @@ class TerraformerScreen(menu: MachineMenu<Terraformer>, inventory: Inventory, ti
         }
         button(0, 98, 85, 72, 20) { gui(if (machine.treesDisabled) "button.enable" else "button.disable").append(" ").append(gui("refining.trees")) }
         button(1, 98, 109, 72, 20) { gui(if (machine.grassDisabled) "button.enable" else "button.disable").append(" ").append(gui("refining.grass")) }
-        button(2, 85, 132, 85, 13) {
-            gui("refining.bubble_visible").append(": ").append(Component.translatable(if (machine.bubbleVisible) "options.on" else "options.off"))
-        }
+        addRenderableWidget(GcCheckbox(leftPos + 85, topPos + 132, gui("refining.bubble_visible"), selected = { machine.bubbleVisible }) {
+            PacketDistributor.sendToServer(RefiningControl(menu.containerId, 2))
+        })
     }
 
     override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {

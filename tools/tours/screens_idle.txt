@@ -1,0 +1,709 @@
+# Every machine screen, idle: each machine is placed from the hand on a floor south of the player and opened.
+guiscale 6
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server execute in bisquitspace:moon run forceload add 0 0 15 15
+wait 20
+server execute in bisquitspace:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
+server execute in bisquitspace:moon run fill 0 151 0 15 160 15 minecraft:air
+server execute in bisquitspace:moon run tp @s 4.5 151 3.5 0 30
+settle
+chat clear
+server item replace entity @s weapon.mainhand with bisquitspace:electric_furnace
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot electric_furnace gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:electric_arc_furnace
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot electric_arc_furnace gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:compressor
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot compressor gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:electric_compressor
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot electric_compressor gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:coal_generator
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot coal_generator gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:energy_storage_module
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot energy_storage_module gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:energy_storage_cluster
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot energy_storage_cluster gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:oxygen_collector
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot oxygen_collector gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:oxygen_compressor
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot oxygen_compressor gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:oxygen_decompressor
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot oxygen_decompressor gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:oxygen_storage_module
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot oxygen_storage_module gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:advanced_oxygen_storage_module
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot advanced_oxygen_storage_module gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:oxygen_distributor
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot oxygen_distributor gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:oxygen_sealer
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot oxygen_sealer gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:air_lock_controller
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot air_lock_controller gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:advanced_compressor
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot advanced_compressor gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:modification_table
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot modification_table gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:modern_storage_module
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot modern_storage_module gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:fuel_generator
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot fuel_generator gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:gas_generator
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot gas_generator gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:gas_collector
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot gas_collector gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:gas_burner
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot gas_burner gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:liquid_extractor
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot liquid_extractor gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:liquid_separator
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot liquid_separator gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:assembly_machine
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot assembly_machine gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:rocket_assembler
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot rocket_assembler gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:universal_recycler
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot universal_recycler gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:gravitation_module
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot gravitation_module gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:radiation_stabiliser
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot radiation_stabiliser gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:planet_shield
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot planet_shield gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:hydroponic_base
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot hydroponic_base gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:refinery
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot refinery gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:fuel_loader
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot fuel_loader gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:gas_liquefier
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot gas_liquefier gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:methane_synthesizer
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot methane_synthesizer gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:water_electrolyzer
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot water_electrolyzer gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:terraformer
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot terraformer gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:laser_turret
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot laser_turret gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:nasa_workbench
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot nasa_workbench gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:compact_nasa_workbench
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot compact_nasa_workbench gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:circuit_fabricator
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot circuit_fabricator gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:advanced_circuit_fabricator
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot advanced_circuit_fabricator gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:launch_controller
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot launch_controller gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:cargo_loader
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot cargo_loader gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:cargo_unloader
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot cargo_unloader gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:deconstructor
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot deconstructor gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:chromatic_applicator
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot chromatic_applicator gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:magnetic_crafting_table
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot magnetic_crafting_table gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:geothermal_generator
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot geothermal_generator gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:wind_generator
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot wind_generator gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:advanced_wind_generator
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot advanced_wind_generator gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:basic_solar_panel
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot basic_solar_panel gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:advanced_solar_panel
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot advanced_solar_panel gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:modern_solar_panel
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot modern_solar_panel gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:solar_wind_panel
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot solar_wind_panel gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:panel_controller
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot panel_controller gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:solar_array_controller
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot solar_array_controller gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:short_range_telepad
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot short_range_telepad gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+quit

@@ -41,7 +41,7 @@ object OxygenMachines : MachineFamily() {
         if (!machine.decompress) slot(2, 17, 22)
         playerInventory(99)
     }
-    val STORAGE_MENU = menu<OxygenStorage>("oxygen_storage_module") { slot(0, 17, 22); playerInventory() }
+    val STORAGE_MENU = menu<OxygenStorage>("oxygen_storage_module") { slot(0, 17, 22); playerInventory(if (machine.advanced) 97 else 84) }
     val DISTRIBUTOR_MENU = menu<OxygenDistributor>("oxygen_distributor") { slot(0, 47, 22); slot(1, 17, 22); playerInventory(99) }
     val SEALER_MENU = menu<OxygenSealer>("oxygen_sealer") { slot(0, 33, 22); slot(1, 10, 22); slot(2, 56, 22); playerInventory(119) }
     val AIR_LOCK_MENU = menu<AirLockController>("air_lock_controller") {}

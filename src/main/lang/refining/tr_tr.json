@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Sıvılaştırılıyor",
   "gui.bisquitspace.refining.liquid_output": "sıvılaştırılmış gaz tankı",
   "gui.bisquitspace.refining.load_fuel": "Yakıtı Yükle",
+  "gui.bisquitspace.refining.low_energy": "Düşük Enerji",
   "gui.bisquitspace.refining.methane_output": "metan gazı tankı",
   "gui.bisquitspace.refining.needs_carbon": "Karbon Gerekiyor",
   "gui.bisquitspace.refining.no_bonemeal": "Yeterli Kemik Tozu Yok",

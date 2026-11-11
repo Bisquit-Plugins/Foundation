@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Liquidificando",
   "gui.bisquitspace.refining.liquid_output": "tanica di gas liquefatto",
   "gui.bisquitspace.refining.load_fuel": "Carica benzina",
+  "gui.bisquitspace.refining.low_energy": "Energia bassa",
   "gui.bisquitspace.refining.methane_output": "tanica di metano",
   "gui.bisquitspace.refining.needs_carbon": "C'è bisogno di carbone",
   "gui.bisquitspace.refining.no_bonemeal": "Non c'è abbastanza farina di ossa!",

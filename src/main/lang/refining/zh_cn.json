@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "液化中",
   "gui.bisquitspace.refining.liquid_output": "液化气储罐",
   "gui.bisquitspace.refining.load_fuel": "加载燃料",
+  "gui.bisquitspace.refining.low_energy": "低能耗",
   "gui.bisquitspace.refining.methane_output": "甲烷罐",
   "gui.bisquitspace.refining.needs_carbon": "需要碳",
   "gui.bisquitspace.refining.no_bonemeal": "骨粉不足",

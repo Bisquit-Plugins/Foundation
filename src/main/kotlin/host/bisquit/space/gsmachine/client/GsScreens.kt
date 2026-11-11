@@ -4,9 +4,12 @@ import host.bisquit.space.energy.formatEnergy
 import host.bisquit.space.gsmachine.*
 import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.MachineMenu
+import host.bisquit.space.machine.client.Gauge
+import host.bisquit.space.machine.client.GcCheckbox
 import host.bisquit.space.machine.client.MachineScreen
 import host.bisquit.space.machine.client.ScreenElement
 import host.bisquit.space.machine.client.guiTexture
+import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.EditBox
@@ -62,9 +65,14 @@ abstract class GsScreen<T : MachineBlockEntity>(menu: MachineMenu<T>, inventory:
         info(x, y, width, 15) { listOf(gsText("gui.electric_compressor.desc.0").append(": ${(fraction() * 100).toInt()}%")) }
     }
 
-    protected fun statusText(running: Boolean): Component = machine.status(
-        gsText(if (running) "gui.status.running.name" else "gui.status.idle.name"),
-    )
+    /** GalaxySpace's white status line, "Status: " and [state], centered on [x], or wrapped from [x] within [wrap] pixels. */
+    protected fun GuiGraphics.status(state: Component, x: Int, y: Int, wrap: Int = 0) {
+        val line = gsText("gui.message.status.name").append(": ").append(state)
+        if (wrap > 0) drawWordWrap(font, line, x, y, wrap, 0xFFFFFF) else drawString(font, line, x - font.width(line) / 2, y, 0xFFFFFF, false)
+    }
+
+    protected fun running(running: Boolean): Component =
+        if (running) gsText("gui.status.running.name").withStyle(ChatFormatting.GREEN) else gsText("gui.status.idle.name").withStyle(ChatFormatting.GOLD)
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         graphics.drawString(font, title, titleLabelX, titleLabelY, 0xFFFFFF, false)
@@ -82,10 +90,20 @@ class AssemblyScreen(menu: MachineMenu<AssemblyBlockEntity>, inventory: Inventor
             titleLabelY = 7
             inventoryLabelX = 32
             inventoryLabelY = 165
+            add(object : ScreenElement {
+                override fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) = drawRocketSlots(graphics, texture, left, top)
+            })
             sprite(100, 91, 204, 96, 52, 9) { true }
-            gauge(101, 92, 206, 230, 50, 7) { machine.progress.toFloat() / machine.processTime }
+            add(object : ScreenElement {
+                override fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
+                    graphics.setColor(0f, 1f, 0f, 1f)
+                    Gauge(101, 92, 206, 230, 50, 7) { machine.progress.toFloat() / machine.processTime }.draw(graphics, texture, left, top)
+                    graphics.setColor(1f, 1f, 1f, 1f)
+                }
+            })
             sprite(125, 147, 204, 96, 52, 9) { true }
-            energyGauge(126, 148, 206, 239, 110, 147, 217, 239, width = 50)
+            sprite(110, 147, 217, 239, 11, 10) { true }
+            energyGauge(126, 148, 206, 230, 110, 147, 206, 239, width = 50)
             batteryInfo(183, 142)
         } else {
             add(object : ScreenElement {
@@ -98,6 +116,31 @@ class AssemblyScreen(menu: MachineMenu<AssemblyBlockEntity>, inventory: Inventor
             energyGauge(17, 86, 180, 0, 4, 85, 180, 7)
             gauge(86, 38, 181, 125, 35, 15) { machine.progress.toFloat() / machine.processTime }
             batteryInfo(77, 83)
+        }
+    }
+
+    /** Slot backgrounds and the colored frames of the rocket parts, the output and the upgrade slots, as GalaxySpace drew them. */
+    private fun drawRocketSlots(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
+        for (slot in menu.slots) {
+            val x = left + slot.x
+            val y = top + slot.y
+            graphics.blit(texture, x, y, 228, if (slot.index == 0) 185 else 206, 16, 16)
+            val player = slot.index >= menu.slots.size - 36
+            val output = slot.x == 174 && slot.y == 87
+            if (output) {
+                graphics.blit(texture, x - 9, y - 9, 215, 144, 34, 34)
+                continue
+            }
+            val tint = when {
+                player -> 0xFFFFFF
+                slot.y == 35 && slot.x >= 130 -> 0x33FF00
+                slot.y == 35 && slot.x == 100 -> 0xFF0000
+                else -> 0x00E6FF
+            }
+            graphics.setColor((tint shr 16) / 255f, (tint shr 8 and 255) / 255f, (tint and 255) / 255f, 1f)
+            graphics.blit(texture, x - 2, y - 3, 207, if (slot.y == 35 && slot.x == 100) 203 else 182, 20, 21)
+            graphics.setColor(1f, 1f, 1f, 1f)
+            if (slot.x == 207) graphics.blit(texture, x - 2, y - 2, 225, 75, 20, 20)
         }
     }
 
@@ -115,8 +158,10 @@ class AssemblyScreen(menu: MachineMenu<AssemblyBlockEntity>, inventory: Inventor
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         graphics.drawString(font, title, if (machine.rocket) 19 else 15, if (machine.rocket) 7 else 1, 0xFFFFFF, false)
         graphics.drawString(font, playerInventoryTitle, if (machine.rocket) 32 else 15, if (machine.rocket) 165 else 114, 0xFFFFFF, false)
-        val status = machine.status(gsText(if (machine.progress > 0) "gui.status.running.name" else "gui.status.idle.name"))
-        graphics.drawString(font, status, if (machine.rocket) 100 else 105, if (machine.rocket) 137 else 85, 0xFFFFFF, false)
+        val state = if (machine.progress > 0) gsText("gui.status.running.name").withStyle(ChatFormatting.GREEN)
+            else gsText("gui.status.idle.name").withStyle(ChatFormatting.GOLD)
+        val status = gsText("gui.message.status.name").append(": ").append(state)
+        graphics.drawString(font, status, (if (machine.rocket) 140 else 135) - font.width(status) / 2, if (machine.rocket) 137 else 85, 0xFFFFFF, false)
     }
 }
 
@@ -139,7 +184,7 @@ class RecyclerScreen(menu: MachineMenu<RecyclerBlockEntity>, inventory: Inventor
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         super.renderLabels(graphics, mouseX, mouseY)
-        graphics.drawString(font, statusText(machine.progress > 0), 102, 95, 0xFFFFFF, false)
+        graphics.status(running(machine.progress > 0), 105, 95, 80)
     }
 }
 
@@ -180,9 +225,10 @@ class AreaScreen(menu: MachineMenu<AreaBlockEntity>, inventory: Inventory, title
 
     override fun init() {
         super.init()
-        addRenderableWidget(Button.builder(gsText(if (machine.kind == AreaKind.GRAVITY) "gui.message.effect_visible.name" else "gui.message.bubble_visible.name")) {
+        val label = gsText(if (machine.kind == AreaKind.GRAVITY) "gui.message.effect_visible.name" else "gui.message.bubble_visible.name")
+        addRenderableWidget(GcCheckbox(leftPos + 10, topPos + if (machine.kind == AreaKind.GRAVITY) 80 else 67, label, 0xFFFFFF, { machine.visible }) {
             PacketDistributor.sendToServer(MachineAction(machine.blockPos, 0))
-        }.bounds(leftPos + 10, topPos + if (machine.kind == AreaKind.GRAVITY) 80 else 67, 85, 13).build())
+        })
         if (machine.kind == AreaKind.GRAVITY) {
             addRenderableWidget(EditBox(font, leftPos + 110, topPos + 40, 38, 18, gsText("gui.gravity.strength.name")).apply {
                 value = machine.strength.toString()
@@ -193,12 +239,25 @@ class AreaScreen(menu: MachineMenu<AreaBlockEntity>, inventory: Inventory, title
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         super.renderLabels(graphics, mouseX, mouseY)
-        graphics.drawString(font, statusText(machine.active), 100, 104, 0xFFFFFF, false)
-        if (machine.kind == AreaKind.GRAVITY) {
-            graphics.drawString(font, gsText("gui.gravity.strength.name"), 11, 45, 0xFFFFFF, false)
-            graphics.drawString(font, gsText("gui.gravity.radius.name").append(": ${machine.radius}"), 11, 65, 0xFFFFFF, false)
-        } else {
-            graphics.drawString(font, gsText("gui.gravity.radius.name").append(": ${"%.1f".format(machine.bubbleSize)}"), 30, 40, 0xFFFFFF, false)
+        val red = { key: String -> gsText(key).withStyle(ChatFormatting.RED) }
+        val state = when {
+            machine.kind != AreaKind.GRAVITY && machine.redstoneOff -> red("gui.status.off.name")
+            machine.kind != AreaKind.GRAVITY && machine.energy.stored <= 0 -> red("gui.message.no_energy.name")
+            machine.disabled -> red("gui.status.disabled.name")
+            else -> running(machine.hasEnoughEnergyToRun)
+        }
+        when (machine.kind) {
+            AreaKind.GRAVITY -> {
+                graphics.status(state, 100, 104, 200)
+                graphics.drawString(font, gsText("gui.gravity.strength.name"), 11, 45, 0xFFFFFF, false)
+                graphics.drawString(font, gsText("gui.gravity.radius.name").append(" ${machine.radius}"), 11, 65, 0xFFFFFF, false)
+            }
+            AreaKind.SHIELD -> {
+                graphics.status(state, 100, 100, 76)
+                graphics.drawString(font, gsText("gui.message.consumption").append(": ${formatEnergy(machine.energy.maxExtract)}/t"), 30, 40, 0xFFFFFF, false)
+                graphics.drawString(font, Component.translatable("gsmachine.gui.message.bubble_size", machine.bubbleSize.toInt()), 30, 49, 0xFFFFFF, false)
+            }
+            AreaKind.RADIATION -> graphics.status(state, 105, 98, 91)
         }
     }
 }
@@ -235,7 +294,8 @@ class ModificationScreen(menu: MachineMenu<ModificationTableBlockEntity>, invent
     }
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+        graphics.drawString(font, title, 86 - font.width(title) / 2, 1, 0xFFFFFF, false)
+        graphics.drawString(font, playerInventoryTitle, 15, 116, 0xFFFFFF, false)
         val suit = machine.inventory[0]
         if (suit.isEmpty) graphics.drawWordWrap(font, gsText("gui.module.empty_slot"), 58, 60, 80, 0xFFFFFF)
         else graphics.drawString(font, gsText("gui.module.available_modules").append(" ${SuitModule.sockets(suit) - installedModules(suit).size}"), 58, 105, 0xFFFFFF, false)

@@ -28,7 +28,7 @@ object PowerMachines : MachineFamily() {
         menu<PowerBlockEntity>(kind.id) {
             if (!kind.collector) slot(0, 152, if (kind.wind) 84 else if (kind == PowerKind.ARRAY_CONTROLLER) 91 else 83)
             if (kind.wind) slot(1, 152, 22)
-            playerInventory(if (kind.wind) 133 else if (kind == PowerKind.MODERN_SOLAR) 134 else kind.screenHeight - 82)
+            playerInventory(if (kind.wind) 133 else if (kind == PowerKind.MODERN_SOLAR || kind == PowerKind.PANEL_CONTROLLER) 134 else kind.screenHeight - 82)
         }
     }
     val PART = blockEntity("power_multiblock_part", ::PowerPartBlockEntity, "multiblock_part")

@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Liquéfaction",
   "gui.bisquitspace.refining.liquid_output": "Réservoir du liquéfieur",
   "gui.bisquitspace.refining.load_fuel": "Charger le carburant",
+  "gui.bisquitspace.refining.low_energy": "Niveau d'énergie bas",
   "gui.bisquitspace.refining.methane_output": "Réservoir de méthane",
   "gui.bisquitspace.refining.needs_carbon": "Requiert du carbone",
   "gui.bisquitspace.refining.no_bonemeal": "Pas assez de poudre d'os",

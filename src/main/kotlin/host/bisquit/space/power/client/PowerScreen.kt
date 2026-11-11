@@ -17,16 +17,18 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
     MachineScreen<PowerBlockEntity>(menu, inventory, title, texture(menu.machine.kind), menu.machine.kind.screenHeight) {
     private val kind = machine.kind
     private val modern = kind == PowerKind.MODERN_SOLAR || kind.wind || kind == PowerKind.PANEL_CONTROLLER || kind.collector
+    private val color = if (modern) 0xFFFFFF else TEXT_COLOR
+    private val energyX = if (kind.wind) 55 else 83
+    private val energyY = if (kind.wind) 25 else 24
+    private val lowered = kind == PowerKind.ARRAY_CONTROLLER || kind == PowerKind.PANEL_CONTROLLER
 
     init {
         if (!kind.collector) {
             if (modern) {
-                gauge(95, 25, 180, 0, 54, 7) { machine.energy?.let { it.stored.toFloat() / it.capacity } ?: 0f }
-                sprite(82, 24, 180, 7, 11, 10) { (machine.energy?.stored ?: 0) > 0 }
-                info(94, 24, 56, 9) { machine.energy?.let(::energyTooltip).orEmpty() }
+                info(energyX + 10, energyY, 56, 9) { machine.energy?.let(::energyTooltip).orEmpty() }
             } else energyGauge(97, 25, 187, 0, 83, 24, 176, 0)
             batteryInfo(152, if (kind == PowerKind.ARRAY_CONTROLLER) 91 else if (kind.wind) 84 else 83)
-            disableButton(52, if (kind == PowerKind.ARRAY_CONTROLLER) 93 else 81, 72)
+            disableButton(52, if (lowered) 93 else 81, 72)
         }
         when {
             kind.wind -> {
@@ -49,7 +51,8 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
     override fun init() {
         super.init()
         titleLabelX = (imageWidth - font.width(title)) / 2
-        titleLabelY = 7
+        titleLabelY = if (modern) 5 else 7
+        inventoryLabelX = if (modern) 15 else 8
         inventoryLabelY = if (modern) 116 else imageHeight - 94
     }
 
@@ -69,17 +72,19 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
         piece(0, 201, 0, 48, 176, 13)
         for ((index, slot) in menu.slots.withIndex()) piece(slot.x - 1, slot.y - 1, if (index == 0 && !kind.collector) 21 else 0, 62, 18, 18)
         if (!kind.collector) {
-            piece(83, 24, 180, 56, 9, 8)
-            piece(94, 24, 180, 47, 56, 9)
+            piece(energyX, energyY, 180, 56, 9, 8)
+            piece(energyX + 11, energyY, 180, 47, 56, 9)
             val energy = machine.energy
             if (energy != null && energy.stored > 0) {
-                piece(82, 24, 180, 7, 11, 10)
-                piece(95, 25, 180, 0, (54f * energy.stored / energy.capacity).toInt(), 7)
+                piece(energyX - 1, energyY, 180, 7, 11, 10)
+                piece(energyX + 12, energyY + 1, 180, 0, (54f * energy.stored / energy.capacity).toInt(), 7)
             }
         }
         if (kind.wind) {
             piece(15, 19, 180, 175, 22, 22)
-            if (machine.windBoost >= 0.1f) piece(15, 19, 202, 175, 22, 22)
+            if (machine.windBoost < 0.1f) graphics.setColor(0f, 0f, 0f, 1f)
+            piece(15, 19, 202, 175, 22, 22)
+            graphics.setColor(1f, 1f, 1f, 1f)
         } else {
             piece(48, 18, 180, 198, 22, 22)
             if (machine.solarStrength > 0) piece(51, 21, 203, 201, 16, 16)
@@ -87,18 +92,19 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
     }
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+        graphics.text(title, titleLabelX, titleLabelY, color)
+        graphics.text(playerInventoryTitle, inventoryLabelX, inventoryLabelY, color)
         graphics.centered(text("message.generating").append(": ").append(
-            if (machine.generateWatts > 0) Component.literal("${formatEnergy(machine.generating)}/t") else text("status.not_generating")), 88, 46)
-        graphics.centered(text("message.status").append(": ").append(status()), 88, 57)
+            if (machine.generateWatts > 0) Component.literal("${formatEnergy(machine.generating)}/t") else text("status.not_generating")), 88, 46, color)
+        graphics.centered(text("message.status").append(": ").append(status()), 88, 57, color)
         if (kind == PowerKind.GEOTHERMAL) {
             if (!machine.validSpout && !machine.disabled) graphics.centered(text("status.invalid_spout_2").withStyle(ChatFormatting.RED), 88, 68)
         } else {
             val boost = if (kind.wind) machine.windBoost else machine.boost
-            graphics.centered(text("message.environment").append(": ${((boost - 1) * 1000).roundToInt() / 10f}%"), 88, 68)
+            graphics.centered(text("message.environment").append(": ${((boost - 1) * 1000).roundToInt() / 10f}%"), 88, 68, color)
         }
         if (kind == PowerKind.ARRAY_CONTROLLER || kind == PowerKind.PANEL_CONTROLLER)
-            graphics.centered(text("message.connected_solar_controller", machine.connected), 88, 79)
+            graphics.centered(text("message.connected_solar_controller", machine.connected), 88, 79, color)
     }
 
     private fun status(): Component {

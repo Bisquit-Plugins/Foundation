@@ -61,8 +61,8 @@ private class CollectedGasParticle(level: ClientLevel, private val origin: Vec3,
         quadSize = 0.1f
         hasPhysics = false
         setColor(0.8f, 0.7f, 0.6f)
-        setSprite(Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_PARTICLES)
-            .apply(ResourceLocation.withDefaultNamespace("generic_${random.nextInt(8)}")))
+        val particles = Minecraft.getInstance().textureManager.getTexture(TextureAtlas.LOCATION_PARTICLES) as TextureAtlas
+        setSprite(particles.getSprite(ResourceLocation.withDefaultNamespace("generic_${random.nextInt(8)}")))
     }
 
     override fun tick() {

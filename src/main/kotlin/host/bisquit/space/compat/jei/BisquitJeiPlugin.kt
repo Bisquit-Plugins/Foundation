@@ -35,6 +35,7 @@ import mezz.jei.api.ingredients.subtypes.UidContext
 import mezz.jei.api.recipe.RecipeType
 import mezz.jei.api.recipe.transfer.IRecipeTransferInfo
 import mezz.jei.api.registration.*
+import mezz.jei.api.runtime.IJeiRuntime
 import net.minecraft.client.Minecraft
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
@@ -55,6 +56,10 @@ class BisquitJeiPlugin : IModPlugin {
     private var workbenches = emptyList<WorkbenchCategory>()
 
     override fun getPluginUid(): ResourceLocation = ResourceLocation.fromNamespaceAndPath(BisquitSpace.ID, "jei")
+
+    override fun onRuntimeAvailable(jeiRuntime: IJeiRuntime) {
+        JeiTour.runtime = jeiRuntime
+    }
 
     override fun registerItemSubtypes(registration: ISubtypeRegistration) {
         BuiltInRegistries.ITEM.forEach { item ->

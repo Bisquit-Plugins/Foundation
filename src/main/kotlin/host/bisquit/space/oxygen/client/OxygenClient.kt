@@ -14,7 +14,9 @@ object OxygenClient {
         bus.addListener { event: RegisterMenuScreensEvent ->
             event.register(OxygenMachines.COLLECTOR_MENU.get(), ::CollectorScreen)
             event.register(OxygenMachines.PROCESSOR_MENU.get(), ::ProcessorScreen)
-            event.register(OxygenMachines.STORAGE_MENU.get(), ::StorageScreen)
+            event.register(OxygenMachines.STORAGE_MENU.get()) { menu, inventory, title ->
+                if (menu.machine.advanced) ClusterScreen(menu, inventory, title) else StorageScreen(menu, inventory, title)
+            }
             event.register(OxygenMachines.DISTRIBUTOR_MENU.get(), ::DistributorScreen)
             event.register(OxygenMachines.SEALER_MENU.get(), ::SealerScreen)
             event.register(OxygenMachines.AIR_LOCK_MENU.get(), ::AirLockScreen)

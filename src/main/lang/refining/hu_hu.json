@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Folyósítás Folyamatban",
   "gui.bisquitspace.refining.liquid_output": "Folyósított Gáz-Tartály",
   "gui.bisquitspace.refining.load_fuel": "Üzemanyag Betöltése",
+  "gui.bisquitspace.refining.low_energy": "Nincs Elég Energia",
   "gui.bisquitspace.refining.methane_output": "Metán-Tartály",
   "gui.bisquitspace.refining.needs_carbon": "Szénpor Szügséges",
   "gui.bisquitspace.refining.no_bonemeal": "Nincs Elég Csontliszt",
