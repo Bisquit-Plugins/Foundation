@@ -14,7 +14,6 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent
 object SettlementClient {
     fun register(bus: IEventBus) {
         bus.addListener { event: RegisterMenuScreensEvent -> event.register(Settlements.PROBE_MENU.get(), ::ProbeScreen) }
-        bus.addListener { event: EntityRenderersEvent.RegisterRenderers -> event.registerEntityRenderer(Settlements.SCHEMATIC.get(), ::SchematicRenderer) }
     }
 }
 private class ProbeScreen(menu: CrashedProbeMenu, inventory: Inventory, title: Component) : AbstractContainerScreen<CrashedProbeMenu>(menu, inventory, title) {

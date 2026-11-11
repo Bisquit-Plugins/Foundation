@@ -1,5 +1,6 @@
 package host.bisquit.space.world.settlement.test
 
+import host.bisquit.space.gadget.GadgetFeature
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.world.settlement.*
@@ -107,7 +108,7 @@ object SettlementTests {
         room.build(placement(helper, room))
         helper.assertBlockPresent(settlementBlock("nasa_workbench"), 6, 3, 6)
         helper.assertBlockPresent(settlementBlock("multiblock_part"), 6, 4, 6)
-        helper.assertTrue(helper.getEntities(Settlements.SCHEMATIC.get()).size == 2, "Engineering room lost its two schematics")
+        helper.assertTrue(helper.getEntities(GadgetFeature.hangingSchematic.get()).size == 2, "Engineering room lost its two schematics")
         helper.succeed()
     }
 

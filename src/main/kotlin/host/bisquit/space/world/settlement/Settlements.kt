@@ -26,8 +26,6 @@ object Settlements : Feature {
     private val menus = DeferredRegister.create(Registries.MENU, BisquitSpace.ID)
     private val placements = DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, BisquitSpace.ID)
     private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, BisquitSpace.ID)
-    val SCHEMATIC = entities.register("hanging_schematic") { -> EntityType.Builder.of(::HangingSchematic, MobCategory.MISC)
-        .sized(2f, 2f).clientTrackingRange(10).build("bisquitspace:hanging_schematic") }
     val PROBE_CHANCE = placements.register("crashed_probe_chance") { -> PlacementModifierType { CrashedProbeChance.CODEC } }
     internal val MOON_VILLAGE = structures.register("moon_village") { -> StructureType { MoonVillage.CODEC } }
     internal val ABANDONED_BASE = structures.register("abandoned_base") { -> StructureType { AbandonedBase.CODEC } }

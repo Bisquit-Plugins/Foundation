@@ -20,6 +20,19 @@ mkdir -p run/saves
 cp -R run/world "$SAVE"
 rm -f "$SAVE/session.lock"
 
+# Skip the first-run screens, keep ticking when the window loses focus, and fill the screen so that
+# screenshots show only the game.
+cat >run/options.txt <<OPTIONS
+onboardAccessibility:false
+tutorialStep:none
+skipMultiplayerWarning:true
+pauseOnLostFocus:false
+fullscreen:true
+narrator:0
+soundCategory_master:0.0
+renderDistance:10
+OPTIONS
+
 PACK="$SAVE/datapacks/tour"
 mkdir -p "$PACK/data/tour/function" "$PACK/data/minecraft/tags/function"
 echo '{"pack":{"pack_format":48,"description":"Scripted tour"}}' >"$PACK/pack.mcmeta"

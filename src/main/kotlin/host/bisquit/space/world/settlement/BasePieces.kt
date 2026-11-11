@@ -1,5 +1,7 @@
 package host.bisquit.space.world.settlement
 
+import host.bisquit.space.gadget.GadgetFeature
+import host.bisquit.space.gadget.HangingSchematic
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.core.blocks.MultiblockPartBlock
 import host.bisquit.space.content.core.blocks.MultiblockType
@@ -124,8 +126,9 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
                 val pos = position(x, y, maxZ - 1)
                 if (p.bounds.isInside(pos) && spawned.add(pos.asLong())) {
                     val facing = if (direction.axis == Direction.Axis.X) direction.opposite else direction
-                    val schematic = HangingSchematic(Settlements.SCHEMATIC.get(), p.level.level)
-                    schematic.attach(pos, facing, x / 3 - 1)
+                    val item = BuiltInRegistries.ITEM.get(BisquitSpace.id(if (x == 3) "buggy_schematic" else "tier_2_rocket_schematic"))
+                    val schematic = HangingSchematic(GadgetFeature.hangingSchematic.get(), p.level.level)
+                    schematic.place(pos, facing, ItemStack(item))
                     p.level.addFreshEntity(schematic)
                 }
             }
