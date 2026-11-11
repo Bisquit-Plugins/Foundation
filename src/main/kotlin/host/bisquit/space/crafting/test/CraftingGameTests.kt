@@ -5,6 +5,7 @@ import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.crafting.CircuitFabricatorBlockEntity
 import host.bisquit.space.crafting.CraftingFeature
 import host.bisquit.space.crafting.CraftingRecipeIds
+import host.bisquit.space.crafting.CircuitInput
 import host.bisquit.space.crafting.Fabricators
 import host.bisquit.space.crafting.SchematicPages
 import host.bisquit.space.crafting.UnlockedSchematics
@@ -18,6 +19,9 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.core.component.DataComponents
+import net.minecraft.network.chat.Component
+import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
@@ -43,6 +47,21 @@ object CraftingGameTests {
     }
 
     private val POS = BlockPos(3, 1, 3)
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun circuitRecipesMatchLegacyTags(helper: GameTestHelper) {
+        val recipe = helper.level.recipeManager.getAllRecipesFor(Fabricators.RECIPES.get())
+            .first { it.id().path == "circuit_fabricating/basic_wafer" }.value()
+        val inputs = listOf(ItemStack(Items.DIAMOND), stack("raw_silicon"), stack("raw_silicon"), ItemStack(Items.REDSTONE), ItemStack(Items.REDSTONE_TORCH))
+        helper.assertTrue(recipe.matches(CircuitInput(inputs), helper.level), "Ordinary ingredients must match")
+        inputs[0].set(DataComponents.CUSTOM_NAME, Component.literal("Named diamond"))
+        helper.assertFalse(recipe.matches(CircuitInput(inputs), helper.level), "Extra item tags must prevent circuit fabrication")
+        inputs[0].remove(DataComponents.CUSTOM_NAME)
+        inputs[0].set(DataComponents.CUSTOM_DATA, CustomData.of(CompoundTag().apply { putBoolean("NoPlacing", true) }))
+        helper.assertTrue(recipe.matches(CircuitInput(inputs), helper.level), "The legacy LevelUp NoPlacing-only tag is ignored")
+        helper.succeed()
+    }
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
     @JvmStatic

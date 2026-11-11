@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.space.machine.MachineRecipe
 import net.minecraft.core.NonNullList
+import net.minecraft.core.component.DataComponents
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
@@ -22,7 +23,17 @@ data class CircuitInput(val stacks: List<ItemStack>) : RecipeInput {
 class CircuitFabricatingRecipe(val inputs: List<Ingredient>, result: ItemStack) : MachineRecipe<CircuitInput>(result) {
     init { require(inputs.size == 5) { "A circuit fabricating recipe needs five ingredients" } }
 
-    override fun matches(input: CircuitInput, level: Level) = input.size() == 5 && inputs.indices.all { inputs[it].test(input.getItem(it)) }
+    override fun matches(input: CircuitInput, level: Level) = input.size() == 5 && inputs.indices.all { index ->
+        val ingredient = inputs[index]
+        val stack = input.getItem(index)
+        if (!ingredient.test(stack)) false
+        else if (ingredient.isCustom || stack.isEmpty) true
+        else {
+            val candidate = stack.copy()
+            if (candidate.get(DataComponents.CUSTOM_DATA)?.copyTag()?.allKeys == setOf("NoPlacing")) candidate.remove(DataComponents.CUSTOM_DATA)
+            ingredient.items.any { ItemStack.isSameItemSameComponents(it, candidate) }
+        }
+    }
     override fun getIngredients() = NonNullList.of(Ingredient.EMPTY, *inputs.toTypedArray())
     override fun getType() = Fabricators.RECIPES.get()
     override fun getSerializer() = Fabricators.SERIALIZER.get()
