@@ -3,10 +3,15 @@
 package host.bisquit.space.world.physics
 
 import host.bisquit.space.BisquitSpace
-import host.bisquit.space.content.core.blocks.BreathableAirBlock
+import host.bisquit.space.oxygen.OxygenAirBlock
+import host.bisquit.space.oxygen.OxygenBubbles
+import host.bisquit.space.oxygen.SealableBlocks
 import host.bisquit.space.space.Environment
 import host.bisquit.space.space.celestialBody
+import host.bisquit.space.world.station.StationOrbit
 import net.minecraft.world.entity.Entity
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.Attributes
@@ -38,8 +43,8 @@ internal enum class GravityKind { LIVING, ITEM, ARROW, OTHER }
 internal fun gravityMultiplier(environment: Environment?, kind: GravityKind): Double {
     if (environment == null) return 1.0
     return when (kind) {
-        GravityKind.LIVING -> if (environment.zeroGravity) 0.0 else environment.gravity.toDouble()
-        GravityKind.ITEM -> if (environment.zeroGravity) 0.0 else {
+        GravityKind.LIVING -> environment.gravity.toDouble()
+        GravityKind.ITEM -> {
             val reduction = LIVING_GRAVITY * (1.0 - environment.gravity)
             maxOf(0.002, 0.04 - reduction / 1.75) / 0.04
         }
@@ -48,10 +53,12 @@ internal fun gravityMultiplier(environment: Environment?, kind: GravityKind): Do
     }
 }
 
-/** The body's living acceleration divided by vanilla's 0.08, including the zero-gravity override. */
+/** The body's natural living acceleration divided by vanilla's 0.08. */
 fun gravityScale(level: Level): Double = gravityMultiplier(level.celestialBody?.value()?.environment, GravityKind.LIVING)
 
 internal fun entityGravity(entity: Entity, vanillaGravity: Double): Double {
+    if (entity is ItemEntity && StationOrbit.forDimension(entity.level().dimension()) != null)
+        return vanillaGravity * (0.04 - 0.06 / 1.75) / 0.04
     val kind = when (entity) {
         is LivingEntity -> return vanillaGravity
         is ItemEntity -> GravityKind.ITEM
@@ -68,7 +75,6 @@ internal fun livingGravityMultiplier(
     armorOverride: Int = 0,
 ): Double = when {
     environment == null -> if (antiGravity) 0.0 else 1.0
-    environment.zeroGravity -> 0.0
     chickenWithoutAir -> 1.0
     else -> 1.0 + (gravityMultiplier(environment, GravityKind.LIVING) - 1.0) * (100 - armorOverride.coerceIn(0, 100)) / 100
 }
@@ -80,7 +86,7 @@ internal fun applyGravity(entity: LivingEntity, environment: Environment?, chick
         val armor = stack.item as? GravityArmor ?: return@sumOf 0
         if (environment.gravity < 1f) armor.gravityOverrideIfLow(entity) else armor.gravityOverrideIfHigh(entity)
     } else 0
-    val scale = livingGravityMultiplier(
+    val scale = if (entity is Player && environment?.zeroGravity == true) 0.0 else livingGravityMultiplier(
         environment,
         antiGravity = entity is AntiGravity,
         chickenWithoutAir = entity is Chicken && !chickenHasAir,
@@ -110,14 +116,30 @@ internal object GravityEvents {
         val entity = event.entity as? LivingEntity ?: return
         if (entity.level().isClientSide) return
         val environment = entity.level().celestialBody?.value()?.environment
-        val chickenHasAir = entity is Chicken && environment != null && !environment.zeroGravity &&
-            entity.level().getBlockStatesIfLoaded(entity.boundingBox.deflate(0.001)).anyMatch { it.block is BreathableAirBlock }
+        val chickenHasAir = entity is Chicken && environment != null && chickenHasAir(entity)
         applyGravity(entity, environment, chickenHasAir)
     }
 
     fun onFall(event: LivingFallEvent) {
         event.distance = fallDistance(event.distance, event.entity.level().celestialBody?.value()?.environment)
     }
+}
+
+/** Chickens use body gravity only inside supplied oxygen, including contact through permeable blocks. */
+internal fun chickenHasAir(chicken: Chicken): Boolean {
+    val level = chicken.level()
+    val box = chicken.boundingBox.deflate(0.001)
+    if (OxygenBubbles.contains(level, box.center)) return true
+    val checked = hashSetOf<BlockPos>()
+    fun contact(pos: BlockPos, depth: Int): Boolean {
+        if (!checked.add(pos) || !level.hasChunkAt(pos)) return false
+        val state = level.getBlockState(pos)
+        if (state.block is OxygenAirBlock) return true
+        if (state.isAir || !state.fluidState.isEmpty || depth >= 5) return false
+        return Direction.entries.any { side -> !SealableBlocks.seals(level, pos, side) && contact(pos.relative(side), depth + 1) }
+    }
+    return BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ))
+        .any { contact(it, 0) }
 }
 
 internal fun fallDistance(distance: Float, environment: Environment?): Float = distance * (environment?.fallDamage ?: 1f)
