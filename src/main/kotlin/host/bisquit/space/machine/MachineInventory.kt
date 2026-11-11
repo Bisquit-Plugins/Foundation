@@ -17,6 +17,7 @@ class MachineSlot(
     val insert: ((ItemStack) -> Boolean)? = mayPlace,
     val extract: Boolean = false,
     val limit: Int = 64,
+    val canExtract: (ItemStack) -> Boolean = { extract },
 )
 
 fun inputSlot(accepts: (ItemStack) -> Boolean = { true }) = MachineSlot(accepts)
@@ -70,6 +71,6 @@ class MachineInventory(val rules: List<MachineSlot>, private val changed: (Int) 
             if (isItemValid(slot, stack)) this@MachineInventory.insertItem(slot, stack, simulate) else stack
 
         override fun extractItem(slot: Int, amount: Int, simulate: Boolean): ItemStack =
-            if (rules[slot].extract) this@MachineInventory.extractItem(slot, amount, simulate) else ItemStack.EMPTY
+            if (rules[slot].canExtract(this@MachineInventory[slot])) this@MachineInventory.extractItem(slot, amount, simulate) else ItemStack.EMPTY
     }
 }

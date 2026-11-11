@@ -138,9 +138,11 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected open fun shouldUseEnergy() = false
 
     protected open fun tick() {}
+    protected open fun beforeTick() {}
 
     internal fun serverTick() {
         ticks++
+        beforeTick()
         if (disableCooldown > 0) disableCooldown--
         energy?.let { buffer ->
             buffer.startTick()

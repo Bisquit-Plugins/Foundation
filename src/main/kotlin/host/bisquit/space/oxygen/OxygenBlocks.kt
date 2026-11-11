@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.level.block.state.properties.IntegerProperty
 import java.util.function.Supplier
+import net.minecraft.world.phys.AABB
 
 class OxygenStorageBlock(properties: Properties, entity: Supplier<out BlockEntityType<out MachineBlockEntity>>) : MachineBlock(properties, entity) {
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
@@ -60,7 +61,9 @@ class OxygenDetectorBlock(properties: Properties) : Block(properties) {
     }
 
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
-        val active = Direction.entries.any { side ->
+        val active = if (level.environment?.atmosphere?.breathable == false) {
+            Breathability.sourcedAir(level, AABB(pos).inflate(.6)) != Air.NONE
+        } else Direction.entries.any { side ->
             val adjacent = pos.relative(side)
             level.hasChunkAt(adjacent) && !SealableBlocks.seals(level, adjacent, side.opposite) && Breathability.isBreathable(level, adjacent.center)
         }
