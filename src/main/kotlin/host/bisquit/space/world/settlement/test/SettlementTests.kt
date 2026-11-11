@@ -24,6 +24,34 @@ import java.util.Optional
 object SettlementTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun controlRoomEntranceUsesAsteroidDecoration(helper: GameTestHelper) {
+        val config = BaseConfiguration.random(148, RandomSource.create(1)).copy(hangar = false, baseType = BaseType.HUMANOID)
+        val origin = helper.absolutePos(BlockPos(2, 2, 2))
+        val data = baseData(config, BoundingBox(origin.x, origin.y, origin.z, origin.x + 8, origin.y + 6, origin.z + 7), Direction.NORTH, 8, 6, 7)
+        data.details.putInt("Room", RoomType.CONTROL.ordinal)
+        val room = BaseRoom(data)
+        room.build(placement(helper, room))
+        helper.assertTrue(helper.level.getBlockState(origin.offset(4, 0, 0)).`is`(settlementBlock("asteroid_decoration")), "Control room entrance must use asteroid decoration")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun probeShiftClickRoutesBatteriesAndPlayerInventory(helper: GameTestHelper) {
+        val player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL)
+        val probe = net.minecraft.world.SimpleContainer(6)
+        val menu = CrashedProbeMenu(1, player.inventory, probe)
+        player.inventory.setItem(9, net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIRT, 4))
+        menu.quickMoveStack(player, 6)
+        helper.assertTrue(probe.isEmpty && player.inventory.getItem(0).count == 4, "Ordinary shift-clicked items must move between player inventory and hotbar")
+        player.inventory.setItem(10, net.minecraft.world.item.ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("battery"))))
+        menu.quickMoveStack(player, 7)
+        helper.assertTrue(probe.getItem(0).`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("battery"))), "Shift-clicked batteries must enter the first probe slot")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun medicalRoomContainsLegacyCraftingMatrices(helper: GameTestHelper) {
         val config = BaseConfiguration.random(148, RandomSource.create(1)).copy(hangar = false, baseType = BaseType.HUMANOID)
         val origin = helper.absolutePos(BlockPos(2, 2, 2))

@@ -560,7 +560,7 @@
       "ColorUtil"
     ],
     "result": "fixed",
-    "notes": "Restored gravity-scaled jump, owner-name fallback, old sitting goal, food consumption even in creative, persistent feeding choice, GUI-only sitting/cargo interaction, heal floor, breeding readiness, tamed horse exclusion and direct strength-based attacks. Compared growth, color mixing, owner inheritance, damage reduction and persistence."
+    "notes": "Restored gravity-scaled jump, owner-name fallback, old sitting goal, food consumption even in creative, persistent feeding choice, GUI-only sitting/cargo interaction, heal floor, breeding readiness, tamed horse exclusion and direct strength-based attacks. Compared growth, color mixing, owner inheritance, damage reduction and persistence. Restored integer looting bonus for slime-ball drops, replacing rounded uniform scaling."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/creature/SlimelingEggBlock.kt",
@@ -771,5 +771,151 @@
     ],
     "result": "same",
     "notes": "Compared crater formula, bottom limits, open Galacticraft entrance, Ceres shaft ceiling/floor and Io lava chamber with directional exits."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/AbandonedBase.kt",
+    "old": [
+      "MapGenAbandonedBase",
+      "BaseConfiguration",
+      "BaseStart",
+      "BaseDeck"
+    ],
+    "result": "same",
+    "notes": "Compared 576-block placement regions, asteroid anchoring, three base species, hangar 1/3, room heights/depths, shuffled room distribution, tier/deck layout and piece persistence. Modern structure sets are accepted."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/BaseDeckBlocks.kt",
+    "old": [
+      "BaseDeck"
+    ],
+    "result": "same",
+    "notes": "Compared all deck boundary/roof/window/floor rules, door positions, air locks, stair metadata, large-room positions and attached plate/linking geometry."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/BaseHangarBlocks.kt",
+    "old": [
+      "BaseHangar"
+    ],
+    "result": "same",
+    "notes": "Compared 26x15x42 hangar, direction-dependent stairs/lamps, floor struts, concealed wiring and per-step randomized broken extrusions."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/BasePalette.kt",
+    "old": [
+      "BaseDeck",
+      "BaseRoom",
+      "BaseHangar"
+    ],
+    "result": "same",
+    "notes": "Compared flattened decoration, slab-half, stair, trapdoor, lamp and machinery metadata conversions."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/BasePieces.kt",
+    "old": [
+      "BaseRoom",
+      "BasePlate",
+      "BaseLinking",
+      "BaseDeck",
+      "BaseHangar"
+    ],
+    "result": "open",
+    "notes": "Fixed control-room entrance from dark slab to asteroid decoration. Compared multiblocks, power/fluid/crafting/brewing/cargo/schematic contents and deterministic counts. Legacy store cargo loaders lock slots 1-14 and clear them on breaking; logistics/CargoMachine.kt and logistics/LogisticsMenu.kt lack this lock. Those files are outside the allowed packages."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/BaseRoomContents.kt",
+    "old": [
+      "BaseRoom"
+    ],
+    "result": "same",
+    "notes": "Compared all eight room types, per-species variants, entrance and boundary checks, deterministic machine/storage placement, cryo positions and directional states."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/CrashedProbe.kt",
+    "old": [
+      "BlockCrashedProbe",
+      "TileEntityCrashedProbe",
+      "ContainerCrashedProbe"
+    ],
+    "result": "fixed",
+    "notes": "Restored legacy shift-click routing: batteries enter slot zero, other player items switch inventory/hotbar. Compared six slots, side access denial, core flag/drop, facing, hardness/resistance, particles and loot persistence."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/CrashedProbeFeature.kt",
+    "old": [
+      "WorldGenCrashedProbe",
+      "ChunkProviderVenus"
+    ],
+    "result": "same",
+    "notes": "Compared radius 5-8, clearance refusal, spherical crater, 1/5 scorch, Venus block variants, probe position/core/loot and conditional 4/5 then 1/190 placement chance."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/MoonVillage.kt",
+    "old": [
+      "MapGenVillageMoon",
+      "StructureVillageStartMoon",
+      "StructureVillagePiecesMoon",
+      "StructureVillagePieceWeightMoon",
+      "StructureComponentVillageStartPiece"
+    ],
+    "result": "same",
+    "notes": "Compared 32/8 placement frequency, equal piece weights, limits divided by 1.5, road lengths 21/28/35, depth and 112-block extent, collision retries and torch fallback."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/SettlementPiece.kt",
+    "old": [
+      "StructureComponentVillage",
+      "StructureComponentMoon",
+      "Piece",
+      "SizedPiece"
+    ],
+    "result": "same",
+    "notes": "Compared ground-height averaging and offsets, transforms, fill operations, chunk clipping, four-villager spawn jitter/count and saved grounded/villager state."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/Settlements.kt",
+    "old": [
+      "MapGenVillageMoon",
+      "MapGenAbandonedBase",
+      "VenusModule"
+    ],
+    "result": "by_design",
+    "notes": "Modern structure, feature, piece, probe block entity and menu registration replaces the old hooks."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/VillageHouseBlocks.kt",
+    "old": [
+      "StructureComponentVillageHouse"
+    ],
+    "result": "same",
+    "notes": "Compared every placement by executing both coordinate descriptions: all 2082 final coordinates and states agree, including four torches and glass roof. Four villagers match."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/VillageWoodHutBlocks.kt",
+    "old": [
+      "StructureComponentVillageWoodHut"
+    ],
+    "result": "same",
+    "notes": "Compared every placement by executing both coordinate descriptions: all 2082 final coordinates and states agree, including the hut's opposite side-torch directions. Four villagers match."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/VillagePieces.kt",
+    "old": [
+      "StructureComponentVillageWell",
+      "StructureComponentVillageRoadPiece",
+      "StructureComponentVillagePathGen",
+      "StructureComponentVillageField",
+      "StructureComponentVillageField2",
+      "StructureComponentVillageTorch"
+    ],
+    "result": "same",
+    "notes": "Compared well dimensions/materials, path replacement, field height offsets, sapling 1/3 and species, crop 2-7 age and 1/5 carrot/potato choices, log/water channels and torch geometry."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/settlement/client/SettlementClient.kt",
+    "old": [
+      "GuiCrashedProbe"
+    ],
+    "result": "same",
+    "notes": "Compared probe menu registration, 176x133 screen, six slots and inventory positions. No entity renderer changes."
   }
 ]

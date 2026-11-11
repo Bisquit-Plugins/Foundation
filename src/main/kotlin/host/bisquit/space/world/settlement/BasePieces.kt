@@ -96,7 +96,11 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
             RoomType.CONTROL -> baseSlab(6)
             else -> null
         }
-        val entrance = when (roomType) { RoomType.MEDICAL -> baseTrapdoor(8); else -> floor }
+        val entrance = when (roomType) {
+            RoomType.MEDICAL -> baseTrapdoor(8)
+            RoomType.CONTROL -> state("asteroid_decoration")
+            else -> floor
+        }
         for (x in 0..maxX) for (y in 0..sizeY) for (z in 0..maxZ) {
             val near = nearEnd && x == maxX
             val far = farEnd && x == 0
