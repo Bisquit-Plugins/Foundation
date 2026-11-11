@@ -44,7 +44,7 @@ internal object GearNetwork {
         val registrar = event.registrar("1")
         registrar.playToServer(OpenGearPayload.TYPE, OpenGearPayload.CODEC) { _, context ->
             val player = context.player()
-            if (player is ServerPlayer) PlayerGear.open(player)
+            if (player is ServerPlayer && player.isAlive && !player.isSpectator && player.containerMenu !is GearMenu) PlayerGear.open(player)
         }
         registrar.playToClient(GearPayload.TYPE, GearPayload.CODEC) { payload, _ ->
             if (FMLEnvironment.dist.isClient) ClientGear.update(payload)
