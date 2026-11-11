@@ -38,6 +38,19 @@ internal object SkyGeometry {
         BufferUploader.drawWithShader(buffer.buildOrThrow())
     }
 
+    /** The vanilla-sized sky plane at [height], fogged as 1.12 drew it so the sky fades into the fog at the horizon. */
+    fun skyPlane(matrix: Matrix4f, height: Float, color: SkyColor) {
+        RenderSystem.setShader(GameRenderer::getPositionShader)
+        RenderSystem.setShaderColor(color.red, color.green, color.blue, 1f)
+        val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION)
+        buffer.addVertex(matrix, -384f, height, 448f)
+        buffer.addVertex(matrix, 448f, height, 448f)
+        buffer.addVertex(matrix, 448f, height, -384f)
+        buffer.addVertex(matrix, -384f, height, -384f)
+        BufferUploader.drawWithShader(buffer.buildOrThrow())
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
+    }
+
     fun atmosphere(pose: PoseStack, size: Float, color: SkyColor) {
         RenderSystem.enableBlend()
         RenderSystem.defaultBlendFunc()
