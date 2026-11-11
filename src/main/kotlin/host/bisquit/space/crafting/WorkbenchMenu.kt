@@ -113,7 +113,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
     }
 
     override fun clickMenuButton(player: Player, id: Int): Boolean {
-        if (player.level().isClientSide || !stillValid(player)) return false
+        if (player.level().isClientSide || !player.isAlive || player.isSpectator || player.containerMenu !== this || !stillValid(player)) return false
         if (id == UNLOCK && page == SchematicPages.add) {
             val item = matrix.getItem(0)
             val unlock = SchematicPages.forItem(item) ?: return false
@@ -123,6 +123,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         }
         if (id != PREVIOUS && id != NEXT) return false
         val pages = UnlockedSchematics.of(player).available
+        if (pages.isEmpty()) return false
         val next = Math.floorMod(pages.indexOf(page) + if (id == NEXT) 1 else -1, pages.size)
         return Workbenches.open(player, pos, pages[next])
     }
@@ -132,7 +133,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         if (!player.level().isClientSide) clearContainer(player, matrix)
     }
 
-    override fun stillValid(player: Player) = allowed(player) && player.level().getBlockEntity(pos) is WorkbenchBlockEntity &&
+    override fun stillValid(player: Player) = player.isAlive && allowed(player) && player.level().isLoaded(pos) && player.level().getBlockEntity(pos) is WorkbenchBlockEntity &&
         player.distanceToSqr(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5) <= 64.0
 
     companion object {

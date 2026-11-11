@@ -115,6 +115,7 @@ object CraftingGameTests {
         val tierTwo = checkNotNull(SchematicPages.find(BisquitSpace.id("tier_2_rocket")))
         helper.assertTrue(Workbenches.menuFor(0, player.inventory, pos, tierTwo) == null, "The tier 2 page must be locked initially")
         val add = checkNotNull(Workbenches.menuFor(0, player.inventory, pos, SchematicPages.add))
+        player.containerMenu = add
         helper.assertTrue(!add.slots[0].mayPlace(ItemStack(Items.STONE)), "The add page must reject ordinary items")
         add.matrix.setItem(0, stack("tier_2_rocket_schematic"))
         helper.assertTrue(add.clickMenuButton(player, WorkbenchMenu.UNLOCK), "The unlock button must accept the tier 2 schematic")
