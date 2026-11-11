@@ -813,36 +813,28 @@
       "source": "galaxyspace:oxygen_tank_4",
       "meta": 0,
       "class": "ItemGSOxygenTank",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_tank_5",
       "source": "galaxyspace:oxygen_tank_5",
       "meta": 0,
       "class": "ItemGSOxygenTank",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_tank_6",
       "source": "galaxyspace:oxygen_tank_6",
       "meta": 0,
       "class": "ItemGSOxygenTank",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_tank_epp_1",
       "source": "galaxyspace:oxygen_tank_epp_1",
       "meta": 0,
       "class": "ItemGSOxygenTank",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "geo_scanner",
@@ -1003,27 +995,21 @@
       "source": "galaxyspace:plasma_sword",
       "meta": 0,
       "class": "ItemPlasmaSword",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "plasma_axe",
       "source": "galaxyspace:plasma_axe",
       "meta": 0,
       "class": "ItemPlasmaAxe",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "plasma_pickaxe",
       "source": "galaxyspace:plasma_pickaxe",
       "meta": 0,
       "class": "ItemPlasmaPickaxe",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "space_suit_head",
@@ -1086,45 +1072,35 @@
       "source": "galaxyspace:cobalt_helmet",
       "meta": 0,
       "class": "ItemArmorGS",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "cobalt_chest",
       "source": "galaxyspace:cobalt_chest",
       "meta": 0,
       "class": "ItemArmorGS",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "cobalt_legs",
       "source": "galaxyspace:cobalt_legs",
       "meta": 0,
       "class": "ItemArmorGS",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "cobalt_boots",
       "source": "galaxyspace:cobalt_boots",
       "meta": 0,
       "class": "ItemArmorGS",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "jetpack",
       "source": "galaxyspace:jetpack",
       "meta": 0,
       "class": "ItemJetpack",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     }
   ]
 }

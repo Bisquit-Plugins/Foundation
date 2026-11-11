@@ -789,11 +789,7 @@
       "source": "galacticraftcore:landing_pad_full",
       "meta": 1,
       "class": "BlockLandingPadFull",
-      "todo": [
-        "block_entity",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "multiblock_part",

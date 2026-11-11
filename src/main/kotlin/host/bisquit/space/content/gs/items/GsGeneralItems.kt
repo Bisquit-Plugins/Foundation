@@ -1,5 +1,6 @@
 package host.bisquit.space.content.gs.items
 
+import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.registry.ContentModule
 import host.bisquit.space.core.registry.Tab
 import net.minecraft.world.item.*
@@ -14,13 +15,15 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     private val armorMaterials = registry(Registries.ARMOR_MATERIAL)
     private val suit = armorMaterials.register("space_suit", Supplier { armorMaterial(6, 13, 11, 6, 0) })
     private val light = armorMaterials.register("space_suit_light", Supplier { armorMaterial(3, 6, 7, 3, 0) })
-    private val armorCobalt = armorMaterials.register("cobalt", Supplier { armorMaterial(2, 5, 6, 2, 9) })
+    private val armorCobalt = armorMaterials.register("cobalt", Supplier {
+        armorMaterial(2, 5, 6, 2, 9, listOf(ArmorMaterial.Layer(BisquitSpace.id("cobalt"))))
+    })
     private val cobaltTier = SimpleTier(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6f, 2f, 14) { Ingredient.EMPTY }
     private val plasmaTier = SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1500, 8f, 8f, 0) { Ingredient.EMPTY }
 
-    private fun armorMaterial(boots: Int, legs: Int, chest: Int, head: Int, enchantment: Int) = ArmorMaterial(
+    private fun armorMaterial(boots: Int, legs: Int, chest: Int, head: Int, enchantment: Int, layers: List<ArmorMaterial.Layer> = emptyList()) = ArmorMaterial(
         mapOf(ArmorItem.Type.BOOTS to boots, ArmorItem.Type.LEGGINGS to legs, ArmorItem.Type.CHESTPLATE to chest, ArmorItem.Type.HELMET to head),
-        enchantment, SoundEvents.ARMOR_EQUIP_IRON, { Ingredient.EMPTY }, listOf(), 0f, 0f,
+        enchantment, SoundEvents.ARMOR_EQUIP_IRON, { Ingredient.EMPTY }, layers, 0f, 0f,
     )
 
     val MODULE_SMALLCANISTER = item("module_smallcanister")
