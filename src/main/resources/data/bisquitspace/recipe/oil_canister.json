@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:oil_canister",
+    "count": 1,
+    "components": {
+      "!bisquitspace:canister_contents": {}
+    }
+  },
+  "pattern": [
+    "WXW",
+    "WYW",
+    "WZW"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:plates/tin"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "item": "minecraft:glass"
+    },
+    "Z": {
+      "item": "bisquitspace:tin_canister"
+    }
+  }
+}

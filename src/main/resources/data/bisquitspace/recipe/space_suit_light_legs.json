@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:space_suit_light_legs",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 0
+    }
+  },
+  "pattern": [
+    "XVX",
+    "YZY",
+    "XWX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/aluminum"
+    },
+    "Y": {
+      "item": "bisquitspace:canvas"
+    },
+    "Z": {
+      "item": "bisquitspace:cobalt_legs"
+    },
+    "W": {
+      "tag": "c:plates/nickel"
+    },
+    "V": {
+      "type": "neoforge:components",
+      "items": "bisquitspace:advanced_battery",
+      "components": {
+        "minecraft:damage": 100
+      },
+      "strict": false
+    }
+  }
+}

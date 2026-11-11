@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:energy_storage_module",
+    "count": 1
+  },
+  "pattern": [
+    "SSS",
+    "BBB",
+    "SSS"
+  ],
+  "key": {
+    "B": {
+      "type": "neoforge:components",
+      "items": "bisquitspace:battery",
+      "components": {},
+      "strict": true
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  }
+}

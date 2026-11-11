@@ -5,6 +5,9 @@ import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.core.blocks.MultiblockPartBlock
 import host.bisquit.space.content.core.blocks.MultiblockType
 import host.bisquit.space.content.gs.blocks.LandingPadPartBlock
+import host.bisquit.space.vehicle.GroundVehicle
+import host.bisquit.space.vehicle.VehicleFuelDock
+import host.bisquit.space.vehicle.VehicleKind
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -23,6 +26,8 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
+import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import kotlin.math.abs
 
 /**
@@ -121,13 +126,38 @@ class LandingPadFullBlock(val kind: PadKind, properties: Properties) : BaseEntit
         level.getEntitiesOfClass(RocketEntity::class.java, AABB(pos).expandTowards(0.0, 1.0, 0.0)) { !it.launched && it.tier.accepts(kind) }.firstOrNull()
 }
 
-class LandingPadBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(RocketFeature.landingPad.get(), pos, state) {
+class LandingPadBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(RocketFeature.landingPad.get(), pos, state), VehicleFuelDock {
     private val block get() = blockState.block as LandingPadFullBlock
 
     val dockedRocket: RocketEntity? get() = level?.let { block.dockedRocket(it, blockPos) }
 
-    /** What the fuel loader fills: the docked rocket's tank. */
-    val fuel: IFluidHandler? get() = dockedRocket?.fuelTank
+    override fun accepts(vehicle: GroundVehicle) = block.kind == PadKind.ADVANCED && vehicle.kind == VehicleKind.MARS_ROVER
+
+    override val dockedVehicle: GroundVehicle?
+        get() = level?.takeIf { !isRemoved && block.kind == PadKind.ADVANCED }?.let { world ->
+            world.getEntitiesOfClass(GroundVehicle::class.java,
+                AABB(blockPos.x - 0.5, blockPos.y.toDouble(), blockPos.z - 0.5,
+                    blockPos.x + 0.5, blockPos.y + 1.0, blockPos.z + 0.5)) { it.isAlive && accepts(it) }.lastOrNull()
+        }
+
+    /** Fuel loaders fill the rocket first, or the rover parked on an advanced pad. */
+    val fuel: IFluidHandler? get() = if (block.kind == PadKind.ADVANCED) advancedFuel else dockedRocket?.fuelTank
+
+    private val advancedFuel = object : IFluidHandler {
+        private fun tank(): IFluidHandler? {
+            val world = level ?: return null
+            if (isRemoved || block.kind.area(blockPos).any { it != blockPos && !block.kind.isPart(world.getBlockState(it)) }) return null
+            return dockedRocket?.fuelTank ?: fuelTank
+        }
+
+        override fun getTanks() = tank()?.tanks ?: 0
+        override fun getFluidInTank(tank: Int) = tank()?.getFluidInTank(tank) ?: FluidStack.EMPTY
+        override fun getTankCapacity(tank: Int) = tank()?.getTankCapacity(tank) ?: 0
+        override fun isFluidValid(tank: Int, stack: FluidStack) = tank()?.isFluidValid(tank, stack) ?: false
+        override fun fill(resource: FluidStack, action: FluidAction) = tank()?.fill(resource, action) ?: 0
+        override fun drain(resource: FluidStack, action: FluidAction) = tank()?.drain(resource, action) ?: FluidStack.EMPTY
+        override fun drain(maxDrain: Int, action: FluidAction) = tank()?.drain(maxDrain, action) ?: FluidStack.EMPTY
+    }
 
     companion object {
         fun tick(level: Level, pos: BlockPos, state: BlockState, pad: LandingPadBlockEntity) {

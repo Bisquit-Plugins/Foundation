@@ -26,6 +26,7 @@ object BisquitSpace {
         MOD_BUS.addListener(DataGen::gather)
         MOD_BUS.addListener { event: RegisterGameTestsEvent -> 
             event.register(CoreGameTests::class.java)
+            event.register(host.bisquit.space.core.test.GapsGameTests::class.java)
             Features.all.flatMap { it.gameTests }.forEach(event::register)
         }
     }

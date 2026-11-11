@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:water_electrolyzer",
+    "count": 1
+  },
+  "pattern": [
+    "TVT",
+    "FWF",
+    "BXB"
+  ],
+  "key": {
+    "B": {
+      "item": "bisquitspace:compressed_copper"
+    },
+    "T": {
+      "type": "neoforge:components",
+      "items": "bisquitspace:heavy_oxygen_tank",
+      "components": {
+        "minecraft:damage": 2700
+      },
+      "strict": false
+    },
+    "V": {
+      "item": "bisquitspace:oxygen_vent"
+    },
+    "F": {
+      "item": "bisquitspace:fluid_pipe"
+    },
+    "W": {
+      "item": "bisquitspace:fluid_manipulator"
+    },
+    "X": {
+      "item": "bisquitspace:compressed_bronze"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:gas_extractor",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 100
+    }
+  },
+  "pattern": [
+    "XY ",
+    "YZC",
+    " CV"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:fluid_pipe"
+    },
+    "Y": {
+      "tag": "c:dyes/cyan"
+    },
+    "Z": {
+      "item": "bisquitspace:oxygen_vent"
+    },
+    "C": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "item": "bisquitspace:advanced_wafer"
+    }
+  }
+}
