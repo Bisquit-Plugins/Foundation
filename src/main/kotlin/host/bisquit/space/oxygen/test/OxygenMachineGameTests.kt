@@ -44,6 +44,29 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object OxygenMachineGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun airLockRejectsForgedValuesAndSpectators(helper: GameTestHelper) {
+        val pos = BlockPos(7, 1, 7)
+        helper.setBlock(pos, CoreTechnical.AIR_LOCK_CONTROLLER.get())
+        val lock = helper.getBlockEntity<AirLockController>(pos)
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val menu = host.bisquit.space.oxygen.OxygenMachines.AIR_LOCK_MENU.open(1, player.inventory, lock)
+        player.containerMenu = menu
+        lock.playerDistanceSelection = 1
+        for (value in listOf(-1, Int.MAX_VALUE)) host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+            host.bisquit.space.oxygen.OxygenControl(menu.containerId, host.bisquit.space.oxygen.OxygenOption.RANGE, value))
+        helper.assertTrue(lock.playerDistanceSelection == 1, "Invalid range indexes must not be clamped into a setting")
+        val before = lock.redstoneActivation
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+            host.bisquit.space.oxygen.OxygenControl(menu.containerId, host.bisquit.space.oxygen.OxygenOption.REDSTONE, -1))
+        player.setGameMode(net.minecraft.world.level.GameType.SPECTATOR)
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+            host.bisquit.space.oxygen.OxygenControl(menu.containerId, host.bisquit.space.oxygen.OxygenOption.REDSTONE, if (before) 0 else 1))
+        helper.assertTrue(lock.redstoneActivation == before, "Invalid booleans and spectator settings must be ignored")
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
     @JvmStatic
     fun poweredCollectorCollectsBesideLeaves(helper: GameTestHelper) {
