@@ -2204,6 +2204,189 @@
       },
       "result": "fixed",
       "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
+    },
+    {
+      "body": "titan",
+      "old_provider": "ChunkProviderTitan",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 97.65413411458333,
+          "min": 54,
+          "max": 220,
+          "quartiles": [
+            76.0,
+            89.0,
+            111.0
+          ],
+          "p95": 155.0,
+          "slopes": {
+            "mean": 4.562748015873016,
+            "min": 0,
+            "max": 130,
+            "quartiles": [
+              1.0,
+              1.0,
+              4.0
+            ],
+            "p95": 20.0
+          },
+          "biomes": {
+            "titan": 1.0
+          }
+        },
+        "new": {
+          "mean": 87.46923828125,
+          "min": 62,
+          "max": 139,
+          "quartiles": [
+            76.0,
+            83.0,
+            98.0
+          ],
+          "p95": 115.0,
+          "slopes": {
+            "mean": 2.7585152116402116,
+            "min": 0,
+            "max": 61,
+            "quartiles": [
+              1.0,
+              1.0,
+              3.0
+            ],
+            "p95": 10.0
+          },
+          "biomes": {
+            "titan": 1.0
+          }
+        },
+        "mean_absolute_difference": 23.83251953125,
+        "largest_difference": 149,
+        "differing_columns": 12023,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 97.65413411458333,
+          "min": 54,
+          "max": 220,
+          "quartiles": [
+            76.0,
+            89.0,
+            111.0
+          ],
+          "p95": 155.0,
+          "slopes": {
+            "mean": 4.562748015873016,
+            "min": 0,
+            "max": 130,
+            "quartiles": [
+              1.0,
+              1.0,
+              4.0
+            ],
+            "p95": 20.0
+          },
+          "biomes": {
+            "titan": 1.0
+          }
+        },
+        "new": {
+          "mean": 97.65413411458333,
+          "min": 54,
+          "max": 220,
+          "quartiles": [
+            76.0,
+            89.0,
+            111.0
+          ],
+          "p95": 155.0,
+          "slopes": {
+            "mean": 4.562748015873016,
+            "min": 0,
+            "max": 130,
+            "quartiles": [
+              1.0,
+              1.0,
+              4.0
+            ],
+            "p95": 20.0
+          },
+          "biomes": {
+            "titan": 1.0
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 97.65413411458333,
+            "min": 54,
+            "max": 220,
+            "quartiles": [
+              76.0,
+              89.0,
+              111.0
+            ],
+            "p95": 155.0,
+            "slopes": {
+              "mean": 4.562748015873016,
+              "min": 0,
+              "max": 130,
+              "quartiles": [
+                1.0,
+                1.0,
+                4.0
+              ],
+              "p95": 20.0
+            },
+            "biomes": {
+              "titan": 1.0
+            }
+          },
+          "new": {
+            "mean": 97.65413411458333,
+            "min": 54,
+            "max": 220,
+            "quartiles": [
+              76.0,
+              89.0,
+              111.0
+            ],
+            "p95": 155.0,
+            "slopes": {
+              "mean": 4.562748015873016,
+              "min": 0,
+              "max": 130,
+              "quartiles": [
+                1.0,
+                1.0,
+                4.0
+              ],
+              "p95": 20.0
+            },
+            "biomes": {
+              "titan": 1.0
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "Wrong noise constructor draw order; modern point noise replaced the 1.12 2D depth path and cached Y-cell gradients. Surface generator also used a salted world seed."
     }
   ]
 }
