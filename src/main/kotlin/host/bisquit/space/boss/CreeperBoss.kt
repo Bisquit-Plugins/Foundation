@@ -62,7 +62,7 @@ class CreeperBoss(type: EntityType<out CreeperBoss>, level: Level) :
         val projectile = TntProjectile(BossFeature.TNT.get(), level())
         projectile.owner = this
         projectile.setPos(origin)
-        projectile.deltaMovement = aim.normalize().scale(0.1)
+        projectile.launch(aim.scale(0.5))
         level().addFreshEntity(projectile)
     }
 

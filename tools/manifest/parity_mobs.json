@@ -82,7 +82,7 @@
       "GalacticraftCore",
       "MarsModule",
       "VenusModule",
-      "GSEntities"
+      "GalaxySpace"
     ],
     "result": "by_design",
     "notes": "Separate spawn egg ids are an accepted flattening decision."
@@ -225,7 +225,7 @@
       "GalacticraftCore",
       "MarsModule",
       "VenusModule",
-      "GSEntities"
+      "GalaxySpace"
     ],
     "result": "fixed",
     "notes": "Queen now has the full arthropod tag. Compared boss sizes, fire immunity, attributes, minion/projectile types and skeleton dismount prevention."
@@ -251,7 +251,7 @@
     "new": "src/main/kotlin/host/bisquit/space/boss/BossEggs.kt",
     "old": [
       "ItemMonsterPlacer",
-      "GSEntities"
+      "GalaxySpace"
     ],
     "result": "by_design",
     "notes": "Separate spawn eggs are an accepted registration decision."
@@ -271,8 +271,8 @@
       "EntityCreeperBoss",
       "MixinEntityCreeperBoss"
     ],
-    "result": "same",
-    "notes": "Compared fireball-only damage, TNT origin, heads at thirds, boss sound and bow drop. GalaxySpace's uniform tier-2 treasure overrides schematic unlock filtering."
+    "result": "fixed",
+    "notes": "Restored half-distance aim vector before TNT Gaussian spread and zero initial velocity. Compared fireball-only damage, heads at thirds, bow loot, TNT origin and uniform GalaxySpace tier-2 treasure."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/boss/SpiderQueen.kt",
@@ -298,8 +298,8 @@
       "EntityBossGhast",
       "EntityFlyBossBase"
     ],
-    "result": "same",
-    "notes": "Compared 300 HP, follow 100, reflected fireball 5 damage, power 2 fireballs, 10/20/-40 attack timer, 1/6 target reset and flight collision/acceleration."
+    "result": "fixed",
+    "notes": "Restored every-attempt nearest-player acquisition and Gaussian fireball spread. Compared 300 health, follow 100, reflected fireball damage 5, fireball power 2, 10/20/-40 timer, 1/6 target reset and flight movement."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/boss/FlyingBoss.kt",
@@ -317,8 +317,8 @@
       "EntityFireball",
       "EntityWebShot"
     ],
-    "result": "same",
-    "notes": "Compared TNT 6/9/12 direct damage, power 1 explosion and reflection. Web has no gravity, 180-tick slowness III without damage, PvP checks, block removal and 1000-tick lifetime."
+    "result": "fixed",
+    "notes": "Restored TNT's Gaussian aim spread, stationary launch, fixed-direction acceleration, persisted acceleration and unattributed explosion. Compared direct damage 6/9/12, power 1, reflection, and web lifetime/effect/PvP rules."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/boss/client/BossClient.kt",
@@ -412,7 +412,7 @@
       "TileEntityTreasureChestIo"
     ],
     "result": "fixed",
-    "notes": "Restored nearest loaded same-tier chest search within 1000 blocks and loot generation at defeat with zero player luck, before guaranteed treasure overwrites one random slot. Compared key consumption, 27 slots, lock persistence and automation denial."
+    "notes": "Restored nearest loaded same-tier chest search within 1000 blocks and loot generation at defeat with zero luck. Generated chests retain their placement loot seed; the loot table is consumed once, so repeat victories only replace contents with guaranteed treasure. Manually placed chests have no random loot. Compared keys, locks, 27 slots, persistence and automation."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonSpawnerBlockEntity.kt",
@@ -443,8 +443,8 @@
       "TileEntityDungeonSpawnerCeres",
       "TileEntityDungeonSpawnerIo"
     ],
-    "result": "same",
-    "notes": "Compared boss/chest/key tier mapping, +/-15 boss search and scaryscape sound on tiers 2-5."
+    "result": "fixed",
+    "notes": "Compared boss/chest/key mapping, +/-15 boss search and tier 2-5 music. Audited all six chest loot tables and restored the 30 legacy book enchantment options, including treasure enchantments on tier 1; weights, counts and levels match."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonFeature.kt",
@@ -507,7 +507,7 @@
     "old": [
       "GalacticraftCore",
       "MarsModule",
-      "GSEntities"
+      "GalaxySpace"
     ],
     "result": "by_design",
     "notes": "Separate spawn eggs are an accepted registration decision."
@@ -520,7 +520,7 @@
       "EntityAstroWolf",
       "GalacticraftCore",
       "MarsModule",
-      "GSEntities"
+      "GalaxySpace"
     ],
     "result": "same",
     "notes": "Compared sizes, cap categories, movement, health, attack attributes, egg block entities and menus."
@@ -570,7 +570,7 @@
       "ItemDeshPickaxe"
     ],
     "result": "fixed",
-    "notes": "Egg cracks after survival breaking rather than on first left-click, drops an uncracked egg and requires a pickaxe. Compared egg colors, taming owner, 20-49 tick hatch and silk coating; coated-desh pickup already lives in tool/HandheldTools.kt."
+    "notes": "Egg cracks after survival breaking rather than on first left-click, drops an uncracked egg and requires a pickaxe. Compared egg colors, taming owner, 0-29 tick break hatch and 20-69 tick right-click hatch and silk coating; coated-desh pickup already lives in tool/HandheldTools.kt."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/creature/client/SlimelingScreen.kt",
