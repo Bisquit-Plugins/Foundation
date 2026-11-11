@@ -1,0 +1,19 @@
+{
+  "death.attack.spaceship_crash": "O foguete de %1$s se esborrachou no chão. Ops.",
+  "gui.bisquitspace.creative_only": "Criativo somente",
+  "gui.bisquitspace.fuel": "Combustível",
+  "gui.bisquitspace.fuel_tank.0": "Tanque de combustível. Requer",
+  "gui.bisquitspace.fuel_tank.1": "Carregador de Combustível para encher",
+  "gui.bisquitspace.full": "cheio",
+  "gui.bisquitspace.rocket.inventory": "Inventário / Combustível",
+  "gui.bisquitspace.rocket.launch": "Lançar",
+  "gui.bisquitspace.rocket.no_fuel": "Vou precisar de carregar algum combustível de foguetão primeiro!",
+  "gui.bisquitspace.rocket.no_gyroscope": "Forças misteriosas estão no jogo e os giroscópios estão girando descontroladamente!",
+  "gui.bisquitspace.rocket.no_parachute": "Estou sem paraquedas! Se eu premir Lançar de novo, não há como voltar atrás!",
+  "gui.bisquitspace.rocket.turn": "Mover para os lados",
+  "gui.bisquitspace.rocket.up_down": "Mover para cima e para baixo",
+  "key.bisquitspace.rocket_inventory": "Abrir Inventário da Nave ",
+  "tooltip.bisquitspace.rocket.storage_18": "Espaço de Armazenagem: 18",
+  "tooltip.bisquitspace.rocket.storage_36": "Espaço de Armazenagem: 36",
+  "tooltip.bisquitspace.rocket.storage_54": "Espaço de Armazenagem: 56"
+}

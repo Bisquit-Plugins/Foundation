@@ -1,0 +1,20 @@
+{
+  "death.attack.spaceship_crash": "%1$s的火箭墜毀於地面。噢。",
+  "gui.bisquitspace.creative_only": "只有創造模式可用",
+  "gui.bisquitspace.engine_type": "引擎類型:",
+  "gui.bisquitspace.fuel": "燃料",
+  "gui.bisquitspace.fuel_tank.0": "燃料箱。需要",
+  "gui.bisquitspace.fuel_tank.1": "燃料裝載器將燃料",
+  "gui.bisquitspace.full": "滿",
+  "gui.bisquitspace.rocket.inventory": "物品欄/燃料",
+  "gui.bisquitspace.rocket.launch": "發射",
+  "gui.bisquitspace.rocket.no_fuel": "我需要先裝入一些火箭燃料！",
+  "gui.bisquitspace.rocket.no_gyroscope": "神秘的力量令陀螺儀瘋狂旋轉！",
+  "gui.bisquitspace.rocket.no_parachute": "我沒有降落傘！如果你再次按發射，就沒法回去了！",
+  "gui.bisquitspace.rocket.turn": "左-右轉",
+  "gui.bisquitspace.rocket.up_down": "上-下轉",
+  "key.bisquitspace.rocket_inventory": "打開飛船倉庫",
+  "tooltip.bisquitspace.rocket.storage_18": "存儲空間：18",
+  "tooltip.bisquitspace.rocket.storage_36": "存儲空間：36",
+  "tooltip.bisquitspace.rocket.storage_54": "存儲空間：56"
+}

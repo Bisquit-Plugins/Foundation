@@ -1,0 +1,20 @@
+{
+  "death.attack.spaceship_crash": "Ракета %1$s разбилась о землю. Ой.",
+  "gui.bisquitspace.creative_only": "Только для Творческого режима",
+  "gui.bisquitspace.engine_type": "Тип двигателя:",
+  "gui.bisquitspace.fuel": "Топливо",
+  "gui.bisquitspace.fuel_tank.0": "Топливный резервуар. Требуется",
+  "gui.bisquitspace.fuel_tank.1": "загрузчик топлива для заполнения",
+  "gui.bisquitspace.full": "осталось",
+  "gui.bisquitspace.rocket.inventory": "Инвентарь / Топливо",
+  "gui.bisquitspace.rocket.launch": "Запуск",
+  "gui.bisquitspace.rocket.no_fuel": "Сначала вам нужно залить немного топлива в ракету!",
+  "gui.bisquitspace.rocket.no_gyroscope": "В игре присутствуют таинственные силы и гироскопы дико вращаются!",
+  "gui.bisquitspace.rocket.no_parachute": "У вас нет парашюта! Если вы нажмёте \"Запуск\" снова, пути назад не будет!",
+  "gui.bisquitspace.rocket.turn": "Повернуть влево-вправо",
+  "gui.bisquitspace.rocket.up_down": "Повернуть вверх-вниз",
+  "key.bisquitspace.rocket_inventory": "Открыть инвентарь космического корабля",
+  "tooltip.bisquitspace.rocket.storage_18": "Размер хранилища: 18",
+  "tooltip.bisquitspace.rocket.storage_36": "Размер хранилища: 36",
+  "tooltip.bisquitspace.rocket.storage_54": "Размер хранилища: 54"
+}

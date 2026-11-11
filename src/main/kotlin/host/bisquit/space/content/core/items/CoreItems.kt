@@ -151,11 +151,11 @@ object CoreItems : ContentModule("core_items") {
     val DUNGEON_FINDER = item("dungeon_finder", properties())
     val EMERGENCY_KIT = item("emergency_kit", properties().stacksTo(1))
     val FLAG = item("flag", properties().stacksTo(1), Tab.GEAR)
-    val TIER_1_ROCKET = item("tier_1_rocket", properties().stacksTo(1), Tab.GEAR)
-    val TIER_1_ROCKET_18_CARGO = item("tier_1_rocket_18_cargo", properties().stacksTo(1), Tab.GEAR)
-    val TIER_1_ROCKET_36_CARGO = item("tier_1_rocket_36_cargo", properties().stacksTo(1), Tab.GEAR)
-    val TIER_1_ROCKET_54_CARGO = item("tier_1_rocket_54_cargo", properties().stacksTo(1), Tab.GEAR)
-    val PREFUELED_TIER_1_ROCKET = item("prefueled_tier_1_rocket", properties().stacksTo(1), Tab.GEAR)
+    val TIER_1_ROCKET = item("tier_1_rocket", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, properties = properties()) }
+    val TIER_1_ROCKET_18_CARGO = item("tier_1_rocket_18_cargo", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, 18, properties = properties()) }
+    val TIER_1_ROCKET_36_CARGO = item("tier_1_rocket_36_cargo", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, 36, properties = properties()) }
+    val TIER_1_ROCKET_54_CARGO = item("tier_1_rocket_54_cargo", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, 54, properties = properties()) }
+    val PREFUELED_TIER_1_ROCKET = item("prefueled_tier_1_rocket", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, prefueled = true, properties = properties()) }
     val BUGGY = item("buggy", properties().stacksTo(1), Tab.GEAR)
     val BUGGY_18_CARGO = item("buggy_18_cargo", properties().stacksTo(1), Tab.GEAR)
     val BUGGY_36_CARGO = item("buggy_36_cargo", properties().stacksTo(1), Tab.GEAR)

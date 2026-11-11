@@ -1,0 +1,19 @@
+{
+  "death.attack.spaceship_crash": "%1$s's roket sert bir kaza yaptı.",
+  "gui.bisquitspace.creative_only": "Sadece Yaratıcı Modu",
+  "gui.bisquitspace.fuel": "Yakıt",
+  "gui.bisquitspace.fuel_tank.0": "Yakıt Tankı. Yakıt",
+  "gui.bisquitspace.fuel_tank.1": "yükleyicisi ile",
+  "gui.bisquitspace.full": "Dolu",
+  "gui.bisquitspace.rocket.inventory": "Envanter / Yakıt",
+  "gui.bisquitspace.rocket.launch": "Fırlat",
+  "gui.bisquitspace.rocket.no_fuel": "Yakıtınız bulunmuyor. En yakın zamanda yakıt doldurun.",
+  "gui.bisquitspace.rocket.no_gyroscope": "Jiroskop çılgınca dönerken gizemli güçler devreye altındadır!",
+  "gui.bisquitspace.rocket.no_parachute": "Paraşütünüz bulunmuyor. Fırlat tuşuna tekrar basarak uçabilirsiniz ama sorun olabilir!",
+  "gui.bisquitspace.rocket.turn": "Sol-Sağ",
+  "gui.bisquitspace.rocket.up_down": "Yukarı-Aşağı",
+  "key.bisquitspace.rocket_inventory": "Uzay Gemisinin Envanteri Açma Tuşu",
+  "tooltip.bisquitspace.rocket.storage_18": "Depolama Alanı: 18",
+  "tooltip.bisquitspace.rocket.storage_36": "Depolama Alanı: 36",
+  "tooltip.bisquitspace.rocket.storage_54": "Depolama Alanı: 56"
+}

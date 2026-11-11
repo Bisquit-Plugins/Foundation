@@ -1,0 +1,19 @@
+{
+  "death.attack.spaceship_crash": "%1$s's Raket sloeg zichzelf in de Grond. Oeps",
+  "gui.bisquitspace.creative_only": "Alleen Creatief",
+  "gui.bisquitspace.fuel": "Brandstof",
+  "gui.bisquitspace.fuel_tank.0": "Brandstof Lader heeft nodig",
+  "gui.bisquitspace.fuel_tank.1": "Brandstof Lader om te vullen",
+  "gui.bisquitspace.full": "vol",
+  "gui.bisquitspace.rocket.inventory": "Inventaris / Brandstof",
+  "gui.bisquitspace.rocket.launch": "Lanceren",
+  "gui.bisquitspace.rocket.no_fuel": "Ik moet eerst Raket brandstof laden!",
+  "gui.bisquitspace.rocket.no_gyroscope": "Mysterieuze krachten zijn aanwezig en de gyroscoop draait door!",
+  "gui.bisquitspace.rocket.no_parachute": "Ik heb geen Parachute! Als ik weer op Lanceren Druk, Dan kan ik niet meer terug!",
+  "gui.bisquitspace.rocket.turn": "Draai link-rechts",
+  "gui.bisquitspace.rocket.up_down": "Draai op-neer",
+  "key.bisquitspace.rocket_inventory": "Open Raket Inventaris",
+  "tooltip.bisquitspace.rocket.storage_18": "Opslag Capaciteit: 18",
+  "tooltip.bisquitspace.rocket.storage_36": "Opslag Capaciteit: 36",
+  "tooltip.bisquitspace.rocket.storage_54": "Opslag Capaciteit: 56"
+}

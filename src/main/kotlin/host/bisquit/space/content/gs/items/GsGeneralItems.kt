@@ -144,21 +144,21 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val OXYGEN_TANK_EPP_1 = item("oxygen_tank_epp_1", Item.Properties().durability(2500))
     val GEO_SCANNER = item("geo_scanner", Item.Properties().durability(100))
     val GAS_EXTRACTOR = item("gas_extractor", Item.Properties().durability(100))
-    val ROCKET_TIER_4 = item("rocket_tier_4", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_4_INVENTORY_27 = item("rocket_tier_4_inventory_27", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_4_INVENTORY_36 = item("rocket_tier_4_inventory_36", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_4_INVENTORY_54 = item("rocket_tier_4_inventory_54", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_4_PREFUELED = item("rocket_tier_4_prefueled", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_5 = item("rocket_tier_5", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_5_INVENTORY_27 = item("rocket_tier_5_inventory_27", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_5_INVENTORY_36 = item("rocket_tier_5_inventory_36", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_5_INVENTORY_54 = item("rocket_tier_5_inventory_54", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_5_PREFUELED = item("rocket_tier_5_prefueled", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_6 = item("rocket_tier_6", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_6_INVENTORY_27 = item("rocket_tier_6_inventory_27", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_6_INVENTORY_36 = item("rocket_tier_6_inventory_36", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_6_INVENTORY_54 = item("rocket_tier_6_inventory_54", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
-    val ROCKET_TIER_6_PREFUELED = item("rocket_tier_6_prefueled", Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE), Tab.GEAR)
+    val ROCKET_TIER_4 = item("rocket_tier_4", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_4, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_4_INVENTORY_27 = item("rocket_tier_4_inventory_27", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_4, 18, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_4_INVENTORY_36 = item("rocket_tier_4_inventory_36", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_4, 36, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_4_INVENTORY_54 = item("rocket_tier_4_inventory_54", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_4, 54, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_4_PREFUELED = item("rocket_tier_4_prefueled", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_4, prefueled = true, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_5 = item("rocket_tier_5", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_5, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_5_INVENTORY_27 = item("rocket_tier_5_inventory_27", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_5, 18, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_5_INVENTORY_36 = item("rocket_tier_5_inventory_36", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_5, 36, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_5_INVENTORY_54 = item("rocket_tier_5_inventory_54", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_5, 54, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_5_PREFUELED = item("rocket_tier_5_prefueled", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_5, prefueled = true, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_6 = item("rocket_tier_6", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_6, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_6_INVENTORY_27 = item("rocket_tier_6_inventory_27", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_6, 18, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_6_INVENTORY_36 = item("rocket_tier_6_inventory_36", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_6, 36, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_6_INVENTORY_54 = item("rocket_tier_6_inventory_54", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_6, 54, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
+    val ROCKET_TIER_6_PREFUELED = item("rocket_tier_6_prefueled", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_6, prefueled = true, properties = Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)) }
     val COBALT_SWORD = item("cobalt_sword", Tab.GEAR) { SwordItem(cobaltTier, Item.Properties().attributes(SwordItem.createAttributes(cobaltTier, 3, -2.4f))) }
     val COBALT_AXE = item("cobalt_axe", Tab.GEAR) { AxeItem(cobaltTier, Item.Properties().attributes(AxeItem.createAttributes(cobaltTier, 2f, -3f))) }
     val COBALT_SPADE = item("cobalt_spade", Tab.GEAR) { ShovelItem(cobaltTier, Item.Properties().attributes(ShovelItem.createAttributes(cobaltTier, 1.5f, -3f))) }

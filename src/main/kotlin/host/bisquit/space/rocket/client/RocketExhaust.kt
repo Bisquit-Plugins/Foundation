@@ -1,0 +1,119 @@
+package host.bisquit.space.rocket.client
+
+import host.bisquit.space.rocket.Exhaust
+import host.bisquit.space.rocket.RocketEngine
+import host.bisquit.space.rocket.RocketEntity
+import host.bisquit.space.rocket.RocketFeature
+import net.minecraft.core.particles.ParticleOptions
+import net.minecraft.world.phys.Vec3
+import kotlin.math.cos
+import kotlin.math.max
+import kotlin.math.sin
+
+/** The launch flames of each tier, placed as in the 1.12 rockets' `spawnParticles`. */
+internal object RocketExhaust {
+    fun tick(rocket: RocketEntity) {
+        if (rocket.fuel <= 0) return
+        val random = rocket.random
+        val flying = rocket.phase == RocketEntity.Phase.LAUNCHED
+        val ignited = rocket.phase == RocketEntity.Phase.IGNITED
+        if (flying || ignited && random.nextInt(max(1, rocket.countdown / 100)) == 0) spawn(rocket, flying)
+        if (rocket.tier.hasEngine && rocket.engine == RocketEngine.FUEL_ENGINE && !rocket.launched && random.nextInt(4) == 0) steam(rocket)
+    }
+
+    private fun spawn(rocket: RocketEntity, launched: Boolean) {
+        val tier = rocket.tier
+        val pitch = Math.toRadians(rocket.xRot.toDouble())
+        val yaw = Math.toRadians(rocket.yRot.toDouble())
+        val distance = tier.flameDistance
+        val flame = Vec3(distance * cos(yaw) * sin(pitch), -distance * cos(pitch), distance * sin(yaw) * sin(pitch))
+        val motion = rocket.deltaMovement
+        when (val exhaust = tier.exhaust) {
+            Exhaust.Single -> {
+                val at = rocket.position().add(flame).add(-motion.x, 1.2 - motion.y, -motion.z)
+                if (launched) cross(rocket, RocketFeature.launchFlame.get(), at, flame)
+                else if (rocket.tickCount % 2 == 0) corners(rocket, at.add(0.0, 0.6, 0.0))
+            }
+            Exhaust.Double -> {
+                if (!launched && rocket.tickCount % 2 == 0) return
+                val type = if (launched) RocketFeature.launchFlame.get() else RocketFeature.launchFlameIdle.get()
+                val at = rocket.position().add(flame).add(-motion.x, (if (launched) 1.0 else 2.5) - motion.y, -motion.z)
+                cross(rocket, type, at, flame)
+                val behind = at.add(flame.scale(0.5))
+                val random = rocket.random
+                val ring = listOf(
+                    Vec3(0.2, 0.4, 0.2), Vec3(-0.2, 0.4, 0.2), Vec3(-0.2, 0.4, -0.2), Vec3(0.2, 0.4, -0.2),
+                    Vec3(0.2, -0.4, 0.2), Vec3(-0.2, -0.4, 0.2), Vec3(-0.2, -0.4, -0.2), Vec3(0.2, -0.4, -0.2),
+                    Vec3(0.7, 0.0, 0.7), Vec3(-0.7, 0.0, 0.7), Vec3(-0.7, 0.0, -0.7), Vec3(0.7, 0.0, -0.7),
+                    Vec3(0.7, 0.0, 0.0), Vec3(-0.7, 0.0, 0.0), Vec3(0.0, 0.0, 0.7), Vec3(0.0, 0.0, -0.7),
+                )
+                for (offset in ring) {
+                    val jitter = if (offset.y == 0.0) 8.0 else 6.0
+                    add(rocket, type, behind.x + offset.x - random.nextDouble() / jitter * Math.signum(offset.x), behind.y + offset.y,
+                        behind.z + offset.z - random.nextDouble() / jitter * Math.signum(offset.z),
+                        Vec3(flame.x + 0.125 - random.nextDouble() / 4, flame.y, flame.z + 0.125 - random.nextDouble() / 4))
+                }
+                for (side in listOf(Vec3(-0.8, 0.0, 0.0), Vec3(0.8, 0.0, 0.0), Vec3(0.0, 0.0, -0.8), Vec3(0.0, 0.0, 0.8))) {
+                    add(rocket, RocketFeature.blueFlame.get(), at.x + side.x, at.y, at.z + side.z, flame)
+                }
+            }
+            is Exhaust.Balls -> {
+                val at = rocket.position().add(flame).add(motion.x, 0.9 - 0.75 * motion.y, motion.z)
+                val stream = flame.add(motion)
+                val radius = distance * 0.1
+                for (angle in exhaust.angles) {
+                    val turn = Math.toRadians(315.0 - rocket.yRot + angle)
+                    val offset = Vec3(-radius * cos(turn), 0.0, -radius * sin(turn))
+                    ball(rocket, at.add(offset), stream.add(offset), launched)
+                }
+                if (exhaust.center) ball(rocket, at, flame, launched)
+            }
+        }
+    }
+
+    private fun ball(rocket: RocketEntity, at: Vec3, motion: Vec3, launched: Boolean) {
+        if (launched) return cross(rocket, RocketFeature.launchFlame.get(), at, motion)
+        if (rocket.tickCount % 2 == 0) return
+        val random = rocket.random
+        val top = at.add(0.0, 1.6, 0.0)
+        val type = RocketFeature.launchFlameIdle.get()
+        for ((sx, sz) in listOf(1.0 to 1.0, -1.0 to 1.0, -1.0 to -1.0, 1.0 to -1.0)) {
+            add(rocket, type, top.x + sx * (0.4 - random.nextDouble() / 10), top.y, top.z + sz * (0.4 - random.nextDouble() / 10),
+                Vec3(motion.x + sx * (0.1 + random.nextDouble() / 10), motion.y - 0.3, motion.z + sz * (0.1 + random.nextDouble() / 10)))
+        }
+        for ((sx, sz) in listOf(1.0 to 0.0, -1.0 to 0.0, 0.0 to 1.0, 0.0 to -1.0)) {
+            add(rocket, type, top.x + sx * 0.4, top.y, top.z + sz * 0.4, Vec3(motion.x + sx * 0.3, motion.y - 0.3, motion.z + sz * 0.3))
+        }
+    }
+
+    /** Nine flames in a plus and a square around [at], all moving along [motion]. */
+    private fun cross(rocket: RocketEntity, type: ParticleOptions, at: Vec3, motion: Vec3) {
+        val random = rocket.random
+        for ((sx, sz) in listOf(1.0 to 1.0, -1.0 to 1.0, -1.0 to -1.0, 1.0 to -1.0)) {
+            add(rocket, type, at.x + sx * (0.4 - random.nextDouble() / 10), at.y, at.z + sz * (0.4 - random.nextDouble() / 10), motion)
+        }
+        for ((sx, sz) in listOf(0.0 to 0.0, 1.0 to 0.0, -1.0 to 0.0, 0.0 to 1.0, 0.0 to -1.0)) add(rocket, type, at.x + sx * 0.4, at.y, at.z + sz * 0.4, motion)
+    }
+
+    /** Tier 1 on the pad: four small flames spilling sideways. */
+    private fun corners(rocket: RocketEntity, at: Vec3) {
+        val random = rocket.random
+        for ((sx, sz) in listOf(1.0 to 1.0, -1.0 to 1.0, -1.0 to -1.0, 1.0 to -1.0)) {
+            add(rocket, RocketFeature.launchFlameIdle.get(), at.x + sx * (0.4 - random.nextDouble() / 10), at.y, at.z + sz * (0.4 - random.nextDouble() / 10),
+                Vec3(random.nextDouble() / 2 - 0.25, 0.0, random.nextDouble() / 2 - 0.25))
+        }
+    }
+
+    /** GalaxySpace fuel engines vent steam while they wait on the pad. */
+    private fun steam(rocket: RocketEntity) {
+        val random = rocket.random
+        val type = RocketFeature.launchSmokeIdle.get()
+        listOf(Vec3(0.4, 0.0, 0.0) to Vec3(0.11, -0.5, -0.03), Vec3(-0.8, 0.0, 0.0) to Vec3(-0.2, -0.5, -0.03),
+            Vec3(-0.2, 0.0, 0.4) to Vec3(0.0, -0.5, 0.16), Vec3(-0.2, 0.0, -0.4) to Vec3(0.0, -0.5, -0.16)).forEach { (offset, motion) ->
+            add(rocket, type, rocket.x + offset.x + random.nextDouble(), rocket.y - 0.4 + random.nextDouble(), rocket.z + offset.z + random.nextDouble(), motion)
+        }
+    }
+
+    private fun add(rocket: RocketEntity, type: ParticleOptions, x: Double, y: Double, z: Double, motion: Vec3) =
+        rocket.level().addParticle(type, true, x, y, z, motion.x, motion.y, motion.z)
+}

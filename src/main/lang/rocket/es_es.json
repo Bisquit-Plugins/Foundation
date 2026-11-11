@@ -1,0 +1,20 @@
+{
+  "death.attack.spaceship_crash": "El cohete de %1$s se estrelló contra el suelo. Oops.",
+  "gui.bisquitspace.creative_only": "Solo creativo",
+  "gui.bisquitspace.engine_type": "Tipo de motor:",
+  "gui.bisquitspace.fuel": "Combustible",
+  "gui.bisquitspace.fuel_tank.0": "Tanque de combustible. Requiere",
+  "gui.bisquitspace.fuel_tank.1": "cargador de combustible para llenarlo",
+  "gui.bisquitspace.full": "lleno",
+  "gui.bisquitspace.rocket.inventory": "Inventario / Combustible",
+  "gui.bisquitspace.rocket.launch": "Lanzar",
+  "gui.bisquitspace.rocket.no_fuel": "Primero necesitaré llenarlo con combustible",
+  "gui.bisquitspace.rocket.no_gyroscope": "¡Fuerzas misteriosas están en juego y los giroscopios estan girando salvajemente!",
+  "gui.bisquitspace.rocket.no_parachute": "¡No tengo paracaídas! Si presiono lanzar otra vez, no hay vuelta atrás",
+  "gui.bisquitspace.rocket.turn": "Girar izquierda-derecha",
+  "gui.bisquitspace.rocket.up_down": "Girar arriba-abajo",
+  "key.bisquitspace.rocket_inventory": "Abrir inventario del cohete",
+  "tooltip.bisquitspace.rocket.storage_18": "Espacio de almacenamiento: 18",
+  "tooltip.bisquitspace.rocket.storage_36": "Espacio de almacenamiento: 36",
+  "tooltip.bisquitspace.rocket.storage_54": "Espacio de almacenamiento: 56"
+}

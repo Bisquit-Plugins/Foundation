@@ -72,7 +72,7 @@ object CoreMachines : ContentModule("core_machines") {
     val FLUID_TANK = block("fluid_tank", Tab.MACHINES) {
         FluidTankBlock(Properties.of().strength(3f, 4.8f).sound(SoundType.GLASS).noOcclusion())
     }
-    val LANDING_PAD = block("landing_pad", Tab.MACHINES) { ShapedBlock(metal(1f, 6f), Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0)) }.pickaxe()
+    val LANDING_PAD = block("landing_pad", Tab.MACHINES) { host.bisquit.space.rocket.LandingPadBlock(host.bisquit.space.rocket.PadKind.STANDARD, metal(1f, 6f)) }.pickaxe()
     val BUGGY_FUELING_PAD = block("buggy_fueling_pad", Tab.MACHINES) {
         ShapedBlock(metal(1f, 6f), Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0))
     }.pickaxe()

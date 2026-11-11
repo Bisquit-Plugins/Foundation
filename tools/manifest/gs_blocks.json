@@ -292,30 +292,21 @@
       "source": "galaxyspace:advanced_landing_pad",
       "meta": 0,
       "class": "BlockAdvancedLandingPad",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "advanced_landing_pad_full",
       "source": "galaxyspace:advanced_landing_pad_full",
       "meta": 0,
       "class": "BlockAdvancedLandingPadFull",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "advanced_landing_pad_part",
       "source": "galaxyspace:fake_block",
       "meta": 0,
       "class": "GSBlockMulti",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "cobalt_ore",

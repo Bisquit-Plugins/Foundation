@@ -1,0 +1,53 @@
+package host.bisquit.space.rocket
+
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.Component
+import net.minecraft.world.InteractionResult
+import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.context.UseOnContext
+import net.minecraft.world.level.Level
+
+/**
+ * A rocket of [tier] with [cargoSlots] of storage (0, 18, 36 or 54). [prefueled] rockets are creative items that
+ * arrive with a full tank. Fuel, cargo and engine travel with the stack as components.
+ */
+class RocketItem(val tier: RocketTier, val cargoSlots: Int = 0, val prefueled: Boolean = false, properties: Properties) :
+    Item(properties.stacksTo(1)) {
+
+    /** Places the rocket on the full pad that the clicked block belongs to, if that pad is free and of a kind this tier uses. */
+    override fun useOn(context: UseOnContext): InteractionResult {
+        val level = context.level
+        val (kind, center) = PadKind.padAt(level, context.clickedPos) ?: return InteractionResult.PASS
+        if (!tier.accepts(kind)) return InteractionResult.FAIL
+        if (level.isClientSide) return InteractionResult.SUCCESS
+        val pad = level.getBlockEntity(center) as? LandingPadBlockEntity ?: return InteractionResult.FAIL
+        if (pad.dockedRocket != null) return InteractionResult.FAIL
+        val rocket = create(level, context.itemInHand) ?: return InteractionResult.FAIL
+        rocket.moveTo(center.x + 0.5, center.y + 0.4 + tier.padOffset, center.z + 0.5, 0f, 0f)
+        level.addFreshEntity(rocket)
+        context.itemInHand.consume(1, context.player)
+        return InteractionResult.SUCCESS
+    }
+
+    override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
+        if (cargoSlots > 0) tooltip += Component.translatable("tooltip.bisquitspace.rocket.storage_$cargoSlots").withStyle(ChatFormatting.GRAY)
+        if (prefueled) tooltip += Component.translatable("gui.bisquitspace.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC)
+        stack.get(RocketFeature.fuel.get())?.let {
+            tooltip += Component.translatable("gui.bisquitspace.fuel").append(": $it / ${tier.fuelCapacity}").withStyle(ChatFormatting.GRAY)
+        }
+        stack.get(RocketFeature.engine.get())?.let {
+            tooltip += Component.translatable("gui.bisquitspace.engine_type").withStyle(ChatFormatting.YELLOW)
+                .append(Component.literal(" " + it.serializedName).withStyle(ChatFormatting.WHITE))
+        }
+    }
+
+    companion object {
+        /** A rocket entity recreated from [stack] with its fuel, cargo and engine, not yet positioned or spawned. */
+        fun create(level: Level, stack: ItemStack): RocketEntity? {
+            if (stack.item !is RocketItem) return null
+            return RocketFeature.rocket.get().create(level)?.apply { load(stack) }
+        }
+    }
+}

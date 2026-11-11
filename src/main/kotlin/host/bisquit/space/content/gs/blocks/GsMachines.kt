@@ -61,11 +61,11 @@ object GsMachines : ContentModule("gs_machines") {
     val SINGLE_SOLAR_PANEL = block("single_solar_panel", Tab.MACHINES) { SlabShapedBlock(metal().strength(2f), 4.0) }.pickaxe()
     val MODERN_SINGLE_SOLAR_PANEL = block("modern_single_solar_panel", Tab.MACHINES) { SlabShapedBlock(metal().strength(2f), 4.0) }.pickaxe()
 
-    val ADVANCED_LANDING_PAD = block("advanced_landing_pad", Tab.MACHINES) { SlabShapedBlock(metal().strength(1f, 6f), 3.0) }.pickaxe()
+    val ADVANCED_LANDING_PAD = block("advanced_landing_pad", Tab.MACHINES) { host.bisquit.space.rocket.LandingPadBlock(host.bisquit.space.rocket.PadKind.ADVANCED, metal().strength(1f, 6f)) }.pickaxe()
 
     /** The assembled 5x5 pad's center. Breaking it gives back all 25 pads. */
     val ADVANCED_LANDING_PAD_FULL = block("advanced_landing_pad_full", tab = null, blockItem = null) {
-        SlabShapedBlock(metal().mapColor(MapColor.STONE).strength(1f, 6f), 3.0)
+        host.bisquit.space.rocket.LandingPadFullBlock(host.bisquit.space.rocket.PadKind.ADVANCED, metal().mapColor(MapColor.STONE).strength(1f, 6f))
     }.pickaxe().drops(Drops.Custom {
         LootTable.lootTable().withPool(
             LootPool.lootPool().setRolls(ConstantValue.exactly(1f)).`when`(ExplosionCondition.survivesExplosion())

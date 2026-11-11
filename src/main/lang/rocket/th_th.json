@@ -1,0 +1,19 @@
+{
+  "death.attack.spaceship_crash": "%1$s's จรวดตกบนพื้น โอ้ย!",
+  "gui.bisquitspace.creative_only": "โหมดสร้างสรรค์เท่านั้น",
+  "gui.bisquitspace.fuel": "เชื้อเพลิง",
+  "gui.bisquitspace.fuel_tank.0": "ถังเชื้อเพลิงต้องการ",
+  "gui.bisquitspace.fuel_tank.1": "เครื่องเติมเชื้อเพลิง",
+  "gui.bisquitspace.full": "เต็ม",
+  "gui.bisquitspace.rocket.inventory": "ช่องเก็บของ / เชื้อเพลิง",
+  "gui.bisquitspace.rocket.launch": "ปล่อยจรวด",
+  "gui.bisquitspace.rocket.no_fuel": "ต้องเติมเชื้อเพลิงก่อน เป็นอันดับแรก!",
+  "gui.bisquitspace.rocket.no_gyroscope": "คุณไม่สามารถใช้จรวดในมิตินี้ได้!",
+  "gui.bisquitspace.rocket.no_parachute": "ฉันไม่มีร่มชูชีพ! ถ้ากดปล่อยจรวดอีกครั้ง เราจะหยุดมันไม่ได้!",
+  "gui.bisquitspace.rocket.turn": "ไปทางซ้าย-ขวา",
+  "gui.bisquitspace.rocket.up_down": "ขึ้นข้างบน-ลงข้างล่าง",
+  "key.bisquitspace.rocket_inventory": "เปิดช่องเก็บของยานอวกาศ",
+  "tooltip.bisquitspace.rocket.storage_18": "พื้นที่เก็บของ: 18",
+  "tooltip.bisquitspace.rocket.storage_36": "พื้นที่เก็บของ: 36",
+  "tooltip.bisquitspace.rocket.storage_54": "พื้นที่เก็บของ: 56"
+}
