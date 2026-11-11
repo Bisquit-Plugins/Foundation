@@ -135,11 +135,18 @@ class OxygenCollector(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMa
 
 class OxygenStorage(pos: BlockPos, state: BlockState, val advanced: Boolean) :
     OxygenMachine(if (advanced) OxygenMachines.ADVANCED_STORAGE.get() else OxygenMachines.STORAGE.get(), pos, state, if (advanced) 240000 else 60000) {
-    override val fluidInputs = setOf(Face.LEFT)
-    override val fluidOutputs = setOf(Face.RIGHT)
+    private var sideConfiguration by saved(0)
+    override val fluidInputs get() = setOf(Face.HORIZONTAL_PAIRS[sideConfiguration].first)
+    override val fluidOutputs get() = setOf(Face.HORIZONTAL_PAIRS[sideConfiguration].second)
     override val fluidOutputRate = if (advanced) 600 else 500
     override val inventory = slots(supplySlot())
     override val menuType = OxygenMachines.STORAGE_MENU
+
+    override fun cyclePowerSides() {
+        sideConfiguration = (sideConfiguration + 1) % Face.HORIZONTAL_PAIRS.size
+        level?.invalidateCapabilities(blockPos)
+        level?.sendBlockUpdated(blockPos, blockState, blockState, 2)
+    }
 
     override fun tick() {
         supply(0, 100)
@@ -148,6 +155,7 @@ class OxygenStorage(pos: BlockPos, state: BlockState, val advanced: Boolean) :
             level?.setBlock(worldPosition, blockState.setValue(OxygenStorageBlock.FILL, fill), 2)
         }
     }
+
 }
 
 /** Fills tanks by two units a tick, or with [decompress] recovers one unit a tick. */
