@@ -1,0 +1,68 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.bisquitspace.galacticraft.rocket_t1.title"
+    },
+    "description": {
+      "translate": "advancement.bisquitspace.galacticraft.rocket_t1.description"
+    },
+    "icon": {
+      "id": "bisquitspace:tier_1_rocket"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rocket_crafted": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:tier_1_rocket"
+          }
+        ]
+      }
+    },
+    "rocket_crafted_18": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:tier_1_rocket_18_cargo"
+          }
+        ]
+      }
+    },
+    "rocket_crafted_36": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:tier_1_rocket_36_cargo"
+          }
+        ]
+      }
+    },
+    "rocket_crafted_56": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:tier_1_rocket_54_cargo"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rocket_crafted",
+      "rocket_crafted_18",
+      "rocket_crafted_36",
+      "rocket_crafted_56"
+    ]
+  ],
+  "parent": "bisquitspace:galacticraft/rocket_workbench"
+}

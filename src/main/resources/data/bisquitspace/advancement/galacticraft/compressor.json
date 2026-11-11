@@ -1,0 +1,35 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.bisquitspace.galacticraft.compressor.title"
+    },
+    "description": {
+      "translate": "advancement.bisquitspace.galacticraft.compressor.description"
+    },
+    "icon": {
+      "id": "bisquitspace:compressor"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "compressor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:compressor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "compressor"
+    ]
+  ],
+  "parent": "bisquitspace:galacticraft/basic_wafer"
+}

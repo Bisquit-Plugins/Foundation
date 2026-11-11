@@ -1,0 +1,35 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.bisquitspace.galacticraft.oxygen_compressor.title"
+    },
+    "description": {
+      "translate": "advancement.bisquitspace.galacticraft.oxygen_compressor.description"
+    },
+    "icon": {
+      "id": "bisquitspace:oxygen_compressor"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "oxygen_compressor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:oxygen_compressor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "oxygen_compressor"
+    ]
+  ],
+  "parent": "bisquitspace:galacticraft/oxygen_collector"
+}

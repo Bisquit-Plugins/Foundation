@@ -1,0 +1,31 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.bisquitspace.galacticraft.oil.title"
+    },
+    "description": {
+      "translate": "advancement.bisquitspace.galacticraft.oil.description"
+    },
+    "icon": {
+      "id": "bisquitspace:oil_bucket"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "in_oil": {
+      "trigger": "minecraft:enter_block",
+      "conditions": {
+        "block": "bisquitspace:oil"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "in_oil"
+    ]
+  ],
+  "parent": "bisquitspace:galacticraft/compressor"
+}

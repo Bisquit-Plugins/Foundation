@@ -1,0 +1,35 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.bisquitspace.galacticraft.fuel_loader.title"
+    },
+    "description": {
+      "translate": "advancement.bisquitspace.galacticraft.fuel_loader.description"
+    },
+    "icon": {
+      "id": "bisquitspace:fuel_loader"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fuel_loader": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:fuel_loader"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fuel_loader"
+    ]
+  ],
+  "parent": "bisquitspace:galacticraft/rocket_t1"
+}

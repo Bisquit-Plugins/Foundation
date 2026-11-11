@@ -1,0 +1,35 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.bisquitspace.galacticraft.electric_compressor.title"
+    },
+    "description": {
+      "translate": "advancement.bisquitspace.galacticraft.electric_compressor.description"
+    },
+    "icon": {
+      "id": "bisquitspace:electric_compressor"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "electric_compressor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:electric_compressor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "electric_compressor"
+    ]
+  ],
+  "parent": "bisquitspace:galacticraft/compressor"
+}

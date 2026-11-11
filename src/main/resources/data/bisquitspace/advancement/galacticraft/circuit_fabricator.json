@@ -1,0 +1,35 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.bisquitspace.galacticraft.circuit_fabricator.title"
+    },
+    "description": {
+      "translate": "advancement.bisquitspace.galacticraft.circuit_fabricator.description"
+    },
+    "icon": {
+      "id": "bisquitspace:circuit_fabricator"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "circuit_fabricator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:circuit_fabricator"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "circuit_fabricator"
+    ]
+  ],
+  "parent": "bisquitspace:galacticraft/coal_generator"
+}

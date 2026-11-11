@@ -1,0 +1,72 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.bisquitspace.galacticraft.fill_tank.title"
+    },
+    "description": {
+      "translate": "advancement.bisquitspace.galacticraft.fill_tank.description"
+    },
+    "icon": {
+      "id": "bisquitspace:medium_oxygen_tank"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "small_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:light_oxygen_tank",
+            "predicates": {
+              "minecraft:damage": {
+                "damage": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "medium_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:medium_oxygen_tank",
+            "predicates": {
+              "minecraft:damage": {
+                "damage": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "heavy_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:heavy_oxygen_tank",
+            "predicates": {
+              "minecraft:damage": {
+                "damage": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "small_tank",
+      "medium_tank",
+      "heavy_tank"
+    ]
+  ],
+  "parent": "bisquitspace:galacticraft/oxygen_compressor"
+}
