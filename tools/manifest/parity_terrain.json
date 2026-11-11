@@ -3161,6 +3161,207 @@
       },
       "result": "fixed",
       "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
+    },
+    {
+      "body": "proxima_b",
+      "old_provider": "WorldProviderProxima_B_WE",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 76.87508138020833,
+          "min": 69,
+          "max": 99,
+          "quartiles": [
+            75.0,
+            77.0,
+            78.0
+          ],
+          "p95": 81.0,
+          "slopes": {
+            "mean": 0.4956597222222222,
+            "min": 0,
+            "max": 11,
+            "quartiles": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "p95": 2.0
+          },
+          "biomes": {
+            "proxima_b_burnt_forest": 0.22599283854166666,
+            "proxima_b_ice_plains": 0.057779947916666664,
+            "proxima_b_mountains": 0.03857421875,
+            "proxima_b_rocky_plains": 0.6776529947916666
+          }
+        },
+        "new": {
+          "mean": 76.22176106770833,
+          "min": 68,
+          "max": 102,
+          "quartiles": [
+            74.0,
+            76.0,
+            78.0
+          ],
+          "p95": 80.0,
+          "slopes": {
+            "mean": 0.39186507936507936,
+            "min": 0,
+            "max": 10,
+            "quartiles": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "p95": 1.0
+          },
+          "biomes": {
+            "proxima_b_burnt_forest": 0.2816569010416667,
+            "proxima_b_ice_plains": 0.00927734375,
+            "proxima_b_mountains": 0.02392578125,
+            "proxima_b_rocky_plains": 0.6851399739583334
+          }
+        },
+        "mean_absolute_difference": 3.765625,
+        "largest_difference": 28,
+        "differing_columns": 10510,
+        "biome_agreement": 0.6129557291666666,
+        "largest_biome_share_difference": 0.05566406250000003
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 76.87508138020833,
+          "min": 69,
+          "max": 99,
+          "quartiles": [
+            75.0,
+            77.0,
+            78.0
+          ],
+          "p95": 81.0,
+          "slopes": {
+            "mean": 0.4956597222222222,
+            "min": 0,
+            "max": 11,
+            "quartiles": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "p95": 2.0
+          },
+          "biomes": {
+            "proxima_b_burnt_forest": 0.22599283854166666,
+            "proxima_b_ice_plains": 0.057779947916666664,
+            "proxima_b_mountains": 0.03857421875,
+            "proxima_b_rocky_plains": 0.6776529947916666
+          }
+        },
+        "new": {
+          "mean": 76.87508138020833,
+          "min": 69,
+          "max": 99,
+          "quartiles": [
+            75.0,
+            77.0,
+            78.0
+          ],
+          "p95": 81.0,
+          "slopes": {
+            "mean": 0.4956597222222222,
+            "min": 0,
+            "max": 11,
+            "quartiles": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "p95": 2.0
+          },
+          "biomes": {
+            "proxima_b_burnt_forest": 0.22599283854166666,
+            "proxima_b_ice_plains": 0.057779947916666664,
+            "proxima_b_mountains": 0.03857421875,
+            "proxima_b_rocky_plains": 0.6776529947916666
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 76.87508138020833,
+            "min": 69,
+            "max": 99,
+            "quartiles": [
+              75.0,
+              77.0,
+              78.0
+            ],
+            "p95": 81.0,
+            "slopes": {
+              "mean": 0.4956597222222222,
+              "min": 0,
+              "max": 11,
+              "quartiles": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "p95": 2.0
+            },
+            "biomes": {
+              "proxima_b_burnt_forest": 0.22599283854166666,
+              "proxima_b_ice_plains": 0.057779947916666664,
+              "proxima_b_mountains": 0.03857421875,
+              "proxima_b_rocky_plains": 0.6776529947916666
+            }
+          },
+          "new": {
+            "mean": 76.87508138020833,
+            "min": 69,
+            "max": 99,
+            "quartiles": [
+              75.0,
+              77.0,
+              78.0
+            ],
+            "p95": 81.0,
+            "slopes": {
+              "mean": 0.4956597222222222,
+              "min": 0,
+              "max": 11,
+              "quartiles": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "p95": 2.0
+            },
+            "biomes": {
+              "proxima_b_burnt_forest": 0.22599283854166666,
+              "proxima_b_ice_plains": 0.057779947916666664,
+              "proxima_b_mountains": 0.03857421875,
+              "proxima_b_rocky_plains": 0.6776529947916666
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
     }
   ]
 }
