@@ -24,6 +24,25 @@ import java.util.UUID
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object RaceGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun offlineSchematicsAndWelcomeStateSurviveSaving(helper: GameTestHelper) {
+        val data = RaceData()
+        val owner = UUID.randomUUID()
+        val member = UUID.randomUUID()
+        val team = data.personal(owner, "Owner")
+        data.invite(owner, team.id, member)
+        data.accept(member, "Member", team.id)
+        val page = BisquitSpace.id("moon_buggy")
+        data.shareSchematic(owner, page)
+        data.markWelcomeSeen(member)
+        val restored = RaceData.load(data.save(CompoundTag(), helper.level.registryAccess()), helper.level.registryAccess())
+        helper.assertTrue(restored.hasSeenWelcome(member) && !restored.hasSeenWelcome(owner), "The welcome popup is remembered per player")
+        helper.assertTrue(restored.takeSchematics(member) == setOf(page), "An offline teammate receives the saved schematic")
+        helper.assertTrue(restored.takeSchematics(member).isEmpty() && restored.takeSchematics(owner).isEmpty(), "Shared pages are delivered once and not queued for their discoverer")
+        helper.succeed()
+    }
+
     private val flag = FlagDesign(48, 32, List(48 * 32) { if (it % 48 < 24) 0xff0000 else 0x0000ff })
     private val color = RaceColor(0.25, 0.5, 1.0)
 

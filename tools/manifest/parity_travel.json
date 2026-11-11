@@ -677,5 +677,84 @@
     ],
     "result": "fixed",
     "notes": "Unlock button now accepts already-known valid schematics as legacy did; page drawing retained."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/race/RaceData.kt",
+    "old": [
+      "SpaceRace",
+      "SpaceRaceManager",
+      "WorldDataSpaceRaces",
+      "StatsCapability"
+    ],
+    "result": "open",
+    "notes": "Added persisted first-popup acknowledgement and queued offline schematic sharing. Team timers/arrivals/appearance persist. Legacy S_ADD_RACE_PLAYER deletes the joiner's entire previous team; kept safe member detachment instead of deleting unrelated players' team data."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/race/RaceFeature.kt",
+    "old": [
+      "CommandJoinSpaceRace",
+      "EventHandlerGC",
+      "TickHandlerServer"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge events and Brigadier commands replace legacy handlers; /joinspacerace and /joinrace retained."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "old": [
+      "PacketSimple"
+    ],
+    "result": "by_design",
+    "notes": "Typed bounded packets replace discriminator/object arrays; sender ownership and invitation checks remain server side."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/race/SpaceRaces.kt",
+    "old": [
+      "SpaceRaceManager",
+      "GCPlayerHandler",
+      "PacketSimple"
+    ],
+    "result": "fixed",
+    "notes": "Popup obeys the old false default, first acknowledgement and 25-tick delay. Restored online/offline team schematic sharing, silent per-tick body recording and all-team flag/member synchronization."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/race/client/RaceClient.kt",
+    "old": [
+      "ClientProxyCore",
+      "EventHandlerClient",
+      "SpaceRaceManager"
+    ],
+    "result": "fixed",
+    "notes": "Flags and same-team lookups now work for players in any synced team, rather than only the local team."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/race/client/RaceScreens.kt",
+    "old": [
+      "GuiNewSpaceRace",
+      "GuiJoinSpaceRace"
+    ],
+    "result": "by_design",
+    "notes": "Compared owner editing, 25-block invite radius, 60-second repeat-invite delay, 25-character names, selection and close/save actions. Modern widgets replace legacy drawing."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/race/client/FlagCanvas.kt",
+    "old": [
+      "GuiNewSpaceRace",
+      "FlagData"
+    ],
+    "result": "same",
+    "notes": "Compared 48x32 flag, circular brush/eraser radii 1..11, white eraser, clipped selection and eyedropper."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/race/client/RaceWidgets.kt",
+    "old": [
+      "GuiElementGradientButton",
+      "GuiElementSlider",
+      "GuiElementTextBox",
+      "GuiElementCheckbox",
+      "GuiElementGradientList"
+    ],
+    "result": "by_design",
+    "notes": "Modern widgets implement legacy input controls; drawing edits excluded."
   }
 ]
