@@ -31,18 +31,9 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
     }
 
     private fun fluid(tanks: List<FluidTankBlockEntity>): FluidStack {
-        val sample = tanks.firstOrNull { !it.contents.isEmpty }?.contents ?: return FluidStack.EMPTY
-        return sample.copyWithAmount(tanks.filter { FluidStack.isSameFluidSameComponents(it.contents, sample) }.sumOf { it.contents.amount })
-    }
-
-    private fun store(fluid: FluidStack, tanks: List<FluidTankBlockEntity>) {
-        var left = fluid.amount
-        val ordered = if (gaseous(fluid)) tanks.asReversed() else tanks
-        ordered.forEach { tank ->
-            val amount = left.coerceAtMost(CAPACITY)
-            tank.storeLocal(fluid.copyWithAmount(amount))
-            left -= amount
-        }
+        val sample = tanks.first().contents
+        if (sample.isEmpty) return FluidStack.EMPTY
+        return sample.copyWithAmount(tanks.takeWhile { it.contents.isEmpty || FluidStack.isSameFluidSameComponents(it.contents, sample) }.sumOf { it.contents.amount })
     }
 
     private fun storeLocal(fluid: FluidStack) {
@@ -53,40 +44,47 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         if (!world.isClientSide) {
             world.sendBlockUpdated(blockPos, blockState, blockState, 2)
             world.updateNeighbourForOutputSignal(blockPos, blockState.block)
+            world.lightEngine.checkBlock(blockPos)
         }
     }
 
     fun tick() {
-        val tanks = column()
-        if (tanks.first() !== this) return
-        val fluid = fluid(tanks)
-        if (tanks.any { !it.contents.isEmpty && !FluidStack.isSameFluidSameComponents(it.contents, fluid) }) {
-            tanks.forEach { tank ->
-                val target = if (gaseous(tank.contents)) tanks.getOrNull(tanks.indexOf(tank) + 1) else tanks.getOrNull(tanks.indexOf(tank) - 1)
-                if (target != null && (target.contents.isEmpty || FluidStack.isSameFluidSameComponents(target.contents, tank.contents))) {
-                    val moved = minOf(CAPACITY - target.contents.amount, tank.contents.amount)
-                    if (moved > 0) {
-                        target.storeLocal(tank.contents.copyWithAmount(target.contents.amount + moved))
-                        tank.storeLocal(tank.contents.copyWithAmount(tank.contents.amount - moved))
-                    }
-                }
-            }
-        } else store(fluid, tanks)
+        if (contents.isEmpty) return
+        val world = level ?: return
+        val below = blockPos.below()
+        if (!world.hasChunkAt(below)) return
+        val target = world.getBlockEntity(below) as? FluidTankBlockEntity ?: return
+        if (!target.contents.isEmpty && !FluidStack.isSameFluidSameComponents(target.contents, contents)) return
+        val moved = minOf(CAPACITY - target.contents.amount, contents.amount)
+        if (moved > 0) {
+            target.storeLocal(contents.copyWithAmount(target.contents.amount + moved))
+            storeLocal(contents.copyWithAmount(contents.amount - moved))
+        }
     }
 
     override fun getTanks() = 1
-    override fun getTankCapacity(tank: Int) = if (tank == 0) column().size * CAPACITY else 0
+    override fun getTankCapacity(tank: Int): Int {
+        if (tank != 0) return 0
+        val tanks = column()
+        val sample = tanks.first().contents
+        return if (sample.isEmpty) CAPACITY else tanks.takeWhile { it.contents.isEmpty || FluidStack.isSameFluidSameComponents(it.contents, sample) }.size * CAPACITY
+    }
     override fun getFluidInTank(tank: Int) = if (tank == 0) fluid(column()) else FluidStack.EMPTY
     override fun isFluidValid(tank: Int, stack: FluidStack) = tank == 0
 
     override fun fill(resource: FluidStack, action: FluidAction): Int {
         if (resource.isEmpty || isRemoved) return 0
         val tanks = column()
-        if (tanks.any { !it.contents.isEmpty && !FluidStack.isSameFluidSameComponents(it.contents, resource) }) return 0
-        val amount = fluid(tanks).amount
-        val accepted = minOf(resource.amount, tanks.size * CAPACITY - amount)
-        if (action.execute() && accepted > 0) store(resource.copyWithAmount(amount + accepted), tanks)
-        return accepted
+        if (!tanks.first().contents.isEmpty && !FluidStack.isSameFluidSameComponents(tanks.first().contents, resource)) return 0
+        var remaining = resource.amount
+        for (tank in tanks) {
+            if (!tank.contents.isEmpty && !FluidStack.isSameFluidSameComponents(tank.contents, resource)) continue
+            val accepted = minOf(remaining, CAPACITY - tank.contents.amount)
+            if (action.execute() && accepted > 0) tank.storeLocal(resource.copyWithAmount(tank.contents.amount + accepted))
+            remaining -= accepted
+            if (remaining == 0) break
+        }
+        return resource.amount - remaining
     }
 
     override fun drain(resource: FluidStack, action: FluidAction): FluidStack {
@@ -96,25 +94,14 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
 
     override fun drain(maxDrain: Int, action: FluidAction): FluidStack {
         if (maxDrain <= 0 || isRemoved) return FluidStack.EMPTY
-        val tanks = column()
-        val stored = fluid(tanks)
+        val bottom = column().first()
+        val stored = bottom.contents
         val amount = minOf(maxDrain, stored.amount)
         if (action.execute() && amount > 0) {
-            var left = amount
-            val ordered = if (gaseous(stored)) tanks.asReversed() else tanks
-            ordered.forEach { tank ->
-                if (FluidStack.isSameFluidSameComponents(tank.contents, stored)) {
-                    val used = minOf(left, tank.contents.amount)
-                    tank.storeLocal(tank.contents.copyWithAmount(tank.contents.amount - used))
-                    left -= used
-                }
-            }
-            tick()
+            bottom.storeLocal(stored.copyWithAmount(stored.amount - amount))
         }
         return stored.copyWithAmount(amount)
     }
-
-    val comparatorSignal get() = if (contents.isEmpty) 0 else 1 + 14 * contents.amount / CAPACITY
 
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.saveAdditional(tag, registries)

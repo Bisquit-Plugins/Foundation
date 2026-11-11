@@ -12,5 +12,5 @@ enum class PipeColor(val dye: DyeColor? = null) : StringRepresentable {
 
     override fun getSerializedName() = name.lowercase()
 
-    fun connects(other: PipeColor) = this == NONE || other == NONE || this == other
+    fun connects(other: PipeColor) = this == NONE || other == NONE || this == WHITE || other == WHITE || this == other
 }

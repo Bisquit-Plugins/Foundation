@@ -49,9 +49,8 @@ class FluidTankBlock(properties: Properties) : Block(properties), EntityBlock {
         if (level.isClientSide || type != FluidPipes.TANK.get()) null
         else BlockEntityTicker { _, _, _, tank -> (tank as? FluidTankBlockEntity)?.tick() }
 
-    override fun hasAnalogOutputSignal(state: BlockState) = true
-    override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos) =
-        (level.getBlockEntity(pos) as? FluidTankBlockEntity)?.comparatorSignal ?: 0
+    override fun getLightEmission(state: BlockState, level: BlockGetter, pos: BlockPos): Int =
+        (level.getBlockEntity(pos) as? FluidTankBlockEntity)?.contents?.let { if (it.isEmpty) 0 else it.fluidType.getLightLevel(it) } ?: 0
 
     override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, movedByPiston: Boolean) {
         if (state.block != newState.block && !level.isClientSide) {
@@ -63,6 +62,7 @@ class FluidTankBlock(properties: Properties) : Block(properties), EntityBlock {
     }
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+        if (hand == InteractionHand.OFF_HAND) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         if (stack.getCapability(Capabilities.FluidHandler.ITEM) == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         if (level.isClientSide) return ItemInteractionResult.SUCCESS
         val tank = level.getBlockEntity(pos) as? FluidTankBlockEntity ?: return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION

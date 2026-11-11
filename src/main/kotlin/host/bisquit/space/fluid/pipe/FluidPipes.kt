@@ -10,6 +10,8 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.registries.DeferredRegister
+import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.tick.LevelTickEvent
 
 object FluidPipes {
     private val types = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, BisquitSpace.ID)
@@ -26,6 +28,7 @@ object FluidPipes {
         bus.addListener(::capabilities)
         bus.addListener(FluidContentsPayload::register)
         TankSpills.register()
+        NeoForge.EVENT_BUS.addListener { event: LevelTickEvent.Post -> if (!event.level.isClientSide) FluidNetwork.tickEnd(event.level) }
     }
 
     private fun capabilities(event: RegisterCapabilitiesEvent) {
