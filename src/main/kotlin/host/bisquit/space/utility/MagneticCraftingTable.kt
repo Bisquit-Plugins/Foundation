@@ -225,7 +225,8 @@ class MagneticCraftingMenu(id: Int, val inventory: Inventory, val table: Magneti
     }
 
     override fun removed(player: Player) { table.unwatch(this); super.removed(player) }
-    override fun stillValid(player: Player) = Container.stillValidBlockEntity(table, player)
+    override fun stillValid(player: Player) = player.isAlive && table.level === player.level() &&
+        player.level().isLoaded(table.blockPos) && Container.stillValidBlockEntity(table, player)
 
     companion object {
         fun fromNetwork(id: Int, inventory: Inventory, buffer: RegistryFriendlyByteBuf) = MagneticCraftingMenu(id, inventory,
