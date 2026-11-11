@@ -1,7 +1,8 @@
 #!/bin/sh
 # Opens the real client in a throwaway singleplayer world and plays a scripted tour: console commands
 # at given seconds after the player joins, with screenshots of the screen along the way. Reports client
-# crashes and errors. Opens a game window and needs screen recording permission for the screenshots.
+# crashes and errors. Opens a game window and needs screen recording permission for the screenshots, which capture
+# only that window (tools/game_window.swift finds it), even while other windows cover it.
 #
 # usage: [TOUR_UNCONFIRMED=1] tools/client_tour.sh <tour file> [output directory]
 # TOUR_UNCONFIRMED leaves the save without the pre-confirmed experimental settings flag.
@@ -14,8 +15,8 @@ LOG=build/client.log
 SAVE=run/saves/tour
 [ -f "$TOUR" ] || { echo "usage: tools/client_tour.sh <tour file> [output directory]"; exit 1; }
 mkdir -p "$OUT" build
-# The screen is captured whole, so shots and input only happen while the game is the frontmost app.
 front() { osascript -e 'tell application "System Events" to get name of first application process whose frontmost is true' 2>/dev/null; }
+[ build/game_window -nt tools/game_window.swift ] || swiftc -O tools/game_window.swift -o build/game_window
 crashed() { grep -qE "Crash report saved|crashed|BUILD FAILED" "$LOG" 2>/dev/null; }
 # The client crashes at startup without the generated fluid resource pack.
 [ -d src/generated/resources/resourcepacks ] || tools/gradle.sh runData >/dev/null 2>&1
@@ -28,14 +29,13 @@ cp -R run/world "$SAVE"
 rm -f "$SAVE/session.lock"
 [ -n "$TOUR_UNCONFIRMED" ] || python3 tools/confirm_experimental.py "$SAVE"
 
-# Skip the first-run screens, keep ticking when the window loses focus, and fill the screen so that
-# screenshots show only the game.
+# Skip the first-run screens and keep ticking when the window loses focus.
 cat >run/options.txt <<OPTIONS
 onboardAccessibility:false
 tutorialStep:none
 skipMultiplayerWarning:true
 pauseOnLostFocus:false
-fullscreen:true
+fullscreen:false
 narrator:0
 soundCategory_master:0.0
 renderDistance:10
@@ -73,12 +73,15 @@ grep -vE '^\s*(#|$)' "$TOUR" | grep -E '^[0-9]+ (shot|input) ' | sort -n | while
     while [ $(( $(date +%s) - start )) -lt "$second" ] && ! crashed; do sleep 1; done
     # After a crash the game no longer covers the screen: take no more screenshots.
     if crashed; then break
-    elif [ "$(front)" != java ]; then echo "$action $name skipped: $(front) is in front, not the game"
     elif [ "$action" = input ]; then
+        # Keys and clicks go to whatever app is in front.
         # shellcheck disable=SC2086
-        cliclick -w 50 $name || echo "input $name failed"
+        if [ "$(front)" = java ]; then cliclick -w 50 $name || echo "input $name failed"
+        else echo "input $name skipped: $(front) is in front, not the game"; fi
     else
-        screencapture -x "$OUT/$name.png" 2>/dev/null || echo "screenshot $name failed"
+        window=$(build/game_window)
+        if [ -n "$window" ]; then screencapture -x -o -l"$window" "$OUT/$name.png" 2>/dev/null || echo "screenshot $name failed"
+        else echo "screenshot $name skipped: no game window"; fi
     fi
 done
 while [ $(( $(date +%s) - start )) -lt $((last + 5)) ] && ! crashed; do sleep 1; done
