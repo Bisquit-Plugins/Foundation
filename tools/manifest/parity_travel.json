@@ -183,7 +183,7 @@
     "old": [
       "SoundUpdaterRocket"
     ],
-    "result": "open",
-    "notes": "Landing sound stops permanently above y=1000 instead of becoming audible during descent; fix rocket/client/RocketSound.kt with client sound lifecycle changes."
+    "result": "fixed",
+    "notes": "Landing sound is silent above y=1000 and fades back in during descent; countdown pitch now uses the tier-specific prelaunch wait."
   }
 ]
