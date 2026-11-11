@@ -13,6 +13,10 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.player.Inventory
+import host.bisquit.space.machine.MachineTank
+import net.minecraft.client.Minecraft
+import net.minecraft.client.renderer.texture.TextureAtlas
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions
 
 fun guiTexture(name: String): ResourceLocation = BisquitSpace.id("textures/gui/$name.png")
 
@@ -91,6 +95,32 @@ abstract class MachineScreen<T : MachineBlockEntity>(
 
     /** The hint on the battery slot whose top-left pixel is at ([x], [y]). */
     protected fun batteryInfo(x: Int, y: Int) = info(x - 1, y - 1, 18, 18) { listOf(gui("battery_slot.0"), gui("battery_slot.1")) }
+
+    /** A fluid-textured gauge growing in [fill]'s direction; reads the menu's full, synced fluid stack. */
+    protected fun fluidGauge(x: Int, y: Int, width: Int, height: Int, tank: MachineTank = checkNotNull(machine.fluidTank), fill: Fill = Fill.UP) {
+        add(object : ScreenElement {
+            override fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
+                val fluid = tank.fluid
+                if (fluid.isEmpty) return
+                val extension = IClientFluidTypeExtensions.of(fluid.fluid)
+                val still = extension.getStillTexture(fluid) ?: return
+                val sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(still)
+                val tint = extension.getTintColor(fluid)
+                val fraction = (fluid.amount.toFloat() / tank.capacity).coerceIn(0f, 1f)
+                val filledWidth = if (fill == Fill.RIGHT) (width * fraction).toInt() else width
+                val filledHeight = if (fill == Fill.UP) (height * fraction).toInt() else height
+                if (filledWidth == 0 || filledHeight == 0) return
+                graphics.setColor((tint shr 16 and 255) / 255f, (tint shr 8 and 255) / 255f, (tint and 255) / 255f, (tint ushr 24) / 255f)
+                graphics.blit(left + x, top + y + height - filledHeight, 0, filledWidth, filledHeight, sprite)
+                graphics.setColor(1f, 1f, 1f, 1f)
+            }
+
+            override fun tooltip(mouseX: Int, mouseY: Int): List<Component>? =
+                if (mouseX - x in 0 until width && mouseY - y in 0 until height) listOf(
+                    tank.fluid.hoverName, Component.literal("${tank.fluidAmount} / ${tank.capacity} mB"),
+                ) else null
+        })
+    }
 
     /** The button that toggles [MachineBlockEntity.disabled]; [label] is read every frame. */
     protected fun disableButton(x: Int, y: Int, width: Int = 76, height: Int = 20, label: () -> Component = ::disableLabel) {

@@ -1,0 +1,194 @@
+package host.bisquit.space.oxygen
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.energy.EnergyBuffer
+import host.bisquit.space.energy.gj
+import host.bisquit.space.fluid.CanisterItem
+import host.bisquit.space.fluid.SpaceFluids
+import host.bisquit.space.machine.Face
+import host.bisquit.space.machine.MachineBlockEntity
+import host.bisquit.space.machine.MachineFamily
+import host.bisquit.space.machine.MachineSlot
+import host.bisquit.space.machine.batterySlot
+import host.bisquit.space.machine.gui
+import host.bisquit.space.player.GearSlot
+import host.bisquit.space.survival.Protection
+import net.minecraft.core.BlockPos
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.tags.BlockTags
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.block.CropBlock
+import net.minecraft.world.level.block.entity.BlockEntityType
+import net.minecraft.world.level.block.state.BlockState
+import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+
+object OxygenMachines : MachineFamily() {
+    val COLLECTOR = blockEntity("oxygen_collector", ::OxygenCollector)
+    val COMPRESSOR = blockEntity("oxygen_compressor", { pos, state -> OxygenProcessor(pos, state, false) })
+    val DECOMPRESSOR = blockEntity("oxygen_decompressor", { pos, state -> OxygenProcessor(pos, state, true) })
+    val STORAGE = blockEntity("oxygen_storage_module", { pos, state -> OxygenStorage(pos, state, false) })
+    val ADVANCED_STORAGE = blockEntity("advanced_oxygen_storage_module", { pos, state -> OxygenStorage(pos, state, true) })
+    val DISTRIBUTOR = blockEntity("oxygen_distributor", ::OxygenDistributor)
+    val SEALER = blockEntity("oxygen_sealer", ::OxygenSealer)
+    val AIR_LOCK = blockEntity("air_lock_controller", ::AirLockController)
+
+    val COLLECTOR_MENU = menu<OxygenCollector>("oxygen_collector") { slot(0, 32, 22); playerInventory(99) }
+    val PROCESSOR_MENU = menu<OxygenProcessor>("oxygen_compressor") {
+        slot(0, 133, 66)
+        slot(1, if (machine.decompress) 32 else 47, 22)
+        if (!machine.decompress) slot(2, 17, 22)
+        playerInventory(99)
+    }
+    val STORAGE_MENU = menu<OxygenStorage>("oxygen_storage_module") { slot(0, 17, 22); playerInventory() }
+    val DISTRIBUTOR_MENU = menu<OxygenDistributor>("oxygen_distributor") { slot(0, 47, 22); slot(1, 17, 22); playerInventory(99) }
+    val SEALER_MENU = menu<OxygenSealer>("oxygen_sealer") { slot(0, 33, 22); slot(1, 10, 22); slot(2, 56, 22); playerInventory(119) }
+    val AIR_LOCK_MENU = menu<AirLockController>("air_lock_controller") {}
+}
+
+/** Oxygen is measured in mB, with the same units used by tank-item durability. */
+abstract class OxygenMachine(type: BlockEntityType<*>, pos: BlockPos, state: BlockState, capacity: Int) : MachineBlockEntity(type, pos, state) {
+    final override val fluidTank = tank(capacity) { it.fluid.isSame(SpaceFluids.OXYGEN.source.get()) }
+    override val fluidInputs = setOf(Face.RIGHT)
+    val oxygen get() = fluidTank.fluidAmount
+
+    protected fun addOxygen(amount: Int) = fluidTank.fill(FluidStack(SpaceFluids.OXYGEN.source, amount), FluidAction.EXECUTE)
+    protected fun useOxygen(amount: Int) = fluidTank.drain(amount, FluidAction.EXECUTE).amount
+
+    protected fun supply(slot: Int, rate: Int) {
+        val inventory = inventory ?: return
+        val stack = inventory[slot]
+        val amount = minOf(rate, fluidTank.space)
+        if (amount <= 0 || stack.isEmpty) return
+        if (stack.`is`(Protection.INFINITE_OXYGEN)) {
+            addOxygen(amount)
+            return
+        }
+        val handler = stack.getCapability(Capabilities.FluidHandler.ITEM) ?: return
+        val liquid = handler.drain(FluidStack(SpaceFluids.LIQUID_OXYGEN.source, (amount * LOX_RATIO).toInt()), FluidAction.EXECUTE)
+        if (!liquid.isEmpty) {
+            addOxygen((liquid.amount / LOX_RATIO).toInt())
+            inventory[slot] = handler.container
+        }
+    }
+
+    companion object {
+        private const val LOX_RATIO = 5f / 54f
+        fun isTank(stack: ItemStack) = GearSlot.LEFT_TANK.accepts(stack) && stack.isDamageableItem && !stack.`is`(Protection.INFINITE_OXYGEN)
+        fun isSupply(stack: ItemStack): Boolean {
+            val item = stack.item
+            return stack.`is`(Protection.INFINITE_OXYGEN) || item is CanisterItem && item.fluid === SpaceFluids.LIQUID_OXYGEN
+        }
+        fun supplySlot() = MachineSlot(::isSupply, extract = true, limit = 1)
+    }
+}
+
+class OxygenCollector(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMachines.COLLECTOR.get(), pos, state, 6000) {
+    override val energy = EnergyBuffer(gj(16000), gj(10))
+    override val energyInput = Face.LEFT
+    override val energyUsage get() = energy.maxExtract
+    override val batterySlot = 0
+    override val redstoneControl = false
+    override val inventory = slots(batterySlot())
+    override val fluidInputs = emptySet<Face>()
+    override val fluidOutputs = setOf(Face.RIGHT)
+    override val fluidOutputRate = 500
+    override val menuType = OxygenMachines.COLLECTOR_MENU
+    var collected by saved(0f)
+
+    override fun shouldUseEnergy() = oxygen > 0 && fluidTank.space > 0
+
+    override fun tick() {
+        val world = level ?: return
+        if (world.random.nextInt(10) != 0) return
+        if (!hasEnoughEnergyToRun) {
+            collected = 0f
+            return
+        }
+        val amount = if (Breathability.atmosphereBreathable(world, worldPosition.center)) 93 else plantOxygen()
+        collected = amount / 10f
+        addOxygen(amount)
+    }
+
+    internal fun plantOxygen(): Int {
+        val world = level ?: return 0
+        return BlockPos.betweenClosed(worldPosition.offset(-5, -5, -5), worldPosition.offset(5, 5, 5)).count { pos ->
+            !world.isOutsideBuildHeight(pos) && world.hasChunkAt(pos) && world.getBlockState(pos).let {
+                it.`is`(BlockTags.LEAVES) || it.`is`(BlockTags.CROPS) || it.block is CropBlock
+            }
+        }.let { (it * .75f).toInt() }
+    }
+
+    fun oxygenStatus() = status(gui("status.active"), if (collected == 0f) gui("oxygen.missing_leaves") else null)
+}
+
+class OxygenStorage(pos: BlockPos, state: BlockState, val advanced: Boolean) :
+    OxygenMachine(if (advanced) OxygenMachines.ADVANCED_STORAGE.get() else OxygenMachines.STORAGE.get(), pos, state, if (advanced) 240000 else 60000) {
+    override val fluidInputs = setOf(Face.LEFT)
+    override val fluidOutputs = setOf(Face.RIGHT)
+    override val fluidOutputRate = if (advanced) 600 else 500
+    override val inventory = slots(supplySlot())
+    override val menuType = OxygenMachines.STORAGE_MENU
+
+    override fun tick() {
+        supply(0, 100)
+        val fill = (oxygen.toLong() * 16 / (fluidTank.capacity - 40)).toInt().coerceIn(0, 16)
+        if (blockState.getValue(OxygenStorageBlock.FILL) != fill) {
+            level?.setBlock(worldPosition, blockState.setValue(OxygenStorageBlock.FILL, fill), 2)
+        }
+    }
+}
+
+/** Fills tanks by two units a tick, or with [decompress] recovers one unit a tick. */
+class OxygenProcessor(pos: BlockPos, state: BlockState, val decompress: Boolean) :
+    OxygenMachine(if (decompress) OxygenMachines.DECOMPRESSOR.get() else OxygenMachines.COMPRESSOR.get(), pos, state, 1200) {
+    override val energy = EnergyBuffer(gj(16000), gj(if (decompress) 10 else 15))
+    override val energyInput = Face.LEFT
+    override val energyUsage get() = energy.maxExtract
+    override val batterySlot = 1
+    override val inventory = if (decompress) slots(tankSlot(), batterySlot(1)) else slots(tankSlot(), batterySlot(1), supplySlot())
+    override val fluidInputs = if (decompress) emptySet() else setOf(Face.RIGHT)
+    override val fluidOutputs = if (decompress) setOf(Face.RIGHT) else emptySet()
+    override val fluidOutputRate = if (decompress) 100 else 0
+    override val menuType = OxygenMachines.PROCESSOR_MENU
+
+    private fun tankSlot() = MachineSlot(
+        mayPlace = { isTank(it) || decompress && it.`is`(Protection.INFINITE_OXYGEN) },
+        insert = { if (decompress) isTank(it) && it.damageValue < it.maxDamage else isTank(it) && it.damageValue > 0 },
+        extract = true, limit = 1,
+    )
+
+    private fun canTransfer(): Boolean {
+        val stack = inventory[0]
+        return if (decompress) fluidTank.space > 0 && (isTank(stack) && stack.damageValue < stack.maxDamage || stack.`is`(Protection.INFINITE_OXYGEN))
+        else oxygen > 0 && isTank(stack) && stack.damageValue > 0
+    }
+
+    override fun shouldUseEnergy() = !disabled && canTransfer()
+
+    override fun tick() {
+        if (!decompress) supply(2, 40)
+        if (disabled || !hasEnoughEnergyToRun || !canTransfer()) return
+        val stack = inventory[0].copy()
+        if (decompress) {
+            if (!stack.`is`(Protection.INFINITE_OXYGEN)) stack.damageValue += 1
+            addOxygen(1)
+        } else {
+            val transferred = minOf(2, oxygen, stack.damageValue)
+            stack.damageValue -= transferred
+            useOxygen(transferred)
+        }
+        inventory[0] = stack
+    }
+
+    fun oxygenStatus() = status(gui("status.active"), when {
+        inventory[0].isEmpty -> gui("oxygen.missing_tank")
+        !decompress && inventory[0].damageValue == 0 -> gui("oxygen.tank_full")
+        decompress && !canTransfer() -> gui("oxygen.tank_empty")
+        !decompress && oxygen == 0 -> gui("oxygen.missing_oxygen")
+        else -> null
+    })
+}
+
+internal fun oxygenBlock(id: String) = BuiltInRegistries.BLOCK.get(BisquitSpace.id(id))

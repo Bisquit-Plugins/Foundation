@@ -519,11 +519,7 @@
       "source": "galacticraftcore:machine2",
       "meta": 8,
       "class": "BlockMachine2",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "deconstructor",
@@ -563,55 +559,35 @@
       "source": "galacticraftcore:distributor",
       "meta": 0,
       "class": "BlockOxygenDistributor",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_collector",
       "source": "galacticraftcore:collector",
       "meta": 0,
       "class": "BlockOxygenCollector",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_compressor",
       "source": "galacticraftcore:oxygen_compressor",
       "meta": 0,
       "class": "BlockOxygenCompressor",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_decompressor",
       "source": "galacticraftcore:oxygen_compressor",
       "meta": 4,
       "class": "BlockOxygenCompressor",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_sealer",
       "source": "galacticraftcore:sealer",
       "meta": 0,
       "class": "BlockOxygenSealer",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "refinery",
@@ -721,10 +697,7 @@
       "source": "galacticraftcore:oxygen_detector",
       "meta": 0,
       "class": "BlockOxygenDetector",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "communications_dish",
@@ -820,21 +793,14 @@
       "source": "galacticraftcore:air_lock_frame",
       "meta": 0,
       "class": "BlockAirLockFrame",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "air_lock_controller",
       "source": "galacticraftcore:air_lock_frame",
       "meta": 1,
       "class": "BlockAirLockFrame",
-      "todo": [
-        "block_entity",
-        "behavior",
-        "menu"
-      ]
+      "todo": []
     },
     {
       "id": "emergency_post",
@@ -907,9 +873,7 @@
       "source": "galacticraftcore:breatheable_air",
       "meta": 0,
       "class": "BlockBreathableAir",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "bright_air",
@@ -925,9 +889,7 @@
       "source": "galacticraftcore:bright_breathable_air",
       "meta": 0,
       "class": "BlockBrightBreathableAir",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "unlit_torch",
@@ -1022,9 +984,7 @@
       "source": "galacticraftcore:air_lock_seal",
       "meta": 0,
       "class": "BlockAirLockWall",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "pull_fluid_pipe",
