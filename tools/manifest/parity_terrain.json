@@ -2972,6 +2972,195 @@
       },
       "result": "fixed",
       "cause": "Surface providers used double GradientNoise instead of float Gradient, skipped the earlier noise constructors' random draws, and seeded crater noise independently. Surface generator also used a salted world seed. Remove biome-id seed salt and restore per-block Voronoi biome selection."
+    },
+    {
+      "body": "haumea",
+      "old_provider": "WorldProviderHaumea_WE",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 78.67154947916667,
+          "min": 57,
+          "max": 113,
+          "quartiles": [
+            64.0,
+            71.0,
+            96.0
+          ],
+          "p95": 105.0,
+          "slopes": {
+            "mean": 1.7041997354497354,
+            "min": 0,
+            "max": 17,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 6.0
+          },
+          "biomes": {
+            "haumea_ice_hills": 0.3777669270833333,
+            "haumea_plains": 0.6222330729166666
+          }
+        },
+        "new": {
+          "mean": 71.73234049479167,
+          "min": 57,
+          "max": 109,
+          "quartiles": [
+            63.0,
+            65.0,
+            75.0
+          ],
+          "p95": 101.0,
+          "slopes": {
+            "mean": 1.2331762566137565,
+            "min": 0,
+            "max": 16,
+            "quartiles": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "p95": 4.0
+          },
+          "biomes": {
+            "haumea_ice_hills": 0.20979817708333334,
+            "haumea_plains": 0.7902018229166666
+          }
+        },
+        "mean_absolute_difference": 15.872314453125,
+        "largest_difference": 49,
+        "differing_columns": 11722,
+        "biome_agreement": 0.5948893229166666,
+        "largest_biome_share_difference": 0.16796875
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 78.67154947916667,
+          "min": 57,
+          "max": 113,
+          "quartiles": [
+            64.0,
+            71.0,
+            96.0
+          ],
+          "p95": 105.0,
+          "slopes": {
+            "mean": 1.7041997354497354,
+            "min": 0,
+            "max": 17,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 6.0
+          },
+          "biomes": {
+            "haumea_ice_hills": 0.3777669270833333,
+            "haumea_plains": 0.6222330729166666
+          }
+        },
+        "new": {
+          "mean": 78.67154947916667,
+          "min": 57,
+          "max": 113,
+          "quartiles": [
+            64.0,
+            71.0,
+            96.0
+          ],
+          "p95": 105.0,
+          "slopes": {
+            "mean": 1.7041997354497354,
+            "min": 0,
+            "max": 17,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 6.0
+          },
+          "biomes": {
+            "haumea_ice_hills": 0.3777669270833333,
+            "haumea_plains": 0.6222330729166666
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 77.17716471354167,
+            "min": 50,
+            "max": 113,
+            "quartiles": [
+              63.0,
+              70.0,
+              95.0
+            ],
+            "p95": 104.0,
+            "slopes": {
+              "mean": 1.828083664021164,
+              "min": 0,
+              "max": 18,
+              "quartiles": [
+                1.0,
+                1.0,
+                2.0
+              ],
+              "p95": 6.0
+            },
+            "biomes": {
+              "haumea_ice_hills": 0.3777669270833333,
+              "haumea_plains": 0.6222330729166666
+            }
+          },
+          "new": {
+            "mean": 77.17716471354167,
+            "min": 50,
+            "max": 113,
+            "quartiles": [
+              63.0,
+              70.0,
+              95.0
+            ],
+            "p95": 104.0,
+            "slopes": {
+              "mean": 1.828083664021164,
+              "min": 0,
+              "max": 18,
+              "quartiles": [
+                1.0,
+                1.0,
+                2.0
+              ],
+              "p95": 6.0
+            },
+            "biomes": {
+              "haumea_ice_hills": 0.3777669270833333,
+              "haumea_plains": 0.6222330729166666
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
     }
   ]
 }
