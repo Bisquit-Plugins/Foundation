@@ -109,6 +109,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         if (stack.count == original.count) return ItemStack.EMPTY
         if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
         slot.onTake(player, original.copyWithCount(original.count - stack.count))
+        if (index == resultIndex && !stack.isEmpty) player.drop(stack, false)
         return original
     }
 
