@@ -45,7 +45,8 @@ internal object FreefallClient {
             input.forwardImpulse *= 0.5f
             input.leftImpulse *= 0.5f
         }
-        if (!player.abilities.flying) input.jumping = false
+        if (player.abilities.flying) return
+        input.jumping = false
         input.shiftKeyDown = state.crouches(controls.sneak)
     }
 
