@@ -19,6 +19,7 @@ rm -rf "$SAVE" run/crash-reports
 mkdir -p run/saves
 cp -R run/world "$SAVE"
 rm -f "$SAVE/session.lock"
+python3 tools/confirm_experimental.py "$SAVE"
 
 # Skip the first-run screens, keep ticking when the window loses focus, and fill the screen so that
 # screenshots show only the game.

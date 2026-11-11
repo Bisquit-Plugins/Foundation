@@ -141,22 +141,14 @@
       "source": "galacticraftplanets:miner_base",
       "meta": 0,
       "class": "BlockMinerBase",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "miner_base_full",
       "source": "galacticraftplanets:miner_base_full",
       "meta": 0,
       "class": "BlockMinerBaseFull",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "space_wart",
@@ -285,11 +277,7 @@
       "source": "galacticraftplanets:astro_miner",
       "meta": 0,
       "class": "ItemAstroMiner",
-      "todo": [
-        "entity",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "tier_3_rocket",
