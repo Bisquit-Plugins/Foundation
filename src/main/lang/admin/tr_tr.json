@@ -1,0 +1,14 @@
+{
+  "command.gcastrominer.count": "%s adlı kişinin Astro Madenci Makinesi adeti: %s",
+  "commands.dimensionteleport": "%s şu atmosfere gönderildi%s",
+  "config.bisquitspace.boss.healthMultiplier": "Zindan Bosu Can Değiştirici",
+  "config.bisquitspace.display.disableRocketParticles": "Rokettin Partiküllerini Gizle",
+  "config.bisquitspace.miner.maximumAstroMiners": "Oyuncu Başına Düşen Maksimum Astro Maden Makinesi",
+  "config.bisquitspace.oxygen.suffocationCooldown": "Boğulma Beklemesi",
+  "config.bisquitspace.oxygen.suffocationDamage": "Boğulma Hasarı",
+  "config.bisquitspace.rocket.disableExplosion": "Roket Patlamasını Kapat",
+  "config.bisquitspace.rocket.fuelFactor": "Roket Yakıt Faktörü",
+  "config.bisquitspace.world.disableMoonVillageGeneration": "Ayda Köy Yaratmasını Kapat",
+  "config.bisquitspace.world.meteorBlockDamageEnabled": "Meteor Bloğunun Hasar Alması",
+  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Yaratma Derecesi"
+}

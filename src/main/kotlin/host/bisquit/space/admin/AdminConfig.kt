@@ -1,0 +1,51 @@
+package host.bisquit.space.admin
+
+import net.neoforged.neoforge.common.ModConfigSpec
+
+/** Gameplay values are world-specific and synced by NeoForge; display values stay on the client. */
+object AdminConfig {
+    private val server = ModConfigSpec.Builder()
+    val disableMoonVillages = server.comment("If true, moon villages will not generate.").translation("config.bisquitspace.world.disableMoonVillageGeneration")
+        .define("world.disableMoonVillageGeneration", false)
+    val disableRocketExplosion = server.comment("Spaceships will not explode on contact if set to true.").translation("config.bisquitspace.rocket.disableExplosion")
+        .define("rocket.disableExplosion", false)
+    val suffocationCooldown = server.comment("Lower/Raise this value to change time between suffocation damage ticks (allowed range 50-250)").translation("config.bisquitspace.oxygen.suffocationCooldown")
+        .defineInRange("oxygen.suffocationCooldown", 100, 50, 250)
+    val suffocationDamage = server.comment("Change this value to modify the damage taken per suffocation tick").translation("config.bisquitspace.oxygen.suffocationDamage")
+        .defineInRange("oxygen.suffocationDamage", 2, 0, 1000)
+    val bossHealthMultiplier = server.comment("Change this if you wish to balance the mod (if you have more powerful weapon mods).").translation("config.bisquitspace.boss.healthMultiplier")
+        .defineInRange("boss.healthMultiplier", 1.0, 0.01, 1000.0)
+    val rocketFuelFactor = server.comment("The normal factor is 1.  Increase this to 2 - 5 if other mods with a lot of oil (e.g. BuildCraft) are installed to increase GC rocket fuel requirement.").translation("config.bisquitspace.rocket.fuelFactor")
+        .defineInRange("rocket.fuelFactor", 1, 1, 5)
+    val meteorSpawnMultiplier = server.comment("Set to a value between 0.0 and 1.0 to decrease meteor spawn chance (all dimensions).").translation("config.bisquitspace.world.meteorSpawnModifier")
+        .defineInRange("world.meteorSpawnModifier", 1.0, 0.00, 1.0)
+    val meteorBlockDamage = server.comment("Set to false to stop meteors from breaking blocks on contact.").translation("config.bisquitspace.world.meteorBlockDamageEnabled")
+        .define("world.meteorBlockDamageEnabled", true)
+    val minerLimit = server.comment("Maximum number of Astro Miners each player is allowed to have active (default 6).").translation("config.bisquitspace.miner.maximumAstroMiners")
+        .defineInRange("miner.maximumAstroMiners", 6, 0, 10000)
+    val thermalEnabled = server.comment("Enable/Disable advanced thermal system on celestial bodies.").translation("config.bisquitspace.survival.enableAdvancedThermalSystem")
+        .define("survival.enableAdvancedThermalSystem", true)
+    val radiationEnabled = server.comment("Enable/Disable solar radiation system.").translation("config.bisquitspace.survival.enableRadiationSystem")
+        .define("survival.enableRadiationSystem", true)
+    val pressureEnabled = server.comment("Enable/Disable atmosphere pressure system.").translation("config.bisquitspace.survival.enablePressureSystem")
+        .define("survival.enablePressureSystem", true)
+    val oxygenRecharge = server.comment("Amount recharge per tick for Oxygen Tank Tier EPP").translation("config.bisquitspace.oxygen.rechargeOxygenTankTierEPP")
+        .defineInRange("oxygen.rechargeOxygenTankTierEPP", 2, 0, 10000)
+    val rocketAssemblyTimeFactor = server.comment("Rocket Assembly craft speed factor").translation("config.bisquitspace.machines.rocketAssemblyTimeFactor")
+        .defineInRange("machines.rocketAssemblyTimeFactor", 1.0, 0.01, 1000.0)
+    val pressureDamageMultiplier = server.comment("Damage rate for atmosphere pressure on celestial bodies.").translation("config.bisquitspace.survival.atmospherePressureDamageRate")
+        .defineInRange("survival.atmospherePressureDamageRate", 1.0, 0.00, 1000.0)
+    val radiationDamageMultiplier = server.comment("Damage rate for solar radiation on celestial bodies.").translation("config.bisquitspace.survival.solarRadiationDamageRate")
+        .defineInRange("survival.solarRadiationDamageRate", 1.0, 0.00, 1000.0)
+    val SERVER_SPEC: ModConfigSpec = server.build()
+
+    private val client = ModConfigSpec.Builder()
+    val disableRocketParticles = client.comment("If you have FPS problems, setting this to true will help if rocket particles are in your sights").translation("config.bisquitspace.display.disableRocketParticles")
+        .define("display.disableRocketParticles", false)
+    val temperatureOffsetX = client.comment("Offset temperature panel position X.").translation("config.bisquitspace.display.temperatureOffsetX")
+        .defineInRange("display.temperatureOffsetX", 0, -10000, 10000)
+    val temperatureOffsetY = client.comment("Offset temperature panel position Y.").translation("config.bisquitspace.display.temperatureOffsetY")
+        .defineInRange("display.temperatureOffsetY", 0, -10000, 10000)
+    val CLIENT_SPEC: ModConfigSpec = client.build()
+
+}

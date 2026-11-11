@@ -1,5 +1,6 @@
 package host.bisquit.space.survival
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.gsmachine.isRadiationShielded
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.space.Environment
@@ -17,12 +18,12 @@ internal object PressureRules {
 
     /** Above 10 atmospheres unprotected players get dizzy, above 25 slow, above 35 blind, and above 45 crushed. */
     fun tick(player: Player, environment: Environment?) {
-        if (environment == null || player.tickCount % INTERVAL != 0 || exempt(player) || protectedFromPressure(player)) return
+        if (!AdminConfig.pressureEnabled.get() || environment == null || player.tickCount % INTERVAL != 0 || exempt(player) || protectedFromPressure(player)) return
         val pressure = environment.atmosphere.pressure
         if (pressure > 10) player.addEffect(MobEffectInstance(MobEffects.CONFUSION, 200))
         if (pressure > 35) player.addEffect(MobEffectInstance(MobEffects.BLINDNESS, 200))
         if (pressure > 25) player.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 280, 4))
-        if (pressure > 45) player.hurt(HazardDamage.PRESSURE, 2.5f)
+        if (pressure > 45) player.hurt(HazardDamage.PRESSURE, 2.5f * AdminConfig.pressureDamageMultiplier.get().toFloat())
     }
 }
 
@@ -39,7 +40,7 @@ internal object RadiationRules {
      * sickness. Elsewhere the level decays by one every [DECAY_INTERVAL] ticks.
      */
     fun tick(player: Player, environment: Environment?, state: SurvivalState): SurvivalState {
-        if (environment == null || exempt(player)) return state
+        if (!AdminConfig.radiationEnabled.get() || environment == null || exempt(player)) return state
         val radiation = state.radiation
         if (!environment.radiation) {
             return if (radiation > 0 && player.tickCount % DECAY_INTERVAL == 0) state.copy(radiation = radiation - 1) else state

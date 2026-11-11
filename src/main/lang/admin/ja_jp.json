@@ -1,0 +1,20 @@
+{
+  "command.gcastrominer.count": "%s のアストロ採掘機の数は %s 個です",
+  "commands.dimensionteleport": "%s が大気圏へ行った%s",
+  "commands.emergencykit": "%s は応急キットを渡された!",
+  "commands.gchouston.confirm.1": "こちら宇宙管制センター、もう一度言ってください。",
+  "commands.gchouston.confirm.2": "(任務を放棄するなら、確認のために再度 /gchouston を入力する)",
+  "commands.gchouston.fail": "/gchouston コマンドは宇宙空間orクリエイティブモードでのみ利用可能",
+  "commands.gchouston.noop": "他プレイヤーに /gchouston コマンドを使用できるのはオペレータ(権限)のみです",
+  "commands.gchouston.success": "OK、スタンバイ、 %s、 オーバーワールドのホーム地点にテレポートします。",
+  "config.bisquitspace.boss.healthMultiplier": "Dungeon Boss Health Modifier",
+  "config.bisquitspace.display.disableRocketParticles": "Disable Rocket Particles",
+  "config.bisquitspace.miner.maximumAstroMiners": "Maximum number of Astro Miners per player",
+  "config.bisquitspace.oxygen.suffocationCooldown": "Suffocation Cooldown",
+  "config.bisquitspace.oxygen.suffocationDamage": "Suffocation Damage",
+  "config.bisquitspace.rocket.disableExplosion": "Disable Rocket Explosions",
+  "config.bisquitspace.rocket.fuelFactor": "Rocket Fuel Factor",
+  "config.bisquitspace.world.disableMoonVillageGeneration": "Disable Moon Village Gen",
+  "config.bisquitspace.world.meteorBlockDamageEnabled": "Meteor Block Damage Enabled",
+  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Spawn Modifier"
+}

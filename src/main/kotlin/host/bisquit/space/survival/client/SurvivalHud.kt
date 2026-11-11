@@ -1,5 +1,6 @@
 package host.bisquit.space.survival.client
 
+import host.bisquit.space.admin.AdminConfig
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.BufferUploader
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
@@ -180,8 +181,8 @@ internal object SurvivalHud {
     }
 
     private fun View.temperaturePanel() {
-        val y = if (vacuum) 67f else 15.5f
-        val x = width - 72f
+        val y = (if (vacuum) 67f else 15.5f) + AdminConfig.temperatureOffsetY.get()
+        val x = width - 72f + AdminConfig.temperatureOffsetX.get()
         val modifier = environment.thermalModifier(player.level())
         val extreme = modifier > 2f || modifier < -1.2f
         val comfortable = state.air == Air.CONDITIONED || state.air == Air.BREATHABLE && !extreme

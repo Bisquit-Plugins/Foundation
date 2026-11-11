@@ -1,5 +1,6 @@
 package host.bisquit.space.survival
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.mob.Breathless
 import host.bisquit.space.oxygen.Air
 import host.bisquit.space.oxygen.Breathability
@@ -11,10 +12,10 @@ import net.minecraft.world.item.ItemStack
 
 internal object OxygenRules {
     const val DRAIN_INTERVAL = 9
-    const val SUFFOCATION_INTERVAL = 100
-    const val SUFFOCATION_DAMAGE = 2f
+    val SUFFOCATION_INTERVAL get() = AdminConfig.suffocationCooldown.get()
+    val SUFFOCATION_DAMAGE get() = AdminConfig.suffocationDamage.get().toFloat()
     private const val RECHARGE_INTERVAL = 10
-    private const val RECHARGE_AMOUNT = 2
+    private val RECHARGE_AMOUNT get() = AdminConfig.oxygenRecharge.get()
 
     /**
      * Outside breathable air a player drains one unit of oxygen every [DRAIN_INTERVAL] ticks, left tank

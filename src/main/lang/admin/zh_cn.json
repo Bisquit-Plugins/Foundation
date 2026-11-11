@@ -1,0 +1,20 @@
+{
+  "command.gcastrominer.count": "%s拥有%s个太空采矿机",
+  "commands.dimensionteleport": "%s被传送到%s附近",
+  "commands.emergencykit": "已给予%s应急设备",
+  "commands.gchouston.confirm.1": "这可是航天任务，要不要再试试？",
+  "commands.gchouston.confirm.2": "（若仍需放弃本次航天任务，请重新输入/gchouston以确认）",
+  "commands.gchouston.fail": "/gchouston指令只在太空或创造模式下生效。",
+  "commands.gchouston.noop": "仅管理员有权对其他玩家使用/gchouston指令。",
+  "commands.gchouston.success": "好的，%s同志，请不要移动，马上将你传送回地球的家中。",
+  "config.bisquitspace.boss.healthMultiplier": "调整地牢BOSS生命值",
+  "config.bisquitspace.display.disableRocketParticles": "关闭火箭粒子效果",
+  "config.bisquitspace.miner.maximumAstroMiners": "玩家太空采矿机数量上限",
+  "config.bisquitspace.oxygen.suffocationCooldown": "窒息间隔",
+  "config.bisquitspace.oxygen.suffocationDamage": "窒息伤害",
+  "config.bisquitspace.rocket.disableExplosion": "关闭火箭爆炸",
+  "config.bisquitspace.rocket.fuelFactor": "火箭燃料系数",
+  "config.bisquitspace.world.disableMoonVillageGeneration": "关闭月球村庄生成",
+  "config.bisquitspace.world.meteorBlockDamageEnabled": "陨石破坏地形",
+  "config.bisquitspace.world.meteorSpawnModifier": "陨石生成修改"
+}

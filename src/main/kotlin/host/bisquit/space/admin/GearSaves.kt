@@ -1,0 +1,54 @@
+package host.bisquit.space.admin
+
+import host.bisquit.space.player.GearInventory
+import host.bisquit.space.player.PlayerFeature
+import host.bisquit.space.player.PlayerGear
+import net.minecraft.core.HolderLookup
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.server.MinecraftServer
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.level.saveddata.SavedData
+import net.neoforged.neoforge.event.entity.player.PlayerEvent
+import java.util.Locale
+
+/** Saved gear survives disconnects and restarts. Offline restores are applied on the next login. */
+internal class GearSaves : SavedData() {
+    val inventories = mutableMapOf<String, CompoundTag>()
+    val held = mutableSetOf<String>()
+
+    fun save(player: ServerPlayer) {
+        val name = player.scoreboardName.lowercase(Locale.ROOT)
+        inventories[name] = GearInventory.Serializer.write(player.getData(PlayerFeature.gear), player.registryAccess())
+        held.add(name)
+        player.getData(PlayerFeature.gear).clearContent()
+        setDirty()
+    }
+
+    fun restore(player: ServerPlayer): Boolean {
+        val name = player.scoreboardName.lowercase(Locale.ROOT)
+        val saved = inventories.remove(name) ?: return false
+        held.remove(name)
+        player.setData(PlayerFeature.gear, GearInventory.Serializer.read(player, saved, player.registryAccess()))
+        PlayerGear.sync(player)
+        setDirty()
+        return true
+    }
+
+    override fun save(tag: CompoundTag, provider: HolderLookup.Provider) = tag.apply {
+        inventories.forEach { (name, inventory) -> put(name, inventory) }
+    }
+
+    companion object {
+        private val factory = Factory(::GearSaves, { tag, _ ->
+            GearSaves().apply { tag.allKeys.forEach { inventories[it] = tag.getCompound(it) } }
+        })
+
+        fun of(server: MinecraftServer): GearSaves = server.overworld().dataStorage.computeIfAbsent(factory, "bisquitspace_gear_saves")
+
+        fun onLogin(event: PlayerEvent.PlayerLoggedInEvent) {
+            val player = event.entity as? ServerPlayer ?: return
+            val saves = of(player.server)
+            if (player.scoreboardName.lowercase(Locale.ROOT) !in saves.held) saves.restore(player)
+        }
+    }
+}

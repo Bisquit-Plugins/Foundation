@@ -1,5 +1,6 @@
 package host.bisquit.space.gsmachine
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
@@ -91,7 +92,7 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
     )
     override val menuType = if (rocket) GsProcessing.ROCKET_MENU else GsProcessing.ASSEMBLER_MENU
     var progress by saved(0)
-    var processTime by saved(if (rocket) 3600 else 200)
+    var processTime by saved(if (rocket) (3600 * AdminConfig.rocketAssemblyTimeFactor.get()).toInt() else 200)
     private val recipes = RecipeManager.createCheck(if (rocket) GsRecipes.ROCKET_ASSEMBLING.get() else GsRecipes.ASSEMBLING.get())
     private val speed get() = (upgradeStart until upgradeStart + 4).count { inventory[it].isItem("module_speed") }
     private val efficiency get() = (upgradeStart until upgradeStart + 4).count { inventory[it].isItem("module_energy") }
@@ -107,7 +108,7 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
             return
         }
         if (!hasEnoughEnergyToRun) return
-        processTime = if (rocket) 3600 else 400 / (1 + energy.poweredByTier)
+        processTime = if (rocket) (3600 * AdminConfig.rocketAssemblyTimeFactor.get()).toInt() else 400 / (1 + energy.poweredByTier)
         progress += (if (rocket) 5 else 1) * (1 + speed)
         if (progress < processTime) return
         val recipe = recipe() ?: return

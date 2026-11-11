@@ -1,5 +1,6 @@
 package host.bisquit.space.rocket
 
+import host.bisquit.space.admin.AdminConfig
 import com.mojang.serialization.Codec
 import io.netty.buffer.ByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
@@ -29,7 +30,7 @@ data class RocketModel(val obj: String, val scale: Float, val offsetY: Float, va
  */
 enum class RocketTier(
     val tier: Int,
-    val fuelCapacity: Int,
+    private val baseFuelCapacity: Int,
     val width: Float,
     val height: Float,
     val pads: Set<PadKind>,
@@ -63,6 +64,8 @@ enum class RocketTier(
         RocketModel("tier5rocket", 0.8f, -0.15f, 180f), hasEngine = true),
     TIER_6(6, 4500, 2.2f, 11f, setOf(PadKind.ADVANCED), 2.75, 0.0, 2.5, 1.4, 2.0, 4, 2,
         Exhaust.Balls(listOf(0f, 90f, 180f, 270f), center = true), 3.2, RocketModel("tier6rocket", 0.8f, -0.2f, 180f), hasEngine = true);
+
+    val fuelCapacity get() = baseFuelCapacity * if (AdminConfig.SERVER_SPEC.isLoaded) AdminConfig.rocketFuelFactor.get() else AdminConfig.rocketFuelFactor.default
 
     fun accepts(pad: PadKind) = pad in pads
 }

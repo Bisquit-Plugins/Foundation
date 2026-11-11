@@ -1,0 +1,14 @@
+{
+  "command.gcastrominer.count": "Hráč %s má  %s těžebních souprav.",
+  "commands.dimensionteleport": "%s byl/a odeslán do atmosféry%s",
+  "config.bisquitspace.boss.healthMultiplier": "Modifikátor života (boss)",
+  "config.bisquitspace.display.disableRocketParticles": "Nezobrazovat částice z motoru rakety",
+  "config.bisquitspace.miner.maximumAstroMiners": "Maximální počet těžebních souprav na hráče",
+  "config.bisquitspace.oxygen.suffocationCooldown": "Čas do udušení",
+  "config.bisquitspace.oxygen.suffocationDamage": "Poškození dušením",
+  "config.bisquitspace.rocket.disableExplosion": "Vypnout exploze raket",
+  "config.bisquitspace.rocket.fuelFactor": "Účinnost raketového paliva",
+  "config.bisquitspace.world.disableMoonVillageGeneration": "Nevytvářet mimozemšťany",
+  "config.bisquitspace.world.meteorBlockDamageEnabled": "Meteor Block Damage Enabled",
+  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Spawn Modifier"
+}

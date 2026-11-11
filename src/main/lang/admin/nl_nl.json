@@ -1,0 +1,14 @@
+{
+  "command.gcastrominer.count": "De hoeveelheid ruimtemijners voor speler %s is %s",
+  "commands.dimensionteleport": "%s werd naar de atmosfeer gestuurd%s",
+  "config.bisquitspace.boss.healthMultiplier": "Kerker baas levens modifier",
+  "config.bisquitspace.display.disableRocketParticles": "Zet raketrook en vlammen uit",
+  "config.bisquitspace.miner.maximumAstroMiners": "Maximum number of Astro Miners per player",
+  "config.bisquitspace.oxygen.suffocationCooldown": "Tijd dat het duurt om te stikken",
+  "config.bisquitspace.oxygen.suffocationDamage": "schade dat stikken doet per keer",
+  "config.bisquitspace.rocket.disableExplosion": "Zet raketexplosies uit",
+  "config.bisquitspace.rocket.fuelFactor": "Raketbrandstof factor",
+  "config.bisquitspace.world.disableMoonVillageGeneration": "Zet maandorpen generatie op de maan uit",
+  "config.bisquitspace.world.meteorBlockDamageEnabled": "Meteorietenschade",
+  "config.bisquitspace.world.meteorSpawnModifier": "Hoeveel meteorieten spawnen"
+}
