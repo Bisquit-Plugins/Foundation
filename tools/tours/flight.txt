@@ -1,0 +1,69 @@
+# A tier 1 rocket from the overworld: pad, countdown, ignition, launch, climb out of the atmosphere, the travel map.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server time set 5000
+server forceload add -16 -16 15 15
+wait 20
+server fill -6 120 -6 6 120 6 minecraft:smooth_stone
+server fill -6 121 -6 6 140 6 minecraft:air
+server fill -1 121 -1 1 121 1 bisquitspace:landing_pad
+server tp @s 3.5 121 -4.5 30 10
+settle
+wait 40
+close
+chat clear
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank parachute=bisquitspace:red_parachute
+server summon bisquitspace:rocket 0.5 121.2 0.5 {Item:{id:"bisquitspace:tier_1_rocket",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}}}
+wait 10
+close
+hud off
+shot t1_pad
+hud on
+server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+wait 10
+shot t1_seated
+hold key.jump 4
+wait 40
+shot countdown_first
+camera back
+wait 100
+shot countdown_back
+wait 260
+shot launch_back
+wait 40
+camera first
+shot launch_hud
+wait 100
+shot climb_hud
+camera back
+wait 5
+shot climb_back
+wait 200
+camera first
+shot high_hud
+wait 100
+camera back
+shot high_back
+wait 100
+camera first
+shot higher_hud
+look 0 60
+wait 5
+shot higher_down
+wait 300
+shot space_hud
+camera back
+wait 5
+shot space_back
+wait 300
+shot map_travel
+wait 60
+click 43 98
+wait 10
+click 43 116
+wait 20
+mouse 0 0
+shot map_moon
+quit

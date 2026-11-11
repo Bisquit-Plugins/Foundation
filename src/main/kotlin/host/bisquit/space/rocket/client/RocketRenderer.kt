@@ -22,8 +22,11 @@ import org.joml.Vector3f
 
 /** Draws each tier's OBJ model turned by the rocket's yaw and pitch, shaking while it burns as in 1.12. */
 internal class RocketRenderer(context: EntityRendererProvider.Context) : EntityRenderer<RocketEntity>(context) {
+    private val tier1 = context.bakeLayer(Tier1RocketModel.LAYER)
+
     override fun render(rocket: RocketEntity, entityYaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
         val tier = rocket.tier
+        if (tier == RocketTier.TIER_1) return renderTier1(rocket, entityYaw, partialTick, pose, buffers, light)
         val model = tier.model
         shadowRadius = when (tier) { RocketTier.CARGO -> 0.5f; RocketTier.TIER_1 -> 0.9f; else -> 2f }
         pose.pushPose()
@@ -50,6 +53,24 @@ internal class RocketRenderer(context: EntityRendererProvider.Context) : EntityR
                 consumer.putBulkData(pose.last(), quad, if (red) 1f else 0f, if (red) 0f else 1f, 0f, 1f, light, OverlayTexture.NO_OVERLAY)
             }
         }
+        pose.popPose()
+        super.render(rocket, entityYaw, partialTick, pose, buffers, light)
+    }
+
+    /** The tier 1 rocket as RenderTier1Rocket drew it: raised 1.34, shaking about the base, the box model flipped into place. */
+    private fun renderTier1(rocket: RocketEntity, entityYaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
+        pose.pushPose()
+        pose.mulPose(Axis.YP.rotationDegrees(180f - Mth.lerp(partialTick, rocket.yRotO, rocket.yRot)))
+        pose.mulPose(Axis.ZP.rotationDegrees(-Mth.lerp(partialTick, rocket.xRotO, rocket.xRot)))
+        pose.translate(0f, 1.34f, 0f)
+        val roll = rocket.rollAmplitude.toFloat() - partialTick
+        if (roll > 0) {
+            val angle = Mth.sin(roll) * roll * (if (rocket.launched) (5 - rocket.countdown / 85) / 10f else 0.3f) * partialTick
+            pose.mulPose(Axis.XP.rotationDegrees(angle))
+            pose.mulPose(Axis.of(DIAGONAL).rotationDegrees(angle))
+        }
+        pose.scale(-1f, -1f, 1f)
+        tier1.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(Tier1RocketModel.TEXTURE)), light, OverlayTexture.NO_OVERLAY)
         pose.popPose()
         super.render(rocket, entityYaw, partialTick, pose, buffers, light)
     }
