@@ -1,0 +1,2252 @@
+{
+  "entities": [
+    {
+      "id": "meteor",
+      "source": "galacticraftcore:meteor",
+      "meta": 0,
+      "class": "EntityMeteor",
+      "todo": []
+    }
+  ],
+  "category_translation": "category records the old monster or creature list; old_list distinguishes water creatures. NeoForge add_spawns selects each entity type's 1.21.1 category, so squid use water_creature and the jungle ocelot uses creature despite its old monster-list entry.",
+  "biomes": [
+    {
+      "biome": "bisquitspace:asteroids",
+      "old_biome": "BiomeAsteroids",
+      "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/world/gen/BiomeAsteroids.java",
+      "origin": "resetMonsterListByMode(false), default challenge mode disabled",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 3000,
+          "min": 1,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 2000,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 1500,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 2000,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c1_highlands",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:barnarda_c1_hills",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:barnarda_c1_ice_mountains",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:barnarda_c1_lowlands",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:barnarda_c1_plains",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_beach",
+      "old_biome": "Barnarda_C_Beach",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_Beach.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_deep_ocean",
+      "old_biome": "Barnarda_C_DeepOcean",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_DeepOcean.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntitySquid",
+          "entity": "minecraft:squid",
+          "weight": 4,
+          "min": 1,
+          "max": 4,
+          "category": "creature",
+          "old_list": "water_creature"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_dunes",
+      "old_biome": "Barnarda_C_Dunes",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_Dunes.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityHusk",
+          "entity": "minecraft:husk",
+          "weight": 10,
+          "min": 1,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySpider",
+          "entity": "minecraft:spider",
+          "weight": 10,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySkeleton",
+          "entity": "minecraft:skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEnderman",
+          "entity": "minecraft:enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_forest",
+      "old_biome": "Barnarda_C_Forest",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_Forest.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntitySheep",
+          "entity": "minecraft:sheep",
+          "weight": 3,
+          "min": 3,
+          "max": 7,
+          "category": "creature"
+        },
+        {
+          "old_entity": "EntityChicken",
+          "entity": "minecraft:chicken",
+          "weight": 5,
+          "min": 3,
+          "max": 7,
+          "category": "creature"
+        },
+        {
+          "old_entity": "EntityPig",
+          "entity": "minecraft:pig",
+          "weight": 4,
+          "min": 3,
+          "max": 7,
+          "category": "creature"
+        },
+        {
+          "old_entity": "EntityZombie",
+          "entity": "minecraft:zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySpider",
+          "entity": "minecraft:spider",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySkeleton",
+          "entity": "minecraft:skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEnderman",
+          "entity": "minecraft:enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySquid",
+          "entity": "minecraft:squid",
+          "weight": 40,
+          "min": 1,
+          "max": 7,
+          "category": "creature",
+          "old_list": "water_creature"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_frozen_ocean",
+      "old_biome": "Barnarda_C_Ocean",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_Ocean.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntitySquid",
+          "entity": "minecraft:squid",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "creature",
+          "old_list": "water_creature"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_jungle",
+      "old_biome": "Barnarda_C_Jungle",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_Jungle.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityChicken",
+          "entity": "minecraft:chicken",
+          "weight": 10,
+          "min": 4,
+          "max": 4,
+          "category": "creature"
+        },
+        {
+          "old_entity": "EntityOcelot",
+          "entity": "minecraft:ocelot",
+          "weight": 2,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityZombie",
+          "entity": "minecraft:zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySpider",
+          "entity": "minecraft:spider",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySkeleton",
+          "entity": "minecraft:skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEnderman",
+          "entity": "minecraft:enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySquid",
+          "entity": "minecraft:squid",
+          "weight": 10,
+          "min": 1,
+          "max": 3,
+          "category": "creature",
+          "old_list": "water_creature"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_mountains_100",
+      "old_biome": "Barnarda_C_Mountains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_Mountains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityZombie",
+          "entity": "minecraft:zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySpider",
+          "entity": "minecraft:spider",
+          "weight": 10,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySkeleton",
+          "entity": "minecraft:skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEnderman",
+          "entity": "minecraft:enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityCow",
+          "entity": "minecraft:cow",
+          "weight": 4,
+          "min": 4,
+          "max": 4,
+          "category": "creature"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_mountains_100_inner",
+      "old_biome": "Barnarda_C_Mountains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_Mountains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityZombie",
+          "entity": "minecraft:zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySpider",
+          "entity": "minecraft:spider",
+          "weight": 10,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySkeleton",
+          "entity": "minecraft:skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEnderman",
+          "entity": "minecraft:enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityCow",
+          "entity": "minecraft:cow",
+          "weight": 4,
+          "min": 4,
+          "max": 4,
+          "category": "creature"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_mountains_180",
+      "old_biome": "Barnarda_C_Mountains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_Mountains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityZombie",
+          "entity": "minecraft:zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySpider",
+          "entity": "minecraft:spider",
+          "weight": 10,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySkeleton",
+          "entity": "minecraft:skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEnderman",
+          "entity": "minecraft:enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityCow",
+          "entity": "minecraft:cow",
+          "weight": 4,
+          "min": 4,
+          "max": 4,
+          "category": "creature"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_ocean",
+      "old_biome": "Barnarda_C_Ocean",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_Ocean.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntitySquid",
+          "entity": "minecraft:squid",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "creature",
+          "old_list": "water_creature"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_plains",
+      "old_biome": "Barnarda_C_Plains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_Plains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntitySheep",
+          "entity": "minecraft:sheep",
+          "weight": 4,
+          "min": 3,
+          "max": 7,
+          "category": "creature"
+        },
+        {
+          "old_entity": "EntityChicken",
+          "entity": "minecraft:chicken",
+          "weight": 4,
+          "min": 3,
+          "max": 7,
+          "category": "creature"
+        },
+        {
+          "old_entity": "EntityZombie",
+          "entity": "minecraft:zombie",
+          "weight": 10,
+          "min": 2,
+          "max": 6,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySpider",
+          "entity": "minecraft:spider",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySkeleton",
+          "entity": "minecraft:skeleton",
+          "weight": 10,
+          "min": 2,
+          "max": 6,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEnderman",
+          "entity": "minecraft:enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_river",
+      "old_biome": "Barnarda_C_River",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_River.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntitySquid",
+          "entity": "minecraft:squid",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "creature",
+          "old_list": "water_creature"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_snow_plains",
+      "old_biome": "Barnarda_C_SnowPlains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_SnowPlains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityCow",
+          "entity": "minecraft:cow",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "creature"
+        },
+        {
+          "old_entity": "EntityPolarBear",
+          "entity": "minecraft:polar_bear",
+          "weight": 10,
+          "min": 1,
+          "max": 3,
+          "category": "creature"
+        },
+        {
+          "old_entity": "EntityZombie",
+          "entity": "minecraft:zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySpider",
+          "entity": "minecraft:spider",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySkeleton",
+          "entity": "minecraft:skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEnderman",
+          "entity": "minecraft:enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:barnarda_c_swampland",
+      "old_biome": "Barnarda_C_Swampland",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_Swampland.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityPig",
+          "entity": "minecraft:pig",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "creature"
+        },
+        {
+          "old_entity": "EntityZombie",
+          "entity": "minecraft:zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySpider",
+          "entity": "minecraft:spider",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySkeleton",
+          "entity": "minecraft:skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntitySlime",
+          "entity": "minecraft:slime",
+          "weight": 10,
+          "min": 1,
+          "max": 1,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:callisto",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:ceres",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:enceladus_mountains",
+      "old_biome": "Enceladus_Mountains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/enceladus/world/gen/we/Enceladus_Mountains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:enceladus_plains",
+      "old_biome": "Enceladus_Plains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/enceladus/world/gen/we/Enceladus_Plains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:enceladus_ravine",
+      "old_biome": "Enceladus_Ravine",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/enceladus/world/gen/we/Enceladus_Ravine.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:europa_hill_plains",
+      "old_biome": "Europa_HillPlains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/europa/world/gen/we/Europa_HillPlains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:europa_plains",
+      "old_biome": "Europa_Plains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/europa/world/gen/we/Europa_Plains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:europa_ravine",
+      "old_biome": "Europa_Ravine",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/europa/world/gen/we/Europa_Ravine.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:europa_spikes",
+      "old_biome": "Europa_Spikes",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/europa/world/gen/we/Europa_Spikes.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:ganymede",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:haumea_ice_hills",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:haumea_plains",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:io",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:io_low_hills",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:io_low_plains",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:kuiper_belt",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:mars_high_plains",
+      "old_biome": "Mars_High_Plains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/mars/world/gen/we/Mars_High_Plains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:mars_highlands",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:mars_mountains",
+      "old_biome": "Mars_Mountains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/mars/world/gen/we/Mars_Mountains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:mars_plains",
+      "old_biome": "Mars_Plains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/mars/world/gen/we/Mars_Plains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:mercury",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:miranda",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:miranda_low_plains",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:miranda_mid_hills",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:moon",
+      "old_biome": "BiomeFlatMoon",
+      "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/world/gen/BiomeFlatMoon.java",
+      "origin": "CelestialBody mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:phobos",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:pluto",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:pluto_low_hills",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:pluto_low_plains",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:pluto_mid_plains",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:proxima_b_beach",
+      "old_biome": "Proxima_B_Beach",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/ACentauriSystem/planets/proxima_b/world/gen/we/Proxima_B_Beach.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:proxima_b_burnt_forest",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:proxima_b_ice_plains",
+      "old_biome": "Proxima_B_Ice_Plains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/ACentauriSystem/planets/proxima_b/world/gen/we/Proxima_B_Ice_Plains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:proxima_b_mountains",
+      "old_biome": "Proxima_B_Mountains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/ACentauriSystem/planets/proxima_b/world/gen/we/Proxima_B_Mountains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:proxima_b_ocean",
+      "old_biome": "Proxima_B_Ocean",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/ACentauriSystem/planets/proxima_b/world/gen/we/Proxima_B_Ocean.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:proxima_b_rocky_plains",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:tauceti_f_algae_forest",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:tauceti_f_deep_ocean",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:tauceti_f_ocean",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:tauceti_f_shelf",
+      "old_biome": "WE_BaseBiome",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java",
+      "origin": "World provider creates WE_BaseBiome without setBaseSpawn; constructor clears all lists",
+      "spawns": []
+    },
+    {
+      "biome": "bisquitspace:titan",
+      "old_biome": "ACBiomeGen",
+      "source": "AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world/gen/biome/ACBiomeGen.java",
+      "origin": "BodiesRegistry.setProviderData default mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:triton_mountains",
+      "old_biome": "Triton_Mountains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/triton/world/gen/we/Triton_Mountains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:triton_plains",
+      "old_biome": "Triton_Plains",
+      "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/triton/world/gen/we/Triton_Plains.java",
+      "origin": "WE_Biome clears all lists, then biome constructor adds its own entries",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 2,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedColdBlaze",
+          "entity": "bisquitspace:evolved_cold_blaze",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:venus_flat",
+      "old_biome": "BiomeGenFlatVenus",
+      "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/venus/world/gen/BiomeGenFlatVenus.java",
+      "origin": "VenusModule.planetVenus mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:venus_mountain",
+      "old_biome": "BiomeGenVenusMountain",
+      "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/venus/world/gen/BiomeGenVenusMountain.java",
+      "origin": "VenusModule.planetVenus mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:venus_valley",
+      "old_biome": "BiomeGenVenusValley",
+      "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/venus/world/gen/BiomeGenVenusValley.java",
+      "origin": "VenusModule.planetVenus mobInfo via BiomeGenBaseGC.initialiseMobLists",
+      "spawns": [
+        {
+          "old_entity": "EntityEvolvedZombie",
+          "entity": "bisquitspace:evolved_zombie",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSpider",
+          "entity": "bisquitspace:evolved_spider",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedSkeleton",
+          "entity": "bisquitspace:evolved_skeleton",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedCreeper",
+          "entity": "bisquitspace:evolved_creeper",
+          "weight": 8,
+          "min": 2,
+          "max": 3,
+          "category": "monster"
+        },
+        {
+          "old_entity": "EntityEvolvedEnderman",
+          "entity": "bisquitspace:evolved_enderman",
+          "weight": 10,
+          "min": 1,
+          "max": 4,
+          "category": "monster"
+        }
+      ]
+    }
+  ]
+}
