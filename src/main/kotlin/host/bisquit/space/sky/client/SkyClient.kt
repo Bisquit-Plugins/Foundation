@@ -68,7 +68,10 @@ object SkyClient {
         event.blue = (color.z.toFloat() - altitude).coerceIn(0f, 1f)
     }
 
-    /** Uses the exponential density's e-folding distance with Minecraft's linear fog shader. */
+    /**
+     * Approximates the old exponential fog with Minecraft's smoothstep fog: running it from half the e-folding
+     * distance before the camera to 2.5 times past it keeps the two curves within about 13% of each other.
+     */
     private fun fogDistance(event: ViewportEvent.RenderFog) {
         if (event.type != FogType.NONE) return
         val state = state(event) ?: return
@@ -78,8 +81,9 @@ object SkyClient {
         val light = state.level.getBrightness(LightLayer.SKY, event.camera.blockPosition.above())
         if (light < 12) density = if (light == 0) .001f else density / ((12 - light) * 2)
         if (state.camera.y > 0.0) density /= (state.camera.y / 30.0).toFloat()
-        event.nearPlaneDistance = 0f
-        event.farPlaneDistance = minOf(event.farPlaneDistance, 1f / density)
+        if (2.5f / density >= event.farPlaneDistance) return
+        event.nearPlaneDistance = -.5f / density
+        event.farPlaneDistance = 2.5f / density
         event.fogShape = FogShape.SPHERE
         event.isCanceled = true
     }

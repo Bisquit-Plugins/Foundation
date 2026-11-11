@@ -4,7 +4,8 @@
 # crashes and errors. Opens a game window and needs screen recording permission for the screenshots.
 #
 # usage: tools/client_tour.sh <tour file> [output directory]
-# Tour file lines:  "<second> <command>"  or  "<second> shot <name>"; '#' starts a comment.
+# Tour file lines:  "<second> <command>",  "<second> shot <name>"  or  "<second> input <cliclick commands>" (keys and
+# clicks in the game window, such as "kp:f5" or "m:960,600 c:."); '#' starts a comment.
 cd "$(dirname "$0")/.."
 TOUR="$1"
 OUT="${2:-build/tour}"
@@ -41,7 +42,8 @@ echo '{"values":["tour:tick"]}' >"$PACK/data/minecraft/tags/function/tick.json"
 {
     echo "scoreboard objectives add tour dummy"
     echo "execute if entity @a run scoreboard players add #t tour 1"
-    grep -vE '^\s*(#|$)' "$TOUR" | grep -vE '^[0-9]+ shot ' | while read -r second command; do
+    echo "execute if score #t tour matches 20 run say tour clock"
+    grep -vE '^\s*(#|$)' "$TOUR" | grep -vE '^[0-9]+ (shot|input) ' | while read -r second command; do
         echo "execute if score #t tour matches $((second * 20)) run $command"
     done
 } >"$PACK/data/tour/function/tick.mcfunction"
@@ -53,13 +55,25 @@ until grep -qE "joined the game|BUILD FAILED|Crash report saved|crashed" "$LOG" 
     sleep 2; waited=$((waited + 2))
     [ "$waited" -ge 600 ] && { echo "client did not reach the world in 10 minutes"; break; }
 done
-start=$(date +%s)
-grep -vE '^\s*(#|$)' "$TOUR" | grep -E '^[0-9]+ shot ' | sort -n | while read -r second _ name; do
+# Seconds in the tour count game time, which starts before the client shows the world: take the clock from the
+# message the tour function prints at second 1.
+waited=0
+until grep -qE "tour clock|Crash report saved|crashed" "$LOG" 2>/dev/null; do
+    sleep 0.2; waited=$((waited + 1))
+    [ "$waited" -ge 300 ] && break
+done
+start=$(( $(date +%s) - 1 ))
+grep -vE '^\s*(#|$)' "$TOUR" | grep -E '^[0-9]+ (shot|input) ' | sort -n | while read -r second action name; do
     while [ $(( $(date +%s) - start )) -lt "$second" ]; do
         grep -qE "Crash report saved|crashed" "$LOG" && break
         sleep 1
     done
-    screencapture -x "$OUT/$name.png" 2>/dev/null || echo "screenshot $name failed"
+    if [ "$action" = input ]; then
+        # shellcheck disable=SC2086
+        cliclick -w 50 $name || echo "input $name failed"
+    else
+        screencapture -x "$OUT/$name.png" 2>/dev/null || echo "screenshot $name failed"
+    fi
 done
 while [ $(( $(date +%s) - start )) -lt $((last + 5)) ]; do
     grep -qE "Crash report saved|crashed" "$LOG" && break
