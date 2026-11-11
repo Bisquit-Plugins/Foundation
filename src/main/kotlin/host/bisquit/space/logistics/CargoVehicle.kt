@@ -1,0 +1,49 @@
+package host.bisquit.space.logistics
+
+import host.bisquit.space.rocket.LandingPadBlockEntity
+import host.bisquit.space.rocket.PadKind
+import host.bisquit.space.vehicle.BuggyFuelingPad
+import host.bisquit.space.vehicle.BuggyFuelingPadEntity
+import host.bisquit.space.vehicle.VehicleFuelDock
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.world.Container
+import net.minecraft.world.level.Level
+import net.neoforged.neoforge.items.wrapper.InvWrapper
+
+/** A docked vehicle's cargo bay, shared by rockets and adapters for ground vehicles. */
+interface CargoVehicle {
+    val cargo: Container
+}
+
+internal fun adjacentPad(level: Level, pos: BlockPos): LandingPadBlockEntity? =
+    Direction.entries.firstNotNullOfOrNull { side ->
+        val next = pos.relative(side)
+        if (!level.hasChunkAt(next)) null
+        else PadKind.entries.firstNotNullOfOrNull { kind ->
+            kind.area(next).firstOrNull { level.hasChunkAt(it) && level.getBlockState(it).`is`(kind.full) }
+                ?.let { level.getBlockEntity(it) as? LandingPadBlockEntity }
+        }
+    }
+
+internal fun adjacentCargo(level: Level, pos: BlockPos): CargoVehicle? {
+    val pad = adjacentPad(level, pos)
+    pad?.dockedRocket?.let { return it }
+    val vehicle = pad?.dockedVehicle ?: Direction.entries.firstNotNullOfOrNull { side ->
+        val next = pos.relative(side)
+        if (!level.hasChunkAt(next)) return@firstNotNullOfOrNull null
+        val state = level.getBlockState(next)
+        val center = if (state.block is BuggyFuelingPad && state.getValue(BuggyFuelingPad.PART) != 0)
+            BuggyFuelingPad.center(next, state.getValue(BuggyFuelingPad.PART)) else next
+        if (!level.hasChunkAt(center)) return@firstNotNullOfOrNull null
+        val dock = level.getBlockEntity(center) as? VehicleFuelDock
+        if (dock is BuggyFuelingPadEntity && !dock.complete()) null else dock?.dockedVehicle
+    } ?: return null
+    return object : CargoVehicle { override val cargo get() = vehicle.cargo }
+}
+
+internal val CargoVehicle.handler get() = InvWrapper(cargo)
+internal val CargoVehicle.cargoFull get() = (0 until cargo.containerSize).all {
+    val stack = cargo.getItem(it)
+    !stack.isEmpty && stack.count >= minOf(stack.maxStackSize, cargo.maxStackSize)
+}
