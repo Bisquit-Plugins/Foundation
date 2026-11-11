@@ -11,7 +11,7 @@ import kotlin.math.cos
  * cells laid out symmetrically around the origin. [sample] sums octaves the way [Noise] describes.
  */
 class EngineNoise(seed: Long) {
-    private val base = seed * 17 + 514
+    private val base = Math.pow(seed.toDouble(), 11.0).toLong() * 17 + 514
 
     fun sample(noise: Noise, x: Double, z: Double): Double {
         var result = 0.0
