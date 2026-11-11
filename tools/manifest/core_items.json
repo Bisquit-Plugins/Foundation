@@ -111,10 +111,7 @@
       "source": "galacticraftcore:basic_item",
       "meta": 19,
       "class": "ItemBasic",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "ambient_thermal_controller",
@@ -408,28 +405,21 @@
       "source": "galacticraftcore:sensor_glasses",
       "meta": 0,
       "class": "ItemSensorGlasses",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_mask",
       "source": "galacticraftcore:oxygen_mask",
       "meta": 0,
       "class": "ItemOxygenMask",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_gear",
       "source": "galacticraftcore:oxygen_gear",
       "meta": 0,
       "class": "ItemOxygenGear",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "light_oxygen_tank",
@@ -437,8 +427,6 @@
       "meta": 0,
       "class": "ItemOxygenTank",
       "todo": [
-        "fluid",
-        "renderer",
         "model"
       ]
     },
@@ -448,8 +436,6 @@
       "meta": 0,
       "class": "ItemOxygenTank",
       "todo": [
-        "fluid",
-        "renderer",
         "model"
       ]
     },
@@ -459,8 +445,6 @@
       "meta": 0,
       "class": "ItemOxygenTank",
       "todo": [
-        "fluid",
-        "renderer",
         "model"
       ]
     },
@@ -469,56 +453,42 @@
       "source": "galacticraftcore:infinite_oxygen",
       "meta": 0,
       "class": "ItemCanisterOxygenInfinite",
-      "todo": [
-        "fluid"
-      ]
+      "todo": []
     },
     {
       "id": "standard_wrench",
       "source": "galacticraftcore:standard_wrench",
       "meta": 0,
       "class": "ItemUniversalWrench",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "oil_canister",
       "source": "galacticraftcore:oil_canister_partial",
       "meta": 0,
       "class": "ItemOilCanister",
-      "todo": [
-        "behavior",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "fuel_canister",
       "source": "galacticraftcore:fuel_canister_partial",
       "meta": 0,
       "class": "ItemFuelCanister",
-      "todo": [
-        "behavior",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "oil_bucket",
       "source": "galacticraftcore:bucket_oil",
       "meta": 0,
       "class": "ItemBucketGC",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "fuel_bucket",
       "source": "galacticraftcore:bucket_fuel",
       "meta": 0,
       "class": "ItemBucketGC",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "battery",
@@ -532,9 +502,7 @@
       "source": "galacticraftcore:infinite_battery",
       "meta": 0,
       "class": "ItemBatteryInfinite",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "meteor_chunk",
@@ -555,48 +523,35 @@
       "source": "galacticraftcore:key",
       "meta": 0,
       "class": "ItemKey",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "buggy_schematic",
       "source": "galacticraftcore:schematic",
       "meta": 0,
       "class": "ItemSchematic",
-      "todo": [
-        "entity",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "tier_2_rocket_schematic",
       "source": "galacticraftcore:schematic",
       "meta": 1,
       "class": "ItemSchematic",
-      "todo": [
-        "entity",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "prelaunch_checklist",
       "source": "galacticraftcore:prelaunch_checklist",
       "meta": 0,
       "class": "ItemPreLaunchChecklist",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "dungeon_finder",
       "source": "galacticraftcore:dungeonfinder",
       "meta": 0,
       "class": "ItemBase",
-      "todo": [
-        "behavior",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "emergency_kit",
@@ -680,160 +635,112 @@
       "source": "galacticraftcore:parachute",
       "meta": 0,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "black_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 1,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "light_blue_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 2,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "lime_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 3,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "brown_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 4,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "blue_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 5,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "gray_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 6,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "green_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 7,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "light_gray_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 8,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "magenta_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 9,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "orange_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 10,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "pink_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 11,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "purple_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 12,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "red_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 13,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "cyan_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 14,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "yellow_parachute",
       "source": "galacticraftcore:parachute",
       "meta": 15,
       "class": "ItemParaChute",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     }
   ],
   "skipped": [

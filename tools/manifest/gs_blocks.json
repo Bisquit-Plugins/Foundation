@@ -117,9 +117,7 @@
       "source": "galaxyspace:radiation_stabiliser",
       "meta": 0,
       "class": "BlockRadiationStabiliser",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "modification_table",

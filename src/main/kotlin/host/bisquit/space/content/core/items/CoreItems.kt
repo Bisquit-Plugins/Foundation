@@ -62,7 +62,7 @@ object CoreItems : ContentModule("core_items") {
     val SOLAR_WAFER = item("solar_wafer", properties())
     val BASIC_WAFER = item("basic_wafer", properties())
     val ADVANCED_WAFER = item("advanced_wafer", properties())
-    val FREQUENCY_MODULE = item("frequency_module", properties(), Tab.GEAR)
+    val FREQUENCY_MODULE = item("frequency_module", Tab.GEAR) { host.bisquit.space.tool.FrequencyModuleItem(properties()) }
     val AMBIENT_THERMAL_CONTROLLER = item("ambient_thermal_controller", properties())
     val METEORIC_IRON_INGOT = item("meteoric_iron_ingot", properties())
     val COMPRESSED_METEORIC_IRON = item("compressed_meteoric_iron", properties())
@@ -125,7 +125,7 @@ object CoreItems : ContentModule("core_items") {
         CoreArmorItem(steelArmor, ArmorItem.Type.BOOTS, properties().durability(390), "steel_2")
     }
     val SENSOR_GLASSES = item("sensor_glasses", Tab.GEAR) {
-        CoreArmorItem(sensorArmor, ArmorItem.Type.HELMET, properties().durability(2200), "sensor_1")
+        host.bisquit.space.tool.SensorGlassesItem(sensorArmor, properties().durability(2200))
     }
 
     val OXYGEN_MASK = item("oxygen_mask", properties(), Tab.GEAR)
@@ -135,7 +135,7 @@ object CoreItems : ContentModule("core_items") {
     val HEAVY_OXYGEN_TANK = item("heavy_oxygen_tank", properties().durability(2700), Tab.GEAR)
     val INFINITE_OXYGEN = item("infinite_oxygen", properties().durability(1001)
         .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true), Tab.GEAR)
-    val STANDARD_WRENCH = item("standard_wrench", properties().durability(256), Tab.GEAR)
+    val STANDARD_WRENCH = item("standard_wrench", Tab.GEAR) { host.bisquit.space.tool.StandardWrenchItem(properties().durability(256)) }
     val OIL_CANISTER = item("oil_canister") { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.OIL, properties()) }
     val FUEL_CANISTER = item("fuel_canister") { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.FUEL, properties()) }
     val OIL_BUCKET = item("oil_bucket") { net.minecraft.world.item.BucketItem(host.bisquit.space.fluid.SpaceFluids.OIL.source.get(), properties().stacksTo(1).craftRemainder(Items.BUCKET)) }
@@ -148,8 +148,8 @@ object CoreItems : ContentModule("core_items") {
     val TIER_1_DUNGEON_KEY = item("tier_1_dungeon_key", properties().stacksTo(1))
     val BUGGY_SCHEMATIC = item("buggy_schematic", properties().stacksTo(1))
     val TIER_2_ROCKET_SCHEMATIC = item("tier_2_rocket_schematic", properties().stacksTo(1))
-    val PRELAUNCH_CHECKLIST = item("prelaunch_checklist", properties().stacksTo(1))
-    val DUNGEON_FINDER = item("dungeon_finder", properties())
+    val PRELAUNCH_CHECKLIST = item("prelaunch_checklist") { host.bisquit.space.tool.PrelaunchChecklistItem(properties().stacksTo(1)) }
+    val DUNGEON_FINDER = item("dungeon_finder") { host.bisquit.space.tool.DungeonFinderItem(properties()) }
     val EMERGENCY_KIT = item("emergency_kit") { host.bisquit.space.utility.EmergencyKitItem(properties().stacksTo(1)) }
     val FLAG = item("flag", Tab.GEAR) { host.bisquit.space.gadget.FlagItem(properties().stacksTo(1)) }
     val TIER_1_ROCKET = item("tier_1_rocket", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, properties = properties()) }

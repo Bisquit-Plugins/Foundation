@@ -1,0 +1,1269 @@
+{
+  "removed_flags": 126,
+  "remaining_flags": 77,
+  "remaining_entries": 52,
+  "removed": [
+    {
+      "manifest": "asteroids.json",
+      "id": "thermal_padding_helmet",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/GearLayers.kt and GearAppearance.kt: thermal layers and original tier textures."
+    },
+    {
+      "manifest": "asteroids.json",
+      "id": "thermal_padding_chestplate",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/GearLayers.kt and GearAppearance.kt: thermal layers and original tier textures."
+    },
+    {
+      "manifest": "asteroids.json",
+      "id": "thermal_padding_leggings",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/GearLayers.kt and GearAppearance.kt: thermal layers and original tier textures."
+    },
+    {
+      "manifest": "asteroids.json",
+      "id": "thermal_padding_boots",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/GearLayers.kt and GearAppearance.kt: thermal layers and original tier textures."
+    },
+    {
+      "manifest": "asteroids.json",
+      "id": "methane_canister",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "fluid/CanisterItem.kt, SpaceFluids.kt and corresponding BucketItem/CanisterItem content registrations."
+    },
+    {
+      "manifest": "asteroids.json",
+      "id": "liquid_oxygen_canister",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "fluid/CanisterItem.kt, SpaceFluids.kt and corresponding BucketItem/CanisterItem content registrations."
+    },
+    {
+      "manifest": "asteroids.json",
+      "id": "liquid_nitrogen_canister",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "fluid/CanisterItem.kt, SpaceFluids.kt and corresponding BucketItem/CanisterItem content registrations."
+    },
+    {
+      "manifest": "asteroids.json",
+      "id": "titanium_sword",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "tool/: registered item classes, payloads and focused ToolGameTests."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "bright_air",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "utility/ArcLamp.kt persists bright air positions and restores normal air when lighting is removed."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "unlit_torch",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "oxygen/OxygenTorches.kt, OxygenFeature.kt neighbor hooks and distributor/room sealing updates."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "unlit_wall_torch",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "oxygen/OxygenTorches.kt, OxygenFeature.kt neighbor hooks and distributor/room sealing updates."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "unlit_torch_lit",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "oxygen/OxygenTorches.kt, OxygenFeature.kt neighbor hooks and distributor/room sealing updates."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "unlit_wall_torch_lit",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "oxygen/OxygenTorches.kt, OxygenFeature.kt neighbor hooks and distributor/room sealing updates."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "frequency_module",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "tool/HandheldTools.kt, FrequencyModuleItem.kt and client/ToolClient.kt; player/client/render/GearLayers.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "sensor_glasses",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "tool/HandheldTools.kt, FrequencyModuleItem.kt and client/ToolClient.kt; player/client/render/GearLayers.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "oxygen_mask",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/GearLayers.kt and GearRenderers.kt: mask and oxygen gear layers."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "oxygen_gear",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/GearLayers.kt and GearRenderers.kt: mask and oxygen gear layers."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "light_oxygen_tank",
+      "flags": [
+        "fluid",
+        "renderer"
+      ],
+      "evidence": "survival/OxygenRules.kt, Protection.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "medium_oxygen_tank",
+      "flags": [
+        "fluid",
+        "renderer"
+      ],
+      "evidence": "survival/OxygenRules.kt, Protection.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "heavy_oxygen_tank",
+      "flags": [
+        "fluid",
+        "renderer"
+      ],
+      "evidence": "survival/OxygenRules.kt, Protection.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "infinite_oxygen",
+      "flags": [
+        "fluid"
+      ],
+      "evidence": "survival/Protection.kt and OxygenRules.kt: infinite oxygen supply tag and tank handling."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "standard_wrench",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "tool/: registered item classes, payloads and focused ToolGameTests."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "oil_canister",
+      "flags": [
+        "behavior",
+        "model"
+      ],
+      "evidence": "fluid/CanisterItem.kt; fluid/client/FluidClient.kt fill predicate; models/item/fluid/* and item overrides."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "fuel_canister",
+      "flags": [
+        "behavior",
+        "model"
+      ],
+      "evidence": "fluid/CanisterItem.kt; fluid/client/FluidClient.kt fill predicate; models/item/fluid/* and item overrides."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "oil_bucket",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "fluid/CanisterItem.kt, SpaceFluids.kt and corresponding BucketItem/CanisterItem content registrations."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "fuel_bucket",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "fluid/CanisterItem.kt, SpaceFluids.kt and corresponding BucketItem/CanisterItem content registrations."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "infinite_battery",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "energy/InfiniteBatteryItem.kt and EnergyFeature.kt: inexhaustible item energy capability."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "tier_1_dungeon_key",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "dungeon/DungeonTier.kt and DungeonChestBlock.kt: matching key checks and chest unlocking."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "buggy_schematic",
+      "flags": [
+        "entity",
+        "renderer"
+      ],
+      "evidence": "gadget/Schematics.kt and client/SchematicRenderer.kt; GadgetClient registers HangingSchematic renderer."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "tier_2_rocket_schematic",
+      "flags": [
+        "entity",
+        "renderer"
+      ],
+      "evidence": "gadget/Schematics.kt and client/SchematicRenderer.kt; GadgetClient registers HangingSchematic renderer."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "prelaunch_checklist",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "tool/: registered item classes, payloads and focused ToolGameTests."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "dungeon_finder",
+      "flags": [
+        "behavior",
+        "model"
+      ],
+      "evidence": "tool/DungeonFinderItem.kt and client/DungeonFinderRenderer.kt: structure locate payload and original 32-frame compass strip."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "black_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "light_blue_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "lime_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "brown_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "blue_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "gray_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "green_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "light_gray_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "magenta_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "orange_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "pink_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "purple_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "red_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "cyan_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "yellow_parachute",
+      "flags": [
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "world/travel/Parachutes.kt and Arrivals.kt; player/client/render/GearLayers.kt and GearAppearance.kt."
+    },
+    {
+      "manifest": "gs_blocks.json",
+      "id": "radiation_stabiliser",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "gsmachine/AreaMachines.kt: powered radiation field; survival/Protection.kt field protection."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "module_lander_1",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "Legacy ItemRocketModules has tooltips only. CraftingRecipesOverworld, SchematicTier2Recipe, SchematicConeRecipe, SchematicBodyRecipe and SlotRocketAssembly consume them as ingredients/licenses. Current recipes and gsmachine assembly consume the same ids."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "module_lander_2",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "Legacy ItemRocketModules has tooltips only. CraftingRecipesOverworld, SchematicTier2Recipe, SchematicConeRecipe, SchematicBodyRecipe and SlotRocketAssembly consume them as ingredients/licenses. Current recipes and gsmachine assembly consume the same ids."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "module_lander_3",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "Legacy ItemRocketModules has tooltips only. CraftingRecipesOverworld, SchematicTier2Recipe, SchematicConeRecipe, SchematicBodyRecipe and SlotRocketAssembly consume them as ingredients/licenses. Current recipes and gsmachine assembly consume the same ids."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "module_small_fuelcanister",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "Legacy ItemRocketModules has tooltips only. CraftingRecipesOverworld, SchematicTier2Recipe, SchematicConeRecipe, SchematicBodyRecipe and SlotRocketAssembly consume them as ingredients/licenses. Current recipes and gsmachine assembly consume the same ids."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "license_t4",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "Legacy ItemRocketModules has tooltips only. CraftingRecipesOverworld, SchematicTier2Recipe, SchematicConeRecipe, SchematicBodyRecipe and SlotRocketAssembly consume them as ingredients/licenses. Current recipes and gsmachine assembly consume the same ids."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "license_t5",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "Legacy ItemRocketModules has tooltips only. CraftingRecipesOverworld, SchematicTier2Recipe, SchematicConeRecipe, SchematicBodyRecipe and SlotRocketAssembly consume them as ingredients/licenses. Current recipes and gsmachine assembly consume the same ids."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "license_t6",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "Legacy ItemRocketModules has tooltips only. CraftingRecipesOverworld, SchematicTier2Recipe, SchematicConeRecipe, SchematicBodyRecipe and SlotRocketAssembly consume them as ingredients/licenses. Current recipes and gsmachine assembly consume the same ids."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "advanced_battery",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Current models/item JSON matches original GalaxySpace batteries/* and tools/{geo_scanner,gas_extractor} generated models and textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "modern_battery",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Current models/item JSON matches original GalaxySpace batteries/* and tools/{geo_scanner,gas_extractor} generated models and textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "extra_battery",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Current models/item JSON matches original GalaxySpace batteries/* and tools/{geo_scanner,gas_extractor} generated models and textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "ultimate_battery",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Current models/item JSON matches original GalaxySpace batteries/* and tools/{geo_scanner,gas_extractor} generated models and textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "hydrogen_canister",
+      "flags": [
+        "model"
+      ],
+      "evidence": "fluid/client/FluidClient.kt fill predicates plus models/item/<id>.json overrides and fluid/<id>_* models."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "ethane_canister",
+      "flags": [
+        "model"
+      ],
+      "evidence": "fluid/client/FluidClient.kt fill predicates plus models/item/<id>.json overrides and fluid/<id>_* models."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "em_canister",
+      "flags": [
+        "model"
+      ],
+      "evidence": "fluid/client/FluidClient.kt fill predicates plus models/item/<id>.json overrides and fluid/<id>_* models."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "helium_canister",
+      "flags": [
+        "model"
+      ],
+      "evidence": "fluid/client/FluidClient.kt fill predicates plus models/item/<id>.json overrides and fluid/<id>_* models."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "hh_canister",
+      "flags": [
+        "model"
+      ],
+      "evidence": "fluid/client/FluidClient.kt fill predicates plus models/item/<id>.json overrides and fluid/<id>_* models."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "naturegas_canister",
+      "flags": [
+        "model"
+      ],
+      "evidence": "fluid/client/FluidClient.kt fill predicates plus models/item/<id>.json overrides and fluid/<id>_* models."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "geo_scanner",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Current models/item JSON matches original GalaxySpace batteries/* and tools/{geo_scanner,gas_extractor} generated models and textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "gas_extractor",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Current models/item JSON matches original GalaxySpace batteries/* and tools/{geo_scanner,gas_extractor} generated models and textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "space_suit_head",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/SpaceSuitLayer.kt, GearObjModels.kt and GearRenderers.kt: original suit/jetpack OBJ groups and light suit textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "space_suit_chest",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/SpaceSuitLayer.kt, GearObjModels.kt and GearRenderers.kt: original suit/jetpack OBJ groups and light suit textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "space_suit_legs",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/SpaceSuitLayer.kt, GearObjModels.kt and GearRenderers.kt: original suit/jetpack OBJ groups and light suit textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "space_suit_feet",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/SpaceSuitLayer.kt, GearObjModels.kt and GearRenderers.kt: original suit/jetpack OBJ groups and light suit textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "space_suit_light_head",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/SpaceSuitLayer.kt, GearObjModels.kt and GearRenderers.kt: original suit/jetpack OBJ groups and light suit textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "space_suit_light_chest",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/SpaceSuitLayer.kt, GearObjModels.kt and GearRenderers.kt: original suit/jetpack OBJ groups and light suit textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "space_suit_light_legs",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/SpaceSuitLayer.kt, GearObjModels.kt and GearRenderers.kt: original suit/jetpack OBJ groups and light suit textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "space_suit_light_feet",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/SpaceSuitLayer.kt, GearObjModels.kt and GearRenderers.kt: original suit/jetpack OBJ groups and light suit textures."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "jetpack",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/SpaceSuitLayer.kt, GearObjModels.kt and GearRenderers.kt: original suit/jetpack OBJ groups and light suit textures."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "io_lava_geyser",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "content/gs/solar/SolarBlocks.kt stepOn effects and power/PowerGeysers.kt original IEnergyGeyser fluid checks. Particle rendering remains separately tracked."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "io_sulfur_geyser",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "content/gs/solar/SolarBlocks.kt stepOn effects and power/PowerGeysers.kt original IEnergyGeyser fluid checks. Particle rendering remains separately tracked."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "europa_geyser",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "content/gs/solar/SolarBlocks.kt stepOn effects and power/PowerGeysers.kt original IEnergyGeyser fluid checks. Particle rendering remains separately tracked."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "europa_uwgeyser",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "content/gs/solar/SolarBlocks.kt stepOn effects and power/PowerGeysers.kt original IEnergyGeyser fluid checks. Particle rendering remains separately tracked."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "triton_geyser",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "content/gs/solar/SolarBlocks.kt stepOn effects and power/PowerGeysers.kt original IEnergyGeyser fluid checks. Particle rendering remains separately tracked."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "triton_geyser_2",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "content/gs/solar/SolarBlocks.kt stepOn effects and power/PowerGeysers.kt original IEnergyGeyser fluid checks. Particle rendering remains separately tracked."
+    },
+    {
+      "manifest": "mars.json",
+      "id": "tier_2_dungeon_key",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "dungeon/DungeonTier.kt and DungeonChestBlock.kt: matching key checks and chest unlocking."
+    },
+    {
+      "manifest": "mars.json",
+      "id": "bacterial_sludge_bucket",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "fluid/CanisterItem.kt, SpaceFluids.kt and corresponding BucketItem/CanisterItem content registrations."
+    },
+    {
+      "manifest": "mars.json",
+      "id": "desh_pickaxe",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "tool/: registered item classes, payloads and focused ToolGameTests."
+    },
+    {
+      "manifest": "mars.json",
+      "id": "sticky_desh_pickaxe",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "tool/: registered item classes, payloads and focused ToolGameTests."
+    },
+    {
+      "manifest": "mars.json",
+      "id": "tier_3_rocket_schematic",
+      "flags": [
+        "entity",
+        "behavior"
+      ],
+      "evidence": "gadget/Schematics.kt plus crafting/LegacySchematicPages.kt and UnlockedSchematics.kt."
+    },
+    {
+      "manifest": "mars.json",
+      "id": "cargo_rocket_schematic",
+      "flags": [
+        "entity"
+      ],
+      "evidence": "gadget/Schematics.kt and GadgetFeature.kt: registered, placed and synchronized hanging schematics."
+    },
+    {
+      "manifest": "mars.json",
+      "id": "astro_miner_schematic",
+      "flags": [
+        "entity"
+      ],
+      "evidence": "gadget/Schematics.kt and GadgetFeature.kt: registered, placed and synchronized hanging schematics."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "venus_silicon_ore",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "content/venus/VenusContent.kt: DropExperienceBlock 2..5 XP, dropsOre raw_silicon with Silk Touch and Fortune generated by core/datagen."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "isothermal_helmet",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/GearLayers.kt and GearAppearance.kt: thermal layers and original tier textures."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "isothermal_chestplate",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/GearLayers.kt and GearAppearance.kt: thermal layers and original tier textures."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "isothermal_leggings",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/GearLayers.kt and GearAppearance.kt: thermal layers and original tier textures."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "isothermal_boots",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "player/client/render/GearLayers.kt and GearAppearance.kt: thermal layers and original tier textures."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "volcanic_pickaxe",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "tool/: registered item classes, payloads and focused ToolGameTests."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "tier_3_dungeon_key",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "dungeon/DungeonTier.kt and DungeonChestBlock.kt: matching key checks and chest unlocking."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "atomic_battery",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "tool/: registered item classes, payloads and focused ToolGameTests."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "sulphuric_acid_bucket",
+      "flags": [
+        "behavior"
+      ],
+      "evidence": "fluid/CanisterItem.kt, SpaceFluids.kt and corresponding BucketItem/CanisterItem content registrations."
+    }
+  ],
+  "remaining": [
+    {
+      "manifest": "asteroids.json",
+      "id": "walkway_wire",
+      "flags": [
+        "block_entity",
+        "behavior"
+      ],
+      "reason": "Registrations still use WalkwayBlock/plain Block, with no wire/pipe network attachment or block entity."
+    },
+    {
+      "manifest": "asteroids.json",
+      "id": "walkway_pipe",
+      "flags": [
+        "block_entity",
+        "behavior"
+      ],
+      "reason": "Registrations still use WalkwayBlock/plain Block, with no wire/pipe network attachment or block entity."
+    },
+    {
+      "manifest": "asteroids.json",
+      "id": "dense_ice",
+      "flags": [
+        "behavior"
+      ],
+      "reason": "HalfTransparentBlock and Silk Touch loot exist; original light-driven melting and water/vacuum harvest behavior do not."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "vacuum_glass",
+      "flags": [
+        "model"
+      ],
+      "reason": "Static north-south glass models exist, but original connected frames/corners model selection does not."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "clear_vacuum_glass",
+      "flags": [
+        "model"
+      ],
+      "reason": "Static north-south glass models exist, but original connected frames/corners model selection does not."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "strong_vacuum_glass",
+      "flags": [
+        "model"
+      ],
+      "reason": "Static north-south glass models exist, but original connected frames/corners model selection does not."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "tin_vacuum_glass",
+      "flags": [
+        "model"
+      ],
+      "reason": "Static north-south glass models exist, but original connected frames/corners model selection does not."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "tin_clear_vacuum_glass",
+      "flags": [
+        "model"
+      ],
+      "reason": "Static north-south glass models exist, but original connected frames/corners model selection does not."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "tin_strong_vacuum_glass",
+      "flags": [
+        "model"
+      ],
+      "reason": "Static north-south glass models exist, but original connected frames/corners model selection does not."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "grating",
+      "flags": [
+        "behavior"
+      ],
+      "reason": "GratingBlock supports waterlogging, but original arbitrary-fluid grating behavior is absent."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "sealable_aluminum_wire",
+      "flags": [
+        "block_entity",
+        "behavior"
+      ],
+      "reason": "Registrations still use WalkwayBlock/plain Block, with no wire/pipe network attachment or block entity."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "sealable_heavy_aluminum_wire",
+      "flags": [
+        "block_entity",
+        "behavior"
+      ],
+      "reason": "Registrations still use WalkwayBlock/plain Block, with no wire/pipe network attachment or block entity."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "fallen_meteor",
+      "flags": [
+        "block_entity",
+        "renderer"
+      ],
+      "reason": "Falling shape and drops exist, but original heat block entity and heat rendering do not."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "square_lighting_panel",
+      "flags": [
+        "block_entity",
+        "renderer",
+        "behavior"
+      ],
+      "reason": "Lighting panel registrations have no original lighting/pattern block entity, controls or renderer."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "spotlight_lighting_panel",
+      "flags": [
+        "block_entity",
+        "renderer",
+        "behavior"
+      ],
+      "reason": "Lighting panel registrations have no original lighting/pattern block entity, controls or renderer."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "linear_lighting_panel",
+      "flags": [
+        "block_entity",
+        "renderer",
+        "behavior"
+      ],
+      "reason": "Lighting panel registrations have no original lighting/pattern block entity, controls or renderer."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "dark_lighting_panel",
+      "flags": [
+        "block_entity",
+        "renderer",
+        "behavior"
+      ],
+      "reason": "Lighting panel registrations have no original lighting/pattern block entity, controls or renderer."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "dark_diagonal_lighting_panel",
+      "flags": [
+        "block_entity",
+        "renderer",
+        "behavior"
+      ],
+      "reason": "Lighting panel registrations have no original lighting/pattern block entity, controls or renderer."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "advanced_compressor",
+      "flags": [
+        "block_entity",
+        "menu",
+        "behavior"
+      ],
+      "reason": "Registration still calls the plain FacingBlock machine helper, with no compressor block entity/menu/processing."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "communications_dish",
+      "flags": [
+        "block_entity",
+        "behavior",
+        "renderer"
+      ],
+      "reason": "Registration is still a plain block; original dish block entity, behavior and animated renderer are absent."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "spin_thruster",
+      "flags": [
+        "block_entity",
+        "behavior"
+      ],
+      "reason": "Only SpinThrusterBlock geometry/state exists in this checkout; no station-spin block entity/controller."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "buggy_fueling_pad_full",
+      "flags": [
+        "block_entity",
+        "behavior",
+        "renderer"
+      ],
+      "reason": "This legacy internal id is still a ShapedBlock. Modern BuggyFuelingPad has its own multipart state, but this id has no entity/behavior/renderer."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "light_oxygen_tank",
+      "flags": [
+        "model"
+      ],
+      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "medium_oxygen_tank",
+      "flags": [
+        "model"
+      ],
+      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "heavy_oxygen_tank",
+      "flags": [
+        "model"
+      ],
+      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
+    },
+    {
+      "manifest": "gs_exo.json",
+      "id": "proxima_b_mushroom_geyser",
+      "flags": [
+        "behavior"
+      ],
+      "reason": "Registration is still terrain(\"mushroom_geyser\"), without original geyser behavior."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "schematic_port_nuclear_reactor",
+      "flags": [
+        "behavior"
+      ],
+      "reason": "No matching portable-reactor schematic page in crafting/; suit/legacy_items.json also records this missing page."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "oxygen_tank_4",
+      "flags": [
+        "model"
+      ],
+      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "oxygen_tank_5",
+      "flags": [
+        "model"
+      ],
+      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "oxygen_tank_6",
+      "flags": [
+        "model"
+      ],
+      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "oxygen_tank_epp_1",
+      "flags": [
+        "model"
+      ],
+      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "plasma_sword",
+      "flags": [
+        "model"
+      ],
+      "reason": "Original cold model exists, but heat predicate and heated model override are absent from current item models."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "plasma_axe",
+      "flags": [
+        "model"
+      ],
+      "reason": "Original cold model exists, but heat predicate and heated model override are absent from current item models."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "plasma_pickaxe",
+      "flags": [
+        "model"
+      ],
+      "reason": "Original cold model exists, but heat predicate and heated model override are absent from current item models."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "cobalt_helmet",
+      "flags": [
+        "renderer"
+      ],
+      "reason": "ArmorMaterial has no texture layers and there is no cobalt armor renderer in player/client/render/."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "cobalt_chest",
+      "flags": [
+        "renderer"
+      ],
+      "reason": "ArmorMaterial has no texture layers and there is no cobalt armor renderer in player/client/render/."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "cobalt_legs",
+      "flags": [
+        "renderer"
+      ],
+      "reason": "ArmorMaterial has no texture layers and there is no cobalt armor renderer in player/client/render/."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "cobalt_boots",
+      "flags": [
+        "renderer"
+      ],
+      "reason": "ArmorMaterial has no texture layers and there is no cobalt armor renderer in player/client/render/."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "jetpack",
+      "flags": [
+        "model"
+      ],
+      "reason": "Worn OBJ rendering exists, but inventory item still uses thermal_boots placeholder instead of original jetpack OBJ."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "io_lava_geyser",
+      "flags": [
+        "renderer"
+      ],
+      "reason": "Gameplay and energy checks exist; original geyser particle plumes are absent."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "io_sulfur_geyser",
+      "flags": [
+        "renderer"
+      ],
+      "reason": "Gameplay and energy checks exist; original geyser particle plumes are absent."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "europa_geyser",
+      "flags": [
+        "renderer"
+      ],
+      "reason": "Gameplay and energy checks exist; original geyser particle plumes are absent."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "europa_uwgeyser",
+      "flags": [
+        "renderer"
+      ],
+      "reason": "Gameplay and energy checks exist; original geyser particle plumes are absent."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "enceladus_crystal",
+      "flags": [
+        "block_entity",
+        "renderer"
+      ],
+      "reason": "Registration is SolarCrystalBlock with drop handling; original crystal block entity/renderer are absent."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "triton_geyser",
+      "flags": [
+        "renderer"
+      ],
+      "reason": "Gameplay and energy checks exist; original geyser particle plumes are absent."
+    },
+    {
+      "manifest": "gs_solar.json",
+      "id": "triton_geyser_2",
+      "flags": [
+        "renderer"
+      ],
+      "reason": "Gameplay and energy checks exist; original geyser particle plumes are absent."
+    },
+    {
+      "manifest": "mars.json",
+      "id": "mars_creeper_egg",
+      "flags": [
+        "entity",
+        "behavior"
+      ],
+      "reason": "Sticky harvest/falling behavior exists, but explosion-triggered child evolved creeper spawning is absent."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "venus_volcanic_rock",
+      "flags": [
+        "behavior"
+      ],
+      "reason": "Plain Block does not leave flowing lava when harvested without Silk Touch."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "venus_vapor_spout",
+      "flags": [
+        "block_entity",
+        "behavior"
+      ],
+      "reason": "power/PowerGeysers.kt supplies generator checks, but original eruption block entity and behavior are absent."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "venus_web_string",
+      "flags": [
+        "behavior"
+      ],
+      "reason": "Shape, light and shears loot exist; original ceiling support and neighbor-drop rules do not."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "venus_glowing_web_string",
+      "flags": [
+        "behavior"
+      ],
+      "reason": "Shape, light and shears loot exist; original ceiling support and neighbor-drop rules do not."
+    },
+    {
+      "manifest": "venus.json",
+      "id": "venus_scorched_rock",
+      "flags": [
+        "behavior"
+      ],
+      "reason": "Plain Block has no original random smoke particles."
+    }
+  ]
+}

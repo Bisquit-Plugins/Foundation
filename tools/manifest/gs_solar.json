@@ -345,7 +345,6 @@
       "meta": 6,
       "class": "IoBlocks",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -355,7 +354,6 @@
       "meta": 7,
       "class": "IoBlocks",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -458,7 +456,6 @@
       "meta": 0,
       "class": "EuropaBlockGeyser",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -468,7 +465,6 @@
       "meta": 0,
       "class": "EuropaBlockUWGeyser",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -760,7 +756,6 @@
       "meta": 3,
       "class": "TritonBlocks",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -770,7 +765,6 @@
       "meta": 4,
       "class": "TritonBlocks",
       "todo": [
-        "behavior",
         "renderer"
       ]
     }

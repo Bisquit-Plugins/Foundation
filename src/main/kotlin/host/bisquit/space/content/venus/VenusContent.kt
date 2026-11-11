@@ -65,9 +65,9 @@ internal object VenusContent : ContentModule("venus") {
     val ISOTHERMAL_CHESTPLATE = item("isothermal_chestplate", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.GEAR)
     val ISOTHERMAL_LEGGINGS = item("isothermal_leggings", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.GEAR)
     val ISOTHERMAL_BOOTS = item("isothermal_boots", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.GEAR)
-    val VOLCANIC_PICKAXE = item("volcanic_pickaxe", Tab.GEAR) { PickaxeItem(VolcanicTier, Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(VolcanicTier, 1f, -2.8f))) }
+    val VOLCANIC_PICKAXE = item("volcanic_pickaxe", Tab.GEAR) { host.bisquit.space.tool.VolcanicPickaxeItem(VolcanicTier, Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(VolcanicTier, 1f, -2.8f))) }
     val TIER_3_DUNGEON_KEY = item("tier_3_dungeon_key", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.ITEMS)
-    val ATOMIC_BATTERY = item("atomic_battery", Item.Properties().rarity(SpaceRarity.SPACE).durability(100), Tab.ITEMS)
+    val ATOMIC_BATTERY = item("atomic_battery", Tab.ITEMS) { host.bisquit.space.tool.AtomicBatteryItem(Item.Properties().rarity(SpaceRarity.SPACE)) }
     val SULPHURIC_ACID_BUCKET = item("sulphuric_acid_bucket", Tab.ITEMS) { net.minecraft.world.item.BucketItem(host.bisquit.space.fluid.SpaceFluids.SULPHURIC_ACID.source.get(), Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).craftRemainder(Items.BUCKET)) }
     private fun rareBlock(id: String, properties: Properties, tab: Tab? = Tab.BLOCKS) =
         rareBlock(id, tab) { Block(properties) }

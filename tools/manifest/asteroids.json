@@ -218,36 +218,28 @@
       "source": "galacticraftplanets:thermal_padding",
       "meta": 0,
       "class": "ItemThermalPadding",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_padding_chestplate",
       "source": "galacticraftplanets:thermal_padding",
       "meta": 1,
       "class": "ItemThermalPadding",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_padding_leggings",
       "source": "galacticraftplanets:thermal_padding",
       "meta": 2,
       "class": "ItemThermalPadding",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_padding_boots",
       "source": "galacticraftplanets:thermal_padding",
       "meta": 3,
       "class": "ItemThermalPadding",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "grapple",
@@ -303,27 +295,21 @@
       "source": "galacticraftplanets:methane_canister_partial",
       "meta": 0,
       "class": "ItemCanisterMethane",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "liquid_oxygen_canister",
       "source": "galacticraftplanets:canister_partial_lox",
       "meta": 0,
       "class": "ItemCanisterLiquidOxygen",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "liquid_nitrogen_canister",
       "source": "galacticraftplanets:canister_partial_ln2",
       "meta": 0,
       "class": "ItemCanisterLiquidNitrogen",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "atmospheric_valve",
@@ -407,9 +393,7 @@
       "source": "galacticraftplanets:titanium_sword",
       "meta": 0,
       "class": "ItemSwordAsteroids",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "strange_seed",
