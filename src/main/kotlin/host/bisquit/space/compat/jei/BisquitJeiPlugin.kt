@@ -1,0 +1,202 @@
+package host.bisquit.space.compat.jei
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.crafting.Fabricators
+import host.bisquit.space.crafting.CraftingFeature
+import host.bisquit.space.crafting.NasaWorkbenchRecipe
+import host.bisquit.space.crafting.WorkbenchMenu
+import host.bisquit.space.crafting.Workbenches
+import host.bisquit.space.crafting.client.CircuitFabricatorScreen
+import host.bisquit.space.crafting.client.WorkbenchScreen
+import host.bisquit.space.fluid.CanisterItem
+import host.bisquit.space.gsmachine.GsFluidRecipes
+import host.bisquit.space.gsmachine.GsProcessing
+import host.bisquit.space.gsmachine.GsRecipes
+import host.bisquit.space.gsmachine.client.*
+import host.bisquit.space.machine.MachineMenu
+import host.bisquit.space.machine.compressor.Compressors
+import host.bisquit.space.machine.compressor.client.CompressorScreen
+import host.bisquit.space.machine.compressor.client.ElectricCompressorScreen
+import host.bisquit.space.oxygen.client.ProcessorScreen
+import host.bisquit.space.utility.MagneticCraftingMenu
+import host.bisquit.space.utility.UtilityRegistries
+import host.bisquit.space.utility.client.MagneticCraftingScreen
+import mezz.jei.api.IModPlugin
+import mezz.jei.api.JeiPlugin
+import mezz.jei.api.constants.RecipeTypes
+import mezz.jei.api.gui.handlers.IGuiClickableArea
+import mezz.jei.api.gui.handlers.IGuiContainerHandler
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter
+import mezz.jei.api.ingredients.subtypes.UidContext
+import mezz.jei.api.recipe.RecipeType
+import mezz.jei.api.recipe.transfer.IRecipeTransferInfo
+import mezz.jei.api.registration.*
+import net.minecraft.client.Minecraft
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.inventory.MenuType
+import net.minecraft.world.inventory.CraftingMenu
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.RecipeHolder
+import net.neoforged.fml.ModList
+import net.neoforged.neoforge.fluids.SimpleFluidContent
+import java.util.Optional
+
+@JeiPlugin
+class BisquitJeiPlugin : IModPlugin {
+    private lateinit var machines: MachineCategories
+    private lateinit var oxygen: OxygenCategories
+    private var workbenches = emptyList<WorkbenchCategory>()
+
+    override fun getPluginUid(): ResourceLocation = ResourceLocation.fromNamespaceAndPath(BisquitSpace.ID, "jei")
+
+    override fun registerItemSubtypes(registration: ISubtypeRegistration) {
+        BuiltInRegistries.ITEM.forEach { item ->
+            val id = BuiltInRegistries.ITEM.getKey(item)
+            if (item is CanisterItem) registration.registerSubtypeInterpreter(item, CanisterSubtype)
+            else if (id.namespace == BisquitSpace.ID && "oxygen_tank" in id.path && item.defaultInstance.isDamageableItem) {
+                registration.registerSubtypeInterpreter(item, TankSubtype)
+            }
+        }
+    }
+
+    override fun registerCategories(registration: IRecipeCategoryRegistration) {
+        val gui = registration.jeiHelpers.guiHelper
+        machines = MachineCategories(gui)
+        oxygen = OxygenCategories(gui)
+        workbenches = workbenchCategories(gui)
+        registration.addRecipeCategories(*machines.all.toTypedArray())
+        registration.addRecipeCategories(*workbenches.map { it.category }.toTypedArray())
+        registration.addRecipeCategories(oxygen.compressing, oxygen.decompressing, oxygen.refill)
+    }
+
+    override fun registerRecipes(registration: IRecipeRegistration) {
+        val level = checkNotNull(Minecraft.getInstance().level) { "JEI recipes require a client level" }
+        val manager = level.recipeManager
+        registration.addRecipes(machines.compressing.recipeType, manager.getAllRecipesFor(Compressors.COMPRESSING.get()))
+        registration.addRecipes(machines.fabricating.recipeType, manager.getAllRecipesFor(Fabricators.RECIPES.get()))
+        registration.addRecipes(machines.assembling.recipeType, manager.getAllRecipesFor(GsRecipes.ASSEMBLING.get()))
+        registration.addRecipes(machines.rocketAssembling.recipeType, manager.getAllRecipesFor(GsRecipes.ROCKET_ASSEMBLING.get()))
+        registration.addRecipes(machines.recycling.recipeType, manager.getAllRecipesFor(GsRecipes.RECYCLING.get()))
+        registration.addRecipes(machines.generatorFuel.recipeType, manager.getAllRecipesFor(GsFluidRecipes.GENERATOR_FUEL.get()))
+        registration.addRecipes(machines.extracting.recipeType, manager.getAllRecipesFor(GsFluidRecipes.LIQUID_EXTRACTING.get()))
+        val separating = manager.getAllRecipesFor(GsFluidRecipes.LIQUID_SEPARATING.get())
+        registration.addRecipes(machines.separating.recipeType, separating)
+        registration.addRecipes(machines.combining.recipeType, separating)
+        val nasaRecipes = manager.getAllRecipesFor(Workbenches.RECIPES.get())
+        workbenches.forEach { category ->
+            registration.addRecipes(category.category.recipeType, nasaRecipes.filter { it.value.page == category.page.id })
+        }
+        val compression = OxygenRecipes.compression()
+        registration.addRecipes(oxygen.compressing.recipeType, compression)
+        registration.addRecipes(oxygen.decompressing.recipeType, compression)
+        registration.addRecipes(oxygen.refill.recipeType, OxygenRecipes.refill(level))
+        infoItems.forEach { (id, key) -> registration.addItemStackInfo(ItemStack(item(id)), jeiText("info.$key")) }
+        if (ModList.get().isLoaded("ae2")) registration.addItemStackInfo(ItemStack(item("electric_compressor")), jeiText("info.electric_compressor.appeng"))
+    }
+
+    override fun registerRecipeCatalysts(registration: IRecipeCatalystRegistration) {
+        fun catalysts(type: RecipeType<*>, vararg ids: String) = ids.forEach { registration.addRecipeCatalyst(item(it), type) }
+        catalysts(machines.compressing.recipeType, "compressor", "electric_compressor", "advanced_compressor")
+        catalysts(machines.fabricating.recipeType, "circuit_fabricator", "advanced_circuit_fabricator")
+        catalysts(machines.assembling.recipeType, "assembly_machine")
+        catalysts(machines.rocketAssembling.recipeType, "rocket_assembler")
+        catalysts(machines.recycling.recipeType, "universal_recycler")
+        catalysts(machines.generatorFuel.recipeType, "fuel_generator", "gas_generator")
+        catalysts(machines.extracting.recipeType, "liquid_extractor")
+        catalysts(machines.separating.recipeType, "liquid_separator")
+        catalysts(machines.combining.recipeType, "liquid_separator")
+        workbenches.forEach { catalysts(it.category.recipeType, "nasa_workbench", "compact_nasa_workbench") }
+        catalysts(oxygen.compressing.recipeType, "oxygen_compressor")
+        catalysts(oxygen.decompressing.recipeType, "oxygen_decompressor")
+        registration.addRecipeCatalyst(Items.CRAFTING_TABLE, oxygen.refill.recipeType)
+        catalysts(oxygen.refill.recipeType, "magnetic_crafting_table")
+    }
+
+    override fun registerGuiHandlers(registration: IGuiHandlerRegistration) {
+        registration.addRecipeClickArea(CompressorScreen::class.java, 77, 36, 54, 17, machines.compressing.recipeType)
+        registration.addRecipeClickArea(ElectricCompressorScreen::class.java, 77, 38, 54, 17, machines.compressing.recipeType)
+        registration.addRecipeClickArea(CircuitFabricatorScreen::class.java, 86, 19, 54, 14, machines.fabricating.recipeType)
+        registration.addRecipeClickArea(RecyclerScreen::class.java, 44, 49, 41, 22, machines.recycling.recipeType)
+        registration.addRecipeClickArea(FluidGeneratorScreen::class.java, 45, 40, 15, 15, machines.generatorFuel.recipeType)
+        registration.addRecipeClickArea(LiquidSeparatorScreen::class.java, 110, 44, 26, 15, machines.separating.recipeType, machines.combining.recipeType)
+        registration.addRecipeClickArea(LiquidSeparatorScreen::class.java, 35, 44, 26, 15, machines.separating.recipeType, machines.combining.recipeType)
+        registration.addRecipeClickArea(MagneticCraftingScreen::class.java, 88, 30, 28, 23, oxygen.refill.recipeType, RecipeTypes.CRAFTING)
+        registration.addGuiContainerHandler(AssemblyScreen::class.java, object : IGuiContainerHandler<AssemblyScreen> {
+            override fun getGuiClickableAreas(screen: AssemblyScreen, mouseX: Double, mouseY: Double) = listOf(
+                if (screen.menu.machine.rocket) IGuiClickableArea.createBasic(101, 92, 50, 7, machines.rocketAssembling.recipeType)
+                else IGuiClickableArea.createBasic(86, 38, 35, 15, machines.assembling.recipeType),
+            )
+        })
+        registration.addGuiContainerHandler(ProcessorScreen::class.java, object : IGuiContainerHandler<ProcessorScreen> {
+            override fun getGuiClickableAreas(screen: ProcessorScreen, mouseX: Double, mouseY: Double) = listOf(
+                IGuiClickableArea.createBasic(113, 20, 54, 7, if (screen.menu.machine.decompress) oxygen.decompressing.recipeType else oxygen.compressing.recipeType),
+            )
+        })
+        registration.addGuiContainerHandler(WorkbenchScreen::class.java, object : IGuiContainerHandler<WorkbenchScreen> {
+            override fun getGuiClickableAreas(screen: WorkbenchScreen, mouseX: Double, mouseY: Double): Collection<IGuiClickableArea> {
+                val category = workbenches.find { it.page.id == screen.menu.page.id } ?: return emptyList()
+                val result = category.page.result ?: return emptyList()
+                return listOf(IGuiClickableArea.createBasic(result.x - 1, result.y - 1, 18, 18, category.category.recipeType))
+            }
+        })
+    }
+
+    override fun registerRecipeTransferHandlers(registration: IRecipeTransferRegistration) {
+        registration.addRecipeTransferHandler(DirectMachineTransfer(machines.compressing.recipeType, mapOf(
+            Compressors.COMPRESSOR_MENU.get() to 1..9, Compressors.ELECTRIC_COMPRESSOR_MENU.get() to 1..9,
+        )))
+        registration.addRecipeTransferHandler(DirectMachineTransfer(machines.fabricating.recipeType, mapOf(
+            Fabricators.BASIC_MENU.get() to 1..5, Fabricators.ADVANCED_MENU.get() to 1..5,
+        )))
+        registration.addRecipeTransferHandler(DirectMachineTransfer(machines.assembling.recipeType, mapOf(GsProcessing.ASSEMBLER_MENU.get() to 5..13)))
+        registration.addRecipeTransferHandler(DirectMachineTransfer(machines.rocketAssembling.recipeType, mapOf(GsProcessing.ROCKET_MENU.get() to 6..17)))
+        registration.addRecipeTransferHandler(DirectMachineTransfer(machines.recycling.recipeType, mapOf(GsProcessing.RECYCLER_MENU.get() to 5..5)))
+        workbenches.filter { it.page.enabled }.forEach { registration.addRecipeTransferHandler(WorkbenchTransfer(it)) }
+        registration.addRecipeTransferHandler(CraftingMenu::class.java, MenuType.CRAFTING, oxygen.refill.recipeType, 1, 9, 10, 36)
+        registration.addRecipeTransferHandler(MagneticCraftingMenu::class.java, UtilityRegistries.CRAFTING_MENU.get(), oxygen.refill.recipeType, 1, 9, 10, 36)
+    }
+
+    private companion object {
+        val infoItems = mapOf(
+            "fluid_pipe" to "fluid_pipe", "fuel_loader" to "fuel_loader", "oxygen_collector" to "oxygen_collector",
+            "oxygen_distributor" to "oxygen_distributor", "oxygen_sealer" to "oxygen_sealer", "electric_compressor" to "electric_compressor",
+            "magnetic_crafting_table" to "magnetic_crafting", "arc_lamp" to "arc_lamp", "standard_wrench" to "wrench", "ice_bucket" to "ice_bucket",
+        )
+    }
+}
+
+private object TankSubtype : ISubtypeInterpreter<ItemStack> {
+    override fun getSubtypeData(ingredient: ItemStack, context: UidContext) = if (ingredient.damageValue > 0) "needs_oxygen" else "full"
+    @Deprecated("Required by JEI's legacy subtype API")
+    override fun getLegacyStringSubtypeInfo(ingredient: ItemStack, context: UidContext) = getSubtypeData(ingredient, context)
+}
+
+private object CanisterSubtype : ISubtypeInterpreter<ItemStack> {
+    override fun getSubtypeData(ingredient: ItemStack, context: UidContext): String {
+        val contents = ingredient.getOrDefault(CanisterItem.CONTENTS, SimpleFluidContent.EMPTY)
+        return "${BuiltInRegistries.FLUID.getKey(contents.fluid)}:${contents.amount}"
+    }
+    @Deprecated("Required by JEI's legacy subtype API")
+    override fun getLegacyStringSubtypeInfo(ingredient: ItemStack, context: UidContext) = getSubtypeData(ingredient, context)
+}
+
+/** MachineMenu is shared by all machines, so a universal class registration must also check the actual menu type. */
+private class DirectMachineTransfer<R : Any>(private val type: RecipeType<R>, private val inputs: Map<MenuType<*>, IntRange>) : IRecipeTransferInfo<MachineMenu<*>, R> {
+    override fun getContainerClass() = MachineMenu::class.java
+    override fun getMenuType(): Optional<MenuType<MachineMenu<*>>> = Optional.empty()
+    override fun getRecipeType() = type
+    override fun canHandle(menu: MachineMenu<*>, recipe: R) = menu.type in inputs
+    override fun getRecipeSlots(menu: MachineMenu<*>, recipe: R) = checkNotNull(inputs[menu.type]).map(menu.slots::get)
+    override fun getInventorySlots(menu: MachineMenu<*>, recipe: R) = menu.slots.takeLast(36)
+}
+
+private class WorkbenchTransfer(private val category: WorkbenchCategory) : IRecipeTransferInfo<WorkbenchMenu, RecipeHolder<NasaWorkbenchRecipe>> {
+    override fun getContainerClass() = WorkbenchMenu::class.java
+    override fun getMenuType() = Optional.of(CraftingFeature.workbenchMenu.get())
+    override fun getRecipeType() = category.category.recipeType
+    override fun canHandle(menu: WorkbenchMenu, recipe: RecipeHolder<NasaWorkbenchRecipe>) = menu.page.id == recipe.value.page
+    override fun getRecipeSlots(menu: WorkbenchMenu, recipe: RecipeHolder<NasaWorkbenchRecipe>) = menu.slots.subList(1, 1 + menu.page.slots.size)
+    override fun getInventorySlots(menu: WorkbenchMenu, recipe: RecipeHolder<NasaWorkbenchRecipe>) = menu.slots.takeLast(36)
+}
