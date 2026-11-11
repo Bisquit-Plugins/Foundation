@@ -4190,6 +4190,165 @@
       },
       "result": "same",
       "cause": "No change. Center coordinates, radius and center Y match exactly over 4096 owning chunks."
+    },
+    {
+      "body": "kuiper_belt",
+      "old_provider": "ChunkProviderKuiperBelt",
+      "method": "statistical",
+      "before": {
+        "chunks": 4096,
+        "old": {
+          "asteroids_per_chunk": {
+            "mean": 0.052978515625,
+            "min": 0,
+            "max": 2,
+            "quartiles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p95": 1.0
+          },
+          "count": 217,
+          "radius": {
+            "mean": 14.341013824884792,
+            "min": 5,
+            "max": 24,
+            "quartiles": [
+              9.0,
+              14.0,
+              20.0
+            ],
+            "p95": 23.19999999999999
+          },
+          "center_height": {
+            "mean": 126.23963133640552,
+            "min": 49,
+            "max": 207,
+            "quartiles": [
+              87.0,
+              126.0,
+              164.0
+            ],
+            "p95": 200.0
+          }
+        },
+        "new": {
+          "asteroids_per_chunk": {
+            "mean": 0.052978515625,
+            "min": 0,
+            "max": 2,
+            "quartiles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p95": 1.0
+          },
+          "count": 217,
+          "radius": {
+            "mean": 14.341013824884792,
+            "min": 5,
+            "max": 24,
+            "quartiles": [
+              9.0,
+              14.0,
+              20.0
+            ],
+            "p95": 23.19999999999999
+          },
+          "center_height": {
+            "mean": 126.23963133640552,
+            "min": 49,
+            "max": 207,
+            "quartiles": [
+              87.0,
+              126.0,
+              164.0
+            ],
+            "p95": 200.0
+          }
+        },
+        "identical_centers": true
+      },
+      "after": {
+        "chunks": 4096,
+        "old": {
+          "asteroids_per_chunk": {
+            "mean": 0.052978515625,
+            "min": 0,
+            "max": 2,
+            "quartiles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p95": 1.0
+          },
+          "count": 217,
+          "radius": {
+            "mean": 14.341013824884792,
+            "min": 5,
+            "max": 24,
+            "quartiles": [
+              9.0,
+              14.0,
+              20.0
+            ],
+            "p95": 23.19999999999999
+          },
+          "center_height": {
+            "mean": 126.23963133640552,
+            "min": 49,
+            "max": 207,
+            "quartiles": [
+              87.0,
+              126.0,
+              164.0
+            ],
+            "p95": 200.0
+          }
+        },
+        "new": {
+          "asteroids_per_chunk": {
+            "mean": 0.052978515625,
+            "min": 0,
+            "max": 2,
+            "quartiles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "p95": 1.0
+          },
+          "count": 217,
+          "radius": {
+            "mean": 14.341013824884792,
+            "min": 5,
+            "max": 24,
+            "quartiles": [
+              9.0,
+              14.0,
+              20.0
+            ],
+            "p95": 23.19999999999999
+          },
+          "center_height": {
+            "mean": 126.23963133640552,
+            "min": 49,
+            "max": 207,
+            "quartiles": [
+              87.0,
+              126.0,
+              164.0
+            ],
+            "p95": 200.0
+          }
+        },
+        "identical_centers": true
+      },
+      "result": "same",
+      "cause": "No change. Center coordinates, radius and center Y match exactly over 4096 owning chunks."
     }
   ]
 }
