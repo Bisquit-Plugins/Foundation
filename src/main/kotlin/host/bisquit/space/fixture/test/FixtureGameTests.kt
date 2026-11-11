@@ -160,6 +160,14 @@ object FixtureGameTests {
         helper.assertTrue(!down.insertItem(0, ItemStack(Items.IRON_INGOT), false).isEmpty, "The bottom must not accept inputs")
         helper.assertTrue(up.extractItem(1, 1, false).isEmpty, "Input sides must not extract the crafting grid")
         helper.assertTrue(down.extractItem(0, 1, false).`is`(Items.DIAMOND), "The bottom must expose output extraction")
+        machine.inventory[3] = ItemStack(Items.COPPER_INGOT, 4)
+        machine.inventory[7] = ItemStack.EMPTY
+        helper.assertFalse(up.isItemValid(1, ItemStack(Items.COPPER_INGOT)), "Repeated shapeless ingredients must spread into empty slots first")
+        helper.assertTrue(up.isItemValid(2, ItemStack(Items.COPPER_INGOT)), "The second copper ingredient must fit an empty cell")
+        machine.inventory[3] = ItemStack.EMPTY
+        val bronze = ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(BisquitSpace.id("compressed_bronze")))
+        helper.assertFalse(up.isItemValid(1, bronze), "Shaped ingredients must not enter the wrong cell")
+        helper.assertTrue(up.isItemValid(3, bronze), "The bronze column of heavy plating must accept compressed bronze")
         helper.succeed()
     }
 

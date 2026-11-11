@@ -5,6 +5,9 @@ import host.bisquit.space.energy.gj
 import host.bisquit.space.core.registry.ModSounds
 import host.bisquit.space.machine.*
 import host.bisquit.space.machine.compressor.CompressingGrid
+import host.bisquit.space.machine.compressor.Compressors
+import host.bisquit.space.machine.compressor.ShapedCompressingRecipe
+import host.bisquit.space.machine.compressor.ShapelessCompressingRecipe
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.Containers
@@ -33,7 +36,8 @@ class AdvancedCompressor(pos: BlockPos, state: BlockState) : MachineBlockEntity(
     override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0
     override val tier = 3
-    override val inventory = slots(batterySlot(), outputSlot(), outputSlot(), *grid.slotRules().toTypedArray())
+    override val inventory = slots(batterySlot(), outputSlot(), outputSlot(),
+        *List(9) { index -> MachineSlot(insert = { acceptsInput(index, it) }) }.toTypedArray())
     override val menuType = FixtureMachines.COMPRESSOR_MENU
     var progress by saved(0)
     var processTime by saved(120 / 3)
@@ -63,6 +67,31 @@ class AdvancedCompressor(pos: BlockPos, state: BlockState) : MachineBlockEntity(
         val result = grid.result()
         if (result.isEmpty || OUTPUTS.any { !inventory[it].isEmpty && !ItemStack.isSameItem(inventory[it], result) }) return false
         return OUTPUTS.minOf { inventory[it].count } + result.count <= minOf(64, result.maxStackSize)
+    }
+
+    private fun acceptsInput(index: Int, stack: ItemStack): Boolean {
+        if (!grid.result().isEmpty) return !inventory[index + 3].isEmpty && ItemStack.isSameItem(inventory[index + 3], stack)
+        val world = level ?: return false
+        for (holder in world.recipeManager.getAllRecipesFor(Compressors.COMPRESSING.get())) {
+            val recipe = holder.value()
+            val ingredients = recipe.ingredients
+            when (recipe) {
+                is ShapedCompressingRecipe -> if (ingredients.getOrNull(index)?.test(stack) == true) {
+                    val other = ingredients.indices.firstOrNull { it != index && ingredients[it].test(stack) } ?: return true
+                    val current = inventory[index + 3]
+                    val paired = inventory[other + 3]
+                    return current.isEmpty || !paired.isEmpty && current.count < paired.count
+                }
+                is ShapelessCompressingRecipe -> {
+                    val matches = ingredients.count { it.test(stack) }
+                    if (matches == 0) continue
+                    if (matches == 1) return true
+                    val filled = (3..11).count { !inventory[it].isEmpty && ItemStack.isSameItem(inventory[it], stack) }
+                    return if (filled < matches) inventory[index + 3].isEmpty else world.random.nextInt(matches) == 0
+                }
+            }
+        }
+        return false
     }
 
     fun sidedItems(side: Direction?): IItemHandler {
