@@ -49,7 +49,7 @@ enum class RocketTier(
     val unmanned: Boolean = false,
     val preLaunchTicks: Int = 400,
 ) {
-    CARGO(2, 2000, 0.98f, 2f, setOf(PadKind.STANDARD, PadKind.ADVANCED), 0.0, -0.05, 5.0, 1.0, 1.0, 1, 3,
+    CARGO(Int.MAX_VALUE, 2000, 0.98f, 2f, setOf(PadKind.STANDARD), 0.0, -0.05, 5.0, 1.0, 1.0, 1, 3,
         Exhaust.Single, 2.0, RocketModel("cargo_rocket", 0.4f, -0.1f), unmanned = true, preLaunchTicks = 20),
     TIER_1(1, 1000, 1.2f, 3.5f, setOf(PadKind.STANDARD), 0.3, 0.0, 1.0, 1.0, 1.6, 1, 3,
         Exhaust.Single, 2.0, RocketModel("rocket_t1", 0.62f, -0.2f)),

@@ -1,0 +1,189 @@
+[
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/LandingPad.kt",
+    "old": [
+      "BlockLandingPad",
+      "BlockLandingPadFull",
+      "TileEntityLandingPad",
+      "TileEntityLandingPadSingle",
+      "BlockAdvancedLandingPad",
+      "TileEntityAdvLandingPad"
+    ],
+    "result": "same",
+    "notes": "Compared 3x3/5x5 assembly, 3/16 collision height, dock eligibility, teardown and fuel forwarding."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketData.kt",
+    "old": [
+      "RenderTier1Rocket",
+      "RenderTier2Rocket",
+      "RenderTier3Rocket",
+      "DamageSourceGC"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge model/particle registration and data-driven crash damage replace legacy registries."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketDestination.kt",
+    "old": [
+      "EntityAutoRocket"
+    ],
+    "result": "same",
+    "notes": "Controller frequency, pad position and dimension survive entity saves."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketEntity.kt",
+    "old": [
+      "EntitySpaceshipBase",
+      "EntityAutoRocket",
+      "EntityTieredRocket",
+      "EntityTier1Rocket",
+      "EntityTier2Rocket",
+      "EntityTier3Rocket",
+      "EntityCargoRocket",
+      "EntityTieredRocketWithEngine",
+      "EntityTier6Rocket"
+    ],
+    "result": "fixed",
+    "notes": "Loose cargo drops, 40-tick crewed landing cooldown, powered descent acceleration, missing-pad crash, collision eligibility, removal below y=0, and manual cargo launch validation delay restored."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketFeature.kt",
+    "old": [
+      "GalacticraftCore",
+      "EntitySpaceshipBase",
+      "EntityTieredRocket"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge registrations and mount/damage events replace legacy entity/player hooks; entity remains protected during celestial selection."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketItem.kt",
+    "old": [
+      "ItemTier1Rocket",
+      "ItemTier2Rocket",
+      "ItemTier3Rocket",
+      "ItemTier4Rocket",
+      "ItemTier5Rocket",
+      "ItemTier6Rocket"
+    ],
+    "result": "fixed",
+    "notes": "Restored 45-degree placement yaw for tiers 3-6, placement refill of creative rockets, tier-6 ion gravity restriction, and pad/controller tooltips. Engine modules are handled outside this package."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketLeftAtmosphereEvent.kt",
+    "old": [
+      "EntityTieredRocket",
+      "EntityCargoRocket"
+    ],
+    "result": "by_design",
+    "notes": "Explicit server event connects rocket exit with selection and controlled transfer instead of legacy direct calls."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketMenu.kt",
+    "old": [
+      "ContainerRocketInventory",
+      "GuiCargoRocket"
+    ],
+    "result": "fixed",
+    "notes": "Player inventory rows sit four pixels above the screen-height-derived positions; restored manual cargo launch handling."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketNetwork.kt",
+    "old": [
+      "PacketSimple",
+      "PacketSimpleMars",
+      "KeyHandlerClient"
+    ],
+    "result": "same",
+    "notes": "Server accepts ignition, inventory and steering only from a live mounted rider."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketTier.kt",
+    "old": [
+      "EntityTier1Rocket",
+      "EntityTier2Rocket",
+      "EntityTier3Rocket",
+      "EntityTier4Rocket",
+      "EntityTier5Rocket",
+      "EntityTier6Rocket",
+      "EntityCargoRocket"
+    ],
+    "result": "fixed",
+    "notes": "Cargo rocket tier is Integer.MAX_VALUE and uses the standard pad. Checked tank capacities, countdowns, burn rates, dimensions and acceleration curves."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketClient.kt",
+    "old": [
+      "KeyHandlerClient",
+      "TickHandlerClient",
+      "EntityTieredRocket"
+    ],
+    "result": "same",
+    "notes": "Launch/inventory keys, yaw/pitch increments, third-person controls and 15-block camera distance match."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketExhaust.kt",
+    "old": [
+      "EntityTier1Rocket",
+      "EntityTier2Rocket",
+      "EntityTier3Rocket",
+      "EntityTieredRocketWithEngine",
+      "EntityTier6Rocket",
+      "EntityCargoRocket"
+    ],
+    "result": "open",
+    "notes": "Landing flames are absent because flying only tests LAUNCHED; cargo uses the tier-1 nine-particle pattern rather than four particles. Drawing changes are excluded from this task; fix rocket/client/RocketExhaust.kt."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketHud.kt",
+    "old": [
+      "OverlayRocket",
+      "OverlayLaunchCountdown"
+    ],
+    "result": "by_design",
+    "notes": "Modern GUI renderer replaces immediate-mode overlay drawing; altitude conversion and countdown scaling checked. Visual review is assigned separately."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketParticles.kt",
+    "old": [
+      "ParticleLaunchFlame",
+      "ParticleLaunchSmoke",
+      "ParticleLaunchSmokeLarge",
+      "ParticleBlueFlame"
+    ],
+    "result": "open",
+    "notes": "Flame/smoke lifetimes use vanilla defaults instead of legacy constructor formulas; fix rocket/client/RocketParticles.kt in the separate visual task."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketRenderer.kt",
+    "old": [
+      "RenderTier1Rocket",
+      "RenderTier2Rocket",
+      "RenderTier3Rocket",
+      "RenderCargoRocket",
+      "RenderTier4Rocket",
+      "RenderTier5Rocket",
+      "RenderTier6Rocket"
+    ],
+    "result": "by_design",
+    "notes": "OBJ baking/rendering pipeline replaces legacy GL calls; rendering edits excluded by task."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketScreen.kt",
+    "old": [
+      "GuiRocketInventory",
+      "GuiCargoRocket"
+    ],
+    "result": "fixed",
+    "notes": "Restored cargo launch button, validation status text and close-before-ignition behavior. Existing drawing retained."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketSound.kt",
+    "old": [
+      "SoundUpdaterRocket"
+    ],
+    "result": "open",
+    "notes": "Landing sound stops permanently above y=1000 instead of becoming audible during descent; fix rocket/client/RocketSound.kt with client sound lifecycle changes."
+  }
+]

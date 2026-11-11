@@ -1,5 +1,6 @@
 package host.bisquit.space.rocket
 
+import host.bisquit.space.space.celestialBody
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionResult
@@ -24,8 +25,15 @@ class RocketItem(val tier: RocketTier, val cargoSlots: Int = 0, val prefueled: B
         if (level.isClientSide) return InteractionResult.SUCCESS
         val pad = level.getBlockEntity(center) as? LandingPadBlockEntity ?: return InteractionResult.FAIL
         if (pad.dockedRocket != null) return InteractionResult.FAIL
+        if (tier == RocketTier.TIER_6 && context.itemInHand.get(RocketFeature.engine.get()) == RocketEngine.ION_ENGINE &&
+            (level.celestialBody == null || host.bisquit.space.world.physics.gravityScale(level) > 0.25)) {
+            context.player?.sendSystemMessage(Component.translatableWithFallback("gui.message.planet_not_for_ion", "This planet is not suitable for an ion engine.").withStyle(ChatFormatting.DARK_RED))
+            return InteractionResult.FAIL
+        }
         val rocket = create(level, context.itemInHand) ?: return InteractionResult.FAIL
-        rocket.moveTo(center.x + 0.5, center.y + 0.4 + tier.padOffset, center.z + 0.5, 0f, 0f)
+        if (prefueled) rocket.fuelTank.fill(net.neoforged.neoforge.fluids.FluidStack(host.bisquit.space.fluid.SpaceFluids.FUEL.source.get(), tier.fuelCapacity),
+            net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)
+        rocket.moveTo(center.x + 0.5, center.y + 0.4 + tier.padOffset, center.z + 0.5, if (tier.tier in 3..6) 45f else 0f, 0f)
         level.addFreshEntity(rocket)
         context.itemInHand.consume(1, context.player)
         return InteractionResult.SUCCESS
@@ -34,6 +42,8 @@ class RocketItem(val tier: RocketTier, val cargoSlots: Int = 0, val prefueled: B
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
         if (cargoSlots > 0) tooltip += Component.translatable("tooltip.bisquitspace.rocket.storage_$cargoSlots").withStyle(ChatFormatting.GRAY)
         if (prefueled) tooltip += Component.translatable("gui.bisquitspace.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC)
+        if (tier.unmanned) tooltip += Component.translatableWithFallback("gui.requires_controller.desc", "Requires Launch Controller").withStyle(ChatFormatting.AQUA)
+        if (tier == RocketTier.TIER_5 || tier == RocketTier.TIER_6) tooltip += Component.translatableWithFallback("gui.message.need_advanced_lp.desc", "Can only be placed on Advanced Landing Pad.").withStyle(ChatFormatting.YELLOW)
         stack.get(RocketFeature.fuel.get())?.let {
             tooltip += Component.translatable("gui.bisquitspace.fuel").append(": $it / ${tier.fuelCapacity}").withStyle(ChatFormatting.GRAY)
         }

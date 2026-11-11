@@ -4,6 +4,7 @@ import host.bisquit.space.BisquitSpace
 import host.bisquit.space.rocket.RocketMenu
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
@@ -16,6 +17,18 @@ internal class RocketScreen(menu: RocketMenu, inventory: Inventory, title: Compo
 
     init {
         imageHeight = menu.height
+    }
+
+    override fun init() {
+        super.init()
+        if (menu.rocket.tier.unmanned) addRenderableWidget(Button.builder(Component.translatable("gui.bisquitspace.rocket.launch")) {
+            minecraft?.gameMode?.handleInventoryButtonClick(menu.containerId, 0)
+        }.bounds(leftPos + 116, topPos + 26, 50, 20).build())
+    }
+
+    override fun containerTick() {
+        super.containerTick()
+        if (menu.rocket.tier.unmanned && menu.launchStatus == 3 && menu.launchDelay in 1..3) onClose()
     }
 
     override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
@@ -36,6 +49,22 @@ internal class RocketScreen(menu: RocketMenu, inventory: Inventory, title: Compo
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         val dark = 0x404040
+        if (menu.rocket.tier.unmanned) {
+            val lines = when {
+                menu.launchDelay > 0 && menu.launchStatus == 1 -> listOf("gui.message.not_enough.name" to "Not Enough", "gui.bisquitspace.fuel" to "Fuel")
+                menu.launchDelay > 0 && menu.launchStatus == 2 -> listOf("gui.message.frequency.name" to "Frequency", "gui.message.not_set.name" to "Not Set")
+                menu.launchDelay > 0 && menu.launchStatus == 3 -> listOf("gui.message.success.name" to "Success")
+                menu.rocket.phase != host.bisquit.space.rocket.RocketEntity.Phase.IDLE -> listOf("gui.cargorocket.status.launched.0" to "Already", "gui.cargorocket.status.launched.1" to "Launched")
+                else -> listOf("gui.cargorocket.status.waiting.0" to "Waiting for", "gui.cargorocket.status.waiting.1" to "ignition")
+            }
+            graphics.drawString(font, Component.translatableWithFallback("gui.message.status.name", "Status").append(":"), 8, 9, dark, false)
+            lines.forEachIndexed { index, (key, fallback) ->
+                graphics.drawString(font, Component.translatableWithFallback(key, fallback), 8, 18 + index * 9,
+                    if (menu.launchDelay == 0) 0xffff55 else if (menu.launchStatus == 3) 0x55ff55 else 0xff5555, false)
+            }
+            graphics.drawString(font, Component.translatable("gui.bisquitspace.fuel").append(": ${menu.rocket.fuelPercent}%"), 116, 5, dark, false)
+            return
+        }
         graphics.drawString(font, Component.translatable("gui.bisquitspace.fuel"), 8, 5, dark, false)
         graphics.drawString(font, title, 8, 39, dark, false)
         graphics.drawString(font, Component.translatable("gui.bisquitspace.fuel").append(":"), 125, 18, dark, false)

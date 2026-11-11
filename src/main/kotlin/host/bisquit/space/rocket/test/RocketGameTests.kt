@@ -38,6 +38,23 @@ import java.util.function.Consumer
 object RocketGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun cargoLaunchValidatesFuelAndRouteBeforeCountdown(helper: GameTestHelper) {
+        val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item("cargo_rocket_18_slots"))))
+        rocket.requestCargoLaunch()
+        helper.assertTrue(rocket.cargoLaunchStatus == 1, "An empty tank must report insufficient fuel")
+        fuel(rocket, 1)
+        rocket.requestCargoLaunch()
+        helper.assertTrue(rocket.cargoLaunchStatus == 2, "A cargo rocket needs a controller destination")
+        rocket.configureAutomation(host.bisquit.space.rocket.RocketDestination(1, helper.level.dimension(), helper.absolutePos(BlockPos(3, 2, 3))), null, null, false)
+        rocket.requestCargoLaunch()
+        helper.assertTrue(rocket.cargoLaunchStatus == 3 && rocket.phase == RocketEntity.Phase.IDLE, "A valid manual launch waits before ignition")
+        repeat(40) { rocket.tick() }
+        helper.assertTrue(rocket.phase == RocketEntity.Phase.IGNITED, "Manual cargo launch starts the engine after its status delay")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun tierSixSublightAppliesBothLegacySpeedMultipliers(helper: GameTestHelper) {
         fun rocket(engine: host.bisquit.space.rocket.RocketEngine): RocketEntity {
             val rocket = requireNotNull(RocketFeature.rocket.get().create(helper.level))
@@ -180,7 +197,7 @@ object RocketGameTests {
 
     @GameTest(template = EMPTY)
     @JvmStatic
-    fun brokenRocketKeepsFuelAndCargo(helper: GameTestHelper) {
+    fun brokenRocketDropsFuelledRocketAndLooseCargo(helper: GameTestHelper) {
         val center = pad(helper, PadKind.STANDARD, BlockPos(1, 2, 1))
         val rocket = requireNotNull(place(helper, ItemStack(item("tier_1_rocket_18_cargo")), center))
         fuel(rocket, 400)
@@ -188,11 +205,11 @@ object RocketGameTests {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         rocket.hurt(helper.level.damageSources().playerAttack(player), 10f)
         helper.assertTrue(rocket.isRemoved, "Enough damage breaks the rocket")
-        val drop = helper.level.getEntitiesOfClass(ItemEntity::class.java, AABB(center).inflate(6.0)).map { it.item }
-            .single { it.item is RocketItem }
+        val drops = helper.level.getEntitiesOfClass(ItemEntity::class.java, AABB(center).inflate(6.0)).map { it.item }
+        val drop = drops.single { it.item is RocketItem }
         helper.assertTrue(drop.`is`(item("tier_1_rocket_18_cargo")) && drop.get(RocketFeature.fuel.get()) == 400, "The item keeps its tier, cargo size and fuel")
-        val cargo = drop.get(DataComponents.CONTAINER)?.nonEmptyItems()?.toList().orEmpty()
-        helper.assertTrue(cargo.size == 1 && cargo[0].`is`(Items.DIAMOND) && cargo[0].count == 5, "The item keeps its cargo")
+        helper.assertTrue(!drop.has(DataComponents.CONTAINER), "Broken rockets do not retain cargo in the item")
+        helper.assertTrue(drops.filter { it.`is`(Items.DIAMOND) }.sumOf { it.count } == 5, "Cargo drops separately")
         helper.succeed()
     }
 
