@@ -1,0 +1,146 @@
+package host.bisquit.space.suit
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.energy.gj
+import host.bisquit.space.gsmachine.SuitModule
+import host.bisquit.space.player.GearSlot
+import host.bisquit.space.player.PlayerFeature
+import host.bisquit.space.survival.Protection
+import net.minecraft.world.effect.MobEffectInstance
+import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.ai.attributes.AttributeModifier
+import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.common.NeoForgeMod
+
+internal data class ModuleTick(val player: Player, val stack: ItemStack, val input: SuitInput, val state: SuitRuntime)
+
+/** Costs are gJ per second, except jump's impulse cost and the jetpack's flight cost. */
+internal interface ModuleEffect {
+    val cost: Int get() = 0
+    fun tick(context: ModuleTick, active: Boolean)
+}
+
+internal object Autofeeding : ModuleEffect {
+    override val cost = 4
+    override fun tick(context: ModuleTick, active: Boolean) {
+        val player = context.player
+        if (!active || !player.foodData.needsFood()) return
+        val food = player.inventory.items.firstOrNull { it.getFoodProperties(player) != null } ?: return
+        player.foodData.eat(requireNotNull(food.getFoodProperties(player)))
+        food.shrink(1)
+    }
+}
+
+internal object Nightvision : ModuleEffect {
+    override val cost = 4
+    override fun tick(context: ModuleTick, active: Boolean) {
+        if (active) {
+            context.player.addEffect(MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 15, 0, true, false))
+            context.state.nightvision = true
+        } else if (context.state.nightvision) {
+            context.player.removeEffect(MobEffects.NIGHT_VISION)
+            context.state.nightvision = false
+        }
+    }
+}
+
+internal object Sensor : ModuleEffect {
+    override val cost = 2
+    override fun tick(context: ModuleTick, active: Boolean) {}
+}
+
+internal object Speed : ModuleEffect {
+    override val cost = 4
+    override fun tick(context: ModuleTick, active: Boolean) {
+        val player = context.player
+        if (active && context.input.forward && player.onGround() && !player.isInWater) {
+            player.moveRelative(0.12f, Vec3(0.0, 0.0, 1.0))
+            player.hurtMarked = true
+        }
+    }
+}
+
+internal object Jump : ModuleEffect {
+    override fun tick(context: ModuleTick, active: Boolean) {
+        val player = context.player
+        val state = context.state
+        if (!active || !context.input.jump || energy(context.stack) < gj(5)) {
+            state.jumpCharge = 0f
+            return
+        }
+        if (player.onGround()) state.jumpCharge = 1f
+        if (player.deltaMovement.y >= 0 && state.jumpCharge > 0f && !player.isInWater && consume(context.stack, 5)) {
+            player.fallDistance = 0.3f
+            player.deltaMovement = player.deltaMovement.add(0.0, (state.jumpCharge * 0.25f).toDouble(), 0.0)
+            state.jumpCharge *= 0.75f
+            player.hurtMarked = true
+        }
+    }
+}
+
+internal object Gravity : ModuleEffect {
+    override val cost = 2
+    override fun tick(context: ModuleTick, active: Boolean) {}
+}
+
+internal object Stepassist : ModuleEffect {
+    val MODIFIER = BisquitSpace.id("suit_stepassist")
+    override val cost = 4
+    override fun tick(context: ModuleTick, active: Boolean) {
+        if (active && context.input.forward) context.player.getAttribute(Attributes.STEP_HEIGHT)?.addOrUpdateTransientModifier(
+            AttributeModifier(MODIFIER, 0.5, AttributeModifier.Operation.ADD_VALUE),
+        )
+    }
+}
+
+internal object WaterBreathing : ModuleEffect {
+    override fun tick(context: ModuleTick, active: Boolean) {
+        val player = context.player
+        if (!active || !player.isInWater || player.airSupply >= 300) return
+        val gear = player.getData(PlayerFeature.gear)
+        val tank = listOf(GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK).map { gear[it] }.firstOrNull(Protection::hasOxygen) ?: return
+        player.airSupply = 300
+        if (!tank.`is`(Protection.INFINITE_OXYGEN)) tank.damageValue++
+    }
+}
+
+internal object Energy : ModuleEffect {
+    override fun tick(context: ModuleTick, active: Boolean) {}
+}
+
+internal object ProtectionModule : ModuleEffect {
+    override fun tick(context: ModuleTick, active: Boolean) {}
+}
+
+internal object Jetpack : ModuleEffect {
+    override fun tick(context: ModuleTick, active: Boolean) {
+        tickFlight(context.player, context.stack, active && context.input.jump)
+    }
+}
+
+internal val moduleEffects = mapOf(
+    SuitModule.AUTOFEEDING to Autofeeding, SuitModule.NIGHTVISION to Nightvision, SuitModule.SENSOR to Sensor,
+    SuitModule.SPEED to Speed, SuitModule.JUMP to Jump, SuitModule.GRAVITY to Gravity,
+    SuitModule.STEPASSIST to Stepassist, SuitModule.WATER_BREATHING to WaterBreathing,
+    SuitModule.ENERGY to Energy, SuitModule.PROTECTION to ProtectionModule, SuitModule.JETPACK to Jetpack,
+)
+
+internal fun tickFlight(player: Player, stack: ItemStack, thrust: Boolean): Boolean {
+    if (!thrust || energy(stack) < gj(1) || player.isSpectator || player.abilities.flying || player.isPassenger) return false
+    val limit = (player.level().height / 1.28f).toInt()
+    val power = ((limit - player.y) / 25.0).coerceIn(0.0, 1.0)
+    if (power <= 0) return false
+    if (!player.onGround() && !consume(stack, 1)) return false
+    player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT)?.addOrUpdateTransientModifier(
+        AttributeModifier(FLIGHT_PERMISSION, 1.0, AttributeModifier.Operation.ADD_VALUE),
+    )
+    player.deltaMovement = player.deltaMovement.with(net.minecraft.core.Direction.Axis.Y, minOf(player.deltaMovement.y + power * 0.15f, 0.6000000238418579))
+    player.fallDistance = 0f
+    player.hurtMarked = true
+    return true
+}
+
+internal val FLIGHT_PERMISSION = BisquitSpace.id("jetpack_flight")
