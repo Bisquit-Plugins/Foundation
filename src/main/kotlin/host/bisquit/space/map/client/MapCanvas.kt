@@ -86,10 +86,8 @@ internal class MapCanvas(val graphics: GuiGraphics) {
         RenderSystem.disableCull()
         val matrix = graphics.pose().last().pose()
         val buffer = Tesselator.getInstance().begin(mode, DefaultVertexFormat.POSITION_COLOR)
-        var count = 0
         vertices { x, y, color ->
             buffer.addVertex(matrix, x, y, 0f).setColor(color)
-            count++
         }
         buffer.build()?.let(BufferUploader::drawWithShader)
         RenderSystem.enableCull()
