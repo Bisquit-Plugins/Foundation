@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.WorldlyContainer
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.entity.ChestBlockEntity
 import net.minecraft.world.level.block.state.BlockState
@@ -26,6 +27,11 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
     var lootPending = true
         private set
     private val warningTime = mutableMapOf<java.util.UUID, Long>()
+
+    override fun onLoad() {
+        super.onLoad()
+        loadedChests.add(this)
+    }
 
     override fun getDefaultName() = Component.translatable("container.bisquitspace.treasure_chest")
     override fun canOpen(player: Player) = !locked && super.canOpen(player)
@@ -61,12 +67,12 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
         sync()
     }
 
-    private fun fillLoot(player: Player) {
+    private fun fillLoot(player: Player?) {
         val server = level as? ServerLevel ?: return
         if (!lootPending) return
         lootPending = false
         val params = LootParams.Builder(server).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition))
-            .withParameter(LootContextParams.THIS_ENTITY, player).withLuck(player.luck).create(LootContextParamSets.CHEST)
+            .withOptionalParameter(LootContextParams.THIS_ENTITY, player).withLuck(player?.luck ?: 0f).create(LootContextParamSets.CHEST)
         server.server.reloadableRegistries().getLootTable(tier.lootTable).fill(this, params, server.random.nextLong())
         setChanged()
     }
@@ -76,6 +82,7 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
         super.clearContent()
         locked = true
         lootPending = true
+        fillLoot(null)
         val random = level?.random ?: return
         if (!treasure.isEmpty) setItem(random.nextInt(containerSize), treasure.copy())
         sync()
@@ -106,4 +113,13 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
 
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
     override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+
+    companion object {
+        private val loadedChests = java.util.Collections.newSetFromMap(java.util.WeakHashMap<DungeonChestBlockEntity, Boolean>())
+
+        fun findClosest(entity: Entity, tier: Int) = loadedChests.asSequence()
+            .filter { !it.isRemoved && it.level === entity.level() && it.tier.number == tier }
+            .filter { entity.distanceToSqr(Vec3.atCenterOf(it.blockPos)) < 1_000_000 }
+            .minByOrNull { entity.distanceToSqr(Vec3.atCenterOf(it.blockPos)) }
+    }
 }

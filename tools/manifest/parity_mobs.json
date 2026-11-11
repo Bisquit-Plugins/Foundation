@@ -389,5 +389,99 @@
     ],
     "result": "by_design",
     "notes": "Client renderer/model registration and animation are assigned to the visual agent; excluded from edits by instruction."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonChestBlock.kt",
+    "old": [
+      "BlockTier1TreasureChest",
+      "BlockTier2TreasureChest",
+      "BlockTier3TreasureChest",
+      "BlockTier4TreasureChest",
+      "BlockTier5TreasureChest"
+    ],
+    "result": "fixed",
+    "notes": "Restored unbreakability after unlocking, not only while locked. Compared shapes, facing, independent chest inventories and key activation."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonChestBlockEntity.kt",
+    "old": [
+      "TileEntityTreasureChest",
+      "TileEntityTreasureChestMars",
+      "TileEntityTreasureChestVenus",
+      "TileEntityTreasureChestCeres",
+      "TileEntityTreasureChestIo"
+    ],
+    "result": "fixed",
+    "notes": "Restored nearest loaded same-tier chest search within 1000 blocks and loot generation at defeat with zero player luck, before guaranteed treasure overwrites one random slot. Compared key consumption, 27 slots, lock persistence and automation denial."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonSpawnerBlockEntity.kt",
+    "old": [
+      "TileEntityDungeonSpawner",
+      "TileEntityDungeonSpawnerMars",
+      "TileEntityDungeonSpawnerVenus",
+      "TileEntityDungeonSpawnerCeres",
+      "TileEntityDungeonSpawnerIo"
+    ],
+    "result": "fixed",
+    "notes": "Restored player-entry trigger, spectator occupancy, abandonment notification and chest fallback. Compared disabled mobs by tier, room bounds, 15-minute real-time cooldown and persistent boss/chest/room links."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonSpawnerBlock.kt",
+    "old": [
+      "BlockBossSpawner"
+    ],
+    "result": "by_design",
+    "notes": "Invisible unbreakable ticking spawner block uses modern block entity registration."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonTier.kt",
+    "old": [
+      "TileEntityDungeonSpawner",
+      "TileEntityDungeonSpawnerMars",
+      "TileEntityDungeonSpawnerVenus",
+      "TileEntityDungeonSpawnerCeres",
+      "TileEntityDungeonSpawnerIo"
+    ],
+    "result": "same",
+    "notes": "Compared boss/chest/key tier mapping, +/-15 boss search and scaryscape sound on tiers 2-5."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonFeature.kt",
+    "old": [
+      "GalacticraftCore",
+      "MarsModule",
+      "VenusModule",
+      "GalaxySpace"
+    ],
+    "result": "by_design",
+    "notes": "Modern block entity registration replaces legacy tile registration."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/dungeon/client/DungeonClient.kt",
+    "old": [
+      "TileEntityTreasureChestRenderer",
+      "ModelTreasureChest"
+    ],
+    "result": "by_design",
+    "notes": "Client rendering belongs to the visual agent and is excluded from edits."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/dungeon/client/TreasureChestModel.kt",
+    "old": [
+      "TileEntityTreasureChestRenderer",
+      "ModelTreasureChest"
+    ],
+    "result": "by_design",
+    "notes": "Client rendering belongs to the visual agent and is excluded from edits."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/dungeon/client/TreasureChestRenderer.kt",
+    "old": [
+      "TileEntityTreasureChestRenderer",
+      "ModelTreasureChest"
+    ],
+    "result": "by_design",
+    "notes": "Client rendering belongs to the visual agent and is excluded from edits."
   }
 ]
