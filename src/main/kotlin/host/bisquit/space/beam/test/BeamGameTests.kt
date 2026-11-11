@@ -26,6 +26,48 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object BeamGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun nonOwnersCannotDisableTurrets(helper: GameTestHelper) {
+        val pos = BlockPos(7, 1, 7)
+        helper.setBlock(pos, block("laser_turret"))
+        val turret = helper.getBlockEntity<LaserTurret>(pos)
+        turret.owner = java.util.UUID.randomUUID()
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val menu = host.bisquit.space.beam.BeamMachines.TURRET_MENU.open(1, player.inventory, turret)
+        player.containerMenu = menu
+        helper.assertFalse(menu.clickMenuButton(player, 0), "An intruder must not disable an owned turret")
+        helper.assertFalse(turret.disabled, "The turret must remain enabled")
+        turret.owner = player.uuid
+        helper.assertTrue(menu.clickMenuButton(player, 0) && turret.disabled, "The owner must still be able to disable it")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun turretPacketsRejectUnknownEntitiesAndStaleMenus(helper: GameTestHelper) {
+        val pos = BlockPos(7, 1, 7)
+        helper.setBlock(pos, block("laser_turret"))
+        val turret = helper.getBlockEntity<LaserTurret>(pos)
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        turret.owner = player.uuid
+        val menu = host.bisquit.space.beam.BeamMachines.TURRET_MENU.open(1, player.inventory, turret)
+        player.containerMenu = menu
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+            host.bisquit.space.beam.BeamActionPayload(turret.blockPos, host.bisquit.space.beam.BeamAction.ENTITY, "bisquitspace:nonexistent_attacker_entity"))
+        helper.assertTrue(turret.entities.isEmpty(), "Unknown entity ids must not enter saved target lists")
+        repeat(256) { turret.players.add("Target$it") }
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+            host.bisquit.space.beam.BeamActionPayload(turret.blockPos, host.bisquit.space.beam.BeamAction.PLAYER, "OneMoreTarget"))
+        helper.assertTrue(turret.players.size == 256 && "OneMoreTarget" !in turret.players, "Packets must not grow target lists beyond their bound")
+        helper.setBlock(pos, Blocks.AIR)
+        val before = turret.targetMeteors
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+            host.bisquit.space.beam.BeamActionPayload(turret.blockPos, host.bisquit.space.beam.BeamAction.METEORS, ""))
+        helper.assertTrue(turret.targetMeteors == before, "A stale menu must not mutate its removed turret")
+        helper.succeed()
+    }
+
     private fun block(id: String) = BuiltInRegistries.BLOCK.get(BisquitSpace.id(id))
 
     private fun beamCircuit(helper: GameTestHelper): EnergyStorageBlockEntity {

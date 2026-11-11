@@ -38,12 +38,18 @@ internal object UtilityNetwork {
         val registrar = event.registrar("1")
         registrar.playToServer(PainterButtonPayload.TYPE, PainterButtonPayload.CODEC) { payload, context ->
             val player = context.player()
+            if (!player.isAlive || player.isSpectator) return@playToServer
             val menu = player.containerMenu as? MachineMenu<*>
             val painter = menu?.machine as? PainterBlockEntity
             if (painter != null && player.isAlive && menu.stillValid(player) && payload.button in 0..2) painter.button(payload.button, player)
         }
         registrar.playToServer(PlatformMovePayload.TYPE, PlatformMovePayload.CODEC) { payload, context ->
             val player = context.player()
+            if (!player.isAlive || player.isSpectator) return@playToServer
+            val now = player.level().gameTime
+            val key = "bisquitspace:platform_request"
+            if (player.persistentData.contains(key) && now - player.persistentData.getLong(key) < 10) return@playToServer
+            player.persistentData.putLong(key, now)
             if (payload.direction == -1 || payload.direction == 1) PlatformBlockEntity.under(player)?.start(player, payload.direction)
         }
         registrar.playToClient(PanelColorPayload.TYPE, PanelColorPayload.CODEC) { payload, _ ->

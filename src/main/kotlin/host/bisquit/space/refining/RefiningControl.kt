@@ -25,6 +25,7 @@ data class RefiningControl(val menu: Int, val option: Int) : CustomPacketPayload
             bus.addListener { event: RegisterPayloadHandlersEvent ->
                 event.registrar("1").playToServer(TYPE, CODEC) { payload, context ->
                     val player = context.player()
+                    if (!player.isAlive || player.isSpectator) return@playToServer
                     val menu = player.containerMenu as? MachineMenu<*>
                     val machine = menu?.machine as? Terraformer
                     if (machine != null && menu.containerId == payload.menu && menu.stillValid(player)) {

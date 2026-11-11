@@ -51,12 +51,14 @@ internal object CreatureNetwork {
         registrar.playToServer(SlimelingActionPayload.TYPE, SlimelingActionPayload.CODEC) { payload, context ->
             val player = context.player() as? ServerPlayer
             val slimeling = player?.level()?.getEntity(payload.entity) as? Slimeling
-            if (player != null && slimeling != null && slimeling.isAlive && slimeling.isOwnedBy(player) && slimeling.distanceToSqr(player) <= 64.0) {
+            if (player != null && player.isAlive && !player.isSpectator && slimeling != null && slimeling.isAlive &&
+                player.level().isLoaded(slimeling.blockPosition()) && slimeling.isOwnedBy(player) && slimeling.distanceToSqr(player) <= 64.0 &&
+                payload.name.length <= 30) {
                 when (payload.action) {
                     SlimelingAction.SIT -> slimeling.toggleSitting()
                     SlimelingAction.NAME -> slimeling.customName = payload.name.filter { it >= ' ' && it != '§' }.take(30)
                         .takeIf(String::isNotBlank)?.let(Component::literal)
-                    SlimelingAction.INVENTORY -> CreatureMenu.open(player, slimeling)
+                    SlimelingAction.INVENTORY -> if ((player.containerMenu as? CreatureMenu)?.creature !== slimeling) CreatureMenu.open(player, slimeling)
                     else -> slimeling.feed(payload.action, player)
                 }
             }

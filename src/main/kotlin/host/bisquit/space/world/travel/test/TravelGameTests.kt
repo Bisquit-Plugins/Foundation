@@ -63,6 +63,27 @@ import java.util.UUID
 object TravelGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun landerRejectsForgedKeyMasksAndInactiveRiders(helper: GameTestHelper) {
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val lander = requireNotNull(Travel.lander.get().create(helper.level))
+        lander.moveTo(helper.absoluteVec(Vec3(8.5, 5.0, 8.5)))
+        helper.level.addFreshEntity(lander)
+        player.startRiding(lander, true)
+        for (mask in listOf(-1, Int.MAX_VALUE)) host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+            host.bisquit.space.world.travel.LanderKeysPayload(mask))
+        helper.assertTrue(lander.keys == 0, "Invalid masks must not set flight controls")
+        player.setGameMode(net.minecraft.world.level.GameType.SPECTATOR)
+        player.startRiding(lander, true)
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+            host.bisquit.space.world.travel.LanderKeysPayload(LanderKey.JUMP.bit))
+        helper.assertTrue(lander.keys == 0, "A spectator must not steer the lander")
+        player.stopRiding()
+        lander.discard()
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun emptyJourneyDoesNotDropParachest(helper: GameTestHelper) {
         val player = traveller(helper)
         val destination = requireNotNull(helper.level.server.getLevel(Level.NETHER))
@@ -193,11 +214,14 @@ object TravelGameTests {
         val player = traveller(helper)
         PlayerGear.inventory(player)[GearSlot.PARACHUTE] = ItemStack(item("parachute"))
         val rocket = launch(helper, player)
-        val overworld = helper.level.registryAccess().celestialBodies.getHolderOrThrow(CelestialBodies.OVERWORLD)
         helper.startSequence()
-            .thenWaitUntil { helper.assertTrue(rocket.phase == RocketEntity.Phase.EXITED, "The rocket must reach space") }
+            .thenWaitUntil {
+                helper.assertTrue(rocket.phase == RocketEntity.Phase.EXITED && player.uuid in CelestialMap.offers,
+                    "The rocket must reach space and the server must offer its travel map")
+            }
             .thenExecute {
-                repeat(2) { NeoForge.EVENT_BUS.post(DestinationChosenEvent(player, overworld, null)) }
+                repeat(2) { host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+                    host.bisquit.space.map.ChooseDestinationPayload(CelestialBodies.OVERWORLD, null)) }
                 val chests = helper.level.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(player.position(), 16.0, 64.0, 16.0))
                 try {
                     helper.assertTrue(rocket.isRemoved && player.vehicle == null, "The rocket is captured and removed")

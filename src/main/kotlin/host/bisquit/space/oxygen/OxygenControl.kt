@@ -28,6 +28,10 @@ data class OxygenControl(val menu: Int, val option: OxygenOption, val value: Int
         fun register(event: RegisterPayloadHandlersEvent) {
             event.registrar("1").playToServer(TYPE, CODEC) { payload, context ->
                 val player = context.player()
+                if (!player.isAlive || player.isSpectator || payload.text.length > 16) return@playToServer
+                if (payload.option == OxygenOption.RANGE) {
+                    if (payload.value !in AirLockController.DISTANCES.indices) return@playToServer
+                } else if (payload.value !in 0..1) return@playToServer
                 val menu = player.containerMenu as? MachineMenu<*>
                 if (menu?.containerId != payload.menu || !menu.stillValid(player)) return@playToServer
                 when (val machine = menu.machine) {
@@ -41,7 +45,7 @@ data class OxygenControl(val menu: Int, val option: OxygenOption, val value: Int
                         when (payload.option) {
                             OxygenOption.REDSTONE -> machine.redstoneActivation = payload.value != 0
                             OxygenOption.DISTANCE -> machine.playerDistanceActivation = payload.value != 0
-                            OxygenOption.RANGE -> machine.playerDistanceSelection = payload.value.coerceIn(AirLockController.DISTANCES.indices)
+                            OxygenOption.RANGE -> machine.playerDistanceSelection = payload.value
                             OxygenOption.NAME_MATCH -> machine.playerNameMatches = payload.value != 0
                             OxygenOption.INVERT -> machine.invertSelection = payload.value != 0
                             OxygenOption.HORIZONTAL -> machine.horizontalMode = payload.value != 0

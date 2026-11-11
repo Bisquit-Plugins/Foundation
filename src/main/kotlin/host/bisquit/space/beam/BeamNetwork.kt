@@ -32,6 +32,7 @@ internal object BeamNetwork {
     fun register(event: RegisterPayloadHandlersEvent) {
         event.registrar("1").playToServer(BeamActionPayload.TYPE, BeamActionPayload.CODEC) { payload, context ->
             val player = context.player()
+            if (!player.isAlive || player.isSpectator || payload.value.length > 256) return@playToServer
             val menu = player.containerMenu as? MachineMenu<*>
             val machine = menu?.machine
             if (machine != null && machine.blockPos == payload.pos && menu.stillValid(player)) {
@@ -53,11 +54,13 @@ internal object BeamNetwork {
                                 val name = payload.value.trim()
                                 if (name.isNotEmpty() && name.length <= 16 && name.all { it.isLetterOrDigit() || it == '_' }) {
                                     val previous = machine.players.firstOrNull { it.equals(name, true) }
-                                    if (previous == null) machine.players.add(name) else machine.players.remove(previous)
+                                    if (previous != null) machine.players.remove(previous)
+                                    else if (machine.players.size < 256) machine.players.add(name)
                                 }
                             }
                             BeamAction.ENTITY -> ResourceLocation.tryParse(payload.value)?.let {
-                                if (it in machine.entities) machine.entities.remove(it) else machine.entities.add(it)
+                                if (it in machine.entities) machine.entities.remove(it)
+                                else if (machine.entities.size < 256 && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(it)) machine.entities.add(it)
                             }
                             BeamAction.CLOSEST, BeamAction.LOW_HEALTH, BeamAction.HIGH_HEALTH -> {
                                 val old = when (payload.action) {

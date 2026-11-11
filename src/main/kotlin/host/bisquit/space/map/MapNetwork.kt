@@ -88,17 +88,32 @@ internal object MapNetwork {
             if (FMLEnvironment.dist.isClient) MapClient.openTravel(payload)
         }
         registrar.playToServer(ChooseDestinationPayload.TYPE, ChooseDestinationPayload.CODEC) { payload, context ->
-            context.serverPlayer { if (!CelestialMap.choose(it, payload.body, payload.station)) CelestialMap.reopen(it) }
+            context.serverPlayer { CelestialMap.choose(it, payload.body, payload.station) }
         }
         registrar.playToServer(CreateStationPayload.TYPE, CreateStationPayload.CODEC) { payload, context ->
-            context.serverPlayer { CelestialMap.createStation(it, payload.planet) }
+            context.serverPlayer { player ->
+                val key = "bisquitspace:station_create"
+                val now = player.server.overworld().gameTime
+                if (!player.persistentData.contains(key) || now - player.persistentData.getLong(key) >= 20) {
+                    player.persistentData.putLong(key, now)
+                    CelestialMap.createStation(player, payload.planet)
+                }
+            }
         }
         registrar.playToServer(RenameStationPayload.TYPE, RenameStationPayload.CODEC) { payload, context ->
-            context.serverPlayer { CelestialMap.renameStation(it, payload.station, payload.name) }
+            context.serverPlayer { player ->
+                if (payload.station > 0 && payload.name.length <= Station.MAX_NAME_LENGTH &&
+                    payload.name.none { it.isISOControl() || it == '§' }) CelestialMap.renameStation(player, payload.station, payload.name)
+            }
         }
     }
 
     private fun IPayloadContext.serverPlayer(action: (ServerPlayer) -> Unit) {
-        (player() as? ServerPlayer)?.let(action)
+        val player = player() as? ServerPlayer ?: return
+        if (!player.isAlive || player.isSpectator) return
+        val rocket = player.vehicle as? host.bisquit.space.rocket.RocketEntity ?: return
+        if (!rocket.isAlive || rocket.phase != host.bisquit.space.rocket.RocketEntity.Phase.EXITED ||
+            CelestialMap.offers[player.uuid]?.tier != rocket.tier.tier) return
+        action(player)
     }
 }

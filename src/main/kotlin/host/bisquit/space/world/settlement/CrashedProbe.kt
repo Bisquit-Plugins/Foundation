@@ -88,11 +88,13 @@ class CrashedProbeMenu(id: Int, inventory: Inventory, private val container: net
         for (row in 0..2) for (column in 0..8) addSlot(Slot(inventory, column + row * 9 + 9, 8 + column * 18, 52 + row * 18))
         for (i in 0..8) addSlot(Slot(inventory, i, 8 + i * 18, 110))
     }
-    override fun stillValid(player: Player) = container.stillValid(player)
+    override fun stillValid(player: Player) = player.isAlive &&
+        (container !is CrashedProbeBlockEntity || container.level === player.level() && player.level().isLoaded(container.blockPos)) &&
+        container.stillValid(player)
     override fun removed(player: Player) { super.removed(player); container.stopOpen(player) }
     override fun quickMoveStack(player: Player, index: Int): ItemStack {
-        val slot = slots[index]
-        if (!slot.hasItem()) return ItemStack.EMPTY
+        val slot = slots.getOrNull(index) ?: return ItemStack.EMPTY
+        if (!slot.hasItem() || !slot.mayPickup(player)) return ItemStack.EMPTY
         val stack = slot.item
         val copy = stack.copy()
         if (!(if (index < 6) moveItemStackTo(stack, 6, 42, true) else moveItemStackTo(stack, 0, 6, false))) return ItemStack.EMPTY

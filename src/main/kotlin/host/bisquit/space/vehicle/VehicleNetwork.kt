@@ -32,9 +32,9 @@ internal object VehicleNetwork {
         event.registrar("1").playToServer(VehicleInputPayload.TYPE, VehicleInputPayload.CODEC) { payload, context ->
             val player = context.player() as? ServerPlayer
             val vehicle = player?.vehicle as? GroundVehicle
-            if (player != null && vehicle != null && vehicle.isAlive && vehicle.firstPassenger === player) {
+            if (player != null && player.isAlive && !player.isSpectator && vehicle != null && vehicle.isAlive && vehicle.firstPassenger === player) {
                 vehicle.setInput(payload.input)
-                if (payload.openInventory) VehicleMenu.open(player, vehicle)
+                if (payload.openInventory && player.containerMenu !is VehicleMenu) VehicleMenu.open(player, vehicle)
             }
         }
     }

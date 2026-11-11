@@ -30,9 +30,12 @@ internal data class ControllerSettingPayload(val menu: Int, val setting: Control
 internal object LogisticsNetwork {
     fun register(event: RegisterPayloadHandlersEvent) {
         event.registrar("1").playToServer(ControllerSettingPayload.TYPE, ControllerSettingPayload.CODEC) { payload, context ->
+            if (!context.player().isAlive || context.player().isSpectator) return@playToServer
             val menu = context.player().containerMenu as? MachineMenu<*> ?: return@playToServer
             val controller = menu.machine as? LaunchController ?: return@playToServer
             if (menu.containerId != payload.menu || !menu.stillValid(context.player())) return@playToServer
+            if (payload.setting in setOf(ControllerSetting.SCHEDULING, ControllerSetting.REMOVE_PAD, ControllerSetting.HIDE_DESTINATION) &&
+                payload.value !in 0..1) return@playToServer
             when (payload.setting) {
                 ControllerSetting.FREQUENCY -> if (payload.value in -1..999999) controller.setFrequency(payload.value)
                 ControllerSetting.DESTINATION -> if (payload.value in -1..999999) controller.destinationFrequency = payload.value

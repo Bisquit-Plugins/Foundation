@@ -24,6 +24,20 @@ import java.util.UUID
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object RaceGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun repeatedRaceMutationsAreIgnored(helper: GameTestHelper) {
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val data = SpaceRaces.data(helper.level)
+        val first = data.personal(player.uuid, player.gameProfile.name)
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, host.bisquit.space.race.LeaveRacePayload)
+        val after = requireNotNull(data.teamOf(player.uuid))
+        helper.assertTrue(after.id != first.id, "One valid leave must still create the personal team")
+        repeat(20) { host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, host.bisquit.space.race.LeaveRacePayload) }
+        helper.assertTrue(data.teamOf(player.uuid) == after, "Repeated leaves must not allocate teams or trigger broadcasts")
+        helper.succeed()
+    }
+
     private val flag = FlagDesign(48, 32, List(48 * 32) { if (it % 48 < 24) 0xff0000 else 0x0000ff })
     private val color = RaceColor(0.25, 0.5, 1.0)
 

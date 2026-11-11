@@ -159,7 +159,11 @@ internal object RaceNetwork {
         }
         registrar.playToServer(RequestRacePayload.TYPE, RequestRacePayload.CODEC) { payload, context ->
             (context.player() as? ServerPlayer)?.let { player ->
-                if (payload.open in RaceStatusPayload.NONE..RaceStatusPayload.JOIN) {
+                if (player.isAlive && !player.isSpectator && payload.open in RaceStatusPayload.NONE..RaceStatusPayload.JOIN) {
+                    val key = "bisquitspace:race_request"
+                    val now = player.server.overworld().gameTime
+                    if (player.persistentData.contains(key) && now - player.persistentData.getLong(key) < 20) return@playToServer
+                    player.persistentData.putLong(key, now)
                     SpaceRaces.sync(player.server, only = player)
                     SpaceRaces.status(player, payload.open)
                 }
@@ -177,13 +181,15 @@ internal object RaceNetwork {
     }
 
     private fun mutate(player: ServerPlayer, action: () -> Boolean) {
+        if (!player.isAlive || player.isSpectator) return
+        val key = "bisquitspace:race_mutation"
+        val now = player.server.overworld().gameTime
+        if (player.persistentData.contains(key) && now - player.persistentData.getLong(key) < 20) return
+        player.persistentData.putLong(key, now)
         val previous = SpaceRaces.data(player.serverLevel()).all
         if (action()) {
             SpaceRaces.arrival(player)
             SpaceRaces.sync(player.server, previous)
-        } else {
-            player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("race.chat.rejected"))
-            SpaceRaces.sync(player.server, only = player)
         }
     }
 }

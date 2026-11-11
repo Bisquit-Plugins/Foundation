@@ -21,8 +21,10 @@ data class LanderKeysPayload(val keys: Int) : CustomPacketPayload {
 internal object TravelNetwork {
     fun register(event: RegisterPayloadHandlersEvent) {
         event.registrar("1").playToServer(LanderKeysPayload.TYPE, LanderKeysPayload.CODEC) { payload, context ->
-            val player = context.player() as? ServerPlayer
-            (player?.vehicle as? Lander)?.keys = payload.keys
+            val player = context.player() as? ServerPlayer ?: return@playToServer
+            val lander = player.vehicle as? Lander ?: return@playToServer
+            if (player.isAlive && !player.isSpectator && lander.isAlive && lander.firstPassenger === player &&
+                payload.keys in 0 until (1 shl LanderKey.entries.size)) lander.keys = payload.keys
         }
     }
 }

@@ -47,7 +47,8 @@ class CreatureMenu(id: Int, inventory: Inventory, val creature: TamableAnimal) :
         for (column in 0..8) addSlot(Slot(inventory, column, 8 + column * 18, start + 58))
     }
 
-    override fun stillValid(player: Player) = creature.isAlive && creature.isOwnedBy(player) && creature.distanceToSqr(player) <= 64.0
+    override fun stillValid(player: Player) = player.isAlive && creature.isAlive && creature.level() === player.level() &&
+        player.level().isLoaded(creature.blockPosition()) && creature.isOwnedBy(player) && creature.distanceToSqr(player) <= 64.0
 
     override fun quickMoveStack(player: Player, index: Int): ItemStack {
         val slot = slots.getOrNull(index) ?: return ItemStack.EMPTY
@@ -55,7 +56,12 @@ class CreatureMenu(id: Int, inventory: Inventory, val creature: TamableAnimal) :
         val stack = slot.item
         val original = stack.copy()
         val moved = if (index < gearSlots) moveItemStackTo(stack, gearSlots, slots.size, true) else {
-            if (moveItemStackTo(stack, 0, gearSlots, false)) true
+            var moved = false
+            for (target in 0 until gearSlots) {
+                if (slots[target].mayPlace(stack)) moved = moveItemStackTo(stack, target, target + 1, false) || moved
+                if (stack.isEmpty) break
+            }
+            if (moved) true
             else if (index < gearSlots + 27) moveItemStackTo(stack, gearSlots + 27, slots.size, false)
             else moveItemStackTo(stack, gearSlots, gearSlots + 27, false)
         }

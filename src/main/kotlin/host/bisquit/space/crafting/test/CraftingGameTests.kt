@@ -31,6 +31,22 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object CraftingGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun unopenedSchematicMenuCannotUnlock(helper: GameTestHelper) {
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(BisquitSpace.id("compact_nasa_workbench")))
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        val pos = helper.absolutePos(POS)
+        player.setPos(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5)
+        val menu = checkNotNull(Workbenches.menuFor(1, player.inventory, pos, SchematicPages.add))
+        menu.matrix.setItem(0, stack("tier_2_rocket_schematic"))
+        helper.assertFalse(menu.clickMenuButton(player, WorkbenchMenu.UNLOCK), "Buttons for an unopened menu must be ignored")
+        helper.assertTrue(menu.matrix.getItem(0).count == 1 &&
+            !UnlockedSchematics.of(player).canOpen(checkNotNull(SchematicPages.find(BisquitSpace.id("tier_2_rocket")))),
+            "A forged button must preserve the schematic and unlock state")
+        helper.succeed()
+    }
+
     private val POS = BlockPos(3, 1, 3)
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
@@ -115,6 +131,7 @@ object CraftingGameTests {
         val tierTwo = checkNotNull(SchematicPages.find(BisquitSpace.id("tier_2_rocket")))
         helper.assertTrue(Workbenches.menuFor(0, player.inventory, pos, tierTwo) == null, "The tier 2 page must be locked initially")
         val add = checkNotNull(Workbenches.menuFor(0, player.inventory, pos, SchematicPages.add))
+        player.containerMenu = add
         helper.assertTrue(!add.slots[0].mayPlace(ItemStack(Items.STONE)), "The add page must reject ordinary items")
         add.matrix.setItem(0, stack("tier_2_rocket_schematic"))
         helper.assertTrue(add.clickMenuButton(player, WorkbenchMenu.UNLOCK), "The unlock button must accept the tier 2 schematic")

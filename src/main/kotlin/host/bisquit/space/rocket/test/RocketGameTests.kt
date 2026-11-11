@@ -38,6 +38,31 @@ import java.util.function.Consumer
 object RocketGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun steeringRejectsNonFiniteAndNonRiderInput(helper: GameTestHelper) {
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val rocket = requireNotNull(RocketFeature.rocket.get().create(helper.level))
+        rocket.load(ItemStack(item("rocket_tier_1")))
+        rocket.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+        helper.level.addFreshEntity(rocket)
+        player.startRiding(rocket, true)
+        val before = rocket.yRot to rocket.xRot
+        for ((yaw, pitch) in listOf(Float.NaN to 0f, Float.POSITIVE_INFINITY to 0f, 0f to Float.NEGATIVE_INFINITY, 0f to 91f)) {
+            host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, host.bisquit.space.rocket.SteerRocketPayload(yaw, pitch))
+            helper.assertTrue((rocket.yRot to rocket.xRot) == before, "Invalid steering must preserve rotation")
+        }
+        player.stopRiding()
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, host.bisquit.space.rocket.SteerRocketPayload(30f, 10f))
+        helper.assertTrue((rocket.yRot to rocket.xRot) == before, "A non-rider must not steer")
+        player.startRiding(rocket, true)
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, host.bisquit.space.rocket.SteerRocketPayload(30f, 10f))
+        helper.assertTrue(rocket.yRot == 30f && rocket.xRot == 10f, "Valid rider steering must still work")
+        player.stopRiding()
+        rocket.discard()
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun tierSixSublightAppliesBothLegacySpeedMultipliers(helper: GameTestHelper) {
         fun rocket(engine: host.bisquit.space.rocket.RocketEngine): RocketEntity {
             val rocket = requireNotNull(RocketFeature.rocket.get().create(helper.level))
