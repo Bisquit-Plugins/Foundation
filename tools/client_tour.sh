@@ -1,0 +1,66 @@
+#!/bin/sh
+# Opens the real client in a throwaway singleplayer world and plays a scripted tour: console commands
+# at given seconds after the player joins, with screenshots of the screen along the way. Reports client
+# crashes and errors. Opens a game window and needs screen recording permission for the screenshots.
+#
+# usage: tools/client_tour.sh <tour file> [output directory]
+# Tour file lines:  "<second> <command>"  or  "<second> shot <name>"; '#' starts a comment.
+cd "$(dirname "$0")/.."
+TOUR="$1"
+OUT="${2:-build/tour}"
+LOG=build/client.log
+SAVE=run/saves/tour
+[ -f "$TOUR" ] || { echo "usage: tools/client_tour.sh <tour file> [output directory]"; exit 1; }
+mkdir -p "$OUT" build
+
+# A fresh world: let a dedicated server create one, then move it into the client's saves.
+if [ ! -d run/world ]; then tools/server_run.sh "seed" >/dev/null 2>&1; fi
+rm -rf "$SAVE" run/crash-reports
+mkdir -p run/saves
+cp -R run/world "$SAVE"
+rm -f "$SAVE/session.lock"
+
+PACK="$SAVE/datapacks/tour"
+mkdir -p "$PACK/data/tour/function" "$PACK/data/minecraft/tags/function"
+echo '{"pack":{"pack_format":48,"description":"Scripted tour"}}' >"$PACK/pack.mcmeta"
+echo '{"values":["tour:tick"]}' >"$PACK/data/minecraft/tags/function/tick.json"
+{
+    echo "scoreboard objectives add tour dummy"
+    echo "execute if entity @a run scoreboard players add #t tour 1"
+    grep -vE '^\s*(#|$)' "$TOUR" | grep -vE '^[0-9]+ shot ' | while read -r second command; do
+        echo "execute if score #t tour matches $((second * 20)) run $command"
+    done
+} >"$PACK/data/tour/function/tick.mcfunction"
+last=$(grep -vE '^\s*(#|$)' "$TOUR" | awk '{print $1}' | sort -n | tail -1)
+
+tools/gradle.sh runClient -PquickPlay=tour >"$LOG" 2>&1 &
+waited=0
+until grep -qE "joined the game|BUILD FAILED|Crash report saved|crashed" "$LOG" 2>/dev/null; do
+    sleep 2; waited=$((waited + 2))
+    [ "$waited" -ge 600 ] && { echo "client did not reach the world in 10 minutes"; break; }
+done
+start=$(date +%s)
+grep -vE '^\s*(#|$)' "$TOUR" | grep -E '^[0-9]+ shot ' | sort -n | while read -r second _ name; do
+    while [ $(( $(date +%s) - start )) -lt "$second" ]; do
+        grep -qE "Crash report saved|crashed" "$LOG" && break
+        sleep 1
+    done
+    screencapture -x "$OUT/$name.png" 2>/dev/null || echo "screenshot $name failed"
+done
+while [ $(( $(date +%s) - start )) -lt $((last + 5)) ]; do
+    grep -qE "Crash report saved|crashed" "$LOG" && break
+    sleep 1
+done
+pkill -f "$(pwd)/build/moddev/clientRun" 2>/dev/null
+pkill -f "$(pwd)/.*runClient" 2>/dev/null
+wait 2>/dev/null
+
+echo "== crash reports"
+ls run/crash-reports 2>/dev/null | head -5
+for report in run/crash-reports/*.txt; do [ -f "$report" ] && sed -n '1,40p' "$report" | cut -c1-220; done 2>/dev/null | head -60
+echo "== client errors"
+grep -E "\[.*/(ERROR|FATAL)\]" "$LOG" | cut -c1-260 | sort | uniq -c | sort -rn | head -${TOUR_LOG_LINES:-25}
+echo "== command failures"
+grep -iE "Unknown or incomplete command|Incorrect argument|Failed to execute" "$LOG" | cut -c1-200 | head -10
+echo "== screenshots"
+ls "$OUT" 2>/dev/null | tr '\n' ' '

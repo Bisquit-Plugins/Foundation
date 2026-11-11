@@ -30,7 +30,11 @@ neoForge {
     version = property("neo_version") as String
 
     runs {
-        create("client") { client() }
+        create("client") {
+            client()
+            // -PquickPlay=<save> joins that singleplayer world on launch; tools/client_tour.sh uses it.
+            findProperty("quickPlay")?.let { programArguments.addAll("--quickPlaySingleplayer", it.toString()) }
+        }
         create("server") {
             server()
             programArgument("--nogui")
