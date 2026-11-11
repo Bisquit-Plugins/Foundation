@@ -25,6 +25,27 @@ import kotlin.math.abs
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object GsMachineGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun spectatorCannotRefundSuitModules(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.MODIFICATION_TABLE.get())
+        val table = helper.getBlockEntity<ModificationTableBlockEntity>(POS)
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        table.inventory[0] = ItemStack(item("space_suit_feet")).apply { set(GsModification.MODULES.get(), listOf(SuitModule.STEPASSIST.key)) }
+        player.containerMenu = GsModification.MENU.open(1, player.inventory, table)
+        player.setGameMode(GameType.SPECTATOR)
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, MachineAction(table.blockPos, SuitModule.STEPASSIST.ordinal))
+        helper.assertTrue(SuitModule.STEPASSIST.key in installedModules(table.inventory[0]) && player.inventory.countItem(Items.SLIME_BALL) == 0,
+            "Spectator packets must neither remove modules nor refund materials")
+        player.setGameMode(GameType.SURVIVAL)
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, MachineAction(table.blockPos, Int.MAX_VALUE))
+        helper.assertTrue(SuitModule.STEPASSIST.key in installedModules(table.inventory[0]), "Invalid module indexes must be ignored")
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, MachineAction(table.blockPos, SuitModule.STEPASSIST.ordinal))
+        helper.assertTrue(installedModules(table.inventory[0]).isEmpty() && player.inventory.countItem(Items.SLIME_BALL) == 4,
+            "A valid removal must still refund exactly its materials")
+        helper.succeed()
+    }
+
     private val POS = BlockPos(7, 1, 7)
 
     @GameTest(template = CoreGameTests.EMPTY)
