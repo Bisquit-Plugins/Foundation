@@ -1,5 +1,5 @@
 {
-  "has_precipitation": false,
+  "has_precipitation": true,
   "temperature": 0.5,
   "downfall": 0.5,
   "effects": {
@@ -34,6 +34,8 @@
     ],
     [],
     [],
-    []
+    [
+      "bisquitspace:mars_high_plains_eggs"
+    ]
   ]
 }

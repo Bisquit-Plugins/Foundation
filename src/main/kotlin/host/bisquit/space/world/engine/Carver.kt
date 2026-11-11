@@ -1,6 +1,9 @@
 package host.bisquit.space.world.engine
 
 import net.minecraft.util.Mth
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.mars.CavernousVineBlock
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.FallingBlock
 import java.util.Random
@@ -53,7 +56,7 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
     }
 
     fun caverns(caverns: Caverns) = forEachSourceChunk(CAVERN_RANGE) { cx, cz, rand ->
-        if (rand.nextInt(caverns.rarity) == 0) cavern(caverns, cx * 16.0 + rand.nextInt(16), cz * 16.0 + rand.nextInt(16))
+        if (rand.nextInt(caverns.rarity) == 0) cavern(caverns, cx * 16.0 + rand.nextInt(16), cz * 16.0 + rand.nextInt(16), rand)
     }
 
     /** Bowls 23 to 44 blocks across and up to 6 deep, centred anywhere within three chunks. */
@@ -179,11 +182,11 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
     private inline fun carve(carving: Carving, x: Double, y: Double, z: Double, radius: Double, vRadius: Double, inside: (dx: Double, dy: Double, dz: Double, by: Int) -> Boolean) {
         val x0 = max(Mth.floor(x - radius) - minX - 1, 0)
         val x1 = min(Mth.floor(x + radius) - minX + 1, 16)
-        val y0 = max(Mth.floor(y - vRadius) - 1, 1)
+        val y0 = max(Mth.floor(y - vRadius) - 1, carving.minY)
         val y1 = min(Mth.floor(y + vRadius) + 1, 248)
         val z0 = max(Mth.floor(z - radius) - minZ - 1, 0)
         val z1 = min(Mth.floor(z + radius) - minZ + 1, 16)
-        if (touchesLiquid(x0, x1, y0, y1, z0, z1)) return
+        if (!carving.ignoreLiquid && touchesLiquid(x0, x1, y0, y1, z0, z1)) return
         for (bx in x0 until x1) {
             val dx = (bx + minX + 0.5 - x) / radius
             for (bz in z0 until z1) {
@@ -214,10 +217,10 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
     private fun dig(carving: Carving, x: Int, y: Int, z: Int) {
         val block = primer[x, y, z].block
         if (block is FallingBlock && primer[x, y + 1, z].block is FallingBlock) return
-        if (block in carving.replace) primer[x, y, z] = carving.lava?.takeIf { y <= carving.lavaLevel } ?: AIR
+        if (block in carving.replace) primer[x, y, z] = carving.lava?.takeIf { y <= carving.lavaLevel } ?: carving.fill
     }
 
-    private fun cavern(caverns: Caverns, x: Double, z: Double) {
+    private fun cavern(caverns: Caverns, x: Double, z: Double, random: Random) {
         val y = caverns.y.toDouble()
         val y0 = max(Mth.floor(y - caverns.height) - 1, 1)
         val y1 = min(Mth.floor(y + caverns.height) + 1, Primer.HEIGHT)
@@ -229,6 +232,20 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
                 for (by in y0 until y1) {
                     val dy = (by + 0.5 - y) / caverns.height
                     if (dy > -0.7 && dx * dx + dy * dy + dz * dz < 1.0 && primer[bx, by, bz].block in caverns.replace) primer[bx, by, bz] = AIR
+                }
+                for (by in y1 - 1 downTo y0) {
+                    val dy = (by + 0.5 - y) / caverns.height
+                    if (dy <= -0.7 || dx * dx + dy * dy + dz * dz >= 1.0 || !primer[bx, by, bz].isAir) continue
+                    if (primer[bx, by + 1, bz].block in caverns.replace && random.nextInt(200) == 0) {
+                        val vine = BuiltInRegistries.BLOCK.get(BisquitSpace.id("mars_cavernous_vine")).defaultBlockState()
+                        var length = 0
+                        while (by - length > 0 && primer[bx, by - length, bz].isAir) {
+                            primer[bx, by - length, bz] = vine.setValue(CavernousVineBlock.SEGMENT, length % 3)
+                            length++
+                        }
+                    } else if (primer[bx, by - 1, bz].block in caverns.replace && random.nextInt(200) == 0) {
+                        primer[bx, by, bz] = BuiltInRegistries.BLOCK.get(BisquitSpace.id("bacterial_sludge")).defaultBlockState()
+                    }
                 }
             }
         }

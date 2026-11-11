@@ -145,11 +145,15 @@ data class Bound(val fromSurface: Boolean, val offset: Int, val jitter: Int) {
 }
 
 /**
- * Caves or ravines carved through [replace]. Carved blocks at or below [lavaLevel] become [lava] when set.
+ * Caves or ravines carved through [replace] and filled with [fill]. At or below [lavaLevel] they become [lava] when set.
  * Tunnels start up to [range] chunks away. [frequency] and [maxY] shape caves only; ravines are fixed at one
  * per 50 chunks between y 20 and 67, as in World Engine.
  */
-data class Carving(val replace: List<Block>, val lava: BlockState?, val lavaLevel: Int, val range: Int, val frequency: Int, val maxY: Int) {
+data class Carving(
+    val replace: List<Block>, val lava: BlockState?, val lavaLevel: Int, val range: Int, val frequency: Int, val maxY: Int,
+    val fill: BlockState = Blocks.AIR.defaultBlockState(), val ignoreLiquid: Boolean = false,
+    val minY: Int = 1,
+) {
     companion object {
         val CODEC: Codec<Carving> = RecordCodecBuilder.create { i ->
             i.group(
@@ -159,7 +163,12 @@ data class Carving(val replace: List<Block>, val lava: BlockState?, val lavaLeve
                 Codec.intRange(1, 64).optionalFieldOf("range", 8).forGetter(Carving::range),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("frequency", 15).forGetter(Carving::frequency),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("max_y", 120).forGetter(Carving::maxY),
-            ).apply(i) { replace, lava, lavaLevel, range, frequency, maxY -> Carving(replace, lava.getOrNull(), lavaLevel, range, frequency, maxY) }
+                BlockState.CODEC.optionalFieldOf("fill", Blocks.AIR.defaultBlockState()).forGetter(Carving::fill),
+                Codec.BOOL.optionalFieldOf("ignore_liquid", false).forGetter(Carving::ignoreLiquid),
+                Codec.intRange(1, 255).optionalFieldOf("min_y", 1).forGetter(Carving::minY),
+            ).apply(i) { replace, lava, lavaLevel, range, frequency, maxY, fill, ignoreLiquid, minY ->
+                Carving(replace, lava.getOrNull(), lavaLevel, range, frequency, maxY, fill, ignoreLiquid, minY)
+            }
         }
     }
 }

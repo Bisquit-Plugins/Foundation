@@ -1,0 +1,520 @@
+{
+  "scope": {"surface_bodies":20,"asteroid_fields":2,"overworld_additions":true,"station_dimensions":["overworld_station","mars_station","venus_station"],"note":"All 25 registered custom dimensions covered. The brief says 22 planet/moon bodies; this checkout has 20 surface bodies plus two asteroid fields. Barnarda C2 is debug-only in the old registration and absent here; the test planet is excluded by the content manifest."},
+  "sources": {"galacticraft":"/Users/yolki/IdeaProjects/BisquitSpace/Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft","galaxyspace":"/Users/yolki/IdeaProjects/BisquitSpace/GalaxySpace/src/main/java/galaxyspace","asmodeuscore":"/Users/yolki/IdeaProjects/BisquitSpace/AsmodeusCore-src/asmodeuscore/core/astronomy/dimension/world","world_engine":"/Users/yolki/IdeaProjects/BisquitSpace/AsmodeusCore-decompiled/asmodeuscore/core/utils/worldengine","registration":"SolarSystemBodies.setProviderData: Io plain, Europa WE, Enceladus enableWorldEngine=true by default. Mars WE is the accepted choice."},
+  "bodies": [
+    {
+      "body": "moon",
+      "old_provider": "ChunkProviderMoon",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":63,"sea":"none","filler_depth":3,"ice_layer":"none","biomes":[{"biome":"moon","top":"bisquitspace:moon_turf","filler":"bisquitspace:moon_dirt","stone":"bisquitspace:moon_rock"}]},
+      "ores": [
+        {"ore":"moon_copper_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:moon_copper_ore"],"vein_size":4,"veins_per_chunk":26,"height":[0,59],"replaces":["bisquitspace:moon_rock"],"biomes":"all body biomes"},
+        {"ore":"moon_tin_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:moon_tin_ore"],"vein_size":4,"veins_per_chunk":23,"height":[0,59],"replaces":["bisquitspace:moon_rock"],"biomes":"all body biomes"},
+        {"ore":"moon_cheese_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:moon_cheese_ore"],"vein_size":3,"veins_per_chunk":14,"height":[0,84],"replaces":["bisquitspace:moon_rock"],"biomes":"all body biomes"},
+        {"ore":"moon_sapphire_ore","result":"fixed","note":"Retain 3..8 single-block attempts at y 4..31; accept moon dirt as well as rock, matching BlockBasicMoon.isReplaceableOreGen.","block":["bisquitspace:moon_sapphire_ore","bisquitspace:moon_sapphire_ore"],"vein_size":1,"veins_per_chunk":{"type":"minecraft:uniform","min_inclusive":3,"max_inclusive":8},"height":[4,31],"replaces":["bisquitspace:moon_dirt","bisquitspace:moon_rock"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"moon_dirt","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["moon"],"attempts":20,"height":[0,199]},
+        {"feature":"craters","result":"same","note":"Probability noise/300; radius classes weighted 14:8:2:1, 8..11, 13..16, 18..24, 26..29."},
+        {"feature":"caves","result":"same","note":"Nested nextInt(nextInt(nextInt(40)+1)+1) count; 1/15 source-chunk gate, Y nextInt(nextInt(120)+8). Venus lava tubes use 1/25.","settings":[{"carve":["bisquitspace:moon_dirt","bisquitspace:moon_rock","bisquitspace:moon_turf"]}]}
+      ],
+      "biomes": "same",
+      "biome_note": "Source biomes and equal weights retained; Moon and Venus suppress rainfall. Io uses four zooms, Pluto and Miranda five; other bodies have a single biome.",
+      "open": []
+    },
+    {
+      "body": "mercury",
+      "old_provider": "ChunkProviderMercury",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":80,"sea":"none","filler_depth":3,"ice_layer":"none","biomes":[{"biome":"mercury","top":"bisquitspace:mercury_surface","filler":"bisquitspace:mercury_subsurface","stone":"bisquitspace:mercury_stone"}]},
+      "ores": [
+        {"ore":"mercury_iron_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mercury_iron_ore"],"vein_size":5,"veins_per_chunk":18,"height":[5,59],"replaces":["bisquitspace:mercury_stone"],"biomes":"all body biomes"},
+        {"ore":"mercury_nickel_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mercury_nickel_ore"],"vein_size":4,"veins_per_chunk":12,"height":[5,59],"replaces":["bisquitspace:mercury_stone"],"biomes":"all body biomes"},
+        {"ore":"mercury_magnesium_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mercury_magnesium_ore"],"vein_size":5,"veins_per_chunk":8,"height":[5,39],"replaces":["bisquitspace:mercury_stone"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"mercury_magma","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["mercury"],"attempts":18,"height":[5,24]},
+        {"feature":"craters","result":"same","note":"Probability noise/300; radius classes weighted 14:8:2:1, 23..26, 28..31, 33..39, 41..44."},
+        {"feature":"caves","result":"same","note":"Nested nextInt(nextInt(nextInt(40)+1)+1) count; 1/15 source-chunk gate, Y nextInt(nextInt(120)+8). Venus lava tubes use 1/25.","settings":[{"carve":["bisquitspace:mercury_subsurface","bisquitspace:mercury_stone"],"surface":["bisquitspace:mercury_surface"],"lava_below":{"y":20,"block":"minecraft:lava"}}]}
+      ],
+      "biomes": "same",
+      "biome_note": "Source biomes and equal weights retained; Moon and Venus suppress rainfall. Io uses four zooms, Pluto and Miranda five; other bodies have a single biome.",
+      "open": []
+    },
+    {
+      "body": "venus",
+      "old_provider": "ChunkProviderVenus",
+      "palette": "fixed",
+      "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":63,"sea":"none","filler_depth":3,"ice_layer":"none","biomes":[{"biome":"venus_flat","top":"bisquitspace:venus_hard_rock","filler":"bisquitspace:venus_soft_rock","stone":"bisquitspace:venus_hard_rock"},{"biome":"venus_mountain","top":"bisquitspace:venus_hard_rock","filler":"bisquitspace:venus_soft_rock","stone":"bisquitspace:venus_hard_rock"},{"biome":"venus_valley","top":"bisquitspace:venus_soft_rock","filler":"bisquitspace:venus_soft_rock","stone":"bisquitspace:venus_hard_rock","deep":"bisquitspace:venus_pumice"}]},
+      "ores": [
+        {"ore":"venus_aluminum_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:venus_aluminum_ore"],"vein_size":6,"veins_per_chunk":18,"height":[0,59],"replaces":["bisquitspace:venus_hard_rock"],"biomes":"all body biomes"},
+        {"ore":"venus_copper_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:venus_copper_ore"],"vein_size":6,"veins_per_chunk":24,"height":[0,59],"replaces":["bisquitspace:venus_hard_rock"],"biomes":"all body biomes"},
+        {"ore":"venus_galena_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:venus_galena_ore"],"vein_size":6,"veins_per_chunk":18,"height":[0,59],"replaces":["bisquitspace:venus_hard_rock"],"biomes":"all body biomes"},
+        {"ore":"venus_quartz_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:venus_quartz_ore"],"vein_size":6,"veins_per_chunk":26,"height":[0,59],"replaces":["bisquitspace:venus_hard_rock"],"biomes":"all body biomes"},
+        {"ore":"venus_silicon_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:venus_silicon_ore"],"vein_size":6,"veins_per_chunk":4,"height":[0,59],"replaces":["bisquitspace:venus_hard_rock"],"biomes":"all body biomes"},
+        {"ore":"venus_tin_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:venus_tin_ore"],"vein_size":6,"veins_per_chunk":22,"height":[0,59],"replaces":["bisquitspace:venus_hard_rock"],"biomes":"all body biomes"},
+        {"ore":"venus_solar_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:venus_solar_ore"],"vein_size":5,"veins_per_chunk":6,"height":[0,49],"replaces":["bisquitspace:venus_hard_rock"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"venus_lava_lake","result":"fixed","note":"Keep source attempts and heights; use the old half-height liquid volume and lava-only boundary lining. Io attempts stop above y 90.","biomes":["venus_flat","venus_mountain"],"one_in":10,"height":[0,255]},
+        {"feature":"venus_valley_lava_lake","result":"fixed","note":"Keep source attempts and heights; use the old half-height liquid volume and lava-only boundary lining. Io attempts stop above y 90.","biomes":["venus_valley"],"one_in":3,"height":[0,255]},
+        {"feature":"venus_vapor_pool","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["venus_valley"],"one_in":5},
+        {"feature":"caves","result":"same","note":"Nested nextInt(nextInt(nextInt(40)+1)+1) count; 1/15 source-chunk gate, Y nextInt(nextInt(120)+8). Venus lava tubes use 1/25.","settings":[{"carve":["bisquitspace:venus_hard_rock"]},{"rarity":25,"carve":["bisquitspace:venus_hard_rock","bisquitspace:venus_soft_rock"],"tube":{"fluid":"minecraft:lava","shell":"bisquitspace:venus_volcanic_rock"}}]}
+      ],
+      "biomes": "same",
+      "biome_note": "Source biomes and equal weights retained; Moon and Venus suppress rainfall. Io uses four zooms, Pluto and Miranda five; other bodies have a single biome.",
+      "open": []
+    },
+    {
+      "body": "mars",
+      "old_provider": "WorldProviderMars_WE",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0,1 solid; 1/y chance through y 5; per-biome layer overrides retained","stone":"bisquitspace:mars_stone","sea_level":64,"sea":"none","biomes":[{"biome":"mars_plains","interval":[-0.5,0],"layers":["mars_regolith [surface+0 .. surface-4 jitter -2] replacing mars_stone","mars_fine_regolith [surface+0 .. surface-2 jitter -1] replacing mars_regolith","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"mars_high_plains","interval":[-0.9,0.4],"layers":["mars_regolith [surface+0 .. surface-4 jitter -2] replacing mars_stone","mars_fine_regolith [surface+0 .. surface-2 jitter -1] replacing mars_regolith","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"mars_mountains","interval":[-1.7,1.2],"layers":["mars_regolith [surface+0 .. surface-4 jitter -6] replacing mars_stone","mars_fine_regolith [surface+0 .. surface-2 jitter -1] replacing mars_regolith","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"mars_high_plains","interval":[-2.5,2],"layers":["mars_regolith [surface+0 .. surface-4 jitter -2] replacing mars_stone","mars_fine_regolith [surface+0 .. surface-2 jitter -1] replacing mars_regolith","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"mars_highlands","interval":[-3.3,2.8],"layers":["mars_regolith [surface+0 .. surface-4 jitter -6] replacing mars_stone","mars_fine_regolith [surface+0 .. surface-2 jitter -1] replacing mars_regolith","minecraft:bedrock [y0 jitter 2 .. y0]"]}]},
+      "ores": [
+        {"ore":"mars_desh_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mars_desh_ore"],"vein_size":6,"veins_per_chunk":15,"height":[20,63],"replaces":["bisquitspace:mars_stone"],"biomes":"all body biomes"},
+        {"ore":"mars_copper_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mars_copper_ore"],"vein_size":4,"veins_per_chunk":26,"height":[0,59],"replaces":["bisquitspace:mars_stone"],"biomes":"all body biomes"},
+        {"ore":"mars_tin_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mars_tin_ore"],"vein_size":4,"veins_per_chunk":23,"height":[0,59],"replaces":["bisquitspace:mars_stone"],"biomes":"all body biomes"},
+        {"ore":"mars_iron_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mars_iron_ore"],"vein_size":8,"veins_per_chunk":20,"height":[0,63],"replaces":["bisquitspace:mars_stone"],"biomes":"all body biomes"},
+        {"ore":"mars_diamond_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mars_diamond_ore"],"vein_size":4,"veins_per_chunk":6,"height":[4,17],"replaces":["bisquitspace:mars_stone"],"biomes":"all body biomes"},
+        {"ore":"mars_gold_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mars_gold_ore"],"vein_size":6,"veins_per_chunk":10,"height":[6,29],"replaces":["bisquitspace:mars_stone"],"biomes":"all body biomes"},
+        {"ore":"mars_coal_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mars_coal_ore"],"vein_size":16,"veins_per_chunk":15,"height":[6,69],"replaces":["bisquitspace:mars_stone"],"biomes":"all body biomes"},
+        {"ore":"mars_redstone_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mars_redstone_ore"],"vein_size":10,"veins_per_chunk":10,"height":[6,19],"replaces":["bisquitspace:mars_stone"],"biomes":"all body biomes"},
+        {"ore":"mars_silicon_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mars_silicon_ore"],"vein_size":8,"veins_per_chunk":4,"height":[6,19],"replaces":["bisquitspace:mars_stone"],"biomes":"all body biomes"},
+        {"ore":"mars_aluminum_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:mars_aluminum_ore"],"vein_size":6,"veins_per_chunk":16,"height":[6,44],"replaces":["bisquitspace:mars_stone"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"mars_ice","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["mars_plains","mars_high_plains","mars_mountains","mars_highlands"],"attempts":4,"height":[60,119]},
+        {"feature":"mars_regolith_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["mars_plains","mars_high_plains","mars_mountains","mars_highlands"],"attempts":20,"height":[0,199]},
+        {"feature":"mars_plains_eggs","result":"added","note":"Restore one displaced slimeling egg attempt, 1/5 in plains and 1/4 in high plains, on fine regolith.","biomes":["mars_plains"],"one_in":5},
+        {"feature":"mars_high_plains_eggs","result":"added","note":"Restore one displaced slimeling egg attempt, 1/5 in plains and 1/4 in high plains, on fine regolith.","biomes":["mars_high_plains"],"one_in":4},
+        {"feature":"craters","result":"same","note":"Probability noise/2000; weighted radius ranges 23..26, 28..31, 33..39, 41..44."},
+        {"feature":"caves","result":"same","note":"WE_CaveGen: 1/7 source-chunk gate, nested count frequency 15; source Y nextInt(nextInt(120)+16).","settings":{"replace":["bisquitspace:mars_stone"]}},
+        {"feature":"mars_cavern_vines_and_sludge","result":"added","note":"Restore 1/200 ceiling-vine and floor-sludge checks inside the existing cavern volume; vine segments cycle 0,1,2. Cavern source gate remains 1/100 at y 25."}
+      ],
+      "biomes": "fixed",
+      "biome_note": "Intervals and default-biome fallback retained. Restore vanilla BiomeProperties climate defaults: temperature 0.5, rainfall 0.5, precipitation enabled. Snow palettes remain explicit layers.",
+      "open": []
+    },
+    {
+      "body": "ceres",
+      "old_provider": "ChunkProviderCeres",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":80,"sea":"none","filler_depth":3,"ice_layer":"minecraft:packed_ice","biomes":[{"biome":"ceres","top":"bisquitspace:ceres_grunt","filler":"bisquitspace:ceres_subgrunt","stone":"bisquitspace:ceres_subgrunt"}]},
+      "ores": [
+        {"ore":"ceres_dolomite_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:ceres_dolomite_ore"],"vein_size":6,"veins_per_chunk":12,"height":[10,59],"replaces":["bisquitspace:ceres_subgrunt"],"biomes":"all body biomes"},
+        {"ore":"ceres_meteoric_iron_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:ceres_meteoriciron_ore"],"vein_size":4,"veins_per_chunk":12,"height":[5,39],"replaces":["bisquitspace:ceres_subgrunt"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"ceres_dry_ice","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["ceres"],"attempts":20,"height":[5,59]},
+        {"feature":"craters","result":"same","note":"Probability noise/300; radius classes weighted 14:8:2:1, 23..26, 28..31, 33..39, 41..44."},
+        {"feature":"caves","result":"same","note":"Nested nextInt(nextInt(nextInt(40)+1)+1) count; 1/15 source-chunk gate, Y nextInt(nextInt(120)+8). Venus lava tubes use 1/25.","settings":[{"carve":["bisquitspace:ceres_subgrunt"],"surface":["bisquitspace:ceres_grunt"]}]}
+      ],
+      "biomes": "same",
+      "biome_note": "Source biomes and equal weights retained; Moon and Venus suppress rainfall. Io uses four zooms, Pluto and Miranda five; other bodies have a single biome.",
+      "open": []
+    },
+    {
+      "body": "phobos",
+      "old_provider": "ChunkProviderPhobos",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":70,"sea":"none","filler_depth":3,"ice_layer":"minecraft:packed_ice","biomes":[{"biome":"phobos","top":"bisquitspace:phobos_regolite","filler":"bisquitspace:phobos_stone","stone":"bisquitspace:phobos_stone"}]},
+      "ores": [
+        {"ore":"phobos_iron_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:phobos_iron_ore"],"vein_size":6,"veins_per_chunk":16,"height":[10,59],"replaces":["bisquitspace:phobos_stone"],"biomes":"all body biomes"},
+        {"ore":"phobos_meteoric_iron_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:phobos_meteoriciron_ore"],"vein_size":3,"veins_per_chunk":4,"height":[10,29],"replaces":["bisquitspace:phobos_stone"],"biomes":"all body biomes"},
+        {"ore":"phobos_nickel_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:phobos_nickel_ore"],"vein_size":6,"veins_per_chunk":8,"height":[10,39],"replaces":["bisquitspace:phobos_stone"],"biomes":"all body biomes"},
+        {"ore":"phobos_desh_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:phobos_desh_ore"],"vein_size":4,"veins_per_chunk":4,"height":[10,79],"replaces":["bisquitspace:phobos_stone"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"phobos_regolite","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["phobos"],"attempts":20,"height":[10,79]},
+        {"feature":"craters","result":"same","note":"Probability noise/500; radius classes weighted 14:8:2:1, 23..26, 28..31, 33..39, 41..44.","floor":{"block":"bisquitspace:dry_ice","chance":8}},
+        {"feature":"caves","result":"same","note":"Nested nextInt(nextInt(nextInt(40)+1)+1) count; 1/15 source-chunk gate, Y nextInt(nextInt(120)+8). Venus lava tubes use 1/25.","settings":[{"carve":["bisquitspace:phobos_stone"],"surface":["bisquitspace:phobos_regolite"]}]}
+      ],
+      "biomes": "same",
+      "biome_note": "Source biomes and equal weights retained; Moon and Venus suppress rainfall. Io uses four zooms, Pluto and Miranda five; other bodies have a single biome.",
+      "open": []
+    },
+    {
+      "body": "io",
+      "old_provider": "ChunkProviderIo",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":80,"sea":"none","filler_depth":3,"ice_layer":"none","biomes":[{"biome":"io","top":"bisquitspace:io_grunt","filler":"bisquitspace:io_stone","stone":"bisquitspace:io_stone"},{"biome":"io_low_hills","top":"bisquitspace:io_ash","filler":"bisquitspace:io_stone","stone":"bisquitspace:io_stone"},{"biome":"io_low_plains","top":"bisquitspace:io_grunt","filler":"bisquitspace:io_stone","stone":"bisquitspace:io_stone"}]},
+      "ores": [
+        {"ore":"io_copper_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:io_copper_ore"],"vein_size":4,"veins_per_chunk":24,"height":[10,59],"replaces":["bisquitspace:io_stone"],"biomes":"all body biomes"},
+        {"ore":"io_sulfur_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:io_sulfur_ore"],"vein_size":3,"veins_per_chunk":12,"height":[20,59],"replaces":["bisquitspace:io_stone"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"io_lava_lake","result":"fixed","note":"Keep source attempts and heights; use the old half-height liquid volume and lava-only boundary lining. Io attempts stop above y 90.","biomes":["io","io_low_hills","io_low_plains"],"one_in":5},
+        {"feature":"io_sulfur_lake","result":"fixed","note":"Keep source attempts and heights; use the old half-height liquid volume and lava-only boundary lining. Io attempts stop above y 90.","biomes":["io","io_low_hills","io_low_plains"],"one_in":10},
+        {"feature":"io_lava_vent","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["io","io_low_hills","io_low_plains"],"one_in":10},
+        {"feature":"io_vapor_pool","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["io","io_low_hills","io_low_plains"],"one_in":150},
+        {"feature":"craters","result":"same","note":"Probability noise/500; radius classes weighted 14:8:2:1, 23..26, 28..31, 33..39, 41..44."},
+        {"feature":"caves","result":"same","note":"Nested nextInt(nextInt(nextInt(40)+1)+1) count; 1/15 source-chunk gate, Y nextInt(nextInt(120)+8). Venus lava tubes use 1/25.","settings":[{"carve":["bisquitspace:io_stone"],"surface":["bisquitspace:io_grunt"]}]}
+      ],
+      "biomes": "same",
+      "biome_note": "Source biomes and equal weights retained; Moon and Venus suppress rainfall. Io uses four zooms, Pluto and Miranda five; other bodies have a single biome.",
+      "open": []
+    },
+    {
+      "body": "europa",
+      "old_provider": "WorldProviderEuropa_WE",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0,1 solid; 1/y chance through y 5; per-biome layer overrides retained","stone":"bisquitspace:europa_stone","sea_level":64,"sea":"none","biomes":[{"biome":"europa_ravine","interval":[-0.5,0],"layers":["minecraft:packed_ice [surface+0 .. surface-15 jitter -3] replacing europa_stone","minecraft:water [surface+0 .. surface-63] replacing europa_stone","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"europa_plains","interval":[-0.85,0.35],"layers":["minecraft:packed_ice [surface+0 .. surface-55 jitter -1] replacing europa_stone","dry_ice [surface+0 .. surface-2 jitter -1] replacing minecraft:packed_ice","minecraft:water [surface+0 .. surface-100] replacing europa_stone","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"europa_hill_plains","interval":[-1.5,1],"layers":["minecraft:packed_ice [surface+0 .. surface-65 jitter -3] replacing europa_stone","europa_surface_ice_2 [surface+0 .. surface-2 jitter -1] replacing minecraft:packed_ice","minecraft:water [surface+0 .. surface-105] replacing europa_stone","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"europa_spikes","interval":[-3,2.5],"layers":["minecraft:packed_ice [surface+0 .. y65 jitter -3] replacing europa_stone","europa_grunt [surface+0 .. surface-2 jitter -1] replacing minecraft:packed_ice","minecraft:water [surface+0 .. surface-100] replacing europa_stone","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"europa_plains","interval":[-5.5,5],"layers":["minecraft:packed_ice [surface+0 .. surface-55 jitter -1] replacing europa_stone","dry_ice [surface+0 .. surface-2 jitter -1] replacing minecraft:packed_ice","minecraft:water [surface+0 .. surface-100] replacing europa_stone","minecraft:bedrock [y0 jitter 2 .. y0]"]}]},
+      "ores": [
+        {"ore":"europa_emerald_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:europa_emerald_ore"],"vein_size":2,"veins_per_chunk":4,"height":[1,7],"replaces":["bisquitspace:europa_stone"],"biomes":"all body biomes"},
+        {"ore":"europa_silicon_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:europa_silicon_ore"],"vein_size":6,"veins_per_chunk":6,"height":[1,24],"replaces":["bisquitspace:europa_stone"],"biomes":"all body biomes"},
+        {"ore":"europa_aluminum_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:europa_aluminum_ore"],"vein_size":8,"veins_per_chunk":8,"height":[1,44],"replaces":["bisquitspace:europa_stone"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"europa_ravine_dry_ice","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["europa_ravine"],"attempts":12},
+        {"feature":"europa_brown_ice","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["europa_ravine"],"attempts":12,"height":[0,109]},
+        {"feature":"europa_uwgeyser","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["europa_ravine"],"one_in":3},
+        {"feature":"europa_hill_plains_dry_ice","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["europa_hill_plains"],"attempts":30},
+        {"feature":"europa_surface_snow","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["europa_hill_plains"],"attempts":30},
+        {"feature":"europa_grunt_patch","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["europa_hill_plains"],"attempts":30},
+        {"feature":"europa_geyser","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["europa_hill_plains"],"attempts":2},
+        {"feature":"europa_spikes_dry_ice","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["europa_spikes"],"attempts":30}
+      ],
+      "biomes": "fixed",
+      "biome_note": "Intervals and default-biome fallback retained. Restore vanilla BiomeProperties climate defaults: temperature 0.5, rainfall 0.5, precipitation enabled. Snow palettes remain explicit layers.",
+      "open": []
+    },
+    {
+      "body": "ganymede",
+      "old_provider": "ChunkProviderGanymede",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":70,"sea":"none","filler_depth":3,"ice_layer":"minecraft:packed_ice","biomes":[{"biome":"ganymede","top":"bisquitspace:ganymede_grunt","filler":"bisquitspace:dry_ice","stone":"bisquitspace:ganymede_stone"}]},
+      "ores": [
+        {"ore":"ganymede_magnesium_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:ganymede_magnesium_ore"],"vein_size":4,"veins_per_chunk":16,"height":[10,59],"replaces":["bisquitspace:ganymede_stone"],"biomes":"all body biomes"},
+        {"ore":"ganymede_titanium_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:ganymede_titanium_ore"],"vein_size":4,"veins_per_chunk":10,"height":[10,39],"replaces":["bisquitspace:ganymede_stone"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"craters","result":"same","note":"Probability noise/900; radius classes weighted 14:8:2:1, 23..26, 28..31, 33..39, 41..44."},
+        {"feature":"caves","result":"same","note":"Nested nextInt(nextInt(nextInt(40)+1)+1) count; 1/15 source-chunk gate, Y nextInt(nextInt(120)+8). Venus lava tubes use 1/25.","settings":[{"carve":["bisquitspace:dry_ice","bisquitspace:ganymede_stone"],"surface":["bisquitspace:ganymede_grunt"]}]}
+      ],
+      "biomes": "same",
+      "biome_note": "Source biomes and equal weights retained; Moon and Venus suppress rainfall. Io uses four zooms, Pluto and Miranda five; other bodies have a single biome.",
+      "open": []
+    },
+    {
+      "body": "callisto",
+      "old_provider": "ChunkProviderCallisto",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":70,"sea":"none","filler_depth":3,"ice_layer":"minecraft:packed_ice","biomes":[{"biome":"callisto","top":"bisquitspace:callisto_grunt","filler":"bisquitspace:dry_ice","stone":"bisquitspace:callisto_stone"}]},
+      "ores": [
+      ],
+      "decorations": [
+        {"feature":"craters","result":"same","note":"Probability noise/500; radius classes weighted 14:8:2:1, 23..26, 28..31, 33..39, 41..44.","floor":{"block":"bisquitspace:oxygen_ice","chance":8}},
+        {"feature":"caves","result":"same","note":"Nested nextInt(nextInt(nextInt(40)+1)+1) count; 1/15 source-chunk gate, Y nextInt(nextInt(120)+8). Venus lava tubes use 1/25.","settings":[{"carve":["bisquitspace:callisto_stone"],"surface":["bisquitspace:callisto_grunt"]}]}
+      ],
+      "biomes": "same",
+      "biome_note": "Source biomes and equal weights retained; Moon and Venus suppress rainfall. Io uses four zooms, Pluto and Miranda five; other bodies have a single biome.",
+      "open": []
+    },
+    {
+      "body": "enceladus",
+      "old_provider": "WorldProviderEnceladus_WE",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0,1 solid; 1/y chance through y 5; per-biome layer overrides retained","stone":"bisquitspace:enceladus_grunt","sea_level":64,"sea":"none","biomes":[{"biome":"enceladus_plains","interval":[-0.4,0],"layers":["minecraft:packed_ice [surface+0 .. surface-25 jitter -2] replacing enceladus_grunt","enceladus_snow [surface+0 .. surface-2 jitter -1] replacing minecraft:packed_ice","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"enceladus_mountains","interval":[0,2],"layers":["minecraft:packed_ice [surface+0 .. surface-40 jitter -2] replacing enceladus_grunt","enceladus_snow [surface+0 .. surface-4 jitter -1] replacing minecraft:packed_ice","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"enceladus_ravine","interval":[-4.4,-4],"layers":["minecraft:packed_ice [surface+0 .. surface-10 jitter -2] replacing enceladus_grunt","enceladus_snow [surface+0 .. surface-2 jitter -1] replacing minecraft:packed_ice","minecraft:bedrock [y0 jitter 2 .. y0]"]}]},
+      "ores": [
+        {"ore":"enceladus_coal_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:enceladus_coal_ore"],"vein_size":10,"veins_per_chunk":20,"height":[10,119],"replaces":["bisquitspace:enceladus_grunt"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"enceladus_plains_crystals","result":"fixed","note":"Keep 30 plains / 20 ravine attempts at y 0..119 and both floor and ceiling support checks.","biomes":["enceladus_plains"],"attempts":30,"height":[0,119]},
+        {"feature":"enceladus_mountains_crystals","result":"fixed","note":"50 seeds at y 0..119, each with the old randomized 2..4 displaced cluster loop; replace 125 independent attempts.","biomes":["enceladus_mountains"],"attempts":50,"height":[0,119]},
+        {"feature":"enceladus_ravine_crystals","result":"fixed","note":"Keep 30 plains / 20 ravine attempts at y 0..119 and both floor and ceiling support checks.","biomes":["enceladus_ravine"],"attempts":20,"height":[0,119]},
+        {"feature":"caves","result":"same","note":"WE_CaveGen: 1/7 source-chunk gate, nested count frequency 15; source Y nextInt(nextInt(120)+16).","settings":{"replace":["bisquitspace:enceladus_grunt"]}},
+        {"feature":"ravines","result":"same","note":"Old provider enables a ravine replacing Europa blocks and packed ice before surface layers; none exist at that phase. Its effective output remains empty."}
+      ],
+      "biomes": "fixed",
+      "biome_note": "Intervals and default-biome fallback retained. Restore vanilla BiomeProperties climate defaults: temperature 0.5, rainfall 0.5, precipitation enabled. Snow palettes remain explicit layers.",
+      "open": []
+    },
+    {
+      "body": "titan",
+      "old_provider": "ChunkProviderTitan",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":75,"sea":"bisquitspace:liquid_ethane_methane","filler_depth":3,"ice_layer":"minecraft:packed_ice","biomes":[{"biome":"titan","top":"bisquitspace:titan_grunt","filler":"bisquitspace:titan_subgrunt","stone":"bisquitspace:titan_stone"}]},
+      "ores": [
+        {"ore":"titan_sapphire_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:titan_sapphire_ore"],"vein_size":4,"veins_per_chunk":6,"height":[0,39],"replaces":["bisquitspace:titan_stone"],"biomes":"all body biomes"},
+        {"ore":"titan_emerald_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:titan_emerald_ore"],"vein_size":4,"veins_per_chunk":4,"height":[0,19],"replaces":["bisquitspace:titan_stone"],"biomes":"all body biomes"},
+        {"ore":"titan_diamond_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:titan_diamond_ore"],"vein_size":6,"veins_per_chunk":6,"height":[0,19],"replaces":["bisquitspace:titan_stone"],"biomes":"all body biomes"},
+        {"ore":"titan_coal_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:titan_coal_ore"],"vein_size":16,"veins_per_chunk":16,"height":[0,89],"replaces":["bisquitspace:titan_stone"],"biomes":"all body biomes"},
+        {"ore":"titan_lapis_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:titan_lapis_ore"],"vein_size":4,"veins_per_chunk":8,"height":[0,39],"replaces":["bisquitspace:titan_stone"],"biomes":"all body biomes"},
+        {"ore":"titan_redstone_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:titan_redstone_ore"],"vein_size":6,"veins_per_chunk":10,"height":[0,29],"replaces":["bisquitspace:titan_stone"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"titan_subgrunt","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["titan"],"attempts":25,"height":[0,255]}
+      ],
+      "biomes": "same",
+      "biome_note": "Source biomes and equal weights retained; Moon and Venus suppress rainfall. Io uses four zooms, Pluto and Miranda five; other bodies have a single biome.",
+      "open": []
+    },
+    {
+      "body": "miranda",
+      "old_provider": "ChunkProviderMiranda",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":70,"sea":"none","filler_depth":3,"ice_layer":"none","biomes":[{"biome":"miranda","top":"bisquitspace:miranda_grunt","filler":"bisquitspace:miranda_subgrunt","stone":"bisquitspace:miranda_stone"},{"biome":"miranda_low_plains","top":"bisquitspace:miranda_grunt_2","filler":"bisquitspace:miranda_subgrunt_2","stone":"bisquitspace:miranda_stone_2"},{"biome":"miranda_mid_hills","top":"bisquitspace:miranda_grunt_3","filler":"bisquitspace:miranda_subgrunt_3","stone":"bisquitspace:miranda_stone_3"}]},
+      "ores": [
+        {"ore":"miranda_iron_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:miranda_iron_ore"],"vein_size":6,"veins_per_chunk":16,"height":[10,79],"replaces":["bisquitspace:miranda_stone_2"],"biomes":"all body biomes"},
+        {"ore":"miranda_dolomite_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:miranda_dolomite_ore"],"vein_size":4,"veins_per_chunk":10,"height":[10,39],"replaces":["bisquitspace:miranda_stone_2"],"biomes":"all body biomes"},
+        {"ore":"miranda_diamond_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:miranda_diamond_ore"],"vein_size":4,"veins_per_chunk":4,"height":[5,15],"replaces":["bisquitspace:miranda_stone"],"biomes":"all body biomes"},
+        {"ore":"miranda_quartz_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:miranda_quartz_ore"],"vein_size":10,"veins_per_chunk":16,"height":[10,89],"replaces":["bisquitspace:miranda_stone"],"biomes":"all body biomes"},
+        {"ore":"miranda_cobalt_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:miranda_cobalt_ore"],"vein_size":10,"veins_per_chunk":10,"height":[10,49],"replaces":["bisquitspace:miranda_stone_2"],"biomes":"all body biomes"},
+        {"ore":"miranda_nickel_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:miranda_nickel_ore"],"vein_size":10,"veins_per_chunk":8,"height":[30,89],"replaces":["bisquitspace:miranda_stone_3"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"miranda_lava_lake","result":"fixed","note":"Keep source attempts and heights; use the old half-height liquid volume and lava-only boundary lining. Io attempts stop above y 90.","biomes":["miranda","miranda_low_plains","miranda_mid_hills"],"one_in":10,"height":[10,39]},
+        {"feature":"miranda_stone_in_stone_2","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["miranda","miranda_low_plains","miranda_mid_hills"],"attempts":150,"height":[10,99]},
+        {"feature":"miranda_stone_in_stone_3","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["miranda","miranda_low_plains","miranda_mid_hills"],"attempts":150,"height":[10,99]},
+        {"feature":"miranda_stone_3_in_stone","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["miranda","miranda_low_plains","miranda_mid_hills"],"attempts":150,"height":[10,99]},
+        {"feature":"craters","result":"same","note":"Probability noise/300; radius classes weighted 14:8:2:1, 23..26, 28..31, 33..39, 41..44."},
+        {"feature":"caves","result":"same","note":"Nested nextInt(nextInt(nextInt(40)+1)+1) count; 1/15 source-chunk gate, Y nextInt(nextInt(120)+8). Venus lava tubes use 1/25.","settings":[{"carve":["bisquitspace:miranda_subgrunt","bisquitspace:miranda_stone","bisquitspace:miranda_subgrunt_2","bisquitspace:miranda_stone_2","bisquitspace:miranda_subgrunt_3","bisquitspace:miranda_stone_3"],"surface":["bisquitspace:miranda_grunt","bisquitspace:miranda_grunt_2","bisquitspace:miranda_grunt_3"]}]}
+      ],
+      "biomes": "same",
+      "biome_note": "Source biomes and equal weights retained; Moon and Venus suppress rainfall. Io uses four zooms, Pluto and Miranda five; other bodies have a single biome.",
+      "open": []
+    },
+    {
+      "body": "triton",
+      "old_provider": "WorldProviderTriton_WE",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0,1 solid; 1/y chance through y 5; per-biome layer overrides retained","stone":"bisquitspace:triton_stone","sea_level":64,"sea":"none","biomes":[{"biome":"triton_plains","interval":[-0.8,0],"layers":["triton_subgrunt [surface+0 .. surface-4 jitter -6] replacing triton_stone","triton_grunt [surface+0 .. surface-2 jitter -1] replacing triton_subgrunt","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"triton_plains","interval":[-0.3,0.6],"layers":["triton_subgrunt [surface+0 .. surface-4 jitter -6] replacing triton_stone","triton_grunt [surface+0 .. surface-2 jitter -1] replacing triton_subgrunt","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"triton_mountains","interval":[0,0.8],"layers":["triton_subgrunt [surface+0 .. surface-4 jitter -6] replacing triton_stone","triton_grunt [surface+0 .. surface-2 jitter -1] replacing triton_subgrunt","minecraft:bedrock [y0 jitter 2 .. y0]"]}]},
+      "ores": [
+      ],
+      "decorations": [
+        {"feature":"triton_geyser","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["triton_plains","triton_mountains"],"one_in":300},
+        {"feature":"triton_geyser_2","result":"fixed","note":"One sampled column per plains chunk, restricted to X divisible by 150; remove the independent 1/150 roll.","biomes":["triton_plains"]},
+        {"feature":"craters","result":"same","note":"Probability noise/400; weighted radius ranges 23..26, 28..31, 33..39, 41..44."},
+        {"feature":"caves","result":"same","note":"WE_CaveGen: 1/7 source-chunk gate, nested count frequency 15; source Y nextInt(nextInt(120)+16).","settings":{"replace":["bisquitspace:triton_stone"]}}
+      ],
+      "biomes": "fixed",
+      "biome_note": "Intervals and default-biome fallback retained. Restore vanilla BiomeProperties climate defaults: temperature 0.5, rainfall 0.5, precipitation enabled. Snow palettes remain explicit layers.",
+      "open": []
+    },
+    {
+      "body": "pluto",
+      "old_provider": "ChunkProviderPluto",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":80,"sea":"none","filler_depth":3,"ice_layer":"minecraft:packed_ice","biomes":[{"biome":"pluto","top":"bisquitspace:pluto_grunt_1","filler":"bisquitspace:pluto_subgrunt","stone":"bisquitspace:pluto_stone"},{"biome":"pluto_low_plains","top":"bisquitspace:pluto_grunt_2","filler":"bisquitspace:pluto_subgrunt","stone":"bisquitspace:pluto_stone"},{"biome":"pluto_low_hills","top":"bisquitspace:pluto_grunt_4","filler":"bisquitspace:pluto_subgrunt","stone":"bisquitspace:pluto_stone"},{"biome":"pluto_mid_plains","top":"bisquitspace:pluto_grunt_3","filler":"bisquitspace:pluto_subgrunt","stone":"bisquitspace:pluto_stone"}]},
+      "ores": [
+      ],
+      "decorations": [
+        {"feature":"craters","result":"same","note":"Probability noise/300; radius classes weighted 14:8:2:1, 23..26, 28..31, 33..39, 41..44."},
+        {"feature":"caves","result":"same","note":"Nested nextInt(nextInt(nextInt(40)+1)+1) count; 1/15 source-chunk gate, Y nextInt(nextInt(120)+8). Venus lava tubes use 1/25.","settings":[{"carve":["bisquitspace:pluto_subgrunt","bisquitspace:pluto_stone"],"surface":["bisquitspace:pluto_grunt_1"]}]}
+      ],
+      "biomes": "same",
+      "biome_note": "Source biomes and equal weights retained; Moon and Venus suppress rainfall. Io uses four zooms, Pluto and Miranda five; other bodies have a single biome.",
+      "open": []
+    },
+    {
+      "body": "haumea",
+      "old_provider": "WorldProviderHaumea_WE",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0,1 solid; 1/y chance through y 5; per-biome layer overrides retained","stone":"bisquitspace:haumea_stone","sea_level":64,"sea":"none","biomes":[{"biome":"haumea_plains","interval":[0,0],"layers":["haumea_ground [surface+0 .. surface-2 jitter -1] replacing haumea_stone","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"haumea_ice_hills","interval":[-0.4,0.4],"layers":["dry_ice [surface+0 .. surface-2 jitter -1] replacing haumea_stone","minecraft:bedrock [y0 jitter 2 .. y0]"]}]},
+      "ores": [
+        {"ore":"haumea_aluminum_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:haumea_aluminum_ore"],"vein_size":6,"veins_per_chunk":5,"height":[15,39],"replaces":["bisquitspace:haumea_stone"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"haumea_oxygen_ice","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["haumea_plains","haumea_ice_hills"],"attempts":6,"height":[15,39]},
+        {"feature":"haumea_nitrogen_ice","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["haumea_plains","haumea_ice_hills"],"attempts":12,"height":[30,89]},
+        {"feature":"haumea_dry_ice","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["haumea_plains","haumea_ice_hills"],"attempts":20,"height":[60,89]},
+        {"feature":"haumea_cobblestone_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["haumea_plains","haumea_ice_hills"],"attempts":12,"height":[15,89]},
+        {"feature":"craters","result":"same","note":"Probability noise/600; weighted radius ranges 23..26, 28..31, 33..39, 41..44."},
+        {"feature":"caves","result":"same","note":"WE_CaveGen: 1/7 source-chunk gate, nested count frequency 15; source Y nextInt(nextInt(120)+16).","settings":{"replace":["bisquitspace:haumea_stone"]}}
+      ],
+      "biomes": "fixed",
+      "biome_note": "Intervals and default-biome fallback retained. Restore vanilla BiomeProperties climate defaults: temperature 0.5, rainfall 0.5, precipitation enabled. Snow palettes remain explicit layers.",
+      "open": []
+    },
+    {
+      "body": "proxima_b",
+      "old_provider": "WorldProviderProxima_B_WE",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0,1 solid; 1/y chance through y 5; per-biome layer overrides retained","stone":"bisquitspace:proxima_b_stone","sea_level":70,"sea":"minecraft:water","biomes":[{"biome":"proxima_b_rocky_plains","interval":[-0.4,0],"layers":["proxima_b_rocky_surface [surface+0 .. surface-4 jitter -1] replacing proxima_b_stone","minecraft:bedrock [y0 .. y1 jitter 2]"]},{"biome":"proxima_b_burnt_forest","interval":[0,0.8],"layers":["proxima_b_mud [surface+0 .. surface-4 jitter -1] replacing proxima_b_stone","proxima_b_grass [surface+0 .. surface+0] replacing proxima_b_mud; stop underwater","minecraft:bedrock [y0 .. y1 jitter 2]"]},{"biome":"proxima_b_mountains","interval":[0.8,1],"layers":["proxima_b_subsurface [surface+0 .. surface-4 jitter -1] replacing proxima_b_stone","proxima_b_surface [surface+0 .. surface+0] replacing proxima_b_subsurface; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"proxima_b_ice_plains","interval":[1,1.8],"layers":["proxima_b_subsurface [surface+0 .. surface-4 jitter -1] replacing proxima_b_stone","proxima_b_ice_surface [surface+0 .. surface+0] replacing proxima_b_subsurface; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"proxima_b_beach","interval":[1.8,2],"layers":["proxima_b_subsurface [surface+0 .. surface-4 jitter -1] replacing proxima_b_stone","proxima_b_ash_rock [surface+0 .. surface+0] replacing proxima_b_subsurface; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"proxima_b_ocean","interval":[2,2.6],"layers":["proxima_b_subsurface [surface+0 .. surface-4 jitter -1] replacing proxima_b_stone","proxima_b_surface [surface+0 .. surface+0] replacing proxima_b_subsurface; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]}]},
+      "ores": [
+        {"ore":"proxima_b_gold_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:proxima_b_gold_ore"],"vein_size":6,"veins_per_chunk":8,"height":[10,79],"replaces":["bisquitspace:proxima_b_stone"],"biomes":"all body biomes"},
+        {"ore":"proxima_b_tin_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:proxima_b_tin_ore"],"vein_size":6,"veins_per_chunk":10,"height":[20,89],"replaces":["bisquitspace:proxima_b_stone"],"biomes":"all body biomes"},
+        {"ore":"proxima_b_copper_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:proxima_b_copper_ore"],"vein_size":6,"veins_per_chunk":15,"height":[20,89],"replaces":["bisquitspace:proxima_b_stone"],"biomes":"all body biomes"},
+        {"ore":"proxima_b_coal_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:proxima_b_coal_ore"],"vein_size":10,"veins_per_chunk":15,"height":[20,89],"replaces":["bisquitspace:proxima_b_stone"],"biomes":"all body biomes"},
+        {"ore":"proxima_b_silicon_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:proxima_b_silicon_ore"],"vein_size":4,"veins_per_chunk":5,"height":[5,19],"replaces":["bisquitspace:proxima_b_stone"],"biomes":"all body biomes"},
+        {"ore":"proxima_b_diamond_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:proxima_b_diamond_ore"],"vein_size":4,"veins_per_chunk":4,"height":[3,14],"replaces":["bisquitspace:proxima_b_stone"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"proxima_b_subsurface_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["proxima_b_rocky_plains","proxima_b_burnt_forest","proxima_b_mountains","proxima_b_ice_plains","proxima_b_beach","proxima_b_ocean"],"attempts":150,"height":[30,99]},
+        {"feature":"proxima_b_rocky_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["proxima_b_rocky_plains"],"compound_attempts":{"grass":80,"mushroom_chance":2}},
+        {"feature":"proxima_b_burnt_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["proxima_b_burnt_forest"],"compound_attempts":{"trees":1,"grass":80,"curved_log_chance":2,"crooked_logs":6}},
+        {"feature":"proxima_b_surface_plants","result":"fixed","note":"Restore the old Proxima oil-height coordinate sampling, including its X-derived Z coordinate.","biomes":["proxima_b_mountains","proxima_b_beach","proxima_b_ocean"],"compound_attempts":{"dead_bushes":3,"oil_chance":50}},
+        {"feature":"proxima_b_ice_plants","result":"fixed","note":"Restore the old Proxima oil-height coordinate sampling, including its X-derived Z coordinate.","biomes":["proxima_b_ice_plains"],"compound_attempts":{"trees":1,"dead_bushes":3,"oil_chance":50}},
+        {"feature":"caves","result":"same","note":"WE_CaveGen: 1/7 source-chunk gate, nested count frequency 15; source Y nextInt(nextInt(120)+16).","settings":{"replace":["bisquitspace:proxima_b_stone"],"lava":{"Name":"minecraft:lava"},"lava_level":12,"range":8,"frequency":15,"max_y":120}},
+        {"feature":"ravines","result":"same","note":"1/50 source-chunk gate, start Y 20..66. Tau Ceti fills water through liquid boundaries.","settings":{"replace":["bisquitspace:proxima_b_stone"],"lava":{"Name":"minecraft:lava"},"lava_level":12,"range":8,"frequency":15,"max_y":120}}
+      ],
+      "biomes": "fixed",
+      "biome_note": "Intervals and default-biome fallback retained. Restore vanilla BiomeProperties climate defaults: temperature 0.5, rainfall 0.5, precipitation enabled. Snow palettes remain explicit layers.",
+      "open": ["content/gs/exo/Centauri.kt: proxima_b_tallgrass rejects proxima_b_surface as soil, so the rocky-biome grass conversion can lose its plant on updates."]
+    },
+    {
+      "body": "barnarda_c",
+      "old_provider": "WorldProviderBarnarda_C_WE",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0,1 solid; 1/y chance through y 5; per-biome layer overrides retained","stone":"bisquitspace:barnarda_c_stone","sea_level":64,"sea":"minecraft:water","biomes":[{"biome":"barnarda_c_deep_ocean","interval":[-4,4],"layers":["minecraft:gravel [surface+0 .. surface-4 jitter -1] replacing barnarda_c_stone","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_ocean","interval":[-3.8,3.8],"layers":["barnarda_c_dirt [surface+0 .. surface-5 jitter -1] replacing barnarda_c_stone","barnarda_c_dirt_1 [surface+0 .. surface-1 jitter -1] replacing barnarda_c_dirt","barnarda_c_grass [surface+0 .. surface+0] replacing barnarda_c_dirt_1; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_beach","interval":[-3.5,3.5],"layers":["minecraft:sandstone [surface+0 .. surface-4 jitter -1] replacing barnarda_c_stone","barnarda_c_sand [surface+0 .. surface+0] replacing minecraft:sandstone","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_plains","interval":[-3.4,3.4],"layers":["barnarda_c_dirt_1 [surface+0 .. surface-5 jitter -1] replacing barnarda_c_stone","barnarda_c_dirt [surface+0 .. surface-1 jitter -1] replacing barnarda_c_dirt_1","barnarda_c_grass [surface+0 .. surface+0] replacing barnarda_c_dirt; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_forest","interval":[-2.9,2.9],"layers":["barnarda_c_dirt_1 [surface+0 .. surface-5 jitter -1] replacing barnarda_c_stone","barnarda_c_dirt [surface+0 .. surface-1 jitter -1] replacing barnarda_c_dirt_1","barnarda_c_grass [surface+0 .. surface+0] replacing barnarda_c_dirt; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_river","interval":[-2.5,2.5],"layers":["barnarda_c_dirt_1 [surface+0 .. surface-5 jitter -1] replacing barnarda_c_stone","barnarda_c_dirt [surface+0 .. surface-1 jitter -1] replacing barnarda_c_dirt_1","barnarda_c_grass [surface+0 .. surface+0] replacing barnarda_c_dirt; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_swampland","interval":[-2.4,2.4],"layers":["barnarda_c_dirt_1 [surface+0 .. surface-5 jitter -1] replacing barnarda_c_stone","barnarda_c_dirt [surface+0 .. surface-1 jitter -1] replacing barnarda_c_dirt_1","barnarda_c_grass [surface+0 .. surface+0] replacing barnarda_c_dirt; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_jungle","interval":[-1.9,1.9],"layers":["barnarda_c_dirt_1 [surface+0 .. surface-5 jitter -1] replacing barnarda_c_stone","barnarda_c_dirt [surface+0 .. surface-1 jitter -1] replacing barnarda_c_dirt_1","barnarda_c_grass [surface+0 .. surface+0] replacing barnarda_c_dirt; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_mountains_100","interval":[-1.4,1.4],"layers":["barnarda_c_dirt_1 [surface+0 .. surface-5 jitter -1] replacing barnarda_c_stone","barnarda_c_dirt [surface+0 .. surface-1 jitter -1] replacing barnarda_c_dirt_1","barnarda_c_grass [surface+0 .. surface+0] replacing barnarda_c_dirt; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_mountains_180","interval":[-1,1],"layers":["barnarda_c_dirt_1 [surface+0 .. surface-5 jitter -1] replacing barnarda_c_stone","barnarda_c_dirt [surface+0 .. surface-1 jitter -1] replacing barnarda_c_dirt_1","barnarda_c_grass [surface+0 .. surface+0] replacing barnarda_c_dirt; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_snow_plains","interval":[-0.8,0.8],"layers":["barnarda_c_dirt [surface+0 .. surface-5 jitter -1] replacing barnarda_c_stone","barnarda_c_grass [surface+0 .. surface+0] replacing barnarda_c_dirt; stop underwater","minecraft:snow [surface+0 .. surface-1] replacing barnarda_c_grass; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_mountains_100_inner","interval":[-0.6,0.6],"layers":["barnarda_c_dirt_1 [surface+0 .. surface-5 jitter -1] replacing barnarda_c_stone","barnarda_c_dirt [surface+0 .. surface-1 jitter -1] replacing barnarda_c_dirt_1","barnarda_c_grass [surface+0 .. surface+0] replacing barnarda_c_dirt; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_dunes","interval":[-0.3,0.3],"layers":["barnarda_c_sand [surface+0 .. surface+0] replacing barnarda_c_stone; stop underwater","minecraft:bedrock [y0 jitter 2 .. y0]"]},{"biome":"barnarda_c_frozen_ocean","interval":[0,0],"layers":["barnarda_c_dirt [surface+0 .. surface-5 jitter -1] replacing barnarda_c_stone","barnarda_c_dirt_1 [surface+0 .. surface-1 jitter -1] replacing barnarda_c_dirt","barnarda_c_grass [surface+0 .. surface+0] replacing barnarda_c_dirt_1; stop underwater","minecraft:ice [y64 .. surface-1]","minecraft:bedrock [y0 jitter 2 .. y0]"]}]},
+      "ores": [
+        {"ore":"barnarda_c_coal_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_coal_ore"],"vein_size":15,"veins_per_chunk":20,"height":[5,149],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_iron_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_iron_ore"],"vein_size":6,"veins_per_chunk":15,"height":[5,69],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_gold_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_gold_ore"],"vein_size":6,"veins_per_chunk":10,"height":[5,44],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_redstone_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_redstone_ore"],"vein_size":6,"veins_per_chunk":20,"height":[5,14],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_lapis_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_lapis_ore"],"vein_size":4,"veins_per_chunk":4,"height":[5,34],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_diamond_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_diamond_ore"],"vein_size":5,"veins_per_chunk":8,"height":[5,11],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_silicon_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_silicon_ore"],"vein_size":6,"veins_per_chunk":8,"height":[10,39],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_copper_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_copper_ore"],"vein_size":8,"veins_per_chunk":20,"height":[20,149],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_tin_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_tin_ore"],"vein_size":8,"veins_per_chunk":15,"height":[15,63],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_aluminum_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_aluminum_ore"],"vein_size":5,"veins_per_chunk":15,"height":[5,29],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_quartz_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_quartz_ore"],"vein_size":4,"veins_per_chunk":8,"height":[5,14],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_cobalt_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_cobalt_ore"],"vein_size":4,"veins_per_chunk":20,"height":[5,24],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c_nickel_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c_nickel_ore"],"vein_size":4,"veins_per_chunk":15,"height":[5,14],"replaces":["bisquitspace:barnarda_c_stone"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"barnarda_c_dirt_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["barnarda_c_deep_ocean","barnarda_c_ocean","barnarda_c_beach","barnarda_c_plains","barnarda_c_forest","barnarda_c_river","barnarda_c_swampland","barnarda_c_jungle","barnarda_c_mountains_100","barnarda_c_mountains_180","barnarda_c_snow_plains","barnarda_c_mountains_100_inner","barnarda_c_dunes","barnarda_c_frozen_ocean"],"attempts":30,"height":[5,149]},
+        {"feature":"barnarda_c_gravel_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["barnarda_c_deep_ocean","barnarda_c_ocean","barnarda_c_beach","barnarda_c_plains","barnarda_c_forest","barnarda_c_river","barnarda_c_swampland","barnarda_c_jungle","barnarda_c_mountains_100","barnarda_c_mountains_180","barnarda_c_snow_plains","barnarda_c_mountains_100_inner","barnarda_c_dunes","barnarda_c_frozen_ocean"],"attempts":20,"height":[5,149]},
+        {"feature":"barnarda_c_granite_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["barnarda_c_deep_ocean","barnarda_c_ocean","barnarda_c_beach","barnarda_c_plains","barnarda_c_forest","barnarda_c_river","barnarda_c_swampland","barnarda_c_jungle","barnarda_c_mountains_100","barnarda_c_mountains_180","barnarda_c_snow_plains","barnarda_c_mountains_100_inner","barnarda_c_dunes","barnarda_c_frozen_ocean"],"attempts":20,"height":[5,149]},
+        {"feature":"barnarda_c_diorite_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["barnarda_c_deep_ocean","barnarda_c_ocean","barnarda_c_beach","barnarda_c_plains","barnarda_c_forest","barnarda_c_river","barnarda_c_swampland","barnarda_c_jungle","barnarda_c_mountains_100","barnarda_c_mountains_180","barnarda_c_snow_plains","barnarda_c_mountains_100_inner","barnarda_c_dunes","barnarda_c_frozen_ocean"],"attempts":20,"height":[5,149]},
+        {"feature":"barnarda_c_andesite_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["barnarda_c_deep_ocean","barnarda_c_ocean","barnarda_c_beach","barnarda_c_plains","barnarda_c_forest","barnarda_c_river","barnarda_c_swampland","barnarda_c_jungle","barnarda_c_mountains_100","barnarda_c_mountains_180","barnarda_c_snow_plains","barnarda_c_mountains_100_inner","barnarda_c_dunes","barnarda_c_frozen_ocean"],"attempts":20,"height":[5,149]},
+        {"feature":"barnarda_c_ocean_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c_ocean","barnarda_c_frozen_ocean"],"compound_attempts":{"clay_chance":5,"gravel_chance":2}},
+        {"feature":"barnarda_c_plains_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c_plains"],"compound_attempts":{"water_lake_chance":8,"grass":180,"tree_chance":5}},
+        {"feature":"barnarda_c_forest_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c_forest"],"compound_attempts":{"water_lake_chance":6,"lava_lake_chance":100,"grass":40,"hopper_chance":5,"trees":105,"hanging_plants":2,"light_balls":40}},
+        {"feature":"barnarda_c_river_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c_river"],"compound_attempts":{"clay_chance":5,"gravel_chance":2,"sand_chance":2}},
+        {"feature":"barnarda_c_swamp_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c_swampland"],"compound_attempts":{"clay_chance":8,"gravel_chance":2,"trees":5,"shore_plants":30,"reeds_chance":15}},
+        {"feature":"barnarda_c_jungle_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c_jungle"],"compound_attempts":{"trees":5,"bushes":16,"small_trees":2,"grass":20,"glow_chance_percent":10,"glow_plants":15,"hanging_plants":8,"glowing_logs":36,"vines":12}},
+        {"feature":"barnarda_c_mountain_snow","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c_mountains_100","barnarda_c_mountains_180","barnarda_c_mountains_100_inner"]},
+        {"feature":"barnarda_c_mountain_stone","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["barnarda_c_mountains_100","barnarda_c_mountains_180","barnarda_c_mountains_100_inner"],"attempts":40},
+        {"feature":"barnarda_c_mountain_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c_mountains_100","barnarda_c_mountains_180","barnarda_c_mountains_100_inner"],"compound_attempts":{"water_chance":2,"grass":10,"tree_chance":10}},
+        {"feature":"barnarda_c_desert_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c_dunes"],"compound_attempts":{"patches":1}},
+        {"feature":"caves","result":"same","note":"WE_CaveGen: 1/7 source-chunk gate, nested count frequency 15; source Y nextInt(nextInt(120)+16).","settings":{"replace":["bisquitspace:barnarda_c_stone"],"lava":{"Name":"minecraft:lava"},"lava_level":8,"range":8,"frequency":15,"max_y":120}},
+        {"feature":"ravines","result":"same","note":"1/50 source-chunk gate, start Y 20..66. Tau Ceti fills water through liquid boundaries.","settings":{"replace":["bisquitspace:barnarda_c_stone"],"lava":{"Name":"minecraft:lava"},"lava_level":15,"range":8,"frequency":15,"max_y":120}}
+      ],
+      "biomes": "fixed",
+      "biome_note": "Intervals and default-biome fallback retained. Restore vanilla BiomeProperties climate defaults: temperature 0.5, rainfall 0.5, precipitation enabled. Snow palettes remain explicit layers.",
+      "open": ["content/gs/exo/Barnards.kt: desert flowers reject sand and require both halves; the old decorator keeps only the lower half in two thirds of attempts."]
+    },
+    {
+      "body": "barnarda_c1",
+      "old_provider": "WorldProviderBarnarda_C1_WE",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0,1 solid; 1/y chance through y 5; per-biome layer overrides retained","stone":"bisquitspace:barnarda_c1_stone","sea_level":68,"sea":"minecraft:ice","biomes":[{"biome":"barnarda_c1_lowlands","interval":[-0.5,0],"layers":["minecraft:bedrock [y0 .. y1 jitter 2]","barnarda_c1_snowy_subsurface [surface+0 .. surface-10 jitter -4] replacing barnarda_c1_stone","barnarda_c1_snowy_surface [surface+0 .. surface-2 jitter -1] replacing barnarda_c1_snowy_subsurface; stop underwater"]},{"biome":"barnarda_c1_plains","interval":[0,0.3],"layers":["minecraft:bedrock [y0 .. y1 jitter 2]","barnarda_c1_snowy_subsurface [surface+0 .. surface-10 jitter -4] replacing barnarda_c1_stone","barnarda_c1_snowy_surface [surface+0 .. surface-2 jitter -1] replacing barnarda_c1_snowy_subsurface; stop underwater"]},{"biome":"barnarda_c1_hills","interval":[0.3,0.5],"layers":["minecraft:bedrock [y0 .. y1 jitter 2]","barnarda_c1_snowy_subsurface [surface+0 .. surface-10 jitter -4] replacing barnarda_c1_stone","barnarda_c1_snowy_surface [surface+0 .. surface-2 jitter -1] replacing barnarda_c1_snowy_subsurface; stop underwater"]},{"biome":"barnarda_c1_ice_mountains","interval":[0.5,0.9],"layers":["minecraft:bedrock [y0 .. y1 jitter 2]","barnarda_c1_icy_subsurface [surface+0 .. surface-10 jitter -4] replacing barnarda_c1_stone","minecraft:packed_ice [surface+0 .. surface-2 jitter -1] replacing barnarda_c1_icy_subsurface; stop underwater"]},{"biome":"barnarda_c1_highlands","interval":[0.9,1.8],"layers":["minecraft:bedrock [y0 .. y1 jitter 2]","barnarda_c1_icy_subsurface [surface+0 .. surface-10 jitter -4] replacing barnarda_c1_stone","minecraft:packed_ice [surface+0 .. surface-2 jitter -1] replacing barnarda_c1_icy_subsurface; stop underwater"]}]},
+      "ores": [
+        {"ore":"barnarda_c1_onyx_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c1_onyx_ore"],"vein_size":4,"veins_per_chunk":2,"height":[1,29],"replaces":["bisquitspace:barnarda_c1_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c1_iron_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c1_iron_ore"],"vein_size":5,"veins_per_chunk":6,"height":[10,59],"replaces":["bisquitspace:barnarda_c1_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c1_copper_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c1_copper_ore"],"vein_size":6,"veins_per_chunk":10,"height":[30,119],"replaces":["bisquitspace:barnarda_c1_stone"],"biomes":"all body biomes"},
+        {"ore":"barnarda_c1_tin_ore","result":"fixed","note":"Restore legacy volume sampler and +8 center offset; parameters match the source.","block":["bisquitspace:barnarda_c1_tin_ore"],"vein_size":6,"veins_per_chunk":8,"height":[30,119],"replaces":["bisquitspace:barnarda_c1_stone"],"biomes":"all body biomes"}
+      ],
+      "decorations": [
+        {"feature":"barnarda_c1_icy_subsurface_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["barnarda_c1_lowlands","barnarda_c1_plains","barnarda_c1_hills","barnarda_c1_ice_mountains","barnarda_c1_highlands"],"attempts":20,"height":[5,149]},
+        {"feature":"barnarda_c1_snowy_subsurface_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["barnarda_c1_lowlands","barnarda_c1_plains","barnarda_c1_hills","barnarda_c1_ice_mountains","barnarda_c1_highlands"],"attempts":20,"height":[60,149]},
+        {"feature":"barnarda_c1_ice_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["barnarda_c1_lowlands","barnarda_c1_plains","barnarda_c1_hills","barnarda_c1_ice_mountains","barnarda_c1_highlands"],"attempts":12,"height":[5,149]},
+        {"feature":"barnarda_c1_lowlands_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c1_lowlands"],"compound_attempts":{"water_lake_chance":4,"lava_lake_chance":14,"snow":0,"dripstone":20}},
+        {"feature":"barnarda_c1_plains_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c1_plains"],"compound_attempts":{"water_lake_chance":4,"lava_lake_chance":14,"snow":150,"dripstone":20}},
+        {"feature":"barnarda_c1_hills_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c1_hills"],"compound_attempts":{"water_lake_chance":4,"lava_lake_chance":14,"snow":80,"dripstone":20}},
+        {"feature":"barnarda_c1_ice_mountains_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c1_ice_mountains"],"compound_attempts":{"water_lake_chance":4,"lava_lake_chance":14,"snow":60,"dripstone":20}},
+        {"feature":"barnarda_c1_highlands_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["barnarda_c1_highlands"],"compound_attempts":{"water_lake_chance":4,"lava_lake_chance":14,"snow":0,"dripstone":20}},
+        {"feature":"caves","result":"same","note":"WE_CaveGen: 1/7 source-chunk gate, nested count frequency 15; source Y nextInt(nextInt(120)+16).","settings":{"replace":["bisquitspace:barnarda_c1_stone"],"lava_level":0,"range":8,"frequency":15,"max_y":120}},
+        {"feature":"ravines","result":"same","note":"1/50 source-chunk gate, start Y 20..66. Tau Ceti fills water through liquid boundaries.","settings":{"replace":["bisquitspace:barnarda_c1_stone"],"lava":{"Name":"minecraft:lava"},"lava_level":15,"range":32,"frequency":15,"max_y":120}}
+      ],
+      "biomes": "fixed",
+      "biome_note": "Intervals and default-biome fallback retained. Restore vanilla BiomeProperties climate defaults: temperature 0.5, rainfall 0.5, precipitation enabled. Snow palettes remain explicit layers.",
+      "open": []
+    },
+    {
+      "body": "tauceti_f",
+      "old_provider": "WorldProviderTauCeti_F_WE",
+      "palette": "same",
+      "palette_detail": {"bedrock":"y 0,1 solid; 1/y chance through y 5; per-biome layer overrides retained","stone":"bisquitspace:tauceti_f_dirt","sea_level":100,"sea":"minecraft:water","biomes":[{"biome":"tauceti_f_shelf","interval":[-0.5,0],"layers":["tauceti_f_stone [surface+0 .. surface-4 jitter -1] replacing tauceti_f_dirt","minecraft:bedrock [y0 .. y1 jitter 2]"]},{"biome":"tauceti_f_algae_forest","interval":[-1.3,0.8],"layers":["tauceti_f_stone [surface+0 .. surface-4 jitter -1] replacing tauceti_f_dirt","minecraft:bedrock [y0 .. y1 jitter 2]"]},{"biome":"tauceti_f_ocean","interval":[-3.1,2.6],"layers":["tauceti_f_stone [surface+0 .. surface-4 jitter -1] replacing tauceti_f_dirt","minecraft:bedrock [y0 .. y1 jitter 2]"]},{"biome":"tauceti_f_deep_ocean","interval":[-4.5,4],"layers":["tauceti_f_stone [surface+0 .. surface-4 jitter -1] replacing tauceti_f_dirt","minecraft:bedrock [y0 .. y1 jitter 2]"]}]},
+      "ores": [
+      ],
+      "decorations": [
+        {"feature":"tauceti_f_shelf_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["tauceti_f_shelf"],"compound_attempts":{"red_algae":80,"slime_algae":2}},
+        {"feature":"tauceti_f_algae_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["tauceti_f_algae_forest"],"compound_attempts":{"algae":10}},
+        {"feature":"tauceti_f_deep_plants","result":"same","note":"Source attempt counts, chance, target palette, and biome restriction retained.","biomes":["tauceti_f_deep_ocean"],"compound_attempts":{"dirt_discs":1,"algae":2,"thick_algae":50}},
+        {"feature":"caves","result":"fixed","note":"Water-filled caves from y 10 upward, ignore liquid boundaries; retain frequency 5 and source max_y 70.","settings":{"replace":["bisquitspace:tauceti_f_dirt"],"lava_level":0,"range":32,"frequency":5,"max_y":70,"min_y":10,"fill":{"Name":"minecraft:water"},"ignore_liquid":true}},
+        {"feature":"ravines","result":"fixed","note":"1/50 source-chunk gate, start Y 20..66. Tau Ceti fills water through liquid boundaries.","settings":{"replace":["bisquitspace:tauceti_f_dirt"],"lava_level":0,"range":32,"frequency":15,"max_y":120,"fill":{"Name":"minecraft:water"},"ignore_liquid":true}}
+      ],
+      "biomes": "fixed",
+      "biome_note": "Intervals and default-biome fallback retained. Restore vanilla BiomeProperties climate defaults: temperature 0.5, rainfall 0.5, precipitation enabled. Snow palettes remain explicit layers.",
+      "open": ["content/gs/exo/TauCeti.kt: algae survival rejects tauceti_f_stone, which is the old seabed and the decorator target."]
+    },
+    {
+      "body": "asteroids",
+      "old_provider": "ChunkProviderAsteroids",
+      "palette": "fixed",
+      "palette_detail": {"fill":{"Name":"bisquitspace:asteroid_rock_1"},"rock":{"Name":"bisquitspace:asteroid_rock"},"cores":[{"block":{"Name":"bisquitspace:asteroid_rock_2"},"weight":5,"thickness":0.3},{"block":{"Name":"bisquitspace:asteroid_rock_1"},"weight":7,"thickness":0.3},{"block":{"Name":"bisquitspace:asteroid_rock"},"weight":11,"thickness":0.25},{"block":{"Name":"bisquitspace:asteroid_aluminum_ore"},"weight":5,"thickness":0.2},{"block":{"Name":"bisquitspace:asteroid_ilmenite_ore"},"weight":4,"thickness":0.15},{"block":{"Name":"bisquitspace:asteroid_iron_ore"},"weight":3,"thickness":0.2},{"block":{"Name":"bisquitspace:silicon_ore"},"weight":2,"thickness":0.15},{"block":{"Name":"bisquitspace:meteoric_iron_block"},"weight":2,"thickness":0.13},{"block":{"Name":"minecraft:diamond_ore"},"weight":1,"thickness":0.1}],"shells":[{"block":{"Name":"bisquitspace:asteroid_rock"},"weight":1,"thickness":0.15},{"block":{"Name":"bisquitspace:asteroid_rock_1"},"weight":3,"thickness":0.15},{"block":{"Name":"bisquitspace:asteroid_rock_2"},"weight":1,"thickness":0.15},{"block":{"Name":"bisquitspace:dense_ice"},"weight":1,"thickness":0.15}],"hollow_shell":{"block":{"Name":"bisquitspace:dense_ice"},"weight":1,"thickness":0.15},"interior":{"air":{"Name":"minecraft:air"},"dirt":{"Name":"minecraft:dirt"},"grass":{"Name":"minecraft:grass_block"},"light":{"Name":"minecraft:glowstone"},"log":{"Name":"minecraft:oak_log"},"leaves":{"Name":"minecraft:oak_leaves","Properties":{"distance":"1","persistent":"false","waterlogged":"false"}},"tall_grass":{"Name":"minecraft:short_grass"},"flowers":[{"Name":"minecraft:allium"},{"Name":"minecraft:red_tulip"},{"Name":"minecraft:orange_tulip"},{"Name":"minecraft:pink_tulip"}],"water":{"Name":"minecraft:water"},"lava":{"Name":"minecraft:lava"},"lake_stone":{"Name":"minecraft:stone"}}},
+      "ores": [
+        {"ore":"asteroid_aluminum_ore","result":"same","note":"Core selection uses source weight 5 and distance threshold 0.2; core cells choose ore vs base rock 50:50. Selection weights are size-biased."},
+        {"ore":"asteroid_ilmenite_ore","result":"same","note":"Core selection uses source weight 4 and distance threshold 0.15; core cells choose ore vs base rock 50:50. Selection weights are size-biased."},
+        {"ore":"asteroid_iron_ore","result":"same","note":"Core selection uses source weight 3 and distance threshold 0.2; core cells choose ore vs base rock 50:50. Selection weights are size-biased."},
+        {"ore":"silicon_ore","result":"same","note":"Core selection uses source weight 2 and distance threshold 0.15; core cells choose ore vs base rock 50:50. Selection weights are size-biased."},
+        {"ore":"meteoric_iron_block","result":"same","note":"Core selection uses source weight 2 and distance threshold 0.13; core cells choose ore vs base rock 50:50. Selection weights are size-biased."},
+        {"ore":"minecraft:diamond_ore","result":"same","note":"Core selection uses source weight 1 and distance threshold 0.1; core cells choose ore vs base rock 50:50. Selection weights are size-biased."}
+      ],
+      "decorations": [
+        {"feature":"asteroid_distribution","result":"same","note":"Radius uniform 5..24, centers y 48..207, density (noise+0.4)/800 sampled every two blocks; shell 1/2; hollow 1/10 for radius >=15, hollow threshold 0.6..0.8."},
+        {"feature":"solid_core_air","result":"fixed","note":"Remove the extra weight-5 air entry. Source has nine core entries, total weight 40."},
+        {"feature":"hollow_population","result":"same","note":"Oak tree roll 1/2, up to five attempts, height 2..4; grass 128-patch attempts when no tree roll or 1/2; flower/lava/water rolls each 1/2. Flowers allium/red/orange/pink tulips. Galacticraft challenge population flag retained."},
+        {"feature":"debris","result":"same","note":"1/2 chunk gate plus alternating-Y-section gate, 50 + density*200 count, y 48..207.","settings":{"block":{"Name":"bisquitspace:asteroid_rock_1"},"ores":[{"block":{"Name":"bisquitspace:asteroid_ilmenite_ore"},"chance":400},{"block":{"Name":"bisquitspace:asteroid_iron_ore"},"chance":300},{"block":{"Name":"bisquitspace:asteroid_aluminum_ore"},"chance":250}]}}
+      ],
+      "biomes": "same",
+      "biome_note": "One space biome; no precipitation.",
+      "open": []
+    },
+    {
+      "body": "kuiper_belt",
+      "old_provider": "ChunkProviderKuiperBelt",
+      "palette": "same",
+      "palette_detail": {"fill":{"Name":"bisquitspace:dense_ice"},"rock":{"Name":"bisquitspace:asteroid_rock"},"cores":[{"block":{"Name":"bisquitspace:asteroid_rock_2"},"weight":5,"thickness":0.3},{"block":{"Name":"bisquitspace:asteroid_rock_1"},"weight":7,"thickness":0.3},{"block":{"Name":"bisquitspace:asteroid_rock"},"weight":11,"thickness":0.25},{"block":{"Name":"bisquitspace:cobalt_ore"},"weight":3,"thickness":0.12},{"block":{"Name":"bisquitspace:nickel_ore"},"weight":2,"thickness":0.5},{"block":{"Name":"bisquitspace:uranium_ore"},"weight":1,"thickness":0.2},{"block":{"Name":"minecraft:coal_ore"},"weight":2,"thickness":0.5}],"shells":[{"block":{"Name":"bisquitspace:asteroid_rock"},"weight":1,"thickness":0.15},{"block":{"Name":"bisquitspace:asteroid_rock_1"},"weight":3,"thickness":0.15},{"block":{"Name":"bisquitspace:asteroid_rock_2"},"weight":1,"thickness":0.15},{"block":{"Name":"bisquitspace:dense_ice"},"weight":1,"thickness":0.15}],"hollow_shell":{"block":{"Name":"bisquitspace:dense_ice"},"weight":1,"thickness":0.15},"interior":{"air":{"Name":"minecraft:air"},"dirt":{"Name":"minecraft:dirt"},"grass":{"Name":"minecraft:grass_block"},"light":{"Name":"minecraft:glowstone"},"log":{"Name":"minecraft:oak_log"},"leaves":{"Name":"minecraft:oak_leaves","Properties":{"distance":"1","persistent":"false","waterlogged":"false"}},"tall_grass":{"Name":"minecraft:short_grass"},"flowers":[{"Name":"minecraft:allium"},{"Name":"minecraft:red_tulip"},{"Name":"minecraft:orange_tulip"},{"Name":"minecraft:pink_tulip"}],"water":{"Name":"minecraft:water"},"lava":{"Name":"minecraft:lava"},"lake_stone":{"Name":"minecraft:stone"}}},
+      "ores": [
+        {"ore":"cobalt_ore","result":"same","note":"Core selection uses source weight 3 and distance threshold 0.12; core cells choose ore vs base rock 50:50. Selection weights are size-biased."},
+        {"ore":"nickel_ore","result":"same","note":"Core selection uses source weight 2 and distance threshold 0.5; core cells choose ore vs base rock 50:50. Selection weights are size-biased."},
+        {"ore":"uranium_ore","result":"same","note":"Core selection uses source weight 1 and distance threshold 0.2; core cells choose ore vs base rock 50:50. Selection weights are size-biased."},
+        {"ore":"minecraft:coal_ore","result":"same","note":"Core selection uses source weight 2 and distance threshold 0.5; core cells choose ore vs base rock 50:50. Selection weights are size-biased."}
+      ],
+      "decorations": [
+        {"feature":"asteroid_distribution","result":"same","note":"Radius uniform 5..24, centers y 48..207, density (noise+0.4)/800 sampled every two blocks; shell 1/2; hollow 1/10 for radius >=15, hollow threshold 0.6..0.8."},
+        {"feature":"solid_core_air","result":"same","note":"Seven core entries, total weight 31."},
+        {"feature":"hollow_population","result":"same","note":"Oak tree roll 1/2, up to five attempts, height 2..4; grass 128-patch attempts when no tree roll or 1/2; flower/lava/water rolls each 1/2. Flowers allium/red/orange/pink tulips. Galacticraft challenge population flag retained."},
+        {"feature":"debris","result":"same","note":"1/2 chunk gate plus alternating-Y-section gate, 50 + density*200 count, y 48..207.","settings":{"block":{"Name":"bisquitspace:dense_ice"},"ores":[]}}
+      ],
+      "biomes": "same",
+      "biome_note": "One space biome; no precipitation.",
+      "open": []
+    },
+    {
+      "body": "overworld",
+      "old_provider": "OverworldGenerator; OreGenerator; NickelGenerator; WorldGenNaturalGas",
+      "palette": "same",
+      "ores": [
+        {"ore":"overworld_copper","result":"added","note":"Restore missing legacy addition, exact stone target and exclusive upper Y bound; no ore-generation config switches currently exist in admin/.","vein_size":7,"veins_per_chunk":24,"height":[0,74],"replaces":["minecraft:stone"]},
+        {"ore":"overworld_tin","result":"added","note":"Restore missing legacy addition, exact stone target and exclusive upper Y bound; no ore-generation config switches currently exist in admin/.","vein_size":7,"veins_per_chunk":22,"height":[0,59],"replaces":["minecraft:stone"]},
+        {"ore":"overworld_aluminum","result":"added","note":"Restore missing legacy addition, exact stone target and exclusive upper Y bound; no ore-generation config switches currently exist in admin/.","vein_size":7,"veins_per_chunk":18,"height":[0,44],"replaces":["minecraft:stone"]},
+        {"ore":"overworld_silicon","result":"added","note":"Restore missing legacy addition, exact stone target and exclusive upper Y bound; no ore-generation config switches currently exist in admin/.","vein_size":7,"veins_per_chunk":3,"height":[0,24],"replaces":["minecraft:stone"]},
+        {"ore":"overworld_cobalt","result":"added","note":"Restore missing legacy addition, exact stone target and exclusive upper Y bound; no ore-generation config switches currently exist in admin/.","vein_size":5,"veins_per_chunk":6,"height":[0,59],"replaces":["minecraft:stone"]},
+        {"ore":"overworld_nickel","result":"added","note":"85% chance/chunk at y 5..39. Restore the 4x4x4 matrix with cell-wise rotation, asteroid-rock envelope, nickel centers and a copper/nickel cell. Replaces normal cubes."}
+      ],
+      "decorations": [
+        {"feature":"overworld_natural_gas","result":"added","note":"10% chance/chunk, vein size 45 at y 6..34, replacing stone; source WorldGenNaturalGas."}
+      ],
+      "biomes": "same",
+      "biome_note": "Attach additions to Overworld biomes; ordinary vanilla world generation retained.",
+      "open": []
+    },
+    {
+      "body": "space_stations",
+      "old_provider": "ChunkProviderOrbit; ChunkProviderMarsSS; ChunkProviderVenusSS; ChunkProviderJupiterSS",
+      "palette": "same",
+      "ores": [
+      ],
+      "decorations": [
+      ],
+      "biomes": "same",
+      "open": [],
+      "note": "Shared void-station decision accepted. Three registered station aliases in this checkout contain no terrain features. Station structures are outside this review."
+    }
+  ],
+  "verification": {"check":"tools/check.sh: OK; all 431 required game tests passed","measurements":{"seed":20261111,"region":"x,z 0..127; y 0..127; 64 chunks/body, with a one-chunk generation margin","method":"tools/server_run.sh; forceload -16 -16 143 143; fill sample region with barrier replacing each ore. Fresh disposable world, no errors.","expected_method":"Independent Java simulation of WorldGenMinableMeta, 100000 clumps per size. Solid-target baseline = legacy attempts/chunk * 64 * mean unique blocks/clump. Actual counts are lower because veins reject bedrock, caves, surface layers, previous deposits and air. This checks population scale, not seed-identical chunk output.","ores":[{"ore":"mercury_iron_ore","measured":4161,"legacy_attempts":1152,"mean_clump":3.69044,"solid_target_baseline":4251},{"ore":"mercury_nickel_ore","measured":2043,"legacy_attempts":768,"mean_clump":2.82497,"solid_target_baseline":2170},{"ore":"ceres_dolomite_ore","measured":3303,"legacy_attempts":768,"mean_clump":4.45297,"solid_target_baseline":3420},{"ore":"moon_copper_ore","measured":4090,"legacy_attempts":1664,"mean_clump":2.82497,"solid_target_baseline":4701},{"ore":"moon_tin_ore","measured":3660,"legacy_attempts":1472,"mean_clump":2.82497,"solid_target_baseline":4158}]}}
+}

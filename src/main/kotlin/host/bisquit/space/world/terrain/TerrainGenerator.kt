@@ -59,7 +59,7 @@ class TerrainGenerator(private val terrain: Terrain, private val seed: Long, pri
                         run = depth
                         primer[x, y, z] = when {
                             y >= surface.topMinY -> biome.top.also { filler = biome.filler }
-                            y >= surface.fillerMinY -> biome.filler.also { filler = biome.filler }
+                            y >= (if (surface.seaRelativeDepth) terrain.seaLevel - 7 - depth else surface.fillerMinY) -> biome.filler.also { filler = biome.filler }
                             else -> (biome.deep ?: biome.stone).also { filler = biome.stone }
                         }
                     }

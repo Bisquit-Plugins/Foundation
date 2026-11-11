@@ -9,6 +9,11 @@
       "type": "minecraft:in_square"
     },
     {
+      "type": "minecraft:random_offset",
+      "xz_spread": 8,
+      "y_spread": 0
+    },
+    {
       "type": "minecraft:height_range",
       "height": {
         "type": "minecraft:uniform",
@@ -18,52 +23,6 @@
         "max_inclusive": {
           "absolute": 119
         }
-      }
-    },
-    {
-      "type": "minecraft:block_predicate_filter",
-      "predicate": {
-        "type": "minecraft:all_of",
-        "predicates": [
-          {
-            "type": "minecraft:matching_blocks",
-            "offset": [
-              0,
-              0,
-              0
-            ],
-            "blocks": [
-              "minecraft:air"
-            ]
-          },
-          {
-            "type": "minecraft:any_of",
-            "predicates": [
-              {
-                "type": "minecraft:matching_blocks",
-                "offset": [
-                  0,
-                  -1,
-                  0
-                ],
-                "blocks": [
-                  "bisquitspace:enceladus_grunt"
-                ]
-              },
-              {
-                "type": "minecraft:matching_blocks",
-                "offset": [
-                  0,
-                  1,
-                  0
-                ],
-                "blocks": [
-                  "bisquitspace:enceladus_grunt"
-                ]
-              }
-            ]
-          }
-        ]
       }
     },
     {

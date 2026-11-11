@@ -3,6 +3,10 @@
   "config": {
     "targets": [
       {
+        "target": {"predicate_type": "minecraft:block_match", "block": "bisquitspace:moon_dirt"},
+        "state": {"Name": "bisquitspace:moon_sapphire_ore"}
+      },
+      {
         "target": {
           "predicate_type": "minecraft:block_match",
           "block": "bisquitspace:moon_rock"

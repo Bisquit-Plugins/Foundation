@@ -84,14 +84,16 @@ data class TerrainBiome(
 /**
  * The top block and roughly [depth] filler blocks laid over the first stone below air in each column. A surface
  * below [topMinY] gets filler instead of the top block, and one below [fillerMinY] keeps its stone.
+ * With [seaRelativeDepth], the filler cutoff is sea level minus seven minus that column's depth.
  */
-data class Surface(val depth: Double = 3.0, val topMinY: Int = 0, val fillerMinY: Int = 0) {
+data class Surface(val depth: Double = 3.0, val topMinY: Int = 0, val fillerMinY: Int = 0, val seaRelativeDepth: Boolean = false) {
     companion object {
         val CODEC: Codec<Surface> = RecordCodecBuilder.create { i ->
             i.group(
                 Codec.DOUBLE.optionalFieldOf("depth", 3.0).forGetter(Surface::depth),
                 Codec.INT.optionalFieldOf("top_min_y", 0).forGetter(Surface::topMinY),
                 Codec.INT.optionalFieldOf("filler_min_y", 0).forGetter(Surface::fillerMinY),
+                Codec.BOOL.optionalFieldOf("sea_relative_depth", false).forGetter(Surface::seaRelativeDepth),
             ).apply(i, ::Surface)
         }
     }

@@ -37,7 +37,8 @@
   "sea_level": 63,
   "surface": {
     "top_min_y": 62,
-    "filler_min_y": 53
+    "filler_min_y": 53,
+    "sea_relative_depth": true
   },
   "caves": [
     {
