@@ -4,6 +4,7 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.damagesource.DamageSource
@@ -36,6 +37,12 @@ class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
 
     override fun tick() {
         super.tick()
+        val world = level() as? ServerLevel
+        if (world != null && (tickCount - 1) % 20 == 0) {
+            val current = host.bisquit.space.race.SpaceRaces.data(world).all
+                .firstOrNull { ownerName in it.members.values }?.flag ?: FlagDesign.DEFAULT
+            if (design != current) design = current
+        }
         if (level().isEmptyBlock(blockPosition().below())) deltaMovement = deltaMovement.add(0.0, -0.02, 0.0)
         move(MoverType.SELF, deltaMovement)
     }

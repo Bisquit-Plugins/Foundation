@@ -66,6 +66,7 @@ class MeteorChunk(type: EntityType<out MeteorChunk>, level: Level) : EmbeddedPro
         val target = hit.entity
         if (hot && target !is EnderMan) target.igniteForSeconds(2f)
         if (target.hurt(damageSources().thrown(this, owner ?: this), Mth.ceil(deltaMovement.length() * if (AdminConfig.hardMode.get()) 3.2 else 1.6).toFloat())) {
+            if (target is net.minecraft.world.entity.LivingEntity) target.arrowCount++
             if (target !is EnderMan) discard()
         } else {
             deltaMovement = deltaMovement.scale(-0.10000000149011612)

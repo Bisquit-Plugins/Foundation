@@ -31,6 +31,24 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object GadgetGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun plantedFlagFollowsItsOwnersUpdatedTeamDesign(helper: GameTestHelper) {
+        val owner = java.util.UUID.randomUUID()
+        val name = "flag-${owner.toString().take(8)}"
+        val races = host.bisquit.space.race.SpaceRaces.data(helper.level)
+        val color = host.bisquit.space.race.RaceColor.WHITE
+        val team = checkNotNull(races.create(owner, name, "Flag test", color, FlagDesign.DEFAULT))
+        val flag = helper.spawn(GadgetFeature.flag.get(), BlockPos(6, 2, 6))
+        flag.ownerName = name
+        val changed = FlagDesign.DEFAULT.copy(colors = List(48 * 32) { 0x123456 })
+        helper.assertTrue(races.edit(owner, team.id, team.name, color, changed), "The owner must be able to change the team flag")
+        flag.tickCount = 20
+        flag.tick()
+        helper.assertTrue(flag.design == changed, "An already planted flag must refresh its owner's team design")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun flagChargePlacementAndDrop(helper: GameTestHelper) {
         helper.setBlock(4, 1, 4, Blocks.STONE)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
