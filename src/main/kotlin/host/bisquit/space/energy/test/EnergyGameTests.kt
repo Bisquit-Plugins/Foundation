@@ -6,7 +6,6 @@ import host.bisquit.space.core.block.FacingBlock
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.energy.wire.WireBlock
 import host.bisquit.space.energy.wire.WireGrid
-import host.bisquit.space.energy.wire.WireTier
 import host.bisquit.space.machine.furnace.ElectricFurnaceBlockEntity
 import host.bisquit.space.machine.generator.CoalGeneratorBlockEntity
 import host.bisquit.space.machine.storage.EnergyStorageBlockEntity
@@ -38,13 +37,12 @@ object EnergyGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun wireCarriesItsTierLimit(helper: GameTestHelper) {
+    fun wireTierDoesNotLimitThroughput(helper: GameTestHelper) {
         val light = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get())
         val heavy = helper.clusterLine(2, CoreMachines.HEAVY_ALUMINUM_WIRE.get())
         helper.runAfterDelay(10) {
-            val limit = WireTier.ALUMINUM.throughput
-            helper.assertTrue(light.stored > 0 && light.stored % limit == 0, "aluminum wire should carry $limit FE a tick, got ${light.stored}")
-            helper.assertTrue(heavy.stored == 2 * light.stored, "heavy wire should carry twice as much: ${heavy.stored} vs ${light.stored}")
+            helper.assertTrue(light.stored > host.bisquit.space.energy.gj(840) * 10, "Aluminum wire must not impose an IC2 output cap on machines")
+            helper.assertTrue(heavy.stored == light.stored, "Both wire tiers must carry the full requested amount")
             helper.succeed()
         }
     }
@@ -113,7 +111,7 @@ object EnergyGameTests {
             .thenSucceed()
     }
 
-    /** One wire feeds two equal storage modules that together want more than an aluminum wire carries. */
+    /** One producer shares its output between two equal storage modules. */
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun powerDividesEvenly(helper: GameTestHelper) {
@@ -126,11 +124,9 @@ object EnergyGameTests {
         val a = helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(2, 1, 0)).energy
         val b = helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(2, 1, 2)).energy
         helper.runAfterDelay(10) {
-            val limit = WireTier.ALUMINUM.throughput
             val total = a.stored + b.stored
             helper.assertTrue(a.stored > 0 && b.stored > 0, "both modules should get power: ${a.stored}, ${b.stored}")
-            helper.assertTrue(total % limit == 0, "the wire should be used to its limit, moved $total")
-            helper.assertTrue(abs(a.stored - b.stored) <= total / limit, "equal modules should get equal shares: ${a.stored}, ${b.stored}")
+            helper.assertTrue(abs(a.stored - b.stored) <= 10, "equal modules should get equal shares: ${a.stored}, ${b.stored}")
             helper.succeed()
         }
     }

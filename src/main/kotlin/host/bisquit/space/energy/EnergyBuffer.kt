@@ -29,7 +29,7 @@ class EnergyBuffer(val capacity: Int, val maxExtract: Int, val maxReceive: Int =
         val received = minOf(space, maxReceive, amount).coerceAtLeast(0)
         if (!simulate && received > 0) {
             stored += received
-            poweredByTier = tier
+            poweredByTier = tier.coerceIn(1, 6)
         }
         return received
     }

@@ -2,7 +2,6 @@ package host.bisquit.space.energy.wire
 
 import com.mojang.serialization.MapCodec
 import host.bisquit.space.energy.TieredEnergy
-import host.bisquit.space.energy.gj
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
@@ -19,10 +18,10 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.energy.IEnergyStorage
 
-/** Wire tiers. A network moves at most its weakest wire's [throughput] per tick (1.12 capped other mods' power at 128 EU/t per tier). */
-enum class WireTier(val tier: Int, val throughput: Int, val apothem: Float) {
-    ALUMINUM(1, gj(840), 0.12f),
-    HEAVY(2, gj(1680), 0.2f),
+/** The weakest wire limits the delivered power tier, not the amount transferred. */
+enum class WireTier(val tier: Int, val apothem: Float) {
+    ALUMINUM(1, 0.12f),
+    HEAVY(2, 0.2f),
 }
 
 /**
@@ -98,7 +97,7 @@ private class WireEnergy(private val level: ServerLevel, private val pos: BlockP
     override fun receiveEnergy(toReceive: Int, simulate: Boolean) = receiveTiered(toReceive, simulate, 1)
     override fun extractEnergy(toExtract: Int, simulate: Boolean) = 0
     override fun getEnergyStored() = 0
-    override fun getMaxEnergyStored() = network?.tier?.throughput ?: 0
+    override fun getMaxEnergyStored() = if (network != null) Int.MAX_VALUE else 0
     override fun canExtract() = false
     override fun canReceive() = true
 }

@@ -15,6 +15,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.level.ChunkEvent
 import net.neoforged.neoforge.event.level.LevelEvent
+import net.neoforged.neoforge.event.tick.LevelTickEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 
 /** Energy storage, wires and energy networks, all in Forge Energy. */
@@ -32,6 +33,7 @@ object EnergyFeature : Feature {
         NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Load -> WireGrid.onChunk(event.level, event.chunk.pos) }
         NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload -> WireGrid.onChunk(event.level, event.chunk.pos) }
         NeoForge.EVENT_BUS.addListener { event: LevelEvent.Unload -> WireGrid.onUnload(event.level) }
+        NeoForge.EVENT_BUS.addListener { event: LevelTickEvent.Post -> WireGrid.tickEnd(event.level) }
     }
 
     private fun registerCapabilities(event: RegisterCapabilitiesEvent) {

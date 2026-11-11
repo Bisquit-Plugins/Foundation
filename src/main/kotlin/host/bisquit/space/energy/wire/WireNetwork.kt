@@ -8,9 +8,9 @@ import net.neoforged.neoforge.capabilities.BlockCapabilityCache
 import net.neoforged.neoforge.energy.IEnergyStorage
 
 /**
- * A connected set of wires and the energy receivers around them. Power pushed into any wire is shared out at once:
+ * A connected set of wires and the energy receivers around them. Power is shared at the end of the level tick:
  * every receiver gets a share in proportion to what it asks for, storage blocks (anything asking for more than
- * [STORAGE_LEVEL] a tick) are filled last, and the whole network moves at most its weakest wire's throughput per tick.
+ * [STORAGE_LEVEL] a tick) are filled last.
  */
 class WireNetwork(
     private val level: ServerLevel,
@@ -24,7 +24,9 @@ class WireNetwork(
     private class Acceptor(val pos: BlockPos, val storage: IEnergyStorage, var remaining: Int)
 
     private var tick = Long.MIN_VALUE
-    private var budget = 0
+    private var pending = 0
+    private var producerTier = 1
+    private val producers = HashSet<BlockPos>()
     private var acceptors = emptyList<Acceptor>()
     private var busy = false
 
@@ -32,25 +34,38 @@ class WireNetwork(
     fun receive(amount: Int, simulate: Boolean, producerTier: Int, producer: BlockPos?): Int {
         if (busy || amount <= 0) return 0
         startTick()
-        val targets = acceptors.filter { it.pos != producer && it.remaining > 0 }
-        val accepted = minOf(amount.toLong(), budget.toLong(), targets.sumOf { it.remaining.toLong() }).toInt()
+        val targets = acceptors.filter { it.pos != producer && it.pos !in producers && it.remaining > 0 }
+        val accepted = minOf(amount.toLong(), (targets.sumOf { it.remaining.toLong() } - pending).coerceAtLeast(0)).toInt()
         if (simulate || accepted <= 0) return accepted
+        pending += accepted
+        this.producerTier = maxOf(this.producerTier, producerTier)
+        if (producer != null) producers += producer
+        return accepted
+    }
+
+    fun tickEnd() {
+        if (pending <= 0) return
+        val targets = findAcceptors().filter { it.pos !in producers }
         busy = true
         val sent = try {
-            distribute(targets, accepted, minOf(tier.tier, producerTier))
+            distribute(targets, pending, minOf(tier.tier, producerTier))
         } finally {
             busy = false
         }
-        budget -= sent
-        return sent
+        pending = if (targets.isEmpty()) 0 else pending - sent
     }
 
     private fun startTick() {
         if (level.gameTime == tick) return
         tick = level.gameTime
-        budget = tier.throughput
+        producerTier = 1
+        producers.clear()
+        acceptors = findAcceptors()
+    }
+
+    private fun findAcceptors(): List<Acceptor> {
         val seen = HashSet<BlockPos>()
-        acceptors = edges.mapNotNull { edge ->
+        return edges.mapNotNull { edge ->
             if (edge.pos in seen) return@mapNotNull null
             val storage = edge.cache.capability?.takeIf { it.canReceive() } ?: return@mapNotNull null
             val wanted = storage.receiveEnergy(Int.MAX_VALUE, true)

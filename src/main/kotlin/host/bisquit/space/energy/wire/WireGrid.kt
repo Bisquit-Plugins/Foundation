@@ -20,6 +20,8 @@ class WireGrid private constructor(private val level: ServerLevel) {
 
     fun networkAt(pos: BlockPos): WireNetwork? = networks[pos] ?: build(pos)
 
+    private fun tickEnd() = networks.values.toSet().forEach { it.tickEnd() }
+
     /** A wire at [pos] was placed, removed or switched. */
     fun changed(pos: BlockPos) {
         drop(networks[pos])
@@ -72,6 +74,10 @@ class WireGrid private constructor(private val level: ServerLevel) {
         private val grids = WeakHashMap<ServerLevel, WireGrid>()
 
         fun of(level: ServerLevel): WireGrid = grids.getOrPut(level) { WireGrid(level) }
+
+        fun tickEnd(level: LevelAccessor) {
+            if (level is ServerLevel) grids[level]?.tickEnd()
+        }
 
         fun onChunk(level: LevelAccessor, chunk: ChunkPos) {
             if (level !is ServerLevel) return
