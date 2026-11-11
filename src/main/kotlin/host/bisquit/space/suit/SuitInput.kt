@@ -24,7 +24,7 @@ internal data class SuitKeys(val held: Int, val toggles: Int) : CustomPacketPayl
     override fun type() = TYPE
 
     fun apply(player: Player) {
-        if (!player.isAlive || player.isSpectator) return
+        if (!player.isAlive || player.isSpectator || held !in 0..3 || toggles !in 0..15) return
         SuitFeature.runtime(player).input = SuitInput(held and 1 != 0, held and 2 != 0)
         suitSlots.forEachIndexed { index, slot ->
             if (toggles and (1 shl index) != 0) {
