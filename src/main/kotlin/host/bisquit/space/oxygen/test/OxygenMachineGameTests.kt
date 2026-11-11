@@ -48,7 +48,7 @@ object OxygenMachineGameTests {
     @JvmStatic
     fun airLockRejectsForgedValuesAndSpectators(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
-        helper.setBlock(pos, CoreTechnical.AIR_LOCK_CONTROLLER.get())
+        helper.setBlock(pos, CoreMachines.AIR_LOCK_CONTROLLER.get())
         val lock = helper.getBlockEntity<AirLockController>(pos)
         val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
         val menu = host.bisquit.space.oxygen.OxygenMachines.AIR_LOCK_MENU.open(1, player.inventory, lock)
