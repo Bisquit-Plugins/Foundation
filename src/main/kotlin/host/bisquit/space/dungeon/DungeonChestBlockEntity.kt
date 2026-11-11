@@ -24,8 +24,9 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
     val tier = (state.block as DungeonChestBlock).tier
     var locked = true
         private set
-    var lootPending = true
+    var lootPending = false
         private set
+    private var lootSeed = 0L
     private val warningTime = mutableMapOf<java.util.UUID, Long>()
 
     override fun onLoad() {
@@ -67,21 +68,26 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
         sync()
     }
 
+    fun prepareLoot(seed: Long) {
+        lootPending = true
+        lootSeed = seed
+        setChanged()
+    }
+
     private fun fillLoot(player: Player?) {
         val server = level as? ServerLevel ?: return
         if (!lootPending) return
         lootPending = false
         val params = LootParams.Builder(server).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition))
             .withOptionalParameter(LootContextParams.THIS_ENTITY, player).withLuck(player?.luck ?: 0f).create(LootContextParamSets.CHEST)
-        server.server.reloadableRegistries().getLootTable(tier.lootTable).fill(this, params, server.random.nextLong())
+        server.server.reloadableRegistries().getLootTable(tier.lootTable).fill(this, params, if (lootSeed == 0L) server.random.nextLong() else lootSeed)
         setChanged()
     }
 
-    /** Each victory replaces the previous chest contents and requires another key. */
+    /** Each victory clears and locks the chest, then adds guaranteed treasure. */
     fun receiveTreasure(treasure: ItemStack) {
         super.clearContent()
         locked = true
-        lootPending = true
         fillLoot(null)
         val random = level?.random ?: return
         if (!treasure.isEmpty) setItem(random.nextInt(containerSize), treasure.copy())
@@ -103,12 +109,14 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
         super.saveAdditional(tag, registries)
         tag.putBoolean("DungeonLocked", locked)
         tag.putBoolean("LootPending", lootPending)
+        tag.putLong("DungeonLootSeed", lootSeed)
     }
 
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
         locked = !tag.contains("DungeonLocked") || tag.getBoolean("DungeonLocked")
-        lootPending = !tag.contains("LootPending") || tag.getBoolean("LootPending")
+        lootPending = tag.getBoolean("LootPending")
+        lootSeed = tag.getLong("DungeonLootSeed")
     }
 
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)

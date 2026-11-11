@@ -162,6 +162,7 @@ object DungeonGameTests {
         helper.assertTrue(HopperBlockEntity.addItem(null, chest, offered, Direction.UP).count == 1, "Hoppers must not insert items")
         helper.assertTrue(chest.getSlotsForFace(Direction.DOWN).isEmpty() && !chest.canTakeItemThroughFace(0, chest.getItem(0), Direction.DOWN), "Hoppers must not extract items")
         chest.receiveTreasure(ItemStack(Items.DIAMOND))
+        helper.assertTrue(contents(chest).single().`is`(Items.DIAMOND), "A reused chest must only gain guaranteed treasure after its loot table was consumed")
         helper.assertTrue(chest.removeItem(contentsSlot(chest), 1).isEmpty, "Locked rewards must not be extractable")
         helper.succeed()
     }
@@ -200,7 +201,7 @@ object DungeonGameTests {
     private fun placeChest(helper: GameTestHelper, tier: DungeonTier): DungeonChestBlockEntity {
         val relative = BlockPos(0, 20, 2)
         helper.setBlock(relative, tier.chestBlock)
-        return helper.level.getBlockEntity(helper.absolutePos(relative)) as DungeonChestBlockEntity
+        return (helper.level.getBlockEntity(helper.absolutePos(relative)) as DungeonChestBlockEntity).also { it.prepareLoot(1L) }
     }
 
     private fun player(helper: GameTestHelper, type: GameType = GameType.SURVIVAL): Player {
