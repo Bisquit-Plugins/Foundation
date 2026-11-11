@@ -1940,10 +1940,99 @@
       "kind": "tooltip",
       "old": "ItemGSOxygenTank",
       "note": "admin/ConfiguredOxygenTank.kt needs the inherited oxygen-remaining tooltip and no-enchant override. Registration can provide setNoRepair but cannot replace this feature-owned class."
+    },
+    {
+      "kind": "tile_entity",
+      "old": "TileEntityResearchTable",
+      "note": "Registered in GalaxySpace.java; no research-table block entity or registered block counterpart in the new source tree."
+    },
+    {
+      "kind": "gui",
+      "old": "GuiResearchTable / ContainerResearchTable",
+      "note": "GSGuiHandler dispatches the research table. No modern research-table menu or screen counterpart."
+    },
+    {
+      "kind": "entity",
+      "old": "EntityCustomCargoRocket / rocket_fluid_cargo",
+      "note": "Registered GalaxySpace fluid cargo rocket. RocketTier contains cargo and tiers 1-6, with no fluid cargo type."
+    },
+    {
+      "kind": "entity",
+      "old": "EntityMultiSeatRocketTest / rocket_multi_seat",
+      "note": "Registered GalaxySpace test vehicle; no multi-seat rocket entity or tier counterpart."
+    },
+    {
+      "kind": "entity",
+      "old": "EntityLaserBeam / laser_beam",
+      "note": "No registered laser-beam entity counterpart. Modern turret beams render directly; the old entity itself is absent."
+    },
+    {
+      "kind": "entity",
+      "old": "EntityCelestialFake / celestial_screen",
+      "note": "No registered celestial-screen helper entity counterpart. Modern celestial-map rendering is direct."
+    },
+    {
+      "kind": "command",
+      "old": "CommandGCEnergyUnits / gcenergyunits",
+      "note": "No command counterpart in admin/AdminCommands.kt or the remaining command registrations. Display uses FE."
+    },
+    {
+      "kind": "command",
+      "old": "CommandGCHelp / gchelp",
+      "note": "No command counterpart. Guide-book pages exist, but this command is not registered."
+    },
+    {
+      "kind": "command",
+      "old": "CommandKeepDim / gckeeploaded",
+      "note": "No command counterpart for keeping a dimension loaded."
+    },
+    {
+      "kind": "key",
+      "old": "keybind.sensortoggle.name",
+      "note": "The old K binding toggles advanced sensor glasses. No KeyMapping or key handler counterpart in tool/client."
+    },
+    {
+      "kind": "dimension",
+      "old": "WorldProviderBarnarda_C2_WE",
+      "note": "Debug-only legacy provider; barnarda_c2 is a celestial-map body but has no destination dimension JSON."
+    },
+    {
+      "kind": "dimension",
+      "old": "WorldProviderTest_WE2",
+      "note": "Debug-only legacy test planet; no destination dimension counterpart."
+    },
+    {
+      "kind": "tooling",
+      "old": "tools/convert_recipes.py:content_entries",
+      "note": "The existing converter assumes blocks/items are arrays in every manifest. It needs to skip parity_content.json or reject non-list values before it can be rerun. The new audit helpers already filter these report sections."
     }
   ],
   "audit": {
     "source_index": "tools/helpers/content/audit_index.py",
     "block_behavior_scope": "Feature-package block behavior excluded as requested. Constructors, registration setters, metadata overrides and content-owned loot inspected."
+  },
+  "coverage": {
+    "compared": {
+      "advancement": 28,
+      "command": 15,
+      "dimension": 29,
+      "effect": 4,
+      "entity": 46,
+      "fluid": 23,
+      "gui": 113,
+      "key": 7,
+      "sound": 17,
+      "tile_entity": 103
+    },
+    "enchantments": 0,
+    "note": "Counterparts checked across the whole source tree. 29 provider classes include normal/world-engine variants; two debug-only destinations are absent. All 23 fluids, four effects, 17 sound events and 28 advancements have counterparts. 103 tile-entity registrations map to content-owned factories except the research table. Stateless old tile entities map to modern block state or plain blocks.",
+    "aliases": {
+      "galacticraftcore:galacticraft.music_space": "bisquitspace:music.space",
+      "EntityAdvMeteor": "world/spawning/Meteor.kt, using blastDivisor and leavesBlock",
+      "rocket_t1 through rocket_tier_6 and rocket_cargo": "rocket/RocketEntity.kt and RocketTier.kt",
+      "GuiSlimelingFeed": "creature/client/SlimelingScreen.kt feeding mode"
+    },
+    "inventory_helper": "tools/helpers/content/audit_coverage.py",
+    "rough_name_coverage": "tools/coverage.py run; unmatched names checked for obsolete language keys, metadata fill states, and third-party compatibility content."
   }
 }
