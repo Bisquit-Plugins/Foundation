@@ -1,5 +1,6 @@
-#usemtl none
+mtllib arclamp_metal.mtl
 o main
+usemtl metal
 v -3.4331 2.3703 -3.4331
 v -3.4331 2.7308 -3.4331
 v -3.4331 2.7308 3.4331
