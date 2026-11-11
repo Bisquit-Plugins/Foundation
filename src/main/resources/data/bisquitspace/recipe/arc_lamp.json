@@ -18,7 +18,12 @@
       "item": "minecraft:glowstone_dust"
     },
     "Z": {
-      "item": "bisquitspace:battery"
+      "type": "neoforge:components",
+      "items": "bisquitspace:battery",
+      "components": {
+        "bisquitspace:energy": 9375
+      },
+      "strict": false
     }
   }
 }

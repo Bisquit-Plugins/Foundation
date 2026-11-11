@@ -19,7 +19,12 @@
       "item": "bisquitspace:sealable_aluminum_wire"
     },
     {
-      "item": "bisquitspace:heavy_oxygen_tank"
+      "type": "neoforge:components",
+      "items": "bisquitspace:heavy_oxygen_tank",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "strict": false
     },
     {
       "item": "bisquitspace:sealable_aluminum_wire"

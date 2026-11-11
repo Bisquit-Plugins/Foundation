@@ -18,10 +18,20 @@
       "item": "bisquitspace:oxygen_gear"
     },
     "C": {
-      "item": "bisquitspace:light_oxygen_tank"
+      "type": "neoforge:components",
+      "items": "bisquitspace:light_oxygen_tank",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "strict": false
     },
     "D": {
-      "item": "bisquitspace:light_oxygen_tank"
+      "type": "neoforge:components",
+      "items": "bisquitspace:light_oxygen_tank",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "strict": false
     },
     "E": {
       "item": "bisquitspace:steel_pickaxe"

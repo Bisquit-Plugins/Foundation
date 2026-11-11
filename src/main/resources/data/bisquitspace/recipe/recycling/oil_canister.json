@@ -1,7 +1,15 @@
 {
   "type": "bisquitspace:recycling",
   "ingredient": {
-    "item": "bisquitspace:oil_canister"
+    "type": "neoforge:components",
+    "items": "bisquitspace:oil_canister",
+    "components": {
+      "bisquitspace:canister_contents": {
+        "id": "bisquitspace:oil",
+        "amount": 1000
+      }
+    },
+    "strict": false
   },
   "count": 1,
   "outputs": [

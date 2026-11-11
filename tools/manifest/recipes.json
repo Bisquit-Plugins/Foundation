@@ -3280,5 +3280,1629 @@
     "result": "galaxyspace:gs_basic:38",
     "status": "converted",
     "file": "src/main/resources/data/bisquitspace/recipe/plastic.json"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:277",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/blank_schematic.json",
+    "result": "bisquitspace:blank_schematic"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:280 i=0",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/schematic_cone.json",
+    "result": "bisquitspace:schematic_cone"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:280 i=1",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/schematic_body.json",
+    "result": "bisquitspace:schematic_body"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:280 i=2",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/schematic_engine.json",
+    "result": "bisquitspace:schematic_engine"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:280 i=3",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/schematic_booster.json",
+    "result": "bisquitspace:schematic_booster"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:280 i=4",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/schematic_stabiliser.json",
+    "result": "bisquitspace:schematic_stabiliser"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:280 i=5",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/schematic_oxygen_tank.json",
+    "result": "bisquitspace:schematic_oxygen_tank"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:282",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/buggy_schematic.json",
+    "result": "bisquitspace:buggy_schematic"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:283",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/tier_2_rocket_schematic.json",
+    "result": "bisquitspace:tier_2_rocket_schematic"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:286",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/compressed_sdhd120.json",
+    "result": "bisquitspace:compressed_sdhd120"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:287",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/module_smallcanister.json",
+    "result": "bisquitspace:module_smallcanister"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:288",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/module_small_fuelcanister.json",
+    "result": "bisquitspace:module_small_fuelcanister"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:290",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/space_suit_head.json",
+    "result": "bisquitspace:space_suit_head"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:291",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/space_suit_chest.json",
+    "result": "bisquitspace:space_suit_chest"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:292",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/space_suit_legs.json",
+    "result": "bisquitspace:space_suit_legs"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:293",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/space_suit_feet.json",
+    "result": "bisquitspace:space_suit_feet"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:295",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/heavy_duty_plate_tier_4.json",
+    "result": "bisquitspace:heavy_duty_plate_tier_4"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:296",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/heavy_duty_plate_tier_5.json",
+    "result": "bisquitspace:heavy_duty_plate_tier_5"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:297",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/heavy_duty_plate_tier_6.json",
+    "result": "bisquitspace:heavy_duty_plate_tier_6"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:299",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/single_solar_panel.json",
+    "result": "bisquitspace:single_solar_panel"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:300",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/modern_single_solar_panel.json",
+    "result": "bisquitspace:modern_single_solar_panel"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:302",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/advanced_landing_pad.json",
+    "result": "bisquitspace:advanced_landing_pad"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:306 i=0",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_cone_tier_4.json",
+    "result": "bisquitspace:rocket_cone_tier_4"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:306 i=1",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_cone_tier_5.json",
+    "result": "bisquitspace:rocket_cone_tier_5"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:306 i=2",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_cone_tier_6.json",
+    "result": "bisquitspace:rocket_cone_tier_6"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:307 i=0",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_body_tier_4.json",
+    "result": "bisquitspace:rocket_body_tier_4"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:307 i=1",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_body_tier_5.json",
+    "result": "bisquitspace:rocket_body_tier_5"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:307 i=2",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_body_tier_6.json",
+    "result": "bisquitspace:rocket_body_tier_6"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:308 i=0",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_engine_tier_4.json",
+    "result": "bisquitspace:rocket_engine_tier_4"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:308 i=1",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_engine_tier_5.json",
+    "result": "bisquitspace:rocket_engine_tier_5"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:308 i=2",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_engine_tier_6.json",
+    "result": "bisquitspace:rocket_engine_tier_6"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:309 i=0",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_booster_tier_4.json",
+    "result": "bisquitspace:rocket_booster_tier_4"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:309 i=1",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_booster_tier_5.json",
+    "result": "bisquitspace:rocket_booster_tier_5"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:309 i=2",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_booster_tier_6.json",
+    "result": "bisquitspace:rocket_booster_tier_6"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:310 i=0",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_stabiliser_tier_4.json",
+    "result": "bisquitspace:rocket_stabiliser_tier_4"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:310 i=1",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_stabiliser_tier_5.json",
+    "result": "bisquitspace:rocket_stabiliser_tier_5"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:310 i=2",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/rocket_stabiliser_tier_6.json",
+    "result": "bisquitspace:rocket_stabiliser_tier_6"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:314",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/plastic_fan.json",
+    "result": "bisquitspace:plastic_fan"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:315",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/carbon_fan.json",
+    "result": "bisquitspace:carbon_fan"
+  },
+  {
+    "source": "CraftingRecipesOverworld.java:316",
+    "kind": "assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/assembling/geo_scanner.json",
+    "result": "bisquitspace:geo_scanner"
+  },
+  {
+    "source": "systems/ACentauriSystem/planets/proxima_b/recipes/CraftingRecipesProximaB.java:48",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/proxima_b_log_2.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/ACentauriSystem/planets/proxima_b/recipes/CraftingRecipesProximaB.java:49",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/proxima_b_log_1.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/ACentauriSystem/planets/proxima_b/recipes/CraftingRecipesProximaB.java:51",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/proxima_b_ash_rock.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/ACentauriSystem/planets/proxima_b/recipes/CraftingRecipesProximaB.java:52",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/proxima_b_ice_surface.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/ACentauriSystem/planets/proxima_b/recipes/CraftingRecipesProximaB.java:53",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/proxima_b_surface.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/moons/miranda/recipes/CraftingRecipesMiranda.java:28",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/miranda_ice.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/moons/phobos/recipes/CraftingRecipesPhobos.java:25",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/phobos_regolite.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/mars/recipes/CraftingRecipesMars.java:22",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/mars_cobblestone.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/mars/recipes/CraftingRecipesMars.java:23",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/mars_stone.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:330",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/dolomite_crystal.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:331",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/packed_ice.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:332",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/moon_rock.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:333",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/moon_turf.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:334",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/mars_fine_regolith.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:335",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/sulfur.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:336",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/oxygen_ice.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:337",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/europa_brown_ice.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:338",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/mercury_surface.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:339",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/mercury_stone.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:340",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/venus_soft_rock.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:341",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/oxygen_ice_crystal.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:342",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/nitrogen_ice_crystal.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:343",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/methane_ice_crystal.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:344",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/hydrogen_ice_crystal.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:345",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/dry_ice_crystal.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:346",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/enceladus_snow.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:347",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/enceladus_crystal.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:349",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/oil_canister.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:350",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/ethane_canister.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:352",
+    "kind": "recycling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/recycling/raw_meteoric_iron.json",
+    "result": "fluid or recycling outputs"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=3 chests=0",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_3_0.json",
+    "result": "bisquitspace:tier_3_rocket"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=3 chests=1",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_3_1.json",
+    "result": "bisquitspace:tier_3_rocket_cargo_18"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=3 chests=2",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_3_2.json",
+    "result": "bisquitspace:tier_3_rocket_cargo_36"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=3 chests=3",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_3_3.json",
+    "result": "bisquitspace:tier_3_rocket_cargo_54"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=4 chests=0",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_4_0.json",
+    "result": "bisquitspace:rocket_tier_4"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=4 chests=1",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_4_1.json",
+    "result": "bisquitspace:rocket_tier_4_inventory_27"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=4 chests=2",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_4_2.json",
+    "result": "bisquitspace:rocket_tier_4_inventory_36"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=4 chests=3",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_4_3.json",
+    "result": "bisquitspace:rocket_tier_4_inventory_54"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=5 chests=0",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_5_0.json",
+    "result": "bisquitspace:rocket_tier_5"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=5 chests=1",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_5_1.json",
+    "result": "bisquitspace:rocket_tier_5_inventory_27"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=5 chests=2",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_5_2.json",
+    "result": "bisquitspace:rocket_tier_5_inventory_36"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=5 chests=3",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_5_3.json",
+    "result": "bisquitspace:rocket_tier_5_inventory_54"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=6 chests=0",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_6_0.json",
+    "result": "bisquitspace:rocket_tier_6"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=6 chests=1",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_6_1.json",
+    "result": "bisquitspace:rocket_tier_6_inventory_27"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=6 chests=2",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_6_2.json",
+    "result": "bisquitspace:rocket_tier_6_inventory_36"
+  },
+  {
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=6 chests=3",
+    "kind": "rocket_assembling",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/rocket_assembling/tier_6_3.json",
+    "result": "bisquitspace:rocket_tier_6_inventory_54"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:300",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_copper.json",
+    "result": "bisquitspace:compressed_copper"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:301",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_tin.json",
+    "result": "bisquitspace:compressed_tin"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:302",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_aluminum.json",
+    "result": "bisquitspace:compressed_aluminum"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:311",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_bronze.json",
+    "result": "bisquitspace:compressed_bronze"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:315",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_steel.json",
+    "result": "bisquitspace:compressed_steel"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:319",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_steel_from_iron.json",
+    "result": "bisquitspace:compressed_steel"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:320",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_bronze_from_plates.json",
+    "result": "bisquitspace:compressed_bronze"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:321",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_iron.json",
+    "result": "bisquitspace:compressed_iron"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:322",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_meteoric_iron.json",
+    "result": "bisquitspace:compressed_meteoric_iron"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:323",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/heavy_plating.json",
+    "result": "bisquitspace:heavy_plating"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java:35",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/heavy_duty_plate_tier_2.json",
+    "result": "bisquitspace:heavy_duty_plate_tier_2"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java:36",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_desh.json",
+    "result": "bisquitspace:compressed_desh"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java:55",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/ice_from_dense_ice.json",
+    "result": "minecraft:ice"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java:57",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_titanium.json",
+    "result": "bisquitspace:compressed_titanium"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java:58",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/tier_3_heavy_duty_plate.json",
+    "result": "bisquitspace:tier_3_heavy_duty_plate"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:250",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_coal.json",
+    "result": "bisquitspace:compressed_coal"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:251",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/meteoric_iron_ingot_from_fragments.json",
+    "result": "bisquitspace:meteoric_iron_ingot"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:253",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_coal_from_block.json",
+    "result": "bisquitspace:compressed_coal"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:254",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_cobaltum.json",
+    "result": "bisquitspace:compressed_cobaltum"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:255",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_magnesium.json",
+    "result": "bisquitspace:compressed_magnesium"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:256",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/compressed_nickel.json",
+    "result": "bisquitspace:compressed_nickel"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:257",
+    "kind": "compressing",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/compressing/coal_from_carbon_fragments.json",
+    "result": "minecraft:coal"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "circuit_fabricating",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/circuit_fabricating/solar_wafer.json",
+    "result": "bisquitspace:solar_wafer"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "circuit_fabricating",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/circuit_fabricating/basic_wafer.json",
+    "result": "bisquitspace:basic_wafer"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "circuit_fabricating",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/circuit_fabricating/advanced_wafer.json",
+    "result": "bisquitspace:advanced_wafer"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/venus/recipe/RecipeManagerVenus.java",
+    "kind": "circuit_fabricating",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/circuit_fabricating/thin_solar_wafer.json",
+    "result": "bisquitspace:thin_solar_wafer"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java",
+    "kind": "circuit_fabricating",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/circuit_fabricating/modern_wafer.json",
+    "result": "bisquitspace:wafer_modern"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/BarnardsSystem/moons/barnarda_c1/recipes/CraftingRecipesBarnarda_C1.java",
+    "kind": "circuit_fabricating",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/circuit_fabricating/modern_wafer_barnarda.json",
+    "result": "bisquitspace:wafer_modern"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_1_rocket/000.json",
+    "result": "bisquitspace:tier_1_rocket"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_1_rocket/001.json",
+    "result": "bisquitspace:tier_1_rocket_18_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_1_rocket/002.json",
+    "result": "bisquitspace:tier_1_rocket_18_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_1_rocket/003.json",
+    "result": "bisquitspace:tier_1_rocket_18_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_1_rocket/004.json",
+    "result": "bisquitspace:tier_1_rocket_36_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_1_rocket/005.json",
+    "result": "bisquitspace:tier_1_rocket_36_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_1_rocket/006.json",
+    "result": "bisquitspace:tier_1_rocket_36_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_1_rocket/007.json",
+    "result": "bisquitspace:tier_1_rocket_54_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/moon_buggy/000.json",
+    "result": "bisquitspace:buggy"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/moon_buggy/001.json",
+    "result": "bisquitspace:buggy_18_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/moon_buggy/002.json",
+    "result": "bisquitspace:buggy_18_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/moon_buggy/003.json",
+    "result": "bisquitspace:buggy_18_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/moon_buggy/004.json",
+    "result": "bisquitspace:buggy_36_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/moon_buggy/005.json",
+    "result": "bisquitspace:buggy_36_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/moon_buggy/006.json",
+    "result": "bisquitspace:buggy_36_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/moon_buggy/007.json",
+    "result": "bisquitspace:buggy_54_cargo"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket_gc/000.json",
+    "result": "bisquitspace:tier_2_rocket"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket_gc/001.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket_gc/002.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket_gc/003.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket_gc/004.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket_gc/005.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket_gc/006.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket_gc/007.json",
+    "result": "bisquitspace:tier_2_rocket_54_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/cargo_rocket/000.json",
+    "result": "bisquitspace:cargo_rocket_18_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/cargo_rocket/001.json",
+    "result": "bisquitspace:cargo_rocket_18_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/cargo_rocket/002.json",
+    "result": "bisquitspace:cargo_rocket_18_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/cargo_rocket/003.json",
+    "result": "bisquitspace:cargo_rocket_36_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/cargo_rocket/004.json",
+    "result": "bisquitspace:cargo_rocket_36_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/cargo_rocket/005.json",
+    "result": "bisquitspace:cargo_rocket_36_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/cargo_rocket/006.json",
+    "result": "bisquitspace:cargo_rocket_54_slots"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_3_rocket_gc/000.json",
+    "result": "bisquitspace:tier_3_rocket"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_3_rocket_gc/001.json",
+    "result": "bisquitspace:tier_3_rocket_cargo_18"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_3_rocket_gc/002.json",
+    "result": "bisquitspace:tier_3_rocket_cargo_18"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_3_rocket_gc/003.json",
+    "result": "bisquitspace:tier_3_rocket_cargo_18"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_3_rocket_gc/004.json",
+    "result": "bisquitspace:tier_3_rocket_cargo_36"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_3_rocket_gc/005.json",
+    "result": "bisquitspace:tier_3_rocket_cargo_36"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_3_rocket_gc/006.json",
+    "result": "bisquitspace:tier_3_rocket_cargo_36"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_3_rocket_gc/007.json",
+    "result": "bisquitspace:tier_3_rocket_cargo_54"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/astro_miner/000.json",
+    "result": "bisquitspace:astro_miner"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBodyRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_body/000.json",
+    "result": "bisquitspace:rocket_body_tier_3"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBodyRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_body/001.json",
+    "result": "bisquitspace:rocket_body_tier_4"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBodyRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_body/002.json",
+    "result": "bisquitspace:rocket_body_tier_5"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBodyRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_body/003.json",
+    "result": "bisquitspace:rocket_body_tier_6"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBoosterRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_booster/000.json",
+    "result": "bisquitspace:rocket_booster_tier_3"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBoosterRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_booster/001.json",
+    "result": "bisquitspace:rocket_booster_tier_4"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBoosterRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_booster/002.json",
+    "result": "bisquitspace:rocket_booster_tier_5"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBoosterRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_booster/003.json",
+    "result": "bisquitspace:rocket_booster_tier_6"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicConeRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_cone/000.json",
+    "result": "bisquitspace:rocket_cone_tier_3"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicConeRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_cone/001.json",
+    "result": "bisquitspace:rocket_cone_tier_4"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicConeRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_cone/002.json",
+    "result": "bisquitspace:rocket_cone_tier_5"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicConeRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_cone/003.json",
+    "result": "bisquitspace:rocket_cone_tier_6"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicEngineRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_engine/000.json",
+    "result": "bisquitspace:rocket_engine_tier_3"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicEngineRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_engine/001.json",
+    "result": "bisquitspace:rocket_engine_tier_4"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicEngineRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_engine/002.json",
+    "result": "bisquitspace:rocket_engine_tier_5"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicEngineRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_engine/003.json",
+    "result": "bisquitspace:rocket_engine_tier_6"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicFinsRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_fins/000.json",
+    "result": "bisquitspace:rocket_stabiliser_tier_3"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicFinsRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_fins/001.json",
+    "result": "bisquitspace:rocket_stabiliser_tier_4"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicFinsRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_fins/002.json",
+    "result": "bisquitspace:rocket_stabiliser_tier_5"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicFinsRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/rocket_fins/003.json",
+    "result": "bisquitspace:rocket_stabiliser_tier_6"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicOxTankRecipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/oxygen_tank/000.json",
+    "result": "bisquitspace:oxygen_tank_epp_1"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/000.json",
+    "result": "bisquitspace:tier_2_rocket"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/001.json",
+    "result": "bisquitspace:tier_2_rocket"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/002.json",
+    "result": "bisquitspace:tier_2_rocket"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/003.json",
+    "result": "bisquitspace:tier_2_rocket"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/004.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/005.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/006.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/007.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/008.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/009.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/010.json",
+    "result": "bisquitspace:tier_2_rocket_54_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/011.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/012.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/013.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/014.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/015.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/016.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/017.json",
+    "result": "bisquitspace:tier_2_rocket_54_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/018.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/019.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/020.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/021.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/022.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/023.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/024.json",
+    "result": "bisquitspace:tier_2_rocket_54_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/025.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/026.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/027.json",
+    "result": "bisquitspace:tier_2_rocket_18_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/028.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/029.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/030.json",
+    "result": "bisquitspace:tier_2_rocket_36_slots"
+  },
+  {
+    "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
+    "kind": "nasa_workbench",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/nasa_workbench/tier_2_rocket/031.json",
+    "result": "bisquitspace:tier_2_rocket_54_slots"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "generator_fuel",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/generator_fuel/fuel.json",
+    "result": "fuel"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "generator_fuel",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/generator_fuel/helium_hydrogen.json",
+    "result": "helium_hydrogen"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "generator_fuel",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/generator_fuel/hydrogen.json",
+    "result": "hydrogen"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "generator_fuel",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/generator_fuel/lava.json",
+    "result": "lava"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "generator_fuel",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/generator_fuel/liquid_ethane_methane.json",
+    "result": "liquid_ethane_methane"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "generator_fuel",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/generator_fuel/liquid_methane.json",
+    "result": "liquid_methane"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "generator_fuel",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/generator_fuel/methane.json",
+    "result": "methane"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "generator_fuel",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/generator_fuel/natural_gas.json",
+    "result": "natural_gas"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "generator_fuel",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/generator_fuel/oil.json",
+    "result": "oil"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "liquid_extracting",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/liquid_extracting/dense_ice.json",
+    "result": "dense_ice"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "liquid_extracting",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/liquid_extracting/ice.json",
+    "result": "ice"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "liquid_extracting",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/liquid_extracting/miranda.json",
+    "result": "miranda"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "liquid_extracting",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/liquid_extracting/packed_ice.json",
+    "result": "packed_ice"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "liquid_extracting",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/liquid_extracting/surface_ice.json",
+    "result": "surface_ice"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "liquid_separating",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/liquid_separating/helium_hydrogen.json",
+    "result": "helium_hydrogen"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "liquid_separating",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/liquid_separating/liquid_ethane_methane.json",
+    "result": "liquid_ethane_methane"
+  },
+  {
+    "source": "GalaxySpace CraftingRecipesOverworld / TileEntityLiquidExtractor / TileEntityLiquidSeparator",
+    "kind": "liquid_separating",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/liquid_separating/water.json",
+    "result": "water"
+  },
+  {
+    "source": "Galacticraft-Legacy RecipeManagerAsteroids extended compressor recipe 1",
+    "kind": "compressing_adventure",
+    "status": "converted",
+    "code": "src/main/kotlin/host/bisquit/space/admin/ChallengeRecipes.kt",
+    "result": "gravel"
+  },
+  {
+    "source": "Galacticraft-Legacy RecipeManagerAsteroids extended compressor recipe 2",
+    "kind": "compressing_adventure",
+    "status": "converted",
+    "code": "src/main/kotlin/host/bisquit/space/admin/ChallengeRecipes.kt",
+    "result": "sand"
+  },
+  {
+    "source": "Galacticraft-Legacy RecipeManagerAsteroids extended compressor recipe 3",
+    "kind": "compressing_adventure",
+    "status": "converted",
+    "code": "src/main/kotlin/host/bisquit/space/admin/ChallengeRecipes.kt",
+    "result": "clay"
+  },
+  {
+    "source": "Galacticraft-Legacy RecipeManagerAsteroids extended compressor recipe 4",
+    "kind": "compressing_adventure",
+    "status": "converted",
+    "code": "src/main/kotlin/host/bisquit/space/admin/ChallengeRecipes.kt",
+    "result": "soul_sand"
+  },
+  {
+    "source": "Galacticraft-Legacy RecipeManagerAsteroids extended compressor recipe 5",
+    "kind": "compressing_adventure",
+    "status": "converted",
+    "code": "src/main/kotlin/host/bisquit/space/admin/ChallengeRecipes.kt",
+    "result": "obsidian"
+  },
+  {
+    "source": "Galacticraft-Legacy RecipeManagerAsteroids extended compressor recipe 6",
+    "kind": "compressing_adventure",
+    "status": "converted",
+    "code": "src/main/kotlin/host/bisquit/space/admin/ChallengeRecipes.kt",
+    "result": "coal"
+  },
+  {
+    "source": "Galacticraft-Legacy RecipeManagerAsteroids extended compressor recipe 7",
+    "kind": "compressing_adventure",
+    "status": "converted",
+    "code": "src/main/kotlin/host/bisquit/space/admin/ChallengeRecipes.kt",
+    "result": "coal"
+  },
+  {
+    "source": "Galacticraft-Legacy RecipeManagerAsteroids extended compressor recipe 8",
+    "kind": "compressing_adventure",
+    "status": "converted",
+    "code": "src/main/kotlin/host/bisquit/space/admin/ChallengeRecipes.kt",
+    "result": "coal"
   }
 ]

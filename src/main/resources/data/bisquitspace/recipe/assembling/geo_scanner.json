@@ -23,7 +23,10 @@
       "item": "bisquitspace:compressed_titanium"
     },
     {
-      "item": "bisquitspace:advanced_battery"
+      "type": "neoforge:components",
+      "items": "bisquitspace:advanced_battery",
+      "components": {},
+      "strict": true
     },
     {
       "item": "bisquitspace:compressed_titanium"
@@ -32,6 +35,9 @@
   "shaped": true,
   "result": {
     "id": "bisquitspace:geo_scanner",
-    "count": 1
+    "count": 1,
+    "components": {
+      "!bisquitspace:energy": {}
+    }
   }
 }

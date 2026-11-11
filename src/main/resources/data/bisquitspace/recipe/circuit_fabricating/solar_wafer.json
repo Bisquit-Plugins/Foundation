@@ -5,10 +5,10 @@
       "item": "minecraft:diamond"
     },
     {
-      "item": "bisquitspace:raw_silicon"
+      "tag": "bisquitspace:item_silicon"
     },
     {
-      "item": "bisquitspace:raw_silicon"
+      "tag": "bisquitspace:item_silicon"
     },
     {
       "item": "minecraft:redstone"

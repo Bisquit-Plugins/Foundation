@@ -5,7 +5,7 @@
     "id": "bisquitspace:jetpack",
     "count": 1,
     "components": {
-      "minecraft:damage": 200
+      "!bisquitspace:energy": {}
     }
   },
   "pattern": [

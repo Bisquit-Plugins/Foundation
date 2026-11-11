@@ -751,10 +751,61 @@
     ]
   },
   "recipes": {
-    "old": 0,
-    "present": 0,
+    "old": 692,
+    "present": 684,
+    "present_before": 684,
     "added": [],
-    "corrected": []
+    "corrected": [
+      "advanced_battery",
+      "advanced_emergency_kit",
+      "arc_lamp",
+      "assembling/geo_scanner",
+      "assembling/rocket_booster_tier_4",
+      "assembling/rocket_booster_tier_5",
+      "assembling/rocket_booster_tier_6",
+      "assembling/rocket_cone_tier_4",
+      "assembling/rocket_cone_tier_5",
+      "assembling/rocket_cone_tier_6",
+      "assembling/schematic_body",
+      "assembling/schematic_booster",
+      "assembling/schematic_cone",
+      "assembling/schematic_engine",
+      "assembling/schematic_oxygen_tank",
+      "assembling/schematic_stabiliser",
+      "circuit_fabricating/advanced_wafer",
+      "circuit_fabricating/basic_wafer",
+      "circuit_fabricating/solar_wafer",
+      "circuit_fabricating/thin_solar_wafer",
+      "compressing/compressed_iron",
+      "compressing/compressed_titanium",
+      "emergency_kit",
+      "extra_battery",
+      "gas_extractor",
+      "jetpack",
+      "modern_battery",
+      "recycling/ethane_canister",
+      "recycling/oil_canister",
+      "space_suit_light_chest",
+      "space_suit_light_feet",
+      "space_suit_light_head",
+      "space_suit_light_legs",
+      "ultimate_battery"
+    ],
+    "files": 732,
+    "comparison": {
+      "crafting_and_smelting": 460,
+      "machine_recipes": 114,
+      "nasa_workbench_layouts": 93,
+      "adventure_compressing": 8,
+      "fluid_machine_recipes": 17
+    },
+    "excluded": [
+      {
+        "count": 8,
+        "note": "Six optional third-party compatibility recipes and two disabled alternate-canister recipes; listed individually in recipes.json."
+      }
+    ],
+    "note": "Old count includes disabled and optional recipes. Three old LOX tank layouts use one dynamic oxygen_refill recipe. Blasting variants are modern additions. GC tier 2/3 workbench pages remain disabled in favor of GalaxySpace defaults."
   },
   "tags": {
     "compared": 0,
