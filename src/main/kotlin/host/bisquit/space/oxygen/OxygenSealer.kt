@@ -20,6 +20,8 @@ class OxygenSealer(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMachi
     override val redstoneControl = false
     override val inventory = slots(oxygenBatterySlot(), supplySlot(), MachineSlot({ BuiltInRegistries.ITEM.getKey(it.item) == BisquitSpace.id("ambient_thermal_controller") }, insert = null, limit = 1))
     override val menuType = OxygenMachines.SEALER_MENU
+
+    override fun automationSlots(side: Direction?) = listOf(0, 1)
     var sealed by saved(false)
     var checking by saved(true)
     var cooldown by saved(126)
