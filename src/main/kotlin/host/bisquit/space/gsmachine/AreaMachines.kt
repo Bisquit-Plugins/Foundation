@@ -7,6 +7,8 @@ import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.*
 import host.bisquit.space.world.physics.AntiGravity
 import host.bisquit.space.world.physics.gravityScale
+import host.bisquit.space.world.physics.GravityArmor
+import host.bisquit.space.space.celestialBody
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
@@ -175,7 +177,9 @@ internal object AreaEffects {
         suspendedGravity.remove(entity)?.let { suspended ->
             if (suspended.dimension == entity.level().dimension()) attribute.addOrUpdateTransientModifier(suspended.modifier)
         }
-        if (entity is AntiGravity || entity is Player && entity.abilities.flying) return
+        if (entity.level().celestialBody == null || entity.level().dimension() == Level.OVERWORLD) return
+        if (entity is AntiGravity || entity is Player && (entity.abilities.flying ||
+                (entity.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET).item as? GravityArmor)?.gravityOverrideIfLow(entity)?.let { it > 0 } == true)) return
         val modules = at(entity.level()).filter { it.kind == AreaKind.GRAVITY && it.contains(entity.position()) }
         if (modules.isEmpty()) return
         val scale = gravityScale(entity.level())

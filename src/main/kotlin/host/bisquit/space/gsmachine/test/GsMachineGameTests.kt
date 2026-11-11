@@ -203,7 +203,27 @@ object GsMachineGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun gravitationModuleRestoresGravityAfterPowerStops(helper: GameTestHelper) {
+    fun eachHydroponicTimerHarvestsEveryAttachedFarm(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.HYDROPONIC_BASE.get())
+        repeat(2) { helper.setBlock(POS.above(it + 1), GsMachines.HYDROPONIC_FARM.get()) }
+        val base = helper.getBlockEntity<HydroponicBaseBlockEntity>(POS)
+        base.water = 15000
+        base.energy.stored = base.energy.capacity
+        base.serverTick()
+        base.inventory[2] = ItemStack(Items.WHEAT_SEEDS, 3)
+        base.inventory[4] = ItemStack(Items.CARROT, 3)
+        base.progress0 = HydroponicBaseBlockEntity.PROCESS_TIME - 1
+        base.progress1 = HydroponicBaseBlockEntity.PROCESS_TIME - 1
+        base.serverTick()
+        helper.assertTrue(base.inventory[2].count == 1 && base.inventory[4].count == 1,
+            "Each completed timer must harvest all attached farms, consuming two seeds from each farm")
+        helper.assertTrue(base.inventory[3].count == 2 && !base.inventory[5].isEmpty, "Both farms must receive both harvests")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun gravitationModuleLeavesVanillaDimensionsUnchanged(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GRAVITATION_MODULE.get())
         val machine = helper.getBlockEntity<AreaBlockEntity>(POS)
         val zombie = helper.spawn(EntityType.ZOMBIE, POS.above())
@@ -212,7 +232,7 @@ object GsMachineGameTests {
         val original = gravity.value
         machine.energy.stored = machine.energy.capacity
         machine.serverTick()
-        helper.assertTrue(gravity.value > original, "Powered gravitation must change a zombie's gravity attribute")
+        helper.assertTrue(gravity.value == original, "Gravitation modules must not affect entities in the vanilla Overworld")
         machine.energy.stored = 0
         machine.serverTick()
         helper.assertTrue(abs(gravity.value - original) < 0.000001, "Unpowered gravitation must restore the original attribute")
@@ -221,7 +241,7 @@ object GsMachineGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun gravitationTemporarilyOverridesACelestialZeroMultiplier(helper: GameTestHelper) {
+    fun gravitationDoesNotOverrideAnOverworldZeroMultiplier(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GRAVITATION_MODULE.get())
         val machine = helper.getBlockEntity<AreaBlockEntity>(POS)
         val zombie = helper.spawn(EntityType.ZOMBIE, POS.above())
@@ -231,7 +251,7 @@ object GsMachineGameTests {
         gravity.addOrUpdateTransientModifier(celestial)
         machine.energy.stored = machine.energy.capacity
         machine.serverTick()
-        helper.assertTrue(gravity.value > 0, "The module must supply gravity even when the dimension multiplier is zero")
+        helper.assertTrue(gravity.value == 0.0, "An unrelated zero multiplier must remain effective outside a space dimension")
         machine.energy.stored = 0
         machine.serverTick()
         helper.assertTrue(gravity.value == 0.0 && gravity.getModifier(celestial.id()) == celestial, "Losing power must restore the exact celestial modifier")
@@ -277,6 +297,34 @@ object GsMachineGameTests {
         helper.assertFalse(table.toggleModule(player, SuitModule.SENSOR), "The extractor only accepts energy")
         helper.assertTrue(table.toggleModule(player, SuitModule.ENERGY), "The extractor upgrade must be removable")
         helper.assertTrue(checkNotNull(table.inventory[0].getCapability(Capabilities.EnergyStorage.ITEM)).maxEnergyStored == host.bisquit.space.energy.gj(6000), "Removing energy must restore extractor capacity")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun modificationTableInstallsTankAndRocketModules(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.MODIFICATION_TABLE.get())
+        val table = helper.getBlockEntity<ModificationTableBlockEntity>(POS)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        table.inventory[0] = ItemStack(item("oxygen_tank_4"))
+        player.inventory.add(ItemStack(item("oxygen_tank_epp_1")).apply { damageValue = 20 })
+        helper.assertTrue(table.toggleModule(player, SuitModule.EPP), "Any oxygen fill level of EPP tank must install the module")
+        helper.assertTrue("epp" in installedModules(table.inventory[0]), "The tank upgrade must persist on the tank")
+        helper.assertTrue(table.toggleModule(player, SuitModule.EPP), "The EPP module must be removable")
+        val returned = player.inventory.items.first { it.`is`(item("oxygen_tank_epp_1")) }
+        helper.assertTrue(returned.damageValue == returned.maxDamage, "Removing EPP must return an empty tank")
+        for ((id, module, engine) in listOf(
+            Triple("rocket_tier_4", SuitModule.ION_ENGINE, host.bisquit.space.rocket.RocketEngine.ION_ENGINE),
+            Triple("rocket_tier_5", SuitModule.ION_ENGINE, host.bisquit.space.rocket.RocketEngine.ION_ENGINE),
+            Triple("rocket_tier_6", SuitModule.SUBLIGHT_ENGINE, host.bisquit.space.rocket.RocketEngine.SUBLIGHT_ENGINE))) {
+            table.inventory[0] = ItemStack(item(id))
+            player.inventory.add(module.material())
+            helper.assertTrue(table.toggleModule(player, module), "The correct engine must install on $id")
+            helper.assertTrue(table.inventory[0].get(host.bisquit.space.rocket.RocketFeature.engine.get()) == engine, "Installed engines must be used by the rocket")
+            helper.assertFalse(table.toggleModule(player, SuitModule.ENERGY), "Rockets must reject suit modules")
+            helper.assertTrue(table.toggleModule(player, module), "Engine removal must succeed")
+            helper.assertTrue(table.inventory[0].get(host.bisquit.space.rocket.RocketFeature.engine.get()) == host.bisquit.space.rocket.RocketEngine.FUEL_ENGINE, "Engine removal must restore the fuel engine")
+        }
         helper.succeed()
     }
 

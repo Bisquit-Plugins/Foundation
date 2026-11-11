@@ -16,7 +16,7 @@
   {"new":"src/main/kotlin/host/bisquit/space/player/GearNetwork.kt","old":["PacketSimple","GCPlayerHandler"],"result":"by_design","notes":"Gear snapshots and opening requests use modern payloads; the server remains authoritative and tracking players receive equipment updates."},
   {"new":"src/main/kotlin/host/bisquit/space/player/GearSlot.kt","old":["SlotExtendedInventory","EnumExtendedInventorySlot"],"result":"same","notes":"Compared slot order and acceptance categories, including both tank positions, four padding positions and shield controller."},
   {"new":"src/main/kotlin/host/bisquit/space/player/PlayerFeature.kt","old":["GCPlayerStats","GCPlayerHandler"],"result":"by_design","notes":"NeoForge attachment and menu registration replace the legacy capability and inventory-tab registration."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/PlayerGear.kt","old":["GCPlayerHandler","EventHandlerGC","InventoryExtended"],"result":"same","notes":"Compared reverse-order captured death drops, keepInventory, clone copying, login/tracking/respawn/dimension synchronization and live stack updates."},
+  {"new":"src/main/kotlin/host/bisquit/space/player/PlayerGear.kt","old":["GCPlayerHandler","EventHandlerGC","InventoryExtended","GSEventHandler","ItemGSOxygenTank"],"result":"open","notes":"Restored equipped tanks' installed EPP module recharge every ten ticks in Overworld or sourced oxygen. Compared death drops, keepInventory, clone and synchronization. Remaining: native EPP tanks in survival/OxygenRules.kt recharge in every breathable atmosphere, whereas GSEventHandler allowed Overworld or supplied oxygen only; that file is outside scope."},
   {"new":"src/main/kotlin/host/bisquit/space/player/client/ClientGear.kt","old":["GCPlayerStatsClient","PlayerGearData"],"result":"by_design","notes":"Client equipment snapshot adapter; copies isolate rendering data from mutable network stacks."},
   {"new":"src/main/kotlin/host/bisquit/space/player/client/GearClient.kt","old":["GuiInventoryGC","InventoryTabGalacticraft"],"result":"by_design","notes":"Gear inventory entry point follows the accepted eleven-slot inventory-screen design. Client render registration is outside visual edits."},
   {"new":"src/main/kotlin/host/bisquit/space/player/client/GearScreen.kt","old":["GuiInventoryGC"],"result":"by_design","notes":"Compared menu slot coordinates and rotation controls. Drawing is reserved for the visual review."},
@@ -28,7 +28,7 @@
   {"new":"src/main/kotlin/host/bisquit/space/player/client/render/GearRenderers.kt","old":["RenderPlayerGC","GSRenderPlayer"],"result":"by_design","notes":"Modern renderer registration for the legacy gear layers. Drawing is excluded from edits."},
   {"new":"src/main/kotlin/host/bisquit/space/player/client/render/SpaceSuitLayer.kt","old":["ItemSpaceSuitModel","ItemSpaceSuitLight","ItemJetpack"],"result":"by_design","notes":"Armor render adapter has no independent gameplay effects; worn slot and item determine appearance. Drawing is excluded from edits."}
 ,
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/AreaMachines.kt","old":["TileEntityGravitationModule","TileEntityRadiationStabiliser","TileEntityPlanetShield"],"result":"fixed","notes":"Restored protection throughout bubble contraction, upgrade-dependent meteor interception draw and hard-mode costs. Compared bubble rates/radii, inventory and persisted settings."},
+  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/AreaMachines.kt","old":["TileEntityGravitationModule","TileEntityRadiationStabiliser","TileEntityPlanetShield","ItemSpaceSuit"],"result":"fixed","notes":"Restored protection throughout bubble contraction, upgrade-dependent meteor interception draw and hard-mode costs. Gravity affects space providers only and respects gravity boots, flight and anti-gravity entities. Compared bubble rates/radii, inventory and persistence."},
   {"new":"src/main/kotlin/host/bisquit/space/gsmachine/GsBlocks.kt","old":["BlockGravitationModule","BlockEnergyPad","BlockModernStorageModule","BlockHydroponicFarm"],"result":"same","notes":"Compared quarter-block pads, storage fill state and the three-block hydroponic placement exclusion. Content property registrations are outside this file."},
   {"new":"src/main/kotlin/host/bisquit/space/gsmachine/GsFluidMachines.kt","old":["TileEntityFuelGenerator","TileEntityGasGenerator","TileEntityGasCollector","TileEntityGasBurner","TileEntityLiquidExtractor","TileEntityUpgradeMachine","GSUtils"],"result":"fixed","notes":"Collector now removes gas source blocks rather than creating atmospheric fluid. Extractor scans below only and accepts partial tank fills. Restored countdown/cooling, generator prior-tick production, global burn cadence, delayed fuel multiplier, gas reserve threshold and hard-mode costs."},
   {"new":"src/main/kotlin/host/bisquit/space/gsmachine/GsFluidRecipes.kt","old":["TileEntityFuelGenerator","TileEntityGasGenerator","TileEntityLiquidExtractor","TileEntityLiquidSeparator"],"result":"by_design","notes":"Legacy fuel, renewable block extraction and separator tables are data-driven recipes. Compared fluid quantities and duration/multiplier meanings."},
@@ -38,7 +38,7 @@
   {"new":"src/main/kotlin/host/bisquit/space/gsmachine/GsUtility.kt","old":["TileEntityModernStorageModule","TileEntityEnergyPad","BlockEnergyPad","ContainerModernStorageModule"],"result":"fixed","notes":"Energy pad now charges players only and checks its 200 gJ threshold once before charging one armor and one carried item. Storage capacity 5500000 gJ, output 2000 gJ, and empty sided inventory compared."},
   {"new":"src/main/kotlin/host/bisquit/space/gsmachine/Hydroponics.kt","old":["TileEntityHydroponicBase","TileEntityHydroponicFarm","ContainerHydroponicBase","CraftingRecipesOverworld"],"result":"fixed","notes":"Restored all three growth timers triggering harvests of all attached farms, fertilizer ordering, unpowered timer advancement and legacy output admission/growth. Compared all eight crop definitions, 12000-tick growth and one-mB water draw."},
   {"new":"src/main/kotlin/host/bisquit/space/gsmachine/LiquidSeparator.kt","old":["TileEntityLiquidSeparator","ContainerLiquidSeparator"],"result":"fixed","notes":"Restored hard-mode operating power. Compared 50 progress units at 2+speed per tick, reverse mode, tank persistence and side/container mapping."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/ModificationTable.kt","old":["TileEntityModificationTable","ContainerModificationTable","GuiModificationTable","GSPacketSimple","ItemGasExtractor","ItemModule","Energy","Protection","Gravity","Jump","Nightvision","SensorLens","WaterBreathing"],"result":"fixed","notes":"Gas extractor accepts one Energy installation. Conflict admission now checks both modules, preventing sensor/water breathing in either order and retaining all other legacy pairs. Compared ingredients, suit eligibility, socket counts and removal."},
+  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/ModificationTable.kt","old":["TileEntityModificationTable","ContainerModificationTable","GuiModificationTable","GSPacketSimple","ItemGasExtractor","ItemModule","Energy","Protection","Gravity","Jump","Nightvision","SensorLens","WaterBreathing","EPP","ItemGSOxygenTank","IonEngine","SublightEngine","ItemTier4Rocket","ItemTier5Rocket","ItemTier6Rocket"],"result":"fixed","notes":"Gas extractor accepts one Energy installation. Conflict checks are symmetric for every forbidden pair. Restored EPP installation on tanks 4/5/6, returning an empty EPP tank on removal; restored ion engines on tier 4/5 and sublight on tier 6 with one socket and persisted runtime engine selection. Compared ingredients and suit eligibility."},
   {"new":"src/main/kotlin/host/bisquit/space/gsmachine/client/GsFluidScreens.kt","old":["GuiFuelGenerator","GuiGasGenerator","GuiGasCollector","GuiLiquidExtractor","GuiLiquidSeparator"],"result":"by_design","notes":"Compared machine menu routing, status keys and container controls. Drawing belongs to the visual review; the burner GUI is a modern capability adapter."},
   {"new":"src/main/kotlin/host/bisquit/space/gsmachine/client/GsGasEffects.kt","old":["TileEntityGasCollector","BlockGasBurner","EntityFXOxygen"],"result":"by_design","notes":"Client particles/border adapter. Gameplay activation and radius come from synchronized machine state; drawing is excluded from edits."},
   {"new":"src/main/kotlin/host/bisquit/space/gsmachine/client/GsMachineClient.kt","old":["ClientProxy","GSBlocks"],"result":"by_design","notes":"NeoForge renderer/menu registration adapter for these machines; no independent server behavior."},
@@ -280,7 +280,7 @@
     "ItemBasic"
   ],
   "result": "fixed",
-  "notes": "Removed invented wrench entity linking. Frequency modules still link entities and equipment, with saved UUIDs and two-tick health/pulse samples."
+  "notes": "Removed invented wrench entity linking. Mob telemetry uses the type name rather than a custom name; unit-presence snapshots distinguish an unlinked unit from no unit for clock display. Frequency modules retain saved UUIDs and two-tick health/pulse samples."
 },
 {
   "new": "src/main/kotlin/host/bisquit/space/utility/UtilityBlockEntity.kt",
@@ -311,7 +311,7 @@
     "ColorUtil"
   ],
   "result": "open",
-  "notes": "Fixed damaged-result recipe matching, deconstructor output manual placement and ignored disable button, and removed invented permanent painted-item color. Remaining shift-click rules need machine/MachineMenu.kt: painter moves exactly one paintable to slot 1 and no dye automatically; deconstructor must not shift-click into outputs. Its final generic menu has no local override hook."
+  "notes": "Fixed damaged-result recipe matching, deconstructor output manual placement, ignored disable button and invalid sound lookup, and removed invented permanent painted-item color. Remaining shift-click rules need machine/MachineMenu.kt: painter moves exactly one paintable to slot 1 and no dye automatically; deconstructor must not shift-click into outputs. Its final generic menu has no local override hook."
 },
 {
   "new": "src/main/kotlin/host/bisquit/space/utility/UtilityNetwork.kt",
@@ -434,8 +434,8 @@
     "GameScreenText",
     "EntitySpaceshipBase"
   ],
-  "result": "same",
-  "notes": "Name, five fixed rows, health/pulse, oxygen 9/20 seconds, speed hundredths, countdown and time format compared."
+  "result": "fixed",
+  "notes": "Clock appears only without a telemetry unit, rather than on an unlinked unit. Oxygen text decodes the original packed value. Compared fixed rows, health/pulse, oxygen 9/20 seconds, speed hundredths, countdown and time format."
 },
 {
   "new": "src/main/kotlin/host/bisquit/space/display/client/DisplayClient.kt",

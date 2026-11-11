@@ -3,6 +3,10 @@ package host.bisquit.space.gsmachine
 import com.mojang.serialization.Codec
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.machine.*
+import host.bisquit.space.rocket.RocketEngine
+import host.bisquit.space.rocket.RocketFeature
+import host.bisquit.space.rocket.RocketItem
+import host.bisquit.space.rocket.RocketTier
 import net.minecraft.core.BlockPos
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.component.DataComponents
@@ -52,7 +56,10 @@ enum class SuitModule(val key: String, private val ingredient: String, private v
     SENSOR("sensor", "bisquitspace:sensor_glasses", 1, EquipmentSlot.HEAD, true),
     SPEED("speed", "bisquitspace:tier_1_booster", 2, EquipmentSlot.LEGS, true, heavy = false),
     STEPASSIST("stepassist", "minecraft:slime_ball", 4, EquipmentSlot.FEET, false, light = false),
-    WATER_BREATHING("water_breathing", "minecraft:pufferfish", 1, EquipmentSlot.HEAD, false);
+    WATER_BREATHING("water_breathing", "minecraft:pufferfish", 1, EquipmentSlot.HEAD, false),
+    EPP("epp", "bisquitspace:oxygen_tank_epp_1", 1, null, false),
+    ION_ENGINE("ion_engine", "bisquitspace:ion_engine", 1, null, false),
+    SUBLIGHT_ENGINE("sublight_engine", "bisquitspace:sublight_engine", 1, null, false);
 
     val forbidden get() = when (this) {
         ENERGY -> setOf(PROTECTION)
@@ -62,11 +69,13 @@ enum class SuitModule(val key: String, private val ingredient: String, private v
         NIGHTVISION -> setOf(SENSOR)
         SENSOR -> setOf(NIGHTVISION)
         WATER_BREATHING -> setOf(SENSOR)
+        ION_ENGINE -> setOf(SUBLIGHT_ENGINE)
         else -> emptySet()
     }
 
     fun material() = ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(ingredient)), count).also {
         if (this == NIGHTVISION) it.set(DataComponents.POTION_CONTENTS, PotionContents(Potions.LONG_NIGHT_VISION))
+        if (this == EPP) it.damageValue = it.maxDamage
     }
 
     fun accepts(stack: ItemStack): Boolean = stack.`is`(material().item) &&
@@ -74,15 +83,23 @@ enum class SuitModule(val key: String, private val ingredient: String, private v
 
     fun available(suit: ItemStack): Boolean {
         if (suit.item is host.bisquit.space.suit.GasExtractorItem) return this == ENERGY
-        val armor = suit.item as? ArmorItem ?: return false
         val path = BuiltInRegistries.ITEM.getKey(suit.item)
+        if (path.namespace == BisquitSpace.ID && path.path in setOf("oxygen_tank_4", "oxygen_tank_5", "oxygen_tank_6")) return this == EPP
+        val rocket = suit.item as? RocketItem
+        if (rocket != null) return when (rocket.tier) {
+            RocketTier.TIER_4, RocketTier.TIER_5 -> this == ION_ENGINE
+            RocketTier.TIER_6 -> this == SUBLIGHT_ENGINE
+            else -> false
+        }
+        if (this == EPP || this == ION_ENGINE || this == SUBLIGHT_ENGINE) return false
+        val armor = suit.item as? ArmorItem ?: return false
         if (path.namespace != BisquitSpace.ID || !path.path.startsWith("space_suit_")) return false
         return (if ("light" in path.path) light else heavy) && (slot == null || slot == armor.equipmentSlot)
     }
 
     companion object {
         fun forSuit(stack: ItemStack) = entries.filter { it.available(stack) }.sortedBy { it.key }
-        fun sockets(stack: ItemStack) = if (stack.item is host.bisquit.space.suit.GasExtractorItem ||
+        fun sockets(stack: ItemStack) = if (stack.item !is ArmorItem ||
             BuiltInRegistries.ITEM.getKey(stack.item).path.startsWith("space_suit_light_")) 1 else 2
     }
 }
@@ -115,7 +132,11 @@ class ModificationTableBlockEntity(pos: BlockPos, state: BlockState) : MachineBl
         } else if (!player.isCreative) {
             if (!player.inventory.add(materials)) player.drop(materials, false)
         }
-        inventory[0] = suit.copy().apply { set(GsModification.MODULES.get(), if (removing) installed - module.key else installed + module.key) }
+        inventory[0] = suit.copy().apply {
+            set(GsModification.MODULES.get(), if (removing) installed - module.key else installed + module.key)
+            if (module == SuitModule.ION_ENGINE || module == SuitModule.SUBLIGHT_ENGINE) set(RocketFeature.engine.get(),
+                if (removing) RocketEngine.FUEL_ENGINE else if (module == SuitModule.ION_ENGINE) RocketEngine.ION_ENGINE else RocketEngine.SUBLIGHT_ENGINE)
+        }
         player.inventory.setChanged()
         return true
     }
