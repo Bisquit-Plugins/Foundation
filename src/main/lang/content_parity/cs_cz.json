@@ -1,0 +1,17 @@
+{
+  "tooltip.bisquitspace.content.astro_miner_schematic": "Těžební souprava",
+  "tooltip.bisquitspace.content.buggy_schematic": "Bugina",
+  "tooltip.bisquitspace.content.cargo_rocket_schematic": "Automatická nákladní raketa",
+  "tooltip.bisquitspace.content.creative_only": "Pouze v kreativním módu",
+  "tooltip.bisquitspace.content.dehydrated_apple": "Dehydrované jablko",
+  "tooltip.bisquitspace.content.dehydrated_carrot": "Dehydrovaná mrkev",
+  "tooltip.bisquitspace.content.dehydrated_melon": "Dehydrovaný meloun",
+  "tooltip.bisquitspace.content.dehydrated_potato": "Dehydrované rajče",
+  "tooltip.bisquitspace.content.infinite": "Nekonečno",
+  "tooltip.bisquitspace.content.oxygen_remaining": "Zásoba kyslíku",
+  "tooltip.bisquitspace.content.tier1": "Typ 1",
+  "tooltip.bisquitspace.content.tier2": "Typ 2",
+  "tooltip.bisquitspace.content.tier3": "Typ 3",
+  "tooltip.bisquitspace.content.tier_2_rocket_schematic": "Raketa typ 2",
+  "tooltip.bisquitspace.content.tier_3_rocket_schematic": "Raketa typ 3"
+}

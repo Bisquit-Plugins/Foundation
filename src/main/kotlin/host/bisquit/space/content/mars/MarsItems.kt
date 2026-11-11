@@ -1,5 +1,6 @@
 package host.bisquit.space.content.mars
 
+import host.bisquit.space.content.description
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.BucketItem
 import host.bisquit.space.fluid.SpaceFluids
@@ -36,7 +37,7 @@ object MarsItems : ContentModule("mars_items") {
     val RAW_DESH = item("raw_desh", spaceItem())
     val DESH_STICK = item("desh_stick", spaceItem())
     val DESH_INGOT = item("desh_ingot", spaceItem())
-    val HEAVY_DUTY_PLATE_TIER_2 = item("heavy_duty_plate_tier_2", spaceItem())
+    val HEAVY_DUTY_PLATE_TIER_2 = item("heavy_duty_plate_tier_2", spaceItem().description("tier2"))
     val SLIMELING_CARGO = item("slimeling_cargo", spaceItem())
     val COMPRESSED_DESH = item("compressed_desh", spaceItem())
     val FLUID_MANIPULATOR = item("fluid_manipulator", spaceItem())
@@ -108,16 +109,16 @@ object MarsItems : ContentModule("mars_items") {
     val CARGO_ROCKET_36 = item("cargo_rocket_36_slots", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.CARGO, 36, properties = spaceItem()) }
     val CARGO_ROCKET_54 = item("cargo_rocket_54_slots", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.CARGO, 54, properties = spaceItem()) }
     val CARGO_ROCKET_FUELED = item("cargo_rocket_prefueled", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.CARGO, prefueled = true, properties = spaceItem()) }
-    val TIER_3_ROCKET_SCHEMATIC = item("tier_3_rocket_schematic", spaceItem().stacksTo(1))
-    val CARGO_ROCKET_SCHEMATIC = item("cargo_rocket_schematic", spaceItem().stacksTo(1))
-    val ASTRO_MINER_SCHEMATIC = item("astro_miner_schematic", spaceItem().stacksTo(1))
+    val TIER_3_ROCKET_SCHEMATIC = item("tier_3_rocket_schematic", spaceItem().description("tier_3_rocket_schematic").stacksTo(1))
+    val CARGO_ROCKET_SCHEMATIC = item("cargo_rocket_schematic", spaceItem().description("cargo_rocket_schematic").stacksTo(1))
+    val ASTRO_MINER_SCHEMATIC = item("astro_miner_schematic", spaceItem().description("astro_miner_schematic").stacksTo(1))
 }
 
 private object DeshTier : Tier {
     override fun getUses() = 1024
     override fun getSpeed() = 5f
     override fun getAttackDamageBonus() = 2.5f
-    override fun getIncorrectBlocksForDrops() = BlockTags.INCORRECT_FOR_NETHERITE_TOOL
+    override fun getIncorrectBlocksForDrops() = BlockTags.INCORRECT_FOR_DIAMOND_TOOL
     override fun getEnchantmentValue() = 10
-    override fun getRepairIngredient(): Ingredient = Ingredient.of(MarsItems.DESH_INGOT.get())
+    override fun getRepairIngredient(): Ingredient = Ingredient.EMPTY
 }

@@ -1,5 +1,6 @@
 package host.bisquit.space.content.venus
 
+import host.bisquit.space.content.description
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.block.FacingBlock
 import host.bisquit.space.core.registry.ContentModule
@@ -61,10 +62,10 @@ internal object VenusContent : ContentModule("venus") {
     val SOLAR_DUST = item("solar_dust", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
     val SOLAR_MODULE_2 = item("solar_module_2", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
     val THIN_SOLAR_WAFER = item("thin_solar_wafer", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
-    val ISOTHERMAL_HELMET = item("isothermal_helmet", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.GEAR)
-    val ISOTHERMAL_CHESTPLATE = item("isothermal_chestplate", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.GEAR)
-    val ISOTHERMAL_LEGGINGS = item("isothermal_leggings", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.GEAR)
-    val ISOTHERMAL_BOOTS = item("isothermal_boots", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.GEAR)
+    val ISOTHERMAL_HELMET = item("isothermal_helmet", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("tier2"), Tab.GEAR)
+    val ISOTHERMAL_CHESTPLATE = item("isothermal_chestplate", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("tier2"), Tab.GEAR)
+    val ISOTHERMAL_LEGGINGS = item("isothermal_leggings", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("tier2"), Tab.GEAR)
+    val ISOTHERMAL_BOOTS = item("isothermal_boots", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("tier2"), Tab.GEAR)
     val VOLCANIC_PICKAXE = item("volcanic_pickaxe", Tab.GEAR) { host.bisquit.space.tool.VolcanicPickaxeItem(VolcanicTier, Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(VolcanicTier, 1f, -2.8f))) }
     val TIER_3_DUNGEON_KEY = item("tier_3_dungeon_key", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.ITEMS)
     val ATOMIC_BATTERY = item("atomic_battery", Tab.ITEMS) { host.bisquit.space.tool.AtomicBatteryItem(Item.Properties().rarity(SpaceRarity.SPACE)) }

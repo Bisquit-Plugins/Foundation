@@ -378,8 +378,377 @@
     ]
   },
   "items": {
-    "compared": 0,
-    "fixed": []
+    "compared": 357,
+    "fixed": [
+      {
+        "id": "astro_miner_schematic",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematicTier2."
+      },
+      {
+        "id": "blackhole_engine",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "buggy_schematic",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematic."
+      },
+      {
+        "id": "cargo_rocket_schematic",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematicTier2."
+      },
+      {
+        "id": "cheeseburger",
+        "what": "Restore the green food tooltip from ItemFood."
+      },
+      {
+        "id": "cobalt_boots",
+        "what": "Restore the compressed-steel armor repair ingredient."
+      },
+      {
+        "id": "cobalt_chest",
+        "what": "Restore the compressed-steel armor repair ingredient."
+      },
+      {
+        "id": "cobalt_helmet",
+        "what": "Restore the compressed-steel armor repair ingredient."
+      },
+      {
+        "id": "cobalt_hoe",
+        "what": "Restore legacy registration values or tooltip lines from ItemHoeGS."
+      },
+      {
+        "id": "cobalt_legs",
+        "what": "Restore the compressed-steel armor repair ingredient."
+      },
+      {
+        "id": "dehydrated_apple",
+        "what": "Restore the green food tooltip from ItemFood."
+      },
+      {
+        "id": "dehydrated_carrot",
+        "what": "Restore the green food tooltip from ItemFood."
+      },
+      {
+        "id": "dehydrated_melon",
+        "what": "Restore the green food tooltip from ItemFood."
+      },
+      {
+        "id": "dehydrated_potato",
+        "what": "Restore the green food tooltip from ItemFood."
+      },
+      {
+        "id": "desh_axe",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "desh_hoe",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "desh_pickaxe",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "desh_shovel",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "desh_sword",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "dungeon_key_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemTierKeysChest."
+      },
+      {
+        "id": "dungeon_key_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemTierKeysChest."
+      },
+      {
+        "id": "grapple",
+        "what": "Restore legacy registration values or tooltip lines from ItemGrappleHook."
+      },
+      {
+        "id": "heavy_duty_plate_tier_2",
+        "what": "Restore legacy registration values or tooltip lines from ItemBasicMars."
+      },
+      {
+        "id": "heavy_duty_plate_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemHeavyDutyPlates."
+      },
+      {
+        "id": "heavy_duty_plate_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemHeavyDutyPlates."
+      },
+      {
+        "id": "heavy_duty_plate_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemHeavyDutyPlates."
+      },
+      {
+        "id": "heavy_oxygen_tank",
+        "what": "Restore legacy registration values or tooltip lines from ItemOxygenTank."
+      },
+      {
+        "id": "heavy_plating",
+        "what": "Restore legacy registration values or tooltip lines from ItemBase."
+      },
+      {
+        "id": "infinite_oxygen",
+        "what": "Restore legacy registration values or tooltip lines from ItemCanisterOxygenInfinite."
+      },
+      {
+        "id": "ion_engine",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "isothermal_boots",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingTier2."
+      },
+      {
+        "id": "isothermal_chestplate",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingTier2."
+      },
+      {
+        "id": "isothermal_helmet",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingTier2."
+      },
+      {
+        "id": "isothermal_leggings",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingTier2."
+      },
+      {
+        "id": "license_t4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "license_t5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "license_t6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "light_oxygen_tank",
+        "what": "Restore legacy registration values or tooltip lines from ItemOxygenTank."
+      },
+      {
+        "id": "lunar_sapphire",
+        "what": "Restore legacy registration values or tooltip lines from ItemMoon."
+      },
+      {
+        "id": "medium_oxygen_tank",
+        "what": "Restore legacy registration values or tooltip lines from ItemOxygenTank."
+      },
+      {
+        "id": "module_lander_1",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "module_lander_2",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "module_lander_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "module_small_fuelcanister",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "plasma_axe",
+        "what": "Restore legacy registration values or tooltip lines from ItemPlasmaAxe."
+      },
+      {
+        "id": "plasma_engine",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "rocket_body_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_body_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_body_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_body_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_booster_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_booster_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_booster_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_booster_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_cone_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_cone_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_cone_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_cone_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_engine_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_engine_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_engine_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_engine_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_stabiliser_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_stabiliser_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_stabiliser_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_stabiliser_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "schematic_body",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_booster",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_cone",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_engine",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_oxygen_tank",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_port_nuclear_reactor",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_stabiliser",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "sticky_desh_pickaxe",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "sublight_engine",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "thermal_boots_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_boots_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_chestplate_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_chestplate_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_helm_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_helm_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_leggings_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_leggings_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "tier_2_rocket_schematic",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematic."
+      },
+      {
+        "id": "tier_3_heavy_duty_plate",
+        "what": "Restore legacy registration values or tooltip lines from ItemBasicAsteroids."
+      },
+      {
+        "id": "tier_3_rocket_schematic",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematicTier2."
+      },
+      {
+        "id": "titanium_axe",
+        "what": "Remove a repair ingredient not supplied by the old tool material; titanium axe uses the steel harvest tier."
+      },
+      {
+        "id": "titanium_hoe",
+        "what": "Remove a repair ingredient not supplied by the old tool material; titanium axe uses the steel harvest tier."
+      },
+      {
+        "id": "titanium_pickaxe",
+        "what": "Remove a repair ingredient not supplied by the old tool material; titanium axe uses the steel harvest tier."
+      },
+      {
+        "id": "titanium_shovel",
+        "what": "Remove a repair ingredient not supplied by the old tool material; titanium axe uses the steel harvest tier."
+      },
+      {
+        "id": "titanium_sword",
+        "what": "Remove a repair ingredient not supplied by the old tool material; titanium axe uses the steel harvest tier."
+      },
+      {
+        "id": "volcanic_stone",
+        "what": "Restore legacy registration values or tooltip lines from ItemBasicGS."
+      }
+    ]
   },
   "recipes": {
     "old": 0,
@@ -396,6 +765,16 @@
       "kind": "block",
       "old": "BlockBossSpawner and subclasses",
       "note": "dungeon/DungeonSpawnerBlock.kt sets hardness -1 instead of the legacy 1000000 and has no map color. Constructor properties live outside content and cannot be supplied by the registration."
+    },
+    {
+      "kind": "test",
+      "old": "ItemGrappleHook",
+      "note": "gadget/test/GadgetGameTests.kt expects a shot to consume durability. The old grapple has no durability; registration corrected to stack size 1 with no durability. Feature-owned test and firing code need alignment."
+    },
+    {
+      "kind": "tooltip",
+      "old": "ItemGSOxygenTank",
+      "note": "admin/ConfiguredOxygenTank.kt needs the inherited oxygen-remaining tooltip and no-enchant override. Registration can provide setNoRepair but cannot replace this feature-owned class."
     }
   ],
   "audit": {

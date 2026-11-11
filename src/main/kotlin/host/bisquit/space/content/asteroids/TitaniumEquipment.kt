@@ -17,16 +17,16 @@ internal object TitaniumTier : Tier {
     override fun getAttackDamageBonus() = 4f
     override fun getIncorrectBlocksForDrops() = BlockTags.INCORRECT_FOR_NETHERITE_TOOL
     override fun getEnchantmentValue() = 16
-    override fun getRepairIngredient(): Ingredient = Ingredient.of(AsteroidContent.TITANIUM_INGOT)
+    override fun getRepairIngredient(): Ingredient = Ingredient.EMPTY
 }
 
 internal object TitaniumAxeTier : Tier {
     override fun getUses() = 768
     override fun getSpeed() = 5f
     override fun getAttackDamageBonus() = 2f
-    override fun getIncorrectBlocksForDrops() = BlockTags.INCORRECT_FOR_NETHERITE_TOOL
+    override fun getIncorrectBlocksForDrops() = BlockTags.INCORRECT_FOR_DIAMOND_TOOL
     override fun getEnchantmentValue() = 8
-    override fun getRepairIngredient(): Ingredient = Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(BisquitSpace.id("compressed_steel")))
+    override fun getRepairIngredient(): Ingredient = Ingredient.EMPTY
 }
 
 internal class TitaniumArmor(material: Holder<ArmorMaterial>, type: Type, properties: Properties) : ArmorItem(material, type, properties) {
