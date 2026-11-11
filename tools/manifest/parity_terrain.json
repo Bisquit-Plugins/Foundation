@@ -2387,6 +2387,201 @@
       },
       "result": "fixed",
       "cause": "Wrong noise constructor draw order; modern point noise replaced the 1.12 2D depth path and cached Y-cell gradients. Surface generator also used a salted world seed."
+    },
+    {
+      "body": "miranda",
+      "old_provider": "ChunkProviderMiranda",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 70.024658203125,
+          "min": 42,
+          "max": 104,
+          "quartiles": [
+            62.0,
+            69.0,
+            77.0
+          ],
+          "p95": 89.0,
+          "slopes": {
+            "mean": 1.6101190476190477,
+            "min": 0,
+            "max": 8,
+            "quartiles": [
+              1.0,
+              1.0,
+              2.0
+            ],
+            "p95": 4.0
+          },
+          "biomes": {
+            "miranda": 0.5103352864583334,
+            "miranda_low_plains": 0.3634440104166667,
+            "miranda_mid_hills": 0.126220703125
+          }
+        },
+        "new": {
+          "mean": 69.70279947916667,
+          "min": 41,
+          "max": 100,
+          "quartiles": [
+            63.0,
+            69.0,
+            76.0
+          ],
+          "p95": 87.0,
+          "slopes": {
+            "mean": 1.6260333994708995,
+            "min": 0,
+            "max": 8,
+            "quartiles": [
+              1.0,
+              1.0,
+              2.0
+            ],
+            "p95": 4.0
+          },
+          "biomes": {
+            "miranda": 0.1416015625,
+            "miranda_low_plains": 0.442626953125,
+            "miranda_mid_hills": 0.415771484375
+          }
+        },
+        "mean_absolute_difference": 11.357177734375,
+        "largest_difference": 52,
+        "differing_columns": 11992,
+        "biome_agreement": 0.23600260416666666,
+        "largest_biome_share_difference": 0.36873372395833337
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 70.024658203125,
+          "min": 42,
+          "max": 104,
+          "quartiles": [
+            62.0,
+            69.0,
+            77.0
+          ],
+          "p95": 89.0,
+          "slopes": {
+            "mean": 1.6101190476190477,
+            "min": 0,
+            "max": 8,
+            "quartiles": [
+              1.0,
+              1.0,
+              2.0
+            ],
+            "p95": 4.0
+          },
+          "biomes": {
+            "miranda": 0.5103352864583334,
+            "miranda_low_plains": 0.3634440104166667,
+            "miranda_mid_hills": 0.126220703125
+          }
+        },
+        "new": {
+          "mean": 70.024658203125,
+          "min": 42,
+          "max": 104,
+          "quartiles": [
+            62.0,
+            69.0,
+            77.0
+          ],
+          "p95": 89.0,
+          "slopes": {
+            "mean": 1.6101190476190477,
+            "min": 0,
+            "max": 8,
+            "quartiles": [
+              1.0,
+              1.0,
+              2.0
+            ],
+            "p95": 4.0
+          },
+          "biomes": {
+            "miranda": 0.5103352864583334,
+            "miranda_low_plains": 0.3634440104166667,
+            "miranda_mid_hills": 0.126220703125
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 67.65323893229167,
+            "min": 30,
+            "max": 104,
+            "quartiles": [
+              58.0,
+              67.0,
+              76.0
+            ],
+            "p95": 88.0,
+            "slopes": {
+              "mean": 1.8333333333333333,
+              "min": 0,
+              "max": 9,
+              "quartiles": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "p95": 5.0
+            },
+            "biomes": {
+              "miranda": 0.5103352864583334,
+              "miranda_low_plains": 0.3634440104166667,
+              "miranda_mid_hills": 0.126220703125
+            }
+          },
+          "new": {
+            "mean": 67.65323893229167,
+            "min": 30,
+            "max": 104,
+            "quartiles": [
+              58.0,
+              67.0,
+              76.0
+            ],
+            "p95": 88.0,
+            "slopes": {
+              "mean": 1.8333333333333333,
+              "min": 0,
+              "max": 9,
+              "quartiles": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "p95": 5.0
+            },
+            "biomes": {
+              "miranda": 0.5103352864583334,
+              "miranda_low_plains": 0.3634440104166667,
+              "miranda_mid_hills": 0.126220703125
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "Surface providers used double GradientNoise instead of float Gradient, skipped the earlier noise constructors' random draws, and seeded crater noise independently. Surface generator also used a salted world seed. Remove biome-id seed salt and restore per-block Voronoi biome selection."
     }
   ]
 }
