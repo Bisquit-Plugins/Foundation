@@ -95,7 +95,6 @@ class AsteroidFieldGenerator(val field: Holder<AsteroidField>) : ChunkGenerator(
 
     override fun applyCarvers(region: WorldGenRegion, seed: Long, randomState: RandomState, biomeManager: BiomeManager, structures: StructureManager, chunk: ChunkAccess, step: GenerationStep.Carving) {}
     override fun buildSurface(region: WorldGenRegion, structures: StructureManager, randomState: RandomState, chunk: ChunkAccess) {}
-    override fun applyBiomeDecoration(level: WorldGenLevel, chunk: ChunkAccess, structures: StructureManager) {}
     override fun spawnOriginalMobs(region: WorldGenRegion) {}
     override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos) {}
     override fun getGenDepth() = 256
