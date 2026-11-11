@@ -214,11 +214,11 @@ object TravelGameTests {
         val player = traveller(helper)
         PlayerGear.inventory(player)[GearSlot.PARACHUTE] = ItemStack(item("parachute"))
         val rocket = launch(helper, player)
-        val overworld = helper.level.registryAccess().celestialBodies.getHolderOrThrow(CelestialBodies.OVERWORLD)
         helper.startSequence()
             .thenWaitUntil { helper.assertTrue(rocket.phase == RocketEntity.Phase.EXITED, "The rocket must reach space") }
             .thenExecute {
-                repeat(2) { NeoForge.EVENT_BUS.post(DestinationChosenEvent(player, overworld, null)) }
+                repeat(2) { host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+                    host.bisquit.space.map.ChooseDestinationPayload(CelestialBodies.OVERWORLD, null)) }
                 val chests = helper.level.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(player.position(), 16.0, 64.0, 16.0))
                 try {
                     helper.assertTrue(rocket.isRemoved && player.vehicle == null, "The rocket is captured and removed")
