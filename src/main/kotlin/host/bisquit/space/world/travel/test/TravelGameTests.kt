@@ -14,6 +14,7 @@ import host.bisquit.space.rocket.RocketItem
 import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.celestialBodies
 import host.bisquit.space.world.travel.ArrivalVehicle
+import host.bisquit.space.world.travel.Arrivals
 import host.bisquit.space.world.travel.CargoHold
 import host.bisquit.space.world.travel.EntryPod
 import host.bisquit.space.world.travel.Journeys
@@ -61,6 +62,40 @@ import java.util.UUID
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object TravelGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun disableLanderOnlyRemovesTheMoonVehicle(helper: GameTestHelper) {
+        val moon = Arrivals.configured(CelestialBodies.MOON, Arrivals.of(CelestialBodies.MOON), true)
+        val mars = Arrivals.configured(CelestialBodies.MARS, Arrivals.of(CelestialBodies.MARS), true)
+        val venus = Arrivals.configured(CelestialBodies.VENUS, Arrivals.of(CelestialBodies.VENUS), true)
+        helper.assertTrue(moon.vehicle == null && moon.chestHeight == 220.0 && moon.chestRange == 4.0, "Moon uses a parachute and a chest four blocks away at y=220")
+        helper.assertTrue(mars.vehicle == Vehicle.BALLOONS && mars.height == 250.0, "Mars retains its balloons at the lower entry height")
+        helper.assertTrue(venus.vehicle == Vehicle.VENUS_ENTRY_POD && venus.height == 900.0, "Venus ignores disableLander")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun arrivalVehicleIgnoresCactusDamage(helper: GameTestHelper) {
+        val lander = requireNotNull(Travel.lander.get().create(helper.level))
+        val at = helper.absolutePos(BlockPos(8, 3, 8))
+        lander.setPos(Vec3.atBottomCenterOf(at))
+        lander.hurt(helper.level.damageSources().cactus(), 100f)
+        helper.assertTrue(!lander.isRemoved, "cactus must not destroy an arrival vehicle")
+        lander.discard()
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun landedChestClampsReturnedFuelToItsTank(helper: GameTestHelper) {
+        val falling = CargoHold().apply { load(cargo().copy(fuel = CargoHold.CAPACITY + 1000)) }
+        val landed = CargoHold().apply { copyFrom(falling) }
+        helper.assertTrue(falling.fuel.fluidAmount == CargoHold.CAPACITY + 1000, "The falling chest keeps the complete return payload")
+        helper.assertTrue(landed.fuel.fluidAmount == CargoHold.CAPACITY && landed.items.getItem(3).count == 5, "Placing the chest caps fuel while preserving its cargo")
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun emptyJourneyDoesNotDropParachest(helper: GameTestHelper) {

@@ -9,6 +9,7 @@ import host.bisquit.space.world.asteroids.AsteroidField
 import host.bisquit.space.world.asteroids.AsteroidFieldGenerator
 import host.bisquit.space.world.asteroids.AsteroidTerrain
 import net.minecraft.core.BlockPos
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
@@ -33,7 +34,7 @@ data class Landing(
  * from, or with no vehicle under a parachute from [height] while a parachest drops from [chestHeight] up to 5 blocks
  * away. In an asteroid field the point moves onto the nearest asteroid with a clear way down.
  */
-data class Arrival(val vehicle: Vehicle?, val height: Double, val chestHeight: Double? = null) {
+data class Arrival(val vehicle: Vehicle?, val height: Double, val chestHeight: Double? = null, val chestRange: Double = 5.0) {
     fun landing(level: ServerLevel, from: Vec3, random: RandomSource): Landing {
         val border = level.worldBorder
         var x = from.x.coerceIn(border.minX + 1, border.maxX - 1)
@@ -45,11 +46,11 @@ data class Arrival(val vehicle: Vehicle?, val height: Double, val chestHeight: D
         }
         (level.chunkSource.generator as? AsteroidFieldGenerator)?.let {
             val column = AsteroidLanding(level, it.field.value()).find(BlockPos.containing(x, 0.0, z))
-            x = column.x + 0.5
-            z = column.z + 0.5
+            x = column.x.toDouble()
+            z = column.z.toDouble()
         }
         val chest = chestHeight?.takeIf { vehicle == null }?.let {
-            Vec3(x + (random.nextDouble() * 2 - 1) * 5, it, z + (random.nextDouble() * 2 - 1) * 5)
+            Vec3(x + (random.nextDouble() * 2 - 1) * chestRange, it, z + (random.nextDouble() * 2 - 1) * chestRange)
         }
         return Landing(level, Vec3(x, height, z), vehicle, parachute = vehicle == null, chest = chest)
     }
@@ -78,6 +79,7 @@ object Arrivals {
         CelestialBodies.MOON to LANDER,
         CelestialBodies.MARS to BALLOONS,
         body("mercury") to BALLOONS,
+        body("barnarda_c1") to BALLOONS,
         CelestialBodies.VENUS to Arrival(Vehicle.VENUS_ENTRY_POD, 900.0),
         CelestialBodies.ASTEROIDS to ENTRY_POD,
         body("kuiper_belt") to ENTRY_POD,
@@ -86,8 +88,14 @@ object Arrivals {
     /** Every other body, all of GalaxySpace's moons and planets among them, lands its travellers in a lander. */
     fun of(body: ResourceKey<CelestialBody>): Arrival {
         val arrival = byBody[body] ?: LANDER
-        return if (AdminConfig.disableLander.get() && arrival.vehicle in setOf(Vehicle.LANDER, Vehicle.BALLOONS)) Arrival(null, 250.0, 230.0)
-            else arrival
+        return configured(body, arrival, AdminConfig.disableLander.get())
+    }
+
+    internal fun configured(body: ResourceKey<CelestialBody>, arrival: Arrival, disableLander: Boolean): Arrival = when {
+        !disableLander -> arrival
+        body == CelestialBodies.MOON -> Arrival(null, 250.0, 220.0, 4.0)
+        arrival.vehicle in setOf(Vehicle.LANDER, Vehicle.BALLOONS) -> arrival.copy(height = 250.0)
+        else -> arrival
     }
 
     private fun body(name: String): ResourceKey<CelestialBody> = ResourceKey.create(CelestialBodies.REGISTRY, BisquitSpace.id(name))
@@ -99,8 +107,9 @@ object Arrivals {
  */
 internal class AsteroidLanding(private val level: ServerLevel, private val field: AsteroidField) {
     private val geometry = field.geometry
-    private val rock = setOf(field.rock, field.fill, field.debris.block) + field.debris.ores.map { it.block } +
-        field.cores.map { it.block } + field.shells.map { it.block }
+    private val rock = listOf("asteroid_rock", "asteroid_rock_1", "asteroid_rock_2", "asteroid_aluminum_ore",
+        "asteroid_ilmenite_ore", "asteroid_iron_ore", "asteroid_decoration", "titanium_block")
+        .mapTo(HashSet()) { BuiltInRegistries.BLOCK.get(BisquitSpace.id(it)) }
 
     fun find(at: BlockPos): BlockPos {
         val target = BlockPos(at.x, 128, at.z)
@@ -126,7 +135,7 @@ internal class AsteroidLanding(private val level: ServerLevel, private val field
         } ?: return false
         for (y in surface + 2 until level.maxBuildHeight) {
             for (pos in listOf(column.atY(y), column.offset(-1, 0, 0).atY(y), column.offset(0, 0, -1).atY(y), column.offset(-1, 0, -1).atY(y))) {
-                if (level.getBlockState(pos) in rock) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2)
+                if (level.getBlockState(pos).block in rock) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2)
             }
         }
         return true
@@ -144,7 +153,8 @@ internal class AsteroidLanding(private val level: ServerLevel, private val field
     }
 
     private fun place(pos: BlockPos) {
-        if (level.getBlockState(pos).isAir) level.setBlock(pos, field.rock, 2)
+        val rock = BuiltInRegistries.BLOCK.get(BisquitSpace.id(if (level.random.nextFloat() * 1.5f < 1f) "asteroid_rock" else "asteroid_rock_1"))
+        if (level.getBlockState(pos).isAir) level.setBlock(pos, rock.defaultBlockState(), 2)
     }
 
     private companion object {

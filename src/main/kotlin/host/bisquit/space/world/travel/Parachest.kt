@@ -3,6 +3,7 @@ package host.bisquit.space.world.travel
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.block.FacingBlock
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
@@ -18,13 +19,13 @@ import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MoverType
+import net.minecraft.world.entity.animal.Cat
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
-import net.minecraft.world.level.block.ChestBlock
 import net.minecraft.world.level.block.EntityBlock
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
@@ -33,6 +34,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.EnumProperty
 import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
@@ -65,7 +67,9 @@ class Parachest(type: EntityType<Parachest>, level: Level) : Entity(type, level)
     private fun land() {
         val base = blockPosition()
         val spots = (0 until 100).map { base.above(it) } + (1..4).flatMap { size ->
-            BlockPos.betweenClosed(base.offset(-size, -size, -size), base.offset(size, size, size)).map(BlockPos::immutable)
+            buildList {
+                for (x in -size..size) for (y in -size..size) for (z in -size..size) add(base.offset(x, y, z))
+            }
         }
         if (spots.none(::placeAt)) hold.items.removeAllItems().forEach { spawnAtLocation(it) }
         discard()
@@ -112,7 +116,10 @@ class ParachestBlock(properties: Properties) : FacingBlock(properties), EntityBl
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (player !is ServerPlayer) return InteractionResult.SUCCESS
         val chest = level.getBlockEntity(pos) as? ParachestBlockEntity ?: return InteractionResult.PASS
-        if (!ChestBlock.isChestBlockedAt(level, pos)) CargoMenu.open(player, name, chest.hold) { Container.stillValidBlockEntity(chest, it) }
+        val above = pos.above()
+        val blocked = level.getBlockState(above).isFaceSturdy(level, above, Direction.DOWN) ||
+            level.getEntitiesOfClass(Cat::class.java, AABB(above)).any { it.isInSittingPose }
+        if (!blocked) CargoMenu.open(player, name, chest.hold) { Container.stillValidBlockEntity(chest, it) }
         return InteractionResult.CONSUME
     }
 

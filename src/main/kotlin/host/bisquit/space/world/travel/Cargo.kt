@@ -53,7 +53,7 @@ class CargoHold(private val changed: () -> Unit = {}, private val viewers: (Int)
     fun copyFrom(other: CargoHold) {
         items = container(other.items.containerSize)
         other.items.items.forEachIndexed { slot, stack -> items.setItem(slot, stack.copy()) }
-        fuel.fluid = other.fuel.fluid.copy()
+        fuel.fluid = other.fuel.fluid.copyWithAmount(other.fuel.fluidAmount.coerceAtMost(CAPACITY))
     }
 
     /** Fills a fuel canister in the last slot from the tank, as 1.12 did every tick. */
