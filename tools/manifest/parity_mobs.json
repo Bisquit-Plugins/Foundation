@@ -819,7 +819,7 @@
       "BaseHangar"
     ],
     "result": "open",
-    "notes": "Fixed control-room entrance from dark slab to asteroid decoration. Compared multiblocks, power/fluid/crafting/brewing/cargo/schematic contents and deterministic counts. Legacy store cargo loaders lock slots 1-14 and clear them on breaking; logistics/CargoMachine.kt and logistics/LogisticsMenu.kt lack this lock. Those files are outside the allowed packages."
+    "notes": "Fixed control-room entrance from dark slab to asteroid decoration. Compared multiblocks, power/fluid/crafting/brewing/cargo/schematic contents and deterministic counts. Legacy store cargo loaders lock slots 1-14 and clear them on breaking; logistics/CargoMachine.kt, machine/MachineMenu.kt and machine/MachineBlock.kt lack this lock. Those files are outside the allowed packages."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/world/settlement/BaseRoomContents.kt",
@@ -917,5 +917,71 @@
     ],
     "result": "same",
     "notes": "Compared probe menu registration, 176x133 screen, six slots and inventory positions. No entity renderer changes."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/spawning/Meteor.kt",
+    "old": [
+      "EntityMeteor",
+      "EntityAdvMeteor"
+    ],
+    "result": "fixed",
+    "notes": "Restored projectile classification of the direct impact damage rather than explosion damage. Compared 0.04 gravity, collision, 6 normal/12 hard direct damage, size/3+2 natural blast and size/2+2 rain blast, block placement and bounds. Exhaustive hardMode search found only these meteor reads and EntityMeteorChunk's velocity*1.6/3.2, already applied in gadget/MeteorChunk.kt."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/spawning/Spawning.kt",
+    "old": [
+      "GCPlayerHandler",
+      "BodiesRegistry",
+      "BiomeGenBaseGC",
+      "BiomeAsteroids",
+      "WE_Biome",
+      "WE_BaseBiome",
+      "ACBiome",
+      "ACBiomeGen",
+      "Barnarda_C_Beach",
+      "Barnarda_C_DeepOcean",
+      "Barnarda_C_Dunes",
+      "Barnarda_C_Forest",
+      "Barnarda_C_Ocean",
+      "Barnarda_C_Jungle",
+      "Barnarda_C_Mountains",
+      "Barnarda_C_Plains",
+      "Barnarda_C_River",
+      "Barnarda_C_SnowPlains",
+      "Barnarda_C_Swampland",
+      "Enceladus_Mountains",
+      "Enceladus_Plains",
+      "Enceladus_Ravine",
+      "Europa_HillPlains",
+      "Europa_Plains",
+      "Europa_Ravine",
+      "Europa_Spikes",
+      "Mars_High_Plains",
+      "Mars_Mountains",
+      "Mars_Plains",
+      "BiomeMoon",
+      "BiomeFlatMoon",
+      "Proxima_B_Beach",
+      "Proxima_B_Ice_Plains",
+      "Proxima_B_Mountains",
+      "Proxima_B_Ocean",
+      "Triton_Mountains",
+      "Triton_Plains",
+      "BiomeVenus",
+      "BiomeGenFlatVenus",
+      "BiomeGenVenusMountain",
+      "BiomeGenVenusValley"
+    ],
+    "result": "fixed",
+    "notes": "Restored Barnarda C jungle ocelots to hostile spawn selection, retaining their creature classification for the cap. Compared every biome spawn weight and group range in spawns.json to its source and modifier, including empty biomes; no numeric differences. Asteroid challenge endermen already added by admin/AdminRules.kt. Natural meteors retain both per-player rolls, nearest-player rule, sizes, rates, altitude, directions and view-distance clamp."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/spawning/client/MeteorClient.kt",
+    "old": [
+      "ModelMeteor",
+      "RenderMeteor"
+    ],
+    "result": "by_design",
+    "notes": "Model and renderer parity belongs to the visual agent and is excluded from edits."
   }
 ]
