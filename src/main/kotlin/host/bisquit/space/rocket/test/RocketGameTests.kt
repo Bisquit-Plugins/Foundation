@@ -1,6 +1,7 @@
 package host.bisquit.space.rocket.test
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.rocket.LandingPadBlockEntity
 import host.bisquit.space.rocket.PadKind
@@ -35,6 +36,26 @@ import java.util.function.Consumer
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object RocketGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun tierSixSublightAppliesBothLegacySpeedMultipliers(helper: GameTestHelper) {
+        fun rocket(engine: host.bisquit.space.rocket.RocketEngine): RocketEntity {
+            val rocket = requireNotNull(RocketFeature.rocket.get().create(helper.level))
+            rocket.load(ItemStack(item("rocket_tier_6")).apply { set(RocketFeature.engine, engine) })
+            fuel(rocket, 1000)
+            val tag = net.minecraft.nbt.CompoundTag()
+            rocket.saveWithoutId(tag)
+            tag.putInt("TimeSinceLaunch", 1000)
+            rocket.load(tag)
+            return rocket
+        }
+        val fuel = rocket(host.bisquit.space.rocket.RocketEngine.FUEL_ENGINE).flightMotion().y
+        val sublight = rocket(host.bisquit.space.rocket.RocketEngine.SUBLIGHT_ENGINE).flightMotion().y
+        helper.assertTrue(kotlin.math.abs(sublight / fuel - 25.0) < 0.00001, "Tier 6 sublight top speed must be 25 times fuel speed: $sublight / $fuel")
+        helper.assertTrue(kotlin.math.abs(rocket(host.bisquit.space.rocket.RocketEngine.ION_ENGINE).flightMotion().y - fuel) < 0.00001, "Tier 6 only multiplies sublight speed")
+        helper.succeed()
+    }
+
     private const val EMPTY = "empty"
 
     private fun item(id: String) = BuiltInRegistries.ITEM.get(BisquitSpace.id(id))

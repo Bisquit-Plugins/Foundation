@@ -11,6 +11,13 @@ import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.inputSlot
 import host.bisquit.space.machine.outputSlot
 import net.minecraft.core.BlockPos
+import net.minecraft.core.HolderLookup
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.util.Mth
+import net.minecraft.world.entity.ExperienceOrb
+import net.minecraft.world.item.crafting.AbstractCookingRecipe
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -26,13 +33,13 @@ object Furnaces : MachineFamily() {
     val ELECTRIC_FURNACE_MENU = menu<ElectricFurnaceBlockEntity>("electric_furnace") { furnaceSlots() }
     val ARC_FURNACE_MENU = menu<ElectricFurnaceBlockEntity>("electric_arc_furnace") {
         furnaceSlots()
-        slot(3, 127, 25)
+        slot(3, 127, 25) { player, stack -> machine.takeOutput(player, stack) }
     }
 
     private fun MachineMenu<ElectricFurnaceBlockEntity>.furnaceSlots() {
         slot(0, 8, 49)
         slot(1, 56, 25)
-        slot(2, 109, 25)
+        slot(2, 109, 25) { player, stack -> machine.takeOutput(player, stack) }
         playerInventory()
     }
 }
@@ -57,6 +64,7 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
     var processTime by saved(if (arc) PROCESS_TIME / 2 else PROCESS_TIME)
 
     private val smelting = RecipeManager.createCheck(RecipeType.SMELTING)
+    private val recipesUsed = mutableMapOf<ResourceLocation, Int>()
 
     override fun shouldUseEnergy() = canProcess()
 
@@ -68,6 +76,9 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
         if (hasEnoughEnergyToRun) {
             if (arc) processTime = PROCESS_TIME / 2 / energy.poweredByTier
             if (++progress >= processTime) {
+                level?.let { smelting.getRecipeFor(SingleRecipeInput(inventory[1]), it).ifPresent { recipe ->
+                    recipesUsed.merge(recipe.id(), 1, Int::plus)
+                } }
                 inventory.output(outputs, result(inventory[1]))
                 inventory.extractItem(1, 1, false)
                 progress = 0
@@ -78,6 +89,37 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
     }
 
     private fun canProcess() = result(inventory[1]).let { !it.isEmpty && inventory.fits(outputs, it) }
+
+    fun takeOutput(player: net.minecraft.world.entity.player.Player, stack: ItemStack) {
+        if (player !is ServerPlayer) return
+        val level = player.serverLevel()
+        val recipes = recipesUsed.mapNotNull { (id, count) ->
+            val recipe = level.recipeManager.byKey(id).orElse(null) ?: return@mapNotNull null
+            val cooking = recipe.value() as? AbstractCookingRecipe ?: return@mapNotNull null
+            val exact = count * cooking.experience
+            val amount = Mth.floor(exact) + if (level.random.nextFloat() < Mth.frac(exact)) 1 else 0
+            ExperienceOrb.award(level, player.position(), amount)
+            recipe
+        }
+        player.awardRecipes(recipes)
+        recipes.forEach { player.triggerRecipeCrafted(it, listOf(inventory[1])) }
+        recipesUsed.clear()
+        stack.onCraftedBy(level, player, stack.count)
+        net.neoforged.neoforge.event.EventHooks.firePlayerSmeltedEvent(player, stack)
+        setChanged()
+    }
+
+    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.saveAdditional(tag, registries)
+        tag.put("RecipesUsed", CompoundTag().apply { recipesUsed.forEach { (id, count) -> putInt(id.toString(), count) } })
+    }
+
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.loadAdditional(tag, registries)
+        recipesUsed.clear()
+        val recipes = tag.getCompound("RecipesUsed")
+        recipes.allKeys.forEach { id -> ResourceLocation.tryParse(id)?.let { recipesUsed[it] = recipes.getInt(id) } }
+    }
 
     private fun result(input: ItemStack): ItemStack {
         val level = level ?: return ItemStack.EMPTY

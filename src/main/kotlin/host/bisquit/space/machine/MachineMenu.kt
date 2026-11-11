@@ -48,9 +48,14 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
         machine.energy?.let { track(it::stored) }
     }
 
-    fun slot(index: Int, x: Int, y: Int) {
+    fun slot(index: Int, x: Int, y: Int, taken: ((Player, ItemStack) -> Unit)? = null) {
         machineSlots += slots.size
-        addSlot(SlotItemHandler(checkNotNull(machine.inventory) { "${machine.javaClass.simpleName} has no inventory" }, index, x, y))
+        addSlot(object : SlotItemHandler(checkNotNull(machine.inventory) { "${machine.javaClass.simpleName} has no inventory" }, index, x, y) {
+            override fun onTake(player: Player, stack: ItemStack) {
+                taken?.invoke(player, stack)
+                super.onTake(player, stack)
+            }
+        })
     }
 
     /** A grid of machine slots, numbered row by row from [first]. */
@@ -105,7 +110,7 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
         }
         if (stack.count == original.count) return ItemStack.EMPTY
         if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
-        slot.onTake(player, stack)
+        slot.onTake(player, original.copyWithCount(original.count - stack.count))
         return original
     }
 

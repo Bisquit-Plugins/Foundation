@@ -42,6 +42,16 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object GapsGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun galacticraftItemsUseSpaceRarity(helper: GameTestHelper) {
+        for (id in listOf("oxygen_mask", "tier_3_rocket", "coal_generator")) {
+            val stack = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id)))
+            helper.assertTrue(stack.rarity == SpaceRarity.SPACE, "$id must have the Space rarity")
+        }
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun reachableContentAlreadyHasRegistrationsAndLoot(helper: GameTestHelper) {
         for (id in listOf("dehydrated_apple", "dehydrated_carrot", "dehydrated_melon", "dehydrated_potato", "pluto_subgrunt")) {
             helper.assertTrue(BuiltInRegistries.ITEM.containsKey(BisquitSpace.id(id)), "Missing legacy content $id")

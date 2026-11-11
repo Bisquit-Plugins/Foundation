@@ -12,6 +12,7 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.MenuProvider
 import net.minecraft.world.entity.player.Inventory
@@ -75,6 +76,10 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     internal val fields = mutableListOf<MachineField<*>>()
     var disabled by saved(false)
+    private var configuredPowerInput by saved(-1)
+    private var configuredPowerOutput by saved(-1)
+    val powerInputFace get() = Face.entries.getOrNull(configuredPowerInput) ?: energyInput
+    val powerOutputFace get() = Face.entries.getOrNull(configuredPowerOutput) ?: energyOutput
     var hasEnoughEnergyToRun = false
         private set
     protected var ticks = 0L
@@ -157,7 +162,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     private fun pushEnergy() {
         val buffer = energy ?: return
         val level = level as? ServerLevel ?: return
-        val side = energyOutput?.of(facing) ?: return
+        val side = powerOutputFace?.of(facing) ?: return
         val target = worldPosition.relative(side)
         val cache = output?.takeIf { it.pos() == target }
             ?: BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, level, target, side.opposite).also { output = it }
@@ -203,13 +208,33 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         disableCooldown = 10
     }
 
+    /** Cycles the three horizontal faces in the same order as the wrench's side configuration. */
+    fun cyclePowerSides() {
+        fun Face.next() = when (this) { Face.LEFT -> Face.BACK; Face.BACK -> Face.RIGHT; Face.RIGHT -> Face.LEFT; Face.TOP -> Face.BOTTOM; else -> Face.TOP }
+        fun Face.prior() = when (this) { Face.LEFT -> Face.RIGHT; Face.BACK -> Face.LEFT; Face.RIGHT -> Face.BACK; Face.TOP -> Face.BOTTOM; else -> Face.TOP }
+        val input = powerInputFace
+        val output = powerOutputFace
+        when {
+            input != null && output != null -> {
+                if (output != input.next()) configuredPowerInput = input.next().ordinal
+                configuredPowerOutput = input.prior().ordinal
+            }
+            input != null -> configuredPowerInput = input.next().ordinal
+            output != null -> configuredPowerOutput = output.next().ordinal
+            else -> return
+        }
+        setChanged()
+        level?.invalidateCapabilities(worldPosition)
+        level?.sendBlockUpdated(worldPosition, blockState, blockState, 2)
+    }
+
     /** The FE capability on [side]: the input or output view on the power sides, the whole buffer with no side. */
     fun energyFor(side: Direction?): IEnergyStorage? {
         val buffer = energy ?: return null
         return when (side) {
             null -> buffer
-            energyInput?.of(facing) -> buffer.input
-            energyOutput?.of(facing) -> buffer.output
+            powerInputFace?.of(facing) -> buffer.input
+            powerOutputFace?.of(facing) -> buffer.output
             else -> null
         }
     }
@@ -235,6 +260,9 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     }
 
     override fun getDisplayName(): Component = blockState.block.name
+
+    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
 
     override fun createMenu(id: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu? =
         menuType?.open(id, playerInventory, this)

@@ -1,5 +1,12 @@
 [
   {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/CanisterRecipes.java",
+    "kind": "custom",
+    "result": "oxygen tank with dynamic damage and liquid oxygen canister remainder",
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/oxygen_refill.json"
+  },
+  {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/air_fan.json",
     "kind": "shaped",
     "result": "galacticraftcore:air_fan:0",

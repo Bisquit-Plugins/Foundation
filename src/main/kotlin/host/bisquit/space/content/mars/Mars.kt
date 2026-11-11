@@ -4,7 +4,7 @@ import host.bisquit.space.core.registry.ContentModule
 import host.bisquit.space.core.registry.Tab
 import host.bisquit.space.core.registry.ToolLevel
 import net.minecraft.world.item.BlockItem
-import net.minecraft.world.item.Rarity
+import host.bisquit.space.core.registry.SpaceRarity
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
@@ -12,7 +12,7 @@ import net.minecraft.world.level.material.MapColor
 
 abstract class MarsBlockModule(name: String) : ContentModule(name) {
     protected fun <T : Block> marsBlock(id: String, tab: Tab = Tab.BLOCKS, factory: () -> T) =
-        block(id, tab, { block, properties -> BlockItem(block, properties.rarity(Rarity.RARE)) }, factory)
+        block(id, tab, { block, properties -> BlockItem(block, properties.rarity(SpaceRarity.SPACE)) }, factory)
 
     protected fun marsBlock(id: String, properties: Properties) = marsBlock(id) { Block(properties) }
 }

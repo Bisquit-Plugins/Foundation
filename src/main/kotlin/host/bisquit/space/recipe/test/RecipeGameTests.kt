@@ -17,6 +17,40 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object RecipeGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun liquidOxygenRefillRetainsTheLegacyRemainder(helper: GameTestHelper) {
+        val recipe = helper.level.recipeManager.byKey(BisquitSpace.id("oxygen_refill")).orElseThrow().value() as host.bisquit.space.recipe.OxygenRefillRecipe
+        fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id)))
+        fun check(amount: Int, damage: Int, resultDamage: Int, remainder: Int) {
+            val handler = host.bisquit.space.fluid.CanisterItem.Handler(stack("liquid_oxygen_canister"))
+            handler.drain(1000 - amount, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)
+            val supply = handler.container
+            val tank = stack("heavy_oxygen_tank").apply { damageValue = damage }
+            val input = CraftingInput.of(2, 1, listOf(supply, tank))
+            helper.assertTrue(recipe.matches(input, helper.level), "LOX and a depleted tank must match")
+            val result = recipe.assemble(input, helper.level.registryAccess())
+            helper.assertTrue(result.`is`(tank.item) && result.damageValue == resultDamage && tank.damageValue == damage, "Refill must copy and fill the tank with legacy rounding")
+            val left = recipe.getRemainingItems(input)[0]
+            helper.assertTrue(left.getOrDefault(host.bisquit.space.fluid.CanisterItem.CONTENTS, net.neoforged.neoforge.fluids.SimpleFluidContent.EMPTY).amount == remainder,
+                "Refill must return $remainder mB of LOX")
+            if (remainder == 0) helper.assertTrue(left.`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("oil_canister"))), "Exhausted LOX must return an empty canister")
+            helper.assertTrue(supply.getOrDefault(host.bisquit.space.fluid.CanisterItem.CONTENTS, net.neoforged.neoforge.fluids.SimpleFluidContent.EMPTY).amount == amount, "Recipe preview must not consume LOX")
+        }
+        check(1000, 2700, 0, 750)
+        check(250, 2700, 0, 0)
+        check(100, 2700, 1620, 0)
+        check(1000, 1, 0, 1000)
+        val infinite = stack("infinite_oxygen")
+        val input = CraftingInput.of(2, 1, listOf(infinite, stack("heavy_oxygen_tank").apply { damageValue = 2700 }))
+        helper.assertTrue(recipe.matches(input, helper.level) && recipe.assemble(input, helper.level.registryAccess()).damageValue == 0,
+            "Infinite oxygen also refills a tank")
+        helper.assertTrue(ItemStack.matches(recipe.getRemainingItems(input)[0], infinite), "Infinite oxygen must be returned unchanged")
+        val full = CraftingInput.of(2, 1, listOf(infinite, stack("heavy_oxygen_tank")))
+        helper.assertFalse(recipe.matches(full, helper.level), "A full tank must not match")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun everyConvertedRecipeLoads(helper: GameTestHelper) {
         val manager = helper.level.recipeManager
         val missing = convertedRecipeIds.filter { manager.byKey(BisquitSpace.id(it)).isEmpty }

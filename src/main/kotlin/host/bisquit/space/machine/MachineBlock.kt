@@ -48,7 +48,8 @@ open class MachineBlock(properties: Properties, private val entity: Supplier<out
     ): ItemInteractionResult {
         if (!isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         if (!level.isClientSide) {
-            level.setBlockAndUpdate(pos, state.rotate(Rotation.CLOCKWISE_90))
+            if (player.isShiftKeyDown) (level.getBlockEntity(pos) as? MachineBlockEntity)?.cyclePowerSides()
+            else level.setBlockAndUpdate(pos, state.rotate(Rotation.CLOCKWISE_90))
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand))
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide)

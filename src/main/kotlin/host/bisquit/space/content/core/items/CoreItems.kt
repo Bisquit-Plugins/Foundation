@@ -17,7 +17,7 @@ import net.minecraft.world.item.HoeItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.PickaxeItem
-import net.minecraft.world.item.Rarity
+import host.bisquit.space.core.registry.SpaceRarity
 import net.minecraft.world.item.ShovelItem
 import net.minecraft.world.item.SwordItem
 import net.minecraft.world.item.crafting.Ingredient
@@ -141,8 +141,8 @@ object CoreItems : ContentModule("core_items") {
     val OIL_BUCKET = item("oil_bucket") { net.minecraft.world.item.BucketItem(host.bisquit.space.fluid.SpaceFluids.OIL.source.get(), properties().stacksTo(1).craftRemainder(Items.BUCKET)) }
     val FUEL_BUCKET = item("fuel_bucket") { net.minecraft.world.item.BucketItem(host.bisquit.space.fluid.SpaceFluids.FUEL.source.get(), properties().stacksTo(1).craftRemainder(Items.BUCKET)) }
     val BATTERY = item("battery") { BatteryItem(properties().stacksTo(4)) }
-    val INFINITE_BATTERY = item("infinite_battery", properties().durability(100)
-        .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true))
+    val INFINITE_BATTERY = item("infinite_battery") { host.bisquit.space.energy.InfiniteBatteryItem(properties()
+        .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)) }
     val METEOR_CHUNK = item("meteor_chunk") { host.bisquit.space.gadget.MeteorChunkItem(properties().stacksTo(16), false) }
     val HOT_METEOR_CHUNK = item("hot_meteor_chunk") { host.bisquit.space.gadget.MeteorChunkItem(properties().stacksTo(16), true) }
     val TIER_1_DUNGEON_KEY = item("tier_1_dungeon_key", properties().stacksTo(1))
@@ -178,7 +178,7 @@ object CoreItems : ContentModule("core_items") {
     val CYAN_PARACHUTE = item("cyan_parachute", properties().stacksTo(1), Tab.GEAR)
     val YELLOW_PARACHUTE = item("yellow_parachute", properties().stacksTo(1), Tab.GEAR)
 
-    private fun properties() = Item.Properties().rarity(Rarity.RARE)
+    private fun properties() = Item.Properties().rarity(SpaceRarity.SPACE)
 
     private fun food(id: String, nutrition: Int, saturation: Float, canned: Boolean = false) = item(id) {
         val food = FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation)

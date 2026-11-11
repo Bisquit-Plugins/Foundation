@@ -102,7 +102,7 @@ class SealerScreen(menu: MachineMenu<OxygenSealer>, inventory: Inventory, title:
     init {
         batteryInfo(33, 22)
         info(9, 21, 18, 18) { listOf(gui("oxygen.supply_slot.0"), gui("oxygen.supply_slot.1")) }
-        disableButton(40, 86, 96, 20) { gui(if (machine.disabled) "oxygen.enable_seal" else "oxygen.disable_seal") }
+        disableButton(50, 91, 76, 20) { gui(if (machine.disabled) "oxygen.enable_seal" else "oxygen.disable_seal") }
         info(55, 21, 18, 18) { listOf(gui("oxygen.thermal_slot.0"), gui("oxygen.thermal_slot.1"), gui("oxygen.thermal_slot.2")) }
     }
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
