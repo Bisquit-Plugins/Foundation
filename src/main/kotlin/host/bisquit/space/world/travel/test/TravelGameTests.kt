@@ -215,7 +215,10 @@ object TravelGameTests {
         PlayerGear.inventory(player)[GearSlot.PARACHUTE] = ItemStack(item("parachute"))
         val rocket = launch(helper, player)
         helper.startSequence()
-            .thenWaitUntil { helper.assertTrue(rocket.phase == RocketEntity.Phase.EXITED, "The rocket must reach space") }
+            .thenWaitUntil {
+                helper.assertTrue(rocket.phase == RocketEntity.Phase.EXITED && player.uuid in CelestialMap.offers,
+                    "The rocket must reach space and the server must offer its travel map")
+            }
             .thenExecute {
                 repeat(2) { host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
                     host.bisquit.space.map.ChooseDestinationPayload(CelestialBodies.OVERWORLD, null)) }
