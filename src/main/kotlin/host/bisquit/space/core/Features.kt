@@ -1,5 +1,9 @@
 package host.bisquit.space.core
 
+import host.bisquit.space.race.RaceFeature
+import host.bisquit.space.display.DisplayFeature
+import host.bisquit.space.admin.AdminFeature
+import host.bisquit.space.suit.SuitFeature
 import host.bisquit.space.gadget.GadgetFeature
 import host.bisquit.space.miner.MinerFeature
 import host.bisquit.space.utility.UtilityFeature
@@ -35,5 +39,6 @@ object Features {
         SkyFeature, VehicleFeature, DungeonFeature, ProgressFeature,
         CraftingFeature, PowerFeature, GsMachineFeature, RefiningFeature, LogisticsFeature,
         GadgetFeature, MinerFeature, UtilityFeature, BeamFeature,
+        RaceFeature, DisplayFeature, AdminFeature, SuitFeature,
     )
 }
