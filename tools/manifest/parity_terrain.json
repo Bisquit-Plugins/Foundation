@@ -3830,6 +3830,207 @@
       },
       "result": "fixed",
       "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
+    },
+    {
+      "body": "tauceti_f",
+      "old_provider": "WorldProviderTauCeti_F_WE",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 61.6923828125,
+          "min": 36,
+          "max": 92,
+          "quartiles": [
+            49.0,
+            61.0,
+            74.0
+          ],
+          "p95": 86.0,
+          "slopes": {
+            "mean": 1.7473544973544974,
+            "min": 0,
+            "max": 17,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 5.0
+          },
+          "biomes": {
+            "tauceti_f_algae_forest": 0.20654296875,
+            "tauceti_f_deep_ocean": 0.24698893229166666,
+            "tauceti_f_ocean": 0.40771484375,
+            "tauceti_f_shelf": 0.13875325520833334
+          }
+        },
+        "new": {
+          "mean": 63.973225911458336,
+          "min": 36,
+          "max": 92,
+          "quartiles": [
+            54.0,
+            65.0,
+            76.0
+          ],
+          "p95": 86.0,
+          "slopes": {
+            "mean": 1.7738921957671958,
+            "min": 0,
+            "max": 17,
+            "quartiles": [
+              1.0,
+              1.0,
+              2.0
+            ],
+            "p95": 5.0
+          },
+          "biomes": {
+            "tauceti_f_algae_forest": 0.244140625,
+            "tauceti_f_deep_ocean": 0.18758138020833334,
+            "tauceti_f_ocean": 0.407958984375,
+            "tauceti_f_shelf": 0.16031901041666666
+          }
+        },
+        "mean_absolute_difference": 16.548583984375,
+        "largest_difference": 52,
+        "differing_columns": 11965,
+        "biome_agreement": 0.3687337239583333,
+        "largest_biome_share_difference": 0.059407552083333315
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 61.6923828125,
+          "min": 36,
+          "max": 92,
+          "quartiles": [
+            49.0,
+            61.0,
+            74.0
+          ],
+          "p95": 86.0,
+          "slopes": {
+            "mean": 1.7473544973544974,
+            "min": 0,
+            "max": 17,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 5.0
+          },
+          "biomes": {
+            "tauceti_f_algae_forest": 0.20654296875,
+            "tauceti_f_deep_ocean": 0.24698893229166666,
+            "tauceti_f_ocean": 0.40771484375,
+            "tauceti_f_shelf": 0.13875325520833334
+          }
+        },
+        "new": {
+          "mean": 61.6923828125,
+          "min": 36,
+          "max": 92,
+          "quartiles": [
+            49.0,
+            61.0,
+            74.0
+          ],
+          "p95": 86.0,
+          "slopes": {
+            "mean": 1.7473544973544974,
+            "min": 0,
+            "max": 17,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 5.0
+          },
+          "biomes": {
+            "tauceti_f_algae_forest": 0.20654296875,
+            "tauceti_f_deep_ocean": 0.24698893229166666,
+            "tauceti_f_ocean": 0.40771484375,
+            "tauceti_f_shelf": 0.13875325520833334
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 61.6923828125,
+            "min": 36,
+            "max": 92,
+            "quartiles": [
+              49.0,
+              61.0,
+              74.0
+            ],
+            "p95": 86.0,
+            "slopes": {
+              "mean": 1.7473544973544974,
+              "min": 0,
+              "max": 17,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 5.0
+            },
+            "biomes": {
+              "tauceti_f_algae_forest": 0.20654296875,
+              "tauceti_f_deep_ocean": 0.24698893229166666,
+              "tauceti_f_ocean": 0.40771484375,
+              "tauceti_f_shelf": 0.13875325520833334
+            }
+          },
+          "new": {
+            "mean": 61.6923828125,
+            "min": 36,
+            "max": 92,
+            "quartiles": [
+              49.0,
+              61.0,
+              74.0
+            ],
+            "p95": 86.0,
+            "slopes": {
+              "mean": 1.7473544973544974,
+              "min": 0,
+              "max": 17,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 5.0
+            },
+            "biomes": {
+              "tauceti_f_algae_forest": 0.20654296875,
+              "tauceti_f_deep_ocean": 0.24698893229166666,
+              "tauceti_f_ocean": 0.40771484375,
+              "tauceti_f_shelf": 0.13875325520833334
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
     }
   ]
 }
