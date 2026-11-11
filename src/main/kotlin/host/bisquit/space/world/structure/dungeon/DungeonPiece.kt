@@ -68,6 +68,7 @@ abstract class DungeonPiece(val configuration: DungeonConfiguration, val room: D
         put(level, clip, state, sx / 2, y, sz / 2)
         val seed = random.nextLong()
         val pos = position(sx / 2, y, sz / 2)
+        if (treasure && clip.isInside(pos)) (level.getBlockEntity(pos) as? host.bisquit.space.dungeon.DungeonChestBlockEntity)?.prepareLoot(seed)
         if (!treasure && clip.isInside(pos)) (level.getBlockEntity(pos) as? ChestBlockEntity)?.setLootTable(
             ResourceKey.create(Registries.LOOT_TABLE, configuration.contents.loot), seed,
         )

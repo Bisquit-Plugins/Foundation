@@ -28,6 +28,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
     var bossId: UUID? = null
         private set
     private var bossPos: BlockPos? = null
+    private var lastOccupied = false
     var cooldownUntil = 0L
         private set
 
@@ -45,14 +46,19 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
     fun serverTick() {
         val server = level as? ServerLevel ?: return
         suppressMobs(server)
-        val occupied = server.getEntitiesOfClass(Player::class.java, roomBounds).any { it.isAlive && !it.isSpectator }
+        val occupied = server.getEntitiesOfClass(Player::class.java, roomBounds).isNotEmpty()
+        val entered = occupied && !lastOccupied
+        if (lastOccupied != occupied) {
+            lastOccupied = occupied
+            setChanged()
+        }
         val active = bossId?.let { server.getEntity(it) as? Boss }
         if (active != null && !active.isRemoved) {
             if (bossPos != active.blockPosition()) {
                 bossPos = active.blockPosition()
                 setChanged()
             }
-            if (active.isAlive && !occupied) active.discard()
+            if (active.isAlive && !occupied) active.abandonRoom()
             return
         }
         if (bossId != null && bossPos?.let { !server.hasChunkAt(it) || !server.areEntitiesLoaded(ChunkPos.asLong(it)) } == true) return
@@ -67,7 +73,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
             track(existing)
             return
         }
-        if (!occupied || System.currentTimeMillis() < cooldownUntil) return
+        if (!entered || System.currentTimeMillis() < cooldownUntil) return
         val boss = tier.bossType.create(server) as? Boss ?: return
         boss.setPos(worldPosition.x + 0.5, worldPosition.y + 1.0, worldPosition.z + 0.5)
         boss.linkSpawner(worldPosition)
@@ -94,8 +100,9 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
     override fun bossDefeated(boss: Boss, treasure: ItemStack) {
         if (boss.uuid != bossId) return
         val chest = chestPos?.let { level?.getBlockEntity(it) as? DungeonChestBlockEntity }
-        if (chest != null && chest.tier == tier) chest.receiveTreasure(treasure)
-        else if (!treasure.isEmpty) boss.spawnAtLocation(treasure.copy(), 0.5f)
+            ?.takeIf { it.tier == tier }
+            ?: DungeonChestBlockEntity.findClosest(boss, tier.number)
+        chest?.receiveTreasure(treasure)
         bossId = null
         bossPos = null
         cooldownUntil = System.currentTimeMillis() + COOLDOWN_MILLIS
@@ -121,6 +128,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         bossId?.let { tag.putUUID("Boss", it) }
         bossPos?.let { tag.putLong("BossPos", it.asLong()) }
         tag.putLong("CooldownUntil", cooldownUntil)
+        tag.putBoolean("LastOccupied", lastOccupied)
     }
 
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
@@ -131,6 +139,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         bossId = if (tag.hasUUID("Boss")) tag.getUUID("Boss") else null
         bossPos = if (tag.contains("BossPos")) BlockPos.of(tag.getLong("BossPos")) else null
         cooldownUntil = tag.getLong("CooldownUntil")
+        lastOccupied = tag.getBoolean("LastOccupied")
     }
 
     companion object {

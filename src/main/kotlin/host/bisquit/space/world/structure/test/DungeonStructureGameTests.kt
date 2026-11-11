@@ -8,6 +8,7 @@ import host.bisquit.space.dungeon.DungeonChestBlockEntity
 import host.bisquit.space.dungeon.DungeonSpawnerBlockEntity
 import host.bisquit.space.dungeon.DungeonTier
 import host.bisquit.space.world.structure.dungeon.BossRoomPiece
+import host.bisquit.space.world.structure.dungeon.BossStyle
 import host.bisquit.space.world.structure.dungeon.DungeonConfiguration
 import host.bisquit.space.world.structure.dungeon.DungeonLayout
 import host.bisquit.space.world.structure.dungeon.DungeonPieceKind
@@ -105,7 +106,12 @@ object DungeonStructureGameTests {
 
         val mobRoom = DungeonRoom(DungeonPieceKind.SPAWNER, origin.x + 1, origin.y + 9, origin.z + 9, 6, 6, 6, Direction.SOUTH)
         DungeonStructures.piece(configuration, mobRoom).generate(helper.level, RandomSource.create(seed), clip)
-        for (pos in listOf(BlockPos(mobRoom.x + 1, mobRoom.y, mobRoom.z + 1), BlockPos(mobRoom.x + 5, mobRoom.y, mobRoom.z + 5))) {
+        val firstSpawner = BlockPos(mobRoom.x + 1, mobRoom.y, mobRoom.z + 1)
+        val secondSpawner = BlockPos(mobRoom.x + 5, mobRoom.y, mobRoom.z + 5)
+        val spawnerPositions = if (configuration.boss.style == BossStyle.WEB_DOME) listOf(firstSpawner) else listOf(firstSpawner, secondSpawner)
+        if (configuration.boss.style == BossStyle.WEB_DOME) helper.assertTrue(helper.level.getBlockEntity(secondSpawner) !is SpawnerBlockEntity,
+            "Venus writes its two spawner choices into the same corner")
+        for (pos in spawnerPositions) {
             val mobSpawner = helper.level.getBlockEntity(pos) as? SpawnerBlockEntity
             val saved = mobSpawner?.saveWithoutMetadata(helper.level.registryAccess())
             val mob = saved?.getCompound("SpawnData")?.getCompound("entity")?.getString("id")

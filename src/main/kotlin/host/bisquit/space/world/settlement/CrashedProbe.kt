@@ -2,6 +2,7 @@ package host.bisquit.space.world.settlement
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.block.FacingBlock
+import host.bisquit.space.machine.holdsEnergy
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
@@ -97,7 +98,13 @@ class CrashedProbeMenu(id: Int, inventory: Inventory, private val container: net
         if (!slot.hasItem() || !slot.mayPickup(player)) return ItemStack.EMPTY
         val stack = slot.item
         val copy = stack.copy()
-        if (!(if (index < 6) moveItemStackTo(stack, 6, 42, true) else moveItemStackTo(stack, 0, 6, false))) return ItemStack.EMPTY
+        val moved = when {
+            index == 0 -> moveItemStackTo(stack, 6, 42, true)
+            holdsEnergy(stack) -> moveItemStackTo(stack, 0, 1, false)
+            index < 33 -> moveItemStackTo(stack, 33, 42, false)
+            else -> moveItemStackTo(stack, 6, 33, false)
+        }
+        if (!moved || stack.count == copy.count) return ItemStack.EMPTY
         if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
         slot.onTake(player, stack)
         return copy

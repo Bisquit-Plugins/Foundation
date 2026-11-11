@@ -20,6 +20,21 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries
 object SpawningGameTests {
     @GameTest(template = "empty")
     @JvmStatic
+    fun jungleOcelotsCompeteWithHostileSpawns(helper: GameTestHelper) {
+        val entry = net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.OCELOT, 2, 1, 1)
+        val creatures = net.neoforged.neoforge.event.level.LevelEvent.PotentialSpawns(helper.level,
+            net.minecraft.world.entity.MobCategory.CREATURE, helper.absolutePos(BlockPos(4, 2, 4)), net.minecraft.util.random.WeightedRandomList.create(entry))
+        Spawning.jungleSpawns(creatures)
+        helper.assertTrue(creatures.spawnerDataList.isEmpty(), "Jungle ocelots must not participate in passive spawn selection")
+        val monsters = net.neoforged.neoforge.event.level.LevelEvent.PotentialSpawns(helper.level,
+            net.minecraft.world.entity.MobCategory.MONSTER, helper.absolutePos(BlockPos(4, 2, 4)), net.minecraft.util.random.WeightedRandomList.create())
+        Spawning.jungleSpawns(monsters)
+        helper.assertTrue(monsters.spawnerDataList.single().type == net.minecraft.world.entity.EntityType.OCELOT, "Jungle ocelots must participate in hostile spawn selection")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
     fun modifiersReferenceRegisteredBiomesAndEntities(helper: GameTestHelper) {
         val registries = helper.level.registryAccess()
         val biomes = registries.registryOrThrow(Registries.BIOME)

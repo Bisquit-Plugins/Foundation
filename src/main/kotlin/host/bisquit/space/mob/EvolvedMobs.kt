@@ -1,12 +1,14 @@
 package host.bisquit.space.mob
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.space.celestialBody
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.world.Difficulty
 import net.minecraft.world.DifficultyInstance
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.MobSpawnType
 import net.minecraft.world.entity.SpawnGroupData
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
@@ -27,8 +29,16 @@ internal val Level.mobDifficulty: Int
         else -> 0
     }
 
+internal fun LivingEntity.evolvedJumpPower(base: Double, minimum: Double): Float {
+    val gravity = level().celestialBody?.value()?.environment?.gravity?.toDouble() ?: 1.0
+    val factor = kotlin.math.sqrt(1.0 / gravity).coerceIn(0.75, 2.5)
+    return (base / factor).coerceAtLeast(minimum).toFloat() + jumpBoostPower
+}
+
 class EvolvedZombie(type: EntityType<out EvolvedZombie>, level: Level) : Zombie(type, level), Breathless {
     override val canBreatheWithoutOxygen = true
+    override fun convertsInWater() = false
+    override fun getJumpPower() = evolvedJumpPower(0.48, 0.24)
 
     init {
         val difficulty = level.mobDifficulty
@@ -44,6 +54,7 @@ class EvolvedZombie(type: EntityType<out EvolvedZombie>, level: Level) : Zombie(
 
 class EvolvedSkeleton(type: EntityType<out EvolvedSkeleton>, level: Level) : Skeleton(type, level), Breathless {
     override val canBreatheWithoutOxygen = true
+    override fun getJumpPower() = evolvedJumpPower(0.45, 0.24)
 
     companion object {
         fun attributes() = AbstractSkeleton.createAttributes()
@@ -55,6 +66,7 @@ class EvolvedSkeleton(type: EntityType<out EvolvedSkeleton>, level: Level) : Ske
 
 class EvolvedSpider(type: EntityType<out EvolvedSpider>, level: Level) : Spider(type, level), Breathless {
     override val canBreatheWithoutOxygen = true
+    override fun getJumpPower() = evolvedJumpPower(0.52, 0.26)
 
     init {
         val difficulty = level.mobDifficulty
@@ -85,6 +97,7 @@ class EvolvedSpider(type: EntityType<out EvolvedSpider>, level: Level) : Spider(
 
 class EvolvedCreeper(type: EntityType<out EvolvedCreeper>, level: Level) : Creeper(type, level), Breathless {
     override val canBreatheWithoutOxygen = true
+    override fun getJumpPower() = evolvedJumpPower(0.45, 0.22)
 
     override fun registerGoals() {
         goalSelector.addGoal(1, FloatGoal(this))

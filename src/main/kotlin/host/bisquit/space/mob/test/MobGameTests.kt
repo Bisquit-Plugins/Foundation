@@ -15,6 +15,9 @@ import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.storage.loot.LootTable
+import net.minecraft.world.level.block.Blocks
+import net.minecraft.core.BlockPos
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import net.neoforged.neoforge.common.NeoForgeMod
@@ -22,6 +25,43 @@ import net.neoforged.neoforge.common.NeoForgeMod
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object MobGameTests {
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @JvmStatic
+    fun evolvedZombieDoesNotConvertUnderwater(helper: GameTestHelper) {
+        val zombie = helper.spawn(MobEntities.EVOLVED_ZOMBIE.get(), 4, 2, 4)
+        zombie.isNoAi = true
+        zombie.setNoGravity(true)
+        val tag = zombie.saveWithoutId(CompoundTag())
+        tag.putInt("InWaterTime", 599)
+        zombie.load(tag)
+        BlockPos.betweenClosed(3, 1, 3, 5, 5, 5).forEach { helper.setBlock(it, Blocks.WATER) }
+        helper.runAfterDelay(60) {
+            helper.assertTrue(zombie.isAlive && !zombie.isUnderWaterConverting, "An evolved zombie must retain its oxygen gear underwater")
+            zombie.discard()
+            helper.succeed()
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun juicerApproachesJumpTarget(helper: GameTestHelper) {
+        val juicer = helper.spawn(MobEntities.JUICER.get(), 4, 3, 4)
+        juicer.isNoAi = true
+        juicer.setNoGravity(true)
+        val destination = helper.absolutePos(BlockPos(4, 6, 4))
+        val tag = juicer.saveWithoutId(CompoundTag())
+        tag.putLong("JumpTarget", destination.asLong())
+        juicer.load(tag)
+        helper.assertTrue(juicer.hanging && juicer.falling, "A saved jump must restore the shared hanging/falling flag")
+        juicer.setPos(destination.x + 0.3, destination.y - 2.0, destination.z + 0.3)
+        juicer.deltaMovement = Vec3.ZERO
+        juicer.tick()
+        helper.assertTrue(kotlin.math.abs(juicer.deltaMovement.x - 0.1) < 0.0001 && kotlin.math.abs(juicer.deltaMovement.z - 0.1) < 0.0001,
+            "Juicer horizontal approach must halve the remaining distance")
+        juicer.discard()
+        helper.succeed()
+    }
+
     private fun checkMob(helper: GameTestHelper, type: EntityType<out Monster>, health: Double, attack: Double) {
         val mob = helper.spawn(type, 0, 1, 0)
         helper.assertTrue(mob.maxHealth.toDouble() == health, "$type max health: ${mob.maxHealth}, expected $health")

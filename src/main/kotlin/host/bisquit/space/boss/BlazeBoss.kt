@@ -65,7 +65,6 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
                 val minion = BuiltInRegistries.ENTITY_TYPE.getOptional(BisquitSpace.id("evolved_cold_blaze")).orElse(null)?.create(level())
                 if (minion != null) {
                     minion.setPos(x + random.nextFloat(), y, z + random.nextFloat())
-                    if (minion is Mob) minion.target = target
                     level().addFreshEntity(minion)
                 }
             }
@@ -85,7 +84,7 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
 
     override fun tickDeath() {
         super.tickDeath()
-        if (!level().isClientSide && !isRemoved) repeat(2) {
+        if (!level().isClientSide) repeat(minOf(2, tickCount)) {
             fireSpike(xRot + tickCount % 40, yHeadRot + random.nextInt(360), 1.5, 0f)
         }
     }

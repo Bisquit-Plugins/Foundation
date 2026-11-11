@@ -31,6 +31,42 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object BossGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun ghastFireballLaunchSurvivesReload(helper: GameTestHelper) {
+        val fireball = net.minecraft.world.entity.projectile.LargeFireball(EntityType.FIREBALL, helper.level)
+        val origin = helper.absoluteVec(Vec3(4.0, 10.0, 4.0))
+        fireball.setPos(origin)
+        prepareBossFireball(fireball, Vec3(1.0, 0.0, 0.0))
+        val restored = net.minecraft.world.entity.projectile.LargeFireball(EntityType.FIREBALL, helper.level)
+        restored.load(fireball.saveWithoutId(CompoundTag()))
+        restored.tick()
+        finishBossFireballLaunch(net.neoforged.neoforge.event.tick.EntityTickEvent.Post(restored))
+        helper.assertTrue(restored.position() == origin && kotlin.math.abs(restored.deltaMovement.x - 0.095) < 1e-6,
+            "A reloaded boss fireball must accelerate from rest without advancing on its first tick")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun tntLaunchStartsAtRestAndPreservesAcceleration(helper: GameTestHelper) {
+        val projectile = helper.spawn(BossFeature.TNT.get(), Vec3(4.0, 10.0, 4.0))
+        projectile.launch(Vec3(8.0, 1.0, 0.0))
+        val origin = projectile.position()
+        helper.assertTrue(projectile.deltaMovement == Vec3.ZERO, "TNT starts at rest before acceleration")
+        projectile.tick()
+        helper.assertTrue(projectile.position() == origin && projectile.deltaMovement.length() > 0.09, "The first tick must accelerate without advancing the projectile")
+        val tag = projectile.saveWithoutId(CompoundTag())
+        val restored = TntProjectile(BossFeature.TNT.get(), helper.level)
+        restored.load(tag)
+        projectile.tick()
+        val expected = projectile.deltaMovement
+        projectile.discard()
+        restored.tick()
+        helper.assertTrue(expected.distanceToSqr(restored.deltaMovement) < 1e-12, "TNT must retain its acceleration across a reload")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun skeletonHealth(helper: GameTestHelper) = health(helper, BossFeature.SKELETON.get(), 150f)
 
     @GameTest(template = CoreGameTests.EMPTY)
@@ -51,6 +87,7 @@ object BossGameTests {
 
     private fun <T : Boss> health(helper: GameTestHelper, type: EntityType<T>, expected: Float) {
         val boss = helper.spawnWithNoFreeWill(type, 0, 2, 0)
+        helper.assertTrue(boss.canBreatheWithoutOxygen, "Dungeon bosses must breathe in their body's atmosphere")
         helper.assertTrue(boss.maxHealth == expected && boss.health == expected, "${type.descriptionId} must spawn with $expected health")
         boss.discard()
         helper.succeed()

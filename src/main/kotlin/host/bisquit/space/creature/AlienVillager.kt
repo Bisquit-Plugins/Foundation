@@ -3,6 +3,9 @@ package host.bisquit.space.creature
 import host.bisquit.space.energy.BatteryItem
 import host.bisquit.space.energy.EnergyFeature
 import host.bisquit.space.mob.Breathless
+import host.bisquit.space.mob.MobEntities
+import host.bisquit.space.player.PlayerFeature
+import host.bisquit.space.player.GearSlot
 import host.bisquit.space.fluid.CanisterItem
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.SimpleFluidContent
@@ -18,6 +21,11 @@ import net.minecraft.world.entity.AgeableMob
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.ExperienceOrb
 import net.minecraft.world.entity.Mob
+import net.minecraft.world.entity.LightningBolt
+import net.minecraft.world.entity.MobSpawnType
+import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.effect.MobEffectInstance
+import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.ai.goal.*
 import net.minecraft.world.entity.monster.Zombie
 import net.minecraft.world.entity.npc.AbstractVillager
@@ -36,6 +44,7 @@ import java.util.Optional
 class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : AbstractVillager(type, level), Breathless {
     override val canBreatheWithoutOxygen = true
     private var restockDelay = 0
+    private val warningTimes = mutableMapOf<java.util.UUID, Long>()
 
     init { setCanPickUpLoot(true) }
 
@@ -63,10 +72,18 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
     }
 
     override fun mobInteract(player: Player, hand: InteractionHand): InteractionResult {
-        if (!isAlive || isTrading || isBaby || player.getItemInHand(hand).item is net.minecraft.world.item.SpawnEggItem) {
+        if (!isAlive || isTrading || isBaby || player.isShiftKeyDown || player.getItemInHand(hand).item is net.minecraft.world.item.SpawnEggItem) {
             return super.mobInteract(player, hand)
         }
         if (!level().isClientSide) {
+            if (player.getData(PlayerFeature.gear)[GearSlot.FREQUENCY_MODULE].isEmpty) {
+                val last = warningTimes[player.uuid]
+                if (last == null || level().gameTime - last >= 20) {
+                    player.sendSystemMessage(Component.translatableWithFallback("gui.village.warning.no_freq_mod", "You need a Frequency Module to communicate with the villagers."))
+                    warningTimes[player.uuid] = level().gameTime
+                }
+                return InteractionResult.CONSUME
+            }
             tradingPlayer = player
             openTradingScreen(player, displayName, 1)
         }
@@ -102,7 +119,8 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         sell("fuel_canister", 3, 4, 317)
         sell("parachute", 1, 2)
         sell("battery", 2, 4, 58)
-        exchange("oil_canister", 1, 1, 1, "dehydrated_carrot")
+        val emptyCanister = ItemCost(item("oil_canister"), 1).withComponents { it.expect(CanisterItem.CONTENTS.get(), SimpleFluidContent.EMPTY) }
+        trades.add(MerchantOffer(emptyCanister, Optional.of(ItemCost(item("lunar_sapphire"))), ItemStack(item("dehydrated_carrot")), 7, 1, 0f))
         sell("basic_wafer", 3, 4)
         exchange("buggy_schematic", 1, 3, 5, "tier_2_rocket_schematic")
         exchange("tier_2_rocket_schematic", 1, 3, 5, "buggy_schematic")
@@ -113,13 +131,38 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
 
     override fun rewardTradeXp(offer: MerchantOffer) {
         playSound(SoundEvents.VILLAGER_YES, 1f, voicePitch)
-        if (offer.uses == 1 || random.nextInt(5) == 0) restockDelay = 40
-        if (offer.shouldRewardExp()) level().addFreshEntity(ExperienceOrb(level(), x, y + 0.5, z, 3 + random.nextInt(4)))
+        var experience = 3 + random.nextInt(4)
+        if (offer.uses == 1 || random.nextInt(5) == 0) {
+            restockDelay = 40
+            experience += 5
+        }
+        if (offer.shouldRewardExp()) level().addFreshEntity(ExperienceOrb(level(), x, y + 0.5, z, experience))
     }
 
     override fun aiStep() {
         super.aiStep()
-        if (!level().isClientSide && !isTrading && restockDelay > 0 && --restockDelay == 0) getOffers().forEach { it.resetUses() }
+        if (!level().isClientSide && !isTrading && restockDelay > 0 && --restockDelay == 0) {
+            val trades = getOffers()
+            trades.indices.forEach { index ->
+                val offer = trades[index]
+                if (offer.isOutOfStock) trades[index] = MerchantOffer(offer.itemCostA, offer.itemCostB, offer.result.copy(),
+                    offer.uses, offer.maxUses + random.nextInt(6) + random.nextInt(6) + 2, offer.xp, offer.priceMultiplier)
+            }
+            updateTrades()
+            addEffect(MobEffectInstance(MobEffects.REGENERATION, 200))
+        }
+    }
+
+    override fun thunderHit(level: ServerLevel, lightning: LightningBolt) {
+        if (!isAlive) return
+        val witch = MobEntities.EVOLVED_WITCH.get().create(level) ?: return
+        witch.moveTo(x, y, z, yRot, xRot)
+        witch.finalizeSpawn(level, level.getCurrentDifficultyAt(blockPosition()), MobSpawnType.CONVERSION, null)
+        witch.isNoAi = isNoAi
+        witch.customName = customName
+        witch.isCustomNameVisible = isCustomNameVisible
+        level.addFreshEntity(witch)
+        discard()
     }
 
     override fun addAdditionalSaveData(tag: CompoundTag) {

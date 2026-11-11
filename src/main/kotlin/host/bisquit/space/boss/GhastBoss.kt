@@ -35,7 +35,7 @@ class GhastBoss(type: EntityType<out GhastBoss>, level: Level) :
         goalSelector.addGoal(2, RandomFlightGoal())
         goalSelector.addGoal(2, LookGoal())
         goalSelector.addGoal(3, FireballGoal())
-        targetSelector.addGoal(1, NearestAttackableTargetGoal(this, Player::class.java, true))
+        targetSelector.addGoal(1, NearestAttackableTargetGoal(this, Player::class.java, 0, true, false, null))
     }
 
     override fun hurt(source: DamageSource, amount: Float): Boolean {
@@ -65,7 +65,9 @@ class GhastBoss(type: EntityType<out GhastBoss>, level: Level) :
         val view = getViewVector(1f)
         val origin = Vec3(x + view.x * 4, y + bbHeight / 2 + 0.5, z + view.z * 4)
         val direction = Vec3(victim.x, victim.y + victim.bbHeight / 2, victim.z).subtract(origin)
-        val fireball = LargeFireball(level(), this, direction.normalize(), 2)
+        val aim = direction.add(random.nextGaussian() * 0.4, random.nextGaussian() * 0.4, random.nextGaussian() * 0.4)
+        val fireball = LargeFireball(level(), this, aim, 2)
+        prepareBossFireball(fireball, aim)
         fireball.setPos(origin)
         level().addFreshEntity(fireball)
         if (random.nextInt(6) == 0) target = null

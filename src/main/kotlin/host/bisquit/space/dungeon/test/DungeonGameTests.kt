@@ -39,6 +39,7 @@ object DungeonGameTests {
         spawner.serverTick()
         helper.assertTrue(spawner.bossId == null, "Spectators must not trigger a dungeon boss")
         spectator.discard()
+        spawner.serverTick()
         val player = player(helper)
         spawner.serverTick()
         val first = helper.level.getEntity(requireNotNull(spawner.bossId) { "No boss spawned" }) as Boss
@@ -52,9 +53,14 @@ object DungeonGameTests {
         first.discard()
         helper.assertTrue(spawner.bossId == null && spawner.cooldownUntil == 0L, "Removal must reset without a death cooldown")
         spawner.serverTick()
+        helper.assertTrue(spawner.bossId == null, "Respawn requires leaving and re-entering the room")
+        player.discard()
+        spawner.serverTick()
+        val returning = player(helper)
+        spawner.serverTick()
         val second = helper.level.getEntity(requireNotNull(spawner.bossId) { "Removal prevented respawn" }) as Boss
         helper.assertTrue(second.uuid != first.uuid, "A removed boss must be replaceable")
-        player.discard()
+        returning.discard()
         spawner.serverTick()
         helper.assertTrue(second.isRemoved && spawner.bossId == null, "Abandoning the room must reset the fight")
         helper.succeed()
@@ -87,8 +93,8 @@ object DungeonGameTests {
             helper.assertTrue(spawner.bossId == boss.uuid, "A dying boss must still occupy the spawner")
         }
         helper.runAfterDelay(205) {
-            helper.assertTrue(!chest.isEmpty && chest.locked && chest.lootPending, "Defeat must store guaranteed treasure in the locked chest")
-            val reward = contents(chest).single().copy()
+            helper.assertTrue(!chest.isEmpty && chest.locked && !chest.lootPending, "Defeat must generate loot before locking the chest")
+            val reward = contents(chest).first().copy()
             helper.assertTrue(spawner.bossId == null && spawner.cooldownUntil > System.currentTimeMillis(), "Defeat must start the 15-minute cooldown")
             val remaining = spawner.cooldownUntil - System.currentTimeMillis()
             helper.assertTrue(remaining <= DungeonSpawnerBlockEntity.COOLDOWN_MILLIS && remaining > DungeonSpawnerBlockEntity.COOLDOWN_MILLIS - 10000, "Cooldown must last fifteen minutes")
@@ -100,16 +106,21 @@ object DungeonGameTests {
             val chestCopy = DungeonChestBlockEntity(chest.blockPos, chest.blockState)
             chestCopy.setLevel(helper.level)
             chestCopy.loadWithComponents(chest.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
-            helper.assertTrue(chestCopy.locked && chestCopy.lootPending && contents(chestCopy).any { ItemStack.matches(it, reward) }, "Locked treasure and pending loot must survive saving")
+            helper.assertTrue(chestCopy.locked && !chestCopy.lootPending && contents(chestCopy).any { ItemStack.matches(it, reward) }, "Locked generated treasure must survive saving")
             helper.assertTrue(chest.tryUnlock(player, ItemStack(tier.key)), "The dropped tier's key must unlock the reward")
             helper.assertTrue(contents(chest).any { ItemStack.matches(it, reward) }, "Generating chest loot must preserve the guaranteed reward")
             val expired = spawner.saveWithoutMetadata(helper.level.registryAccess())
             expired.putLong("CooldownUntil", System.currentTimeMillis() - 1)
             spawner.loadWithComponents(expired, helper.level.registryAccess())
             spawner.serverTick()
+            helper.assertTrue(spawner.bossId == null, "An expired cooldown still requires entering the room again")
+            player.discard()
+            spawner.serverTick()
+            val returning = player(helper)
+            spawner.serverTick()
             val respawned = helper.level.getEntity(requireNotNull(spawner.bossId) { "Expired cooldown prevented respawn" }) as Boss
             respawned.discard()
-            player.discard()
+            returning.discard()
             helper.succeed()
         }
     }
@@ -151,26 +162,30 @@ object DungeonGameTests {
         helper.assertTrue(HopperBlockEntity.addItem(null, chest, offered, Direction.UP).count == 1, "Hoppers must not insert items")
         helper.assertTrue(chest.getSlotsForFace(Direction.DOWN).isEmpty() && !chest.canTakeItemThroughFace(0, chest.getItem(0), Direction.DOWN), "Hoppers must not extract items")
         chest.receiveTreasure(ItemStack(Items.DIAMOND))
+        helper.assertTrue(contents(chest).single().`is`(Items.DIAMOND), "A reused chest must only gain guaranteed treasure after its loot table was consumed")
         helper.assertTrue(chest.removeItem(contentsSlot(chest), 1).isEmpty, "Locked rewards must not be extractable")
         helper.succeed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun unlinkedTreasureFallsAtBoss(helper: GameTestHelper) {
-        val player = player(helper)
+    fun unlinkedTreasureFindsNearestChest(helper: GameTestHelper) {
         for (tier in DungeonTier.entries) {
+            val player = player(helper)
             val spawner = placeSpawner(helper, tier)
+            val chest = placeChest(helper, tier)
+            chest.onLoad()
             spawner.serverTick()
             val boss = helper.level.getEntity(requireNotNull(spawner.bossId)) as Boss
             spawner.bossDefeated(boss, ItemStack(Items.DIAMOND))
             val drops = helper.level.getEntitiesOfClass(ItemEntity::class.java, AABB(boss.blockPosition()).inflate(1.0))
                 .filter { it.item.`is`(Items.DIAMOND) }
-            helper.assertTrue(drops.size == 1, "Unlinked treasure must drop at the boss")
+            helper.assertTrue(drops.isEmpty() && contents(chest).any { it.`is`(Items.DIAMOND) }, "An unlinked boss must refill the nearest chest of its tier")
             drops.forEach { it.discard() }
             boss.discard()
+            player.discard()
+            spawner.serverTick()
         }
-        player.discard()
         helper.succeed()
     }
 
@@ -186,7 +201,7 @@ object DungeonGameTests {
     private fun placeChest(helper: GameTestHelper, tier: DungeonTier): DungeonChestBlockEntity {
         val relative = BlockPos(0, 20, 2)
         helper.setBlock(relative, tier.chestBlock)
-        return helper.level.getBlockEntity(helper.absolutePos(relative)) as DungeonChestBlockEntity
+        return (helper.level.getBlockEntity(helper.absolutePos(relative)) as DungeonChestBlockEntity).also { it.prepareLoot(1L) }
     }
 
     private fun player(helper: GameTestHelper, type: GameType = GameType.SURVIVAL): Player {

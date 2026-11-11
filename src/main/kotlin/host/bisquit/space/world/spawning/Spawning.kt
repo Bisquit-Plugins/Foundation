@@ -11,11 +11,13 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
+import net.minecraft.world.level.biome.MobSpawnSettings
 import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
+import net.neoforged.neoforge.event.level.LevelEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 
 object Spawning : Feature {
@@ -30,7 +32,18 @@ object Spawning : Feature {
     override fun register(modBus: IEventBus) {
         entities.register(modBus)
         NeoForge.EVENT_BUS.addListener(::playerTick)
+        NeoForge.EVENT_BUS.addListener { event: LevelEvent.PotentialSpawns ->
+            if (event.level.getBiome(event.pos).unwrapKey().orElse(null)?.location() == BisquitSpace.id("barnarda_c_jungle")) jungleSpawns(event)
+        }
         if (FMLEnvironment.dist.isClient) MeteorClient.register(modBus)
+    }
+
+    internal fun jungleSpawns(event: LevelEvent.PotentialSpawns) {
+        if (event.mobCategory == MobCategory.CREATURE) {
+            event.spawnerDataList.filter { it.type == EntityType.OCELOT }.forEach(event::removeSpawnerData)
+        } else if (event.mobCategory == MobCategory.MONSTER && event.spawnerDataList.none { it.type == EntityType.OCELOT }) {
+            event.addSpawnerData(MobSpawnSettings.SpawnerData(EntityType.OCELOT, 2, 1, 1))
+        }
     }
 
     private fun playerTick(event: PlayerTickEvent.Post) {

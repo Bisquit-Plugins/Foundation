@@ -74,7 +74,7 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
             lookControl.setLookAt(victim, 30f, 30f)
             rangedCooldown--
             val distance = distanceTo(victim)
-            if (rangedCooldown == 0 && distance > 5) {
+            if (rangedCooldown == 0 && position().distanceToSqr(victim.position().add(0.0, victim.bbHeight / 3.0, 0.0)) > 25) {
                 fireWeb(victim)
                 rangedCooldown = (distance / 5 * 40 + 20).toInt()
             } else if (rangedCooldown < 0) rangedCooldown = (distance / 5 * 40 + 20).toInt()
@@ -84,25 +84,25 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
         val dx = room.center.x - x
         val dz = room.center.z - z
         val dy = room.maxY - y
-        deltaMovement = Vec3((dx / 2).coerceIn(-0.25, 0.25), deltaMovement.y, (dz / 2).coerceIn(-0.25, 0.25))
-        navigation.moveTo(room.center.x, y, room.center.z, 0.25)
+        val speed = getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)
+        deltaMovement = Vec3((dx / 2).coerceIn(-speed, speed), deltaMovement.y, (dz / 2).coerceIn(-speed, speed))
+        navigation.moveTo(room.center.x, y, room.center.z, speed)
         if (abs(dx) < 0.1 && abs(dz) < 0.1) {
             deltaMovement = Vec3(deltaMovement.x, dy.coerceAtMost(0.2), deltaMovement.z)
             if (abs(dy) - bbHeight < 1.1 && abs(y - yo) < 0.05) {
-                burrowedCount = (burrowedCount + 1).coerceAtMost(20)
-                if (tickCount % 20 == 0 && children.size < 6) {
+                if (burrowedCount >= 0 && tickCount % 20 == 0 && children.size < 6) {
                     val child = BuiltInRegistries.ENTITY_TYPE.getOptional(BisquitSpace.id("juicer")).orElse(null)?.create(server)
                     if (child != null) {
                         val angle = random.nextDouble() * Math.PI * 2
                         child.setPos(x + 3 * sin(angle), y + 0.2, z + 3 * cos(angle))
                         if (child is QueenMinion) child.hanging = true
-                        if (child is Mob) child.target = target
                         if (server.addFreshEntity(child)) {
                             children += child.uuid
                             loadedChildren[child.uuid] = child
                         }
                     }
                 }
+                burrowedCount = (burrowedCount + 1).coerceAtMost(20)
             }
         }
         children.forEach { id -> server.getEntity(id)?.let { loadedChildren[id] = it } }

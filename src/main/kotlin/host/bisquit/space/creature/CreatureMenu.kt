@@ -51,6 +51,7 @@ class CreatureMenu(id: Int, inventory: Inventory, val creature: TamableAnimal) :
         player.level().isLoaded(creature.blockPosition()) && creature.isOwnedBy(player) && creature.distanceToSqr(player) <= 64.0
 
     override fun quickMoveStack(player: Player, index: Int): ItemStack {
+        if (creature is Slimeling && index == 0 && creature.cargo.hasCargo) return ItemStack.EMPTY
         val slot = slots.getOrNull(index) ?: return ItemStack.EMPTY
         if (!slot.hasItem() || !slot.mayPickup(player)) return ItemStack.EMPTY
         val stack = slot.item

@@ -1,6 +1,7 @@
 package host.bisquit.space.creature
 
 import host.bisquit.space.mob.Breathless
+import host.bisquit.space.mob.evolvedJumpPower
 import host.bisquit.space.core.registry.ModSounds
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
@@ -19,7 +20,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.goal.*
 import net.minecraft.world.entity.ai.goal.target.*
 import net.minecraft.world.entity.animal.Animal
-import net.minecraft.world.entity.animal.horse.AbstractHorse
+import net.minecraft.world.entity.animal.horse.Horse
 import net.minecraft.world.entity.monster.Creeper
 import net.minecraft.world.entity.monster.Ghast
 import net.minecraft.world.entity.player.Player
@@ -77,7 +78,11 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
 
     override fun registerGoals() {
         goalSelector.addGoal(1, FloatGoal(this))
-        goalSelector.addGoal(2, SitWhenOrderedToGoal(this))
+        goalSelector.addGoal(2, object : SitWhenOrderedToGoal(this) {
+            override fun canUse() = isTame && !isInWaterOrBubble && owner?.let {
+                !(distanceToSqr(it) < 144.0 && it.lastHurtByMob != null) && isOrderedToSit
+            } == true
+        })
         goalSelector.addGoal(3, LeapAtTargetGoal(this, 0.4f))
         goalSelector.addGoal(4, MeleeAttackGoal(this, 1.0, true))
         goalSelector.addGoal(5, FollowOwnerGoal(this, 1.0, 10f, 2f))
@@ -108,9 +113,11 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
     }
 
     override fun applyTamingSideEffects() = updateAttributes()
-    override fun isOwnedBy(entity: LivingEntity) = ownerUUID == entity.uuid
+    override fun getOwner(): LivingEntity? = super.getOwner() ?: level().players().firstOrNull { it.name.string == ownerName }
+    override fun isOwnedBy(entity: LivingEntity) = ownerUUID == entity.uuid || owner === entity
     override fun canDrownInFluidType(type: net.neoforged.neoforge.fluids.FluidType) = false
     override fun isFood(stack: ItemStack) = false
+    override fun getJumpPower() = evolvedJumpPower(0.48, 0.28)
     override fun isBaby() = growth < MAX_GROWTH * 0.33f
     override fun getAgeScale() = growthScale
 
@@ -119,7 +126,6 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
         if (!level().isClientSide) {
             if (tickCount % 2 == 0 && growth < MAX_GROWTH) growth++
             if (ownerName.isEmpty()) owner?.let { ownerName = it.name.string }
-            if (feedingCredit > 0) feedingCredit--
         }
     }
 
@@ -154,15 +160,11 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
             if (!isOwnedBy(player) && stack.`is`(favoriteFood)) {
                 player.displayClientMessage(Component.translatable("gui.slimeling.chat.wrong_player"), true)
             } else if (isOwnedBy(player) && stack.`is`(favoriteFood)) {
-                stack.consume(1, player)
+                stack.shrink(1)
                 feedingCredit = 1200
                 if (random.nextInt(3) == 0) randomizeFood()
                 if (player is ServerPlayer) CreatureNetwork.openStats(player, this, true)
-            } else if (isOwnedBy(player) && stack.`is`(creatureItem("slimeling_cargo")) && !cargo.hasCargo) {
-                cargo.setItem(0, stack.copyWithCount(1))
-                stack.consume(1, player)
             } else {
-                if (isOwnedBy(player) && !player.isShiftKeyDown && stack.isEmpty) toggleSitting()
                 if (player is ServerPlayer) CreatureNetwork.openStats(player, this, false)
             }
         }
@@ -173,15 +175,15 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
         if (feedingCredit <= 0 || !isOwnedBy(player)) return
         val applied = when (action) {
             SlimelingAction.GROW -> if (growth < MAX_GROWTH) { growth += 5000; true } else false
-            SlimelingAction.BREED -> if (!isBaby && !isInLove && age == 0) { setInLove(player); true } else false
+            SlimelingAction.BREED -> if (!isBaby && !isInLove) { setInLove(player); true } else false
             SlimelingAction.STRENGTHEN -> if (strength < 1f) { strength += 0.1f; true } else false
-            SlimelingAction.HEAL -> if (health < maxHealth) { heal(5f); true } else false
+            SlimelingAction.HEAL -> if (health < kotlin.math.floor(maxHealth)) { heal(5f); true } else false
             else -> false
         }
         if (applied) feedingCredit = 0
     }
 
-    override fun canMate(partner: Animal) = partner !== this && isTame && !isOrderedToSit && isInLove &&
+    override fun canMate(partner: Animal) = partner !== this && isTame && isInLove &&
         partner is Slimeling && partner.isTame && !partner.isOrderedToSit && partner.isInLove
 
     override fun getBreedOffspring(level: ServerLevel, partner: AgeableMob): Slimeling? {
@@ -196,7 +198,9 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
 
     override fun wantsToAttack(target: LivingEntity, owner: LivingEntity): Boolean =
         target !is Creeper && target !is Ghast && !(target is Slimeling && target.isTame && target.ownerUUID == owner.uuid) &&
-            !(target is Player && owner is Player && !owner.canHarmPlayer(target)) && !(target is AbstractHorse && target.isTamed)
+            !(target is Player && owner is Player && !owner.canHarmPlayer(target)) && !(target is Horse && target.isTamed)
+
+    override fun doHurtTarget(target: Entity) = target.hurt(damageSources().mobAttack(this), (if (isTame) 5f else 2f) * strength)
 
     override fun hurt(source: DamageSource, amount: Float): Boolean {
         if (isInvulnerableTo(source)) return false

@@ -5,6 +5,7 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.PickaxeItem
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
@@ -49,10 +50,6 @@ class SlimelingEggBlock(val color: Int) : Block(Properties.of().mapColor(MapColo
         return true
     }
 
-    override fun attack(state: BlockState, level: Level, pos: BlockPos, player: Player) {
-        if (!player.isCreative && player.mainHandItem.item !is PickaxeItem) beginHatch(level, pos, player)
-    }
-
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult) =
         if (beginHatch(level, pos, player, 20)) InteractionResult.sidedSuccess(level.isClientSide) else InteractionResult.PASS
 
@@ -60,6 +57,11 @@ class SlimelingEggBlock(val color: Int) : Block(Properties.of().mapColor(MapColo
         if (player.isCreative || player.mainHandItem.item is PickaxeItem) return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid)
         beginHatch(level, pos, player)
         return false
+    }
+
+    override fun playerDestroy(level: Level, player: Player, pos: BlockPos, state: BlockState, entity: BlockEntity?, tool: ItemStack) {
+        if (tool.item !is PickaxeItem) return
+        super.playerDestroy(level, player, pos, state.setValue(BROKEN, false), entity, tool)
     }
 
     companion object {

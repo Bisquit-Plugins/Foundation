@@ -18,7 +18,8 @@ class SpawnerRoomPiece(configuration: DungeonConfiguration, room: DungeonRoom) :
             }
         }
         mobSpawner(level, random, clip, 1, 0, 1)
-        mobSpawner(level, random, clip, sx - 1, 0, sz - 1)
+        if (configuration.boss.style == BossStyle.WEB_DOME) mobSpawner(level, random, clip, 1, 0, 1)
+        else mobSpawner(level, random, clip, sx - 1, 0, sz - 1)
     }
 }
 
