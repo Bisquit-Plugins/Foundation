@@ -85,7 +85,8 @@ internal fun registerToolPayloads(event: RegisterPayloadHandlersEvent) {
             if (FMLEnvironment.dist.isClient) ToolClient.checklist(payload)
         } else if (player.mainHandItem.item is PrelaunchChecklistItem || player.offhandItem.item is PrelaunchChecklistItem) {
             val keys = checklistSections(player.level()).flatMap { section -> listOf(section.id) + section.entries.map { "${section.id}.$it" } }.toSet()
-            player.setData(ToolFeature.checklist, ChecklistState(payload.state.checked.intersect(keys)))
+            val stack = if (player.mainHandItem.item is PrelaunchChecklistItem) player.mainHandItem else player.offhandItem
+            saveChecklist(stack, ChecklistState(payload.state.checked.intersect(keys)))
         }
     }
     registrar.playToClient(DungeonTargetPayload.TYPE, DungeonTargetPayload.CODEC) { payload, _ ->
