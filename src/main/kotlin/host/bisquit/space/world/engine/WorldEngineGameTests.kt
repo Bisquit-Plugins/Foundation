@@ -23,6 +23,13 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object WorldEngineGameTests {
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 20000)
+    @JvmStatic
+    fun exportTerrainParity(helper: GameTestHelper) {
+        TerrainParity.write(helper)
+        helper.succeed()
+    }
+
     private const val SEED = 8_675_309L
 
     /** The block every column of each biome should end up with on top, per planet. */
