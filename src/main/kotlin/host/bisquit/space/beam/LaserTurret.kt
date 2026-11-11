@@ -75,12 +75,12 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         val ownerTeam = level.scoreboard.getPlayersTeam(ownerName)
         val listed = when (entity) {
             is Player -> {
-                if (ignoreTeam && (entity.uuid == owner || ownerTeam != null && entity.isAlliedTo(ownerTeam) || ownerEntity?.isAlliedTo(entity) == true)) return false
+                if (ignoreTeam && (entity.uuid == owner || owner?.let { host.bisquit.space.race.SpaceRaces.sameTeam(it, entity.uuid, level) } == true || ownerTeam != null && entity.isAlliedTo(ownerTeam) || ownerEntity?.isAlliedTo(entity) == true)) return false
                 players.any { it.equals(entity.gameProfile.name, ignoreCase = true) }
             }
             is TamableAnimal -> {
                 val petOwner = entity.owner
-                if (entity.ownerUUID != null && (entity.ownerUUID == owner || ignoreTeam && petOwner != null && ownerEntity?.isAlliedTo(petOwner) == true)) return false
+                if (entity.ownerUUID != null && (entity.ownerUUID == owner || ignoreTeam && (owner?.let { host.bisquit.space.race.SpaceRaces.sameTeam(it, requireNotNull(entity.ownerUUID), level) } == true || petOwner != null && ownerEntity?.isAlliedTo(petOwner) == true))) return false
                 BuiltInRegistries.ENTITY_TYPE.getKey(entity.type) in entities
             }
             else -> BuiltInRegistries.ENTITY_TYPE.getKey(entity.type) in entities
