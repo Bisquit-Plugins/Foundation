@@ -1,0 +1,15 @@
+{
+  "type": "bisquitspace:compressing_shapeless",
+  "ingredients": [
+    {
+      "item": "bisquitspace:dense_ice"
+    },
+    {
+      "item": "bisquitspace:dense_ice"
+    }
+  ],
+  "result": {
+    "id": "minecraft:ice",
+    "count": 1
+  }
+}

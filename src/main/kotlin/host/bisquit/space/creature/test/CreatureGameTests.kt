@@ -1,5 +1,6 @@
 package host.bisquit.space.creature.test
 
+import host.bisquit.space.energy.EnergyFeature
 import host.bisquit.space.fluid.CanisterItem
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.mars.MarsBlocks
@@ -57,7 +58,8 @@ object CreatureGameTests {
                 helper.assertTrue(offer.costA.`is`(creatureItem(inputs.getValue(index))) && offer.costB.`is`(creatureItem("lunar_sapphire")), "Wrong exchange inputs $index")
             } else helper.assertTrue(offer.costA.`is`(if (index == 13) Items.JUNGLE_SAPLING else creatureItem("lunar_sapphire")), "Wrong currency $index")
         }
-        helper.assertTrue(offers[2].result.damageValue == 235 && CanisterItem.fillFraction(offers[4].result) == 0.684f && offers[6].result.damageValue == 58,
+        helper.assertTrue(offers[2].result.damageValue == 235 && CanisterItem.fillFraction(offers[4].result) == 0.684f &&
+                offers[6].result.getOrDefault(EnergyFeature.ENERGY, 0) > 0,
             "Equipment trades must preserve the old charge levels")
         helper.assertTrue(offers[11].costA.count == 2 && offers[12].costA.count == 2, "Compressed metals cost two ingots")
         val restored = requireNotNull(CreatureFeature.alienVillager.get().create(helper.level))

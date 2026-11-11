@@ -1,0 +1,143 @@
+package host.bisquit.space.energy.test
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.core.blocks.CoreMachines
+import host.bisquit.space.core.block.FacingBlock
+import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.energy.wire.WireBlock
+import host.bisquit.space.energy.wire.WireGrid
+import host.bisquit.space.energy.wire.WireTier
+import host.bisquit.space.machine.furnace.ElectricFurnaceBlockEntity
+import host.bisquit.space.machine.generator.CoalGeneratorBlockEntity
+import host.bisquit.space.machine.storage.EnergyStorageBlockEntity
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.gametest.framework.GameTest
+import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.Blocks
+import net.neoforged.neoforge.gametest.GameTestHolder
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import kotlin.math.abs
+
+@GameTestHolder(BisquitSpace.ID)
+@PrefixGameTestTemplate(false)
+object EnergyGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun wireCarriesItsTierLimit(helper: GameTestHelper) {
+        val light = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get())
+        val heavy = helper.clusterLine(2, CoreMachines.HEAVY_ALUMINUM_WIRE.get())
+        helper.runAfterDelay(10) {
+            val limit = WireTier.ALUMINUM.throughput
+            helper.assertTrue(light.stored > 0 && light.stored % limit == 0, "aluminum wire should carry $limit FE a tick, got ${light.stored}")
+            helper.assertTrue(heavy.stored == 2 * light.stored, "heavy wire should carry twice as much: ${heavy.stored} vs ${light.stored}")
+            helper.succeed()
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun coalGeneratorPowersMachineThroughWires(helper: GameTestHelper) {
+        helper.place(BlockPos(0, 1, 0), CoreMachines.COAL_GENERATOR.get())
+        helper.place(BlockPos(1, 1, 0), CoreMachines.ALUMINUM_WIRE.get())
+        helper.place(BlockPos(2, 1, 0), CoreMachines.ALUMINUM_WIRE.get())
+        helper.place(BlockPos(3, 1, 0), CoreMachines.ELECTRIC_FURNACE.get(), Direction.SOUTH)
+        val generator = helper.getBlockEntity<CoalGeneratorBlockEntity>(BlockPos(0, 1, 0))
+        generator.heat = CoalGeneratorBlockEntity.MAX_HEAT
+        generator.inventory[0] = ItemStack(Items.COAL, 4)
+        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(BlockPos(3, 1, 0))
+        helper.succeedWhen {
+            helper.assertTrue(furnace.energy.stored > 0, "the furnace should get power from the generator")
+            helper.assertTrue(generator.inventory[0].count < 4, "the generator should burn coal")
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun breakingWireSplitsAndReplacingRejoins(helper: GameTestHelper) {
+        val sink = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get(), length = 3)
+        val grid = WireGrid.of(helper.level)
+        val first = helper.absolutePos(BlockPos(1, 1, 0))
+        val last = helper.absolutePos(BlockPos(3, 1, 0))
+        var before = 0
+        helper.startSequence()
+            .thenExecuteAfter(3) {
+                helper.assertTrue(sink.stored > 0, "power should reach the far end")
+                helper.assertTrue(grid.networkAt(first) === grid.networkAt(last), "a wire line should be one network")
+                helper.destroyBlock(BlockPos(2, 1, 0))
+                val left = grid.networkAt(first)
+                helper.assertTrue(left != null && left !== grid.networkAt(last), "breaking the middle wire should split the network")
+                before = sink.stored
+            }
+            .thenExecuteAfter(5) {
+                helper.assertTrue(sink.stored == before, "no power should cross the gap")
+                helper.place(BlockPos(2, 1, 0), CoreMachines.ALUMINUM_WIRE.get())
+                helper.assertTrue(grid.networkAt(first) === grid.networkAt(last), "replacing the wire should rejoin the network")
+            }
+            .thenExecuteAfter(3) { helper.assertTrue(sink.stored > before, "power should flow again") }
+            .thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun switchableWireCutsUnderRedstone(helper: GameTestHelper) {
+        val sink = helper.clusterLine(0, CoreMachines.SWITCHABLE_ALUMINUM_WIRE.get())
+        val switch = BlockPos(1, 2, 0)
+        var before = 0
+        helper.startSequence()
+            .thenExecuteAfter(3) {
+                helper.assertTrue(sink.stored > 0, "an unpowered switchable wire should conduct")
+                helper.setBlock(switch, Blocks.REDSTONE_BLOCK)
+                helper.assertTrue(helper.getBlockState(BlockPos(1, 1, 0)).getValue(WireBlock.POWERED), "redstone should switch the wire")
+                before = sink.stored
+            }
+            .thenExecuteAfter(5) {
+                helper.assertTrue(sink.stored == before, "a switched wire should carry nothing")
+                helper.setBlock(switch, Blocks.AIR)
+            }
+            .thenExecuteAfter(3) { helper.assertTrue(sink.stored > before, "removing the signal should reconnect") }
+            .thenSucceed()
+    }
+
+    /** One wire feeds two equal storage modules that together want more than an aluminum wire carries. */
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun powerDividesEvenly(helper: GameTestHelper) {
+        helper.place(BlockPos(0, 1, 1), CoreMachines.ENERGY_STORAGE_CLUSTER.get())
+        helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(0, 1, 1)).energy.let { it.stored = it.capacity }
+        helper.place(BlockPos(1, 1, 1), CoreMachines.ALUMINUM_WIRE.get())
+        helper.place(BlockPos(2, 1, 1), CoreMachines.ALUMINUM_WIRE.get())
+        helper.place(BlockPos(2, 1, 0), CoreMachines.ENERGY_STORAGE_MODULE.get(), Direction.WEST)
+        helper.place(BlockPos(2, 1, 2), CoreMachines.ENERGY_STORAGE_MODULE.get(), Direction.EAST)
+        val a = helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(2, 1, 0)).energy
+        val b = helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(2, 1, 2)).energy
+        helper.runAfterDelay(10) {
+            val limit = WireTier.ALUMINUM.throughput
+            val total = a.stored + b.stored
+            helper.assertTrue(a.stored > 0 && b.stored > 0, "both modules should get power: ${a.stored}, ${b.stored}")
+            helper.assertTrue(total % limit == 0, "the wire should be used to its limit, moved $total")
+            helper.assertTrue(abs(a.stored - b.stored) <= total / limit, "equal modules should get equal shares: ${a.stored}, ${b.stored}")
+            helper.succeed()
+        }
+    }
+
+    private fun GameTestHelper.place(pos: BlockPos, block: Block, facing: Direction = Direction.NORTH) {
+        val state = block.defaultBlockState()
+        setBlock(pos, if (state.hasProperty(FacingBlock.FACING)) state.setValue(FacingBlock.FACING, facing) else state)
+    }
+
+    /**
+     * A full cluster at x = 0, [length] wires, and an empty cluster after them, all in row [z]. Facing north, a
+     * cluster sends power east and takes it from the west. Returns the empty cluster's energy.
+     */
+    private fun GameTestHelper.clusterLine(z: Int, wire: Block, length: Int = 1) = run {
+        place(BlockPos(0, 1, z), CoreMachines.ENERGY_STORAGE_CLUSTER.get())
+        getBlockEntity<EnergyStorageBlockEntity>(BlockPos(0, 1, z)).energy.let { it.stored = it.capacity }
+        for (x in 1..length) place(BlockPos(x, 1, z), wire)
+        place(BlockPos(length + 1, 1, z), CoreMachines.ENERGY_STORAGE_CLUSTER.get())
+        getBlockEntity<EnergyStorageBlockEntity>(BlockPos(length + 1, 1, z)).energy
+    }
+}

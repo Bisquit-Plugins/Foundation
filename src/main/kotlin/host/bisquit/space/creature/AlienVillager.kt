@@ -1,5 +1,7 @@
 package host.bisquit.space.creature
 
+import host.bisquit.space.energy.BatteryItem
+import host.bisquit.space.energy.EnergyFeature
 import host.bisquit.space.mob.Breathless
 import host.bisquit.space.fluid.CanisterItem
 import net.neoforged.neoforge.fluids.FluidStack
@@ -77,12 +79,11 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         fun price(min: Int, max: Int) = min + random.nextInt(max - min + 1)
         fun sell(id: String, min: Int, max: Int, damage: Int = 0) {
             val result = ItemStack(item(id)).apply {
-                val canister = this.item as? CanisterItem
-                if (canister != null) {
-                    // A 1.12 canister stored its level as damage: 1001 is empty, 1 is full.
-                    set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(canister.fluid.source.get(), 1001 - damage)))
-                } else if (isDamageableItem) {
-                    damageValue = damage
+                // 1.12 stored fill and charge as damage: a canister is empty at 1001, a battery at 100.
+                when (val item = this.item) {
+                    is CanisterItem -> set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(item.fluid.source.get(), 1001 - damage)))
+                    is BatteryItem -> set(EnergyFeature.ENERGY, item.capacity * (100 - damage) / 100)
+                    else -> if (isDamageableItem) damageValue = damage
                 }
             }
             trades.add(MerchantOffer(ItemCost(item("lunar_sapphire"), price(min, max)), result, 7, 1, 0f))

@@ -1,0 +1,15 @@
+{
+  "type": "bisquitspace:compressing_shapeless",
+  "ingredients": [
+    {
+      "item": "bisquitspace:compressed_copper"
+    },
+    {
+      "item": "bisquitspace:compressed_tin"
+    }
+  ],
+  "result": {
+    "id": "bisquitspace:compressed_bronze",
+    "count": 1
+  }
+}

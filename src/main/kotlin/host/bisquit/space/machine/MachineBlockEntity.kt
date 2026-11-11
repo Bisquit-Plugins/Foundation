@@ -1,0 +1,216 @@
+package host.bisquit.space.machine
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.block.FacingBlock
+import host.bisquit.space.energy.EnergyBuffer
+import host.bisquit.space.energy.gj
+import host.bisquit.space.energy.receive
+import net.minecraft.ChatFormatting
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.core.HolderLookup
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.MutableComponent
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.MenuProvider
+import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.block.entity.BlockEntityType
+import net.minecraft.world.level.block.state.BlockState
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache
+import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.energy.IEnergyStorage
+import net.neoforged.neoforge.items.IItemHandler
+import kotlin.properties.PropertyDelegateProvider
+
+/** A side of a machine relative to where it faces, as 1.12 machines described their power and item sides. */
+enum class Face {
+    FRONT, BACK, LEFT, RIGHT, TOP, BOTTOM;
+
+    fun of(facing: Direction): Direction = when (this) {
+        FRONT -> facing
+        BACK -> facing.opposite
+        LEFT -> facing.clockWise
+        RIGHT -> facing.counterClockWise
+        TOP -> Direction.UP
+        BOTTOM -> Direction.DOWN
+    }
+}
+
+/**
+ * Base for machine block entities. A machine overrides what it has ([inventory], [energy], power sides, [menuType]),
+ * keeps its own state in `by saved(...)` properties, which are saved and synced to an open screen, and does its work
+ * in [tick], which runs on the server after the shared energy handling:
+ *
+ * - a consumer sets [energyUsage]; while [shouldUseEnergy] and powered it draws that much per tick and
+ *   [hasEnoughEnergyToRun] is true. A redstone signal turns it off unless [redstoneControl] is false.
+ *   The battery in [batterySlot] tops it up.
+ * - a source sets [energyOutput]; whatever it holds is pushed out of that side each tick, up to `energy.maxExtract`.
+ */
+abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) : BlockEntity(type, pos, state), MenuProvider {
+    open val inventory: MachineInventory? = null
+    open val energy: EnergyBuffer? = null
+    open val energyInput: Face? = null
+    open val energyOutput: Face? = null
+    open val energyUsage: Int get() = 0
+    open val batterySlot: Int? = null
+    open val tier: Int = 1
+    open val redstoneControl: Boolean = true
+    open val menuType: MachineMenuType<*>? = null
+
+    internal val fields = mutableListOf<MachineField<*>>()
+    var disabled by saved(false)
+    var hasEnoughEnergyToRun = false
+        private set
+    protected var ticks = 0L
+        private set
+    private var disableCooldown = 0
+    private var lastEnergy = 0
+    private var dirty = false
+    private var output: BlockCapabilityCache<IEnergyStorage, *>? = null
+
+    val facing: Direction get() = blockState.getValue(FacingBlock.FACING)
+    val redstoneOff get() = redstoneControl && level?.hasNeighborSignal(worldPosition) == true
+
+    protected fun saved(initial: Int) = field(MachineField.IntField(initial))
+    protected fun saved(initial: Float) = field(MachineField.FloatField(initial))
+    protected fun saved(initial: Boolean) = field(MachineField.BooleanField(initial))
+
+    private fun <F : MachineField<*>> field(field: F) = PropertyDelegateProvider<MachineBlockEntity, F> { _, property ->
+        field.also {
+            it.name = property.name
+            it.changed = { dirty = true }
+            fields += it
+        }
+    }
+
+    /** The inventory to assign to [inventory]; [inventoryChanged] hears about every change. */
+    protected fun slots(vararg slots: MachineSlot) = MachineInventory(slots.toList()) { slot ->
+        setChanged()
+        inventoryChanged(slot)
+    }
+
+    protected open fun inventoryChanged(slot: Int) {}
+
+    protected open fun shouldUseEnergy() = false
+
+    protected open fun tick() {}
+
+    internal fun serverTick() {
+        ticks++
+        if (disableCooldown > 0) disableCooldown--
+        energy?.let { buffer ->
+            buffer.startTick()
+            if (energyUsage > 0) useEnergy(buffer)
+        }
+        tick()
+        if (energyOutput != null) pushEnergy()
+        energy?.let { if (it.stored != lastEnergy) dirty = true; lastEnergy = it.stored }
+        if (dirty) {
+            dirty = false
+            setChanged()
+        }
+    }
+
+    private fun useEnergy(buffer: EnergyBuffer) {
+        batterySlot?.let { if (buffer.space > 0) discharge(it) }
+        hasEnoughEnergyToRun = buffer.stored > energyUsage && !redstoneOff
+        if (hasEnoughEnergyToRun && shouldUseEnergy()) buffer.stored -= energyUsage
+        else if (ticks % 10 == 0L) buffer.stored -= SLOW_DISCHARGE
+    }
+
+    private fun pushEnergy() {
+        val buffer = energy ?: return
+        val level = level as? ServerLevel ?: return
+        val side = energyOutput?.of(facing) ?: return
+        val target = worldPosition.relative(side)
+        val cache = output?.takeIf { it.pos() == target }
+            ?: BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, level, target, side.opposite).also { output = it }
+        val receiver = cache.capability ?: return
+        val offer = buffer.extractEnergy(buffer.maxExtract, true)
+        if (offer > 0) buffer.extractEnergy(receiver.receive(offer, tier), false)
+    }
+
+    /** Moves energy from the item in [slot] into this machine. */
+    protected fun discharge(slot: Int) {
+        val buffer = energy ?: return
+        val item = inventory?.get(slot)?.getCapability(Capabilities.EnergyStorage.ITEM) ?: return
+        buffer.receiveTiered(item.extractEnergy(buffer.receiveEnergy(buffer.maxReceive, true), false), false, 1)
+    }
+
+    /** Moves up to [rate] FE from this machine into the item in [slot]. */
+    protected fun charge(slot: Int, rate: Int) {
+        val buffer = energy ?: return
+        val item = inventory?.get(slot)?.getCapability(Capabilities.EnergyStorage.ITEM) ?: return
+        buffer.stored -= item.receiveEnergy(minOf(rate, buffer.stored), false)
+    }
+
+    fun toggleDisabled() {
+        if (disableCooldown > 0) return
+        disabled = !disabled
+        disableCooldown = 10
+    }
+
+    /** The FE capability on [side]: the input or output view on the power sides, the whole buffer with no side. */
+    fun energyFor(side: Direction?): IEnergyStorage? {
+        val buffer = energy ?: return null
+        return when (side) {
+            null -> buffer
+            energyInput?.of(facing) -> buffer.input
+            energyOutput?.of(facing) -> buffer.output
+            else -> null
+        }
+    }
+
+    fun itemsFor(side: Direction?): IItemHandler? =
+        inventory?.takeIf { it.rules.any { slot -> slot.insert != null || slot.extract } }?.automation
+
+    /**
+     * The status line of 1.12 electric machines: off under redstone, no power, [missingInput], ready while disabled,
+     * low power, then [active]. Works on the client from synced values.
+     */
+    fun status(active: Component?, missingInput: Component? = null, short: Boolean = false): Component {
+        val stored = energy?.stored ?: 0
+        val missingPower = if (short) "status.missing_power_short" else "status.missing_power"
+        return when {
+            redstoneOff -> gui("status.off").withStyle(ChatFormatting.DARK_RED)
+            stored == 0 -> gui(missingPower).withStyle(ChatFormatting.DARK_RED)
+            missingInput != null -> missingInput
+            disabled -> gui("status.ready").withStyle(ChatFormatting.GOLD)
+            stored < energyUsage -> gui(missingPower).withStyle(ChatFormatting.GOLD)
+            else -> active ?: gui("status.unknown").withStyle(ChatFormatting.RED)
+        }
+    }
+
+    override fun getDisplayName(): Component = blockState.block.name
+
+    override fun createMenu(id: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu? =
+        menuType?.open(id, playerInventory, this)
+
+    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.saveAdditional(tag, registries)
+        inventory?.let { tag.put("Items", it.serializeNBT(registries)) }
+        energy?.let { tag.putInt("Energy", it.stored) }
+        fields.forEach { it.save(tag) }
+    }
+
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.loadAdditional(tag, registries)
+        inventory?.deserializeNBT(registries, tag.getCompound("Items"))
+        energy?.let {
+            it.stored = tag.getInt("Energy")
+            lastEnergy = it.stored
+        }
+        fields.forEach { it.load(tag) }
+    }
+
+    companion object {
+        private val SLOW_DISCHARGE = gj(5)
+    }
+}
+
+/** A translated machine GUI text, `gui.bisquitspace.<key>`. */
+fun gui(key: String, vararg args: Any): MutableComponent = Component.translatable("gui.${BisquitSpace.ID}.$key", *args)

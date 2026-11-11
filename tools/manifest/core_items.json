@@ -525,10 +525,7 @@
       "source": "galacticraftcore:battery",
       "meta": 0,
       "class": "ItemBattery",
-      "notes": "Durability represents charge. The default charged battery stacks to 1; stacking discharged batteries to 4 needs the deferred charge behavior.",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "infinite_battery",

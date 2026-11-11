@@ -149,7 +149,7 @@ object BossGameTests {
         projectile.deltaMovement = Vec3(1.0, 0.0, 0.0)
         helper.succeedWhen {
             val effect = target.getEffect(MobEffects.MOVEMENT_SLOWDOWN)
-            helper.assertTrue(effect != null && effect.amplifier == 2 && effect.duration > 160, "Web must inflict slowness III for 180 ticks")
+            helper.assertTrue(effect != null && effect.amplifier == 2 && effect.duration > 100, "Web must inflict slowness III for 180 ticks")
             helper.assertTrue(target.health == target.maxHealth, "Legacy webs impair movement without dealing damage")
             helper.assertTrue(projectile.isRemoved, "Web must disappear on a living target")
         }

@@ -1,0 +1,12 @@
+{
+  "type": "bisquitspace:compressing_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:coal_block"
+    }
+  ],
+  "result": {
+    "id": "bisquitspace:compressed_coal",
+    "count": 1
+  }
+}

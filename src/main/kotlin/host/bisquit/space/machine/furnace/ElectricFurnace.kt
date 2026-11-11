@@ -1,0 +1,104 @@
+package host.bisquit.space.machine.furnace
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.energy.EnergyBuffer
+import host.bisquit.space.energy.gj
+import host.bisquit.space.machine.Face
+import host.bisquit.space.machine.MachineBlockEntity
+import host.bisquit.space.machine.MachineFamily
+import host.bisquit.space.machine.MachineMenu
+import host.bisquit.space.machine.batterySlot
+import host.bisquit.space.machine.inputSlot
+import host.bisquit.space.machine.outputSlot
+import net.minecraft.core.BlockPos
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.RecipeManager
+import net.minecraft.world.item.crafting.RecipeType
+import net.minecraft.world.item.crafting.SingleRecipeInput
+import net.minecraft.world.level.block.state.BlockState
+import net.neoforged.neoforge.common.Tags
+
+object Furnaces : MachineFamily() {
+    val ELECTRIC_FURNACE = blockEntity("electric_furnace", { pos, state -> ElectricFurnaceBlockEntity(pos, state, arc = false) })
+    val ARC_FURNACE = blockEntity("electric_arc_furnace", { pos, state -> ElectricFurnaceBlockEntity(pos, state, arc = true) })
+    val ELECTRIC_FURNACE_MENU = menu<ElectricFurnaceBlockEntity>("electric_furnace") { furnaceSlots() }
+    val ARC_FURNACE_MENU = menu<ElectricFurnaceBlockEntity>("electric_arc_furnace") {
+        furnaceSlots()
+        slot(3, 127, 25)
+    }
+
+    private fun MachineMenu<ElectricFurnaceBlockEntity>.furnaceSlots() {
+        slot(0, 8, 49)
+        slot(1, 56, 25)
+        slot(2, 109, 25)
+        playerInventory()
+    }
+}
+
+/**
+ * Smelts with vanilla smelting recipes on power from its left side, 50% faster than a furnace. The [arc] furnace is
+ * tier 2: twice as fast again on tier 2 power, and it doubles ingots from ores and raw metal. Both turn burnable
+ * wooden things that have no smelting recipe into carbon fragments.
+ */
+class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Boolean) :
+    MachineBlockEntity(if (arc) Furnaces.ARC_FURNACE.get() else Furnaces.ELECTRIC_FURNACE.get(), pos, state) {
+    override val energy = if (arc) EnergyBuffer(gj(25000), gj(60)) else EnergyBuffer(gj(16000), gj(45))
+    override val energyInput = Face.LEFT
+    override val energyUsage get() = energy.maxExtract
+    override val batterySlot = 0
+    override val tier = if (arc) 2 else 1
+    private val outputs = if (arc) listOf(2, 3) else listOf(2)
+    override val inventory = slots(batterySlot(), inputSlot { !result(it).isEmpty }, *Array(outputs.size) { outputSlot() })
+    override val menuType = if (arc) Furnaces.ARC_FURNACE_MENU else Furnaces.ELECTRIC_FURNACE_MENU
+
+    var progress by saved(0)
+    var processTime by saved(if (arc) PROCESS_TIME / 2 else PROCESS_TIME)
+
+    private val smelting = RecipeManager.createCheck(RecipeType.SMELTING)
+
+    override fun shouldUseEnergy() = canProcess()
+
+    override fun tick() {
+        if (!canProcess()) {
+            progress = 0
+            return
+        }
+        if (hasEnoughEnergyToRun) {
+            if (arc) processTime = PROCESS_TIME / 2 / energy.poweredByTier
+            if (++progress >= processTime) {
+                inventory.output(outputs, result(inventory[1]))
+                inventory.extractItem(1, 1, false)
+                progress = 0
+            }
+        } else if (progress > 0 && level?.random?.nextInt(4) == 0) {
+            progress--
+        }
+    }
+
+    private fun canProcess() = result(inventory[1]).let { !it.isEmpty && inventory.fits(outputs, it) }
+
+    private fun result(input: ItemStack): ItemStack {
+        val level = level ?: return ItemStack.EMPTY
+        if (input.isEmpty) return ItemStack.EMPTY
+        val recipeInput = SingleRecipeInput(input)
+        val smelted = smelting.getRecipeFor(recipeInput, level).map { it.value().assemble(recipeInput, level.registryAccess()) }.orElse(ItemStack.EMPTY)
+        return when {
+            smelted.isEmpty -> if (input.getBurnTime(RecipeType.SMELTING) in 200 until 400) CARBON.defaultInstance else ItemStack.EMPTY
+            arc && doubles(input, smelted) -> smelted.copyWithCount(smelted.count * 2)
+            else -> smelted
+        }
+    }
+
+    private fun doubles(input: ItemStack, result: ItemStack): Boolean {
+        val name = BuiltInRegistries.ITEM.getKey(input.item).path
+        val fromOre = input.`is`(Tags.Items.ORES) || input.`is`(Tags.Items.RAW_MATERIALS) || listOf("ore", "raw", "shard").any { it in name }
+        return fromOre && (result.`is`(Tags.Items.INGOTS) || result.`is`(Items.QUARTZ))
+    }
+
+    companion object {
+        const val PROCESS_TIME = 130
+        private val CARBON get() = BuiltInRegistries.ITEM.get(BisquitSpace.id("carbon_fragments"))
+    }
+}

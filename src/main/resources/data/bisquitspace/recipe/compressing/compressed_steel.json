@@ -1,0 +1,19 @@
+{
+  "type": "bisquitspace:compressing_shapeless",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/steel"
+      }
+    ],
+    [
+      {
+        "tag": "c:ingots/steel"
+      }
+    ]
+  ],
+  "result": {
+    "id": "bisquitspace:compressed_steel",
+    "count": 1
+  }
+}

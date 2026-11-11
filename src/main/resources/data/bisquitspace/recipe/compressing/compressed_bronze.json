@@ -1,0 +1,19 @@
+{
+  "type": "bisquitspace:compressing_shapeless",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/bronze"
+      }
+    ],
+    [
+      {
+        "tag": "c:ingots/bronze"
+      }
+    ]
+  ],
+  "result": {
+    "id": "bisquitspace:compressed_bronze",
+    "count": 1
+  }
+}
