@@ -177,6 +177,8 @@ object DisplayGameTests {
         unit.link(null)
         val noLink = TelemetryText.lines(unit.data)
         helper.assertTrue(noLink[1].string == net.minecraft.network.chat.Component.translatable("gui.bisquitspace.display.nolink").string, "an unlinked unit should show no link")
+        helper.assertTrue(noLink[3].string.isEmpty(), "An unlinked unit must not display a clock")
+        helper.assertTrue(TelemetryText.lines(TelemetryData())[3].string == "06:00:00", "A screen without a telemetry unit must display the time")
         val rocket = TelemetryText.lines(TelemetryData(name = "Rocket", fuel = 75, countdown = 200, speed = 0.5))
         helper.assertTrue(rocket[2].string.endsWith(": 10") && rocket[4].string.contains("10.00") && rocket[5].string.endsWith(": 75%"), "rocket lines should convert countdown ticks and speed")
         unit.link(zombie)

@@ -11,6 +11,7 @@ internal object TelemetryText {
         val rows = MutableList<Component>(6) { Component.empty() }
         if (data.name.isEmpty()) {
             rows[1] = text("nolink")
+            if (data.unitPresent) return rows
             val clock = ((time + 6000L) % 24000L) * 360 / 100
             rows[3] = Component.literal("%02d:%02d:%02d".format(clock / 3600, clock / 60 % 60, clock % 60))
             return rows
@@ -31,7 +32,7 @@ internal object TelemetryText {
             rows[3] = Component.literal("${data.pulse} ").append(text("bpm"))
             if (data.food >= 0) rows[4] = label("food", "${data.food}%")
             if (data.oxygenLeft >= 0) {
-                val oxygen = data.oxygenLeft + data.oxygenRight
+                val oxygen = data.oxygenPacked / 4096 + data.oxygenPacked % 4096
                 rows[5] = if (oxygen == 180 || oxygen == 90) label("oxygen", "OK")
                 else label("oxygen", "${oxygen * 9 / 20}.${oxygen * 9 % 20 / 2}").append(text("seconds"))
             }
