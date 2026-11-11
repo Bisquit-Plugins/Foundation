@@ -32,18 +32,18 @@ object GsMachines : ContentModule("gs_machines") {
 
     val ASSEMBLY_MACHINE = block<FacingBlock>("assembly_machine", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsProcessing.ASSEMBLER) }.pickaxe().also { facingMachines += it }
     val ADVANCED_CIRCUIT_FABRICATOR = block<host.bisquit.space.core.block.FacingBlock>("advanced_circuit_fabricator", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.crafting.Fabricators.ADVANCED) }.pickaxe().also { facingMachines += it }
-    val FUEL_GENERATOR = facing("fuel_generator")
-    val GAS_GENERATOR = facing("gas_generator")
+    val FUEL_GENERATOR = block<FacingBlock>("fuel_generator", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsFluidMachines.FUEL) }.pickaxe().also { facingMachines += it }
+    val GAS_GENERATOR = block<FacingBlock>("gas_generator", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsFluidMachines.GAS) }.pickaxe().also { facingMachines += it }
     val WIND_GENERATOR = block<FacingBlock>("wind_generator", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(machine().noOcclusion(), host.bisquit.space.power.PowerKind.WIND) }.pickaxe().also { facingMachines += it }
     val ADVANCED_WIND_GENERATOR = block<FacingBlock>("advanced_wind_generator", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(machine().noOcclusion(), host.bisquit.space.power.PowerKind.ADVANCED_WIND) }.pickaxe().also { facingMachines += it }
     val SOLAR_WIND_PANEL = block<FacingBlock>("solar_wind_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(machine().noOcclusion(), host.bisquit.space.power.PowerKind.SOLAR_WIND) }.pickaxe().also { facingMachines += it }
     val MODERN_SOLAR_PANEL = block<FacingBlock>("modern_solar_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(machine().noOcclusion(), host.bisquit.space.power.PowerKind.MODERN_SOLAR) }.pickaxe().also { facingMachines += it }
     val UNIVERSAL_RECYCLER = block<FacingBlock>("universal_recycler", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsProcessing.RECYCLER) }.pickaxe().also { facingMachines += it }
     val ROCKET_ASSEMBLER = block<FacingBlock>("rocket_assembler", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsProcessing.ROCKET) }.pickaxe().also { facingMachines += it }
-    val LIQUID_EXTRACTOR = facing("liquid_extractor")
-    val LIQUID_SEPARATOR = facing("liquid_separator")
-    val GAS_COLLECTOR = facing("gas_collector")
-    val GAS_BURNER = facing("gas_burner")
+    val LIQUID_EXTRACTOR = block<FacingBlock>("liquid_extractor", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsFluidMachines.EXTRACTOR) }.pickaxe().also { facingMachines += it }
+    val LIQUID_SEPARATOR = block<FacingBlock>("liquid_separator", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsFluidMachines.SEPARATOR) }.pickaxe().also { facingMachines += it }
+    val GAS_COLLECTOR = block<FacingBlock>("gas_collector", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsFluidMachines.COLLECTOR) }.pickaxe().also { facingMachines += it }
+    val GAS_BURNER = block<FacingBlock>("gas_burner", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsFluidMachines.BURNER) }.pickaxe().also { facingMachines += it }
     val HYDROPONIC_BASE = block<FacingBlock>("hydroponic_base", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsHydroponics.BASE) }.pickaxe().also { facingMachines += it }
     val RADIATION_STABILISER = block<FacingBlock>("radiation_stabiliser", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsAreas.RADIATION) }.pickaxe().also { facingMachines += it }
     val MODIFICATION_TABLE = block<FacingBlock>("modification_table", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsModification.TABLE) }.pickaxe().also { facingMachines += it }

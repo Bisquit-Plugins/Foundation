@@ -1,0 +1,15 @@
+{
+  "gsfluid.gui.battery_slot.desc.0": "배터리 슬롯, 배터리를 이곳에 장착하세요.",
+  "gsfluid.gui.battery_slot.desc.1": "혹은 케이블을 이용해 전력공급을 하세요.",
+  "gsfluid.gui.button.disable.name": "멈추기",
+  "gsfluid.gui.button.enable.name": "가동하기",
+  "gsfluid.gui.electric_compressor.desc.0": "진행도",
+  "gsfluid.gui.energy_storage.desc.0": "에너지 저장고",
+  "gsfluid.gui.max_output.desc": "최대 출력",
+  "gsfluid.gui.message.fuel.name": "연료",
+  "gsfluid.gui.message.status.name": "상태",
+  "gsfluid.gui.status.generating.name": "생산중",
+  "gsfluid.gui.status.idle.name": "유휴상태",
+  "gsfluid.gui.status.not_generating.name": "생산중이 아님",
+  "gsfluid.gui.status.running.name": "가동 중"
+}

@@ -1,0 +1,15 @@
+{
+  "gsfluid.gui.battery_slot.desc.0": "Slot na baterie, wstaw tutaj baterię",
+  "gsfluid.gui.battery_slot.desc.1": "lub użyj podłączonego źródła mocy.",
+  "gsfluid.gui.button.disable.name": "Deaktywuj",
+  "gsfluid.gui.button.enable.name": "Aktywuj",
+  "gsfluid.gui.electric_compressor.desc.0": "Pracuje",
+  "gsfluid.gui.energy_storage.desc.0": "Magazyn energii",
+  "gsfluid.gui.max_output.desc": "Maksymalne wyjście",
+  "gsfluid.gui.message.fuel.name": "Paliwo",
+  "gsfluid.gui.message.status.name": "Status",
+  "gsfluid.gui.status.generating.name": "Generowanie",
+  "gsfluid.gui.status.idle.name": "Bezczynny",
+  "gsfluid.gui.status.not_generating.name": "Nie generuje",
+  "gsfluid.gui.status.running.name": "Pracuje"
+}

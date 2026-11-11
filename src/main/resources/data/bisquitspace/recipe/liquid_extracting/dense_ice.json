@@ -1,0 +1,10 @@
+{
+  "type": "bisquitspace:liquid_extracting",
+  "blocks": [
+    "bisquitspace:dense_ice"
+  ],
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 100
+  }
+}

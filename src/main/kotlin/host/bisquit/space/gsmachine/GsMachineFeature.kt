@@ -15,14 +15,17 @@ import net.minecraft.tags.TagKey
 
 /** GalaxySpace's machines. */
 object GsMachineFeature : Feature {
-    override val gameTests = listOf(GsMachineGameTests::class.java)
-    private val families = listOf(GsRecipes, GsProcessing, GsUtility, GsAreas, GsHydroponics, GsModification)
+    override val gameTests = listOf(GsMachineGameTests::class.java, host.bisquit.space.gsmachine.test.GsFluidGameTests::class.java)
+    private val families = listOf(GsRecipes, GsProcessing, GsUtility, GsAreas, GsHydroponics, GsModification, GsFluidRecipes, GsFluidMachines)
 
     override fun register(modBus: IEventBus) {
         ExtraTags.item(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/coal")), "bisquitspace:compressed_coal")
         families.forEach { it.register(modBus) }
         GsModification.components.register(modBus)
         modBus.addListener { event: RegisterCapabilitiesEvent ->
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, GsFluidMachines.FUEL.get()) { machine, side -> machine.sidedPower(side) }
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, GsFluidMachines.GAS.get()) { machine, side -> machine.sidedPower(side) }
+            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GsFluidMachines.SEPARATOR.get()) { machine, side -> machine.sidedFluids(side) }
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GsProcessing.ASSEMBLER.get()) { machine, side -> machine.sidedItems(side) }
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GsProcessing.ROCKET.get()) { machine, side -> machine.sidedItems(side) }
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GsProcessing.RECYCLER.get()) { machine, side -> machine.sidedItems(side) }

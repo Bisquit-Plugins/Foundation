@@ -1,0 +1,15 @@
+{
+  "gsfluid.gui.battery_slot.desc.0": "Akkumlátor helye, tegyen ide akkumlátort,",
+  "gsfluid.gui.battery_slot.desc.1": "vagy kössön be vezetéken áramot.",
+  "gsfluid.gui.button.disable.name": "Leállítás",
+  "gsfluid.gui.button.enable.name": "Indítás",
+  "gsfluid.gui.electric_compressor.desc.0": "Üzemel",
+  "gsfluid.gui.energy_storage.desc.0": "Energia-Raktár",
+  "gsfluid.gui.max_output.desc": "Max Output ##NEEDS TRANSLATE##",
+  "gsfluid.gui.message.fuel.name": "Üzemanyag",
+  "gsfluid.gui.message.status.name": "Állapot",
+  "gsfluid.gui.status.generating.name": "Energiát Termel",
+  "gsfluid.gui.status.idle.name": "Nem Üzemel",
+  "gsfluid.gui.status.not_generating.name": "Nem Üzemel",
+  "gsfluid.gui.status.running.name": "Üzemel"
+}

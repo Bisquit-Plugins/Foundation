@@ -19,22 +19,14 @@
       "source": "galaxyspace:fuel_generator",
       "meta": 0,
       "class": "BlockFuelGenerator",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "gas_generator",
       "source": "galaxyspace:gas_generator",
       "meta": 0,
       "class": "BlockGasGenerator",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "wind_generator",
@@ -69,9 +61,7 @@
       "source": "galaxyspace:universal_recycler",
       "meta": 0,
       "class": "BlockUniversalRecycler",
-      "todo": [
-        "fluid"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_assembler",
@@ -85,62 +75,42 @@
       "source": "galaxyspace:liquid_extractor",
       "meta": 0,
       "class": "BlockLiquidExtractor",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "liquid_separator",
       "source": "galaxyspace:liquid_separator",
       "meta": 0,
       "class": "BlockLiquidSeparator",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "gas_collector",
       "source": "galaxyspace:gas_collector",
       "meta": 0,
       "class": "BlockGasCollector",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "gas_burner",
       "source": "galaxyspace:gas_burner",
       "meta": 0,
       "class": "BlockGasBurner",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "hydroponic_base",
       "source": "galaxyspace:hydroponic_base",
       "meta": 0,
       "class": "BlockHydroponicBase",
-      "todo": [
-        "fluid"
-      ]
+      "todo": []
     },
     {
       "id": "hydroponic_farm",
       "source": "galaxyspace:hydroponic_farm",
       "meta": 0,
       "class": "BlockHydroponicFarm",
-      "todo": [
-        "fluid"
-      ]
+      "todo": []
     },
     {
       "id": "radiation_stabiliser",

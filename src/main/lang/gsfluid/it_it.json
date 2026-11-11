@@ -1,0 +1,15 @@
+{
+  "gsfluid.gui.battery_slot.desc.0": "Slot della batteria, piazza la batteria qui",
+  "gsfluid.gui.battery_slot.desc.1": "o usa dei cavi",
+  "gsfluid.gui.button.disable.name": "Disattiva",
+  "gsfluid.gui.button.enable.name": "Attiva",
+  "gsfluid.gui.electric_compressor.desc.0": "Progresso",
+  "gsfluid.gui.energy_storage.desc.0": "Riserva di energia",
+  "gsfluid.gui.max_output.desc": "Output massimo",
+  "gsfluid.gui.message.fuel.name": "Benzina",
+  "gsfluid.gui.message.status.name": "Stato",
+  "gsfluid.gui.status.generating.name": "Generando",
+  "gsfluid.gui.status.idle.name": "Riposo",
+  "gsfluid.gui.status.not_generating.name": "Non generando",
+  "gsfluid.gui.status.running.name": "Lavorando"
+}

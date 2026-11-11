@@ -1,0 +1,15 @@
+{
+  "gsfluid.gui.battery_slot.desc.0": "Batterifack. Placera ett batteri här",
+  "gsfluid.gui.battery_slot.desc.1": "eller koppla en extern strömkälla",
+  "gsfluid.gui.button.disable.name": "Stäng av",
+  "gsfluid.gui.button.enable.name": "Starta",
+  "gsfluid.gui.electric_compressor.desc.0": "Utfört arbete",
+  "gsfluid.gui.energy_storage.desc.0": "Lagrad energi",
+  "gsfluid.gui.max_output.desc": "Max. uteffekt",
+  "gsfluid.gui.message.fuel.name": "Mängd",
+  "gsfluid.gui.message.status.name": "Läge",
+  "gsfluid.gui.status.generating.name": "Alstrar",
+  "gsfluid.gui.status.idle.name": "Inaktiv",
+  "gsfluid.gui.status.not_generating.name": "Inaktiv",
+  "gsfluid.gui.status.running.name": "Igång"
+}

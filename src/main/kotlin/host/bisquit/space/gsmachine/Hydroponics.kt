@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.CropBlock
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.material.Fluids
+import net.neoforged.neoforge.fluids.FluidStack
 
 object GsHydroponics : MachineFamily() {
     val BASE = blockEntity("hydroponic_base", ::HydroponicBaseBlockEntity)
@@ -57,15 +59,19 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
     override val batterySlot = 0
     override val inventory = slots(*List(20) { index -> when (index) {
         0 -> batterySlot()
-        1 -> MachineSlot({ it.`is`(Items.WATER_BUCKET) }, extract = true)
+        1 -> containerSlot()
         2, 4, 6 -> inputSlot { stack -> hydroponicCrops.any { stack.`is`(it.seed) } }
         8 -> inputSlot { it.`is`(Items.BONE_MEAL) || it.isItem("dolomite_meal") }
         3, 5, 7, 9, 10, 11 -> outputSlot()
         else -> MachineSlot({ false }, insert = null)
     } }.toTypedArray())
     override val menuType = GsHydroponics.MENU
+    override val fluidTank = tank(16000) { it.fluid === Fluids.WATER }
+    override val fluidInputs = setOf(Face.BACK)
     var moduleLevel by saved(0)
-    var water by saved(0)
+    var water: Int
+        get() = fluidTank.fluidAmount
+        set(value) { fluidTank.fluid = FluidStack(Fluids.WATER, value) }
     var progress0 by saved(0)
     var progress1 by saved(0)
     var progress2 by saved(0)
@@ -87,10 +93,7 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
             moduleLevel = modules
             level.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
         }
-        if (inventory[1].`is`(Items.WATER_BUCKET) && water <= 15000) {
-            water += 1000
-            inventory[1] = ItemStack(Items.BUCKET)
-        }
+        inventory.transferContainer(1, fluidTank, true)
         if (canProcess() && hasEnoughEnergyToRun) {
             water--
             for (index in 0 until moduleLevel) {
@@ -126,6 +129,11 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
 
     override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.loadAdditional(tag, registries)
+        if (!tag.contains("Tank") && tag.contains("water")) water = tag.getInt("water")
+    }
 
     companion object { const val PROCESS_TIME = 12000 }
 }

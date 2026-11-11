@@ -91,7 +91,7 @@ object GsMachineGameTests {
         helper.assertTrue(machine.inventory[1].isEmpty, "Recycler must consume its input")
         helper.assertTrue(machine.energy.stored < machine.energy.capacity, "Recycling must use energy")
         val packedIce = helper.level.recipeManager.byKey(BisquitSpace.id("recycling/packed_ice")).orElseThrow().value() as RecyclingRecipe
-        helper.assertTrue(packedIce.fluid.amount == 500 && packedIce.fluid.id == "minecraft:water", "The unconnected 500 mB water result must remain in recipe data")
+        helper.assertTrue(packedIce.fluid.amount == 500 && packedIce.fluid.id == "minecraft:water", "The 500 mB water result must remain in recipe data")
         helper.succeed()
     }
 

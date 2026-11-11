@@ -1,0 +1,15 @@
+{
+  "gsfluid.gui.battery_slot.desc.0": "Pil yuvası, pili buraya koyun",
+  "gsfluid.gui.battery_slot.desc.1": "veya dışardan güç bağlayın.",
+  "gsfluid.gui.button.disable.name": "Devre Dışı",
+  "gsfluid.gui.button.enable.name": "Etkin",
+  "gsfluid.gui.electric_compressor.desc.0": "İlerleme",
+  "gsfluid.gui.energy_storage.desc.0": "Enerji Deposu",
+  "gsfluid.gui.max_output.desc": "Maksimum Çıkış",
+  "gsfluid.gui.message.fuel.name": "Yakıt",
+  "gsfluid.gui.message.status.name": "Durum",
+  "gsfluid.gui.status.generating.name": "Üretiliyor",
+  "gsfluid.gui.status.idle.name": "Boş",
+  "gsfluid.gui.status.not_generating.name": "Üretilmiyor",
+  "gsfluid.gui.status.running.name": "Sürüyor"
+}

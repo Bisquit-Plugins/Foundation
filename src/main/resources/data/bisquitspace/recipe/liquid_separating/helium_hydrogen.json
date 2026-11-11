@@ -1,0 +1,15 @@
+{
+  "type": "bisquitspace:liquid_separating",
+  "input": {
+    "id": "bisquitspace:helium_hydrogen",
+    "amount": 10
+  },
+  "first": {
+    "id": "bisquitspace:helium_3",
+    "amount": 2
+  },
+  "second": {
+    "id": "bisquitspace:hydrogen",
+    "amount": 8
+  }
+}

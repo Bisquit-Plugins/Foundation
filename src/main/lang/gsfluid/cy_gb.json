@@ -1,0 +1,15 @@
+{
+  "gsfluid.gui.battery_slot.desc.0": "Battery slot, place battery here ##NEEDS TRANSLATE##",
+  "gsfluid.gui.battery_slot.desc.1": "or use a connected power source ##NEEDS TRANSLATE##",
+  "gsfluid.gui.button.disable.name": " Analluogi",
+  "gsfluid.gui.button.enable.name": " Galluogi",
+  "gsfluid.gui.electric_compressor.desc.0": "Progress ##NEEDS TRANSLATE##",
+  "gsfluid.gui.energy_storage.desc.0": "Energy Storage ##NEEDS TRANSLATE##",
+  "gsfluid.gui.max_output.desc": "Max Output ##NEEDS TRANSLATE##",
+  "gsfluid.gui.message.fuel.name": " Tanwydd",
+  "gsfluid.gui.message.status.name": " Statws",
+  "gsfluid.gui.status.generating.name": "Generating ##NEEDS TRANSLATE##",
+  "gsfluid.gui.status.idle.name": " Idle",
+  "gsfluid.gui.status.not_generating.name": "Not Generating ##NEEDS TRANSLATE##",
+  "gsfluid.gui.status.running.name": "Running ##NEEDS TRANSLATE##"
+}

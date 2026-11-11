@@ -126,6 +126,8 @@ class RecyclerScreen(menu: MachineMenu<RecyclerBlockEntity>, inventory: Inventor
         power(6, 95)
         batteryInfo(79, 91)
         sprite(127, 38, 180, 67, 20, 42) { true }
+        fluidGauge(128, 39, 16, 38)
+        sprite(127, 38, 200, 67, 20, 42) { true }
         for (i in 0..3) {
             sprite(44 + i, 49, 203, 114, 4, 4) { true }
             sprite(52 + 4 * i, 66, 203, 130, 4, 5) { machine.progress > 0 }
@@ -164,7 +166,8 @@ class HydroponicScreen(menu: MachineMenu<HydroponicBaseBlockEntity>, inventory: 
         batteryInfo(78, 120)
         repeat(machine.moduleLevel) { index -> progress(65, 76 - 22 * index, 25) { machine.progress(index).toFloat() / HydroponicBaseBlockEntity.PROCESS_TIME } }
         sprite(5, 43, 180, 67, 20, 42) { true }
-        info(5, 43, 20, 42) { listOf(Component.translatable("block.minecraft.water").append(": ${machine.water} / 16000")) }
+        fluidGauge(6, 44, 16, 38)
+        sprite(5, 43, 200, 67, 20, 42) { true }
     }
 }
 

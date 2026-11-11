@@ -1,0 +1,24 @@
+{
+  "generator_fuel": {
+    "old_entries": 9,
+    "files": 9,
+    "liquids": 6,
+    "gases": 3,
+    "notes": "Six liquid fuels and three gases. The fuel and oil recipes include fuel_gc and oil_gc as alternatives, retaining the old name-based matching for both historical Galacticraft IDs. Optional third-party fluids need datapack recipes."
+  },
+  "liquid_extracting": {
+    "old_entries": 5,
+    "files": 5,
+    "notes": "ICE is registered as 50 mB globally, then overwritten to 100 mB by every TileEntityLiquidExtractor constructor. Preserve the effective 100 mB. The source map keys are blocks, so all flattened surface ice and Miranda metadata variants remain accepted."
+  },
+  "liquid_separating": {
+    "old_entries": 3,
+    "files": 3
+  },
+  "hydroponics": {
+    "notes": "The legacy base consumes 1 mB water per active growth tick with a 10 mB per module minimum. Its only tank holds 16000 mB and accepts water from the back. The farm has no fluids. Neither machine produces oxygen."
+  },
+  "gas_collector": {
+    "notes": "The requested atmospheric collection replaces legacy gas-source-block scanning. Retains 1000 mB per 30 progress units, the atmospheric valve, capacity, power, upgrades and sides."
+  }
+}

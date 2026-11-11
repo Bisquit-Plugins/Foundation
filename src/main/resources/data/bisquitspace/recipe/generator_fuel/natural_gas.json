@@ -1,0 +1,10 @@
+{
+  "type": "bisquitspace:generator_fuel",
+  "fuel": {
+    "id": "bisquitspace:natural_gas",
+    "amount": 1
+  },
+  "gas": true,
+  "duration": 2,
+  "multiplier": 0.8
+}

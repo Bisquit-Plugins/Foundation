@@ -135,6 +135,8 @@ internal data class MachineAction(val pos: BlockPos, val action: Int, val value:
                 val machine = menu?.machine
                 if (machine != null && machine.blockPos == payload.pos && menu.stillValid(player)) {
                     when (machine) {
+                        is LiquidSeparatorBlockEntity -> if (payload.action == 0) machine.toggleReverse()
+                        is GasCollectorBlockEntity -> if (payload.action == 0) machine.toggleVisible()
                         is ModificationTableBlockEntity -> SuitModule.entries.getOrNull(payload.action)?.let { machine.toggleModule(player, it) }
                         is AreaBlockEntity -> when (payload.action) {
                             0 -> machine.visible = !machine.visible
