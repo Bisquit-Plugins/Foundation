@@ -185,5 +185,104 @@
     ],
     "result": "fixed",
     "notes": "Landing sound is silent above y=1000 and fades back in during descent; countdown pitch now uses the tier-specific prelaunch wait."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/vehicle/BuggyFuelingPad.kt",
+    "old": [
+      "TileEntityBuggyFueler",
+      "TileEntityBuggyFuelerSingle",
+      "BlockLandingPadFull"
+    ],
+    "result": "fixed",
+    "notes": "Breaking any assembled part now removes and drops the other eight pieces; old pad teardown did not leave placed singles."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/vehicle/GroundVehicle.kt",
+    "old": [
+      "EntityBuggy",
+      "EntityMarsRover"
+    ],
+    "result": "fixed",
+    "notes": "Matched legacy rover pick/drop item, which is a buggy carrying BuggyFuel. Checked capacities 1000/3000, acceleration .2/.4, forward caps .5/.8, reverse damping, climbing, steering, damage and cargo saves."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/vehicle/VehicleFeature.kt",
+    "old": [
+      "GalacticraftCore",
+      "SolarSystemBodies"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge entity, menu and capability registrations replace legacy registration APIs; same entity sizes and fire immunity."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/vehicle/VehicleFuelDock.kt",
+    "old": [
+      "IFuelDock",
+      "IDockable"
+    ],
+    "result": "by_design",
+    "notes": "Typed adapter exposes the selected live parked vehicle tank instead of legacy tile interfaces."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/vehicle/VehicleItem.kt",
+    "old": [
+      "ItemBuggy",
+      "ItemMarsRover"
+    ],
+    "result": "same",
+    "notes": "Five-block liquid-inclusive ray, snow adjustment, centered placement, obstruction test, fuel restoration and creative consumption compared."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/vehicle/VehicleMenu.kt",
+    "old": [
+      "ContainerBuggy"
+    ],
+    "result": "same",
+    "notes": "0/18/36/54 cargo slots, player row/hotbar positions, eight-block use range and quick move routing match."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/vehicle/VehicleNetwork.kt",
+    "old": [
+      "PacketEntityUpdate",
+      "PacketSimple"
+    ],
+    "result": "by_design",
+    "notes": "Server-authoritative key input replaces legacy client-owned movement packets; mounted-driver validation preserves interaction rules."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/vehicle/client/VehicleClient.kt",
+    "old": [
+      "KeyHandlerClient",
+      "EntityBuggy",
+      "EntityMarsRover"
+    ],
+    "result": "same",
+    "notes": "Control hints, inventory key, acceleration/turn keys and rover third-person camera compared."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/vehicle/client/VehicleObjModels.kt",
+    "old": [
+      "RenderBuggy",
+      "RenderMarsRover"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge OBJ bake/cache replaces Forge OBJ state models; groups and textures compared."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/vehicle/client/VehicleRenderer.kt",
+    "old": [
+      "RenderBuggy",
+      "RenderMarsRover"
+    ],
+    "result": "same",
+    "notes": "Compared buggy .41 scale, seat-independent yaw/pitch, wheel/cargo groups, radar rotations and rover transforms; no drawing edits."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/vehicle/client/VehicleScreen.kt",
+    "old": [
+      "GuiBuggy"
+    ],
+    "result": "same",
+    "notes": "145+36*variant height, fuel gauge, inventory labels, thresholds and fuel tooltip match."
   }
 ]

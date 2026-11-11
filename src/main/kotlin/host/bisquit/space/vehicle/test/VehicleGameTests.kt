@@ -49,7 +49,7 @@ object VehicleGameTests {
 
     @GameTest(template = "empty")
     @JvmStatic
-    fun ninePadsMergeAndSplitFromEveryPart(helper: GameTestHelper) {
+    fun breakingAnyPadPartRemovesTheWholePad(helper: GameTestHelper) {
         for (brokenX in 0..2) for (brokenZ in 0..2) {
             val center = pads(helper)
             center.tick()
@@ -62,7 +62,7 @@ object VehicleGameTests {
             helper.assertTrue(center.dockedVehicle == null, "Breaking a pad must release its vehicle")
             for (x in 0..2) for (z in 0..2) if (x != brokenX || z != brokenZ) {
                 val state = helper.level.getBlockState(helper.absolutePos(BlockPos(x, 0, z)))
-                helper.assertTrue(state.block is BuggyFuelingPad && state.getValue(BuggyFuelingPad.PART) == 0, "Remaining eight parts must become single pads")
+                helper.assertTrue(state.isAir, "Breaking any part must remove the other eight parts")
             }
         }
         helper.succeed()
