@@ -1,6 +1,8 @@
 package host.bisquit.space.world.zerog.client
 
 import host.bisquit.space.world.physics.LIVING_GRAVITY
+import host.bisquit.space.world.physics.GravityArmor
+import host.bisquit.space.world.physics.livingGravityMultiplier
 import host.bisquit.space.world.station.StationOrbit
 import host.bisquit.space.world.zerog.Body
 import host.bisquit.space.world.zerog.Controls
@@ -12,6 +14,7 @@ import host.bisquit.space.world.zerog.reachesSurface
 import host.bisquit.space.world.zerog.standsOn
 import host.bisquit.space.world.zerog.weightless
 import net.minecraft.client.player.LocalPlayer
+import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.entity.MoverType
 import net.minecraft.world.phys.Vec3
@@ -38,9 +41,16 @@ internal object FreefallClient {
         val input = event.input
         controls = Controls(input.forwardImpulse, input.jumping, input.shiftKeyDown)
         val level = player.level()
-        state.before(player.deltaMovement, player.onGround(), standsOn(player.boundingBox, level::loadedBlock) { pos, found ->
+        val standing = standsOn(player.boundingBox, level::loadedBlock) { pos, found ->
             found.getShape(level, pos).max(Direction.Axis.Y)
-        })
+        }
+        if (standing) {
+            player.setOnGround(true)
+            val floor = BlockPos.containing(player.x, player.boundingBox.minY - 0.01, player.z)
+            val top = floor.y + level.loadedBlock(floor).getShape(level, floor).max(Direction.Axis.Y)
+            if (player.boundingBox.minY > top || !level.noCollision(player, player.boundingBox)) player.setPos(player.x, top, player.z)
+        }
+        state.before(player.deltaMovement, player.onGround(), standing)
         if (state.landingTicks > 0) {
             input.forwardImpulse *= 0.5f
             input.leftImpulse *= 0.5f
@@ -59,7 +69,12 @@ internal object FreefallClient {
         val (push, collided) = if (free && spin != null) spinWith(player, spin) else Vec3.ZERO to !free
         val pull = if (spin != null && collided && !player.onGround()) spin.pull(player.x, player.z) else Vec3.ZERO
         val abilities = player.abilities
-        val body = Body(player.onGround(), player.yRot, player.xRot, abilities.instabuild, abilities.flying, LIVING_GRAVITY * environment.gravity)
+        val armorOverride = player.armorSlots.sumOf { stack ->
+            val armor = stack.item as? GravityArmor ?: return@sumOf 0
+            if (environment.gravity < 1f) armor.gravityOverrideIfLow(player) else armor.gravityOverrideIfHigh(player)
+        }
+        val gravity = LIVING_GRAVITY * livingGravityMultiplier(environment, armorOverride = armorOverride)
+        val body = Body(player.onGround(), player.yRot, player.xRot, abilities.instabuild, abilities.flying, gravity)
         val step = state.after(player.deltaMovement, controls, body, free, push, pull)
         if (step.fly && !abilities.flying) {
             abilities.flying = true

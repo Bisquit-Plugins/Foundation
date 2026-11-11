@@ -5,6 +5,7 @@ import host.bisquit.space.admin.AdminConfig
 import net.minecraft.core.BlockPos
 import net.minecraft.util.Mth
 import net.minecraft.world.level.block.LiquidBlock
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
@@ -214,9 +215,9 @@ fun reachesSurface(box: AABB, yaw: Float, station: AABB?, block: (BlockPos) -> B
 }
 
 /**
- * 1.12's `testEntityFreefall` for things other than players: nothing but hard vacuum (breathable air counts as
- * something) within 0.2 of their sides or 0.1 above and below.
+ * 1.12's `testEntityFreefall` for things other than players: only ordinary air within 0.2 of their sides or 0.1
+ * above and below. Bright air, like breathable air, stops their freefall.
  */
 fun entityFloats(box: AABB, block: (BlockPos) -> BlockState): Boolean =
     BlockPos.betweenClosedStream(AABB(box.minX - 0.2, box.minY - 0.1, box.minZ - 0.2, box.maxX + 0.2, box.maxY + 0.1, box.maxZ + 0.2))
-        .allMatch { isVacuum(block(it)) }
+        .allMatch { pos -> block(pos).let { it.`is`(Blocks.AIR) || it.`is`(Blocks.CAVE_AIR) || it.`is`(Blocks.VOID_AIR) } }

@@ -20,6 +20,7 @@ import host.bisquit.space.world.zerog.StationSpin
 import host.bisquit.space.world.zerog.StationSpins
 import host.bisquit.space.world.zerog.Thrust
 import host.bisquit.space.world.zerog.drift
+import host.bisquit.space.world.zerog.entityFloats
 import host.bisquit.space.world.zerog.reachesSurface
 import host.bisquit.space.world.zerog.scanStructure
 import host.bisquit.space.world.zerog.spinPart
@@ -127,6 +128,9 @@ object ZeroGGameTests {
         helper.assertTrue(!reachesSurface(player.move(0.0, 0.0, -0.1), 0f, null, world(BlockPos(0, 1, 1) to stone)),
             "A block 0.3 ahead is out of reach")
         helper.assertTrue(reachesSurface(player, 0f, null, world(BlockPos(0, 2, 0) to breathable)), "Breathable air counts as something to hold")
+        val bright = BuiltInRegistries.BLOCK.get(BisquitSpace.id("bright_air")).defaultBlockState()
+        helper.assertTrue(!reachesSurface(player, 0f, null, world(BlockPos(0, 2, 0) to bright)), "Bright air does not stop player freefall")
+        helper.assertTrue(!entityFloats(player, world(BlockPos(0, 2, 0) to bright)), "Bright air stops non-player freefall")
         helper.assertTrue(!reachesSurface(player, 0f, AABB(100.0, 0.0, 100.0, 110.0, 10.0, 110.0), world(BlockPos(0, 1, 1) to stone)),
             "Nothing outside a station's extent is looked at")
 
@@ -243,10 +247,10 @@ object ZeroGGameTests {
 
         helper.setBlock(BlockPos(3, 5, 3), Blocks.STONE)
         val resting = helper.spawn(EntityType.ITEM, Vec3(3.5, 6.05, 3.5))
-        resting.deltaMovement = Vec3.ZERO
+        resting.deltaMovement = Vec3(0.0, -0.005, 0.0)
         resting.setOnGround(false)
         drift(resting, orbit, null)
-        close(helper, resting.deltaMovement, Vec3(0.0, -0.04 * 0.0625, 0.0), "An item beside a block must feel the body's gravity")
+        close(helper, resting.deltaMovement, Vec3(0.0, -0.005, 0.0), "An item beside a block must keep the gravity already applied by vanilla")
         helper.succeed()
     }
 
