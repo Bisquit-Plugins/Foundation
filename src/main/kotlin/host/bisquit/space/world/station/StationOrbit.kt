@@ -11,10 +11,12 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.TagKey
 import net.minecraft.util.StringRepresentable
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.common.crafting.SizedIngredient
+import net.neoforged.neoforge.common.crafting.CompoundIngredient
 
 /**
  * The orbits stations can be built in, one shared dimension each. [fallHeight] is the Y below which anything drops to
@@ -33,7 +35,9 @@ enum class StationOrbit(
         listOf(SizedIngredient.of(ingots("aluminum"), 16))
     }),
     MARS(CelestialBodies.MARS, CelestialBodies.MARS_STATION, 20, "copper_decoration_block_1", "vacuum_glass", {
-        listOf(item("desh_ingot", 64), item("heavy_duty_plate_tier_4", 10), item("hematite", 10))
+        listOf(SizedIngredient(CompoundIngredient.of(Ingredient.of(ingots("desh")),
+            Ingredient.of(BuiltInRegistries.ITEM.get(BisquitSpace.id("desh_ingot")))), 64),
+            item("heavy_duty_plate_tier_4", 10), item("hematite", 10))
     }),
     VENUS(CelestialBodies.VENUS, CelestialBodies.VENUS_STATION, 30, "tin_decoration_block_2", null, {
         listOf(SizedIngredient.of(ingots("copper"), 64), item("heavy_duty_plate_tier_4", 10), item("hematite", 10))

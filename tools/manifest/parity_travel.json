@@ -543,8 +543,8 @@
       "NasaWorkbenchRecipe",
       "GSUtils"
     ],
-    "result": "same",
-    "notes": "Five ordered circuit inputs and exact occupied workbench slots compared; recipe codecs replace legacy registries."
+    "result": "fixed",
+    "notes": "Restored strict circuit ingredient component matching, including the legacy NoPlacing-only exception. Five ordered inputs, workbench damage/fluid components and exact occupied slot/chest variants compared; recipe codecs replace legacy registries."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/crafting/CraftingRecipeIds.kt",
@@ -1057,5 +1057,210 @@
     ],
     "result": "by_design",
     "notes": "Inspected model selection, cargo color, parachute and pod-height inputs. Renderer geometry and sky/model drawing are explicitly assigned to the visual agent."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/station/ServerStations.kt",
+    "old": [
+      "WorldUtil",
+      "SpaceStationWorldData",
+      "SpaceStationRecipe",
+      "TeleportTypeOrbit",
+      "TeleportTypeMarsSS",
+      "TeleportTypeVenusSS"
+    ],
+    "result": "by_design",
+    "notes": "Legacy ownership, invitation, creation cost and destination lookup run against station records within shared orbit dimensions. Grid-relative arrival and parachest offsets preserve the old platform coordinates."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/station/StationBook.kt",
+    "old": [
+      "SpaceStationWorldData",
+      "SpaceStationRecipe",
+      "CommandSpaceStationAddOwner",
+      "CommandSpaceStationRemoveOwner",
+      "CommandSpaceStationChangeOwner"
+    ],
+    "result": "fixed",
+    "notes": "Changing station owner now removes the previous owner's explicit invitation as well as ownership. Compared station names, all-station invites, open-to-all, case-insensitive removal, atomic material consumption and persistence; UUIDs replace name identity."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/station/StationBounds.kt",
+    "old": [
+      "WorldProviderSpaceStation",
+      "WorldProviderOverworldOrbit",
+      "WorldProviderMarsSS",
+      "WorldProviderVenusSS",
+      "WorldUtil"
+    ],
+    "result": "by_design",
+    "notes": "Per-player border and station-region access enforce the approved shared-dimension design. Falls below 30 (Overworld/Venus) or 20 (Mars) return entities to the parent body."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/station/StationCommands.kt",
+    "old": [
+      "CommandSpaceStationAddOwner",
+      "CommandSpaceStationRemoveOwner",
+      "CommandSpaceStationChangeOwner"
+    ],
+    "result": "same",
+    "notes": "Compared command permission, affected owned stations, invite/uninvite/all behavior, ownership transfer and default station name changes."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/station/StationOrbit.kt",
+    "old": [
+      "SpaceStationType",
+      "SpaceStationRecipe",
+      "RecipeManagerGC",
+      "SolarSystemBodies",
+      "WorldProviderMarsSS",
+      "WorldProviderVenusSS"
+    ],
+    "result": "fixed",
+    "notes": "Compared every station ingredient/count, hull/window and fall height. Mars now accepts tagged desh ingots like the old ore-dictionary recipe, while retaining its own ingot because the shared desh tag is absent."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/station/StationPlatform.kt",
+    "old": [
+      "WorldGenSpaceStation",
+      "WorldGenMarsSS"
+    ],
+    "result": "by_design",
+    "notes": "Compared platform layers, door/opening, windows and arrival base. Shapes translate onto the approved per-station grid rather than one dimension per station."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/station/Stations.kt",
+    "old": [
+      "GalacticraftCore",
+      "SolarSystemBodies",
+      "TeleportTypeMarsSS",
+      "TeleportTypeVenusSS"
+    ],
+    "result": "fixed",
+    "notes": "Restored the /ssinvite hint on entering Mars or Venus orbit when permission is required. Modern feature/events wire the shared station services."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/station/client/StationClient.kt",
+    "old": [
+      "ClientProxyCore",
+      "ClientProxyGS"
+    ],
+    "result": "by_design",
+    "notes": "Dimension-effect registration replaces legacy provider sky handlers; orbit ids, body and solar inputs are retained."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/station/client/StationSky.kt",
+    "old": [
+      "SkyProviderOrbit",
+      "SkyProviderMarsSS",
+      "SkyProviderVenusSS"
+    ],
+    "result": "by_design",
+    "notes": "Inspected orbit selection, parent-body and spin inputs; sky drawing is expressly assigned to the visual agent and was not modified."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/physics/Gravity.kt",
+    "old": [
+      "TransformerHooks",
+      "WorldProviderSpace",
+      "WorldProviderSpaceStation",
+      "SpinManager",
+      "OxygenUtil"
+    ],
+    "result": "fixed",
+    "notes": "IZeroGDimension no longer erases natural non-player gravity. All orbit items use the old fixed 0.06 reduction/1.75 curve. Chickens retain normal gravity without supplied oxygen, including zero-g rooms; bubbles/permeable oxygen contact and armor overrides are honored. Player server gravity is suppressed while client freefall applies the provider pull."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/physics/Physics.kt",
+    "old": [
+      "TransformerHooks",
+      "EventHandlerGC"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge gravity attributes/fall events and existing item-gravity mixin replace bytecode injection; no extra physics hooks added."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/zerog/Drift.kt",
+    "old": [
+      "SpinManager",
+      "FreefallHandler"
+    ],
+    "result": "fixed",
+    "notes": "Station non-players now retain natural weak gravity when drag is undone; near-surface entities no longer receive gravity twice. Spin/drift also runs in Venus orbit, whose provider does not implement IZeroGDimension."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/zerog/Freefall.kt",
+    "old": [
+      "FreefallHandler",
+      "SpinManager"
+    ],
+    "result": "fixed",
+    "notes": "Restored distinct air rules: bright air does not block player freefall but does stop non-player freefall. Compared support/reach tests, ship-relative bounds, centrifugal collisions and hard-mode thrust/digging compensation."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/zerog/Spin.kt",
+    "old": [
+      "SpinManager"
+    ],
+    "result": "same",
+    "notes": "Compared mass/inertia, thruster torque and imbalance, spin acceleration/target/limit, station bounds/center and motion around the rotation center."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/zerog/SpinThrusterBlock.kt",
+    "old": [
+      "BlockSpinThruster",
+      "TileEntityThruster"
+    ],
+    "result": "same",
+    "notes": "Compared side attachment, redstone deactivation, wrench reversal, support loss, collision shape and refresh after changes. Smoke drawing left unchanged."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/zerog/StationSpins.kt",
+    "old": [
+      "SpinManager",
+      "WorldProviderSpaceStation"
+    ],
+    "result": "by_design",
+    "notes": "One persisted spin record per station region replaces one SpinManager per legacy station dimension; grid translation is the explicit shared-dimension decision."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/zerog/ZeroG.kt",
+    "old": [
+      "FreefallHandler",
+      "SpinManager",
+      "EventHandlerGC"
+    ],
+    "result": "by_design",
+    "notes": "Modern feature/event registration coordinates freefall, spin synchronization, item drift and mining-speed compensation without changing the legacy rules."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/zerog/client/FreefallClient.kt",
+    "old": [
+      "FreefallHandler",
+      "PlayerClient",
+      "SpinManager"
+    ],
+    "result": "fixed",
+    "notes": "Restored feet snapping within 0.01 above or 0.5 below station surfaces and gravity-armor adjustment to the provider pull. Compared jump charge, hard/normal thrust, velocity caps, station rotation and collision push."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/zerog/client/ZeroGClient.kt",
+    "old": [
+      "ClientProxyCore",
+      "FreefallHandler"
+    ],
+    "result": "by_design",
+    "notes": "Client event registration replaces player injection hooks; input, pre/post motion and render interpolation retain their respective roles."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/admin/ConfigIngredient.kt",
+    "old": [
+      "GSConfigCore",
+      "GSConfigSchematics",
+      "CraftingRecipesOverworld",
+      "SolarSystemBodies",
+      "ItemSchematics"
+    ],
+    "result": "open",
+    "notes": "Advanced/default=true and duplicate/default=true now gate their recipes; inactive advanced schematic items are hidden from creative tabs. Disabling advanced crafting must also remove schematic_box from tier-1/2 random dungeon loot choices. Requires a runtime config loot condition in src/main/resources/data/bisquitspace/loot_table/entities/evolved_skeleton_boss.json and evolved_creeper_boss.json; these boss-system files are outside scope. Config manifest remains blocked for that remaining branch."
   }
 ]

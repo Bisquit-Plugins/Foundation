@@ -1,6 +1,7 @@
 package host.bisquit.space.world.station
 
 import host.bisquit.space.core.Feature
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.map.CelestialMap
 import host.bisquit.space.world.station.client.StationClient
 import host.bisquit.space.world.station.test.StationGameTests
@@ -9,6 +10,9 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerPlayer
 
 /**
  * Space stations: each orbit is one shared void dimension ([StationOrbit]) and each station a far-apart square in it
@@ -22,7 +26,14 @@ object Stations : Feature {
         NeoForge.EVENT_BUS.addListener(StationCommands::register)
         NeoForge.EVENT_BUS.addListener(StationBounds::onPlayerTick)
         NeoForge.EVENT_BUS.addListener(StationBounds::onLevelTick)
-        NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerChangedDimensionEvent -> StationBounds.forget(event) }
+        NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerChangedDimensionEvent ->
+            StationBounds.forget(event)
+            val player = event.entity as? ServerPlayer
+            val orbit = player?.level()?.dimension()?.let(StationOrbit::forDimension)
+            if (player != null && orbit != null && orbit != StationOrbit.OVERWORLD && AdminConfig.spaceStationsRequirePermission.get()) {
+                player.sendSystemMessage(Component.literal("Use /ssinvite <playername> to allow entry to your space station.").withStyle(ChatFormatting.YELLOW))
+            }
+        }
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerRespawnEvent -> StationBounds.forget(event) }
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerLoggedOutEvent -> StationBounds.forget(event) }
         if (FMLEnvironment.dist.isClient) StationClient.register(modBus)
