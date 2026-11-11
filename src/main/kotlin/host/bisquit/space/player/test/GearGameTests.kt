@@ -119,6 +119,8 @@ object GearGameTests {
         menu.quickMoveStack(player, 0)
         helper.assertTrue(gear[GearSlot.MASK].count == 1 && player.inventory.getItem(9).count == 2,
             "Shift click must equip exactly one mask")
+        helper.assertTrue(menu.quickMoveStack(player, 0).isEmpty && player.inventory.getItem(9).count == 2,
+            "Shift-clicking gear with its slot occupied must leave the source stack in place")
         player.inventory.setItem(10, stack("light_oxygen_tank"))
         player.inventory.setItem(11, stack("heavy_oxygen_tank"))
         menu.quickMoveStack(player, 1)

@@ -51,9 +51,11 @@ class GearMenu internal constructor(id: Int, inventory: Inventory, gear: GearInv
         val moved = if (index >= 36) {
             moveItemStackTo(stack, 0, 36, true)
         } else {
-            val target = (36 until slots.size).firstOrNull { slots[it].mayPlace(stack) && !slots[it].hasItem() }
+            val eligible = (36 until slots.size).filter { slots[it].mayPlace(stack) }
+            val target = eligible.firstOrNull { !slots[it].hasItem() }
             when {
                 target != null -> moveItemStackTo(stack, target, target + 1, false)
+                eligible.isNotEmpty() -> false
                 index < 27 -> moveItemStackTo(stack, 27, 36, false)
                 else -> moveItemStackTo(stack, 0, 27, false)
             }
