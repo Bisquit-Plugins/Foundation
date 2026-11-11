@@ -1,5 +1,7 @@
 package host.bisquit.space.power
 
+import host.bisquit.space.weather.GeneratorKind
+import host.bisquit.space.weather.stormFactor
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
@@ -98,7 +100,8 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
                 val wind = if (station) 0f else environment?.atmosphere?.wind ?: if (surface) 1f else 0f
                 val clear = level.canSeeSky(worldPosition.above())
                 windBoost = if (clear) PowerFormula.windBoost(wind, worldPosition.y, surface, level.isThundering) else 0f
-                generateWatts = if (disabled) 0 else PowerFormula.wind(wind, worldPosition.y, clear, fan, kind == PowerKind.ADVANCED_WIND, surface, level.isThundering)
+                val storm = stormFactor(level, worldPosition, if (kind == PowerKind.WIND) GeneratorKind.WIND else GeneratorKind.ADVANCED_WIND)
+                generateWatts = if (disabled) 0 else (storm * PowerFormula.wind(wind, worldPosition.y, clear, fan, kind == PowerKind.ADVANCED_WIND, surface, level.isThundering)).toInt()
                 bladeAngle = (bladeAngle + minOf(worldPosition.y / 500f * windBoost * 10, 15f)) % 360
                 if (generateWatts > 0 && ticks % 20 == 0L) wearFan()
             }

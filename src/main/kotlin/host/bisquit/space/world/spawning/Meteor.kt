@@ -23,6 +23,10 @@ class Meteor(type: EntityType<out Meteor>, level: Level) : Entity(type, level) {
         get() = entityData.get(SIZE)
         set(value) { entityData.set(SIZE, value) }
 
+    /** Meteoric rain uses a wider blast (divisor 2) and usually leaves no block behind. */
+    var blastDivisor = 3
+    var leavesBlock = true
+
     init {
         noPhysics = true
     }
@@ -33,10 +37,14 @@ class Meteor(type: EntityType<out Meteor>, level: Level) : Entity(type, level) {
 
     override fun readAdditionalSaveData(tag: CompoundTag) {
         meteorSize = tag.getInt("Size").coerceAtLeast(1)
+        if (tag.contains("BlastDivisor")) blastDivisor = tag.getInt("BlastDivisor").coerceAtLeast(1)
+        if (tag.contains("LeavesBlock")) leavesBlock = tag.getBoolean("LeavesBlock")
     }
 
     override fun addAdditionalSaveData(tag: CompoundTag) {
         tag.putInt("Size", meteorSize)
+        tag.putInt("BlastDivisor", blastDivisor)
+        tag.putBoolean("LeavesBlock", leavesBlock)
     }
 
     override fun displayFireAnimation() = false
@@ -75,12 +83,12 @@ class Meteor(type: EntityType<out Meteor>, level: Level) : Entity(type, level) {
 
     private fun impact(hit: HitResult) {
         if (!level().isClientSide) {
-            level().explode(this, x, y, z, (meteorSize / 3 + 2).toFloat(), false, if (AdminConfig.meteorBlockDamage.get()) Level.ExplosionInteraction.TNT else Level.ExplosionInteraction.NONE)
+            level().explode(this, x, y, z, (meteorSize / blastDivisor + 2).toFloat(), false, if (AdminConfig.meteorBlockDamage.get()) Level.ExplosionInteraction.TNT else Level.ExplosionInteraction.NONE)
             val pos = if (hit is BlockHitResult) hit.blockPos else {
                 level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, (hit as? EntityHitResult)?.entity?.blockPosition() ?: blockPosition())
             }
             val above = pos.above()
-            if (level().getBlockState(above).isAir) {
+            if (leavesBlock && level().getBlockState(above).isAir) {
                 level().setBlockAndUpdate(above, BuiltInRegistries.BLOCK.get(BisquitSpace.id("fallen_meteor")).defaultBlockState())
             }
             if (hit is EntityHitResult) hit.entity.hurt(damageSources().explosion(this, null), 6f)

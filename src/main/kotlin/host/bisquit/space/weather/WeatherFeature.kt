@@ -75,6 +75,8 @@ object WeatherFeature : Feature {
             meteorRequest(meteorsActive, level.random, eligible)?.let { request ->
                 val meteor = Meteor(Spawning.METEOR.get(), level)
                 meteor.meteorSize = request.size
+                meteor.blastDivisor = 2
+                meteor.leavesBlock = request.fallenBlock
                 meteor.setPos(player.x + request.dx, player.y + request.dy, player.z + request.dz)
                 meteor.deltaMovement = Vec3(request.motionX, 0.0, request.motionZ)
                 level.addFreshEntity(meteor)
