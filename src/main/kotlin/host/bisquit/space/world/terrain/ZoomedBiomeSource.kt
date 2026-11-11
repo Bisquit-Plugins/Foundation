@@ -14,11 +14,9 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks
  * cell size, at quart (4 block) resolution. Four zooms make patches about 64 blocks across, five about 128.
  *
  * Biome sources get no seed in 1.21, so this one reads the running server's world seed, the seed every dimension uses,
- * salted with its biome ids so bodies with as many biomes do not share a layout.
+ * as the original biome providers did.
  */
 class ZoomedBiomeSource(val biomes: List<Holder<Biome>>, val zooms: Int) : BiomeSource() {
-    private val salt = biomes.joinToString { it.registeredName }.hashCode().toLong()
-
     @Volatile
     private var layout: BiomeLayers? = null
 
@@ -28,12 +26,17 @@ class ZoomedBiomeSource(val biomes: List<Holder<Biome>>, val zooms: Int) : Biome
 
     override fun getNoiseBiome(x: Int, y: Int, z: Int, sampler: Climate.Sampler): Holder<Biome> {
         val seed = ServerLifecycleHooks.getCurrentServer()?.worldData?.worldGenOptions()?.seed() ?: 0L
-        val layers = layout?.takeIf { it.seed == seed xor salt } ?: BiomeLayers(seed xor salt, biomes.size, zooms).also { layout = it }
+        val layers = layers(seed)
         return biomes[layers.at(x, z)]
     }
 
     /** The biome at a quart position for an explicit world seed. */
-    fun biomeAt(seed: Long, x: Int, z: Int) = biomes[BiomeLayers(seed xor salt, biomes.size, zooms).at(x, z)]
+    fun biomeAt(seed: Long, x: Int, z: Int) = biomes[layers(seed).at(x, z)]
+
+    fun biomeAtBlock(seed: Long, x: Int, z: Int) = biomes[layers(seed).blockAt(x, z)]
+
+    private fun layers(seed: Long) = layout?.takeIf { it.seed == seed }
+        ?: BiomeLayers(seed, biomes.size, zooms).also { layout = it }
 
     companion object {
         val CODEC: MapCodec<ZoomedBiomeSource> = RecordCodecBuilder.mapCodec { i ->
@@ -51,6 +54,28 @@ class BiomeLayers(val seed: Long, private val count: Int, private val zooms: Int
     private val zoomSeeds = List(zooms) { worldGenSeed(1000L + it, seed) }
 
     fun at(x: Int, z: Int) = region(zooms, x, z, 1, 1)[0]
+
+    /** The final 1.12 Voronoi zoom chooses the nearest jittered quart-cell corner. */
+    fun blockAt(x: Int, z: Int): Int {
+        val px = x - 2
+        val pz = z - 2
+        val qx = px shr 2
+        val qz = pz shr 2
+        val parent = region(zooms, qx, qz, 2, 2)
+        val voronoiSeed = worldGenSeed(10L, seed)
+        val distances = DoubleArray(4) { i ->
+            val dx = i and 1
+            val dz = i shr 1
+            val random = LayerRandom(voronoiSeed, ((qx + dx) shl 2).toLong(), ((qz + dz) shl 2).toLong())
+            val jx = (random.nextInt(1024) / 1024.0 - 0.5) * 3.6 + dx * 4.0
+            val jz = (random.nextInt(1024) / 1024.0 - 0.5) * 3.6 + dz * 4.0
+            val ax = (px and 3) - jx
+            val az = (pz and 3) - jz
+            az * az + ax * ax
+        }
+        val winner = (0..2).firstOrNull { i -> distances.indices.all { it == i || distances[i] < distances[it] } } ?: 3
+        return parent[winner]
+    }
 
     private fun region(level: Int, x: Int, z: Int, width: Int, height: Int): IntArray =
         if (level == 0) base(x, z, width, height) else zoom(level, x, z, width, height)

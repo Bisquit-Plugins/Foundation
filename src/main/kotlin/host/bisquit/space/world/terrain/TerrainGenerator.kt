@@ -11,30 +11,53 @@ import kotlin.math.abs
  * and bedrock, caves, then surface layers. Pure: the same terrain, seed and biomes always give the same blocks.
  * [biomeAt] gives the biome at a quart (4 by 4 column) position.
  */
-class TerrainGenerator(private val terrain: Terrain, private val seed: Long, private val biomeAt: (Int, Int) -> Holder<Biome>) {
+class TerrainGenerator(private val terrain: Terrain, private val seed: Long, private val blockBiomeAt: ((Int, Int) -> Holder<Biome>)? = null, private val biomeAt: (Int, Int) -> Holder<Biome>) {
     private val shape = terrain.shape.filler(seed)
     private val caves = terrain.caves.map { CaveCarver(it, seed) }
     private val depthNoise: GradientNoise
-    private val craterNoise: GradientNoise
+    private val craterNoise: (Int, Int) -> Double
 
     init {
         val random = Random(seed.inv())
         depthNoise = GradientNoise(random.nextLong(), 2)
-        craterNoise = GradientNoise(random.nextLong(), 1)
+        craterNoise = if (terrain.shape is Hills) {
+            val draws = Random(seed)
+            repeat(3) { draws.nextLong() }
+            val noise = GradientNoise(draws.nextLong(), 1)
+            val sample: (Int, Int) -> Double = { x, z -> noise.sample(((x and 15) * 17).toDouble(), z.toDouble(), 0.019999999552965164) }
+            sample
+        } else {
+            val draws = lakesGradientRandom(seed)
+            repeat(4) { draws.nextLong() }
+            val noise = FloatGradientNoise(draws.nextLong(), 1)
+            val sample: (Int, Int) -> Double = { x, z -> noise.sample(x.toDouble(), z.toDouble(), 0.015).toDouble() }
+            sample
+        }
     }
 
     fun generate(chunkX: Int, chunkZ: Int, withCaves: Boolean = true): Primer {
-        val primer = Primer()
         val random = Random(seed xor (chunkX * 341873128712L + chunkZ * 132897987541L))
-        val chunk = ChunkContext(chunkX, chunkZ) { x, z -> terrain.palette(biomeAt(x, z)) }
+        val chunk = ChunkContext(chunkX, chunkZ, blockBiomeAt?.let { at -> { x, z -> terrain.palette(at(x, z)) } }) { x, z -> terrain.palette(biomeAt(x, z)) }
+        val primer = shape(chunkX, chunkZ, chunk, random)
+        buildSurface(chunk, primer, random)
+        if (withCaves) caves.forEach { it.carve(chunkX, chunkZ, primer) }
+        terrain.layers.forEach { it.lay(primer, random) }
+        return primer
+    }
+
+    /** The solid/fluid terrain before surface painting, caves, layers and decoration. */
+    internal fun shape(chunkX: Int, chunkZ: Int): Primer {
+        val chunk = ChunkContext(chunkX, chunkZ, blockBiomeAt?.let { at -> { x, z -> terrain.palette(at(x, z)) } }) { x, z -> terrain.palette(biomeAt(x, z)) }
+        return shape(chunkX, chunkZ, chunk, Random(chunkX * 341873128712L + chunkZ * 132897987541L))
+    }
+
+    private fun shape(chunkX: Int, chunkZ: Int, chunk: ChunkContext, random: Random): Primer {
+        val primer = Primer()
         shape.fill(chunk, primer)
         terrain.seaFluid?.let { fluid ->
             for (x in 0..15) for (z in 0..15) for (y in 0 until terrain.seaLevel) if (primer[x, y, z].isAir) primer[x, y, z] = fluid
         }
         terrain.craters?.let { carveCraters(it, chunkX, chunkZ, primer, random) }
-        buildSurface(chunk, primer, random)
-        if (withCaves) caves.forEach { it.carve(chunkX, chunkZ, primer) }
-        terrain.layers.forEach { it.lay(primer, random) }
         return primer
     }
 
@@ -76,7 +99,7 @@ class TerrainGenerator(private val terrain: Terrain, private val seed: Long, pri
         for (cx in chunkX - 2..chunkX + 2) for (cz in chunkZ - 2..chunkZ + 2) for (x in 0..15) for (z in 0..15) {
             val bx = cx * 16 + x
             val bz = cz * 16 + z
-            if (abs(randomAt(bx, bz * 1000)) < craterNoise.sample(bx.toDouble(), bz.toDouble(), 0.015) / craters.probability) {
+            if (abs(randomAt(bx, bz * 1000)) < craterNoise(bx, bz) / craters.probability) {
                 val sizes = Random((bx + bz * 5000).toLong())
                 val range = CRATER_SIZES[sizes.nextInt(CRATER_SIZES.size)]
                 val radius = sizes.nextInt(range.last - range.first) + range.first + craters.sizeBonus
@@ -90,7 +113,7 @@ class TerrainGenerator(private val terrain: Terrain, private val seed: Long, pri
             val dx = (craterX - (originX + x)).toDouble()
             val dz = (craterZ - (originZ + z)).toDouble()
             if (dx * dx + dz * dz >= radius * radius) continue
-            val distance = (dx * dx + dz * dz) / (radius * radius)
+            val distance = (dx / radius) * (dx / radius) + (dz / radius) * (dz / radius)
             val depth = 5 - distance * distance * 6
             var removed = 0
             for (y in 127 downTo 1) {

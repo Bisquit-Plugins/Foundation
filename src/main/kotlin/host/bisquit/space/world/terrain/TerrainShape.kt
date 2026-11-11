@@ -5,18 +5,18 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.util.Mth
 import net.minecraft.util.StringRepresentable
-import net.minecraft.world.level.levelgen.LegacyRandomSource
-import net.minecraft.world.level.levelgen.synth.ImprovedNoise
-import net.minecraft.world.level.levelgen.synth.PerlinNoise
 import java.util.Random
 import kotlin.math.abs
 import kotlin.math.sqrt
 
 /** One chunk being shaped: its position, and the palette of the biome at any quart (4 by 4 column) position. */
-class ChunkContext(val x: Int, val z: Int, val biomeAt: (Int, Int) -> TerrainBiome) {
-    private val columns = Array(16) { biomeAt(x * 4 + (it and 3), z * 4 + (it shr 2)) }
+class ChunkContext(val x: Int, val z: Int, blockBiomeAt: ((Int, Int) -> TerrainBiome)? = null, val biomeAt: (Int, Int) -> TerrainBiome) {
+    private val columns = Array(256) {
+        blockBiomeAt?.invoke(x * 16 + it / 16, z * 16 + it % 16)
+            ?: biomeAt(x * 4 + it / 16 / 4, z * 4 + it % 16 / 4)
+    }
 
-    fun column(localX: Int, localZ: Int) = columns[(localX shr 2) + (localZ shr 2) * 4]
+    fun column(localX: Int, localZ: Int) = columns[localX * 16 + localZ]
 
     fun blockX(localX: Int) = (x * 16 + localX).toDouble()
 
@@ -104,14 +104,14 @@ data class Galacticraft(val midHeight: Int, val height: Double, val smallFeature
     override val type get() = TerrainShape.Type.GALACTICRAFT
 
     override fun filler(seed: Long): ShapeFiller {
-        val random = Random(seed)
-        val base = GradientNoise(random.nextLong(), 4)
-        val small = GradientNoise(random.nextLong(), 4)
-        val mountain = GradientNoise(random.nextLong(), 4)
-        val valley = GradientNoise(random.nextLong(), 2)
-        val featureFilter = GradientNoise(random.nextLong(), 1)
-        val largeFilter = GradientNoise(random.nextLong(), 1)
-        val smallFilter = GradientNoise(random.nextLong(), 1)
+        val random = lakesGradientRandom(seed)
+        val base = FloatGradientNoise(random.nextLong(), 4)
+        val small = FloatGradientNoise(random.nextLong(), 4)
+        val mountain = FloatGradientNoise(random.nextLong(), 4)
+        val valley = FloatGradientNoise(random.nextLong(), 2)
+        val featureFilter = FloatGradientNoise(random.nextLong(), 1)
+        val largeFilter = FloatGradientNoise(random.nextLong(), 1)
+        val smallFilter = FloatGradientNoise(random.nextLong(), 1)
         return ShapeFiller { chunk, primer ->
             for (x in 0..15) for (z in 0..15) {
                 val bx = chunk.blockX(x)
@@ -119,13 +119,13 @@ data class Galacticraft(val midHeight: Int, val height: Double, val smallFeature
                 val biome = chunk.column(x, z)
                 val baseHeight = base.sample(bx, bz, 0.015) * height + biome.baseHeight
                 val smallHill = small.sample(bx, bz, 0.01) * smallFeatures
-                val ridge = abs(mountain.sample(bx, bz, 0.01))
-                val dip = abs(valley.sample(bx, bz, 0.01))
+                val ridge = abs(mountain.sample(bx, bz, 0.01)).toDouble()
+                val dip = abs(valley.sample(bx, bz, 0.01)).toDouble()
                 val mountainHeight = lerp(smallHill, ridge * mountains, fade((ridge * 2).coerceIn(0.0, 1.0)))
                 val valleyHeight = lerp(smallHill, dip * valleys - valleys + 9, fade(((dip + 2) * 4).coerceIn(0.0, 1.0)))
-                var offset = lerp(valleyHeight, mountainHeight, fade(largeFilter.sample(bx, bz, 0.001) * 8))
-                offset = lerp(smallHill, offset, smallFilter.sample(bx, bz, 0.005) * 8 - 0.5)
-                offset = lerp(baseHeight, offset, featureFilter.sample(bx, bz, 0.01) * 4)
+                var offset = lerp(valleyHeight, mountainHeight, fade(largeFilter.sample(bx, bz, 0.001).toDouble() * 8))
+                offset = lerp(smallHill, offset, smallFilter.sample(bx, bz, 0.005).toDouble() * 8 - 0.5)
+                offset = lerp(baseHeight, offset, featureFilter.sample(bx, bz, 0.01).toDouble() * 4)
                 primer.fill(x, z, midHeight + offset, biome.stone)
             }
         }
@@ -161,16 +161,33 @@ data class Density(
     override val type get() = TerrainShape.Type.DENSITY
 
     override fun filler(seed: Long): ShapeFiller {
-        val random = LegacyRandomSource(seed)
-        val minLimit = List(16) { ImprovedNoise(random) }
-        val maxLimit = List(16) { ImprovedNoise(random) }
-        val main = List(8) { ImprovedNoise(random) }
-        val depth = List(16) { ImprovedNoise(random) }
+        val random = Random(seed)
+        val depth: LegacyDensityNoise
+        val minLimit: LegacyDensityNoise
+        val maxLimit: LegacyDensityNoise
+        val main: LegacyDensityNoise
+        if (blendLimits) {
+            LegacyDensityNoise.skip(random, 14)
+            depth = LegacyDensityNoise(random, 16)
+            random.nextLong()
+            LegacyDensityNoise.skip(random, 8)
+            minLimit = LegacyDensityNoise(random, 16)
+            maxLimit = LegacyDensityNoise(random, 16)
+            main = LegacyDensityNoise(random, 8)
+            LegacyDensityNoise.skip(random, 4)
+        } else {
+            minLimit = LegacyDensityNoise(random, 16)
+            maxLimit = LegacyDensityNoise(random, 16)
+            main = LegacyDensityNoise(random, 8)
+            LegacyDensityNoise.skip(random, 14)
+            depth = LegacyDensityNoise(random, 16)
+            LegacyDensityNoise.skip(random, 8)
+        }
         val floor = GradientNoise(random.nextLong(), 4)
         return ShapeFiller { chunk, primer ->
             val grid = densityGrid(chunk, minLimit, maxLimit, main, depth)
             for (x in 0..15) for (z in 0..15) {
-                val threshold = if (floorNoise == 0.0) 0.0 else floor.sample(chunk.blockX(x), chunk.blockZ(z), 0.015) * floorNoise
+                val threshold = if (floorNoise == 0.0) 0.0 else floor.sample(chunk.blockX(x), chunk.blockZ(z), 0.014999999664723873) * floorNoise
                 val stone = chunk.column(x, z).stone
                 for (y in 0 until Primer.HEIGHT) {
                     if (grid.at(x, y, z) > threshold) primer[x, y, z] = stone
@@ -179,8 +196,12 @@ data class Density(
         }
     }
 
-    private fun densityGrid(chunk: ChunkContext, minLimit: List<ImprovedNoise>, maxLimit: List<ImprovedNoise>, main: List<ImprovedNoise>, depth: List<ImprovedNoise>): DoubleArray {
+    private fun densityGrid(chunk: ChunkContext, minLimit: LegacyDensityNoise, maxLimit: LegacyDensityNoise, main: LegacyDensityNoise, depth: LegacyDensityNoise): DoubleArray {
         val grid = DoubleArray(5 * 5 * 33)
+        val depthValues = depth.grid(chunk.x * 4, chunk.z * 4, 5, 1, 5, depthScale, 1.0, depthScale)
+        val minimum = minLimit.grid(chunk.x * 4, chunk.z * 4, 5, 33, 5, LIMIT, LIMIT, LIMIT)
+        val maximum = maxLimit.grid(chunk.x * 4, chunk.z * 4, 5, 33, 5, LIMIT, LIMIT, LIMIT)
+        val mainValues = main.grid(chunk.x * 4, chunk.z * 4, 5, 33, 5, MAIN_XZ, MAIN_Y, MAIN_XZ)
         for (ax in 0..4) for (az in 0..4) {
             val gx = chunk.x * 4 + ax
             val gz = chunk.z * 4 + az
@@ -198,7 +219,7 @@ data class Density(
             }
             variation = variation / weight * 0.9f + 0.1f
             height = (height / weight * 4f - 1f) / 8f
-            var depthNoise = octaves(depth, gx * depthScale, 0.0, gz * depthScale) / depthDivisor
+            var depthNoise = depthValues[ax * 5 + az] / depthDivisor
             if (depthNoise < 0) depthNoise = -depthNoise * 0.3
             depthNoise = depthNoise * 3 - 2
             depthNoise = if (depthNoise < 0) (depthNoise / 2).coerceAtLeast(-1.0) / 1.4 / 2 else depthNoise.coerceAtMost(1.0) / 8
@@ -207,14 +228,15 @@ data class Density(
                 var falloff = (ay - center8) * 12 * 128 / 256 / (variation * variationScale)
                 if (falloff < 0) falloff *= 4
                 val limit = if (blendLimits) {
-                    val mainValue = (octaves(main, gx * MAIN_XZ, ay * MAIN_Y, gz * MAIN_XZ) / 10 + 1) / 2
-                    Mth.clampedLerp(octaves(minLimit, gx * LIMIT, ay * LIMIT, gz * LIMIT) / 512, octaves(maxLimit, gx * LIMIT, ay * LIMIT, gz * LIMIT) / 512, mainValue)
+                    val index = (ax * 5 + az) * 33 + ay
+                    val mainValue = (mainValues[index] / 10 + 1) / 2
+                    Mth.clampedLerp(minimum[index] / 512, maximum[index] / 512, mainValue)
                 } else {
-                    octaves(maxLimit, gx * LIMIT, ay * LIMIT, gz * LIMIT) / 1024
+                    maximum[(ax * 5 + az) * 33 + ay] / 1024
                 }
                 var value = limit - falloff
                 if (ay > 29) {
-                    val top = (ay - 29) / 3.0
+                    val top = ((ay - 29) / 3f).toDouble()
                     value = value * (1 - top) - 10 * top
                 }
                 grid[(ax * 5 + az) * 33 + ay] = value
@@ -240,17 +262,6 @@ data class Density(
         private const val MAIN_XZ = 8.555150000000001
         private const val MAIN_Y = 4.277575000000001
         private val PARABOLIC = FloatArray(25) { 10f / sqrt(((it % 5 - 2) * (it % 5 - 2) + (it / 5 - 2) * (it / 5 - 2)) + 0.2f) }
-
-        /** 1.12 octave noise: each octave at half the frequency and twice the amplitude of the one before. */
-        private fun octaves(noises: List<ImprovedNoise>, x: Double, y: Double, z: Double): Double {
-            var scale = 1.0
-            var sum = 0.0
-            for (noise in noises) {
-                sum += noise.noise(PerlinNoise.wrap(x * scale), PerlinNoise.wrap(y * scale), PerlinNoise.wrap(z * scale)) / scale
-                scale /= 2
-            }
-            return sum
-        }
 
         val CODEC: MapCodec<Density> = RecordCodecBuilder.mapCodec { i ->
             i.group(
