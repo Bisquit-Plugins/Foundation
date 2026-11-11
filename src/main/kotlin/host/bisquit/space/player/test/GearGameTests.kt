@@ -151,7 +151,8 @@ object GearGameTests {
         player.tickCount = 10
         host.bisquit.space.player.PlayerGear.rechargeModules(player)
         helper.assertTrue(tank.damageValue == 100 - host.bisquit.space.admin.AdminConfig.oxygenRecharge.get(), "Installed EPP must replenish an equipped tank every ten ticks")
-        helper.assertTrue(ordinary.damageValue == 100 && carried.damageValue == 100, "Ordinary and unequipped tanks must not recharge")
+        helper.assertTrue(ordinary.damageValue == 100 && player.inventory.items.first { it.`is`(tank.item) }.damageValue == 100,
+            "Ordinary and unequipped tanks must not recharge")
         helper.succeed()
     }
 
