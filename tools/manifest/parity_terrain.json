@@ -2771,6 +2771,207 @@
       },
       "result": "fixed",
       "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
+    },
+    {
+      "body": "pluto",
+      "old_provider": "ChunkProviderPluto",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 81.15673828125,
+          "min": 69,
+          "max": 92,
+          "quartiles": [
+            79.0,
+            80.0,
+            84.0
+          ],
+          "p95": 88.0,
+          "slopes": {
+            "mean": 0.5823412698412699,
+            "min": 0,
+            "max": 4,
+            "quartiles": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "p95": 2.0
+          },
+          "biomes": {
+            "pluto": 0.2822265625,
+            "pluto_low_hills": 0.21110026041666666,
+            "pluto_low_plains": 0.229736328125,
+            "pluto_mid_plains": 0.2769368489583333
+          }
+        },
+        "new": {
+          "mean": 79.90706380208333,
+          "min": 70,
+          "max": 91,
+          "quartiles": [
+            78.0,
+            80.0,
+            82.0
+          ],
+          "p95": 87.0,
+          "slopes": {
+            "mean": 0.5790757275132276,
+            "min": 0,
+            "max": 3,
+            "quartiles": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "p95": 2.0
+          },
+          "biomes": {
+            "pluto": 0.2674967447916667,
+            "pluto_low_hills": 0.14046223958333334,
+            "pluto_low_plains": 0.3247884114583333,
+            "pluto_mid_plains": 0.2672526041666667
+          }
+        },
+        "mean_absolute_difference": 4.258463541666667,
+        "largest_difference": 20,
+        "differing_columns": 11325,
+        "biome_agreement": 0.25634765625,
+        "largest_biome_share_difference": 0.09505208333333331
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 81.15673828125,
+          "min": 69,
+          "max": 92,
+          "quartiles": [
+            79.0,
+            80.0,
+            84.0
+          ],
+          "p95": 88.0,
+          "slopes": {
+            "mean": 0.5823412698412699,
+            "min": 0,
+            "max": 4,
+            "quartiles": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "p95": 2.0
+          },
+          "biomes": {
+            "pluto": 0.2822265625,
+            "pluto_low_hills": 0.21110026041666666,
+            "pluto_low_plains": 0.229736328125,
+            "pluto_mid_plains": 0.2769368489583333
+          }
+        },
+        "new": {
+          "mean": 81.15673828125,
+          "min": 69,
+          "max": 92,
+          "quartiles": [
+            79.0,
+            80.0,
+            84.0
+          ],
+          "p95": 88.0,
+          "slopes": {
+            "mean": 0.5823412698412699,
+            "min": 0,
+            "max": 4,
+            "quartiles": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "p95": 2.0
+          },
+          "biomes": {
+            "pluto": 0.2822265625,
+            "pluto_low_hills": 0.21110026041666666,
+            "pluto_low_plains": 0.229736328125,
+            "pluto_mid_plains": 0.2769368489583333
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 78.78531901041667,
+            "min": 53,
+            "max": 92,
+            "quartiles": [
+              76.0,
+              79.0,
+              83.0
+            ],
+            "p95": 87.64999999999964,
+            "slopes": {
+              "mean": 0.9123677248677249,
+              "min": 0,
+              "max": 7,
+              "quartiles": [
+                0.0,
+                1.0,
+                1.0
+              ],
+              "p95": 3.0
+            },
+            "biomes": {
+              "pluto": 0.2822265625,
+              "pluto_low_hills": 0.21110026041666666,
+              "pluto_low_plains": 0.229736328125,
+              "pluto_mid_plains": 0.2769368489583333
+            }
+          },
+          "new": {
+            "mean": 78.78531901041667,
+            "min": 53,
+            "max": 92,
+            "quartiles": [
+              76.0,
+              79.0,
+              83.0
+            ],
+            "p95": 87.64999999999964,
+            "slopes": {
+              "mean": 0.9123677248677249,
+              "min": 0,
+              "max": 7,
+              "quartiles": [
+                0.0,
+                1.0,
+                1.0
+              ],
+              "p95": 3.0
+            },
+            "biomes": {
+              "pluto": 0.2822265625,
+              "pluto_low_hills": 0.21110026041666666,
+              "pluto_low_plains": 0.229736328125,
+              "pluto_mid_plains": 0.2769368489583333
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "Surface providers used double GradientNoise instead of float Gradient, skipped the earlier noise constructors' random draws, and seeded crater noise independently. Surface generator also used a salted world seed. Remove biome-id seed salt and restore per-block Voronoi biome selection."
     }
   ]
 }
