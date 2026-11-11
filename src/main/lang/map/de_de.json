@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.map.apply": "Anwenden",
+  "gui.bisquitspace.map.assign_name": "Namen vergeben",
+  "gui.bisquitspace.map.can_create_station": "Eine Raumstation kann hier erstellt werden!",
+  "gui.bisquitspace.map.cancel": "Abbrechen",
+  "gui.bisquitspace.map.catalog": "Katalog",
+  "gui.bisquitspace.map.click_again.moons": "Nochmal klicken zum Zoomen (zeigt Monde)",
+  "gui.bisquitspace.map.click_again.moons_and_stations": "Nochmal klicken zum Zoomen (zeigt Monde & Satelliten)",
+  "gui.bisquitspace.map.click_again.stations": "Nochmal klicken zum Zoomen (zeigt Satelliten)",
+  "gui.bisquitspace.map.click_again.zoom": "Nochmal klicken zum Zoomen",
+  "gui.bisquitspace.map.create_station": "Erstellen",
+  "gui.bisquitspace.map.exit": "Schließen",
+  "gui.bisquitspace.map.galaxy.milky_way": "Milchstraße",
+  "gui.bisquitspace.map.launch": "Starten",
+  "gui.bisquitspace.map.rename": "Umbenennen",
+  "gui.bisquitspace.map.select_station": "Wähle eine Raumstation",
+  "gui.bisquitspace.map.station_owner": "Besitzer:",
+  "gui.bisquitspace.map.tier": "Stufe %s",
+  "key.bisquitspace.celestial_map": "Galaxie-Karte"
+}

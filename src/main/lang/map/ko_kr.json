@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.map.apply": "적용",
+  "gui.bisquitspace.map.assign_name": "이름을 정하세요.",
+  "gui.bisquitspace.map.can_create_station": "이곳에 우주정거장 생성가능!",
+  "gui.bisquitspace.map.cancel": "취소",
+  "gui.bisquitspace.map.catalog": "목록",
+  "gui.bisquitspace.map.click_again.moons": "클릭하여 확대 (달)",
+  "gui.bisquitspace.map.click_again.moons_and_stations": "클릭하여 확대 (달 & 위성)",
+  "gui.bisquitspace.map.click_again.stations": "클릭하여 확대 (위성)",
+  "gui.bisquitspace.map.click_again.zoom": "클릭하여 확대",
+  "gui.bisquitspace.map.create_station": "생성",
+  "gui.bisquitspace.map.exit": "나가기",
+  "gui.bisquitspace.map.galaxy.milky_way": "은하수 (우리 은하)",
+  "gui.bisquitspace.map.launch": "발사",
+  "gui.bisquitspace.map.rename": "이름 바꾸기",
+  "gui.bisquitspace.map.select_station": "우주정거장을 선택하십시오",
+  "gui.bisquitspace.map.station_owner": "주인:",
+  "gui.bisquitspace.map.tier": "%s티어",
+  "key.bisquitspace.celestial_map": "은하 지도"
+}

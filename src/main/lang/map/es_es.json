@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.map.apply": "Aplicar",
+  "gui.bisquitspace.map.assign_name": "Asignar nombre",
+  "gui.bisquitspace.map.can_create_station": "La estación espacial se puede crear aquí",
+  "gui.bisquitspace.map.cancel": "Cancelar",
+  "gui.bisquitspace.map.catalog": "Catálogo",
+  "gui.bisquitspace.map.click_again.moons": "Click otra vez para hacer zoom (ver lunas)",
+  "gui.bisquitspace.map.click_again.moons_and_stations": "Click otra vez para hacer zoom (ver lunas y satélites)",
+  "gui.bisquitspace.map.click_again.stations": "Click otra vez para hacer zoom (ver satélites)",
+  "gui.bisquitspace.map.click_again.zoom": "Click otra vez para hacer zoom",
+  "gui.bisquitspace.map.create_station": "Crear",
+  "gui.bisquitspace.map.exit": "Salir",
+  "gui.bisquitspace.map.galaxy.milky_way": "Vía Láctea",
+  "gui.bisquitspace.map.launch": "Lanzar",
+  "gui.bisquitspace.map.rename": "Renombrar",
+  "gui.bisquitspace.map.select_station": "Selecciona una estación espacial",
+  "gui.bisquitspace.map.station_owner": "Propietario:",
+  "gui.bisquitspace.map.tier": "Nivel %s",
+  "key.bisquitspace.celestial_map": "Mapa de la galaxia"
+}

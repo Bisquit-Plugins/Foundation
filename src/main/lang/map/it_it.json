@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.map.apply": "Applica",
+  "gui.bisquitspace.map.assign_name": "Assegna nome",
+  "gui.bisquitspace.map.can_create_station": "Qui può essere creata una stazione spaziale!",
+  "gui.bisquitspace.map.cancel": "Annulla",
+  "gui.bisquitspace.map.catalog": "Catalogo",
+  "gui.bisquitspace.map.click_again.moons": "Premi di nuovo per ingrandire (vedi luna)",
+  "gui.bisquitspace.map.click_again.moons_and_stations": "Premi di nuovo per ingrandire (vedi luna e satelliti)",
+  "gui.bisquitspace.map.click_again.stations": "Premi di nuovo per ingrandire (vedi satelliti)",
+  "gui.bisquitspace.map.click_again.zoom": "Premi di nuovo per ingrandire",
+  "gui.bisquitspace.map.create_station": "Crea",
+  "gui.bisquitspace.map.exit": "Esci",
+  "gui.bisquitspace.map.galaxy.milky_way": "Via lattea",
+  "gui.bisquitspace.map.launch": "Lancia",
+  "gui.bisquitspace.map.rename": "Rinomina",
+  "gui.bisquitspace.map.select_station": "Seleziona una stazione spaziale",
+  "gui.bisquitspace.map.station_owner": "Proprietario:",
+  "gui.bisquitspace.map.tier": "Livello %s",
+  "key.bisquitspace.celestial_map": "Mappa della galassia"
+}

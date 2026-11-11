@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.map.apply": "Verkställ",
+  "gui.bisquitspace.map.assign_name": "Ange namn",
+  "gui.bisquitspace.map.can_create_station": "En rymdstation kan skapas här!",
+  "gui.bisquitspace.map.cancel": "Avbryt",
+  "gui.bisquitspace.map.catalog": "Katalog",
+  "gui.bisquitspace.map.click_again.moons": "Klicka igen för zoom (granska månar)",
+  "gui.bisquitspace.map.click_again.moons_and_stations": "Klicka igen för zoom (granska månar och satelliter)",
+  "gui.bisquitspace.map.click_again.stations": "Klicka igen för zoom (granska satelliter)",
+  "gui.bisquitspace.map.click_again.zoom": "Klicka igen för zoom",
+  "gui.bisquitspace.map.create_station": "Skapa",
+  "gui.bisquitspace.map.exit": "Stäng",
+  "gui.bisquitspace.map.galaxy.milky_way": "Vintergatan",
+  "gui.bisquitspace.map.launch": "Avgå",
+  "gui.bisquitspace.map.rename": "Byt namn",
+  "gui.bisquitspace.map.select_station": "Välj en rymdstation",
+  "gui.bisquitspace.map.station_owner": "Ägare:",
+  "gui.bisquitspace.map.tier": "Nivå %s",
+  "key.bisquitspace.celestial_map": "Rymdkarta"
+}
