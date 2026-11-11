@@ -24,7 +24,7 @@ object PowerFormula {
     fun solarWindBoost(distance: Float): Float = if (distance > 0) (1f / distance).let { it * it } else 0f
 
     fun solar(samples: Int, sun: Float, panel: Float, multiplier: Float, daytime: Boolean, rain: Boolean, modern: Boolean = false, solarWind: Boolean = false): Int {
-        if (!daytime || rain || samples == 0 || multiplier <= 0) return 0
+        if (samples == 0 || multiplier <= 0) return 0
         val difference = (180 - abs((panel + if (modern || solarWind) 0f else 12.5f) % 180 - sun)) / 180
         val coefficient = (if (modern) 4 else if (solarWind) 2 else 1) *
             if (modern || solarWind) AdminConfig.coefficientSolarPanel.get() else 1.0
@@ -33,7 +33,7 @@ object PowerFormula {
     }
 
     fun array(litModules: Int, multiplier: Float, daytime: Boolean, rain: Boolean): Int =
-        if (!daytime || rain || multiplier <= 0) 0 else floor(litModules * 6.3f * multiplier).toInt().coerceIn(0, 1000)
+        if (multiplier <= 0) 0 else floor(litModules * 6.3f * multiplier).toInt().coerceIn(0, 1000)
 
     fun controller(panels: Int, modernPanels: Int, multiplier: Float, daytime: Boolean, rain: Boolean): Int {
         if (!daytime || rain || multiplier <= 0) return 0

@@ -38,11 +38,16 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
     }
     override val tier = if (kind == PowerKind.ADVANCED_SOLAR) 2 else 1
     override val redstoneControl = false
-    override val inventory = if (kind.collector) null else if (kind.wind) slots(
+    override val disableDelay = 20
+    override val inventory = if (kind.collector) null else if (kind == PowerKind.PANEL_CONTROLLER) slots(MachineSlot({ false }, insert = null)) else if (kind.wind) slots(
         MachineSlot(::holdsEnergy, extract = true, limit = 1),
-        MachineSlot({ fanType(it) >= 0 }, extract = true, limit = 1),
+        MachineSlot({ fanType(it) >= 0 }, insert = null, limit = 1),
     ) else slots(MachineSlot(::holdsEnergy, extract = true, limit = 1))
-    override val menuType = PowerMachines.menus.getValue(kind)
+    override val menuType = if (kind.collector || kind == PowerKind.PANEL_CONTROLLER) null else PowerMachines.menus.getValue(kind)
+
+    override fun toggleDisabled() {
+        if (kind != PowerKind.PANEL_CONTROLLER && !kind.collector) super.toggleDisabled()
+    }
 
     var generateWatts by saved(0)
     var solarStrength by saved(0)
@@ -60,6 +65,8 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
 
     override fun tick() {
         val level = level ?: return
+        energy?.let { it.stored += generating }
+        if (inventory != null && kind != PowerKind.PANEL_CONTROLLER) charge(0, gj(kind.maxOutput * if (tier > 1) 2.5f else 1f))
         val body = level.celestialBody
         val environment = body?.value()?.environment
         val fraction = PowerFormula.sunFraction(level.dayTime, environment?.dayLength ?: 24000)
@@ -77,21 +84,21 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
 
         when (kind) {
             PowerKind.BASIC_SOLAR, PowerKind.ADVANCED_SOLAR, PowerKind.MODERN_SOLAR, PowerKind.SOLAR_WIND -> {
+                if (!disabled && ticks % 20 == 0L) solarStrength = sampleSun(level)
                 movePanel(PowerFormula.sunAngle(fraction, if (modern || station) 0f else 12.5f, venus && !modern, tracking = true), modern)
-                if (ticks == 1L || ticks % 20 == 0L) solarStrength = sampleSun(level)
                 if (kind == PowerKind.SOLAR_WIND && boost > 0) boost = solarWindBoost(level)
                 generateWatts = if (disabled) 0 else PowerFormula.solar(solarStrength, sun, currentAngle, boost, daytime, raining, kind == PowerKind.MODERN_SOLAR, kind == PowerKind.SOLAR_WIND)
             }
             PowerKind.ARRAY_CONTROLLER -> {
-                if (ticks == 1L || ticks % 20 == 0L) scanArray(level)
+                if (!disabled && ticks % 20 == 0L) scanArray(level)
                 generateWatts = if (disabled) 0 else PowerFormula.array(solarStrength, boost, daytime, raining)
             }
             PowerKind.PANEL_CONTROLLER -> {
-                if (ticks == 1L || ticks % 20 == 0L) scanPanels(level)
+                scanPanels(level)
                 generateWatts = if (disabled) 0 else PowerFormula.controller(connected, solarStrength, boost, daytime, raining)
             }
             PowerKind.GEOTHERMAL -> {
-                if (ticks == 1L || ticks % 20 == 0L) validSpout = PowerGeysers.active(level, worldPosition.below())
+                if (ticks % 20 == 0L) validSpout = PowerGeysers.active(level, worldPosition.below())
                 generateWatts = PowerFormula.geothermal(ticks, validSpout, disabled)
                 if (blockState.getValue(PowerBlock.ACTIVE) != (generateWatts > 0))
                     level.setBlockAndUpdate(worldPosition, blockState.setValue(PowerBlock.ACTIVE, generateWatts > 0))
@@ -111,8 +118,6 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
                 solarStrength = if (level.canSeeSky(worldPosition.above())) 1 else 0
             }
         }
-        energy?.let { it.stored += generating }
-        if (inventory != null) charge(0, gj(kind.maxOutput))
         if (kind.animated && ticks % 20 == 0L) level.sendBlockUpdated(worldPosition, blockState, blockState, 2)
     }
 
@@ -164,6 +169,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         Direction.Plane.HORIZONTAL.filter { it != facing }.forEach { queue.add(worldPosition.relative(it)) }
         connected = 0
         solarStrength = 0
+        if (!daytime || raining) return
         while (queue.isNotEmpty()) {
             val pos = queue.removeFirst()
             if (!visited.add(pos) || !level.hasChunkAt(pos)) continue
@@ -184,7 +190,11 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
             for (distance in 1..20) {
                 val pos = worldPosition.relative(facing, distance).relative(facing.clockWise, across)
                 val panel = (level.getBlockState(pos).block as? PowerBlock)?.kind
-                if (panel != PowerKind.SINGLE_SOLAR && panel != PowerKind.MODERN_SINGLE_SOLAR) break
+                if (panel != PowerKind.SINGLE_SOLAR && panel != PowerKind.MODERN_SINGLE_SOLAR) continue
+                if (distance > (if (facing == Direction.WEST) 2 else 1)) {
+                    val previous = (level.getBlockState(pos.relative(facing.opposite)).block as? PowerBlock)?.kind
+                    if (previous != PowerKind.SINGLE_SOLAR && previous != PowerKind.MODERN_SINGLE_SOLAR) break
+                }
                 if (!level.canSeeSky(pos.above())) continue
                 connected++
                 if (panel == PowerKind.MODERN_SINGLE_SOLAR) solarStrength++
@@ -202,6 +212,16 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+
+    override fun onLoad() {
+        super.onLoad()
+        if (level?.isClientSide == false) {
+            generateWatts = 0
+            solarStrength = 0
+            connected = 0
+            validSpout = false
+        }
+    }
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
 
     companion object {
