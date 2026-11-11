@@ -1,5 +1,6 @@
 package host.bisquit.space.rocket.client
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.rocket.Exhaust
 import host.bisquit.space.rocket.RocketEngine
 import host.bisquit.space.rocket.RocketEntity
@@ -13,7 +14,7 @@ import kotlin.math.sin
 /** The launch flames of each tier, placed as in the 1.12 rockets' `spawnParticles`. */
 internal object RocketExhaust {
     fun tick(rocket: RocketEntity) {
-        if (rocket.fuel <= 0) return
+        if (AdminConfig.disableRocketParticles.get() || rocket.fuel <= 0) return
         val random = rocket.random
         val flying = rocket.phase == RocketEntity.Phase.LAUNCHED
         val ignited = rocket.phase == RocketEntity.Phase.IGNITED

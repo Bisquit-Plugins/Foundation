@@ -1,0 +1,20 @@
+{
+  "command.gcastrominer.count": "玩家%s的阿斯抽挖掘機數量有%s",
+  "commands.dimensionteleport": "%s被傳送到%s附近。",
+  "commands.emergencykit": "%s被給予一個應急工具包！",
+  "commands.gchouston.confirm.1": "這是任務控制，請再說一次？",
+  "commands.gchouston.confirm.2": "（再次輸入/gchouston確認以放棄任務。）",
+  "commands.gchouston.fail": "指令/gchouston只能在太空（或創造模式）下使用。",
+  "commands.gchouston.noop": "對其他玩家使用指令/gchouston僅適用於操作員。",
+  "commands.gchouston.success": "好的，準備，％s，傳送到主世界家的位置。",
+  "config.bisquitspace.boss.healthMultiplier": "調整地牢Boss血量",
+  "config.bisquitspace.display.disableRocketParticles": "關閉火箭粒子效果",
+  "config.bisquitspace.miner.maximumAstroMiners": "每位玩家的最大數量的阿斯抽挖掘機",
+  "config.bisquitspace.oxygen.suffocationCooldown": "窒息冷卻時間",
+  "config.bisquitspace.oxygen.suffocationDamage": "窒息傷害",
+  "config.bisquitspace.rocket.disableExplosion": "禁止火箭爆炸",
+  "config.bisquitspace.rocket.fuelFactor": "火箭燃料係數",
+  "config.bisquitspace.world.disableMoonVillageGeneration": "禁止月球村莊生成",
+  "config.bisquitspace.world.meteorBlockDamageEnabled": "隕石破壞地形啟用",
+  "config.bisquitspace.world.meteorSpawnModifier": "調整隕石生成"
+}

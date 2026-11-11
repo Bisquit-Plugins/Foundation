@@ -1,5 +1,6 @@
 package host.bisquit.space.world.settlement
 
+import host.bisquit.space.admin.AdminConfig
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.util.RandomSource
@@ -12,6 +13,7 @@ import kotlin.math.max
 internal class MoonVillage(settings: StructureSettings) : Structure(settings) {
     override fun type() = Settlements.MOON_VILLAGE.get()
     override fun findGenerationPoint(context: GenerationContext): Optional<GenerationStub> {
+        if (AdminConfig.disableMoonVillages.get()) return Optional.empty()
         val x = context.chunkPos().minBlockX + 2
         val z = context.chunkPos().minBlockZ + 2
         return Optional.of(GenerationStub(BlockPos(x, 64, z)) { builder ->

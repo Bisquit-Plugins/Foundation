@@ -1,0 +1,20 @@
+{
+  "command.gcastrominer.count": "Для игрока %s доступно %s астрошахтёров",
+  "commands.dimensionteleport": "%s был направлен в атмосферу%s",
+  "commands.emergencykit": "%s получил самоспасатель!",
+  "commands.gchouston.confirm.1": "Это Центр управления полётами, повторите пожалуйста?",
+  "commands.gchouston.confirm.2": "(Чтобы прервать миссию, наберите /gchouston ещё раз для подтверждения.)",
+  "commands.gchouston.fail": "Команда /gchouston доступна только в космосе (или в Творческом режиме).",
+  "commands.gchouston.noop": "Использование команды /gchouston на других игроках доступно только операторам.",
+  "commands.gchouston.success": "Хорошо, оставайтесь на связи, %s, телепортируем вас в точку перевозрождения на Землю.",
+  "config.bisquitspace.boss.healthMultiplier": "Модификатор здоровья босса",
+  "config.bisquitspace.display.disableRocketParticles": "Отключить частицы ракеты",
+  "config.bisquitspace.miner.maximumAstroMiners": "Максимальное количество астрошахтёров на игрока",
+  "config.bisquitspace.oxygen.suffocationCooldown": "Задержка урона от удушья",
+  "config.bisquitspace.oxygen.suffocationDamage": "Урон от удушья",
+  "config.bisquitspace.rocket.disableExplosion": "Отключить взрыв ракеты",
+  "config.bisquitspace.rocket.fuelFactor": "Множитель ракетного топлива",
+  "config.bisquitspace.world.disableMoonVillageGeneration": "Отключить генерацию лунных деревень",
+  "config.bisquitspace.world.meteorBlockDamageEnabled": "Включить повреждение блоков от метеоров",
+  "config.bisquitspace.world.meteorSpawnModifier": "Множитель генерации метеоров"
+}

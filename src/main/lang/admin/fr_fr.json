@@ -1,0 +1,14 @@
+{
+  "command.gcastrominer.count": "The Astro Miner count for player %s is %s ##NEEDS TRANSLATE##",
+  "commands.dimensionteleport": "%s a été envoyé dans l'atmosphère%s",
+  "config.bisquitspace.boss.healthMultiplier": "Modificateur de santé du boss de donjon",
+  "config.bisquitspace.display.disableRocketParticles": "Désactiver les particules des fusées",
+  "config.bisquitspace.miner.maximumAstroMiners": "Monbre maxi d'astro-mineur par joueur",
+  "config.bisquitspace.oxygen.suffocationCooldown": "Récupération de suffocation",
+  "config.bisquitspace.oxygen.suffocationDamage": "Dégâts de suffocation",
+  "config.bisquitspace.rocket.disableExplosion": "Désactive les explosions de fusée",
+  "config.bisquitspace.rocket.fuelFactor": "Facteur de carburant de la fusée",
+  "config.bisquitspace.world.disableMoonVillageGeneration": "Désactive la génération de village lunaire",
+  "config.bisquitspace.world.meteorBlockDamageEnabled": "Meteor Block Damage Enabled",
+  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Spawn Modifier"
+}

@@ -1,5 +1,6 @@
 package host.bisquit.space.world.spawning
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.Feature
 import host.bisquit.space.space.celestialBody
@@ -61,5 +62,5 @@ object Spawning : Feature {
     }
 }
 
-/** Denominator of the per-player, per-tick small meteor roll at the default spawn modifier of 1. */
-fun meteorInterval(frequency: Float) = if (frequency > 0f) (frequency * 750.0).toInt().coerceAtLeast(1) else 0
+/** Denominator of the per-player, per-tick small meteor roll; zero disables meteors. */
+fun meteorInterval(frequency: Float) = if (frequency > 0f && AdminConfig.meteorSpawnMultiplier.get() > 0) (frequency * 750.0 / AdminConfig.meteorSpawnMultiplier.get()).toInt().coerceIn(1, Int.MAX_VALUE / 3) else 0

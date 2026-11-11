@@ -1,0 +1,20 @@
+{
+  "command.gcastrominer.count": "Die Astromineranzahl von Spieler %s ist %s",
+  "commands.dimensionteleport": "%s wurde in die Atmosphäre geschickt%s",
+  "commands.emergencykit": "%s hat ein Notfallpaket erhalten!",
+  "commands.gchouston.confirm.1": "Hier ist Mission Control, bitte wiederholen?",
+  "commands.gchouston.confirm.2": "(Gebe /gchouston noch einmal zur Bestätigung ein.)",
+  "commands.gchouston.fail": "Dieser Befehl ist nur im Weltraum (oder im Kreativmodus) verfügbar.",
+  "commands.gchouston.noop": "Dieser Befehl kann nur von Operatoren auf andere Spieler angewendet werden.",
+  "commands.gchouston.success": "Bitte warten, %s, du wirst zu deiner Heimatposition auf der Oberwelt teleportiert.",
+  "config.bisquitspace.boss.healthMultiplier": "Dungeon-Boss - Gesundheits-Modifikator",
+  "config.bisquitspace.display.disableRocketParticles": "Raketen-Partikel deaktivieren",
+  "config.bisquitspace.miner.maximumAstroMiners": "Maximale Anzahl an Astrominern pro Spieler",
+  "config.bisquitspace.oxygen.suffocationCooldown": "Erstickungs-Abklingzeit",
+  "config.bisquitspace.oxygen.suffocationDamage": "Erstickungs-Schaden",
+  "config.bisquitspace.rocket.disableExplosion": "Raketen-Explosionen deaktivieren",
+  "config.bisquitspace.rocket.fuelFactor": "Raketentreibstoff-Faktor",
+  "config.bisquitspace.world.disableMoonVillageGeneration": "Mond - Dorf-Generierung deaktivieren",
+  "config.bisquitspace.world.meteorBlockDamageEnabled": "Meteor-Schaden aktivieren",
+  "config.bisquitspace.world.meteorSpawnModifier": "Meteor-Spawn-Modifikator"
+}

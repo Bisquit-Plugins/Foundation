@@ -1,0 +1,14 @@
+{
+  "command.gcastrominer.count": "O número de astromineradores do jogador %s é %s",
+  "commands.dimensionteleport": "%s foi enviado para a atmosfera%s",
+  "config.bisquitspace.boss.healthMultiplier": "Modificador de Vida de Boss de Masmorra",
+  "config.bisquitspace.display.disableRocketParticles": "Desativar Partículas de Foguetes",
+  "config.bisquitspace.miner.maximumAstroMiners": "No. máximo de Astromineradores por jogador",
+  "config.bisquitspace.oxygen.suffocationCooldown": "Cooldown de Sufocação",
+  "config.bisquitspace.oxygen.suffocationDamage": "Dano de Asfixia",
+  "config.bisquitspace.rocket.disableExplosion": "Desativar Explosões de Foguetes",
+  "config.bisquitspace.rocket.fuelFactor": "Fator de Combustível de Foguete",
+  "config.bisquitspace.world.disableMoonVillageGeneration": "Desativar Geração de Aldeia na Lua",
+  "config.bisquitspace.world.meteorBlockDamageEnabled": "Dano de Meteoro a Blocos Ativado",
+  "config.bisquitspace.world.meteorSpawnModifier": "Modificador de Geração de Meteoros"
+}

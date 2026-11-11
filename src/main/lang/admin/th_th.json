@@ -1,0 +1,20 @@
+{
+  "command.gcastrominer.count": "จำนวนแอสโทรไมน์เนอร์ของผู้เล่น %s คือ %s",
+  "commands.dimensionteleport": "%s ถูกส่งไปยังชั้นบรรยากาศ %s",
+  "commands.emergencykit": "%s ได้ให้ชุดอุปกรณ์ฉุกเฉิน!",
+  "commands.gchouston.confirm.1": "นี่ศูนย์ควบคุมภารกิจ พูดอีกครั้งได้ไหม?",
+  "commands.gchouston.confirm.2": "(เพื่อยกเลิกภารกิจ, พิมพ์คำสั่ง /gchouston อีกครั้งเพื่อยืนยัน)",
+  "commands.gchouston.fail": "คำสั่ง /gchouston ใช้ได้ต่อเมื่ออยู่บนอวกาศ (หรือโหมดสร้างสรรค์)",
+  "commands.gchouston.noop": "ใช้คำสั่ง /gchouston กับผู้เล่นคนอื่นใช้ได้เฉพาะโอเปอเรเตอร์เท่านั้น",
+  "commands.gchouston.success": "โอเค สแตนบาย %s กำลังเทเลพอร์ตกลับไปยังโลก",
+  "config.bisquitspace.boss.healthMultiplier": "พลังชีวิตของบอส",
+  "config.bisquitspace.display.disableRocketParticles": "ปิดใช้งานควันจรวด",
+  "config.bisquitspace.miner.maximumAstroMiners": "จำนวนสูงสุดของแอสโทรไมเนอร์ต่อผู้เล่น",
+  "config.bisquitspace.oxygen.suffocationCooldown": "ระยะถอยหลังจากการหายใจไม่ออก",
+  "config.bisquitspace.oxygen.suffocationDamage": "ค่า Damage จากการหายใจไม่ออก",
+  "config.bisquitspace.rocket.disableExplosion": "ปิดใช้งานการระเบิดของจรวด",
+  "config.bisquitspace.rocket.fuelFactor": "อัตราการใช้เชื้อเพลิงจรวด",
+  "config.bisquitspace.world.disableMoonVillageGeneration": "ปิดใช้งานการเจนเนอเรทหมู่บ้านบนดวงจันทร์",
+  "config.bisquitspace.world.meteorBlockDamageEnabled": "เปิดใช้งานการทำลายของอุกกาบาต",
+  "config.bisquitspace.world.meteorSpawnModifier": "อัตราการเกิดของอุกกาบาต"
+}

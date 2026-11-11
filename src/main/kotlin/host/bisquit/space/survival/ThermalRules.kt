@@ -1,5 +1,6 @@
 package host.bisquit.space.survival
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.oxygen.Air
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.space.Environment
@@ -42,7 +43,7 @@ internal object ThermalRules {
      * average tier, and a high enough tier outpaces the environment. Conditioned air restores comfort.
      */
     fun tick(player: Player, environment: Environment?, air: Air, state: SurvivalState): SurvivalState {
-        if (environment == null || player.isCreative || player.isSpectator) return state.normalise(3)
+        if (!AdminConfig.thermalEnabled.get() || environment == null || player.isCreative || player.isSpectator) return state.normalise(3)
         var modifier = environment.thermalModifier(player.level())
         if (modifier == 0f) return state.normalise(2)
 

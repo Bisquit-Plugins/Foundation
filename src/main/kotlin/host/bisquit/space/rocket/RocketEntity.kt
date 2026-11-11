@@ -1,5 +1,6 @@
 package host.bisquit.space.rocket
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.player.GearSlot
@@ -191,7 +192,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         if (fuel <= 0) return
         val usage = level().celestialBody?.value()?.destination?.fuelUsage?.takeIf { it > 0 } ?: 1f
         if (timeSinceLaunch % max(1, floor(tier.burnInterval / usage).toInt()) == 0) {
-            fuelTank.drain(tier.burn, IFluidHandler.FluidAction.EXECUTE)
+            fuelTank.drain(tier.burn * AdminConfig.rocketFuelFactor.get(), IFluidHandler.FluidAction.EXECUTE)
         }
     }
 
@@ -248,7 +249,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     private fun crash() {
         val source = damageSources().source(CRASH, this)
         passengers.forEach { it.hurt(source, 81f) }
-        level().explode(this, x, y, z, 5f, Level.ExplosionInteraction.TNT)
+        if (!AdminConfig.disableRocketExplosion.get()) level().explode(this, x, y, z, 5f, Level.ExplosionInteraction.TNT)
         discard()
     }
 
@@ -368,7 +369,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     }
 
     /** Takes rocket fuel of either kind and always stores it as [SpaceFluids.FUEL]. */
-    inner class FuelTank : FluidTank(1000, ::isFuel) {
+    inner class FuelTank : FluidTank(RocketTier.TIER_1.fuelCapacity, ::isFuel) {
         override fun fill(resource: FluidStack, action: IFluidHandler.FluidAction): Int =
             if (isFuel(resource)) super.fill(FluidStack(SpaceFluids.FUEL.source.get(), resource.amount), action) else 0
 

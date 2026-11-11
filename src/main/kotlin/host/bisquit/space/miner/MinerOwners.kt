@@ -1,5 +1,7 @@
 package host.bisquit.space.miner
 
+import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.admin.MinerCounts
 import host.bisquit.space.BisquitSpace
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
@@ -20,7 +22,7 @@ data class OwnedMiner(val dimension: ResourceLocation, val chunk: Long, val crea
 
 class MinerOwnerData : INBTSerializable<CompoundTag> {
     val miners = linkedMapOf<UUID, OwnedMiner>()
-    val count get() = miners.values.count { !it.creative }
+    val count get() = miners.values.count { !it.creative } + MinerCounts.adjustment(this)
 
     override fun serializeNBT(provider: HolderLookup.Provider) = CompoundTag().apply {
         put("Miners", ListTag().apply {
@@ -44,7 +46,7 @@ class MinerOwnerData : INBTSerializable<CompoundTag> {
 }
 
 object MinerOwners {
-    const val LIMIT = 6
+    val LIMIT get() = AdminConfig.minerLimit.get()
     private val attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, BisquitSpace.ID)
     val DATA = attachments.register("astro_miners") { -> AttachmentType.serializable(::MinerOwnerData).copyOnDeath().build() }
 

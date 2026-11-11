@@ -1,5 +1,6 @@
 package host.bisquit.space.survival
 
+import host.bisquit.space.admin.AdminConfig
 import com.mojang.serialization.Codec
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.Feature
@@ -39,7 +40,7 @@ object SurvivalFeature : Feature {
             .build()
     }
 
-    val radiation = effects.register<MobEffect>("radiation") { -> HazardEffect(0xBB4D1E, HazardDamage.SOLAR, 20) { 3f } }
+    val radiation = effects.register<MobEffect>("radiation") { -> HazardEffect(0xBB4D1E, HazardDamage.SOLAR, 20) { 3f * AdminConfig.radiationDamageMultiplier.get().toFloat() } }
     val overheat = effects.register<MobEffect>("overheat") { -> HazardEffect(0x965000, HazardDamage.HEAT, 20) { 0.2f * it } }
     val hypothermia = effects.register<MobEffect>("hypothermia") { -> HazardEffect(0x1E90FF, HazardDamage.COLD, 15) { 0.2f * it } }
 
