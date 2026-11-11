@@ -60,19 +60,11 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
         host.bisquit.space.dungeon.DungeonChestBlock(host.bisquit.space.dungeon.DungeonTier.MOON)
     }.pickaxe()
 
-<<<<<<< HEAD
     val OXYGEN_DETECTOR = spaceBlock("oxygen_detector", Tab.MACHINES) { host.bisquit.space.oxygen.OxygenDetectorBlock(metal(1f, 1f)) }.pickaxe()
     val COMMUNICATIONS_DISH = spaceBlock("communications_dish", metal(1f, 1.5f).noOcclusion(), Tab.MACHINES).pickaxe()
     val TELEMETRY_UNIT = spaceBlock("telemetry_unit", Tab.MACHINES) { host.bisquit.space.utility.TelemetryBlock(metal(1f, 1.5f)) }.pickaxe()
     val DISPLAY_SCREEN = spaceBlock("display_screen", Tab.MACHINES) {
-        ScreenBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.GLASS).noOcclusion())
-=======
-    val OXYGEN_DETECTOR = block("oxygen_detector", Tab.MACHINES) { host.bisquit.space.oxygen.OxygenDetectorBlock(metal(1f, 1f)) }.pickaxe()
-    val COMMUNICATIONS_DISH = block("communications_dish", metal(1f, 1.5f).noOcclusion(), Tab.MACHINES).pickaxe()
-    val TELEMETRY_UNIT = block("telemetry_unit", Tab.MACHINES) { host.bisquit.space.utility.TelemetryBlock(metal(1f, 1.5f)) }.pickaxe()
-    val DISPLAY_SCREEN = block("display_screen", Tab.MACHINES) {
         host.bisquit.space.display.DisplayBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.GLASS).noOcclusion())
->>>>>>> t3/display-screen-feature
     }
     val SPIN_THRUSTER = spaceBlock("spin_thruster", Tab.MACHINES) {
         SpinThrusterBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.METAL).noOcclusion())
