@@ -60,12 +60,11 @@ Every active biome clears World Engine's default decoration lists, so `WE_WorldT
 | --- | --- | --- |
 | `systems/TauCetiSystem/planets/tauceti_f/dimensions/WorldProviderTauCeti_F_WE.java:238` | Additional Perlin noise, persistence 1.5, scale 400 | No additional-noise list in `Planet`. The old `getBiomeAt` also ignores this list. |
 | Same class, line 253 | `cg.d6_range = 4.5` | The engine retains its fixed cave base radius of 1.5. |
-| Same class, lines 256 and 267 | Cave and ravine `caveBlock = WATER` | The engine carves air above the configured lava level. |
-| Same class, lines 257 and 268 | Cave and ravine `ignoreLiquid = true` | The engine retains its liquid-shell avoidance. |
+| Same class, lines 256 and 267 | Cave and ravine `caveBlock = WATER` | `Carving.fill` fills both systems with water. |
+| Same class, lines 257 and 268 | Cave and ravine `ignoreLiquid = true` | `Carving.ignoreLiquid` permits both systems through water. |
 | `systems/BarnardsSystem/planets/barnarda_c/world/gen/we/Barnarda_C_River.java:32` | `biomeNumNoise = 1` | No per-biome noise selector in `Planet`. The old `getBiomeAt` ignores this field too. |
 
-The engine has not been edited. The unsupported flooded-cave and cave-width settings mean Tau Ceti's
-underground terrain cannot match the old world exactly within this task's file boundary.
+Tau Ceti's cave-width setting belongs to the separate terrain-shape review.
 
 ## Needed content fixes outside this task
 

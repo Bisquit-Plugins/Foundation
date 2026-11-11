@@ -190,7 +190,10 @@
     "lava_level": 0,
     "range": 32,
     "frequency": 5,
-    "max_y": 70
+    "max_y": 70,
+    "min_y": 10,
+    "fill": {"Name": "minecraft:water"},
+    "ignore_liquid": true
   },
   "ravines": {
     "replace": [
@@ -199,6 +202,8 @@
     "lava_level": 0,
     "range": 32,
     "frequency": 15,
-    "max_y": 120
+    "max_y": 120,
+    "fill": {"Name": "minecraft:water"},
+    "ignore_liquid": true
   }
 }

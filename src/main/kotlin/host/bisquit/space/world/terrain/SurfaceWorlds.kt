@@ -3,6 +3,7 @@ package host.bisquit.space.world.terrain
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.Feature
 import host.bisquit.space.world.terrain.test.SurfaceTerrainTests
+import host.bisquit.space.world.test.WorldgenParityTests
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
@@ -26,9 +27,15 @@ object SurfaceWorlds : Feature {
         biomeSources.register("zoomed_biomes") { -> ZoomedBiomeSource.CODEC }
         features.register("vapor_pool") { -> VaporPoolFeature }
         features.register("lava_vent") { -> LavaVentFeature }
+        features.register("clump_ore") { -> OreVeinFeature(clump = true) }
+        features.register("vein_ore") { -> OreVeinFeature() }
+        features.register("overworld_ore") { -> OreVeinFeature(inclusive = true) }
+        features.register("nickel_deposit") { -> NickelDepositFeature }
+        features.register("surface_lake") { -> SurfaceLakeFeature() }
+        features.register("io_surface_lake") { -> SurfaceLakeFeature(maxY = 90) }
         listOf(generators, biomeSources, features).forEach { it.register(modBus) }
         modBus.addListener { event: DataPackRegistryEvent.NewRegistry -> event.dataPackRegistry(TERRAIN, Terrain.CODEC) }
     }
 
-    override val gameTests = listOf(SurfaceTerrainTests::class.java)
+    override val gameTests = listOf(SurfaceTerrainTests::class.java, WorldgenParityTests::class.java)
 }

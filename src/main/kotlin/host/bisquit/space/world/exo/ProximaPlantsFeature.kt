@@ -96,7 +96,7 @@ internal class ProximaPlantsFeature(private val kind: ProximaPlants) : Feature<V
                     if (level.onSoil(pos, setOf("proxima_b_surface"))) level.setBlock(pos, Blocks.DEAD_BUSH.defaultBlockState(), 3)
                 }
                 val x = origin.x + random.nextInt(16) + 8
-                val z = origin.z + random.nextInt(16) + 8
+                val z = origin.x + random.nextInt(16) + 8
                 if (random.nextInt(attempts["oil_chance"]) == 0) {
                     val y = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 20 - random.nextInt(25)
                     oilPool(level, random, BlockPos(origin.x, y, origin.z))

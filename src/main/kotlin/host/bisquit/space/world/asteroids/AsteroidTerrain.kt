@@ -1,6 +1,7 @@
 package host.bisquit.space.world.asteroids
 
 import net.minecraft.core.BlockPos
+import host.bisquit.space.BisquitSpace
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
@@ -143,7 +144,7 @@ class AsteroidTerrain(val field: AsteroidField, val seed: Long) {
                 if (volume[x, y + 1, z].isAir && (state.block in rockBlocks || state == field.interior.grass) && description.random.nextInt(20) == 0)
                     volume[x, y, z] = field.interior.light
             }
-            val decorations = HollowPopulation(field.interior, volume)
+            val decorations = HollowPopulation(field.interior, volume, challengePopulation = field.biome.`is`(BisquitSpace.id("asteroids")))
             for (cx in (volume.minX shr 4)..((volume.maxX - 1) shr 4)) for (cz in (volume.minZ shr 4)..((volume.maxZ - 1) shr 4)) {
                 val offset = if (populationRandom(cx, cz).nextBoolean()) 4 else 0
                 decorations.populate(cx * 16 + offset, cz * 16 + offset, populationRandom(cx, cz)) { x, z ->
