@@ -25,6 +25,7 @@ import host.bisquit.space.sky.client.SkyGeometry
 import host.bisquit.space.sky.client.SkyState
 import host.bisquit.space.sky.client.SpaceSkyRenderer
 import host.bisquit.space.sky.rgb
+import host.bisquit.space.world.zerog.client.ZeroGClient
 import net.minecraft.client.Camera
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.renderer.FogRenderer
@@ -52,6 +53,7 @@ internal sealed interface StationSky {
             entity is LivingEntity && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS))) return
         val pose = PoseStack()
         pose.mulPose(modelView)
+        ZeroGClient.rotateSky(pose, partialTick)
         try {
             draw(level, partialTick, pose, camera, projection, setupFog)
         } finally {
