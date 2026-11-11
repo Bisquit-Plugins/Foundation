@@ -1,5 +1,5 @@
 {
-  "status": "in_progress",
+  "status": "complete_with_out_of_scope_findings",
   "blocks": {
     "compared": 461,
     "fixed": [
@@ -382,7 +382,7 @@
     ]
   },
   "items": {
-    "compared": 357,
+    "compared": 352,
     "fixed": [
       {
         "id": "astro_miner_schematic",
@@ -1943,7 +1943,8 @@
         "reason": "Unresolved legacy registry field: CompatibilityManager.ic2Coal"
       }
     ],
-    "note": "Aluminum spelling aliases share the canonical aluminum tag. The legacy meteroric typo retains its mapped tag and also gets the canonical meteoric_iron tag. All ore blocks also receive c:ores."
+    "note": "Aluminum spelling aliases share the canonical aluminum tag. The legacy meteroric typo retains its mapped tag and also gets the canonical meteoric_iron tag. All ore blocks also receive c:ores.",
+    "remaining_missing_memberships": []
   },
   "missing": [
     {
@@ -2025,7 +2026,8 @@
   "audit": {
     "source_index": "tools/helpers/content/audit_index.py",
     "block_behavior_scope": "Feature-package block behavior excluded as requested. Constructors, registration setters, metadata overrides and content-owned loot inspected.",
-    "authorized_scope_extension": "User approved the grapple test assertion change in gadget/test/GadgetGameTests.kt to match the legacy item with no durability."
+    "authorized_scope_extension": "User approved the grapple test assertion change in gadget/test/GadgetGameTests.kt to match the legacy item with no durability.",
+    "content_scope": "461 blocks and 352 items registered under content/. Five boss spawn-egg manifest entries live in the boss feature and are outside this registration audit."
   },
   "coverage": {
     "compared": {
@@ -2060,5 +2062,37 @@
     ],
     "hand_written_block_loot_files": 0,
     "note": "Asteroid and Venus tables receive the lookup directly through Drops.WithLookup. Barnarda leaves also use the lookup. Slab, door-half, fixed-count, probability-only and dynamic solar loot remain Custom because their builders need no registry lookup or encode behavior outside existing Drops variants."
+  },
+  "validation": {
+    "command": "tools/check.sh",
+    "result": "OK",
+    "required_game_tests_passed": 429,
+    "asset_problems": 0,
+    "recipe_audits": {
+      "crafting_and_smelting": {
+        "old": 460,
+        "matched": 449,
+        "dynamic_lox_layouts": 3,
+        "excluded": 8,
+        "different": 0,
+        "unrecorded": 0
+      },
+      "machines": {
+        "old": 114,
+        "matched": 114,
+        "different": 0
+      },
+      "nasa_workbench": {
+        "old": 93,
+        "matched": 93,
+        "different": 0
+      }
+    },
+    "tag_audit": {
+      "legacy_tags": 80,
+      "legacy_memberships": 154,
+      "missing_memberships": 0
+    },
+    "diff_check": "git diff --check 7109501..HEAD passed"
   }
 }
