@@ -1,8 +1,8 @@
 # JEI handoff
 
-The plugin covers all nine registered custom recipe types, all thirteen recipe-bearing NASA pages, oxygen tank compression and decompression, and oxygen refill crafting. No client was started during implementation.
+The plugin covers all nine registered custom recipe types, all thirteen recipe-bearing NASA pages, oxygen tank compression and decompression, oxygen refill crafting, and the four fixed refining conversions. No client was started during implementation.
 
-`BisquitJeiPlugin` is the only plugin. Its ID uses an inlined namespace constant because JEI asks for it during mod construction, before the Kotlin mod loading context is necessarily active. All JEI imports stay in this package. The one external reference registers `RecipeCoverageGameTests`, which imports no JEI or Minecraft client classes. `OxygenRecipes` is also independent of JEI and the client.
+`BisquitJeiPlugin` is the only plugin. Its ID uses an inlined namespace constant because JEI asks for it during mod construction, before the Kotlin mod loading context is necessarily active. All JEI imports stay in this package. The one external reference registers `RecipeCoverageGameTests`, which imports no JEI or Minecraft client classes. `OxygenRecipes` and `RefiningRecipes` are also independent of JEI and the client.
 
 ## Coverage and client checks
 
@@ -35,10 +35,16 @@ In the JEI ingredient list, hover the catalyst and press **U**, then choose the 
 | Oxygen compressor | Fixed, tank item capacities | 7 | `oxygen_compressor` | No | Yes, oxygen bar |
 | Oxygen decompressor | Fixed, tank item capacities | 7 | `oxygen_decompressor` | No | Yes, oxygen bar |
 | Oxygen refill | Crafting `oxygen_refill`, evaluated with each tank and supply | 14 | `minecraft:crafting_table`, `magnetic_crafting_table` | Yes, both crafting menus | Yes, magnetic table arrow |
+| Refinery | Fixed, `Refinery` companion constants | 1 | `refinery` | No | Yes, fuel gauge |
+| Gas liquefier | Fixed, `GasLiquefier` companion constants and gas/product lists | 10 | `gas_liquefier` | No | Yes, output gauges |
+| Methane synthesizer | Fixed, `MethaneSynthesizer` companion constants | 2 | `methane_synthesizer` | No | Yes, methane gauge |
+| Water electrolyzer | Fixed, `WaterElectrolyzer` companion constants | 1 | `water_electrolyzer` | No | Yes, output gauges |
 
 Both workbenches means `nasa_workbench` and `compact_nasa_workbench`. NASA transfer requires the corresponding unlocked page to be open. The disabled Galacticraft pages remain visible with an explanatory output tooltip; they have no usable menu. The add-schematic page has no crafting result or recipes and is not a recipe category. The advanced compressor currently has no processing menu in the repository; it is still registered as a catalyst as requested.
 
-Fluid transfer is skipped for generators, extraction, separation, combining, and oxygen processors. These recipes consume world blocks, fluids, or tank-item state, while their menus expose container-item slots. The registered transfer handlers only move item ingredients.
+Fluid transfer is skipped for generators, extraction, separation, combining, oxygen processors, and refining machines. These recipes consume world blocks, fluids, or tank-item state, while their menus expose container-item slots. The registered transfer handlers only move item ingredients.
+
+The liquefier has four direct gas entries, four atmospheric product entries, and two entries for liquid oxygen/nitrogen supplied through containers. Atmospheric entries show the per-product 2:1 ratio; the output tooltip explains the constituent-dependent batch yields. Only gases among the atmosphere's first three constituents can be collected, and two output tanks can limit which products fit. A final single mB of direct gas still produces one mB of liquid. Methane condensate appears as liquid methane in the tank and fuel in its output canister, matching the machine. The synthesizer's fragment entry covers all 40 cycles of one fragment; its atmospheric entry covers one cycle. Output fluid tooltips give cycle lengths by power tier. Partial fills and drains retain the machines' existing behavior.
 
 Check the following in the client:
 
@@ -50,27 +56,15 @@ Check the following in the client:
 - Open every NASA page listed above. Compare the slots with the page descriptions, check the rocket part illustrations and large tier-1-rocket slot, then transfer while that page is open. Both disabled pages should have a warning tooltip.
 - Open both oxygen processors and check empty/full tank states, oxygen quantities, and the animated oxygen bar. Quantities use the tank item's public capacity, so larger tanks represent several processing batches.
 - Open oxygen refill through either crafting catalyst. Check the filled tank and the supply returned after crafting. Try the LOX canister and infinite oxygen variants. Display results and remainders come directly from the server recipe implementation.
+- Open all four refining categories. Compare their slots, draining input bars, and filling output bars with the legacy recipe panels. The electrolyzer uses its current machine GUI, since the legacy plugin has no electrolyzer category. Check all ten liquefier entries, the atmospheric yield tooltip, both synthesizer carbon sources, and the two electrolyzer gases. Click the output fluid gauges in each machine screen to open its category.
 - Open ingredient information for `fluid_pipe`, `fuel_loader`, `oxygen_collector`, `oxygen_distributor`, `oxygen_sealer`, `electric_compressor`, `magnetic_crafting_table`, `arc_lamp`, `standard_wrench`, and `ice_bucket`. The AE2-specific compressor page is conditional on AE2 being installed.
 
-The legacy category code uses JEI 1.12 item positions including a one-pixel padding. The new slots use ingredient coordinates, so their positions include that pixel. NASA slots follow the current `SchematicPage` descriptions. GalaxySpace machines without a legacy JEI category use their current shared machine atlas. Language fragments were imported with `tools/convert_lang.py jei .../lang-map.json` for all 25 normalized legacy locales. Missing source translations use English; the five added labels also have Russian translations.
-
-## Fixed conversion blockers
-
-The following four categories are unfinished. Their numerical conversions cannot be referenced through public constants, and this task forbids copying the quantities or editing their feature files. No empty or approximate categories were registered for them.
-
-| Machine | File relative to `src/main/kotlin/host/bisquit/space` | Needed outside this task's files |
-| --- | --- | --- |
-| Refinery | `refining/Refinery.kt` | Extract public conversion amounts and tier-dependent cycle durations from `Refinery.tick()`; they are currently literals. |
-| Gas liquefier | `refining/GasLiquefier.kt` | Expose `Companion.gases` and `Companion.products`, plus conversion descriptions for the private `liquefy()`, `supplyGas()`, and `liquidGas()` logic. Ratios, atmospheric yields, and batch limits are literals. |
-| Methane synthesizer | `refining/MethaneSynthesizer.kt` | Extract public conversion descriptions from `MethaneSynthesizer.tick()`, including hydrogen use, methane output, carbon dioxide use, and the carbon-fragment cycle. These are literals. |
-| Water electrolyzer | `refining/WaterElectrolyzer.kt` | Extract public water, oxygen, hydrogen, and cycle constants from `WaterElectrolyzer.tick()`; they are currently literals. |
-
-Once those values are public, the missing categories can use `refinery_recipe`, `gas_liquefier_recipe`, `methane_synthesizer_recipe`, and the electrolyzer's machine GUI. Their legacy layouts and imported textures were inspected. No feature file was changed.
+The legacy category code uses JEI 1.12 item positions including a one-pixel padding. The new slots use ingredient coordinates, so their positions include that pixel. NASA slots follow the current `SchematicPage` descriptions. GalaxySpace machines without a legacy JEI category use their current shared machine atlas. Language fragments were imported with `tools/convert_lang.py jei .../lang-map.json` for all 25 normalized legacy locales. The converter was rerun for the four refining titles, preserving every existing entry. Missing source translations use English; the added labels and atmospheric yield tooltip also have Russian translations. No language map is kept in the Kotlin package.
 
 The private `OxygenMachine.LOX_RATIO` does not need opening for this implementation: oxygen refill snapshots call `OxygenRefillRecipe.assemble()` and `getRemainingItems()` instead of repeating that ratio.
 
 ## Verification
 
-Run `tools/gradle.sh compileKotlin`, then `tools/check.sh`. The single coverage game test checks every registered custom recipe type, every NASA recipe page, the presence of oxygen refill crafting, and nonempty oxygen display snapshots. It logs loaded counts for the handoff table. These checks do not validate client rendering or transfer packets; the client checks above remain for the parent agent.
+Run `tools/gradle.sh compileKotlin`, then `tools/check.sh`. The single coverage game test checks every registered custom recipe type, every NASA recipe page, the presence of oxygen refill crafting, nonempty oxygen display snapshots, and the four refining displays. Refining checks cover accepted oils, every accepted liquefier gas and atmospheric product, liquid-container feeds, both carbon sources, hydrogen quantities, and both electrolyzer gases. It logs loaded counts for the handoff table. These checks do not validate client rendering or transfer packets; the client checks above remain for the parent agent.
 
-Both commands passed for this change. The full check printed `OK`, with zero asset validation problems and all 392 required game tests passing. The dedicated-server coverage log confirmed the table's recipe counts, including 93 NASA recipes, seven tank variants, and fourteen refill displays. The earlier initialization-order failure was fixed before these final runs.
+`tools/gradle.sh compileKotlin` passed. The full `tools/check.sh` printed `OK`, with zero asset validation problems and all 409 required game tests passing. The dedicated-server coverage log confirmed 1 refinery, 10 liquefier, 2 synthesizer, and 1 electrolyzer display, along with the existing category counts. No real client was run.

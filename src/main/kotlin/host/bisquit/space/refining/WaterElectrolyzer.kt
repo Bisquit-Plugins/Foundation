@@ -33,14 +33,25 @@ class WaterElectrolyzer(pos: BlockPos, state: BlockState) : FluidMachine(Refinin
 
     override fun tick() {
         emptyContainer(1, waterTank)
-        if (isValve(inventory[2])) oxygenTank.drain(4, FluidAction.EXECUTE)
-        if (isValve(inventory[3])) hydrogenTank.drain(4, FluidAction.EXECUTE)
-        process((4 - energy.poweredByTier).coerceAtLeast(1)) {
-            oxygenTank.fill(FluidStack(SpaceFluids.OXYGEN.source, 2), FluidAction.EXECUTE)
-            hydrogenTank.fill(FluidStack(SpaceFluids.HYDROGEN.source, 4), FluidAction.EXECUTE)
-            waterTank.drain(1, FluidAction.EXECUTE)
+        if (isValve(inventory[2])) oxygenTank.drain(VENT_AMOUNT, FluidAction.EXECUTE)
+        if (isValve(inventory[3])) hydrogenTank.drain(VENT_AMOUNT, FluidAction.EXECUTE)
+        process(cycleTicks(energy.poweredByTier)) {
+            oxygenTank.fill(FluidStack(SpaceFluids.OXYGEN.source, OXYGEN_OUTPUT), FluidAction.EXECUTE)
+            hydrogenTank.fill(FluidStack(SpaceFluids.HYDROGEN.source, HYDROGEN_OUTPUT), FluidAction.EXECUTE)
+            waterTank.drain(WATER_INPUT, FluidAction.EXECUTE)
         }
     }
 
     fun electrolyzingStatus() = fluidStatus("no_water_to_process", "running")
+
+    companion object {
+        const val WATER_INPUT = 1
+        const val OXYGEN_OUTPUT = 2
+        const val HYDROGEN_OUTPUT = 4
+        const val VENT_AMOUNT = 4
+        const val CYCLE_TIER_BASE = 4
+        const val MIN_CYCLE_TICKS = 1
+
+        fun cycleTicks(powerTier: Int) = (CYCLE_TIER_BASE - powerTier).coerceAtLeast(MIN_CYCLE_TICKS)
+    }
 }
