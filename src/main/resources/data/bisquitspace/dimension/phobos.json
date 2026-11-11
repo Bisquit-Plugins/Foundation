@@ -1,0 +1,11 @@
+{
+  "type": "bisquitspace:phobos",
+  "generator": {
+    "type": "bisquitspace:surface_terrain",
+    "terrain": "bisquitspace:phobos",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "bisquitspace:phobos"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "bisquitspace:moon",
+  "generator": {
+    "type": "bisquitspace:surface_terrain",
+    "terrain": "bisquitspace:moon",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "bisquitspace:moon"
+    }
+  }
+}

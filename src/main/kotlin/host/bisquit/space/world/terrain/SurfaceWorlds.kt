@@ -1,9 +1,34 @@
 package host.bisquit.space.world.terrain
 
+import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.Feature
+import host.bisquit.space.world.terrain.test.SurfaceTerrainTests
+import net.minecraft.core.Registry
+import net.minecraft.core.registries.Registries
+import net.minecraft.resources.ResourceKey
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.registries.DataPackRegistryEvent
+import net.neoforged.neoforge.registries.DeferredRegister
 
-/** Dimensions with ordinary noise terrain: the Moon, Venus and the GalaxySpace bodies that did not use World Engine. */
+/**
+ * Dimensions with Galacticraft-style terrain: the Moon, Venus and the GalaxySpace bodies that did not use World
+ * Engine. Each body is a [Terrain] entry, a dimension using [SurfaceChunkGenerator], and vanilla biome and feature JSON.
+ */
 object SurfaceWorlds : Feature {
-    override fun register(modBus: IEventBus) {}
+    val TERRAIN: ResourceKey<Registry<Terrain>> = ResourceKey.createRegistryKey(BisquitSpace.id("surface_terrain"))
+
+    private val generators = DeferredRegister.create(Registries.CHUNK_GENERATOR, BisquitSpace.ID)
+    private val biomeSources = DeferredRegister.create(Registries.BIOME_SOURCE, BisquitSpace.ID)
+    private val features = DeferredRegister.create(Registries.FEATURE, BisquitSpace.ID)
+
+    override fun register(modBus: IEventBus) {
+        generators.register("surface_terrain") { -> SurfaceChunkGenerator.CODEC }
+        biomeSources.register("zoomed_biomes") { -> ZoomedBiomeSource.CODEC }
+        features.register("vapor_pool") { -> VaporPoolFeature }
+        features.register("lava_vent") { -> LavaVentFeature }
+        listOf(generators, biomeSources, features).forEach { it.register(modBus) }
+        modBus.addListener { event: DataPackRegistryEvent.NewRegistry -> event.dataPackRegistry(TERRAIN, Terrain.CODEC) }
+    }
+
+    override val gameTests = listOf(SurfaceTerrainTests::class.java)
 }

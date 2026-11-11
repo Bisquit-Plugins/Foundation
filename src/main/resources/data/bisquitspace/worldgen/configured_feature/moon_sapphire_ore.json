@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:replace_single_block",
+  "config": {
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "bisquitspace:moon_rock"
+        },
+        "state": {
+          "Name": "bisquitspace:moon_sapphire_ore"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:io",
+  "generator": {
+    "type": "bisquitspace:surface_terrain",
+    "terrain": "bisquitspace:io",
+    "biome_source": {
+      "type": "bisquitspace:zoomed_biomes",
+      "biomes": [
+        "bisquitspace:io",
+        "bisquitspace:io_low_hills",
+        "bisquitspace:io_low_plains"
+      ],
+      "zooms": 4
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "shape": {
+    "type": "galacticraft",
+    "mid_height": 70,
+    "height": 25,
+    "small_features": 35,
+    "mountains": 45,
+    "valleys": 35
+  },
+  "biomes": [
+    {
+      "biome": "bisquitspace:ganymede",
+      "top": "bisquitspace:ganymede_grunt",
+      "filler": "bisquitspace:dry_ice",
+      "stone": "bisquitspace:ganymede_stone",
+      "base_height": 1.0,
+      "height_variation": 0.5
+    }
+  ],
+  "sea_level": 70,
+  "craters": {
+    "probability": 900
+  },
+  "caves": [
+    {
+      "carve": [
+        "bisquitspace:dry_ice",
+        "bisquitspace:ganymede_stone"
+      ],
+      "surface": [
+        "bisquitspace:ganymede_grunt"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "block": "bisquitspace:dry_ice",
+      "on": [
+        "bisquitspace:ganymede_grunt"
+      ],
+      "below": 52,
+      "above": 90,
+      "jitter": 2
+    }
+  ],
+  "ice_layer": "minecraft:packed_ice"
+}

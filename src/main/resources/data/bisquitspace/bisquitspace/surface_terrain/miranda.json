@@ -1,0 +1,69 @@
+{
+  "shape": {
+    "type": "galacticraft",
+    "mid_height": 70,
+    "height": 55,
+    "small_features": 25,
+    "mountains": 45,
+    "valleys": 25
+  },
+  "biomes": [
+    {
+      "biome": "bisquitspace:miranda",
+      "top": "bisquitspace:miranda_grunt",
+      "filler": "bisquitspace:miranda_subgrunt",
+      "stone": "bisquitspace:miranda_stone",
+      "base_height": 1.0,
+      "height_variation": 0.5
+    },
+    {
+      "biome": "bisquitspace:miranda_low_plains",
+      "top": "bisquitspace:miranda_grunt_2",
+      "filler": "bisquitspace:miranda_subgrunt_2",
+      "stone": "bisquitspace:miranda_stone_2",
+      "base_height": 0.125,
+      "height_variation": 0.5
+    },
+    {
+      "biome": "bisquitspace:miranda_mid_hills",
+      "top": "bisquitspace:miranda_grunt_3",
+      "filler": "bisquitspace:miranda_subgrunt_3",
+      "stone": "bisquitspace:miranda_stone_3",
+      "base_height": 1.0,
+      "height_variation": 0.5
+    }
+  ],
+  "sea_level": 70,
+  "craters": {
+    "probability": 300
+  },
+  "caves": [
+    {
+      "carve": [
+        "bisquitspace:miranda_subgrunt",
+        "bisquitspace:miranda_stone",
+        "bisquitspace:miranda_subgrunt_2",
+        "bisquitspace:miranda_stone_2",
+        "bisquitspace:miranda_subgrunt_3",
+        "bisquitspace:miranda_stone_3"
+      ],
+      "surface": [
+        "bisquitspace:miranda_grunt",
+        "bisquitspace:miranda_grunt_2",
+        "bisquitspace:miranda_grunt_3"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "block": "bisquitspace:miranda_ice",
+      "on": [
+        "bisquitspace:miranda_grunt",
+        "bisquitspace:miranda_grunt_2",
+        "bisquitspace:miranda_grunt_3"
+      ],
+      "below": 54,
+      "jitter": 5
+    }
+  ]
+}
