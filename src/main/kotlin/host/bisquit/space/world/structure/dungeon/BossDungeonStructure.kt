@@ -30,7 +30,7 @@ class BossDungeonStructure(settings: StructureSettings, val configuration: Dunge
                     (-radius..radius).maxOf { dz -> context.chunkGenerator().getBaseHeight(x + dx, z + dz,
                         Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()) + 2 }
                 }
-                room.copy(surfaceTop = top)
+                room.copy(surfaceTop = top.coerceAtMost(if (room.crater) room.y + 152 else 153))
             }
         }
         if (rooms.isEmpty()) return Optional.empty()

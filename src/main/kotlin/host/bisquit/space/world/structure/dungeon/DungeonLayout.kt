@@ -77,6 +77,7 @@ object DungeonLayout {
             EntranceStyle.LAVA -> DungeonRoom(DungeonPieceKind.ENTRANCE, x - entrance.size.min / 2, rules.y + entrance.floorOffset,
                 z - entrance.size.min / 2, entrance.size.min, entrance.height.sample(random), entrance.size.min, horizontal(random))
         }
+        var lastAttempt = listOf(initial)
         repeat(10) {
             val rooms = mutableListOf(initial)
             if (rules.entrance == EntranceStyle.CRATER) {
@@ -98,13 +99,14 @@ object DungeonLayout {
                 if (previous.kind != DungeonPieceKind.CORRIDOR) rooms[rooms.lastIndex] = previous.copy(exit = next.direction.opposite)
                 rooms += next
             }
+            lastAttempt = rooms
             if (rooms.size >= 4 && rooms.last().kind == DungeonPieceKind.TREASURE && rooms[rooms.size - 3].kind == DungeonPieceKind.BOSS) {
                 val boss = rooms.size - 3
                 rooms[boss] = rooms[boss].copy(chest = rooms.last().center(1))
                 return rooms
             }
         }
-        return emptyList()
+        return lastAttempt
     }
 
     private fun horizontal(random: RandomSource) = arrayOf(Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST)[random.nextInt(4)]

@@ -633,5 +633,143 @@
     ],
     "result": "by_design",
     "notes": "Modern client registration; model and renderer parity belongs to the visual agent."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/structure/Structures.kt",
+    "old": [
+      "MapGenDungeon",
+      "MapGenDungeonMars",
+      "MapGenDungeonVenus",
+      "MapGenDungeonCeres",
+      "MapGenDungeonIo"
+    ],
+    "result": "by_design",
+    "notes": "Modern structure and piece registration replaces chunk-provider hooks as requested."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/BossDungeonStructure.kt",
+    "old": [
+      "MapGenDungeon",
+      "MapGenDungeonMars",
+      "MapGenDungeonVenus",
+      "MapGenGCDungeon",
+      "MapGenDungeonCeres",
+      "MapGenDungeonIo",
+      "EntranceCrater",
+      "EntranceCraterVenus",
+      "RoomEntrance",
+      "RoomEntranceIo"
+    ],
+    "result": "fixed",
+    "notes": "Restored legacy crater scan height limits. Compared chunk +2 origin and structure sets: 44/44/44/43/56 chunks, separation zero. Placement mechanism is an accepted modern change."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/BossRoomPiece.kt",
+    "old": [
+      "RoomBoss",
+      "RoomBossMars",
+      "RoomBossVenus",
+      "RoomBossCeres",
+      "RoomBossIo"
+    ],
+    "result": "same",
+    "notes": "Compared inclusive room bounds, door widths, lava/bars, Mars eggs, Venus dome/webs, Ceres ice, Io lava/glass and spawner room/chest links."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/CorridorPiece.kt",
+    "old": [
+      "Corridor",
+      "CorridorVenus",
+      "CorridorCeres",
+      "CorridorIo"
+    ],
+    "result": "same",
+    "notes": "Compared corridor shell, doorway openings, torches, lava light spacing and Io pillars."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/DungeonConfiguration.kt",
+    "old": [
+      "DungeonConfiguration",
+      "DungeonConfigurationVenus",
+      "MapGenDungeon",
+      "MapGenDungeonMars",
+      "MapGenDungeonVenus",
+      "MapGenDungeonCeres",
+      "MapGenDungeonIo"
+    ],
+    "result": "same",
+    "notes": "Compared all five structure JSON configurations against the generators: heights, room sizes, count-dependent boss chances, corridor ranges and widths, palettes, contents and crater profiles."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/DungeonLayout.kt",
+    "old": [
+      "DungeonStart",
+      "DungeonStartVenus",
+      "DungeonStartIo",
+      "DirectionalPiece",
+      "DirectionalPieceVenus",
+      "DirectionalPieceIo",
+      "Corridor",
+      "CorridorVenus",
+      "CorridorCeres",
+      "CorridorIo"
+    ],
+    "result": "fixed",
+    "notes": "Restored final partial layout after ten failed attempts instead of suppressing the structure. Compared directional retries, bounds, boss probabilities, room sampling, treasure corridor and saved links."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/DungeonPiece.kt",
+    "old": [
+      "Piece",
+      "PieceVenus",
+      "PieceIo",
+      "SizedPiece",
+      "SizedPieceVenus",
+      "SizedPieceIo",
+      "RoomChest",
+      "RoomTreasure",
+      "RoomTreasureMars",
+      "RoomTreasureVenus",
+      "RoomTreasureCeres",
+      "RoomTreasureIo"
+    ],
+    "result": "fixed",
+    "notes": "Generated treasure chests now receive their placement loot seed and one-use random loot marker. Compared inclusive shells, absolute coordinates, chest facing, doorways and spawner mob choices."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/DungeonRooms.kt",
+    "old": [
+      "RoomEmpty",
+      "RoomEmptyVenus",
+      "RoomEmptyCeres",
+      "RoomEmptyIo",
+      "RoomSpawner",
+      "RoomSpawnerVenus",
+      "RoomSpawnerCeres",
+      "RoomSpawnerIo",
+      "RoomChest",
+      "RoomChestVenus",
+      "RoomChestCeres",
+      "RoomChestIo",
+      "RoomTreasure",
+      "RoomTreasureMars",
+      "RoomTreasureVenus",
+      "RoomTreasureCeres",
+      "RoomTreasureIo"
+    ],
+    "result": "fixed",
+    "notes": "Restored Venus's two spawner selections overwriting the same corner. Compared 5% webs, other paired spawners, treasure glowstone and Ceres raised ice chest with overhead spawner."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/EntrancePiece.kt",
+    "old": [
+      "EntranceCrater",
+      "EntranceCraterVenus",
+      "RoomEntrance",
+      "RoomEntranceVenus",
+      "RoomEntranceIo"
+    ],
+    "result": "same",
+    "notes": "Compared crater formula, bottom limits, open Galacticraft entrance, Ceres shaft ceiling/floor and Io lava chamber with directional exits."
   }
 ]
