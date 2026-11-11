@@ -3,6 +3,7 @@ package host.bisquit.space.player.client
 import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.space.player.OpenGearPayload
 import host.bisquit.space.player.PlayerFeature
+import host.bisquit.space.player.client.render.GearRenderers
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
@@ -26,6 +27,7 @@ internal object GearClient {
     )
 
     fun register(modBus: IEventBus) {
+        GearRenderers.register(modBus)
         modBus.addListener { event: RegisterKeyMappingsEvent -> event.register(openKey) }
         modBus.addListener { event: RegisterMenuScreensEvent -> event.register(PlayerFeature.menu.get(), ::GearScreen) }
         NeoForge.EVENT_BUS.addListener(::onInit)
