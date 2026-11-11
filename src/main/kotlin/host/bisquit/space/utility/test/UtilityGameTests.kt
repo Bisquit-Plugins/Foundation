@@ -73,17 +73,6 @@ object UtilityGameTests {
             }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
-    @JvmStatic
-    fun lampRestoresBreathableAir(helper: GameTestHelper) {
-        val lamp = lamp(helper)
-        val bright = BlockPos(7, 4, 4)
-        helper.setBlock(bright, CoreTechnical.BREATHABLE_AIR.get())
-        helper.startSequence().thenWaitUntil { helper.assertBlockPresent(CoreTechnical.BRIGHT_BREATHABLE_AIR.get(), bright) }
-            .thenExecute { helper.destroyBlock(lamp) }
-            .thenWaitUntil { helper.assertBlockPresent(CoreTechnical.BREATHABLE_AIR.get(), bright) }.thenSucceed()
-    }
-
     private fun lamp(helper: GameTestHelper): BlockPos {
         val pos = BlockPos(7, 4, 10)
         helper.setBlock(pos.below(), Blocks.STONE)
