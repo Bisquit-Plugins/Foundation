@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Niederschlag umgeschaltet",
+  "config.bisquitspace.weather.enableWeatherDamage": "Wetterschaden",
+  "config.bisquitspace.weather.stormDamageRate": "Schadensmultiplikator für Staubstürme",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Schadensmultiplikator für giftigen Regen",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Zusätzliches Planetenwetter"
+}

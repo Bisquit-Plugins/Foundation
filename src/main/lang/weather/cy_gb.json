@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Newidiwyd y tywydd",
+  "config.bisquitspace.weather.enableWeatherDamage": "Difrod gan y tywydd",
+  "config.bisquitspace.weather.stormDamageRate": "Lluosydd difrod storm lwch",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Lluosydd difrod glaw gwenwynig",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Tywydd planedol ychwanegol"
+}

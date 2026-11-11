@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Nederbörd växlad",
+  "config.bisquitspace.weather.enableWeatherDamage": "Väderskada",
+  "config.bisquitspace.weather.stormDamageRate": "Skademultiplikator för dammstormar",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Skademultiplikator för giftigt regn",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Extra planetväder"
+}

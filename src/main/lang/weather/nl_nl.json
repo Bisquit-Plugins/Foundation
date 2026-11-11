@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Neerslag omgeschakeld",
+  "config.bisquitspace.weather.enableWeatherDamage": "Weerschade",
+  "config.bisquitspace.weather.stormDamageRate": "Schadevermenigvuldiger voor stofstormen",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Schadevermenigvuldiger voor giftige regen",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Extra planetair weer"
+}

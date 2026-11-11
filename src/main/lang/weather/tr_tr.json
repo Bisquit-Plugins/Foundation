@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Yağış değiştirildi",
+  "config.bisquitspace.weather.enableWeatherDamage": "Hava koşulu hasarı",
+  "config.bisquitspace.weather.stormDamageRate": "Toz fırtınası hasar çarpanı",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Zehirli yağmur hasar çarpanı",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Ek gezegen hava koşulları"
+}

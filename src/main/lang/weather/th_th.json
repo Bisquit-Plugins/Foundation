@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "สลับสถานะฝนแล้ว",
+  "config.bisquitspace.weather.enableWeatherDamage": "ความเสียหายจากสภาพอากาศ",
+  "config.bisquitspace.weather.stormDamageRate": "ตัวคูณความเสียหายจากพายุฝุ่น",
+  "config.bisquitspace.weather.toxicRainDamageRate": "ตัวคูณความเสียหายจากฝนพิษ",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "สภาพอากาศเพิ่มเติมบนดาวเคราะห์"
+}

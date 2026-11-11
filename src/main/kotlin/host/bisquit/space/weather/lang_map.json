@@ -1,0 +1,7 @@
+{
+  "commands.downfall.success": "commands.bisquitspace.downfall.success",
+  "ac.configgui.enableWeatherDamage": "config.bisquitspace.weather.enableWeatherDamage",
+  "ac.configgui.stormDamageRate": "config.bisquitspace.weather.stormDamageRate",
+  "ac.configgui.toxicRainDamageRate": "config.bisquitspace.weather.toxicRainDamageRate",
+  "gc.configgui.enableExtraWeatherOnBodies": "config.bisquitspace.weather.enableExtraWeatherOnBodies"
+}
