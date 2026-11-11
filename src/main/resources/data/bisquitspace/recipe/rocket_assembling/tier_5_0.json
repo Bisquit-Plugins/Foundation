@@ -1,0 +1,36 @@
+{
+  "type": "bisquitspace:rocket_assembling",
+  "ingredients": [
+    {
+      "item": "bisquitspace:rocket_cone_tier_5"
+    },
+    {
+      "item": "bisquitspace:rocket_body_tier_5"
+    },
+    {
+      "item": "bisquitspace:rocket_body_tier_5"
+    },
+    {
+      "item": "bisquitspace:rocket_engine_tier_5"
+    },
+    {
+      "item": "bisquitspace:rocket_booster_tier_5"
+    },
+    {
+      "item": "bisquitspace:rocket_booster_tier_5"
+    },
+    {
+      "item": "bisquitspace:rocket_stabiliser_tier_5"
+    },
+    {
+      "item": "bisquitspace:rocket_stabiliser_tier_5"
+    },
+    {
+      "item": "bisquitspace:license_t5"
+    }
+  ],
+  "result": {
+    "id": "bisquitspace:rocket_tier_5",
+    "count": 1
+  }
+}

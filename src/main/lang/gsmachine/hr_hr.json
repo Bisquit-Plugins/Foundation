@@ -1,0 +1,19 @@
+{
+  "gsmachine.gui.battery_slot.desc.0": "Slot za bateriju, postavi ovdje",
+  "gsmachine.gui.battery_slot.desc.1": "ili koristi spojenu struju",
+  "gsmachine.gui.button.disable.name": "Isključi",
+  "gsmachine.gui.button.enable.name": "Uključi",
+  "gsmachine.gui.electric_compressor.desc.0": "Napredak",
+  "gsmachine.gui.energy_storage.desc.0": "Pohrana Energije",
+  "gsmachine.gui.max_output.desc": "Maksimalni izlaz",
+  "gsmachine.gui.message.bubble_visible.name": "Vidljivost balona",
+  "gsmachine.gui.message.fuel.name": "Gorivo",
+  "gsmachine.gui.message.no_energy.name": "Nema energije",
+  "gsmachine.gui.message.of.name": "od",
+  "gsmachine.gui.message.status.name": "Status",
+  "gsmachine.gui.show_bubble.desc.0": "Pokaži Balon",
+  "gsmachine.gui.status.disabled.name": "Isključeno",
+  "gsmachine.gui.status.idle.name": "Ništa",
+  "gsmachine.gui.status.off.name": "Ugašeno",
+  "gsmachine.gui.status.running.name": "U tijeku"
+}

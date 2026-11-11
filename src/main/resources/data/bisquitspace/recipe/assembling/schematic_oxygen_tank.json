@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:assembling",
+  "ingredients": [
+    {
+      "item": "bisquitspace:blank_schematic"
+    },
+    {
+      "item": "bisquitspace:schematic_oxygen_tank"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "bisquitspace:schematic_oxygen_tank",
+    "count": 2
+  }
+}

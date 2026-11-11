@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "bisquitspace:mercury_stone"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "bisquitspace:sulfur",
+        "count": 1
+      },
+      "chance": 35
+    }
+  ]
+}

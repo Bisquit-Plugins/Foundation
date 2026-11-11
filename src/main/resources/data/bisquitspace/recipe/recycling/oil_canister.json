@@ -1,0 +1,27 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "bisquitspace:oil_canister"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "bisquitspace:raw_plastic",
+        "count": 1
+      },
+      "chance": 100
+    },
+    {
+      "stack": {
+        "id": "bisquitspace:raw_plastic",
+        "count": 1
+      },
+      "chance": 10
+    }
+  ],
+  "fluid": {
+    "id": "bisquitspace:ethane",
+    "amount": 100
+  }
+}

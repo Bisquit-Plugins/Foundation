@@ -1,0 +1,20 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "bisquitspace:sulfur"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "minecraft:gunpowder",
+        "count": 1
+      },
+      "chance": 100
+    }
+  ],
+  "fluid": {
+    "id": "bisquitspace:sulphuric_acid",
+    "amount": 20
+  }
+}

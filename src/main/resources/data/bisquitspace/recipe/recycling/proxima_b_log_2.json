@@ -1,0 +1,20 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "bisquitspace:proxima_b_log_2"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "minecraft:oak_log",
+        "count": 1
+      },
+      "chance": 100
+    }
+  ],
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 10
+  }
+}

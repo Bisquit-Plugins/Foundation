@@ -1,0 +1,432 @@
+[
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:277",
+    "id": "assembling/blank_schematic"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:280 i=0",
+    "id": "assembling/schematic_cone"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:280 i=1",
+    "id": "assembling/schematic_body"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:280 i=2",
+    "id": "assembling/schematic_engine"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:280 i=3",
+    "id": "assembling/schematic_booster"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:280 i=4",
+    "id": "assembling/schematic_stabiliser"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:280 i=5",
+    "id": "assembling/schematic_oxygen_tank"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:282",
+    "id": "assembling/buggy_schematic"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:283",
+    "id": "assembling/tier_2_rocket_schematic"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:286",
+    "id": "assembling/compressed_sdhd120"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:287",
+    "id": "assembling/module_smallcanister"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:288",
+    "id": "assembling/module_small_fuelcanister"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:290",
+    "id": "assembling/space_suit_head"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:291",
+    "id": "assembling/space_suit_chest"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:292",
+    "id": "assembling/space_suit_legs"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:293",
+    "id": "assembling/space_suit_feet"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:295",
+    "id": "assembling/heavy_duty_plate_tier_4"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:296",
+    "id": "assembling/heavy_duty_plate_tier_5"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:297",
+    "id": "assembling/heavy_duty_plate_tier_6"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:299",
+    "id": "assembling/single_solar_panel"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:300",
+    "id": "assembling/modern_single_solar_panel"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:302",
+    "id": "assembling/advanced_landing_pad"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:306 i=0",
+    "id": "assembling/rocket_cone_tier_4"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:306 i=1",
+    "id": "assembling/rocket_cone_tier_5"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:306 i=2",
+    "id": "assembling/rocket_cone_tier_6"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:307 i=0",
+    "id": "assembling/rocket_body_tier_4"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:307 i=1",
+    "id": "assembling/rocket_body_tier_5"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:307 i=2",
+    "id": "assembling/rocket_body_tier_6"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:308 i=0",
+    "id": "assembling/rocket_engine_tier_4"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:308 i=1",
+    "id": "assembling/rocket_engine_tier_5"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:308 i=2",
+    "id": "assembling/rocket_engine_tier_6"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:309 i=0",
+    "id": "assembling/rocket_booster_tier_4"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:309 i=1",
+    "id": "assembling/rocket_booster_tier_5"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:309 i=2",
+    "id": "assembling/rocket_booster_tier_6"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:310 i=0",
+    "id": "assembling/rocket_stabiliser_tier_4"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:310 i=1",
+    "id": "assembling/rocket_stabiliser_tier_5"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:310 i=2",
+    "id": "assembling/rocket_stabiliser_tier_6"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:314",
+    "id": "assembling/plastic_fan"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:315",
+    "id": "assembling/carbon_fan"
+  },
+  {
+    "kind": "assembling",
+    "source": "CraftingRecipesOverworld.java:316",
+    "id": "assembling/geo_scanner"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/ACentauriSystem/planets/proxima_b/recipes/CraftingRecipesProximaB.java:48",
+    "id": "recycling/proxima_b_log_2"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/ACentauriSystem/planets/proxima_b/recipes/CraftingRecipesProximaB.java:49",
+    "id": "recycling/proxima_b_log_1"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/ACentauriSystem/planets/proxima_b/recipes/CraftingRecipesProximaB.java:51",
+    "id": "recycling/proxima_b_ash_rock"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/ACentauriSystem/planets/proxima_b/recipes/CraftingRecipesProximaB.java:52",
+    "id": "recycling/proxima_b_ice_surface"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/ACentauriSystem/planets/proxima_b/recipes/CraftingRecipesProximaB.java:53",
+    "id": "recycling/proxima_b_surface"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/moons/miranda/recipes/CraftingRecipesMiranda.java:28",
+    "id": "recycling/miranda_ice"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/moons/phobos/recipes/CraftingRecipesPhobos.java:25",
+    "id": "recycling/phobos_regolite"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/mars/recipes/CraftingRecipesMars.java:22",
+    "id": "recycling/mars_cobblestone"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/mars/recipes/CraftingRecipesMars.java:23",
+    "id": "recycling/mars_stone"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:330",
+    "id": "recycling/dolomite_crystal"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:331",
+    "id": "recycling/packed_ice"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:332",
+    "id": "recycling/moon_rock"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:333",
+    "id": "recycling/moon_turf"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:334",
+    "id": "recycling/mars_fine_regolith"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:335",
+    "id": "recycling/sulfur"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:336",
+    "id": "recycling/oxygen_ice"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:337",
+    "id": "recycling/europa_brown_ice"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:338",
+    "id": "recycling/mercury_surface"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:339",
+    "id": "recycling/mercury_stone"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:340",
+    "id": "recycling/venus_soft_rock"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:341",
+    "id": "recycling/oxygen_ice_crystal"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:342",
+    "id": "recycling/nitrogen_ice_crystal"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:343",
+    "id": "recycling/methane_ice_crystal"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:344",
+    "id": "recycling/hydrogen_ice_crystal"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:345",
+    "id": "recycling/dry_ice_crystal"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:346",
+    "id": "recycling/enceladus_snow"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:347",
+    "id": "recycling/enceladus_crystal"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:349",
+    "id": "recycling/oil_canister"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:350",
+    "id": "recycling/ethane_canister"
+  },
+  {
+    "kind": "recycling",
+    "source": "systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:352",
+    "id": "recycling/raw_meteoric_iron"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=3 chests=0",
+    "id": "rocket_assembling/tier_3_0"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=3 chests=1",
+    "id": "rocket_assembling/tier_3_1"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=3 chests=2",
+    "id": "rocket_assembling/tier_3_2"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=3 chests=3",
+    "id": "rocket_assembling/tier_3_3"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=4 chests=0",
+    "id": "rocket_assembling/tier_4_0"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=4 chests=1",
+    "id": "rocket_assembling/tier_4_1"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=4 chests=2",
+    "id": "rocket_assembling/tier_4_2"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=4 chests=3",
+    "id": "rocket_assembling/tier_4_3"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=5 chests=0",
+    "id": "rocket_assembling/tier_5_0"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=5 chests=1",
+    "id": "rocket_assembling/tier_5_1"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=5 chests=2",
+    "id": "rocket_assembling/tier_5_2"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=5 chests=3",
+    "id": "rocket_assembling/tier_5_3"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=6 chests=0",
+    "id": "rocket_assembling/tier_6_0"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=6 chests=1",
+    "id": "rocket_assembling/tier_6_1"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=6 chests=2",
+    "id": "rocket_assembling/tier_6_2"
+  },
+  {
+    "kind": "rocket_assembling",
+    "source": "CraftingRecipesOverworld.addRocketRecipe tier=6 chests=3",
+    "id": "rocket_assembling/tier_6_3"
+  }
+]

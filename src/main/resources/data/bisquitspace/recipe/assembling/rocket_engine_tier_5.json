@@ -1,0 +1,37 @@
+{
+  "type": "bisquitspace:assembling",
+  "ingredients": [
+    {
+      "item": "bisquitspace:heavy_duty_plate_tier_5"
+    },
+    {
+      "item": "minecraft:flint_and_steel"
+    },
+    {
+      "item": "bisquitspace:heavy_duty_plate_tier_5"
+    },
+    {
+      "item": "bisquitspace:heavy_duty_plate_tier_5"
+    },
+    {
+      "item": "bisquitspace:module_small_fuelcanister"
+    },
+    {
+      "item": "bisquitspace:heavy_duty_plate_tier_5"
+    },
+    {
+      "item": "bisquitspace:fluid_pipe"
+    },
+    {
+      "item": "bisquitspace:rocket_booster_tier_4"
+    },
+    {
+      "item": "bisquitspace:fluid_pipe"
+    }
+  ],
+  "shaped": true,
+  "result": {
+    "id": "bisquitspace:rocket_engine_tier_5",
+    "count": 1
+  }
+}

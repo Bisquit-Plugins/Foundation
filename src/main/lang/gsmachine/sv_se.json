@@ -1,0 +1,19 @@
+{
+  "gsmachine.gui.battery_slot.desc.0": "Batterifack. Placera ett batteri här",
+  "gsmachine.gui.battery_slot.desc.1": "eller koppla en extern strömkälla",
+  "gsmachine.gui.button.disable.name": "Stäng av",
+  "gsmachine.gui.button.enable.name": "Starta",
+  "gsmachine.gui.electric_compressor.desc.0": "Utfört arbete",
+  "gsmachine.gui.energy_storage.desc.0": "Lagrad energi",
+  "gsmachine.gui.max_output.desc": "Max. uteffekt",
+  "gsmachine.gui.message.bubble_visible.name": "Synlig bubbla",
+  "gsmachine.gui.message.fuel.name": "Mängd",
+  "gsmachine.gui.message.no_energy.name": "Strömbrist",
+  "gsmachine.gui.message.of.name": "av",
+  "gsmachine.gui.message.status.name": "Läge",
+  "gsmachine.gui.show_bubble.desc.0": "Visa bubbla",
+  "gsmachine.gui.status.disabled.name": "Inaktiv",
+  "gsmachine.gui.status.idle.name": "Inaktiv",
+  "gsmachine.gui.status.off.name": "OFF ##NEEDS TRANSLATE##",
+  "gsmachine.gui.status.running.name": "Igång"
+}

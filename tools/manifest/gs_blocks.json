@@ -5,11 +5,7 @@
       "source": "galaxyspace:assembly_machine",
       "meta": 0,
       "class": "BlockAssembler",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "advanced_circuit_fabricator",
@@ -98,9 +94,7 @@
       "meta": 0,
       "class": "BlockUniversalRecycler",
       "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
+        "fluid"
       ]
     },
     {
@@ -108,11 +102,7 @@
       "source": "galaxyspace:rocket_assembler",
       "meta": 0,
       "class": "BlockRocketAssembler",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "liquid_extractor",
@@ -164,9 +154,7 @@
       "meta": 0,
       "class": "BlockHydroponicBase",
       "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
+        "fluid"
       ]
     },
     {
@@ -175,10 +163,7 @@
       "meta": 0,
       "class": "BlockHydroponicFarm",
       "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
+        "fluid"
       ]
     },
     {
@@ -187,8 +172,6 @@
       "meta": 0,
       "class": "BlockRadiationStabiliser",
       "todo": [
-        "block_entity",
-        "menu",
         "behavior"
       ]
     },
@@ -197,11 +180,7 @@
       "source": "galaxyspace:modification_table",
       "meta": 0,
       "class": "BlockModificationTable",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "panel_controller",
@@ -219,22 +198,14 @@
       "source": "galaxyspace:planet_shield",
       "meta": 0,
       "class": "BlockPlanetShield",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "modern_storage_module",
       "source": "galaxyspace:modern_storage_module",
       "meta": 0,
       "class": "BlockModernStorageModule",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "advanced_oxygen_storage_module",
@@ -252,22 +223,14 @@
       "source": "galaxyspace:gravitation_module",
       "meta": 0,
       "class": "BlockGravitationModule",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "energy_pad",
       "source": "galaxyspace:energy_pad",
       "meta": 0,
       "class": "BlockEnergyPad",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "single_solar_panel",

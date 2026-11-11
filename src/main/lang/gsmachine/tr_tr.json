@@ -1,0 +1,19 @@
+{
+  "gsmachine.gui.battery_slot.desc.0": "Pil yuvası, pili buraya koyun",
+  "gsmachine.gui.battery_slot.desc.1": "veya dışardan güç bağlayın.",
+  "gsmachine.gui.button.disable.name": "Devre Dışı",
+  "gsmachine.gui.button.enable.name": "Etkin",
+  "gsmachine.gui.electric_compressor.desc.0": "İlerleme",
+  "gsmachine.gui.energy_storage.desc.0": "Enerji Deposu",
+  "gsmachine.gui.max_output.desc": "Maksimum Çıkış",
+  "gsmachine.gui.message.bubble_visible.name": "Kabarcıklar Görünebilir",
+  "gsmachine.gui.message.fuel.name": "Yakıt",
+  "gsmachine.gui.message.no_energy.name": "Yeterli Enerji Yok",
+  "gsmachine.gui.message.of.name": "arasında",
+  "gsmachine.gui.message.status.name": "Durum",
+  "gsmachine.gui.show_bubble.desc.0": "Kabarcıklar Gözükecek",
+  "gsmachine.gui.status.disabled.name": "Kapalı",
+  "gsmachine.gui.status.idle.name": "Boş",
+  "gsmachine.gui.status.off.name": "Kapalı",
+  "gsmachine.gui.status.running.name": "Sürüyor"
+}

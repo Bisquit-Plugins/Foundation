@@ -1,0 +1,251 @@
+package host.bisquit.space.gsmachine.test
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.gs.blocks.GsMachines
+import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.gsmachine.*
+import host.bisquit.space.machine.Face
+import net.minecraft.core.BlockPos
+import net.minecraft.gametest.framework.GameTest
+import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EquipmentSlot
+import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.entity.ai.attributes.AttributeModifier
+import net.minecraft.world.entity.item.FallingBlockEntity
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.level.GameType
+import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.gametest.GameTestHolder
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import kotlin.math.abs
+
+@GameTestHolder(BisquitSpace.ID)
+@PrefixGameTestTemplate(false)
+object GsMachineGameTests {
+    private val POS = BlockPos(7, 1, 7)
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun everyLegacyMachineRecipeLoads(helper: GameTestHelper) {
+        for (id in machineRecipeIds) {
+            val holder = helper.level.recipeManager.byKey(BisquitSpace.id(id)).orElse(null)
+            helper.assertTrue(holder != null, "Missing machine recipe $id")
+            val type = when (id.substringBefore('/')) {
+                "assembling" -> GsRecipes.ASSEMBLING.get()
+                "recycling" -> GsRecipes.RECYCLING.get()
+                else -> GsRecipes.ROCKET_ASSEMBLING.get()
+            }
+            helper.assertTrue(holder?.value()?.type === type, "$id has the wrong recipe type")
+            holder?.value()?.ingredients?.forEach { ingredient ->
+                helper.assertTrue(ingredient.isEmpty || !ingredient.hasNoItems(), "$id has an ingredient with no registered items")
+            }
+        }
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun assemblerConsumesIngredientsAndEnergy(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.ASSEMBLY_MACHINE.get())
+        val machine = helper.getBlockEntity<AssemblyBlockEntity>(POS)
+        val recipe = helper.level.recipeManager.byKey(BisquitSpace.id("assembling/module_smallcanister")).orElseThrow().value() as AssemblyRecipe
+        recipe.inputs.forEachIndexed { index, ingredient -> machine.inventory[6 + index] = ingredient.items.first().copy() }
+        machine.energy.stored = machine.energy.capacity
+        repeat(200) { machine.serverTick() }
+        helper.assertTrue(machine.inventory[1].`is`(item("module_smallcanister")), "Assembler must craft the legacy small canister recipe")
+        helper.assertTrue(machine.inputSlots.all { machine.inventory[it].isEmpty }, "Assembler must consume every ingredient")
+        helper.assertTrue(machine.energy.stored < machine.energy.capacity - 100 * machine.energyUsage, "Assembler must spend energy while processing")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun assemblerShiftClickRoutesBatteryAndUpgradeBeforeGrid(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.ASSEMBLY_MACHINE.get())
+        val machine = helper.getBlockEntity<AssemblyBlockEntity>(POS)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.inventory.setItem(9, ItemStack(item("battery")))
+        player.inventory.setItem(10, ItemStack(item("module_speed")))
+        val menu = GsProcessing.ASSEMBLER_MENU.open(0, player.inventory, machine)
+        val firstPlayerSlot = menu.slots.size - 36
+        menu.quickMoveStack(player, firstPlayerSlot)
+        menu.quickMoveStack(player, firstPlayerSlot + 1)
+        helper.assertTrue(machine.inventory[0].`is`(item("battery")), "Shift-click must put a battery in the power slot")
+        helper.assertTrue(machine.inventory[2].`is`(item("module_speed")), "Shift-click must put an upgrade in an upgrade slot")
+        helper.assertTrue(machine.inputSlots.all { machine.inventory[it].isEmpty }, "Power and upgrades must not be routed into the recipe grid")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun recyclerProducesItemsAndRetainsFluidRecipeData(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.UNIVERSAL_RECYCLER.get())
+        val machine = helper.getBlockEntity<RecyclerBlockEntity>(POS)
+        machine.inventory[1] = ItemStack(item("dolomite_crystal"))
+        machine.energy.stored = machine.energy.capacity
+        repeat(130) { machine.serverTick() }
+        helper.assertTrue(machine.inventory[3].`is`(item("dolomite_meal")) && machine.inventory[3].count == 6, "A dolomite crystal must produce six meal")
+        helper.assertTrue(machine.inventory[1].isEmpty, "Recycler must consume its input")
+        helper.assertTrue(machine.energy.stored < machine.energy.capacity, "Recycling must use energy")
+        val packedIce = helper.level.recipeManager.byKey(BisquitSpace.id("recycling/packed_ice")).orElseThrow().value() as RecyclingRecipe
+        helper.assertTrue(packedIce.fluid.amount == 500 && packedIce.fluid.id == "minecraft:water", "The unconnected 500 mB water result must remain in recipe data")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun rocketAssemblerUsesItsComponentGrid(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.ROCKET_ASSEMBLER.get())
+        val machine = helper.getBlockEntity<AssemblyBlockEntity>(POS)
+        val recipe = helper.level.recipeManager.byKey(BisquitSpace.id("rocket_assembling/tier_4_0")).orElseThrow().value() as AssemblyRecipe
+        recipe.inputs.forEachIndexed { index, ingredient -> machine.inventory[9 + index] = ingredient.items.first().copy() }
+        var used = 0
+        repeat(720) {
+            machine.energy.stored = machine.energy.capacity
+            machine.serverTick()
+            used += machine.energy.capacity - machine.energy.stored
+        }
+        helper.assertTrue(machine.inventory[1].`is`(item("rocket_tier_4")), "The tier 4 rocket recipe must craft")
+        helper.assertTrue(machine.inputSlots.all { machine.inventory[it].isEmpty }, "Rocket parts must be consumed")
+        helper.assertTrue(used > 700 * machine.energyUsage, "Rocket assembly must spend energy")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun modernStorageReceivesAndSuppliesThroughItsSides(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.MODERN_STORAGE_MODULE.get())
+        val machine = helper.getBlockEntity<ModernStorageBlockEntity>(POS)
+        val input = checkNotNull(helper.level.getCapability(Capabilities.EnergyStorage.BLOCK, machine.blockPos, Face.LEFT.of(machine.facing)))
+        val output = checkNotNull(helper.level.getCapability(Capabilities.EnergyStorage.BLOCK, machine.blockPos, Face.RIGHT.of(machine.facing)))
+        val received = input.receiveEnergy(1000, false)
+        helper.assertTrue(received > 0 && input.extractEnergy(1000, false) == 0, "Storage input must only receive")
+        val extracted = output.extractEnergy(1000, false)
+        helper.assertTrue(extracted == received && machine.energy.stored == 0, "Output must discharge the received energy")
+        helper.assertTrue(output.receiveEnergy(1000, false) == 0, "Storage output must only extract")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun energyPadChargesAnItemWornByAStandingEntity(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.ENERGY_PAD.get())
+        val machine = helper.getBlockEntity<EnergyPadBlockEntity>(POS)
+        val zombie = helper.spawn(EntityType.ZOMBIE, POS)
+        zombie.isNoAi = true
+        zombie.setPos(Vec3.atBottomCenterOf(machine.blockPos).add(0.0, 0.25, 0.0))
+        zombie.setItemSlot(EquipmentSlot.CHEST, ItemStack(item("battery")))
+        machine.energy.stored = machine.energy.capacity
+        machine.serverTick()
+        val battery = checkNotNull(zombie.getItemBySlot(EquipmentSlot.CHEST).getCapability(Capabilities.EnergyStorage.ITEM))
+        helper.assertTrue(battery.energyStored > 0, "A worn battery must charge from the pad")
+        helper.assertTrue(machine.energy.stored < machine.energy.capacity, "Charging must draw from the pad")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun modificationTableInstallsRemovesAndRejectsWrongModules(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.MODIFICATION_TABLE.get())
+        val table = helper.getBlockEntity<ModificationTableBlockEntity>(POS)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        table.inventory[0] = ItemStack(item("space_suit_feet"))
+        player.inventory.setItem(0, ItemStack(Items.SLIME_BALL, 4))
+        helper.assertTrue(table.toggleModule(player, SuitModule.STEPASSIST), "Step assist must install on heavy boots")
+        helper.assertTrue("stepassist" in installedModules(table.inventory[0]), "Installed modules must be stored in the suit component")
+        helper.assertTrue(player.inventory.countItem(Items.SLIME_BALL) == 0, "Installing must consume the four required slime balls")
+        helper.assertFalse(table.toggleModule(player, SuitModule.SENSOR), "A head module cannot install on boots")
+        helper.assertTrue(table.toggleModule(player, SuitModule.STEPASSIST), "An installed module must be removable")
+        helper.assertTrue(installedModules(table.inventory[0]).isEmpty() && player.inventory.countItem(Items.SLIME_BALL) == 4, "Removal must restore materials and free the socket")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun stackedHydroponicFarmGrowsAndHarvests(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.HYDROPONIC_BASE.get())
+        helper.setBlock(POS.above(), GsMachines.HYDROPONIC_FARM.get())
+        val base = helper.getBlockEntity<HydroponicBaseBlockEntity>(POS)
+        base.inventory[1] = ItemStack(Items.WATER_BUCKET)
+        base.inventory[2] = ItemStack(Items.WHEAT_SEEDS)
+        base.water = 15000
+        repeat(HydroponicBaseBlockEntity.PROCESS_TIME) {
+            base.energy.stored = base.energy.capacity
+            base.serverTick()
+        }
+        helper.assertTrue(base.moduleLevel == 1, "One stacked farm must be discovered")
+        helper.assertTrue(base.inventory[3].`is`(Items.WHEAT) && base.inventory[2].isEmpty, "The farm must grow wheat and consume its seed")
+        helper.assertTrue(base.inventory[9].`is`(Items.WHEAT_SEEDS), "Wheat must also yield seeds")
+        helper.assertTrue(base.water < 15000 && base.energy.stored < base.energy.capacity, "Growing must consume stored water and energy")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun gravitationModuleRestoresGravityAfterPowerStops(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.GRAVITATION_MODULE.get())
+        val machine = helper.getBlockEntity<AreaBlockEntity>(POS)
+        val zombie = helper.spawn(EntityType.ZOMBIE, POS.above())
+        zombie.isNoAi = true
+        val gravity = checkNotNull(zombie.getAttribute(Attributes.GRAVITY))
+        val original = gravity.value
+        machine.energy.stored = machine.energy.capacity
+        machine.serverTick()
+        helper.assertTrue(gravity.value > original, "Powered gravitation must change a zombie's gravity attribute")
+        machine.energy.stored = 0
+        machine.serverTick()
+        helper.assertTrue(abs(gravity.value - original) < 0.000001, "Unpowered gravitation must restore the original attribute")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun gravitationTemporarilyOverridesACelestialZeroMultiplier(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.GRAVITATION_MODULE.get())
+        val machine = helper.getBlockEntity<AreaBlockEntity>(POS)
+        val zombie = helper.spawn(EntityType.ZOMBIE, POS.above())
+        zombie.isNoAi = true
+        val gravity = checkNotNull(zombie.getAttribute(Attributes.GRAVITY))
+        val celestial = AttributeModifier(BisquitSpace.id("celestial_gravity"), -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+        gravity.addOrUpdateTransientModifier(celestial)
+        machine.energy.stored = machine.energy.capacity
+        machine.serverTick()
+        helper.assertTrue(gravity.value > 0, "The module must supply gravity even when the dimension multiplier is zero")
+        machine.energy.stored = 0
+        machine.serverTick()
+        helper.assertTrue(gravity.value == 0.0 && gravity.getModifier(celestial.id()) == celestial, "Losing power must restore the exact celestial modifier")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun radiationAreaRequiresPower(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.RADIATION_STABILISER.get())
+        val machine = helper.getBlockEntity<AreaBlockEntity>(POS)
+        helper.assertFalse(isRadiationShielded(helper.level, machine.blockPos), "An unpowered stabiliser must not protect")
+        machine.energy.stored = machine.energy.capacity
+        repeat(100) { machine.serverTick() }
+        helper.assertTrue(isRadiationShielded(helper.level, machine.blockPos), "A powered stabiliser must report its bubble as shielded")
+        helper.assertFalse(isRadiationShielded(helper.level, machine.blockPos.offset(5, 0, 0)), "Protection must stop at the bubble boundary")
+        machine.energy.stored = 0
+        machine.serverTick()
+        helper.assertFalse(isRadiationShielded(helper.level, machine.blockPos), "A residual visual bubble must not protect without power")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun planetShieldInterceptsFallingMeteors(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.PLANET_SHIELD.get())
+        val shield = helper.getBlockEntity<AreaBlockEntity>(POS)
+        shield.energy.stored = shield.energy.capacity
+        shield.serverTick()
+        shield.bubbleSize = 10f
+        val meteor = FallingBlockEntity.fall(helper.level, helper.absolutePos(POS.above(7)),
+            net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(BisquitSpace.id("fallen_meteor")).defaultBlockState())
+        helper.succeedWhen { helper.assertTrue(meteor.isRemoved, "A powered planet shield must intercept a falling meteor before impact") }
+    }
+}

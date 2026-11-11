@@ -1,0 +1,19 @@
+{
+  "gsmachine.gui.battery_slot.desc.0": "Batterijsleuf, Plaats batterij Hier",
+  "gsmachine.gui.battery_slot.desc.1": "Of gebruik een aangesloten Energie Bron",
+  "gsmachine.gui.button.disable.name": "Uitschakelen",
+  "gsmachine.gui.button.enable.name": "Inschakelen",
+  "gsmachine.gui.electric_compressor.desc.0": "voortgang",
+  "gsmachine.gui.energy_storage.desc.0": "Energie Opslag",
+  "gsmachine.gui.max_output.desc": "Maximale Uitgang",
+  "gsmachine.gui.message.bubble_visible.name": "Bubbel Zichtbaar",
+  "gsmachine.gui.message.fuel.name": "Brandstof",
+  "gsmachine.gui.message.no_energy.name": "Niet Genoeg Energie",
+  "gsmachine.gui.message.of.name": "van",
+  "gsmachine.gui.message.status.name": "Status",
+  "gsmachine.gui.show_bubble.desc.0": "Toon Bel",
+  "gsmachine.gui.status.disabled.name": "Uitgeschakelt",
+  "gsmachine.gui.status.idle.name": "Ijdel",
+  "gsmachine.gui.status.off.name": "Uit",
+  "gsmachine.gui.status.running.name": "Lopend"
+}
