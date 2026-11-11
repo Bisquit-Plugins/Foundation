@@ -1,0 +1,16 @@
+{
+  "entity.bisquitspace.flag": "Bandeira",
+  "entity.bisquitspace.grapple": "Gancho",
+  "entity.bisquitspace.hanging_schematic": "Esquemático para Mesa de Trabalho NASA",
+  "entity.bisquitspace.meteor_chunk": "Pedaço de Meteoro",
+  "entity.bisquitspace.small_asteroid": "Asteroides Menores",
+  "message.bisquitspace.flag_already_placed": "Já há uma bandeira aqui!",
+  "message.bisquitspace.grapple_string": "Vou precisar de alguma linha se eu quero jogar esse Gancho!",
+  "tooltip.bisquitspace.astro_miner_schematic": "Astrominerador",
+  "tooltip.bisquitspace.buggy_schematic": "Buggy",
+  "tooltip.bisquitspace.cargo_rocket_schematic": "Foguete de Carga Automático",
+  "tooltip.bisquitspace.meteor_hot": "Quente",
+  "tooltip.bisquitspace.seconds": "s",
+  "tooltip.bisquitspace.tier_2_rocket_schematic": "Foguete Nível 2",
+  "tooltip.bisquitspace.tier_3_rocket_schematic": "Foguete Nível 3"
+}

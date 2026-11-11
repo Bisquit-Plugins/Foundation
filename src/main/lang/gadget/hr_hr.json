@@ -1,0 +1,16 @@
+{
+  "entity.bisquitspace.flag": "Zastava",
+  "entity.bisquitspace.grapple": "Kuka",
+  "entity.bisquitspace.hanging_schematic": "NASA-ina Shema",
+  "entity.bisquitspace.meteor_chunk": "Meteor Chunk",
+  "entity.bisquitspace.small_asteroid": "Mali Asteroid",
+  "message.bisquitspace.flag_already_placed": "Zastava je već postavljena!",
+  "message.bisquitspace.grapple_string": "Trebam niti da mogu baciti!",
+  "tooltip.bisquitspace.astro_miner_schematic": "Astro Rudar",
+  "tooltip.bisquitspace.buggy_schematic": "Mjesečev Rover",
+  "tooltip.bisquitspace.cargo_rocket_schematic": "Automatska Teret Raketa",
+  "tooltip.bisquitspace.meteor_hot": "Vruč",
+  "tooltip.bisquitspace.seconds": "s",
+  "tooltip.bisquitspace.tier_2_rocket_schematic": "Raketa Ranga 2",
+  "tooltip.bisquitspace.tier_3_rocket_schematic": "Raketa Ranga 3"
+}
