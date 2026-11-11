@@ -1643,6 +1643,189 @@
       },
       "result": "fixed",
       "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
+    },
+    {
+      "body": "ganymede",
+      "old_provider": "ChunkProviderGanymede",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 68.76700846354167,
+          "min": 44,
+          "max": 93,
+          "quartiles": [
+            64.0,
+            70.0,
+            75.0
+          ],
+          "p95": 81.0,
+          "slopes": {
+            "mean": 1.0639054232804233,
+            "min": 0,
+            "max": 9,
+            "quartiles": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "p95": 3.0
+          },
+          "biomes": {
+            "ganymede": 1.0
+          }
+        },
+        "new": {
+          "mean": 69.98063151041667,
+          "min": 50,
+          "max": 87,
+          "quartiles": [
+            66.0,
+            70.0,
+            74.0
+          ],
+          "p95": 80.0,
+          "slopes": {
+            "mean": 0.935681216931217,
+            "min": 0,
+            "max": 7,
+            "quartiles": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "p95": 2.0
+          },
+          "biomes": {
+            "ganymede": 1.0
+          }
+        },
+        "mean_absolute_difference": 8.086669921875,
+        "largest_difference": 32,
+        "differing_columns": 11852,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 68.76700846354167,
+          "min": 44,
+          "max": 93,
+          "quartiles": [
+            64.0,
+            70.0,
+            75.0
+          ],
+          "p95": 81.0,
+          "slopes": {
+            "mean": 1.0639054232804233,
+            "min": 0,
+            "max": 9,
+            "quartiles": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "p95": 3.0
+          },
+          "biomes": {
+            "ganymede": 1.0
+          }
+        },
+        "new": {
+          "mean": 68.76700846354167,
+          "min": 44,
+          "max": 93,
+          "quartiles": [
+            64.0,
+            70.0,
+            75.0
+          ],
+          "p95": 81.0,
+          "slopes": {
+            "mean": 1.0639054232804233,
+            "min": 0,
+            "max": 9,
+            "quartiles": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "p95": 3.0
+          },
+          "biomes": {
+            "ganymede": 1.0
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 68.052734375,
+            "min": 39,
+            "max": 93,
+            "quartiles": [
+              63.0,
+              69.0,
+              74.0
+            ],
+            "p95": 81.0,
+            "slopes": {
+              "mean": 1.1408730158730158,
+              "min": 0,
+              "max": 9,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 3.0
+            },
+            "biomes": {
+              "ganymede": 1.0
+            }
+          },
+          "new": {
+            "mean": 68.052734375,
+            "min": 39,
+            "max": 93,
+            "quartiles": [
+              63.0,
+              69.0,
+              74.0
+            ],
+            "p95": 81.0,
+            "slopes": {
+              "mean": 1.1408730158730158,
+              "min": 0,
+              "max": 9,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 3.0
+            },
+            "biomes": {
+              "ganymede": 1.0
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "Surface providers used double GradientNoise instead of float Gradient, skipped the earlier noise constructors' random draws, and seeded crater noise independently. Surface generator also used a salted world seed."
     }
   ]
 }
