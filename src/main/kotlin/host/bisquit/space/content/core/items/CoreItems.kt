@@ -136,10 +136,12 @@ object CoreItems : ContentModule("core_items") {
     val MEDIUM_OXYGEN_TANK = item("medium_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().durability(1800)) }
     val HEAVY_OXYGEN_TANK = item("heavy_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().durability(2700)) }
     val INFINITE_OXYGEN = item("infinite_oxygen", Tab.GEAR) {
-        object : Item(properties().durability(1001).setNoRepair().craftRemainder(OIL_CANISTER.get())
+        object : Item(properties().durability(1001).setNoRepair()
             .description("infinite", color = net.minecraft.ChatFormatting.DARK_GREEN)
             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)) {
             override fun isEnchantable(stack: net.minecraft.world.item.ItemStack) = false
+            override fun hasCraftingRemainingItem(stack: net.minecraft.world.item.ItemStack) = true
+            override fun getCraftingRemainingItem(stack: net.minecraft.world.item.ItemStack) = net.minecraft.world.item.ItemStack(OIL_CANISTER.get())
         }
     }
     val STANDARD_WRENCH = item("standard_wrench", Tab.GEAR) { host.bisquit.space.tool.StandardWrenchItem(properties().durability(256)) }
