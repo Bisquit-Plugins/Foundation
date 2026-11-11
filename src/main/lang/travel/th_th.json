@@ -1,0 +1,12 @@
+{
+  "entity.bisquitspace.entry_pod": "ยานลงจอด",
+  "entity.bisquitspace.lander": "ยานลงจอด",
+  "entity.bisquitspace.landing_balloons": "ยานลงจอดบอลลูน",
+  "entity.bisquitspace.parachest": "กล่องสัมภาระ",
+  "entity.bisquitspace.venus_entry_pod": "ยานลงจอดดาวศุกร์",
+  "gui.bisquitspace.lander.velocity": "กำลังเข้าสู่ความเร็ว",
+  "gui.bisquitspace.lander.velocity_unit": "เมตร/วินาที",
+  "gui.bisquitspace.lander.warning": "คำเตือน!",
+  "gui.bisquitspace.lander.warning2": "กด \"",
+  "gui.bisquitspace.lander.warning3": "\" เพื่อทำให้ช้าลง!"
+}

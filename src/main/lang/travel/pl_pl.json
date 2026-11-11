@@ -1,0 +1,12 @@
+{
+  "entity.bisquitspace.entry_pod": "Lądownik",
+  "entity.bisquitspace.lander": "Lądownik kosmiczny",
+  "entity.bisquitspace.landing_balloons": "Balony lądownicze",
+  "entity.bisquitspace.parachest": "Paraskrzynia",
+  "entity.bisquitspace.venus_entry_pod": "Lądownik na Wenus",
+  "gui.bisquitspace.lander.velocity": "Prędkość wejściowa",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "OSTRZEŻENIE!",
+  "gui.bisquitspace.lander.warning2": "Przytrzymaj \"",
+  "gui.bisquitspace.lander.warning3": "\" by zwolnić!"
+}

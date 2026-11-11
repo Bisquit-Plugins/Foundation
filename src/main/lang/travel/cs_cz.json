@@ -1,0 +1,11 @@
+{
+  "entity.bisquitspace.entry_pod": "Přistávací modul",
+  "entity.bisquitspace.lander": "Přistávací modul",
+  "entity.bisquitspace.landing_balloons": "Přistávací balóny",
+  "entity.bisquitspace.parachest": "Truhla na padáku",
+  "gui.bisquitspace.lander.velocity": "Vstupní rychlost",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "Varování!",
+  "gui.bisquitspace.lander.warning2": "Zastav \"",
+  "gui.bisquitspace.lander.warning3": "\" zpomal!"
+}

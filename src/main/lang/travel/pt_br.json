@@ -1,0 +1,11 @@
+{
+  "entity.bisquitspace.entry_pod": "Cápsula de Entrada",
+  "entity.bisquitspace.lander": "Módulo Espacial",
+  "entity.bisquitspace.landing_balloons": "Balões de Aterrissagem",
+  "entity.bisquitspace.parachest": "Para-baú",
+  "gui.bisquitspace.lander.velocity": "Velocidade de entrada",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "ATENÇÃO!",
+  "gui.bisquitspace.lander.warning2": "Pressione \"",
+  "gui.bisquitspace.lander.warning3": "\" para desacelerar!"
+}

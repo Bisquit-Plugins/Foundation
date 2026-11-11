@@ -1,0 +1,11 @@
+{
+  "entity.bisquitspace.entry_pod": "Inträdeskapsel",
+  "entity.bisquitspace.lander": "Månlandare",
+  "entity.bisquitspace.landing_balloons": "Landningskudde",
+  "entity.bisquitspace.parachest": "Fallskärmskista",
+  "gui.bisquitspace.lander.velocity": "Hastighet",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "FARA!",
+  "gui.bisquitspace.lander.warning2": "Håll in \"",
+  "gui.bisquitspace.lander.warning3": "\" för att sakta ner!"
+}

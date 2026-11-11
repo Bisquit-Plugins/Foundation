@@ -1,0 +1,11 @@
+{
+  "entity.bisquitspace.entry_pod": "Kapsula za ulaz",
+  "entity.bisquitspace.lander": "Lander",
+  "entity.bisquitspace.landing_balloons": "Baloni za sletanje",
+  "entity.bisquitspace.parachest": "PadoŠkrinja",
+  "gui.bisquitspace.lander.velocity": "Slijetanje",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "OPASNOST!",
+  "gui.bisquitspace.lander.warning2": "Drži \"",
+  "gui.bisquitspace.lander.warning3": "\" da usporiš!"
+}

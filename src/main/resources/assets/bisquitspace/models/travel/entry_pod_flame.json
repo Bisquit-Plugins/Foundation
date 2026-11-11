@@ -1,0 +1,9 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bisquitspace:models/obj/pod_flame.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "visibility": {
+    "PodBody": false
+  }
+}

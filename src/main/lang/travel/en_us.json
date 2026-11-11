@@ -1,0 +1,13 @@
+{
+  "entity.bisquitspace.entry_pod": "Entry Pod",
+  "entity.bisquitspace.lander": "Space Lander",
+  "entity.bisquitspace.landing_balloons": "Landing Balloons",
+  "entity.bisquitspace.parachest": "Parachest",
+  "entity.bisquitspace.venus_entry_pod": "Venus Entry Pod",
+  "gui.bisquitspace.lander.velocity": "Entry Velocity",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "WARNING!",
+  "gui.bisquitspace.lander.warning2": "Hold \"",
+  "gui.bisquitspace.lander.warning3": "\" to slow down!",
+  "gui.bisquitspace.travel.refused": "That destination can't be reached. Choose another."
+}

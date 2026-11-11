@@ -1,0 +1,325 @@
+package host.bisquit.space.world.travel.test
+
+import com.mojang.authlib.GameProfile
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.fluid.SpaceFluids
+import host.bisquit.space.map.CelestialMap
+import host.bisquit.space.map.DestinationChosenEvent
+import host.bisquit.space.player.GearSlot
+import host.bisquit.space.player.PlayerGear
+import host.bisquit.space.rocket.PadKind
+import host.bisquit.space.rocket.RocketEntity
+import host.bisquit.space.rocket.RocketItem
+import host.bisquit.space.space.CelestialBodies
+import host.bisquit.space.space.celestialBodies
+import host.bisquit.space.world.travel.ArrivalVehicle
+import host.bisquit.space.world.travel.CargoHold
+import host.bisquit.space.world.travel.EntryPod
+import host.bisquit.space.world.travel.Journeys
+import host.bisquit.space.world.travel.Lander
+import host.bisquit.space.world.travel.LanderKey
+import host.bisquit.space.world.travel.LandingBalloons
+import host.bisquit.space.world.travel.Landing
+import host.bisquit.space.world.travel.Parachest
+import host.bisquit.space.world.travel.ParachestBlock
+import host.bisquit.space.world.travel.ParachestBlockEntity
+import host.bisquit.space.world.travel.Parachutes
+import host.bisquit.space.world.travel.RocketCargo
+import host.bisquit.space.world.travel.Travel
+import host.bisquit.space.world.travel.Vehicle
+import io.netty.channel.embedded.EmbeddedChannel
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.gametest.framework.GameTest
+import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.network.Connection
+import net.minecraft.network.PacketSendListener
+import net.minecraft.network.protocol.Packet
+import net.minecraft.network.protocol.PacketFlow
+import net.minecraft.server.level.ClientInformation
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.server.network.CommonListenerCookie
+import net.minecraft.server.network.ServerGamePacketListenerImpl
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntityType
+import net.minecraft.world.item.DyeColor
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.capability.IFluidHandler
+import net.neoforged.neoforge.gametest.GameTestHolder
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import java.util.UUID
+
+@GameTestHolder(BisquitSpace.ID)
+@PrefixGameTestTemplate(false)
+object TravelGameTests {
+    private const val ROCKET = "tier_1_rocket_18_cargo"
+
+    private fun item(id: String) = BuiltInRegistries.ITEM.get(BisquitSpace.id(id))
+
+    /** Cargo of an 18-slot tier 1 rocket: five diamonds in slot 3, its launch pad, the rocket, 300 mB of fuel. */
+    private fun cargo() = RocketCargo(
+        List(18) { if (it == 3) ItemStack(Items.DIAMOND, 5) else ItemStack.EMPTY } + PadKind.STANDARD.padItems + ItemStack(item(ROCKET)),
+        300,
+    )
+
+    private fun assertHandedBack(helper: GameTestHelper, hold: CargoHold, what: String) {
+        val items = hold.items
+        helper.assertTrue(items.containerSize == 21, "$what holds the rocket's 18 slots, pad, rocket and canister slot, got ${items.containerSize}")
+        helper.assertTrue(items.getItem(3).`is`(Items.DIAMOND) && items.getItem(3).count == 5, "$what has the cargo")
+        helper.assertTrue(items.getItem(18).`is`(PadKind.STANDARD.single.asItem()) && items.getItem(18).count == 9, "$what has the launch pad")
+        helper.assertTrue(items.getItem(19).`is`(item(ROCKET)), "$what has the rocket")
+        helper.assertTrue(hold.fuel.fluidAmount == 300, "$what has the fuel, got ${hold.fuel.fluidAmount}")
+    }
+
+    /** A server player in [helper]'s level whose connection drops every packet, so travel can run a full dimension change. */
+    private fun traveller(helper: GameTestHelper): ServerPlayer {
+        val level = helper.level
+        val profile = GameProfile(UUID.randomUUID(), "traveller")
+        val player = ServerPlayer(level.server, level, profile, ClientInformation.createDefault())
+        val connection = Connection(PacketFlow.SERVERBOUND).also { EmbeddedChannel(it) }
+        object : ServerGamePacketListenerImpl(level.server, connection, player, CommonListenerCookie.createInitial(profile, false)) {
+            override fun send(packet: Packet<*>, listener: PacketSendListener?) {}
+        }
+        player.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+        level.addNewPlayer(player)
+        return player
+    }
+
+    private fun leave(player: ServerPlayer) {
+        player.stopRiding()
+        CelestialMap.forget(player.uuid)
+        player.serverLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED)
+    }
+
+    private fun withTraveller(helper: GameTestHelper, test: (ServerPlayer) -> Unit) {
+        val player = traveller(helper)
+        try {
+            test(player)
+        } finally {
+            leave(player)
+        }
+    }
+
+    private fun arrivesIn(helper: GameTestHelper, vehicle: Vehicle) = withTraveller(helper) { player ->
+        val nether = requireNotNull(helper.level.server.getLevel(Level.NETHER))
+        Journeys.travel(player, cargo(), Landing(nether, Vec3(player.x, 120.0, player.z), vehicle))
+        val ride = player.vehicle as? ArrivalVehicle
+        try {
+            helper.assertTrue(player.level() === nether, "The player must arrive in the destination level")
+            helper.assertTrue(ride?.type == vehicle.entityType && ride.level() === nether, "The player must ride a $vehicle there, rides ${player.vehicle}")
+            assertHandedBack(helper, requireNotNull(ride).hold, "The $vehicle")
+            helper.assertFalse(Parachutes.deployed(player), "No parachute inside a vehicle")
+        } finally {
+            ride?.discard()
+        }
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun arrivesInLander(helper: GameTestHelper) = arrivesIn(helper, Vehicle.LANDER)
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun arrivesInBalloons(helper: GameTestHelper) = arrivesIn(helper, Vehicle.BALLOONS)
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun arrivesInEntryPod(helper: GameTestHelper) = arrivesIn(helper, Vehicle.ENTRY_POD)
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun arrivesInVenusEntryPod(helper: GameTestHelper) = arrivesIn(helper, Vehicle.VENUS_ENTRY_POD)
+
+    /** The parachest lands in a chunk the player's arrival is still loading, so it shows up a few ticks later. */
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun arrivesUnderParachuteWithParachest(helper: GameTestHelper) {
+        val player = traveller(helper)
+        PlayerGear.inventory(player)[GearSlot.PARACHUTE] = ItemStack(item("lime_parachute"))
+        val nether = requireNotNull(helper.level.server.getLevel(Level.NETHER))
+        val chestAt = Vec3(player.x + 2, 200.0, player.z)
+        Journeys.travel(player, cargo(), Landing(nether, Vec3(player.x, 210.0, player.z), parachute = true, chest = chestAt))
+        helper.assertTrue(player.level() === nether && player.vehicle == null, "The player must arrive on their own")
+        helper.assertTrue(Parachutes.deployed(player), "The parachute must open")
+        helper.succeedWhen {
+            val chests = nether.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(chestAt, 4.0, 16.0, 4.0))
+            helper.assertTrue(chests.size == 1 && chests[0].color == DyeColor.LIME, "One parachest in the parachute's color, got $chests")
+            assertHandedBack(helper, chests[0].hold, "The parachest")
+            chests.forEach(Entity::discard)
+            leave(player)
+        }
+    }
+
+    /** A tier 1 rocket ridden by [player], launched just below the Overworld's exit height so it reaches space in a few ticks. */
+    private fun launch(helper: GameTestHelper, player: ServerPlayer): RocketEntity {
+        val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item(ROCKET))))
+        rocket.moveTo(helper.absoluteVec(Vec3(8.5, 0.0, 8.5)).with(Direction.Axis.Y, 1198.0))
+        helper.level.addFreshEntity(rocket)
+        rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), 300), IFluidHandler.FluidAction.EXECUTE)
+        rocket.cargo.setItem(0, ItemStack(Items.EMERALD, 2))
+        player.startRiding(rocket, true)
+        rocket.launchNow()
+        return rocket
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun choiceIsHonouredOnce(helper: GameTestHelper) {
+        val player = traveller(helper)
+        PlayerGear.inventory(player)[GearSlot.PARACHUTE] = ItemStack(item("parachute"))
+        val rocket = launch(helper, player)
+        val overworld = helper.level.registryAccess().celestialBodies.getHolderOrThrow(CelestialBodies.OVERWORLD)
+        helper.startSequence()
+            .thenWaitUntil { helper.assertTrue(rocket.phase == RocketEntity.Phase.EXITED, "The rocket must reach space") }
+            .thenExecute {
+                repeat(2) { NeoForge.EVENT_BUS.post(DestinationChosenEvent(player, overworld, null)) }
+                val chests = helper.level.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(player.position(), 16.0, 64.0, 16.0))
+                try {
+                    helper.assertTrue(rocket.isRemoved && player.vehicle == null, "The rocket is captured and removed")
+                    helper.assertTrue(player.y == 250.0 && Parachutes.deployed(player), "The Overworld receives players under a parachute from 250")
+                    helper.assertTrue(chests.size == 1, "Exactly one parachest for a choice sent twice, got ${chests.size}")
+                    val items = chests[0].hold.items
+                    helper.assertTrue(items.getItem(0).`is`(Items.EMERALD) && items.getItem(19).`is`(item(ROCKET)), "The parachest has the cargo and the rocket")
+                    helper.assertTrue(chests[0].hold.fuel.fluidAmount in 1..300 && chests[0].color == DyeColor.WHITE, "The rocket's fuel, under a plain parachute")
+                } finally {
+                    chests.forEach(Entity::discard)
+                    leave(player)
+                }
+            }
+            .thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun refusedStationKeepsPlayerInRocket(helper: GameTestHelper) {
+        val player = traveller(helper)
+        val rocket = launch(helper, player)
+        val station = helper.level.registryAccess().celestialBodies.getHolderOrThrow(CelestialBodies.OVERWORLD_STATION)
+        helper.startSequence()
+            .thenWaitUntil { helper.assertTrue(rocket.phase == RocketEntity.Phase.EXITED, "The rocket must reach space") }
+            .thenExecute {
+                NeoForge.EVENT_BUS.post(DestinationChosenEvent(player, station, 3))
+                try {
+                    helper.assertTrue(player.vehicle === rocket && rocket.isAlive && rocket.phase == RocketEntity.Phase.EXITED, "A refused player stays in their rocket")
+                    helper.assertTrue(player.level() === helper.level, "A refused player stays where they are")
+                } finally {
+                    rocket.discard()
+                    leave(player)
+                }
+            }
+            .thenSucceed()
+    }
+
+    /** A stone floor under the test box, its top at relative y 2. */
+    private fun floor(helper: GameTestHelper) {
+        for (x in 1..14) for (z in 1..14) helper.setBlock(BlockPos(x, 1, z), Blocks.STONE)
+    }
+
+    /** Spawns a vehicle of [type] at relative [at] that has finished its hold and its first push down. */
+    private fun <T : ArrivalVehicle> falling(helper: GameTestHelper, type: EntityType<T>, at: Vec3, speed: Double): T {
+        val vehicle = requireNotNull(type.create(helper.level))
+        vehicle.hold.load(cargo())
+        vehicle.moveTo(helper.absoluteVec(at))
+        vehicle.tickCount = ArrivalVehicle.HOLD_TICKS + 5
+        vehicle.deltaMovement = Vec3(0.0, -speed, 0.0)
+        helper.level.addFreshEntity(vehicle)
+        return vehicle
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun landerLandsAndEngineSlowsIt(helper: GameTestHelper) {
+        floor(helper)
+        val coasting = falling(helper, Travel.lander.get(), Vec3(4.5, 13.0, 4.5), 0.3)
+        val braking = falling(helper, Travel.lander.get(), Vec3(11.5, 13.0, 11.5), 0.3).apply { keys = LanderKey.JUMP.bit }
+        val pilot = traveller(helper).also { it.startRiding(braking, true) }
+        helper.runAfterDelay(15) {
+            helper.assertTrue(braking.y > coasting.y, "The engine slows the descent: ${braking.y} vs ${coasting.y}")
+        }
+        helper.succeedWhen {
+            for (lander in listOf(coasting, braking)) {
+                helper.assertTrue(lander.isAlive && lander.onGround(), "Both landers touch down whole")
+                helper.assertTrue(lander.y == helper.absoluteVec(Vec3(0.0, 2.0, 0.0)).y && lander.xRot == 0f, "Landed upright on the floor, at ${lander.y}")
+            }
+            coasting.discard()
+            braking.discard()
+            leave(pilot)
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun balloonsLandAndOpen(helper: GameTestHelper) {
+        floor(helper)
+        val balloons = falling(helper, Travel.landingBalloons.get(), Vec3(8.5, 12.0, 8.5), 0.0)
+        helper.succeedWhen {
+            helper.assertTrue(balloons.onGround() && balloons.groundHits == LandingBalloons.BOUNCES, "Balloons land and finish bouncing, hits ${balloons.groundHits}")
+            helper.assertTrue(balloons.canDismount, "Once down, the rider may step out")
+            balloons.discard()
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun entryPodLandsAndLightsItsSpot(helper: GameTestHelper) {
+        floor(helper)
+        val pod = falling(helper, Travel.entryPod.get(), Vec3(8.5, 12.0, 8.5), 0.5)
+        helper.succeedWhen {
+            helper.assertTrue(pod.onGround() && pod.y == helper.absoluteVec(Vec3(0.0, 2.0, 0.0)).y, "The pod lands on the floor")
+            helper.assertBlockPresent(BuiltInRegistries.BLOCK.get(BisquitSpace.id("bright_air")), BlockPos(8, 4, 8))
+            pod.discard()
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun venusEntryPodLands(helper: GameTestHelper) {
+        floor(helper)
+        val pod: EntryPod = falling(helper, Travel.venusEntryPod.get(), Vec3(8.5, 12.0, 8.5), 1.0)
+        helper.succeedWhen {
+            helper.assertTrue(pod.onGround() && pod.y == helper.absoluteVec(Vec3(0.0, 2.0, 0.0)).y, "The Venus pod lands on the floor")
+            helper.assertTrue(pod.groundY != null, "It measured the ground below 242")
+            pod.discard()
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun parachestLandsAsChest(helper: GameTestHelper) {
+        floor(helper)
+        val chest = requireNotNull(Travel.parachest.get().create(helper.level))
+        chest.hold.load(cargo())
+        chest.color = DyeColor.MAGENTA
+        chest.moveTo(helper.absoluteVec(Vec3(8.5, 10.0, 8.5)))
+        helper.level.addFreshEntity(chest)
+        helper.succeedWhen {
+            val pos = BlockPos(8, 2, 8)
+            helper.assertTrue(chest.isRemoved, "The falling chest is gone once it lands")
+            helper.assertBlockProperty(pos, ParachestBlock.COLOR, DyeColor.MAGENTA)
+            val block = helper.getBlockEntity<ParachestBlockEntity>(pos)
+            assertHandedBack(helper, block.hold, "The landed parachest")
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun landerKeepsItsRiderInTheAir(helper: GameTestHelper) = withTraveller(helper) { player ->
+        val lander: Lander = falling(helper, Travel.lander.get(), Vec3(8.5, 10.0, 8.5), 0.1)
+        player.startRiding(lander, true)
+        player.isShiftKeyDown = true
+        player.stopRiding()
+        helper.assertTrue(player.vehicle === lander, "Sneaking does not leave a lander in the air")
+        lander.discard()
+        helper.succeed()
+    }
+}

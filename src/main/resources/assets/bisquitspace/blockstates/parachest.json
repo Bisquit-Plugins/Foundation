@@ -1,18 +1,243 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "bisquitspace:block/parachest"
+    "color=white,facing=north": {
+      "model": "bisquitspace:block/parachest_white"
     },
-    "facing=east": {
-      "model": "bisquitspace:block/parachest",
+    "color=white,facing=east": {
+      "model": "bisquitspace:block/parachest_white",
       "y": 90
     },
-    "facing=south": {
-      "model": "bisquitspace:block/parachest",
+    "color=white,facing=south": {
+      "model": "bisquitspace:block/parachest_white",
       "y": 180
     },
-    "facing=west": {
-      "model": "bisquitspace:block/parachest",
+    "color=white,facing=west": {
+      "model": "bisquitspace:block/parachest_white",
+      "y": 270
+    },
+    "color=black,facing=north": {
+      "model": "bisquitspace:block/parachest_black"
+    },
+    "color=black,facing=east": {
+      "model": "bisquitspace:block/parachest_black",
+      "y": 90
+    },
+    "color=black,facing=south": {
+      "model": "bisquitspace:block/parachest_black",
+      "y": 180
+    },
+    "color=black,facing=west": {
+      "model": "bisquitspace:block/parachest_black",
+      "y": 270
+    },
+    "color=light_blue,facing=north": {
+      "model": "bisquitspace:block/parachest_light_blue"
+    },
+    "color=light_blue,facing=east": {
+      "model": "bisquitspace:block/parachest_light_blue",
+      "y": 90
+    },
+    "color=light_blue,facing=south": {
+      "model": "bisquitspace:block/parachest_light_blue",
+      "y": 180
+    },
+    "color=light_blue,facing=west": {
+      "model": "bisquitspace:block/parachest_light_blue",
+      "y": 270
+    },
+    "color=brown,facing=north": {
+      "model": "bisquitspace:block/parachest_brown"
+    },
+    "color=brown,facing=east": {
+      "model": "bisquitspace:block/parachest_brown",
+      "y": 90
+    },
+    "color=brown,facing=south": {
+      "model": "bisquitspace:block/parachest_brown",
+      "y": 180
+    },
+    "color=brown,facing=west": {
+      "model": "bisquitspace:block/parachest_brown",
+      "y": 270
+    },
+    "color=blue,facing=north": {
+      "model": "bisquitspace:block/parachest_blue"
+    },
+    "color=blue,facing=east": {
+      "model": "bisquitspace:block/parachest_blue",
+      "y": 90
+    },
+    "color=blue,facing=south": {
+      "model": "bisquitspace:block/parachest_blue",
+      "y": 180
+    },
+    "color=blue,facing=west": {
+      "model": "bisquitspace:block/parachest_blue",
+      "y": 270
+    },
+    "color=gray,facing=north": {
+      "model": "bisquitspace:block/parachest_gray"
+    },
+    "color=gray,facing=east": {
+      "model": "bisquitspace:block/parachest_gray",
+      "y": 90
+    },
+    "color=gray,facing=south": {
+      "model": "bisquitspace:block/parachest_gray",
+      "y": 180
+    },
+    "color=gray,facing=west": {
+      "model": "bisquitspace:block/parachest_gray",
+      "y": 270
+    },
+    "color=green,facing=north": {
+      "model": "bisquitspace:block/parachest_green"
+    },
+    "color=green,facing=east": {
+      "model": "bisquitspace:block/parachest_green",
+      "y": 90
+    },
+    "color=green,facing=south": {
+      "model": "bisquitspace:block/parachest_green",
+      "y": 180
+    },
+    "color=green,facing=west": {
+      "model": "bisquitspace:block/parachest_green",
+      "y": 270
+    },
+    "color=light_gray,facing=north": {
+      "model": "bisquitspace:block/parachest_light_gray"
+    },
+    "color=light_gray,facing=east": {
+      "model": "bisquitspace:block/parachest_light_gray",
+      "y": 90
+    },
+    "color=light_gray,facing=south": {
+      "model": "bisquitspace:block/parachest_light_gray",
+      "y": 180
+    },
+    "color=light_gray,facing=west": {
+      "model": "bisquitspace:block/parachest_light_gray",
+      "y": 270
+    },
+    "color=lime,facing=north": {
+      "model": "bisquitspace:block/parachest_lime"
+    },
+    "color=lime,facing=east": {
+      "model": "bisquitspace:block/parachest_lime",
+      "y": 90
+    },
+    "color=lime,facing=south": {
+      "model": "bisquitspace:block/parachest_lime",
+      "y": 180
+    },
+    "color=lime,facing=west": {
+      "model": "bisquitspace:block/parachest_lime",
+      "y": 270
+    },
+    "color=magenta,facing=north": {
+      "model": "bisquitspace:block/parachest_magenta"
+    },
+    "color=magenta,facing=east": {
+      "model": "bisquitspace:block/parachest_magenta",
+      "y": 90
+    },
+    "color=magenta,facing=south": {
+      "model": "bisquitspace:block/parachest_magenta",
+      "y": 180
+    },
+    "color=magenta,facing=west": {
+      "model": "bisquitspace:block/parachest_magenta",
+      "y": 270
+    },
+    "color=orange,facing=north": {
+      "model": "bisquitspace:block/parachest_orange"
+    },
+    "color=orange,facing=east": {
+      "model": "bisquitspace:block/parachest_orange",
+      "y": 90
+    },
+    "color=orange,facing=south": {
+      "model": "bisquitspace:block/parachest_orange",
+      "y": 180
+    },
+    "color=orange,facing=west": {
+      "model": "bisquitspace:block/parachest_orange",
+      "y": 270
+    },
+    "color=pink,facing=north": {
+      "model": "bisquitspace:block/parachest_pink"
+    },
+    "color=pink,facing=east": {
+      "model": "bisquitspace:block/parachest_pink",
+      "y": 90
+    },
+    "color=pink,facing=south": {
+      "model": "bisquitspace:block/parachest_pink",
+      "y": 180
+    },
+    "color=pink,facing=west": {
+      "model": "bisquitspace:block/parachest_pink",
+      "y": 270
+    },
+    "color=purple,facing=north": {
+      "model": "bisquitspace:block/parachest_purple"
+    },
+    "color=purple,facing=east": {
+      "model": "bisquitspace:block/parachest_purple",
+      "y": 90
+    },
+    "color=purple,facing=south": {
+      "model": "bisquitspace:block/parachest_purple",
+      "y": 180
+    },
+    "color=purple,facing=west": {
+      "model": "bisquitspace:block/parachest_purple",
+      "y": 270
+    },
+    "color=red,facing=north": {
+      "model": "bisquitspace:block/parachest_red"
+    },
+    "color=red,facing=east": {
+      "model": "bisquitspace:block/parachest_red",
+      "y": 90
+    },
+    "color=red,facing=south": {
+      "model": "bisquitspace:block/parachest_red",
+      "y": 180
+    },
+    "color=red,facing=west": {
+      "model": "bisquitspace:block/parachest_red",
+      "y": 270
+    },
+    "color=cyan,facing=north": {
+      "model": "bisquitspace:block/parachest_cyan"
+    },
+    "color=cyan,facing=east": {
+      "model": "bisquitspace:block/parachest_cyan",
+      "y": 90
+    },
+    "color=cyan,facing=south": {
+      "model": "bisquitspace:block/parachest_cyan",
+      "y": 180
+    },
+    "color=cyan,facing=west": {
+      "model": "bisquitspace:block/parachest_cyan",
+      "y": 270
+    },
+    "color=yellow,facing=north": {
+      "model": "bisquitspace:block/parachest_yellow"
+    },
+    "color=yellow,facing=east": {
+      "model": "bisquitspace:block/parachest_yellow",
+      "y": 90
+    },
+    "color=yellow,facing=south": {
+      "model": "bisquitspace:block/parachest_yellow",
+      "y": 180
+    },
+    "color=yellow,facing=west": {
+      "model": "bisquitspace:block/parachest_yellow",
       "y": 270
     }
   }

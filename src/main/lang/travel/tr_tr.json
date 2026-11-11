@@ -1,0 +1,11 @@
+{
+  "entity.bisquitspace.entry_pod": "Giriş Bölmesi",
+  "entity.bisquitspace.lander": "Uzay Lander",
+  "entity.bisquitspace.landing_balloons": "Landing Balonları",
+  "entity.bisquitspace.parachest": "Para Sandık",
+  "gui.bisquitspace.lander.velocity": "Giriş Hızı",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "UYARI!",
+  "gui.bisquitspace.lander.warning2": "Yavaşlamak için \"",
+  "gui.bisquitspace.lander.warning3": "\" tuşuna basılı tut!"
+}

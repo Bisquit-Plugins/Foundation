@@ -1,0 +1,12 @@
+{
+  "entity.bisquitspace.entry_pod": "진입 캡슐",
+  "entity.bisquitspace.lander": "착륙기",
+  "entity.bisquitspace.landing_balloons": "착륙 기구",
+  "entity.bisquitspace.parachest": "낙하 상자",
+  "entity.bisquitspace.venus_entry_pod": "금성 진입 캡슐",
+  "gui.bisquitspace.lander.velocity": "진입 속도",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "위험!",
+  "gui.bisquitspace.lander.warning2": "속도를 늦추려면 \"",
+  "gui.bisquitspace.lander.warning3": "\" 를(을) 누르고 계세요."
+}
