@@ -1,0 +1,213 @@
+[
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/Breathless.kt",
+    "old": [
+      "IEntityBreathable"
+    ],
+    "result": "same",
+    "notes": "Breathing marker is consumed by OxygenRules; all evolved mobs breathe without oxygen."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/CeilingNavigation.kt",
+    "old": [
+      "EntityMoveHelperCeiling",
+      "PathNavigateCeiling",
+      "WalkNodeProcessorCeiling"
+    ],
+    "result": "same",
+    "notes": "Compared move control, ceiling support checks and ground navigation. Vanilla pathfinding replaces old node implementation."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/CrawlingMobs.kt",
+    "old": [
+      "EntitySludgeling",
+      "EntityJuicer"
+    ],
+    "result": "fixed",
+    "notes": "Restored juicer approach velocity diff/2 before the 0.2123 cap. Stats, targets, light exemption, water breathing and jump persistence compared. Separate hanging/falling state retains intended ceiling behavior instead of the old accessor typo."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/EvolvedColdBlaze.kt",
+    "old": [
+      "EntityEvolvedColdBlaze"
+    ],
+    "result": "same",
+    "notes": "Compared attack steps 60/6/100, melee 20, speed, follow range, wet damage, flight, experience and fall immunity."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/EvolvedMobs.kt",
+    "old": [
+      "EntityEvolvedZombie",
+      "EntityEvolvedSkeleton",
+      "EntityEvolvedSpider",
+      "EntityEvolvedCreeper",
+      "EntityEvolvedEnderman",
+      "EntityEvolvedWitch",
+      "WorldUtil"
+    ],
+    "result": "fixed",
+    "notes": "Restored gravity-scaled jumps with per-mob minimum and jump boost. Disabled modern drowned conversion, which removed evolved zombies' oxygen equipment. Compared stats, inherited goals, baby speed/size and spider jockey replacement. Tumbling is visual scope and remains with the visual agent."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/IceSpike.kt",
+    "old": [
+      "EntityIceSpike"
+    ],
+    "result": "same",
+    "notes": "Compared 10 mob damage, player-only 120-tick slowness, 0.0003 gravity, persistence through entity hits and removal on block impact."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/LazyMobLootItem.kt",
+    "old": [
+      "EntityEvolvedSkeleton"
+    ],
+    "result": "by_design",
+    "notes": "Lazy registry lookup supports oxygen pipe drops without cross-package registration order dependence."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/MobData.kt",
+    "old": [
+      "EntityEvolvedZombie",
+      "EntityEvolvedSkeleton",
+      "EntitySludgeling",
+      "EntityJuicer",
+      "EntityEvolvedColdBlaze"
+    ],
+    "result": "same",
+    "notes": "Compared undead, arthropod, water breathing, fall immunity and projectile tags."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/MobEggs.kt",
+    "old": [
+      "GalacticraftCore",
+      "MarsModule",
+      "VenusModule",
+      "GSEntities"
+    ],
+    "result": "by_design",
+    "notes": "Separate spawn egg ids are an accepted flattening decision."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/MobEntities.kt",
+    "old": [
+      "EntityEvolvedZombie",
+      "EntityEvolvedSkeleton",
+      "EntityEvolvedSpider",
+      "EntityEvolvedCreeper",
+      "EntityEvolvedEnderman",
+      "EntityEvolvedWitch",
+      "EntitySludgeling",
+      "EntityJuicer",
+      "EntityEvolvedColdBlaze"
+    ],
+    "result": "same",
+    "notes": "Compared dimensions, monster cap class and spawn light/player proximity rules."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/MobFeature.kt",
+    "old": [
+      "GalacticraftCore",
+      "MarsModule",
+      "VenusModule",
+      "GalaxySpace"
+    ],
+    "result": "by_design",
+    "notes": "Modern feature registration combines the legacy registrations."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/MobLoot.kt",
+    "old": [
+      "EntityEvolvedZombie",
+      "EntityEvolvedSkeleton",
+      "EntityEvolvedSpider",
+      "EntityEvolvedCreeper",
+      "EntityEvolvedEnderman",
+      "EntityEvolvedWitch"
+    ],
+    "result": "same",
+    "notes": "Compared entity loot tables, integer count rolls, challenge drop conditions, weighted rare items and oxygen tank damage. No hardMode reads in these old classes."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/client/EvolvedModels.kt",
+    "old": [
+      "ModelEvolvedZombie",
+      "ModelEvolvedSkeleton",
+      "ModelEvolvedSpider",
+      "ModelEvolvedCreeper",
+      "ModelEvolvedEnderman",
+      "ModelEvolvedWitch",
+      "ModelJuicer",
+      "ModelSludgeling"
+    ],
+    "result": "by_design",
+    "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/client/IceSpikeRenderer.kt",
+    "old": [
+      "RenderIceSpike"
+    ],
+    "result": "by_design",
+    "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/client/MobClient.kt",
+    "old": [
+      "ModelEvolvedZombie",
+      "ModelEvolvedSkeleton",
+      "ModelEvolvedSpider",
+      "ModelEvolvedCreeper",
+      "ModelEvolvedEnderman",
+      "ModelEvolvedWitch",
+      "ModelJuicer",
+      "ModelSludgeling"
+    ],
+    "result": "by_design",
+    "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/client/MobGeometry.kt",
+    "old": [
+      "ModelEvolvedZombie",
+      "ModelEvolvedSkeleton",
+      "ModelEvolvedSpider",
+      "ModelEvolvedCreeper",
+      "ModelEvolvedEnderman",
+      "ModelEvolvedWitch",
+      "ModelJuicer",
+      "ModelSludgeling"
+    ],
+    "result": "by_design",
+    "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/client/MobLayers.kt",
+    "old": [
+      "ModelEvolvedZombie",
+      "ModelEvolvedSkeleton",
+      "ModelEvolvedSpider",
+      "ModelEvolvedCreeper",
+      "ModelEvolvedEnderman",
+      "ModelEvolvedWitch",
+      "ModelJuicer",
+      "ModelSludgeling"
+    ],
+    "result": "by_design",
+    "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/mob/client/MobRenderers.kt",
+    "old": [
+      "ModelEvolvedZombie",
+      "ModelEvolvedSkeleton",
+      "ModelEvolvedSpider",
+      "ModelEvolvedCreeper",
+      "ModelEvolvedEnderman",
+      "ModelEvolvedWitch",
+      "ModelJuicer",
+      "ModelSludgeling"
+    ],
+    "result": "by_design",
+    "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
+  }
+]

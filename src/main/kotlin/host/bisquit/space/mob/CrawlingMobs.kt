@@ -134,7 +134,7 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
         if (level().isClientSide) return
         val destination = jumpTarget ?: return
         val difference = Vec3(destination.x - x + 0.5, destination.y - y + 0.6, destination.z - z + 0.5)
-        deltaMovement = Vec3(difference.x.coerceIn(-0.2123, 0.2123), difference.y.coerceIn(-0.2123, 0.2123), difference.z.coerceIn(-0.2123, 0.2123))
+        deltaMovement = Vec3((difference.x / 2).coerceIn(-0.2123, 0.2123), (difference.y / 2).coerceIn(-0.2123, 0.2123), (difference.z / 2).coerceIn(-0.2123, 0.2123))
         val ascending = difference.y > 0
         val arrived = kotlin.math.abs(destination.y - (y + deltaMovement.y)) < if (ascending) 0.4 else 0.8
         if (arrived) {
