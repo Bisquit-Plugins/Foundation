@@ -1,0 +1,31 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.bisquitspace.galacticraft.moon.title"
+    },
+    "description": {
+      "translate": "advancement.bisquitspace.galacticraft.moon.description"
+    },
+    "icon": {
+      "id": "bisquitspace:moon_turf"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "traveled_to_moon": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "bisquitspace:moon"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "traveled_to_moon"
+    ]
+  ],
+  "parent": "bisquitspace:galacticraft/launch_rocket"
+}

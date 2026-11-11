@@ -1,0 +1,35 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.bisquitspace.galacticraft.basic_solar.title"
+    },
+    "description": {
+      "translate": "advancement.bisquitspace.galacticraft.basic_solar.description"
+    },
+    "icon": {
+      "id": "bisquitspace:basic_solar_panel"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "solar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:basic_solar_panel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "solar"
+    ]
+  ],
+  "parent": "bisquitspace:galacticraft/basic_wafer"
+}

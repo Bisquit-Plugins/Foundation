@@ -1,0 +1,35 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.bisquitspace.galacticraft.refinery.title"
+    },
+    "description": {
+      "translate": "advancement.bisquitspace.galacticraft.refinery.description"
+    },
+    "icon": {
+      "id": "bisquitspace:refinery"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "refinery": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bisquitspace:refinery"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "refinery"
+    ]
+  ],
+  "parent": "bisquitspace:galacticraft/oil"
+}

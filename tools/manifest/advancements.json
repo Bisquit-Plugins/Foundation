@@ -1,0 +1,1266 @@
+{
+  "advancements": [
+    {
+      "id": "galacticraftcore:galacticraft/advanced_solar",
+      "file": "galacticraftcore/advancements/galacticraft/advanced_solar.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.advanced_solar.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.advanced_solar.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:solar",
+          "data": 4
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "advanced_solar": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:solar",
+                "data": 4
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "advanced_solar"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/basic_solar"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/advanced_wafer",
+      "file": "galacticraftcore/advancements/galacticraft/advanced_wafer.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.advanced_wafer.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.advanced_wafer.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:basic_item",
+          "data": 14
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "compressor": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:basic_item",
+                "data": 14
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "compressor"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/basic_wafer"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/basic_solar",
+      "file": "galacticraftcore/advancements/galacticraft/basic_solar.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.solar.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.solar.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:solar",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "solar": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:solar",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "solar"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/basic_wafer"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/basic_wafer",
+      "file": "galacticraftcore/advancements/galacticraft/basic_wafer.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.basic_wafer.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.basic_wafer.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:basic_item",
+          "data": 13
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "compressor": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:basic_item",
+                "data": 13
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "compressor"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/circuit_fabricator"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/circuit_fabricator",
+      "file": "galacticraftcore/advancements/galacticraft/circuit_fabricator.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.circuit_fabricator.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.circuit_fabricator.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:machine2",
+          "data": 4
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "circuit_fabricator": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:machine2",
+                "data": 4
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "circuit_fabricator"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/coal_generator"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/coal_generator",
+      "file": "galacticraftcore/advancements/galacticraft/coal_generator.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.coal_generator.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.coal_generator.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:machine",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "coal_generator": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:machine",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "coal_generator"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/root"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/compressor",
+      "file": "galacticraftcore/advancements/galacticraft/compressor.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.compressor.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.compressor.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:machine",
+          "data": 12
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "compressor": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:machine",
+                "data": 12
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "compressor"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/basic_wafer"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/create_space_station",
+      "file": "galacticraftcore/advancements/galacticraft/create_space_station.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.create_space_station.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.create_space_station.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:basic_item",
+          "data": 1
+        },
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "create_space_station": {
+          "trigger": "galacticraftcore:create_space_station"
+        }
+      },
+      "requirements": [
+        [
+          "create_space_station"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/moon"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/electric_compressor",
+      "file": "galacticraftcore/advancements/galacticraft/electric_compressor.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.electric_compressor.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.electric_compressor.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:machine2",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "electric_compressor": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:machine2",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "electric_compressor"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/compressor"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/fill_all_tanks",
+      "file": "galacticraftcore/advancements/galacticraft/fill_all_tanks.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.fill_all_tanks.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.fill_all_tanks.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:oxygen_tank_heavy_full",
+          "data": 0
+        },
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "small_tank": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_tank_light_full",
+                "data": 0
+              }
+            ]
+          }
+        },
+        "medium_tank": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_tank_med_full",
+                "data": 0
+              }
+            ]
+          }
+        },
+        "heavy_tank": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_tank_heavy_full",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "small_tank"
+        ],
+        [
+          "medium_tank"
+        ],
+        [
+          "heavy_tank"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/fill_tank"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/fill_tank",
+      "file": "galacticraftcore/advancements/galacticraft/fill_tank.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.fill_tank.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.fill_tank.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:oxygen_tank_med_full",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "small_tank": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_tank_light_full",
+                "data": 0
+              }
+            ]
+          }
+        },
+        "medium_tank": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_tank_med_full",
+                "data": 0
+              }
+            ]
+          }
+        },
+        "heavy_tank": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_tank_heavy_full",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "small_tank",
+          "medium_tank",
+          "heavy_tank"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/oxygen_compressor"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/fuel_loader",
+      "file": "galacticraftcore/advancements/galacticraft/fuel_loader.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.fuel_loader.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.fuel_loader.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:fuel_loader",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "fuel_loader": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:fuel_loader",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "fuel_loader"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/rocket_t1"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/key_t1",
+      "file": "galacticraftcore/advancements/galacticraft/key_t1.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.dungeon_key_moon.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.dungeon_key_moon.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:key",
+          "data": 0
+        },
+        "frame": "challenge",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "got_key": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:key",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "got_key"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/moon_dungeon"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/launch_rocket",
+      "file": "galacticraftcore/advancements/galacticraft/launch_rocket.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.launch_rocket.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.launch_rocket.description"
+        },
+        "icon": {
+          "item": "minecraft:flint_and_steel",
+          "data": 0
+        },
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "launched_rocket": {
+          "trigger": "galacticraftcore:launch_rocket"
+        }
+      },
+      "requirements": [
+        [
+          "launched_rocket"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/fuel_loader"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/moon",
+      "file": "galacticraftcore/advancements/galacticraft/moon.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.moon.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.moon.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:basic_block_moon",
+          "data": 5
+        },
+        "frame": "challenge",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "traveled_to_moon": {
+          "trigger": "minecraft:changed_dimension",
+          "conditions": {
+            "to": "moon.moon"
+          }
+        }
+      },
+      "requirements": [
+        [
+          "traveled_to_moon"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/launch_rocket"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/moon_buggy",
+      "file": "galacticraftcore/advancements/galacticraft/moon_buggy.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.moon_buggy.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.moon_buggy.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:buggy",
+          "data": 0
+        },
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "got_buggy": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:buggy",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "got_buggy"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/moon_buggy_schematic"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/moon_buggy_schematic",
+      "file": "galacticraftcore/advancements/galacticraft/moon_buggy_schematic.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.moon_buggy_schematic.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.moon_buggy_schematic.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:schematic",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "got_schematic": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:schematic",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "got_schematic"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/key_t1"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/moon_dungeon",
+      "file": "galacticraftcore/advancements/galacticraft/moon_dungeon.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.moon_dungeon.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.moon_dungeon.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:basic_block_moon",
+          "data": 14
+        },
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "found_boss": {
+          "trigger": "galacticraftcore:boss_moon"
+        }
+      },
+      "requirements": [
+        [
+          "found_boss"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/moon"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/oil",
+      "file": "galacticraftcore/advancements/galacticraft/oil.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.oil.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.oil.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:bucket_oil",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "in_oil": {
+          "trigger": "minecraft:enter_block",
+          "conditions": {
+            "block": "galacticraftcore:crude_oil_still"
+          }
+        }
+      },
+      "requirements": [
+        [
+          "in_oil"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/compressor"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/oxygen_collector",
+      "file": "galacticraftcore/advancements/galacticraft/oxygen_collector.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.oxygen_collector.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.oxygen_collector.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:collector",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "oxygen_collector": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:collector",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "oxygen_collector"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/compressor"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/oxygen_compressor",
+      "file": "galacticraftcore/advancements/galacticraft/oxygen_compressor.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.oxygen_compressor.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.oxygen_compressor.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:oxygen_compressor",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "oxygen_compressor": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_compressor",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "oxygen_compressor"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/oxygen_collector"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/oxygen_gear",
+      "file": "galacticraftcore/advancements/galacticraft/oxygen_gear.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.all_oxygen_gear.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.all_oxygen_gear.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:oxygen_mask",
+          "data": 0
+        },
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "small_tank": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_tank_light_full",
+                "data": 0
+              }
+            ]
+          }
+        },
+        "medium_tank": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_tank_med_full",
+                "data": 0
+              }
+            ]
+          }
+        },
+        "heavy_tank": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_tank_heavy_full",
+                "data": 0
+              }
+            ]
+          }
+        },
+        "oxygen_mask": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_mask"
+              }
+            ]
+          }
+        },
+        "oxygen_gear": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:oxygen_gear"
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "small_tank",
+          "medium_tank",
+          "heavy_tank"
+        ],
+        [
+          "oxygen_mask"
+        ],
+        [
+          "oxygen_gear"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/fill_tank"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/refinery",
+      "file": "galacticraftcore/advancements/galacticraft/refinery.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.refiery.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.refiery.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:refinery",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "refinery": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:refinery",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "refinery"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/oil"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/rocket_fuel",
+      "file": "galacticraftcore/advancements/galacticraft/rocket_fuel.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.rocket_fuel.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.rocket_fuel.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:bucket_fuel",
+          "data": 0
+        },
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "fuel_bucket": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:bucket_fuel",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "fuel_bucket"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/refinery"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/rocket_t1",
+      "file": "galacticraftcore/advancements/galacticraft/rocket_t1.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.rocket_t1.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.rocket_t1.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:rocket_t1",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "rocket_crafted": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:rocket_t1",
+                "data": 0
+              }
+            ]
+          }
+        },
+        "rocket_crafted_18": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:rocket_t1",
+                "data": 1
+              }
+            ]
+          }
+        },
+        "rocket_crafted_36": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:rocket_t1",
+                "data": 2
+              }
+            ]
+          }
+        },
+        "rocket_crafted_56": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:rocket_t1",
+                "data": 3
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "rocket_crafted",
+          "rocket_crafted_18",
+          "rocket_crafted_36",
+          "rocket_crafted_56"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/rocket_workbench"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/rocket_workbench",
+      "file": "galacticraftcore/advancements/galacticraft/rocket_workbench.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.rocket_workbench.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.rocket_workbench.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:rocket_workbench",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "rocket_workbench": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:rocket_workbench",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "rocket_workbench"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/compressor"
+    },
+    {
+      "id": "galacticraftcore:galacticraft/root",
+      "file": "galacticraftcore/advancements/galacticraft/root.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.root.title",
+          "bold": true,
+          "color": "gray"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.root.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:rocket_t1",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false,
+        "background": "galacticraftcore:textures/gui/galacticraft_background.png"
+      },
+      "criteria": {
+        "tick": {
+          "trigger": "minecraft:tick"
+        }
+      },
+      "requirements": [
+        [
+          "tick"
+        ]
+      ]
+    },
+    {
+      "id": "galacticraftcore:galacticraft/spin_thruster",
+      "file": "galacticraftcore/advancements/galacticraft/spin_thruster.json",
+      "display": {
+        "title": {
+          "translate": "advancement.galacticraft.spin_thruster.title"
+        },
+        "description": {
+          "translate": "advancement.galacticraft.spin_thruster.description"
+        },
+        "icon": {
+          "item": "galacticraftcore:spin_thruster",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "spin_thruster": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galacticraftcore:spin_thruster",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "spin_thruster"
+        ]
+      ],
+      "parent": "galacticraftcore:galacticraft/create_space_station"
+    },
+    {
+      "id": "galaxyspace:galaxyspace/fuel_generator",
+      "file": "galaxyspace/advancements/galaxyspace/fuel_generator.json1",
+      "display": {
+        "title": {
+          "translate": "advancement.galaxyspace.fuel_generator.title"
+        },
+        "description": {
+          "translate": "advancement.galaxyspace.fuel_generator.description"
+        },
+        "icon": {
+          "item": "galaxyspace:fuel_generator",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+      },
+      "criteria": {
+        "fuel_generator": {
+          "trigger": "minecraft:inventory_changed",
+          "conditions": {
+            "items": [
+              {
+                "item": "galaxyspace:fuel_generator",
+                "data": 0
+              }
+            ]
+          }
+        }
+      },
+      "requirements": [
+        [
+          "fuel_generator"
+        ]
+      ],
+      "parent": "galaxyspace:galaxyspace/root"
+    },
+    {
+      "id": "galaxyspace:galaxyspace/root",
+      "file": "galaxyspace/advancements/galaxyspace/root.json1",
+      "display": {
+        "title": {
+          "translate": "advancement.galaxyspace.root.title",
+          "bold": true,
+          "color": "gray"
+        },
+        "description": {
+          "translate": "advancement.galaxyspace.root.description"
+        },
+        "icon": {
+          "item": "galaxyspace:rocket_tier_4",
+          "data": 0
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false,
+        "background": "galaxyspace:textures/blocks/solarsystem/ceres/ceres_dungeon_floor.png"
+      },
+      "criteria": {
+        "tick": {
+          "trigger": "minecraft:tick"
+        }
+      },
+      "requirements": [
+        [
+          "tick"
+        ]
+      ]
+    }
+  ]
+}
