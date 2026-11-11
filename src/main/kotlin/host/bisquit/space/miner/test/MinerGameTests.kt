@@ -48,7 +48,7 @@ object MinerGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun eightBlocksMergeAndSplitWhenPartBreaks(helper: GameTestHelper) {
+    fun eightBlocksMergeAndDropWhenPartBreaks(helper: GameTestHelper) {
         cube(MAIN).forEach { helper.setBlock(it, block("miner_base")) }
         helper.startSequence().thenWaitUntil {
             helper.assertTrue(helper.level.getBlockEntity(helper.absolutePos(MAIN)) is MinerBase, "eight singles should form the base")
@@ -57,15 +57,15 @@ object MinerGameTests {
             helper.assertTrue(base.complete, "the master should own all seven parts")
             base.inventory[1] = ItemStack(Items.IRON_ORE, 3)
             helper.destroyBlock(MAIN.offset(1, 1, 1))
-            val singles = cube(MAIN).count { helper.getBlockState(it).`is`(block("miner_base")) }
-            helper.assertTrue(singles == 7, "breaking a part must leave seven single base blocks, got $singles")
+            helper.assertTrue(cube(MAIN).all { helper.getBlockState(it).isAir }, "breaking a part must remove the assembled base")
+            helper.assertItemEntityCountIs(block("miner_base").asItem(), MAIN, 3.0, 8)
             helper.assertItemEntityPresent(Items.IRON_ORE, MAIN, 3.0)
         }.thenSucceed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun breakingMasterSplitsAndPortsMatchDockFace(helper: GameTestHelper) {
+    fun breakingMasterDropsEightAndPortsMatchDockFace(helper: GameTestHelper) {
         val base = helper.base()
         val main = base.blockPos
         val side = main.offset(1, 0, 1)
@@ -76,8 +76,8 @@ object MinerGameTests {
         helper.assertTrue(output != null, "a part should expose the shared cargo output")
         helper.assertTrue(output?.insertItem(1, ItemStack(Items.STONE), false)?.count == 1, "automation must not insert cargo")
         helper.level.destroyBlock(main, true)
-        helper.assertTrue(cube(MAIN).count { helper.getBlockState(it).`is`(block("miner_base")) } == 7, "breaking the master should leave seven singles")
-        helper.assertItemEntityCountIs(block("miner_base").asItem(), MAIN, 3.0, 1)
+        helper.assertTrue(cube(MAIN).all { helper.getBlockState(it).isAir }, "breaking the master must remove its parts")
+        helper.assertItemEntityCountIs(block("miner_base").asItem(), MAIN, 3.0, 8)
         helper.succeed()
     }
 
@@ -186,11 +186,12 @@ object MinerGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 2000)
     @JvmStatic
-    fun fullInventoryReturnsAndUnloadsAllCargo(helper: GameTestHelper) {
+    fun spilledCargoReturnsAndUnloadsAllCargo(helper: GameTestHelper) {
         val (base, miner) = helper.miner()
         for (slot in miner.inventory.rules.indices) miner.inventory[slot] = ItemStack(Items.STONE, 64)
         miner.setPos(miner.x, miner.y, miner.z - 2)
         helper.pointNorth(miner)
+        miner.inventoryDrops = 11
         var received = 0
         var returned = false
         helper.onEachTick {
@@ -205,11 +206,40 @@ object MinerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun missingBaseStopsMinerAndReleasesTickets(helper: GameTestHelper) {
+    fun fullHoldWaitsForElevenSpilledBlocksBeforeReturning(helper: GameTestHelper) {
+        val (_, miner) = helper.miner()
+        for (slot in miner.inventory.rules.indices) miner.inventory[slot] = ItemStack(Items.STONE, 64)
+        helper.pointNorth(miner)
+        miner.inventoryDrops = 10
+        miner.serverTick(helper.player())
+        helper.assertTrue(miner.aiState == MinerState.TRAVELLING, "a full hold alone must not recall the miner")
+        miner.inventoryDrops = 11
+        miner.serverTick(helper.player())
+        helper.assertTrue(miner.aiState == MinerState.RETURNING, "the eleventh spilled block must recall the miner")
+        miner.discard()
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun missingBaseWarnsButAllowsMiningToContinue(helper: GameTestHelper) {
         val (_, miner) = helper.miner()
         helper.pointNorth(miner)
+        helper.destroyBlock(MAIN)
+        miner.serverTick(helper.player())
+        helper.assertTrue(miner.aiState == MinerState.TRAVELLING, "loss of the base must not interrupt a mining trip")
+        helper.assertTrue(miner.givenFailMessage and (1 shl 3) != 0, "the owner must receive the missing-base warning")
+        miner.discard()
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @JvmStatic
+    fun missingBaseStopsDockedMinerAndReleasesTickets(helper: GameTestHelper) {
+        val (_, miner) = helper.miner()
+        miner.aiState = MinerState.ATBASE
         MinerTickets.update(miner, true)
         helper.destroyBlock(MAIN)
         helper.succeedWhen {

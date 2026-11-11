@@ -218,8 +218,8 @@ object VehicleGameTests {
         rover.fuelTank.fill(fuel(2345), FluidAction.EXECUTE)
         val bounds = rover.boundingBox.inflate(2.0)
         rover.hurt(helper.level.damageSources().playerAttack(player), 1f)
-        val roverItem = helper.level.getEntitiesOfClass(ItemEntity::class.java, bounds) { it.item.`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("mars_rover"))) }.single().item
-        helper.assertTrue(roverItem.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 2345, "Breaking a rover must return its own item with fuel")
+        val roverItem = helper.level.getEntitiesOfClass(ItemEntity::class.java, bounds) { it.item.`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("buggy"))) }.single().item
+        helper.assertTrue(roverItem.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 2345, "The legacy rover drops a buggy item carrying its remaining fuel")
         helper.succeed()
     }
 

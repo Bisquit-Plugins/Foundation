@@ -45,7 +45,7 @@
       "EntityTier6Rocket"
     ],
     "result": "fixed",
-    "notes": "Loose cargo drops, 40-tick crewed landing cooldown, powered descent acceleration, missing-pad crash, collision eligibility, removal below y=0, and manual cargo launch validation delay restored."
+    "notes": "Loose cargo drops, 40-tick crewed landing cooldown, powered descent acceleration, missing-pad crash, collision eligibility, removal below the dimension floor, and manual cargo launch validation delay restored."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/rocket/RocketFeature.kt",
@@ -392,5 +392,138 @@
     ],
     "result": "open",
     "notes": "Fuel loader is outside the owned packages. It scans docks every tick instead of every 100 and draws normal power based on current receiver readiness instead of loadedFuelLastTick; change refining/FuelLoader.kt."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/AstroMiner.kt",
+    "old": [
+      "EntityAstroMiner"
+    ],
+    "result": "open",
+    "notes": "Restored more-than-ten-spills recall, continued mining after base loss, target queue reuse and Asteroids-only speed/shaft rules. Legacy writeEntityToNBT overwrites saved Items with an empty list, deleting cargo; retained safe persistence pending an explicit data-loss decision."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/AstroMinerItem.kt",
+    "old": [
+      "ItemAstroMiner",
+      "EntityAstroMiner"
+    ],
+    "result": "same",
+    "notes": "Compared station rejection, loaded-base 15-tick wait, owner limit, creative exemption, dock clearance, energy and item consumption."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/MinerBase.kt",
+    "old": [
+      "TileEntityMinerBase"
+    ],
+    "result": "fixed",
+    "notes": "Restricted asteroid target search to the Asteroids dimension; Kuiper uses the underground grid. Compared 72-slot hold, charge draw, linked UUID and target persistence."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/MinerBaseBlock.kt",
+    "old": [
+      "BlockMinerBase",
+      "BlockMinerBaseFull",
+      "TileEntityMinerBaseSingle",
+      "TileEntityMinerBase"
+    ],
+    "result": "fixed",
+    "notes": "Breaking the assembled base removes every part and drops eight singles, rather than leaving seven placed blocks."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/MinerFeature.kt",
+    "old": [
+      "AsteroidsModule",
+      "ChunkLoadingCallback"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge entity, attachment and ticket registration replaces legacy global registration."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/MinerMachines.kt",
+    "old": [
+      "ContainerAstroMinerDock",
+      "TileEntityMinerBase"
+    ],
+    "result": "same",
+    "notes": "Compared 72-slot 12-by-6 cargo layout, battery coordinates, player inventory and front-face exclusion."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/MinerOwners.kt",
+    "old": [
+      "GCPlayerStats",
+      "AsteroidsTickHandlerServer",
+      "EntityAstroMiner"
+    ],
+    "result": "by_design",
+    "notes": "UUID attachment stores owner deployment records instead of legacy dimension-position lists and player count."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/MinerRules.kt",
+    "old": [
+      "EntityAstroMiner"
+    ],
+    "result": "same",
+    "notes": "Compared immune blocks, lava return exception, plant and block-entity protection, silk-style drops and fallen meteor conversion."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/MinerTickets.kt",
+    "old": [
+      "EntityAstroMiner",
+      "ChunkLoadingCallback"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge entity tickets replace Forge tickets; tickets release while offline or stuck."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerClient.kt",
+    "old": [
+      "EntityAstroMiner",
+      "ClientProxyCore",
+      "ClientProxyAsteroids"
+    ],
+    "result": "by_design",
+    "notes": "Client event registration and sound lifecycle replace entity-owned client proxy callbacks."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerBaseRenderer.kt",
+    "old": [
+      "TileEntityMinerBaseRenderer"
+    ],
+    "result": "same",
+    "notes": "Compared center translation, .05 scale, facing rotations and eight-block averaged light; drawing left unchanged."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerModels.kt",
+    "old": [
+      "RenderAstroMiner",
+      "TileEntityMinerBaseRenderer"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge OBJ baking replaces legacy OBJState/GL model cache; drawing excluded."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerRenderer.kt",
+    "old": [
+      "RenderAstroMiner"
+    ],
+    "result": "same",
+    "notes": "Compared .0495 scale, pitch quartering, laser geometry, 19-tick afterglow, scan constants and retraction; drawing left unchanged."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerScreen.kt",
+    "old": [
+      "GuiAstroMinerDock",
+      "ContainerAstroMinerDock"
+    ],
+    "result": "same",
+    "notes": "Compared recall eligibility, status selection, coordinates, mined count and 256x221 layout."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerSound.kt",
+    "old": [
+      "SoundUpdaterMiner"
+    ],
+    "result": "same",
+    "notes": "Compared ambient loop, .6/.1 docked volume/pitch and .1/.05 interpolation steps."
   }
 ]

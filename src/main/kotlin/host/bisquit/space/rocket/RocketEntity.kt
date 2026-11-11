@@ -194,7 +194,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
             Phase.LANDING -> tickLanding()
         }
         if ((phase == Phase.IGNITED || phase == Phase.LAUNCHED) && fuel > 0 && random.nextInt(5) == 0) scorchExhaust()
-        if (y < 0) discard()
+        if (y < level().minBuildHeight) discard()
     }
 
     private val exitHeight get() = testExitHeight ?: level().celestialBody?.value()?.destination?.exitHeight ?: 1200

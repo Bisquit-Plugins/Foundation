@@ -5,7 +5,6 @@ import host.bisquit.space.energy.FE_PER_GJ
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.MachineInventory
 import host.bisquit.space.machine.MachineSlot
-import host.bisquit.space.world.asteroids.AsteroidFieldGenerator
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -114,7 +113,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     private fun onlineOwner() = ownerId?.let { (level() as? ServerLevel)?.server?.playerList?.getPlayer(it) }
     private fun owner() = controllingPlayer ?: onlineOwner()
     private fun base() = if (level().hasChunkAt(posBase)) level().getBlockEntity(posBase) as? MinerBase else null
-    val inAsteroids get() = (level() as? ServerLevel)?.chunkSource?.generator is AsteroidFieldGenerator
+    val inAsteroids get() = level().dimension().location() == BisquitSpace.id("asteroids")
 
     override fun tick() {
         super.tick()
@@ -140,7 +139,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         if (base != null && base.complete) {
             if (!base.link(this)) { freeze(8); sync(); return }
         } else if (level().hasChunkAt(posBase)) {
-            freeze(3)
+            fail(3)
         }
         if (lastFacing != facingAI && aiState.id > MinerState.ATBASE.id) {
             lastFacing = facingAI
@@ -278,8 +277,6 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     private fun findNextTarget(dock: MinerBase): Boolean {
         posTarget = if (minePoints.isNotEmpty() && pathBlockedCount < 2) minePoints.first() else {
             pathBlockedCount = 0
-            minePoints.clear()
-            minePointCurrent = null
             dock.nextTarget()
         }
         return posTarget != null
@@ -297,7 +294,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     }
 
     private fun moveToTarget(): Boolean {
-        if (energyLevel < RETURN_ENERGY || inventoryDrops > 10 || !hasHoldSpace()) {
+        if (energyLevel < RETURN_ENERGY || inventoryDrops > 10) {
             recall()
             return true
         }
@@ -317,7 +314,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     }
 
     private fun doMining(): Boolean {
-        if (energyLevel < RETURN_ENERGY || inventoryDrops > 10 || !hasHoldSpace() || minePoints.isEmpty()) {
+        if (energyLevel < RETURN_ENERGY || inventoryDrops > 10 || minePoints.isEmpty()) {
             if (minePoints.isNotEmpty()) minePointCurrent?.let(minePoints::addFirst)
             aiState = MinerState.RETURNING
             pathBlockedCount = 0

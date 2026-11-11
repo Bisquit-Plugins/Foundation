@@ -1,5 +1,6 @@
 package host.bisquit.space.miner
 
+import host.bisquit.space.BisquitSpace
 import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
@@ -91,7 +92,7 @@ class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMach
         targetPoints.clear()
         val main = worldPosition
         val generator = world.chunkSource.generator as? AsteroidFieldGenerator
-        if (generator != null) {
+        if (generator != null && world.dimension().location() == BisquitSpace.id("asteroids")) {
             val targets = sortedMapOf<Int, BlockPos>()
             for (cx in ((main.x - 512) shr 4)..((main.x + 512) shr 4)) for (cz in ((main.z - 512) shr 4)..((main.z + 512) shr 4)) {
                 for (asteroid in asteroidCentersForChunk(world.seed, generator.field.value(), ChunkPos(cx, cz))) {

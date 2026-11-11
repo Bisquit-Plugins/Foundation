@@ -264,9 +264,9 @@ object LogisticsTests {
 
     @GameTest(template = "empty", skyAccess = true)
     @JvmStatic
-    fun crewedControllerFlightCrossesDimensions(helper: GameTestHelper) {
+    fun crewedControllerFlightRejectsNonCelestialDimensions(helper: GameTestHelper) {
         val (rocket, controller) = route(helper, rocketItem = "tier_1_rocket_18_cargo")
-        val target = requireNotNull(helper.level.server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, BisquitSpace.id("moon"))))
+        val target = requireNotNull(helper.level.server.getLevel(Level.NETHER))
         val center = helper.absolutePos(TARGET).atY(120)
         val controllerPos = center.east(2)
         target.getChunkAt(center)
@@ -294,15 +294,14 @@ object LogisticsTests {
             val fuel = rocket.fuel
             player.startRiding(rocket, true)
             NeoForge.EVENT_BUS.post(RocketLeftAtmosphereEvent(rocket))
-            arrival = player.vehicle as? RocketEntity
-            helper.assertTrue(rocket.isRemoved && arrival?.level() === target && player.level() === target, "Rocket and rider transfer to the destination dimension")
-            val landed = requireNotNull(arrival)
-            helper.assertTrue(landed.phase == RocketEntity.Phase.LANDING && landed.fuel == fuel && landed.cargo.getItem(0).count == 7,
-                "The arrival is descending with exactly the departure fuel and cargo")
-            helper.assertTrue(player.vehicle === landed, "The passenger arrives mounted")
+            helper.assertTrue(!rocket.isRemoved && player.level() === helper.level && player.vehicle === rocket,
+                "A crewed rocket must refuse an interdimension controller route to the Nether")
+            helper.assertTrue(rocket.fuel == fuel && rocket.cargo.getItem(0).count == 7, "Refusing a controlled destination preserves the departure cargo and fuel")
         } finally {
             arrival?.ejectPassengers()
             arrival?.discard()
+            rocket.ejectPassengers()
+            rocket.discard()
             player.serverLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED)
             original.forEach { (pos, state) -> target.setBlockAndUpdate(pos, state) }
         }

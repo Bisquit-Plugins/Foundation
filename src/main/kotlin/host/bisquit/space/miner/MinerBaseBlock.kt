@@ -5,7 +5,6 @@ import host.bisquit.space.content.core.blocks.MultiblockType
 import host.bisquit.space.machine.MachineBlock
 import host.bisquit.space.power.PowerMultiblock
 import host.bisquit.space.power.PowerPart
-import host.bisquit.space.power.PowerPartBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -45,7 +44,7 @@ class MinerBaseBlock(properties: Properties) : MachineBlock(properties, MinerMac
 
     override fun getDrops(state: BlockState, builder: LootParams.Builder): List<ItemStack> =
         if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) is MinerBase)
-            listOf(ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("miner_base"))))
+            listOf(ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("miner_base")), 8))
         else super.getDrops(state, builder)
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
@@ -56,17 +55,10 @@ class MinerBaseBlock(properties: Properties) : MachineBlock(properties, MinerMac
     }
 
     override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        var restoreMain = false
         if (!state.`is`(newState.block) && !level.isClientSide) {
-            val parts = parts(pos)
-            val intact = parts.filter { (level.getBlockEntity(it.pos) as? PowerPartBlockEntity)?.main == pos }
-            restoreMain = intact.size == parts.size - 1
-            PowerMultiblock.clear(level, pos, parts)
-            val single = BuiltInRegistries.BLOCK.get(BisquitSpace.id("miner_base")).defaultBlockState()
-            intact.forEach { level.setBlockAndUpdate(it.pos, single) }
+            PowerMultiblock.clear(level, pos, parts(pos))
         }
         super.onRemove(state, level, pos, newState, moving)
-        if (restoreMain) level.setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(BisquitSpace.id("miner_base")).defaultBlockState())
     }
 
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, old: BlockState, moving: Boolean) {
