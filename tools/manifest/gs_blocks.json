@@ -184,11 +184,7 @@
       "source": "galaxyspace:oxygen_storage_module_1",
       "meta": 0,
       "class": "BlockOxygenStorageModule",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "gravitation_module",

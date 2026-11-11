@@ -53,7 +53,7 @@ object GsMachines : ContentModule("gs_machines") {
     val HYDROPONIC_FARM = block("hydroponic_farm", Tab.MACHINES) { host.bisquit.space.gsmachine.HydroponicFarmBlock(machine().noOcclusion()) }.pickaxe()
 
     val MODERN_STORAGE_MODULE = block("modern_storage_module", Tab.MACHINES) { host.bisquit.space.gsmachine.ModernStorageBlock(machine()) }.pickaxe()
-    val ADVANCED_OXYGEN_STORAGE_MODULE = block("advanced_oxygen_storage_module", Tab.MACHINES) { StorageModuleBlock(machine()) }.pickaxe()
+    val ADVANCED_OXYGEN_STORAGE_MODULE = block("advanced_oxygen_storage_module", Tab.MACHINES) { host.bisquit.space.oxygen.OxygenStorageBlock(machine(), host.bisquit.space.oxygen.OxygenMachines.ADVANCED_STORAGE) }.pickaxe()
 
     val GRAVITATION_MODULE = block("gravitation_module", Tab.MACHINES) { host.bisquit.space.gsmachine.GsPadBlock(machine(), host.bisquit.space.gsmachine.GsAreas.GRAVITY) }.pickaxe()
     val ENERGY_PAD = block("energy_pad", Tab.MACHINES) { host.bisquit.space.gsmachine.GsPadBlock(machine(), host.bisquit.space.gsmachine.GsUtility.PAD) }.pickaxe()

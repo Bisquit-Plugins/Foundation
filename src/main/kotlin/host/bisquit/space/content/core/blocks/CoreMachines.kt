@@ -37,16 +37,16 @@ object CoreMachines : ContentModule("core_machines") {
     val ELECTRIC_ARC_FURNACE = block("electric_arc_furnace", Tab.MACHINES) { MachineBlock(machine(), Furnaces.ARC_FURNACE) }.pickaxe()
     val ELECTRIC_COMPRESSOR = block("electric_compressor", Tab.MACHINES) { MachineBlock(machine(), Compressors.ELECTRIC_COMPRESSOR) }.pickaxe()
     val CIRCUIT_FABRICATOR = block("circuit_fabricator", Tab.MACHINES) { MachineBlock(machine(), host.bisquit.space.crafting.Fabricators.BASIC) }.pickaxe()
-    val OXYGEN_STORAGE_MODULE = machine("oxygen_storage_module")
+    val OXYGEN_STORAGE_MODULE = block("oxygen_storage_module", Tab.MACHINES) { host.bisquit.space.oxygen.OxygenStorageBlock(machine(), host.bisquit.space.oxygen.OxygenMachines.STORAGE) }.pickaxe()
     val DECONSTRUCTOR = machine("deconstructor")
     val CHROMATIC_APPLICATOR = machine("chromatic_applicator")
     val ADVANCED_COMPRESSOR = machine("advanced_compressor")
 
-    val OXYGEN_DISTRIBUTOR = machine("oxygen_distributor", metal(1f, 1.5f).noOcclusion())
-    val OXYGEN_COLLECTOR = machine("oxygen_collector", metal(1f, 1.5f))
-    val OXYGEN_COMPRESSOR = machine("oxygen_compressor", metal(1f, 1.5f))
-    val OXYGEN_DECOMPRESSOR = machine("oxygen_decompressor", metal(1f, 1.5f))
-    val OXYGEN_SEALER = machine("oxygen_sealer", metal(1f, 1.5f))
+    val OXYGEN_DISTRIBUTOR = block("oxygen_distributor", Tab.MACHINES) { MachineBlock(metal(1f, 1.5f).noOcclusion(), host.bisquit.space.oxygen.OxygenMachines.DISTRIBUTOR) }.pickaxe()
+    val OXYGEN_COLLECTOR = block("oxygen_collector", Tab.MACHINES) { MachineBlock(metal(1f, 1.5f), host.bisquit.space.oxygen.OxygenMachines.COLLECTOR) }.pickaxe()
+    val OXYGEN_COMPRESSOR = block("oxygen_compressor", Tab.MACHINES) { MachineBlock(metal(1f, 1.5f), host.bisquit.space.oxygen.OxygenMachines.COMPRESSOR) }.pickaxe()
+    val OXYGEN_DECOMPRESSOR = block("oxygen_decompressor", Tab.MACHINES) { MachineBlock(metal(1f, 1.5f), host.bisquit.space.oxygen.OxygenMachines.DECOMPRESSOR) }.pickaxe()
+    val OXYGEN_SEALER = block("oxygen_sealer", Tab.MACHINES) { MachineBlock(metal(1f, 1.5f), host.bisquit.space.oxygen.OxygenMachines.SEALER) }.pickaxe()
     val REFINERY = machine("refinery", metal(1f, 1.5f))
     val FUEL_LOADER = machine("fuel_loader", metal(1f, 1.5f))
     val CARGO_LOADER = machine("cargo_loader", metal(1f, 1.5f))
@@ -66,7 +66,7 @@ object CoreMachines : ContentModule("core_machines") {
         host.bisquit.space.dungeon.DungeonChestBlock(host.bisquit.space.dungeon.DungeonTier.MOON)
     }.pickaxe()
 
-    val OXYGEN_DETECTOR = block("oxygen_detector", Tab.MACHINES) { OxygenDetectorBlock(metal(1f, 1f)) }.pickaxe()
+    val OXYGEN_DETECTOR = block("oxygen_detector", Tab.MACHINES) { host.bisquit.space.oxygen.OxygenDetectorBlock(metal(1f, 1f)) }.pickaxe()
     val COMMUNICATIONS_DISH = block("communications_dish", metal(1f, 1.5f).noOcclusion(), Tab.MACHINES).pickaxe()
     val TELEMETRY_UNIT = block("telemetry_unit", metal(1f, 1.5f), Tab.MACHINES).pickaxe()
     val DISPLAY_SCREEN = block("display_screen", Tab.MACHINES) {
@@ -84,8 +84,8 @@ object CoreMachines : ContentModule("core_machines") {
     val BUGGY_FUELING_PAD = block("buggy_fueling_pad", Tab.MACHINES) {
         host.bisquit.space.vehicle.BuggyFuelingPad(metal(1f, 6f))
     }.pickaxe()
-    val AIR_LOCK_FRAME = block("air_lock_frame", metal(1f, 1.5f), Tab.MACHINES).pickaxe()
-    val AIR_LOCK_CONTROLLER = block("air_lock_controller", metal(1f, 1.5f), Tab.MACHINES).pickaxe()
+    val AIR_LOCK_FRAME = block("air_lock_frame", Tab.MACHINES) { host.bisquit.space.oxygen.AirLockFrameBlock(metal(1f, 1.5f)) }.pickaxe()
+    val AIR_LOCK_CONTROLLER = block("air_lock_controller", Tab.MACHINES) { host.bisquit.space.oxygen.AirLockControllerBlock(metal(1f, 1.5f)) }.pickaxe()
     val EMERGENCY_POST = block("emergency_post", Tab.MACHINES) { EmergencyPostBlock(metal(4f, 42f).lightLevel { 15 }.noOcclusion()) }.pickaxe()
     val HYDRAULIC_PLATFORM = block("hydraulic_platform", Tab.MACHINES) { PlatformBlock(metal(1f, 6f).noOcclusion()) }.pickaxe()
     val ARC_LAMP = block("arc_lamp", Tab.MACHINES) {

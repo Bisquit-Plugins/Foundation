@@ -26,9 +26,9 @@ private fun unbreakable(): Properties = Properties.of().strength(-1f, 3600000f)
 
 /** Blocks the game places by itself: oxygen, torches in vacuum, multiblock fillers. None are in a creative tab. */
 object CoreTechnical : ContentModule("core_technical") {
-    val BREATHABLE_AIR = block("breathable_air", tab = null, blockItem = null) { BreathableAirBlock(gas()) }.dropsNothing()
+    val BREATHABLE_AIR = block("breathable_air", tab = null, blockItem = null) { host.bisquit.space.oxygen.OxygenAirBlock(gas()) }.dropsNothing()
     val BRIGHT_AIR = block("bright_air", tab = null, blockItem = null) { AirBlock(gas(15)) }.dropsNothing()
-    val BRIGHT_BREATHABLE_AIR = block("bright_breathable_air", tab = null, blockItem = null) { BreathableAirBlock(gas(15)) }.dropsNothing()
+    val BRIGHT_BREATHABLE_AIR = block("bright_breathable_air", tab = null, blockItem = null) { host.bisquit.space.oxygen.OxygenAirBlock(gas(15)) }.dropsNothing()
 
     val UNLIT_WALL_TORCH = block("unlit_wall_torch", tab = null, blockItem = null) { WallTorchBlock(ParticleTypes.SMOKE, torch(3)) }
         .dropsOther(Supplier { UNLIT_TORCH_LIT.get() })
@@ -58,7 +58,7 @@ object CoreTechnical : ContentModule("core_technical") {
     val SPACE_STATION_BASE = block("space_station_base", tab = null, blockItem = null) { Block(unbreakable()) }.dropsNothing()
     val BOSS_SPAWNER = block("boss_spawner", tab = null, blockItem = null) { host.bisquit.space.dungeon.DungeonSpawnerBlock(host.bisquit.space.dungeon.DungeonTier.MOON) }.dropsNothing()
     val AIR_LOCK_SEAL = block("air_lock_seal", tab = null, blockItem = null) {
-        AirLockSealBlock(Properties.of().mapColor(MapColor.METAL).strength(1000f, 1000f).sound(SoundType.METAL).noOcclusion())
+        host.bisquit.space.oxygen.AirLockSealBlock(Properties.of().mapColor(MapColor.METAL).strength(1000f, 1000f).sound(SoundType.METAL).noOcclusion())
     }.dropsNothing()
     val PULL_FLUID_PIPE = block("pull_fluid_pipe", tab = null, blockItem = null) { host.bisquit.space.fluid.pipe.FluidPipeBlock(fluidPipe(), pull = true) }
         .dropsOther(CoreMachines.FLUID_PIPE)

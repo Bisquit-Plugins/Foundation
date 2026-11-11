@@ -24,6 +24,9 @@ import net.neoforged.neoforge.capabilities.BlockCapabilityCache
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.energy.IEnergyStorage
 import net.neoforged.neoforge.items.IItemHandler
+import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.capability.IFluidHandler
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import kotlin.properties.PropertyDelegateProvider
 
 /** A side of a machine relative to where it faces, as 1.12 machines described their power and item sides. */
@@ -49,6 +52,8 @@ enum class Face {
  *   [hasEnoughEnergyToRun] is true. A redstone signal turns it off unless [redstoneControl] is false.
  *   The battery in [batterySlot] tops it up.
  * - a source sets [energyOutput]; whatever it holds is pushed out of that side each tick, up to `energy.maxExtract`.
+ * - a fluid machine sets `override val fluidTank = tank(capacity) { accepts(it) }`, [fluidInputs] and [fluidOutputs].
+ *   The tank is saved and synced to menus. [fluidOutputRate] optionally pushes fluid into adjacent handlers each tick.
  */
 abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) : BlockEntity(type, pos, state), MenuProvider {
     open val inventory: MachineInventory? = null
@@ -60,6 +65,10 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     open val tier: Int = 1
     open val redstoneControl: Boolean = true
     open val menuType: MachineMenuType<*>? = null
+    open val fluidTank: MachineTank? = null
+    open val fluidInputs: Set<Face> = emptySet()
+    open val fluidOutputs: Set<Face> = emptySet()
+    open val fluidOutputRate: Int = 0
 
     internal val fields = mutableListOf<MachineField<*>>()
     var disabled by saved(false)
@@ -95,6 +104,18 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     protected open fun inventoryChanged(slot: Int) {}
 
+    /** One saved fluid tank. [fluidInputs] and [fluidOutputs] expose it relative to [facing]. */
+    protected fun tank(capacity: Int, accepts: (FluidStack) -> Boolean = { true }) =
+        MachineTank(capacity, accepts, ::setChanged)
+
+    fun fluidsFor(side: Direction?): IFluidHandler? {
+        val tank = fluidTank ?: return null
+        if (side == null) return tank
+        val input = fluidInputs.any { it.of(facing) == side }
+        val output = fluidOutputs.any { it.of(facing) == side }
+        return if (input || output) tank.view(input, output) else null
+    }
+
     protected open fun shouldUseEnergy() = false
 
     protected open fun tick() {}
@@ -108,6 +129,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         }
         tick()
         if (energyOutput != null) pushEnergy()
+        pushFluid()
         energy?.let { if (it.stored != lastEnergy) dirty = true; lastEnergy = it.stored }
         if (dirty) {
             dirty = false
@@ -132,6 +154,21 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         val receiver = cache.capability ?: return
         val offer = buffer.extractEnergy(buffer.maxExtract, true)
         if (offer > 0) buffer.extractEnergy(receiver.receive(offer, tier), false)
+    }
+
+    private fun pushFluid() {
+        val tank = fluidTank ?: return
+        val world = level as? ServerLevel ?: return
+        if (fluidOutputRate <= 0 || tank.isEmpty) return
+        for (face in fluidOutputs) {
+            val side = face.of(facing)
+            val pos = worldPosition.relative(side)
+            if (!world.hasChunkAt(pos)) continue
+            val receiver = world.getCapability(Capabilities.FluidHandler.BLOCK, pos, side.opposite) ?: continue
+            val offer = tank.drain(fluidOutputRate, FluidAction.SIMULATE)
+            val accepted = receiver.fill(offer, FluidAction.EXECUTE)
+            tank.drain(accepted, FluidAction.EXECUTE)
+        }
     }
 
     /** Moves energy from the item in [slot] into this machine. */
@@ -194,12 +231,14 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         super.saveAdditional(tag, registries)
         inventory?.let { tag.put("Items", it.serializeNBT(registries)) }
         energy?.let { tag.putInt("Energy", it.stored) }
+        fluidTank?.let { tag.put("Tank", it.writeToNBT(registries, CompoundTag())) }
         fields.forEach { it.save(tag) }
     }
 
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
         inventory?.deserializeNBT(registries, tag.getCompound("Items"))
+        fluidTank?.readFromNBT(registries, tag.getCompound("Tank"))
         energy?.let {
             it.stored = tag.getInt("Energy")
             lastEnergy = it.stored
