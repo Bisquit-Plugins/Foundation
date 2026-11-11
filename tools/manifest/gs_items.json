@@ -34,9 +34,7 @@
       "source": "galaxyspace:gs_basic",
       "meta": 4,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "wafer_modern",
@@ -71,18 +69,14 @@
       "source": "galaxyspace:gs_basic",
       "meta": 9,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "schematic_box",
       "source": "galaxyspace:gs_basic",
       "meta": 10,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "module_base",
@@ -110,9 +104,7 @@
       "source": "galaxyspace:gs_basic",
       "meta": 14,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "uranium_fragments",
@@ -133,36 +125,28 @@
       "source": "galaxyspace:gs_basic",
       "meta": 17,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "emergency_portable_teleport",
       "source": "galaxyspace:gs_basic",
       "meta": 18,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "guide_book",
       "source": "galaxyspace:gs_basic",
       "meta": 19,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "advanced_emergency_kit",
       "source": "galaxyspace:gs_basic",
       "meta": 20,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_cloth_t3",
@@ -218,9 +202,7 @@
       "source": "galaxyspace:gs_basic",
       "meta": 28,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "empty_plasma_cell",
@@ -241,54 +223,42 @@
       "source": "galaxyspace:gs_basic",
       "meta": 31,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "animal_cage",
       "source": "galaxyspace:gs_basic",
       "meta": 32,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "iron_fan",
       "source": "galaxyspace:gs_basic",
       "meta": 33,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "steel_fan",
       "source": "galaxyspace:gs_basic",
       "meta": 34,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "plastic_fan",
       "source": "galaxyspace:gs_basic",
       "meta": 35,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "carbon_fan",
       "source": "galaxyspace:gs_basic",
       "meta": 36,
       "class": "ItemBasicGS",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "raw_plastic",
@@ -689,54 +659,42 @@
       "source": "galaxyspace:dungeon_keys",
       "meta": 0,
       "class": "ItemTierKeysChest",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "dungeon_key_tier_5",
       "source": "galaxyspace:dungeon_keys",
       "meta": 1,
       "class": "ItemTierKeysChest",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "module_expander",
       "source": "galaxyspace:upgrades",
       "meta": 0,
       "class": "ItemUpgrades",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "module_stabiliser",
       "source": "galaxyspace:upgrades",
       "meta": 1,
       "class": "ItemUpgrades",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "module_speed",
       "source": "galaxyspace:upgrades",
       "meta": 2,
       "class": "ItemUpgrades",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "module_energy",
       "source": "galaxyspace:upgrades",
       "meta": 3,
       "class": "ItemUpgrades",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "thermal_helm_tier_3",
@@ -800,7 +758,6 @@
       "meta": 0,
       "class": "ItemBattery",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -810,7 +767,6 @@
       "meta": 0,
       "class": "ItemBattery",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -820,7 +776,6 @@
       "meta": 0,
       "class": "ItemBattery",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -830,7 +785,6 @@
       "meta": 0,
       "class": "ItemBattery",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -930,7 +884,6 @@
       "meta": 0,
       "class": "ItemGeologicalScanner",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -940,7 +893,6 @@
       "meta": 0,
       "class": "ItemGasExtractor",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -1090,7 +1042,6 @@
       "meta": 0,
       "class": "ItemPlasmaSword",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -1100,7 +1051,6 @@
       "meta": 0,
       "class": "ItemPlasmaAxe",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -1110,7 +1060,6 @@
       "meta": 0,
       "class": "ItemPlasmaPickaxe",
       "todo": [
-        "behavior",
         "model"
       ]
     },
@@ -1120,7 +1069,6 @@
       "meta": 0,
       "class": "ItemSpaceSuitTier1",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -1130,7 +1078,6 @@
       "meta": 0,
       "class": "ItemSpaceSuitTier1",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -1140,7 +1087,6 @@
       "meta": 0,
       "class": "ItemSpaceSuitTier1",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -1150,7 +1096,6 @@
       "meta": 0,
       "class": "ItemSpaceSuitTier1",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -1160,7 +1105,6 @@
       "meta": 0,
       "class": "ItemSpaceSuitLight",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -1170,7 +1114,6 @@
       "meta": 0,
       "class": "ItemSpaceSuitLight",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -1180,7 +1123,6 @@
       "meta": 0,
       "class": "ItemSpaceSuitLight",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -1190,7 +1132,6 @@
       "meta": 0,
       "class": "ItemSpaceSuitLight",
       "todo": [
-        "behavior",
         "renderer"
       ]
     },
@@ -1236,7 +1177,6 @@
       "meta": 0,
       "class": "ItemJetpack",
       "todo": [
-        "behavior",
         "renderer",
         "model"
       ]
