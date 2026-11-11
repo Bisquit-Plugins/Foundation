@@ -131,6 +131,7 @@ internal data class MachineAction(val pos: BlockPos, val action: Int, val value:
         fun register(event: RegisterPayloadHandlersEvent) {
             event.registrar("1").playToServer(TYPE, CODEC) { payload, context ->
                 val player = context.player()
+                if (!player.isAlive || player.isSpectator || !payload.value.isFinite()) return@playToServer
                 val menu = player.containerMenu as? MachineMenu<*>
                 val machine = menu?.machine
                 if (machine != null && machine.blockPos == payload.pos && menu.stillValid(player)) {
@@ -140,7 +141,7 @@ internal data class MachineAction(val pos: BlockPos, val action: Int, val value:
                         is ModificationTableBlockEntity -> SuitModule.entries.getOrNull(payload.action)?.let { machine.toggleModule(player, it) }
                         is AreaBlockEntity -> when (payload.action) {
                             0 -> machine.visible = !machine.visible
-                            1 -> if (payload.value.isFinite()) machine.strength = payload.value.coerceIn(0f, 2f)
+                            1 -> if (payload.value in 0f..2f) machine.strength = payload.value
                         }
                     }
                 }
