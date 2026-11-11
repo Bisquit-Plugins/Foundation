@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.battery_slot.0": "Slot za bateriju, postavi ovdje",
+  "gui.bisquitspace.battery_slot.1": "ili koristi spojenu struju",
+  "gui.bisquitspace.button.disable": "Isključi",
+  "gui.bisquitspace.button.enable": "Uključi",
+  "gui.bisquitspace.energy": "Energija",
+  "gui.bisquitspace.energy_storage": "Pohrana Energije",
+  "gui.bisquitspace.max_energy": "Maksimalna Energija",
+  "gui.bisquitspace.power.message.environment": "Pojačanje okoliša",
+  "gui.bisquitspace.power.message.generating": "Generira",
+  "gui.bisquitspace.power.message.status": "Status",
+  "gui.bisquitspace.power.status.blockedfully": "Sunce nije vidljivo",
+  "gui.bisquitspace.power.status.blockedpartial": "Sunce djelomično vidljivo",
+  "gui.bisquitspace.power.status.collectingenergy": "Skupljam energiju",
+  "gui.bisquitspace.power.status.disabled": "Isključeno",
+  "gui.bisquitspace.power.status.not_generating": "Ne generiram",
+  "gui.bisquitspace.power.status.raining": "Kiši",
+  "gui.bisquitspace.power.status.sun_visible": "Sunce vidljivo",
+  "gui.bisquitspace.power.status.unknown": "Nepoznato"
+}

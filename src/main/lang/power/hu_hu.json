@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.battery_slot.0": "Akkumlátor helye, tegyen ide akkumlátort,",
+  "gui.bisquitspace.battery_slot.1": "vagy kössön be vezetéken áramot.",
+  "gui.bisquitspace.button.disable": "Leállítás",
+  "gui.bisquitspace.button.enable": "Indítás",
+  "gui.bisquitspace.energy": "Energia",
+  "gui.bisquitspace.energy_storage": "Energia-Raktár",
+  "gui.bisquitspace.max_energy": "Maximális Energia",
+  "gui.bisquitspace.power.message.environment": "Környezet hatása:",
+  "gui.bisquitspace.power.message.generating": "Áramot Fejleszt",
+  "gui.bisquitspace.power.message.status": "Állapot",
+  "gui.bisquitspace.power.status.blockedfully": "A Nap Nem Látható",
+  "gui.bisquitspace.power.status.blockedpartial": "A Nap Nem Teljesen Látható",
+  "gui.bisquitspace.power.status.collectingenergy": "Energiát Fejleszt",
+  "gui.bisquitspace.power.status.disabled": "Leállítva",
+  "gui.bisquitspace.power.status.not_generating": "Nem Üzemel",
+  "gui.bisquitspace.power.status.raining": "Esik Az Eső",
+  "gui.bisquitspace.power.status.sun_visible": "A Nap Látható",
+  "gui.bisquitspace.power.status.unknown": "Ismeretlen"
+}

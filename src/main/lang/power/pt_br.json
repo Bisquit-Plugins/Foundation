@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.battery_slot.0": "Lugar da bateria, coloque uma bateria aqui",
+  "gui.bisquitspace.battery_slot.1": "ou conecte uma fonte de energia.",
+  "gui.bisquitspace.button.disable": "Desabilitar",
+  "gui.bisquitspace.button.enable": "Habilitar",
+  "gui.bisquitspace.energy": "Energia",
+  "gui.bisquitspace.energy_storage": "Armazenagem de Energia",
+  "gui.bisquitspace.max_energy": "Energia máx.",
+  "gui.bisquitspace.power.message.environment": "Bônus ambiental",
+  "gui.bisquitspace.power.message.generating": "Gerando",
+  "gui.bisquitspace.power.message.status": "Status",
+  "gui.bisquitspace.power.status.blockedfully": "Sol não está visível",
+  "gui.bisquitspace.power.status.blockedpartial": "Sol parcialmente visível",
+  "gui.bisquitspace.power.status.collectingenergy": "Coletando energia",
+  "gui.bisquitspace.power.status.disabled": "Desabilitado",
+  "gui.bisquitspace.power.status.not_generating": "Não gerando",
+  "gui.bisquitspace.power.status.raining": "Chuva",
+  "gui.bisquitspace.power.status.sun_visible": "Sol visível",
+  "gui.bisquitspace.power.status.unknown": "Desconhecido"
+}

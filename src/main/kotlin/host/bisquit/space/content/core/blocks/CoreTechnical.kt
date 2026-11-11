@@ -53,7 +53,7 @@ object CoreTechnical : ContentModule("core_technical") {
     }.pickaxe().drops(Drops.Custom { fixedLoot(CoreMachines.BUGGY_FUELING_PAD, 9f) })
 
     val MULTIBLOCK_PART = block("multiblock_part", tab = null, blockItem = null) {
-        MultiblockPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 3600000f).sound(SoundType.METAL).noOcclusion())
+        host.bisquit.space.power.PowerPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 3600000f).sound(SoundType.METAL).noOcclusion())
     }.dropsNothing()
     val SPACE_STATION_BASE = block("space_station_base", tab = null, blockItem = null) { Block(unbreakable()) }.dropsNothing()
     val BOSS_SPAWNER = block("boss_spawner", tab = null, blockItem = null) { Block(unbreakable().noCollission().noOcclusion()) }.dropsNothing()

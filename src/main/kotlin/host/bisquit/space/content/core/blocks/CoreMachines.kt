@@ -51,8 +51,8 @@ object CoreMachines : ContentModule("core_machines") {
     val FUEL_LOADER = machine("fuel_loader", metal(1f, 1.5f))
     val CARGO_LOADER = machine("cargo_loader", metal(1f, 1.5f))
     val CARGO_UNLOADER = machine("cargo_unloader", metal(1f, 1.5f))
-    val BASIC_SOLAR_PANEL = machine("basic_solar_panel", metal(1f, 1.5f).noOcclusion())
-    val ADVANCED_SOLAR_PANEL = machine("advanced_solar_panel", metal(1f, 1.5f).noOcclusion())
+    val BASIC_SOLAR_PANEL = block("basic_solar_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(metal(1f, 1.5f).noOcclusion(), host.bisquit.space.power.PowerKind.BASIC_SOLAR) }.pickaxe()
+    val ADVANCED_SOLAR_PANEL = block("advanced_solar_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(metal(1f, 1.5f).noOcclusion(), host.bisquit.space.power.PowerKind.ADVANCED_SOLAR) }.pickaxe()
     val COMPACT_NASA_WORKBENCH = machine("compact_nasa_workbench", metal(2.5f, 2.5f).noOcclusion())
 
     val PARACHEST = block("parachest", Tab.MACHINES) {

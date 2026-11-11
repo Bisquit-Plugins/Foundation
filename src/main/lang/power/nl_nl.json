@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.battery_slot.0": "Batterijsleuf, Plaats batterij Hier",
+  "gui.bisquitspace.battery_slot.1": "Of gebruik een aangesloten Energie Bron",
+  "gui.bisquitspace.button.disable": "Uitschakelen",
+  "gui.bisquitspace.button.enable": "Inschakelen",
+  "gui.bisquitspace.energy": "Energie",
+  "gui.bisquitspace.energy_storage": "Energie Opslag",
+  "gui.bisquitspace.max_energy": "Max Energie",
+  "gui.bisquitspace.power.message.environment": "Milieu Boost",
+  "gui.bisquitspace.power.message.generating": "Genereren",
+  "gui.bisquitspace.power.message.status": "Status",
+  "gui.bisquitspace.power.status.blockedfully": "Zon is niet zichtbaar",
+  "gui.bisquitspace.power.status.blockedpartial": "Zon Gedeeltelijk Zichtbaar",
+  "gui.bisquitspace.power.status.collectingenergy": "Energie aan het verzamelen",
+  "gui.bisquitspace.power.status.disabled": "Uitgeschakelt",
+  "gui.bisquitspace.power.status.not_generating": "Niet Genereren",
+  "gui.bisquitspace.power.status.raining": "Aan het Regenen",
+  "gui.bisquitspace.power.status.sun_visible": "Zon Zichtbaar",
+  "gui.bisquitspace.power.status.unknown": "Onbekend"
+}

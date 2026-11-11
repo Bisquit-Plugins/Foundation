@@ -662,24 +662,14 @@
       "source": "galacticraftcore:solar",
       "meta": 0,
       "class": "BlockSolar",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "advanced_solar_panel",
       "source": "galacticraftcore:solar",
       "meta": 4,
       "class": "BlockSolar",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "compact_nasa_workbench",
@@ -992,10 +982,7 @@
       "source": "galacticraftcore:block_multi",
       "meta": 0,
       "class": "BlockMulti",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "space_station_base",
