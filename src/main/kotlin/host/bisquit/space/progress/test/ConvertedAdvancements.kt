@@ -32,4 +32,3 @@ internal val convertedAdvancements = mapOf(
     "galaxyspace/fuel_generator" to "galaxyspace/root",
     "galaxyspace/root" to null,
 )
-
