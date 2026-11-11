@@ -1,0 +1,24 @@
+{
+  "type": "bisquitspace:circuit_fabricating",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "bisquitspace:barnarda_c1_onyx"
+    },
+    {
+      "item": "bisquitspace:barnarda_c1_onyx"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "bisquitspace:advanced_wafer"
+    }
+  ],
+  "result": {
+    "id": "bisquitspace:wafer_modern",
+    "count": 1
+  }
+}

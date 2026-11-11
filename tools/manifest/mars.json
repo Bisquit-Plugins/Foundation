@@ -444,8 +444,7 @@
       "meta": 1,
       "class": "ItemSchematicTier2",
       "todo": [
-        "entity",
-        "behavior"
+        "entity"
       ]
     },
     {
@@ -454,8 +453,7 @@
       "meta": 2,
       "class": "ItemSchematicTier2",
       "todo": [
-        "entity",
-        "behavior"
+        "entity"
       ]
     }
   ],

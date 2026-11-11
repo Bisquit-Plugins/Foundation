@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "bisquitspace:block/nasa_workbench"
+    },
+    "facing=east": {
+      "model": "bisquitspace:block/nasa_workbench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bisquitspace:block/nasa_workbench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bisquitspace:block/nasa_workbench",
+      "y": 270
     }
   }
 }

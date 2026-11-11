@@ -36,7 +36,7 @@ object CoreMachines : ContentModule("core_machines") {
     val ENERGY_STORAGE_CLUSTER = block("energy_storage_cluster", Tab.MACHINES) { EnergyStorageBlock(machine(), EnergyStorageMachines.CLUSTER) }.pickaxe()
     val ELECTRIC_ARC_FURNACE = block("electric_arc_furnace", Tab.MACHINES) { MachineBlock(machine(), Furnaces.ARC_FURNACE) }.pickaxe()
     val ELECTRIC_COMPRESSOR = block("electric_compressor", Tab.MACHINES) { MachineBlock(machine(), Compressors.ELECTRIC_COMPRESSOR) }.pickaxe()
-    val CIRCUIT_FABRICATOR = machine("circuit_fabricator")
+    val CIRCUIT_FABRICATOR = block("circuit_fabricator", Tab.MACHINES) { MachineBlock(machine(), host.bisquit.space.crafting.Fabricators.BASIC) }.pickaxe()
     val OXYGEN_STORAGE_MODULE = machine("oxygen_storage_module")
     val DECONSTRUCTOR = machine("deconstructor")
     val CHROMATIC_APPLICATOR = machine("chromatic_applicator")
@@ -53,7 +53,7 @@ object CoreMachines : ContentModule("core_machines") {
     val CARGO_UNLOADER = machine("cargo_unloader", metal(1f, 1.5f))
     val BASIC_SOLAR_PANEL = block("basic_solar_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(metal(1f, 1.5f).noOcclusion(), host.bisquit.space.power.PowerKind.BASIC_SOLAR) }.pickaxe()
     val ADVANCED_SOLAR_PANEL = block("advanced_solar_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(metal(1f, 1.5f).noOcclusion(), host.bisquit.space.power.PowerKind.ADVANCED_SOLAR) }.pickaxe()
-    val COMPACT_NASA_WORKBENCH = machine("compact_nasa_workbench", metal(2.5f, 2.5f).noOcclusion())
+    val COMPACT_NASA_WORKBENCH = block("compact_nasa_workbench", Tab.MACHINES) { host.bisquit.space.crafting.WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(), compact = true) }.pickaxe()
 
     val PARACHEST = block("parachest", Tab.MACHINES) {
         ShapedFacingBlock(
@@ -75,7 +75,7 @@ object CoreMachines : ContentModule("core_machines") {
     val SPIN_THRUSTER = block("spin_thruster", Tab.MACHINES) {
         SpinThrusterBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.METAL).noOcclusion())
     }
-    val NASA_WORKBENCH = block("nasa_workbench", metal(2.5f, 2.5f).noOcclusion(), Tab.MACHINES).pickaxe()
+    val NASA_WORKBENCH = block("nasa_workbench", Tab.MACHINES) { host.bisquit.space.crafting.WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(), compact = false) }.pickaxe()
     val MAGNETIC_CRAFTING_TABLE = block("magnetic_crafting_table", Tab.MACHINES) { OmniFacingBlock(metal(0.6f, 1.5f)) }.pickaxe()
     val FLUID_TANK = block("fluid_tank", Tab.MACHINES) {
         host.bisquit.space.fluid.tank.FluidTankBlock(Properties.of().strength(3f, 4.8f).sound(SoundType.GLASS).noOcclusion())

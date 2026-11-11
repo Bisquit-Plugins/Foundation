@@ -1,0 +1,87 @@
+{
+  "type": "bisquitspace:nasa_workbench",
+  "page": "bisquitspace:rocket_cone",
+  "ingredients": {
+    "1": {
+      "item": "bisquitspace:tier_3_heavy_duty_plate"
+    },
+    "2": {
+      "item": "bisquitspace:tier_3_heavy_duty_plate"
+    },
+    "3": {
+      "item": "bisquitspace:futuristic_glass"
+    },
+    "4": {
+      "item": "bisquitspace:tier_3_heavy_duty_plate"
+    },
+    "5": {
+      "item": "bisquitspace:tier_3_heavy_duty_plate"
+    },
+    "6": {
+      "item": "bisquitspace:tier_3_heavy_duty_plate"
+    },
+    "7": {
+      "item": "bisquitspace:tier_3_heavy_duty_plate"
+    },
+    "8": {
+      "item": "bisquitspace:tier_3_heavy_duty_plate"
+    },
+    "9": {
+      "item": "bisquitspace:oxygen_vent"
+    },
+    "10": {
+      "item": "bisquitspace:oxygen_fan"
+    },
+    "11": {
+      "item": "bisquitspace:sealable_aluminum_wire"
+    },
+    "12": {
+      "item": "bisquitspace:tier_1_rocket_engine"
+    },
+    "13": {
+      "item": "bisquitspace:display_screen"
+    },
+    "14": {
+      "item": "bisquitspace:buggy_seat"
+    },
+    "15": {
+      "type": "neoforge:components",
+      "items": "bisquitspace:heavy_oxygen_tank",
+      "components": {
+        "minecraft:damage": 0
+      },
+      "strict": false
+    },
+    "16": {
+      "item": "bisquitspace:module_lander_3"
+    },
+    "17": {
+      "item": "bisquitspace:oxygen_vent"
+    },
+    "18": {
+      "item": "bisquitspace:oxygen_fan"
+    },
+    "19": {
+      "item": "bisquitspace:sealable_aluminum_wire"
+    },
+    "20": {
+      "item": "bisquitspace:tier_1_rocket_engine"
+    },
+    "21": {
+      "item": "bisquitspace:tier_3_heavy_duty_plate"
+    },
+    "22": {
+      "item": "bisquitspace:tier_3_heavy_duty_plate"
+    },
+    "23": {
+      "item": "bisquitspace:tier_3_heavy_duty_plate"
+    },
+    "24": {
+      "item": "bisquitspace:tier_3_heavy_duty_plate"
+    }
+  },
+  "result": {
+    "id": "bisquitspace:rocket_cone_tier_3",
+    "count": 1
+  }
+}

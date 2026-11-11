@@ -1,0 +1,17 @@
+{
+  "gui.bisquitspace.crafting.back": "Föreg.",
+  "gui.bisquitspace.crafting.next": "Nästa",
+  "gui.bisquitspace.crafting.page.add_schematic": "Läs in ny ritning",
+  "gui.bisquitspace.crafting.page.astro_miner": "Astrobrytare",
+  "gui.bisquitspace.crafting.page.cargo_rocket": "Fraktraket",
+  "gui.bisquitspace.crafting.page.moon_buggy": "Månbil",
+  "gui.bisquitspace.crafting.page.tier_1_rocket": "N1-raket",
+  "gui.bisquitspace.crafting.page.tier_2_rocket": "N2-raket",
+  "gui.bisquitspace.crafting.page.tier_2_rocket_gc": "N2-raket",
+  "gui.bisquitspace.crafting.page.tier_3_rocket_gc": "N3-raket",
+  "gui.bisquitspace.crafting.schematic_slot.0": "Fack för nya ritningar.",
+  "gui.bisquitspace.crafting.schematic_slot.1": "De kan hittas i slutet",
+  "gui.bisquitspace.crafting.schematic_slot.2": "av hålor funna på andra",
+  "gui.bisquitspace.crafting.schematic_slot.3": "himlakroppar",
+  "gui.bisquitspace.crafting.unlock": "Läs in ritning"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "bisquitspace:circuit_fabricating",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "bisquitspace:raw_silicon"
+    },
+    {
+      "item": "bisquitspace:raw_silicon"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone_torch"
+    }
+  ],
+  "result": {
+    "id": "bisquitspace:basic_wafer",
+    "count": 3
+  }
+}

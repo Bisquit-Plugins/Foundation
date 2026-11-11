@@ -638,54 +638,42 @@
       "source": "galaxyspace:schematics",
       "meta": 0,
       "class": "ItemSchematics",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "schematic_body",
       "source": "galaxyspace:schematics",
       "meta": 1,
       "class": "ItemSchematics",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "schematic_engine",
       "source": "galaxyspace:schematics",
       "meta": 2,
       "class": "ItemSchematics",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "schematic_booster",
       "source": "galaxyspace:schematics",
       "meta": 3,
       "class": "ItemSchematics",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "schematic_stabiliser",
       "source": "galaxyspace:schematics",
       "meta": 4,
       "class": "ItemSchematics",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "schematic_oxygen_tank",
       "source": "galaxyspace:schematics",
       "meta": 5,
       "class": "ItemSchematics",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "schematic_port_nuclear_reactor",

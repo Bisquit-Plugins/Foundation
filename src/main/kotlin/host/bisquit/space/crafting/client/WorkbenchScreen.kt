@@ -1,0 +1,74 @@
+package host.bisquit.space.crafting.client
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.crafting.SchematicPages
+import host.bisquit.space.crafting.UnlockedSchematics
+import host.bisquit.space.crafting.WorkbenchMenu
+import host.bisquit.space.machine.client.guiTexture
+import host.bisquit.space.machine.gui
+import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.components.Button
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+import net.minecraft.network.chat.Component
+import net.minecraft.world.entity.player.Inventory
+
+class WorkbenchScreen(menu: WorkbenchMenu, inventory: Inventory, title: Component) : AbstractContainerScreen<WorkbenchMenu>(menu, inventory, title) {
+    private val page = menu.page
+    private val texture = BisquitSpace.id(page.texture)
+    private var unlockButton: Button? = null
+
+    init {
+        imageWidth = page.width
+        imageHeight = page.height
+        titleLabelX = 7
+        titleLabelY = if (page == SchematicPages.add) -22 else 7
+        inventoryLabelX = page.inventoryX
+        inventoryLabelY = if (page == SchematicPages.add) 56 else page.inventoryY - 11
+    }
+
+    override fun init() {
+        super.init()
+        val x = width / 2 - if (page.galaxySpace) 140 else 130
+        val y = height / 2 - if (page.galaxySpace) 15 else 110
+        button(WorkbenchMenu.PREVIOUS, gui("crafting.back"), x, y, 40)
+        button(WorkbenchMenu.NEXT, gui("crafting.next"), x, y + if (page.galaxySpace) 24 else 25, 40)
+        if (page == SchematicPages.add) unlockButton = button(WorkbenchMenu.UNLOCK, gui("crafting.unlock"), width / 2 - 46, height / 2 - 52, 92)
+    }
+
+    private fun button(id: Int, title: Component, x: Int, y: Int, width: Int): Button = addRenderableWidget(
+        Button.builder(title) { minecraft?.gameMode?.handleInventoryButtonClick(menu.containerId, id) }.bounds(x, y, width, 20).build(),
+    )
+
+    override fun renderBg(graphics: GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {
+        if (page == SchematicPages.add) {
+            graphics.blit(texture, leftPos, (height - 220) / 2, 0, 0, imageWidth, 220)
+        } else graphics.blit(texture, leftPos, topPos, 0, page.textureY, imageWidth, imageHeight)
+        if (page.galaxySpace) {
+            menu.slots.forEachIndexed { index, slot ->
+                if (index == 0 || page.name == "tier_2_rocket" && index == 25) {
+                    graphics.blit(texture, leftPos + slot.x - 9, topPos + slot.y - 9, 192, 21, 34, 34)
+                    if (index == 25) graphics.blit(texture, leftPos + slot.x - 9, topPos + slot.y - 9, 192, 56, 34, 34)
+                } else graphics.blit(texture, leftPos + slot.x - 2, topPos + slot.y - 2, 192, 0, 20, 21)
+            }
+        }
+        page.decoration?.let { sprite ->
+            graphics.blit(guiTexture("schematics/schematic_parts"), leftPos + sprite.x, topPos + sprite.y, sprite.u, sprite.v, sprite.width, sprite.height)
+        }
+    }
+
+    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+        val color = if (page.galaxySpace) 0xFFFFFF else 0x404040
+        graphics.drawString(font, page.title, titleLabelX, titleLabelY, color, false)
+        graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, color, false)
+    }
+
+    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+        unlockButton?.active = SchematicPages.forItem(menu.matrix.getItem(0))?.let { !UnlockedSchematics.of(menu.playerInventory.player).canOpen(it) } == true
+        super.render(graphics, mouseX, mouseY, partialTick)
+        renderTooltip(graphics, mouseX, mouseY)
+        val hovered = hoveredSlot
+        if (page == SchematicPages.add && hovered?.container === menu.matrix && !hovered.hasItem()) {
+            graphics.renderComponentTooltip(font, (0..3).map { gui("crafting.schematic_slot.$it") }, mouseX, mouseY)
+        }
+    }
+}
