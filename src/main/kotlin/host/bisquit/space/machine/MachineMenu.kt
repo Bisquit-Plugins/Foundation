@@ -91,8 +91,8 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
     }
 
     override fun quickMoveStack(player: Player, index: Int): ItemStack {
-        val slot = slots[index]
-        if (!slot.hasItem()) return ItemStack.EMPTY
+        val slot = slots.getOrNull(index) ?: return ItemStack.EMPTY
+        if (!slot.hasItem() || !slot.mayPickup(player)) return ItemStack.EMPTY
         val stack = slot.item
         val original = stack.copy()
         if (index in machineSlots) {
@@ -114,7 +114,8 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
         return original
     }
 
-    override fun stillValid(player: Player) = Container.stillValidBlockEntity(machine, player)
+    override fun stillValid(player: Player) = player.isAlive && machine.level === player.level() &&
+        player.level().isLoaded(machine.blockPos) && Container.stillValidBlockEntity(machine, player)
 
     override fun broadcastChanges() {
         super.broadcastChanges()
@@ -129,7 +130,13 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
     }
 
     override fun clickMenuButton(player: Player, id: Int): Boolean {
-        if (id != DISABLE_BUTTON) return false
+        if (player.level().isClientSide || !player.isAlive || player.isSpectator || player.containerMenu !== this ||
+            !stillValid(player) || id != DISABLE_BUTTON) return false
+        when (machine) {
+            is host.bisquit.space.beam.Telepad -> if (!machine.canConfigure(player)) return false
+            is host.bisquit.space.beam.LaserTurret -> if (!machine.canConfigure(player)) return false
+            is host.bisquit.space.oxygen.AirLockController -> if (machine.owner.isNotEmpty() && machine.owner != player.gameProfile.name) return false
+        }
         machine.toggleDisabled()
         return true
     }
