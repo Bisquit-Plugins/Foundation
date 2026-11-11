@@ -20,5 +20,10 @@ interface TieredEnergy {
     fun receiveTiered(amount: Int, simulate: Boolean, tier: Int): Int
 }
 
+/** An item energy store whose power arrives at a tier above 1 when a machine drains it. */
+interface TieredSource {
+    val energyTier: Int
+}
+
 fun IEnergyStorage.receive(amount: Int, tier: Int, simulate: Boolean = false): Int =
     if (this is TieredEnergy) receiveTiered(amount, simulate, tier) else receiveEnergy(amount, simulate)

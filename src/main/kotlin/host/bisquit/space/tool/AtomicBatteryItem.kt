@@ -2,6 +2,7 @@ package host.bisquit.space.tool
 
 import host.bisquit.space.energy.BatteryItem
 import host.bisquit.space.energy.EnergyFeature
+import host.bisquit.space.energy.TieredSource
 import host.bisquit.space.energy.gj
 import host.bisquit.space.BisquitSpace
 import net.minecraft.core.registries.BuiltInRegistries
@@ -24,7 +25,8 @@ class AtomicBatteryItem(properties: Properties) : Item(properties.stacksTo(1)) {
 
     fun storage(stack: ItemStack): IEnergyStorage {
         val stored = battery.storage(stack)
-        return object : IEnergyStorage by stored {
+        return object : IEnergyStorage by stored, TieredSource {
+            override val energyTier = 2
             override fun receiveEnergy(toReceive: Int, simulate: Boolean) = 0
             override fun canReceive() = false
             override fun extractEnergy(toExtract: Int, simulate: Boolean): Int {

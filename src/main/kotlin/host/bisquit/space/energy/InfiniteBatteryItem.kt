@@ -5,7 +5,8 @@ import net.neoforged.neoforge.energy.IEnergyStorage
 
 /** A creative battery that supplies any requested amount without storing or accepting charge. */
 class InfiniteBatteryItem(properties: Properties) : Item(properties.stacksTo(1)) {
-    val storage = object : IEnergyStorage {
+    val storage: IEnergyStorage = object : IEnergyStorage, TieredSource {
+        override val energyTier = 3
         override fun receiveEnergy(toReceive: Int, simulate: Boolean) = 0
         override fun extractEnergy(toExtract: Int, simulate: Boolean) = toExtract.coerceAtLeast(0)
         override fun getEnergyStored() = Int.MAX_VALUE

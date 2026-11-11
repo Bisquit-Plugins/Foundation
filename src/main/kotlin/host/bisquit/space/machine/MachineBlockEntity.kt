@@ -2,6 +2,7 @@ package host.bisquit.space.machine
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.block.FacingBlock
+import host.bisquit.space.energy.TieredSource
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.energy.receive
@@ -192,7 +193,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected fun discharge(slot: Int) {
         val buffer = energy ?: return
         val item = inventory?.get(slot)?.getCapability(Capabilities.EnergyStorage.ITEM) ?: return
-        buffer.receiveTiered(item.extractEnergy(buffer.receiveEnergy(buffer.maxReceive, true), false), false, 1)
+        buffer.receiveTiered(item.extractEnergy(buffer.receiveEnergy(buffer.maxReceive, true), false), false, (item as? TieredSource)?.energyTier ?: 1)
     }
 
     /** Moves up to [rate] FE from this machine into the item in [slot]. */
