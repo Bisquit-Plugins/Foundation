@@ -87,11 +87,11 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val TITANIUM_CHESTPLATE = item("titanium_chestplate", Tab.GEAR) { TitaniumArmor(TITANIUM_ARMOR, ArmorItem.Type.CHESTPLATE, Item.Properties().rarity(SpaceRarity.SPACE).durability(ArmorItem.Type.CHESTPLATE.getDurability(26))) }
     val TITANIUM_LEGGINGS = item("titanium_leggings", Tab.GEAR) { TitaniumArmor(TITANIUM_ARMOR, ArmorItem.Type.LEGGINGS, Item.Properties().rarity(SpaceRarity.SPACE).durability(ArmorItem.Type.LEGGINGS.getDurability(26))) }
     val TITANIUM_BOOTS = item("titanium_boots", Tab.GEAR) { TitaniumArmor(TITANIUM_ARMOR, ArmorItem.Type.BOOTS, Item.Properties().rarity(SpaceRarity.SPACE).durability(ArmorItem.Type.BOOTS.getDurability(26))) }
-    val TITANIUM_AXE = item("titanium_axe", Tab.GEAR) { AxeItem(TitaniumAxeTier, Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(TitaniumAxeTier, 4f, -3f))) }
+    val TITANIUM_AXE = item("titanium_axe", Tab.GEAR) { host.bisquit.space.tool.TitaniumAxeItem(TitaniumAxeTier, Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(TitaniumAxeTier, 4f, -3f))) }
     val TITANIUM_PICKAXE = item("titanium_pickaxe", Tab.GEAR) { PickaxeItem(TitaniumTier, Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(TitaniumTier, 1f, -2.8f))) }
     val TITANIUM_SHOVEL = item("titanium_shovel", Tab.GEAR) { ShovelItem(TitaniumTier, Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(TitaniumTier, 1.5f, -3f))) }
     val TITANIUM_HOE = item("titanium_hoe", Tab.GEAR) { HoeItem(TitaniumTier, Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(TitaniumTier, -4f, 0f))) }
-    val TITANIUM_SWORD = item("titanium_sword", Tab.GEAR) { SwordItem(TitaniumTier, Item.Properties().rarity(SpaceRarity.SPACE).attributes(SwordItem.createAttributes(TitaniumTier, 5f, -2.8f))) }
+    val TITANIUM_SWORD = item("titanium_sword", Tab.GEAR) { host.bisquit.space.tool.TitaniumSwordItem(TitaniumTier, Item.Properties().rarity(SpaceRarity.SPACE).attributes(SwordItem.createAttributes(TitaniumTier, 5f, -2.8f))) }
     val STRANGE_SEED = item("strange_seed", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
     val STRANGE_SEED_1 = item("strange_seed_1", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
     private fun rareBlock(id: String, properties: Properties, tab: Tab? = Tab.BLOCKS) =

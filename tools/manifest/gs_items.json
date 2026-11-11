@@ -377,36 +377,28 @@
       "source": "galaxyspace:rocket_modules",
       "meta": 0,
       "class": "ItemRocketModules",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "module_lander_2",
       "source": "galaxyspace:rocket_modules",
       "meta": 1,
       "class": "ItemRocketModules",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "module_lander_3",
       "source": "galaxyspace:rocket_modules",
       "meta": 2,
       "class": "ItemRocketModules",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "module_small_fuelcanister",
       "source": "galaxyspace:rocket_modules",
       "meta": 3,
       "class": "ItemRocketModules",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "ion_engine",
@@ -441,27 +433,21 @@
       "source": "galaxyspace:rocket_modules",
       "meta": 8,
       "class": "ItemRocketModules",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "license_t5",
       "source": "galaxyspace:rocket_modules",
       "meta": 9,
       "class": "ItemRocketModules",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "license_t6",
       "source": "galaxyspace:rocket_modules",
       "meta": 10,
       "class": "ItemRocketModules",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_cone_tier_3",
@@ -757,90 +743,70 @@
       "source": "galaxyspace:advanced_battery",
       "meta": 0,
       "class": "ItemBattery",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "modern_battery",
       "source": "galaxyspace:modern_battery",
       "meta": 0,
       "class": "ItemBattery",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "extra_battery",
       "source": "galaxyspace:extra_battery",
       "meta": 0,
       "class": "ItemBattery",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "ultimate_battery",
       "source": "galaxyspace:ultimate_battery",
       "meta": 0,
       "class": "ItemBattery",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "hydrogen_canister",
       "source": "galaxyspace:hydrogen_canister",
       "meta": 0,
       "class": "ItemFluidCanisterGS",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "ethane_canister",
       "source": "galaxyspace:ethane_canister",
       "meta": 0,
       "class": "ItemFluidCanisterGS",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "em_canister",
       "source": "galaxyspace:em_canister",
       "meta": 0,
       "class": "ItemFluidCanisterGS",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "helium_canister",
       "source": "galaxyspace:helium_canister",
       "meta": 0,
       "class": "ItemFluidCanisterGS",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "hh_canister",
       "source": "galaxyspace:hh_canister",
       "meta": 0,
       "class": "ItemFluidCanisterGS",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "naturegas_canister",
       "source": "galaxyspace:naturegas_canister",
       "meta": 0,
       "class": "ItemFluidCanisterGS",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_tank_4",
@@ -883,18 +849,14 @@
       "source": "galaxyspace:geo_scanner",
       "meta": 0,
       "class": "ItemGeologicalScanner",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "gas_extractor",
       "source": "galaxyspace:gas_extractor",
       "meta": 0,
       "class": "ItemGasExtractor",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_4",
@@ -1068,72 +1030,56 @@
       "source": "galaxyspace:space_suit_head",
       "meta": 0,
       "class": "ItemSpaceSuitTier1",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "space_suit_chest",
       "source": "galaxyspace:space_suit_chest",
       "meta": 0,
       "class": "ItemSpaceSuitTier1",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "space_suit_legs",
       "source": "galaxyspace:space_suit_legs",
       "meta": 0,
       "class": "ItemSpaceSuitTier1",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "space_suit_feet",
       "source": "galaxyspace:space_suit_feet",
       "meta": 0,
       "class": "ItemSpaceSuitTier1",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "space_suit_light_head",
       "source": "galaxyspace:space_suit_light_head",
       "meta": 0,
       "class": "ItemSpaceSuitLight",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "space_suit_light_chest",
       "source": "galaxyspace:space_suit_light_chest",
       "meta": 0,
       "class": "ItemSpaceSuitLight",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "space_suit_light_legs",
       "source": "galaxyspace:space_suit_light_legs",
       "meta": 0,
       "class": "ItemSpaceSuitLight",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "space_suit_light_feet",
       "source": "galaxyspace:space_suit_light_feet",
       "meta": 0,
       "class": "ItemSpaceSuitLight",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "cobalt_helmet",
@@ -1177,7 +1123,6 @@
       "meta": 0,
       "class": "ItemJetpack",
       "todo": [
-        "renderer",
         "model"
       ]
     }

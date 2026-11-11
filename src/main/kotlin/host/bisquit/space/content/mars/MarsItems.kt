@@ -51,10 +51,10 @@ object MarsItems : ContentModule("mars_items") {
     }
 
     val DESH_PICKAXE = item("desh_pickaxe", Tab.GEAR) {
-        PickaxeItem(DeshTier, spaceItem().attributes(PickaxeItem.createAttributes(DeshTier, 1f, -2.8f)))
+        host.bisquit.space.tool.DeshPickaxeItem(DeshTier, spaceItem().attributes(PickaxeItem.createAttributes(DeshTier, 1f, -2.8f)))
     }
     val STICKY_DESH_PICKAXE = item("sticky_desh_pickaxe", Tab.GEAR) {
-        PickaxeItem(DeshTier, spaceItem().attributes(PickaxeItem.createAttributes(DeshTier, 1f, -2.8f)))
+        host.bisquit.space.tool.DeshPickaxeItem(DeshTier, spaceItem().attributes(PickaxeItem.createAttributes(DeshTier, 1f, -2.8f)), sticky = true)
     }
     val DESH_AXE = item("desh_axe", Tab.GEAR) {
         AxeItem(DeshTier, spaceItem().attributes(AxeItem.createAttributes(DeshTier, 3.5f, -3f)))

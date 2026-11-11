@@ -241,36 +241,28 @@
       "source": "galacticraftplanets:key",
       "meta": 0,
       "class": "ItemKeyMars",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "bacterial_sludge_bucket",
       "source": "galacticraftplanets:bucket_sludge",
       "meta": 0,
       "class": "ItemBucketGC",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "desh_pickaxe",
       "source": "galacticraftplanets:desh_pick",
       "meta": 0,
       "class": "ItemPickaxeMars",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "sticky_desh_pickaxe",
       "source": "galacticraftplanets:desh_pick_slime",
       "meta": 0,
       "class": "ItemPickaxeStickyMars",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "desh_axe",
@@ -396,28 +388,21 @@
       "source": "galacticraftplanets:schematic",
       "meta": 0,
       "class": "ItemSchematicTier2",
-      "todo": [
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "cargo_rocket_schematic",
       "source": "galacticraftplanets:schematic",
       "meta": 1,
       "class": "ItemSchematicTier2",
-      "todo": [
-        "entity"
-      ]
+      "todo": []
     },
     {
       "id": "astro_miner_schematic",
       "source": "galacticraftplanets:schematic",
       "meta": 2,
       "class": "ItemSchematicTier2",
-      "todo": [
-        "entity"
-      ]
+      "todo": []
     }
   ],
   "skipped": [

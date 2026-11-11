@@ -794,9 +794,7 @@
       "source": "galacticraftcore:bright_air",
       "meta": 0,
       "class": "BlockBrightAir",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "bright_breathable_air",
@@ -810,36 +808,28 @@
       "source": "galacticraftcore:unlit_torch",
       "meta": 0,
       "class": "BlockUnlitTorch",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "unlit_wall_torch",
       "source": "galacticraftcore:unlit_torch",
       "meta": 0,
       "class": "BlockUnlitTorch",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "unlit_torch_lit",
       "source": "galacticraftcore:unlit_torch_lit",
       "meta": 0,
       "class": "BlockUnlitTorch",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "unlit_wall_torch_lit",
       "source": "galacticraftcore:unlit_torch_lit",
       "meta": 0,
       "class": "BlockUnlitTorch",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "landing_pad_full",

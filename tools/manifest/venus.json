@@ -77,9 +77,7 @@
       "source": "galacticraftplanets:venus",
       "meta": 10,
       "class": "BlockBasicVenus",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "venus_tin_ore",
@@ -244,72 +242,56 @@
       "source": "galacticraftplanets:thermal_padding_t2",
       "meta": 0,
       "class": "ItemThermalPaddingTier2",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "isothermal_chestplate",
       "source": "galacticraftplanets:thermal_padding_t2",
       "meta": 1,
       "class": "ItemThermalPaddingTier2",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "isothermal_leggings",
       "source": "galacticraftplanets:thermal_padding_t2",
       "meta": 2,
       "class": "ItemThermalPaddingTier2",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "isothermal_boots",
       "source": "galacticraftplanets:thermal_padding_t2",
       "meta": 3,
       "class": "ItemThermalPaddingTier2",
-      "todo": [
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "volcanic_pickaxe",
       "source": "galacticraftplanets:volcanic_pickaxe",
       "meta": 0,
       "class": "ItemVolcanicPickaxe",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "tier_3_dungeon_key",
       "source": "galacticraftplanets:key_t3",
       "meta": 0,
       "class": "ItemKeyVenus",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "atomic_battery",
       "source": "galacticraftplanets:atomic_battery",
       "meta": 0,
       "class": "ItemBatteryAtomic",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "sulphuric_acid_bucket",
       "source": "galacticraftplanets:bucket_sulphuric_acid",
       "meta": 0,
       "class": "ItemBucketGC",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     }
   ]
 }

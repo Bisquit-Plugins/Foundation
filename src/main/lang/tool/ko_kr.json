@@ -1,0 +1,15 @@
+{
+  "tool.bisquitspace.checklist.craft_grapple_hook.key": "쇠갈고리 제작",
+  "tool.bisquitspace.checklist.create_grapple.key": "쇠갈고리 제작",
+  "tool.bisquitspace.checklist.equip_oxygen_suit.key": "산소 호흡기 장착",
+  "tool.bisquitspace.checklist.equip_parachute.key": "낙하산 장착",
+  "tool.bisquitspace.checklist.equip_shield_controller.key": "방패 조종 장치 장착",
+  "tool.bisquitspace.checklist.thermal_padding.key": "1티어 보온복 장착",
+  "tool.bisquitspace.checklist.thermal_padding_t2.key": "2티어 보온복 장착",
+  "tool.bisquitspace.gui.frequency_module.desc.0": "약한 음파와 먼 신호를",
+  "tool.bisquitspace.gui.frequency_module.desc.1": "수신할 수 있습니다",
+  "tool.bisquitspace.gui.infinite_item.desc": "무한공급",
+  "tool.bisquitspace.gui.message.low_energy_output.name": "에너지 출력 적음",
+  "tool.bisquitspace.gui.tracking.message": "추적 활성화 완료. 링크를 활성하기 위해 원격측정 유닛을 우클릭해야 합니다.",
+  "tool.bisquitspace.item.volcanic_pickaxe.description": "어느 방향을 향하고 있느냐에 따라 3x3구역을 채굴합니다."
+}

@@ -1,0 +1,15 @@
+{
+  "tool.bisquitspace.checklist.craft_grapple_hook.key": "Greifhaken herstellen",
+  "tool.bisquitspace.checklist.create_grapple.key": "Greifhaken herstellen",
+  "tool.bisquitspace.checklist.equip_oxygen_suit.key": "Sauerstoffanzug ausrüsten",
+  "tool.bisquitspace.checklist.equip_parachute.key": "Fallschirm ausrüsten",
+  "tool.bisquitspace.checklist.equip_shield_controller.key": "Schild Controller ausrüsten",
+  "tool.bisquitspace.checklist.thermal_padding.key": "Thermalanzug ausrüsten",
+  "tool.bisquitspace.checklist.thermal_padding_t2.key": "Stufe 2 Thermalanzug ausrüsten",
+  "tool.bisquitspace.gui.frequency_module.desc.0": "Kann schwache Geräuschwellen",
+  "tool.bisquitspace.gui.frequency_module.desc.1": "und entfernte Signale empfangen",
+  "tool.bisquitspace.gui.infinite_item.desc": "Unendlich",
+  "tool.bisquitspace.gui.message.low_energy_output.name": "Geringer Energie Ausgang\t\t\t\t\t\t\t\t\t\t\t\t\t",
+  "tool.bisquitspace.gui.tracking.message": "Verfolgung aktiviert. Um die Verbindung zu vervollständigen, muss ich hiermit einen Rechtsklick auf einen Telemetrieempfänger durchführen.",
+  "tool.bisquitspace.item.volcanic_pickaxe.description": "Baut einen Bereich von 3x3 in Blickrichtung ab."
+}
