@@ -2,7 +2,6 @@ package host.bisquit.space.refining
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.machine.Face
-import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.gui
 import host.bisquit.space.machine.inputSlot
 import net.minecraft.core.BlockPos
@@ -26,7 +25,7 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
     override val fluidTank = tank(2000) { it.fluid.isSame(Fluids.WATER) }
     override val fluidInputs = Face.entries.filterTo(mutableSetOf()) { it != Face.LEFT }
     override val inventory = slots(
-        fluidContainer({ fluidTank.isFluidValid(it) }), batterySlot(),
+        fluidContainer({ fluidTank.isFluidValid(it) }), processingBatterySlot(),
         *Array(4) { inputSlot { it.`is`(Items.BONE_MEAL) } },
         *Array(4) { inputSlot { (it.item as? BlockItem)?.block is BushBlock } },
         *Array(4) { inputSlot { it.`is`(Items.WHEAT_SEEDS) } },
@@ -44,25 +43,41 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
     private val grass = mutableListOf<BlockPos>()
     private val grownTrees = mutableListOf<BlockPos>()
     private var lastActive = false
+    private var controlCooldown = 0
+
+    fun toggleOperation(trees: Boolean) {
+        if (controlCooldown > 0) return
+        if (trees) treesDisabled = !treesDisabled else grassDisabled = !grassDisabled
+        controlCooldown = 10
+    }
+
+    override fun onLoad() {
+        super.onLoad()
+        if (level?.isClientSide == false) {
+            treesDisabled = false
+            grassDisabled = false
+        }
+    }
 
     private fun first(slots: IntRange) = slots.firstOrNull { !inventory[it].isEmpty }
     override fun canProcess() = !grassDisabled || !treesDisabled
 
     override fun tick() {
         val world = level as? ServerLevel ?: return
+        if (controlCooldown > 0) controlCooldown--
         emptyContainer(0, fluidTank)
-        active = radius == MAX_RADIUS && hasEnoughEnergyToRun && first(2..5) != null && !fluidTank.isEmpty && canProcess()
+        active = radius == MAX_RADIUS && hasEnoughEnergyToRun && first(2..5) != null && !fluidTank.isEmpty
         if (active != lastActive || ticks % 60 == 0L) {
             terrain.clear()
             grass.clear()
             if (active) scan(world)
         }
-        if (active && !grassDisabled && first(10..13) != null && terrain.isNotEmpty() && ticks % 15 == 0L) {
+        if (terrain.isNotEmpty() && ticks % 15 == 0L) {
             val pos = terrain.removeAt(world.random.nextInt(terrain.size))
             if (terraformable(world, pos)) {
                 val water = world.random.nextInt(40) == 0 && Direction.Plane.HORIZONTAL.all { side ->
                     val neighbor = pos.relative(side)
-                    world.getBlockState(neighbor).isSolidRender(world, neighbor)
+                    world.getBlockState(neighbor).isCollisionShapeFullBlock(world, neighbor)
                 }
                 world.setBlockAndUpdate(pos, if (water) Blocks.WATER.defaultBlockState() else Blocks.GRASS_BLOCK.defaultBlockState())
                 if (water) fluidTank.drain(50, FluidAction.EXECUTE)

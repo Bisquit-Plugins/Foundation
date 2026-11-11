@@ -17,7 +17,7 @@ import kotlin.math.max
  * above is hotter. See [Environment] for the formula.
  */
 fun Environment.thermalModifier(level: Level): Float {
-    if (thermalSwing == 0f || dayLength <= 0) return temperature
+    if (!AdminConfig.thermalEnabled.get() || thermalSwing == 0f || dayLength <= 0) return temperature
     val swing = Mth.cos(celestialAngle(level.dayTime, dayLength) * Mth.TWO_PI) * thermalSwing
     return if (temperature == 0f) swing else max(temperature + abs(temperature) * swing, -9.102f)
 }
@@ -43,9 +43,9 @@ internal object ThermalRules {
      * average tier, and a high enough tier outpaces the environment. Conditioned air restores comfort.
      */
     fun tick(player: Player, environment: Environment?, air: Air, state: SurvivalState): SurvivalState {
-        if (!AdminConfig.thermalEnabled.get() || environment == null || player.isCreative || player.isSpectator) return state.normalise(3)
+        if (environment == null || player.isCreative || player.isSpectator) return state
         var modifier = environment.thermalModifier(player.level())
-        if (modifier == 0f) return state.normalise(2)
+        if (modifier == 0f) return state.normalise(3)
 
         val gear = gear(player)
         val padding = PADDING.map { gear[it] }
@@ -73,7 +73,7 @@ internal object ThermalRules {
             if (tick % cooldown == 0 && abs(level) >= LIMIT) player.hurt(HazardDamage.THERMAL, 1.5f)
             if (level < -15) player.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 2, true, true))
             if (level > 15) player.addEffect(MobEffectInstance(MobEffects.CONFUSION, 5, 2, true, true))
-        }
+        } else level = level.towardZero(2)
         return state.copy(thermalLevel = level, thermalNormalising = normalising)
     }
 

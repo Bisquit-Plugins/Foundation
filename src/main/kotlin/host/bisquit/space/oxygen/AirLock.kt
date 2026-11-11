@@ -80,8 +80,8 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
         val shouldClose = close && opening != null
         if (!shouldClose || lastOpening != opening) clearOpening()
         if (shouldClose && opening != null) fillOpening(opening)
-        if (active != shouldClose) {
-            active = shouldClose
+        if (active != close) {
+            active = close
             sync()
         }
         lastOpening = opening
@@ -109,7 +109,6 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
                 }
             }
         }
-        if (found.count { world.getBlockState(it).block is AirLockControllerBlock } != 1) return null
         val min = BlockPos(found.minOf { it.x }, found.minOf { it.y }, found.minOf { it.z })
         val max = BlockPos(found.maxOf { it.x }, found.maxOf { it.y }, found.maxOf { it.z })
         val dx = max.x - min.x
@@ -130,9 +129,23 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
                 SealConnection.X -> pos.y == min.y || pos.y == max.y || pos.z == min.z || pos.z == max.z
                 SealConnection.Z -> pos.x == min.x || pos.x == max.x || pos.y == min.y || pos.y == max.y
             }
-            if (edge && pos !in found) return null
             if (!edge) cells.add(pos)
         }
+        val edges = when (connection) {
+            SealConnection.FLAT -> listOf(
+                found.count { it.x == min.x }, found.count { it.x == max.x },
+                found.count { it.z == min.z }, found.count { it.z == max.z },
+            )
+            SealConnection.X -> listOf(
+                found.count { it.z == min.z }, found.count { it.z == max.z },
+                found.count { it.y == min.y }, found.count { it.y == max.y },
+            )
+            SealConnection.Z -> listOf(
+                found.count { it.x == min.x }, found.count { it.x == max.x },
+                found.count { it.y == min.y }, found.count { it.y == max.y },
+            )
+        }
+        if (edges.any { it == 0 } || edges[0] != edges[1] || edges[2] != edges[3]) return null
         return Opening(cells, connection)
     }
 

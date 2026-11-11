@@ -92,6 +92,7 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
         if (!enclosed && BuiltInRegistries.ITEM.getKey(stack.item) == BisquitSpace.id("standard_wrench")) {
             if (!level.isClientSide) {
                 val pipe = level.getBlockEntity(pos) as? FluidPipeBlockEntity
+                if (pipe != null && pipe.ticks < 10) return ItemInteractionResult.CONSUME
                 val saved = pipe?.saveWithoutMetadata(level.registryAccess())
                 val target = BuiltInRegistries.BLOCK.get(BisquitSpace.id(if (pull) "fluid_pipe" else "pull_fluid_pipe"))
                 pipe?.store(net.neoforged.neoforge.fluids.FluidStack.EMPTY)
@@ -105,7 +106,7 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
         val color = PipeColor.entries.first { it.dye == dye.dyeColor }
         if (!level.isClientSide && state.getValue(COLOR) != color) {
             (level.getBlockEntity(pos) as? FluidPipeBlockEntity)?.topologyChanged()
-            state.getValue(COLOR).dye?.let { popResource(level, pos, ItemStack(DyeItem.byColor(it))) }
+            state.getValue(COLOR).dye?.takeUnless { it == net.minecraft.world.item.DyeColor.WHITE }?.let { popResource(level, pos, ItemStack(DyeItem.byColor(it))) }
             level.setBlockAndUpdate(pos, connections(state.setValue(COLOR, color), level, pos))
             if (!player.isCreative) stack.shrink(1)
         }
@@ -116,7 +117,7 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
         if (state.block != newState.block && !level.isClientSide) {
             val pipe = level.getBlockEntity(pos) as? FluidPipeBlockEntity
             pipe?.network?.remove(pipe)
-            if (newState.block !is FluidPipeBlock) state.getValue(COLOR).dye?.let { popResource(level, pos, ItemStack(DyeItem.byColor(it))) }
+            if (newState.block !is FluidPipeBlock) state.getValue(COLOR).dye?.takeUnless { it == net.minecraft.world.item.DyeColor.WHITE }?.let { popResource(level, pos, ItemStack(DyeItem.byColor(it))) }
         }
         super.onRemove(state, level, pos, newState, movedByPiston)
     }

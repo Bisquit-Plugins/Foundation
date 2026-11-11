@@ -163,7 +163,7 @@ object AdminGameTests {
             val player = helper.makeMockPlayer(GameType.SURVIVAL).apply { moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5))) }
             val state = OxygenRules.tick(player, testEnvironment(), Air.NONE, SurvivalState())
             helper.assertTrue(player.health == player.maxHealth - 5, "Configured suffocation damage must hurt by five")
-            helper.assertTrue(state.nextSuffocation == helper.level.gameTime + 50, "Configured cooldown must schedule the next suffocation")
+            helper.assertTrue(state.nextSuffocation == 50L, "Configured cooldown must count player ticks until the next suffocation")
             AdminConfig.meteorSpawnMultiplier.set(0.5)
             helper.assertTrue(meteorInterval(7f) == 10500, "Half meteor rate must double the roll interval")
             AdminConfig.meteorSpawnMultiplier.set(0.0)

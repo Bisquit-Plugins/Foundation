@@ -98,7 +98,8 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
         if (index in machineSlots) {
             moveItemStackTo(stack, playerSlots.first, playerSlots.last + 1, true)
         } else {
-            for (target in machineSlots) {
+            val order = machine.insertionOrder(stack)
+            for (target in machineSlots.filter { slots[it].slotIndex in order }.sortedBy { order.indexOf(slots[it].slotIndex) }) {
                 if (stack.isEmpty) break
                 if (slots[target].mayPlace(stack)) moveItemStackTo(stack, target, target + 1, false)
             }

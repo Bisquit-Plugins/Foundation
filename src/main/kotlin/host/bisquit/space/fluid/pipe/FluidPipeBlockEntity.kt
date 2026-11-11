@@ -16,6 +16,8 @@ import net.neoforged.neoforge.network.PacketDistributor
 class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FluidPipes.PIPE.get(), pos, state) {
     internal var cachedNetwork: FluidNetwork? = null
     internal var lastNetworkTick = Long.MIN_VALUE
+    var ticks = 0
+        private set
     var buffer: FluidStack = FluidStack.EMPTY
         private set
     var renderFluid: FluidStack = FluidStack.EMPTY
@@ -52,6 +54,7 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
     }
 
     fun tick() {
+        ticks++
         val world = level ?: return
         if (!world.isClientSide) network.tick(world)
     }

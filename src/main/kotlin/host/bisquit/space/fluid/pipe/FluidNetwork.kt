@@ -7,8 +7,9 @@ import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import java.util.WeakHashMap
 
-/** Pipe shares are authoritative. Unlike buffered fluids stay separate until one network drains. */
+/** Pipe shares persist the network buffer between loaded sessions. */
 class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
     var valid = true
         private set
@@ -65,6 +66,10 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
                 if (accepted > 0) fill(source.drain(offered.copyWithAmount(accepted), FluidAction.EXECUTE), FluidAction.EXECUTE)
             }
         }
+        pending.getOrPut(level, ::linkedSetOf).add(this)
+    }
+
+    private fun distribute(level: Level) {
         val fluid = contents
         var transferred = 0
         if (!fluid.isEmpty) {
@@ -116,8 +121,13 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
     }
 
     companion object {
+        private val pending = WeakHashMap<Level, MutableSet<FluidNetwork>>()
         const val PIPE_CAPACITY = 200
         const val PULL_RATE = 100
+
+        fun tickEnd(level: Level) {
+            pending.remove(level)?.filter { it.valid }?.forEach { it.distribute(level) }
+        }
 
         fun find(start: FluidPipeBlockEntity): FluidNetwork {
             start.cachedNetwork?.takeIf { it.valid }?.let { return it }
@@ -125,15 +135,9 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
             val found = linkedSetOf<FluidPipeBlockEntity>()
             val queue = ArrayDeque<FluidPipeBlockEntity>()
             queue.add(start)
-            var fluid = start.buffer
             while (queue.isNotEmpty()) {
                 val pipe = queue.removeFirst()
                 if (pipe in found || pipe.isRemoved) continue
-                val stored = pipe.cachedNetwork?.takeIf { it.valid }?.contents ?: pipe.buffer
-                if (!stored.isEmpty) {
-                    if (!fluid.isEmpty && !FluidStack.isSameFluidSameComponents(fluid, stored)) continue
-                    fluid = stored
-                }
                 pipe.cachedNetwork?.invalidate()
                 found.add(pipe)
                 for (side in Direction.entries) {
@@ -144,6 +148,14 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
                 }
             }
             return FluidNetwork(found.toList()).also { network ->
+                val fluids = mutableListOf<FluidStack>()
+                for (pipe in found) {
+                    val stored = pipe.buffer
+                    if (stored.isEmpty) continue
+                    val same = fluids.firstOrNull { FluidStack.isSameFluidSameComponents(it, stored) }
+                    if (same != null) same.grow(stored.amount) else fluids.add(stored.copy())
+                }
+                fluids.maxByOrNull { it.amount }?.let { network.store(it.copyWithAmount(minOf(it.amount, network.capacity))) }
                 found.forEach { it.cachedNetwork = network }
             }
         }

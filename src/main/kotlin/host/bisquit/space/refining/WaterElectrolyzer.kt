@@ -4,8 +4,8 @@ import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineFluidPort
 import host.bisquit.space.machine.MachineSlot
-import host.bisquit.space.machine.batterySlot
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.Fluids
 import net.neoforged.neoforge.fluids.FluidStack
@@ -24,10 +24,14 @@ class WaterElectrolyzer(pos: BlockPos, state: BlockState) : FluidMachine(Refinin
         MachineFluidPort(hydrogenTank, outputs = setOf(Face.RIGHT), outputRate = 500),
     )
     override val inventory = slots(
-        batterySlot(), fluidContainer({ waterTank.isFluidValid(it) }),
-        MachineSlot(::isValve, extract = true, limit = 1), MachineSlot(::isValve, extract = true, limit = 1),
+        processingBatterySlot(), fluidContainer({ waterTank.isFluidValid(it) }),
+        MachineSlot(::isValve, insert = null, limit = 1), MachineSlot(::isValve, insert = null, limit = 1),
     )
     override val menuType = RefiningMachines.ELECTROLYZER_MENU
+
+    override fun automationSlots(side: Direction?) = listOf(0, 1)
+
+    override fun insertionOrder(stack: net.minecraft.world.item.ItemStack) = if (isValve(stack)) listOf(2, 3) else super.insertionOrder(stack)
 
     override fun canProcess() = !disabled && !waterTank.isEmpty && (oxygenTank.space > 0 || hydrogenTank.space > 0)
 

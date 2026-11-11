@@ -67,6 +67,31 @@ object OxygenMachineGameTests {
         helper.succeed()
     }
 
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun porousBlocksNeverSeal(helper: GameTestHelper) {
+        val pos = BlockPos(3, 2, 3)
+        for (block in listOf(Blocks.GRAVEL, Blocks.WHITE_WOOL, Blocks.SPONGE, Blocks.WET_SPONGE)) {
+            helper.setBlock(pos, block)
+            helper.assertTrue(Direction.entries.none { SealableBlocks.seals(helper.level, helper.absolutePos(pos), it) }, "${block.descriptionId} must pass oxygen on every side")
+        }
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun compressorAutomationWaitsForCompletedTank(helper: GameTestHelper) {
+        val pos = BlockPos(3, 2, 3)
+        helper.setBlock(pos, CoreMachines.OXYGEN_COMPRESSOR.get())
+        val compressor = helper.getBlockEntity<OxygenProcessor>(pos)
+        val tank = ItemStack(CoreItems.LIGHT_OXYGEN_TANK.get()).apply { damageValue = 5 }
+        compressor.inventory[0] = tank
+        helper.assertTrue(compressor.inventory.automation.extractItem(0, 1, true).isEmpty, "Automation must leave unfinished oxygen tanks in the compressor")
+        tank.damageValue = 0
+        helper.assertTrue(!compressor.inventory.automation.extractItem(0, 1, true).isEmpty, "Automation must extract full oxygen tanks")
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
     @JvmStatic
     fun poweredCollectorCollectsBesideLeaves(helper: GameTestHelper) {
@@ -312,7 +337,7 @@ object OxygenMachineGameTests {
         }.thenExecute {
             controller.horizontalMode = true
             helper.setBlock(controllerPos.west(), Blocks.REDSTONE_BLOCK)
-        }.thenWaitUntil { helper.assertFalse(controller.active, "Vertical frames must not form a horizontal air lock") }.thenSucceed()
+        }.thenWaitUntil { helper.assertTrue(controller.active && helper.getBlockState(center).isAir, "An active condition must not seal an invalid horizontal frame") }.thenSucceed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)

@@ -12,7 +12,7 @@ import kotlin.math.roundToInt
 
 /**
  * An item that stores FE, shown on its durability bar. Charge lives in the [EnergyFeature.ENERGY] component; an empty
- * battery has none, so empty batteries stack while charged ones do not. Only a single battery charges, as in 1.12.
+ * battery has none. Once charged, batteries remain unstackable even after discharge. Only a single battery charges.
  */
 class BatteryItem(properties: Properties, val capacity: Int = gj(15000), val transfer: Int = gj(200)) : Item(properties) {
     fun energy(stack: ItemStack) = stack.getOrDefault(EnergyFeature.ENERGY, 0)
@@ -39,13 +39,8 @@ class BatteryItem(properties: Properties, val capacity: Int = gj(15000), val tra
         private var energy: Int
             get() = energy(stack)
             set(value) {
-                if (value > 0) {
-                    stack.set(EnergyFeature.ENERGY, value)
-                    stack.set(DataComponents.MAX_STACK_SIZE, 1)
-                } else {
-                    stack.remove(EnergyFeature.ENERGY)
-                    stack.set(DataComponents.MAX_STACK_SIZE, defaultMaxStackSize)
-                }
+                stack.set(EnergyFeature.ENERGY, value)
+                stack.set(DataComponents.MAX_STACK_SIZE, 1)
             }
 
         override fun receiveEnergy(toReceive: Int, simulate: Boolean): Int {

@@ -46,7 +46,7 @@ internal class MachineFluidHandler(private val handlers: List<IFluidHandler>) : 
 }
 
 /** A machine's tank, with read-only, input-only and output-only capability views over the same contents. */
-class MachineTank(capacity: Int, accepts: (FluidStack) -> Boolean, private val changed: () -> Unit) : FluidTank(capacity, accepts) {
+open class MachineTank(capacity: Int, accepts: (FluidStack) -> Boolean, private val changed: () -> Unit) : FluidTank(capacity, accepts) {
     override fun onContentsChanged() = changed()
 
     override fun setFluid(stack: FluidStack) {

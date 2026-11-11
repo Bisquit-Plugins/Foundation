@@ -18,8 +18,10 @@ class OxygenSealer(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMachi
     override val energyUsage get() = gj(if (thermal) 20 else 5)
     override val batterySlot = 0
     override val redstoneControl = false
-    override val inventory = slots(batterySlot(), supplySlot(), MachineSlot({ BuiltInRegistries.ITEM.getKey(it.item) == BisquitSpace.id("ambient_thermal_controller") }, limit = 1))
+    override val inventory = slots(oxygenBatterySlot(), supplySlot(), MachineSlot({ BuiltInRegistries.ITEM.getKey(it.item) == BisquitSpace.id("ambient_thermal_controller") }, insert = null, limit = 1))
     override val menuType = OxygenMachines.SEALER_MENU
+
+    override fun automationSlots(side: Direction?) = listOf(0, 1)
     var sealed by saved(false)
     var checking by saved(true)
     var cooldown by saved(126)
@@ -32,9 +34,13 @@ class OxygenSealer(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMachi
 
     override fun shouldUseEnergy() = !disabled && oxygen > oxygenUse
 
+    override fun beforeTick() {
+        supply(1, 30)
+        energy.maxReceive = gj(if (thermal) 50 else 25)
+    }
+
     override fun tick() {
         val world = level ?: return
-        supply(1, 30)
         ventBlocked = SealableBlocks.seals(world, blockPos.above(), Direction.DOWN)
         if (hasEnoughEnergyToRun && !disabled) useOxygen(oxygenUse)
         RoomSealing.update(this)

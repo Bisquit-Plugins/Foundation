@@ -4,6 +4,8 @@ import com.google.gson.JsonParser
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.fluid.CanisterItem
 import host.bisquit.space.fluid.SpaceFluids
+import host.bisquit.space.player.GearSlot
+import host.bisquit.space.player.PlayerFeature
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
@@ -151,6 +153,22 @@ object FluidGameTests {
         val creative = helper.makeMockPlayer(GameType.CREATIVE)
         gas.entityInside(helper.level, pos, creative)
         helper.assertTrue(!creative.hasEffect(MobEffects.BLINDNESS) && !creative.hasEffect(MobEffects.POISON), "Creative players must be immune to natural gas")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun naturalGasAcceptsCompleteGearWithEmptyTanks(helper: GameTestHelper) {
+        val gas = requireNotNull(SpaceFluids.NATURAL_GAS.block).get().defaultBlockState()
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        val gear = player.getData(PlayerFeature.gear)
+        gear[GearSlot.MASK] = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("oxygen_mask")))
+        gear[GearSlot.GEAR] = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("oxygen_gear")))
+        val tank = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("light_oxygen_tank")))
+        tank.damageValue = tank.maxDamage
+        gear[GearSlot.LEFT_TANK] = tank
+        gas.entityInside(helper.level, helper.absolutePos(BlockPos.ZERO), player)
+        helper.assertTrue(player.hasEffect(MobEffects.BLINDNESS) && !player.hasEffect(MobEffects.POISON), "Complete oxygen gear protects against gas poison even with an empty tank")
         helper.succeed()
     }
 

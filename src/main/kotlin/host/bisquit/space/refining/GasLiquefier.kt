@@ -3,16 +3,14 @@ package host.bisquit.space.refining
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineFluidPort
-import host.bisquit.space.machine.MachineTank
-import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.space.Atmosphere
 import host.bisquit.space.space.celestialBody
+import host.bisquit.space.oxygen.OxygenAirBlock
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.FluidUtil
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
 class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.LIQUEFIER.get(), pos, state, if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 60) {
@@ -21,17 +19,27 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
     override val fluidTank = tank(4000) { gasIndex(it) >= 0 }
     val gasTank get() = fluidTank
     val liquidTank = tank(2000) { stack -> products.any { stack.fluid.isSame(it.source.get()) } }
-    val liquidTank2 = tank(2000) { stack -> products.any { stack.fluid.isSame(it.source.get()) } }
+    val liquidTank2 = tank(0) { false }
     override val fluidPorts = listOf(
         MachineFluidPort(gasTank, inputs = setOf(Face.LEFT)),
         MachineFluidPort(liquidTank, outputs = setOf(Face.RIGHT), outputRate = 1),
-        MachineFluidPort(liquidTank2, outputs = setOf(Face.RIGHT), outputRate = 1),
     )
     override val inventory = slots(
-        batterySlot(), fluidContainer({ gasIndex(it) >= 0 || liquidGas(it) != null }, valve = true),
-        fluidContainer({ true }, output = true, valve = true), fluidContainer({ true }, output = true, valve = true),
+        processingBatterySlot(), fluidContainer({ gasIndex(it) >= 0 || liquidGas(it) != null }, valve = true,
+            automationAccepts = { it.fluid.isSame(SpaceFluids.METHANE.source.get()) }),
+        fluidContainer({ true }, output = true, valve = true),
     )
     override val menuType = RefiningMachines.LIQUEFIER_MENU
+
+    override fun automationSlots(side: Direction?) = if (side == Direction.UP) listOf(0) else listOf(0, 1, 2)
+
+    override fun insertionOrder(stack: net.minecraft.world.item.ItemStack): List<Int> {
+        if (isValve(stack)) return listOf(1)
+        val handler = stack.getCapability(Capabilities.FluidHandler.ITEM) ?: return super.insertionOrder(stack)
+        val contained = handler.getFluidInTank(0)
+        return if (contained.isEmpty || contained.amount < handler.getTankCapacity(0) && FluidStack.isSameFluidSameComponents(contained, liquidTank.fluid)) listOf(2)
+            else listOf(1)
+    }
 
     /** First three atmospheric constituents, including unliquefiable gases in their original positions. */
     internal fun airProducts(): List<Int> =
@@ -44,7 +52,7 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
                 else -> -1
             } }
 
-    private fun destination(product: Int) = listOf(liquidTank, liquidTank2).firstOrNull {
+    private fun destination(product: Int) = listOf(liquidTank).firstOrNull {
         it.space > 0 && (it.isEmpty || it.fluid.fluid.isSame(products[product].source.get()))
     }
 
@@ -58,29 +66,13 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
     override fun tick() {
         if (gasIndex(gasTank.fluid) == ATMOSPHERIC_GAS_INDEX && airProducts().all { it < 0 }) gasTank.fluid = FluidStack.EMPTY
         if (isValve(inventory[1])) {
-            if (airProducts().any { it >= 0 } && level?.getBlockState(worldPosition.above())?.isAir == true) {
+            val above = level?.getBlockState(worldPosition.above())
+            if (airProducts().any { it >= 0 } && above?.isAir == true && above.block !is OxygenAirBlock) {
                 gasTank.fill(FluidStack(SpaceFluids.ATMOSPHERIC_GASES.source, ATMOSPHERIC_INPUT), FluidAction.EXECUTE)
             }
         } else supplyGas()
-        fillLiquidContainer(2, liquidTank)
-        fillLiquidContainer(3, liquidTank2)
+        fillContainer(2, liquidTank)
         process(cycleTicks(energy.poweredByTier), -10, ::liquefy)
-    }
-
-    /** Methane condensate fills fuel containers, as the legacy liquefier's methane product did. */
-    private fun fillLiquidContainer(slot: Int, tank: MachineTank) {
-        if (!tank.fluid.fluid.isSame(SpaceFluids.LIQUID_METHANE.source.get()) || isValve(inventory[slot])) {
-            fillContainer(slot, tank)
-            return
-        }
-        val fuel = object : IFluidHandler by tank {
-            override fun fill(resource: FluidStack, action: FluidAction) = 0
-            override fun getFluidInTank(index: Int) = FluidStack(METHANE_CONTAINER_PRODUCT.source, tank.fluidAmount)
-            override fun drain(maxDrain: Int, action: FluidAction) = FluidStack(METHANE_CONTAINER_PRODUCT.source, tank.drain(maxDrain, action).amount)
-            override fun drain(resource: FluidStack, action: FluidAction) = if (isFuel(resource)) drain(resource.amount, action) else FluidStack.EMPTY
-        }
-        val result = FluidUtil.tryFillContainer(inventory[slot], fuel, tank.fluidAmount, null, true)
-        if (result.isSuccess) inventory[slot] = result.result
     }
 
     private fun supplyGas() {
@@ -107,7 +99,7 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
             var amount = minOf(gasTank.fluidAmount / GAS_PER_LIQUID,
                 if (air.drop(1).any { it >= 0 }) MIXED_ATMOSPHERE_OUTPUT else MAX_LIQUID_OUTPUT).coerceAtLeast(MIN_LIQUID_OUTPUT)
             for (product in air) {
-                if (product >= 0) addLiquid(product, minOf(amount, gasTank.fluidAmount / GAS_PER_LIQUID), GAS_PER_LIQUID)
+                if (product >= 0) addLiquid(product, amount, GAS_PER_LIQUID)
                 amount = (amount / ATMOSPHERIC_YIELD_DIVISOR).coerceAtLeast(MIN_LIQUID_OUTPUT)
             }
         } else if (gas in products.indices) {
@@ -139,7 +131,7 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
         const val MIN_CYCLE_TICKS = 1
 
         val gases get() = listOf(SpaceFluids.METHANE, SpaceFluids.OXYGEN, SpaceFluids.NITROGEN, SpaceFluids.ARGON, SpaceFluids.ATMOSPHERIC_GASES)
-        val products get() = listOf(SpaceFluids.LIQUID_METHANE, SpaceFluids.LIQUID_OXYGEN, SpaceFluids.LIQUID_NITROGEN, SpaceFluids.LIQUID_ARGON)
+        val products get() = listOf(SpaceFluids.FUEL, SpaceFluids.LIQUID_OXYGEN, SpaceFluids.LIQUID_NITROGEN, SpaceFluids.LIQUID_ARGON)
         val containerGases get() = listOf(SpaceFluids.LIQUID_OXYGEN to SpaceFluids.OXYGEN, SpaceFluids.LIQUID_NITROGEN to SpaceFluids.NITROGEN)
         val METHANE_CONTAINER_PRODUCT get() = SpaceFluids.FUEL
 

@@ -12,6 +12,7 @@ import net.minecraft.tags.BlockTags
 import net.minecraft.tags.TagKey
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.EnchantingTableBlock
 import net.minecraft.world.level.block.FarmBlock
 import net.minecraft.world.level.block.LiquidBlock
@@ -57,7 +58,7 @@ object SealableBlocks {
             in verticalFaces -> return face.axis == Direction.Axis.Y
             in porous -> return false
         }
-        if (state.isAir || state.`is`(BlockTags.LEAVES)) return false
+        if (state.isAir || state.`is`(BlockTags.LEAVES) || state.`is`(BlockTags.WOOL) || state.`is`(Blocks.GRAVEL) || state.`is`(Blocks.SPONGE) || state.`is`(Blocks.WET_SPONGE)) return false
         if (state.`is`(TAG) || state.isCollisionShapeFullBlock(level, pos)) return true
         if (block is SlabBlock) return when (state.getValue(SlabBlock.TYPE)) {
             SlabType.DOUBLE -> true

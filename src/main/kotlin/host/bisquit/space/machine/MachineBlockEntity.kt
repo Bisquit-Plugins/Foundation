@@ -43,6 +43,11 @@ enum class Face {
         TOP -> Direction.UP
         BOTTOM -> Direction.DOWN
     }
+
+    companion object {
+        val HORIZONTAL_PAIRS = listOf(LEFT to RIGHT, BACK to RIGHT, BACK to LEFT,
+            RIGHT to LEFT, RIGHT to BACK, LEFT to BACK)
+    }
 }
 
 /**
@@ -67,6 +72,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     open val batterySlot: Int? = null
     open val tier: Int = 1
     open val redstoneControl: Boolean = true
+    open val disableDelay: Int = 10
     open val menuType: MachineMenuType<*>? = null
     open val fluidTank: MachineTank? = null
     open val fluidInputs: Set<Face> = emptySet()
@@ -113,6 +119,8 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     protected open fun inventoryChanged(slot: Int) {}
 
+    open fun insertionOrder(stack: net.minecraft.world.item.ItemStack) = inventory?.rules?.indices?.toList().orEmpty()
+
     /** One saved fluid tank. [fluidInputs] and [fluidOutputs] expose it relative to [facing]. */
     protected fun tank(capacity: Int, accepts: (FluidStack) -> Boolean = { true }) =
         MachineTank(capacity, accepts, ::setChanged)
@@ -135,9 +143,11 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected open fun shouldUseEnergy() = false
 
     protected open fun tick() {}
+    protected open fun beforeTick() {}
 
     internal fun serverTick() {
         ticks++
+        beforeTick()
         if (disableCooldown > 0) disableCooldown--
         energy?.let { buffer ->
             buffer.startTick()
@@ -193,24 +203,27 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected fun discharge(slot: Int) {
         val buffer = energy ?: return
         val item = inventory?.get(slot)?.getCapability(Capabilities.EnergyStorage.ITEM) ?: return
-        buffer.receiveTiered(item.extractEnergy(buffer.receiveEnergy(buffer.maxReceive, true), false), false, (item as? TieredSource)?.energyTier ?: 1)
+        val received = buffer.receiveTiered(item.extractEnergy(buffer.receiveEnergy(buffer.maxReceive, true), false), false, (item as? TieredSource)?.energyTier ?: 1)
+        if (received > 0) setChanged()
     }
 
     /** Moves up to [rate] FE from this machine into the item in [slot]. */
     protected fun charge(slot: Int, rate: Int) {
         val buffer = energy ?: return
         val item = inventory?.get(slot)?.getCapability(Capabilities.EnergyStorage.ITEM) ?: return
-        buffer.stored -= item.receiveEnergy(minOf(rate, buffer.stored), false)
+        val charged = item.receiveEnergy(minOf(rate, buffer.stored), false)
+        buffer.stored -= charged
+        if (charged > 0) setChanged()
     }
 
-    fun toggleDisabled() {
+    open fun toggleDisabled() {
         if (disableCooldown > 0) return
         disabled = !disabled
-        disableCooldown = 10
+        disableCooldown = disableDelay
     }
 
     /** Cycles the three horizontal faces in the same order as the wrench's side configuration. */
-    fun cyclePowerSides() {
+    open fun cyclePowerSides() {
         fun Face.next() = when (this) { Face.LEFT -> Face.BACK; Face.BACK -> Face.RIGHT; Face.RIGHT -> Face.LEFT; Face.TOP -> Face.BOTTOM; else -> Face.TOP }
         fun Face.prior() = when (this) { Face.LEFT -> Face.RIGHT; Face.BACK -> Face.LEFT; Face.RIGHT -> Face.BACK; Face.TOP -> Face.BOTTOM; else -> Face.TOP }
         val input = powerInputFace
@@ -240,8 +253,10 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         }
     }
 
+    protected open fun automationSlots(side: Direction?) = inventory?.rules?.indices?.toList().orEmpty()
+
     fun itemsFor(side: Direction?): IItemHandler? =
-        inventory?.takeIf { it.rules.any { slot -> slot.insert != null || slot.extract } }?.automation
+        inventory?.takeIf { it.rules.any { slot -> slot.insert != null || slot.extract } }?.automation { automationSlots(side) }
 
     /**
      * The status line of 1.12 electric machines: off under redstone, no power, [missingInput], ready while disabled,

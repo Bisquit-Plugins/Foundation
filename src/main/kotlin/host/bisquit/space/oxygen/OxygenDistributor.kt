@@ -37,18 +37,19 @@ class OxygenDistributor(pos: BlockPos, state: BlockState) : OxygenMachine(Oxygen
     override val energyInput = Face.LEFT
     override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0
-    override val inventory = slots(batterySlot(), supplySlot())
+    override val inventory = slots(oxygenBatterySlot(), supplySlot())
     override val menuType = OxygenMachines.DISTRIBUTOR_MENU
     var radius by saved(0f)
     var bubbleVisible by saved(true)
     var active by saved(false)
 
-    override fun shouldUseEnergy() = oxygen > 8 && !disabled
+    override fun shouldUseEnergy() = oxygen > 8
+
+    override fun beforeTick() = supply(1, 20)
 
     override fun tick() {
-        supply(1, 20)
-        if (hasEnoughEnergyToRun && !disabled) useOxygen(8)
-        val running = hasEnoughEnergyToRun && !disabled && energy.stored > 0 && oxygen > 8
+        if (hasEnoughEnergyToRun) useOxygen(8)
+        val running = hasEnoughEnergyToRun && energy.stored > 0 && oxygen > 8
         radius = (radius + if (running) .01f else -.1f).coerceIn(0f, 10f)
         active = running && radius >= 1f
         val world = level ?: return
@@ -64,6 +65,7 @@ class OxygenDistributor(pos: BlockPos, state: BlockState) : OxygenMachine(Oxygen
 
     override fun setRemoved() {
         OxygenBubbles.remove(this)
+        OxygenTorches.bubble(this)
         super.setRemoved()
     }
 

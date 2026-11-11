@@ -7,6 +7,7 @@ import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.MachineFamily
 import host.bisquit.space.machine.MachineMenu
+import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.inputSlot
 import host.bisquit.space.machine.outputSlot
@@ -33,13 +34,13 @@ object Furnaces : MachineFamily() {
     val ELECTRIC_FURNACE_MENU = menu<ElectricFurnaceBlockEntity>("electric_furnace") { furnaceSlots() }
     val ARC_FURNACE_MENU = menu<ElectricFurnaceBlockEntity>("electric_arc_furnace") {
         furnaceSlots()
-        slot(3, 127, 25) { player, stack -> machine.takeOutput(player, stack) }
     }
 
     private fun MachineMenu<ElectricFurnaceBlockEntity>.furnaceSlots() {
         slot(0, 8, 49)
         slot(1, 56, 25)
         slot(2, 109, 25) { player, stack -> machine.takeOutput(player, stack) }
+        if (machine.arc) slot(3, 127, 25) { player, stack -> machine.takeOutput(player, stack) }
         playerInventory()
     }
 }
@@ -57,24 +58,41 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
     override val batterySlot = 0
     override val tier = if (arc) 2 else 1
     private val outputs = if (arc) listOf(2, 3) else listOf(2)
-    override val inventory = slots(batterySlot(), inputSlot { !result(it).isEmpty }, *Array(outputs.size) { outputSlot() })
+    override val inventory = slots(batterySlot(), MachineSlot(insert = { !result(it).isEmpty }), *Array(outputs.size) { outputSlot() })
     override val menuType = if (arc) Furnaces.ARC_FURNACE_MENU else Furnaces.ELECTRIC_FURNACE_MENU
 
     var progress by saved(0)
     var processTime by saved(if (arc) PROCESS_TIME / 2 else PROCESS_TIME)
+    private var processing by saved(false)
 
     private val smelting = RecipeManager.createCheck(RecipeType.SMELTING)
     private val recipesUsed = mutableMapOf<ResourceLocation, Int>()
+
+    override fun insertionOrder(stack: ItemStack) = when {
+        host.bisquit.space.machine.holdsEnergy(stack) -> listOf(0)
+        !result(stack).isEmpty -> listOf(1)
+        else -> emptyList()
+    }
 
     override fun shouldUseEnergy() = canProcess()
 
     override fun tick() {
         if (!canProcess()) {
             progress = 0
+            processing = false
             return
         }
         if (hasEnoughEnergyToRun) {
-            if (arc) processTime = PROCESS_TIME / 2 / energy.poweredByTier
+            if (arc) {
+                val nextTime = PROCESS_TIME / 2 / energy.poweredByTier
+                if (processing || progress > 0) progress += nextTime - processTime
+                processTime = nextTime
+            }
+            if (!processing && progress == 0) {
+                processing = true
+                return
+            }
+            processing = true
             if (++progress >= processTime) {
                 level?.let { smelting.getRecipeFor(SingleRecipeInput(inventory[1]), it).ifPresent { recipe ->
                     recipesUsed.merge(recipe.id(), 1, Int::plus)
@@ -82,6 +100,7 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
                 inventory.output(outputs, result(inventory[1]))
                 inventory.extractItem(1, 1, false)
                 progress = 0
+                processing = canProcess()
             }
         } else if (progress > 0 && level?.random?.nextInt(4) == 0) {
             progress--

@@ -4,6 +4,9 @@ import host.bisquit.space.space.Environment
 import host.bisquit.space.space.celestialBody
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
+import net.minecraft.world.phys.AABB
+import net.minecraft.core.BlockPos
+import kotlin.math.floor
 import java.util.concurrent.CopyOnWriteArrayList
 
 /** Air that a [BreathableSource] provides, weakest first. */
@@ -47,6 +50,15 @@ object Breathability {
 
     /** The best air any source provides at [pos], ignoring the atmosphere. */
     fun sourcedAir(level: Level, pos: Vec3): Air = sources.maxOfOrNull { it.airAt(level, pos) } ?: Air.NONE
+
+    fun sourcedAir(level: Level, bounds: AABB): Air {
+        var air = sourcedAir(level, bounds.center)
+        for (pos in BlockPos.betweenClosed(
+            BlockPos(floor(bounds.minX + .001).toInt(), floor(bounds.minY + .001).toInt(), floor(bounds.minZ + .001).toInt()),
+            BlockPos(floor(bounds.maxX - .001).toInt(), floor(bounds.maxY - .001).toInt(), floor(bounds.maxZ - .001).toInt()),
+        )) air = maxOf(air, RoomSealing.airAt(level, pos.center))
+        return air
+    }
 
     /** Dimensions outside space always have air. */
     fun atmosphereBreathable(level: Level, pos: Vec3, environment: Environment? = level.environment) =

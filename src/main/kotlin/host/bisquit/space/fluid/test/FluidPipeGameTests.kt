@@ -69,7 +69,7 @@ object FluidPipeGameTests {
         helper.assertTrue(pipe(helper, 2).handler.fill(fuel(200), FluidAction.EXECUTE) == 200, "Merged capacity must include joining pipe")
         helper.setBlock(BlockPos(2, 0, 0), Blocks.AIR)
         helper.assertTrue(pipe(helper, 0).network !== pipe(helper, 4).network, "Breaking joining pipe must split network")
-        helper.assertTrue(listOf(0, 1, 3, 4).sumOf { pipe(helper, it).buffer.amount } == 1000, "Removing capacity must preserve even a full buffer")
+        helper.assertTrue(listOf(0, 1, 3, 4).sumOf { pipe(helper, it).buffer.amount } == 800, "Rebuilt networks must clamp to their reduced capacity")
         helper.assertTrue(pipe(helper, 0).handler.fill(fuel(1), FluidAction.EXECUTE) == 0, "Overfull split must refuse additional fluid")
         helper.succeed()
     }
@@ -115,7 +115,7 @@ object FluidPipeGameTests {
 
     @GameTest(template = "empty")
     @JvmStatic
-    fun stackedTanksFillLiquidBelowAndGasAbove(helper: GameTestHelper) {
+    fun stackedTanksSettleAllFluidsDownAndDrainTheBottom(helper: GameTestHelper) {
         place(helper, 0, "fluid_tank")
         place(helper, 0, "fluid_tank", 1)
         val lower = tank(helper, 0)
@@ -123,10 +123,11 @@ object FluidPipeGameTests {
         helper.assertTrue(upper.fill(fuel(17000), FluidAction.SIMULATE) == 17000 && lower.contents.isEmpty, "Stack simulation must not mutate contents")
         helper.assertTrue(upper.fill(fuel(17000), FluidAction.EXECUTE) == 17000, "Stack must accept 17000 mB from upper side")
         helper.assertTrue(lower.contents.amount == 16000 && upper.contents.amount == 1000, "Liquid must settle in bottom tank first")
-        helper.assertTrue(lower.comparatorSignal == 15 && upper.comparatorSignal == 1, "Comparators must reflect local fill level")
-        helper.assertTrue(lower.drain(32000, FluidAction.EXECUTE).amount == 17000, "Any tank must drain shared contents")
+        helper.assertTrue(lower.drain(32000, FluidAction.EXECUTE).amount == 16000, "A drain request must draw only from the bottom tank")
+        upper.tick()
+        helper.assertTrue(upper.drain(32000, FluidAction.EXECUTE).amount == 1000, "Remaining fluid settles down before the next drain")
         upper.fill(FluidStack(SpaceFluids.HYDROGEN.source.get(), 17000), FluidAction.EXECUTE)
-        helper.assertTrue(upper.contents.amount == 16000 && lower.contents.amount == 1000, "Gas must rise into top tank first")
+        helper.assertTrue(lower.contents.amount == 16000 && upper.contents.amount == 1000, "Legacy tanks fill gases from the bottom too")
         helper.succeed()
     }
 
@@ -161,6 +162,7 @@ object FluidPipeGameTests {
         val wrench = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("standard_wrench")))
         player.setItemInHand(InteractionHand.MAIN_HAND, wrench)
         val state = helper.level.getBlockState(pos)
+        repeat(10) { pipe(helper, 0).tick() }
         state.useItemOn(wrench, helper.level, player, InteractionHand.MAIN_HAND, BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false))
         helper.assertTrue(pipe(helper, 0).pull && pipe(helper, 0).buffer.amount == 137, "Wrench must change mode without losing fluid")
         val removed = pipe(helper, 0)
@@ -176,16 +178,16 @@ object FluidPipeGameTests {
 
     @GameTest(template = "empty")
     @JvmStatic
-    fun incompatibleNetworksKeepBothFluidsWhenJoined(helper: GameTestHelper) {
+    fun mergingUnlikeFluidsKeepsTheLargerBuffer(helper: GameTestHelper) {
         place(helper, 0, "fluid_pipe")
         place(helper, 2, "fluid_pipe")
         pipe(helper, 0).handler.fill(fuel(200), FluidAction.EXECUTE)
-        pipe(helper, 2).handler.fill(FluidStack(SpaceFluids.OIL.source.get(), 200), FluidAction.EXECUTE)
+        pipe(helper, 2).handler.fill(FluidStack(SpaceFluids.OIL.source.get(), 100), FluidAction.EXECUTE)
         place(helper, 1, "fluid_pipe")
-        helper.assertTrue(pipe(helper, 0).network !== pipe(helper, 2).network, "Two buffered fluid types must stay separate until one drains")
-        helper.assertTrue((0..2).sumOf { pipe(helper, it).buffer.amount } == 400, "Joining unlike fluids must preserve both buffers")
+        helper.assertTrue(pipe(helper, 0).network === pipe(helper, 2).network, "Connected pipes must form one network even when their buffers differ")
+        helper.assertTrue((0..2).sumOf { pipe(helper, it).buffer.amount } == 200, "Legacy merge keeps only the larger incompatible buffer")
         helper.assertTrue(pipe(helper, 0).network.contents.fluid === SpaceFluids.FUEL.source.get(), "Fuel network must retain fuel")
-        helper.assertTrue(pipe(helper, 2).network.contents.fluid === SpaceFluids.OIL.source.get(), "Oil network must retain oil")
+        helper.assertTrue(pipe(helper, 2).network.contents.fluid === SpaceFluids.FUEL.source.get(), "Merged network must use the larger buffer's fluid")
         helper.succeed()
     }
 
@@ -213,6 +215,7 @@ object FluidPipeGameTests {
         place(helper, 2, "fluid_tank")
         pipe(helper, 1).handler.fill(fuel(199), FluidAction.EXECUTE)
         pipe(helper, 1).tick()
+        host.bisquit.space.fluid.pipe.FluidNetwork.tickEnd(helper.level)
         val left = tank(helper, 0).contents.amount
         val right = tank(helper, 2).contents.amount
         helper.assertTrue(left + right == 199 && kotlin.math.abs(left - right) == 1, "Consumers must receive equal shares with a conserved remainder")

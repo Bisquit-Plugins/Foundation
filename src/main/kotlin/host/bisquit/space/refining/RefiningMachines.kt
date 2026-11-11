@@ -25,7 +25,6 @@ object RefiningMachines : MachineFamily() {
         slot(0, 34, 50)
         slot(1, 7, 7)
         slot(2, 132, 7)
-        slot(3, 153, 7)
         playerInventory(86)
     }
     val SYNTHESIZER_MENU = menu<MethaneSynthesizer>("methane_synthesizer") {

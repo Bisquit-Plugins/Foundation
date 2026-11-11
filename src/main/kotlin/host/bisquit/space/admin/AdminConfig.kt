@@ -25,6 +25,8 @@ object AdminConfig {
         .define("survival.enableAdvancedThermalSystem", true)
     val radiationEnabled = server.comment("Enable/Disable solar radiation system.").translation("config.bisquitspace.survival.enableRadiationSystem")
         .define("survival.enableRadiationSystem", true)
+    val enableOxygenForPlantsAndFoods = server.comment("Require oxygen for plants and ordinary foods in space.").translation("config.bisquitspace.oxygen.enableOxygenForPlantsAndFoods")
+        .define("oxygen.enableOxygenForPlantsAndFoods", true)
     val pressureEnabled = server.comment("Enable/Disable atmosphere pressure system.").translation("config.bisquitspace.survival.enablePressureSystem")
         .define("survival.enablePressureSystem", true)
     val oxygenRecharge = server.comment("Amount recharge per tick for Oxygen Tank Tier EPP").translation("config.bisquitspace.oxygen.rechargeOxygenTankTierEPP")

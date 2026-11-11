@@ -6,6 +6,7 @@ import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.Vec3
 import java.util.WeakHashMap
@@ -124,10 +125,22 @@ object RoomSealing {
     fun clear(level: Level) { if (!level.isClientSide) levels.remove(level) }
 
     fun airAt(level: Level, pos: Vec3): Air {
-        val blockPos = BlockPos.containing(pos)
-        if (!level.hasChunkAt(blockPos)) return Air.NONE
-        val state = level.getBlockState(blockPos)
-        return if (state.block !is OxygenAirBlock) Air.NONE else if (state.getValue(OxygenAirBlock.THERMAL)) Air.CONDITIONED else Air.BREATHABLE
+        val queue = ArrayDeque<Pair<BlockPos, Int>>()
+        queue.add(BlockPos.containing(pos) to 0)
+        val checked = hashSetOf<BlockPos>()
+        var air = Air.NONE
+        while (queue.isNotEmpty()) {
+            val (blockPos, distance) = queue.removeFirst()
+            if (!checked.add(blockPos) || !level.hasChunkAt(blockPos)) continue
+            val state = level.getBlockState(blockPos)
+            if (state.block is OxygenAirBlock) {
+                air = maxOf(air, if (state.getValue(OxygenAirBlock.THERMAL)) Air.CONDITIONED else Air.BREATHABLE)
+                continue
+            }
+            if (state.isAir || state.block is LiquidBlock || distance >= 5) continue
+            for (side in Direction.entries) if (!SealableBlocks.seals(level, blockPos, side)) queue.add(blockPos.relative(side) to distance + 1)
+        }
+        return air
     }
 
     private fun index(state: Rooms, room: SealedRoom) {
@@ -190,8 +203,12 @@ object RoomSealing {
             if (SealableBlocks.seals(level, pos, direction)) return false
             val next = pos.relative(direction)
             if (next in checked) return false
-            if (level.isOutsideBuildHeight(next) || !level.worldBorder.isWithinBounds(next) || !level.hasChunkAt(next)) {
+            if (level.isOutsideBuildHeight(next) || next.x !in -30000000 until 30000000 || next.z !in -30000000 until 30000000) {
                 failed = true
+                return false
+            }
+            if (!level.hasChunkAt(next)) {
+                checked.add(next)
                 return false
             }
             val block = level.getBlockState(next)

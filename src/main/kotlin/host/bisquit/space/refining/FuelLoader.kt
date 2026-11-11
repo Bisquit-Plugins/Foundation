@@ -13,29 +13,45 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
 class FuelLoader(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.FUEL_LOADER.get(), pos, state, 30) {
-    override val energyInput = Face.LEFT
+    private var sideConfiguration by saved(0)
+    override val energyInput get() = Face.HORIZONTAL_PAIRS[sideConfiguration].first
     override val fluidTank = tank(12000, ::isFuel)
-    override val fluidInputs = setOf(Face.RIGHT)
+    override val fluidInputs get() = setOf(Face.HORIZONTAL_PAIRS[sideConfiguration].second)
     override val inventory = slots(batterySlot(1), fluidContainer(::isFuel))
     override val menuType = RefiningMachines.LOADER_MENU
     var loadedFuel by saved(false)
+    private var attached: BlockPos? = null
+
+    override fun cyclePowerSides() {
+        sideConfiguration = (sideConfiguration + 1) % Face.HORIZONTAL_PAIRS.size
+        level?.invalidateCapabilities(blockPos)
+        level?.sendBlockUpdated(blockPos, blockState, blockState, 2)
+    }
 
     private fun receiver(): IFluidHandler? {
+        val world = level ?: return null
+        val target = attached ?: return null
+        return if (world.hasChunkAt(target)) world.getCapability(Capabilities.FluidHandler.BLOCK, target, null) else null
+    }
+
+    private fun findReceiver(): BlockPos? {
         val world = level ?: return null
         for (side in Direction.entries) {
             val pos = worldPosition.relative(side)
             if (!world.hasChunkAt(pos)) continue
             val pad = PadKind.padAt(world, pos)?.second ?: pos.takeIf { world.getBlockState(it).block is BuggyFuelingPad } ?: continue
-            val handler = world.getCapability(Capabilities.FluidHandler.BLOCK, pad, side.opposite) ?: continue
-            if (handler.fill(fluidTank.drain(2, FluidAction.SIMULATE), FluidAction.SIMULATE) > 0) return handler
+            if (world.getCapability(Capabilities.FluidHandler.BLOCK, pad, side.opposite) == null) continue
+            return pad
         }
         return null
     }
 
     override fun canProcess() = !disabled && !fluidTank.isEmpty && receiver() != null
+    override fun shouldUseEnergy() = !disabled && !fluidTank.isEmpty && loadedFuel
 
     override fun tick() {
         emptyContainer(1, fluidTank)
+        if (ticks % 100 == 0L) attached = findReceiver()
         loadedFuel = false
         if (disabled || !hasEnoughEnergyToRun) return
         val handler = receiver() ?: return
