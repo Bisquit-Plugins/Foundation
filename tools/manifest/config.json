@@ -8,9 +8,9 @@
     "The miner count integration was explicitly authorized: admin stores a persistent adjustment; MinerOwnerData.count reads it without modifying miner records."
   ],
   "counts": {
-    "ported": 54,
     "obsolete": 158,
-    "blocked": 24
+    "ported": 58,
+    "blocked": 20
   },
   "remaining_options_triage": {
     "total": 133,
@@ -2695,17 +2695,16 @@
       "default_expression": "true",
       "description": "Enable/Disable extra weather on celestial bodies (Dust Storm, Meteoric Rain, etc).",
       "language_key": "gc.configgui.enableExtraWeatherOnBodies",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceWeatherRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/weather/WeatherConfig.kt",
+        "symbol": "enableExtraWeatherOnBodies"
       },
-      "reason": "Storm simulation belongs to the weather agent.",
+      "reason": "Defined and read by the weather feature.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/ceres/dimension/WorldProviderCeres.java:191:\t\tif(GSConfigCore.enableExtraWeatherOnBodies)"
-      ],
-      "blocked_system": "weather"
+      ]
     },
     {
       "source": "GSConfigCore",
@@ -5210,18 +5209,17 @@
       "default_expression": "true",
       "description": "Enable/Disable damage from weather (acid_rain, dust_storm, etc).",
       "language_key": "ac.configgui.enableWeatherDamage",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceWeatherRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/weather/WeatherConfig.kt",
+        "symbol": "enableWeatherDamage"
       },
-      "reason": "Weather damage belongs to the weather agent.",
+      "reason": "Defined and read by the weather feature.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/event/AsmodeusEvent.java:265:\t\t\t\tif (AsmodeusConfig.enableWeatherDamage && flag)\r",
         "GalaxySpace/src/main/java/galaxyspace/core/events/GSEventHandler.java:665:            if (AsmodeusConfig.enableWeatherDamage && world.getTotalWorldTime() % 15 == 0 && !this.getProtectArmor(player) && world.provider instanceof WorldProviderTitan && world.isRaining()) {"
-      ],
-      "blocked_system": "weather"
+      ]
     },
     {
       "source": "AsmodeusConfig",
@@ -5263,17 +5261,16 @@
       "default_expression": "stormDamageRate",
       "description": "Damage rate for duststorms on celestial bodies.",
       "language_key": "ac.configgui.stormDamageRate",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceWeatherRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/weather/WeatherConfig.kt",
+        "symbol": "stormDamageRate"
       },
-      "reason": "Dust-storm damage belongs to the weather agent.",
+      "reason": "Defined and read by the weather feature.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/event/AsmodeusEvent.java:266:\t\t\t\t\tliving.attackEntityFrom(DamageSource.CACTUS, 0.5F * AsmodeusConfig.stormDamageRate);"
-      ],
-      "blocked_system": "weather"
+      ]
     },
     {
       "source": "AsmodeusConfig",
@@ -5287,17 +5284,16 @@
       "default_expression": "toxicRainDamageRate",
       "description": "Damage rate for toxic rain on celestial bodies.",
       "language_key": "ac.configgui.toxicRainDamageRate",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceWeatherRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/weather/WeatherConfig.kt",
+        "symbol": "toxicRainDamageRate"
       },
-      "reason": "GalaxySpace GSEventHandler uses this Asmodeus option for toxic-rain damage. Weather damage is owned by the weather agent and is excluded from this task.",
+      "reason": "Defined and read by the weather feature.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/core/events/GSEventHandler.java:673:                if (flag) player.attackEntityFrom(GSDamageSource.acid, 0.5F * AsmodeusConfig.toxicRainDamageRate);"
-      ],
-      "blocked_system": "weather"
+      ]
     },
     {
       "source": "AsmodeusConfig",
