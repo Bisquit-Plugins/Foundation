@@ -2445,19 +2445,18 @@
       "default_expression": "true",
       "description": "Enable/Disable the need oxygen for plants and foods.",
       "language_key": "gc.configgui.enableOxygenForPlantsAndFoods",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/oxygen/Breathability.kt",
-        "symbol": "isBreathable"
+        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "symbol": "enableOxygenForPlantsAndFoods"
       },
-      "reason": "Vacuum plant growth, plant decay and food-use hooks do not exist. Adding them would introduce new default behavior.",
+      "reason": "Plant decay and ordinary food interaction rules are implemented in survival/PlantFoodRules.kt.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/core/events/GSEventHandler.java:313:                if (!GSConfigCore.enableOxygenForPlantsAndFoods) return;",
         "GalaxySpace/src/main/java/galaxyspace/core/events/GSEventHandler.java:387:                if (!OxygenUtil.isAABBInBreathableAirBlock(e.world, bb, thermal_check) && GSConfigCore.enableOxygenForPlantsAndFoods) {",
         "GalaxySpace/src/main/java/galaxyspace/core/events/GSEventHandler.java:561:        if (!world.isRemote && GSConfigCore.enableOxygenForPlantsAndFoods && !player.capabilities.isCreativeMode) {"
-      ],
-      "blocked_system": "oxygen plant and food rules"
+      ]
     },
     {
       "source": "GSConfigCore",

@@ -27,6 +27,36 @@ import kotlin.math.abs
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object SurvivalGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun vacuumFoodRequiresAirExceptForSpaceFood(helper: GameTestHelper) {
+        val player = player(helper)
+        val apple = ItemStack(net.minecraft.world.item.Items.APPLE)
+        helper.assertTrue(host.bisquit.space.survival.PlantFoodRules.foodBlocked(player, apple, testEnvironment()), "Ordinary food must fail in vacuum")
+        helper.assertFalse(host.bisquit.space.survival.PlantFoodRules.foodBlocked(player, stack("dehydrated_apple"), testEnvironment()), "Galacticraft food must remain usable in vacuum")
+        withSource(BreathableSource { _, _ -> Air.BREATHABLE }) {
+            helper.assertFalse(host.bisquit.space.survival.PlantFoodRules.foodBlocked(player, apple, testEnvironment()), "Sourced air must permit ordinary food")
+        }
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun extremePlantsRequireConditionedAir(helper: GameTestHelper) {
+        val pos = net.minecraft.core.BlockPos(5, 2, 5)
+        helper.setBlock(pos, net.minecraft.world.level.block.Blocks.OAK_LEAVES)
+        withSource(BreathableSource { _, _ -> Air.BREATHABLE }) {
+            host.bisquit.space.survival.PlantFoodRules.decayPlant(helper.level, helper.absolutePos(pos), true)
+        }
+        helper.assertTrue(helper.getBlockState(pos).`is`(BuiltInRegistries.BLOCK.get(BisquitSpace.id("dry_leaves"))), "Ordinary oxygen must not protect leaves in extreme temperatures")
+        helper.setBlock(pos, net.minecraft.world.level.block.Blocks.OAK_LEAVES)
+        withSource(BreathableSource { _, _ -> Air.CONDITIONED }) {
+            host.bisquit.space.survival.PlantFoodRules.decayPlant(helper.level, helper.absolutePos(pos), true)
+        }
+        helper.assertTrue(helper.getBlockState(pos).`is`(net.minecraft.world.level.block.Blocks.OAK_LEAVES), "Conditioned oxygen must preserve leaves")
+        helper.succeed()
+    }
+
     private val TIER_1 = listOf("thermal_padding_helmet", "thermal_padding_chestplate", "thermal_padding_leggings", "thermal_padding_boots")
     private val TIER_2 = listOf("isothermal_helmet", "isothermal_chestplate", "isothermal_leggings", "isothermal_boots")
     private val PADDING = listOf(GearSlot.THERMAL_HELMET, GearSlot.THERMAL_CHESTPLATE, GearSlot.THERMAL_LEGGINGS, GearSlot.THERMAL_BOOTS)
@@ -96,10 +126,11 @@ object SurvivalGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun radiationNeedsARadiationProofSuit(helper: GameTestHelper) {
+    fun galaxySpaceCancelsRadiationForNonAndroidPlayers(helper: GameTestHelper) {
         val sunny = testEnvironment(breathable = true, radiation = true)
         val exposed = irradiated(helper).also { it.live(sunny, 20) }
-        helper.assertTrue(exposed.hasEffect(SurvivalFeature.radiation), "An unprotected player must get radiation sickness")
+        helper.assertFalse(exposed.hasEffect(SurvivalFeature.radiation), "GalaxySpace cancels radiation exposure for non-android players")
+        helper.assertTrue(exposed.getData(SurvivalFeature.state).radiation == 56, "Cancelled exposure must leave radiation level unchanged")
         val suited = irradiated(helper)
         listOf(EquipmentSlot.HEAD to "space_suit_light_head", EquipmentSlot.CHEST to "space_suit_light_chest",
             EquipmentSlot.LEGS to "space_suit_light_legs", EquipmentSlot.FEET to "space_suit_light_feet",

@@ -18,9 +18,9 @@ import net.minecraft.world.item.ItemStack
 internal object PressureRules {
     const val INTERVAL = 50
 
-    /** Above 10 atmospheres unprotected players get dizzy, above 25 slow, above 35 blind, and above 45 crushed. */
-    fun tick(player: Player, environment: Environment?) {
-        if (!AdminConfig.pressureEnabled.get() || environment == null || player.tickCount % INTERVAL != 0 || exempt(player) || protectedFromPressure(player)) return
+    /** GalaxySpace cancels non-android exposure. Matter Overdrive compatibility is absent, so exposure defaults to cancelled. */
+    fun tick(player: Player, environment: Environment?, cancelled: Boolean = true) {
+        if (cancelled || !AdminConfig.pressureEnabled.get() || environment == null || player.tickCount % INTERVAL != 0 || exempt(player) || protectedFromPressure(player)) return
         val pressure = environment.atmosphere.pressure
         if (pressure > 10) player.addEffect(MobEffectInstance(MobEffects.CONFUSION, 200))
         if (pressure > 35) player.addEffect(MobEffectInstance(MobEffects.BLINDNESS, 200))
@@ -36,22 +36,18 @@ internal object RadiationRules {
     const val WARNING = 45
     private const val DECAY_INTERVAL = 600
 
-    /**
-     * Under a radiating sun the level climbs by one every [INTERVAL] ticks while the player stands in
-     * daylight, and settles back to [WARNING] in the shade. Above [SICKNESS] the player gets radiation
-     * sickness. Elsewhere the level decays by one every [DECAY_INTERVAL] ticks.
-     */
-    fun tick(player: Player, environment: Environment?, state: SurvivalState): SurvivalState {
-        if (!AdminConfig.radiationEnabled.get() || environment == null || exempt(player)) return state
+    /** Cancelled exposure still permits the legacy decay outside radiating bodies; full protective armor cures sickness. */
+    fun tick(player: Player, environment: Environment?, state: SurvivalState, cancelled: Boolean = true): SurvivalState {
+        if (environment == null || exempt(player)) return state
         val radiation = state.radiation
         if (!environment.radiation || player.level().celestialBody?.key() == CelestialBodies.MOON && !AdminConfig.enableSolarRadiationOnMoon.get()) {
             return if (radiation > 0 && player.tickCount % DECAY_INTERVAL == 0) state.copy(radiation = radiation - 1) else state
         }
-        if (Protection.lifeSupported(player)) return state
-        if (Protection.wearsFullSet(player, Protection.RADIATION_PROOF) || isRadiationShielded(player.level(), player.blockPosition())) {
+        if (Protection.wearsFullSet(player, Protection.RADIATION_PROOF)) {
             player.removeEffect(SurvivalFeature.radiation)
             return state
         }
+        if (cancelled || !AdminConfig.radiationEnabled.get() || Protection.lifeSupported(player) || isRadiationShielded(player.level(), player.blockPosition())) return state
         if (player.tickCount % INTERVAL != 0) return state
         val level = player.level()
         val next = when {
@@ -72,12 +68,13 @@ internal object CorrosionRules {
      * controller. Temporary controllers last [SurvivalFeature.SHIELD_SECONDS] seconds of corrosion.
      */
     fun tick(player: Player, environment: Environment?) {
-        if (environment?.atmosphere?.corrosive != true || player.tickCount % INTERVAL != 0) return
+        if (environment?.atmosphere?.corrosive != true) return
         val shield = gear(player)[GearSlot.SHIELD_CONTROLLER]
         if (!shield.isEmpty) {
             if (shield.`is`(Protection.TEMPORARY_SHIELD) && !player.isCreative) wearDown(player, shield)
             return
         }
+        if (player.tickCount % INTERVAL != 0) return
         EquipmentSlot.entries.filter { it.type == EquipmentSlot.Type.HUMANOID_ARMOR }.forEach { slot ->
             val armor = player.getItemBySlot(slot)
             if (armor.item is ArmorItem && !armor.`is`(Protection.CORROSION_RESISTANT)) armor.hurtAndBreak(1, player, slot)
@@ -85,9 +82,13 @@ internal object CorrosionRules {
     }
 
     private fun wearDown(player: Player, shield: ItemStack) {
-        val seconds = shield.getOrDefault(SurvivalFeature.shieldTime, SurvivalFeature.SHIELD_SECONDS)
+        val seconds = shield.get(SurvivalFeature.shieldTime)
+        if (seconds == null) {
+            shield.set(SurvivalFeature.shieldTime, SurvivalFeature.SHIELD_SECONDS)
+            return
+        }
         if (seconds > 0) {
-            shield.set(SurvivalFeature.shieldTime, seconds - 1)
+            if (player.tickCount % INTERVAL == 0) shield.set(SurvivalFeature.shieldTime, seconds - 1)
         } else {
             shield.shrink(1)
             player.sendSystemMessage(Component.translatable("message.bisquitspace.shield_broken").withStyle(ChatFormatting.DARK_RED))

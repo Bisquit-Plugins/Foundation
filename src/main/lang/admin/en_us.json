@@ -1,4 +1,7 @@
 {
+  "config.bisquitspace.oxygen.enableOxygenForPlantsAndFoods": "Oxygen for plants and foods",
+  "config.bisquitspace.oxygen.enableOxygenForPlantsAndFoods.tooltip": "Require oxygen for plants and ordinary foods in space.",
+  "message.bisquitspace.food_needs_oxygen": "You need oxygen to eat this food.",
   "command.gcastrominer.count": "The Astro Miner count for player %s is %s",
   "commands.bisquitspace.destination_unavailable": "Celestial body %s has no available destination.",
   "commands.bisquitspace.gear_clear": "[GCInv] Cleared GC inventory slots of %s",

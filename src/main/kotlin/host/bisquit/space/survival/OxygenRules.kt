@@ -9,6 +9,7 @@ import host.bisquit.space.space.Environment
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
 
 internal object OxygenRules {
     const val DRAIN_INTERVAL = 9
@@ -26,18 +27,19 @@ internal object OxygenRules {
         val level = player.level()
         val gear = gear(player)
         val tanks = listOf(gear[GearSlot.LEFT_TANK], gear[GearSlot.RIGHT_TANK])
+        val cooldown = (state.nextSuffocation - 1).coerceAtLeast(0)
         val atmosphere = Breathability.atmosphereBreathable(level, player.eyePosition, environment)
-        if ((atmosphere || air != Air.NONE) && player.tickCount % RECHARGE_INTERVAL == 0) tanks.forEach(::recharge)
+        if ((level.dimension() == Level.OVERWORLD || air != Air.NONE) && player.tickCount % RECHARGE_INTERVAL == 0) tanks.forEach(::recharge)
 
         val exempt = player.isCreative || player.isSpectator || Protection.lifeSupported(player)
-        if (atmosphere || exempt) return state.copy(oxygenValid = true, suffocationHits = 0)
+        if (atmosphere || exempt) return state.copy(oxygenValid = true, suffocationHits = 0, nextSuffocation = cooldown)
         if (air == Air.NONE && (player.tickCount - 1) % DRAIN_INTERVAL == 0) tanks.firstOrNull(Protection::hasOxygen)?.let(::drain)
 
-        val valid = air != Air.NONE || !gear[GearSlot.MASK].isEmpty && !gear[GearSlot.GEAR].isEmpty && tanks.any(Protection::hasOxygen)
-        if (valid) return state.copy(oxygenValid = true, suffocationHits = 0)
-        if (level.gameTime < state.nextSuffocation) return state.copy(oxygenValid = false)
+        val valid = if (player.onClimbable()) state.oxygenValid else air != Air.NONE || !gear[GearSlot.MASK].isEmpty && !gear[GearSlot.GEAR].isEmpty && tanks.any(Protection::hasOxygen)
+        if (valid) return state.copy(oxygenValid = true, suffocationHits = 0, nextSuffocation = cooldown)
+        if (cooldown > 0) return state.copy(oxygenValid = false, nextSuffocation = cooldown)
         player.hurt(HazardDamage.OXYGEN_SUFFOCATION, SUFFOCATION_DAMAGE * (2 + state.suffocationHits) / 2)
-        return state.copy(oxygenValid = false, nextSuffocation = level.gameTime + SUFFOCATION_INTERVAL,
+        return state.copy(oxygenValid = false, nextSuffocation = SUFFOCATION_INTERVAL.toLong(),
             suffocationHits = if (AdminConfig.hardMode.get()) state.suffocationHits + 1 else 0)
     }
 

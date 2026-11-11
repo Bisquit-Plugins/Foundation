@@ -10,7 +10,7 @@ import net.minecraft.network.codec.StreamCodec
 /**
  * What the environment has done to a player so far, synced to that player for the HUD.
  * [thermalLevel] runs from -22 (frozen) to 22 (overheated); [radiation] from 0 to 58.
- * [nextSuffocation] is the game time of the next possible suffocation damage, so relogging does not reset it.
+ * [nextSuffocation] counts player ticks until the next possible suffocation damage and pauses while offline.
  * [air] is what breathable sources provide at the player's eyes.
  */
 data class SurvivalState(

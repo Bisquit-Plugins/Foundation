@@ -53,10 +53,14 @@ object SurvivalFeature : Feature {
         attachments.register(modBus)
         effects.register(modBus)
         components.register(modBus)
+        PlantFoodRules.register()
         modBus.addListener { event: RegisterDataMapTypesEvent -> event.register(Protection.THERMAL_PADDING) }
         NeoForge.EVENT_BUS.addListener { event: PlayerTickEvent.Post ->
             val player = event.entity
-            if (!player.level().isClientSide && player.isAlive) tick(player, player.level().environment)
+            if (!player.level().isClientSide && player.isAlive) {
+                tick(player, player.level().environment)
+                PlantFoodRules.tickPlants(player, player.level().environment)
+            }
         }
         NeoForge.EVENT_BUS.addListener { event: EntityTickEvent.Post ->
             val entity = event.entity
@@ -68,7 +72,7 @@ object SurvivalFeature : Feature {
     /** Runs one tick of every survival rule for a player in [environment]. */
     fun tick(player: Player, environment: Environment?) {
         val before = player.getData(state)
-        val air = Breathability.sourcedAir(player.level(), player.eyePosition)
+        val air = Breathability.sourcedAir(player.level(), headBounds(player))
         var after = ThermalRules.tick(player, environment, air, before.copy(air = air))
         after = OxygenRules.tick(player, environment, air, after)
         CorrosionRules.tick(player, environment)
