@@ -54,6 +54,7 @@ enum class Face {
  * - a source sets [energyOutput]; whatever it holds is pushed out of that side each tick, up to `energy.maxExtract`.
  * - a fluid machine sets `override val fluidTank = tank(capacity) { accepts(it) }`, [fluidInputs] and [fluidOutputs].
  *   The tank is saved and synced to menus. [fluidOutputRate] optionally pushes fluid into adjacent handlers each tick.
+ *   Machines with several tanks override [fluidPorts], listing each [MachineFluidPort] in a stable order.
  */
 abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) : BlockEntity(type, pos, state), MenuProvider {
     open val inventory: MachineInventory? = null
@@ -69,6 +70,8 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     open val fluidInputs: Set<Face> = emptySet()
     open val fluidOutputs: Set<Face> = emptySet()
     open val fluidOutputRate: Int = 0
+    open val fluidPorts: List<MachineFluidPort>
+        get() = listOfNotNull(fluidTank?.let { MachineFluidPort(it, fluidInputs, fluidOutputs, fluidOutputRate) })
 
     internal val fields = mutableListOf<MachineField<*>>()
     var disabled by saved(false)
@@ -109,11 +112,18 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         MachineTank(capacity, accepts, ::setChanged)
 
     fun fluidsFor(side: Direction?): IFluidHandler? {
-        val tank = fluidTank ?: return null
-        if (side == null) return tank
-        val input = fluidInputs.any { it.of(facing) == side }
-        val output = fluidOutputs.any { it.of(facing) == side }
-        return if (input || output) tank.view(input, output) else null
+        val views = fluidPorts.mapNotNull { port ->
+            if (side == null) port.tank else {
+                val input = port.inputs.any { it.of(facing) == side }
+                val output = port.outputs.any { it.of(facing) == side }
+                if (input || output) port.tank.view(input, output) else null
+            }
+        }
+        return when (views.size) {
+            0 -> null
+            1 -> views.single()
+            else -> MachineFluidHandler(views)
+        }
     }
 
     protected open fun shouldUseEnergy() = false
@@ -157,17 +167,19 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     }
 
     private fun pushFluid() {
-        val tank = fluidTank ?: return
         val world = level as? ServerLevel ?: return
-        if (fluidOutputRate <= 0 || tank.isEmpty) return
-        for (face in fluidOutputs) {
-            val side = face.of(facing)
-            val pos = worldPosition.relative(side)
-            if (!world.hasChunkAt(pos)) continue
-            val receiver = world.getCapability(Capabilities.FluidHandler.BLOCK, pos, side.opposite) ?: continue
-            val offer = tank.drain(fluidOutputRate, FluidAction.SIMULATE)
-            val accepted = receiver.fill(offer, FluidAction.EXECUTE)
-            tank.drain(accepted, FluidAction.EXECUTE)
+        for (port in fluidPorts) {
+            val tank = port.tank
+            if (port.outputRate <= 0 || tank.isEmpty) continue
+            for (face in port.outputs) {
+                val side = face.of(facing)
+                val pos = worldPosition.relative(side)
+                if (!world.hasChunkAt(pos)) continue
+                val receiver = world.getCapability(Capabilities.FluidHandler.BLOCK, pos, side.opposite) ?: continue
+                val offer = tank.drain(port.outputRate, FluidAction.SIMULATE)
+                val accepted = receiver.fill(offer, FluidAction.EXECUTE)
+                tank.drain(accepted, FluidAction.EXECUTE)
+            }
         }
     }
 
@@ -231,14 +243,14 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         super.saveAdditional(tag, registries)
         inventory?.let { tag.put("Items", it.serializeNBT(registries)) }
         energy?.let { tag.putInt("Energy", it.stored) }
-        fluidTank?.let { tag.put("Tank", it.writeToNBT(registries, CompoundTag())) }
+        fluidPorts.forEachIndexed { index, port -> tag.put(if (index == 0) "Tank" else "Tank$index", port.tank.writeToNBT(registries, CompoundTag())) }
         fields.forEach { it.save(tag) }
     }
 
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
         inventory?.deserializeNBT(registries, tag.getCompound("Items"))
-        fluidTank?.readFromNBT(registries, tag.getCompound("Tank"))
+        fluidPorts.forEachIndexed { index, port -> port.tank.readFromNBT(registries, tag.getCompound(if (index == 0) "Tank" else "Tank$index")) }
         energy?.let {
             it.stored = tag.getInt("Energy")
             lastEnergy = it.stored

@@ -34,13 +34,13 @@ class MachineMenuType<T : MachineBlockEntity>(private val machineClass: Class<T>
 /**
  * The menu of every machine. Its layout lambda places machine slots and the player inventory; shift-click then moves
  * machine items to the player, and player items into the first machine slots whose [MachineSlot.mayPlace] accepts
- * them. The machine's saved fields, energy and full fluid stack are synced to the client copy of [machine], which the screen reads.
+ * them. The machine's saved fields, energy and every tank's full fluid stack are synced to the client copy of [machine], which the screen reads.
  */
 class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val playerInventory: Inventory, val machine: T) :
     AbstractContainerMenu(type.get(), id) {
     private val machineSlots = mutableListOf<Int>()
     private var playerSlots = IntRange.EMPTY
-    private var lastFluid: FluidStack? = null
+    private val lastFluids = mutableMapOf<Int, FluidStack>()
 
     init {
         type.layout(this)
@@ -113,11 +113,14 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
 
     override fun broadcastChanges() {
         super.broadcastChanges()
-        val tank = machine.fluidTank ?: return
         val player = playerInventory.player as? ServerPlayer ?: return
-        if (lastFluid?.let { FluidStack.matches(it, tank.fluid) } == true) return
-        lastFluid = tank.fluid.copy()
-        PacketDistributor.sendToPlayer(player, MachineTankPayload(containerId, tank.fluid.copy()))
+        machine.fluidPorts.forEachIndexed { index, port ->
+            val fluid = port.tank.fluid
+            if (lastFluids[index]?.let { FluidStack.matches(it, fluid) } != true) {
+                lastFluids[index] = fluid.copy()
+                PacketDistributor.sendToPlayer(player, MachineTankPayload(containerId, index, fluid.copy()))
+            }
+        }
     }
 
     override fun clickMenuButton(player: Player, id: Int): Boolean {

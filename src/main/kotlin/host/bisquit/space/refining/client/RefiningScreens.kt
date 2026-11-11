@@ -1,0 +1,168 @@
+package host.bisquit.space.refining.client
+
+import host.bisquit.space.machine.MachineMenu
+import host.bisquit.space.machine.client.MachineScreen
+import host.bisquit.space.machine.client.ScreenElement
+import host.bisquit.space.machine.client.guiTexture
+import host.bisquit.space.machine.gui
+import host.bisquit.space.refining.FluidMachine
+import host.bisquit.space.refining.FuelLoader
+import host.bisquit.space.refining.GasLiquefier
+import host.bisquit.space.refining.MethaneSynthesizer
+import host.bisquit.space.refining.Refinery
+import host.bisquit.space.refining.RefiningControl
+import host.bisquit.space.refining.Terraformer
+import host.bisquit.space.refining.WaterElectrolyzer
+import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.components.Button
+import net.minecraft.network.chat.Component
+import net.minecraft.world.entity.player.Inventory
+import net.neoforged.neoforge.network.PacketDistributor
+
+abstract class ProcessingScreen<T : FluidMachine>(menu: MachineMenu<T>, inventory: Inventory, title: Component, texture: String) :
+    MachineScreen<T>(menu, inventory, title, guiTexture(texture), 168) {
+    init { inventoryLabelY = 75 }
+
+    protected fun status(graphics: GuiGraphics, value: Component, x: Int = 56, valueX: Int = x + 6, valueY: Int = 60) {
+        graphics.text(gui("refining.status").append(":"), x, 50)
+        graphics.text(value, valueX, valueY)
+    }
+}
+
+class RefineryScreen(menu: MachineMenu<Refinery>, inventory: Inventory, title: Component) :
+    ProcessingScreen<Refinery>(menu, inventory, title, "refinery") {
+    init {
+        fluidGauge(7, 28, 16, 38, machine.oilTank)
+        fluidGauge(153, 28, 16, 38, machine.fuelTank)
+        batteryInfo(38, 51)
+        energyGauge(63, 17, 176, 38, 49, 16, 208, 0)
+        disableButton(49, 28) { gui(if (machine.disabled) "refining.refine" else "refining.stop_refining") }
+        info(152, 6, 18, 18) { listOf(gui("refining.fuel_output.0"), gui("refining.fuel_output.1"), gui("refining.fuel_output.2")) }
+    }
+    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+        graphics.centered(title, imageWidth / 2, 5)
+        graphics.text(playerInventoryTitle, 8, inventoryLabelY)
+        status(graphics, machine.refiningStatus(), 60, 60, 61)
+    }
+}
+
+class FuelLoaderScreen(menu: MachineMenu<FuelLoader>, inventory: Inventory, title: Component) :
+    MachineScreen<FuelLoader>(menu, inventory, title, guiTexture("fuel_loader"), 180) {
+    init {
+        inventoryLabelY = 78
+        add(object : ScreenElement {
+            override fun draw(graphics: GuiGraphics, texture: net.minecraft.resources.ResourceLocation, left: Int, top: Int) {
+                graphics.blit(texture, left, top + 5, 0, 0, 176, 181)
+            }
+        })
+        fluidGauge(7, 33, 16, 38)
+        batteryInfo(51, 55)
+        energyGauge(113, 66, 192, 0, 99, 65, 192, 7)
+        disableButton(90, 41) { gui(if (machine.disabled) "refining.load_fuel" else "refining.stop_loading") }
+    }
+    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+        graphics.text(title, 60, 10)
+        graphics.text(gui("refining.status").append(": ").append(machine.loadingStatus()), 28, 22)
+        graphics.text(playerInventoryTitle, 8, inventoryLabelY)
+    }
+}
+
+class LiquefierScreen(menu: MachineMenu<GasLiquefier>, inventory: Inventory, title: Component) :
+    ProcessingScreen<GasLiquefier>(menu, inventory, title, "gas_liquefier") {
+    init {
+        fluidGauge(7, 28, 16, 38, machine.gasTank)
+        fluidGauge(132, 28, 16, 38, machine.liquidTank)
+        fluidGauge(153, 28, 16, 38, machine.liquidTank2)
+        batteryInfo(34, 50)
+        energyGauge(42, 17, 176, 38, 28, 16, 208, 0)
+        disableButton(39, 28) { gui(if (machine.disabled) "refining.liquefy" else "refining.stop_liquefying") }
+        info(6, 6, 18, 18) { legacyLines("gas_input.0", "gas_input.1") }
+        info(131, 6, 39, 18) { listOf(gui("refining.liquid_output")) }
+    }
+    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+        graphics.text(title, 40, 5)
+        graphics.text(playerInventoryTitle, 8, inventoryLabelY)
+        status(graphics, machine.liquefyingStatus())
+    }
+}
+
+class SynthesizerScreen(menu: MachineMenu<MethaneSynthesizer>, inventory: Inventory, title: Component) :
+    ProcessingScreen<MethaneSynthesizer>(menu, inventory, title, "methane_synthesizer") {
+    init {
+        fluidGauge(7, 28, 16, 38, machine.hydrogenTank)
+        fluidGauge(28, 28, 16, 20, machine.carbonDioxideTank)
+        fluidGauge(153, 28, 16, 38, machine.methaneTank)
+        batteryInfo(53, 53)
+        energyGauge(66, 17, 176, 38, 52, 16, 208, 0)
+        disableButton(60, 28) { gui(if (machine.disabled) "refining.liquefy" else "refining.stop_liquefying") }
+        info(27, 52, 18, 18) { listOf(gui("refining.carbon_slot")) }
+        info(6, 6, 18, 18) { listOf(gui("refining.hydrogen_input.0"), gui("refining.hydrogen_input.1")) }
+        info(27, 6, 18, 18) { listOf(Component.translatable("item.bisquitspace.atmospheric_valve")) }
+        info(152, 6, 18, 18) { listOf(gui("refining.methane_output")) }
+    }
+    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+        graphics.text(title, 47, 5)
+        graphics.text(playerInventoryTitle, 8, inventoryLabelY)
+        status(graphics, machine.synthesizingStatus(), 72, 75)
+    }
+}
+
+class ElectrolyzerScreen(menu: MachineMenu<WaterElectrolyzer>, inventory: Inventory, title: Component) :
+    ProcessingScreen<WaterElectrolyzer>(menu, inventory, title, "gas_liquefier") {
+    init {
+        fluidGauge(7, 28, 16, 38, machine.waterTank)
+        fluidGauge(132, 28, 16, 38, machine.oxygenTank)
+        fluidGauge(153, 28, 16, 38, machine.hydrogenTank)
+        batteryInfo(34, 50)
+        energyGauge(42, 17, 176, 38, 28, 16, 208, 0)
+        disableButton(39, 28) { gui(if (machine.disabled) "refining.liquefy" else "refining.stop_liquefying") }
+        info(6, 6, 18, 18) { listOf(gui("refining.water_bucket")) }
+    }
+    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+        graphics.text(title, 30, 5)
+        graphics.text(playerInventoryTitle, 8, inventoryLabelY)
+        status(graphics, machine.electrolyzingStatus())
+    }
+}
+
+private fun legacyLines(vararg keys: String) = keys.flatMap { key -> gui("refining.$key").string.split('$').map(Component::literal) }
+
+class TerraformerScreen(menu: MachineMenu<Terraformer>, inventory: Inventory, title: Component) :
+    MachineScreen<Terraformer>(menu, inventory, title, guiTexture("terraformer"), 237) {
+    private val controls = mutableListOf<Pair<Button, () -> Component>>()
+    init {
+        inventoryLabelY = 144
+        fluidGauge(56, 18, 39, 26)
+        gauge(45, 48, 176, 26, 54, 7) { machine.energy.stored.toFloat() / machine.energy.capacity }
+        info(44, 47, 56, 9) { energyTooltip(machine.energy) }
+        batteryInfo(25, 39)
+        info(85, 132, 85, 13) { listOf(gui("refining.show_bubble")) }
+    }
+
+    override fun init() {
+        super.init()
+        controls.clear()
+        fun button(option: Int, x: Int, y: Int, width: Int, height: Int, label: () -> Component) {
+            val button = addRenderableWidget(Button.builder(label()) {
+                PacketDistributor.sendToServer(RefiningControl(menu.containerId, option))
+            }.bounds(leftPos + x, topPos + y, width, height).build())
+            controls += button to label
+        }
+        button(0, 98, 85, 72, 20) { gui(if (machine.treesDisabled) "button.enable" else "button.disable").append(" ").append(gui("refining.trees")) }
+        button(1, 98, 109, 72, 20) { gui(if (machine.grassDisabled) "button.enable" else "button.disable").append(" ").append(gui("refining.grass")) }
+        button(2, 85, 132, 85, 13) {
+            gui("refining.bubble_visible").append(": ").append(Component.translatable(if (machine.bubbleVisible) "options.on" else "options.off"))
+        }
+    }
+
+    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+        controls.forEach { (button, label) -> button.message = label() }
+        super.render(graphics, mouseX, mouseY, partialTick)
+    }
+
+    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+        graphics.centered(title, imageWidth / 2, 5)
+        graphics.text(playerInventoryTitle, 8, inventoryLabelY)
+        graphics.drawWordWrap(font, machine.terraformingStatus(), 105, 24, imageWidth - 105, TEXT_COLOR)
+    }
+}

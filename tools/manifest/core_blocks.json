@@ -590,22 +590,14 @@
       "source": "galacticraftcore:refinery",
       "meta": 0,
       "class": "BlockRefinery",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "fuel_loader",
       "source": "galacticraftcore:fuel_loader",
       "meta": 0,
       "class": "BlockFuelLoader",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "cargo_loader",
