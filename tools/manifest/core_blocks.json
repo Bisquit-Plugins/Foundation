@@ -697,12 +697,7 @@
       "source": "galacticraftcore:parachest",
       "meta": 0,
       "class": "BlockParaChest",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "tier_1_treasure_chest",

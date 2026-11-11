@@ -1,0 +1,12 @@
+{
+  "entity.bisquitspace.entry_pod": "Посадкова капсула",
+  "entity.bisquitspace.lander": "Посадковий модуль",
+  "entity.bisquitspace.landing_balloons": "Посадочні балони",
+  "entity.bisquitspace.parachest": "Скриня з парашутом",
+  "entity.bisquitspace.venus_entry_pod": "Венеріанска посадкова капсула",
+  "gui.bisquitspace.lander.velocity": "Швидкість входження",
+  "gui.bisquitspace.lander.velocity_unit": "м/cек",
+  "gui.bisquitspace.lander.warning": "НЕБЕЗПЕКА!",
+  "gui.bisquitspace.lander.warning2": "Затисніть \"",
+  "gui.bisquitspace.lander.warning3": "\", щоб уповільнити падіння!"
+}

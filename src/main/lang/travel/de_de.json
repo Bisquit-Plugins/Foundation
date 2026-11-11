@@ -1,0 +1,12 @@
+{
+  "entity.bisquitspace.entry_pod": "Eintrittskapsel",
+  "entity.bisquitspace.lander": "Weltraum-Landekapsel",
+  "entity.bisquitspace.landing_balloons": "Landeballons",
+  "entity.bisquitspace.parachest": "Paratruhe",
+  "entity.bisquitspace.venus_entry_pod": "Venus Eintrittskapsel",
+  "gui.bisquitspace.lander.velocity": "Eintrittsgeschwindigkeit",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "WARNUNG!",
+  "gui.bisquitspace.lander.warning2": "Halte \"",
+  "gui.bisquitspace.lander.warning3": "\", um zu verlangsamen!"
+}

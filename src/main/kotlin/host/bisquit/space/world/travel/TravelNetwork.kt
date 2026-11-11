@@ -1,0 +1,28 @@
+package host.bisquit.space.world.travel
+
+import host.bisquit.space.BisquitSpace
+import io.netty.buffer.ByteBuf
+import net.minecraft.network.codec.ByteBufCodecs
+import net.minecraft.network.codec.StreamCodec
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload
+import net.minecraft.server.level.ServerPlayer
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
+
+/** The [LanderKey] bits a lander's rider holds, sent whenever they change. */
+data class LanderKeysPayload(val keys: Int) : CustomPacketPayload {
+    override fun type() = TYPE
+
+    companion object {
+        val TYPE = CustomPacketPayload.Type<LanderKeysPayload>(BisquitSpace.id("lander_keys"))
+        val CODEC: StreamCodec<ByteBuf, LanderKeysPayload> = ByteBufCodecs.VAR_INT.map(::LanderKeysPayload, LanderKeysPayload::keys)
+    }
+}
+
+internal object TravelNetwork {
+    fun register(event: RegisterPayloadHandlersEvent) {
+        event.registrar("1").playToServer(LanderKeysPayload.TYPE, LanderKeysPayload.CODEC) { payload, context ->
+            val player = context.player() as? ServerPlayer
+            (player?.vehicle as? Lander)?.keys = payload.keys
+        }
+    }
+}

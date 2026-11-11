@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.VertexFormat
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.client.gearOf
 import host.bisquit.space.space.celestialBody
+import host.bisquit.space.world.travel.Parachutes
 import net.minecraft.client.model.HumanoidModel
 import net.minecraft.client.model.PlayerModel
 import net.minecraft.client.model.geom.EntityModelSet
@@ -23,9 +24,7 @@ import net.minecraft.world.entity.player.Player
 import kotlin.math.cos
 import kotlin.math.sin
 
-fun isParachuteDeployed(player: Player) = parachuteColor(gearOf(player)[GearSlot.PARACHUTE]) != null &&
-    !player.onGround() && player.deltaMovement.y < 0 && !player.abilities.flying &&
-    !player.isFallFlying && !player.isPassenger
+fun isParachuteDeployed(player: Player) = Parachutes.deployed(player)
 
 internal abstract class GearLayer(renderer: PlayerRenderer) : RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>>(renderer) {
     final override fun render(

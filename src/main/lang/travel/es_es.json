@@ -1,0 +1,12 @@
+{
+  "entity.bisquitspace.entry_pod": "Cápsula de entrada",
+  "entity.bisquitspace.lander": "Aterrizador",
+  "entity.bisquitspace.landing_balloons": "Globos de aterrizaje",
+  "entity.bisquitspace.parachest": "Cofre-paraca",
+  "entity.bisquitspace.venus_entry_pod": "Cápsula de Entrada a Venus",
+  "gui.bisquitspace.lander.velocity": "Velocidad de Entrada",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "¡ALERTA!",
+  "gui.bisquitspace.lander.warning2": "¡Mantén \"",
+  "gui.bisquitspace.lander.warning3": "\" para desacelerar!"
+}

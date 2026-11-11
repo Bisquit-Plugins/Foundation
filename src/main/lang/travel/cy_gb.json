@@ -1,0 +1,11 @@
+{
+  "entity.bisquitspace.entry_pod": "Entry Pod ##NEEDS TRANSLATE##",
+  "entity.bisquitspace.lander": " Gofod Lander",
+  "entity.bisquitspace.landing_balloons": "Landing Balloons ##NEEDS TRANSLATE##",
+  "entity.bisquitspace.parachest": " Parachest",
+  "gui.bisquitspace.lander.velocity": " Cyflymder Mynediad",
+  "gui.bisquitspace.lander.velocity_unit": " m / s",
+  "gui.bisquitspace.lander.warning": " RHYBUDD !",
+  "gui.bisquitspace.lander.warning2": " Hold \"",
+  "gui.bisquitspace.lander.warning3": " \" i arafu i lawr !"
+}

@@ -1,0 +1,11 @@
+{
+  "entity.bisquitspace.entry_pod": "Kapsula za ulaz",
+  "entity.bisquitspace.lander": "Leszállóegység",
+  "entity.bisquitspace.landing_balloons": "Landing Balloons ##NEEDS TRANSLATE##",
+  "entity.bisquitspace.parachest": "Utánpótlásszállító-Láda",
+  "gui.bisquitspace.lander.velocity": "Érkezési sebesség:",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "VIGYÁZAT!",
+  "gui.bisquitspace.lander.warning2": "Nyomja le \"",
+  "gui.bisquitspace.lander.warning3": "\" -t a lelassuláshoz."
+}

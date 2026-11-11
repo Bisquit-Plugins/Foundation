@@ -55,13 +55,7 @@ object CoreMachines : ContentModule("core_machines") {
     val ADVANCED_SOLAR_PANEL = machine("advanced_solar_panel", metal(1f, 1.5f).noOcclusion())
     val COMPACT_NASA_WORKBENCH = machine("compact_nasa_workbench", metal(2.5f, 2.5f).noOcclusion())
 
-    val PARACHEST = block("parachest", Tab.MACHINES) {
-        ShapedFacingBlock(
-            Properties.of().mapColor(MapColor.WOOD).strength(3f).sound(SoundType.WOOD).noOcclusion(),
-            horizontalShapes(1.0, 0.0, 1.0, 15.0, 14.0, 15.0),
-            facesAway = true,
-        )
-    }.axe()
+    val PARACHEST = block("parachest", Tab.MACHINES) { host.bisquit.space.world.travel.ParachestBlock(Properties.of().mapColor(MapColor.WOOD).strength(3f).sound(SoundType.WOOD).noOcclusion()) }.axe()
     val TIER_1_TREASURE_CHEST = block("tier_1_treasure_chest", Tab.MACHINES) {
         ShapedFacingBlock(rock(100000f, 100000f).noOcclusion(), horizontalShapes(1.0, 0.0, 1.0, 15.0, 14.0, 15.0), facesAway = true)
     }.pickaxe()

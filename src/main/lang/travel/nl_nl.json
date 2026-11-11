@@ -1,0 +1,11 @@
+{
+  "entity.bisquitspace.entry_pod": "Astroïde Lander",
+  "entity.bisquitspace.lander": "Ruimte Lander",
+  "entity.bisquitspace.landing_balloons": "Landing Balonnen",
+  "entity.bisquitspace.parachest": "Parachute-kist",
+  "gui.bisquitspace.lander.velocity": "Binnenkomst Snelheid",
+  "gui.bisquitspace.lander.velocity_unit": "m/s",
+  "gui.bisquitspace.lander.warning": "WAARSCHUWING!",
+  "gui.bisquitspace.lander.warning2": "Houd \"",
+  "gui.bisquitspace.lander.warning3": "\" ingedrukt, om te remmen!"
+}

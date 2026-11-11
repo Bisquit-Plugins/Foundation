@@ -1,0 +1,6 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bisquitspace:models/obj/landing_balloon.obj",
+  "flip_v": true,
+  "automatic_culling": false
+}
