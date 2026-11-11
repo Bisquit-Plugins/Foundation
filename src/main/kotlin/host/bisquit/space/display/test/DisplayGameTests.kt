@@ -171,6 +171,7 @@ object DisplayGameTests {
         val zombie = helper.spawn(EntityType.ZOMBIE, pos.east(2))
         zombie.isNoAi = true
         zombie.setNoGravity(true)
+        zombie.isInvulnerable = true
         zombie.health = zombie.maxHealth / 2
         unit.link(zombie)
         val lines = TelemetryText.lines(unit.data)
