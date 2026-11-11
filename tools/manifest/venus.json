@@ -149,11 +149,7 @@
       "source": "galacticraftplanets:geothermal_generator",
       "meta": 0,
       "class": "BlockGeothermalGenerator",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "venus_crashed_probe",
@@ -180,21 +176,14 @@
       "source": "galacticraftplanets:solar_array_module",
       "meta": 0,
       "class": "BlockSolarArrayModule",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "solar_array_controller",
       "source": "galacticraftplanets:solar_array_controller",
       "meta": 0,
       "class": "BlockSolarArrayController",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "laser_turret",

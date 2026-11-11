@@ -49,48 +49,28 @@
       "source": "galaxyspace:wind_generator",
       "meta": 0,
       "class": "BlockWindGenerator",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "advanced_wind_generator",
       "source": "galaxyspace:adv_wind_generator",
       "meta": 0,
       "class": "BlockAdvWindGenerator",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "solar_wind_panel",
       "source": "galaxyspace:solarwind_panel",
       "meta": 0,
       "class": "BlockSolarWindPanel",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "modern_solar_panel",
       "source": "galaxyspace:modern_solarpanel",
       "meta": 0,
       "class": "BlockModernSolarPanel",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "universal_recycler",
@@ -208,11 +188,7 @@
       "source": "galaxyspace:panel_controller",
       "meta": 0,
       "class": "BlockPanelController",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "planet_shield",
@@ -274,18 +250,14 @@
       "source": "galaxyspace:single_solarpanel",
       "meta": 0,
       "class": "BlockSingleSolarPanel",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "modern_single_solar_panel",
       "source": "galaxyspace:modern_single_solarpanel",
       "meta": 0,
       "class": "BlockSingleSolarPanel",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "advanced_landing_pad",

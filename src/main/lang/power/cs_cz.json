@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.battery_slot.0": "Slot na baterii, vložte ji",
+  "gui.bisquitspace.battery_slot.1": "nebo připojte zdroj.",
+  "gui.bisquitspace.button.disable": "Vypnout",
+  "gui.bisquitspace.button.enable": "Zapnout",
+  "gui.bisquitspace.energy": "Energie",
+  "gui.bisquitspace.energy_storage": "Zásobárna energie",
+  "gui.bisquitspace.max_energy": "Plná energie",
+  "gui.bisquitspace.power.message.environment": "Akcelerátor prostředí",
+  "gui.bisquitspace.power.message.generating": "Vyrábí",
+  "gui.bisquitspace.power.message.status": "Stav",
+  "gui.bisquitspace.power.status.blockedfully": "Slunce není vidět",
+  "gui.bisquitspace.power.status.blockedpartial": "Slunce částečně vyditelné",
+  "gui.bisquitspace.power.status.collectingenergy": "Sbírám energii",
+  "gui.bisquitspace.power.status.disabled": "Vypnuto",
+  "gui.bisquitspace.power.status.not_generating": "Nevyrábí",
+  "gui.bisquitspace.power.status.raining": "Prší",
+  "gui.bisquitspace.power.status.sun_visible": "Slunce vyditelné",
+  "gui.bisquitspace.power.status.unknown": "Neznámý"
+}

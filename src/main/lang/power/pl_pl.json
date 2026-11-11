@@ -1,0 +1,23 @@
+{
+  "gui.bisquitspace.battery_slot.0": "Slot na baterie, wstaw tutaj baterię",
+  "gui.bisquitspace.battery_slot.1": "lub użyj podłączonego źródła mocy.",
+  "gui.bisquitspace.button.disable": "Deaktywuj",
+  "gui.bisquitspace.button.enable": "Aktywuj",
+  "gui.bisquitspace.energy": "Energia",
+  "gui.bisquitspace.energy_storage": "Magazyn energii",
+  "gui.bisquitspace.max_energy": "Maksymalna energia",
+  "gui.bisquitspace.power.message.connected_solar_controller": "%d przymocowanych (zasięg 16 bloków)",
+  "gui.bisquitspace.power.message.environment": "Bonus środowiska",
+  "gui.bisquitspace.power.message.generating": "Generowanie",
+  "gui.bisquitspace.power.message.status": "Status",
+  "gui.bisquitspace.power.status.blockedfully": "Słońce niewidoczne",
+  "gui.bisquitspace.power.status.blockedpartial": "Słońce częściowo widoczne",
+  "gui.bisquitspace.power.status.collectingenergy": "Zbieranie energii",
+  "gui.bisquitspace.power.status.disabled": "Nieaktywny",
+  "gui.bisquitspace.power.status.invalid_spout_1": "Musi zostać postawiony na",
+  "gui.bisquitspace.power.status.invalid_spout_2": "odpowiednim gejzerze siarkowym",
+  "gui.bisquitspace.power.status.not_generating": "Nie generuje",
+  "gui.bisquitspace.power.status.raining": "Pada",
+  "gui.bisquitspace.power.status.sun_visible": "Słońce widoczne",
+  "gui.bisquitspace.power.status.unknown": "Nieznany"
+}

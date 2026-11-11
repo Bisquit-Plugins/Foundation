@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.battery_slot.0": "Pil yuvası, pili buraya koyun",
+  "gui.bisquitspace.battery_slot.1": "veya dışardan güç bağlayın.",
+  "gui.bisquitspace.button.disable": "Devre Dışı",
+  "gui.bisquitspace.button.enable": "Etkin",
+  "gui.bisquitspace.energy": "Enerji",
+  "gui.bisquitspace.energy_storage": "Enerji Deposu",
+  "gui.bisquitspace.max_energy": "En Yüksek Enerji",
+  "gui.bisquitspace.power.message.environment": "Çevresel Kuvvetlendirme",
+  "gui.bisquitspace.power.message.generating": "Durum",
+  "gui.bisquitspace.power.message.status": "Durum",
+  "gui.bisquitspace.power.status.blockedfully": "Güneş Yok",
+  "gui.bisquitspace.power.status.blockedpartial": "Güneş Kısmen Gözüküyor",
+  "gui.bisquitspace.power.status.collectingenergy": "Enerji Toplanıyor",
+  "gui.bisquitspace.power.status.disabled": "Kapalı",
+  "gui.bisquitspace.power.status.not_generating": "Üretilmiyor",
+  "gui.bisquitspace.power.status.raining": "Yağmurlu",
+  "gui.bisquitspace.power.status.sun_visible": "Güneş Gözükmesi",
+  "gui.bisquitspace.power.status.unknown": "Bilinmeyen"
+}
