@@ -456,7 +456,7 @@
       "decorations": [
         {"feature":"asteroid_distribution","result":"same","note":"Radius uniform 5..24, centers y 48..207, density (noise+0.4)/800 sampled every two blocks; shell 1/2; hollow 1/10 for radius >=15, hollow threshold 0.6..0.8."},
         {"feature":"solid_core_air","result":"fixed","note":"Remove the extra weight-5 air entry. Source has nine core entries, total weight 40."},
-        {"feature":"hollow_population","result":"same","note":"Oak tree roll 1/2, up to five attempts, height 2..4; grass 128-patch attempts when no tree roll or 1/2; flower/lava/water rolls each 1/2. Flowers allium/red/orange/pink tulips. Galacticraft challenge population flag retained."},
+        {"feature":"hollow_population","result":"fixed","note":"Oak tree roll 1/2, up to five attempts, height 2..4; grass 128-patch attempts when no tree roll or 1/2; flower/lava/water rolls each 1/2. Keep Galacticraft challenge tree enhancement out of the Kuiper Belt."},
         {"feature":"debris","result":"same","note":"1/2 chunk gate plus alternating-Y-section gate, 50 + density*200 count, y 48..207.","settings":{"block":{"Name":"bisquitspace:asteroid_rock_1"},"ores":[{"block":{"Name":"bisquitspace:asteroid_ilmenite_ore"},"chance":400},{"block":{"Name":"bisquitspace:asteroid_iron_ore"},"chance":300},{"block":{"Name":"bisquitspace:asteroid_aluminum_ore"},"chance":250}]}}
       ],
       "biomes": "same",

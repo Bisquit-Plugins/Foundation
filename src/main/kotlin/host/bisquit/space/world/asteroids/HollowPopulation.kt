@@ -6,9 +6,9 @@ import java.util.Random
 import kotlin.math.abs
 
 /** The small oak trees, plant patches and ellipsoid lakes used inside hollow asteroids. */
-internal class HollowPopulation(private val palette: Interior, private val volume: FieldVolume) {
+internal class HollowPopulation(private val palette: Interior, private val volume: FieldVolume, private val challengePopulation: Boolean = false) {
     fun populate(x: Int, z: Int, random: Random, floor: (Int, Int) -> Int) {
-        val trees = AdminConfig.challenge(4) || random.nextInt(2) == 0
+        val trees = challengePopulation && AdminConfig.challenge(4) || random.nextInt(2) == 0
         if (trees) {
             random.nextInt(3)
             for (attempt in 0 until 5) {
