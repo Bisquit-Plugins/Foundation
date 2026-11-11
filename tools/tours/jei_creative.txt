@@ -1,0 +1,16 @@
+# Every JEI category of the mod's plugin, then every page of the mod's creative tabs.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server time set 6000
+wait 40
+close
+chat clear
+hud off
+jei list
+jei each
+open creative
+wait 10
+close
+creative each
+quit

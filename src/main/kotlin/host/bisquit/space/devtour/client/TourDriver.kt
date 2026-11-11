@@ -27,6 +27,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.ItemStack
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -57,13 +58,14 @@ import java.nio.file.Path
  * - `click <x> <y> [button]`, `mouse <x> <y>`, `scroll <x> <y> <amount>` in GUI coordinates; `rclick` and `rmouse`
  *   take coordinates relative to the open container screen's top-left corner; `key <name>` (`e`, `escape`, `left`)
  *   and `type <text>` go to the open screen
- * - `jei <category uid>|list` opens a JEI recipe category, or logs the mod's categories
+ * - `jei <category>|list|each` opens a JEI recipe category of this mod, logs them, or screenshots every one
+ * - `creative <tab id>|each` selects a creative tab in the open creative screen, or screenshots every page of this mod's tabs
  * - `shot <name> [x y width height]` saves the next frame, or a part of it in GUI coordinates, to `<out>/<name>.png`;
  *   `shot <name> gui [margin]` saves the open container screen's area
  * - `chat clear`
  */
 internal object TourDriver {
-    private lateinit var lines: List<String>
+    private lateinit var lines: MutableList<String>
     private lateinit var out: Path
     private var next = 0
     private var waiting = 0
@@ -73,7 +75,7 @@ internal object TourDriver {
     private val log = BisquitSpace.LOGGER
 
     fun start(script: Path, out: Path) {
-        lines = Files.readAllLines(script).map { it.substringBefore('#').trim() }.filter(String::isNotEmpty)
+        lines = Files.readAllLines(script).map { it.substringBefore('#').trim() }.filter(String::isNotEmpty).toMutableList()
         this.out = out
         Files.createDirectories(out)
         NeoForge.EVENT_BUS.addListener(::tick)
@@ -207,7 +209,11 @@ internal object TourDriver {
             "type" -> rest.forEach { checkNotNull(screen).charTyped(it, 0) }
             "jei" -> {
                 check(ModList.get().isLoaded("jei")) { "JEI is not loaded" }
-                if (args[0] == "list") log.info("tour: JEI categories {}", JeiTour.categories()) else check(JeiTour.show(args[0])) { "no JEI category ${args[0]}" }
+                when (args[0]) {
+                    "list" -> log.info("tour: JEI categories {}", JeiTour.categories())
+                    "each" -> insert(JeiTour.categories().flatMap { listOf("jei $it", "wait 10", "mouse 0 0", "shot jei_${it.replace('/', '_')}", "close", "wait 2") })
+                    else -> check(JeiTour.show(args[0])) { "no JEI category ${args[0]}" }
+                }
             }
             "shot" -> pendingShot = args[0] to if (args.getOrNull(1) == "gui") {
                 val container = checkNotNull(screen as? AbstractContainerScreen<*>) { "no container screen open" }
@@ -215,6 +221,17 @@ internal object TourDriver {
                 listOf(container.guiLeft - margin, container.guiTop - margin, container.xSize + 2 * margin, container.ySize + 2 * margin)
             } else args.drop(1).map(String::toInt)
             "chat" -> minecraft.gui.chat.clearMessages(false)
+            "creative" -> if (args[0] == "each") {
+                insert(BuiltInRegistries.CREATIVE_MODE_TAB.entrySet().filter { it.key.location().namespace == BisquitSpace.ID }.flatMap { (key, tab) ->
+                    val pages = (tab.displayItems.size + 44) / 45
+                    log.info("tour: tab {} items {}", key.location(), tab.displayItems.mapIndexed { i, stack -> "$i=${BuiltInRegistries.ITEM.getKey(stack.item).path}" })
+                    listOf("open creative", "wait 5", "creative ${key.location()}", "wait 5", "mouse 0 0") +
+                        (0 until pages).flatMap { listOf("shot creative_${key.location().path}_$it", "scroll 0 0 -5", "wait 3") } + listOf("close", "wait 2")
+                })
+            } else {
+                val tab = checkNotNull(BuiltInRegistries.CREATIVE_MODE_TAB.get(ResourceLocation.parse(args[0])))
+                selectTab.invoke(checkNotNull(screen as? CreativeModeInventoryScreen) { "creative screen not open" }, tab)
+            }
             else -> error("unknown tour command $command")
         }
     }
@@ -240,6 +257,11 @@ internal object TourDriver {
         return args[0].toDouble() + left to args[1].toDouble() + top
     }
 
+    /** Plays [commands] next, before the rest of the script. */
+    private fun insert(commands: List<String>) = lines.addAll(next, commands)
+
+    private val selectTab = CreativeModeInventoryScreen::class.java.getDeclaredMethod("selectTab", CreativeModeTab::class.java).apply { isAccessible = true }
+
     private fun mapping(minecraft: Minecraft, name: String) = checkNotNull(minecraft.options.keyMappings.find { it.name == name }) { "no key mapping $name" }
 
     private val mouseX = MouseHandler::class.java.getDeclaredField("xpos").apply { isAccessible = true }
@@ -248,6 +270,10 @@ internal object TourDriver {
     private fun frame(event: RenderFrameEvent.Post) {
         val (name, crop) = pendingShot ?: return
         pendingShot = null
+        runCatching { save(name, crop) }.onFailure { log.error("tour: could not save {}", name, it) }
+    }
+
+    private fun save(name: String, crop: List<Int>) {
         val minecraft = Minecraft.getInstance()
         Screenshot.takeScreenshot(minecraft.mainRenderTarget).use { frame ->
             val file = out.resolve("$name.png")

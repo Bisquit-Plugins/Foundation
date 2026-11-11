@@ -1,5 +1,87 @@
 {
   "loader": "neoforge:obj",
   "model": "bisquitspace:models/obj/mars_rover.obj",
-  "flip_v": true
+  "flip_v": true,
+  "automatic_culling": false,
+  "gui_light": "front",
+  "textures": {
+    "particle": "bisquitspace:model/mars_rover"
+  },
+  "transform": {
+    "translation": [
+      0.277303,
+      -0.067334,
+      0.555948
+    ],
+    "scale": [
+      0.13720743088004161,
+      0.13720743088004161,
+      0.13720743088004161
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ]
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "visibility": {
+    "ant": false,
+    "solarBaseR": false,
+    "solarR": false,
+    "solarBaseL": false,
+    "solarL": false,
+    "antBase": false
+  }
 }

@@ -1,0 +1,68 @@
+# Arrival: a tier 1 rocket starting just below the exit height, the travel map launch to the Moon, the lander coming down,
+# then the survival HUD on the Moon: tanks, thermal, oxygen warning without a mask.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server time set 5000
+server forceload add -16 -16 15 15
+wait 20
+server fill -2 120 -2 2 120 2 minecraft:smooth_stone
+server tp @s 0.5 121 0.5
+settle
+wait 40
+close
+chat clear
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:medium_oxygen_tank parachute=bisquitspace:red_parachute thermal_helmet=bisquitspace:thermal_padding_helmet thermal_chestplate=bisquitspace:thermal_padding_chestplate thermal_leggings=bisquitspace:thermal_padding_leggings thermal_boots=bisquitspace:thermal_padding_boots
+server summon bisquitspace:rocket 0.5 1150 0.5 {Item:{id:"bisquitspace:tier_1_rocket",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}},Phase:2}
+wait 5
+server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+wait 20
+camera back
+shot exit_back
+camera first
+wait 120
+shot map_open
+wait 60
+click 43 98
+wait 10
+click 43 116
+wait 20
+mouse 0 0
+shot map_moon
+click 744 20
+wait 60
+shot after_launch
+wait 40
+settle 200
+shot arrive_1
+camera back
+wait 5
+shot arrive_back
+wait 60
+shot lander_back
+camera first
+wait 5
+shot lander_first
+wait 200
+camera back
+shot lander_low
+wait 200
+shot lander_landed
+camera first
+server gamemode survival
+wait 100
+shot hud_survival
+press key.sneak
+hold key.sneak 10
+wait 40
+server tp @s ~ ~1 ~
+wait 20
+shot hud_dismounted
+gear mask=empty
+wait 100
+shot hud_nomask
+gear left_tank=empty right_tank=empty mask=bisquitspace:oxygen_mask
+wait 100
+shot hud_notanks
+quit

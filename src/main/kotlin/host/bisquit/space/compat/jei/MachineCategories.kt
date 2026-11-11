@@ -123,16 +123,13 @@ internal class MachineCategories(gui: IGuiHelper) {
     }
 
     val generatorFuel = run {
-        val liquid = FluidGeneratorBlockEntity(BlockPos.ZERO, block("fuel_generator"), false)
-        val gas = FluidGeneratorBlockEntity(BlockPos.ZERO, block("gas_generator"), true)
         val arrow = gui.animation("modern_gui", 181, 125, 36, 16)
         SpaceCategory(
             holderType<GeneratorFuelRecipe>("generator_fuel"), jeiText("category.generator_fuel"), modernBackground(),
             gui.createDrawableItemLike(item("fuel_generator")),
             layout = { builder, holder ->
                 val recipe = holder.value
-                builder.modernFluid(gui, INPUT, 16, 36, listOf(recipe.fuel) + recipe.alternatives.map { it.copyWithAmount(recipe.fuel.amount) },
-                    if (recipe.gas) gas.fluidTank.capacity else liquid.fluidTank.capacity)
+                builder.modernFluid(gui, INPUT, 16, 36, listOf(recipe.fuel) + recipe.alternatives.map { it.copyWithAmount(recipe.fuel.amount) })
                 builder.addSlot(mezz.jei.api.recipe.RecipeIngredientRole.RENDER_ONLY, 122, 35)
                     .addItemStack(ItemStack(item(if (recipe.gas) "gas_generator" else "fuel_generator")))
             }, extras = { graphics, holder ->
@@ -145,14 +142,13 @@ internal class MachineCategories(gui: IGuiHelper) {
     }
 
     val extracting = run {
-        val machine = LiquidExtractorBlockEntity(BlockPos.ZERO, block("liquid_extractor"))
         val arrow = gui.animation("modern_gui", 181, 125, 36, 16)
         SpaceCategory(
             holderType<LiquidExtractingRecipe>("liquid_extracting"), jeiText("category.liquid_extracting"), modernBackground(),
             gui.createDrawableItemLike(item("liquid_extractor")),
             layout = { builder, holder ->
                 builder.addInputSlot(21, 36).setStandardSlotBackground().addItemStacks(holder.value.blocks.map(::ItemStack))
-                builder.modernFluid(gui, OUTPUT, 125, 24, listOf(holder.value.fluid), machine.fluidTank.capacity)
+                builder.modernFluid(gui, OUTPUT, 125, 24, listOf(holder.value.fluid))
             }, extras = { graphics, _ -> arrow.draw(graphics, 65, 38) }, recipeId = RecipeHolder<LiquidExtractingRecipe>::id,
         )
     }
@@ -161,7 +157,6 @@ internal class MachineCategories(gui: IGuiHelper) {
     val combining = separator(gui, true)
 
     private fun separator(gui: IGuiHelper, reverse: Boolean): SpaceCategory<RecipeHolder<LiquidSeparatingRecipe>> {
-        val machine = LiquidSeparatorBlockEntity(BlockPos.ZERO, block("liquid_separator"))
         val right = gui.animation("modern_gui", 192, 125, 26, 15)
         val left = gui.animation("modern_gui", 181, 158, 26, 15)
         return SpaceCategory(
@@ -170,9 +165,9 @@ internal class MachineCategories(gui: IGuiHelper) {
             gui.createDrawableItemLike(item("liquid_separator")),
             layout = { builder, holder ->
                 val recipe = holder.value
-                builder.modernFluid(gui, if (reverse) OUTPUT else INPUT, 69, 25, listOf(recipe.input), machine.fluidTank.capacity)
-                builder.modernFluid(gui, if (reverse) INPUT else OUTPUT, 125, 25, listOf(recipe.first), machine.firstTank.capacity)
-                builder.modernFluid(gui, if (reverse) INPUT else OUTPUT, 10, 25, listOf(recipe.second), machine.secondTank.capacity)
+                builder.modernFluid(gui, if (reverse) OUTPUT else INPUT, 69, 25, listOf(recipe.input))
+                builder.modernFluid(gui, if (reverse) INPUT else OUTPUT, 125, 25, listOf(recipe.first))
+                builder.modernFluid(gui, if (reverse) INPUT else OUTPUT, 10, 25, listOf(recipe.second))
             }, extras = { graphics, _ ->
                 (if (reverse) left else right).draw(graphics, 100, 35)
                 (if (reverse) right else left).draw(graphics, 35, 35)

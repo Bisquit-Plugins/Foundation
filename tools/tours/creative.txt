@@ -1,0 +1,10 @@
+# Every page of the mod's creative tabs.
+guiscale 4
+wait 40
+close
+hud off
+open creative
+wait 10
+close
+creative each
+quit
