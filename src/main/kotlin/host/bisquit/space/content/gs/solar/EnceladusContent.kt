@@ -10,5 +10,5 @@ object EnceladusContent : ContentModule("gs_enceladus") {
     val ENCELADUS_SNOW = block("enceladus_snow", Properties.of().mapColor(MapColor.STONE).strength(0.2f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).shovel(ToolLevel.STONE)
     val ENCELADUS_GRUNT = block("enceladus_grunt", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val ENCELADUS_COAL_ORE = block("enceladus_coal_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "minecraft:coal", base = 5, randomBonus = 1) }.drops(solarDrops).pickaxe(ToolLevel.IRON)
-    val ENCELADUS_CRYSTAL = block("enceladus_crystal") { SolarCrystalBlock(Properties.of().mapColor(MapColor.NONE).strength(1f, 2f).sound(SoundType.GLASS).noOcclusion().lightLevel { 15 }) }.drops(solarDrops)
+    val ENCELADUS_CRYSTAL = block("enceladus_crystal") { host.bisquit.space.fixture.EnceladusCrystalBlock(Properties.of().mapColor(MapColor.NONE).strength(2f, 2f).sound(SoundType.GLASS).noOcclusion().lightLevel { 15 }) }.drops(solarDrops)
 }

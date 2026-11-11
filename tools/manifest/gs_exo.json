@@ -73,7 +73,7 @@
     {"id": "proxima_b_diamond_ore", "source": "galaxyspace:proxima_b_blocks", "meta": 10, "class": "Proxima_B_Blocks", "todo": []},
     {"id": "proxima_b_rocky_surface", "source": "galaxyspace:proxima_b_blocks", "meta": 11, "class": "Proxima_B_Blocks", "todo": []},
     {"id": "proxima_b_mushroom_skin", "source": "galaxyspace:proxima_b_blocks", "meta": 12, "class": "Proxima_B_Blocks", "todo": []},
-    {"id": "proxima_b_mushroom_geyser", "source": "galaxyspace:proxima_b_blocks", "meta": 13, "class": "Proxima_B_Blocks", "todo": ["behavior"]},
+    {"id": "proxima_b_mushroom_geyser", "source": "galaxyspace:proxima_b_blocks", "meta": 13, "class": "Proxima_B_Blocks", "todo": []},
     {"id": "proxima_b_mud", "source": "galaxyspace:proxima_b_blocks", "meta": 14, "class": "Proxima_B_Blocks", "todo": []},
     {"id": "proxima_b_log_1", "source": "galaxyspace:proxima_b_log_1", "meta": 0, "class": "Proxima_B_Logs", "todo": []},
     {"id": "proxima_b_log_2", "source": "galaxyspace:proxima_b_log_2", "meta": 0, "class": "Proxima_B_Logs", "todo": []},

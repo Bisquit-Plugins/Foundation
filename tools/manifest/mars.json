@@ -117,10 +117,7 @@
       "source": "galacticraftplanets:creeper_egg",
       "meta": 0,
       "class": "BlockCreeperEgg",
-      "todo": [
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "tier_2_treasure_chest",

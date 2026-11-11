@@ -14,6 +14,6 @@ object EuropaContent : ContentModule("gs_europa") {
     val EUROPA_SILICON_ORE = block("europa_silicon_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "bisquitspace:silicon") }.drops(solarDrops).pickaxe(ToolLevel.IRON)
     val EUROPA_ALUMINUM_ORE = block("europa_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val EUROPA_SURFACE_ICE_2 = block("europa_surface_ice_2", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
-    val EUROPA_GEYSER = block("europa_geyser") { EuropaGeyserBlock(Properties.of().mapColor(MapColor.GRASS).strength(0.5f, 0.5f).sound(SoundType.GLASS), 0.5) }
-    val EUROPA_UWGEYSER = block("europa_uwgeyser") { EuropaGeyserBlock(Properties.of().mapColor(MapColor.GRASS).strength(0.5f, 0.5f).sound(SoundType.GLASS), 0.8) }
+    val EUROPA_GEYSER = block("europa_geyser") { host.bisquit.space.fixture.GeyserBlock(Properties.of().mapColor(MapColor.GRASS).strength(0.5f, 0.5f).sound(SoundType.GLASS), host.bisquit.space.fixture.GeyserKind.EUROPA) }
+    val EUROPA_UWGEYSER = block("europa_uwgeyser") { host.bisquit.space.fixture.GeyserBlock(Properties.of().mapColor(MapColor.GRASS).strength(0.5f, 0.5f).sound(SoundType.GLASS), host.bisquit.space.fixture.GeyserKind.EUROPA_UNDERWATER) }
 }

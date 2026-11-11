@@ -29,7 +29,7 @@ enum class WireTier(val tier: Int, val throughput: Int, val apothem: Float) {
  * Aluminum wire. Joins other wires and any block that takes or gives FE on the touching side. A [switchable] wire
  * powered by redstone is [POWERED]: it conducts nothing, which cuts its network in two.
  */
-class WireBlock(val tier: WireTier, val switchable: Boolean, properties: Properties) : PipeBlock(tier.apothem, properties) {
+open class WireBlock(val tier: WireTier, val switchable: Boolean, properties: Properties) : PipeBlock(tier.apothem, properties) {
     init {
         registerDefaultState(PROPERTY_BY_DIRECTION.values.fold(stateDefinition.any()) { state, side -> state.setValue(side, false) }.setValue(POWERED, false))
     }

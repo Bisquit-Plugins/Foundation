@@ -201,63 +201,49 @@
       "source": "galacticraftcore:space_glass_vanilla",
       "meta": 0,
       "class": "BlockSpaceGlass",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "clear_vacuum_glass",
       "source": "galacticraftcore:space_glass_clear",
       "meta": 0,
       "class": "BlockSpaceGlass",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "strong_vacuum_glass",
       "source": "galacticraftcore:space_glass_strong",
       "meta": 0,
       "class": "BlockSpaceGlass",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "tin_vacuum_glass",
       "source": "galacticraftcore:space_glass_vanilla_tin",
       "meta": 0,
       "class": "BlockSpaceGlass",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "tin_clear_vacuum_glass",
       "source": "galacticraftcore:space_glass_clear_tin",
       "meta": 0,
       "class": "BlockSpaceGlass",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "tin_strong_vacuum_glass",
       "source": "galacticraftcore:space_glass_strong_tin",
       "meta": 0,
       "class": "BlockSpaceGlass",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "grating",
       "source": "galacticraftcore:grating",
       "meta": 0,
       "class": "BlockGrating",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "concealed_redstone",
@@ -285,20 +271,14 @@
       "source": "galacticraftcore:enclosed",
       "meta": 14,
       "class": "BlockEnclosed",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "sealable_heavy_aluminum_wire",
       "source": "galacticraftcore:enclosed",
       "meta": 15,
       "class": "BlockEnclosed",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "sealable_fluid_pipe",
@@ -312,65 +292,42 @@
       "source": "galacticraftcore:fallen_meteor",
       "meta": 0,
       "class": "BlockFallenMeteor",
-      "todo": [
-        "block_entity",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "square_lighting_panel",
       "source": "galacticraftcore:panel_lighting",
       "meta": 0,
       "class": "BlockPanelLighting",
-      "todo": [
-        "block_entity",
-        "renderer",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "spotlight_lighting_panel",
       "source": "galacticraftcore:panel_lighting",
       "meta": 1,
       "class": "BlockPanelLighting",
-      "todo": [
-        "block_entity",
-        "renderer",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "linear_lighting_panel",
       "source": "galacticraftcore:panel_lighting",
       "meta": 2,
       "class": "BlockPanelLighting",
-      "todo": [
-        "block_entity",
-        "renderer",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "dark_lighting_panel",
       "source": "galacticraftcore:panel_lighting",
       "meta": 3,
       "class": "BlockPanelLighting",
-      "todo": [
-        "block_entity",
-        "renderer",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "dark_diagonal_lighting_panel",
       "source": "galacticraftcore:panel_lighting",
       "meta": 4,
       "class": "BlockPanelLighting",
-      "todo": [
-        "block_entity",
-        "renderer",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "glowstone_torch",
@@ -531,11 +488,7 @@
       "source": "galacticraftcore:machine4",
       "meta": 0,
       "class": "BlockMachine4",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_distributor",
@@ -647,11 +600,7 @@
       "source": "galacticraftcore:dishbase",
       "meta": 0,
       "class": "BlockDish",
-      "todo": [
-        "block_entity",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "telemetry_unit",

@@ -1,0 +1,15 @@
+{
+  "block.bisquitspace.communications_dish": "Communications Dish ##NEEDS TRANSLATE##",
+  "block.bisquitspace.dense_ice": "Tömör Jég",
+  "block.bisquitspace.fallen_meteor": "Fallen Meteor",
+  "block.bisquitspace.mars_creeper_egg": "Creepertojás",
+  "block.bisquitspace.sealable_aluminum_wire": "Szivárgásmentes Alumíniumvezeték",
+  "block.bisquitspace.sealable_heavy_aluminum_wire": "zivárgásmentes Nehéz Alumíniumvezeték",
+  "block.bisquitspace.unlit_torch": "Fáklya",
+  "block.bisquitspace.unlit_torch_lit": "Fáklya",
+  "block.bisquitspace.unlit_wall_torch": "Fáklya",
+  "block.bisquitspace.unlit_wall_torch_lit": "Fáklya",
+  "block.bisquitspace.walkway": "Staza",
+  "block.bisquitspace.walkway_pipe": "Staza s Cijevima za Zrakom",
+  "block.bisquitspace.walkway_wire": "Staza s Cijevima za Strujom"
+}

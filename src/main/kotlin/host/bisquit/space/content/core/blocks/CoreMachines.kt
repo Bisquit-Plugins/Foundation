@@ -40,7 +40,7 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
     val OXYGEN_STORAGE_MODULE = spaceBlock("oxygen_storage_module", Tab.MACHINES) { host.bisquit.space.oxygen.OxygenStorageBlock(machine(), host.bisquit.space.oxygen.OxygenMachines.STORAGE) }.pickaxe()
     val DECONSTRUCTOR = spaceBlock("deconstructor", Tab.MACHINES) { MachineBlock(machine(), host.bisquit.space.utility.UtilityMachines.DECONSTRUCTOR) }.pickaxe()
     val CHROMATIC_APPLICATOR = spaceBlock("chromatic_applicator", Tab.MACHINES) { MachineBlock(machine(), host.bisquit.space.utility.UtilityMachines.PAINTER) }.pickaxe()
-    val ADVANCED_COMPRESSOR = machine("advanced_compressor")
+    val ADVANCED_COMPRESSOR = spaceBlock("advanced_compressor", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(metal(1f, 1.5f), host.bisquit.space.fixture.FixtureMachines.COMPRESSOR) }.pickaxe()
 
     val OXYGEN_DISTRIBUTOR = spaceBlock("oxygen_distributor", Tab.MACHINES) { MachineBlock(metal(1f, 1.5f).noOcclusion(), host.bisquit.space.oxygen.OxygenMachines.DISTRIBUTOR) }.pickaxe()
     val OXYGEN_COLLECTOR = spaceBlock("oxygen_collector", Tab.MACHINES) { MachineBlock(metal(1f, 1.5f), host.bisquit.space.oxygen.OxygenMachines.COLLECTOR) }.pickaxe()
@@ -61,7 +61,7 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
     }.pickaxe()
 
     val OXYGEN_DETECTOR = spaceBlock("oxygen_detector", Tab.MACHINES) { host.bisquit.space.oxygen.OxygenDetectorBlock(metal(1f, 1f)) }.pickaxe()
-    val COMMUNICATIONS_DISH = spaceBlock("communications_dish", metal(1f, 1.5f).noOcclusion(), Tab.MACHINES).pickaxe()
+    val COMMUNICATIONS_DISH = spaceBlock("communications_dish", Tab.MACHINES) { host.bisquit.space.fixture.DishBlock(metal(1f, 1.5f).noOcclusion()) }.pickaxe()
     val TELEMETRY_UNIT = spaceBlock("telemetry_unit", Tab.MACHINES) { host.bisquit.space.utility.TelemetryBlock(metal(1f, 1.5f)) }.pickaxe()
     val DISPLAY_SCREEN = spaceBlock("display_screen", Tab.MACHINES) {
         host.bisquit.space.display.DisplayBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.GLASS).noOcclusion())
@@ -92,7 +92,7 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
     val SWITCHABLE_HEAVY_ALUMINUM_WIRE = spaceBlock("switchable_heavy_aluminum_wire", Tab.MACHINES) { WireBlock(WireTier.HEAVY, true, wire()) }
     val FLUID_PIPE = spaceBlock("fluid_pipe", Tab.MACHINES) { host.bisquit.space.fluid.pipe.FluidPipeBlock(fluidPipe()) }
 
-    val SEALABLE_ALUMINUM_WIRE = spaceBlock("sealable_aluminum_wire", sealable(), Tab.MACHINES)
-    val SEALABLE_HEAVY_ALUMINUM_WIRE = spaceBlock("sealable_heavy_aluminum_wire", sealable(), Tab.MACHINES)
+    val SEALABLE_ALUMINUM_WIRE = spaceBlock("sealable_aluminum_wire", Tab.MACHINES) { host.bisquit.space.fixture.EnclosedWireBlock(host.bisquit.space.energy.wire.WireTier.ALUMINUM, sealable()) }
+    val SEALABLE_HEAVY_ALUMINUM_WIRE = spaceBlock("sealable_heavy_aluminum_wire", Tab.MACHINES) { host.bisquit.space.fixture.EnclosedWireBlock(host.bisquit.space.energy.wire.WireTier.HEAVY, sealable()) }
     val SEALABLE_FLUID_PIPE = spaceBlock("sealable_fluid_pipe", Tab.MACHINES) { host.bisquit.space.fluid.pipe.FluidPipeBlock(sealable(), enclosed = true) }
 }

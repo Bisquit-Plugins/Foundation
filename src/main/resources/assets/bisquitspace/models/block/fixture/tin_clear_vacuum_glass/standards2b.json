@@ -1,0 +1,9 @@
+{
+  "parent": "bisquitspace:block/fixture/glass/standards2b",
+  "textures": {
+    "edge": "minecraft:block/glass_pane_top",
+    "particle": "minecraft:block/glass",
+    "0": "bisquitspace:block/space_glass_clear",
+    "1": "bisquitspace:block/space_glass_frame_tindeco"
+  }
+}
