@@ -1,14 +1,13 @@
 package host.bisquit.space.world.engine
 
-import host.bisquit.space.BisquitSpace
 import host.bisquit.space.world.asteroids.AsteroidFields
 import host.bisquit.space.world.asteroids.AsteroidTerrain
 import host.bisquit.space.world.terrain.ChunkContext
 import host.bisquit.space.world.terrain.SurfaceWorlds
 import host.bisquit.space.world.terrain.ZoomedBiomeSource
+import host.bisquit.space.world.terrain.TerrainGenerator
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceKey
 import java.nio.file.Path
 import kotlin.io.path.bufferedWriter
 import kotlin.io.path.createDirectories
@@ -24,22 +23,26 @@ internal object TerrainParity {
         val output = Path.of(destination).toAbsolutePath().apply { parent.createDirectories() }
         val registries = helper.level.registryAccess()
         output.bufferedWriter().use { writer ->
-            writer.appendLine("body,x,z,height,stone,fluid,biome,radius,center_y")
+            writer.appendLine("body,x,z,height,stone,fluid,biome,radius,center_y,raw_height")
             val planets = registries.registryOrThrow(WorldEngine.PLANETS)
             for (entry in planets.entrySet().sortedBy { it.key.location().path }) {
                 val name = entry.key.location().path
                 if (selected != null && name !in selected) continue
                 val planet = entry.value
                 val terrain = PlanetTerrain(planet, SEED)
+                val bare = PlanetTerrain(planet.copy(caves = null, ravines = null, caverns = null, biomes = planet.biomes.map { it.copy(layers = emptyList()) }), SEED)
                 for ((cx, cz) in places) {
                     val heights = terrain.heightsInRegion(cx - 128, cz - 128, 256, 256, 4)
+                    val primers = mutableMapOf<Pair<Int, Int>, Primer>()
                     for (i in heights.indices) {
                         val x = cx - 128 + i / 64 * 4
                         val z = cz - 128 + i % 64 * 4
-                        val stone = heights[i].coerceIn(1, 255)
-                        val fluid = planet.sea != null && stone < planet.seaLevel
+                        val primer = primers.getOrPut((x shr 4) to (z shr 4)) { bare.generate(x shr 4, z shr 4) }
+                        val stone = (255 downTo 0).firstOrNull { primer[x and 15, it, z and 15] == planet.stone } ?: -1
+                        val top = (255 downTo 0).firstOrNull { !primer[x and 15, it, z and 15].isAir } ?: 0
+                        val fluid = !primer[x and 15, top, z and 15].fluidState.isEmpty
                         val biome = terrain.biomeAt(x, z).biome.unwrapKey().orElseThrow().location().path
-                        writer.appendLine("$name,$x,$z,$stone,$stone,$fluid,$biome,,")
+                        writer.appendLine("$name,$x,$z,${primer.surface(x and 15, z and 15)},$stone,$fluid,$biome,,,${heights[i].coerceIn(1, 255)}")
                     }
                 }
                 writer.flush()
@@ -54,19 +57,22 @@ internal object TerrainParity {
                 val biomeRegistry = registries.registryOrThrow(Registries.BIOME)
                 val layout = ZoomedBiomeSource(terrain.biomes.map { biomeRegistry.getHolderOrThrow(it.biome) }, zooms)
                 val shape = terrain.shape.filler(SEED)
+                val bare = TerrainGenerator(terrain, SEED, { x, z -> layout.biomeAtBlock(SEED, x, z) }) { x, z -> layout.biomeAt(SEED, x, z) }
                 for ((cx, cz) in places) {
                     for (chunkX in (cx - 128 shr 4)..(cx + 127 shr 4)) for (chunkZ in (cz - 128 shr 4)..(cz + 127 shr 4)) {
-                        val chunk = ChunkContext(chunkX, chunkZ) { x, z -> terrain.palette(layout.biomeAt(SEED, x, z)) }
+                        val chunk = ChunkContext(chunkX, chunkZ, { x, z -> terrain.palette(layout.biomeAtBlock(SEED, x, z)) }) { x, z -> terrain.palette(layout.biomeAt(SEED, x, z)) }
                         val primer = host.bisquit.space.world.terrain.Primer()
                         shape.fill(chunk, primer)
+                        val shaped = bare.shape(chunkX, chunkZ)
                         for (lx in 0..15) for (lz in 0..15) {
                             val x = chunkX * 16 + lx
                             val z = chunkZ * 16 + lz
                             if (x !in cx - 128 until cx + 128 || z !in cz - 128 until cz + 128 || (x - cx) % 4 != 0 || (z - cz) % 4 != 0) continue
-                            val stone = primer.height(lx, lz) - 1
-                            val fluid = terrain.seaFluid != null && stone < terrain.seaLevel - 1
-                            val biome = layout.biomeAt(SEED, x shr 2, z shr 2).unwrapKey().orElseThrow().location().path
-                            writer.appendLine("$name,$x,$z,$stone,$stone,$fluid,$biome,,")
+                            val stone = (255 downTo 0).firstOrNull { !shaped[lx, it, lz].isAir && shaped[lx, it, lz].fluidState.isEmpty } ?: -1
+                            val top = shaped.height(lx, lz) - 1
+                            val fluid = top >= 0 && !shaped[lx, top, lz].fluidState.isEmpty
+                            val biome = layout.biomeAtBlock(SEED, x, z).unwrapKey().orElseThrow().location().path
+                            writer.appendLine("$name,$x,$z,$stone,$stone,$fluid,$biome,,,${primer.height(lx, lz) - 1}")
                         }
                     }
                 }

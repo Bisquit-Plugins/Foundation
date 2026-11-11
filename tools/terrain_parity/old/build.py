@@ -39,7 +39,12 @@ def method(text, name, occurrence=0):
 
 def read(path):
     text = path.read_text()
-    provenance.append({"source": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if path.parent == BUILD / 'vanilla-1.12.2':
+        expected = json.loads((Path(__file__).parent / 'vanilla-sha256.json').read_text())[path.name]
+        if digest != expected:
+            raise ValueError(f'1.12.2 source checksum mismatch: {path.name}')
+    provenance.append({"source": str(path), "sha256": digest})
     return text
 
 
@@ -80,6 +85,7 @@ def prepare():
     SRC.mkdir(parents=True)
     for path in (GC / "micdoodle8/mods/galacticraft/core/perlin").rglob("*.java"):
         write(str(path.relative_to(GC)), read(path))
+    write('EnumCraterSize.java', re.sub(r'^package .*;', '', read(find(GC,'EnumCraterSize')), flags=re.M))
     for path in (DE / "asmodeuscore/core/utils/worldengine/perlinnoise").glob("*.java"):
         if path.stem not in ("GenNoiseTemplate", "PerlinNoise", "WhiteNoise"):
             continue
@@ -124,6 +130,11 @@ def build_engine():
     }""")
     flat("WE_TerrainGenerator", "", ["interpolatedBlock"],
          DE / "asmodeuscore/core/utils/worldengine/standardcustomgen/WE_TerrainGenerator.java")
+    crater_source = AC / 'asmodeuscore/core/astronomy/dimension/world/worldengine/WE_ChunkProviderSpace.java'
+    flat('WE_ChunkProviderSpace', '''private final Gradient noiseGen5; private Random rand; public int CRATER_PROB;
+        public WE_ChunkProviderSpace(long seed,int probability) {this.rand=new Random(seed);this.CRATER_PROB=probability;
+        this.noiseGen5 = new Gradient(this.rand.nextLong(), 1, 0.25F);}
+        ''', ['createCraters','makeCrater','randFromPoint'], crater_source)
     base = read(AC / "asmodeuscore/core/astronomy/dimension/world/worldengine/biome/WE_BaseBiome.java")
     constructors = []
     for i in range(2):
@@ -155,7 +166,7 @@ def build_engine():
                 lines = c.splitlines()
                 keep = [lines[0]]
                 for line in lines[1:]:
-                    if re.search(r"super\(|biome(?:MinValueOnMap|MaxValueOnMap|Persistence|NumberOfOctaves|ScaleX|ScaleY|SurfaceHeight|InterpolateQuality)\s*=", line):
+                    if re.search(r"super\(|biome(?:Abs|MinValueOnMap|MaxValueOnMap|Persistence|NumberOfOctaves|ScaleX|ScaleY|SurfaceHeight|InterpolateQuality)\s*=|setAbsoluteValue\(\)", line):
                         keep.append(line)
                 if not keep[0].rstrip().endswith("{"):
                     keep.insert(1, "{")
@@ -182,7 +193,7 @@ def build_surface():
     m = read(moon)
     fields = '\n'.join(line for line in m.splitlines() if re.match(r"    private (?:final (?:Random|GradientNoise|World)|static final int) ", line))
     flat("ChunkProviderMoon", fields + '\npublic static final IBlockState BLOCK_LOWER=Blocks.STONE.getDefaultState();',
-         ["ChunkProviderMoon", "setBlocksInChunk"], moon)
+         ["ChunkProviderMoon", "setBlocksInChunk", "createCraters", "makeCrater", "randFromPoint"], moon)
     venus = find(GC, "ChunkProviderVenus")
     v = read(venus)
     fields = '\n'.join(line for line in v.splitlines() if re.match(r"    private (?:final )?(?:Random|NoiseGenerator\w+|GradientNoise|World|WorldType|double\[\]|float\[\]|Biome\[\]) ", line))
@@ -205,13 +216,14 @@ def build_surface():
         protected boolean enableBiomeGenBaseBlock(){return false;}
         protected IBlockState getStoneBlock(){return Blocks.STONE.getDefaultState();}
         protected IBlockState getWaterBlock(){return Blocks.WATER.getDefaultState();}
+        public void getCraterAdditions(ChunkPrimer p,int x,int y,int z){}
         public double getHeightModifier(){return 0;} public double getSmallFeatureHeightModifier(){return 0;}
         public double getMountainHeightModifier(){return 0;} public double getValleyHeightModifier(){return 0;}
         public int getCraterProbability(){return 0;} public int getWaterLevel(){return 0;}
         public boolean canGenerateWaterBlock(){return false;} protected GenType getGenType(){return GenType.GC;}
     '''
     flat("ChunkProviderSpaceLakes", fields,
-         ["ChunkProviderSpaceLakes", "generateTerrain", "makeGCland", "makeLandPerBiome2", "lerp", "fade", "clamp", "getTerrainLevel"], lakes)
+         ["ChunkProviderSpaceLakes", "generateTerrain", "makeGCland", "makeLandPerBiome2", "lerp", "fade", "clamp", "getTerrainLevel", "createCraters", "makeCrater", "randFromPoint"], lakes)
     write("GenBlocks.java", COMMON + '''public class GenBlocks {
         public Object getWorldProvider(){return null;} public Biome getBiome(){return null;}
         public IBlockState getStoneBlock(){return Blocks.STONE.getDefaultState();}
@@ -222,7 +234,7 @@ def build_surface():
         if not (name.startswith("ChunkProvider") and ';' not in name and name not in ("ChunkProviderMoon", "ChunkProviderVenus", "ChunkProviderAsteroids", "ChunkProviderKuiperBelt")):
             continue
         s = read(find(GS, name))
-        names = ["getHeightModifier", "getSmallFeatureHeightModifier", "getMountainHeightModifier", "getValleyHeightModifier", "getWaterLevel", "getGenType", "canGenerateWaterBlock"]
+        names = ["getHeightModifier", "getSmallFeatureHeightModifier", "getMountainHeightModifier", "getValleyHeightModifier", "getWaterLevel", "getGenType", "canGenerateWaterBlock", "getCraterProbability"]
         if re.search(r"int getTerrainLevel\(", s):
             names.append("getTerrainLevel")
         methods = '\n'.join(method(s, n) for n in names)
@@ -278,7 +290,7 @@ def build_layers():
 def build_metadata():
     ac = read(AC / 'asmodeuscore/core/astronomy/dimension/world/gen/ACBiome.java')
     values = {m[1]: (m[2], m[3]) for m in re.finditer(r'public static Biome (\w+) = [^\n]+?setBaseHeight\(([^)]+)\).setHeightVariation\(([^)]+)\)', ac)}
-    setups, providers, fluids = [], [], []
+    setups, providers, fluids, seas, craters = [], [], [], [], []
     for body in json.loads((ROOT / 'tools/manifest/parity_worldgen.json').read_text())['bodies'][:22]:
         name, provider = body['body'], body['old_provider']
         if name in ('asteroids', 'kuiper_belt'):
@@ -294,6 +306,9 @@ def build_metadata():
             block = re.search(r'terrainGenerator.worldSeaGenBlock\s*=\s*([^;]+)',settings)
             fluid = sea and block is not None and ('WATER' in block[1] or 'LAVA' in block[1])
             fluids.append(f'case "{name}": return {str(fluid).lower()} && height < {y};')
+            seas.append(f'case "{name}": return {y if sea else -1};')
+            crater = re.search(r'\.CRATER_PROB\s*=\s*(\d+)',settings)
+            craters.append(f'case "{name}": return {crater[1] if crater else 0};')
             continue
         providers.append(f'case "{name}": return "{provider}";')
         if name == 'venus':
@@ -304,12 +319,21 @@ def build_metadata():
         else:
             biome_method = method(s, 'getBiomesForGeneration')
             refs = re.findall(r'ACBiome\.(\w+)',biome_method)
-            heights = [values[b] for b in refs] or [('1.0F','0.5F')]
+            registration = read(GS / 'galaxyspace/systems/SolarSystem/SolarSystemBodies.java')
+            registered = next((line for line in registration.splitlines() if 'setProviderData' in line and provider.replace('ChunkProvider','WorldProvider') + '.class' in line), '')
+            registered_refs = re.findall(r'ACBiome\.(\w+)',registered)
+            if registered_refs:
+                refs = registered_refs
+            if not refs:
+                biome_provider = read(find(GS, provider.replace('ChunkProvider','BiomeProvider')))
+                refs = list(dict.fromkeys(re.findall(r'ACBiome\.(\w+)',biome_provider)))
+            assert refs, f'No old biome height source for {name}'
+            heights = [values[b] for b in refs]
         setups.append(f'case "{name}": Biome.biomes=new Biome[]{{' + ','.join(f'new Biome({i},{h},{v})' for i,(h,v) in enumerate(heights)) + '}; break;')
         fluid = 'canGenerateWaterBlock' in s and 'return true;' in method(s,'canGenerateWaterBlock')
         y = re.search(r'return (\d+)',method(s,'getWaterLevel'))[1] if 'getWaterLevel' in s else '63'
         fluids.append(f'case "{name}": return {str(fluid).lower()} && height < {int(y)-1};')
-    write('BodyMetadata.java', COMMON + 'public class BodyMetadata { static void setup(String body){switch(body){' + ''.join(setups) + '}}\nstatic String provider(String body){switch(body){' + ''.join(providers) + 'default: throw new IllegalArgumentException(body);}}\nstatic boolean fluid(String body,int height){switch(body){' + ''.join(fluids) + 'default:return false;}}}')
+    write('BodyMetadata.java', COMMON + 'public class BodyMetadata { static void setup(String body){switch(body){' + ''.join(setups) + '}}\nstatic String provider(String body){switch(body){' + ''.join(providers) + 'default: throw new IllegalArgumentException(body);}}\nstatic boolean fluid(String body,int height){switch(body){' + ''.join(fluids) + 'default:return false;}}\nstatic int sea(String body){switch(body){' + ''.join(seas) + 'default:return -1;}}\nstatic int craters(String body){switch(body){' + ''.join(craters) + 'default:return 0;}}}')
 
 
 if __name__ == "__main__":
