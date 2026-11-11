@@ -1,0 +1,36 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "bisquitspace:venus_flat",
+  "spawners": [
+    {
+      "type": "bisquitspace:evolved_zombie",
+      "weight": 8,
+      "minCount": 2,
+      "maxCount": 3
+    },
+    {
+      "type": "bisquitspace:evolved_spider",
+      "weight": 8,
+      "minCount": 2,
+      "maxCount": 3
+    },
+    {
+      "type": "bisquitspace:evolved_skeleton",
+      "weight": 8,
+      "minCount": 2,
+      "maxCount": 3
+    },
+    {
+      "type": "bisquitspace:evolved_creeper",
+      "weight": 8,
+      "minCount": 2,
+      "maxCount": 3
+    },
+    {
+      "type": "bisquitspace:evolved_enderman",
+      "weight": 10,
+      "minCount": 1,
+      "maxCount": 4
+    }
+  ]
+}
