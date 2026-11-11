@@ -22,7 +22,7 @@ import net.minecraft.advancements.critereon.StatePropertiesPredicate
 import net.minecraft.world.level.block.NetherWartBlock
 
 /** Loot builders for blocks whose legacy drops differ from normal ores. Only used during data generation. */
-internal class AsteroidLoot private constructor(lookup: HolderLookup.Provider) : BlockLootSubProvider(emptySet<Item>(), FeatureFlags.REGISTRY.allFlags(), lookup) {
+internal class AsteroidLoot(lookup: HolderLookup.Provider) : BlockLootSubProvider(emptySet<Item>(), FeatureFlags.REGISTRY.allFlags(), lookup) {
     override fun generate() {}
 
     fun ilmenite(block: Block): LootTable.Builder {
@@ -37,7 +37,6 @@ internal class AsteroidLoot private constructor(lookup: HolderLookup.Provider) :
         return table
     }
 
-    fun ice(block: Block): LootTable.Builder = createSilkTouchOnlyTable(block)
     fun wart(block: Block): LootTable.Builder = LootTable.lootTable().withPool(
         LootPool.lootPool().setRolls(ConstantValue.exactly(1f)).add(LootItem.lootTableItem(Items.NETHER_WART)
             .apply(SetItemCountFunction.setCount(UniformGenerator.between(2f, 4f)).`when`(
@@ -46,13 +45,9 @@ internal class AsteroidLoot private constructor(lookup: HolderLookup.Provider) :
             .apply(ApplyBonusCount.addUniformBonusCount(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)).`when`(
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(
                     StatePropertiesPredicate.Builder.properties().hasProperty(NetherWartBlock.AGE, 3))))))
-    fun counted(item: ItemLike, count: Float): LootTable.Builder = LootTable.lootTable().withPool(
-        LootPool.lootPool().setRolls(ConstantValue.exactly(1f)).add(LootItem.lootTableItem(item)
-            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(count)))))
-
     companion object {
-        lateinit var instance: AsteroidLoot
-            private set
-        fun prepare(lookup: HolderLookup.Provider) { instance = AsteroidLoot(lookup) }
+        fun counted(item: ItemLike, count: Float): LootTable.Builder = LootTable.lootTable().withPool(
+            LootPool.lootPool().setRolls(ConstantValue.exactly(1f)).add(LootItem.lootTableItem(item)
+                .apply(SetItemCountFunction.setCount(ConstantValue.exactly(count)))))
     }
 }

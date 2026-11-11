@@ -19,15 +19,11 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.block.DropExperienceBlock
 import net.minecraft.util.valueproviders.UniformInt
-import net.neoforged.neoforge.data.event.GatherDataEvent
 import net.neoforged.neoforge.event.RegisterGameTestsEvent
 import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
 
 internal object AsteroidContent : ContentModule("asteroids") {
     init {
-        MOD_BUS.addListener { event: GatherDataEvent ->
-            AsteroidLoot.prepare(event.lookupProvider.join())
-        }
         MOD_BUS.addListener { event: RegisterGameTestsEvent ->
             event.register(AsteroidGameTests::class.java)
         }
@@ -42,7 +38,7 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val ASTEROID_ROCK_1 = rareBlock("asteroid_rock_1", Properties.of().mapColor(MapColor.STONE).strength(3f, 0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val ASTEROID_ROCK_2 = rareBlock("asteroid_rock_2", Properties.of().mapColor(MapColor.STONE).strength(3f, 0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val ASTEROID_ALUMINUM_ORE = rareBlock("asteroid_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(3f, 0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
-    val ASTEROID_ILMENITE_ORE = rareBlock("asteroid_ilmenite_ore") { DropExperienceBlock(UniformInt.of(2, 3), Properties.of().mapColor(MapColor.STONE).strength(3f, 0f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.DIAMOND).drops(Drops.Custom { AsteroidLoot.instance.ilmenite(it) })
+    val ASTEROID_ILMENITE_ORE = rareBlock("asteroid_ilmenite_ore") { DropExperienceBlock(UniformInt.of(2, 3), Properties.of().mapColor(MapColor.STONE).strength(3f, 0f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.DIAMOND).drops(Drops.WithLookup { block, lookup -> AsteroidLoot(lookup).ilmenite(block) })
     val ASTEROID_IRON_ORE = rareBlock("asteroid_iron_ore", Properties.of().mapColor(MapColor.STONE).strength(3f, 0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val ASTEROID_DECORATION = rareBlock("asteroid_decoration", Properties.of().mapColor(MapColor.STONE).strength(3f, 0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val TITANIUM_BLOCK = rareBlock("titanium_block", Properties.of().mapColor(MapColor.STONE).strength(3f, 0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
@@ -53,10 +49,10 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val BEAM_RECEIVER = rareBlock("beam_receiver", Tab.MACHINES) { host.bisquit.space.beam.BeamNodeBlock(Properties.of().mapColor(MapColor.METAL).strength(0f, 0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), true) }.pickaxe()
     val SHORT_RANGE_TELEPAD = rareBlock("short_range_telepad", Tab.MACHINES) { host.bisquit.space.beam.BeamMachineBlock(Properties.of().mapColor(MapColor.METAL).strength(3f, 0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), true) }.pickaxe()
     val SHORT_RANGE_TELEPAD_PART = rareBlock("short_range_telepad_part", null, null) { host.bisquit.space.beam.TelepadPartBlock(Properties.of().mapColor(MapColor.METAL).strength(0f, 600000000000000f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()) }.dropsNothing()
-    val DENSE_ICE = rareBlock("dense_ice") { host.bisquit.space.fixture.DenseIceBlock(Properties.of().mapColor(MapColor.ICE).strength(0.5f).friction(0.98f).sound(SoundType.GLASS).noOcclusion()) }.pickaxe().drops(Drops.Custom { AsteroidLoot.instance.ice(it) })
+    val DENSE_ICE = rareBlock("dense_ice") { host.bisquit.space.fixture.DenseIceBlock(Properties.of().mapColor(MapColor.ICE).strength(0.5f).friction(0.98f).sound(SoundType.GLASS).noOcclusion()) }.pickaxe().dropsWithSilkTouch()
     val MINER_BASE = rareBlock("miner_base", Tab.MACHINES) { host.bisquit.space.miner.MinerBaseSingleBlock(Properties.of().mapColor(MapColor.STONE).strength(3f, 0f).sound(SoundType.METAL).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.ANY)
-    val MINER_BASE_FULL = rareBlock("miner_base_full", null, null) { host.bisquit.space.miner.MinerBaseBlock(Properties.of().mapColor(MapColor.STONE).strength(3f, 21f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()) }.pickaxe().drops(Drops.Custom { AsteroidLoot.instance.counted(MINER_BASE, 8f) })
-    val SPACE_WART = rareBlock("space_wart", null, null) { SpaceWartBlock(Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.NETHER_WART)) }.drops(Drops.Custom { AsteroidLoot.instance.wart(it) })
+    val MINER_BASE_FULL = rareBlock("miner_base_full", null, null) { host.bisquit.space.miner.MinerBaseBlock(Properties.of().mapColor(MapColor.STONE).strength(3f, 21f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()) }.pickaxe().drops(Drops.Custom { AsteroidLoot.counted(MINER_BASE, 8f) })
+    val SPACE_WART = rareBlock("space_wart", null, null) { SpaceWartBlock(Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.NETHER_WART)) }.drops(Drops.WithLookup { block, lookup -> AsteroidLoot(lookup).wart(block) })
     val TITANIUM_INGOT = item("titanium_ingot", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
     val TIER_3_ROCKET_ENGINE = item("tier_3_rocket_engine", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
     val TIER_3_ROCKET_FINS = item("tier_3_rocket_fins", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)

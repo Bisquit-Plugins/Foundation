@@ -56,6 +56,10 @@
         "what": "Correct registration properties or legacy loot rule; see commit diff and source class Barnarda_C_Farmland."
       },
       {
+        "id": "barnarda_c_leaves",
+        "what": "Restore Silk Touch drops and the legacy Fortune sapling chances without adding modern sticks."
+      },
+      {
         "id": "barnarda_c_stone",
         "what": "Correct registration properties or legacy loot rule; see commit diff and source class Barnarda_C_Blocks."
       },
@@ -555,6 +559,22 @@
       {
         "id": "module_small_fuelcanister",
         "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "oxygen_tank_4",
+        "what": "Disable anvil repair through registration properties."
+      },
+      {
+        "id": "oxygen_tank_5",
+        "what": "Disable anvil repair through registration properties."
+      },
+      {
+        "id": "oxygen_tank_6",
+        "what": "Disable anvil repair through registration properties."
+      },
+      {
+        "id": "oxygen_tank_epp_1",
+        "what": "Disable anvil repair through registration properties."
       },
       {
         "id": "plasma_axe",
@@ -1932,11 +1952,6 @@
       "note": "dungeon/DungeonSpawnerBlock.kt sets hardness -1 instead of the legacy 1000000 and has no map color. Constructor properties live outside content and cannot be supplied by the registration."
     },
     {
-      "kind": "test",
-      "old": "ItemGrappleHook",
-      "note": "gadget/test/GadgetGameTests.kt expects a shot to consume durability. The old grapple has no durability; registration corrected to stack size 1 with no durability. Feature-owned test and firing code need alignment."
-    },
-    {
       "kind": "tooltip",
       "old": "ItemGSOxygenTank",
       "note": "admin/ConfiguredOxygenTank.kt needs the inherited oxygen-remaining tooltip and no-enchant override. Registration can provide setNoRepair but cannot replace this feature-owned class."
@@ -2009,7 +2024,8 @@
   ],
   "audit": {
     "source_index": "tools/helpers/content/audit_index.py",
-    "block_behavior_scope": "Feature-package block behavior excluded as requested. Constructors, registration setters, metadata overrides and content-owned loot inspected."
+    "block_behavior_scope": "Feature-package block behavior excluded as requested. Constructors, registration setters, metadata overrides and content-owned loot inspected.",
+    "authorized_scope_extension": "User approved the grapple test assertion change in gadget/test/GadgetGameTests.kt to match the legacy item with no durability."
   },
   "coverage": {
     "compared": {
@@ -2034,5 +2050,15 @@
     },
     "inventory_helper": "tools/helpers/content/audit_coverage.py",
     "rough_name_coverage": "tools/coverage.py run; unmatched names checked for obsolete language keys, metadata fill states, and third-party compatibility content."
+  },
+  "cleanup": {
+    "compared_custom_loot": true,
+    "lookup_callbacks_converted": 7,
+    "existing_variants_used": [
+      "dense_ice",
+      "c1_dripstones"
+    ],
+    "hand_written_block_loot_files": 0,
+    "note": "Asteroid and Venus tables receive the lookup directly through Drops.WithLookup. Barnarda leaves also use the lookup. Slab, door-half, fixed-count, probability-only and dynamic solar loot remain Custom because their builders need no registry lookup or encode behavior outside existing Drops variants."
   }
 }

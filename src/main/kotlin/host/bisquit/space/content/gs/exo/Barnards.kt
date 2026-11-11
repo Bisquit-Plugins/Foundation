@@ -137,7 +137,7 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val C1_DRIPSTONES = listOf("base", "large", "medium", "small", "thin").map { size ->
         block("barnarda_c1_dripstone_$size") {
             IcicleBlock(soilOf(C1_ICY_SUBSURFACE), Properties.of().mapColor(MapColor.STONE).instabreak().sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops())
-        }.pickaxe().drops(silkTouchOnly)
+        }.pickaxe().dropsWithSilkTouch()
     }
 
     private fun grass() = Properties.of().mapColor(MapColor.GRASS).strength(0.8f).sound(SoundType.GRASS).randomTicks()

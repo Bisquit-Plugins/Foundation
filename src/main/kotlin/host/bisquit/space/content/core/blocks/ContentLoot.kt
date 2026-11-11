@@ -24,6 +24,15 @@ class ContentLoot(lookup: HolderLookup.Provider) : BlockLootSubProvider(emptySet
 
     fun mineral(block: Block, item: ItemLike): LootTable.Builder = createSingleItemTableWithSilkTouch(block, item)
 
+    fun leaves(block: Block, sapling: ItemLike): LootTable.Builder = createSilkTouchOrShearsDispatchTable(block,
+        applyExplosionCondition(block, LootItem.lootTableItem(sapling)).`when`(
+            BonusLevelTableCondition.bonusLevelFlatChance(
+                registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE),
+                0.05f, 0.0625f, 0.083333336f, 0.1f,
+            ),
+        ),
+    )
+
     fun bonusOre(block: Block, item: ItemLike, bonus: Float): LootTable.Builder = createSilkTouchDispatchTable(block,
         LootItem.lootTableItem(item)
             .apply(ApplyBonusCount.addOreBonusCount(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)))

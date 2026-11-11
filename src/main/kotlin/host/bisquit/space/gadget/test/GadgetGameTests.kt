@@ -122,7 +122,7 @@ object GadgetGameTests {
         repeat(4) { grapple.tick() }
         helper.assertTrue(grapple.stuck && grapple.attached && grapple.shooter === player, "Hook must stick to the block and attach its shooter")
         helper.assertTrue(player.deltaMovement.x > 0, "Attached grapple must pull the shooter toward the hook")
-        helper.assertTrue(player.inventory.getItem(1).count == 1 && stack.damageValue == 1, "Shot must consume one string and one durability")
+        helper.assertTrue(player.inventory.getItem(1).count == 1 && !stack.isDamageableItem, "Shot must consume one string without adding item durability")
         helper.assertTrue(player.mayFly(), "Attached shooter must be exempt from floating kicks")
         grapple.discard()
         helper.assertTrue(!player.mayFly(), "Releasing the grapple must remove its flight permission")
