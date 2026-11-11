@@ -3,11 +3,11 @@
     "type": "hills",
     "mid_height": 63,
     "low": {
-      "frequency": 0.0125,
+      "frequency": 0.012500000186264515,
       "amplitude": 8
     },
     "high": {
-      "frequency": 0.015,
+      "frequency": 0.014999999664723873,
       "amplitude": 24
     },
     "mix_frequency": 0.0,

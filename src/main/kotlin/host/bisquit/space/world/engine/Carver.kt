@@ -61,7 +61,7 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
 
     /** Bowls 23 to 44 blocks across and up to 6 deep, centred anywhere within three chunks. */
     fun craters(rarity: Int, noise: CraterNoise) {
-        for (cx in chunkX - 3..chunkX + 3) for (cz in chunkZ - 3..chunkZ + 3) for (x in 0 until 16) for (z in 0 until 16) {
+        for (cx in chunkX - 2..chunkX + 2) for (cz in chunkZ - 2..chunkZ + 2) for (x in 0 until 16) for (z in 0 until 16) {
             val wx = cx * 16 + x
             val wz = cz * 16 + z
             if (noise.hit(wx, wz, rarity)) {
@@ -256,7 +256,7 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
             val dx = (craterX - (minX + x)).toDouble()
             val dz = (craterZ - (minZ + z)).toDouble()
             if (dx * dx + dz * dz >= size * size) continue
-            val distance = (dx * dx + dz * dz) / (size * size)
+            val distance = (dx / size) * (dx / size) + (dz / size) * (dz / size)
             val depth = 5 - distance * distance * 6
             var removed = 0
             for (y in 180 downTo 51) {

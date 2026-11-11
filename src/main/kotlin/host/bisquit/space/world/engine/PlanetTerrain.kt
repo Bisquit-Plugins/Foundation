@@ -19,6 +19,22 @@ class PlanetTerrain(val planet: Planet, private val seed: Long) {
     /** Height of the bare terrain at a column, before carving: stone fills up to and including it. */
     fun heightAt(x: Int, z: Int): Int = Mth.floor(blendedHeight(x, z, biomeIndex(x, z)) { dx, dz -> biomeIndex(x + dx, z + dz) })
 
+    /** Samples bare heights while sharing the biome grid between nearby columns. */
+    internal fun heightsInRegion(minX: Int, minZ: Int, width: Int, depth: Int, step: Int): IntArray {
+        val gridDepth = depth + 2 * margin
+        val grid = IntArray((width + 2 * margin) * gridDepth) {
+            biomeIndex(minX - margin + it / gridDepth, minZ - margin + it % gridDepth)
+        }
+        val zs = (depth + step - 1) / step
+        return IntArray((width + step - 1) / step * zs) {
+            val x = it / zs * step
+            val z = it % zs * step
+            val gx = x + margin
+            val gz = z + margin
+            Mth.floor(blendedHeight(minX + x, minZ + z, grid[gx * gridDepth + gz]) { dx, dz -> grid[(gx + dx) * gridDepth + gz + dz] })
+        }
+    }
+
     fun generate(chunkX: Int, chunkZ: Int): Primer {
         val minX = chunkX * 16
         val minZ = chunkZ * 16

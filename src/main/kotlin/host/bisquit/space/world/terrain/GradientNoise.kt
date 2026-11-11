@@ -21,7 +21,9 @@ class GradientNoise(seed: Long, private val octaves: Int, private val persistenc
         for (i in 0 until 256) perm[i] = i
         for (i in 0 until 256) {
             val j = shuffle.nextInt(256)
-            perm[i] = perm[j].also { perm[j] = perm[i] }
+            perm[i] = perm[i] xor perm[j]
+            perm[j] = perm[i] xor perm[j]
+            perm[i] = perm[i] xor perm[j]
         }
         perm.copyInto(perm, 256, 0, 256)
     }
@@ -61,7 +63,7 @@ class GradientNoise(seed: Long, private val octaves: Int, private val persistenc
 
     private fun dot(hash: Int, x: Double, y: Double): Double {
         val i = (hash and 0xF) * 2
-        return GRADIENTS[i] * x + GRADIENTS[i + 1] * y
+        return GRADIENTS[i].toFloat().toDouble() * x + GRADIENTS[i + 1].toFloat().toDouble() * y
     }
 
     private companion object {

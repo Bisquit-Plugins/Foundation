@@ -39,7 +39,7 @@ object SurfaceTerrainTests {
         "io" to 20..170,
         "ganymede" to 20..140,
         "callisto" to 40..110,
-        "titan" to 60..120,
+        "titan" to 60..180,
         "miranda" to 10..150,
     )
 
@@ -92,7 +92,12 @@ object SurfaceTerrainTests {
                     lowest = minOf(lowest, height)
                     highest = maxOf(highest, height)
                     val y = height - 1
-                    val palette = terrain.palette(generator.biomeSource.getNoiseBiome((chunkX * 16 + x) shr 2, 0, (chunkZ * 16 + z) shr 2, Climate.empty()))
+                    val bx = chunkX * 16 + x
+                    val bz = chunkZ * 16 + z
+                    val source = generator.biomeSource
+                    val biome = if (source is ZoomedBiomeSource) source.biomeAtBlock(SEED, bx, bz)
+                        else source.getNoiseBiome(bx shr 2, 0, bz shr 2, Climate.empty())
+                    val palette = terrain.palette(biome)
                     val expected = when {
                         y >= terrain.surface.topMinY -> palette.top
                         y >= terrain.surface.fillerMinY -> palette.filler

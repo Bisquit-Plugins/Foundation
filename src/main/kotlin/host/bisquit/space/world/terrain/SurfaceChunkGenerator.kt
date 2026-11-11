@@ -2,9 +2,9 @@ package host.bisquit.space.world.terrain
 
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
-import host.bisquit.space.BisquitSpace
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
+import net.minecraft.core.HolderLookup
 import net.minecraft.resources.RegistryFileCodec
 import net.minecraft.server.level.WorldGenRegion
 import net.minecraft.world.level.LevelHeightAccessor
@@ -15,10 +15,12 @@ import net.minecraft.world.level.biome.BiomeSource
 import net.minecraft.world.level.biome.Climate
 import net.minecraft.world.level.chunk.ChunkAccess
 import net.minecraft.world.level.chunk.ChunkGenerator
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState
 import net.minecraft.world.level.levelgen.GenerationStep
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
+import net.minecraft.world.level.levelgen.structure.StructureSet
 import java.util.concurrent.CompletableFuture
 
 /**
@@ -29,18 +31,27 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
     @Volatile
     private var cached: Pair<RandomState, TerrainGenerator>? = null
 
+    @Volatile
+    private var worldSeed = 0L
+
+    override fun createState(structureSets: HolderLookup<StructureSet>, randomState: RandomState, seed: Long): ChunkGeneratorStructureState {
+        worldSeed = seed
+        cached = null
+        return super.createState(structureSets, randomState, seed)
+    }
+
     /** A generator for an explicit seed, taking biomes from this dimension's biome source. */
-    fun terrainGenerator(seed: Long, sampler: Climate.Sampler) =
-        TerrainGenerator(terrain.value(), seed) { x, z -> biomeSource.getNoiseBiome(x, 0, z, sampler) }
+    fun terrainGenerator(seed: Long, sampler: Climate.Sampler): TerrainGenerator {
+        val source = biomeSource
+        return if (source is ZoomedBiomeSource) {
+            TerrainGenerator(terrain.value(), seed, { x, z -> source.biomeAtBlock(seed, x, z) }) { x, z -> source.biomeAt(seed, x, z) }
+        } else {
+            TerrainGenerator(terrain.value(), seed) { x, z -> source.getNoiseBiome(x, 0, z, sampler) }
+        }
+    }
 
     private fun generator(state: RandomState): TerrainGenerator = cached?.takeIf { it.first === state }?.second
-        ?: terrainGenerator(seed(state), state.sampler()).also { cached = state to it }
-
-    /** Every dimension shares the world seed, so each body's terrain id is hashed in to keep bodies with equal parameters apart. */
-    private fun seed(state: RandomState): Long {
-        val body = terrain.unwrapKey().map { it.location().path }.orElse("inline")
-        return state.getOrCreateRandomFactory(BisquitSpace.id("surface_terrain/$body")).at(0, 0, 0).nextLong()
-    }
+        ?: terrainGenerator(worldSeed, state.sampler()).also { cached = state to it }
 
     override fun codec() = CODEC
 
