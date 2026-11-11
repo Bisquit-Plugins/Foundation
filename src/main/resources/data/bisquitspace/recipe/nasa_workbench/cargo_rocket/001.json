@@ -1,0 +1,52 @@
+{
+  "type": "bisquitspace:nasa_workbench",
+  "page": "bisquitspace:cargo_rocket",
+  "ingredients": {
+    "1": {
+      "item": "bisquitspace:nose_cone"
+    },
+    "2": {
+      "item": "bisquitspace:advanced_wafer"
+    },
+    "3": {
+      "item": "bisquitspace:heavy_duty_plate_tier_2"
+    },
+    "4": {
+      "item": "bisquitspace:heavy_duty_plate_tier_2"
+    },
+    "5": {
+      "item": "bisquitspace:heavy_duty_plate_tier_2"
+    },
+    "6": {
+      "item": "bisquitspace:heavy_duty_plate_tier_2"
+    },
+    "7": {
+      "item": "bisquitspace:heavy_duty_plate_tier_2"
+    },
+    "8": {
+      "item": "bisquitspace:heavy_duty_plate_tier_2"
+    },
+    "9": {
+      "item": "bisquitspace:rocket_fins"
+    },
+    "10": {
+      "item": "bisquitspace:rocket_fins"
+    },
+    "11": {
+      "item": "bisquitspace:tier_1_rocket_engine"
+    },
+    "12": {
+      "item": "bisquitspace:rocket_fins"
+    },
+    "13": {
+      "item": "bisquitspace:rocket_fins"
+    },
+    "15": {
+      "tag": "c:chests/wooden"
+    }
+  },
+  "result": {
+    "id": "bisquitspace:cargo_rocket_18_slots",
+    "count": 1
+  }
+}

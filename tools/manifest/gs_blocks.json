@@ -16,11 +16,7 @@
       "source": "galaxyspace:adv_circuit_fabricator",
       "meta": 0,
       "class": "BlockAdvCircuitFabricator",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "fuel_generator",

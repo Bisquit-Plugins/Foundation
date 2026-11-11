@@ -1,0 +1,17 @@
+{
+  "gui.bisquitspace.crafting.back": "Back",
+  "gui.bisquitspace.crafting.next": "Next",
+  "gui.bisquitspace.crafting.page.add_schematic": "Add New Schematic",
+  "gui.bisquitspace.crafting.page.astro_miner": "Astro Miner ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.crafting.page.cargo_rocket": "Cargo Rocket ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.crafting.page.moon_buggy": "Kuuvaunu",
+  "gui.bisquitspace.crafting.page.tier_1_rocket": "Tier 1 Rocket ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.crafting.page.tier_2_rocket": "Tier 2 Rocket ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.crafting.page.tier_2_rocket_gc": "Tason 2 raketti",
+  "gui.bisquitspace.crafting.page.tier_3_rocket_gc": "Tier 3 Rocket ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.crafting.schematic_slot.0": "New schematic slot. You ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.crafting.schematic_slot.1": "can find new schematics ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.crafting.schematic_slot.2": "by completing dungeons ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.crafting.schematic_slot.3": "on planets and moons ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.crafting.unlock": "Unlock Schematic"
+}

@@ -31,7 +31,7 @@ object GsMachines : ContentModule("gs_machines") {
         block(id, Tab.MACHINES) { FacingBlock(if (opaque) machine() else machine().noOcclusion()) }.pickaxe().also { facingMachines += it }
 
     val ASSEMBLY_MACHINE = facing("assembly_machine")
-    val ADVANCED_CIRCUIT_FABRICATOR = facing("advanced_circuit_fabricator")
+    val ADVANCED_CIRCUIT_FABRICATOR = block<host.bisquit.space.core.block.FacingBlock>("advanced_circuit_fabricator", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.crafting.Fabricators.ADVANCED) }.pickaxe().also { facingMachines += it }
     val FUEL_GENERATOR = facing("fuel_generator")
     val GAS_GENERATOR = facing("gas_generator")
     val WIND_GENERATOR = facing("wind_generator", opaque = false)

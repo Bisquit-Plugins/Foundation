@@ -1,0 +1,80 @@
+{
+  "type": "bisquitspace:nasa_workbench",
+  "page": "bisquitspace:rocket_engine",
+  "ingredients": {
+    "1": {
+      "item": "bisquitspace:heavy_duty_plate_tier_6"
+    },
+    "2": {
+      "item": "bisquitspace:fluid_pipe"
+    },
+    "3": {
+      "item": "bisquitspace:heavy_duty_plate_tier_6"
+    },
+    "4": {
+      "item": "bisquitspace:fluid_pipe"
+    },
+    "5": {
+      "item": "bisquitspace:heavy_duty_plate_tier_6"
+    },
+    "6": {
+      "item": "bisquitspace:heavy_duty_plate_tier_6"
+    },
+    "7": {
+      "item": "bisquitspace:heavy_duty_plate_tier_6"
+    },
+    "8": {
+      "type": "neoforge:components",
+      "items": "bisquitspace:fuel_canister",
+      "components": {
+        "bisquitspace:canister_contents": {
+          "id": "bisquitspace:fuel",
+          "amount": 1000
+        }
+      },
+      "strict": false
+    },
+    "9": {
+      "type": "neoforge:components",
+      "items": "bisquitspace:fuel_canister",
+      "components": {
+        "bisquitspace:canister_contents": {
+          "id": "bisquitspace:fuel",
+          "amount": 1000
+        }
+      },
+      "strict": false
+    },
+    "10": {
+      "item": "bisquitspace:heavy_duty_plate_tier_6"
+    },
+    "11": {
+      "item": "bisquitspace:heavy_duty_plate_tier_6"
+    },
+    "12": {
+      "item": "bisquitspace:rocket_booster_tier_6"
+    },
+    "13": {
+      "item": "bisquitspace:fluid_pipe"
+    },
+    "14": {
+      "item": "bisquitspace:tier_3_rocket_engine"
+    },
+    "15": {
+      "item": "bisquitspace:fluid_pipe"
+    },
+    "16": {
+      "item": "bisquitspace:rocket_booster_tier_6"
+    },
+    "17": {
+      "item": "bisquitspace:rocket_booster_tier_6"
+    },
+    "18": {
+      "item": "bisquitspace:rocket_booster_tier_6"
+    }
+  },
+  "result": {
+    "id": "bisquitspace:rocket_engine_tier_6",
+    "count": 1
+  }
+}

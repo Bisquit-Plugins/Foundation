@@ -573,7 +573,6 @@
       "meta": 0,
       "class": "ItemSchematic",
       "todo": [
-        "behavior",
         "entity",
         "renderer"
       ]
@@ -584,7 +583,6 @@
       "meta": 1,
       "class": "ItemSchematic",
       "todo": [
-        "behavior",
         "entity",
         "renderer"
       ]

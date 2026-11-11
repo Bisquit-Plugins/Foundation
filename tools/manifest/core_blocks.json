@@ -508,11 +508,7 @@
       "source": "galacticraftcore:machine2",
       "meta": 4,
       "class": "BlockMachine2",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_storage_module",
@@ -686,11 +682,7 @@
       "source": "galacticraftcore:compact_workbench",
       "meta": 0,
       "class": "BlockCompactNasaWorkbench",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "parachest",
@@ -773,11 +765,7 @@
       "source": "galacticraftcore:rocket_workbench",
       "meta": 0,
       "class": "BlockNasaWorkbench",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "magnetic_crafting_table",
