@@ -5,6 +5,7 @@ import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.crafting.CircuitFabricatorBlockEntity
 import host.bisquit.space.crafting.CraftingFeature
 import host.bisquit.space.crafting.CraftingRecipeIds
+import host.bisquit.space.crafting.CircuitInput
 import host.bisquit.space.crafting.Fabricators
 import host.bisquit.space.crafting.SchematicPages
 import host.bisquit.space.crafting.UnlockedSchematics
@@ -18,6 +19,9 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.core.component.DataComponents
+import net.minecraft.network.chat.Component
+import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
@@ -47,7 +51,33 @@ object CraftingGameTests {
         helper.succeed()
     }
 
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun rocketCraftingModesSelectCompletePageSets(helper: GameTestHelper) {
+        fun page(name: String) = checkNotNull(SchematicPages.find(BisquitSpace.id(name)))
+        helper.assertTrue(page("tier_2_rocket_gc").enabledFor(false) && page("tier_3_rocket_gc").enabledFor(false), "Simple crafting must restore both Galacticraft rocket pages")
+        helper.assertTrue(!page("tier_2_rocket").enabledFor(false) && !page("rocket_cone").enabledFor(false), "Simple crafting must hide advanced component pages")
+        helper.assertTrue(page("tier_2_rocket").enabledFor(true) && !page("tier_2_rocket_gc").enabledFor(true), "Advanced crafting must replace Galacticraft tier two")
+        helper.assertTrue(page("oxygen_tank").enabledFor(false), "The oxygen tank schematic remains available in either mode")
+        helper.succeed()
+    }
+
     private val POS = BlockPos(3, 1, 3)
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun circuitRecipesMatchLegacyTags(helper: GameTestHelper) {
+        val recipe = helper.level.recipeManager.getAllRecipesFor(Fabricators.RECIPES.get())
+            .first { it.id().path == "circuit_fabricating/basic_wafer" }.value()
+        val inputs = listOf(ItemStack(Items.DIAMOND), stack("raw_silicon"), stack("raw_silicon"), ItemStack(Items.REDSTONE), ItemStack(Items.REDSTONE_TORCH))
+        helper.assertTrue(recipe.matches(CircuitInput(inputs), helper.level), "Ordinary ingredients must match")
+        inputs[0].set(DataComponents.CUSTOM_NAME, Component.literal("Named diamond"))
+        helper.assertFalse(recipe.matches(CircuitInput(inputs), helper.level), "Extra item tags must prevent circuit fabrication")
+        inputs[0].remove(DataComponents.CUSTOM_NAME)
+        inputs[0].set(DataComponents.CUSTOM_DATA, CustomData.of(CompoundTag().apply { putBoolean("NoPlacing", true) }))
+        helper.assertTrue(recipe.matches(CircuitInput(inputs), helper.level), "The legacy LevelUp NoPlacing-only tag is ignored")
+        helper.succeed()
+    }
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
     @JvmStatic
@@ -138,7 +168,8 @@ object CraftingGameTests {
         helper.assertTrue(add.matrix.getItem(0).isEmpty, "Unlocking must consume exactly one schematic")
         helper.assertTrue(Workbenches.menuFor(0, player.inventory, pos, tierTwo) != null, "The unlocked tier 2 page must open")
         add.matrix.setItem(0, stack("tier_2_rocket_schematic"))
-        helper.assertTrue(!add.clickMenuButton(player, WorkbenchMenu.UNLOCK) && add.matrix.getItem(0).count == 1, "A duplicate unlock must not consume another schematic")
+        helper.assertTrue(add.clickMenuButton(player, WorkbenchMenu.UNLOCK) && add.matrix.getItem(0).isEmpty, "A duplicate unlock is consumed and can share the page with new teammates")
+        add.matrix.setItem(0, stack("tier_2_rocket_schematic"))
         add.quickMoveStack(player, 0)
         helper.assertTrue(player.inventory.countItem(stack("tier_2_rocket_schematic").item) == 1, "Unused schematics must be removable from the add page")
         helper.succeed()

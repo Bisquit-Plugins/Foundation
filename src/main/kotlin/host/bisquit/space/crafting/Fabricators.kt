@@ -3,6 +3,8 @@ package host.bisquit.space.crafting
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.TieredEnergy
+import host.bisquit.space.energy.TieredSource
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlockEntity
@@ -50,7 +52,8 @@ object Fabricators : MachineFamily() {
 /** Both fabricators use the same five-input recipes. The advanced model accepts four speed or energy modules. */
 class CircuitFabricatorBlockEntity(pos: BlockPos, state: BlockState, val advanced: Boolean) :
     MachineBlockEntity(if (advanced) Fabricators.ADVANCED.get() else Fabricators.BASIC.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(16000), gj(if (!advanced && host.bisquit.space.admin.AdminConfig.hardMode.get()) 40 else 20), gj(if (advanced) 537.5 else if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 100 else 50))
+    override val energy = EnergyBuffer(gj(16000), gj(if (AdminConfig.hardMode.get()) 40 else 20),
+        gj(if (advanced) { if (AdminConfig.hardMode.get()) 625 else 537.5 } else if (AdminConfig.hardMode.get()) 100 else 50))
     override val energyInput = Face.LEFT
     override val batterySlot: Int? = if (advanced) null else 0
     override val menuType = if (advanced) Fabricators.ADVANCED_MENU else Fabricators.BASIC_MENU
@@ -60,7 +63,7 @@ class CircuitFabricatorBlockEntity(pos: BlockPos, state: BlockState, val advance
     )
     var progress by saved(0)
     var processTime by saved(300)
-    var drawGj by saved(if (!advanced && host.bisquit.space.admin.AdminConfig.hardMode.get()) 40 else 20)
+    var drawGj by saved(if (AdminConfig.hardMode.get()) 40 else 20)
         private set
     val powerUsage get() = gj(drawGj)
     override val energyUsage get() = if (advanced) 0 else powerUsage
@@ -77,7 +80,8 @@ class CircuitFabricatorBlockEntity(pos: BlockPos, state: BlockState, val advance
             return
         }
         val speed = upgrades("module_speed")
-        if (advanced) drawGj = 75 + 35 * speed - 15 * upgrades("module_energy")
+        if (advanced) drawGj = if (AdminConfig.hardMode.get()) 90 + 40 * speed - 20 * upgrades("module_energy")
+            else 75 + 35 * speed - 15 * upgrades("module_energy")
         processTime = 300 * 2 / (1 + energy.poweredByTier)
         progress += if (advanced) 2 + speed else 1
         if (progress < processTime) return
@@ -105,7 +109,7 @@ class CircuitFabricatorBlockEntity(pos: BlockPos, state: BlockState, val advance
     /** The upgrade-dependent draw also changes the battery and cable receive limit. The kit's buffer limits are fixed. */
     private fun updatePower(): Boolean {
         inventory[0].getCapability(Capabilities.EnergyStorage.ITEM)?.let { battery ->
-            energy.receiveTiered(battery.extractEnergy(minOf(energy.space, gj(drawGj * 2.5)), false), false, 1)
+            energy.receiveTiered(battery.extractEnergy(minOf(energy.space, gj(drawGj * 2.5)), false), false, (battery as? TieredSource)?.energyTier ?: 1)
         }
         val powered = energy.stored > powerUsage && !redstoneOff
         if (powered && progress > 0) energy.stored -= powerUsage

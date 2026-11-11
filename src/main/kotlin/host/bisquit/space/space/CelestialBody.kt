@@ -38,12 +38,15 @@ data class CelestialBody(
     val star: Star?,
     /** Present when rockets can travel here. */
     val destination: Destination?,
+    val surfaceClass: SurfaceClass? = null,
+    val hasDungeons: Boolean = false,
 ) {
     val reachable get() = destination != null
     val tier get() = destination?.tier
     val environment get() = destination?.environment
 
     enum class Kind { SYSTEM, STAR, PLANET, ASTEROID_BELT, MOON, STATION }
+    enum class SurfaceClass { SELENA, DESERT, TERRA, OCEANIDE, GASGIANT, ICEGIANT, ASTEROID, TITAN, ICEWORLD }
 
     companion object {
         val CODEC: Codec<CelestialBody> = RecordCodecBuilder.create { i ->
@@ -57,10 +60,12 @@ data class CelestialBody(
                 HEX_COLOR.optionalFieldOf("ring_color", 0xFFFFFF).forGetter(CelestialBody::ringColor),
                 Star.CODEC.nullableField("star", CelestialBody::star),
                 Destination.CODEC.nullableField("destination", CelestialBody::destination),
-            ).apply(i) { kind, parent, orbit, galaxyPosition, size, icon, ringColor, star, destination ->
+                enumCodec<SurfaceClass>().nullableField("surface_class", CelestialBody::surfaceClass),
+                Codec.BOOL.optionalFieldOf("has_dungeons", false).forGetter(CelestialBody::hasDungeons),
+            ).apply(i) { kind, parent, orbit, galaxyPosition, size, icon, ringColor, star, destination, surfaceClass, hasDungeons ->
                 CelestialBody(
                     kind, parent.getOrNull(), orbit.getOrNull(), galaxyPosition.getOrNull(), size, icon.getOrNull(), ringColor,
-                    star.getOrNull(), destination.getOrNull(),
+                    star.getOrNull(), destination.getOrNull(), surfaceClass.getOrNull(), hasDungeons,
                 )
             }
         }

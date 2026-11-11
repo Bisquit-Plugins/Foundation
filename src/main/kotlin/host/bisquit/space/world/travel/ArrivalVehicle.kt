@@ -7,6 +7,7 @@ import net.minecraft.tags.DamageTypeTags
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.damagesource.DamageSource
+import net.minecraft.world.damagesource.DamageTypes
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityDimensions
 import net.minecraft.world.entity.EntityType
@@ -82,6 +83,8 @@ abstract class ArrivalVehicle(type: EntityType<out ArrivalVehicle>, level: Level
         if (shouldMove()) move(MoverType.SELF, deltaMovement)
         if (onGround() && !wasOnGround) landed(speed)
         wasOnGround = onGround()
+        if (tickCount < HOLD_TICKS && y > 150 && passengers.isEmpty())
+            level().getNearestPlayer(this, 5.0)?.takeUnless { it.isPassenger }?.startRiding(this)
         level().getEntities(this, boundingBox.inflate(0.2, 0.4, 0.2)) { it !in passengers }.forEach { push(it) }
         hold.fillCanister()
     }
@@ -97,7 +100,7 @@ abstract class ArrivalVehicle(type: EntityType<out ArrivalVehicle>, level: Level
 
     /** 1.12's `EntityAdvancedMotion.attackEntityFrom`: high up or hit by a mob it shrugs it off, otherwise it breaks into its hold. */
     override fun hurt(source: DamageSource, amount: Float): Boolean {
-        if (level().isClientSide || isRemoved || !allowsDamage(source)) return true
+        if (level().isClientSide || isRemoved || source.`is`(DamageTypes.CACTUS) || !allowsDamage(source)) return true
         val attacker = source.entity
         if (isInvulnerableTo(source) || y > 300 || attacker is LivingEntity && attacker !is Player) return false
         level().broadcastEntityEvent(this, HIT_EVENT)

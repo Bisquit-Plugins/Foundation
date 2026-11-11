@@ -49,7 +49,7 @@ object VehicleGameTests {
 
     @GameTest(template = "empty")
     @JvmStatic
-    fun ninePadsMergeAndSplitFromEveryPart(helper: GameTestHelper) {
+    fun breakingAnyPadPartRemovesTheWholePad(helper: GameTestHelper) {
         for (brokenX in 0..2) for (brokenZ in 0..2) {
             val center = pads(helper)
             center.tick()
@@ -62,7 +62,7 @@ object VehicleGameTests {
             helper.assertTrue(center.dockedVehicle == null, "Breaking a pad must release its vehicle")
             for (x in 0..2) for (z in 0..2) if (x != brokenX || z != brokenZ) {
                 val state = helper.level.getBlockState(helper.absolutePos(BlockPos(x, 0, z)))
-                helper.assertTrue(state.block is BuggyFuelingPad && state.getValue(BuggyFuelingPad.PART) == 0, "Remaining eight parts must become single pads")
+                helper.assertTrue(state.isAir, "Breaking any part must remove the other eight parts")
             }
         }
         helper.succeed()
@@ -218,8 +218,8 @@ object VehicleGameTests {
         rover.fuelTank.fill(fuel(2345), FluidAction.EXECUTE)
         val bounds = rover.boundingBox.inflate(2.0)
         rover.hurt(helper.level.damageSources().playerAttack(player), 1f)
-        val roverItem = helper.level.getEntitiesOfClass(ItemEntity::class.java, bounds) { it.item.`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("mars_rover"))) }.single().item
-        helper.assertTrue(roverItem.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 2345, "Breaking a rover must return its own item with fuel")
+        val roverItem = helper.level.getEntitiesOfClass(ItemEntity::class.java, bounds) { it.item.`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("buggy"))) }.single().item
+        helper.assertTrue(roverItem.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 2345, "The legacy rover drops a buggy item carrying its remaining fuel")
         helper.succeed()
     }
 

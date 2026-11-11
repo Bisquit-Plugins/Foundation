@@ -23,7 +23,8 @@ internal object RaceClient {
     val ownTeam get() = teams[ownId]
     val invitedTeam get() = teams[invitedId]
 
-    fun sameTeam(a: UUID, b: UUID) = ownTeam?.members?.let { a in it && b in it } == true
+    fun sameTeam(a: UUID, b: UUID) = teams.values.any { a in it.members && b in it.members }
+    fun flagFor(player: UUID) = teams.values.firstOrNull { player in it.members }?.flag
     fun remove(id: Int) { teams.remove(id) }
 
     fun receive(payload: RaceTeamPayload) {

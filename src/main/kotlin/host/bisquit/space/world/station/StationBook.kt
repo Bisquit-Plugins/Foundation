@@ -136,7 +136,7 @@ class StationBook private constructor(private var nextId: Int, records: List<Sta
     fun changeOwner(id: Int, owner: GameProfile): StationRecord? {
         val station = records[id] ?: return null
         val name = if (station.name == defaultName(station.ownerName)) defaultName(owner.name) else station.name
-        put(station.copy(owner = owner.id, ownerName = owner.name, name = name, invited = station.invited - owner.id))
+        put(station.copy(owner = owner.id, ownerName = owner.name, name = name, invited = station.invited - owner.id - station.owner))
         return station
     }
 

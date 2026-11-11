@@ -1,10 +1,13 @@
 package host.bisquit.space.race
 
 import host.bisquit.space.race.client.RaceClient
+import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.crafting.SchematicPages
+import host.bisquit.space.crafting.SchematicPage
+import host.bisquit.space.crafting.UnlockedSchematics
 import host.bisquit.space.space.celestialBody
 import host.bisquit.space.space.celestialBodies
 import host.bisquit.space.space.forDimension
-import host.bisquit.space.space.displayName
 import net.minecraft.network.chat.ClickEvent
 import net.minecraft.network.chat.Component
 import net.minecraft.server.MinecraftServer
@@ -28,43 +31,57 @@ object SpaceRaces {
 
     fun flagFor(player: Player) = when (val level = player.level()) {
         is ServerLevel -> data(level).teamOf(player.uuid)?.flag
-        else -> if (FMLEnvironment.dist.isClient) RaceClient.ownTeam?.takeIf { player.uuid in it.members }?.flag else null
+        else -> if (FMLEnvironment.dist.isClient) RaceClient.flagFor(player.uuid) else null
     }
 
     internal fun login(event: PlayerEvent.PlayerLoggedInEvent) {
         val player = event.entity as? ServerPlayer ?: return
         val data = data(player.serverLevel())
-        val fresh = data.teamOf(player.uuid) == null
         data.personal(player.uuid, player.gameProfile.name)
         data.renameMember(player.uuid, player.gameProfile.name)
         sync(player.server)
-        if (fresh) status(player, RaceStatusPayload.EDITOR)
+        applySchematics(player)
         arrival(player)
     }
 
     internal fun changedDimension(event: PlayerEvent.PlayerChangedDimensionEvent) {
         val player = event.entity as? ServerPlayer ?: return
         val body = player.registryAccess().celestialBodies.forDimension(event.to) ?: return
-        recordArrival(player, body.key().location(), body.key().displayName)
+        recordArrival(player, body.key().location())
     }
 
     internal fun arrival(player: ServerPlayer) {
         val body = player.level().celestialBody ?: return
-        recordArrival(player, body.key().location(), body.key().displayName)
+        recordArrival(player, body.key().location())
     }
 
-    private fun recordArrival(player: ServerPlayer, body: net.minecraft.resources.ResourceLocation, name: Component) {
+    private fun recordArrival(player: ServerPlayer, body: net.minecraft.resources.ResourceLocation) {
         val data = data(player.serverLevel())
         if (!data.arrive(player.uuid, body)) return
-        val team = data.teamOf(player.uuid) ?: return
-        team.members.keys.mapNotNull(player.server.playerList::getPlayer).forEach {
-            it.sendSystemMessage(Component.translatable("race.chat.reached", teamTitle(team), name, team.reached.getValue(body)))
-        }
         sync(player.server)
     }
 
     internal fun tick(event: ServerTickEvent.Post) {
-        data(event.server.overworld()).tick(event.server.playerList.players.map { it.uuid }.toSet())
+        val data = data(event.server.overworld())
+        val players = event.server.playerList.players
+        players.forEach(::arrival)
+        data.tick(players.map { it.uuid }.toSet())
+        if (AdminConfig.enableSpaceRaceManagerPopup.get()) for (player in players) {
+            if (player.tickCount >= 25 && !data.hasSeenWelcome(player.uuid)) {
+                if (data.teamOf(player.uuid)?.name == RaceTeam.DEFAULT_NAME) status(player, RaceStatusPayload.EDITOR)
+                data.markWelcomeSeen(player.uuid)
+            }
+        }
+    }
+
+    internal fun shareSchematic(player: ServerPlayer, page: SchematicPage) {
+        val data = data(player.serverLevel())
+        data.shareSchematic(player.uuid, page.id)
+        data.teamOf(player.uuid)?.members?.keys?.mapNotNull(player.server.playerList::getPlayer)?.forEach(::applySchematics)
+    }
+
+    private fun applySchematics(player: ServerPlayer) {
+        data(player.serverLevel()).takeSchematics(player.uuid).forEach { id -> SchematicPages.find(id)?.let { UnlockedSchematics.unlock(player, it) } }
     }
 
     internal fun invite(sender: ServerPlayer, payload: InviteRacePayload): Boolean {
@@ -105,7 +122,7 @@ object SpaceRaces {
         val teams = data.all
         for (player in only?.let(::listOf) ?: server.playerList.players) {
             for (old in previous) if (data.team(old.id) == null) PacketDistributor.sendToPlayer(player, RemoveRaceSyncPayload(old.id))
-            for (team in teams) PacketDistributor.sendToPlayer(player, RaceTeamPayload(team.save(player.uuid in team.members)))
+            for (team in teams) PacketDistributor.sendToPlayer(player, RaceTeamPayload(team.save()))
             status(player)
         }
     }

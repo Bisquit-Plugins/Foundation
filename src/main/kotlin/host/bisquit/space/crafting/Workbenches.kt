@@ -34,7 +34,7 @@ object Workbenches : MachineFamily() {
         if (UnlockedSchematics.of(inventory.player).canOpen(page)) WorkbenchMenu(id, inventory, pos, page) else null
 
     fun open(player: Player, pos: BlockPos, page: SchematicPage = UnlockedSchematics.of(player).available.first()): Boolean {
-        if (!UnlockedSchematics.of(player).canOpen(page) || player.level().getBlockEntity(pos) !is WorkbenchBlockEntity) return false
+        if (!UnlockedSchematics.of(player).canOpen(page)) return false
         if (!player.level().isClientSide) player.openMenu(
             SimpleMenuProvider({ id, inventory, _ -> menuFor(id, inventory, pos, page) }, page.title),
             { buffer -> buffer.writeBlockPos(pos); buffer.writeResourceLocation(page.id) },

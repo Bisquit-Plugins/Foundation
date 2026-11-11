@@ -1,4 +1,5 @@
 {
+  "has_dungeons": true,
   "kind": "moon",
   "parent": "bisquitspace:jupiter",
   "orbit": {

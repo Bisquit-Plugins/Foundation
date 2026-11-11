@@ -117,6 +117,7 @@ object StationGameTests {
         helper.assertTrue(book.uninvite(owner.id, "gUEST"), "/ssuninvite matches names in any case")
         helper.assertTrue(stations.none { book[it.id]?.admits(guest.id) == true }, "/ssuninvite left the guest on a station")
 
+        book.invite(owner.id, owner)
         val previous = book.changeOwner(stations[0].id, heir)
         val changed = book[stations[0].id]
         helper.assertTrue(previous?.owner == owner.id && changed?.owner == heir.id, "/ssnewowner did not change the owner")

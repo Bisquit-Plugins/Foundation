@@ -11,13 +11,16 @@ import net.minecraft.world.level.saveddata.SavedData
 class ControllerDirectory : SavedData() {
     data class Address(val controller: BlockPos, val pad: BlockPos?)
     private val frequencies = mutableMapOf<Int, Address>()
+    private val claims = mutableMapOf<BlockPos, Int>()
 
     fun claim(frequency: Int, controller: BlockPos, pad: BlockPos?): Boolean {
         val address = Address(controller.immutable(), pad?.immutable())
+        if (claims.put(controller.immutable(), frequency) != frequency) setDirty()
         val previous = frequencies[frequency]
         if (frequency < 0 || previous != null && previous.controller != controller) return false
         if (previous != address) {
             remove(controller)
+            claims[controller.immutable()] = frequency
             frequencies[frequency] = address
             setDirty()
         }
@@ -25,6 +28,7 @@ class ControllerDirectory : SavedData() {
     }
 
     fun remove(controller: BlockPos) {
+        if (claims.remove(controller) != null) setDirty()
         if (frequencies.entries.removeIf { it.value.controller == controller }) setDirty()
     }
 
@@ -37,6 +41,7 @@ class ControllerDirectory : SavedData() {
                 address.pad?.let { putLong("Pad", it.asLong()) }
             })
         }
+        tag.put("Claims", CompoundTag().apply { claims.forEach { (pos, frequency) -> putInt(pos.asLong().toString(), frequency) } })
         return tag
     }
 
@@ -48,11 +53,20 @@ class ControllerDirectory : SavedData() {
                     val address = tag.getCompound(key)
                     frequencies[frequency] = Address(BlockPos.of(address.getLong("Controller")),
                         if (address.contains("Pad")) BlockPos.of(address.getLong("Pad")) else null)
+                    claims[BlockPos.of(address.getLong("Controller"))] = frequency
                 }
+                val savedClaims = tag.getCompound("Claims")
+                savedClaims.allKeys.forEach { key -> key.toLongOrNull()?.let { claims[BlockPos.of(it)] = savedClaims.getInt(key) } }
             }
         })
 
         fun of(level: ServerLevel): ControllerDirectory = level.dataStorage.computeIfAbsent(FACTORY, "bisquitspace_launch_controllers")
+
+        fun valid(level: ServerLevel, frequency: Int, source: BlockPos): Boolean = frequency >= 0 &&
+            level.server.allLevels.none { world -> of(world).claims.any { (pos, claimed) ->
+                claimed == frequency && (world !== level || pos != source) && world.hasChunkAt(pos) &&
+                    (world.getBlockEntity(pos) as? LaunchController)?.frequency == frequency
+            } }
 
         /** Prefer an address in this dimension; an interplanetary frequency must identify one other dimension. */
         fun destination(level: ServerLevel, frequency: Int, source: BlockPos): RocketDestination? {

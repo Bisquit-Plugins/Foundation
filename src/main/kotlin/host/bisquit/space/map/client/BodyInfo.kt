@@ -29,7 +29,12 @@ internal object BodyInfo {
             InfoLine(labelled("class", classOf(body)), 20, generalPage, 20),
         )
         val environment = body.body.environment
-        if (environment != null) lines += environmentLines(environment)
+        if (environment != null) {
+            lines += InfoLine(Component.empty().append(Component.translatableWithFallback("gui.message.hasdungeons", "Dungeons:")).append(" ").append(yesNo(body.body.hasDungeons)), 29, 0, 30)
+            lines += environmentLines(environment, body.key == host.bisquit.space.space.CelestialBodies.OVERWORLD)
+            val wind = solarWind(body, bodies)?.let { Component.literal("${(it * 1000).roundToInt() / 1000f}") } ?: mapText("unknown")
+            lines += InfoLine(Component.empty().append(Component.translatableWithFallback("gui.message.windenergy", "Solar wind energy:")).append(" ").append(wind), 112, 1, 30)
+        }
         when {
             body.role == MapRole.STAR -> lines += InfoLine(labelled("planets", "${bodies.childrenOf(body).size}"), 38, null, 39)
             body.role == MapRole.PLANET && star == null -> {
@@ -40,9 +45,22 @@ internal object BodyInfo {
         return lines
     }
 
-    private fun environmentLines(environment: Environment): List<InfoLine> {
+    private fun solarWind(body: MapBody, bodies: MapBodies): Float? {
+        if (body.isStation || body.key.location().path in setOf("moon", "venus", "asteroids")) return null
+        val planet = if (body.body.kind == Kind.MOON) bodies.parentOf(body) ?: return null else body
+        val distance = planet.body.orbit?.distance ?: return null
+        val size = when (body.key.location().path) {
+            "proxima_b" -> 0.3f
+            "tauceti_f" -> 1.5f
+            else -> 1f
+        } / distance
+        return size * size
+    }
+
+    private fun environmentLines(environment: Environment, overworld: Boolean): List<InfoLine> {
         val atmosphere = environment.atmosphere
-        val gravity = if (environment.zeroGravity) 0 else (environment.gravity * 100).roundToInt()
+        val reduction = 0.08f * (1f - environment.gravity)
+        val gravity = if (overworld) 100 else if (reduction == 0f) 0 else ((0.1f - reduction) * 1000).toInt()
         val day = environment.dayLength
         val temperature = if (environment.temperature == 0f) 30f else environment.temperature * 30
         val solar = ((environment.solarEnergy - 1) * 1000).roundToInt() / 10f
@@ -50,7 +68,7 @@ internal object BodyInfo {
         return listOf(
             InfoLine(mapText("physical_parameters"), 40, 0, 40, header = true),
             InfoLine(labelled("gravity", "$gravity%"), 50, 0, 50),
-            InfoLine(labelled("day_length", "${day / 1000}h ${day % 1000 * 60 / 1000}m"), 60, 0, 60),
+            InfoLine(labelled("day_length", "${day / 1000}h ${day % 100}m"), 60, 0, 60),
             InfoLine(mapText("atmospheric_parameters"), 82, 1, 0, header = true),
             InfoLine(labelled("pressure", "${atmosphere.pressure} P"), 92, 1, 10),
             InfoLine(labelled("temperature", "$temperature C"), 102, 1, 20),
@@ -64,7 +82,8 @@ internal object BodyInfo {
         )
     }
 
-    fun typeOf(body: MapBody): Component = mapText("body_type." + when {
+    fun typeOf(body: MapBody): Component = if (body.key == host.bisquit.space.space.CelestialBodies.ASTEROIDS)
+        Component.translatableWithFallback("gui.info.asteroid.name", "Asteroid") else mapText("body_type." + when {
         body.body.star?.type == Star.Type.BLACK_HOLE -> "black_hole"
         body.body.star != null -> "star"
         body.body.kind == Kind.MOON -> "moon"
@@ -80,7 +99,7 @@ internal object BodyInfo {
             return Component.empty().append(mapText("star_color." + star.color.name.lowercase())).append(" ").append(type)
         }
         val environment = body.body.environment ?: return mapText("unknown")
-        if (environment.dayLength == 0L) return mapText("body_class.asteroid")
+        if (environment.dayLength == 0L && body.body.surfaceClass == null) return mapText("body_class.asteroid")
         val temperature = environment.temperature
         val band = when {
             temperature >= 2f -> "hot"
@@ -89,12 +108,13 @@ internal object BodyInfo {
             temperature > -2f -> "cool"
             else -> "cold"
         }
-        val surface = when {
+        val surface = body.body.surfaceClass?.name?.lowercase() ?: when {
             environment.atmosphere.breathable -> "terra"
             environment.atmosphere.gases.isEmpty() -> "selena"
             else -> "desert"
         }
-        return Component.empty().append(mapText("temperature_class.$band")).append(" ").append(mapText("body_class.$surface"))
+        val classification = if (surface == "titan") Component.translatableWithFallback("gui.info.titan.name", "Titan") else mapText("body_class.$surface")
+        return Component.empty().append(mapText("temperature_class.$band")).append(" ").append(classification)
     }
 
     private fun labelled(key: String, value: Component): Component = Component.empty().append(mapText(key)).append(" ").append(value)

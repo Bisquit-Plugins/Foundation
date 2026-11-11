@@ -36,6 +36,7 @@ class BuggyFuelingPad(properties: Properties) : Block(properties), EntityBlock {
                 val part = level.getBlockState(partPos)
                 if (partPos != pos && part.block === this && part.getValue(PART) == index(x, z)) {
                     level.setBlock(partPos, defaultBlockState(), UPDATE_CLIENTS)
+                    level.destroyBlock(partPos, true)
                 }
                 level.invalidateCapabilities(partPos)
             }

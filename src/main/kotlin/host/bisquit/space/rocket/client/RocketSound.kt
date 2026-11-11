@@ -22,11 +22,11 @@ internal class RocketSound(private val rocket: RocketEntity) :
     }
 
     override fun tick() {
-        if (rocket.isRemoved || rocket.fuel <= 0 || rocket.y > 1000) return stop()
+        if (rocket.isRemoved || rocket.fuel <= 0 || rocket.y > 1000 && rocket.phase != RocketEntity.Phase.LANDING) return stop()
         pitch = if (rocket.phase == RocketEntity.Phase.IGNITED) {
-            if (rocket.countdown < RocketEntity.COUNTDOWN_TICKS) (pitch + 0.0025f).coerceAtMost(1f) else pitch
+            if (rocket.countdown < rocket.tier.preLaunchTicks) (pitch + 0.0025f).coerceAtMost(1f) else pitch
         } else 1f
-        volume = if (rocket.y > 200) 1f - ((rocket.y - 200) / 800).toFloat() else 1f
+        volume = if (rocket.y > 200) (1f - ((rocket.y - 200) / 800).toFloat()).coerceAtLeast(0f) else 1f
         follow()
     }
 

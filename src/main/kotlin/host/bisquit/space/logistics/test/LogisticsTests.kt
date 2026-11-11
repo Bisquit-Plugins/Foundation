@@ -151,6 +151,8 @@ object LogisticsTests {
         val frequency = first.blockPos.hashCode() and Int.MAX_VALUE
         helper.assertTrue(first.setFrequency(frequency), "The first controller owns its frequency")
         helper.assertTrue(!second.setFrequency(frequency), "A second controller cannot own the same frequency")
+        first.serverTick()
+        helper.assertTrue(!first.frequencyValid, "A duplicate frequency also invalidates the original controller")
         helper.assertTrue(ControllerDirectory.of(helper.level).address(frequency)?.controller == first.blockPos, "A conflicting claim cannot overwrite the address")
         val tag = ControllerDirectory.of(helper.level).save(CompoundTag(), helper.level.registryAccess())
         helper.assertTrue(tag.getCompound(frequency.toString()).getLong("Controller") == first.blockPos.asLong(), "Frequency ownership is persisted")
@@ -262,7 +264,7 @@ object LogisticsTests {
 
     @GameTest(template = "empty", skyAccess = true)
     @JvmStatic
-    fun crewedControllerFlightCrossesDimensions(helper: GameTestHelper) {
+    fun crewedControllerFlightRejectsNonCelestialDimensions(helper: GameTestHelper) {
         val (rocket, controller) = route(helper, rocketItem = "tier_1_rocket_18_cargo")
         val target = requireNotNull(helper.level.server.getLevel(Level.NETHER))
         val center = helper.absolutePos(TARGET).atY(120)
@@ -292,15 +294,14 @@ object LogisticsTests {
             val fuel = rocket.fuel
             player.startRiding(rocket, true)
             NeoForge.EVENT_BUS.post(RocketLeftAtmosphereEvent(rocket))
-            arrival = player.vehicle as? RocketEntity
-            helper.assertTrue(rocket.isRemoved && arrival?.level() === target && player.level() === target, "Rocket and rider transfer to the destination dimension")
-            val landed = requireNotNull(arrival)
-            helper.assertTrue(landed.phase == RocketEntity.Phase.LANDING && landed.fuel == fuel && landed.cargo.getItem(0).count == 7,
-                "The arrival is descending with exactly the departure fuel and cargo")
-            helper.assertTrue(player.vehicle === landed, "The passenger arrives mounted")
+            helper.assertTrue(!rocket.isRemoved && player.level() === helper.level && player.vehicle === rocket,
+                "A crewed rocket must refuse an interdimension controller route to the Nether")
+            helper.assertTrue(rocket.fuel == fuel && rocket.cargo.getItem(0).count == 7, "Refusing a controlled destination preserves the departure cargo and fuel")
         } finally {
             arrival?.ejectPassengers()
             arrival?.discard()
+            rocket.ejectPassengers()
+            rocket.discard()
             player.serverLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED)
             original.forEach { (pos, state) -> target.setBlockAndUpdate(pos, state) }
         }

@@ -116,11 +116,11 @@ object Journeys {
         if (rocket.phase == RocketEntity.Phase.EXITED && player.tickCount % 100 == 0) CelestialMap.open(player, rocket.tier.tier)
     }
 
-    /** No sneaking out of a vehicle still in the air; stepping out of a landed one marks the player's spawn point there. */
+    /** No sneaking out in the air; a dismounted traveller records their spawn once they reach the ground. */
     internal fun onMount(event: EntityMountEvent) {
         val vehicle = event.entityBeingMounted as? ArrivalVehicle ?: return
-        if (!event.isDismounting || !vehicle.isAlive) return
-        if (!vehicle.canDismount && event.entityMounting.isShiftKeyDown) event.isCanceled = true
-        else if (vehicle.onGround()) (event.entityMounting as? ServerPlayer)?.let(Respawns::landed)
+        if (!event.isDismounting) return
+        if (vehicle.isAlive && !vehicle.canDismount && event.entityMounting.isShiftKeyDown) event.isCanceled = true
+        else (event.entityMounting as? ServerPlayer)?.let(Respawns::landed)
     }
 }

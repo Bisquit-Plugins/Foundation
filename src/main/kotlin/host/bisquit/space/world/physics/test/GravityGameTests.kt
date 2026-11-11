@@ -6,6 +6,7 @@ import host.bisquit.space.space.Environment
 import host.bisquit.space.world.physics.GRAVITY_MODIFIER
 import host.bisquit.space.world.physics.GravityKind
 import host.bisquit.space.world.physics.applyGravity
+import host.bisquit.space.world.physics.chickenHasAir
 import host.bisquit.space.world.physics.fallDistance
 import host.bisquit.space.world.physics.gravityMultiplier
 import host.bisquit.space.world.physics.gravityScale
@@ -16,6 +17,9 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.item.ItemEntity
+import net.minecraft.core.BlockPos
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import kotlin.math.abs
@@ -54,14 +58,14 @@ object GravityGameTests {
 
     @GameTest(template = "empty")
     @JvmStatic
-    fun zeroGravityOverridesAcceleration(helper: GameTestHelper) {
-        val orbit = moon.copy(gravity = 2f, zeroGravity = true)
-        close(helper, gravityMultiplier(orbit, GravityKind.LIVING), 0.0, "Living entities must float")
-        close(helper, gravityMultiplier(orbit, GravityKind.ITEM), 0.0, "Items must float")
+    fun zeroGravityRetainsNaturalAcceleration(helper: GameTestHelper) {
+        val orbit = moon.copy(gravity = 0.0625f, zeroGravity = true)
+        close(helper, gravityMultiplier(orbit, GravityKind.LIVING), 0.0625, "Freefall undoes drag without erasing provider gravity")
+        close(helper, gravityMultiplier(orbit, GravityKind.ITEM), 0.05, "The item gravity curve retains its minimum")
         close(helper, gravityMultiplier(orbit, GravityKind.ARROW), 0.1, "Arrows retain their separate body value")
         close(helper, gravityMultiplier(orbit, GravityKind.OTHER), 1.0, "Other entities must keep vanilla gravity")
-        close(helper, livingGravityMultiplier(orbit, chickenWithoutAir = true, armorOverride = 100), 0.0,
-            "Zero gravity must override chicken and armor exceptions")
+        close(helper, livingGravityMultiplier(orbit, chickenWithoutAir = true, armorOverride = 100), 1.0,
+            "Chicken and armor exceptions still apply in orbit")
         helper.succeed()
     }
 
@@ -110,7 +114,7 @@ object GravityGameTests {
         applyGravity(zombie, moon.copy(gravity = 0.275f))
         close(helper, attribute.value, 0.022, "Changing bodies must replace the modifier")
         applyGravity(zombie, moon.copy(zeroGravity = true))
-        close(helper, attribute.value, 0.0, "Zero gravity must stop living entities falling")
+        close(helper, attribute.value, 0.018, "Non-player freefall retains the provider's weak gravity")
         applyGravity(zombie, null)
         close(helper, attribute.value, original, "Leaving a body must restore gravity")
         helper.assertTrue(!attribute.hasModifier(GRAVITY_MODIFIER), "Leaving a body must remove the modifier")
@@ -118,6 +122,20 @@ object GravityGameTests {
         applyGravity(zombie, moon.copy(gravity = 1f))
         close(helper, attribute.value, original, "Vanilla gravity must restore the original attribute")
         helper.assertTrue(!attribute.hasModifier(GRAVITY_MODIFIER), "Vanilla gravity must remove the modifier")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun chickenOxygenReachesThroughPermeableBlocks(helper: GameTestHelper) {
+        val chicken = helper.spawn(EntityType.CHICKEN, 8, 2, 8)
+        helper.setBlock(BlockPos(8, 2, 8), Blocks.COBWEB)
+        helper.setBlock(BlockPos(9, 2, 8), BuiltInRegistries.BLOCK.get(BisquitSpace.id("breathable_air")))
+        helper.assertTrue(chickenHasAir(chicken), "Oxygen must reach a chicken through its permeable block")
+        applyGravity(chicken, moon.copy(zeroGravity = true), chickenHasAir(chicken))
+        close(helper, chicken.getAttributeValue(Attributes.GRAVITY), 0.018, "Supplied oxygen preserves weak gravity even in zero-g")
+        helper.setBlock(BlockPos(8, 2, 8), Blocks.GLASS)
+        helper.assertFalse(chickenHasAir(chicken), "Solid glass must block contact with adjacent oxygen")
         helper.succeed()
     }
 

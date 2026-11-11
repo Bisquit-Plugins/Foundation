@@ -9,12 +9,12 @@ import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 
-/** One ephemeral crafting matrix for any page. Changing pages or closing returns its ingredients to the player. */
+/** One ephemeral crafting matrix for any page. Changing pages or closing drops its remaining ingredients. */
 class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, val page: SchematicPage) :
     AbstractContainerMenu(CraftingFeature.workbenchMenu.get(), id) {
     private val player get() = playerInventory.player
     val matrix = object : SimpleContainer(page.matrixSize) {
-        override fun getMaxStackSize() = 1
+        override fun getMaxStackSize() = if (page.result == null) 64 else 1
     }
     private val result = SimpleContainer(1)
     private var consuming = false
@@ -51,7 +51,11 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
     private fun allowed(player: Player) = UnlockedSchematics.of(player).canOpen(page)
 
     private fun accepts(index: Int, stack: ItemStack): Boolean {
-        if (page.result == null) return SchematicPages.forItem(stack) != null
+        if (page.result == null) {
+            val id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.item)
+            return id.namespace == host.bisquit.space.BisquitSpace.ID &&
+                (SchematicPages.all.any { it.schematic == id.path } || id.path == "schematic_port_nuclear_reactor")
+        }
         return player.level().recipeManager.getAllRecipesFor(Workbenches.RECIPES.get())
             .any { it.value().page == page.id && it.value().inputs[index]?.test(stack) == true }
     }
@@ -94,11 +98,11 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         val stack = slot.item
         val original = stack.copy()
         if (index < playerStart) {
-            if (!moveItemStackTo(stack, playerStart, slots.size, true)) return ItemStack.EMPTY
+            if (!moveItemStackTo(stack, playerStart, slots.size, resultIndex == null)) return ItemStack.EMPTY
         } else {
             for (target in (if (resultIndex == null) 0 else 1) until playerStart) {
                 if (slots[target].mayPlace(stack)) moveItemStackTo(stack, target, target + 1, false)
-                if (stack.isEmpty) break
+                if (stack.count != original.count) break
             }
             if (stack.count == original.count) {
                 val hotbar = slots.size - 9
@@ -118,7 +122,8 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         if (id == UNLOCK && page == SchematicPages.add) {
             val item = matrix.getItem(0)
             val unlock = SchematicPages.forItem(item) ?: return false
-            if (!UnlockedSchematics.unlock(player, unlock)) return false
+            UnlockedSchematics.unlock(player, unlock)
+            if (player is net.minecraft.server.level.ServerPlayer) host.bisquit.space.race.SpaceRaces.shareSchematic(player, unlock)
             matrix.removeItem(0, 1)
             return true
         }
@@ -131,7 +136,10 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
 
     override fun removed(player: Player) {
         super.removed(player)
-        if (!player.level().isClientSide) clearContainer(player, matrix)
+        if (!player.level().isClientSide) for (index in 0 until matrix.containerSize) {
+            val stack = matrix.removeItemNoUpdate(index)
+            if (!stack.isEmpty) player.drop(stack, false)
+        }
     }
 
     override fun stillValid(player: Player) = player.isAlive && allowed(player) && player.level().isLoaded(pos) && player.level().getBlockEntity(pos) is WorkbenchBlockEntity &&

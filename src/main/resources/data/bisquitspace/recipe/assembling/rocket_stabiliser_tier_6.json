@@ -3,7 +3,12 @@
   "ingredients": [
     [],
     {
-      "item": "bisquitspace:tier_3_heavy_duty_plate"
+      "type": "bisquitspace:config",
+      "option": "advanced_rocket_craft",
+      "value": false,
+      "ingredient": {
+        "item": "bisquitspace:tier_3_heavy_duty_plate"
+      }
     },
     [],
     {

@@ -5,6 +5,7 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
 import net.minecraft.nbt.Tag
+import net.minecraft.nbt.StringTag
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.saveddata.SavedData
 import java.util.UUID
@@ -29,6 +30,7 @@ data class RaceTeam(
     val reached: Map<ResourceLocation, Long> = emptyMap(),
     val publicOwnerName: String = "",
     val publicMemberCount: Int = 0,
+    val pendingSchematics: Map<UUID, Set<ResourceLocation>> = emptyMap(),
 ) {
     val ownerName get() = members[owner] ?: publicOwnerName
     val memberCount get() = if (members.isEmpty()) publicMemberCount else members.size
@@ -52,6 +54,9 @@ data class RaceTeam(
                 }) }
             })
             put("Reached", CompoundTag().apply { reached.forEach { (body, ticks) -> putLong(body.toString(), ticks) } })
+            put("Schematics", CompoundTag().apply { pendingSchematics.forEach { (member, pages) ->
+                put(member.toString(), ListTag().apply { pages.forEach { add(StringTag.valueOf(it.toString())) } })
+            } })
         }
     }
 
@@ -87,7 +92,11 @@ data class RaceTeam(
                 bodies.allKeys.mapNotNull { key -> ResourceLocation.tryParse(key)?.let { it to bodies.getLong(key).coerceAtLeast(0) } }.toMap()
             }
             return RaceTeam(tag.getInt("Id"), name, color, flag, owner, members, tag.getLong("Ticks").coerceAtLeast(0), reached,
-                if (members.isEmpty()) tag.getString("OwnerName") else "", if (members.isEmpty()) tag.getInt("MemberCount") else 0)
+                if (members.isEmpty()) tag.getString("OwnerName") else "", if (members.isEmpty()) tag.getInt("MemberCount") else 0,
+                tag.getCompound("Schematics").let { pending -> pending.allKeys.mapNotNull { key ->
+                    val member = runCatching { UUID.fromString(key) }.getOrNull()?.takeIf { it in members } ?: return@mapNotNull null
+                    member to pending.getList(key, Tag.TAG_STRING.toInt()).mapNotNull { ResourceLocation.tryParse(it.asString) }.toSet()
+                }.toMap() })
         }
     }
 }
@@ -97,11 +106,30 @@ class RaceData : SavedData() {
     private val teams = linkedMapOf<Int, RaceTeam>()
     private val invitations = mutableMapOf<UUID, Int>()
     private var nextId = 1
+    private val welcomed = mutableSetOf<UUID>()
     val all get() = teams.values.toList()
 
     fun team(id: Int) = teams[id]
     fun teamOf(player: UUID) = teams.values.firstOrNull { player in it.members }
     fun invitation(player: UUID) = invitations[player]?.takeIf { it in teams }
+
+    fun hasSeenWelcome(player: UUID) = player in welcomed
+    fun markWelcomeSeen(player: UUID) { if (welcomed.add(player)) setDirty() }
+
+    fun shareSchematic(sender: UUID, page: ResourceLocation) {
+        val team = teamOf(sender) ?: return
+        teams[team.id] = team.copy(pendingSchematics = team.pendingSchematics + team.members.keys.filter { it != sender }
+            .associateWith { team.pendingSchematics[it].orEmpty() + page })
+        setDirty()
+    }
+
+    fun takeSchematics(player: UUID): Set<ResourceLocation> {
+        val team = teamOf(player) ?: return emptySet()
+        val pages = team.pendingSchematics[player] ?: return emptySet()
+        teams[team.id] = team.copy(pendingSchematics = team.pendingSchematics - player)
+        setDirty()
+        return pages
+    }
 
     fun create(owner: UUID, playerName: String, name: String, color: RaceColor, flag: FlagDesign): RaceTeam? {
         if (teamOf(owner) != null || !RaceTeam.validName(name) || !color.valid || !RaceTeam.validDesign(flag)) return null
@@ -172,7 +200,8 @@ class RaceData : SavedData() {
             teams.remove(team.id)
             invitations.entries.removeIf { it.value == team.id }
         } else {
-            teams[team.id] = team.copy(members = members, owner = if (player == team.owner) members.keys.first() else team.owner)
+            teams[team.id] = team.copy(members = members, owner = if (player == team.owner) members.keys.first() else team.owner,
+                pendingSchematics = team.pendingSchematics - player)
         }
         setDirty()
     }
@@ -194,6 +223,7 @@ class RaceData : SavedData() {
 
     override fun save(tag: CompoundTag, registries: HolderLookup.Provider): CompoundTag = tag.apply {
         putInt("NextId", nextId)
+        put("Welcomed", ListTag().apply { welcomed.forEach { add(CompoundTag().apply { putUUID("Player", it) }) } })
         put("Teams", ListTag().apply { all.forEach { add(it.save()) } })
         put("Invitations", ListTag().apply {
             invitations.forEach { (player, id) -> add(CompoundTag().apply { putUUID("Player", player); putInt("Team", id) }) }
@@ -205,6 +235,8 @@ class RaceData : SavedData() {
 
         fun load(tag: CompoundTag, registries: HolderLookup.Provider) = RaceData().apply {
             val list = tag.getList("Teams", Tag.TAG_COMPOUND.toInt())
+            val welcome = tag.getList("Welcomed", Tag.TAG_COMPOUND.toInt())
+            for (index in 0 until welcome.size) welcome.getCompound(index).let { if (it.hasUUID("Player")) welcomed.add(it.getUUID("Player")) }
             for (index in 0 until list.size) {
                 val team = RaceTeam.load(list.getCompound(index)) ?: continue
                 if (team.members.isEmpty() || team.members.keys.any { teamOf(it) != null }) continue

@@ -5,6 +5,8 @@ import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.CelestialBody.Kind
 import host.bisquit.space.space.celestialBodies
+import host.bisquit.space.space.celestialBody
+import host.bisquit.space.rocket.RocketEntity
 import net.minecraft.core.Holder
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
@@ -38,10 +40,18 @@ object CelestialMap {
     /** Records what [player] may pick: [destinationsForTier], plus station bodies around which they can see a station. */
     internal fun offer(player: ServerPlayer, tier: Int, canCreateStations: Boolean): TravelOffer {
         val registry = player.registryAccess().celestialBodies
+        val rocket = player.vehicle as? RocketEntity
+        val map = MapBodies(registry)
+        val source = map[player.level().celestialBody?.key() ?: CelestialBodies.OVERWORLD]
+        fun reachable(key: ResourceKey<CelestialBody>, body: CelestialBody) = if (rocket == null || source == null) body.reachableWith(tier)
+            else map[key]?.let { target -> MapRoute.between(map, source, target, tier, rocket.engine, rocket.fuel, player.abilities.instabuild) }
+                ?.let { body.reachable && providerAllows(map, source, map[key], tier) && it.tier <= tier && it.allowed } == true
         val stationBodies = registry.entrySet()
-            .filter { (_, body) -> body.kind == Kind.STATION && body.reachableWith(tier) && body.parent?.let { stations.visible(player, it).isNotEmpty() } == true }
+            .filter { (key, body) -> body.kind == Kind.STATION && reachable(key, body) && body.parent?.let { stations.visible(player, it).isNotEmpty() } == true }
             .map { it.key }
-        return TravelOffer(tier, destinationsForTier(registry, tier) + stationBodies, canCreateStations).also { offers[player.uuid] = it }
+        val planets = registry.entrySet().filter { (key, body) -> body.kind != Kind.STATION && reachable(key, body) &&
+            (key != CelestialBodies.OVERWORLD || !AdminConfig.disableRocketsToOverworld.get()) }.map { it.key }
+        return TravelOffer(tier, (planets + stationBodies).toSet(), canCreateStations).also { offers[player.uuid] = it }
     }
 
     /** Posts [DestinationChosenEvent] if [player] was offered [key] (and, for a station body, can see [station]). */
@@ -49,12 +59,19 @@ object CelestialMap {
         val offer = offers[player.uuid] ?: return false
         val holder = player.registryAccess().celestialBodies.getHolder(key).getOrNull() ?: return false
         val body = holder.value()
-        val valid = key in offer.bodies && body.reachableWith(offer.tier) &&
+        val rocket = player.vehicle as? RocketEntity
+        val map = MapBodies(player.registryAccess().celestialBodies)
+        val route = rocket?.let { ship -> map[player.level().celestialBody?.key() ?: CelestialBodies.OVERWORLD]?.let { source ->
+            map[key]?.let { target -> MapRoute.between(map, source, target, offer.tier, ship.engine, ship.fuel, player.abilities.instabuild) }
+        } }
+        val source = map[player.level().celestialBody?.key() ?: CelestialBodies.OVERWORLD]
+        val valid = key in offer.bodies && body.reachable && (route?.let { providerAllows(map, source, map[key], offer.tier) && it.tier <= offer.tier && it.allowed } ?: body.reachableWith(offer.tier)) &&
             (key != CelestialBodies.OVERWORLD || !AdminConfig.disableRocketsToOverworld.get()) && when (body.kind) {
             Kind.STATION -> station != null && body.parent?.let { planet -> stations.visible(player, planet).any { it.id == station } } == true
             else -> station == null
         }
         if (!valid) return false
+        if (rocket != null && route != null) rocket.fuelTank.drain((rocket.fuel - route.fuel).coerceAtLeast(0), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)
         offers.remove(player.uuid)
         NeoForge.EVENT_BUS.post(DestinationChosenEvent(player, holder, station))
         return true
@@ -89,6 +106,13 @@ object CelestialMap {
     }
 
     private fun CelestialBody.reachableWith(tier: Int) = this.tier?.let { it <= tier } == true
+
+    private fun providerAllows(bodies: MapBodies, source: MapBody?, target: MapBody?, tier: Int): Boolean {
+        target ?: return false
+        if (target.body.kind != Kind.STATION) return target.body.reachable
+        val planet = bodies.parentOf(target) ?: return false
+        return source?.key == planet.key || source?.body?.kind == Kind.STATION && bodies.parentOf(source)?.key == planet.key || planet.body.reachableWith(tier)
+    }
 }
 
 /** What one player may pick on a map opened for travel. */

@@ -90,6 +90,10 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     private var autoLaunchCountdown = 0
     private var launchController: BlockPos? = null
     private var retainPad = false
+    var cargoLaunchStatus = 0
+        private set
+    var cargoLaunchDelay = 0
+        private set
 
     /** Override only the atmosphere boundary in short flight game tests. */
     internal var testExitHeight: Int? = null
@@ -168,6 +172,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         }
         if (launchCooldown > 0) launchCooldown--
         if (chatCooldown > 0) chatCooldown--
+        if (cargoLaunchDelay > 0 && --cargoLaunchDelay == 0 && cargoLaunchStatus == 3 && phase == Phase.IDLE) phase = Phase.IGNITED
         when (phase) {
             Phase.IDLE -> {
                 entityData.set(COUNTDOWN, tier.preLaunchTicks)
@@ -189,7 +194,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
             Phase.LANDING -> tickLanding()
         }
         if ((phase == Phase.IGNITED || phase == Phase.LAUNCHED) && fuel > 0 && random.nextInt(5) == 0) scorchExhaust()
-        if (y < level().minBuildHeight - 64) discard()
+        if (y < level().minBuildHeight) discard()
     }
 
     private val exitHeight get() = testExitHeight ?: level().celestialBody?.value()?.destination?.exitHeight ?: 1200
@@ -288,6 +293,16 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     /** Skips the countdown; for tests. */
     internal fun launchNow() = launch()
 
+    fun requestCargoLaunch() {
+        if (!tier.unmanned || phase != Phase.IDLE) return
+        cargoLaunchStatus = when {
+            fuel <= 0 -> 1
+            destination == null -> 2
+            else -> 3
+        }
+        cargoLaunchDelay = 40
+    }
+
     /** Refreshes a docked rocket's controller settings without restarting an existing pre-ignition delay. */
     fun configureAutomation(target: RocketDestination?, condition: AutoLaunch?, controller: BlockPos?, keepPad: Boolean) {
         if (phase != Phase.IDLE) return
@@ -340,22 +355,22 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         val target = destination ?: return Vec3.ZERO
         if (fuel <= 0) return Vec3(0.0, deltaMovement.y - abs(sin(timeSinceLaunch / 1000.0)) / 20, 0.0)
         val height = y - tier.padOffset - target.pad.y
-        return Vec3(((target.pad.x + 0.5 - x) / 100).coerceIn(-0.1, 0.1), max(-2.0, (height - 0.04) / -55.0),
+        return Vec3(((target.pad.x + 0.5 - x) / 100).coerceIn(-0.1, 0.1), max(-2.0, (height - 0.04) / -55.0) - if (tier.unmanned) 0.0 else 0.008,
             ((target.pad.z + 0.5 - z) / 100).coerceIn(-0.1, 0.1))
     }
 
     private fun tickLanding() {
         val target = destination ?: return discard()
-        if (!level().hasChunkAt(target.pad)) return discard()
-        val pad = level().getBlockEntity(target.pad) as? LandingPadBlockEntity ?: return discard()
+        if (!level().hasChunkAt(target.pad)) return
+        val pad = level().getBlockEntity(target.pad) as? LandingPadBlockEntity
         if (fuel <= 0) {
             if (onGround()) crash()
             return
         }
         burnFuel()
         val height = y - tier.padOffset - target.pad.y
-        if (height < 4) pad.dockedRocket?.takeIf { it !== this }?.onPadDestroyed()
-        if (height < 0.4) {
+        if (height in 1.0..4.0) pad?.dockedRocket?.takeIf { it !== this }?.onPadDestroyed()
+        if (height < 0.4 && pad != null && tier.accepts((pad.blockState.block as LandingPadFullBlock).kind)) {
             moveTo(target.pad.x + 0.5, target.pad.y + 0.4 + tier.padOffset, target.pad.z + 0.5, yRot, 0f)
             deltaMovement = Vec3.ZERO
             phase = Phase.IDLE
@@ -363,15 +378,16 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
             launchController = null
             exitPosted = false
             timeSinceLaunch = 0
+            launchCooldown = if (tier.unmanned) 0 else 40
             entityData.set(COUNTDOWN, tier.preLaunchTicks)
-        }
+        } else if (onGround()) crash()
     }
 
     /** The pad under an unlaunched rocket was broken: the rocket drops as its item. */
     fun onPadDestroyed() {
         if (launched || isRemoved) return
         ejectPassengers()
-        spawnAtLocation(toItemStack())
+        dropRocket()
         discard()
     }
 
@@ -385,10 +401,15 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         val creative = attacker is Player && attacker.abilities.instabuild
         if (creative || damage > 90) {
             ejectPassengers()
-            if (!creative) spawnAtLocation(toItemStack())
+            if (!creative) dropRocket()
             discard()
         }
         return true
+    }
+
+    private fun dropRocket() {
+        cargo.items.filter { !it.isEmpty }.forEach { spawnAtLocation(it.copy()) }
+        spawnAtLocation(toItemStack().apply { remove(DataComponents.CONTAINER) })
     }
 
     override fun handleEntityEvent(id: Byte) {
@@ -396,11 +417,11 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     }
 
     override fun interact(player: Player, hand: InteractionHand): InteractionResult {
-        if (hand != InteractionHand.MAIN_HAND || launched) return InteractionResult.PASS
         if (tier.unmanned) {
             if (player is ServerPlayer) RocketMenu.open(player, this)
             return InteractionResult.sidedSuccess(level().isClientSide)
         }
+        if (hand != InteractionHand.MAIN_HAND || launched) return InteractionResult.PASS
         if (!level().isClientSide) {
             if (hasPassenger(player)) player.stopRiding() else player.startRiding(this)
         }
@@ -440,6 +461,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     }
 
     fun steer(yaw: Float, pitch: Float) {
+        if (!yaw.isFinite() || !pitch.isFinite()) return
         yRot = yaw
         xRot = Mth.clamp(pitch, -90f, 90f)
     }
@@ -448,7 +470,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
 
     override fun isPushable() = false
 
-    override fun canBeCollidedWith() = false
+    override fun canBeCollidedWith() = !isRemoved
 
     override fun getPickResult(): ItemStack = ItemStack(item.item)
 

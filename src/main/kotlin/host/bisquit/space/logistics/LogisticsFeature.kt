@@ -17,7 +17,7 @@ object LogisticsFeature : Feature {
     val tickets = TicketController(BisquitSpace.id("launch_controller")) { level, helper ->
         helper.blockTickets.forEach { (pos, savedTickets) ->
             val controller = level.getBlockEntity(pos) as? LaunchController
-            if (controller == null || controller.disabled) helper.removeAllTickets(pos)
+            if (controller == null) helper.removeAllTickets(pos)
             else controller.restoreTickets(savedTickets.ticking())
         }
     }

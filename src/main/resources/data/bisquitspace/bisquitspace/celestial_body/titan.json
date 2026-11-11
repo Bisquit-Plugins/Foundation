@@ -1,5 +1,6 @@
 {
   "kind": "moon",
+  "surface_class": "titan",
   "parent": "bisquitspace:saturn",
   "orbit": {
     "distance": 35.0,

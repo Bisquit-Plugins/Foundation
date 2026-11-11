@@ -1,5 +1,6 @@
 {
   "kind": "asteroid_belt",
+  "surface_class": "asteroid",
   "parent": "bisquitspace:sun",
   "orbit": {
     "distance": 3.5,

@@ -5,7 +5,10 @@ import host.bisquit.space.rocket.LandingPadFullBlock
 import host.bisquit.space.rocket.RocketItem
 import host.bisquit.space.rocket.RocketEntity
 import host.bisquit.space.rocket.RocketLeftAtmosphereEvent
+import host.bisquit.space.space.celestialBody
+import host.bisquit.space.admin.AdminConfig
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.portal.DimensionTransition
 import net.minecraft.world.phys.Vec3
 
@@ -18,6 +21,9 @@ internal object AutomatedFlight {
         val source = rocket.level() as? ServerLevel ?: return
         val target = source.server.getLevel(destination.dimension)
         if (target == null && !rocket.tier.unmanned) return
+        if (!rocket.tier.unmanned && target != null && target !== source &&
+            (target.dimension() == Level.OVERWORLD && AdminConfig.disableRocketsToOverworld.get() ||
+                target.dimension() != Level.OVERWORLD && target.celestialBody?.value()?.tier?.let { it <= rocket.tier.tier } != true)) return
         val pad = target?.takeIf { it.hasChunkAt(destination.pad) }?.getBlockEntity(destination.pad) as? LandingPadBlockEntity
         val block = pad?.blockState?.block as? LandingPadFullBlock
         if (target == null || pad == null || block == null || !rocket.tier.accepts(block.kind) ||

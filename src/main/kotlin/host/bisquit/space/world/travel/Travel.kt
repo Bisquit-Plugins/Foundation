@@ -59,6 +59,14 @@ object Travel : Feature {
         AttachmentType.builder { -> mapOf<ResourceKey<Level>, BlockPos>() }
             .serialize(Codec.unboundedMap(ResourceKey.codec(Registries.DIMENSION), BlockPos.CODEC)).copyOnDeath().build()
     }
+    val bedSpawns = attachments.register("space_bed_spawns") { ->
+        AttachmentType.builder { -> setOf<ResourceKey<Level>>() }
+            .serialize(ResourceKey.codec(Registries.DIMENSION).listOf().xmap({ it.toSet() }, { it.toList() })).copyOnDeath().build()
+    }
+    val bedWarning = attachments.register("space_bed_warning") { ->
+        AttachmentType.builder { -> false }.serialize(Codec.BOOL).copyOnDeath().build()
+    }
+    val justLanded = attachments.register("just_landed") { -> AttachmentType.builder { -> false }.build() }
 
     private fun <T : ArrivalVehicle> vehicle(name: String, width: Float, height: Float, factory: EntityType.EntityFactory<T>) =
         entities.register(name) { ->
@@ -79,6 +87,9 @@ object Travel : Feature {
         NeoForge.EVENT_BUS.addListener(Journeys::onMount)
         NeoForge.EVENT_BUS.addListener(Respawns::onSetSpawn)
         NeoForge.EVENT_BUS.addListener(Respawns::onRespawn)
+        NeoForge.EVENT_BUS.addListener(Respawns::onBedUse)
+        NeoForge.EVENT_BUS.addListener(Respawns::onSleep)
+        NeoForge.EVENT_BUS.addListener(Respawns::onPlayerTick)
         if (FMLEnvironment.dist.isClient) TravelClient.register(modBus)
     }
 

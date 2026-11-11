@@ -2,8 +2,8 @@ package host.bisquit.space.world.zerog
 
 import host.bisquit.space.space.Environment
 import host.bisquit.space.space.celestialBody
-import host.bisquit.space.world.physics.LIVING_GRAVITY
 import host.bisquit.space.world.station.StationGrid
+import host.bisquit.space.world.station.StationOrbit
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.Entity
@@ -32,27 +32,18 @@ fun Level.loadedBlock(pos: BlockPos) = if (isLoaded(pos)) getBlockState(pos) els
 
 /**
  * What a weightless world does to [entity] after it moved this tick. Away from everything (or outside its station) it
- * keeps its velocity: the drag vanilla just applied is undone, and a spinning station carries it round. Next to a block
- * it feels the body's weak [Environment.gravity] instead, so things settle on floors.
+ * undoes the drag vanilla just applied, and a spinning station carries it round. The provider's weak gravity still
+ * applies; next to a block, vanilla drag is retained so things settle on floors.
  */
 fun drift(entity: Entity, environment: Environment, spin: SpinView?) {
+    if (!environment.zeroGravity && StationOrbit.forDimension(entity.level().dimension()) == null) return
     val box = entity.boundingBox
     val level = entity.level()
     val floats = !entity.onGround() && (spin?.outside(box) == true || entityFloats(box, level::loadedBlock))
-    if (!floats) {
-        val weight = when (entity) {
-            is LivingEntity -> LIVING_GRAVITY
-            is ItemEntity -> ITEM_GRAVITY
-            else -> 0.0
-        }
-        entity.deltaMovement = entity.deltaMovement.subtract(0.0, weight * environment.gravity, 0.0)
-        return
-    }
+    if (!floats) return
     if (spin != null && spin.omega != 0.0 && !carry(entity, spin)) return
     entity.deltaMovement = undrag(entity, entity.deltaMovement)
 }
-
-private const val ITEM_GRAVITY = 0.04
 
 /** Velocity before the drag of this tick, at most 10 along any axis. */
 fun undrag(entity: Entity, motion: Vec3): Vec3 = when (entity) {
@@ -82,7 +73,8 @@ private fun carry(entity: Entity, spin: SpinView): Boolean {
 /** One server tick of a level: station spin, then, if it is weightless, everything that floats. */
 internal fun tickLevel(level: ServerLevel) {
     ServerSpin.tick(level)
-    val environment = level.weightless ?: return
+    val environment = level.celestialBody?.value()?.environment ?: return
+    if (!environment.zeroGravity && StationOrbit.forDimension(level.dimension()) == null) return
     val spins = HashMap<Int?, SpinView?>()
     for (entity in level.allEntities.filter(::drifts)) {
         val spin = spins.getOrPut(StationGrid.indexAt(entity.x, entity.z)) {
