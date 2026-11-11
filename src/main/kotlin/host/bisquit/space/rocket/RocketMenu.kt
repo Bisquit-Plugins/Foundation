@@ -22,7 +22,7 @@ class RocketMenu(id: Int, inventory: Inventory, val rocket: RocketEntity) : Abst
     }
 
     override fun stillValid(player: Player) = player.isAlive && rocket.isAlive && rocket.level() === player.level() &&
-        player.level().isLoaded(rocket.blockPosition()) && rocket.hasPassenger(player) && rocket.distanceToSqr(player) <= 64.0
+        player.level().isLoaded(rocket.blockPosition()) && rocket.distanceToSqr(player) <= 64.0
 
     override fun quickMoveStack(player: Player, index: Int): ItemStack {
         val slot = slots.getOrNull(index)?.takeIf { it.hasItem() } ?: return ItemStack.EMPTY
