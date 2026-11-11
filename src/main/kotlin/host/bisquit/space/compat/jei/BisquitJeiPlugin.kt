@@ -18,6 +18,10 @@ import host.bisquit.space.machine.compressor.Compressors
 import host.bisquit.space.machine.compressor.client.CompressorScreen
 import host.bisquit.space.machine.compressor.client.ElectricCompressorScreen
 import host.bisquit.space.oxygen.client.ProcessorScreen
+import host.bisquit.space.refining.client.ElectrolyzerScreen
+import host.bisquit.space.refining.client.LiquefierScreen
+import host.bisquit.space.refining.client.RefineryScreen
+import host.bisquit.space.refining.client.SynthesizerScreen
 import host.bisquit.space.utility.MagneticCraftingMenu
 import host.bisquit.space.utility.UtilityRegistries
 import host.bisquit.space.utility.client.MagneticCraftingScreen
@@ -47,6 +51,7 @@ import java.util.Optional
 class BisquitJeiPlugin : IModPlugin {
     private lateinit var machines: MachineCategories
     private lateinit var oxygen: OxygenCategories
+    private lateinit var refining: RefiningCategories
     private var workbenches = emptyList<WorkbenchCategory>()
 
     override fun getPluginUid(): ResourceLocation = ResourceLocation.fromNamespaceAndPath(BisquitSpace.ID, "jei")
@@ -65,10 +70,12 @@ class BisquitJeiPlugin : IModPlugin {
         val gui = registration.jeiHelpers.guiHelper
         machines = MachineCategories(gui)
         oxygen = OxygenCategories(gui)
+        refining = RefiningCategories(gui)
         workbenches = workbenchCategories(gui)
         registration.addRecipeCategories(*machines.all.toTypedArray())
         registration.addRecipeCategories(*workbenches.map { it.category }.toTypedArray())
         registration.addRecipeCategories(oxygen.compressing, oxygen.decompressing, oxygen.refill)
+        registration.addRecipeCategories(*refining.all.toTypedArray())
     }
 
     override fun registerRecipes(registration: IRecipeRegistration) {
@@ -92,6 +99,10 @@ class BisquitJeiPlugin : IModPlugin {
         registration.addRecipes(oxygen.compressing.recipeType, compression)
         registration.addRecipes(oxygen.decompressing.recipeType, compression)
         registration.addRecipes(oxygen.refill.recipeType, OxygenRecipes.refill(level))
+        registration.addRecipes(refining.refinery.recipeType, RefiningRecipes.refining())
+        registration.addRecipes(refining.liquefier.recipeType, RefiningRecipes.liquefying())
+        registration.addRecipes(refining.synthesizer.recipeType, RefiningRecipes.synthesizing())
+        registration.addRecipes(refining.electrolyzer.recipeType, RefiningRecipes.electrolyzing())
         infoItems.forEach { (id, key) -> registration.addItemStackInfo(ItemStack(item(id)), jeiText("info.$key")) }
         if (ModList.get().isLoaded("ae2")) registration.addItemStackInfo(ItemStack(item("electric_compressor")), jeiText("info.electric_compressor.appeng"))
     }
@@ -112,6 +123,10 @@ class BisquitJeiPlugin : IModPlugin {
         catalysts(oxygen.decompressing.recipeType, "oxygen_decompressor")
         registration.addRecipeCatalyst(Items.CRAFTING_TABLE, oxygen.refill.recipeType)
         catalysts(oxygen.refill.recipeType, "magnetic_crafting_table")
+        catalysts(refining.refinery.recipeType, "refinery")
+        catalysts(refining.liquefier.recipeType, "gas_liquefier")
+        catalysts(refining.synthesizer.recipeType, "methane_synthesizer")
+        catalysts(refining.electrolyzer.recipeType, "water_electrolyzer")
     }
 
     override fun registerGuiHandlers(registration: IGuiHandlerRegistration) {
@@ -123,6 +138,10 @@ class BisquitJeiPlugin : IModPlugin {
         registration.addRecipeClickArea(LiquidSeparatorScreen::class.java, 110, 44, 26, 15, machines.separating.recipeType, machines.combining.recipeType)
         registration.addRecipeClickArea(LiquidSeparatorScreen::class.java, 35, 44, 26, 15, machines.separating.recipeType, machines.combining.recipeType)
         registration.addRecipeClickArea(MagneticCraftingScreen::class.java, 88, 30, 28, 23, oxygen.refill.recipeType, RecipeTypes.CRAFTING)
+        registration.addRecipeClickArea(RefineryScreen::class.java, 153, 28, 16, 38, refining.refinery.recipeType)
+        registration.addRecipeClickArea(LiquefierScreen::class.java, 132, 28, 37, 38, refining.liquefier.recipeType)
+        registration.addRecipeClickArea(SynthesizerScreen::class.java, 153, 28, 16, 38, refining.synthesizer.recipeType)
+        registration.addRecipeClickArea(ElectrolyzerScreen::class.java, 132, 28, 37, 38, refining.electrolyzer.recipeType)
         registration.addGuiContainerHandler(AssemblyScreen::class.java, object : IGuiContainerHandler<AssemblyScreen> {
             override fun getGuiClickableAreas(screen: AssemblyScreen, mouseX: Double, mouseY: Double) = listOf(
                 if (screen.menu.machine.rocket) IGuiClickableArea.createBasic(101, 92, 50, 7, machines.rocketAssembling.recipeType)

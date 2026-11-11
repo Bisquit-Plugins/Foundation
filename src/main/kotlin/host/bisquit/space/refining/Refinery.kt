@@ -26,13 +26,22 @@ class Refinery(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines
     override fun tick() {
         emptyContainer(1, oilTank)
         fillContainer(2, fuelTank)
-        process(if (energy.poweredByTier > 1) 1 else 2) {
-            oilTank.drain(1, FluidAction.EXECUTE)
-            fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, 1), FluidAction.EXECUTE)
+        process(cycleTicks(energy.poweredByTier)) {
+            oilTank.drain(OIL_INPUT, FluidAction.EXECUTE)
+            fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, FUEL_OUTPUT), FluidAction.EXECUTE)
         }
     }
 
     fun refiningStatus() = fluidStatus("no_oil", "refining")
+
+    companion object {
+        const val OIL_INPUT = 1
+        const val FUEL_OUTPUT = 1
+        const val BASIC_CYCLE_TICKS = 2
+        const val ADVANCED_CYCLE_TICKS = 1
+
+        fun cycleTicks(powerTier: Int) = if (powerTier > 1) ADVANCED_CYCLE_TICKS else BASIC_CYCLE_TICKS
+    }
 }
 
 internal fun isOil(stack: FluidStack) = stack.fluid.isSame(SpaceFluids.OIL.source.get()) || stack.fluid.isSame(SpaceFluids.OIL_GC.source.get())

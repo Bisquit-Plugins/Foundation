@@ -42,18 +42,31 @@ class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(Refini
         val world = level ?: return
         if (!hasCarbonDioxide()) carbonDioxideTank.fluid = FluidStack.EMPTY
         else if (isValve(inventory[2]) && world.getBlockState(worldPosition.above()).isAir && !OxygenBubbles.contains(world, worldPosition.above().center)) {
-            carbonDioxideTank.fill(FluidStack(SpaceFluids.CARBON_DIOXIDE.source, 4), FluidAction.EXECUTE)
+            carbonDioxideTank.fill(FluidStack(SpaceFluids.CARBON_DIOXIDE.source, ATMOSPHERIC_INPUT), FluidAction.EXECUTE)
         }
         fillContainer(4, methaneTank)
-        process((4 - energy.poweredByTier).coerceAtLeast(1), -8) {
+        process(cycleTicks(energy.poweredByTier), -8) {
             if (carbonPartial > 0 || !inventory[3].isEmpty) {
-                if (carbonPartial == 0) inventory.extractItem(3, 1, false)
-                carbonPartial = (carbonPartial + 1) % 40
-            } else carbonDioxideTank.drain(1, FluidAction.EXECUTE)
-            val made = methaneTank.fill(FluidStack(SpaceFluids.METHANE.source, 2), FluidAction.EXECUTE)
-            hydrogenTank.drain(made * 8, FluidAction.EXECUTE)
+                if (carbonPartial == 0) inventory.extractItem(3, CARBON_FRAGMENT_INPUT, false)
+                carbonPartial = (carbonPartial + 1) % CARBON_FRAGMENT_CYCLES
+            } else carbonDioxideTank.drain(CARBON_DIOXIDE_INPUT, FluidAction.EXECUTE)
+            val made = methaneTank.fill(FluidStack(SpaceFluids.METHANE.source, METHANE_OUTPUT), FluidAction.EXECUTE)
+            hydrogenTank.drain(made * HYDROGEN_PER_METHANE, FluidAction.EXECUTE)
         }
     }
 
     fun synthesizingStatus() = fluidStatus(missing = if (!hasCarbon()) "needs_carbon" else null)
+
+    companion object {
+        const val HYDROGEN_PER_METHANE = 8
+        const val METHANE_OUTPUT = 2
+        const val CARBON_DIOXIDE_INPUT = 1
+        const val ATMOSPHERIC_INPUT = 4
+        const val CARBON_FRAGMENT_INPUT = 1
+        const val CARBON_FRAGMENT_CYCLES = 40
+        const val CYCLE_TIER_BASE = 4
+        const val MIN_CYCLE_TICKS = 1
+
+        fun cycleTicks(powerTier: Int) = (CYCLE_TIER_BASE - powerTier).coerceAtLeast(MIN_CYCLE_TICKS)
+    }
 }
