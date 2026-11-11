@@ -2,6 +2,9 @@ package host.bisquit.space.rocket
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.fluid.SpaceFluids
+import host.bisquit.space.logistics.AutoLaunch
+import host.bisquit.space.logistics.CargoVehicle
+import host.bisquit.space.logistics.cargoFull
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerGear
 import host.bisquit.space.rocket.client.RocketClient
@@ -50,18 +53,18 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * A crewed rocket of any [RocketTier]. Its identity is the rocket item it was placed from ([item]); tier, cargo size
+ * A rocket of any [RocketTier]. Its identity is the rocket item it was placed from ([item]); tier, cargo size
  * and the item it drops all follow from that.
  *
- * Placed on a pad it is [Phase.IDLE]. A rider's launch key ignites it ([ignite]); after a 20 second countdown it
- * launches, takes its pad along and climbs. Above the body's exit height it stops, holds its passengers and posts
+ * Placed on a pad it is [Phase.IDLE]. A rider's launch key ([ignite]) or controller starts its tier's countdown.
+ * It launches, takes its pad unless the controller retains it, and climbs. Above the body's exit height it stops and posts
  * [RocketLeftAtmosphereEvent] once; whatever handles that event decides what happens next.
  */
-class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, level) {
-    enum class Phase { IDLE, IGNITED, LAUNCHED, EXITED }
+class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, level), CargoVehicle {
+    enum class Phase { IDLE, IGNITED, LAUNCHED, EXITED, LANDING }
 
     val fuelTank = FuelTank()
-    var cargo = SimpleContainer(0)
+    override var cargo = SimpleContainer(0)
         private set
 
     /** The pads this rocket took with it at launch, to hand back where it lands. */
@@ -80,6 +83,15 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     private var chatCooldown = 0
     private var warnedNoParachute = false
     private var exitPosted = false
+    var destination: RocketDestination? = null
+        private set
+    private var autoLaunch: AutoLaunch? = null
+    private var autoLaunchCountdown = 0
+    private var launchController: BlockPos? = null
+    private var retainPad = false
+
+    /** Override only the atmosphere boundary in short flight game tests. */
+    internal var testExitHeight: Int? = null
 
     val item: ItemStack get() = entityData.get(ITEM)
     val tier: RocketTier get() = (item.item as? RocketItem)?.tier ?: RocketTier.TIER_1
@@ -117,7 +129,8 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
             if (rocket.tier.hasEngine) set(RocketFeature.engine.get(), stack.getOrDefault(RocketFeature.engine.get(), RocketEngine.FUEL_ENGINE))
         })
         fitToItem()
-        val fuel = if (rocket.prefueled) tier.fuelCapacity else stack.getOrDefault(RocketFeature.fuel.get(), 0)
+        entityData.set(COUNTDOWN, tier.preLaunchTicks)
+        val fuel = stack.get(RocketFeature.fuel.get()) ?: if (rocket.prefueled) tier.fuelCapacity else 0
         fuelTank.fluid = if (fuel > 0) FluidStack(SpaceFluids.FUEL.source.get(), fuel) else FluidStack.EMPTY
         syncFuel()
         stack.get(DataComponents.CONTAINER)?.copyInto(cargo.items)
@@ -125,7 +138,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
 
     /** This rocket as an item carrying its fuel, cargo and engine; [load] or [RocketItem.create] turn it back. */
     fun toItemStack(): ItemStack = item.copy().apply {
-        if (fuel > 0) set(RocketFeature.fuel.get(), fuel)
+        set(RocketFeature.fuel.get(), fuel)
         if (!cargo.isEmpty) set(DataComponents.CONTAINER, ItemContainerContents.fromItems(cargo.items))
     }
 
@@ -139,10 +152,14 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         if (damage > 0) damage--
         if (rollAmplitude > 0) rollAmplitude--
         if (phase == Phase.IGNITED || phase == Phase.LAUNCHED) rollAmplitude = max(rollAmplitude, 5)
-        if (phase == Phase.LAUNCHED) timeSinceLaunch++ else if (phase != Phase.EXITED) timeSinceLaunch = 0
+        if (phase == Phase.LAUNCHED || phase == Phase.LANDING) timeSinceLaunch++ else if (phase != Phase.EXITED) timeSinceLaunch = 0
 
-        deltaMovement = if (phase == Phase.LAUNCHED) flightMotion() else Vec3.ZERO
-        if (phase == Phase.LAUNCHED) move(MoverType.SELF, deltaMovement)
+        deltaMovement = when (phase) {
+            Phase.LAUNCHED -> flightMotion()
+            Phase.LANDING -> landingMotion()
+            else -> Vec3.ZERO
+        }
+        if (phase == Phase.LAUNCHED || phase == Phase.LANDING) move(MoverType.SELF, deltaMovement)
 
         if (level().isClientSide) {
             if (FMLEnvironment.dist.isClient) RocketClient.tick(this)
@@ -151,7 +168,10 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         if (launchCooldown > 0) launchCooldown--
         if (chatCooldown > 0) chatCooldown--
         when (phase) {
-            Phase.IDLE -> entityData.set(COUNTDOWN, COUNTDOWN_TICKS)
+            Phase.IDLE -> {
+                entityData.set(COUNTDOWN, tier.preLaunchTicks)
+                tickAutomation()
+            }
             Phase.IGNITED -> {
                 entityData.set(COUNTDOWN, countdown - 1)
                 if (countdown <= 0) launch()
@@ -165,12 +185,13 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
                 exitPosted = true
                 NeoForge.EVENT_BUS.post(RocketLeftAtmosphereEvent(this))
             }
+            Phase.LANDING -> tickLanding()
         }
         if ((phase == Phase.IGNITED || phase == Phase.LAUNCHED) && fuel > 0 && random.nextInt(5) == 0) scorchExhaust()
         if (y < level().minBuildHeight - 64) discard()
     }
 
-    private val exitHeight get() = level().celestialBody?.value()?.destination?.exitHeight ?: 1200
+    private val exitHeight get() = testExitHeight ?: level().celestialBody?.value()?.destination?.exitHeight ?: 1200
 
     private val inVacuum get() = level().celestialBody?.value()?.environment?.atmosphere?.gases?.isEmpty() == true
 
@@ -179,6 +200,10 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         val yaw = Math.toRadians(yRot.toDouble())
         val drift = 50 * sin(Math.toRadians(xRot * 0.01))
         val vertical = if (fuel > 0) {
+            if (tier.unmanned) {
+                val weight = 1.0 + cargo.items.count { !it.isEmpty } * 0.1
+                return Vec3(-cos(yaw) * drift, min(timeSinceLaunch / 250.0, 1.0) * 5.0 / weight * cos(Math.toRadians(xRot.toDouble())), -sin(yaw) * drift)
+            }
             val speed = if (tier.hasEngine) engine.speed else 1.0
             val ramp = timeSinceLaunch / 150.0
             val d = if (inVacuum) min(ramp * 1.2 * speed, tier.maxSpeedVacuum * speed) else min(ramp * speed, tier.maxSpeed * speed)
@@ -206,6 +231,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
      * warns. Returns whether the countdown started.
      */
     fun ignite(player: Player): Boolean {
+        if (tier.unmanned) return false
         if (phase != Phase.IDLE) return false
         if (fuel <= 0) {
             if (chatCooldown == 0) {
@@ -230,7 +256,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     }
 
     private fun launch() {
-        if (level().celestialBody == null) {
+        if (level().celestialBody == null && testExitHeight == null) {
             phase = Phase.IDLE
             (firstPassenger as? Player)?.sendSystemMessage(Component.translatable("gui.bisquitspace.rocket.no_gyroscope"))
             return
@@ -238,7 +264,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         phase = Phase.LAUNCHED
         val base = blockPosition()
         val pad = (-3..1).firstNotNullOfOrNull { dy -> PadKind.padAt(level(), base.offset(0, dy, 0)) }
-        if (pad != null && tier.accepts(pad.first)) {
+        if (!retainPad && pad != null && tier.accepts(pad.first)) {
             level().removeBlock(pad.second, false)
             launchPad = pad.first.padItems
         }
@@ -254,6 +280,83 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
 
     /** Skips the countdown; for tests. */
     internal fun launchNow() = launch()
+
+    /** Refreshes a docked rocket's controller settings without restarting an existing pre-ignition delay. */
+    fun configureAutomation(target: RocketDestination?, condition: AutoLaunch?, controller: BlockPos?, keepPad: Boolean) {
+        if (phase != Phase.IDLE) return
+        destination = target
+        retainPad = keepPad
+        if (condition != autoLaunch || controller != launchController) autoLaunchCountdown = condition?.delay ?: 0
+        autoLaunch = condition
+        launchController = controller?.immutable()
+    }
+
+    private fun tickAutomation() {
+        val condition = autoLaunch ?: return
+        if (!tier.unmanned && passengers.isEmpty() && condition != AutoLaunch.REDSTONE_SIGNAL) return
+        val ready = when (condition) {
+            AutoLaunch.CARGO_IS_UNLOADED -> cargo.isEmpty
+            AutoLaunch.CARGO_IS_FULL -> cargoFull
+            AutoLaunch.ROCKET_IS_FUELED -> fuel == tier.fuelCapacity
+            AutoLaunch.REDSTONE_SIGNAL -> tickCount % 11 == 0 && launchController?.let { level().hasNeighborSignal(it) } == true
+            else -> { if (autoLaunchCountdown > 0) autoLaunchCountdown--; autoLaunchCountdown == 0 }
+        }
+        if (ready && destination != null && fuel > tier.fuelCapacity * 2 / 5) {
+            phase = Phase.IGNITED
+            autoLaunch = null
+        }
+    }
+
+    /** Starts the legacy powered descent; the atmosphere handler has already placed this rocket above its pad. */
+    fun beginLanding(target: RocketDestination, carriedPad: ItemStack = ItemStack.EMPTY) {
+        destination = target
+        launchPad = carriedPad.copy()
+        autoLaunch = null
+        phase = Phase.LANDING
+        exitPosted = true
+        xRot = 0f
+    }
+
+    /** A crewed rocket with a missing target loses its fuel and falls back below the atmosphere boundary. */
+    fun fallFromFailedDestination() {
+        fuelTank.drain(tier.fuelCapacity, IFluidHandler.FluidAction.EXECUTE)
+        destination = null
+        autoLaunch = null
+        phase = Phase.LAUNCHED
+        exitPosted = false
+        setPos(x, max(255.0, exitHeight - 200.0), z)
+    }
+
+    private fun landingMotion(): Vec3 {
+        val target = destination ?: return Vec3.ZERO
+        if (fuel <= 0) return Vec3(0.0, deltaMovement.y - abs(sin(timeSinceLaunch / 1000.0)) / 20, 0.0)
+        val height = y - tier.padOffset - target.pad.y
+        return Vec3(((target.pad.x + 0.5 - x) / 100).coerceIn(-0.1, 0.1), max(-2.0, (height - 0.04) / -55.0),
+            ((target.pad.z + 0.5 - z) / 100).coerceIn(-0.1, 0.1))
+    }
+
+    private fun tickLanding() {
+        val target = destination ?: return discard()
+        if (!level().hasChunkAt(target.pad)) return discard()
+        val pad = level().getBlockEntity(target.pad) as? LandingPadBlockEntity ?: return discard()
+        if (fuel <= 0) {
+            if (onGround()) crash()
+            return
+        }
+        burnFuel()
+        val height = y - tier.padOffset - target.pad.y
+        if (height < 4) pad.dockedRocket?.takeIf { it !== this }?.onPadDestroyed()
+        if (height < 0.4) {
+            moveTo(target.pad.x + 0.5, target.pad.y + 0.4 + tier.padOffset, target.pad.z + 0.5, yRot, 0f)
+            deltaMovement = Vec3.ZERO
+            phase = Phase.IDLE
+            destination = null
+            launchController = null
+            exitPosted = false
+            timeSinceLaunch = 0
+            entityData.set(COUNTDOWN, tier.preLaunchTicks)
+        }
+    }
 
     /** The pad under an unlaunched rocket was broken: the rocket drops as its item. */
     fun onPadDestroyed() {
@@ -285,13 +388,19 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
 
     override fun interact(player: Player, hand: InteractionHand): InteractionResult {
         if (hand != InteractionHand.MAIN_HAND || launched) return InteractionResult.PASS
+        if (tier.unmanned) {
+            if (player is ServerPlayer) RocketMenu.open(player, this)
+            return InteractionResult.sidedSuccess(level().isClientSide)
+        }
         if (!level().isClientSide) {
             if (hasPassenger(player)) player.stopRiding() else player.startRiding(this)
         }
         return InteractionResult.sidedSuccess(level().isClientSide)
     }
 
-    override fun canAddPassenger(passenger: Entity) = passengers.isEmpty() && !launched
+    override fun canAddPassenger(passenger: Entity) = !tier.unmanned && passengers.isEmpty() && !launched
+
+    override fun couldAcceptPassenger() = !tier.unmanned && super.couldAcceptPassenger()
 
     override fun shouldRiderSit() = false
 
@@ -350,6 +459,11 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         syncFuel()
         ContainerHelper.loadAllItems(tag, cargo.items, registries)
         launchPad = ItemStack.parseOptional(registries, tag.getCompound("LaunchPad"))
+        destination = RocketDestination.load(tag.getCompound("Destination"))
+        autoLaunch = AutoLaunch.entries.getOrNull(tag.getInt("AutoLaunch"))?.takeIf { tag.contains("AutoLaunch") }
+        autoLaunchCountdown = tag.getInt("AutoLaunchCountdown")
+        launchController = if (tag.contains("LaunchController")) BlockPos.of(tag.getLong("LaunchController")) else null
+        retainPad = tag.getBoolean("RetainPad")
     }
 
     override fun addAdditionalSaveData(tag: CompoundTag) {
@@ -361,6 +475,11 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         tag.put("Fuel", fuelTank.writeToNBT(registries, CompoundTag()))
         ContainerHelper.saveAllItems(tag, cargo.items, registries)
         tag.put("LaunchPad", launchPad.saveOptional(registries))
+        destination?.let { tag.put("Destination", it.save()) }
+        autoLaunch?.let { tag.putInt("AutoLaunch", it.ordinal) }
+        tag.putInt("AutoLaunchCountdown", autoLaunchCountdown)
+        launchController?.let { tag.putLong("LaunchController", it.asLong()) }
+        tag.putBoolean("RetainPad", retainPad)
     }
 
     private fun syncFuel() {

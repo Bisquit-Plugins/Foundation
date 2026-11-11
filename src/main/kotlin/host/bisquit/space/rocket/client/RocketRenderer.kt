@@ -23,12 +23,12 @@ internal class RocketRenderer(context: EntityRendererProvider.Context) : EntityR
     override fun render(rocket: RocketEntity, entityYaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
         val tier = rocket.tier
         val model = tier.model
-        shadowRadius = if (tier == RocketTier.TIER_1) 0.9f else 2f
+        shadowRadius = when (tier) { RocketTier.CARGO -> 0.5f; RocketTier.TIER_1 -> 0.9f; else -> 2f }
         pose.pushPose()
         pose.mulPose(Axis.YP.rotationDegrees(180f - Mth.lerp(partialTick, rocket.yRotO, rocket.yRot)))
         pose.mulPose(Axis.ZP.rotationDegrees(-Mth.lerp(partialTick, rocket.xRotO, rocket.xRot)))
         val roll = (if (tier == RocketTier.TIER_1) rocket.rollAmplitude.toFloat() else rocket.rollAmplitude / 3f) - partialTick
-        if (roll > 0) {
+        if (roll > 0 && !tier.unmanned) {
             val strength = if (rocket.launched) (5 - rocket.countdown / 85) / 10f else 0.3f
             val angle = Mth.sin(roll) * roll * strength * partialTick
             pose.mulPose(Axis.XP.rotationDegrees(angle))

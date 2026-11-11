@@ -148,11 +148,7 @@
       "source": "galacticraftplanets:mars_machine",
       "meta": 8,
       "class": "BlockMachineMars",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "gas_liquefier",
@@ -372,40 +368,28 @@
       "source": "galacticraftplanets:rocket_t2",
       "meta": 11,
       "class": "ItemTier2Rocket",
-      "todo": [
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "cargo_rocket_36_slots",
       "source": "galacticraftplanets:rocket_t2",
       "meta": 12,
       "class": "ItemTier2Rocket",
-      "todo": [
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "cargo_rocket_54_slots",
       "source": "galacticraftplanets:rocket_t2",
       "meta": 13,
       "class": "ItemTier2Rocket",
-      "todo": [
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "cargo_rocket_prefueled",
       "source": "galacticraftplanets:rocket_t2",
       "meta": 14,
       "class": "ItemTier2Rocket",
-      "todo": [
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "tier_3_rocket_schematic",

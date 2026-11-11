@@ -591,22 +591,14 @@
       "source": "galacticraftcore:cargo",
       "meta": 0,
       "class": "BlockCargoLoader",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "cargo_unloader",
       "source": "galacticraftcore:cargo",
       "meta": 4,
       "class": "BlockCargoLoader",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "basic_solar_panel",
