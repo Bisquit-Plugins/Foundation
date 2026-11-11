@@ -25,15 +25,15 @@ internal class ChecklistScreen(initial: ChecklistState) : Screen(Component.trans
                 section.entries.map { Row("${section.id}.$it", toolText("checklist.$it.key"), indent = 5) }
         }
         val pages = mutableListOf<MutableList<Row>>(mutableListOf())
-        var y = 25
+        var pageY = 25
         for (row in rows) {
             val height = font.split(row.text, 100).size * font.lineHeight + font.lineHeight / 2
-            if (y + height > 152 && pages.last().isNotEmpty()) {
+            if (pageY + height > 152 && pages.last().isNotEmpty()) {
                 pages += mutableListOf<Row>()
-                y = 25
+                pageY = 25
             }
             pages.last() += row
-            y += height
+            pageY += height
         }
         page = page.coerceIn(pages.indices)
         val left = (width - 192) / 2
