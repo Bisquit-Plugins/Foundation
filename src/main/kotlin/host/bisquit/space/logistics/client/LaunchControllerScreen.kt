@@ -52,7 +52,7 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
             checkbox("launch_when", 27, 38, machine.schedulingEnabled, ControllerSetting.SCHEDULING)
             addRenderableWidget(CycleButton.builder<AutoLaunch> { logisticsGui(it.key) }.withValues(AutoLaunch.entries)
                 .withInitialValue(AutoLaunch.entries.getOrElse(machine.launchSelection) { AutoLaunch.CARGO_IS_UNLOADED }).displayOnlyValue()
-                .create(leftPos + 52, topPos + 52, 99, 20, logisticsGui("launch_when")) { _, condition -> send(ControllerSetting.CONDITION, condition.ordinal) })
+                .create(leftPos + 52, topPos + 52, 99, 20, logisticsGui("launch_when")) { _, condition -> send(ControllerSetting.CONDITION, condition.ordinal) }).active = owner
             return
         }
         frequency = frequencyField(66, 16, ControllerSetting.FREQUENCY, machine.frequency)
@@ -70,12 +70,13 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
 
     private fun checkbox(key: String, x: Int, y: Int, selected: Boolean, setting: ControllerSetting) {
         addRenderableWidget(Checkbox.builder(logisticsGui(key), font).pos(leftPos + x, topPos + y).selected(selected)
-            .onValueChange { _, value -> send(setting, if (value) 1 else 0) }.build())
+            .onValueChange { _, value -> send(setting, if (value) 1 else 0) }.build()).active = owner
     }
 
     private fun frequencyField(x: Int, y: Int, setting: ControllerSetting, initial: Int) =
         addRenderableWidget(EditBox(font, leftPos + x, topPos + y, 48, 20, logisticsGui(if (setting == ControllerSetting.FREQUENCY) "frequency" else "dest_frequency")).apply {
             setMaxLength(6)
+            setEditable(owner)
             setFilter { value -> value.isEmpty() || value.all(Char::isDigit) }
             value = initial.takeIf { it >= 0 }?.toString().orEmpty()
             setResponder { send(setting, it.toIntOrNull() ?: -1) }
@@ -88,9 +89,11 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
             destination?.value = machine.destinationFrequency.takeIf { it >= 0 }?.toString().orEmpty()
             initializedFields = true
         }
-        destination?.visible = !machine.hideDestination
+        destination?.visible = owner || !machine.hideDestination
         hideButton?.message = hideLabel()
         enableButton?.message = gui(if (machine.disabled) "button.enable" else "button.disable")
+        hideButton?.active = owner
+        enableButton?.active = owner
     }
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
@@ -106,5 +109,6 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
     }
 
     private fun hideLabel() = logisticsGui(if (machine.hideDestination) "unhide_dest" else "hide_dest")
+    private val owner get() = machine.canConfigure(menu.playerInventory.player)
     private fun send(setting: ControllerSetting, value: Int) = PacketDistributor.sendToServer(ControllerSettingPayload(menu.containerId, setting, value))
 }

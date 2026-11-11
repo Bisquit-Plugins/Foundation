@@ -16,12 +16,15 @@ interface CargoVehicle {
     val cargo: Container
 }
 
-internal fun adjacentPad(level: Level, pos: BlockPos): LandingPadBlockEntity? =
+internal fun adjacentPad(level: Level, pos: BlockPos, controller: Boolean = false): LandingPadBlockEntity? =
     Direction.entries.firstNotNullOfOrNull { side ->
         val next = pos.relative(side)
         if (!level.hasChunkAt(next)) null
         else PadKind.entries.firstNotNullOfOrNull { kind ->
-            kind.area(next).firstOrNull { level.hasChunkAt(it) && level.getBlockState(it).`is`(kind.full) }
+            kind.area(next).firstOrNull { center -> level.hasChunkAt(center) && level.getBlockState(center).`is`(kind.full) &&
+                (!controller || center.y == pos.y &&
+                    (kotlin.math.abs(center.x - pos.x) == kind.radius + 1 && kotlin.math.abs(center.z - pos.z) <= kind.radius ||
+                        kotlin.math.abs(center.z - pos.z) == kind.radius + 1 && kotlin.math.abs(center.x - pos.x) <= kind.radius)) }
                 ?.let { level.getBlockEntity(it) as? LandingPadBlockEntity }
         }
     }

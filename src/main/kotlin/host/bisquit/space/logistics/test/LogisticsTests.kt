@@ -151,6 +151,8 @@ object LogisticsTests {
         val frequency = first.blockPos.hashCode() and Int.MAX_VALUE
         helper.assertTrue(first.setFrequency(frequency), "The first controller owns its frequency")
         helper.assertTrue(!second.setFrequency(frequency), "A second controller cannot own the same frequency")
+        first.serverTick()
+        helper.assertTrue(!first.frequencyValid, "A duplicate frequency also invalidates the original controller")
         helper.assertTrue(ControllerDirectory.of(helper.level).address(frequency)?.controller == first.blockPos, "A conflicting claim cannot overwrite the address")
         val tag = ControllerDirectory.of(helper.level).save(CompoundTag(), helper.level.registryAccess())
         helper.assertTrue(tag.getCompound(frequency.toString()).getLong("Controller") == first.blockPos.asLong(), "Frequency ownership is persisted")
@@ -264,7 +266,7 @@ object LogisticsTests {
     @JvmStatic
     fun crewedControllerFlightCrossesDimensions(helper: GameTestHelper) {
         val (rocket, controller) = route(helper, rocketItem = "tier_1_rocket_18_cargo")
-        val target = requireNotNull(helper.level.server.getLevel(Level.NETHER))
+        val target = requireNotNull(helper.level.server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, BisquitSpace.id("moon"))))
         val center = helper.absolutePos(TARGET).atY(120)
         val controllerPos = center.east(2)
         target.getChunkAt(center)

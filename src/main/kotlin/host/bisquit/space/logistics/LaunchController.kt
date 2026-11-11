@@ -9,12 +9,24 @@ import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.gui
 import net.minecraft.core.BlockPos
+import net.minecraft.core.HolderLookup
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 
 class LaunchControllerBlock(properties: Properties) : MachineBlock(properties, LogisticsMachines.CONTROLLER) {
+    override fun setPlacedBy(level: Level, pos: BlockPos, state: BlockState, placer: LivingEntity?, stack: ItemStack) {
+        super.setPlacedBy(level, pos, state, placer, stack)
+        val controller = level.getBlockEntity(pos) as? LaunchController ?: return
+        controller.ownerName = (placer as? Player)?.gameProfile?.name.orEmpty()
+        controller.setChanged()
+        level.sendBlockUpdated(pos, state, state, UPDATE_ALL)
+    }
     override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
         if (!state.`is`(newState.block)) (level.getBlockEntity(pos) as? LaunchController)?.removeController()
         super.onRemove(state, level, pos, newState, moving)
@@ -46,6 +58,19 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
         private set
 
     private var forced = emptySet<ChunkPos>()
+    var ownerName = ""
+
+    fun canConfigure(player: Player) = player.gameProfile.name == ownerName
+
+    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.saveAdditional(tag, registries)
+        tag.putString("OwnerName", ownerName)
+    }
+
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.loadAdditional(tag, registries)
+        ownerName = tag.getString("OwnerName")
+    }
 
     internal fun restoreTickets(chunks: Iterable<Long>) {
         forced = chunks.map(::ChunkPos).toSet()
@@ -56,7 +81,8 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
         val directory = ControllerDirectory.of(world)
         if (value != frequency) directory.remove(blockPos)
         frequency = value
-        frequencyValid = directory.claim(value, blockPos, adjacentPad(world, blockPos)?.blockPos)
+        directory.claim(value, blockPos, adjacentPad(world, blockPos, controller = true)?.blockPos)
+        frequencyValid = ControllerDirectory.valid(world, value, blockPos)
         return frequencyValid
     }
 
@@ -64,15 +90,16 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
 
     override fun tick() {
         val world = level as? ServerLevel ?: return
-        val pad = adjacentPad(world, blockPos)
-        frequencyValid = ControllerDirectory.of(world).claim(frequency, blockPos, pad?.blockPos)
+        val pad = adjacentPad(world, blockPos, controller = true)
+        ControllerDirectory.of(world).claim(frequency, blockPos, pad?.blockPos)
+        frequencyValid = ControllerDirectory.valid(world, frequency, blockPos)
         val destination = ControllerDirectory.destination(world, destinationFrequency, blockPos)
         destinationValid = destination != null
         val ready = !disabled && hasEnoughEnergyToRun && frequencyValid && destinationValid
         controlEnabled = ready && schedulingEnabled
         pad?.dockedRocket?.configureAutomation(if (ready) destination else null,
             if (controlEnabled) AutoLaunch.entries.getOrNull(launchSelection) else null, blockPos, padRemovalDisabled)
-        val chunks = if (disabled || !AdminConfig.launchControllerChunkLoad.get()) emptySet() else buildSet {
+        val chunks = if (!AdminConfig.launchControllerChunkLoad.get()) emptySet() else buildSet {
             add(ChunkPos(blockPos))
             pad?.let { dock ->
                 val kind = (dock.blockState.block as host.bisquit.space.rocket.LandingPadFullBlock).kind

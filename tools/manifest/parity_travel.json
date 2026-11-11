@@ -284,5 +284,113 @@
     ],
     "result": "same",
     "notes": "145+36*variant height, fuel gauge, inventory labels, thresholds and fuel tooltip match."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/logistics/AutomatedFlight.kt",
+    "old": [
+      "EntityTieredRocket",
+      "EntityCargoRocket",
+      "WorldUtil"
+    ],
+    "result": "fixed",
+    "notes": "Crewed interdimension controller routes now require an allowed celestial destination and sufficient rocket tier; cargo remains unrestricted as in legacy."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/logistics/CargoMachine.kt",
+    "old": [
+      "TileEntityCargoLoader",
+      "TileEntityCargoUnloader",
+      "ContainerCargoLoader"
+    ],
+    "result": "open",
+    "notes": "Transfers, 14 cargo slots, 15/9-tick timing and 45gJ draw match. Power-input-side item blocking and abandoned-base locked slot clicks need machine/MachineBlockEntity.kt and machine/MachineMenu.kt, which are outside scope."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/logistics/CargoVehicle.kt",
+    "old": [
+      "ICargoEntity",
+      "TileEntityLandingPad",
+      "TileEntityBuggyFueler"
+    ],
+    "result": "fixed",
+    "notes": "Controller attachment now requires a same-height pad perimeter instead of accepting pads above/below; cargo adapters retain six-side discovery."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/logistics/ControllerDirectory.kt",
+    "old": [
+      "TileEntityLaunchController",
+      "EntityAutoRocket"
+    ],
+    "result": "fixed",
+    "notes": "Loaded frequency conflicts invalidate both controllers across dimensions; persisted claims survive reload without loading target chunks."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/logistics/LaunchController.kt",
+    "old": [
+      "TileEntityLaunchController",
+      "BlockMachineMars"
+    ],
+    "result": "fixed",
+    "notes": "Owner name now persists and is assigned on placement; controller attachment is restricted to pad perimeter. Disabled controllers keep their chunk tickets, as legacy did."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/logistics/LogisticsFeature.kt",
+    "old": [
+      "ChunkLoadingCallback",
+      "TileEntityLaunchController"
+    ],
+    "result": "fixed",
+    "notes": "Restored disabled-controller chunk tickets on world reload."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/logistics/LogisticsMachines.kt",
+    "old": [
+      "ContainerLaunchController",
+      "ContainerCargoLoader",
+      "EntityAutoRocket.EnumAutoLaunch"
+    ],
+    "result": "same",
+    "notes": "Compared controller/loader slot positions and all eight automation conditions including 12/200/600/1200 tick delays."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/logistics/LogisticsNetwork.kt",
+    "old": [
+      "PacketSimpleMars"
+    ],
+    "result": "by_design",
+    "notes": "Typed menu-bound payload replaces legacy discriminator packet; settings retain their original meaning."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/logistics/client/CargoScreen.kt",
+    "old": [
+      "GuiCargoLoader"
+    ],
+    "result": "same",
+    "notes": "Disable/load/unload labels, status selection, battery and cargo layout compared; no drawing changes."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/logistics/client/LaunchControllerScreen.kt",
+    "old": [
+      "GuiLaunchController",
+      "GuiLaunchControllerAdvanced"
+    ],
+    "result": "fixed",
+    "notes": "Only the owner can edit controller widgets; destination remains visible to its owner while hidden from visitors."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/logistics/client/LogisticsClient.kt",
+    "old": [
+      "ClientProxyCore"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge screen registration replaces the proxy GUI handler."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/refining/FuelLoader.kt",
+    "old": [
+      "TileEntityFuelLoader"
+    ],
+    "result": "open",
+    "notes": "Fuel loader is outside the owned packages. It scans docks every tick instead of every 100 and draws normal power based on current receiver readiness instead of loadedFuelLastTick; change refining/FuelLoader.kt."
   }
 ]
