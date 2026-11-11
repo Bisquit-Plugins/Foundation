@@ -45,15 +45,24 @@ class FallenMeteorBlock(properties: Properties) : Block(properties), EntityBlock
     }
 
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
-        if (!FallingBlock.isFree(level.getBlockState(pos.below()))) return
+        if (!canFallThrough(level.getBlockState(pos.below()))) return
         val heat = (level.getBlockEntity(pos) as? MeteorBlockEntity)?.heat ?: return
         var landing = pos.below()
-        while (landing.y > level.minBuildHeight && FallingBlock.isFree(level.getBlockState(landing))) landing = landing.below()
+        while (landing.y > level.minBuildHeight && canFallThrough(level.getBlockState(landing))) landing = landing.below()
         level.removeBlock(pos, false)
         if (landing.y >= level.minBuildHeight) {
             level.setBlockAndUpdate(landing.above(), state)
             (level.getBlockEntity(landing.above()) as? MeteorBlockEntity)?.setHeat(heat)
         }
+    }
+
+    private fun canFallThrough(state: BlockState) = state.isAir || state.`is`(Blocks.FIRE) || state.liquid()
+
+    override fun getDestroyProgress(state: BlockState, player: Player, level: BlockGetter, pos: BlockPos): Float {
+        val hardness = state.getDestroySpeed(level, pos)
+        if (hardness < 0f) return 0f
+        val power = if (BuiltInRegistries.ITEM.getKey(player.mainHandItem.item) == BisquitSpace.id("titanium_pickaxe")) 2 else 1
+        return power * player.getDestroySpeed(state) / hardness / 30f
     }
 
     override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity) {
@@ -85,7 +94,7 @@ class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureE
     }
 
     fun tick() {
-        if (heat <= 0) return
+        if (level?.isClientSide != false || heat <= 0) return
         heat--
         if (level?.isClientSide == false) {
             setChanged()
@@ -107,6 +116,7 @@ class DenseIceBlock(properties: Properties) : HalfTransparentBlock(properties.ra
 
     override fun playerDestroy(level: Level, player: Player, pos: BlockPos, state: BlockState, entity: BlockEntity?, tool: ItemStack) {
         super.playerDestroy(level, player, pos, state, entity, tool)
+        player.causeFoodExhaustion(0.02f)
         if (EnchantmentHelper.hasTag(tool, EnchantmentTags.PREVENTS_ICE_MELTING)) return
         val below = level.getBlockState(pos.below())
         if (evaporates(level)) level.removeBlock(pos, false)
@@ -124,7 +134,8 @@ class CreeperEggBlock : DragonEggBlock(Properties.of().mapColor(net.minecraft.wo
     override fun attack(state: BlockState, level: Level, pos: BlockPos, player: Player) {}
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult) = InteractionResult.PASS
     override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState) = ItemStack.EMPTY
-    override fun canHarvestBlock(state: BlockState, level: BlockGetter, pos: BlockPos, player: Player) = sticky(player.mainHandItem)
+    override fun canHarvestBlock(state: BlockState, level: BlockGetter, pos: BlockPos, player: Player) =
+        if (player.mainHandItem.isEmpty) player.hasCorrectToolForDrops(state) else sticky(player.mainHandItem)
     override fun getDestroyProgress(state: BlockState, player: Player, level: BlockGetter, pos: BlockPos) =
         if (sticky(player.mainHandItem)) 0.2f else super.getDestroyProgress(state, player, level, pos)
     override fun canDropFromExplosion(state: BlockState, level: BlockGetter, pos: BlockPos, explosion: Explosion) = false

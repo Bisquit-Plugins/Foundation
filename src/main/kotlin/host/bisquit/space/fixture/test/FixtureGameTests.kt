@@ -37,6 +37,18 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object FixtureGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun unframedGlassCornersKeepTheirNarrowCollision(helper: GameTestHelper) {
+        val pos = BlockPos(5, 4, 5)
+        val glass = block("vacuum_glass") as VacuumGlassBlock
+        for (at in listOf(pos, pos.below(), pos.west(), pos.north())) helper.setBlock(at, glass)
+        val shape = helper.getBlockState(pos).getCollisionShape(helper.level, helper.absolutePos(pos)).bounds()
+        helper.assertTrue(shape.maxX - shape.minX < 0.011 && shape.maxZ - shape.minZ < 0.011,
+            "A corner without both vertical plates must retain the legacy narrow diagonal collision")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun glassSharesFramesAndLeavesALonePaneFramed(helper: GameTestHelper) {
         val a = BlockPos(3, 2, 3)
         val b = a.east()
@@ -115,11 +127,12 @@ object FixtureGameTests {
         helper.setBlock(pos, block)
         val entity = helper.getBlockEntity<LightingPanelEntity>(pos)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        val stack = ItemStack(Items.OAK_PLANKS)
+        player.setData(FixtureFeature.panelBases, mapOf("square_lighting_panel" to Blocks.OAK_PLANKS.defaultBlockState()))
+        block.setPlacedBy(helper.level, helper.absolutePos(pos), helper.getBlockState(pos), player, ItemStack(block))
         val absolute = helper.absolutePos(pos)
-        val hit = BlockHitResult(absolute.center, Direction.UP, absolute, false)
-        helper.getBlockState(pos).useItemOn(stack, helper.level, player, InteractionHand.MAIN_HAND, hit)
-        helper.assertTrue(entity.base.`is`(Blocks.OAK_PLANKS), "Holding a base block must copy its look")
+        helper.assertTrue(entity.base.`is`(Blocks.OAK_PLANKS), "Placement must use the player's remembered panel base")
+        helper.getBlockState(pos).useItemOn(ItemStack(Items.STONE), helper.level, player, InteractionHand.MAIN_HAND, BlockHitResult(absolute.center, Direction.UP, absolute, false))
+        helper.assertTrue(entity.base.`is`(Blocks.OAK_PLANKS), "Using a block on an existing panel must not repaint its base")
         val saved = entity.saveWithoutMetadata(helper.level.registryAccess())
         val restored = LightingPanelEntity(absolute, helper.getBlockState(pos))
         restored.loadWithComponents(saved, helper.level.registryAccess())
@@ -127,6 +140,26 @@ object FixtureGameTests {
         helper.assertTrue(helper.getBlockState(pos).getLightEmission(helper.level, absolute) == 11, "Square panels must emit the original light level")
         helper.setBlock(pos.east(), Blocks.REDSTONE_BLOCK)
         helper.assertTrue(helper.getBlockState(pos).getLightEmission(helper.level, absolute) == 0, "Redstone must turn panel lighting off")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun advancedCompressorRejectsAMismatchedOutputAndRespectsItemSides(helper: GameTestHelper) {
+        val pos = BlockPos(4, 3, 4)
+        helper.setBlock(pos, block("advanced_compressor"))
+        val machine = helper.getBlockEntity<AdvancedCompressor>(pos)
+        machine.energy.stored = machine.energy.capacity
+        machine.inventory[1] = ItemStack(Items.DIAMOND)
+        machine.inventory[3] = ItemStack(Items.IRON_INGOT, 4)
+        machine.inventory[7] = ItemStack(Items.IRON_INGOT, 4)
+        machine.serverTick()
+        helper.assertTrue(machine.progress == 0 && machine.inventory[3].count == 4, "A wrong item in either output must stop the entire compressor")
+        val down = machine.sidedItems(Direction.DOWN)
+        val up = machine.sidedItems(Direction.UP)
+        helper.assertTrue(!down.insertItem(0, ItemStack(Items.IRON_INGOT), false).isEmpty, "The bottom must not accept inputs")
+        helper.assertTrue(up.extractItem(1, 1, false).isEmpty, "Input sides must not extract the crafting grid")
+        helper.assertTrue(down.extractItem(0, 1, false).`is`(Items.DIAMOND), "The bottom must expose output extraction")
         helper.succeed()
     }
 
@@ -198,7 +231,8 @@ object FixtureGameTests {
         state.attack(helper.level, absolute, player)
         state.useWithoutItem(helper.level, player, BlockHitResult(absolute.center, Direction.UP, absolute, false))
         helper.assertTrue(helper.getBlockState(pos) == state, "Hits and use must leave the egg in place")
-        helper.assertTrue(!egg.canHarvestBlock(state, helper.level, absolute, player), "A normal tool cannot harvest the egg")
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(Items.IRON_PICKAXE))
+        helper.assertTrue(!egg.canHarvestBlock(state, helper.level, absolute, player), "A normal pickaxe cannot harvest the egg")
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("sticky_desh_pickaxe"))))
         helper.assertTrue(egg.canHarvestBlock(state, helper.level, absolute, player) && state.getDestroyProgress(player, helper.level, absolute) == 0.2f, "The sticky desh pickaxe must harvest at the old speed")
         val explosion = Explosion(helper.level, null, absolute.x + 0.5, absolute.y.toDouble(), absolute.z + 0.5, 1f, false, Explosion.BlockInteraction.DESTROY)
@@ -210,7 +244,7 @@ object FixtureGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun gratingRetainsWaterAndLavaAndLetsItemsThrough(helper: GameTestHelper) {
+    fun gratingRetainsWaterAndLavaAndSupportsDroppedItems(helper: GameTestHelper) {
         val grating = block("grating") as GratingBlock
         val water = BlockPos(3, 4, 3)
         val lava = BlockPos(10, 4, 10)
@@ -222,7 +256,7 @@ object FixtureGameTests {
             helper.assertTrue(helper.getBlockState(pos).`is`(grating) && helper.getBlockState(pos).fluidState.type.isSame(fluid), "The mesh and contained fluid must coexist")
         }
         val item = helper.spawnItem(Items.IRON_INGOT, water.above().center)
-        helper.assertTrue(helper.getBlockState(water).getCollisionShape(helper.level, helper.absolutePos(water), net.minecraft.world.phys.shapes.CollisionContext.of(item)).isEmpty, "Dropped items must pass through the grating")
+        helper.assertTrue(!helper.getBlockState(water).getCollisionShape(helper.level, helper.absolutePos(water), net.minecraft.world.phys.shapes.CollisionContext.of(item)).isEmpty, "Dropped items must collide with the grating's top surface")
         helper.succeedWhen {
             helper.assertTrue(helper.level.getFluidState(helper.absolutePos(water.below())).type.isSame(Fluids.WATER), "Water must flow down through the mesh")
             helper.assertTrue(helper.level.getFluidState(helper.absolutePos(lava.below())).type.isSame(Fluids.LAVA), "Lava must flow down through the mesh")

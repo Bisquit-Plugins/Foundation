@@ -17,7 +17,10 @@ import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 
-class DishBlock(properties: Properties) : MachineBlock(properties, FixtureMachines.DISH) {
+class DishBlock(properties: Properties) : MachineBlock(properties, FixtureMachines.DISH), host.bisquit.space.oxygen.PartialSealableBlock {
+    override fun isSealed(level: net.minecraft.world.level.BlockGetter, pos: BlockPos, state: BlockState, face: net.minecraft.core.Direction) = true
+    override fun useItemOn(stack: net.minecraft.world.item.ItemStack, state: BlockState, level: Level, pos: BlockPos, player: net.minecraft.world.entity.player.Player, hand: net.minecraft.world.InteractionHand, hit: net.minecraft.world.phys.BlockHitResult) =
+        if (MachineBlock.isWrench(stack)) net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide) else super.useItemOn(stack, state, level, pos, player, hand, hit)
     override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =
         if (!level.isClientSide) super.getTicker(level, state, type)
         else if (type == FixtureMachines.DISH.get()) BlockEntityTicker { _, _, _, entity -> (entity as? DishBlockEntity)?.clientTick() } else null

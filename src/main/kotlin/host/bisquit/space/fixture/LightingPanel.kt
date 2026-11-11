@@ -54,16 +54,9 @@ class LightingPanelBlock(properties: Properties, val light: Int) : Block(propert
             entity.color = placer.getData(UtilityFeature.panelColor)
             placer.getData(FixtureFeature.panelBases)[BuiltInRegistries.BLOCK.getKey(this).path]?.let(entity::copyBase)
         }
-        val selected = stack.get(DataComponents.CUSTOM_DATA)?.copyTag()?.getCompound("PanelBase")
-        if (selected != null && !selected.isEmpty) entity.copyBase(NbtUtils.readBlockState(level.holderLookup(net.minecraft.core.registries.Registries.BLOCK), selected))
     }
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
-        val block = (stack.item as? BlockItem)?.block
-        if (block != null && block !is LightingPanelBlock && block.defaultBlockState().isSolidRender(level, pos)) {
-            if (!level.isClientSide) (level.getBlockEntity(pos) as? LightingPanelEntity)?.copyBase(block.defaultBlockState())
-            return ItemInteractionResult.sidedSuccess(level.isClientSide)
-        }
         if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         if (!level.isClientSide) {
             val id = BuiltInRegistries.BLOCK.getKey(this).path
@@ -113,9 +106,6 @@ class LightingPanelItem(block: Block, properties: Properties) : BlockItem(block,
         val state = level.getBlockState(context.clickedPos)
         if (player?.isShiftKeyDown == true && state.block !is LightingPanelBlock && state.isSolidRender(level, context.clickedPos)) {
             if (!level.isClientSide) {
-                val tag = context.itemInHand.get(DataComponents.CUSTOM_DATA)?.copyTag() ?: CompoundTag()
-                tag.put("PanelBase", NbtUtils.writeBlockState(state))
-                context.itemInHand.set(DataComponents.CUSTOM_DATA, CustomData.of(tag))
                 player.setData(FixtureFeature.panelBases, player.getData(FixtureFeature.panelBases) + (BuiltInRegistries.BLOCK.getKey(block).path to state))
             }
         }

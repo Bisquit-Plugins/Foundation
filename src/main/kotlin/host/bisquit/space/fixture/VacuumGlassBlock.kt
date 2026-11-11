@@ -161,14 +161,38 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
     }
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): net.minecraft.world.phys.shapes.VoxelShape {
+        return bounds(level, pos, false)
+    }
+
+    override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = bounds(level, pos, true)
+
+    private fun bounds(level: BlockGetter, pos: BlockPos, collision: Boolean): net.minecraft.world.phys.shapes.VoxelShape {
         val sides = connections(level, pos)
-        val ew = sides.any { it.axis == Direction.Axis.X } || sides.isEmpty() && plane(level, pos) == 3
-        val ns = sides.any { it.axis == Direction.Axis.Z } || sides.isEmpty() && !ew
-        val wide = verticalFrame(level, pos, Direction.DOWN) || verticalFrame(level, pos, Direction.UP)
-        val min = if (wide) 3.6 else 6.0
-        val max = 16.0 - min
-        return box(if (ew && (Direction.WEST in sides || sides.isEmpty())) 0.0 else min, 0.0, if (ns && (Direction.NORTH in sides || sides.isEmpty())) 0.0 else min,
-            if (ew && (Direction.EAST in sides || sides.isEmpty())) 16.0 else max, 16.0, if (ns && (Direction.SOUTH in sides || sides.isEmpty())) 16.0 else max)
+        val plates = Direction.entries.filterTo(mutableSetOf()) { !level.getBlockState(pos.relative(it)).`is`(this) }
+        if (sides.any { it.axis == Direction.Axis.X }) plates.removeAll(listOf(Direction.NORTH, Direction.SOUTH))
+        if (sides.any { it.axis == Direction.Axis.Z }) plates.removeAll(listOf(Direction.WEST, Direction.EAST))
+        if (sides.isEmpty()) {
+            val adjacent = listOf(pos.below(), pos.above()).firstOrNull { level.getBlockState(it).`is`(this) }
+            val ew = preferredEW(level, pos) || adjacent?.let { connections(level, it).any { side -> side.axis == Direction.Axis.X } || preferredEW(level, it) } == true
+            plates.removeAll(if (ew) listOf(Direction.NORTH, Direction.SOUTH) else listOf(Direction.WEST, Direction.EAST))
+        }
+        val up = Direction.UP in plates
+        val down = Direction.DOWN in plates
+        val north = Direction.NORTH in plates
+        val south = Direction.SOUTH in plates
+        val west = Direction.WEST in plates
+        val east = Direction.EAST in plates
+        val selectionMin = if (plates.size > 2 || up && down || north && south || west && east) 4.0 else 6.0
+        val xMin = if (collision) { if (up || down || north || south) 3.6 else 6.0 } else selectionMin
+        val zMin = if (collision) { if (up || down || west || east) 3.6 else 6.0 } else selectionMin
+        if (collision && (Direction.WEST in sides) != (Direction.EAST in sides) &&
+            (Direction.NORTH in sides) != (Direction.SOUTH in sides) && !(up && down)) {
+            val x = if (Direction.WEST in sides) 3.84 else 12.0
+            val z = if (Direction.NORTH in sides) 3.84 else 12.0
+            return box(x, 0.0, z, x + 0.16, 16.0, z + 0.16)
+        }
+        return box(if (west || Direction.WEST in sides) 0.0 else xMin, 0.0, if (north || Direction.NORTH in sides) 0.0 else zMin,
+            if (east || Direction.EAST in sides) 16.0 else 16 - xMin, 16.0, if (south || Direction.SOUTH in sides) 16.0 else 16 - zMin)
     }
 
     companion object {

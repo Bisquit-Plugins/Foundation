@@ -31,13 +31,13 @@ enum class GratingLiquid : StringRepresentable {
     val fluid: FlowingFluid get() = if (this == LAVA) Fluids.LAVA else Fluids.WATER
 }
 
-/** A porous floor. Fluids retain their flowing level and dropped items fall through the mesh. */
+/** A porous floor whose contained fluid retains its flowing level. */
 class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pushReaction(PushReaction.BLOCK).lightLevel { if (it.getValue(LIQUID) == GratingLiquid.LAVA) 15 else 0 }), LiquidBlockContainer, BucketPickup {
     init { registerDefaultState(stateDefinition.any().setValue(LIQUID, GratingLiquid.EMPTY).setValue(LEVEL, 0)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(LIQUID, LEVEL) }
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(0.0, 14.0, 0.0, 16.0, 16.0, 16.0)
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) =
-        if ((context as? EntityCollisionContext)?.entity == null || context.entity is ItemEntity) Shapes.empty() else getShape(state, level, pos, context)
+        getShape(state, level, pos, context)
     override fun getOcclusionShape(state: BlockState, level: BlockGetter, pos: BlockPos) = Shapes.empty()
     override fun getBlockSupportShape(state: BlockState, level: BlockGetter, pos: BlockPos) = Shapes.empty()
     override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
