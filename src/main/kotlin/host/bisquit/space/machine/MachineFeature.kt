@@ -13,7 +13,11 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 
 /** Shared machine framework and the machines built on it. */
 object MachineFeature : Feature {
-    /** Every machine family. A new family adds itself here and its screens to the client's list. */
+    /**
+     * The kit's own reference families. A family that lives in another feature is not listed here: that
+     * feature registers it itself, the same way [register] does below, and registers its screens in its
+     * own client object, so features never share this file.
+     */
     val families: List<MachineFamily> = listOf(Generators, EnergyStorageMachines, Furnaces, Compressors)
 
     override fun register(modBus: IEventBus) {

@@ -1,5 +1,10 @@
 package host.bisquit.space.core
 
+import host.bisquit.space.crafting.CraftingFeature
+import host.bisquit.space.power.PowerFeature
+import host.bisquit.space.gsmachine.GsMachineFeature
+import host.bisquit.space.refining.RefiningFeature
+import host.bisquit.space.logistics.LogisticsFeature
 import host.bisquit.space.dungeon.DungeonFeature
 import host.bisquit.space.progress.ProgressFeature
 import host.bisquit.space.sky.SkyFeature
@@ -24,5 +29,6 @@ object Features {
         SpaceFeature, EnergyFeature, FluidFeature, OxygenFeature, PlayerFeature, SurvivalFeature, MachineFeature, MobFeature, BossFeature, CreatureFeature,
         RocketFeature, WorldFeature, RecipeFeature, MapFeature,
         SkyFeature, VehicleFeature, DungeonFeature, ProgressFeature,
+        CraftingFeature, PowerFeature, GsMachineFeature, RefiningFeature, LogisticsFeature,
     )
 }
