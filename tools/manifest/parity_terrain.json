@@ -2009,6 +2009,201 @@
       },
       "result": "fixed",
       "cause": "Surface providers used double GradientNoise instead of float Gradient, skipped the earlier noise constructors' random draws, and seeded crater noise independently. Surface generator also used a salted world seed."
+    },
+    {
+      "body": "enceladus",
+      "old_provider": "WorldProviderEnceladus_WE",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 83.5283203125,
+          "min": 58,
+          "max": 126,
+          "quartiles": [
+            78.0,
+            80.0,
+            83.0
+          ],
+          "p95": 118.0,
+          "slopes": {
+            "mean": 1.7769510582010581,
+            "min": 0,
+            "max": 18,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 8.0
+          },
+          "biomes": {
+            "enceladus_mountains": 0.12923177083333334,
+            "enceladus_plains": 0.8128255208333334,
+            "enceladus_ravine": 0.057942708333333336
+          }
+        },
+        "new": {
+          "mean": 88.99153645833333,
+          "min": 59,
+          "max": 125,
+          "quartiles": [
+            79.0,
+            81.0,
+            96.0
+          ],
+          "p95": 120.0,
+          "slopes": {
+            "mean": 1.8403191137566137,
+            "min": 0,
+            "max": 17,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 8.0
+          },
+          "biomes": {
+            "enceladus_mountains": 0.2412109375,
+            "enceladus_plains": 0.7470703125,
+            "enceladus_ravine": 0.01171875
+          }
+        },
+        "mean_absolute_difference": 15.96728515625,
+        "largest_difference": 65,
+        "differing_columns": 11573,
+        "biome_agreement": 0.6212565104166666,
+        "largest_biome_share_difference": 0.11197916666666666
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 83.5283203125,
+          "min": 58,
+          "max": 126,
+          "quartiles": [
+            78.0,
+            80.0,
+            83.0
+          ],
+          "p95": 118.0,
+          "slopes": {
+            "mean": 1.7769510582010581,
+            "min": 0,
+            "max": 18,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 8.0
+          },
+          "biomes": {
+            "enceladus_mountains": 0.12923177083333334,
+            "enceladus_plains": 0.8128255208333334,
+            "enceladus_ravine": 0.057942708333333336
+          }
+        },
+        "new": {
+          "mean": 83.5283203125,
+          "min": 58,
+          "max": 126,
+          "quartiles": [
+            78.0,
+            80.0,
+            83.0
+          ],
+          "p95": 118.0,
+          "slopes": {
+            "mean": 1.7769510582010581,
+            "min": 0,
+            "max": 18,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 8.0
+          },
+          "biomes": {
+            "enceladus_mountains": 0.12923177083333334,
+            "enceladus_plains": 0.8128255208333334,
+            "enceladus_ravine": 0.057942708333333336
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 83.5283203125,
+            "min": 58,
+            "max": 126,
+            "quartiles": [
+              78.0,
+              80.0,
+              83.0
+            ],
+            "p95": 118.0,
+            "slopes": {
+              "mean": 1.7769510582010581,
+              "min": 0,
+              "max": 18,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 8.0
+            },
+            "biomes": {
+              "enceladus_mountains": 0.12923177083333334,
+              "enceladus_plains": 0.8128255208333334,
+              "enceladus_ravine": 0.057942708333333336
+            }
+          },
+          "new": {
+            "mean": 83.5283203125,
+            "min": 58,
+            "max": 126,
+            "quartiles": [
+              78.0,
+              80.0,
+              83.0
+            ],
+            "p95": 118.0,
+            "slopes": {
+              "mean": 1.7769510582010581,
+              "min": 0,
+              "max": 18,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 8.0
+            },
+            "biomes": {
+              "enceladus_mountains": 0.12923177083333334,
+              "enceladus_plains": 0.8128255208333334,
+              "enceladus_ravine": 0.057942708333333336
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
     }
   ]
 }
