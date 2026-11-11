@@ -48,7 +48,7 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
             val color = state.color(profile.sky)
             val altitude = if (profile.special == SpecialDrawing.VENUS) 0f else (camera.position.y / 400.0).toFloat()
             FogRenderer.levelFogColor()
-            SkyGeometry.rectangle(pose.last().pose(), -384f, -384f, 448f, 448f, 16f,
+            SkyGeometry.skyPlane(pose.last().pose(), 16f,
                 SkyColor((color.x.toFloat() - altitude).coerceAtLeast(0f),
                     (color.y.toFloat() - altitude).coerceAtLeast(0f), (color.z.toFloat() - altitude).coerceAtLeast(0f)))
             FogRenderer.setupNoFog()
@@ -57,6 +57,7 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
             stars(pose, state, projection)
             if (profile.special == SpecialDrawing.VENUS) {
                 special.venus(pose, state)
+                setupFog.run()
                 venusHorizon(pose, state)
                 return
             }
@@ -202,7 +203,7 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
         val color = state.color(profile.sky)
         val height = state.camera.y - state.level.levelData.getHorizonHeight(state.level)
         if (height < 0.0) {
-            SkyGeometry.rectangle(pose.last().pose(), -384f, -384f, 448f, 448f, -4f, SkyColor(0f, 0f, 0f))
+            SkyGeometry.skyPlane(pose.last().pose(), -4f, SkyColor(0f, 0f, 0f))
             val matrix = pose.last().pose()
             val lower = -(height.toFloat() + 65f)
             RenderSystem.setShader(GameRenderer::getPositionColorShader)
@@ -218,7 +219,7 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
             BufferUploader.drawWithShader(buffer.buildOrThrow())
             SkyGeometry.rectangle(matrix, -1f, -1f, 1f, 1f, -1f, SkyColor(0f, 0f, 0f))
         }
-        SkyGeometry.rectangle(pose.last().pose(), -384f, -384f, 448f, 448f, -height.toFloat(),
+        SkyGeometry.skyPlane(pose.last().pose(), -height.toFloat(),
             SkyColor(color.x.toFloat() * .2f + .04f, color.y.toFloat() * .2f + .04f, color.z.toFloat() * .6f + .1f))
     }
 }

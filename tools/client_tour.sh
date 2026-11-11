@@ -1,10 +1,15 @@
 #!/bin/sh
 # Opens the real client in a throwaway singleplayer world and plays a scripted tour: console commands
 # at given seconds after the player joins, with screenshots of the screen along the way. Reports client
-# crashes and errors. Opens a game window and needs screen recording permission for the screenshots.
+# crashes and errors. Opens a game window and needs screen recording permission for the screenshots, which capture
+# only that window (tools/game_window.swift finds it), even while other windows cover it.
 #
-# usage: tools/client_tour.sh <tour file> [output directory]
-# Tour file lines:  "<second> <command>"  or  "<second> shot <name>"; '#' starts a comment.
+# usage: [TOUR_UNCONFIRMED=1] tools/client_tour.sh <tour file> [output directory]
+# TOUR_UNCONFIRMED leaves the save without the pre-confirmed experimental settings flag.
+# Tour file lines:  "<second> <command>",  "<second> shot <name>"  or  "<second> input <cliclick commands>" (keys and
+# clicks in the game window: only "rc:." (use the block under the crosshair) and "kp:esc" are known to reach the game,
+# typed letters, function, arrow and keypad keys do not); "gear <slot>=<item> ..." puts gear on the player before the
+# world opens (see tools/tour_gear.py); '#' starts a comment.
 cd "$(dirname "$0")/.."
 TOUR="$1"
 OUT="${2:-build/tour}"
@@ -12,6 +17,11 @@ LOG=build/client.log
 SAVE=run/saves/tour
 [ -f "$TOUR" ] || { echo "usage: tools/client_tour.sh <tour file> [output directory]"; exit 1; }
 mkdir -p "$OUT" build
+front() { osascript -e 'tell application "System Events" to get name of first application process whose frontmost is true' 2>/dev/null; }
+[ build/game_window -nt tools/game_window.swift ] || swiftc -O tools/game_window.swift -o build/game_window
+crashed() { grep -qE "Crash report saved|crashed|BUILD FAILED" "$LOG" 2>/dev/null; }
+# The client crashes at startup without the generated fluid resource pack.
+[ -d src/generated/resources/resourcepacks ] || tools/gradle.sh runData >/dev/null 2>&1
 
 # A fresh world: let a dedicated server create one, then move it into the client's saves.
 if [ ! -d run/world ]; then tools/server_run.sh "seed" >/dev/null 2>&1; fi
@@ -19,21 +29,25 @@ rm -rf "$SAVE" run/crash-reports
 mkdir -p run/saves
 cp -R run/world "$SAVE"
 rm -f "$SAVE/session.lock"
-python3 tools/confirm_experimental.py "$SAVE"
+[ -n "$TOUR_UNCONFIRMED" ] || python3 tools/confirm_experimental.py "$SAVE"
+gear=$(grep -E '^gear ' "$TOUR" | cut -d' ' -f2- | tr '\n' ' ')
+# shellcheck disable=SC2086
+[ -z "$gear" ] || python3 tools/tour_gear.py "$SAVE" $gear
 
-# Skip the first-run screens, keep ticking when the window loses focus, and fill the screen so that
-# screenshots show only the game.
+# Skip the first-run screens and keep ticking when the window loses focus.
 cat >run/options.txt <<OPTIONS
+version:3955
 onboardAccessibility:false
 tutorialStep:none
 skipMultiplayerWarning:true
 pauseOnLostFocus:false
-fullscreen:true
+fullscreen:false
 narrator:0
 soundCategory_master:0.0
 renderDistance:10
 OPTIONS
 
+last=$(grep -vE '^\s*(#|$)|^gear ' "$TOUR" | awk '{print $1}' | sort -n | tail -1)
 PACK="$SAVE/datapacks/tour"
 mkdir -p "$PACK/data/tour/function" "$PACK/data/minecraft/tags/function"
 echo '{"pack":{"pack_format":48,"description":"Scripted tour"}}' >"$PACK/pack.mcmeta"
@@ -41,11 +55,14 @@ echo '{"values":["tour:tick"]}' >"$PACK/data/minecraft/tags/function/tick.json"
 {
     echo "scoreboard objectives add tour dummy"
     echo "execute if entity @a run scoreboard players add #t tour 1"
-    grep -vE '^\s*(#|$)' "$TOUR" | grep -vE '^[0-9]+ shot ' | while read -r second command; do
+    echo "execute if score #t tour matches 20 run say tour clock"
+    grep -vE '^\s*(#|$)|^gear ' "$TOUR" | grep -vE '^[0-9]+ (shot|input) ' | while read -r second command; do
         echo "execute if score #t tour matches $((second * 20)) run $command"
     done
+    { grep -E '^[0-9]+ (shot|input) ' "$TOUR" | awk '{print $1}'; echo "$last"; } | sort -nu | while read -r second; do
+        echo "execute if score #t tour matches $((second * 20)) run say tour at $second"
+    done
 } >"$PACK/data/tour/function/tick.mcfunction"
-last=$(grep -vE '^\s*(#|$)' "$TOUR" | awk '{print $1}' | sort -n | tail -1)
 
 tools/gradle.sh runClient -PquickPlay=tour >"$LOG" 2>&1 &
 waited=0
@@ -53,18 +70,33 @@ until grep -qE "joined the game|BUILD FAILED|Crash report saved|crashed" "$LOG" 
     sleep 2; waited=$((waited + 2))
     [ "$waited" -ge 600 ] && { echo "client did not reach the world in 10 minutes"; break; }
 done
-start=$(date +%s)
-grep -vE '^\s*(#|$)' "$TOUR" | grep -E '^[0-9]+ shot ' | sort -n | while read -r second _ name; do
-    while [ $(( $(date +%s) - start )) -lt "$second" ]; do
-        grep -qE "Crash report saved|crashed" "$LOG" && break
-        sleep 1
+# Seconds in the tour count game ticks, which run unevenly while the world loads: the tour function says
+# "tour at <second>" in chat at every second that has a shot or input, and the client log shows when that arrived.
+reached() {
+    waited=0
+    until crashed || grep -qE "tour at $1\$" "$LOG" 2>/dev/null; do
+        sleep 0.2; waited=$((waited + 1))
+        [ "$waited" -ge 600 ] && { echo "second $1 never came"; break; }
     done
-    screencapture -x "$OUT/$name.png" 2>/dev/null || echo "screenshot $name failed"
+    sleep 0.5
+}
+grep -vE '^\s*(#|$)' "$TOUR" | grep -E '^[0-9]+ (shot|input) ' | sort -n | while read -r second action name; do
+    reached "$second"
+    # After a crash the game no longer covers the screen: take no more screenshots.
+    if crashed; then break
+    elif [ "$action" = input ]; then
+        # Keys and clicks go to whatever app is in front.
+        # shellcheck disable=SC2086
+        if [ "$(front)" = java ]; then cliclick -w 50 $name || echo "input $name failed"
+        else echo "input $name skipped: $(front) is in front, not the game"; fi
+    else
+        window=$(build/game_window)
+        if [ -n "$window" ]; then screencapture -x -o -l"$window" "$OUT/$name.png" 2>/dev/null || echo "screenshot $name failed"
+        else echo "screenshot $name skipped: no game window"; fi
+    fi
 done
-while [ $(( $(date +%s) - start )) -lt $((last + 5)) ]; do
-    grep -qE "Crash report saved|crashed" "$LOG" && break
-    sleep 1
-done
+reached "$last"
+sleep 2
 pkill -f "$(pwd)/build/moddev/clientRun" 2>/dev/null
 pkill -f "$(pwd)/.*runClient" 2>/dev/null
 wait 2>/dev/null

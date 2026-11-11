@@ -1,0 +1,110 @@
+# Close-ups on a platform high above the Moon: mobs, creatures, bosses, rockets on pads, vehicles and machines with
+# block entity renderers. Coordinates are absolute; the camera faces south (+z), so screen left is +x.
+2 gamemode creative @a
+2 gamerule doMobSpawning false
+2 gamerule doDaylightCycle false
+2 time set noon
+3 execute in bisquitspace:moon run forceload add 0 0 140 63
+6 execute in bisquitspace:moon run fill 0 149 0 63 149 63 minecraft:smooth_stone
+6 execute in bisquitspace:moon run fill 66 149 0 140 149 20 minecraft:smooth_stone
+7 execute in bisquitspace:moon run summon bisquitspace:evolved_zombie 17 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+7 execute in bisquitspace:moon run summon bisquitspace:evolved_skeleton 15 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+7 execute in bisquitspace:moon run summon bisquitspace:evolved_spider 12.5 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+7 execute in bisquitspace:moon run summon bisquitspace:evolved_creeper 10 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+7 execute in bisquitspace:moon run summon bisquitspace:evolved_enderman 8 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+7 execute in bisquitspace:moon run summon bisquitspace:evolved_witch 6 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+7 execute in bisquitspace:moon run summon bisquitspace:sludgeling 34 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+7 execute in bisquitspace:moon run summon bisquitspace:juicer 32 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+7 execute in bisquitspace:moon run summon bisquitspace:evolved_cold_blaze 30 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+7 execute in bisquitspace:moon run summon bisquitspace:alien_villager 28 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+7 execute in bisquitspace:moon run summon bisquitspace:slimeling 26 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+7 execute in bisquitspace:moon run summon bisquitspace:astro_wolf 24 150 10 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+8 execute in bisquitspace:moon run fill 5 150 45 7 150 47 bisquitspace:landing_pad
+8 execute in bisquitspace:moon run fill 11 150 45 13 150 47 bisquitspace:landing_pad
+8 execute in bisquitspace:moon run fill 17 150 45 19 150 47 bisquitspace:landing_pad
+8 execute in bisquitspace:moon run fill 24 150 44 28 150 48 bisquitspace:advanced_landing_pad
+8 execute in bisquitspace:moon run fill 31 150 44 35 150 48 bisquitspace:advanced_landing_pad
+8 execute in bisquitspace:moon run fill 38 150 44 42 150 48 bisquitspace:advanced_landing_pad
+8 execute in bisquitspace:moon run fill 45 150 45 47 150 47 bisquitspace:landing_pad
+9 execute in bisquitspace:moon run summon bisquitspace:rocket 6.5 150.4 46.5 {Item:{id:"bisquitspace:tier_1_rocket",count:1}}
+9 execute in bisquitspace:moon run summon bisquitspace:rocket 12.5 150.2 46.5 {Item:{id:"bisquitspace:tier_2_rocket",count:1}}
+9 execute in bisquitspace:moon run summon bisquitspace:rocket 18.5 150.4 46.5 {Item:{id:"bisquitspace:tier_3_rocket",count:1}}
+9 execute in bisquitspace:moon run summon bisquitspace:rocket 26.5 150.4 46.5 {Item:{id:"bisquitspace:rocket_tier_4",count:1}}
+9 execute in bisquitspace:moon run summon bisquitspace:rocket 33.5 150.4 46.5 {Item:{id:"bisquitspace:rocket_tier_5",count:1}}
+9 execute in bisquitspace:moon run summon bisquitspace:rocket 40.5 150.4 46.5 {Item:{id:"bisquitspace:rocket_tier_6",count:1}}
+9 execute in bisquitspace:moon run summon bisquitspace:rocket 46.5 150.35 46.5 {Item:{id:"bisquitspace:cargo_rocket_18_slots",count:1}}
+9 execute in bisquitspace:moon run summon bisquitspace:buggy 44 150 58 {Rotation:[90f,0f]}
+9 execute in bisquitspace:moon run summon bisquitspace:mars_rover 38 150 58 {Rotation:[90f,0f]}
+9 execute in bisquitspace:moon run summon bisquitspace:lander 31 151 58 {NoGravity:1b}
+9 execute in bisquitspace:moon run summon bisquitspace:entry_pod 25 150 58 {NoGravity:1b}
+9 execute in bisquitspace:moon run summon bisquitspace:venus_entry_pod 20 150 58 {NoGravity:1b}
+9 execute in bisquitspace:moon run summon bisquitspace:astro_miner 13 151 58 {NoGravity:1b}
+9 execute in bisquitspace:moon run summon bisquitspace:parachest 7 150 58 {NoGravity:1b}
+10 execute in bisquitspace:moon run setblock 88 150 10 bisquitspace:oxygen_collector
+10 execute in bisquitspace:moon run setblock 86 150 10 bisquitspace:oxygen_distributor
+10 execute in bisquitspace:moon run setblock 84 150 10 bisquitspace:oxygen_sealer
+10 execute in bisquitspace:moon run setblock 82 150 10 bisquitspace:coal_generator
+10 execute in bisquitspace:moon run setblock 81 150 10 bisquitspace:aluminum_wire
+10 execute in bisquitspace:moon run setblock 80 150 10 bisquitspace:energy_storage_module
+10 execute in bisquitspace:moon run setblock 79 150 10 bisquitspace:aluminum_wire
+10 execute in bisquitspace:moon run setblock 78 150 10 bisquitspace:electric_furnace
+10 execute in bisquitspace:moon run setblock 76 150 10 bisquitspace:energy_storage_cluster
+10 execute in bisquitspace:moon run setblock 74 150 10 bisquitspace:fluid_tank
+10 execute in bisquitspace:moon run setblock 74 151 10 bisquitspace:fluid_tank
+10 execute in bisquitspace:moon run setblock 73 150 10 bisquitspace:fluid_pipe
+10 execute in bisquitspace:moon run setblock 72 150 10 bisquitspace:fluid_pipe
+10 execute in bisquitspace:moon run setblock 72 150 11 bisquitspace:fluid_pipe
+10 execute in bisquitspace:moon run setblock 70 150 10 bisquitspace:refinery
+10 execute in bisquitspace:moon run setblock 68 150 10 bisquitspace:fuel_loader
+10 execute in bisquitspace:moon run setblock 110 150 12 bisquitspace:basic_solar_panel
+10 execute in bisquitspace:moon run setblock 106 150 12 bisquitspace:advanced_solar_panel
+10 execute in bisquitspace:moon run setblock 102 150 12 bisquitspace:wind_generator
+10 execute in bisquitspace:moon run setblock 98 150 12 bisquitspace:advanced_wind_generator
+10 execute in bisquitspace:moon run setblock 94 150 12 bisquitspace:solar_wind_panel
+10 execute in bisquitspace:moon run setblock 110 150 6 bisquitspace:tier_1_treasure_chest
+10 execute in bisquitspace:moon run setblock 108 150 6 bisquitspace:tier_2_treasure_chest
+10 execute in bisquitspace:moon run setblock 106 150 6 bisquitspace:tier_3_treasure_chest
+10 execute in bisquitspace:moon run setblock 104 150 6 bisquitspace:arc_lamp
+10 execute in bisquitspace:moon run setblock 102 150 6 bisquitspace:emergency_post
+10 execute in bisquitspace:moon run setblock 100 150 6 bisquitspace:cryogenic_chamber
+10 execute in bisquitspace:moon run setblock 97 150 6 bisquitspace:hydraulic_platform
+10 execute in bisquitspace:moon run setblock 95 150 6 bisquitspace:terraformer
+10 execute in bisquitspace:moon run setblock 136 150 10 bisquitspace:hydroponic_farm
+10 execute in bisquitspace:moon run setblock 133 150 10 bisquitspace:gas_collector
+10 execute in bisquitspace:moon run setblock 131 150 10 bisquitspace:gas_burner
+10 execute in bisquitspace:moon run setblock 129 150 10 bisquitspace:radiation_stabiliser
+10 execute in bisquitspace:moon run setblock 127 150 10 bisquitspace:planet_shield
+10 execute in bisquitspace:moon run setblock 125 150 10 bisquitspace:laser_turret
+10 execute in bisquitspace:moon run setblock 123 150 10 bisquitspace:beam_reflector
+10 execute in bisquitspace:moon run setblock 121 150 10 bisquitspace:beam_receiver
+10 execute in bisquitspace:moon run setblock 118 150 10 bisquitspace:miner_base
+10 execute in bisquitspace:moon run setblock 115 150 10 bisquitspace:nasa_workbench
+10 execute in bisquitspace:moon run setblock 113 150 10 bisquitspace:modern_solar_panel
+12 execute in bisquitspace:moon run tp @a 11.5 150 4 0 8
+16 shot mobs
+19 execute in bisquitspace:moon run tp @a 29.5 150 4.5 0 8
+23 shot creatures
+26 execute in bisquitspace:moon run tp @a 26 154 33 0 12
+30 shot rockets
+33 execute in bisquitspace:moon run tp @a 12 151.5 40 0 0
+37 shot rockets_close
+40 execute in bisquitspace:moon run tp @a 26 153 51 0 20
+44 shot vehicles
+47 execute in bisquitspace:moon run tp @a 78 151.5 5 0 30
+51 shot machines_1
+54 execute in bisquitspace:moon run tp @a 102 152 0 0 25
+58 shot machines_2
+61 execute in bisquitspace:moon run tp @a 125 151.5 4.5 0 30
+65 shot machines_3
+68 execute in bisquitspace:moon run tp @a 70 151.5 4.5 0 30
+72 shot machines_4
+75 execute in bisquitspace:moon run summon bisquitspace:evolved_skeleton_boss 34 150 28 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+75 execute in bisquitspace:moon run summon bisquitspace:evolved_creeper_boss 26 150 28 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+75 execute in bisquitspace:moon run summon bisquitspace:spider_queen 18 150 28 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+75 execute in bisquitspace:moon run summon bisquitspace:blaze_boss 10 150 28 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+75 execute in bisquitspace:moon run summon bisquitspace:ghast_boss 2 152 32 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+75 execute in bisquitspace:moon run tp @a 18 153 13 0 12
+80 shot bosses
+81 execute in bisquitspace:moon run tp @a 31 151 22 0 10
+85 shot boss_skeleton
+86 say tour finished

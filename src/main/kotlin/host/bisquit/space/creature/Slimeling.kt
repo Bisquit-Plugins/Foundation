@@ -236,7 +236,7 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
     override fun readAdditionalSaveData(tag: CompoundTag) {
         super.readAdditionalSaveData(tag)
         growth = tag.getInt("Growth")
-        color = tag.getInt("Color")
+        if (tag.contains("Color")) color = tag.getInt("Color")
         strength = tag.getFloat("Strength")
         kills = tag.getInt("Kills")
         net.minecraft.resources.ResourceLocation.tryParse(tag.getString("FavoriteFood"))?.let {
