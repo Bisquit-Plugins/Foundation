@@ -20,6 +20,35 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object MachineGameTests {
+    internal fun deliverPacket(player: net.minecraft.server.level.ServerPlayer, payload: net.minecraft.network.protocol.common.custom.CustomPacketPayload) {
+        val id = payload.type().id()
+        net.neoforged.neoforge.network.registration.ChannelAttributes.setPayloadSetup(player.connection.connection,
+            net.neoforged.neoforge.network.registration.NetworkPayloadSetup(mapOf(net.minecraft.network.ConnectionProtocol.PLAY to
+                mapOf(id to net.neoforged.neoforge.network.registration.NetworkChannel(id, "1")))))
+        net.neoforged.neoforge.network.registration.NetworkRegistry.handleModdedPayload(player.connection,
+            net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(payload))
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun forgedMachineButtonsAndIndexesDoNothing(helper: GameTestHelper) {
+        helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
+        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val menu = Furnaces.ELECTRIC_FURNACE_MENU.open(1, player.inventory, furnace)
+        furnace.inventory[1] = ItemStack(Items.RAW_IRON, 3)
+        helper.assertFalse(menu.clickMenuButton(player, 0), "An unopened menu must reject buttons")
+        player.containerMenu = menu
+        player.moveTo(helper.absoluteVec(net.minecraft.world.phys.Vec3(14.5, 2.0, 14.5)))
+        helper.assertFalse(menu.clickMenuButton(player, 0), "A distant menu must reject buttons")
+        helper.assertTrue(menu.quickMoveStack(player, -1).isEmpty && menu.quickMoveStack(player, Int.MAX_VALUE).isEmpty,
+            "Invalid slot indexes must return empty")
+        helper.assertTrue(!furnace.disabled && furnace.inventory[1].count == 3, "Forged input must preserve the machine and items")
+        player.moveTo(helper.absoluteVec(net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5)))
+        helper.assertTrue(menu.clickMenuButton(player, 0) && furnace.disabled, "A valid button must still work")
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun sneakWrenchMovesPowerSideAndSavesIt(helper: GameTestHelper) {
