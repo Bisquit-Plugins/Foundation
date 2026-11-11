@@ -209,4 +209,167 @@
   "result": "by_design",
   "notes": "Particle drawing and animation are owned by the visual task."
 }
+,
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/ArcLamp.kt",
+  "old": [
+    "BlockBrightLamp",
+    "TileEntityArclamp"
+  ],
+  "result": "fixed",
+  "notes": "Matched lower-corner distance comparisons for scared mobs. Light range 14, refresh 100 ticks, redstone disabling, cone geometry, rotation and restored air retained."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/ConcealedRedstone.kt",
+  "old": [
+    "BlockConcealedRedstone",
+    "BlockConcealedRepeater",
+    "BlockConcealedDetector",
+    "TileEntityPlayerDetector"
+  ],
+  "result": "fixed",
+  "notes": "Detector now emits while empty and drops nothing, as the legacy block; 25-tick scan, range 14 and hysteresis 3 retained. Wire attenuation and unsupported repeater behavior compared."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/CryogenicChamber.kt",
+  "old": [
+    "TileEntityCryogenicChamber",
+    "EventHandlerMars",
+    "BlockMachineMars"
+  ],
+  "result": "same",
+  "notes": "Five health, 6000-tick cooldown, Nether rejection, sleep hooks, multiblock removal and preservation of respawn point compared."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/EmergencyPost.kt",
+  "old": [
+    "BlockEmergencyBox",
+    "TileEntityEmergencyBox",
+    "ItemEmergencyKit"
+  ],
+  "result": "fixed",
+  "notes": "Restored top/bottom-only sealing and the fallback 14x7 mob escape search. Kit contents, 12-tick cooldown, flap obstruction, eight light positions and saved open state retained."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/HydraulicPlatform.kt",
+  "old": [
+    "BlockPlatform",
+    "TileEntityPlatform",
+    "GCPlayerStatsClient"
+  ],
+  "result": "fixed",
+  "notes": "Downward travel in zero gravity now lands at y + 0.97. Server-authoritative movement retains 16-block exclusive search, shaft checks and original speed profile."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/MagneticCraftingTable.kt",
+  "old": [
+    "BlockCrafting",
+    "TileEntityCrafting",
+    "ContainerCrafting",
+    "SlotCraftingMemory",
+    "PersistantInventoryCrafting"
+  ],
+  "result": "fixed",
+  "notes": "Restored position-based placement and DOWN/UP/NORTH/EAST/SOUTH/WEST wrench sequence. Shift-click uses remembered slots for a partially exhausted matching recipe; automatic crafting retains legacy remainder behavior."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/Telemetry.kt",
+  "old": [
+    "BlockTelemetry",
+    "TileEntityTelemetry",
+    "ItemBasic"
+  ],
+  "result": "fixed",
+  "notes": "Removed invented wrench entity linking. Frequency modules still link entities and equipment, with saved UUIDs and two-tick health/pulse samples."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/UtilityBlockEntity.kt",
+  "old": [
+    "TileEntityAdvanced",
+    "BlockAdvancedTile"
+  ],
+  "result": "by_design",
+  "notes": "Shared ticking, block entity updates and inventory cleanup use modern hooks."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/UtilityFeature.kt",
+  "old": [
+    "GalacticraftCore",
+    "GCPlayerStats",
+    "TileEntityDeconstructor"
+  ],
+  "result": "same",
+  "notes": "Cooldown and panel palette persistence, events, creative filled post, and deconstructor sided automation compared."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/UtilityMachines.kt",
+  "old": [
+    "TileEntityDeconstructor",
+    "TileEntityPainter",
+    "ContainerDeconstructor",
+    "ContainerPainter",
+    "ColorUtil"
+  ],
+  "result": "open",
+  "notes": "Fixed damaged-result recipe matching, deconstructor output manual placement and ignored disable button, and removed invented permanent painted-item color. Remaining shift-click rules need machine/MachineMenu.kt: painter moves exactly one paintable to slot 1 and no dye automatically; deconstructor must not shift-click into outputs. Its final generic menu has no local override hook."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/UtilityNetwork.kt",
+  "old": [
+    "PacketSimple",
+    "TileEntityPainter",
+    "TileEntityPlatform"
+  ],
+  "result": "same",
+  "notes": "Paint buttons, palette updates and server-validated platform input compared."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/UtilityRegistries.kt",
+  "old": [
+    "GalacticraftCore",
+    "GCBlocks"
+  ],
+  "result": "by_design",
+  "notes": "Modern registry wiring replaces legacy tile registration."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/client/PainterColors.kt",
+  "old": [
+    "TileEntityPainter",
+    "ColorUtil",
+    "BlockSpaceGlass"
+  ],
+  "result": "open",
+  "notes": "Legacy last glass palette remains on the player after leaving painter range and across reloads; current client palette resets to -1 outside range. Needs utility/client/PainterColors.kt and player palette persistence; drawing/color rendering is explicitly assigned to the visual agent."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/client/UtilityClient.kt",
+  "old": [
+    "ClientProxyCore",
+    "TileEntityPlatform"
+  ],
+  "result": "same",
+  "notes": "Menu registration and jump/sneak action routing compared; renderer registration preserved."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/client/UtilityRenderers.kt",
+  "old": [
+    "TileEntityArclampRenderer",
+    "TileEntityEmergencyBoxRenderer",
+    "TileEntityPlatformRenderer",
+    "RenderBlockMachineMars"
+  ],
+  "result": "by_design",
+  "notes": "Drawing-only code read; visual parity belongs to the parallel visual task."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/utility/client/UtilityScreens.kt",
+  "old": [
+    "GuiPainter",
+    "GuiDeconstructor",
+    "GuiCrafting"
+  ],
+  "result": "fixed",
+  "notes": "Deconstructor GUI once again reports only running/idle as legacy; button positions, slot coordinates and tooltip text compared. Drawing untouched."
+}
 ]

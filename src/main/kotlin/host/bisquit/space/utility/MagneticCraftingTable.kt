@@ -35,7 +35,18 @@ import net.neoforged.neoforge.items.IItemHandler
 class MagneticCraftingBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.CRAFTING_TABLE) {
     init { registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(FACING) }
-    override fun getStateForPlacement(context: BlockPlaceContext) = defaultBlockState().setValue(FACING, context.nearestLookingDirection.opposite)
+    override fun getStateForPlacement(context: BlockPlaceContext): BlockState {
+        val player = context.player ?: return defaultBlockState()
+        val pos = context.clickedPos
+        val facing = if (kotlin.math.abs(player.x - pos.x) < 3 && kotlin.math.abs(player.z - pos.z) < 3) {
+            when {
+                player.eyeY - pos.y > 2 -> Direction.UP
+                pos.y - player.eyeY > 1 -> Direction.DOWN
+                else -> context.horizontalDirection.opposite
+            }
+        } else context.horizontalDirection.opposite
+        return defaultBlockState().setValue(FACING, facing)
+    }
     override fun rotate(state: BlockState, rotation: Rotation) = state.setValue(FACING, rotation.rotate(state.getValue(FACING)))
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? MagneticCraftingBlockEntity)?.let { player.openMenu(it, pos) }
@@ -43,7 +54,16 @@ class MagneticCraftingBlock(properties: Properties) : UtilityBlock(properties, U
     }
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
         if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-        if (!level.isClientSide) level.setBlockAndUpdate(pos, state.cycle(FACING))
+        if (!level.isClientSide) {
+            val facing = state.getValue(FACING)
+            val next = when (facing) {
+                Direction.DOWN -> Direction.UP
+                Direction.UP -> Direction.NORTH
+                Direction.WEST -> Direction.DOWN
+                else -> facing.clockWise
+            }
+            level.setBlockAndUpdate(pos, state.setValue(FACING, next))
+        }
         return ItemInteractionResult.sidedSuccess(level.isClientSide)
     }
     companion object { val FACING = BlockStateProperties.FACING }
@@ -77,6 +97,9 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
     private fun matchesMemory() = memory.any { !it.isEmpty } && memory.indices.all { ItemStack.isSameItemSameComponents(memory[it], grid.getItem(it)) }
     private fun overridden() = !result().isEmpty && memory.indices.any { !grid.getItem(it).isEmpty && !ItemStack.isSameItemSameComponents(memory[it], grid.getItem(it)) }
 
+    fun transferTargets(stack: ItemStack) = if (overridden() && (0 until 9).any { ItemStack.isSameItemSameComponents(grid.getItem(it), stack) })
+        (0 until 9).map(grid::getItem) else memory
+
     private fun accepts(index: Int, stack: ItemStack): Boolean {
         if (index !in 0..8 || stack.isEmpty) return false
         val targets = if (overridden()) (0 until 9).map(grid::getItem) else memory
@@ -109,7 +132,7 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
                         grid.setChanged()
                     }
                     player != null -> if (!player.inventory.add(remainder)) player.drop(remainder, false)
-                    else -> Containers.dropItemStack(level, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(), remainder)
+                    else -> Unit
                 }
             }
             if (player != null) {
@@ -207,7 +230,7 @@ class MagneticCraftingMenu(id: Int, val inventory: Inventory, val table: Magneti
         if (index < 10) {
             if (!moveItemStackTo(stack, 10, 46, index == 0)) return ItemStack.EMPTY
         } else {
-            val targets = if (table.result().isEmpty) table.memory else (0 until 9).map(table.grid::getItem)
+            val targets = table.transferTargets(stack)
             while (!stack.isEmpty) {
                 val target = targets.indices.filter { ItemStack.isSameItemSameComponents(targets[it], stack) && table.grid.getItem(it).count < stack.maxStackSize }
                     .minByOrNull { table.grid.getItem(it).count } ?: break

@@ -43,8 +43,6 @@ class TelemetryBlock(properties: Properties) : UtilityBlock(properties, UtilityR
         if (MachineBlock.isWrench(stack)) {
             if (!level.isClientSide) {
                 level.setBlockAndUpdate(pos, state.setValue(FacingBlock.FACING, Rotation.CLOCKWISE_90.rotate(state.getValue(FacingBlock.FACING))))
-                val data = stack.get(DataComponents.CUSTOM_DATA)?.copyTag()
-                if (data?.hasUUID("TelemetryEntity") == true) (level.getBlockEntity(pos) as? TelemetryBlockEntity)?.link(data.getUUID("TelemetryEntity"))
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide)
         }
@@ -164,7 +162,7 @@ private fun telemetryMessage(key: String) = Component.translatable("gui.bisquits
 internal object TelemetryLinks {
     fun onEntityClick(event: PlayerInteractEvent.EntityInteract) {
         val stack = event.itemStack
-        if (!isModule(stack) && !MachineBlock.isWrench(stack)) return
+        if (!isModule(stack)) return
         if (!event.level.isClientSide) CustomData.update(DataComponents.CUSTOM_DATA, stack) { it.putUUID("TelemetryEntity", event.target.uuid) }
         event.isCanceled = true
         event.cancellationResult = InteractionResult.sidedSuccess(event.level.isClientSide)
