@@ -67,7 +67,7 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
         host.bisquit.space.display.DisplayBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.GLASS).noOcclusion())
     }
     val SPIN_THRUSTER = spaceBlock("spin_thruster", Tab.MACHINES) {
-        SpinThrusterBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.METAL).noOcclusion())
+        host.bisquit.space.world.zerog.SpinThrusterBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.METAL).noOcclusion())
     }
     val NASA_WORKBENCH = spaceBlock("nasa_workbench", Tab.MACHINES) { host.bisquit.space.crafting.WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(), compact = false) }.pickaxe()
     val MAGNETIC_CRAFTING_TABLE = spaceBlock("magnetic_crafting_table", Tab.MACHINES) { host.bisquit.space.utility.MagneticCraftingBlock(metal(0.6f, 1.5f)) }.pickaxe()
