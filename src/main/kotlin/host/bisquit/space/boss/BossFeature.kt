@@ -64,7 +64,7 @@ object BossFeature : Feature {
             event.put(GHAST.get(), Boss.attributes(300.0, 0.05).add(Attributes.FOLLOW_RANGE, 100.0).build())
         }
         ExtraTags.entity(EntityTypeTags.SKELETONS, SKELETON.id.path)
-        ExtraTags.entity(EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS, QUEEN.id.path)
+        ExtraTags.entity(EntityTypeTags.ARTHROPOD, QUEEN.id.path)
         ExtraTags.entity(EntityTypeTags.REDIRECTABLE_PROJECTILE, TNT.id.path)
         NeoForge.EVENT_BUS.addListener { event: EntityMountEvent ->
             val skeleton = event.entityBeingMounted as? SkeletonBoss

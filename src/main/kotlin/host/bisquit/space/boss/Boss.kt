@@ -2,6 +2,8 @@ package host.bisquit.space.boss
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.registry.ModSounds
+import host.bisquit.space.mob.Breathless
+import host.bisquit.space.dungeon.DungeonChestBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
@@ -41,7 +43,8 @@ abstract class Boss(
     val chestTier: Int,
     private val keyId: String,
     color: BossEvent.BossBarColor,
-) : Monster(type, level) {
+) : Monster(type, level), Breathless {
+    override val canBreatheWithoutOxygen = true
     val bossEvent = ServerBossEvent(displayName ?: name, color, BossEvent.BossBarOverlay.PROGRESS)
     var spawnerPos: BlockPos? = null
         private set
@@ -71,13 +74,19 @@ abstract class Boss(
             val room = spawner?.roomBounds ?: return
             val occupied = level().getEntitiesOfClass(Player::class.java, room).isNotEmpty()
             if (isAlive && roomOccupied && !occupied) {
-                level().getEntitiesOfClass(Player::class.java, room.inflate(11.0)).forEach {
-                    it.sendSystemMessage(Component.translatable("boss.bisquitspace.room_abandoned"))
-                }
-                discard()
+                abandonRoom()
             }
             roomOccupied = occupied
         }
+    }
+
+    fun abandonRoom() {
+        spawner?.roomBounds?.inflate(11.0)?.let { bounds ->
+            level().getEntitiesOfClass(Player::class.java, bounds).forEach {
+                it.sendSystemMessage(Component.translatable("boss.bisquitspace.room_abandoned"))
+            }
+        }
+        discard()
     }
 
     override fun removeWhenFarAway(distance: Double) = false
@@ -115,6 +124,7 @@ abstract class Boss(
         lootLevel = if (attacker != null) EnchantmentHelper.getEnchantmentLevel(
             registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING), attacker,
         ) else 0
+        if (level.gameRules.getBoolean(GameRules.RULE_DOMOBLOOT)) dropExtraLoot(level, source)
     }
 
     override fun tickDeath() {
@@ -135,8 +145,7 @@ abstract class Boss(
             val linked = spawner
             defeated = true
             if (linked != null) linked.bossDefeated(this, treasure)
-            else if (!treasure.isEmpty) spawnAtLocation(treasure, 0.5f)
-            if (server.gameRules.getBoolean(GameRules.RULE_DOMOBLOOT)) dropExtraLoot(server, deathSource ?: damageSources().generic())
+            else DungeonChestBlockEntity.findClosest(this, chestTier)?.receiveTreasure(treasure)
             remove(RemovalReason.KILLED)
         }
     }

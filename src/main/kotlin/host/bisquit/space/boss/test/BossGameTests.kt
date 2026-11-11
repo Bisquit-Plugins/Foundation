@@ -51,6 +51,7 @@ object BossGameTests {
 
     private fun <T : Boss> health(helper: GameTestHelper, type: EntityType<T>, expected: Float) {
         val boss = helper.spawnWithNoFreeWill(type, 0, 2, 0)
+        helper.assertTrue(boss.canBreatheWithoutOxygen, "Dungeon bosses must breathe in their body's atmosphere")
         helper.assertTrue(boss.maxHealth == expected && boss.health == expected, "${type.descriptionId} must spawn with $expected health")
         boss.discard()
         helper.succeed()

@@ -209,5 +209,185 @@
     ],
     "result": "by_design",
     "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/Boss.kt",
+    "old": [
+      "EntityBossBase",
+      "EntityFlyBossBase"
+    ],
+    "result": "fixed",
+    "notes": "Restored oxygen exemption, ordinary loot at death start and nearest tier-matched chest fallback. Compared 200-tick death sequence, 320 XP, key, abandonment warning and spawner callbacks. Health multiplier is already applied by admin/AdminRules.kt."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/BossFeature.kt",
+    "old": [
+      "GalacticraftCore",
+      "MarsModule",
+      "VenusModule",
+      "GSEntities"
+    ],
+    "result": "fixed",
+    "notes": "Queen now has the full arthropod tag. Compared boss sizes, fire immunity, attributes, minion/projectile types and skeleton dismount prevention."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/BossGoals.kt",
+    "old": [
+      "EntityAIArrowAttack"
+    ],
+    "result": "same",
+    "notes": "Compared 25-tick attack interval, movement while attacking, range and sight gates."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/BossSpawner.kt",
+    "old": [
+      "IBoss",
+      "TileEntityDungeonSpawner"
+    ],
+    "result": "by_design",
+    "notes": "Typed callback replaces direct legacy field writes. Defeat reports after 200 ticks; removal resets without treasure."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/BossEggs.kt",
+    "old": [
+      "ItemMonsterPlacer",
+      "GSEntities"
+    ],
+    "result": "by_design",
+    "notes": "Separate spawn eggs are an accepted registration decision."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/SkeletonBoss.kt",
+    "old": [
+      "EntitySkeletonBoss",
+      "EntityBossBase"
+    ],
+    "result": "same",
+    "notes": "Compared difficulty speed, arrow speed/inaccuracy, throw 40 ticks and 20-tick recovery, 2.4 horizontal throw, 0.4 vertical cap, water immunity, undead traits and bow drops."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/CreeperBoss.kt",
+    "old": [
+      "EntityCreeperBoss",
+      "MixinEntityCreeperBoss"
+    ],
+    "result": "same",
+    "notes": "Compared fireball-only damage, TNT origin, heads at thirds, boss sound and bow drop. GalaxySpace's uniform tier-2 treasure overrides schematic unlock filtering."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/SpiderQueen.kt",
+    "old": [
+      "EntitySpiderQueen",
+      "EntityBossBase"
+    ],
+    "result": "fixed",
+    "notes": "Restored ranged distance check to target's lower third, attribute-based evasion speed, first burrow tick before spawning and natural minion targeting. Compared health thresholds, six-child cap, immunity, poison/web resistance, loot and child UUID persistence."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/BlazeBoss.kt",
+    "old": [
+      "EntityBossBlaze",
+      "EntityBossBase"
+    ],
+    "result": "fixed",
+    "notes": "Summoned cold blazes now acquire their own targets. Death volley includes final death tick as legacy does. Compared 3-damage cap, bare hands, half-health four-minion summon and quarter-health heal, spike cadence and origin."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/GhastBoss.kt",
+    "old": [
+      "EntityBossGhast",
+      "EntityFlyBossBase"
+    ],
+    "result": "same",
+    "notes": "Compared 300 HP, follow 100, reflected fireball 5 damage, power 2 fireballs, 10/20/-40 attack timer, 1/6 target reset and flight collision/acceleration."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/FlyingBoss.kt",
+    "old": [
+      "EntityFlyBossBase",
+      "EntityFlying"
+    ],
+    "result": "same",
+    "notes": "Compared no gravity/fall/climb/water movement, peaceful persistence and flight friction."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/Projectiles.kt",
+    "old": [
+      "EntityProjectileTNT",
+      "EntityFireball",
+      "EntityWebShot"
+    ],
+    "result": "same",
+    "notes": "Compared TNT 6/9/12 direct damage, power 1 explosion and reflection. Web has no gravity, 180-tick slowness III without damage, PvP checks, block removal and 1000-tick lifetime."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/client/BossClient.kt",
+    "old": [
+      "RenderSkeletonBoss",
+      "RenderCreeperBoss",
+      "RenderSpiderQueen",
+      "RenderBossBlaze",
+      "RenderBossGhast",
+      "RenderProjectileTNT",
+      "RenderWebShot"
+    ],
+    "result": "by_design",
+    "notes": "Client renderer/model registration and animation are assigned to the visual agent; excluded from edits by instruction."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/client/BossGeometry.kt",
+    "old": [
+      "RenderSkeletonBoss",
+      "RenderCreeperBoss",
+      "RenderSpiderQueen",
+      "RenderBossBlaze",
+      "RenderBossGhast",
+      "RenderProjectileTNT",
+      "RenderWebShot"
+    ],
+    "result": "by_design",
+    "notes": "Client renderer/model registration and animation are assigned to the visual agent; excluded from edits by instruction."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/client/BossModels.kt",
+    "old": [
+      "RenderSkeletonBoss",
+      "RenderCreeperBoss",
+      "RenderSpiderQueen",
+      "RenderBossBlaze",
+      "RenderBossGhast",
+      "RenderProjectileTNT",
+      "RenderWebShot"
+    ],
+    "result": "by_design",
+    "notes": "Client renderer/model registration and animation are assigned to the visual agent; excluded from edits by instruction."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/client/BossRenderers.kt",
+    "old": [
+      "RenderSkeletonBoss",
+      "RenderCreeperBoss",
+      "RenderSpiderQueen",
+      "RenderBossBlaze",
+      "RenderBossGhast",
+      "RenderProjectileTNT",
+      "RenderWebShot"
+    ],
+    "result": "by_design",
+    "notes": "Client renderer/model registration and animation are assigned to the visual agent; excluded from edits by instruction."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/boss/client/ProjectileRenderers.kt",
+    "old": [
+      "RenderSkeletonBoss",
+      "RenderCreeperBoss",
+      "RenderSpiderQueen",
+      "RenderBossBlaze",
+      "RenderBossGhast",
+      "RenderProjectileTNT",
+      "RenderWebShot"
+    ],
+    "result": "by_design",
+    "notes": "Client renderer/model registration and animation are assigned to the visual agent; excluded from edits by instruction."
   }
 ]
