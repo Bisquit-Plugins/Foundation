@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "bisquitspace:mars_highlands",
+    "bisquitspace:mars_mountains",
+    "bisquitspace:mars_high_plains",
+    "bisquitspace:mars_plains"
+  ]
+}
