@@ -2582,6 +2582,195 @@
       },
       "result": "fixed",
       "cause": "Surface providers used double GradientNoise instead of float Gradient, skipped the earlier noise constructors' random draws, and seeded crater noise independently. Surface generator also used a salted world seed. Remove biome-id seed salt and restore per-block Voronoi biome selection."
+    },
+    {
+      "body": "triton",
+      "old_provider": "WorldProviderTriton_WE",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 95.31013997395833,
+          "min": 69,
+          "max": 136,
+          "quartiles": [
+            74.0,
+            88.0,
+            117.0
+          ],
+          "p95": 126.0,
+          "slopes": {
+            "mean": 1.5538607804232805,
+            "min": 0,
+            "max": 16,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 6.0
+          },
+          "biomes": {
+            "triton_mountains": 0.479248046875,
+            "triton_plains": 0.520751953125
+          }
+        },
+        "new": {
+          "mean": 89.33780924479167,
+          "min": 69,
+          "max": 136,
+          "quartiles": [
+            73.0,
+            75.0,
+            113.0
+          ],
+          "p95": 127.0,
+          "slopes": {
+            "mean": 1.249875992063492,
+            "min": 0,
+            "max": 17,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 5.0
+          },
+          "biomes": {
+            "triton_mountains": 0.3509928385416667,
+            "triton_plains": 0.6490071614583334
+          }
+        },
+        "mean_absolute_difference": 23.531575520833332,
+        "largest_difference": 64,
+        "differing_columns": 11481,
+        "biome_agreement": 0.501953125,
+        "largest_biome_share_difference": 0.12825520833333337
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 95.31013997395833,
+          "min": 69,
+          "max": 136,
+          "quartiles": [
+            74.0,
+            88.0,
+            117.0
+          ],
+          "p95": 126.0,
+          "slopes": {
+            "mean": 1.5538607804232805,
+            "min": 0,
+            "max": 16,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 6.0
+          },
+          "biomes": {
+            "triton_mountains": 0.479248046875,
+            "triton_plains": 0.520751953125
+          }
+        },
+        "new": {
+          "mean": 95.31013997395833,
+          "min": 69,
+          "max": 136,
+          "quartiles": [
+            74.0,
+            88.0,
+            117.0
+          ],
+          "p95": 126.0,
+          "slopes": {
+            "mean": 1.5538607804232805,
+            "min": 0,
+            "max": 16,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 6.0
+          },
+          "biomes": {
+            "triton_mountains": 0.479248046875,
+            "triton_plains": 0.520751953125
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 93.21663411458333,
+            "min": 54,
+            "max": 136,
+            "quartiles": [
+              73.0,
+              87.0,
+              114.0
+            ],
+            "p95": 125.0,
+            "slopes": {
+              "mean": 1.7071759259259258,
+              "min": 0,
+              "max": 18,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 6.0
+            },
+            "biomes": {
+              "triton_mountains": 0.479248046875,
+              "triton_plains": 0.520751953125
+            }
+          },
+          "new": {
+            "mean": 93.21663411458333,
+            "min": 54,
+            "max": 136,
+            "quartiles": [
+              73.0,
+              87.0,
+              114.0
+            ],
+            "p95": 125.0,
+            "slopes": {
+              "mean": 1.7071759259259258,
+              "min": 0,
+              "max": 18,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 6.0
+            },
+            "biomes": {
+              "triton_mountains": 0.479248046875,
+              "triton_plains": 0.520751953125
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
     }
   ]
 }
