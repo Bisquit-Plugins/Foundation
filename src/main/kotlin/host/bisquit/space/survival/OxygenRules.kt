@@ -30,13 +30,15 @@ internal object OxygenRules {
         if ((atmosphere || air != Air.NONE) && player.tickCount % RECHARGE_INTERVAL == 0) tanks.forEach(::recharge)
 
         val exempt = player.isCreative || player.isSpectator || Protection.lifeSupported(player)
-        if (atmosphere || exempt) return state.copy(oxygenValid = true)
+        if (atmosphere || exempt) return state.copy(oxygenValid = true, suffocationHits = 0)
         if (air == Air.NONE && (player.tickCount - 1) % DRAIN_INTERVAL == 0) tanks.firstOrNull(Protection::hasOxygen)?.let(::drain)
 
         val valid = air != Air.NONE || !gear[GearSlot.MASK].isEmpty && !gear[GearSlot.GEAR].isEmpty && tanks.any(Protection::hasOxygen)
-        if (valid || level.gameTime < state.nextSuffocation) return state.copy(oxygenValid = valid)
-        player.hurt(HazardDamage.OXYGEN_SUFFOCATION, SUFFOCATION_DAMAGE)
-        return state.copy(oxygenValid = false, nextSuffocation = level.gameTime + SUFFOCATION_INTERVAL)
+        if (valid) return state.copy(oxygenValid = true, suffocationHits = 0)
+        if (level.gameTime < state.nextSuffocation) return state.copy(oxygenValid = false)
+        player.hurt(HazardDamage.OXYGEN_SUFFOCATION, SUFFOCATION_DAMAGE * (2 + state.suffocationHits) / 2)
+        return state.copy(oxygenValid = false, nextSuffocation = level.gameTime + SUFFOCATION_INTERVAL,
+            suffocationHits = if (AdminConfig.hardMode.get()) state.suffocationHits + 1 else 0)
     }
 
     /** Mobs that are neither [Breathless] nor tagged [Protection.BREATHLESS] lose one health every [SUFFOCATION_INTERVAL] ticks outside breathable air. */

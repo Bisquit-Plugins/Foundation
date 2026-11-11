@@ -1,6 +1,7 @@
 package host.bisquit.space.world.zerog
 
 import host.bisquit.space.oxygen.OxygenAirBlock
+import host.bisquit.space.admin.AdminConfig
 import net.minecraft.core.BlockPos
 import net.minecraft.util.Mth
 import net.minecraft.world.level.block.LiquidBlock
@@ -12,11 +13,11 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /** Thrust per tick from the forward key while weightless, and up or down from jump and sneak. */
-const val DRIFT_THRUST = 1.0 / 200
-const val DRIFT_LIFT = 0.0032
+val DRIFT_THRUST get() = 1.0 / if (AdminConfig.hardMode.get()) 600 else 200
+val DRIFT_LIFT get() = if (AdminConfig.hardMode.get()) 0.002 else 0.0032
 
 /** The fastest a weightless player moves along any one axis. */
-const val DRIFT_LIMIT = 0.7
+val DRIFT_LIMIT get() = if (AdminConfig.hardMode.get()) 0.9 else 0.7
 
 /** Ticks a push-off can be charged for, and the speed each tick adds. */
 const val PUSH_CHARGE = 25

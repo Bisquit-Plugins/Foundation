@@ -1,5 +1,6 @@
 package host.bisquit.space.miner
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
@@ -20,9 +21,9 @@ import net.minecraft.world.level.block.state.BlockState
 import java.util.UUID
 
 class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMachines.BASE.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(16000), gj(12), gj(30))
+    override val energy = EnergyBuffer(gj(16000), gj(if (AdminConfig.hardMode.get()) 20 else 12), gj(30))
     override val energyInput = Face.BACK
-    override val energyUsage = gj(12)
+    override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0
     override val inventory = slots(MachineSlot(::holdsEnergy, insert = null), *Array(72) { MachineSlot(insert = null, extract = true) })
     override val menuType = MinerMachines.MENU

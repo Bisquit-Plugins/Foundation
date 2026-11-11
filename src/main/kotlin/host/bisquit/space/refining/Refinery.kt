@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
-class Refinery(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.REFINERY.get(), pos, state, 60) {
+class Refinery(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.REFINERY.get(), pos, state, if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 60) {
     override val energyInput = Face.TOP
     override val fluidTank = tank(24000, ::isOil)
     val oilTank get() = fluidTank

@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "bisquitspace:quick_crafting",
   "category": "misc",
   "result": {
     "id": "bisquitspace:aluminum_wire",

@@ -4,7 +4,15 @@ const {execFileSync} = require('node:child_process');
 
 const root = path.resolve(__dirname, '../../../../../../..');
 process.chdir(root);
+const directory = 'src/main/lang/admin';
+const existing = new Map(fs.readdirSync(directory).filter(name => name.endsWith('.json'))
+    .map(name => [name, JSON.parse(fs.readFileSync(path.join(directory, name), 'utf8'))]));
 execFileSync('python3', ['tools/convert_lang.py', 'admin', path.join(__dirname, 'lang_map.json')], {stdio: 'inherit'});
+for (const [name, entries] of existing) {
+    const target = path.join(directory, name);
+    const converted = JSON.parse(fs.readFileSync(target, 'utf8'));
+    fs.writeFileSync(target, JSON.stringify({...entries, ...converted}, null, 2) + '\n');
+}
 
 const manifest = JSON.parse(fs.readFileSync('tools/manifest/config.json', 'utf8'));
 const file = 'src/main/lang/admin/en_us.json';
@@ -22,7 +30,7 @@ const labels = {
 };
 for (const option of manifest.options.filter(option => option.decision === 'ported')) {
     const key = `config.bisquitspace.${option.config_path}`;
-    english[key] ??= labels[option.property] ?? option.name;
+    english[key] ??= labels[option.property] ?? option.name.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
     english[`${key}.tooltip`] ??= option.description;
 }
 Object.assign(english, {

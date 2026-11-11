@@ -2,6 +2,7 @@ package host.bisquit.space.mob
 
 import com.mojang.serialization.Codec
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.enchantment.EnchantmentHelper
@@ -42,7 +43,7 @@ class MobDropCount(private val roll: DropRoll) : NumberProvider {
         val attacker = context.getParamOrNull(LootContextParams.ATTACKING_ENTITY) as? LivingEntity
         val looting = EventHooks.getEntityLootEnchantmentLevel(enchantment, attacker?.let { EnchantmentHelper.getEnchantmentLevel(enchantment, it) } ?: 0, context).coerceAtLeast(0)
         val random = context.random
-        val challenge = context.level.gameRules.getBoolean(MobLoot.CHALLENGE_DROPS)
+        val challenge = AdminConfig.challenge(2) || context.level.gameRules.getBoolean(MobLoot.CHALLENGE_DROPS)
         return when (roll) {
             DropRoll.FLESH -> shared(context, roll) { random.nextInt(2) + if (looting > 0) random.nextInt(looting + 1) else 0 }
             DropRoll.BONES -> (random.nextInt(3) + (if (looting > 0) random.nextInt(looting + 1) else 0) - 1).coerceAtLeast(0)

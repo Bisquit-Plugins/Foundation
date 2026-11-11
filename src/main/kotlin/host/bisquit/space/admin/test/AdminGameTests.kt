@@ -208,7 +208,7 @@ object AdminGameTests {
     private fun run(player: ServerPlayer, command: String, permission: Int = 2): Int =
         player.server.commands.dispatcher.execute(command, player.createCommandSourceStack().withPermission(permission).withSuppressedOutput())
 
-    private fun mockPlayer(helper: GameTestHelper): ServerPlayer {
+    internal fun mockPlayer(helper: GameTestHelper): ServerPlayer {
         val level = helper.level
         val profile = GameProfile(UUID.randomUUID(), "admin-test")
         val player = ServerPlayer(level.server, level, profile, ClientInformation.createDefault())

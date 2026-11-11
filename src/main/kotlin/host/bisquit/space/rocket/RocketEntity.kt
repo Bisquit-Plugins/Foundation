@@ -237,6 +237,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
      * warns. Returns whether the countdown started.
      */
     fun ignite(player: Player): Boolean {
+        if (level().dimension().location().toString() in AdminConfig.disableRocketLaunchDimensions.get()) return false
         if (tier.unmanned) return false
         if (phase != Phase.IDLE) return false
         if (fuel <= 0) {
@@ -298,6 +299,8 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     }
 
     private fun tickAutomation() {
+        if (level().dimension().location().toString() in AdminConfig.disableRocketLaunchDimensions.get() ||
+            destination?.dimension == Level.OVERWORLD && AdminConfig.disableRocketsToOverworld.get()) return
         val condition = autoLaunch ?: return
         if (!tier.unmanned && passengers.isEmpty() && condition != AutoLaunch.REDSTONE_SIGNAL) return
         val ready = when (condition) {

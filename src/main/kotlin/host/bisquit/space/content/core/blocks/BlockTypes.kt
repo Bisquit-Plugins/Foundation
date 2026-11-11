@@ -167,7 +167,10 @@ class GratingBlock(properties: Properties) : ShapedBlock(properties, box(0.0, 14
     }
 
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState =
-        defaultBlockState().setValue(WATERLOGGED, context.level.getFluidState(context.clickedPos).type == Fluids.WATER)
+        defaultBlockState().setValue(WATERLOGGED, host.bisquit.space.admin.AdminConfig.allowLiquidGratings.get() && context.level.getFluidState(context.clickedPos).type == Fluids.WATER)
+
+    override fun canPlaceLiquid(player: net.minecraft.world.entity.player.Player?, level: BlockGetter, pos: BlockPos, state: BlockState, fluid: net.minecraft.world.level.material.Fluid) =
+        host.bisquit.space.admin.AdminConfig.allowLiquidGratings.get() && !state.getValue(WATERLOGGED) && fluid == Fluids.WATER
 
     override fun getFluidState(state: BlockState): FluidState =
         if (state.getValue(WATERLOGGED)) Fluids.WATER.getSource(false) else super.getFluidState(state)

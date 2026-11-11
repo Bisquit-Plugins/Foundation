@@ -10,5 +10,21 @@
   "config.bisquitspace.rocket.fuelFactor": "Rocket Fuel Factor",
   "config.bisquitspace.world.disableMoonVillageGeneration": "Disable Moon Village Gen",
   "config.bisquitspace.world.meteorBlockDamageEnabled": "Meteor Block Damage Enabled",
-  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Spawn Modifier"
+  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Spawn Modifier",
+  "config.bisquitspace.client.oxygenIndicatorBottom": "Move Oxygen Indicator Down",
+  "config.bisquitspace.client.oxygenIndicatorLeft": "Move Oxygen Indicator Left",
+  "config.bisquitspace.controls.invertMapMouseScroll": "Invert Map Scroll",
+  "config.bisquitspace.controls.mapMouseScrollSensitivity": "Map Scroll Mouse Sensitivity",
+  "config.bisquitspace.difficulty.challengeMode": "Challenge Mode (Asteroids start)",
+  "config.bisquitspace.difficulty.hardMode": "Harder Difficulty",
+  "config.bisquitspace.difficulty.quickMode": "Quick Game (easier)",
+  "config.bisquitspace.difficulty.spaceStationEnergyScalar": "Space Station Energy Modifier",
+  "config.bisquitspace.dimensions.disableRocketLaunchDimensions": "Rocket Disabled Dimensions",
+  "config.bisquitspace.dimensions.disableRocketsToOverworld": "Disable Overworld Rocket Return",
+  "config.bisquitspace.general.disableLander": "Disable Moon Lander",
+  "config.bisquitspace.general.forceOverworldRespawn": "Force Overworld Respawn",
+  "config.bisquitspace.general.launchControllerChunkLoad": "Launch Controller Chunkloading",
+  "config.bisquitspace.server.disableSpaceStationCreation": "Disable Space Station Creation",
+  "config.bisquitspace.server.enableSealerEdgeChecks": "Sealer Edge Checks",
+  "config.bisquitspace.server.spaceStationsRequirePermission": "Space Stations Permissions"
 }

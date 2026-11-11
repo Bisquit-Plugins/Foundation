@@ -1,13 +1,14 @@
 package host.bisquit.space.world.asteroids
 
 import net.minecraft.world.level.block.state.BlockState
+import host.bisquit.space.admin.AdminConfig
 import java.util.Random
 import kotlin.math.abs
 
 /** The small oak trees, plant patches and ellipsoid lakes used inside hollow asteroids. */
 internal class HollowPopulation(private val palette: Interior, private val volume: FieldVolume) {
     fun populate(x: Int, z: Int, random: Random, floor: (Int, Int) -> Int) {
-        val trees = random.nextInt(2) == 0
+        val trees = AdminConfig.challenge(4) || random.nextInt(2) == 0
         if (trees) {
             random.nextInt(3)
             for (attempt in 0 until 5) {

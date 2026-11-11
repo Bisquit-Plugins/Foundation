@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
-class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.SYNTHESIZER.get(), pos, state, 45) {
+class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.SYNTHESIZER.get(), pos, state, if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 45) {
     override val tier = 2
     override val energyInput = Face.BOTTOM
     override val fluidTank = tank(4000) { it.fluid.isSame(SpaceFluids.HYDROGEN.source.get()) }

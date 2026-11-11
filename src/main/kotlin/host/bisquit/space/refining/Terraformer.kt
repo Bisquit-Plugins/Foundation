@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.Fluids
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
-class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.TERRAFORMER.get(), pos, state, 30) {
+class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.TERRAFORMER.get(), pos, state, if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 60 else 30) {
     override val energyInput = Face.LEFT
     override val batterySlot = 1
     override val fluidTank = tank(2000) { it.fluid.isSame(Fluids.WATER) }

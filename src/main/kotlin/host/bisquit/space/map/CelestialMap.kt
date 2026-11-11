@@ -1,6 +1,8 @@
 package host.bisquit.space.map
 
 import host.bisquit.space.space.CelestialBody
+import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.CelestialBody.Kind
 import host.bisquit.space.space.celestialBodies
 import net.minecraft.core.Holder
@@ -30,7 +32,8 @@ object CelestialMap {
 
     /** Bodies other than stations that a rocket of [tier] can land on. */
     fun destinationsForTier(registry: Registry<CelestialBody>, tier: Int): Set<ResourceKey<CelestialBody>> =
-        registry.entrySet().filter { (_, body) -> body.kind != Kind.STATION && body.reachableWith(tier) }.mapTo(HashSet()) { it.key }
+        registry.entrySet().filter { (key, body) -> body.kind != Kind.STATION && body.reachableWith(tier) &&
+            (key != CelestialBodies.OVERWORLD || !AdminConfig.disableRocketsToOverworld.get()) }.mapTo(HashSet()) { it.key }
 
     /** Records what [player] may pick: [destinationsForTier], plus station bodies around which they can see a station. */
     internal fun offer(player: ServerPlayer, tier: Int, canCreateStations: Boolean): TravelOffer {
@@ -46,7 +49,8 @@ object CelestialMap {
         val offer = offers[player.uuid] ?: return false
         val holder = player.registryAccess().celestialBodies.getHolder(key).getOrNull() ?: return false
         val body = holder.value()
-        val valid = key in offer.bodies && body.reachableWith(offer.tier) && when (body.kind) {
+        val valid = key in offer.bodies && body.reachableWith(offer.tier) &&
+            (key != CelestialBodies.OVERWORLD || !AdminConfig.disableRocketsToOverworld.get()) && when (body.kind) {
             Kind.STATION -> station != null && body.parent?.let { planet -> stations.visible(player, planet).any { it.id == station } } == true
             else -> station == null
         }

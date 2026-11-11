@@ -10,5 +10,21 @@
   "config.bisquitspace.rocket.fuelFactor": "Účinnost raketového paliva",
   "config.bisquitspace.world.disableMoonVillageGeneration": "Nevytvářet mimozemšťany",
   "config.bisquitspace.world.meteorBlockDamageEnabled": "Meteor Block Damage Enabled",
-  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Spawn Modifier"
+  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Spawn Modifier",
+  "config.bisquitspace.client.oxygenIndicatorBottom": "Posunout indikátor kyslíku dolu",
+  "config.bisquitspace.client.oxygenIndicatorLeft": "Posunout indikátor kyslíku vlevo",
+  "config.bisquitspace.controls.invertMapMouseScroll": "Invertovat přibližování kolečkem na mapě",
+  "config.bisquitspace.controls.mapMouseScrollSensitivity": "Ciltivost kolečka na mapě",
+  "config.bisquitspace.difficulty.challengeMode": "Režim výzvy (Asteroidy)",
+  "config.bisquitspace.difficulty.hardMode": "Vyšší obtížnost",
+  "config.bisquitspace.difficulty.quickMode": "Rychlá hra (snazší)",
+  "config.bisquitspace.difficulty.spaceStationEnergyScalar": "Modifikátor energie na stanici",
+  "config.bisquitspace.dimensions.disableRocketLaunchDimensions": "Nastavení dosahu raket",
+  "config.bisquitspace.dimensions.disableRocketsToOverworld": "Vypnout navrácení rakety",
+  "config.bisquitspace.general.disableLander": "Použít na měsíci padák místo přistávacího modulu",
+  "config.bisquitspace.general.forceOverworldRespawn": "Oživení zpět na Zemi",
+  "config.bisquitspace.general.launchControllerChunkLoad": "Nacítání oblasti odpalovace",
+  "config.bisquitspace.server.disableSpaceStationCreation": "Zablokování vytváření vesmírných stanic",
+  "config.bisquitspace.server.enableSealerEdgeChecks": "Ověřování vzduchového uzávěru",
+  "config.bisquitspace.server.spaceStationsRequirePermission": "Povolení ke vstupu na stanici"
 }

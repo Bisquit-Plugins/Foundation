@@ -10,5 +10,21 @@
   "config.bisquitspace.rocket.fuelFactor": "Facteur de carburant de la fusée",
   "config.bisquitspace.world.disableMoonVillageGeneration": "Désactive la génération de village lunaire",
   "config.bisquitspace.world.meteorBlockDamageEnabled": "Meteor Block Damage Enabled",
-  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Spawn Modifier"
+  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Spawn Modifier",
+  "config.bisquitspace.client.oxygenIndicatorBottom": "Placer l'indicateur d'oxygène en bas",
+  "config.bisquitspace.client.oxygenIndicatorLeft": "Placer l'indicateur d'oxygène à gauche",
+  "config.bisquitspace.controls.invertMapMouseScroll": "Inservez le défilement de la carte",
+  "config.bisquitspace.controls.mapMouseScrollSensitivity": "Sensibilité de la souris pour le défilement de carte",
+  "config.bisquitspace.difficulty.challengeMode": "Challenge Mode (Asteroids start)",
+  "config.bisquitspace.difficulty.hardMode": "Difficulté plus dure",
+  "config.bisquitspace.difficulty.quickMode": "Jeu rapide (plus facile)",
+  "config.bisquitspace.difficulty.spaceStationEnergyScalar": "Modificateurs d'énergie de station spatiale",
+  "config.bisquitspace.dimensions.disableRocketLaunchDimensions": "Dimensions désactivé aux fusées",
+  "config.bisquitspace.dimensions.disableRocketsToOverworld": "Désactiver le retour de fusée en monde normal",
+  "config.bisquitspace.general.disableLander": "Désactible les atterrisseurs sur la lune, utilisez les parachutes à la place",
+  "config.bisquitspace.general.forceOverworldRespawn": "Force la résurection dans le monde normal",
+  "config.bisquitspace.general.launchControllerChunkLoad": "Launch Controller Chunkloading",
+  "config.bisquitspace.server.disableSpaceStationCreation": "Désactive le création de station spatiale",
+  "config.bisquitspace.server.enableSealerEdgeChecks": "Vérification des angles scélés",
+  "config.bisquitspace.server.spaceStationsRequirePermission": "Permissions de station spatiales"
 }

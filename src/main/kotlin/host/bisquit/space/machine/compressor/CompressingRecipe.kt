@@ -5,6 +5,9 @@ import com.mojang.serialization.DataResult
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.space.machine.MachineRecipe
+import host.bisquit.space.admin.AdminConfig
+import net.minecraft.core.HolderLookup
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.NonNullList
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
@@ -19,6 +22,9 @@ import net.neoforged.neoforge.common.util.RecipeMatcher
 /** A compressor recipe over the 3x3 compressing grid, shaped or shapeless like crafting. */
 sealed class CompressingRecipe(result: ItemStack) : MachineRecipe<CraftingInput>(result) {
     override fun getType() = Compressors.COMPRESSING.get()
+
+    override fun assemble(input: CraftingInput, registries: HolderLookup.Provider): ItemStack =
+        result.copyWithCount(result.count * if (AdminConfig.quickMode.get() && BuiltInRegistries.ITEM.getKey(result.item).path.startsWith("compressed_")) 2 else 1)
 }
 
 class ShapedCompressingRecipe(val pattern: ShapedRecipePattern, result: ItemStack) : CompressingRecipe(result) {
@@ -43,7 +49,8 @@ class ShapedCompressingRecipe(val pattern: ShapedRecipePattern, result: ItemStac
 
 class ShapelessCompressingRecipe(private val inputs: NonNullList<Ingredient>, result: ItemStack) : CompressingRecipe(result) {
     override fun matches(input: CraftingInput, level: Level) =
-        input.ingredientCount() == inputs.size && RecipeMatcher.findMatches(input.items().filterNot(ItemStack::isEmpty), inputs) != null
+        host.bisquit.space.admin.ChallengeRecipes.allowSteel(input, result) &&
+            input.ingredientCount() == inputs.size && RecipeMatcher.findMatches(input.items().filterNot(ItemStack::isEmpty), inputs) != null
 
     override fun getIngredients() = inputs
     override fun getSerializer() = Compressors.SHAPELESS.get()

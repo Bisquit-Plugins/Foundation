@@ -10,5 +10,21 @@
   "config.bisquitspace.rocket.fuelFactor": "Fator de Combustível de Foguete",
   "config.bisquitspace.world.disableMoonVillageGeneration": "Desativar Geração de Aldeia na Lua",
   "config.bisquitspace.world.meteorBlockDamageEnabled": "Dano de Meteoro a Blocos Ativado",
-  "config.bisquitspace.world.meteorSpawnModifier": "Modificador de Geração de Meteoros"
+  "config.bisquitspace.world.meteorSpawnModifier": "Modificador de Geração de Meteoros",
+  "config.bisquitspace.client.oxygenIndicatorBottom": "Mover Indicador de Oxigênio p/ Baixo",
+  "config.bisquitspace.client.oxygenIndicatorLeft": "Mover Indicador de Oxigênio p/ Esquerda",
+  "config.bisquitspace.controls.invertMapMouseScroll": "Inverter Rolagem de Mapa",
+  "config.bisquitspace.controls.mapMouseScrollSensitivity": "Sensitividade de Rolagem de Mapa",
+  "config.bisquitspace.difficulty.challengeMode": "Modo Desafio (Asteróides começam)",
+  "config.bisquitspace.difficulty.hardMode": "Maior Dificuldade",
+  "config.bisquitspace.difficulty.quickMode": "Jogo Rápido (mais fácil)",
+  "config.bisquitspace.difficulty.spaceStationEnergyScalar": "Modificador da Energia da Estação Espacial",
+  "config.bisquitspace.dimensions.disableRocketLaunchDimensions": "Dimensões Desativadas de Foguete",
+  "config.bisquitspace.dimensions.disableRocketsToOverworld": "Desativar Volta de Foguete do Overworld",
+  "config.bisquitspace.general.disableLander": "Desativar Módulo Lunar na lua, ao invés disso usar paraquedas",
+  "config.bisquitspace.general.forceOverworldRespawn": "Forçar Respawn no Mundo Principal",
+  "config.bisquitspace.general.launchControllerChunkLoad": "Chunkloading do Controle de Lançamento ",
+  "config.bisquitspace.server.disableSpaceStationCreation": "Desativar Geração de Estação Espacial",
+  "config.bisquitspace.server.enableSealerEdgeChecks": "Verificações da Borda de Selante",
+  "config.bisquitspace.server.spaceStationsRequirePermission": "Permissões da Estação Espacial"
 }

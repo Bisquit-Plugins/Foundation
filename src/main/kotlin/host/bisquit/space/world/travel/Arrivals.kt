@@ -1,6 +1,8 @@
 package host.bisquit.space.world.travel
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
+import net.minecraft.world.level.Level
 import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.CelestialBody
 import host.bisquit.space.world.asteroids.AsteroidField
@@ -36,6 +38,11 @@ data class Arrival(val vehicle: Vehicle?, val height: Double, val chestHeight: D
         val border = level.worldBorder
         var x = from.x.coerceIn(border.minX + 1, border.maxX - 1)
         var z = from.z.coerceIn(border.minZ + 1, border.maxZ - 1)
+        if (level.dimension() != Level.OVERWORLD) {
+            val limited = constrainLanding(x, z)
+            x = limited.first
+            z = limited.second
+        }
         (level.chunkSource.generator as? AsteroidFieldGenerator)?.let {
             val column = AsteroidLanding(level, it.field.value()).find(BlockPos.containing(x, 0.0, z))
             x = column.x + 0.5
@@ -46,6 +53,18 @@ data class Arrival(val vehicle: Vehicle?, val height: Double, val chestHeight: D
         }
         return Landing(level, Vec3(x, height, z), vehicle, parachute = vehicle == null, chest = chest)
     }
+}
+
+/** Scales distant landings into the legacy square while preserving their direction from the origin. */
+internal fun constrainLanding(fromX: Double, fromZ: Double): Pair<Double, Double> {
+    val limit = AdminConfig.otherPlanetWorldBorders.get() - 2
+    var x = fromX
+    var z = fromZ
+    if (limit > 20) {
+        if (abs(x) > limit) { z *= limit / abs(x); x = x.coerceIn(-limit.toDouble(), limit.toDouble()) }
+        if (abs(z) > limit) { x *= limit / abs(z); z = z.coerceIn(-limit.toDouble(), limit.toDouble()) }
+    }
+    return x to z
 }
 
 /** The arrival of every reachable body, from the 1.12 teleport types of Galacticraft, GalaxySpace and AsmodeusCore. */
@@ -65,7 +84,11 @@ object Arrivals {
     )
 
     /** Every other body, all of GalaxySpace's moons and planets among them, lands its travellers in a lander. */
-    fun of(body: ResourceKey<CelestialBody>) = byBody[body] ?: LANDER
+    fun of(body: ResourceKey<CelestialBody>): Arrival {
+        val arrival = byBody[body] ?: LANDER
+        return if (AdminConfig.disableLander.get() && arrival.vehicle in setOf(Vehicle.LANDER, Vehicle.BALLOONS)) Arrival(null, 250.0, 230.0)
+            else arrival
+    }
 
     private fun body(name: String): ResourceKey<CelestialBody> = ResourceKey.create(CelestialBodies.REGISTRY, BisquitSpace.id(name))
 }

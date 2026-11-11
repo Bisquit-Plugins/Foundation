@@ -1,6 +1,7 @@
 package host.bisquit.space.suit.client
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import com.mojang.blaze3d.systems.RenderSystem
 import host.bisquit.space.energy.gj
 import host.bisquit.space.gsmachine.SuitModule
@@ -98,8 +99,12 @@ internal object SuitClient {
             val module = modules(stack).lastOrNull { it.active } ?: return@mapIndexedNotNull null
             Triple(index, stack, module)
         }.reversed()
-        val y = graphics.guiHeight() - 140
-        if (rows.isNotEmpty()) {
+        val y = when (AdminConfig.spaceSuitPosition.get()) {
+            "up", "top" -> 95
+            "down", "bottom" -> graphics.guiHeight() - 10
+            else -> graphics.guiHeight() - 140
+        }
+        if (rows.isNotEmpty() && AdminConfig.enableSpaceSuitHUD.get()) {
             val max = keys.maxOf { it.translatedKeyMessage.string.length }
             graphics.blit(panel, 0, y - 78, 50 + max * client.font.lineHeight, 86, 0f, 43f, 30, 65, 256, 256)
             rows.forEachIndexed { row, (key, stack, module) ->

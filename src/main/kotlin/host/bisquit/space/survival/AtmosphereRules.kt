@@ -1,6 +1,8 @@
 package host.bisquit.space.survival
 
 import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.space.CelestialBodies
+import host.bisquit.space.space.celestialBody
 import host.bisquit.space.gsmachine.isRadiationShielded
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.space.Environment
@@ -42,7 +44,7 @@ internal object RadiationRules {
     fun tick(player: Player, environment: Environment?, state: SurvivalState): SurvivalState {
         if (!AdminConfig.radiationEnabled.get() || environment == null || exempt(player)) return state
         val radiation = state.radiation
-        if (!environment.radiation) {
+        if (!environment.radiation || player.level().celestialBody?.key() == CelestialBodies.MOON && !AdminConfig.enableSolarRadiationOnMoon.get()) {
             return if (radiation > 0 && player.tickCount % DECAY_INTERVAL == 0) state.copy(radiation = radiation - 1) else state
         }
         if (Protection.lifeSupported(player)) return state
