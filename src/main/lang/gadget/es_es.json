@@ -1,0 +1,16 @@
+{
+  "entity.bisquitspace.flag": "Bandera",
+  "entity.bisquitspace.grapple": "Gancho",
+  "entity.bisquitspace.hanging_schematic": "Planos",
+  "entity.bisquitspace.meteor_chunk": "Trozo de meteorito",
+  "entity.bisquitspace.small_asteroid": "Asteroide pequeño",
+  "message.bisquitspace.flag_already_placed": "¡La bandera ya se ha puesto aquí!",
+  "message.bisquitspace.grapple_string": "¡Necesitaré algo de cuerda si quiero lanzar ese gancho de amarre!",
+  "tooltip.bisquitspace.astro_miner_schematic": "AstroMinador",
+  "tooltip.bisquitspace.buggy_schematic": "Buggy lunar",
+  "tooltip.bisquitspace.cargo_rocket_schematic": "Cohete de carga automático",
+  "tooltip.bisquitspace.meteor_hot": "Caliente",
+  "tooltip.bisquitspace.seconds": "s",
+  "tooltip.bisquitspace.tier_2_rocket_schematic": "Cohete nivel 2",
+  "tooltip.bisquitspace.tier_3_rocket_schematic": "Cohete de Nivel 3"
+}

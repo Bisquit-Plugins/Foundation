@@ -1,0 +1,16 @@
+{
+  "entity.bisquitspace.flag": "Flaga",
+  "entity.bisquitspace.grapple": "Hak chwytak",
+  "entity.bisquitspace.hanging_schematic": "Schemat stołu warsztatowego NASA",
+  "entity.bisquitspace.meteor_chunk": "Kawałek meteorytu",
+  "entity.bisquitspace.small_asteroid": "Mała asteroida",
+  "message.bisquitspace.flag_already_placed": "Flaga jest już tutaj postawiona!",
+  "message.bisquitspace.grapple_string": "Potrzebuję trochę nici żeby wystrzelić chwytak!",
+  "tooltip.bisquitspace.astro_miner_schematic": "Astro Kopacz",
+  "tooltip.bisquitspace.buggy_schematic": "Księżycowe Buggy",
+  "tooltip.bisquitspace.cargo_rocket_schematic": "Automatyczna rakieta transportowa",
+  "tooltip.bisquitspace.meteor_hot": "Gorący",
+  "tooltip.bisquitspace.seconds": "s",
+  "tooltip.bisquitspace.tier_2_rocket_schematic": "Rakieta poziomu 2",
+  "tooltip.bisquitspace.tier_3_rocket_schematic": "Rakieta poziomu 3"
+}

@@ -278,11 +278,7 @@
       "source": "galacticraftplanets:grapple",
       "meta": 0,
       "class": "ItemGrappleHook",
-      "todo": [
-        "entity",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "astro_miner",

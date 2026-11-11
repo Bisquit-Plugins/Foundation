@@ -541,22 +541,14 @@
       "source": "galacticraftcore:meteor_chunk",
       "meta": 0,
       "class": "ItemMeteorChunk",
-      "todo": [
-        "behavior",
-        "entity",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "hot_meteor_chunk",
       "source": "galacticraftcore:meteor_chunk",
       "meta": 1,
       "class": "ItemMeteorChunk",
-      "todo": [
-        "behavior",
-        "entity",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "tier_1_dungeon_key",
@@ -683,11 +675,7 @@
       "source": "galacticraftcore:flag",
       "meta": 0,
       "class": "ItemFlag",
-      "todo": [
-        "behavior",
-        "entity",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "parachute",

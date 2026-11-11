@@ -1,0 +1,16 @@
+{
+  "entity.bisquitspace.flag": "Flagga",
+  "entity.bisquitspace.grapple": "Änterhake",
+  "entity.bisquitspace.hanging_schematic": "Rymdtekniksritning",
+  "entity.bisquitspace.meteor_chunk": "Meteorsten",
+  "entity.bisquitspace.small_asteroid": "Liten asteroid",
+  "message.bisquitspace.flag_already_placed": "En flagga har redan blivit satt här!",
+  "message.bisquitspace.grapple_string": "Tråd behövs till änterhaken!",
+  "tooltip.bisquitspace.astro_miner_schematic": "Astrobrytare",
+  "tooltip.bisquitspace.buggy_schematic": "Månbil",
+  "tooltip.bisquitspace.cargo_rocket_schematic": "Automatisk fraktraket",
+  "tooltip.bisquitspace.meteor_hot": "Het",
+  "tooltip.bisquitspace.seconds": "s",
+  "tooltip.bisquitspace.tier_2_rocket_schematic": "N2-raket",
+  "tooltip.bisquitspace.tier_3_rocket_schematic": "N3-raket"
+}

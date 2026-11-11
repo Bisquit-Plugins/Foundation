@@ -1,0 +1,16 @@
+{
+  "entity.bisquitspace.flag": "ธง",
+  "entity.bisquitspace.grapple": "ตะขอ",
+  "entity.bisquitspace.hanging_schematic": "แผนผังโต๊ะทำงานนาซ่า",
+  "entity.bisquitspace.meteor_chunk": "เศษอุกกาบาต",
+  "entity.bisquitspace.small_asteroid": "ดาวเคราะห์น้อยขนาดเล็ก",
+  "message.bisquitspace.flag_already_placed": "ธงได้วางตรงนี้อยู่แล้ว!",
+  "message.bisquitspace.grapple_string": "ฉันต้องการเส้นใยจำนวนเล็กน้อย ถ้าจะใช้ตะขอ!",
+  "tooltip.bisquitspace.astro_miner_schematic": "แอสโทรไมเนอร์",
+  "tooltip.bisquitspace.buggy_schematic": "บั๊กกี้ดวงจันทร์",
+  "tooltip.bisquitspace.cargo_rocket_schematic": "จรวดขนส่งอัตโนมัติ",
+  "tooltip.bisquitspace.meteor_hot": "ร้อน",
+  "tooltip.bisquitspace.seconds": "วินาที",
+  "tooltip.bisquitspace.tier_2_rocket_schematic": "จรวด เทียร์ 2",
+  "tooltip.bisquitspace.tier_3_rocket_schematic": "จรวด เทียร์ 3"
+}

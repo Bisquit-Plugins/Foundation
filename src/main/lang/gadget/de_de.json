@@ -1,0 +1,16 @@
+{
+  "entity.bisquitspace.flag": "Flagge",
+  "entity.bisquitspace.grapple": "Greifhaken",
+  "entity.bisquitspace.hanging_schematic": "Raketenwerkbank-Bauplan",
+  "entity.bisquitspace.meteor_chunk": "Meteorbrocken",
+  "entity.bisquitspace.small_asteroid": "Kleiner Asteroid",
+  "message.bisquitspace.flag_already_placed": "Hier ist bereits eine Flagge platziert!",
+  "message.bisquitspace.grapple_string": "Ich brauche einen Faden, wenn ich den Greifhaken werfen will!",
+  "tooltip.bisquitspace.astro_miner_schematic": "Astrominer",
+  "tooltip.bisquitspace.buggy_schematic": "Mondrover",
+  "tooltip.bisquitspace.cargo_rocket_schematic": "Automatische Güterrakete",
+  "tooltip.bisquitspace.meteor_hot": "Heiß",
+  "tooltip.bisquitspace.seconds": "s",
+  "tooltip.bisquitspace.tier_2_rocket_schematic": "Rakete (Stufe 2)",
+  "tooltip.bisquitspace.tier_3_rocket_schematic": "Rakete (Stufe 3)"
+}

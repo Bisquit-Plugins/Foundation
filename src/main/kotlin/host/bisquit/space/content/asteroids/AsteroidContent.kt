@@ -69,7 +69,7 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val THERMAL_PADDING_CHESTPLATE = item("thermal_padding_chestplate", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
     val THERMAL_PADDING_LEGGINGS = item("thermal_padding_leggings", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
     val THERMAL_PADDING_BOOTS = item("thermal_padding_boots", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
-    val GRAPPLE = item("grapple", Item.Properties().rarity(Rarity.RARE).durability(384), Tab.GEAR)
+    val GRAPPLE = item("grapple", Tab.GEAR) { host.bisquit.space.gadget.GrappleItem(Item.Properties().rarity(Rarity.RARE).durability(384)) }
     val ASTRO_MINER = item("astro_miner", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
     val TIER_3_ROCKET = item("tier_3_rocket", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_3, properties = Item.Properties().rarity(Rarity.RARE)) }
     val TIER_3_ROCKET_CARGO_18 = item("tier_3_rocket_cargo_18", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_3, 18, properties = Item.Properties().rarity(Rarity.RARE)) }
