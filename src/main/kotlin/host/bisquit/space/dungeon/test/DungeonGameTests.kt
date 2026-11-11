@@ -37,9 +37,7 @@ object DungeonGameTests {
         val spawner = placeSpawner(helper, tier)
         val spectator = player(helper, GameType.SPECTATOR)
         spawner.serverTick()
-        val spectatorBoss = helper.level.getEntity(requireNotNull(spawner.bossId)) as Boss
-        helper.assertTrue(spectatorBoss.spawnerPos == spawner.blockPos, "Room occupancy includes spectators as in the legacy spawner")
-        spectatorBoss.discard()
+        helper.assertTrue(spawner.bossId == null, "Spectators must not trigger a dungeon boss")
         spectator.discard()
         spawner.serverTick()
         val player = player(helper)
