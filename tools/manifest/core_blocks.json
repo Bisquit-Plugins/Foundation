@@ -802,9 +802,7 @@
       "source": "galacticraftcore:landing_pad",
       "meta": 0,
       "class": "BlockLandingPad",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "buggy_fueling_pad",
@@ -970,11 +968,7 @@
       "source": "galacticraftcore:landing_pad_full",
       "meta": 0,
       "class": "BlockLandingPadFull",
-      "todo": [
-        "block_entity",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "buggy_fueling_pad_full",

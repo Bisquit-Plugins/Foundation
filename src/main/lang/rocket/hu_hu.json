@@ -1,0 +1,19 @@
+{
+  "death.attack.spaceship_crash": "%1$s rakétája a földbe vágódott.",
+  "gui.bisquitspace.creative_only": "Csak Kreatív Módban!",
+  "gui.bisquitspace.fuel": "Üzemanyag",
+  "gui.bisquitspace.fuel_tank.0": "Üzemanyagtartály. Üzemanyag-Töltő",
+  "gui.bisquitspace.fuel_tank.1": "szügséges a feltöltéséhez.",
+  "gui.bisquitspace.full": "megtelve",
+  "gui.bisquitspace.rocket.inventory": "Eszköztár és üzemanyagszint",
+  "gui.bisquitspace.rocket.launch": "Kilövés",
+  "gui.bisquitspace.rocket.no_fuel": "Először töltsön be hajtóanyagot.",
+  "gui.bisquitspace.rocket.no_gyroscope": "Mysterious forces are at play and the gyroscopes are spinning wildly! ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.rocket.no_parachute": "Nincs Ejtőernyője! Ha megnyomja mégegyszer a kilövést, már nem biztos hogy élve visszatérhet.",
+  "gui.bisquitspace.rocket.turn": "Jobbra-Balra Fordulás",
+  "gui.bisquitspace.rocket.up_down": "Föl-Le Bólintás",
+  "key.bisquitspace.rocket_inventory": "Űrjármű felszerelésének megnyitása",
+  "tooltip.bisquitspace.rocket.storage_18": "Raktárhely: 18",
+  "tooltip.bisquitspace.rocket.storage_36": "Raktárhely: 36",
+  "tooltip.bisquitspace.rocket.storage_54": "Raktárhely: 56"
+}

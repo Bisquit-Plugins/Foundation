@@ -1,0 +1,19 @@
+{
+  "death.attack.spaceship_crash": "%1$s's raketa se srušila. Ops.",
+  "gui.bisquitspace.creative_only": "Samo kreativnost",
+  "gui.bisquitspace.fuel": "Gorivo",
+  "gui.bisquitspace.fuel_tank.0": "Spremnik Goriva. Treba",
+  "gui.bisquitspace.fuel_tank.1": "Utovarivač goriva za punjenje",
+  "gui.bisquitspace.full": "puno",
+  "gui.bisquitspace.rocket.inventory": "Inventar / Gorivo",
+  "gui.bisquitspace.rocket.launch": "Lansiranje",
+  "gui.bisquitspace.rocket.no_fuel": "Trebaš još goriva!",
+  "gui.bisquitspace.rocket.no_gyroscope": "Tajanstvene snage su u igri, a žiroskopi se vrte divlje!",
+  "gui.bisquitspace.rocket.no_parachute": "Nemaš padobran! Ako stisnem lansiranje opet, nema povratka!",
+  "gui.bisquitspace.rocket.turn": "Skreni lijevo-desno",
+  "gui.bisquitspace.rocket.up_down": "Idi gore-dolje",
+  "key.bisquitspace.rocket_inventory": "Otvori Raketski Inventar",
+  "tooltip.bisquitspace.rocket.storage_18": "Prostor: 18",
+  "tooltip.bisquitspace.rocket.storage_36": "Prostor: 36",
+  "tooltip.bisquitspace.rocket.storage_54": "Prostor: 56"
+}

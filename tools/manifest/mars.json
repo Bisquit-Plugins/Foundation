@@ -367,50 +367,35 @@
       "source": "galacticraftplanets:rocket_t2",
       "meta": 0,
       "class": "ItemTier2Rocket",
-      "todo": [
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "tier_2_rocket_18_slots",
       "source": "galacticraftplanets:rocket_t2",
       "meta": 1,
       "class": "ItemTier2Rocket",
-      "todo": [
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "tier_2_rocket_36_slots",
       "source": "galacticraftplanets:rocket_t2",
       "meta": 2,
       "class": "ItemTier2Rocket",
-      "todo": [
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "tier_2_rocket_54_slots",
       "source": "galacticraftplanets:rocket_t2",
       "meta": 3,
       "class": "ItemTier2Rocket",
-      "todo": [
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "tier_2_rocket_prefueled",
       "source": "galacticraftplanets:rocket_t2",
       "meta": 4,
       "class": "ItemTier2Rocket",
-      "todo": [
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "cargo_rocket_18_slots",

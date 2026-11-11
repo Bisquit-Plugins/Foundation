@@ -1,0 +1,19 @@
+{
+  "death.attack.spaceship_crash": "Die Rakete von %1$s hat sich selbst in den Boden gerammt. Ups.",
+  "gui.bisquitspace.creative_only": "Nur Kreativ-Modus",
+  "gui.bisquitspace.fuel": "Treibstoff",
+  "gui.bisquitspace.fuel_tank.0": "Treibstofftank. Es benötigt einen",
+  "gui.bisquitspace.fuel_tank.1": "Treibstofflader, um einen",
+  "gui.bisquitspace.full": "voll",
+  "gui.bisquitspace.rocket.inventory": "Inventar / Treibstoff",
+  "gui.bisquitspace.rocket.launch": "Starten",
+  "gui.bisquitspace.rocket.no_fuel": "Ich brauche erst einmal etwas Raketentreibstoff!",
+  "gui.bisquitspace.rocket.no_gyroscope": "Mysteriöse Kräfte sind im Spiel, die Gyroskope spielen verrückt!",
+  "gui.bisquitspace.rocket.no_parachute": "Ich habe keinen Fallschirm! Wenn ich noch einmal Starten drücke, gibt es kein Zurück!",
+  "gui.bisquitspace.rocket.turn": "Links-rechts bewegen",
+  "gui.bisquitspace.rocket.up_down": "Hoch-runter bewegen",
+  "key.bisquitspace.rocket_inventory": "Öffne Raumschiff-Inventar",
+  "tooltip.bisquitspace.rocket.storage_18": "Lagerraum: 18",
+  "tooltip.bisquitspace.rocket.storage_36": "Lagerraum: 36",
+  "tooltip.bisquitspace.rocket.storage_54": "Lagerraum: 56"
+}

@@ -1,0 +1,20 @@
+{
+  "death.attack.spaceship_crash": "%1$sのロケットが地面に墜落した",
+  "gui.bisquitspace.creative_only": "クリエイティブモード専用",
+  "gui.bisquitspace.engine_type": "エンジンの種類:",
+  "gui.bisquitspace.fuel": "燃料",
+  "gui.bisquitspace.fuel_tank.0": "燃料タンク。充填する",
+  "gui.bisquitspace.fuel_tank.1": "には燃料給油機が必要",
+  "gui.bisquitspace.full": "いっぱい",
+  "gui.bisquitspace.rocket.inventory": "インベントリ / 燃料",
+  "gui.bisquitspace.rocket.launch": "打ち上げ",
+  "gui.bisquitspace.rocket.no_fuel": "燃料が入ってないのでロケットの打ち上げは出来ません",
+  "gui.bisquitspace.rocket.no_gyroscope": "謎の力によってジャイロスコープが暴走している！",
+  "gui.bisquitspace.rocket.no_parachute": "パラシュートを持っていません。 もう一度打ち上げを押すと、もう後戻りできません!",
+  "gui.bisquitspace.rocket.turn": "左右回転",
+  "gui.bisquitspace.rocket.up_down": "上下回転",
+  "key.bisquitspace.rocket_inventory": "スペースシップのインベントリの開閉",
+  "tooltip.bisquitspace.rocket.storage_18": "ストレージ容量: 18",
+  "tooltip.bisquitspace.rocket.storage_36": "ストレージ容量: 36",
+  "tooltip.bisquitspace.rocket.storage_54": "ストレージ容量: 56"
+}

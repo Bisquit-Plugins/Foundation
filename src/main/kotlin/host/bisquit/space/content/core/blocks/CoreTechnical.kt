@@ -46,7 +46,7 @@ object CoreTechnical : ContentModule("core_technical") {
     ) { TorchBlock(ParticleTypes.FLAME, torch(14)) }
 
     val LANDING_PAD_FULL = block("landing_pad_full", tab = null, blockItem = null) {
-        ShapedBlock(metal(1f, 6f).noOcclusion(), Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0))
+        host.bisquit.space.rocket.LandingPadFullBlock(host.bisquit.space.rocket.PadKind.STANDARD, metal(1f, 6f).noOcclusion())
     }.pickaxe().drops(Drops.Custom { fixedLoot(CoreMachines.LANDING_PAD, 9f) })
     val BUGGY_FUELING_PAD_FULL = block("buggy_fueling_pad_full", tab = null, blockItem = null) {
         ShapedBlock(metal(1f, 6f).noOcclusion(), Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0))

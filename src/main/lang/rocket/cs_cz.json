@@ -1,0 +1,19 @@
+{
+  "death.attack.spaceship_crash": "%1$s zemřel/a při pádu rakety. Sakra.",
+  "gui.bisquitspace.creative_only": "Pouze v kreativním módu",
+  "gui.bisquitspace.fuel": "Palivo",
+  "gui.bisquitspace.fuel_tank.0": "Palivová nádrž. Vyžaduje",
+  "gui.bisquitspace.fuel_tank.1": "palivové čerpadlo.",
+  "gui.bisquitspace.full": "plný",
+  "gui.bisquitspace.rocket.inventory": "Inventář / Palivo",
+  "gui.bisquitspace.rocket.launch": "Start",
+  "gui.bisquitspace.rocket.no_fuel": "Nejdříve potřebuji nějaké palivo!",
+  "gui.bisquitspace.rocket.no_gyroscope": "Záhadné síly si s tebou hrají a gyroskopy se prudce otáčí!",
+  "gui.bisquitspace.rocket.no_parachute": "Nemám padák! Pokud stisknu znovu start, tak není cesta zpět!",
+  "gui.bisquitspace.rocket.turn": "Zatáčení vlevo-vpravo",
+  "gui.bisquitspace.rocket.up_down": "Zatáčení nahoru-dolu",
+  "key.bisquitspace.rocket_inventory": "Otevření inventáře",
+  "tooltip.bisquitspace.rocket.storage_18": "Nákladní prostor: 18",
+  "tooltip.bisquitspace.rocket.storage_36": "Nákladní prostor: 36",
+  "tooltip.bisquitspace.rocket.storage_54": "Nákladní prostor: 56"
+}

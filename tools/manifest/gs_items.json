@@ -961,165 +961,105 @@
       "source": "galaxyspace:rocket_tier_4",
       "meta": 0,
       "class": "ItemTier4Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_4_inventory_27",
       "source": "galaxyspace:rocket_tier_4",
       "meta": 1,
       "class": "ItemTier4Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_4_inventory_36",
       "source": "galaxyspace:rocket_tier_4",
       "meta": 2,
       "class": "ItemTier4Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_4_inventory_54",
       "source": "galaxyspace:rocket_tier_4",
       "meta": 3,
       "class": "ItemTier4Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_4_prefueled",
       "source": "galaxyspace:rocket_tier_4",
       "meta": 4,
       "class": "ItemTier4Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_5",
       "source": "galaxyspace:rocket_tier_5",
       "meta": 0,
       "class": "ItemTier5Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_5_inventory_27",
       "source": "galaxyspace:rocket_tier_5",
       "meta": 1,
       "class": "ItemTier5Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_5_inventory_36",
       "source": "galaxyspace:rocket_tier_5",
       "meta": 2,
       "class": "ItemTier5Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_5_inventory_54",
       "source": "galaxyspace:rocket_tier_5",
       "meta": 3,
       "class": "ItemTier5Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_5_prefueled",
       "source": "galaxyspace:rocket_tier_5",
       "meta": 4,
       "class": "ItemTier5Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_6",
       "source": "galaxyspace:rocket_tier_6",
       "meta": 0,
       "class": "ItemTier6Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_6_inventory_27",
       "source": "galaxyspace:rocket_tier_6",
       "meta": 1,
       "class": "ItemTier6Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_6_inventory_36",
       "source": "galaxyspace:rocket_tier_6",
       "meta": 2,
       "class": "ItemTier6Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_6_inventory_54",
       "source": "galaxyspace:rocket_tier_6",
       "meta": 3,
       "class": "ItemTier6Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "rocket_tier_6_prefueled",
       "source": "galaxyspace:rocket_tier_6",
       "meta": 4,
       "class": "ItemTier6Rocket",
-      "todo": [
-        "entity",
-        "renderer",
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "cobalt_sword",

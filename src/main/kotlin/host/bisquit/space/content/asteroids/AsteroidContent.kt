@@ -71,11 +71,11 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val THERMAL_PADDING_BOOTS = item("thermal_padding_boots", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
     val GRAPPLE = item("grapple", Item.Properties().rarity(Rarity.RARE).durability(384), Tab.GEAR)
     val ASTRO_MINER = item("astro_miner", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
-    val TIER_3_ROCKET = item("tier_3_rocket", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
-    val TIER_3_ROCKET_CARGO_18 = item("tier_3_rocket_cargo_18", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
-    val TIER_3_ROCKET_CARGO_36 = item("tier_3_rocket_cargo_36", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
-    val TIER_3_ROCKET_CARGO_54 = item("tier_3_rocket_cargo_54", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
-    val TIER_3_ROCKET_PREFUELED = item("tier_3_rocket_prefueled", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
+    val TIER_3_ROCKET = item("tier_3_rocket", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_3, properties = Item.Properties().rarity(Rarity.RARE)) }
+    val TIER_3_ROCKET_CARGO_18 = item("tier_3_rocket_cargo_18", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_3, 18, properties = Item.Properties().rarity(Rarity.RARE)) }
+    val TIER_3_ROCKET_CARGO_36 = item("tier_3_rocket_cargo_36", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_3, 36, properties = Item.Properties().rarity(Rarity.RARE)) }
+    val TIER_3_ROCKET_CARGO_54 = item("tier_3_rocket_cargo_54", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_3, 54, properties = Item.Properties().rarity(Rarity.RARE)) }
+    val TIER_3_ROCKET_PREFUELED = item("tier_3_rocket_prefueled", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_3, prefueled = true, properties = Item.Properties().rarity(Rarity.RARE)) }
     val METHANE_CANISTER = item("methane_canister", Tab.ITEMS) { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.METHANE, Item.Properties().rarity(Rarity.RARE)) }
     val LIQUID_OXYGEN_CANISTER = item("liquid_oxygen_canister", Tab.ITEMS) { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.LIQUID_OXYGEN, Item.Properties().rarity(Rarity.RARE)) }
     val LIQUID_NITROGEN_CANISTER = item("liquid_nitrogen_canister", Tab.ITEMS) { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.LIQUID_NITROGEN, Item.Properties().rarity(Rarity.RARE)) }

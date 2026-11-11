@@ -1,0 +1,105 @@
+package host.bisquit.space.rocket.client
+
+import com.mojang.blaze3d.platform.InputConstants
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.rocket.IgniteRocketPayload
+import host.bisquit.space.rocket.OpenRocketInventoryPayload
+import host.bisquit.space.rocket.RocketData
+import host.bisquit.space.rocket.RocketEntity
+import host.bisquit.space.rocket.RocketFeature
+import host.bisquit.space.rocket.RocketTier
+import host.bisquit.space.rocket.SteerRocketPayload
+import net.minecraft.client.CameraType
+import net.minecraft.client.KeyMapping
+import net.minecraft.client.Minecraft
+import net.minecraft.client.resources.model.ModelResourceLocation
+import net.minecraft.network.chat.Component
+import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent
+import net.neoforged.neoforge.client.event.ClientTickEvent
+import net.neoforged.neoforge.client.event.EntityRenderersEvent
+import net.neoforged.neoforge.client.event.ModelEvent
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
+import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.network.PacketDistributor
+import org.lwjgl.glfw.GLFW
+import java.util.WeakHashMap
+
+/**
+ * Rocket controls as in 1.12: jump launches, strafe keys turn, forward and back pitch once in flight, and the
+ * rocket inventory key (F) opens cargo and fuel. Riding switches to a far third-person camera.
+ */
+internal object RocketClient {
+    private val inventoryKey = KeyMapping("key.bisquitspace.rocket_inventory", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F, "key.categories.bisquitspace")
+    private val sounds = WeakHashMap<RocketEntity, RocketSound>()
+    private var riding: RocketEntity? = null
+    private var cameraBefore = CameraType.FIRST_PERSON
+    private var jumpWasDown = false
+
+    fun register(bus: IEventBus) {
+        bus.addListener { event: EntityRenderersEvent.RegisterRenderers -> event.registerEntityRenderer(RocketFeature.rocket.get(), ::RocketRenderer) }
+        bus.addListener { event: ModelEvent.RegisterAdditional ->
+            RocketTier.entries.map { it.model }.distinct().forEach { event.register(ModelResourceLocation.standalone(RocketData.modelId(it))) }
+        }
+        bus.addListener(RocketParticles::register)
+        bus.addListener { event: RegisterMenuScreensEvent -> event.register(RocketFeature.menu.get(), ::RocketScreen) }
+        bus.addListener { event: RegisterKeyMappingsEvent -> event.register(inventoryKey) }
+        bus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(BisquitSpace.id("rocket"), RocketHud::render) }
+        NeoForge.EVENT_BUS.addListener(::onTick)
+        NeoForge.EVENT_BUS.addListener { event: CalculateDetachedCameraDistanceEvent ->
+            if (Minecraft.getInstance().player?.vehicle is RocketEntity) event.distance = 15f
+        }
+    }
+
+    /** Client tick of every rocket in view: exhaust and engine sound. */
+    fun tick(rocket: RocketEntity) {
+        RocketExhaust.tick(rocket)
+        if (rocket.phase >= RocketEntity.Phase.IGNITED && rocket.fuel > 0 && rocket !in sounds) {
+            sounds[rocket] = RocketSound(rocket).also { Minecraft.getInstance().soundManager.play(it) }
+        }
+        if (rocket.phase == RocketEntity.Phase.IDLE) sounds.remove(rocket)?.let { Minecraft.getInstance().soundManager.stop(it) }
+    }
+
+    private fun onTick(event: ClientTickEvent.Post) {
+        val client = Minecraft.getInstance()
+        val player = client.player ?: return
+        val rocket = player.vehicle as? RocketEntity
+        if (rocket != riding) {
+            if (rocket != null) {
+                cameraBefore = client.options.cameraType
+                client.options.cameraType = CameraType.THIRD_PERSON_BACK
+                showControls()
+            } else client.options.cameraType = cameraBefore
+            riding = rocket
+        }
+        val jumping = client.options.keyJump.isDown
+        if (rocket != null && jumping && !jumpWasDown) PacketDistributor.sendToServer(IgniteRocketPayload)
+        jumpWasDown = jumping
+        while (inventoryKey.consumeClick()) if (rocket != null) PacketDistributor.sendToServer(OpenRocketInventoryPayload)
+        if (rocket == null || client.screen != null) return
+
+        val options = client.options
+        var yaw = 0f
+        var pitch = 0f
+        if (options.keyLeft.isDown) yaw -= 1f
+        if (options.keyRight.isDown) yaw += 1f
+        if (rocket.launched && options.keyUp.isDown) pitch -= 0.7f
+        if (rocket.launched && options.keyDown.isDown) pitch += 0.7f
+        if (yaw != 0f || pitch != 0f) {
+            rocket.steer(rocket.yRot + yaw, rocket.xRot + pitch)
+            PacketDistributor.sendToServer(SteerRocketPayload(rocket.yRot, rocket.xRot))
+        }
+    }
+
+    private fun showControls() {
+        val client = Minecraft.getInstance()
+        val options = client.options
+        fun line(keys: String, action: String) = client.player?.displayClientMessage(Component.literal("$keys  - ").append(Component.translatable(action)), false)
+        line(options.keyJump.translatedKeyMessage.string, "gui.bisquitspace.rocket.launch")
+        line("${options.keyLeft.translatedKeyMessage.string} / ${options.keyRight.translatedKeyMessage.string}", "gui.bisquitspace.rocket.turn")
+        line("${options.keyUp.translatedKeyMessage.string} / ${options.keyDown.translatedKeyMessage.string}", "gui.bisquitspace.rocket.up_down")
+        line(inventoryKey.translatedKeyMessage.string, "gui.bisquitspace.rocket.inventory")
+    }
+}
