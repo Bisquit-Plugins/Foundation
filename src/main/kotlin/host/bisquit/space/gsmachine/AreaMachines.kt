@@ -70,11 +70,11 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
     var active by saved(false)
     private val expanders get() = (1..4).count { inventory[it].isItem("module_expander") }
     private val efficiency get() = (1..4).count { inventory[it].isItem("module_energy") }
-    override val energyUsage get() = gj(when (kind) {
-        AreaKind.GRAVITY -> if (active) 130 - 15 * efficiency else 45
-        AreaKind.RADIATION -> 45 + 45 * expanders - 15 * efficiency
-        AreaKind.SHIELD -> 205 + 45 * expanders - 15 * efficiency
-    }.coerceAtLeast(0))
+    override val energyUsage get() = when (kind) {
+        AreaKind.GRAVITY -> if (active) machinePower(130 - 15 * efficiency, 150 - 20 * efficiency) else machinePower(45, 60)
+        AreaKind.RADIATION -> machinePower(45 + 45 * expanders - 15 * efficiency, 90 + 60 * expanders - 20 * efficiency)
+        AreaKind.SHIELD -> machinePower(205 + 45 * expanders - 15 * efficiency, 250 + 60 * expanders - 20 * efficiency)
+    }.coerceAtLeast(0)
     override fun shouldUseEnergy() = !disabled
 
     override fun tick() {
@@ -90,14 +90,14 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
             val max = if (kind == AreaKind.SHIELD) 30f + 10 * expanders else 10f + 5 * expanders
             bubbleSize = (bubbleSize + step).coerceIn(0f, max)
         }
-        if (active) AreaEffects.add(this) else AreaEffects.remove(this)
+        if (active || bubbleSize > 0f) AreaEffects.add(this) else AreaEffects.remove(this)
         if (kind == AreaKind.GRAVITY) {
             level.getEntitiesOfClass(LivingEntity::class.java, bounds()).forEach(AreaEffects::gravity)
         }
         if (ticks % 5 == 0L) level.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
-    fun contains(point: Vec3): Boolean = active && if (kind == AreaKind.GRAVITY) bounds().contains(point)
+    fun contains(point: Vec3): Boolean = if (kind == AreaKind.GRAVITY) active && bounds().contains(point)
         else Vec3.atCenterOf(worldPosition).distanceToSqr(point) < bubbleSize * bubbleSize
 
     private fun bounds() = AABB(worldPosition.x - radius.toDouble(), worldPosition.y - 4.0, worldPosition.z - radius.toDouble(),
@@ -115,7 +115,7 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
             val remainder = if (stable) inventory.output(listOf(5), fragments) else fragments
             if (!remainder.isEmpty) level.addFreshEntity(ItemEntity(level, position.x, position.y, position.z, remainder))
         }
-        energy.stored -= minOf(gj(500), energy.maxExtract)
+        energy.stored -= minOf(gj(500), energyUsage)
         return true
     }
 
@@ -133,7 +133,7 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
 }
 
-/** The survival radiation rule should consult this alongside armor protection. Unloaded and unpowered machines never protect. */
+/** Protection follows the bubble's radius, including its contraction after power is lost. */
 fun isRadiationShielded(level: Level, pos: BlockPos): Boolean = AreaEffects.at(level).any {
     it.kind == AreaKind.RADIATION && it.contains(Vec3.atCenterOf(pos))
 }
@@ -145,7 +145,8 @@ internal object AreaEffects {
     private val gravityId = BisquitSpace.id("gravitation_module")
     private val celestialId = BisquitSpace.id("celestial_gravity")
     fun at(level: Level) = machines[level].orEmpty().filter {
-        !it.isRemoved && it.active && !it.disabled && !it.redstoneOff && it.energy.stored > 0 && level.hasChunkAt(it.blockPos)
+        !it.isRemoved && level.hasChunkAt(it.blockPos) && if (it.kind == AreaKind.GRAVITY)
+            it.active && !it.disabled && !it.redstoneOff && it.energy.stored > 0 else it.bubbleSize > 0f
     }
     fun add(machine: AreaBlockEntity) { machine.level?.let { machines.getOrPut(it) { mutableSetOf() }.add(machine) } }
     fun remove(machine: AreaBlockEntity) { machines[machine.level]?.remove(machine) }

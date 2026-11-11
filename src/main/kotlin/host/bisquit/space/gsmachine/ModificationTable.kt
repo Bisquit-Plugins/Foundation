@@ -73,6 +73,7 @@ enum class SuitModule(val key: String, private val ingredient: String, private v
         (this != NIGHTVISION || stack.get(DataComponents.POTION_CONTENTS)?.potion()?.orElse(null) == Potions.LONG_NIGHT_VISION)
 
     fun available(suit: ItemStack): Boolean {
+        if (suit.item is host.bisquit.space.suit.GasExtractorItem) return this == ENERGY
         val armor = suit.item as? ArmorItem ?: return false
         val path = BuiltInRegistries.ITEM.getKey(suit.item)
         if (path.namespace != BisquitSpace.ID || !path.path.startsWith("space_suit_")) return false
@@ -81,7 +82,8 @@ enum class SuitModule(val key: String, private val ingredient: String, private v
 
     companion object {
         fun forSuit(stack: ItemStack) = entries.filter { it.available(stack) }.sortedBy { it.key }
-        fun sockets(stack: ItemStack) = if (BuiltInRegistries.ITEM.getKey(stack.item).path.startsWith("space_suit_light_")) 1 else 2
+        fun sockets(stack: ItemStack) = if (stack.item is host.bisquit.space.suit.GasExtractorItem ||
+            BuiltInRegistries.ITEM.getKey(stack.item).path.startsWith("space_suit_light_")) 1 else 2
     }
 }
 
@@ -96,7 +98,9 @@ class ModificationTableBlockEntity(pos: BlockPos, state: BlockState) : MachineBl
         val removing = module.key in installed
         val materials = module.material()
         if (!removing) {
-            if (installed.size >= SuitModule.sockets(suit) || module.forbidden.any { it.key in installed }) return false
+            if (installed.size >= SuitModule.sockets(suit) || SuitModule.entries.any {
+                it.key in installed && (it in module.forbidden || module in it.forbidden)
+            }) return false
             if (!player.isCreative) {
                 if (player.inventory.items.filter(module::accepts).sumOf { it.count } < materials.count) return false
                 var remaining = materials.count

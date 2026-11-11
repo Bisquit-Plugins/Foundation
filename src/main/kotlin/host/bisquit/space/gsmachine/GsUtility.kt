@@ -49,14 +49,13 @@ class EnergyPadBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
     override val inventory = slots(MachineSlot(insert = null))
 
     fun chargeStanding(entity: LivingEntity): Boolean {
-        if (disabled || redstoneOff || energy.stored <= gj(200)) return false
+        if (entity !is Player || disabled || redstoneOff || energy.stored <= gj(200)) return false
         var charged = chargeFirst(entity.armorSlots)
-        if (entity is Player) charged = chargeFirst(entity.inventory.items) || charged
+        charged = chargeFirst(entity.inventory.items) || charged
         return charged
     }
 
     private fun chargeFirst(stacks: Iterable<ItemStack>): Boolean {
-        if (energy.stored <= gj(200)) return false
         for (stack in stacks) {
             val receiver = stack.getCapability(Capabilities.EnergyStorage.ITEM) ?: continue
             if (receiver.receiveEnergy(gj(350), true) <= 0) continue
@@ -70,7 +69,7 @@ class EnergyPadBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
     override fun tick() {
         val level = level ?: return
         var active = false
-        for (entity in level.getEntitiesOfClass(LivingEntity::class.java, AABB(worldPosition).setMaxY(worldPosition.y + 0.5))) {
+        for (entity in level.getEntitiesOfClass(Player::class.java, AABB(worldPosition))) {
             if (!disabled && !redstoneOff && energy.stored > 0) active = true
             chargeStanding(entity)
         }

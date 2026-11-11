@@ -29,6 +29,20 @@ object GsMachineGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun assemblerRepairsTwoMatchingTools(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.ASSEMBLY_MACHINE.get())
+        val machine = helper.getBlockEntity<AssemblyBlockEntity>(POS)
+        machine.inventory[6] = ItemStack(Items.IRON_PICKAXE).apply { damageValue = 200 }
+        machine.inventory[7] = ItemStack(Items.IRON_PICKAXE).apply { damageValue = 150 }
+        repeat(200) { machine.energy.stored = machine.energy.capacity; machine.serverTick() }
+        val output = machine.inventory[1]
+        helper.assertTrue(output.`is`(Items.IRON_PICKAXE) && output.damageValue == 88, "Repair must combine remaining durability with the original five percent bonus")
+        helper.assertTrue(machine.inventory[6].isEmpty && machine.inventory[7].isEmpty, "Repair must consume both tools")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun everyLegacyMachineRecipeLoads(helper: GameTestHelper) {
         for (id in machineRecipeIds) {
             val holder = helper.level.recipeManager.byKey(BisquitSpace.id(id)).orElse(null)
@@ -131,7 +145,7 @@ object GsMachineGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun energyPadChargesAnItemWornByAStandingEntity(helper: GameTestHelper) {
+    fun energyPadChargesPlayersButNotMobs(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.ENERGY_PAD.get())
         val machine = helper.getBlockEntity<EnergyPadBlockEntity>(POS)
         val zombie = helper.spawn(EntityType.ZOMBIE, POS)
@@ -141,7 +155,11 @@ object GsMachineGameTests {
         machine.energy.stored = machine.energy.capacity
         machine.serverTick()
         val battery = checkNotNull(zombie.getItemBySlot(EquipmentSlot.CHEST).getCapability(Capabilities.EnergyStorage.ITEM))
-        helper.assertTrue(battery.energyStored > 0, "A worn battery must charge from the pad")
+        helper.assertTrue(battery.energyStored == 0, "A mob must not receive power from the pad")
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.setItemSlot(EquipmentSlot.CHEST, ItemStack(item("battery")))
+        helper.assertTrue(machine.chargeStanding(player), "A player's equipment must charge from the pad")
+        helper.assertTrue(checkNotNull(player.getItemBySlot(EquipmentSlot.CHEST).getCapability(Capabilities.EnergyStorage.ITEM)).energyStored > 0, "The player's worn battery must gain charge")
         helper.assertTrue(machine.energy.stored < machine.energy.capacity, "Charging must draw from the pad")
         helper.succeed()
     }
@@ -222,7 +240,7 @@ object GsMachineGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun radiationAreaRequiresPower(helper: GameTestHelper) {
+    fun radiationProtectionContractsWithItsBubbleAfterPowerStops(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.RADIATION_STABILISER.get())
         val machine = helper.getBlockEntity<AreaBlockEntity>(POS)
         helper.assertFalse(isRadiationShielded(helper.level, machine.blockPos), "An unpowered stabiliser must not protect")
@@ -232,7 +250,33 @@ object GsMachineGameTests {
         helper.assertFalse(isRadiationShielded(helper.level, machine.blockPos.offset(5, 0, 0)), "Protection must stop at the bubble boundary")
         machine.energy.stored = 0
         machine.serverTick()
-        helper.assertFalse(isRadiationShielded(helper.level, machine.blockPos), "A residual visual bubble must not protect without power")
+        helper.assertTrue(isRadiationShielded(helper.level, machine.blockPos), "The contracting bubble must still protect its interior")
+        repeat(30) { machine.serverTick() }
+        helper.assertFalse(isRadiationShielded(helper.level, machine.blockPos), "Protection must end when the bubble has contracted completely")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun modificationTableRejectsConflictsInEitherOrderAndUpgradesExtractor(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.MODIFICATION_TABLE.get())
+        val table = helper.getBlockEntity<ModificationTableBlockEntity>(POS)
+        val player = helper.makeMockPlayer(GameType.CREATIVE)
+        for ((first, second) in listOf(SuitModule.WATER_BREATHING to SuitModule.SENSOR,
+            SuitModule.SENSOR to SuitModule.WATER_BREATHING, SuitModule.NIGHTVISION to SuitModule.SENSOR,
+            SuitModule.SENSOR to SuitModule.NIGHTVISION, SuitModule.ENERGY to SuitModule.PROTECTION,
+            SuitModule.PROTECTION to SuitModule.ENERGY)) {
+            table.inventory[0] = ItemStack(item("space_suit_head"))
+            helper.assertTrue(table.toggleModule(player, first), "The first module must install")
+            helper.assertFalse(table.toggleModule(player, second), "Conflicting modules must be rejected in both orders")
+        }
+        table.inventory[0] = ItemStack(item("gas_extractor"))
+        helper.assertTrue(table.toggleModule(player, SuitModule.ENERGY), "The extractor must accept its energy module")
+        val storage = checkNotNull(table.inventory[0].getCapability(Capabilities.EnergyStorage.ITEM))
+        helper.assertTrue(storage.maxEnergyStored == host.bisquit.space.energy.gj(18000), "Installed energy must expand extractor capacity")
+        helper.assertFalse(table.toggleModule(player, SuitModule.SENSOR), "The extractor only accepts energy")
+        helper.assertTrue(table.toggleModule(player, SuitModule.ENERGY), "The extractor upgrade must be removable")
+        helper.assertTrue(checkNotNull(table.inventory[0].getCapability(Capabilities.EnergyStorage.ITEM)).maxEnergyStored == host.bisquit.space.energy.gj(6000), "Removing energy must restore extractor capacity")
         helper.succeed()
     }
 

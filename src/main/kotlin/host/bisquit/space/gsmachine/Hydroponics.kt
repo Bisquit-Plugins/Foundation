@@ -55,7 +55,7 @@ internal val hydroponicCrops = listOf(
 class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(GsHydroponics.BASE.get(), pos, state) {
     override val energy = EnergyBuffer(gj(16000), gj(45))
     override val energyInput = Face.BOTTOM
-    override val energyUsage = gj(45)
+    override val energyUsage get() = machinePower(45, 60)
     override val batterySlot = 0
     override val inventory = slots(*List(20) { index -> when (index) {
         0 -> batterySlot()
@@ -79,9 +79,11 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
     fun progress(index: Int) = when (index) { 0 -> progress0; 1 -> progress1; else -> progress2 }
     fun setProgress(index: Int, value: Int) { when (index) { 0 -> progress0 = value; 1 -> progress1 = value; else -> progress2 = value } }
     private fun crop(index: Int) = hydroponicCrops.firstOrNull { inventory[2 + 2 * index].`is`(it.seed) }
-    private fun canProcess() = !disabled && moduleLevel > 0 && water >= 10 * moduleLevel && (0 until moduleLevel).all { index ->
-        crop(index)?.let { inventory.fits(listOf(3 + index * 2), ItemStack(it.product, it.productCount + if (it.randomProduct) 2 else 0)) &&
-            (it.secondary == Items.AIR || inventory.fits(listOf(9 + index), ItemStack(it.secondary, if (it.randomSecondary) 2 else 1))) } == true
+    private fun canProcess() = !disabled && water >= 10 * moduleLevel && (0 until moduleLevel).all { index ->
+        crop(index)?.let {
+            val product = inventory[3 + index * 2]
+            !(product.count >= 64 && inventory[9 + index].count >= 64) && (product.isEmpty || product.`is`(it.product))
+        } == true
     }
 
     override fun shouldUseEnergy() = canProcess()
@@ -96,20 +98,26 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
         inventory.transferContainer(1, fluidTank, true)
         if (canProcess() && hasEnoughEnergyToRun) {
             water--
-            for (index in 0 until moduleLevel) {
+            for (index in 0..2) {
                 var progress = progress(index) + 1
-                if (progress % 100 == 0 && !inventory[8].isEmpty) {
-                    progress += 2000
-                    inventory.extractItem(8, 1, false)
-                }
                 if (progress >= PROCESS_TIME) {
-                    harvest(index)
+                    repeat(moduleLevel, ::harvest)
                     progress = 0
                 }
                 setProgress(index, progress)
             }
+            if (!inventory[8].isEmpty) repeat(moduleLevel.coerceAtLeast(1)) { index ->
+                if (progress(index) % 100 == 0) {
+                    setProgress(index, progress(index) + 2000)
+                    inventory.extractItem(8, 1, false)
+                }
+            }
         } else if (!canProcess()) {
             repeat(3) { setProgress(it, 0) }
+        } else {
+            (0..2).firstOrNull { progress(it) in 1 until PROCESS_TIME }?.let {
+                if (level.random.nextInt(4) == 0) setProgress(it, progress(it) + 1)
+            }
         }
         repeat(moduleLevel) { index ->
             val farm = level.getBlockEntity(worldPosition.above(index + 1)) as? HydroponicFarmBlockEntity ?: return@repeat
@@ -120,9 +128,14 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
     private fun harvest(index: Int) {
         val crop = crop(index) ?: return
         val random = level?.random ?: return
-        inventory.output(listOf(3 + index * 2), ItemStack(crop.product, crop.productCount + if (crop.randomProduct) random.nextInt(3) else 0))
+        val productSlot = 3 + index * 2
+        val product = inventory[productSlot]
+        inventory[productSlot] = if (product.isEmpty) ItemStack(crop.product, crop.productCount + if (crop.randomProduct) random.nextInt(3) else 0)
+            else product.copyWithCount(product.count + 1 + if (crop.randomProduct) random.nextInt(3) else 0)
         if (crop.secondary != Items.AIR && random.nextInt(101 - crop.chance) == 0) {
-            inventory.output(listOf(9 + index), ItemStack(crop.secondary, 1 + if (crop.randomSecondary) random.nextInt(2) else 0))
+            val secondary = inventory[9 + index]
+            inventory[9 + index] = if (secondary.isEmpty) ItemStack(crop.secondary, 1 + if (crop.randomSecondary) random.nextInt(2) else 0)
+                else secondary.copyWithCount(secondary.count + 1 + if (crop.randomSecondary) random.nextInt(2) else 0)
         }
         inventory.extractItem(2 + index * 2, 1, false)
     }
