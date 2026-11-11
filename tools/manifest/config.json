@@ -9,8 +9,8 @@
   ],
   "counts": {
     "obsolete": 158,
-    "ported": 58,
-    "blocked": 20
+    "ported": 63,
+    "blocked": 15
   },
   "remaining_options_triage": {
     "total": 133,
@@ -1841,19 +1841,19 @@
       "default_expression": "false",
       "description": "Space Race Manager will show on-screen after login, if enabled.",
       "language_key": "gc.configgui.enable_space_race_manager_popup",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/race/SpaceRaces.kt",
-        "symbol": "login"
+        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "symbol": "enableSpaceRaceManagerPopup",
+        "path": "race.enableSpaceRaceManagerPopup"
       },
-      "reason": "The legacy one-time login welcome lifecycle does not exist. Race.login currently opens an editor as part of fresh-team creation. Gating that with the old false default would change existing default behavior, so that creation flow is left intact.",
+      "reason": "The first eligible login after tick 25 shows the editor once; a persistent per-player flag survives logout and death.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/tick/TickHandlerClient.java:513:            if (world != null && TickHandlerClient.spaceRaceGuiScheduled && minecraft.currentScreen == null && ConfigManagerCore.enableSpaceRaceManagerPopup)",
         "GalaxySpace/src/main/java/galaxyspace/core/hooks/GSHooksManager.java:975://            if (world != null && TickHandlerClient.spaceRaceGuiScheduled && minecraft.currentScreen == null && ConfigManagerCore.enableSpaceRaceManagerPopup)",
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/entities/player/GCPlayerHandler.java:1347:            if (ConfigManagerCore.enableSpaceRaceManagerPopup && !stats.hasOpenedSpaceRaceManager())"
-      ],
-      "blocked_system": "race welcome lifecycle"
+      ]
     },
     {
       "source": "ConfigManagerCore",
@@ -2513,12 +2513,13 @@
       "default_expression": "true",
       "description": "Enable/Disable advanced craft for rocket tier 2-6.",
       "language_key": "gc.configgui.enableAdvancedRocketCraft",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/crafting/CraftingRecipes.kt",
-        "symbol": "CraftingRecipes"
+        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "symbol": "enableAdvancedRocketCraft",
+        "path": "crafting.enableAdvancedRocketCraft"
       },
-      "reason": "Advanced assembly recipes exist, but there is no complete non-advanced alternative recipe set. Switching only page visibility would strand schematic recipes.",
+      "reason": "SchematicPages.enabled and config-gated legacy assembly ingredients restore both complete crafting modes.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/SolarSystemBodies.java:442:\t\tif(GSConfigCore.enableAdvancedRocketCraft) {",
@@ -2533,8 +2534,7 @@
         "GalaxySpace/src/main/java/galaxyspace/core/client/jei/GalaxySpaceJEI.java:149:        if(GSConfigCore.enableAdvancedRocketCraft) {",
         "GalaxySpace/src/main/java/galaxyspace/core/client/jei/GalaxySpaceJEI.java:185:        if(GSConfigCore.enableAdvancedRocketCraft) {",
         "GalaxySpace/src/main/java/galaxyspace/core/events/GSClientTickHandler.java:113:\t\t\tif(GSConfigCore.enableAdvancedRocketCraft) {"
-      ],
-      "blocked_system": "alternative rocket crafting"
+      ]
     },
     {
       "source": "GSConfigCore",
@@ -4433,18 +4433,18 @@
       "default_expression": "true",
       "description": "Enable/Disable make duplicate schematic.",
       "language_key": "gc.configgui.enableDuplicateSchematic",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/gadget/Schematics.kt",
-        "symbol": "Schematics"
+        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "symbol": "enableDuplicateSchematic",
+        "path": "crafting.enableDuplicateSchematic"
       },
-      "reason": "Blank schematics and assembly exist, but no schematic-copy recipe or duplication system exists.",
+      "reason": "Blank-schematic and copy recipes use the server option when matching ingredients.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/items/ItemBasicGS.java:208:\t\telse if (n == BasicItems.BLANK_SCHEMATIC.getMeta() && !GSConfigSchematics.enableDuplicateSchematic) {",
         "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:276:        if (GSConfigSchematics.enableDuplicateSchematic) {"
-      ],
-      "blocked_system": "schematic duplication"
+      ]
     },
     {
       "source": "GSConfigSchematics",
@@ -4670,17 +4670,17 @@
       "default_expression": "speedTimeTravel",
       "description": "Time Travel speed factor.",
       "language_key": "ac.configgui.speedTimeTravel",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/map/CelestialMap.kt",
-        "symbol": "choose"
+        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "symbol": "speedTimeTravel",
+        "path": "map.speedTimeTravel"
       },
-      "reason": "Travel is immediate; the old timed journey simulation has no implementation.",
+      "reason": "MapRoute adds this value to rocket tier minus one and the legacy engine bonus; client transit uses that coefficient.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-decompiled/asmodeuscore/core/astronomy/gui/screen/NewGuiCelestialSelection.java:237:        this.coef = AsmodeusConfig.speedTimeTravel - 1 + tier;"
-      ],
-      "blocked_system": "map travel-time simulation"
+      ]
     },
     {
       "source": "AsmodeusConfig",
@@ -5233,12 +5233,13 @@
       "default_expression": "true",
       "description": "Enable/Disable required sublight engine for travel in other star systems.",
       "language_key": "ac.configgui.enableSublightEngine",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/map/CelestialMap.kt",
-        "symbol": "choose"
+        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "symbol": "enableSublightEngine",
+        "path": "map.enableSublightEngine"
       },
-      "reason": "Engine components exist, but legacy distance and travel-time routing that consumes sublight engines does not.",
+      "reason": "MapRoute enforces the legacy interstellar sublight-engine gate.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-decompiled/asmodeuscore/core/astronomy/gui/screen/NewGuiCelestialSelection.java:444:                                if (this.engine.getID() < SpaceData.Engine_Type.SUBLIGHT_ENGINE.getID() && ACCompatibilityManager.isGalaxySpaceLoaded() && AsmodeusConfig.enableSublightEngine) {",
@@ -5246,8 +5247,7 @@
         "AsmodeusCore-decompiled/asmodeuscore/core/astronomy/gui/screen/NewGuiCelestialSelection.java:494:                                if (this.engine.getID() < SpaceData.Engine_Type.SUBLIGHT_ENGINE.getID() && ACCompatibilityManager.isGalaxySpaceLoaded() && AsmodeusConfig.enableSublightEngine) {",
         "AsmodeusCore-decompiled/asmodeuscore/core/astronomy/gui/screen/NewGuiCelestialSelection.java:500:                                if (this.engine.getID() < SpaceData.Engine_Type.SUBLIGHT_ENGINE.getID() && ACCompatibilityManager.isGalaxySpaceLoaded() && AsmodeusConfig.enableSublightEngine) {",
         "AsmodeusCore-decompiled/asmodeuscore/core/astronomy/gui/screen/NewGuiCelestialSelection.java:985:                        if (!(this.selectedBody instanceof Star) && this.traveltime * (double)travel_modifier > this.mindistance * (double)travel_modifier * 70.0 && ACCompatibilityManager.isGalaxySpaceLoaded() && AsmodeusConfig.enableSublightEngine) {"
-      ],
-      "blocked_system": "map interstellar routing"
+      ]
     },
     {
       "source": "AsmodeusConfig",

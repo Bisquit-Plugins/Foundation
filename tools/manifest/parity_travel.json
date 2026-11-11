@@ -525,5 +525,157 @@
     ],
     "result": "same",
     "notes": "Compared ambient loop, .6/.1 docked volume/pitch and .1/.05 interpolation steps."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/CraftingFeature.kt",
+    "old": [
+      "GalacticraftCore",
+      "ClientProxyCore",
+      "PacketSimple"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge registries and synced copy-on-death attachments replace schematic registration and player stats."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/CraftingRecipes.kt",
+    "old": [
+      "CircuitFabricatorRecipes",
+      "NasaWorkbenchRecipe",
+      "GSUtils"
+    ],
+    "result": "same",
+    "notes": "Five ordered circuit inputs and exact occupied workbench slots compared; recipe codecs replace legacy registries."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/CraftingRecipeIds.kt",
+    "old": [
+      "RecipeManagerGC",
+      "RecipeManagerMars",
+      "RecipeManagerAsteroids",
+      "SchematicTier2Recipe",
+      "SchematicConeRecipe",
+      "SchematicBodyRecipe",
+      "SchematicEngineRecipe",
+      "SchematicBoosterRecipe",
+      "SchematicFinsRecipe",
+      "SchematicOxTankRecipe"
+    ],
+    "result": "same",
+    "notes": "Recipe inventory includes chest permutations, every rocket component tier, oxygen tanks and both circuit models."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/Fabricators.kt",
+    "old": [
+      "TileEntityCircuitFabricator",
+      "TileEntityAdvCircuitFabricator",
+      "ContainerCircuitFabricator",
+      "ContainerAdvCircuitFabricator"
+    ],
+    "result": "fixed",
+    "notes": "Restored 40gJ hard-mode startup draw, advanced 90+40*speed-20*energy hard-mode draw, receive limits and tiered battery charging. Compared processing time, upgrades, silicon balancing and zero-g yields."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/LegacySchematicPages.kt",
+    "old": [
+      "SchematicRocketT1",
+      "SchematicMoonBuggy",
+      "SchematicTier2Rocket",
+      "SchematicTier3Rocket",
+      "SchematicCargoRocket",
+      "SchematicAstroMiner",
+      "SchematicCone",
+      "SchematicBody",
+      "SchematicEngine",
+      "SchematicBooster",
+      "SchematicFins",
+      "SchematicOxTank",
+      "SchematicAdd"
+    ],
+    "result": "open",
+    "notes": "Restored configuration-dependent page availability. Nuclear reactor schematic meta 6 exists in ItemSchematics, but no page, container or recipe exists in any supplied source; adding the requested page would require inventing its recipe and layout."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/SchematicPages.kt",
+    "old": [
+      "SchematicRegistry",
+      "SolarSystemBodies"
+    ],
+    "result": "fixed",
+    "notes": "Advanced crafting now switches GC tier 2/3 versus GS tier 2 and rocket-component pages dynamically; oxygen-tank page remains enabled."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/UnlockedSchematics.kt",
+    "old": [
+      "GCPlayerStats",
+      "SchematicRegistry"
+    ],
+    "result": "same",
+    "notes": "Earned pages persist through death and dimension changes; initial rocket/add pages are always available."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/WorkbenchMenu.kt",
+    "old": [
+      "ContainerSchematicTier1Rocket",
+      "ContainerBuggyBench",
+      "ContainerSchematicTier2Rocket",
+      "ContainerSchematicTier3Rocket",
+      "ContainerSchematicCargoRocket",
+      "ContainerSchematicAstroMiner",
+      "ContainerSchematicCone",
+      "ContainerSchematicBody",
+      "ContainerSchematicEngine",
+      "ContainerSchematicBooster",
+      "ContainerSchematicFins",
+      "ContainerSchematicOxTank",
+      "ContainerSchematic",
+      "SlotRocketBenchResult"
+    ],
+    "result": "open",
+    "notes": "Restored duplicate schematic consumption/team sharing, 64-item schematic slot, dropped ingredients on close, single-item quick move and unrestricted legacy menu distance. GS component containers test empty stacks for null, making legacy ingredient shift-click inoperative; retained functioning transfers rather than recreating that bug."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/Workbenches.kt",
+    "old": [
+      "BlockNasaWorkbench",
+      "TileEntityNasaWorkbench",
+      "BlockCompactNasaWorkbench"
+    ],
+    "result": "fixed",
+    "notes": "Removed extra block/distance checks when flipping an already open schematic page. Compared multiblock offsets, compact form and teardown."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/client/CraftingClient.kt",
+    "old": [
+      "ClientProxyCore",
+      "ClientProxyGS"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge screen registration replaces legacy GUI dispatch."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/client/CircuitFabricatorScreen.kt",
+    "old": [
+      "GuiCircuitFabricator",
+      "GuiAdvCircuitFabricator"
+    ],
+    "result": "same",
+    "notes": "Compared processing gauges, battery/upgrade layout, energy status and progress labels; drawing untouched."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/crafting/client/WorkbenchScreen.kt",
+    "old": [
+      "GuiSchematic",
+      "GuiSchematicTier1Rocket",
+      "GuiSchematicTier2Rocket",
+      "GuiSchematicTier3Rocket",
+      "GuiSchematicCone",
+      "GuiSchematicBody",
+      "GuiSchematicEngine",
+      "GuiSchematicBooster",
+      "GuiSchematicFins",
+      "GuiSchematicOxTank"
+    ],
+    "result": "fixed",
+    "notes": "Unlock button now accepts already-known valid schematics as legacy did; page drawing retained."
   }
 ]

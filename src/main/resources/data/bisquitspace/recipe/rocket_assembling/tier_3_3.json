@@ -2,7 +2,12 @@
   "type": "bisquitspace:rocket_assembling",
   "ingredients": [
     {
-      "item": "bisquitspace:rocket_cone_tier_3"
+      "type": "bisquitspace:config",
+      "option": "advanced_rocket_craft",
+      "value": true,
+      "ingredient": {
+        "item": "bisquitspace:rocket_cone_tier_3"
+      }
     },
     {
       "item": "bisquitspace:rocket_body_tier_3"

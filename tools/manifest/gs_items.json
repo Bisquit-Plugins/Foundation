@@ -636,9 +636,8 @@
       "source": "galaxyspace:schematics",
       "meta": 6,
       "class": "ItemSchematics",
-      "todo": [
-        "behavior"
-      ]
+      "todo": [],
+      "notes": "Legacy ItemSchematics meta 6 has only an item, tooltip and texture. No reactor schematic page, container or recipe is registered or defined in any supplied reference tree; it can occupy the add-schematic slot but cannot unlock a page."
     },
     {
       "id": "dungeon_key_tier_4",

@@ -78,7 +78,7 @@ internal val legacySchematicPages = listOf(
         ), result = PageSlot(0, 142, 114),
         inventoryX = 8, inventoryY = 156, hotbarY = 214, height = 238,
         schematic = "tier_2_rocket_schematic",
-        enabled = false,
+        defaultEnabled = false,
     ),
     SchematicPage(
         name = "cargo_rocket", order = 3, texture = "textures/gui/schematic_rocket_cargo.png",
@@ -130,7 +130,7 @@ internal val legacySchematicPages = listOf(
         ), result = PageSlot(0, 142, 114),
         inventoryX = 8, inventoryY = 156, hotbarY = 214, height = 238,
         schematic = "tier_3_rocket_schematic",
-        enabled = false,
+        defaultEnabled = false,
     ),
     SchematicPage(
         name = "astro_miner", order = 5, texture = "textures/gui/schematic_astro_miner.png",

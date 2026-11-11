@@ -2,7 +2,12 @@
   "type": "bisquitspace:assembling",
   "ingredients": [
     {
-      "item": "bisquitspace:blank_schematic"
+      "type": "bisquitspace:config",
+      "option": "duplicate_schematic",
+      "value": true,
+      "ingredient": {
+        "item": "bisquitspace:blank_schematic"
+      }
     },
     {
       "item": "bisquitspace:schematic_booster"

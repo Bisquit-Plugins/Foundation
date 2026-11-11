@@ -1,6 +1,7 @@
 package host.bisquit.space.crafting
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
@@ -23,9 +24,15 @@ data class SchematicPage(
     val width: Int = 176,
     val textureY: Int = 0,
     val schematic: String? = null,
-    val enabled: Boolean = true,
+    private val defaultEnabled: Boolean = true,
     val decoration: PageSprite? = null,
 ) {
+    val enabled get() = enabledFor(if (AdminConfig.SERVER_SPEC.isLoaded) AdminConfig.enableAdvancedRocketCraft.get() else AdminConfig.enableAdvancedRocketCraft.default)
+    internal fun enabledFor(advanced: Boolean) = when (name) {
+        "tier_2_rocket_gc", "tier_3_rocket_gc" -> !advanced
+        "tier_2_rocket", "rocket_cone", "rocket_body", "rocket_engine", "rocket_booster", "rocket_fins" -> advanced
+        else -> defaultEnabled
+    }
     val id = BisquitSpace.id(name)
     val unlockedInitially get() = schematic == null
     val title: Component get() = Component.translatable("gui.bisquitspace.crafting.page.$name")
@@ -36,7 +43,7 @@ data class SchematicPage(
 /** GSConfigCore.enableAdvancedRocketCraft defaults to true: GS tier 2 replaces GC tier 2 and removes GC tier 3. */
 object SchematicPages {
     val all: List<SchematicPage> = legacySchematicPages
-    val enabled = all.filter { it.enabled }.sortedBy { it.order }
+    val enabled get() = all.filter { it.enabled }.sortedBy { it.order }
     val first get() = enabled.first()
     val add get() = enabled.last()
 

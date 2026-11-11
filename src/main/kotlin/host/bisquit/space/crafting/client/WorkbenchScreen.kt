@@ -63,7 +63,7 @@ class WorkbenchScreen(menu: WorkbenchMenu, inventory: Inventory, title: Componen
     }
 
     override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        unlockButton?.active = SchematicPages.forItem(menu.matrix.getItem(0))?.let { !UnlockedSchematics.of(menu.playerInventory.player).canOpen(it) } == true
+        unlockButton?.active = SchematicPages.forItem(menu.matrix.getItem(0)) != null
         super.render(graphics, mouseX, mouseY, partialTick)
         renderTooltip(graphics, mouseX, mouseY)
         val hovered = hoveredSlot
