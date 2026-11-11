@@ -81,6 +81,8 @@ def content_entries():
         if path == MANIFEST:
             continue
         data = json.loads(path.read_text())
+        if not isinstance(data, dict):
+            continue
         for kind in ('blocks', 'items'):
             entries = data.get(kind, [])
             if isinstance(entries, list):
