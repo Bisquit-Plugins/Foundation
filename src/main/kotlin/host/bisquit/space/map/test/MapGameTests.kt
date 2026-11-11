@@ -25,6 +25,27 @@ import java.util.function.Consumer
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object MapGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun staleTravelOfferCannotCreateAStation(helper: GameTestHelper) {
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val previous = CelestialMap.stations
+        var builds = 0
+        CelestialMap.stations = object : SpaceStations by SpaceStations.None {
+            override fun cost(player: ServerPlayer, planet: ResourceKey<CelestialBody>) = emptyList<net.neoforged.neoforge.common.crafting.SizedIngredient>()
+            override fun create(player: ServerPlayer, planet: ResourceKey<CelestialBody>): Boolean { builds++; return true }
+        }
+        try {
+            CelestialMap.offer(player, 1, true)
+            host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, host.bisquit.space.map.CreateStationPayload(CelestialBodies.OVERWORLD))
+            helper.assertTrue(builds == 0, "A stale offer without the exited rocket must not build or charge for a station")
+        } finally {
+            CelestialMap.stations = previous
+            CelestialMap.forget(player.uuid)
+        }
+        helper.succeed()
+    }
+
     private val SATURN = ResourceKey.create(CelestialBodies.REGISTRY, BisquitSpace.id("saturn"))
 
     @GameTest(template = CoreGameTests.EMPTY)
