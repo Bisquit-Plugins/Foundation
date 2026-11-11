@@ -70,7 +70,7 @@ object CoreMachines : ContentModule("core_machines") {
     val NASA_WORKBENCH = block("nasa_workbench", metal(2.5f, 2.5f).noOcclusion(), Tab.MACHINES).pickaxe()
     val MAGNETIC_CRAFTING_TABLE = block("magnetic_crafting_table", Tab.MACHINES) { OmniFacingBlock(metal(0.6f, 1.5f)) }.pickaxe()
     val FLUID_TANK = block("fluid_tank", Tab.MACHINES) {
-        FluidTankBlock(Properties.of().strength(3f, 4.8f).sound(SoundType.GLASS).noOcclusion())
+        host.bisquit.space.fluid.tank.FluidTankBlock(Properties.of().strength(3f, 4.8f).sound(SoundType.GLASS).noOcclusion())
     }
     val LANDING_PAD = block("landing_pad", Tab.MACHINES) { ShapedBlock(metal(1f, 6f), Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0)) }.pickaxe()
     val BUGGY_FUELING_PAD = block("buggy_fueling_pad", Tab.MACHINES) {
@@ -88,9 +88,9 @@ object CoreMachines : ContentModule("core_machines") {
     val HEAVY_ALUMINUM_WIRE = block("heavy_aluminum_wire", Tab.MACHINES) { ConduitBlock("energy", 0.2f, wire()) }
     val SWITCHABLE_ALUMINUM_WIRE = block("switchable_aluminum_wire", Tab.MACHINES) { ConduitBlock("energy", 0.12f, wire()) }
     val SWITCHABLE_HEAVY_ALUMINUM_WIRE = block("switchable_heavy_aluminum_wire", Tab.MACHINES) { ConduitBlock("energy", 0.2f, wire()) }
-    val FLUID_PIPE = block("fluid_pipe", Tab.MACHINES) { ConduitBlock("fluid", 0.15f, fluidPipe()) }
+    val FLUID_PIPE = block("fluid_pipe", Tab.MACHINES) { host.bisquit.space.fluid.pipe.FluidPipeBlock(fluidPipe()) }
 
     val SEALABLE_ALUMINUM_WIRE = block("sealable_aluminum_wire", sealable(), Tab.MACHINES)
     val SEALABLE_HEAVY_ALUMINUM_WIRE = block("sealable_heavy_aluminum_wire", sealable(), Tab.MACHINES)
-    val SEALABLE_FLUID_PIPE = block("sealable_fluid_pipe", sealable(), Tab.MACHINES)
+    val SEALABLE_FLUID_PIPE = block("sealable_fluid_pipe", Tab.MACHINES) { host.bisquit.space.fluid.pipe.FluidPipeBlock(sealable(), enclosed = true) }
 }

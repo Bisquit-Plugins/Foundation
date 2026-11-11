@@ -60,6 +60,6 @@ object CoreTechnical : ContentModule("core_technical") {
     val AIR_LOCK_SEAL = block("air_lock_seal", tab = null, blockItem = null) {
         AirLockSealBlock(Properties.of().mapColor(MapColor.METAL).strength(1000f, 1000f).sound(SoundType.METAL).noOcclusion())
     }.dropsNothing()
-    val PULL_FLUID_PIPE = block("pull_fluid_pipe", tab = null, blockItem = null) { ConduitBlock("fluid", 0.15f, fluidPipe()) }
+    val PULL_FLUID_PIPE = block("pull_fluid_pipe", tab = null, blockItem = null) { host.bisquit.space.fluid.pipe.FluidPipeBlock(fluidPipe(), pull = true) }
         .dropsOther(CoreMachines.FLUID_PIPE)
 }
