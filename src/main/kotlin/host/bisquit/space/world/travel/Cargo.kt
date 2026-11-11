@@ -122,7 +122,7 @@ class CargoMenu(
         addDataSlots(fuel)
     }
 
-    override fun stillValid(player: Player) = valid(player)
+    override fun stillValid(player: Player) = player.isAlive && valid(player)
 
     override fun removed(player: Player) {
         super.removed(player)
@@ -141,7 +141,11 @@ class CargoMenu(
 
     companion object {
         fun open(player: ServerPlayer, title: Component, hold: CargoHold, valid: (Player) -> Boolean) {
-            player.openMenu(SimpleMenuProvider({ id, inventory, _ -> CargoMenu(id, inventory, hold.items, hold.fuelData, valid) }, title)) {
+            val level = player.level()
+            val items = hold.items
+            player.openMenu(SimpleMenuProvider({ id, inventory, _ -> CargoMenu(id, inventory, items, hold.fuelData) {
+                it.level() === level && hold.items === items && valid(it)
+            } }, title)) {
                 it.writeVarInt(hold.items.containerSize)
             }
         }
