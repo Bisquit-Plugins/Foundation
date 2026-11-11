@@ -1,0 +1,33 @@
+{
+  "type": "bisquitspace:assembling",
+  "ingredients": [
+    [],
+    {
+      "item": "bisquitspace:heavy_duty_plate_tier_4"
+    },
+    [],
+    {
+      "item": "bisquitspace:heavy_duty_plate_tier_4"
+    },
+    {
+      "item": "bisquitspace:buggy_seat"
+    },
+    {
+      "item": "bisquitspace:heavy_duty_plate_tier_4"
+    },
+    {
+      "item": "bisquitspace:sealable_aluminum_wire"
+    },
+    {
+      "item": "bisquitspace:heavy_oxygen_tank"
+    },
+    {
+      "item": "bisquitspace:sealable_aluminum_wire"
+    }
+  ],
+  "shaped": true,
+  "result": {
+    "id": "bisquitspace:rocket_cone_tier_4",
+    "count": 1
+  }
+}

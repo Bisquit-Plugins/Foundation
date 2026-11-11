@@ -1,0 +1,20 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "bisquitspace:moon_turf"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "bisquitspace:moon_dirt",
+        "count": 1
+      },
+      "chance": 100
+    }
+  ],
+  "fluid": {
+    "id": "bisquitspace:helium_3",
+    "amount": 10
+  }
+}

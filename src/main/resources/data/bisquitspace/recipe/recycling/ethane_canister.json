@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "bisquitspace:ethane_canister"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "bisquitspace:raw_plastic",
+        "count": 3
+      },
+      "chance": 100
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "bisquitspace:miranda_ice"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "minecraft:coal",
+        "count": 1
+      },
+      "chance": 50
+    }
+  ],
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 10
+  }
+}

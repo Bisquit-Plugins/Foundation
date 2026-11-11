@@ -1,0 +1,19 @@
+{
+  "gsmachine.gui.battery_slot.desc.0": "Battery slot, place battery here ##NEEDS TRANSLATE##",
+  "gsmachine.gui.battery_slot.desc.1": "or use a connected power source ##NEEDS TRANSLATE##",
+  "gsmachine.gui.button.disable.name": " Analluogi",
+  "gsmachine.gui.button.enable.name": " Galluogi",
+  "gsmachine.gui.electric_compressor.desc.0": "Progress ##NEEDS TRANSLATE##",
+  "gsmachine.gui.energy_storage.desc.0": "Energy Storage ##NEEDS TRANSLATE##",
+  "gsmachine.gui.max_output.desc": "Max Output ##NEEDS TRANSLATE##",
+  "gsmachine.gui.message.bubble_visible.name": "Bubble Visible ##NEEDS TRANSLATE##",
+  "gsmachine.gui.message.fuel.name": " Tanwydd",
+  "gsmachine.gui.message.no_energy.name": "Not Enough Energy ##NEEDS TRANSLATE##",
+  "gsmachine.gui.message.of.name": "of ##NEEDS TRANSLATE##",
+  "gsmachine.gui.message.status.name": " Statws",
+  "gsmachine.gui.show_bubble.desc.0": "Show Bubble ##NEEDS TRANSLATE##",
+  "gsmachine.gui.status.disabled.name": " Anabl",
+  "gsmachine.gui.status.idle.name": " Idle",
+  "gsmachine.gui.status.off.name": "OFF ##NEEDS TRANSLATE##",
+  "gsmachine.gui.status.running.name": "Running ##NEEDS TRANSLATE##"
+}

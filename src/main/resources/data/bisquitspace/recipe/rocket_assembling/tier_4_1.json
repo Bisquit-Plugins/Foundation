@@ -1,0 +1,39 @@
+{
+  "type": "bisquitspace:rocket_assembling",
+  "ingredients": [
+    {
+      "item": "bisquitspace:rocket_cone_tier_4"
+    },
+    {
+      "item": "bisquitspace:rocket_body_tier_4"
+    },
+    {
+      "item": "bisquitspace:rocket_body_tier_4"
+    },
+    {
+      "item": "bisquitspace:rocket_engine_tier_4"
+    },
+    {
+      "item": "bisquitspace:rocket_booster_tier_4"
+    },
+    {
+      "item": "bisquitspace:rocket_booster_tier_4"
+    },
+    {
+      "item": "bisquitspace:rocket_stabiliser_tier_4"
+    },
+    {
+      "item": "bisquitspace:rocket_stabiliser_tier_4"
+    },
+    {
+      "item": "bisquitspace:license_t4"
+    },
+    {
+      "item": "minecraft:chest"
+    }
+  ],
+  "result": {
+    "id": "bisquitspace:rocket_tier_4_inventory_27",
+    "count": 1
+  }
+}

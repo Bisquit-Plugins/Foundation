@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "bisquitspace:proxima_b_log_1"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "minecraft:charcoal",
+        "count": 1
+      },
+      "chance": 60
+    }
+  ]
+}

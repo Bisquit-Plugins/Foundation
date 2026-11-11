@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "bisquitspace:mars_stone"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "minecraft:stone",
+        "count": 1
+      },
+      "chance": 100
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "bisquitspace:dolomite_crystal"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "bisquitspace:dolomite_meal",
+        "count": 6
+      },
+      "chance": 100
+    }
+  ]
+}

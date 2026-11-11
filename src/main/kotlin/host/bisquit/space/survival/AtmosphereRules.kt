@@ -1,5 +1,6 @@
 package host.bisquit.space.survival
 
+import host.bisquit.space.gsmachine.isRadiationShielded
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.space.Environment
 import net.minecraft.ChatFormatting
@@ -44,7 +45,7 @@ internal object RadiationRules {
             return if (radiation > 0 && player.tickCount % DECAY_INTERVAL == 0) state.copy(radiation = radiation - 1) else state
         }
         if (Protection.lifeSupported(player)) return state
-        if (Protection.wearsFullSet(player, Protection.RADIATION_PROOF)) {
+        if (Protection.wearsFullSet(player, Protection.RADIATION_PROOF) || isRadiationShielded(player.level(), player.blockPosition())) {
             player.removeEffect(SurvivalFeature.radiation)
             return state
         }

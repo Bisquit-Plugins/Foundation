@@ -1,0 +1,6 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bisquitspace:models/obj/sphere.obj",
+  "flip_v": true,
+  "shade_quads": false
+}

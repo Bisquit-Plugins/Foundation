@@ -1,0 +1,19 @@
+{
+  "type": "bisquitspace:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/coal"
+    },
+    {
+      "tag": "c:plates/aluminum"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "bisquitspace:compressed_sdhd120",
+    "count": 1
+  }
+}

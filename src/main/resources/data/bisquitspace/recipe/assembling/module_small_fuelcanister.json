@@ -1,0 +1,19 @@
+{
+  "type": "bisquitspace:assembling",
+  "ingredients": [
+    {
+      "item": "bisquitspace:compressed_sdhd120"
+    },
+    {
+      "item": "bisquitspace:module_smallcanister"
+    },
+    {
+      "item": "bisquitspace:compressed_sdhd120"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "bisquitspace:module_small_fuelcanister",
+    "count": 1
+  }
+}

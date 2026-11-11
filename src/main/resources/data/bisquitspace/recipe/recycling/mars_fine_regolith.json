@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "bisquitspace:mars_fine_regolith"
+  },
+  "count": 20,
+  "outputs": [
+    {
+      "stack": {
+        "id": "bisquitspace:hematite",
+        "count": 1
+      },
+      "chance": 100
+    }
+  ]
+}

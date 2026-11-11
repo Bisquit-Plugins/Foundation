@@ -1,0 +1,19 @@
+{
+  "gsmachine.gui.battery_slot.desc.0": "ช่องแบตเตอรี่ วางแบตเตอรี่ที่นี่",
+  "gsmachine.gui.battery_slot.desc.1": "หรือเชื่อมต่อจากแหล่งพลังงานอื่น ๆ",
+  "gsmachine.gui.button.disable.name": "ปิดใช้งาน",
+  "gsmachine.gui.button.enable.name": "เปิดใช้งาน",
+  "gsmachine.gui.electric_compressor.desc.0": "ดำเนินการ",
+  "gsmachine.gui.energy_storage.desc.0": "พลังงานที่เก็บไว้",
+  "gsmachine.gui.max_output.desc": "ส่งออกสูงสุด",
+  "gsmachine.gui.message.bubble_visible.name": "เห็นฟองอากาศ",
+  "gsmachine.gui.message.fuel.name": "เชื้อเพลิง",
+  "gsmachine.gui.message.no_energy.name": "พลังงานไฟฟ้าไม่พอ",
+  "gsmachine.gui.message.of.name": "ของ",
+  "gsmachine.gui.message.status.name": "สถานะ",
+  "gsmachine.gui.show_bubble.desc.0": "แสดงฟองอากาศ",
+  "gsmachine.gui.status.disabled.name": "ปิดใช้งาน",
+  "gsmachine.gui.status.idle.name": "ไม่ทำงาน",
+  "gsmachine.gui.status.off.name": "ปิด",
+  "gsmachine.gui.status.running.name": "กำลังทำงาน"
+}

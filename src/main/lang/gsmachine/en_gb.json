@@ -1,0 +1,19 @@
+{
+  "gsmachine.gui.battery_slot.desc.0": "Battery slot, place battery here",
+  "gsmachine.gui.battery_slot.desc.1": "or use a connected power source",
+  "gsmachine.gui.button.disable.name": "Disable",
+  "gsmachine.gui.button.enable.name": "Enable",
+  "gsmachine.gui.electric_compressor.desc.0": "Progress",
+  "gsmachine.gui.energy_storage.desc.0": "Energy Storage",
+  "gsmachine.gui.max_output.desc": "Max Output",
+  "gsmachine.gui.message.bubble_visible.name": "Bubble Visible",
+  "gsmachine.gui.message.fuel.name": "Fuel",
+  "gsmachine.gui.message.no_energy.name": "No Energy!",
+  "gsmachine.gui.message.of.name": "of",
+  "gsmachine.gui.message.status.name": "Status",
+  "gsmachine.gui.show_bubble.desc.0": "Show Bubble",
+  "gsmachine.gui.status.disabled.name": "Disabled",
+  "gsmachine.gui.status.idle.name": "Idle",
+  "gsmachine.gui.status.off.name": "OFF",
+  "gsmachine.gui.status.running.name": "Running"
+}

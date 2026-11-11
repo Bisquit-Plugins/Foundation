@@ -1,0 +1,19 @@
+{
+  "gsmachine.gui.battery_slot.desc.0": "Slot na baterii, vložte ji",
+  "gsmachine.gui.battery_slot.desc.1": "nebo připojte zdroj.",
+  "gsmachine.gui.button.disable.name": "Vypnout",
+  "gsmachine.gui.button.enable.name": "Zapnout",
+  "gsmachine.gui.electric_compressor.desc.0": "Postup",
+  "gsmachine.gui.energy_storage.desc.0": "Zásobárna energie",
+  "gsmachine.gui.max_output.desc": "Max. výstup",
+  "gsmachine.gui.message.bubble_visible.name": "Viditelné bubliny",
+  "gsmachine.gui.message.fuel.name": "Palivo",
+  "gsmachine.gui.message.no_energy.name": "Nedostatek energie",
+  "gsmachine.gui.message.of.name": "z",
+  "gsmachine.gui.message.status.name": "Stav",
+  "gsmachine.gui.show_bubble.desc.0": "Zobrazit bubliny",
+  "gsmachine.gui.status.disabled.name": "Vypnuto",
+  "gsmachine.gui.status.idle.name": "Zapnuto",
+  "gsmachine.gui.status.off.name": "Vypnuto",
+  "gsmachine.gui.status.running.name": "V provozu"
+}

@@ -1,0 +1,19 @@
+{
+  "gsmachine.gui.battery_slot.desc.0": "Akkumlátor helye, tegyen ide akkumlátort,",
+  "gsmachine.gui.battery_slot.desc.1": "vagy kössön be vezetéken áramot.",
+  "gsmachine.gui.button.disable.name": "Leállítás",
+  "gsmachine.gui.button.enable.name": "Indítás",
+  "gsmachine.gui.electric_compressor.desc.0": "Üzemel",
+  "gsmachine.gui.energy_storage.desc.0": "Energia-Raktár",
+  "gsmachine.gui.max_output.desc": "Max Output ##NEEDS TRANSLATE##",
+  "gsmachine.gui.message.bubble_visible.name": "A Buborék Láthatósága",
+  "gsmachine.gui.message.fuel.name": "Üzemanyag",
+  "gsmachine.gui.message.no_energy.name": "Nincs Energia",
+  "gsmachine.gui.message.of.name": "of ##NEEDS TRANSLATE##",
+  "gsmachine.gui.message.status.name": "Állapot",
+  "gsmachine.gui.show_bubble.desc.0": "Buborék megmutatása",
+  "gsmachine.gui.status.disabled.name": "Leállítva",
+  "gsmachine.gui.status.idle.name": "Nem Üzemel",
+  "gsmachine.gui.status.off.name": "OFF ##NEEDS TRANSLATE##",
+  "gsmachine.gui.status.running.name": "Üzemel"
+}

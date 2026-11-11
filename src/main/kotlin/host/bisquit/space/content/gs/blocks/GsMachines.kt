@@ -30,7 +30,7 @@ object GsMachines : ContentModule("gs_machines") {
     private fun facing(id: String, opaque: Boolean = true) =
         block(id, Tab.MACHINES) { FacingBlock(if (opaque) machine() else machine().noOcclusion()) }.pickaxe().also { facingMachines += it }
 
-    val ASSEMBLY_MACHINE = facing("assembly_machine")
+    val ASSEMBLY_MACHINE = block<FacingBlock>("assembly_machine", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsProcessing.ASSEMBLER) }.pickaxe().also { facingMachines += it }
     val ADVANCED_CIRCUIT_FABRICATOR = block<host.bisquit.space.core.block.FacingBlock>("advanced_circuit_fabricator", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.crafting.Fabricators.ADVANCED) }.pickaxe().also { facingMachines += it }
     val FUEL_GENERATOR = facing("fuel_generator")
     val GAS_GENERATOR = facing("gas_generator")
@@ -38,25 +38,25 @@ object GsMachines : ContentModule("gs_machines") {
     val ADVANCED_WIND_GENERATOR = block<FacingBlock>("advanced_wind_generator", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(machine().noOcclusion(), host.bisquit.space.power.PowerKind.ADVANCED_WIND) }.pickaxe().also { facingMachines += it }
     val SOLAR_WIND_PANEL = block<FacingBlock>("solar_wind_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(machine().noOcclusion(), host.bisquit.space.power.PowerKind.SOLAR_WIND) }.pickaxe().also { facingMachines += it }
     val MODERN_SOLAR_PANEL = block<FacingBlock>("modern_solar_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(machine().noOcclusion(), host.bisquit.space.power.PowerKind.MODERN_SOLAR) }.pickaxe().also { facingMachines += it }
-    val UNIVERSAL_RECYCLER = facing("universal_recycler")
-    val ROCKET_ASSEMBLER = facing("rocket_assembler")
+    val UNIVERSAL_RECYCLER = block<FacingBlock>("universal_recycler", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsProcessing.RECYCLER) }.pickaxe().also { facingMachines += it }
+    val ROCKET_ASSEMBLER = block<FacingBlock>("rocket_assembler", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsProcessing.ROCKET) }.pickaxe().also { facingMachines += it }
     val LIQUID_EXTRACTOR = facing("liquid_extractor")
     val LIQUID_SEPARATOR = facing("liquid_separator")
     val GAS_COLLECTOR = facing("gas_collector")
     val GAS_BURNER = facing("gas_burner")
-    val HYDROPONIC_BASE = facing("hydroponic_base")
-    val RADIATION_STABILISER = facing("radiation_stabiliser")
-    val MODIFICATION_TABLE = facing("modification_table")
+    val HYDROPONIC_BASE = block<FacingBlock>("hydroponic_base", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsHydroponics.BASE) }.pickaxe().also { facingMachines += it }
+    val RADIATION_STABILISER = block<FacingBlock>("radiation_stabiliser", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsAreas.RADIATION) }.pickaxe().also { facingMachines += it }
+    val MODIFICATION_TABLE = block<FacingBlock>("modification_table", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsModification.TABLE) }.pickaxe().also { facingMachines += it }
     val PANEL_CONTROLLER = block<FacingBlock>("panel_controller", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(machine(), host.bisquit.space.power.PowerKind.PANEL_CONTROLLER) }.pickaxe().also { facingMachines += it }
-    val PLANET_SHIELD = facing("planet_shield")
+    val PLANET_SHIELD = block<FacingBlock>("planet_shield", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.gsmachine.GsAreas.SHIELD) }.pickaxe().also { facingMachines += it }
 
-    val HYDROPONIC_FARM = block("hydroponic_farm", Tab.MACHINES) { Block(machine().noOcclusion()) }.pickaxe()
+    val HYDROPONIC_FARM = block("hydroponic_farm", Tab.MACHINES) { host.bisquit.space.gsmachine.HydroponicFarmBlock(machine().noOcclusion()) }.pickaxe()
 
-    val MODERN_STORAGE_MODULE = block("modern_storage_module", Tab.MACHINES) { StorageModuleBlock(machine()) }.pickaxe()
+    val MODERN_STORAGE_MODULE = block("modern_storage_module", Tab.MACHINES) { host.bisquit.space.gsmachine.ModernStorageBlock(machine()) }.pickaxe()
     val ADVANCED_OXYGEN_STORAGE_MODULE = block("advanced_oxygen_storage_module", Tab.MACHINES) { StorageModuleBlock(machine()) }.pickaxe()
 
-    val GRAVITATION_MODULE = block("gravitation_module", Tab.MACHINES) { ActivePadBlock(machine()) }.pickaxe()
-    val ENERGY_PAD = block("energy_pad", Tab.MACHINES) { ActivePadBlock(machine()) }.pickaxe()
+    val GRAVITATION_MODULE = block("gravitation_module", Tab.MACHINES) { host.bisquit.space.gsmachine.GsPadBlock(machine(), host.bisquit.space.gsmachine.GsAreas.GRAVITY) }.pickaxe()
+    val ENERGY_PAD = block("energy_pad", Tab.MACHINES) { host.bisquit.space.gsmachine.GsPadBlock(machine(), host.bisquit.space.gsmachine.GsUtility.PAD) }.pickaxe()
 
     val SINGLE_SOLAR_PANEL = block("single_solar_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(metal().strength(2f).noOcclusion(), host.bisquit.space.power.PowerKind.SINGLE_SOLAR) }.pickaxe()
     val MODERN_SINGLE_SOLAR_PANEL = block("modern_single_solar_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(metal().strength(2f).noOcclusion(), host.bisquit.space.power.PowerKind.MODERN_SINGLE_SOLAR) }.pickaxe()

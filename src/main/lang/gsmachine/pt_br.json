@@ -1,0 +1,19 @@
+{
+  "gsmachine.gui.battery_slot.desc.0": "Lugar da bateria, coloque uma bateria aqui",
+  "gsmachine.gui.battery_slot.desc.1": "ou conecte uma fonte de energia.",
+  "gsmachine.gui.button.disable.name": "Desabilitar",
+  "gsmachine.gui.button.enable.name": "Habilitar",
+  "gsmachine.gui.electric_compressor.desc.0": "Progresso",
+  "gsmachine.gui.energy_storage.desc.0": "Armazenagem de Energia",
+  "gsmachine.gui.max_output.desc": "Saída máx.",
+  "gsmachine.gui.message.bubble_visible.name": "Bolha visível",
+  "gsmachine.gui.message.fuel.name": "Combustível",
+  "gsmachine.gui.message.no_energy.name": "Energia Insuficiente",
+  "gsmachine.gui.message.of.name": "de",
+  "gsmachine.gui.message.status.name": "Status",
+  "gsmachine.gui.show_bubble.desc.0": "Mostrar bolha",
+  "gsmachine.gui.status.disabled.name": "Desabilitado",
+  "gsmachine.gui.status.idle.name": "Em espera",
+  "gsmachine.gui.status.off.name": "OFF",
+  "gsmachine.gui.status.running.name": "Funcionando"
+}

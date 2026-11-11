@@ -1,0 +1,37 @@
+{
+  "type": "bisquitspace:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/titanium"
+    },
+    {
+      "tag": "c:plates/titanium"
+    },
+    {
+      "tag": "c:plates/titanium"
+    },
+    {
+      "item": "bisquitspace:compressed_sdhd120"
+    },
+    {
+      "item": "bisquitspace:compressed_sdhd120"
+    },
+    {
+      "item": "bisquitspace:compressed_sdhd120"
+    },
+    {
+      "item": "bisquitspace:meteoric_iron_block"
+    },
+    {
+      "item": "bisquitspace:meteoric_iron_block"
+    },
+    {
+      "item": "bisquitspace:meteoric_iron_block"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "bisquitspace:advanced_landing_pad",
+    "count": 5
+  }
+}

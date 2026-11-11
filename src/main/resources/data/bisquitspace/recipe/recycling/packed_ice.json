@@ -1,0 +1,12 @@
+{
+  "type": "bisquitspace:recycling",
+  "ingredient": {
+    "item": "minecraft:packed_ice"
+  },
+  "count": 1,
+  "outputs": [],
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 500
+  }
+}

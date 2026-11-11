@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:assembling",
+  "ingredients": [
+    {
+      "item": "bisquitspace:blank_schematic"
+    },
+    {
+      "item": "bisquitspace:schematic_stabiliser"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "bisquitspace:schematic_stabiliser",
+    "count": 2
+  }
+}

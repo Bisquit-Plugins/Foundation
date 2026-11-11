@@ -1,0 +1,37 @@
+{
+  "type": "bisquitspace:assembling",
+  "ingredients": [
+    {
+      "item": "bisquitspace:compressed_titanium"
+    },
+    {
+      "item": "bisquitspace:frequency_module"
+    },
+    {
+      "item": "bisquitspace:compressed_titanium"
+    },
+    {
+      "item": "bisquitspace:wafer_modern"
+    },
+    {
+      "item": "bisquitspace:clear_vacuum_glass"
+    },
+    {
+      "item": "bisquitspace:sensor_lens"
+    },
+    {
+      "item": "bisquitspace:compressed_titanium"
+    },
+    {
+      "item": "bisquitspace:advanced_battery"
+    },
+    {
+      "item": "bisquitspace:compressed_titanium"
+    }
+  ],
+  "shaped": true,
+  "result": {
+    "id": "bisquitspace:geo_scanner",
+    "count": 1
+  }
+}

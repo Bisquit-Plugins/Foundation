@@ -1,0 +1,19 @@
+{
+  "gsmachine.gui.battery_slot.desc.0": "배터리 슬롯, 배터리를 이곳에 장착하세요.",
+  "gsmachine.gui.battery_slot.desc.1": "혹은 케이블을 이용해 전력공급을 하세요.",
+  "gsmachine.gui.button.disable.name": "멈추기",
+  "gsmachine.gui.button.enable.name": "가동하기",
+  "gsmachine.gui.electric_compressor.desc.0": "진행도",
+  "gsmachine.gui.energy_storage.desc.0": "에너지 저장고",
+  "gsmachine.gui.max_output.desc": "최대 출력",
+  "gsmachine.gui.message.bubble_visible.name": "기포 보임",
+  "gsmachine.gui.message.fuel.name": "연료",
+  "gsmachine.gui.message.no_energy.name": "에너지가 부족합니다!",
+  "gsmachine.gui.message.of.name": "의",
+  "gsmachine.gui.message.status.name": "상태",
+  "gsmachine.gui.show_bubble.desc.0": "기포 보이기",
+  "gsmachine.gui.status.disabled.name": "비활성",
+  "gsmachine.gui.status.idle.name": "유휴상태",
+  "gsmachine.gui.status.off.name": "꺼짐",
+  "gsmachine.gui.status.running.name": "가동 중"
+}
