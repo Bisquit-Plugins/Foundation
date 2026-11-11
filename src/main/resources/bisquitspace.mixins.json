@@ -4,7 +4,7 @@
   "package": "host.bisquit.space.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["EntityGravityMixin"],
-  "client": ["WorldOpenFlowsMixin"],
+  "client": ["WorldOpenFlowsMixin", "HumanoidModelFreefallMixin"],
   "injectors": {
     "defaultRequire": 1
   }
