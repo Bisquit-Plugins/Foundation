@@ -1,0 +1,86 @@
+package host.bisquit.space.sky.client
+
+import com.mojang.blaze3d.shaders.FogShape
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.sky.FogDensity
+import host.bisquit.space.sky.SkyData
+import net.minecraft.client.Minecraft
+import net.minecraft.client.renderer.GameRenderer
+import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.level.LightLayer
+import net.minecraft.world.level.material.FogType
+import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent
+import net.neoforged.neoforge.client.event.ViewportEvent
+import net.neoforged.neoforge.common.NeoForge
+
+object SkyClient {
+    fun register(modBus: IEventBus) {
+        modBus.addListener { event: RegisterDimensionSpecialEffectsEvent ->
+            SkyData.profiles.forEach { (id, profile) -> event.register(BisquitSpace.id(id), SpaceEffects(profile)) }
+        }
+        NeoForge.EVENT_BUS.addListener(::fogColor)
+        NeoForge.EVENT_BUS.addListener(::fogDistance)
+    }
+
+    private fun state(event: ViewportEvent): SkyState? {
+        val level = Minecraft.getInstance().level ?: return null
+        val effects = level.dimensionType().effectsLocation()
+        if (effects.namespace != BisquitSpace.ID) return null
+        val profile = SkyData.profiles[effects.path] ?: return null
+        return SkyState(level, profile, event.partialTick.toFloat(), event.camera.position)
+    }
+
+    private fun fogColor(event: ViewportEvent.ComputeFogColor) {
+        if (event.camera.fluidInCamera != FogType.NONE) return
+        val state = state(event) ?: return
+        var color = state.color(state.profile.fog)
+        if (state.profile.density == FogDensity.MARS && state.rain > 0f) {
+            val brightness = (1f - state.rain).coerceAtLeast(.4f)
+            val base = state.profile.fog.color
+            color = net.minecraft.world.phys.Vec3((base.red * brightness).toDouble(), (base.green * brightness).toDouble(), (base.blue * brightness).toDouble())
+        }
+        if (state.profile.density != FogDensity.NONE) {
+            val daylight = (kotlin.math.cos(state.angle * kotlin.math.PI * 2).toFloat() * 2f + .5f).coerceIn(0f, 1f)
+            val thunder = 1f - state.level.getThunderLevel(state.partialTick) * .5f
+            color = color.multiply(
+                ((daylight * .94f + .06f) * (1f - state.rain * .5f) * thunder).toDouble(),
+                ((daylight * .94f + .06f) * (1f - state.rain * .5f) * thunder).toDouble(),
+                ((daylight * .91f + .09f) * (1f - state.rain * .4f) * thunder).toDouble())
+            val entity = event.camera.entity
+            if (entity is LivingEntity) {
+                val blindness = entity.getEffect(MobEffects.BLINDNESS)
+                if (blindness != null) {
+                    val scale = if (blindness.duration < 20) 1f - blindness.duration / 20f else 0f
+                    color = color.scale((scale * scale).toDouble())
+                }
+                if (entity.hasEffect(MobEffects.NIGHT_VISION)) {
+                    val brightness = GameRenderer.getNightVisionScale(entity, state.partialTick)
+                    val maximum = maxOf(color.x, color.y, color.z)
+                    if (maximum > 0.0) color = color.scale(1.0 - brightness + brightness / maximum)
+                }
+            }
+        }
+        val altitude = (state.camera.y / 700.0).toFloat() % 255f
+        event.red = (color.x.toFloat() - altitude).coerceIn(0f, 1f)
+        event.green = (color.y.toFloat() - altitude).coerceIn(0f, 1f)
+        event.blue = (color.z.toFloat() - altitude).coerceIn(0f, 1f)
+    }
+
+    /** Uses the exponential density's e-folding distance with Minecraft's linear fog shader. */
+    private fun fogDistance(event: ViewportEvent.RenderFog) {
+        if (event.type != FogType.NONE) return
+        val state = state(event) ?: return
+        if (state.profile.density == FogDensity.NONE) return
+        var density = 1f - state.density()
+        if (density <= 0f) return
+        val light = state.level.getBrightness(LightLayer.SKY, event.camera.blockPosition.above())
+        if (light < 12) density = if (light == 0) .001f else density / ((12 - light) * 2)
+        if (state.camera.y > 0.0) density /= (state.camera.y / 30.0).toFloat()
+        event.nearPlaneDistance = 0f
+        event.farPlaneDistance = minOf(event.farPlaneDistance, 1f / density)
+        event.fogShape = FogShape.SPHERE
+        event.isCanceled = true
+    }
+}

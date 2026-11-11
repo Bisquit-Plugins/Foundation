@@ -1,0 +1,224 @@
+package host.bisquit.space.sky.client
+
+import com.mojang.blaze3d.platform.GlStateManager
+import com.mojang.blaze3d.systems.RenderSystem
+import com.mojang.blaze3d.vertex.BufferUploader
+import com.mojang.blaze3d.vertex.DefaultVertexFormat
+import com.mojang.blaze3d.vertex.PoseStack
+import com.mojang.blaze3d.vertex.Tesselator
+import com.mojang.blaze3d.vertex.VertexFormat
+import com.mojang.math.Axis
+import host.bisquit.space.sky.ImageLight
+import host.bisquit.space.sky.SkyColor
+import host.bisquit.space.sky.SkyData
+import host.bisquit.space.sky.SkyImage
+import host.bisquit.space.sky.SkyProfile
+import host.bisquit.space.sky.SkyTransform
+import host.bisquit.space.sky.SpecialDrawing
+import host.bisquit.space.space.celestialBody
+import net.minecraft.client.Camera
+import net.minecraft.client.Minecraft
+import net.minecraft.client.multiplayer.ClientLevel
+import net.minecraft.client.renderer.FogRenderer
+import net.minecraft.client.renderer.GameRenderer
+import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.level.material.FogType
+import org.joml.Matrix4f
+import org.joml.Quaternionf
+import org.joml.Vector3f
+import org.lwjgl.opengl.GL11
+import java.time.LocalDate
+
+internal class SpaceSkyRenderer(private val profile: SkyProfile) {
+    private val special = BodySkyDrawing()
+
+    fun render(level: ClientLevel, partialTick: Float, modelView: Matrix4f, camera: Camera,
+        projection: Matrix4f, foggy: Boolean, setupFog: Runnable) {
+        setupFog.run()
+        val entity = camera.entity
+        if (foggy || camera.fluidInCamera != FogType.NONE ||
+            entity is LivingEntity && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS))) return
+        val state = SkyState(level, profile, partialTick, camera.position)
+        val pose = PoseStack()
+        pose.mulPose(modelView)
+        RenderSystem.depthMask(false)
+        RenderSystem.disableCull()
+        try {
+            val color = state.color(profile.sky)
+            val altitude = if (profile.special == SpecialDrawing.VENUS) 0f else (camera.position.y / 400.0).toFloat()
+            FogRenderer.levelFogColor()
+            SkyGeometry.rectangle(pose.last().pose(), -384f, -384f, 448f, 448f, 16f,
+                SkyColor((color.x.toFloat() - altitude).coerceAtLeast(0f),
+                    (color.y.toFloat() - altitude).coerceAtLeast(0f), (color.z.toFloat() - altitude).coerceAtLeast(0f)))
+            FogRenderer.setupNoFog()
+            RenderSystem.enableBlend()
+            RenderSystem.defaultBlendFunc()
+            stars(pose, state, projection)
+            if (profile.special == SpecialDrawing.VENUS) {
+                special.venus(pose, state)
+                venusHorizon(pose, state)
+                return
+            }
+            sun(pose, state)
+            if (profile.backgrounds) backgrounds(pose, state)
+            special.draw(this, pose, state)
+            if (profile.planetBelow && camera.position.y >= 255.0) planetBelow(pose, state)
+        } finally {
+            RenderSystem.polygonMode(GL11.GL_FRONT_AND_BACK, GL11.GL_FILL)
+            RenderSystem.lineWidth(1f)
+            RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
+            RenderSystem.depthMask(true)
+            RenderSystem.enableCull()
+            RenderSystem.disableBlend()
+            RenderSystem.defaultBlendFunc()
+            setupFog.run()
+        }
+    }
+
+    private fun stars(pose: PoseStack, state: SkyState, projection: Matrix4f) {
+        if (profile.stars.count == 0) return
+        val venus = profile.special == SpecialDrawing.VENUS
+        val brightness = if (venus) state.stars else state.renderedStars
+        if (brightness <= 0f) return
+        pose.pushPose()
+        pose.mulPose(Axis.YP.rotationDegrees(-90f))
+        pose.mulPose(Axis.XP.rotationDegrees(state.angle * 360f * if (venus) -1f else 1f))
+        if (venus) pose.mulPose(Axis.YP.rotationDegrees(-19f))
+        RenderSystem.setShaderColor(if (venus) brightness else 1f, if (venus) brightness else 1f,
+            if (venus) brightness else 1f, brightness.coerceIn(0f, 1f))
+        repeat(profile.stars.layers) { layer ->
+            if (!venus) {
+                pose.mulPose(Axis.XP.rotationDegrees(-37f))
+                pose.mulPose(Axis.YP.rotationDegrees(-15f * layer))
+            }
+            StarField.draw(profile.stars.count, pose.last().pose(), projection)
+        }
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
+        pose.popPose()
+    }
+
+    private fun sun(pose: PoseStack, state: SkyState) {
+        pose.pushPose()
+        pose.mulPose(Axis.YP.rotationDegrees(-90f))
+        pose.mulPose(Axis.XP.rotationDegrees(state.angle * 360f))
+        val visible = !(profile.sun.hiddenInRain && state.raining)
+        val brightness = state.light(ImageLight.SUN).coerceAtMost(1f)
+        val size = profile.sun.size + 5.5f + profile.sun.expandAura
+        RenderSystem.defaultBlendFunc()
+        if (visible) SkyGeometry.aura(pose, size, profile.sun.aura, brightness,
+            if (brightness > 0f) 1f / brightness - state.rain else 0f)
+        if (profile.sun.smooth) {
+            RenderSystem.lineWidth(2f)
+            RenderSystem.polygonMode(GL11.GL_FRONT_AND_BACK, GL11.GL_LINE)
+        }
+        SkyGeometry.aura(pose, size + 5f, profile.sun.aura, brightness,
+            if (profile.sun.smooth && brightness > 0f) 1f / brightness - state.rain else .5f * brightness,
+            smooth = profile.sun.smooth)
+        RenderSystem.polygonMode(GL11.GL_FRONT_AND_BACK, GL11.GL_FILL)
+        if (visible) {
+            RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE,
+                GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO)
+            if (profile.sun.smooth) RenderSystem.disableBlend()
+            val date = LocalDate.now()
+            val halloween = date.monthValue == 10 && date.dayOfMonth >= 30 || date.monthValue == 11 && date.dayOfMonth <= 1
+            SkyGeometry.image(pose.last().pose(), if (halloween) SkyData.pumpkinSun else profile.sun.texture,
+                profile.sun.size, 1f - state.rain, height = 99.9f)
+            RenderSystem.enableBlend()
+        }
+        pose.popPose()
+        RenderSystem.defaultBlendFunc()
+    }
+
+    private fun backgrounds(pose: PoseStack, state: SkyState) {
+        pose.pushPose()
+        pose.mulPose(Axis.YP.rotationDegrees(-90f))
+        pose.mulPose(Axis.XP.rotationDegrees(state.angle * 360f))
+        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE,
+            GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO)
+        val brightness = when {
+            profile.sun.hiddenInRain && state.raining -> 0f
+            profile.alwaysLitBackgrounds -> 1f
+            else -> state.renderedStars
+        }
+        for (image in SkyData.backgrounds) image(pose, state, image, brightness)
+        for (image in SkyData.galaxy) image(pose, state, image, brightness - .2f)
+        pose.popPose()
+        RenderSystem.defaultBlendFunc()
+    }
+
+    fun transform(pose: PoseStack, state: SkyState, image: SkyImage) {
+        for (transform in image.transforms) when (transform) {
+            is SkyTransform.Scale -> pose.scale(transform.x, transform.y, transform.z)
+            is SkyTransform.Translate -> pose.translate(transform.x, transform.y, transform.z)
+            is SkyTransform.Rotate -> pose.mulPose(Quaternionf().rotationAxis(
+                Math.toRadians(state.angle(transform.angle).toDouble()).toFloat(), Vector3f(transform.x, transform.y, transform.z).normalize()))
+        }
+    }
+
+    fun image(pose: PoseStack, state: SkyState, image: SkyImage, alpha: Float = image.alpha * state.light(image.light)) {
+        if (image.clearWeatherOnly && state.raining) return
+        pose.pushPose()
+        transform(pose, state, image)
+        val titan = image.light == ImageLight.TITAN
+        SkyGeometry.image(pose.last().pose(), image.texture, image.size,
+            if (titan) image.alpha else alpha, if (titan) state.light(image.light) else image.tint)
+        if (image.shadow > 0f) {
+            RenderSystem.defaultBlendFunc()
+            SkyGeometry.rectangle(pose.last().pose(), -image.size, -image.size, image.size, image.size, -100f, SkyColor(0f, 0f, 0f), image.shadow)
+        }
+        image.atmosphere?.let { atmosphere ->
+            SkyGeometry.atmosphere(pose, atmosphere.size, state.atmosphereColor(atmosphere.color, atmosphere.light, atmosphere.offset))
+        }
+        pose.popPose()
+    }
+
+    private fun planetBelow(pose: PoseStack, state: SkyState) {
+        val texture = state.level.celestialBody?.value()?.icon ?: return
+        val far = Minecraft.getInstance().options.effectiveRenderDistance * 16f * 8f
+        val near = .05f
+        val projection = Matrix4f(RenderSystem.getProjectionMatrix())
+            .m22(-(far + near) / (far - near)).m32(-2f * far * near / (far - near))
+        RenderSystem.backupProjectionMatrix()
+        RenderSystem.setProjectionMatrix(projection, RenderSystem.getVertexSorting())
+        pose.pushPose()
+        try {
+            pose.mulPose(Axis.YP.rotationDegrees(180f))
+            pose.translate(0f, -state.camera.y.toFloat() / 4f, 0f)
+            RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ZERO,
+                GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO)
+            SkyGeometry.image(pose.last().pose(), texture, 800f, (state.camera.y / 255.0 - .3).toFloat(), state.sun)
+            profile.atmosphere?.let { atmosphere ->
+                SkyGeometry.atmosphere(pose, atmosphere.size, state.atmosphereColor(atmosphere.color, atmosphere.light, atmosphere.offset))
+            }
+        } finally {
+            pose.popPose()
+            RenderSystem.restoreProjectionMatrix()
+            RenderSystem.defaultBlendFunc()
+        }
+    }
+
+    private fun venusHorizon(pose: PoseStack, state: SkyState) {
+        val color = state.color(profile.sky)
+        val height = state.camera.y - state.level.levelData.getHorizonHeight(state.level)
+        if (height < 0.0) {
+            SkyGeometry.rectangle(pose.last().pose(), -384f, -384f, 448f, 448f, -4f, SkyColor(0f, 0f, 0f))
+            val matrix = pose.last().pose()
+            val lower = -(height.toFloat() + 65f)
+            RenderSystem.setShader(GameRenderer::getPositionColorShader)
+            val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR)
+            for ((x0, z0, x1, z1) in listOf(
+                listOf(-1f, 1f, 1f, 1f), listOf(1f, -1f, -1f, -1f),
+                listOf(-1f, -1f, -1f, 1f), listOf(1f, 1f, 1f, -1f))) {
+                buffer.addVertex(matrix, x0, lower, z0).setColor(0f, 0f, 0f, 1f)
+                buffer.addVertex(matrix, x1, lower, z1).setColor(0f, 0f, 0f, 1f)
+                buffer.addVertex(matrix, x1, -1f, z1).setColor(0f, 0f, 0f, 1f)
+                buffer.addVertex(matrix, x0, -1f, z0).setColor(0f, 0f, 0f, 1f)
+            }
+            BufferUploader.drawWithShader(buffer.buildOrThrow())
+            SkyGeometry.rectangle(matrix, -1f, -1f, 1f, 1f, -1f, SkyColor(0f, 0f, 0f))
+        }
+        SkyGeometry.rectangle(pose.last().pose(), -384f, -384f, 448f, 448f, -height.toFloat(),
+            SkyColor(color.x.toFloat() * .2f + .04f, color.y.toFloat() * .2f + .04f, color.z.toFloat() * .6f + .1f))
+    }
+}
