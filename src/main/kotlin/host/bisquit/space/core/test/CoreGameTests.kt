@@ -12,7 +12,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
 /**
  * Game tests run by `./gradlew runGameTestServer`. Register further test classes in BisquitSpace.kt.
- * Use the 1x1x1 [EMPTY] template (data/bisquitspace/structure/empty.nbt) for tests that need no blocks placed in advance.
+ * Use the [EMPTY] template (data/bisquitspace/structure/empty.nbt), a 16x16x16 box of air, for tests that need no
+ * blocks placed in advance. Tests run side by side, so keep what a test places and spawns within x and z 0..15 of its
+ * origin: anything further out lands in a neighbouring test.
  */
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
