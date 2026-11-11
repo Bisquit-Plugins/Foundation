@@ -1442,6 +1442,207 @@
       },
       "result": "fixed",
       "cause": "Surface providers used double GradientNoise instead of float Gradient, skipped the earlier noise constructors' random draws, and seeded crater noise independently. Surface generator also used a salted world seed. Remove biome-id seed salt and restore per-block Voronoi biome selection."
+    },
+    {
+      "body": "europa",
+      "old_provider": "WorldProviderEuropa_WE",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 117.515869140625,
+          "min": 68,
+          "max": 149,
+          "quartiles": [
+            117.0,
+            122.0,
+            130.0
+          ],
+          "p95": 140.0,
+          "slopes": {
+            "mean": 3.1127645502645502,
+            "min": 0,
+            "max": 53,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 14.0
+          },
+          "biomes": {
+            "europa_hill_plains": 0.12215169270833333,
+            "europa_plains": 0.4452311197916667,
+            "europa_ravine": 0.14558919270833334,
+            "europa_spikes": 0.2870279947916667
+          }
+        },
+        "new": {
+          "mean": 114.18074544270833,
+          "min": 67,
+          "max": 145,
+          "quartiles": [
+            115.0,
+            121.0,
+            130.0
+          ],
+          "p95": 139.0,
+          "slopes": {
+            "mean": 2.478422619047619,
+            "min": 0,
+            "max": 52,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 11.0
+          },
+          "biomes": {
+            "europa_hill_plains": 0.11702473958333333,
+            "europa_plains": 0.414306640625,
+            "europa_ravine": 0.20027669270833334,
+            "europa_spikes": 0.2683919270833333
+          }
+        },
+        "mean_absolute_difference": 24.365885416666668,
+        "largest_difference": 79,
+        "differing_columns": 11992,
+        "biome_agreement": 0.2564290364583333,
+        "largest_biome_share_difference": 0.0546875
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 117.515869140625,
+          "min": 68,
+          "max": 149,
+          "quartiles": [
+            117.0,
+            122.0,
+            130.0
+          ],
+          "p95": 140.0,
+          "slopes": {
+            "mean": 3.1127645502645502,
+            "min": 0,
+            "max": 53,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 14.0
+          },
+          "biomes": {
+            "europa_hill_plains": 0.12215169270833333,
+            "europa_plains": 0.4452311197916667,
+            "europa_ravine": 0.14558919270833334,
+            "europa_spikes": 0.2870279947916667
+          }
+        },
+        "new": {
+          "mean": 117.515869140625,
+          "min": 68,
+          "max": 149,
+          "quartiles": [
+            117.0,
+            122.0,
+            130.0
+          ],
+          "p95": 140.0,
+          "slopes": {
+            "mean": 3.1127645502645502,
+            "min": 0,
+            "max": 53,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 14.0
+          },
+          "biomes": {
+            "europa_hill_plains": 0.12215169270833333,
+            "europa_plains": 0.4452311197916667,
+            "europa_ravine": 0.14558919270833334,
+            "europa_spikes": 0.2870279947916667
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 117.515869140625,
+            "min": 68,
+            "max": 149,
+            "quartiles": [
+              117.0,
+              122.0,
+              130.0
+            ],
+            "p95": 140.0,
+            "slopes": {
+              "mean": 3.1127645502645502,
+              "min": 0,
+              "max": 53,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 14.0
+            },
+            "biomes": {
+              "europa_hill_plains": 0.12215169270833333,
+              "europa_plains": 0.4452311197916667,
+              "europa_ravine": 0.14558919270833334,
+              "europa_spikes": 0.2870279947916667
+            }
+          },
+          "new": {
+            "mean": 117.515869140625,
+            "min": 68,
+            "max": 149,
+            "quartiles": [
+              117.0,
+              122.0,
+              130.0
+            ],
+            "p95": 140.0,
+            "slopes": {
+              "mean": 3.1127645502645502,
+              "min": 0,
+              "max": 53,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 14.0
+            },
+            "biomes": {
+              "europa_hill_plains": 0.12215169270833333,
+              "europa_plains": 0.4452311197916667,
+              "europa_ravine": 0.14558919270833334,
+              "europa_spikes": 0.2870279947916667
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
     }
   ]
 }
