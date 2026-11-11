@@ -64,8 +64,8 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
     private var jumpCooldown = random.nextInt(200) + 50
 
     override var hanging: Boolean
-        get() = entityData.get(HANGING)
-        set(value) { entityData.set(HANGING, value) }
+        get() = entityData.get(FALLING)
+        set(value) { entityData.set(FALLING, value) }
     var falling: Boolean
         get() = entityData.get(FALLING)
         private set(value) { entityData.set(FALLING, value) }
@@ -136,7 +136,7 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
         val difference = Vec3(destination.x - x + 0.5, destination.y - y + 0.6, destination.z - z + 0.5)
         deltaMovement = Vec3((difference.x / 2).coerceIn(-0.2123, 0.2123), (difference.y / 2).coerceIn(-0.2123, 0.2123), (difference.z / 2).coerceIn(-0.2123, 0.2123))
         val ascending = difference.y > 0
-        val arrived = kotlin.math.abs(destination.y - (y + deltaMovement.y)) < if (ascending) 0.4 else 0.8
+        val arrived = difference.y != 0.0 && kotlin.math.abs(destination.y - (y + deltaMovement.y)) < if (ascending) 0.4 else 0.8
         if (arrived) {
             setPos(destination.x + 0.5, destination.y + if (ascending) 0.2 else 1.0, destination.z + 0.5)
             jumpTarget = null

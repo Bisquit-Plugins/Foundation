@@ -52,6 +52,7 @@ object MobGameTests {
         val tag = juicer.saveWithoutId(CompoundTag())
         tag.putLong("JumpTarget", destination.asLong())
         juicer.load(tag)
+        helper.assertTrue(juicer.hanging && juicer.falling, "A saved jump must restore the shared hanging/falling flag")
         juicer.setPos(destination.x + 0.3, destination.y - 2.0, destination.z + 0.3)
         juicer.deltaMovement = Vec3.ZERO
         juicer.tick()

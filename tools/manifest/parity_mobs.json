@@ -24,7 +24,7 @@
       "EntityJuicer"
     ],
     "result": "fixed",
-    "notes": "Restored juicer approach velocity diff/2 before the 0.2123 cap. Stats, targets, light exemption, water breathing and jump persistence compared. Separate hanging/falling state retains intended ceiling behavior instead of the old accessor typo."
+    "notes": "Restored juicer approach velocity diff/2 before the 0.2123 cap, shared hanging/falling flag and zero-vertical-distance arrival condition. Stats, targets, light exemption, water breathing and jump persistence compared."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/mob/EvolvedColdBlaze.kt",
@@ -424,7 +424,7 @@
       "TileEntityDungeonSpawnerIo"
     ],
     "result": "fixed",
-    "notes": "Restored player-entry trigger, spectator occupancy, abandonment notification and chest fallback. Compared disabled mobs by tier, room bounds, 15-minute real-time cooldown and persistent boss/chest/room links."
+    "notes": "Restored player-entry trigger, spectator exclusion, abandonment notification and chest fallback. Compared disabled mobs by tier, room bounds, 15-minute real-time cooldown and persistent boss/chest/room links."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonSpawnerBlock.kt",
