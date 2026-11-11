@@ -7,9 +7,9 @@
 # usage: [TOUR_UNCONFIRMED=1] tools/client_tour.sh <tour file> [output directory]
 # TOUR_UNCONFIRMED leaves the save without the pre-confirmed experimental settings flag.
 # Tour file lines:  "<second> <command>",  "<second> shot <name>"  or  "<second> input <cliclick commands>" (keys and
-# clicks in the game window, such as "kp:num-1" or "m:960,600 c:."; letters and function keys do not reliably reach
-# the game, so keypad 1, 2 and 3 toggle the perspective, open the inventory and open the gear screen);
-# "gear <slot>=<item> ..." puts gear on the player before the world opens (see tools/tour_gear.py); '#' starts a comment.
+# clicks in the game window: only "rc:." (use the block under the crosshair) and "kp:esc" are known to reach the game,
+# typed letters, function, arrow and keypad keys do not); "gear <slot>=<item> ..." puts gear on the player before the
+# world opens (see tools/tour_gear.py); '#' starts a comment.
 cd "$(dirname "$0")/.."
 TOUR="$1"
 OUT="${2:-build/tour}"
@@ -45,9 +45,6 @@ fullscreen:false
 narrator:0
 soundCategory_master:0.0
 renderDistance:10
-key_key.togglePerspective:key.keyboard.keypad.1
-key_key.inventory:key.keyboard.keypad.2
-key_key.bisquitspace.player_gear:key.keyboard.keypad.3
 OPTIONS
 
 last=$(grep -vE '^\s*(#|$)|^gear ' "$TOUR" | awk '{print $1}' | sort -n | tail -1)

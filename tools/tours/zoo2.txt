@@ -1,7 +1,7 @@
 # Close-ups on a platform high above the Moon, three or four things per shot: mobs (under glass so they do not burn),
-# creatures, machines with block entity renderers, rockets, vehicles, bosses; then the player's worn gear in third
-# person, the HUD in survival, the inventory and the gear screen. Things stand at z 10 facing north; the camera looks south from z 5, so
-# screen left is +x. Tau Ceti f first, to check its fog against the sky.
+# creatures, machines with block entity renderers, rockets, vehicles, bosses; last the oxygen HUD, which shows in
+# survival only. Things stand at z 10 facing north; the camera looks south from z 5, so screen left is +x. Tau Ceti f
+# first, to check its fog against the sky.
 gear 0=bisquitspace:oxygen_mask 1=bisquitspace:oxygen_gear 2=bisquitspace:heavy_oxygen_tank 3=bisquitspace:medium_oxygen_tank
 gear 4=bisquitspace:red_parachute 5=bisquitspace:frequency_module 6=bisquitspace:thermal_padding_helmet
 gear 7=bisquitspace:thermal_padding_chestplate 8=bisquitspace:thermal_padding_leggings 9=bisquitspace:thermal_padding_boots
@@ -132,19 +132,7 @@ gear 7=bisquitspace:thermal_padding_chestplate 8=bisquitspace:thermal_padding_le
 90 shot bosses_a
 91 execute in bisquitspace:moon run tp @a 34 151 21 0 -12
 94 shot boss_skeleton
-95 execute in bisquitspace:moon run tp @a 60 150 30 180 0
-97 input kp:num-1
-99 shot gear_back
-100 input kp:num-1
-102 shot gear_front
-103 input kp:num-1
-104 gamemode survival @a
-104 effect give @a minecraft:resistance 60 4 true
-107 shot hud
-108 input kp:num-2
-110 shot inventory
-111 input kp:esc
-112 input kp:num-3
-114 shot gear_screen
-115 input kp:esc
-116 say tour finished
+95 gamemode survival @a
+95 effect give @a minecraft:resistance 60 4 true
+98 shot hud
+99 say tour finished
