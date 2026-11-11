@@ -63,6 +63,27 @@ import java.util.UUID
 object TravelGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun landerRejectsForgedKeyMasksAndInactiveRiders(helper: GameTestHelper) {
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val lander = requireNotNull(Travel.lander.get().create(helper.level))
+        lander.moveTo(helper.absoluteVec(Vec3(8.5, 5.0, 8.5)))
+        helper.level.addFreshEntity(lander)
+        player.startRiding(lander, true)
+        for (mask in listOf(-1, Int.MAX_VALUE)) host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+            host.bisquit.space.world.travel.LanderKeysPayload(mask))
+        helper.assertTrue(lander.keys == 0, "Invalid masks must not set flight controls")
+        player.setGameMode(net.minecraft.world.level.GameType.SPECTATOR)
+        player.startRiding(lander, true)
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+            host.bisquit.space.world.travel.LanderKeysPayload(LanderKey.JUMP.bit))
+        helper.assertTrue(lander.keys == 0, "A spectator must not steer the lander")
+        player.stopRiding()
+        lander.discard()
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun emptyJourneyDoesNotDropParachest(helper: GameTestHelper) {
         val player = traveller(helper)
         val destination = requireNotNull(helper.level.server.getLevel(Level.NETHER))
