@@ -5,14 +5,17 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.space.machine.MachineRecipe
 import net.minecraft.core.NonNullList
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.RecipeInput
 import net.minecraft.world.level.Level
 import net.neoforged.neoforge.common.util.RecipeMatcher
+import net.neoforged.neoforge.fluids.FluidStack
 
 class MachineInput(val stacks: List<ItemStack>) : RecipeInput {
     override fun getItem(index: Int) = stacks[index]
@@ -67,8 +70,8 @@ data class RecyclingOutput(val stack: ItemStack, val chance: Int) {
     }
 }
 
-/** Fluid results remain data until this feature has a fluid connection. */
 data class RecyclingFluid(val id: String, val amount: Int) {
+    fun stack() = if (amount <= 0) FluidStack.EMPTY else FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(id)), amount)
     companion object {
         val EMPTY = RecyclingFluid("", 0)
         val CODEC: Codec<RecyclingFluid> = RecordCodecBuilder.create { instance ->

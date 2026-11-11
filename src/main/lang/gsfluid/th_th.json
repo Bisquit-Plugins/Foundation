@@ -1,0 +1,15 @@
+{
+  "gsfluid.gui.battery_slot.desc.0": "ช่องแบตเตอรี่ วางแบตเตอรี่ที่นี่",
+  "gsfluid.gui.battery_slot.desc.1": "หรือเชื่อมต่อจากแหล่งพลังงานอื่น ๆ",
+  "gsfluid.gui.button.disable.name": "ปิดใช้งาน",
+  "gsfluid.gui.button.enable.name": "เปิดใช้งาน",
+  "gsfluid.gui.electric_compressor.desc.0": "ดำเนินการ",
+  "gsfluid.gui.energy_storage.desc.0": "พลังงานที่เก็บไว้",
+  "gsfluid.gui.max_output.desc": "ส่งออกสูงสุด",
+  "gsfluid.gui.message.fuel.name": "เชื้อเพลิง",
+  "gsfluid.gui.message.status.name": "สถานะ",
+  "gsfluid.gui.status.generating.name": "สถานะ",
+  "gsfluid.gui.status.idle.name": "ไม่ทำงาน",
+  "gsfluid.gui.status.not_generating.name": "ไม่ได้ทำงาน",
+  "gsfluid.gui.status.running.name": "กำลังทำงาน"
+}

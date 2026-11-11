@@ -10,6 +10,12 @@ internal object GsMachineClient {
     fun register(bus: IEventBus) {
         bus.addListener { event: ModelEvent.RegisterAdditional -> event.register(AreaRenderer.MODEL) }
         bus.addListener { event: RegisterMenuScreensEvent ->
+            event.register(GsFluidMachines.FUEL_MENU.get(), ::FluidGeneratorScreen)
+            event.register(GsFluidMachines.GAS_MENU.get(), ::FluidGeneratorScreen)
+            event.register(GsFluidMachines.COLLECTOR_MENU.get(), ::GasCollectorScreen)
+            event.register(GsFluidMachines.BURNER_MENU.get(), ::GasBurnerScreen)
+            event.register(GsFluidMachines.EXTRACTOR_MENU.get(), ::LiquidExtractorScreen)
+            event.register(GsFluidMachines.SEPARATOR_MENU.get(), ::LiquidSeparatorScreen)
             event.register(GsProcessing.ASSEMBLER_MENU.get(), ::AssemblyScreen)
             event.register(GsProcessing.ROCKET_MENU.get(), ::AssemblyScreen)
             event.register(GsProcessing.RECYCLER_MENU.get(), ::RecyclerScreen)
@@ -21,6 +27,8 @@ internal object GsMachineClient {
             event.register(GsModification.MENU.get(), ::ModificationScreen)
         }
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+            event.registerBlockEntityRenderer(GsFluidMachines.COLLECTOR.get()) { GsGasEffects() }
+            event.registerBlockEntityRenderer(GsFluidMachines.BURNER.get()) { GsGasEffects() }
             event.registerBlockEntityRenderer(GsHydroponics.FARM.get(), ::HydroponicRenderer)
             event.registerBlockEntityRenderer(GsAreas.RADIATION.get()) { AreaRenderer() }
             event.registerBlockEntityRenderer(GsAreas.SHIELD.get()) { AreaRenderer() }

@@ -1,0 +1,10 @@
+{
+  "type": "bisquitspace:liquid_extracting",
+  "blocks": [
+    "minecraft:packed_ice"
+  ],
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 30
+  }
+}

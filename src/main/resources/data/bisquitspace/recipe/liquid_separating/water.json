@@ -1,0 +1,15 @@
+{
+  "type": "bisquitspace:liquid_separating",
+  "input": {
+    "id": "minecraft:water",
+    "amount": 50
+  },
+  "first": {
+    "id": "bisquitspace:hydrogen",
+    "amount": 100
+  },
+  "second": {
+    "id": "bisquitspace:oxygen",
+    "amount": 50
+  }
+}

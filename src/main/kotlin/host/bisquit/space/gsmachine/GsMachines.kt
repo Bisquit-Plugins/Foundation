@@ -14,6 +14,7 @@ import net.minecraft.world.item.crafting.RecipeManager
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.items.IItemHandler
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
 internal fun item(id: String) = BuiltInRegistries.ITEM.get(BisquitSpace.id(id))
 internal fun ItemStack.isItem(id: String) = !isEmpty && BuiltInRegistries.ITEM.getKey(item) == BisquitSpace.id(id)
@@ -141,9 +142,11 @@ class RecyclerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity
     override val energy = EnergyBuffer(gj(20000), gj(75))
     override val energyInput = Face.LEFT
     override val batterySlot = 0
-    override val inventory = slots(batterySlot(), inputSlot(), MachineSlot(insert = null), outputSlot(), outputSlot(),
+    override val inventory = slots(batterySlot(), inputSlot(), containerSlot(), outputSlot(), outputSlot(),
         *Array(4) { upgradeSlot() }, MachineSlot({ false }, insert = null))
     override val menuType = GsProcessing.RECYCLER_MENU
+    override val fluidTank = tank(3000)
+    override val fluidOutputs = setOf(Face.RIGHT)
     var progress by saved(0)
     val processTime = 130
     private val speed get() = (5..8).count { inventory[it].isItem("module_speed") }
@@ -152,10 +155,14 @@ class RecyclerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity
     private val recipes = RecipeManager.createCheck(GsRecipes.RECYCLING.get())
 
     fun recipe() = level?.let { recipes.getRecipeFor(MachineInput(listOf(inventory[1])), it).orElse(null)?.value() }
-    private fun canProcess() = !disabled && recipe()?.outputs?.withIndex()?.all { (i, output) -> inventory.fits(listOf(3 + i), output.stack) } == true
+    private fun canProcess() = !disabled && recipe()?.let { recipe ->
+        recipe.outputs.withIndex().all { (i, output) -> inventory.fits(listOf(3 + i), output.stack) } &&
+            (recipe.fluid.amount <= 0 || fluidTank.fill(recipe.fluid.stack(), FluidAction.SIMULATE) == recipe.fluid.amount)
+    } == true
     override fun shouldUseEnergy() = canProcess()
 
     override fun tick() {
+        inventory.transferContainer(2, fluidTank, false)
         if (!canProcess()) {
             progress = 0
             return
@@ -172,6 +179,7 @@ class RecyclerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity
             if (index == 0) primaryProduced = produced
         }
         inventory.extractItem(1, recipe.count, false)
+        if (recipe.fluid.amount > 0) fluidTank.fill(recipe.fluid.stack(), FluidAction.EXECUTE)
         progress = 0
     }
 

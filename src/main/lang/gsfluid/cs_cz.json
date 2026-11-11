@@ -1,0 +1,15 @@
+{
+  "gsfluid.gui.battery_slot.desc.0": "Slot na baterii, vložte ji",
+  "gsfluid.gui.battery_slot.desc.1": "nebo připojte zdroj.",
+  "gsfluid.gui.button.disable.name": "Vypnout",
+  "gsfluid.gui.button.enable.name": "Zapnout",
+  "gsfluid.gui.electric_compressor.desc.0": "Postup",
+  "gsfluid.gui.energy_storage.desc.0": "Zásobárna energie",
+  "gsfluid.gui.max_output.desc": "Max. výstup",
+  "gsfluid.gui.message.fuel.name": "Palivo",
+  "gsfluid.gui.message.status.name": "Stav",
+  "gsfluid.gui.status.generating.name": "Vyrábí",
+  "gsfluid.gui.status.idle.name": "Zapnuto",
+  "gsfluid.gui.status.not_generating.name": "Nevyrábí",
+  "gsfluid.gui.status.running.name": "V provozu"
+}

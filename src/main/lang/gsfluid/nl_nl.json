@@ -1,0 +1,15 @@
+{
+  "gsfluid.gui.battery_slot.desc.0": "Batterijsleuf, Plaats batterij Hier",
+  "gsfluid.gui.battery_slot.desc.1": "Of gebruik een aangesloten Energie Bron",
+  "gsfluid.gui.button.disable.name": "Uitschakelen",
+  "gsfluid.gui.button.enable.name": "Inschakelen",
+  "gsfluid.gui.electric_compressor.desc.0": "voortgang",
+  "gsfluid.gui.energy_storage.desc.0": "Energie Opslag",
+  "gsfluid.gui.max_output.desc": "Maximale Uitgang",
+  "gsfluid.gui.message.fuel.name": "Brandstof",
+  "gsfluid.gui.message.status.name": "Status",
+  "gsfluid.gui.status.generating.name": "Genereren",
+  "gsfluid.gui.status.idle.name": "Ijdel",
+  "gsfluid.gui.status.not_generating.name": "Niet Genereren",
+  "gsfluid.gui.status.running.name": "Lopend"
+}

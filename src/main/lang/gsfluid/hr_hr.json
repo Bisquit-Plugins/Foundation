@@ -1,0 +1,15 @@
+{
+  "gsfluid.gui.battery_slot.desc.0": "Slot za bateriju, postavi ovdje",
+  "gsfluid.gui.battery_slot.desc.1": "ili koristi spojenu struju",
+  "gsfluid.gui.button.disable.name": "Isključi",
+  "gsfluid.gui.button.enable.name": "Uključi",
+  "gsfluid.gui.electric_compressor.desc.0": "Napredak",
+  "gsfluid.gui.energy_storage.desc.0": "Pohrana Energije",
+  "gsfluid.gui.max_output.desc": "Maksimalni izlaz",
+  "gsfluid.gui.message.fuel.name": "Gorivo",
+  "gsfluid.gui.message.status.name": "Status",
+  "gsfluid.gui.status.generating.name": "Generiram",
+  "gsfluid.gui.status.idle.name": "Ništa",
+  "gsfluid.gui.status.not_generating.name": "Ne generiram",
+  "gsfluid.gui.status.running.name": "U tijeku"
+}

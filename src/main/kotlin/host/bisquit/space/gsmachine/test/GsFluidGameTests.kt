@@ -1,0 +1,274 @@
+package host.bisquit.space.gsmachine.test
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.gs.blocks.GsMachines
+import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.fluid.CanisterItem
+import host.bisquit.space.fluid.SpaceFluids
+import host.bisquit.space.gsmachine.*
+import host.bisquit.space.machine.Face
+import host.bisquit.space.space.Atmosphere
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.gametest.framework.GameTest
+import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.material.Fluids
+import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.*
+import net.neoforged.neoforge.gametest.GameTestHolder
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+
+@GameTestHolder(BisquitSpace.ID)
+@PrefixGameTestTemplate(false)
+object GsFluidGameTests {
+    private val POS = BlockPos(7, 2, 7)
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun everyLegacyFluidRecipeLoads(helper: GameTestHelper) {
+        for (id in fluidRecipeIds) {
+            val recipe = helper.level.recipeManager.byKey(BisquitSpace.id(id)).orElseThrow().value()
+            val type = when (id.substringBefore('/')) {
+                "generator_fuel" -> GsFluidRecipes.GENERATOR_FUEL.get()
+                "liquid_extracting" -> GsFluidRecipes.LIQUID_EXTRACTING.get()
+                else -> GsFluidRecipes.LIQUID_SEPARATING.get()
+            }
+            helper.assertTrue(recipe.type === type, "$id must load with its registered recipe type")
+        }
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun fuelGeneratorBurnsListedFuelAndRejectsWater(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.FUEL_GENERATOR.get())
+        val machine = helper.getBlockEntity<FluidGeneratorBlockEntity>(POS)
+        val input = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Face.LEFT.of(machine.facing)))
+        helper.assertTrue(input.fill(FluidStack(Fluids.WATER, 1000), EXECUTE) == 0, "Water is not a listed generator fuel")
+        helper.assertTrue(input.fill(FluidStack(SpaceFluids.FUEL_GC.source, 1000), SIMULATE) == 1000, "The fuel recipe must also accept Galacticraft's historical fuel id")
+        helper.assertTrue(input.fill(FluidStack(SpaceFluids.OIL_GC.source, 1000), SIMULATE) == 1000, "The oil recipe must also accept Galacticraft's historical oil id")
+        machine.inventory[0] = ItemStack(Items.LAVA_BUCKET)
+        repeat(60) { machine.serverTick() }
+        helper.assertTrue(machine.energy.stored > 0, "Listed lava fuel must generate power")
+        helper.assertTrue(machine.fluidTank.fluidAmount in 1..999, "Lava must move out of its bucket and be consumed")
+        helper.assertTrue(machine.inventory[0].`is`(Items.BUCKET), "The empty lava bucket must be returned")
+        val power = checkNotNull(helper.level.getCapability(Capabilities.EnergyStorage.BLOCK, machine.blockPos, Face.RIGHT.of(machine.facing)))
+        helper.assertTrue(power.receiveEnergy(1000, false) == 0 && power.extractEnergy(1000, false) > 0, "The power side must only supply energy")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun gasGeneratorBurnsListedGasAndRejectsOxygen(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.GAS_GENERATOR.get())
+        val machine = helper.getBlockEntity<FluidGeneratorBlockEntity>(POS)
+        val input = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Face.LEFT.of(machine.facing)))
+        helper.assertTrue(input.fill(FluidStack(SpaceFluids.OXYGEN.source, 1000), EXECUTE) == 0, "Oxygen is not a listed generator gas")
+        helper.assertTrue(input.fill(FluidStack(Fluids.LAVA, 1000), EXECUTE) == 0, "Liquid fuels do not belong in a gas generator")
+        machine.inventory[0] = ItemStack(item("methane_canister"))
+        repeat(40) { machine.serverTick() }
+        helper.assertTrue(machine.energy.stored > 0, "Listed methane must generate energy")
+        helper.assertTrue(machine.fluidTank.fluidAmount in 1..999, "Methane must leave the canister and be consumed")
+        helper.assertTrue(CanisterItem.fillFraction(machine.inventory[0]) == 0f, "Draining must return an empty canister")
+        machine.fluidTank.fluid = FluidStack.EMPTY
+        machine.serverTick()
+        val stopped = machine.energy.stored
+        repeat(10) { machine.serverTick() }
+        helper.assertTrue(machine.energy.stored == stopped && machine.generating == 0, "An empty generator must stop generating")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun atmosphereCollectionRequiresACollectableGas(helper: GameTestHelper) {
+        helper.assertTrue(collectableGas(emptyList()) == null, "Vacuum has no collectable gas")
+        helper.assertTrue(collectableGas(listOf(Atmosphere.Gas.WATER)) == null, "Water vapor has no gas fluid")
+        helper.assertTrue(collectableGas(listOf(Atmosphere.Gas.WATER, Atmosphere.Gas.METHANE)) === SpaceFluids.METHANE, "Select the first collectable gas")
+        helper.setBlock(POS, GsMachines.GAS_COLLECTOR.get())
+        val machine = helper.getBlockEntity<GasCollectorBlockEntity>(POS)
+        helper.assertTrue(machine.collect(emptyList()) == 0 && machine.fluidTank.isEmpty, "A vacuum must not fill a tank")
+        helper.assertTrue(machine.collect(listOf(Atmosphere.Gas.METHANE)) == 1000, "A collection cycle must gather one bucket")
+        helper.assertTrue(machine.fluidTank.fluid.fluid === SpaceFluids.METHANE.source.get(), "Atmospheric methane must produce methane")
+        helper.assertTrue(machine.collect(listOf(Atmosphere.Gas.HYDROGEN)) == 0, "Collection must not mix gases")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun collectorNeedsPowerValveAndClearIntake(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.GAS_COLLECTOR.get())
+        val machine = helper.getBlockEntity<GasCollectorBlockEntity>(POS)
+        machine.energy.stored = machine.energy.capacity
+        repeat(60) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.isEmpty, "A collector without an atmospheric valve cannot collect")
+        machine.inventory[2] = ItemStack(item("atmospheric_valve"))
+        helper.setBlock(POS.above(), Blocks.STONE)
+        repeat(60) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.isEmpty, "A solid block above must obstruct the intake")
+        helper.setBlock(POS.above(), Blocks.AIR)
+        repeat(60) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount > 0 && machine.fluidTank.fluid.fluid === SpaceFluids.NITROGEN.source.get(),
+            "The test dimension's nitrogen atmosphere must collect through the powered machine tick")
+        machine.energy.stored = 0
+        val stored = machine.fluidTank.fluidAmount
+        repeat(60) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == stored, "Collection must stop without power")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun extractorPumpsTheSourceInFrontAndFillsABucket(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.LIQUID_EXTRACTOR.get())
+        val machine = helper.getBlockEntity<LiquidExtractorBlockEntity>(POS)
+        val source = POS.relative(machine.facing)
+        helper.setBlock(source, Blocks.WATER)
+        machine.energy.stored = machine.energy.capacity
+        repeat(60) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == 1000, "The source block must become one bucket of stored water")
+        helper.assertTrue(helper.getBlockState(source).isAir, "Pumping must remove the source")
+        machine.inventory[1] = ItemStack(Items.BUCKET)
+        machine.serverTick()
+        helper.assertTrue(machine.inventory[1].`is`(Items.WATER_BUCKET) && machine.fluidTank.isEmpty, "The container slot must drain the tank into a bucket")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun extractorUsesRenewableBlockRecipesWithoutLosingOverflow(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.LIQUID_EXTRACTOR.get())
+        val machine = helper.getBlockEntity<LiquidExtractorBlockEntity>(POS)
+        helper.setBlock(POS.relative(machine.facing), Blocks.ICE)
+        machine.energy.stored = machine.energy.capacity
+        repeat(60) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount >= 100, "An ice recipe must extract water")
+        helper.assertTrue(helper.getBlockState(POS.relative(machine.facing)).`is`(Blocks.ICE), "Recipe source blocks remain renewable")
+        machine.fluidTank.fluid = FluidStack(Fluids.WATER, 2999)
+        repeat(60) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == 2999, "A recipe must wait for room for its entire fluid result")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun separatorSplitsAndRecombinesOnTheCorrectSides(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.LIQUID_SEPARATOR.get())
+        val machine = helper.getBlockEntity<LiquidSeparatorBlockEntity>(POS)
+        val input = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Direction.UP))
+        input.fill(FluidStack(Fluids.WATER, 50), EXECUTE)
+        machine.energy.stored = machine.energy.capacity
+        repeat(30) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.isEmpty, "Separation must consume the input")
+        helper.assertTrue(machine.firstTank.fluidAmount == 100 && machine.firstTank.fluid.fluid === SpaceFluids.HYDROGEN.source.get(), "Water produces 100 mB hydrogen")
+        helper.assertTrue(machine.secondTank.fluidAmount == 50 && machine.secondTank.fluid.fluid === SpaceFluids.OXYGEN.source.get(), "Water produces 50 mB oxygen")
+        val first = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Face.RIGHT.of(machine.facing)))
+        helper.assertTrue(first.fill(FluidStack(SpaceFluids.HYDROGEN.source, 1), EXECUTE) == 0, "Output sides must not accept fluid")
+        helper.assertTrue(first.drain(1, SIMULATE).amount == 1, "The right output must expose the first tank")
+        machine.toggleReverse()
+        val reversed = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Direction.UP))
+        helper.assertTrue(reversed.fill(FluidStack(Fluids.WATER, 1), EXECUTE) == 0, "Reverse mode makes the top an output")
+        repeat(30) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == 50 && machine.firstTank.isEmpty && machine.secondTank.isEmpty, "Reverse mode must recombine both outputs")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun separatorPreservesAllTanksAndWaitsForBothOutputs(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.LIQUID_SEPARATOR.get())
+        val machine = helper.getBlockEntity<LiquidSeparatorBlockEntity>(POS)
+        machine.fluidTank.fill(FluidStack(Fluids.WATER, 50), EXECUTE)
+        machine.firstTank.fill(FluidStack(SpaceFluids.HYDROGEN.source, 2999), EXECUTE)
+        machine.secondTank.fill(FluidStack(SpaceFluids.OXYGEN.source, 1), EXECUTE)
+        machine.energy.stored = machine.energy.capacity
+        repeat(30) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == 50 && machine.secondTank.fluidAmount == 1, "One blocked output must stop the whole recipe")
+        val tag = machine.saveWithoutMetadata(helper.level.registryAccess())
+        machine.firstTank.fluid = FluidStack.EMPTY
+        machine.secondTank.fluid = FluidStack.EMPTY
+        machine.loadWithComponents(tag, helper.level.registryAccess())
+        helper.assertTrue(machine.firstTank.fluidAmount == 2999 && machine.secondTank.fluidAmount == 1, "Both extra tanks must survive saving and loading")
+        val target = host.bisquit.space.machine.MachineTank(3000, { true }, {})
+        val sync = ExtraTankSync(target)
+        sync.fluidId = machine.outputSync[0].fluidId
+        sync.amount = machine.outputSync[0].amount
+        helper.assertTrue(FluidStack.matches(target.fluid, machine.firstTank.fluid), "Menu data must rebuild an extra tank")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun recyclerStoresItsFluidResultAndWaitsForTankSpace(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.UNIVERSAL_RECYCLER.get())
+        val machine = helper.getBlockEntity<RecyclerBlockEntity>(POS)
+        machine.inventory[1] = ItemStack(Items.PACKED_ICE, 2)
+        machine.energy.stored = machine.energy.capacity
+        repeat(130) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == 500 && machine.inventory[1].count == 1, "Packed ice must produce its recipe's 500 mB water")
+        machine.fluidTank.fluid = FluidStack(Fluids.WATER, 2999)
+        repeat(140) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == 2999 && machine.inventory[1].count == 1, "A full tank must retain the input and fluid")
+        val output = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Face.RIGHT.of(machine.facing)))
+        helper.assertTrue(output.drain(1000, EXECUTE).amount == 1000 && output.fill(FluidStack(Fluids.WATER, 1), EXECUTE) == 0, "The fluid side must only extract")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun recyclerPacksOxygenIntoItsLegacyCanister(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.UNIVERSAL_RECYCLER.get())
+        val machine = helper.getBlockEntity<RecyclerBlockEntity>(POS)
+        machine.inventory[1] = ItemStack(item("oxygen_ice_crystal"))
+        machine.energy.stored = machine.energy.capacity
+        repeat(130) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == 25, "An oxygen ice crystal produces 25 mB oxygen gas")
+        machine.inventory[2] = CanisterItem.emptyCanister()
+        machine.serverTick()
+        val canister = checkNotNull(machine.inventory[2].getCapability(Capabilities.FluidHandler.ITEM))
+        helper.assertTrue(canister.getFluidInTank(0).fluid === SpaceFluids.LIQUID_OXYGEN.source.get() && canister.getFluidInTank(0).amount == 25,
+            "The legacy output slot must pack oxygen gas into a LOX canister one unit per mB")
+        helper.assertTrue(machine.fluidTank.isEmpty, "Packing must consume the oxygen gas")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun hydroponicsConsumesWaterAndStopsWithoutIt(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.HYDROPONIC_BASE.get())
+        helper.setBlock(POS.above(), GsMachines.HYDROPONIC_FARM.get())
+        val machine = helper.getBlockEntity<HydroponicBaseBlockEntity>(POS)
+        machine.inventory[2] = ItemStack(Items.WHEAT_SEEDS)
+        machine.energy.stored = machine.energy.capacity
+        repeat(20) { machine.serverTick() }
+        helper.assertTrue(machine.progress0 == 0, "Growth must stop without water")
+        val input = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Face.BACK.of(machine.facing)))
+        helper.assertTrue(input.fill(FluidStack(Fluids.LAVA, 1000), EXECUTE) == 0, "Hydroponics only accepts water")
+        input.fill(FluidStack(Fluids.WATER, 1000), EXECUTE)
+        repeat(20) { machine.serverTick() }
+        helper.assertTrue(machine.progress0 > 0 && machine.water < 1000, "Growing must consume water")
+        machine.water = 0
+        repeat(20) { machine.serverTick() }
+        helper.assertTrue(machine.progress0 == 0 && machine.inventory[3].isEmpty, "Running dry must stop growing without harvesting")
+        helper.assertTrue(helper.getBlockEntity<HydroponicFarmBlockEntity>(POS.above()).fluidTank == null, "The legacy farm has no fluid tank")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun burnerConsumesGasAndPowerToIgniteAbove(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.GAS_BURNER.get())
+        val machine = helper.getBlockEntity<GasBurnerBlockEntity>(POS)
+        val input = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Face.RIGHT.of(machine.facing)))
+        helper.assertTrue(input.fill(FluidStack(Fluids.WATER, 1000), EXECUTE) == 0, "A burner must reject liquids")
+        input.fill(FluidStack(SpaceFluids.METHANE.source, 1000), EXECUTE)
+        machine.energy.stored = machine.energy.capacity
+        repeat(25) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount < 1000 && machine.energy.stored < machine.energy.capacity, "Burning must consume gas and energy")
+        helper.assertTrue(helper.getBlockState(POS.above()).`is`(Blocks.FIRE), "A burner in breathable air must ignite the air above it")
+        helper.succeed()
+    }
+}
