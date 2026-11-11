@@ -3362,6 +3362,267 @@
       },
       "result": "fixed",
       "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
+    },
+    {
+      "body": "barnarda_c",
+      "old_provider": "WorldProviderBarnarda_C_WE",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 68.86629231770833,
+          "min": 31,
+          "max": 165,
+          "quartiles": [
+            35.0,
+            66.0,
+            86.0
+          ],
+          "p95": 136.0,
+          "slopes": {
+            "mean": 1.9540757275132274,
+            "min": 0,
+            "max": 29,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 8.0
+          },
+          "biomes": {
+            "barnarda_c_beach": 0.01025390625,
+            "barnarda_c_deep_ocean": 0.3473307291666667,
+            "barnarda_c_dunes": 0.050211588541666664,
+            "barnarda_c_forest": 0.055989583333333336,
+            "barnarda_c_frozen_ocean": 8.138020833333333e-05,
+            "barnarda_c_jungle": 0.10465494791666667,
+            "barnarda_c_mountains_100": 0.088134765625,
+            "barnarda_c_mountains_100_inner": 0.06461588541666667,
+            "barnarda_c_mountains_180": 0.044270833333333336,
+            "barnarda_c_ocean": 0.0205078125,
+            "barnarda_c_plains": 0.059244791666666664,
+            "barnarda_c_river": 0.015462239583333334,
+            "barnarda_c_snow_plains": 0.043375651041666664,
+            "barnarda_c_swampland": 0.09586588541666667
+          }
+        },
+        "new": {
+          "mean": 94.34757486979167,
+          "min": 46,
+          "max": 180,
+          "quartiles": [
+            71.0,
+            90.0,
+            110.0
+          ],
+          "p95": 149.0,
+          "slopes": {
+            "mean": 2.894593253968254,
+            "min": 0,
+            "max": 29,
+            "quartiles": [
+              1.0,
+              2.0,
+              4.0
+            ],
+            "p95": 10.0
+          },
+          "biomes": {
+            "barnarda_c_beach": 0.0021158854166666665,
+            "barnarda_c_deep_ocean": 0.0015462239583333333,
+            "barnarda_c_dunes": 0.21272786458333334,
+            "barnarda_c_forest": 0.030029296875,
+            "barnarda_c_frozen_ocean": 8.138020833333333e-05,
+            "barnarda_c_jungle": 0.11043294270833333,
+            "barnarda_c_mountains_100": 0.11971028645833333,
+            "barnarda_c_mountains_100_inner": 0.25537109375,
+            "barnarda_c_mountains_180": 0.07112630208333333,
+            "barnarda_c_ocean": 0.006673177083333333,
+            "barnarda_c_plains": 0.0166015625,
+            "barnarda_c_river": 0.011067708333333334,
+            "barnarda_c_snow_plains": 0.08780924479166667,
+            "barnarda_c_swampland": 0.07470703125
+          }
+        },
+        "mean_absolute_difference": 36.481608072916664,
+        "largest_difference": 144,
+        "differing_columns": 12086,
+        "biome_agreement": 0.10831705729166667,
+        "largest_biome_share_difference": 0.34578450520833337
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 68.86629231770833,
+          "min": 31,
+          "max": 165,
+          "quartiles": [
+            35.0,
+            66.0,
+            86.0
+          ],
+          "p95": 136.0,
+          "slopes": {
+            "mean": 1.9540757275132274,
+            "min": 0,
+            "max": 29,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 8.0
+          },
+          "biomes": {
+            "barnarda_c_beach": 0.01025390625,
+            "barnarda_c_deep_ocean": 0.3473307291666667,
+            "barnarda_c_dunes": 0.050211588541666664,
+            "barnarda_c_forest": 0.055989583333333336,
+            "barnarda_c_frozen_ocean": 8.138020833333333e-05,
+            "barnarda_c_jungle": 0.10465494791666667,
+            "barnarda_c_mountains_100": 0.088134765625,
+            "barnarda_c_mountains_100_inner": 0.06461588541666667,
+            "barnarda_c_mountains_180": 0.044270833333333336,
+            "barnarda_c_ocean": 0.0205078125,
+            "barnarda_c_plains": 0.059244791666666664,
+            "barnarda_c_river": 0.015462239583333334,
+            "barnarda_c_snow_plains": 0.043375651041666664,
+            "barnarda_c_swampland": 0.09586588541666667
+          }
+        },
+        "new": {
+          "mean": 68.86629231770833,
+          "min": 31,
+          "max": 165,
+          "quartiles": [
+            35.0,
+            66.0,
+            86.0
+          ],
+          "p95": 136.0,
+          "slopes": {
+            "mean": 1.9540757275132274,
+            "min": 0,
+            "max": 29,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 8.0
+          },
+          "biomes": {
+            "barnarda_c_beach": 0.01025390625,
+            "barnarda_c_deep_ocean": 0.3473307291666667,
+            "barnarda_c_dunes": 0.050211588541666664,
+            "barnarda_c_forest": 0.055989583333333336,
+            "barnarda_c_frozen_ocean": 8.138020833333333e-05,
+            "barnarda_c_jungle": 0.10465494791666667,
+            "barnarda_c_mountains_100": 0.088134765625,
+            "barnarda_c_mountains_100_inner": 0.06461588541666667,
+            "barnarda_c_mountains_180": 0.044270833333333336,
+            "barnarda_c_ocean": 0.0205078125,
+            "barnarda_c_plains": 0.059244791666666664,
+            "barnarda_c_river": 0.015462239583333334,
+            "barnarda_c_snow_plains": 0.043375651041666664,
+            "barnarda_c_swampland": 0.09586588541666667
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 68.86629231770833,
+            "min": 31,
+            "max": 165,
+            "quartiles": [
+              35.0,
+              66.0,
+              86.0
+            ],
+            "p95": 136.0,
+            "slopes": {
+              "mean": 1.9540757275132274,
+              "min": 0,
+              "max": 29,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 8.0
+            },
+            "biomes": {
+              "barnarda_c_beach": 0.01025390625,
+              "barnarda_c_deep_ocean": 0.3473307291666667,
+              "barnarda_c_dunes": 0.050211588541666664,
+              "barnarda_c_forest": 0.055989583333333336,
+              "barnarda_c_frozen_ocean": 8.138020833333333e-05,
+              "barnarda_c_jungle": 0.10465494791666667,
+              "barnarda_c_mountains_100": 0.088134765625,
+              "barnarda_c_mountains_100_inner": 0.06461588541666667,
+              "barnarda_c_mountains_180": 0.044270833333333336,
+              "barnarda_c_ocean": 0.0205078125,
+              "barnarda_c_plains": 0.059244791666666664,
+              "barnarda_c_river": 0.015462239583333334,
+              "barnarda_c_snow_plains": 0.043375651041666664,
+              "barnarda_c_swampland": 0.09586588541666667
+            }
+          },
+          "new": {
+            "mean": 68.86629231770833,
+            "min": 31,
+            "max": 165,
+            "quartiles": [
+              35.0,
+              66.0,
+              86.0
+            ],
+            "p95": 136.0,
+            "slopes": {
+              "mean": 1.9540757275132274,
+              "min": 0,
+              "max": 29,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 8.0
+            },
+            "biomes": {
+              "barnarda_c_beach": 0.01025390625,
+              "barnarda_c_deep_ocean": 0.3473307291666667,
+              "barnarda_c_dunes": 0.050211588541666664,
+              "barnarda_c_forest": 0.055989583333333336,
+              "barnarda_c_frozen_ocean": 8.138020833333333e-05,
+              "barnarda_c_jungle": 0.10465494791666667,
+              "barnarda_c_mountains_100": 0.088134765625,
+              "barnarda_c_mountains_100_inner": 0.06461588541666667,
+              "barnarda_c_mountains_180": 0.044270833333333336,
+              "barnarda_c_ocean": 0.0205078125,
+              "barnarda_c_plains": 0.059244791666666664,
+              "barnarda_c_river": 0.015462239583333334,
+              "barnarda_c_snow_plains": 0.043375651041666664,
+              "barnarda_c_swampland": 0.09586588541666667
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
     }
   ]
 }
