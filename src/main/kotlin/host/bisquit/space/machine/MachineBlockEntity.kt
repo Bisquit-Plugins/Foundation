@@ -113,6 +113,8 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     protected open fun inventoryChanged(slot: Int) {}
 
+    open fun insertionOrder(stack: net.minecraft.world.item.ItemStack) = inventory?.rules?.indices?.toList().orEmpty()
+
     /** One saved fluid tank. [fluidInputs] and [fluidOutputs] expose it relative to [facing]. */
     protected fun tank(capacity: Int, accepts: (FluidStack) -> Boolean = { true }) =
         MachineTank(capacity, accepts, ::setChanged)
@@ -193,14 +195,17 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected fun discharge(slot: Int) {
         val buffer = energy ?: return
         val item = inventory?.get(slot)?.getCapability(Capabilities.EnergyStorage.ITEM) ?: return
-        buffer.receiveTiered(item.extractEnergy(buffer.receiveEnergy(buffer.maxReceive, true), false), false, (item as? TieredSource)?.energyTier ?: 1)
+        val received = buffer.receiveTiered(item.extractEnergy(buffer.receiveEnergy(buffer.maxReceive, true), false), false, (item as? TieredSource)?.energyTier ?: 1)
+        if (received > 0) setChanged()
     }
 
     /** Moves up to [rate] FE from this machine into the item in [slot]. */
     protected fun charge(slot: Int, rate: Int) {
         val buffer = energy ?: return
         val item = inventory?.get(slot)?.getCapability(Capabilities.EnergyStorage.ITEM) ?: return
-        buffer.stored -= item.receiveEnergy(minOf(rate, buffer.stored), false)
+        val charged = item.receiveEnergy(minOf(rate, buffer.stored), false)
+        buffer.stored -= charged
+        if (charged > 0) setChanged()
     }
 
     fun toggleDisabled() {

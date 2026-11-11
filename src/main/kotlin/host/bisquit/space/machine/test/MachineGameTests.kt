@@ -22,6 +22,37 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object MachineGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun storageShiftClickDrainsChargedBatteries(helper: GameTestHelper) {
+        helper.setBlock(ORIGIN, CoreMachines.ENERGY_STORAGE_MODULE.get())
+        val storage = helper.getBlockEntity<host.bisquit.space.machine.storage.EnergyStorageBlockEntity>(ORIGIN)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        val battery = ItemStack(CoreItems.BATTERY.get())
+        requireNotNull(battery.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.ITEM)).receiveEnergy(100, false)
+        player.inventory.setItem(9, battery)
+        val menu = host.bisquit.space.machine.storage.EnergyStorageMachines.MENU.open(0, player.inventory, storage)
+        menu.quickMoveStack(player, 2)
+        helper.assertTrue(storage.inventory[0].isEmpty && !storage.inventory[1].isEmpty, "Charged batteries must shift-click into the discharge slot")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun electricCompressorRejectsMismatchedOutput(helper: GameTestHelper) {
+        helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_COMPRESSOR.get())
+        val compressor = helper.getBlockEntity<host.bisquit.space.machine.compressor.ElectricCompressorBlockEntity>(ORIGIN)
+        compressor.energy.stored = compressor.energy.capacity
+        compressor.inventory[3] = ItemStack(Items.IRON_INGOT, 2)
+        compressor.inventory[7] = ItemStack(Items.IRON_INGOT, 2)
+        compressor.inventory[1] = ItemStack(Items.DIRT)
+        compressor.progress = compressor.processTime - 1
+        compressor.serverTick()
+        helper.assertTrue(compressor.progress == 0 && compressor.inventory[2].isEmpty && compressor.inventory[3].count == 2,
+            "A mismatched stack in either output must block the electric compressor")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun sneakWrenchMovesPowerSideAndSavesIt(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
         val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)

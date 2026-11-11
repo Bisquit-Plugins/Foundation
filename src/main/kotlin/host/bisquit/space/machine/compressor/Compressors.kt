@@ -173,7 +173,10 @@ class ElectricCompressorBlockEntity(pos: BlockPos, state: BlockState) : MachineB
         }
     }
 
-    private fun canCompress() = grid.result().let { result -> !result.isEmpty && OUTPUTS.any { inventory.fits(listOf(it), result) } }
+    private fun canCompress() = grid.result().let { result ->
+        !result.isEmpty && OUTPUTS.all { inventory[it].isEmpty || ItemStack.isSameItem(inventory[it], result) } &&
+            OUTPUTS.any { inventory.fits(listOf(it), result) }
+    }
 
     private companion object {
         val OUTPUTS = listOf(1, 2)

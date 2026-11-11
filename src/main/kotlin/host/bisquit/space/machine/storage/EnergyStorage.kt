@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.IntegerProperty
+import net.minecraft.world.item.ItemStack
+import net.neoforged.neoforge.capabilities.Capabilities
 import java.util.function.Supplier
 
 object EnergyStorageMachines : MachineFamily() {
@@ -52,6 +54,9 @@ class EnergyStorageBlockEntity(pos: BlockPos, state: BlockState, private val clu
     override val menuType = EnergyStorageMachines.MENU
 
     private var lastEnergy = 0
+
+    override fun insertionOrder(stack: ItemStack) =
+        if ((stack.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored ?: 0) > 0) listOf(1, 0) else listOf(0, 1)
 
     override fun tick() {
         val now = energy.stored

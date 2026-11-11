@@ -5,6 +5,7 @@ import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.MachineFamily
+import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.inputSlot
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
@@ -31,7 +32,7 @@ object Generators : MachineFamily() {
 class CoalGeneratorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(Generators.COAL_GENERATOR.get(), pos, state) {
     override val energy = EnergyBuffer(gj(16000), gj(MAX_HEAT - MIN_HEAT))
     override val energyOutput = Face.LEFT
-    override val inventory = slots(inputSlot { burnTime(it) > 0 })
+    override val inventory = slots(MachineSlot({ burnTime(it) > 0 }, extract = true))
     override val menuType = Generators.COAL_GENERATOR_MENU
 
     /** Hull heat in 1.12 gJ per tick. */
