@@ -56,6 +56,10 @@ object BeamGameTests {
         host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
             host.bisquit.space.beam.BeamActionPayload(turret.blockPos, host.bisquit.space.beam.BeamAction.ENTITY, "bisquitspace:nonexistent_attacker_entity"))
         helper.assertTrue(turret.entities.isEmpty(), "Unknown entity ids must not enter saved target lists")
+        repeat(256) { turret.players.add("Target$it") }
+        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
+            host.bisquit.space.beam.BeamActionPayload(turret.blockPos, host.bisquit.space.beam.BeamAction.PLAYER, "OneMoreTarget"))
+        helper.assertTrue(turret.players.size == 256 && "OneMoreTarget" !in turret.players, "Packets must not grow target lists beyond their bound")
         helper.setBlock(pos, Blocks.AIR)
         val before = turret.targetMeteors
         host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
