@@ -3623,6 +3623,213 @@
       },
       "result": "fixed",
       "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
+    },
+    {
+      "body": "barnarda_c1",
+      "old_provider": "WorldProviderBarnarda_C1_WE",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 73.51611328125,
+          "min": 56,
+          "max": 159,
+          "quartiles": [
+            60.0,
+            62.0,
+            85.0
+          ],
+          "p95": 115.0,
+          "slopes": {
+            "mean": 0.8589616402116402,
+            "min": 0,
+            "max": 15,
+            "quartiles": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "p95": 3.0
+          },
+          "biomes": {
+            "barnarda_c1_highlands": 0.07454427083333333,
+            "barnarda_c1_hills": 0.060465494791666664,
+            "barnarda_c1_ice_mountains": 0.11287434895833333,
+            "barnarda_c1_lowlands": 0.650146484375,
+            "barnarda_c1_plains": 0.10196940104166667
+          }
+        },
+        "new": {
+          "mean": 79.80232747395833,
+          "min": 55,
+          "max": 152,
+          "quartiles": [
+            62.0,
+            73.0,
+            95.0
+          ],
+          "p95": 124.0,
+          "slopes": {
+            "mean": 1.1377314814814814,
+            "min": 0,
+            "max": 13,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 4.0
+          },
+          "biomes": {
+            "barnarda_c1_highlands": 0.11246744791666667,
+            "barnarda_c1_hills": 0.09554036458333333,
+            "barnarda_c1_ice_mountains": 0.15836588541666666,
+            "barnarda_c1_lowlands": 0.443115234375,
+            "barnarda_c1_plains": 0.19051106770833334
+          }
+        },
+        "mean_absolute_difference": 19.087646484375,
+        "largest_difference": 88,
+        "differing_columns": 11705,
+        "biome_agreement": 0.3638509114583333,
+        "largest_biome_share_difference": 0.20703125
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 73.51611328125,
+          "min": 56,
+          "max": 159,
+          "quartiles": [
+            60.0,
+            62.0,
+            85.0
+          ],
+          "p95": 115.0,
+          "slopes": {
+            "mean": 0.8589616402116402,
+            "min": 0,
+            "max": 15,
+            "quartiles": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "p95": 3.0
+          },
+          "biomes": {
+            "barnarda_c1_highlands": 0.07454427083333333,
+            "barnarda_c1_hills": 0.060465494791666664,
+            "barnarda_c1_ice_mountains": 0.11287434895833333,
+            "barnarda_c1_lowlands": 0.650146484375,
+            "barnarda_c1_plains": 0.10196940104166667
+          }
+        },
+        "new": {
+          "mean": 73.51611328125,
+          "min": 56,
+          "max": 159,
+          "quartiles": [
+            60.0,
+            62.0,
+            85.0
+          ],
+          "p95": 115.0,
+          "slopes": {
+            "mean": 0.8589616402116402,
+            "min": 0,
+            "max": 15,
+            "quartiles": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "p95": 3.0
+          },
+          "biomes": {
+            "barnarda_c1_highlands": 0.07454427083333333,
+            "barnarda_c1_hills": 0.060465494791666664,
+            "barnarda_c1_ice_mountains": 0.11287434895833333,
+            "barnarda_c1_lowlands": 0.650146484375,
+            "barnarda_c1_plains": 0.10196940104166667
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 78.10286458333333,
+            "min": 68,
+            "max": 159,
+            "quartiles": [
+              68.0,
+              68.0,
+              85.0
+            ],
+            "p95": 115.0,
+            "slopes": {
+              "mean": 0.6333085317460317,
+              "min": 0,
+              "max": 15,
+              "quartiles": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "p95": 3.0
+            },
+            "biomes": {
+              "barnarda_c1_highlands": 0.07454427083333333,
+              "barnarda_c1_hills": 0.060465494791666664,
+              "barnarda_c1_ice_mountains": 0.11287434895833333,
+              "barnarda_c1_lowlands": 0.650146484375,
+              "barnarda_c1_plains": 0.10196940104166667
+            }
+          },
+          "new": {
+            "mean": 78.10286458333333,
+            "min": 68,
+            "max": 159,
+            "quartiles": [
+              68.0,
+              68.0,
+              85.0
+            ],
+            "p95": 115.0,
+            "slopes": {
+              "mean": 0.6333085317460317,
+              "min": 0,
+              "max": 15,
+              "quartiles": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "p95": 3.0
+            },
+            "biomes": {
+              "barnarda_c1_highlands": 0.07454427083333333,
+              "barnarda_c1_hills": 0.060465494791666664,
+              "barnarda_c1_ice_mountains": 0.11287434895833333,
+              "barnarda_c1_lowlands": 0.650146484375,
+              "barnarda_c1_plains": 0.10196940104166667
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
     }
   ]
 }
