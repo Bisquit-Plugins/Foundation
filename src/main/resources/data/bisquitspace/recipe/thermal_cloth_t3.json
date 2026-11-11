@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:thermal_cloth_t3",
+    "count": 1
+  },
+  "pattern": [
+    "XZX",
+    "CYC",
+    "XZX"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:dolomite_meal"
+    },
+    "Y": {
+      "type": "neoforge:components",
+      "items": "bisquitspace:liquid_nitrogen_canister",
+      "components": {
+        "bisquitspace:canister_contents": {
+          "id": "bisquitspace:liquid_nitrogen",
+          "amount": 1000
+        }
+      },
+      "strict": false
+    },
+    "Z": {
+      "item": "bisquitspace:volcanic_stone"
+    },
+    "C": {
+      "item": "bisquitspace:thermal_fabric"
+    }
+  }
+}

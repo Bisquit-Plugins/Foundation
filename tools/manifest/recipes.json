@@ -136,29 +136,29 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/basic_item_15.json",
     "kind": "shapeless",
     "result": "galacticraftcore:basic_item:15",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:basic_item:15"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/dehydrated_apple_2.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/basic_item_16.json",
     "kind": "shapeless",
     "result": "galacticraftcore:basic_item:16",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:basic_item:16"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/dehydrated_carrot_2.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/basic_item_17.json",
     "kind": "shapeless",
     "result": "galacticraftcore:basic_item:17",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:basic_item:17"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/dehydrated_melon_2.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/basic_item_18.json",
     "kind": "shapeless",
     "result": "galacticraftcore:basic_item:18",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:basic_item:18"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/dehydrated_potato_2.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/basic_item_19.json",
@@ -206,8 +206,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/battery.json",
     "kind": "shaped",
     "result": "galacticraftcore:battery:100",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:battery:100"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/battery.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/buggymat_0.json",
@@ -367,8 +367,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/emergency_box_1.json",
     "kind": "shapeless",
     "result": "galacticraftcore:emergency_box:1",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:emergency_box:1"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/emergency_post_2.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/enclosed_1.json",
@@ -409,8 +409,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/engine_1.json",
     "kind": "shaped",
     "result": "galacticraftcore:engine:1",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:fuel_canister_partial:1"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/tier_1_booster.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/flag.json",
@@ -584,8 +584,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/machine2_8.json",
     "kind": "shaped",
     "result": "galacticraftcore:machine2:8",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:oxygen_tank_heavy_full:2700"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/oxygen_storage_module.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/machine3_0.json",
@@ -619,8 +619,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/machine_tiered_0.json",
     "kind": "shaped",
     "result": "galacticraftcore:machine_tiered:0",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:battery:100"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/energy_storage_module.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/machine_tiered_12.json",
@@ -696,8 +696,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/oil_canister_partial_1001.json",
     "kind": "shaped",
     "result": "galacticraftcore:oil_canister_partial:1001",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:oil_canister_partial:1001"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/oil_canister.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/oxygen_compressor_0.json",
@@ -745,22 +745,22 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/oxygen_tank_heavy_full.json",
     "kind": "shaped",
     "result": "galacticraftcore:oxygen_tank_heavy_full:2700",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:oxygen_tank_heavy_full:2700"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/heavy_oxygen_tank.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/oxygen_tank_light_full.json",
     "kind": "shaped",
     "result": "galacticraftcore:oxygen_tank_light_full:900",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:oxygen_tank_light_full:900"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/light_oxygen_tank.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/oxygen_tank_med_full.json",
     "kind": "shaped",
     "result": "galacticraftcore:oxygen_tank_med_full:1800",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:oxygen_tank_med_full:1800"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/medium_oxygen_tank.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/panel_lighting_0.json",
@@ -1053,8 +1053,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/space_glass_clear_1.json",
     "kind": "shaped",
     "result": "galacticraftcore:space_glass_clear:1",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:space_glass_clear:1"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/tin_clear_vacuum_glass.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/space_glass_strong_0.json",
@@ -1067,8 +1067,8 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/space_glass_strong_1.json",
     "kind": "shaped",
     "result": "galacticraftcore:space_glass_strong:1",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:space_glass_strong:1"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/tin_strong_vacuum_glass.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/space_glass_vanilla_0.json",
@@ -1081,15 +1081,15 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/space_glass_vanilla_1.json",
     "kind": "shaped",
     "result": "galacticraftcore:space_glass_vanilla:1",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:space_glass_vanilla:1"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/tin_vacuum_glass.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/spin_thruster.json",
     "kind": "shaped",
     "result": "galacticraftcore:spin_thruster:0",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:fuel_canister_partial:1"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/spin_thruster.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/standard_wrench.json",
@@ -1564,22 +1564,22 @@
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/mars_machine_t2_0.json",
     "kind": "shaped",
     "result": "galacticraftplanets:mars_machine_t2:0",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:oxygen_tank_heavy_full:2700, galacticraftcore:oxygen_tank_med_full:1800"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/gas_liquefier.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/mars_machine_t2_4.json",
     "kind": "shaped",
     "result": "galacticraftplanets:mars_machine_t2:4",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:oxygen_tank_heavy_full:2700"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/methane_synthesizer.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/mars_machine_t2_8.json",
     "kind": "shaped",
     "result": "galacticraftplanets:mars_machine_t2:8",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:oxygen_tank_heavy_full:2700"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/water_electrolyzer.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/mars_stairs_brick.json",
@@ -2065,22 +2065,22 @@
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java:164 (RecipeManagerAsteroids.addUniversalRecipes)",
     "kind": "shapeless",
     "result": "galacticraftcore:oxygen_tank_heavy_full:0",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:oxygen_tank_heavy_full:2700, galacticraftplanets:canister_partial_lox:751"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/heavy_oxygen_tank_2.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java:165 (RecipeManagerAsteroids.addUniversalRecipes)",
     "kind": "shapeless",
     "result": "galacticraftcore:oxygen_tank_med_full:0",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:oxygen_tank_med_full:1800, galacticraftplanets:canister_partial_lox:834"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/medium_oxygen_tank_2.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java:166 (RecipeManagerAsteroids.addUniversalRecipes)",
     "kind": "shapeless",
     "result": "galacticraftcore:oxygen_tank_light_full:0",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:oxygen_tank_light_full:900, galacticraftplanets:canister_partial_lox:918"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/light_oxygen_tank_2.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/venus/recipe/RecipeManagerVenus.java:33 (RecipeManagerVenus.addUniversalRecipes)",
@@ -2905,8 +2905,8 @@
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:158 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:jetpack:200",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:fuel_canister_partial:1, galaxyspace:jetpack:200"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/jetpack.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:161 (CraftingRecipesOverworld.addItemRecipes)",
@@ -2968,57 +2968,57 @@
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:171 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:space_suit_light_head:0",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:advanced_battery:100"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/space_suit_light_head.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:172 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:space_suit_light_chest:0",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:advanced_battery:100"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/space_suit_light_chest.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:173 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:space_suit_light_legs:0",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:advanced_battery:100"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/space_suit_light_legs.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:174 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:space_suit_light_feet:0",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:advanced_battery:100"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/space_suit_light_feet.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:190 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:advanced_battery:100",
-    "status": "skipped",
-    "reason": "No new id: galacticraftcore:battery:100, galaxyspace:advanced_battery:100"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/advanced_battery.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:191 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:modern_battery:100",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:advanced_battery:100, galaxyspace:modern_battery:100"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/modern_battery.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:192 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:extra_battery:100",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:extra_battery:100, galaxyspace:modern_battery:100"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/extra_battery.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:193 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:ultimate_battery:100",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:extra_battery:100, galaxyspace:ultimate_battery:100"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/ultimate_battery.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:196 (CraftingRecipesOverworld.addItemRecipes)",
@@ -3059,22 +3059,22 @@
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:202 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:oxygen_tank_4:3500",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:oxygen_tank_4:3500"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/oxygen_tank_4.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:203 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:oxygen_tank_5:4000",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:oxygen_tank_5:4000"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/oxygen_tank_5.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:204 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:oxygen_tank_6:4500",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:oxygen_tank_6:4500"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/oxygen_tank_6.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:206 (CraftingRecipesOverworld.addItemRecipes)",
@@ -3101,8 +3101,8 @@
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:210 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:upgrades:2",
-    "status": "skipped",
-    "reason": "No new id: galacticraftplanets:canister_partial_ln2:1"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/module_speed.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:211 (CraftingRecipesOverworld.addItemRecipes)",
@@ -3115,8 +3115,8 @@
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:213 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:gs_basic:21",
-    "status": "skipped",
-    "reason": "No new id: galacticraftplanets:canister_partial_ln2:1"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/thermal_cloth_t3.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:214 (CraftingRecipesOverworld.addItemRecipes)",
@@ -3143,8 +3143,8 @@
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:219 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:gs_basic:20",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:space_suit_chest:200, galaxyspace:space_suit_feet:200, galaxyspace:space_suit_head:200, galaxyspace:space_suit_legs:200"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/advanced_emergency_kit.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:220 (CraftingRecipesOverworld.addItemRecipes)",
@@ -3234,8 +3234,8 @@
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:235 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:gas_extractor:100",
-    "status": "skipped",
-    "reason": "No new id: galaxyspace:gas_extractor:100"
+    "status": "converted",
+    "file": "src/main/resources/data/bisquitspace/recipe/gas_extractor.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:241 (CraftingRecipesOverworld.addBlockSmelting)",

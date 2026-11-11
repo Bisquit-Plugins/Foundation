@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:ultimate_battery",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 100
+    }
+  },
+  "pattern": [
+    "RTR",
+    "TYT",
+    "TCT"
+  ],
+  "key": {
+    "T": {
+      "item": "bisquitspace:heavy_duty_plate_tier_4"
+    },
+    "R": {
+      "type": "neoforge:components",
+      "items": "bisquitspace:extra_battery",
+      "components": {
+        "minecraft:damage": 100
+      },
+      "strict": false
+    },
+    "C": {
+      "item": "minecraft:redstone"
+    },
+    "Y": {
+      "item": "bisquitspace:unknow_crystal"
+    }
+  }
+}

@@ -1,6 +1,9 @@
 package host.bisquit.space.fluid
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.player.GearSlot
+import host.bisquit.space.player.PlayerFeature
+import host.bisquit.space.survival.Protection
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.particles.ParticleTypes
@@ -38,7 +41,13 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
             FluidEffect.CRYOGENIC -> if (entity is LivingEntity) entity.hurt(level.damageSources().generic(), 0.5f)
             FluidEffect.NATURAL_GAS -> if (entity is Player && !entity.isCreative) {
                 if (!entity.hasEffect(MobEffects.BLINDNESS)) entity.addEffect(MobEffectInstance(MobEffects.BLINDNESS, 100, 4))
-                if (!entity.hasEffect(MobEffects.POISON)) entity.addEffect(MobEffectInstance(MobEffects.POISON, 100, 4))
+                val gear = entity.getData(PlayerFeature.gear)
+                val tank = listOf(GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK).map { gear[it] }.firstOrNull(Protection::hasOxygen)
+                if (tank == null) {
+                    if (!entity.hasEffect(MobEffects.POISON)) entity.addEffect(MobEffectInstance(MobEffects.POISON, 100, 4))
+                } else if (entity.tickCount % 10 == 0 && !tank.`is`(Protection.INFINITE_OXYGEN)) {
+                    tank.damageValue += 1
+                }
             }
             FluidEffect.SLUDGE -> spawnSludgeling(level, pos, entity)
             else -> Unit

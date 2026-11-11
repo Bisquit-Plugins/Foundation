@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:spin_thruster",
+    "count": 1
+  },
+  "pattern": [
+    "   ",
+    "YWZ",
+    "PXP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "tag": "bisquitspace:wafer_advanced"
+    },
+    "X": {
+      "item": "bisquitspace:meteoric_iron_ingot"
+    },
+    "Y": {
+      "type": "neoforge:components",
+      "items": "bisquitspace:fuel_canister",
+      "components": {
+        "bisquitspace:canister_contents": {
+          "id": "bisquitspace:fuel",
+          "amount": 1000
+        }
+      },
+      "strict": false
+    },
+    "Z": {
+      "item": "bisquitspace:tier_1_rocket_engine"
+    }
+  }
+}

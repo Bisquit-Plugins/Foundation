@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:tier_1_booster",
+    "count": 1
+  },
+  "pattern": [
+    "ZYZ",
+    "ZWZ",
+    "XVX"
+  ],
+  "key": {
+    "V": {
+      "item": "bisquitspace:oxygen_vent"
+    },
+    "W": {
+      "type": "neoforge:components",
+      "items": "bisquitspace:fuel_canister",
+      "components": {
+        "bisquitspace:canister_contents": {
+          "id": "bisquitspace:fuel",
+          "amount": 1000
+        }
+      },
+      "strict": false
+    },
+    "X": {
+      "item": "bisquitspace:heavy_plating"
+    },
+    "Y": {
+      "item": "minecraft:yellow_wool"
+    },
+    "Z": {
+      "item": "bisquitspace:compressed_meteoric_iron"
+    }
+  }
+}

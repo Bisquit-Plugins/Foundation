@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:battery",
+    "count": 2,
+    "components": {
+      "!bisquitspace:energy": {}
+    }
+  },
+  "pattern": [
+    " T ",
+    "TRT",
+    "TCT"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "C": {
+      "item": "minecraft:coal"
+    },
+    "T": {
+      "tag": "c:plates/tin"
+    }
+  }
+}

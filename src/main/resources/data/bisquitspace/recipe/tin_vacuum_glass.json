@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "bisquitspace:tin_vacuum_glass",
+    "count": 5
+  },
+  "pattern": [
+    "YXY",
+    "XXX",
+    "YXY"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:vacuum_glass"
+    },
+    "Y": {
+      "item": "bisquitspace:tin_decoration_block_2"
+    }
+  }
+}
