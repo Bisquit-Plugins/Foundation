@@ -67,6 +67,7 @@ class GhastBoss(type: EntityType<out GhastBoss>, level: Level) :
         val direction = Vec3(victim.x, victim.y + victim.bbHeight / 2, victim.z).subtract(origin)
         val aim = direction.add(random.nextGaussian() * 0.4, random.nextGaussian() * 0.4, random.nextGaussian() * 0.4)
         val fireball = LargeFireball(level(), this, aim, 2)
+        prepareBossFireball(fireball, aim)
         fireball.setPos(origin)
         level().addFreshEntity(fireball)
         if (random.nextInt(6) == 0) target = null

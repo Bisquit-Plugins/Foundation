@@ -10,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.monster.Creeper
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.projectile.Fireball
+import net.minecraft.world.entity.projectile.LargeFireball
 import net.minecraft.world.entity.projectile.Projectile
 import net.minecraft.world.entity.projectile.ProjectileDeflection
 import net.minecraft.world.entity.projectile.ProjectileUtil
@@ -21,6 +22,28 @@ import net.minecraft.world.phys.EntityHitResult
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.EventHooks
+import net.neoforged.neoforge.event.tick.EntityTickEvent
+
+internal fun prepareBossFireball(fireball: LargeFireball, direction: Vec3) {
+    val acceleration = direction.normalize().scale(0.1)
+    fireball.persistentData.putDouble("bisquitspace:launch_x", acceleration.x)
+    fireball.persistentData.putDouble("bisquitspace:launch_y", acceleration.y)
+    fireball.persistentData.putDouble("bisquitspace:launch_z", acceleration.z)
+    fireball.deltaMovement = Vec3.ZERO
+}
+
+internal fun finishBossFireballLaunch(event: EntityTickEvent.Post) {
+    val fireball = event.entity as? LargeFireball ?: return
+    val tag = fireball.persistentData
+    if (!tag.contains("bisquitspace:launch_x")) return
+    if (!fireball.isRemoved && fireball.deltaMovement == Vec3.ZERO) {
+        fireball.deltaMovement = Vec3(tag.getDouble("bisquitspace:launch_x"), tag.getDouble("bisquitspace:launch_y"),
+            tag.getDouble("bisquitspace:launch_z")).scale(if (fireball.isInWater) 0.8f.toDouble() else 0.95f.toDouble())
+    }
+    tag.remove("bisquitspace:launch_x")
+    tag.remove("bisquitspace:launch_y")
+    tag.remove("bisquitspace:launch_z")
+}
 
 class TntProjectile(type: EntityType<out TntProjectile>, level: Level) : Fireball(type, level) {
     private var acceleration: Vec3? = null

@@ -31,6 +31,22 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object BossGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun ghastFireballLaunchSurvivesReload(helper: GameTestHelper) {
+        val fireball = net.minecraft.world.entity.projectile.LargeFireball(EntityType.FIREBALL, helper.level)
+        val origin = helper.absoluteVec(Vec3(4.0, 10.0, 4.0))
+        fireball.setPos(origin)
+        prepareBossFireball(fireball, Vec3(1.0, 0.0, 0.0))
+        val restored = net.minecraft.world.entity.projectile.LargeFireball(EntityType.FIREBALL, helper.level)
+        restored.load(fireball.saveWithoutId(CompoundTag()))
+        restored.tick()
+        finishBossFireballLaunch(net.neoforged.neoforge.event.tick.EntityTickEvent.Post(restored))
+        helper.assertTrue(restored.position() == origin && kotlin.math.abs(restored.deltaMovement.x - 0.095) < 1e-6,
+            "A reloaded boss fireball must accelerate from rest without advancing on its first tick")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun tntLaunchStartsAtRestAndPreservesAcceleration(helper: GameTestHelper) {
         val projectile = helper.spawn(BossFeature.TNT.get(), Vec3(4.0, 10.0, 4.0))
         projectile.launch(Vec3(8.0, 1.0, 0.0))

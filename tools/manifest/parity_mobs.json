@@ -228,7 +228,7 @@
       "GalaxySpace"
     ],
     "result": "fixed",
-    "notes": "Queen now has the full arthropod tag. Compared boss sizes, fire immunity, attributes, minion/projectile types and skeleton dismount prevention."
+    "notes": "Queen now has the full arthropod tag. Compared boss sizes, fire immunity, attributes, minion/projectile types and skeleton dismount prevention. Registered the server tick hook that starts persisted ghast fireballs accelerating after their stationary first tick."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/boss/BossGoals.kt",
@@ -299,7 +299,7 @@
       "EntityFlyBossBase"
     ],
     "result": "fixed",
-    "notes": "Restored every-attempt nearest-player acquisition and Gaussian fireball spread. Compared 300 health, follow 100, reflected fireball damage 5, fireball power 2, 10/20/-40 timer, 1/6 target reset and flight movement."
+    "notes": "Restored every-attempt nearest-player acquisition, Gaussian fireball spread and launch from rest. Launch acceleration survives saving before its first tick. Compared 300 health, follow 100, reflected fireball damage 5, fireball power 2, 10/20/-40 timer, 1/6 target reset and flight movement."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/boss/FlyingBoss.kt",
@@ -318,7 +318,7 @@
       "EntityWebShot"
     ],
     "result": "fixed",
-    "notes": "Restored TNT's Gaussian aim spread, stationary launch, fixed-direction acceleration, persisted acceleration and unattributed explosion. Compared direct damage 6/9/12, power 1, reflection, and web lifetime/effect/PvP rules."
+    "notes": "Restored TNT's Gaussian aim spread, stationary launch, fixed-direction acceleration, persisted acceleration and unattributed explosion. Compared direct damage 6/9/12, power 1, reflection, and web lifetime/effect/PvP rules. Added the persisted initial-acceleration hook for vanilla ghast fireballs."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/boss/client/BossClient.kt",
@@ -491,7 +491,7 @@
       "MixinEntityAlienVillager"
     ],
     "result": "open",
-    "notes": "Restored frequency-module gate and warning cooldown, empty-canister cost, trade reset/XP/regeneration and lightning conversion. Legacy VillageCollection home/reputation, aggressor tracking and door restriction have no modern counterpart. Exact fix requires recreating the removed village simulation in creature/AlienVillager.kt and world/settlement; a roof-seeking goal alone does not reproduce it."
+    "notes": "Restored frequency-module gate and warning cooldown, empty-canister cost, trade reset/XP/regeneration and lightning conversion. VillageCollection home/reputation, aggressor tracking and door restriction remain absent. Exact implementation in creature/AlienVillager.kt and world/settlement cannot be verified because the referenced 1.12 vanilla VillageCollection/MoveIndoors/RestrictOpenDoor sources are absent, and modern vanilla removed these APIs."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/creature/AstroWolf.kt",
