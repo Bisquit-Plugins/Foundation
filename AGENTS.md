@@ -126,6 +126,9 @@ class. `todo` lists what is still missing, from: `block_entity`, `menu`, `render
 - Comments only above a class or function whose use is not obvious. No line-by-line narration, no
   TODO comments (use the manifest's `todo`), no notes about the port.
 - Tests are game tests in `core/test` style, focused on behavior that can break. No smoke tests.
+  Each test runs in its own 16x16x16 box of air (`CoreGameTests.EMPTY`) beside other tests: keep everything a
+  test places or spawns within x and z 0..15 of its origin. A test may start ticking many ticks after its
+  entities were spawned, so never assert on an exact remaining duration or tick count since setup.
 
 ## Working rules
 
