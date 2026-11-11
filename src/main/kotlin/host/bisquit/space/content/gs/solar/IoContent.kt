@@ -19,6 +19,6 @@ object IoContent : ContentModule("gs_io") {
     val IO_FLOOR = block("io_floor", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val IO_DUNGEON_BRICKS = block("io_dungeon_bricks", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val IO_BRICKS = block("io_bricks", Properties.of().mapColor(MapColor.STONE).strength(1f, 1f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.DIAMOND)
-    val IO_TREASURE_CHEST = block("io_treasure_chest") { SolarTreasureChest(Properties.of().mapColor(MapColor.STONE).strength(100000f, 100000f).sound(SoundType.STONE).noOcclusion()) }
-    val IO_BOSS_SPAWNER = block("io_boss_spawner", tab = null, blockItem = null) { SolarBossSpawner(Properties.of().mapColor(MapColor.STONE).strength(1000000f, 200000f).sound(SoundType.STONE).noCollission().noOcclusion()) }.dropsNothing()
+    val IO_TREASURE_CHEST = block("io_treasure_chest") { host.bisquit.space.dungeon.DungeonChestBlock(host.bisquit.space.dungeon.DungeonTier.IO) }
+    val IO_BOSS_SPAWNER = block("io_boss_spawner", tab = null, blockItem = null) { host.bisquit.space.dungeon.DungeonSpawnerBlock(host.bisquit.space.dungeon.DungeonTier.IO) }.dropsNothing()
 }

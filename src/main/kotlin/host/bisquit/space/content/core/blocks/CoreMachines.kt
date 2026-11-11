@@ -63,7 +63,7 @@ object CoreMachines : ContentModule("core_machines") {
         )
     }.axe()
     val TIER_1_TREASURE_CHEST = block("tier_1_treasure_chest", Tab.MACHINES) {
-        ShapedFacingBlock(rock(100000f, 100000f).noOcclusion(), horizontalShapes(1.0, 0.0, 1.0, 15.0, 14.0, 15.0), facesAway = true)
+        host.bisquit.space.dungeon.DungeonChestBlock(host.bisquit.space.dungeon.DungeonTier.MOON)
     }.pickaxe()
 
     val OXYGEN_DETECTOR = block("oxygen_detector", Tab.MACHINES) { OxygenDetectorBlock(metal(1f, 1f)) }.pickaxe()

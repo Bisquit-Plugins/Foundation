@@ -56,7 +56,7 @@ object CoreTechnical : ContentModule("core_technical") {
         MultiblockPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 3600000f).sound(SoundType.METAL).noOcclusion())
     }.dropsNothing()
     val SPACE_STATION_BASE = block("space_station_base", tab = null, blockItem = null) { Block(unbreakable()) }.dropsNothing()
-    val BOSS_SPAWNER = block("boss_spawner", tab = null, blockItem = null) { Block(unbreakable().noCollission().noOcclusion()) }.dropsNothing()
+    val BOSS_SPAWNER = block("boss_spawner", tab = null, blockItem = null) { host.bisquit.space.dungeon.DungeonSpawnerBlock(host.bisquit.space.dungeon.DungeonTier.MOON) }.dropsNothing()
     val AIR_LOCK_SEAL = block("air_lock_seal", tab = null, blockItem = null) {
         AirLockSealBlock(Properties.of().mapColor(MapColor.METAL).strength(1000f, 1000f).sound(SoundType.METAL).noOcclusion())
     }.dropsNothing()

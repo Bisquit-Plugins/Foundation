@@ -15,7 +15,7 @@ object MarsBlocks : MarsBlockModule("mars_blocks") {
     val YELLOW_SLIMELING_EGG = marsBlock("yellow_slimeling_egg") { host.bisquit.space.creature.SlimelingEggBlock(0xffff00) }.pickaxe(ToolLevel.DIAMOND)
     val CREEPER_EGG = marsBlock("mars_creeper_egg") { CreeperEggBlock() }
     val TREASURE_CHEST = marsBlock("tier_2_treasure_chest") {
-        ShapedFacingBlock(Properties.of().mapColor(MapColor.STONE).strength(100000f).noOcclusion(), Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0))
+        host.bisquit.space.dungeon.DungeonChestBlock(host.bisquit.space.dungeon.DungeonTier.MARS)
     }
 
     private fun machine() = Properties.of().mapColor(MapColor.METAL).strength(1.8f).sound(SoundType.METAL)
@@ -25,5 +25,5 @@ object MarsBlocks : MarsBlockModule("mars_blocks") {
     val GAS_LIQUEFIER = marsBlock("gas_liquefier", Tab.MACHINES) { FacingBlock(machine()) }
     val METHANE_SYNTHESIZER = marsBlock("methane_synthesizer", Tab.MACHINES) { FacingBlock(machine()) }
     val ELECTROLYZER = marsBlock("water_electrolyzer", Tab.MACHINES) { FacingBlock(machine()) }
-    val BOSS_SPAWNER = marsBlock("mars_boss_spawner") { MarsBossSpawnerBlock() }.dropsNothing()
+    val BOSS_SPAWNER = marsBlock("mars_boss_spawner") { host.bisquit.space.dungeon.DungeonSpawnerBlock(host.bisquit.space.dungeon.DungeonTier.MARS) }.dropsNothing()
 }

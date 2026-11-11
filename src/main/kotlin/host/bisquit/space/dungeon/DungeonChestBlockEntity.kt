@@ -1,0 +1,109 @@
+package host.bisquit.space.dungeon
+
+import host.bisquit.space.core.registry.ModSounds
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.core.HolderLookup
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.chat.Component
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundSource
+import net.minecraft.world.WorldlyContainer
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.block.entity.ChestBlockEntity
+import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.loot.LootParams
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams
+import net.minecraft.world.phys.Vec3
+
+class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEntity(DungeonFeature.CHEST.get(), pos, state), WorldlyContainer {
+    val tier = (state.block as DungeonChestBlock).tier
+    var locked = true
+        private set
+    var lootPending = true
+        private set
+    private val warningTime = mutableMapOf<java.util.UUID, Long>()
+
+    override fun getDefaultName() = Component.translatable("container.bisquitspace.treasure_chest")
+    override fun canOpen(player: Player) = !locked && super.canOpen(player)
+    override fun stillValid(player: Player) = !locked && super.stillValid(player)
+    override fun startOpen(player: Player) { if (!locked) super<ChestBlockEntity>.startOpen(player) }
+    override fun removeItem(slot: Int, count: Int) = if (locked) ItemStack.EMPTY else super.removeItem(slot, count)
+    override fun removeItemNoUpdate(slot: Int) = if (locked) ItemStack.EMPTY else super.removeItemNoUpdate(slot)
+    override fun getSlotsForFace(side: Direction) = intArrayOf()
+    override fun canPlaceItemThroughFace(slot: Int, stack: ItemStack, side: Direction?) = false
+    override fun canTakeItemThroughFace(slot: Int, stack: ItemStack, side: Direction) = false
+
+    fun tryUnlock(player: Player, key: ItemStack): Boolean {
+        val server = level as? ServerLevel ?: return !locked
+        if (locked) {
+            if (player.isSpectator || !key.`is`(tier.key)) {
+                val lastWarning = warningTime[player.uuid]
+                if (lastWarning == null || server.gameTime - lastWarning >= 100) {
+                    player.displayClientMessage(Component.translatable("dungeon.bisquitspace.wrong_key", tier.number), true)
+                    warningTime[player.uuid] = server.gameTime
+                }
+                return false
+            }
+            if (!player.isCreative) key.shrink(1)
+            unlock(player)
+            server.playSound(null, worldPosition, ModSounds.PLAYER_UNLOCKCHEST.get(), SoundSource.PLAYERS, 1f, 1f)
+        }
+        return true
+    }
+
+    private fun unlock(player: Player) {
+        locked = false
+        fillLoot(player)
+        sync()
+    }
+
+    private fun fillLoot(player: Player) {
+        val server = level as? ServerLevel ?: return
+        if (!lootPending) return
+        lootPending = false
+        val params = LootParams.Builder(server).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition))
+            .withParameter(LootContextParams.THIS_ENTITY, player).withLuck(player.luck).create(LootContextParamSets.CHEST)
+        server.server.reloadableRegistries().getLootTable(tier.lootTable).fill(this, params, server.random.nextLong())
+        setChanged()
+    }
+
+    /** Each victory replaces the previous chest contents and requires another key. */
+    fun receiveTreasure(treasure: ItemStack) {
+        super.clearContent()
+        locked = true
+        lootPending = true
+        val random = level?.random ?: return
+        if (!treasure.isEmpty) setItem(random.nextInt(containerSize), treasure.copy())
+        sync()
+        level?.players()?.forEach { player ->
+            val menu = player.containerMenu as? net.minecraft.world.inventory.ChestMenu
+            val container = menu?.container
+            if (container === this || container is net.minecraft.world.CompoundContainer && container.contains(this)) player.closeContainer()
+        }
+    }
+
+    private fun sync() {
+        setChanged()
+        level?.sendBlockUpdated(worldPosition, blockState, blockState, 3)
+        level?.updateNeighbourForOutputSignal(worldPosition, blockState.block)
+    }
+
+    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.saveAdditional(tag, registries)
+        tag.putBoolean("DungeonLocked", locked)
+        tag.putBoolean("LootPending", lootPending)
+    }
+
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.loadAdditional(tag, registries)
+        locked = !tag.contains("DungeonLocked") || tag.getBoolean("DungeonLocked")
+        lootPending = !tag.contains("LootPending") || tag.getBoolean("LootPending")
+    }
+
+    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+}
