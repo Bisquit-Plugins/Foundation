@@ -124,23 +124,14 @@
       "source": "galaxyspace:treasure_t4",
       "meta": 0,
       "class": "BlockTier4TreasureChest",
-      "todo": [
-        "block_entity",
-        "menu",
-        "renderer",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "ceres_boss_spawner",
       "source": "galaxyspace:boss_spawner_ceres",
       "meta": 0,
       "class": "BlockBossSpawnerCeres",
-      "todo": [
-        "block_entity",
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "pluto_grunt_1",
@@ -401,23 +392,14 @@
       "source": "galaxyspace:treasure_t5",
       "meta": 0,
       "class": "BlockTier5TreasureChest",
-      "todo": [
-        "block_entity",
-        "menu",
-        "renderer",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "io_boss_spawner",
       "source": "galaxyspace:boss_spawner_io",
       "meta": 0,
       "class": "BlockBossSpawnerIo",
-      "todo": [
-        "block_entity",
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "europa_grunt",

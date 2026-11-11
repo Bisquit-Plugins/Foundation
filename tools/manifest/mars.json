@@ -127,12 +127,7 @@
       "source": "galacticraftplanets:treasure_t2",
       "meta": 0,
       "class": "BlockTier2TreasureChest",
-      "todo": [
-        "block_entity",
-        "menu",
-        "renderer",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "terraformer",
@@ -206,11 +201,7 @@
       "source": "galacticraftplanets:boss_spawner_mars",
       "meta": 0,
       "class": "BlockBossSpawnerMars",
-      "todo": [
-        "block_entity",
-        "entity",
-        "behavior"
-      ]
+      "todo": []
     }
   ],
   "items": [

@@ -737,12 +737,7 @@
       "source": "galacticraftcore:treasure_chest",
       "meta": 0,
       "class": "BlockTier1TreasureChest",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "oxygen_detector",
@@ -1052,10 +1047,7 @@
       "source": "galacticraftcore:boss_spawner",
       "meta": 0,
       "class": "BlockBossSpawner",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "air_lock_seal",

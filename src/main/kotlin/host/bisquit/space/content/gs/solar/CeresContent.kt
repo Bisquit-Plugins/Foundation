@@ -14,6 +14,6 @@ object CeresContent : ContentModule("gs_ceres") {
     val CERES_DUNGEON_TOP = block("ceres_dungeon_top", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val CERES_DUNGEON_FLOOR = block("ceres_dungeon_floor", Properties.of().mapColor(MapColor.STONE).strength(3f, 3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val CERES_BRICKS = block("ceres_bricks", Properties.of().mapColor(MapColor.STONE).strength(1f, 1f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.DIAMOND)
-    val CERES_TREASURE_CHEST = block("ceres_treasure_chest") { SolarTreasureChest(Properties.of().mapColor(MapColor.STONE).strength(100000f, 100000f).sound(SoundType.STONE).noOcclusion()) }
-    val CERES_BOSS_SPAWNER = block("ceres_boss_spawner", tab = null, blockItem = null) { SolarBossSpawner(Properties.of().mapColor(MapColor.STONE).strength(1000000f, 200000f).sound(SoundType.STONE).noCollission().noOcclusion()) }.dropsNothing()
+    val CERES_TREASURE_CHEST = block("ceres_treasure_chest") { host.bisquit.space.dungeon.DungeonChestBlock(host.bisquit.space.dungeon.DungeonTier.CERES) }
+    val CERES_BOSS_SPAWNER = block("ceres_boss_spawner", tab = null, blockItem = null) { host.bisquit.space.dungeon.DungeonSpawnerBlock(host.bisquit.space.dungeon.DungeonTier.CERES) }.dropsNothing()
 }
