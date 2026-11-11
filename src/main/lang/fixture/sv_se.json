@@ -1,0 +1,15 @@
+{
+  "block.bisquitspace.communications_dish": "Parabolantenn",
+  "block.bisquitspace.dense_ice": "Kompakt is",
+  "block.bisquitspace.fallen_meteor": "Meteorit",
+  "block.bisquitspace.mars_creeper_egg": "Smygarägg",
+  "block.bisquitspace.sealable_aluminum_wire": "Lufttätande aluminiumledning",
+  "block.bisquitspace.sealable_heavy_aluminum_wire": "Förstärkt lufttätande aluminiumledning",
+  "block.bisquitspace.unlit_torch": "Fackla",
+  "block.bisquitspace.unlit_torch_lit": "Fackla",
+  "block.bisquitspace.unlit_wall_torch": "Fackla",
+  "block.bisquitspace.unlit_wall_torch_lit": "Fackla",
+  "block.bisquitspace.walkway": "Gångbro",
+  "block.bisquitspace.walkway_pipe": "Gångbro (syrgasledning)",
+  "block.bisquitspace.walkway_wire": "Gångbro (elledning)"
+}

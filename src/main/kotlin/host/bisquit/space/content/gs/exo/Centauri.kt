@@ -25,7 +25,7 @@ object Centauri : ContentModule("gs_exo_centauri") {
     val DIAMOND_ORE = terrain("diamond_ore").dropsOre({ Items.DIAMOND })
     val ROCKY_SURFACE = terrain("rocky_surface")
     val MUSHROOM_SKIN = terrain("mushroom_skin")
-    val MUSHROOM_GEYSER = terrain("mushroom_geyser")
+    val MUSHROOM_GEYSER = block("proxima_b_mushroom_geyser") { host.bisquit.space.fixture.GeyserBlock(rockProperties(3f, 3f), host.bisquit.space.fixture.GeyserKind.MUSHROOM) }.pickaxe(ToolLevel.IRON)
     val MUD: BlockEntry<Block> = terrain("mud")
 
     val BURNT_LOG = block("proxima_b_log_1") { RotatedPillarBlock(logProperties()) }.log(ToolLevel.IRON)

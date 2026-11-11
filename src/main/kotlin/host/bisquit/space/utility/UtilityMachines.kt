@@ -183,7 +183,7 @@ class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(
 
         fun glassType(stack: ItemStack): Int? = (stack.item as? BlockItem)?.block?.let(::glassType)
         fun glassType(block: net.minecraft.world.level.block.Block): Int? {
-            if (block !is SpaceGlassBlock) return null
+            if (block !is SpaceGlassBlock && block !is host.bisquit.space.fixture.VacuumGlassBlock) return null
             return when {
                 "strong" in BuiltInRegistries.BLOCK.getKey(block).path -> 2
                 "clear" in BuiltInRegistries.BLOCK.getKey(block).path -> 1

@@ -99,15 +99,15 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     val MARS_COBBLESTONE_WALL = spaceBlock("mars_cobblestone_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe()
     val MARS_DUNGEON_BRICK_WALL = spaceBlock("mars_dungeon_brick_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.DIAMOND)
 
-    val VACUUM_GLASS = spaceBlock("vacuum_glass") { SpaceGlassBlock(vacuumGlass(0.3f, 1.8f)) }
-    val CLEAR_VACUUM_GLASS = spaceBlock("clear_vacuum_glass") { SpaceGlassBlock(vacuumGlass(0.3f, 1.8f)) }
-    val STRONG_VACUUM_GLASS = spaceBlock("strong_vacuum_glass") { SpaceGlassBlock(vacuumGlass(4f, 21f)) }
-    val TIN_VACUUM_GLASS = spaceBlock("tin_vacuum_glass") { SpaceGlassBlock(vacuumGlass(0.3f, 2.4f)) }
-    val TIN_CLEAR_VACUUM_GLASS = spaceBlock("tin_clear_vacuum_glass") { SpaceGlassBlock(vacuumGlass(0.3f, 2.4f)) }
-    val TIN_STRONG_VACUUM_GLASS = spaceBlock("tin_strong_vacuum_glass") { SpaceGlassBlock(vacuumGlass(4f, 21f)) }
+    val VACUUM_GLASS = spaceBlock("vacuum_glass") { host.bisquit.space.fixture.VacuumGlassBlock(vacuumGlass(0.3f, 1.8f)) }
+    val CLEAR_VACUUM_GLASS = spaceBlock("clear_vacuum_glass") { host.bisquit.space.fixture.VacuumGlassBlock(vacuumGlass(0.3f, 1.8f)) }
+    val STRONG_VACUUM_GLASS = spaceBlock("strong_vacuum_glass") { host.bisquit.space.fixture.VacuumGlassBlock(vacuumGlass(4f, 21f)) }
+    val TIN_VACUUM_GLASS = spaceBlock("tin_vacuum_glass") { host.bisquit.space.fixture.VacuumGlassBlock(vacuumGlass(0.3f, 2.4f)) }
+    val TIN_CLEAR_VACUUM_GLASS = spaceBlock("tin_clear_vacuum_glass") { host.bisquit.space.fixture.VacuumGlassBlock(vacuumGlass(0.3f, 2.4f)) }
+    val TIN_STRONG_VACUUM_GLASS = spaceBlock("tin_strong_vacuum_glass") { host.bisquit.space.fixture.VacuumGlassBlock(vacuumGlass(4f, 21f)) }
 
     val GRATING = spaceBlock("grating") {
-        GratingBlock(Properties.of().mapColor(MapColor.METAL).strength(0.5f, 3f).sound(SoundType.METAL).noOcclusion())
+        host.bisquit.space.fixture.GratingBlock(Properties.of().mapColor(MapColor.METAL).strength(0.5f, 3f).sound(SoundType.METAL).noOcclusion())
     }.pickaxe()
 
     val CONCEALED_REDSTONE = spaceBlock("concealed_redstone") { host.bisquit.space.utility.ConcealedRedstoneBlock(metal(1f, 3f)) }.pickaxe()
@@ -116,14 +116,14 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     }.pickaxe()
     val CONCEALED_DETECTOR = spaceBlock("concealed_detector") { host.bisquit.space.utility.PlayerDetectorBlock(metal(1f, 3f)) }.pickaxe().dropsNothing()
 
-    val FALLEN_METEOR = spaceBlock("fallen_meteor") { FallenMeteorBlock(rock(40f, 40f).noOcclusion()) }
+    val FALLEN_METEOR = spaceBlock("fallen_meteor") { host.bisquit.space.fixture.FallenMeteorBlock(rock(40f, 40f).noOcclusion()) }
         .pickaxe(ToolLevel.DIAMOND).dropsOre(foreignItem("raw_meteoric_iron"))
 
-    val SQUARE_LIGHTING_PANEL = spaceBlock("square_lighting_panel", lightingPanel(11)).pickaxe()
-    val SPOTLIGHT_LIGHTING_PANEL = spaceBlock("spotlight_lighting_panel", lightingPanel(7)).pickaxe()
-    val LINEAR_LIGHTING_PANEL = spaceBlock("linear_lighting_panel", lightingPanel(9)).pickaxe()
-    val DARK_LIGHTING_PANEL = spaceBlock("dark_lighting_panel", lightingPanel(2)).pickaxe()
-    val DARK_DIAGONAL_LIGHTING_PANEL = spaceBlock("dark_diagonal_lighting_panel", lightingPanel(2)).pickaxe()
+    val SQUARE_LIGHTING_PANEL = spaceBlock("square_lighting_panel", blockItem = { block, properties -> host.bisquit.space.fixture.LightingPanelItem(block, properties) }) { host.bisquit.space.fixture.LightingPanelBlock(lightingPanel(11), 11) }.pickaxe()
+    val SPOTLIGHT_LIGHTING_PANEL = spaceBlock("spotlight_lighting_panel", blockItem = { block, properties -> host.bisquit.space.fixture.LightingPanelItem(block, properties) }) { host.bisquit.space.fixture.LightingPanelBlock(lightingPanel(7), 7) }.pickaxe()
+    val LINEAR_LIGHTING_PANEL = spaceBlock("linear_lighting_panel", blockItem = { block, properties -> host.bisquit.space.fixture.LightingPanelItem(block, properties) }) { host.bisquit.space.fixture.LightingPanelBlock(lightingPanel(9), 9) }.pickaxe()
+    val DARK_LIGHTING_PANEL = spaceBlock("dark_lighting_panel", blockItem = { block, properties -> host.bisquit.space.fixture.LightingPanelItem(block, properties) }) { host.bisquit.space.fixture.LightingPanelBlock(lightingPanel(2), 2) }.pickaxe()
+    val DARK_DIAGONAL_LIGHTING_PANEL = spaceBlock("dark_diagonal_lighting_panel", blockItem = { block, properties -> host.bisquit.space.fixture.LightingPanelItem(block, properties) }) { host.bisquit.space.fixture.LightingPanelBlock(lightingPanel(2), 2) }.pickaxe()
 
     val GLOWSTONE_WALL_TORCH = spaceBlock("glowstone_wall_torch", tab = null, blockItem = null) {
         object : WallTorchBlock(ParticleTypes.FLAME, glowstoneTorch()) {

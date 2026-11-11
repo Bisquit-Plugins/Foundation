@@ -1,0 +1,15 @@
+{
+  "block.bisquitspace.communications_dish": "Komunikacijska Antena",
+  "block.bisquitspace.dense_ice": "Gusti Led",
+  "block.bisquitspace.fallen_meteor": "Meteor",
+  "block.bisquitspace.mars_creeper_egg": "Jaje Kripera",
+  "block.bisquitspace.sealable_aluminum_wire": "Aluminijska Žica",
+  "block.bisquitspace.sealable_heavy_aluminum_wire": "Snažnija Aluminijska Žica",
+  "block.bisquitspace.unlit_torch": "Baklja",
+  "block.bisquitspace.unlit_torch_lit": "Baklja",
+  "block.bisquitspace.unlit_wall_torch": "Baklja",
+  "block.bisquitspace.unlit_wall_torch_lit": "Baklja",
+  "block.bisquitspace.walkway": "Staza",
+  "block.bisquitspace.walkway_pipe": "Staza s Cijevima za Zrakom",
+  "block.bisquitspace.walkway_wire": "Staza s Cijevima za Strujom"
+}

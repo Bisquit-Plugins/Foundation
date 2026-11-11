@@ -68,20 +68,14 @@
       "source": "galacticraftplanets:walkway",
       "meta": 1,
       "class": "BlockWalkway",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "walkway_pipe",
       "source": "galacticraftplanets:walkway",
       "meta": 2,
       "class": "BlockWalkway",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "beam_reflector",
@@ -116,9 +110,7 @@
       "source": "galacticraftplanets:dense_ice",
       "meta": 0,
       "class": "BlockIceAsteroids",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "miner_base",

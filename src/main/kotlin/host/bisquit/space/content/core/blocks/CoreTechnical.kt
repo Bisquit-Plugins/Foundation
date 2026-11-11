@@ -30,20 +30,20 @@ object CoreTechnical : GalacticraftBlocks("core_technical") {
     val BRIGHT_AIR = spaceBlock("bright_air", tab = null, blockItem = null) { AirBlock(gas(15)) }.dropsNothing()
     val BRIGHT_BREATHABLE_AIR = spaceBlock("bright_breathable_air", tab = null, blockItem = null) { host.bisquit.space.oxygen.OxygenAirBlock(gas(15)) }.dropsNothing()
 
-    val UNLIT_WALL_TORCH = spaceBlock("unlit_wall_torch", tab = null, blockItem = null) { WallTorchBlock(ParticleTypes.SMOKE, torch(3)) }
+    val UNLIT_WALL_TORCH = spaceBlock("unlit_wall_torch", tab = null, blockItem = null) { host.bisquit.space.fixture.OxygenWallTorchBlock(false, torch(3)) }
         .dropsOther(Supplier { UNLIT_TORCH_LIT.get() })
-    val UNLIT_WALL_TORCH_LIT = spaceBlock("unlit_wall_torch_lit", tab = null, blockItem = null) { WallTorchBlock(ParticleTypes.FLAME, torch(14)) }
+    val UNLIT_WALL_TORCH_LIT = spaceBlock("unlit_wall_torch_lit", tab = null, blockItem = null) { host.bisquit.space.fixture.OxygenWallTorchBlock(true, torch(14)) }
         .dropsOther(Supplier { UNLIT_TORCH_LIT.get() })
     val UNLIT_TORCH = spaceBlock(
         "unlit_torch",
         tab = null,
         blockItem = { block, properties -> StandingAndWallBlockItem(block, UNLIT_WALL_TORCH.get(), properties, Direction.DOWN) },
-    ) { TorchBlock(ParticleTypes.SMOKE, torch(3)) }.dropsOther(Supplier { UNLIT_TORCH_LIT.get() })
+    ) { host.bisquit.space.fixture.OxygenTorchBlock(false, torch(3)) }.dropsOther(Supplier { UNLIT_TORCH_LIT.get() })
     val UNLIT_TORCH_LIT: BlockEntry<TorchBlock> = spaceBlock(
         "unlit_torch_lit",
         tab = null,
         blockItem = { block, properties -> StandingAndWallBlockItem(block, UNLIT_WALL_TORCH_LIT.get(), properties, Direction.DOWN) },
-    ) { TorchBlock(ParticleTypes.FLAME, torch(14)) }
+    ) { host.bisquit.space.fixture.OxygenTorchBlock(true, torch(14)) }
 
     val LANDING_PAD_FULL = spaceBlock("landing_pad_full", tab = null, blockItem = null) {
         host.bisquit.space.rocket.LandingPadFullBlock(host.bisquit.space.rocket.PadKind.STANDARD, metal(1f, 6f).noOcclusion())

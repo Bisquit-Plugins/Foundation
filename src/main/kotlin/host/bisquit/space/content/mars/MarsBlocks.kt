@@ -13,7 +13,7 @@ object MarsBlocks : MarsBlockModule("mars_blocks") {
     val RED_SLIMELING_EGG = marsBlock("red_slimeling_egg") { host.bisquit.space.creature.SlimelingEggBlock(0xff0000) }.pickaxe(ToolLevel.DIAMOND)
     val BLUE_SLIMELING_EGG = marsBlock("blue_slimeling_egg") { host.bisquit.space.creature.SlimelingEggBlock(0x0000ff) }.pickaxe(ToolLevel.DIAMOND)
     val YELLOW_SLIMELING_EGG = marsBlock("yellow_slimeling_egg") { host.bisquit.space.creature.SlimelingEggBlock(0xffff00) }.pickaxe(ToolLevel.DIAMOND)
-    val CREEPER_EGG = marsBlock("mars_creeper_egg") { CreeperEggBlock() }
+    val CREEPER_EGG = marsBlock("mars_creeper_egg") { host.bisquit.space.fixture.CreeperEggBlock() }
     val TREASURE_CHEST = marsBlock("tier_2_treasure_chest") {
         host.bisquit.space.dungeon.DungeonChestBlock(host.bisquit.space.dungeon.DungeonTier.MARS)
     }

@@ -33,7 +33,7 @@ import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
 
-class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val enclosed: Boolean = false) : PipeBlock(0.15f, properties), EntityBlock {
+open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val enclosed: Boolean = false) : PipeBlock(0.15f, properties), EntityBlock {
     init {
         registerDefaultState(PROPERTY_BY_DIRECTION.values.fold(stateDefinition.any().setValue(COLOR, PipeColor.NONE)) { state, side -> state.setValue(side, false) })
     }

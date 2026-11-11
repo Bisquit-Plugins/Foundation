@@ -344,20 +344,14 @@
       "source": "galaxyspace:ioblocks",
       "meta": 6,
       "class": "IoBlocks",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "io_sulfur_geyser",
       "source": "galaxyspace:ioblocks",
       "meta": 7,
       "class": "IoBlocks",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "io_top",
@@ -457,20 +451,14 @@
       "source": "galaxyspace:europa_geyser",
       "meta": 0,
       "class": "EuropaBlockGeyser",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "europa_uwgeyser",
       "source": "galaxyspace:europa_uwgeyser",
       "meta": 0,
       "class": "EuropaBlockUWGeyser",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "ganymede_grunt",
@@ -542,10 +530,7 @@
       "source": "galaxyspace:enceladus_crystal",
       "meta": 0,
       "class": "EnceladusCrystal",
-      "todo": [
-        "block_entity",
-        "renderer"
-      ],
+      "todo": [],
       "drop": "unknow_crystal"
     },
     {
@@ -759,20 +744,14 @@
       "source": "galaxyspace:tritonblocks",
       "meta": 3,
       "class": "TritonBlocks",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "triton_geyser_2",
       "source": "galaxyspace:tritonblocks",
       "meta": 4,
       "class": "TritonBlocks",
-      "todo": [
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     }
   ],
   "items": [

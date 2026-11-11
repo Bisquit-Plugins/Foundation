@@ -19,9 +19,7 @@
       "source": "galacticraftplanets:venus",
       "meta": 2,
       "class": "BlockBasicVenus",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "venus_pumice",
@@ -77,9 +75,7 @@
       "source": "galacticraftplanets:venus",
       "meta": 10,
       "class": "BlockBasicVenus",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "venus_tin_ore",
@@ -107,10 +103,7 @@
       "source": "galacticraftplanets:spout",
       "meta": 0,
       "class": "BlockSpout",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "venus_boss_spawner",
@@ -131,18 +124,14 @@
       "source": "galacticraftplanets:web_torch",
       "meta": 0,
       "class": "BlockTorchWeb",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "venus_glowing_web_string",
       "source": "galacticraftplanets:web_torch",
       "meta": 1,
       "class": "BlockTorchWeb",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "geothermal_generator",
@@ -163,9 +152,7 @@
       "source": "galacticraftplanets:venus_rock_scorched",
       "meta": 0,
       "class": "BlockScorchedRock",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "solar_array_module",
