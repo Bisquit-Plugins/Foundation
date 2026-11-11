@@ -9,6 +9,8 @@ import host.bisquit.space.map.CreateStationPayload
 import host.bisquit.space.map.MapBodies
 import host.bisquit.space.map.MapBody
 import host.bisquit.space.map.MapRole
+import host.bisquit.space.map.MapRoute
+import host.bisquit.space.rocket.RocketEntity
 import host.bisquit.space.map.OpenMapPayload
 import host.bisquit.space.map.RenameStationPayload
 import host.bisquit.space.map.Station
@@ -97,6 +99,9 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     private var smallPage = 0
     private var scroll = 0
     private var createOffset = 0
+    private var transit: MapRoute? = null
+    private var transitProgress = 0.0
+    private var pendingDestination: ChooseDestinationPayload? = null
 
     private val nebula = NEBULAE.random()
     private val nebulaBlue = Random.nextFloat()
@@ -175,6 +180,15 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         total += frameTime
         if (selected != null) sinceSelection += frameTime
         if (selected == null && sinceUnselection >= 0f) sinceUnselection += frameTime
+        transit?.let { route ->
+            transitProgress += route.speed
+            if (transitProgress >= route.duration) {
+                pendingDestination?.let { PacketDistributor.sendToServer(it) }
+                transit = null
+                pendingDestination = null
+                onClose()
+            }
+        }
     }
 
     private fun advancedZoom(): Float {
@@ -515,13 +529,17 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
                 val tint = if (reach) GREEN else RED
                 canvas.sprite(MAIN0, width / 2 - 30, top + 11, 30, 11, 0, 414, 60, 22, tint)
                 canvas.sprite(MAIN0, width / 2, top + 11, 30, 11, 128, 414, 60, 22, tint)
-                centered(mapText("tier", sel.body.tier?.toString() ?: "?"), width / 2, top + 13, if (reach) GREY4 else RED3)
+                val rocket = mc.player?.vehicle as? RocketEntity
+                val source = current ?: bodies[CelestialBodies.OVERWORLD]
+                val tier = if (!browsing && rocket != null && source != null)
+                    MapRoute.between(bodies, source, sel, rocket.tier.tier, rocket.engine, rocket.fuel, creative).tier else sel.body.tier
+                centered(mapText("tier", tier?.toString() ?: "?"), width / 2, top + 13, if (reach) GREY4 else RED3)
             }
             centered(if (sel.isStation) upper("rename") else sel.name, width / 2, top + 2, WHITE)
             canvas.sprite(MAIN0, lhs + 4, top, 83, 12, 0, 477, 83, 12, BLUE)
             if (!browsing) {
                 canvas.sprite(MAIN0, rhs - 74, top, 74, 11, 0, 392, 148, 22, if (canLaunch(sel)) GREEN else RED, flipX = true)
-                centered(upper("launch"), rhs - 40, top + 2, WHITE)
+                centered(transit?.let { Component.literal("${(transitProgress * 100 / it.duration).toInt()}%") } ?: upper("launch"), rhs - 40, top + 2, WHITE)
             }
             if (selection == Selection.SELECTED && !sel.isStation) drawZoomHint(sel, rhs)
             renaming?.takeIf { sel.isStation }?.let(::drawRenameDialog)
@@ -712,6 +730,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     // Input
 
     override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
+        if (transit != null) return true
         val x = mouseX.toInt()
         val y = mouseY.toInt()
         val rhs = width - lhs
@@ -956,6 +975,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     }
 
     override fun mouseDragged(mouseX: Double, mouseY: Double, button: Int, dragX: Double, dragY: Double): Boolean {
+        if (transit != null) return true
         if (dragging && button == 0) {
             val speed = when {
                 zoom >= 0.15f -> -0.25f
@@ -977,6 +997,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     }
 
     override fun mouseScrolled(mouseX: Double, mouseY: Double, scrollX: Double, scrollY: Double): Boolean {
+        if (transit != null) return true
         val wheel = (scrollY * 120 / if (selected == null) 500 else 250).toFloat()
         when {
             wheel == 0f -> {}
@@ -991,6 +1012,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     }
 
     override fun keyPressed(keyCode: Int, scanCode: Int, modifiers: Int): Boolean {
+        if (transit != null) return true
         if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
             if (selected != null) unselect()
             if (browsing) onClose()
@@ -1022,9 +1044,20 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
 
     private fun launch() {
         val sel = selected ?: return
-        if (!canLaunch(sel)) return
-        PacketDistributor.sendToServer(ChooseDestinationPayload(sel.key, selectedStation?.id?.takeIf { sel.isStation }))
-        onClose()
+        if (!canLaunch(sel) || transit != null) return
+        val payload = ChooseDestinationPayload(sel.key, selectedStation?.id?.takeIf { sel.isStation })
+        val rocket = mc.player?.vehicle as? RocketEntity
+        val source = current ?: bodies[CelestialBodies.OVERWORLD]
+        val route = if (rocket != null && source != null) MapRoute.between(bodies, source, sel, rocket.tier.tier, rocket.engine, rocket.fuel, creative) else null
+        if (route != null && (!route.allowed || rocket != null && route.tier > rocket.tier.tier)) return
+        if (creative || route == null) {
+            PacketDistributor.sendToServer(payload)
+            onClose()
+        } else {
+            pendingDestination = payload
+            transitProgress = 0.0
+            transit = route
+        }
     }
 
     private fun stationsAt(station: MapBody) = station.body.parent?.let { travel?.stations?.get(it) }.orEmpty()

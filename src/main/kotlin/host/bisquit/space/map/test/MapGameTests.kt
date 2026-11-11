@@ -25,7 +25,40 @@ import java.util.function.Consumer
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object MapGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun mapRoutesConsumeFuelAndRequireInterstellarEngines(helper: GameTestHelper) {
+        val bodies = host.bisquit.space.map.MapBodies(helper.level.registryAccess().celestialBodies)
+        val source = checkNotNull(bodies[CelestialBodies.OVERWORLD])
+        val moon = checkNotNull(bodies[CelestialBodies.MOON])
+        val fuel = host.bisquit.space.rocket.RocketEngine.FUEL_ENGINE
+        val route = host.bisquit.space.map.MapRoute.between(bodies, source, moon, 1, fuel, 1000, false)
+        helper.assertTrue(route.allowed && route.tier == 1 && route.fuel == 870 && route.duration > 0, "Lunar travel must use its orbital distance for fuel and transit")
+        val remote = checkNotNull(bodies[ResourceKey.create(CelestialBodies.REGISTRY, BisquitSpace.id("proxima_b"))])
+        val slow = host.bisquit.space.map.MapRoute.between(bodies, source, remote, 6, fuel, 1000, false)
+        val fast = host.bisquit.space.map.MapRoute.between(bodies, source, remote, 6, host.bisquit.space.rocket.RocketEngine.SUBLIGHT_ENGINE, 1000, false)
+        helper.assertTrue(!slow.allowed && fast.allowed && fast.speed > slow.speed, "Interstellar travel requires a sublight engine and uses its transit speed")
+        helper.succeed()
+    }
+
     private val SATURN = ResourceKey.create(CelestialBodies.REGISTRY, BisquitSpace.id("saturn"))
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun flightOffersUseDistanceRatherThanProviderTier(helper: GameTestHelper) = withPlayer(helper) { player, _ ->
+        val item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(BisquitSpace.id("tier_2_rocket"))
+        val rocket = checkNotNull(host.bisquit.space.rocket.RocketItem.create(helper.level, net.minecraft.world.item.ItemStack(item)))
+        rocket.fuelTank.fill(net.neoforged.neoforge.fluids.FluidStack(host.bisquit.space.fluid.SpaceFluids.FUEL.source.get(), 1000), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)
+        helper.assertTrue(player.startRiding(rocket), "The traveller must ride the test rocket")
+        try {
+            val offer = CelestialMap.offer(player, 2, false)
+            helper.assertTrue(CelestialBodies.VENUS in offer.bodies, "Asmodeus travel reaches Venus with tier 2 by orbital distance, despite its provider tier 3")
+            val mercury = ResourceKey.create(CelestialBodies.REGISTRY, BisquitSpace.id("mercury"))
+            helper.assertFalse(mercury in offer.bodies, "Mercury's distance still requires tier 3")
+        } finally {
+            player.stopRiding()
+        }
+    }
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic

@@ -786,7 +786,7 @@
       "WorldProviderOverworldOrbit"
     ],
     "result": "fixed",
-    "notes": "Added explicit surface class for Titan and Kuiper. Data model uses multipliers rather than legacy gravity reductions. Confirmed Venus orbit lacks IZeroGDimension and retains zero_gravity=false; Overworld and Mars orbit implement it."
+    "notes": "Added explicit surface class for Titan and Kuiper. Data model uses multipliers rather than legacy gravity reductions. Confirmed Venus orbit lacks IZeroGDimension and retains zero_gravity=false; Overworld and Mars orbit implement it. Added dungeon availability metadata used by the map info panel."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/space/SpaceFeature.kt",
@@ -797,5 +797,265 @@
     ],
     "result": "by_design",
     "notes": "NeoForge synced datapack registration replaces startup registration of mutable provider/body classes."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/map/CelestialMap.kt",
+    "old": [
+      "NewGuiCelestialSelection",
+      "ACPacketSimple",
+      "WorldUtil"
+    ],
+    "result": "fixed",
+    "notes": "Flight offers now use Asmodeus orbital-distance tiers and fuel/engine checks, rather than static provider tiers; retained legacy station permission/homeworld filtering. Server recomputes the route before accepting it."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/map/MapBodies.kt",
+    "old": [
+      "GalaxyRegistry",
+      "BodiesRegistry",
+      "NewGuiCelestialSelection"
+    ],
+    "result": "same",
+    "notes": "Compared parent/system hierarchy, orbital ordering, moons versus stations, and main-star lookup; datapack references replace mutable legacy objects."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/map/MapFeature.kt",
+    "old": [
+      "ClientProxyCore",
+      "ClientProxyGS",
+      "ACClientProxy"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge registration and login/logout listeners replace legacy GUI/packet registration; browser and travel map remain separate modes."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/map/MapNetwork.kt",
+    "old": [
+      "PacketSimple",
+      "ACPacketSimple"
+    ],
+    "result": "by_design",
+    "notes": "Typed payloads replace packed lists; travel, station creation and renaming still validate active offers and station access on the server."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/map/MapRoute.kt",
+    "old": [
+      "NewGuiCelestialSelection",
+      "SpaceData"
+    ],
+    "result": "fixed",
+    "notes": "Restored 0.2 planet/0.25 child tier bands, floor/round distance calculations, distance-scaled fuel return, frame-based transit time, engine boosts and configurable sublight requirement/speed."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/map/SpaceStations.kt",
+    "old": [
+      "SpaceStationType",
+      "SpaceStationRecipe",
+      "SpaceStationWorldData"
+    ],
+    "result": "by_design",
+    "notes": "The map/station interface carries typed station records and counted ingredients instead of dimension-id/name maps; station ids persist."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/map/client/BodyInfo.kt",
+    "old": [
+      "NewGuiCelestialSelection",
+      "BodiesData",
+      "WorldProviderAdvancedSpace",
+      "WE_WorldProviderSpace"
+    ],
+    "result": "fixed",
+    "notes": "Restored legacy gravity percentage and day-length formatting, Titan/Kuiper surface classes, Asteroids type, dungeon availability and solar-wind information. Render helper remains unchanged."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/map/client/CelestialMapScreen.kt",
+    "old": [
+      "NewGuiCelestialSelection",
+      "GuiCelestialSelection"
+    ],
+    "result": "fixed",
+    "notes": "Launch now waits through the Asmodeus frame-based transit with engine/config speed and dynamic distance-tier status; inputs are blocked during transit. Screen drawing is outside this review's edit scope."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/map/client/MapCanvas.kt",
+    "old": [
+      "NewGuiCelestialSelection",
+      "GuiCelestialSelection"
+    ],
+    "result": "by_design",
+    "notes": "Inspected drawing helper calls corresponding to legacy textured rectangles, orbit lines, fans and bands; rendering changes belong to the separate visual review."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/map/client/MapClient.kt",
+    "old": [
+      "ACClientProxy",
+      "PacketSimple",
+      "ACPacketSimple"
+    ],
+    "result": "same",
+    "notes": "Repeated 100-tick travel offers already refresh the existing screen rather than reset it. Browse mode is freely closable; flight mode stays open."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/ArrivalVehicle.kt",
+    "old": [
+      "EntityAdvancedMotion",
+      "EntityLanderBase"
+    ],
+    "result": "fixed",
+    "notes": "Restored cactus immunity and remounting an unmounted nearby player during the initial 40-tick hold above y=150. Compared 70-damage break threshold, mob/explosion rejection, cargo and fuel persistence, interaction and dismount rules."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/Arrivals.kt",
+    "old": [
+      "TeleportTypeOverworld",
+      "TeleportTypeMoon",
+      "TeleportTypeMars",
+      "TeleportTypeVenus",
+      "TeleportTypeAsteroids",
+      "TeleportTypeMercury",
+      "TeleportTypeCeres",
+      "TeleportTypePluto",
+      "TeleportTypeHaumea",
+      "TeleportTypeIo",
+      "TeleportTypeEuropa",
+      "TeleportTypeGanymede",
+      "TeleportTypeCallisto",
+      "TeleportTypeEnceladus",
+      "TeleportTypeTitan",
+      "TeleportTypeMiranda",
+      "TeleportTypeTriton",
+      "TeleportTypeBarnarda_C",
+      "TeleportTypeProxima_B",
+      "TeleportTypeTauCeti_F",
+      "TeleportTypeKuiperBelt",
+      "TeleportTypeBody"
+    ],
+    "result": "fixed",
+    "notes": "disableLander removes only the Moon vehicle, placing its chest at 220 within four blocks; Mars and other GS landers retain their vehicle at 250. Barnarda C1 receives balloons. Asteroid arrivals use integer coordinates, clear only legacy asteroid blocks, and use the old fallback-rock distribution."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/Cargo.kt",
+    "old": [
+      "EntityTieredRocket",
+      "EntityLanderBase",
+      "EntityParachest",
+      "TileEntityParaChest",
+      "ContainerParaChest"
+    ],
+    "result": "fixed",
+    "notes": "Cargo/pad/rocket/canister order, 3/21/39/57 slots, 5000mB tank and menu slot positions match. Placing a parachest now caps transferred fuel at tank capacity, as the old fill() did; arrival vehicles retain the full return payload."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/Journeys.kt",
+    "old": [
+      "EntityTieredRocket",
+      "WorldUtil",
+      "GCPlayerHandler"
+    ],
+    "result": "fixed",
+    "notes": "Forced dismounts, including destruction, now mark arrival for ground-delayed respawn-point capture. Rocket contents/fuel pass once to the selected arrival. NeoForge dimension changes replace fake-entity transfer bookkeeping."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/Parachest.kt",
+    "old": [
+      "EntityParachest",
+      "BlockParaChest",
+      "TileEntityParaChest",
+      "ContainerParaChest"
+    ],
+    "result": "fixed",
+    "notes": "Restored legacy x/y/z nearby placement search order and underside-solid chest obstruction (including glass), retaining sitting-cat obstruction. Drop motion, replacement checks, size, cargo/fuel/color persistence and spill fallback compared."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/Parachutes.kt",
+    "old": [
+      "GCPlayerHandler",
+      "PlayerClient",
+      "GCPlayerStats"
+    ],
+    "result": "same",
+    "notes": "Deployment remains equipment-dependent: -0.5 fall, half horizontal speed, no fall damage, clear on landing or mounting; no new parachute item is granted."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/Respawns.kt",
+    "old": [
+      "EventHandlerGC",
+      "GCPlayerHandler",
+      "WorldProviderSpace",
+      "WorldProviderMoon",
+      "WorldProviderVenus",
+      "WorldProviderAsteroids",
+      "WorldProviderAdvancedSpace",
+      "WE_WorldProviderSpace",
+      "WorldProviderSpaceStation"
+    ],
+    "result": "fixed",
+    "notes": "Restored first-use oxygen warning, station bed cancellation, non-surface sleep rejection, remembered bed versus forced arrival points, valid-bed checks, same-dimension fallback and first actual ground arrival. Moon, Venus and all station dimension types now prevent unintended vanilla bed explosions; other flags match their old providers."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/Travel.kt",
+    "old": [
+      "GalacticraftCore",
+      "GCPlayerStats",
+      "GCPlayerStatsCapability",
+      "ClientProxyCore"
+    ],
+    "result": "fixed",
+    "notes": "Added persisted per-dimension bed/forced-spawn classification and once-only bed warning, plus a transient just-landed flag. Existing entity/menu dimensions and network registration match the corresponding arrival entities."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/TravelNetwork.kt",
+    "old": [
+      "PacketSimple",
+      "IPacketReceiver",
+      "IControllableEntity"
+    ],
+    "result": "by_design",
+    "notes": "Server-authorized typed lander-key masks replace repeated per-key packets; rider checks are retained."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/Vehicles.kt",
+    "old": [
+      "EntityLander",
+      "EntityLandingBalloons",
+      "EntityEntryPod",
+      "EntityEntryPodVenus"
+    ],
+    "result": "same",
+    "notes": "Compared lander control increments/caps and 12-strength impact explosion, fourteen balloon bounces and restrictions, asteroid pod acceleration/bright air, and Venus atmospheric/parachute braking and ground-height thresholds."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/client/TravelClient.kt",
+    "old": [
+      "GuiParaChest",
+      "ClientProxyCore",
+      "KeyHandlerClient"
+    ],
+    "result": "same",
+    "notes": "Compared cargo-screen slot/gauge sizing, title/status data and held lander keys. Drawing remains unchanged under the visual-review boundary."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/client/TravelModels.kt",
+    "old": [
+      "ModelLander",
+      "ModelBalloonParachute",
+      "ModelParaChest",
+      "ModelParaChestTile"
+    ],
+    "result": "by_design",
+    "notes": "Model helpers are the modern geometry counterpart of the old arrival models; inspected without changing drawing owned by the visual agent."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/world/travel/client/TravelRenderers.kt",
+    "old": [
+      "RenderLander",
+      "RenderLandingBalloons",
+      "RenderEntryPod",
+      "RenderEntryPodVenus",
+      "RenderParaChest",
+      "TileEntityParaChestRenderer"
+    ],
+    "result": "by_design",
+    "notes": "Inspected model selection, cargo color, parachute and pod-height inputs. Renderer geometry and sky/model drawing are explicitly assigned to the visual agent."
   }
 ]

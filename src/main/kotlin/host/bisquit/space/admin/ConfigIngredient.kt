@@ -4,11 +4,14 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.space.BisquitSpace
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.CreativeModeTab
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.crafting.Ingredient
 import net.neoforged.neoforge.common.crafting.ICustomIngredient
 import net.neoforged.neoforge.common.crafting.IngredientType
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
 
 /** Recipe ingredients retain their display stacks while server configuration controls matching. */
 data class ConfigIngredient(val ingredient: Ingredient, val option: String, val value: Boolean) : ICustomIngredient {
@@ -26,6 +29,14 @@ data class ConfigIngredient(val ingredient: Ingredient, val option: String, val 
     override fun getType() = TYPE.get()
 
     companion object {
+        fun onCreativeContents(event: BuildCreativeModeTabContentsEvent) {
+            val enabled = if (AdminConfig.SERVER_SPEC.isLoaded) AdminConfig.enableAdvancedRocketCraft.get() else AdminConfig.enableAdvancedRocketCraft.default
+            if (enabled) return
+            for (id in listOf("schematic_cone", "schematic_body", "schematic_engine", "schematic_booster", "schematic_stabiliser")) {
+                event.remove(ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id))), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)
+            }
+        }
+
         val register = DeferredRegister.create(NeoForgeRegistries.INGREDIENT_TYPES, BisquitSpace.ID)
         private val CODEC = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
