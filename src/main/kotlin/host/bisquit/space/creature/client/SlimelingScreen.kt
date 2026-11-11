@@ -34,7 +34,7 @@ internal class SlimelingScreen(private val pet: Slimeling, private val feeding: 
                     SlimelingAction.GROW -> pet.growth < Slimeling.MAX_GROWTH
                     SlimelingAction.BREED -> !pet.isBaby && !pet.isInLove
                     SlimelingAction.STRENGTHEN -> pet.strength < 1f
-                    SlimelingAction.HEAL -> pet.health < pet.maxHealth
+                    SlimelingAction.HEAL -> pet.health < kotlin.math.floor(pet.maxHealth)
                     else -> false
                 }
             }

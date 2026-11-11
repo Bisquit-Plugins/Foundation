@@ -1,6 +1,11 @@
 package host.bisquit.space.creature
 
 import host.bisquit.space.mob.Breathless
+import host.bisquit.space.oxygen.Breathability
+import host.bisquit.space.oxygen.environment
+import host.bisquit.space.space.Environment
+import host.bisquit.space.survival.HazardDamage
+import host.bisquit.space.survival.thermalModifier
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
@@ -39,6 +44,22 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
         entityData.set(TANK, gear.getItem(2).copy())
     }
 
+    override fun tick() {
+        super.tick()
+        if (!level().isClientSide) tickSpaceGear(level().environment, Breathability.isBreathable(level(), eyePosition))
+    }
+
+    internal fun tickSpaceGear(environment: Environment?, breathable: Boolean) {
+        if (environment == null) return
+        if (tickCount % 20 == 0 && kotlin.math.abs(environment.thermalModifier(level())) >= 1f && thermalSuit.isEmpty) {
+            hurt(damageSources().source(HazardDamage.THERMAL), 0.2f)
+        }
+        if (tickCount % 40 == 0 && !breathable && canBreatheWithoutOxygen) {
+            tank.damageValue++
+            gear.setChanged()
+        }
+    }
+
     override fun applyTamingSideEffects() {
         getAttribute(Attributes.MAX_HEALTH)?.baseValue = if (isTame) 35.0 else 8.0
         getAttribute(Attributes.ATTACK_DAMAGE)?.baseValue = 4.0
@@ -49,7 +70,18 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
             if (player is ServerPlayer && isOwnedBy(player)) CreatureMenu.open(player, this)
             return InteractionResult.sidedSuccess(level().isClientSide)
         }
-        return super.mobInteract(player, hand)
+        val stack = player.getItemInHand(hand)
+        if (isTame && isFood(stack) && health < 35f) {
+            if (!level().isClientSide) {
+                heal(stack.getFoodProperties(this)?.nutrition()?.toFloat() ?: 0f)
+                stack.consume(1, player)
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide)
+        }
+        val wasTame = isTame
+        return super.mobInteract(player, hand).also {
+            if (!wasTame && isTame) health = 20f
+        }
     }
 
     override fun getBreedOffspring(level: ServerLevel, partner: AgeableMob): AstroWolf? =

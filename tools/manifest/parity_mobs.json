@@ -483,5 +483,155 @@
     ],
     "result": "by_design",
     "notes": "Client rendering belongs to the visual agent and is excluded from edits."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/AlienVillager.kt",
+    "old": [
+      "EntityAlienVillager",
+      "MixinEntityAlienVillager"
+    ],
+    "result": "open",
+    "notes": "Restored frequency-module gate and warning cooldown, empty-canister cost, trade reset/XP/regeneration and lightning conversion. Legacy VillageCollection home/reputation, aggressor tracking and door restriction have no modern counterpart. Exact fix requires recreating the removed village simulation in creature/AlienVillager.kt and world/settlement; a roof-seeking goal alone does not reproduce it."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/AstroWolf.kt",
+    "old": [
+      "EntityAstroWolf",
+      "EntityWolf"
+    ],
+    "result": "fixed",
+    "notes": "Restored thermal damage every 20 ticks without suit, tank depletion every 40 ticks outside breathable air, food nutrition healing once and 20 health on successful taming. Compared 35 tamed/8 wild health, attack, breeding and gear persistence."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/CreatureEggs.kt",
+    "old": [
+      "GalacticraftCore",
+      "MarsModule",
+      "GSEntities"
+    ],
+    "result": "by_design",
+    "notes": "Separate spawn eggs are an accepted registration decision."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/CreatureFeature.kt",
+    "old": [
+      "EntityAlienVillager",
+      "EntitySlimeling",
+      "EntityAstroWolf",
+      "GalacticraftCore",
+      "MarsModule",
+      "GSEntities"
+    ],
+    "result": "same",
+    "notes": "Compared sizes, cap categories, movement, health, attack attributes, egg block entities and menus."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/CreatureInventory.kt",
+    "old": [
+      "InventorySlimeling",
+      "InventoryAstroWolf"
+    ],
+    "result": "same",
+    "notes": "Compared cargo bag plus 27 usable cargo slots, spill on bag removal, three wolf equipment slots, one-item limits and indexed persistence. Unused legacy slimeling slots have no visible interaction."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/CreatureMenu.kt",
+    "old": [
+      "ContainerSlimeling",
+      "ContainerAstroWolf"
+    ],
+    "result": "fixed",
+    "notes": "Restored refusal to shift-remove an equipped cargo bag. Manual removal still spills cargo. Compared owner/distance checks, slot predicates and transfer ranges."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/CreatureNetwork.kt",
+    "old": [
+      "PacketSimpleMars",
+      "GSPacketSimple"
+    ],
+    "result": "same",
+    "notes": "Compared owner commands, name changes, feeding actions and inventory opening. One consumed favorite food authorizes one feeding choice."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/Slimeling.kt",
+    "old": [
+      "EntitySlimeling",
+      "EntityAISitGC",
+      "ColorUtil"
+    ],
+    "result": "fixed",
+    "notes": "Restored gravity-scaled jump, owner-name fallback, old sitting goal, food consumption even in creative, persistent feeding choice, GUI-only sitting/cargo interaction, heal floor, breeding readiness, tamed horse exclusion and direct strength-based attacks. Compared growth, color mixing, owner inheritance, damage reduction and persistence."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/SlimelingEggBlock.kt",
+    "old": [
+      "BlockSlimelingEgg",
+      "TileEntitySlimelingEgg",
+      "ItemDeshPickaxe"
+    ],
+    "result": "fixed",
+    "notes": "Egg cracks after survival breaking rather than on first left-click, drops an uncracked egg and requires a pickaxe. Compared egg colors, taming owner, 20-49 tick hatch and silk coating; coated-desh pickup already lives in tool/HandheldTools.kt."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/client/SlimelingScreen.kt",
+    "old": [
+      "GuiSlimeling",
+      "GuiSlimelingFeed"
+    ],
+    "result": "fixed",
+    "notes": "Heal button now uses floor(maxHealth), matching the old feeding GUI. Compared grow/breed/strength readiness, name and sit commands."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/client/CreatureInventoryScreen.kt",
+    "old": [
+      "GuiSlimelingInventory",
+      "GuiAstroWolfInventory"
+    ],
+    "result": "same",
+    "notes": "Compared inventory navigation, equipment display and cargo availability. No model/renderer edits."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/client/AlienVillagerModel.kt",
+    "old": [
+      "ModelAlienVillager"
+    ],
+    "result": "by_design",
+    "notes": "Rendering is assigned to the visual agent and excluded from edits by instruction."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/client/AstroWolfModel.kt",
+    "old": [
+      "ModelAstroWolf"
+    ],
+    "result": "by_design",
+    "notes": "Rendering is assigned to the visual agent and excluded from edits by instruction."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/client/SlimelingModel.kt",
+    "old": [
+      "ModelSlimeling"
+    ],
+    "result": "by_design",
+    "notes": "Rendering is assigned to the visual agent and excluded from edits by instruction."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/client/CreatureRenderers.kt",
+    "old": [
+      "RenderAlienVillager",
+      "RenderSlimeling",
+      "RenderAstroWolf"
+    ],
+    "result": "by_design",
+    "notes": "Rendering is assigned to the visual agent and excluded from edits by instruction."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/creature/client/CreatureClient.kt",
+    "old": [
+      "GalacticraftCore",
+      "MarsModuleClient",
+      "GalaxySpace"
+    ],
+    "result": "by_design",
+    "notes": "Modern client registration; model and renderer parity belongs to the visual agent."
   }
 ]

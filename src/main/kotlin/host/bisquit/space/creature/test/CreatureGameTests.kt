@@ -5,6 +5,12 @@ import host.bisquit.space.fluid.CanisterItem
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.mars.MarsBlocks
 import host.bisquit.space.creature.*
+import host.bisquit.space.mob.MobEntities
+import host.bisquit.space.oxygen.environment
+import host.bisquit.space.player.PlayerFeature
+import host.bisquit.space.player.GearSlot
+import host.bisquit.space.space.celestialBodies
+import host.bisquit.space.space.CelestialBodies
 import net.minecraft.core.BlockPos
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
@@ -21,6 +27,73 @@ import kotlin.math.abs
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object CreatureGameTests {
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun alienRequiresCommunicationGearAndConvertsInLightning(helper: GameTestHelper) {
+        val villager = helper.spawnWithNoFreeWill(CreatureFeature.alienVillager.get(), 4, 2, 4)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        villager.interact(player, InteractionHand.MAIN_HAND)
+        helper.assertTrue(!villager.isTrading, "Alien trading requires an equipped frequency module")
+        player.getData(PlayerFeature.gear)[GearSlot.FREQUENCY_MODULE] = ItemStack(creatureItem("frequency_module"))
+        villager.interact(player, InteractionHand.MAIN_HAND)
+        helper.assertTrue(villager.tradingPlayer === player, "Frequency gear must allow communication")
+        villager.customName = net.minecraft.network.chat.Component.literal("Test alien")
+        villager.isNoAi = true
+        val lightning = requireNotNull(net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(helper.level))
+        villager.thunderHit(helper.level, lightning)
+        val witch = helper.getEntities(MobEntities.EVOLVED_WITCH.get(), BlockPos(4, 2, 4), 2.0).single()
+        helper.assertTrue(villager.isRemoved && witch.isNoAi && witch.customName?.string == "Test alien", "Lightning must produce an evolved witch with the alien's name and AI state")
+        witch.discard()
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun astroWolfConsumesAirAndFood(helper: GameTestHelper) {
+        val wolf = helper.spawnWithNoFreeWill(CreatureFeature.astroWolf.get(), 4, 2, 4)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(Items.BONE))
+        wolf.random.setSeed(0)
+        wolf.mobInteract(player, InteractionHand.MAIN_HAND)
+        helper.assertTrue(wolf.isTame && wolf.health == 20f && wolf.maxHealth == 35f, "Taming must heal to twenty health with a maximum of thirty-five")
+        wolf.health = 10f
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(Items.BEEF, 2))
+        wolf.mobInteract(player, InteractionHand.MAIN_HAND)
+        helper.assertTrue(wolf.health == 13f && player.mainHandItem.count == 1, "Raw beef must heal the old three health")
+        val environment = requireNotNull(helper.level.registryAccess().celestialBodies.getHolderOrThrow(CelestialBodies.MOON).value().environment).copy(temperature = 2f, thermalSwing = 0f)
+        wolf.gear.setItem(0, ItemStack(creatureItem("oxygen_mask")))
+        wolf.gear.setItem(2, ItemStack(creatureItem("light_oxygen_tank")))
+        wolf.tickCount = 40
+        val before = wolf.health
+        wolf.tickSpaceGear(environment, false)
+        helper.assertTrue(wolf.tank.damageValue == 1 && wolf.health < before, "Vacuum must drain the tank and extreme temperature must hurt an unprotected wolf")
+        wolf.gear.setItem(1, ItemStack(creatureItem("wolf_thermal_suit")))
+        val protectedHealth = wolf.health
+        wolf.tickSpaceGear(environment, true)
+        helper.assertTrue(wolf.tank.damageValue == 1 && wolf.health == protectedHealth, "Breathable air must preserve oxygen and a suit must prevent thermal damage")
+        wolf.discard()
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    @JvmStatic
+    fun alienRestockingRetainsUsesAndRegenerates(helper: GameTestHelper) {
+        val villager = helper.spawnWithNoFreeWill(CreatureFeature.alienVillager.get(), 4, 2, 4)
+        val offer = villager.getOffers()[0]
+        villager.notifyTrade(offer)
+        val unusedOffer = villager.getOffers()[1]
+        unusedOffer.setToOutOfStock()
+        val oldMaximum = unusedOffer.maxUses
+        helper.runAfterDelay(45) {
+            helper.assertTrue(offer.uses == 1 && villager.getOffers()[1].maxUses > oldMaximum && !villager.getOffers()[1].isOutOfStock,
+                "Restocking must extend exhausted trades without resetting other uses")
+            helper.assertTrue(villager.getOffers().size == 28 && villager.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION),
+                "Restocking must append the legacy trade list and grant regeneration")
+            villager.discard()
+            helper.succeed()
+        }
+    }
+
     @GameTest(template = "empty")
     @JvmStatic
     fun creaturesAndAttributes(helper: GameTestHelper) {
@@ -79,9 +152,11 @@ object CreatureGameTests {
         helper.assertTrue(pet.isTame && pet.ownerUUID == player.uuid && pet.isOrderedToSit, "Slimeball must tame and sit the pet")
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY)
         pet.mobInteract(player, InteractionHand.MAIN_HAND)
-        helper.assertTrue(!pet.isOrderedToSit, "Owner interaction must stand the pet")
-        pet.mobInteract(player, InteractionHand.MAIN_HAND)
-        helper.assertTrue(pet.isOrderedToSit, "Owner interaction must sit the pet")
+        helper.assertTrue(pet.isOrderedToSit, "Opening stats must preserve sitting")
+        pet.toggleSitting()
+        helper.assertTrue(!pet.isOrderedToSit, "The stats command must stand the pet")
+        pet.toggleSitting()
+        helper.assertTrue(pet.isOrderedToSit, "The stats command must sit the pet")
         val stranger = helper.makeMockPlayer(GameType.SURVIVAL)
         pet.mobInteract(stranger, InteractionHand.MAIN_HAND)
         helper.assertTrue(pet.isOrderedToSit, "A stranger cannot change sitting")
@@ -159,6 +234,8 @@ object CreatureGameTests {
         menu.quickMoveStack(player, 28)
         helper.assertTrue(player.inventory.getItem(9).isEmpty && (1..27).all { pet.cargo.getItem(it).count == 64 }, "Cargo shift click must merge into partially filled slots")
         menu.quickMoveStack(player, 0)
+        helper.assertTrue(pet.cargo.hasCargo, "Shift clicking an equipped bag must leave it installed")
+        menu.slots[0].remove(1)
         helper.assertTrue(!pet.cargo.hasCargo && (1..27).all { pet.cargo.getItem(it).isEmpty }, "Removing the bag must release all cargo")
         helper.assertTrue((1..27).none { menu.slots[it].isActive || menu.slots[it].mayPlace(ItemStack(Items.DIAMOND)) }, "Cargo slots must disable without the bag")
         helper.succeed()
@@ -175,7 +252,8 @@ object CreatureGameTests {
             helper.setBlock(relative, entry.get())
             val pos = helper.absolutePos(relative)
             val block = entry.get() as SlimelingEggBlock
-            helper.level.getBlockState(pos).attack(helper.level, pos, player)
+            val state = helper.level.getBlockState(pos)
+            state.onDestroyedByPlayer(helper.level, pos, player, false, state.fluidState)
             val egg = helper.level.getBlockEntity(pos) as SlimelingEggEntity
             helper.assertTrue(egg.timeToHatch in 0..29 && egg.owner == player.uuid, "Hit must crack the egg with its original delay and owner")
         }
