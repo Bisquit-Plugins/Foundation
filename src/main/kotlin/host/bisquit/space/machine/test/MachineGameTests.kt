@@ -130,6 +130,24 @@ object MachineGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun compressorAutomationBalancesIngredientsAndUsesBottomForOutput(helper: GameTestHelper) {
+        helper.setBlock(ORIGIN, CoreMachines.COMPRESSOR.get())
+        val compressor = helper.getBlockEntity<CompressorBlockEntity>(ORIGIN)
+        compressor.inventory[2] = ItemStack(Items.IRON_INGOT, 5)
+        compressor.inventory[6] = ItemStack(Items.IRON_INGOT)
+        val input = requireNotNull(compressor.itemsFor(net.minecraft.core.Direction.UP))
+        val target = (0 until input.slots).first { input.getStackInSlot(it).`is`(Items.IRON_INGOT) }
+        input.insertItem(target, ItemStack(Items.IRON_INGOT), false)
+        helper.assertTrue(compressor.inventory[2].count == 5 && compressor.inventory[6].count == 2,
+            "Automation must top up the least-filled matching ingredient")
+        val output = requireNotNull(compressor.itemsFor(net.minecraft.core.Direction.DOWN))
+        helper.assertTrue(output.slots == 1 && output.insertItem(0, ItemStack(Items.COAL), false).count == 1,
+            "The bottom must expose only the output")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun brokenMachineDropsContents(helper: GameTestHelper) {
         val furnace = helper.poweredFurnace(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
         furnace.inventory[0] = ItemStack(CoreItems.BATTERY.get())

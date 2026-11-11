@@ -43,6 +43,11 @@ enum class Face {
         TOP -> Direction.UP
         BOTTOM -> Direction.DOWN
     }
+
+    companion object {
+        val HORIZONTAL_PAIRS = listOf(LEFT to RIGHT, BACK to RIGHT, BACK to LEFT,
+            RIGHT to LEFT, RIGHT to BACK, LEFT to BACK)
+    }
 }
 
 /**
@@ -218,7 +223,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     }
 
     /** Cycles the three horizontal faces in the same order as the wrench's side configuration. */
-    fun cyclePowerSides() {
+    open fun cyclePowerSides() {
         fun Face.next() = when (this) { Face.LEFT -> Face.BACK; Face.BACK -> Face.RIGHT; Face.RIGHT -> Face.LEFT; Face.TOP -> Face.BOTTOM; else -> Face.TOP }
         fun Face.prior() = when (this) { Face.LEFT -> Face.RIGHT; Face.BACK -> Face.LEFT; Face.RIGHT -> Face.BACK; Face.TOP -> Face.BOTTOM; else -> Face.TOP }
         val input = powerInputFace
@@ -248,8 +253,10 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         }
     }
 
+    protected open fun automationSlots(side: Direction?) = inventory?.rules?.indices?.toList().orEmpty()
+
     fun itemsFor(side: Direction?): IItemHandler? =
-        inventory?.takeIf { it.rules.any { slot -> slot.insert != null || slot.extract } }?.automation
+        inventory?.takeIf { it.rules.any { slot -> slot.insert != null || slot.extract } }?.automation { automationSlots(side) }
 
     /**
      * The status line of 1.12 electric machines: off under redstone, no power, [missingInput], ready while disabled,

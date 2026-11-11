@@ -11,6 +11,7 @@ import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.inputSlot
 import host.bisquit.space.machine.outputSlot
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.item.ItemStack
@@ -55,6 +56,23 @@ class CompressingGrid(private val machine: MachineBlockEntity, private val first
 
     fun slotRules() = List(9) { MachineSlot(insert = { stack -> accepts(first + it, stack) }) }
 
+    fun automationSlots(electric: Boolean): List<Int> {
+        val removed = mutableSetOf<Int>()
+        for (slot in slots) {
+            if (slot in removed || inventory[slot].isEmpty) continue
+            val matching = slots.filter { it > slot && it !in removed && ItemStack.isSameItem(inventory[slot], inventory[it]) }
+            if (electric) {
+                val group = listOf(slot) + matching
+                val lowest = group.minBy { inventory[it].count }
+                removed += group.filter { it != lowest }
+            } else {
+                val other = matching.firstOrNull() ?: continue
+                removed += if (inventory[other].count >= inventory[slot].count) other else slot
+            }
+        }
+        return listOf(0) + slots.filter { it !in removed }
+    }
+
     fun changed(slot: Int) {
         if (slot in slots) cached = null
     }
@@ -91,6 +109,8 @@ class CompressorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEnti
     private val grid = CompressingGrid(this, 2)
     override val inventory = slots(inputSlot { it.getBurnTime(RecipeType.SMELTING) > 0 }, outputSlot(), *grid.slotRules().toTypedArray())
     override val menuType = Compressors.COMPRESSOR_MENU
+
+    override fun automationSlots(side: Direction?) = if (side == Direction.DOWN) OUTPUT else grid.automationSlots(electric = false)
 
     var progress by saved(0)
     var burnTime by saved(0)
@@ -147,6 +167,8 @@ class ElectricCompressorBlockEntity(pos: BlockPos, state: BlockState) : MachineB
     override val tier = 2
     override val inventory = slots(batterySlot(), outputSlot(), outputSlot(), *grid.slotRules().toTypedArray())
     override val menuType = Compressors.ELECTRIC_COMPRESSOR_MENU
+
+    override fun automationSlots(side: Direction?) = if (side == Direction.DOWN) OUTPUTS else grid.automationSlots(electric = true)
 
     var progress by saved(0)
     var processTime by saved(Compressors.PROCESS_TIME / 3)
