@@ -1,0 +1,19 @@
+{
+  "block.bisquitspace.arc_lamp.description": "Bogenlampen erzeugen ein sehr starkes Licht, welches eine große Fläche ausleuchtet, aber auch Mobs zum Fliehen bringt.",
+  "block.bisquitspace.chromatic_applicator.description": "Färbt Vakuum-Glas, Lichtpanele oder andere färbbare Objekte. Verwende einen beliebigen Block - oder Farbstoff - um eine neue Farbe zu erhalten!",
+  "block.bisquitspace.cryogenic_chamber.description": "Kryogene Kammern ermöglichen dem Spieler am Tag zu schlafen und heilen ihn dabei. Sie haben allerdings eine Abklingzeit.",
+  "block.bisquitspace.deconstructor.description": "Der Dekonstruktor nimmt deine alten Raketen und andere Gegenstände auseinander und erzeugt dabei wiederverwertbare Materialien.",
+  "block.bisquitspace.emergency_post.description": "Platziere einen Notfall-Behälter nahe deiner ersten Landestelle auf einem Planeten. Öffne ihn, um ein Notfallpaket darin zu finden. Der Behälter wehrt auch Mobs ab!",
+  "block.bisquitspace.emergency_post.filled": "Notfall-Behälter (mit Paket)",
+  "block.bisquitspace.hydraulic_platform.description": "Platziere vier Blöcke, um eine Plattform zu bilden. Die Plattform transportiert den Spieler zur darüber- oder daruntergelegenen Plattform. SCHLEICHEN = nach unten : SPRINGEN = nach oben.",
+  "block.bisquitspace.telemetry_unit.description": "Der Telemetrieempfämger sammelt wertvolle Daten von verbundenen Raketen, Spielern und Monstern. Sollte am besten neben einem Bildschirm plaziert werden. Benutze ein Frequenzmodul um eine Datenverbindung aufzubauen.",
+  "gui.bisquitspace.cryogenic.cant_use": "Ich kann das nicht für weitere %d Sekunden benutzen",
+  "gui.bisquitspace.paint.apply": "Farbe anwenden",
+  "gui.bisquitspace.paint.mix": "Farbe mischen",
+  "gui.bisquitspace.paint.reset": "Farbe zurücksetzen",
+  "gui.bisquitspace.telemetry.fail": "Zuerst muss ich etwas (Spieler, Mob, Rakete) mit diesem Frequenzmodul messen! (oder ich versuche es anzuziehen)",
+  "gui.bisquitspace.telemetry.fail_no_frequency_module": "Ich brauche wohl ein Frequenzmodul in der Hand, um dies zu benutzen.",
+  "gui.bisquitspace.telemetry.fail_wearing_it": "Ich muss mein Frequenzmodul abnehmen, wenn ich es mit diesem Telemetrieempfänger verbinden möchte!",
+  "gui.bisquitspace.telemetry.succeed": "Telemetrieverbindung aufgebaut.",
+  "item.bisquitspace.emergency_kit.description": "Rechtsklick, um Sauerstoffausrüstung und andere wichtige Gegenstände auszurüsten. Achtung: kann nur ein Mal benutzt werden!"
+}

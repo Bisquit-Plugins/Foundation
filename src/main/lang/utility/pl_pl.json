@@ -1,0 +1,21 @@
+{
+  "block.bisquitspace.arc_lamp.description": "Lampy łukowe zapewniają silne światło na duży obszar, odstrasza też większość potworów.",
+  "block.bisquitspace.chromatic_applicator.description": "Zastosowywuje kolor do szkła próżniowego, paneli świetlnych i innych objektów zdatnych do malowania. Użyj jakiegokolwiek bloku - lub barwnika - by nadać świeży kolor!",
+  "block.bisquitspace.cryogenic_chamber.description": "Komora kriogeniczna pozwala graczowi spać podczas dnia, lecząc przy okazji trochę zdrowia, ale trzeba poczekać przed następnym użyciem.",
+  "block.bisquitspace.deconstructor.description": "Dekonstruktor rozbierze na części twoje stare rakiety i inne przedmioty, zwracając jakiekolwiek materiały z odzysku.",
+  "block.bisquitspace.emergency_post.description": "Postaw stacyjkę awaryjną blisko twojego pierwszego miejsca lądowania na planecie. Otwórz by znaleść w środku zestaw awaryjny. Odstrasza również potwory!",
+  "block.bisquitspace.emergency_post.filled": "Stacyjka awaryjna (z zestawem)",
+  "block.bisquitspace.hydraulic_platform.description": "Postaw 4 by uformować platformę. Platforma podnosi graczy do następnej platformy na górze lub dole. Przycisk skradania = dół : Skok = góra.",
+  "block.bisquitspace.telemetry_unit.description": "Zbiera użyteczne dane z połączonych rakiet, graczy i mobów. Najlepiej postawić go obok ekranu. Użyj modułu częstotliwości by ustabilizować połączenia danych.",
+  "gui.bisquitspace.crafting.memory": "Ten magnetyczny stół rzemieślniczy potrafi skonstruować więcej tego!",
+  "gui.bisquitspace.crafting.no_memory": "Aby zapamiętać recepturę, skonstruuj jeden przedmiot.",
+  "gui.bisquitspace.cryogenic.cant_use": "Nie mogę tego użyć przez następne %d sekundy",
+  "gui.bisquitspace.paint.apply": "Zaaplikuj farbę",
+  "gui.bisquitspace.paint.mix": "Mieszaj kolor",
+  "gui.bisquitspace.paint.reset": "Zresetuj kolor",
+  "gui.bisquitspace.telemetry.fail": "Najpierw muszę wyśledzić istote z modułem częstotliwości! (Lub spróbować go założyć!)",
+  "gui.bisquitspace.telemetry.fail_no_frequency_module": "Najpewniej muszę trzymać moduł częstotliwości w dłoni by zrobić z tego użytek!",
+  "gui.bisquitspace.telemetry.fail_wearing_it": "Muszę zdjąć moduł częstotliwości jeżeli mam połączyć go z tym urządzeniem telemetrycznym!",
+  "gui.bisquitspace.telemetry.succeed": "Stworzono połączenie telemetryczne.",
+  "item.bisquitspace.emergency_kit.description": "Kliknij prawy przycisk myszy by zekwipować przewody tlenowe i inne niezbędne przedmioty. Ostrzeżenie: Można użyć tylko raz!"
+}

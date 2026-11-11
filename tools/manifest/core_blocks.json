@@ -264,9 +264,7 @@
       "source": "galacticraftcore:concealed_redstone",
       "meta": 0,
       "class": "BlockConcealedRedstone",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "concealed_repeater",
@@ -280,10 +278,7 @@
       "source": "galacticraftcore:concealed_detector",
       "meta": 0,
       "class": "BlockConcealedDetector",
-      "todo": [
-        "behavior",
-        "block_entity"
-      ]
+      "todo": []
     },
     {
       "id": "sealable_aluminum_wire",
@@ -522,22 +517,14 @@
       "source": "galacticraftcore:machine2",
       "meta": 12,
       "class": "BlockMachine2",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "chromatic_applicator",
       "source": "galacticraftcore:machine3",
       "meta": 0,
       "class": "BlockMachine3",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "advanced_compressor",
@@ -679,10 +666,7 @@
       "source": "galacticraftcore:telemetry",
       "meta": 0,
       "class": "BlockTelemetry",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "display_screen",
@@ -717,11 +701,7 @@
       "source": "galacticraftcore:magnetic_table",
       "meta": 0,
       "class": "BlockCrafting",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "fluid_tank",
@@ -763,31 +743,21 @@
       "source": "galacticraftcore:emergency_box",
       "meta": 0,
       "class": "BlockEmergencyBox",
-      "todo": [
-        "block_entity",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "hydraulic_platform",
       "source": "galacticraftcore:platform",
       "meta": 0,
       "class": "BlockPlatform",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "arc_lamp",
       "source": "galacticraftcore:arclamp",
       "meta": 0,
       "class": "BlockBrightLamp",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "aluminum_wire",

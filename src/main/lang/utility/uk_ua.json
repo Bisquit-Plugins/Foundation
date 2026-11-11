@@ -1,0 +1,21 @@
+{
+  "block.bisquitspace.arc_lamp.description": "Дугові лампи використовуються для освітлення великої території, також змушують більшість монстрів тікати.",
+  "block.bisquitspace.chromatic_applicator.description": "Сяючі панелі і інші об'єкти. Щоб встановити новий колір.",
+  "block.bisquitspace.cryogenic_chamber.description": "Кріогенні камери дозволять гравцеві спати вдень, відновлюючи тим самим невелику кількість здоров'я, але мають затримку у використанні.",
+  "block.bisquitspace.deconstructor.description": "Деконструктор розбере ваші старі ракети та інші предмети, повертаючи будь які початкові матеріали.",
+  "block.bisquitspace.emergency_post.description": "Додайте Рятувальну станцію поруч з місцем вашого першого приземлення на планеті. Відкрийте, щоб знайти Саморятівник всередині. Також відлякує монстрів!",
+  "block.bisquitspace.emergency_post.filled": "Рятувальна станція (з саморятівники)",
+  "block.bisquitspace.hydraulic_platform.description": "Поставте 4 блоки для формування платформи. Платформа переміщує гравця до наступної платформі вгорі або внизу. Натисніть Shift, щоб спуститися, стрибніть, щоб піднятися.",
+  "block.bisquitspace.telemetry_unit.description": "Збирає корисні дані з приєднаних ракет, гравців і мобів. Найкраще розміщувати поруч з екраном відображення. Використовуйте частотний модуль, щоб налаштувати отримувану інформацію.",
+  "gui.bisquitspace.crafting.memory": "Даний магнітний верстак може створити більше даних предметів!",
+  "gui.bisquitspace.crafting.no_memory": "Щоб запам'ятати рецепт, створіть один предмет.",
+  "gui.bisquitspace.cryogenic.cant_use": "Я не можу використовувати її протягом %d секунд (-и)",
+  "gui.bisquitspace.paint.apply": "Застосувати фарбу",
+  "gui.bisquitspace.paint.mix": "Вибрати колір",
+  "gui.bisquitspace.paint.reset": "Скинути колір",
+  "gui.bisquitspace.telemetry.fail": "Спочатку мені потрібно відстежити сутність з цим частотним модулем! (Або надіти його!)",
+  "gui.bisquitspace.telemetry.fail_no_frequency_module": "Мені потрібно взяти частотний модуль в руки!",
+  "gui.bisquitspace.telemetry.fail_wearing_it": "Мені потрібно зняти частотний модуль, якщо я хочу поєднати його з телеметричним блоком!",
+  "gui.bisquitspace.telemetry.succeed": "Телеметричні з'єднання створено.",
+  "item.bisquitspace.emergency_kit.description": "Використовуйте (за замовчуванням ПКМ), щоб надіти кисневе обладнання та отримати інші необхідні речі. Одноразовий!"
+}

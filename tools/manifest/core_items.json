@@ -603,9 +603,7 @@
       "source": "galacticraftcore:emergency_kit",
       "meta": 0,
       "class": "ItemEmergencyKit",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "tier_1_rocket",

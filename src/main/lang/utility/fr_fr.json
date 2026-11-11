@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.arc_lamp.description": "Les lampes ARC sont utilisées pour éclairer fortement une large zone, provocant la fuite de la plupart des mobs.",
+  "block.bisquitspace.cryogenic_chamber.description": "Les chambres cryogéniques permettent au joueur de dormir pendant la journée, guérissant une petite quantité de santé, mais a un temps de recharge.",
+  "block.bisquitspace.telemetry_unit.description": "This gathers useful data from linked rockets, players and mobs. Best placed near to a Display Screen. Use a Frequency Module to establish data links. ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.cryogenic.cant_use": "Je ne peux pas utiliser cela pendant %d secondes",
+  "gui.bisquitspace.telemetry.fail": "Avant tout, je devrai rechercher une entité avec ce module de fréquence ! (Ou essayer de le porter !)",
+  "gui.bisquitspace.telemetry.fail_no_frequency_module": "je devrai probablement avoir un module de fréquence dans ma main pour pouvoir utiliser ceci !",
+  "gui.bisquitspace.telemetry.fail_wearing_it": "je devrai décoller mon module de fréquence si je veux le lier a cette unité de télémétrie !",
+  "gui.bisquitspace.telemetry.succeed": "Lien télémétrique activé."
+}

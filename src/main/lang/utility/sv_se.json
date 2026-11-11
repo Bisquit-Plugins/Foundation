@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.arc_lamp.description": "Båglampor lämpas för belysning av stora områden. Skrämmer dessutom bort varelser!",
+  "block.bisquitspace.cryogenic_chamber.description": "Den kryogeniska kammaren tillåter spelaren att sova närsomhelst på dygnet med något läkande effekt. Kräver återhämtningstid efter användning.",
+  "block.bisquitspace.telemetry_unit.description": "Samlar in användbar fjärrdata från fordon, spelare och varelser. Placeras lämpligast nära en bildskärm. Använd frekvensmodul för att skapa fjärrbindning.",
+  "gui.bisquitspace.cryogenic.cant_use": "Kan inte användas förrän %d sekunder har gått!",
+  "gui.bisquitspace.telemetry.fail": "Först måste ett objekt vänsterklickas med en frekvensmodul för att spåras.",
+  "gui.bisquitspace.telemetry.fail_no_frequency_module": "En frekvensmodul behövs.",
+  "gui.bisquitspace.telemetry.fail_wearing_it": "Denna frekvensmodul är i konflikt med den du är utrustad med.",
+  "gui.bisquitspace.telemetry.succeed": "Fjärrförbindning skapad."
+}

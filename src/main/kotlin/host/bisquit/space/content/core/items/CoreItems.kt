@@ -150,7 +150,7 @@ object CoreItems : ContentModule("core_items") {
     val TIER_2_ROCKET_SCHEMATIC = item("tier_2_rocket_schematic", properties().stacksTo(1))
     val PRELAUNCH_CHECKLIST = item("prelaunch_checklist", properties().stacksTo(1))
     val DUNGEON_FINDER = item("dungeon_finder", properties())
-    val EMERGENCY_KIT = item("emergency_kit", properties().stacksTo(1))
+    val EMERGENCY_KIT = item("emergency_kit") { host.bisquit.space.utility.EmergencyKitItem(properties().stacksTo(1)) }
     val FLAG = item("flag", Tab.GEAR) { host.bisquit.space.gadget.FlagItem(properties().stacksTo(1)) }
     val TIER_1_ROCKET = item("tier_1_rocket", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, properties = properties()) }
     val TIER_1_ROCKET_18_CARGO = item("tier_1_rocket_18_cargo", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, 18, properties = properties()) }

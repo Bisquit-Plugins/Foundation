@@ -141,12 +141,7 @@
       "source": "galacticraftplanets:mars_machine",
       "meta": 4,
       "class": "BlockMachineMars",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "launch_controller",

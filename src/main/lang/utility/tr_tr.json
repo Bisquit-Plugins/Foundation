@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.arc_lamp.description": "Ark Lambası büyük alanları aydınlatmak için kullanılır.",
+  "block.bisquitspace.cryogenic_chamber.description": "Kriyojenik Odası oyuncunun uyumasını sağlar, ufak bir can verir, fakat bekleme süresi vardır.",
+  "block.bisquitspace.telemetry_unit.description": "Roketlerin, oyuncuların ve canlıların bilgilerini almak için bağlantı kurar. Yanına Tüplü Ekran koymalısınız. Bağlantı için Frekans Modülünü kullanın.",
+  "gui.bisquitspace.cryogenic.cant_use": "Bunu %d saniye boyunca kullanamam",
+  "gui.bisquitspace.telemetry.fail": "1. İlk önce Frekans Modülü ile bağlantı yapacağam entity'e bağlamam lazım! (yada giymeyi deniyebilirim!)",
+  "gui.bisquitspace.telemetry.fail_no_frequency_module": "Bunu kullanmak için elimde Frekans Modülü olması gerekiyor galiba!",
+  "gui.bisquitspace.telemetry.fail_wearing_it": "Frekans Modülünü çıkarmam gerek çünkü Telemetri Ünitesiyle bağlantıya geçmek istiyorum!",
+  "gui.bisquitspace.telemetry.succeed": "Telemetri bağlantısı kuruldu."
+}

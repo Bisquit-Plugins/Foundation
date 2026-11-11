@@ -38,8 +38,8 @@ object CoreMachines : ContentModule("core_machines") {
     val ELECTRIC_COMPRESSOR = block("electric_compressor", Tab.MACHINES) { MachineBlock(machine(), Compressors.ELECTRIC_COMPRESSOR) }.pickaxe()
     val CIRCUIT_FABRICATOR = block("circuit_fabricator", Tab.MACHINES) { MachineBlock(machine(), host.bisquit.space.crafting.Fabricators.BASIC) }.pickaxe()
     val OXYGEN_STORAGE_MODULE = block("oxygen_storage_module", Tab.MACHINES) { host.bisquit.space.oxygen.OxygenStorageBlock(machine(), host.bisquit.space.oxygen.OxygenMachines.STORAGE) }.pickaxe()
-    val DECONSTRUCTOR = machine("deconstructor")
-    val CHROMATIC_APPLICATOR = machine("chromatic_applicator")
+    val DECONSTRUCTOR = block("deconstructor", Tab.MACHINES) { MachineBlock(machine(), host.bisquit.space.utility.UtilityMachines.DECONSTRUCTOR) }.pickaxe()
+    val CHROMATIC_APPLICATOR = block("chromatic_applicator", Tab.MACHINES) { MachineBlock(machine(), host.bisquit.space.utility.UtilityMachines.PAINTER) }.pickaxe()
     val ADVANCED_COMPRESSOR = machine("advanced_compressor")
 
     val OXYGEN_DISTRIBUTOR = block("oxygen_distributor", Tab.MACHINES) { MachineBlock(metal(1f, 1.5f).noOcclusion(), host.bisquit.space.oxygen.OxygenMachines.DISTRIBUTOR) }.pickaxe()
@@ -62,7 +62,7 @@ object CoreMachines : ContentModule("core_machines") {
 
     val OXYGEN_DETECTOR = block("oxygen_detector", Tab.MACHINES) { host.bisquit.space.oxygen.OxygenDetectorBlock(metal(1f, 1f)) }.pickaxe()
     val COMMUNICATIONS_DISH = block("communications_dish", metal(1f, 1.5f).noOcclusion(), Tab.MACHINES).pickaxe()
-    val TELEMETRY_UNIT = block("telemetry_unit", metal(1f, 1.5f), Tab.MACHINES).pickaxe()
+    val TELEMETRY_UNIT = block("telemetry_unit", Tab.MACHINES) { host.bisquit.space.utility.TelemetryBlock(metal(1f, 1.5f)) }.pickaxe()
     val DISPLAY_SCREEN = block("display_screen", Tab.MACHINES) {
         ScreenBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.GLASS).noOcclusion())
     }
@@ -70,7 +70,7 @@ object CoreMachines : ContentModule("core_machines") {
         SpinThrusterBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.METAL).noOcclusion())
     }
     val NASA_WORKBENCH = block("nasa_workbench", Tab.MACHINES) { host.bisquit.space.crafting.WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(), compact = false) }.pickaxe()
-    val MAGNETIC_CRAFTING_TABLE = block("magnetic_crafting_table", Tab.MACHINES) { OmniFacingBlock(metal(0.6f, 1.5f)) }.pickaxe()
+    val MAGNETIC_CRAFTING_TABLE = block("magnetic_crafting_table", Tab.MACHINES) { host.bisquit.space.utility.MagneticCraftingBlock(metal(0.6f, 1.5f)) }.pickaxe()
     val FLUID_TANK = block("fluid_tank", Tab.MACHINES) {
         host.bisquit.space.fluid.tank.FluidTankBlock(Properties.of().strength(3f, 4.8f).sound(SoundType.GLASS).noOcclusion())
     }
@@ -80,10 +80,10 @@ object CoreMachines : ContentModule("core_machines") {
     }.pickaxe()
     val AIR_LOCK_FRAME = block("air_lock_frame", Tab.MACHINES) { host.bisquit.space.oxygen.AirLockFrameBlock(metal(1f, 1.5f)) }.pickaxe()
     val AIR_LOCK_CONTROLLER = block("air_lock_controller", Tab.MACHINES) { host.bisquit.space.oxygen.AirLockControllerBlock(metal(1f, 1.5f)) }.pickaxe()
-    val EMERGENCY_POST = block("emergency_post", Tab.MACHINES) { EmergencyPostBlock(metal(4f, 42f).lightLevel { 15 }.noOcclusion()) }.pickaxe()
-    val HYDRAULIC_PLATFORM = block("hydraulic_platform", Tab.MACHINES) { PlatformBlock(metal(1f, 6f).noOcclusion()) }.pickaxe()
+    val EMERGENCY_POST = block("emergency_post", Tab.MACHINES) { host.bisquit.space.utility.EmergencyPostBlock(metal(4f, 42f).lightLevel { 15 }.noOcclusion()) }.pickaxe()
+    val HYDRAULIC_PLATFORM = block("hydraulic_platform", Tab.MACHINES) { host.bisquit.space.utility.HydraulicPlatformBlock(metal(1f, 6f).noOcclusion()) }.pickaxe()
     val ARC_LAMP = block("arc_lamp", Tab.MACHINES) {
-        ArcLampBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.METAL).lightLevel { 13 }.noOcclusion())
+        host.bisquit.space.utility.ArcLampBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.METAL).lightLevel { if (it.getValue(host.bisquit.space.utility.ArcLampBlock.POWERED)) 0 else 13 }.noOcclusion())
     }
 
     val ALUMINUM_WIRE = block("aluminum_wire", Tab.MACHINES) { WireBlock(WireTier.ALUMINUM, false, wire()) }

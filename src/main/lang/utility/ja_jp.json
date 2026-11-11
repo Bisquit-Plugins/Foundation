@@ -1,0 +1,19 @@
+{
+  "block.bisquitspace.arc_lamp.description": "広範囲を強い光で照らすために使用する。ほとんどのMobは逃げる。",
+  "block.bisquitspace.chromatic_applicator.description": "真空ガラス、照明パネル、その他ペイント可能アイテムを染色する。 任意のブロック-または染料-で鮮やかな色を作ろう!",
+  "block.bisquitspace.cryogenic_chamber.description": "プレイヤーが昼間に眠ることを可能にし、体力を少し回復する。使用後にクールダウンが必要。",
+  "block.bisquitspace.deconstructor.description": "使い古したロケットやアイテムを分解し、再利用できる材料を回収する.",
+  "block.bisquitspace.emergency_post.description": "惑星の最初の着陸地点の近くに設置しよう.開けると中に応急キットがある. Mob除けにもなる!",
+  "block.bisquitspace.emergency_post.filled": "応急ポスト(キット入り)",
+  "block.bisquitspace.hydraulic_platform.description": "2x2に設置するとプラットフォームを形成し、上下にある次のプラットフォームへとプレイヤーを運ぶ. スニーク = 下降 : ジャンプ = 上昇.",
+  "block.bisquitspace.telemetry_unit.description": "リンクされたロケット、プレイヤー、Mobから有用なデータを収集する。モニターの近くに設置するとよい。周波数モジュールを使ってデータリンクを確立する。",
+  "gui.bisquitspace.cryogenic.cant_use": "あと %d 秒間使えません",
+  "gui.bisquitspace.paint.apply": "塗料を適用",
+  "gui.bisquitspace.paint.mix": "色をミックス",
+  "gui.bisquitspace.paint.reset": "色をリセット",
+  "gui.bisquitspace.telemetry.fail": "最初にその周波数モジュールでエンティティを追跡(左クリック)する必要があります！(それか、身に着けてください)",
+  "gui.bisquitspace.telemetry.fail_no_frequency_module": "周波数モジュールを持ってください",
+  "gui.bisquitspace.telemetry.fail_wearing_it": "遠隔測定装置とリンクする場合は、周波数モジュールを取り外してください",
+  "gui.bisquitspace.telemetry.succeed": "遠隔測定リンクを作成",
+  "item.bisquitspace.emergency_kit.description": "右クリックで酸素ギアとその他必須アイテムを装備する. 注意:1回だけ使用可能!"
+}
