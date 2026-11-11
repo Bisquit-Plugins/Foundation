@@ -220,8 +220,14 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
             DisplayNetwork.sendMap(this)
         }
         if (channel == 4 && world.gameTime % 2L == 0L) {
-            val unit = members().asSequence().flatMap { pos -> Direction.entries.asSequence().map { pos.relative(it) } }
-                .mapNotNull { world.getBlockEntity(it) as? TelemetryBlockEntity }.firstOrNull()
+            val origin = corner.below(height - 1)
+            val unit = buildList {
+                for (x in ((origin.x - 32) shr 4)..((origin.x + 32) shr 4)) {
+                    for (z in ((origin.z - 32) shr 4)..((origin.z + 32) shr 4)) {
+                        world.chunkSource.getChunkNow(x, z)?.blockEntities?.values?.filterIsInstance<TelemetryBlockEntity>()?.let(::addAll)
+                    }
+                }
+            }.filter { it.blockPos.distSqr(origin) < 1025 }.minByOrNull { it.blockPos.distSqr(origin) }
             val data = unit?.data ?: TelemetryData()
             val image = unit?.linkedId?.takeIf { data.name.isNotEmpty() }
                 ?.let { id -> world.server.allLevels.firstNotNullOfOrNull { it.getEntity(id) } }?.let(TelemetryPortrait::of)

@@ -54,7 +54,7 @@ internal object DisplayMap {
     fun build(snapshot: MapSnapshot): IntArray {
         require(snapshot.samples.size == snapshot.width * snapshot.height)
         return snapshot.samples.map { (color, height) ->
-            val factor = 1f + (height - 68f) / 94f
+            val factor = if (height < 63) 1f else 1f + (height - 68f) / 94f
             fun shade(shift: Int) = (((color shr shift and 255) * factor).toInt().coerceIn(0, 255) shl shift)
             0xFF000000.toInt() or shade(16) or shade(8) or shade(0)
         }.toIntArray()

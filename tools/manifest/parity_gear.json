@@ -372,4 +372,123 @@
   "result": "fixed",
   "notes": "Deconstructor GUI once again reports only running/idle as legacy; button positions, slot coordinates and tooltip text compared. Drawing untouched."
 }
+,
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/DisplayBlock.kt",
+  "old": [
+    "BlockScreen"
+  ],
+  "result": "fixed",
+  "notes": "Placement now always follows player horizontal facing; restored sealing on every face. Collision bounds and channel/wrench interactions compared."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/DisplayBlockEntity.kt",
+  "old": [
+    "TileEntityScreen",
+    "TileEntityTelemetry",
+    "GameScreenText",
+    "DrawGameScreen"
+  ],
+  "result": "fixed",
+  "notes": "Telemetry now chooses nearest loaded unit within squared distance 1024 of the bottom-left driver, rather than adjacent units. Full 9x9 joining, thin-strip refusal, split and persistence rules compared."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/DisplayFeature.kt",
+  "old": [
+    "GalacticraftCore",
+    "GalacticraftRegistry"
+  ],
+  "result": "by_design",
+  "notes": "Modern block entity, packet and screen-content registration."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/DisplayMap.kt",
+  "old": [
+    "MapUtil",
+    "MapGen"
+  ],
+  "result": "open",
+  "notes": "Fixed sea-level rule: heights below 63 receive no height tint. Legacy map generates biome/height snapshots beyond loaded chunks and colors biomes with MapUtil's palette; new code samples only loaded surface-block colors. Full restoration needs world generation support in world/WorldFeature.kt before replacing this sampler; directly generating a 704x704 area in the screen tick is not viable."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/DisplayNetwork.kt",
+  "old": [
+    "PacketSimple",
+    "MapUtil"
+  ],
+  "result": "same",
+  "notes": "Map request/reply validation and RGB transport compared; modern payload replaces cached binary file delivery."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/TelemetryPortrait.kt",
+  "old": [
+    "TileEntityTelemetry",
+    "GameScreenText"
+  ],
+  "result": "by_design",
+  "notes": "Preview identity uses registry type and UUID. Visual preview attributes and rendering belong to the visual task."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/TelemetryText.kt",
+  "old": [
+    "GameScreenText",
+    "EntitySpaceshipBase"
+  ],
+  "result": "same",
+  "notes": "Name, five fixed rows, health/pulse, oxygen 9/20 seconds, speed hundredths, countdown and time format compared."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/client/DisplayClient.kt",
+  "old": [
+    "ClientProxyCore",
+    "MapUtil",
+    "DrawGameScreen"
+  ],
+  "result": "by_design",
+  "notes": "Modern dynamic-texture lifetime and map packet delivery replace old file/texture caches; drawing assigned elsewhere."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/client/DisplayRenderer.kt",
+  "old": [
+    "TileEntityScreenRenderer"
+  ],
+  "result": "by_design",
+  "notes": "Drawing-only renderer read and left to the visual task."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/client/DisplayTextures.kt",
+  "old": [
+    "GameScreenBasic"
+  ],
+  "result": "by_design",
+  "notes": "Logo texture reference; visual assets assigned elsewhere."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/client/ScreenCanvas.kt",
+  "old": [
+    "GameScreenText",
+    "GameScreenBasic",
+    "GameScreenCelestial"
+  ],
+  "result": "by_design",
+  "notes": "Clipping, text and primitive drawing code read; no drawing edits authorized."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/client/ScreenContents.kt",
+  "old": [
+    "GameScreenBasic",
+    "GameScreenCelestial",
+    "GameScreenText"
+  ],
+  "result": "by_design",
+  "notes": "Channel drawing implementations read; visual parity assigned elsewhere."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/display/client/TelemetryPreview.kt",
+  "old": [
+    "GameScreenText"
+  ],
+  "result": "by_design",
+  "notes": "Entity preview drawing and appearance attributes read and left for the visual task."
+}
 ]

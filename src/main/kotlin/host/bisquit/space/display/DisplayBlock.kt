@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
 
-class DisplayBlock(properties: Properties) : Block(properties), EntityBlock {
+class DisplayBlock(properties: Properties) : Block(properties), EntityBlock, host.bisquit.space.oxygen.PartialSealableBlock {
     init {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
             .setValue(UP, false).setValue(DOWN, false).setValue(LEFT, false).setValue(RIGHT, false))
@@ -33,8 +33,9 @@ class DisplayBlock(properties: Properties) : Block(properties), EntityBlock {
         builder.add(FACING, UP, DOWN, LEFT, RIGHT)
     }
 
-    override fun getStateForPlacement(context: BlockPlaceContext) = defaultBlockState().setValue(FACING,
-        if (context.clickedFace.axis.isVertical) context.clickedFace else context.horizontalDirection.opposite)
+    override fun getStateForPlacement(context: BlockPlaceContext) = defaultBlockState().setValue(FACING, context.horizontalDirection.opposite)
+
+    override fun isSealed(level: BlockGetter, pos: BlockPos, state: BlockState, face: Direction) = true
 
     override fun rotate(state: BlockState, rotation: Rotation) = state.setValue(FACING, rotation.rotate(state.getValue(FACING)))
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = DisplayBlockEntity(pos, state)
