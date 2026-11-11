@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "bisquitspace:overworld_copper",
+    "bisquitspace:overworld_tin",
+    "bisquitspace:overworld_aluminum",
+    "bisquitspace:overworld_silicon",
+    "bisquitspace:overworld_cobalt",
+    "bisquitspace:overworld_natural_gas",
+    "bisquitspace:overworld_nickel"
+  ],
+  "step": "underground_ores"
+}

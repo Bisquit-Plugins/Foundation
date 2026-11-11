@@ -170,13 +170,6 @@
       },
       "weight": 1,
       "thickness": 0.1
-    },
-    {
-      "block": {
-        "Name": "minecraft:air"
-      },
-      "weight": 5,
-      "thickness": 0.2
     }
   ],
   "debris": {

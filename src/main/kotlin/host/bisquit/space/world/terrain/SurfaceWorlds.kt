@@ -26,6 +26,10 @@ object SurfaceWorlds : Feature {
         biomeSources.register("zoomed_biomes") { -> ZoomedBiomeSource.CODEC }
         features.register("vapor_pool") { -> VaporPoolFeature }
         features.register("lava_vent") { -> LavaVentFeature }
+        features.register("clump_ore") { -> OreVeinFeature(clump = true) }
+        features.register("vein_ore") { -> OreVeinFeature() }
+        features.register("overworld_ore") { -> OreVeinFeature(inclusive = true) }
+        features.register("nickel_deposit") { -> NickelDepositFeature }
         listOf(generators, biomeSources, features).forEach { it.register(modBus) }
         modBus.addListener { event: DataPackRegistryEvent.NewRegistry -> event.dataPackRegistry(TERRAIN, Terrain.CODEC) }
     }
