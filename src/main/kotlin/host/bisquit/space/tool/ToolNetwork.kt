@@ -83,7 +83,9 @@ internal fun registerToolPayloads(event: RegisterPayloadHandlersEvent) {
         val player = context.player()
         if (player.level().isClientSide) {
             if (FMLEnvironment.dist.isClient) ToolClient.checklist(payload)
-        } else if (player.mainHandItem.item is PrelaunchChecklistItem || player.offhandItem.item is PrelaunchChecklistItem) {
+        } else if (player.isAlive && !player.isSpectator && payload.state.checked.size <= 256 &&
+            payload.state.checked.all { it.length <= 128 } &&
+            (player.mainHandItem.item is PrelaunchChecklistItem || player.offhandItem.item is PrelaunchChecklistItem)) {
             val keys = checklistSections(player.level()).flatMap { section -> listOf(section.id) + section.entries.map { "${section.id}.$it" } }.toSet()
             player.setData(ToolFeature.checklist, ChecklistState(payload.state.checked.intersect(keys)))
         }
