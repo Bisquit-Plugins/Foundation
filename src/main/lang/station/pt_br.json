@@ -1,0 +1,11 @@
+{
+  "commands.bisquitspace.ssinvite.not_found": "Não se pôde encontrar estação espacial para o seu nome de usuário, você precisa viajar lá primeiro!",
+  "commands.bisquitspace.ssnewowner.wrong_usage": "Não se pôde reconhecer o ID da Estação Espacial - Ela existe mesmo? Uso: %s",
+  "commands.bisquitspace.ssuninvite.no_player": "Não se pôde encontrar jogador com nome de usuário %s na lista da sua Estação Espacial!",
+  "gui.bisquitspace.station.add_success": "Adiciou-se %s com sucesso à lista da estação espacial!",
+  "gui.bisquitspace.station.added": "Você foi adicionado à lista de jogadores aceitos da estação espacial de %s!",
+  "gui.bisquitspace.station.allow_all_false": "Suas Estações Espaciais não estão mais abertas a todos os jogadores!",
+  "gui.bisquitspace.station.allow_all_true": "Suas Estações Espaciais agora estão abertas para todos os jogadores! (Use /ssinvite -all para defazer.)",
+  "gui.bisquitspace.station.change_success": "Mudou-se a posse da Estação Espacial de %s para %s.",
+  "gui.bisquitspace.station.remove_success": "Removeu-se %s com sucesso lista da estação espacial!"
+}

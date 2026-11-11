@@ -883,10 +883,7 @@
       "source": "galacticraftcore:space_station_base",
       "meta": 0,
       "class": "BlockSpaceStationBase",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "boss_spawner",

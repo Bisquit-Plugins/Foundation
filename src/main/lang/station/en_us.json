@@ -1,0 +1,11 @@
+{
+  "commands.bisquitspace.ssinvite.not_found": "Could not find space station for your username, you need to travel there first!",
+  "commands.bisquitspace.ssnewowner.wrong_usage": "Cannot recognise Space Station ID# - does it even exist? Usage: %s",
+  "commands.bisquitspace.ssuninvite.no_player": "Couldn't find player with username %s on your Space Station list!",
+  "gui.bisquitspace.station.add_success": "Successfully added %s to Space Station list!",
+  "gui.bisquitspace.station.added": "You've been added to %s's Space Station accepted players!",
+  "gui.bisquitspace.station.allow_all_false": "Your Space Stations are no longer open to all players!",
+  "gui.bisquitspace.station.allow_all_true": "Your Space Stations are now open to all players!  (Use /ssinvite -all to undo this.)",
+  "gui.bisquitspace.station.change_success": "Changed Space Station owner from %s to new owner %s.",
+  "gui.bisquitspace.station.remove_success": "Successfully removed %s from Space Station list"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "bisquitspace:venus_station",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "bisquitspace:venus_station",
+      "layers": [],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

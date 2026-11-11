@@ -1,0 +1,11 @@
+{
+  "commands.bisquitspace.ssinvite.not_found": "Could not find space station for your username, you need to travel there first!",
+  "commands.bisquitspace.ssnewowner.wrong_usage": "Cannot recognise Space Station ID# - does it even exist? Usage: %s ##NEEDS TRANSLATE##",
+  "commands.bisquitspace.ssuninvite.no_player": "Kan inte hitta spelare med användarnamn %s på din rymdstationslista!",
+  "gui.bisquitspace.station.add_success": "%s har fått tillgång till denna rymdstation!",
+  "gui.bisquitspace.station.added": "%s har beviljat dig tillgång till sin rymdstation!",
+  "gui.bisquitspace.station.allow_all_false": "Your Space Stations are no longer open to all players! ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.station.allow_all_true": "Your Space Stations are now open to all players!  (Use /ssinvite -all to undo this.) ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.station.change_success": "Changed Space Station owner from %s to new owner %s. ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.station.remove_success": "%s har nekats tillgång till denna rymdstation."
+}
