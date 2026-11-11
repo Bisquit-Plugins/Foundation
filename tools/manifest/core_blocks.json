@@ -804,9 +804,7 @@
       "source": "galacticraftcore:landing_pad",
       "meta": 1,
       "class": "BlockLandingPad",
-      "todo": [
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "air_lock_frame",

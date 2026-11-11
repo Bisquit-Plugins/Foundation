@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "Баггі",
+  "entity.bisquitspace.mars_rover": "Марсохід",
+  "key.bisquitspace.vehicle_inventory": "Відкрити інвентар космічного корабля",
+  "key.categories.bisquitspace.vehicle": "Galacticraft: Предмети",
+  "vehicle.bisquitspace.accelerate": "Прискоритися",
+  "vehicle.bisquitspace.decelerate": "Сповільнитися",
+  "vehicle.bisquitspace.fuel": "Паливо",
+  "vehicle.bisquitspace.fuel_tank.0": "Паливний резервуар. потрібно",
+  "vehicle.bisquitspace.fuel_tank.1": "Завантажувач палива для заповнення",
+  "vehicle.bisquitspace.full": "залишилося",
+  "vehicle.bisquitspace.inventory": "Інвентар / Паливо",
+  "vehicle.bisquitspace.storage_space": "Розмір сховища",
+  "vehicle.bisquitspace.turn": "Поверніть вліво, вправо."
+}

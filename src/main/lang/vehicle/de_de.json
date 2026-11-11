@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "Mondrover",
+  "entity.bisquitspace.mars_rover": "Marsrover",
+  "key.bisquitspace.vehicle_inventory": "Öffne Raumschiff-Inventar",
+  "key.categories.bisquitspace.vehicle": "Galacticraft: Items",
+  "vehicle.bisquitspace.accelerate": "Beschleunigen",
+  "vehicle.bisquitspace.decelerate": "Verlangsamen",
+  "vehicle.bisquitspace.fuel": "Treibstoff",
+  "vehicle.bisquitspace.fuel_tank.0": "Treibstofftank. Es benötigt einen",
+  "vehicle.bisquitspace.fuel_tank.1": "Treibstofflader, um einen",
+  "vehicle.bisquitspace.full": "voll",
+  "vehicle.bisquitspace.inventory": "Inventar / Treibstoff",
+  "vehicle.bisquitspace.storage_space": "Lagerraum",
+  "vehicle.bisquitspace.turn": "Links-rechts bewegen"
+}

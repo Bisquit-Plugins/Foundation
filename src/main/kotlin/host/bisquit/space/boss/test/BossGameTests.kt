@@ -120,9 +120,9 @@ object BossGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun tntDamagesTarget(helper: GameTestHelper) {
-        val target = helper.spawnWithNoFreeWill(EntityType.PIG, 0, 20, 0)
+        val target = helper.spawnWithNoFreeWill(EntityType.PIG, 2, 20, 2)
         target.isNoGravity = true
-        val projectile = helper.spawn(BossFeature.TNT.get(), Vec3(-1.0, 20.3, 0.5))
+        val projectile = helper.spawn(BossFeature.TNT.get(), Vec3(1.0, 20.3, 2.5))
         projectile.deltaMovement = Vec3(1.0, 0.0, 0.0)
         helper.succeedWhen {
             helper.assertTrue(target.health < target.maxHealth, "TNT impact must damage a living target")
@@ -133,9 +133,9 @@ object BossGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun iceSpikeDamagesTarget(helper: GameTestHelper) {
-        val target = helper.spawnWithNoFreeWill(EntityType.COW, 0, 20, 0)
+        val target = helper.spawnWithNoFreeWill(EntityType.COW, 2, 20, 2)
         target.isNoGravity = true
-        val projectile = helper.spawn(MobEntities.ICE_SPIKE.get(), Vec3(-1.0, 20.3, 0.5))
+        val projectile = helper.spawn(MobEntities.ICE_SPIKE.get(), Vec3(1.0, 20.3, 2.5))
         projectile.deltaMovement = Vec3(1.0, 0.0, 0.0)
         helper.succeedWhen { helper.assertTrue(target.health < target.maxHealth, "Ice spike impact must deal 10 damage") }
     }
@@ -143,9 +143,9 @@ object BossGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun webSlowsTargetWithoutDamage(helper: GameTestHelper) {
-        val target = helper.spawnWithNoFreeWill(EntityType.COW, 0, 20, 0)
+        val target = helper.spawnWithNoFreeWill(EntityType.COW, 2, 20, 2)
         target.isNoGravity = true
-        val projectile = helper.spawn(BossFeature.WEB.get(), Vec3(-1.0, 20.3, 0.5))
+        val projectile = helper.spawn(BossFeature.WEB.get(), Vec3(1.0, 20.3, 2.5))
         projectile.deltaMovement = Vec3(1.0, 0.0, 0.0)
         helper.succeedWhen {
             val effect = target.getEffect(MobEffects.MOVEMENT_SLOWDOWN)

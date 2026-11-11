@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "Багги",
+  "entity.bisquitspace.mars_rover": "Марсоход",
+  "key.bisquitspace.vehicle_inventory": "Открыть инвентарь космического корабля",
+  "key.categories.bisquitspace.vehicle": "Galacticraft: Предметы",
+  "vehicle.bisquitspace.accelerate": "Ускориться",
+  "vehicle.bisquitspace.decelerate": "Замедлиться",
+  "vehicle.bisquitspace.fuel": "Топливо",
+  "vehicle.bisquitspace.fuel_tank.0": "Топливный резервуар. Требуется",
+  "vehicle.bisquitspace.fuel_tank.1": "загрузчик топлива для заполнения",
+  "vehicle.bisquitspace.full": "осталось",
+  "vehicle.bisquitspace.inventory": "Инвентарь / Топливо",
+  "vehicle.bisquitspace.storage_space": "Размер хранилища",
+  "vehicle.bisquitspace.turn": "Поверните влево, вправо."
+}

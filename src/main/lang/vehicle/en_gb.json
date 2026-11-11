@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "Buggy",
+  "entity.bisquitspace.mars_rover": "Mars Rover",
+  "key.bisquitspace.vehicle_inventory": "Open Spaceship Inventory",
+  "key.categories.bisquitspace.vehicle": "Galacticraft Items",
+  "vehicle.bisquitspace.accelerate": "Accelerate",
+  "vehicle.bisquitspace.decelerate": "Decelerate",
+  "vehicle.bisquitspace.fuel": "Fuel",
+  "vehicle.bisquitspace.fuel_tank.0": "Fuel tank. Requires",
+  "vehicle.bisquitspace.fuel_tank.1": "fuel loader to fill",
+  "vehicle.bisquitspace.full": "full",
+  "vehicle.bisquitspace.inventory": "Inventory / Fuel",
+  "vehicle.bisquitspace.storage_space": "Storage Space",
+  "vehicle.bisquitspace.turn": "Turn left-right"
+}
