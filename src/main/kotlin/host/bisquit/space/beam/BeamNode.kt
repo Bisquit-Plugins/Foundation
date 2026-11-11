@@ -9,22 +9,18 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
-import net.minecraft.world.phys.shapes.CollisionContext
 import net.neoforged.neoforge.capabilities.Capabilities
-import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.sin
 import kotlin.math.cos
 
 enum class ReceiverMode { UNDEFINED, RECEIVE, EXTRACT }
 
-/** A directed beam link. Routes are checked before extraction, so broken links and cycles never consume power. */
+/** Directed wireless links pass through reflectors, with a short buffer at each receiving endpoint. */
 class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
     MachineBlockEntity(if (receiver) BeamMachines.RECEIVER.get() else BeamMachines.REFLECTOR.get(), pos, state) {
     var target: BlockPos? = null
@@ -33,8 +29,7 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
     var mode by saved(ReceiverMode.UNDEFINED.ordinal)
         private set
     private var lastFlow = Long.MIN_VALUE
-    private var receiveTick = Long.MIN_VALUE
-    private var received = 0
+    private var buffered = 0
 
     val attachment: Direction get() = blockState.getValue(BeamNodeBlock.ATTACHED)
     val point: Vec3 get() = Vec3.atCenterOf(worldPosition).add(
@@ -73,7 +68,7 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         val node = level.getBlockEntity(pos) as? BeamNode ?: return false
         updateMode()
         node.updateMode()
-        if (!compatible(node) || !inRange(worldPosition, pos) || !clearLink(node)) return false
+        if (!compatible(node) || !inRange(worldPosition, pos)) return false
         target = pos.immutable()
         sync()
         return true
@@ -92,7 +87,7 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
                 for (z in (worldPosition.z - 15 shr 4)..(worldPosition.z + 15 shr 4)) {
                     level.chunkSource.getChunkNow(x, z)?.blockEntities?.values?.filterIsInstance<BeamNode>()?.forEach { node ->
                         node.updateMode()
-                        if (compatible(node) && inRange(worldPosition, node.blockPos) && clearLink(node)) add(node)
+                        if (compatible(node) && inRange(worldPosition, node.blockPos)) add(node)
                     }
                 }
             }
@@ -102,28 +97,16 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         sync()
     }
 
-    private fun clearLink(other: BeamNode): Boolean {
-        val level = level ?: return false
-        val from = point
-        val to = other.inputPoint
-        return loadedBetween(level, worldPosition, other.blockPos) &&
-            level.clip(object : ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()) {
-                override fun getBlockShape(state: BlockState, getter: net.minecraft.world.level.BlockGetter, pos: BlockPos) =
-                    if (pos == worldPosition || pos == other.blockPos) net.minecraft.world.phys.shapes.Shapes.empty()
-                    else super.getBlockShape(state, getter, pos)
-            }).type == HitResult.Type.MISS
-    }
-
     private fun route(): List<BeamNode>? {
         val level = level ?: return null
         val path = mutableListOf(this)
         var node = this
         while (true) {
-            val pos = node.target ?: return null
+            val pos = node.target ?: return path.takeIf { !node.receiver }
             if (!level.hasChunkAt(pos) || !inRange(node.blockPos, pos)) return null
             val next = level.getBlockEntity(pos) as? BeamNode ?: return null
             next.updateMode()
-            if (next in path || !node.compatible(next) || !node.clearLink(next)) return null
+            if (next in path || !node.compatible(next)) return null
             path += next
             if (next.receiver) return path.takeIf { next.mode == ReceiverMode.RECEIVE.ordinal }
             node = next
@@ -133,25 +116,22 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
     override fun tick() {
         val level = level ?: return
         updateMode()
+        if (receiver && mode == ReceiverMode.RECEIVE.ordinal && buffered > 0) {
+            buffered -= attachedEnergy()?.receiveEnergy(minOf(buffered, gj(1500 * 5)), false) ?: 0
+        }
         if (target == null && (ticks == 1L || ticks % 20 == 0L)) cycleTarget()
         if (receiver && mode == ReceiverMode.EXTRACT.ordinal) {
             val source = attachedEnergy()
             val path = route()
-            val destination = path?.last()?.attachedEnergy()
+            val destination = path?.last()
             if (source != null && destination != null) {
-                val receiver = path.last()
-                if (receiver.receiveTick != level.gameTime) {
-                    receiver.receiveTick = level.gameTime
-                    receiver.received = 0
-                }
                 val sourceMachine = level.getBlockEntity(worldPosition.relative(attachment)) as? MachineBlockEntity
                 val rate = sourceMachine?.energy?.maxExtract ?: gj(1500)
-                val offer = source.extractEnergy(minOf(rate, gj(1500 * 5) - receiver.received), true)
-                val wanted = destination.receiveEnergy(offer, true)
+                val offer = source.extractEnergy(rate, true)
+                val wanted = destination.receiveBeam(offer, true)
                 if (wanted > 0) {
-                    val sent = destination.receiveEnergy(source.extractEnergy(wanted, false), false)
+                    val sent = destination.receiveBeam(source.extractEnergy(wanted, false), false)
                     if (sent > 0) {
-                        receiver.received += sent
                         path.forEach { it.flow(level.gameTime) }
                     }
                 }
@@ -161,6 +141,15 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
             active = false
             sync()
         }
+    }
+
+    private fun receiveBeam(amount: Int, simulate: Boolean): Int {
+        val attached = if (receiver) level?.getBlockEntity(worldPosition.relative(attachment)) as? MachineBlockEntity else null
+        val capacity = if (receiver) attached?.energy?.space ?: gj(15000) else gj(10)
+        val rate = if (receiver) attached?.energy?.maxReceive ?: gj(1500 * 2.5f) else gj(2.5f)
+        val accepted = minOf(amount, capacity - buffered, rate).coerceAtLeast(0)
+        if (!simulate) buffered += accepted
+        return accepted
     }
 
     private fun flow(time: Long) {
@@ -190,8 +179,13 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
 
     companion object {
-        fun inRange(from: BlockPos, to: BlockPos) = from != to &&
-            abs(from.x.toLong() - to.x) < 16 && abs(from.y.toLong() - to.y) < 16 && abs(from.z.toLong() - to.z) < 16
+        fun inRange(from: BlockPos, to: BlockPos): Boolean {
+            fun discovers(origin: BlockPos, target: BlockPos) =
+                (target.x shr 4) in ((origin.x - 15) shr 4)..((origin.x + 15) shr 4) &&
+                    (target.z shr 4) in ((origin.z - 15) shr 4)..((origin.z + 15) shr 4) &&
+                    origin.x.toLong() - target.x < 16 && origin.y.toLong() - target.y < 16 && origin.z.toLong() - target.z < 16
+            return from != to && (discovers(from, to) || discovers(to, from))
+        }
 
         fun canAttach(level: Level, pos: BlockPos, side: Direction): Boolean {
             val attached = pos.relative(side)

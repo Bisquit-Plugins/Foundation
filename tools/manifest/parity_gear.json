@@ -78,4 +78,135 @@
   {"new":"src/main/kotlin/host/bisquit/space/gadget/client/GadgetModels.kt","old":["ModelFlag","ModelMeteor"],"result":"by_design","notes":"Model definitions contain no gameplay state; visual geometry excluded from edits."},
   {"new":"src/main/kotlin/host/bisquit/space/gadget/client/ProjectileRenderers.kt","old":["RenderMeteorChunk","RenderGrapple","RenderSmallAsteroid"],"result":"by_design","notes":"Projectile render adapters; drawing excluded from edits."},
   {"new":"src/main/kotlin/host/bisquit/space/gadget/client/SchematicRenderer.kt","old":["RenderSchematic"],"result":"by_design","notes":"Hanging schematic render adapter; drawing excluded from edits."}
+,
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/BeamBlocks.kt",
+  "old": [
+    "BlockBeamReceiver",
+    "BlockBeamReflector",
+    "BlockShortRangeTelepad",
+    "BlockLaserTurret"
+  ],
+  "result": "fixed",
+  "notes": "Restored receiver click and sneak reflector target cycling. Telepad multiblock placement and shapes retained."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/BeamDamage.kt",
+  "old": [
+    "DamageSourceGC"
+  ],
+  "result": "same",
+  "notes": "Laser damage is ordinary armor-reducible damage; registration uses the modern damage registry."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/BeamFeature.kt",
+  "old": [
+    "AsteroidsModule",
+    "VenusModule",
+    "TileEntityTelepadFake"
+  ],
+  "result": "same",
+  "notes": "Capability and multiblock wiring preserve input directions and top-center telepad input."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/BeamMachines.kt",
+  "old": [
+    "ContainerShortRangeTelepad",
+    "ContainerLaserTurret"
+  ],
+  "result": "same",
+  "notes": "One battery slot and player inventory layouts match."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/BeamNetwork.kt",
+  "old": [
+    "PacketSimpleAsteroids",
+    "PacketSimpleVenus"
+  ],
+  "result": "same",
+  "notes": "Address, target lists, priorities, ownership and power-side actions are handled on the server."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/BeamNode.kt",
+  "old": [
+    "TileEntityBeamOutput",
+    "TileEntityBeamReceiver",
+    "TileEntityBeamReflector",
+    "EnergyStorage"
+  ],
+  "result": "fixed",
+  "notes": "Removed line-of-sight restriction, restored endpoint buffers and per-call receive limits, terminal reflector buffering, and signed chunk discovery including vertical connections."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/LaserTurret.kt",
+  "old": [
+    "TileEntityLaserTurret"
+  ],
+  "result": "fixed",
+  "notes": "Restored owner/pet/team and list rules, meteor targeting through obstructions, twenty-tick target selection, and legacy priority tie breaking. Removed extra scoreboard and creative exemptions."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/Telepad.kt",
+  "old": [
+    "TileEntityShortRangeTelepad",
+    "TileBaseElectricBlock"
+  ],
+  "result": "fixed",
+  "notes": "Restored unaddressed senders, self destinations, teleport position and receiver energy assignment from sender's post-charge energy. Removed invented redstone, obstruction and early destination-energy gates; costs 2500 gJ, delay 150, range 256."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/TelepadAddresses.kt",
+  "old": [
+    "ShortRangeTelepadHandler"
+  ],
+  "result": "fixed",
+  "notes": "Addresses are globally unique across dimensions, persist their dimension, and report wrong-dimension destinations."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/TelepadPart.kt",
+  "old": [
+    "TileEntityTelepadFake",
+    "BlockTelepadFake"
+  ],
+  "result": "same",
+  "notes": "Part interaction forwards to main block, with energy input only at the top center."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/client/BeamClient.kt",
+  "old": [
+    "ClientProxyCore",
+    "ClientProxyAsteroids",
+    "ClientProxyVenus"
+  ],
+  "result": "by_design",
+  "notes": "Modern renderer and screen registration. Visual changes are assigned to another agent."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/client/BeamRenderers.kt",
+  "old": [
+    "TileEntityBeamReflectorRenderer",
+    "TileEntityBeamReceiverRenderer",
+    "TileEntityShortRangeTelepadRenderer",
+    "TileEntityLaserTurretRenderer"
+  ],
+  "result": "by_design",
+  "notes": "Drawing-only code read; renderer parity is explicitly outside this task's edit scope."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/client/BeamScreens.kt",
+  "old": [
+    "GuiShortRangeTelepad",
+    "GuiLaserTurret"
+  ],
+  "result": "same",
+  "notes": "Server action controls, slot coordinates, status and ownership checks compared; drawing left untouched."
+},
+{
+  "new": "src/main/kotlin/host/bisquit/space/beam/client/TelepadParticle.kt",
+  "old": [
+    "EntityFXTeleport"
+  ],
+  "result": "by_design",
+  "notes": "Particle drawing and animation are owned by the visual task."
+}
 ]

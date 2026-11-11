@@ -32,7 +32,7 @@ import net.minecraft.world.phys.shapes.CollisionContext
 import java.util.UUID
 import kotlin.math.asin
 
-/** A charged shot follows the configured list and priority order, with range and sight rechecked at firing time. */
+/** A charged shot follows the target selected on the turret's twenty-tick scan. */
 class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachines.TURRET.get(), pos, state) {
     override val energy = EnergyBuffer(gj(16000), gj(10))
     override val energyInput get() = Face.entries[inputSide]
@@ -69,19 +69,19 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
     fun canConfigure(player: Player) = owner == null || owner == player.uuid
 
     fun shouldTarget(entity: Entity): Boolean {
-        if (!entity.isAlive || entity.isSpectator || entity is Player && entity.isCreative) return false
+        if (!entity.isAlive) return false
         val level = level ?: return false
-        val ownerEntity = owner?.let(level::getPlayerByUUID)
-        val ownerTeam = level.scoreboard.getPlayersTeam(ownerName)
         val listed = when (entity) {
             is Player -> {
-                if (ignoreTeam && (entity.uuid == owner || owner?.let { host.bisquit.space.race.SpaceRaces.sameTeam(it, entity.uuid, level) } == true || ownerTeam != null && entity.isAlliedTo(ownerTeam) || ownerEntity?.isAlliedTo(entity) == true)) return false
+                if (ignoreTeam && (entity.uuid == owner || owner?.let { host.bisquit.space.race.SpaceRaces.sameTeam(it, entity.uuid, level) } == true)) return false
                 players.any { it.equals(entity.gameProfile.name, ignoreCase = true) }
             }
             is TamableAnimal -> {
-                val petOwner = entity.owner
-                if (entity.ownerUUID != null && (entity.ownerUUID == owner || ignoreTeam && (owner?.let { host.bisquit.space.race.SpaceRaces.sameTeam(it, requireNotNull(entity.ownerUUID), level) } == true || petOwner != null && ownerEntity?.isAlliedTo(petOwner) == true))) return false
-                BuiltInRegistries.ENTITY_TYPE.getKey(entity.type) in entities
+                val petOwner = entity.ownerUUID
+                if (petOwner != null) {
+                    if (petOwner == owner || ignoreTeam && owner?.let { host.bisquit.space.race.SpaceRaces.sameTeam(it, petOwner, level) } == true) return false
+                    false
+                } else BuiltInRegistries.ENTITY_TYPE.getKey(entity.type) in entities
             }
             else -> BuiltInRegistries.ENTITY_TYPE.getKey(entity.type) in entities
         }
@@ -95,7 +95,7 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         val delta = entity.eyePosition.subtract(muzzle)
         if (delta.lengthSqr() == 0.0 || asin(delta.normalize().y) <= -Math.PI / 3) return false
         if (meteor(entity)) {
-            if (!targetMeteors || delta.x * delta.x + delta.z * delta.z >= 90 * 90) return false
+            return targetMeteors && delta.x * delta.x + delta.z * delta.z < 90 * 90
         } else if (entity !is LivingEntity || delta.lengthSqr() >= 15 * 15) return false
         val start = muzzle.add(delta.normalize())
         val level = level ?: return false
@@ -109,10 +109,15 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
             (it is LivingEntity || meteor(it)) && canHit(it)
         }
         candidates.firstOrNull(::meteor)?.let { return it }
-        val order = listOf(priorityClosest to 0, priorityLowestHealth to 1, priorityHighestHealth to 2).sortedBy { it.first }
+        val order = when {
+            priorityClosest < priorityLowestHealth && priorityClosest < priorityHighestHealth ->
+                listOf(0, if (priorityLowestHealth < priorityHighestHealth) 1 else 2)
+            priorityLowestHealth < priorityHighestHealth && priorityLowestHealth < priorityClosest -> listOf(1, 0)
+            else -> listOf(2, 0)
+        }
         return candidates.filterIsInstance<LivingEntity>().minWithOrNull { first, second ->
             var result = 0
-            for ((_, key) in order) {
+            for (key in order) {
                 result = when (key) {
                     0 -> first.eyePosition.distanceToSqr(muzzle).compareTo(second.eyePosition.distanceToSqr(muzzle))
                     1 -> first.health.compareTo(second.health)
@@ -131,9 +136,8 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
             chargeLevel = 0
             targetId = -1
         }
-        if (powered && (ticks % 20 == 0L || targetId == -1)) targetId = selectTarget()?.id ?: -1
+        if (powered && ticks % 20 == 0L) targetId = selectTarget()?.id ?: -1
         val target = level.getEntity(targetId)
-        if (target != null && !canHit(target)) targetId = -1
         if (chargeLevel == 22) level.playSound(null as Player?, worldPosition.above(), ModSounds.LASER_CHARGE.get(), SoundSource.BLOCKS, 1f, 1f)
         if (powered && chargeLevel >= 60 && target != null && targetId != -1) {
             if (target is LivingEntity) target.hurt(level.damageSources().source(BeamDamage.LASER), 1.5f)

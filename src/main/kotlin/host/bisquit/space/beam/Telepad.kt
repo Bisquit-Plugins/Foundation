@@ -25,6 +25,7 @@ enum class TelepadStatus(val key: String) {
     TOO_FAR("telepad_too_far"), DISABLED("disabled"), TARGET_DISABLED("telepad_target_disabled"),
     NO_ENERGY("no_energy"), LOW_ENERGY("not_enough_energy"), TARGET_NO_ENERGY("target_no_energy"),
     OBSTRUCTED("obstructed"), TARGET_UNLOADED("telepad_not_found"),
+    WRONG_DIM("telepad_wrong_dim"),
 }
 
 class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachines.TELEPAD.get(), pos, state) {
@@ -54,9 +55,9 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
     fun claimAddress(value: Int): Boolean {
         val level = level as? ServerLevel ?: return false
         val book = TelepadAddresses.of(level)
-        if (value != address) book.remove(address, worldPosition)
+        if (value != address) book.remove(address, worldPosition, level.dimension().location())
         address = value
-        addressValid = book.claim(value, worldPosition, !disabled)
+        addressValid = book.claim(value, worldPosition, !disabled, level.dimension().location())
         registeredAddress = if (addressValid) value else -1
         sync()
         return addressValid
@@ -69,7 +70,7 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
     }
 
     fun forgetAddress() {
-        (level as? ServerLevel)?.let { TelepadAddresses.of(it).remove(address, worldPosition) }
+        (level as? ServerLevel)?.let { TelepadAddresses.of(it).remove(address, worldPosition, it.dimension().location()) }
     }
 
     override fun shouldUseEnergy() = !disabled
@@ -88,50 +89,53 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
     private fun receiveStatus() = when {
         !addressValid -> TelepadStatus.INVALID_ADDRESS
         energy.stored == 0 -> TelepadStatus.NO_ENERGY
-        energy.stored < COST -> TelepadStatus.LOW_ENERGY
-        disabled || redstoneOff -> TelepadStatus.DISABLED
-        !unobstructed() -> TelepadStatus.OBSTRUCTED
+        energy.stored <= COST -> TelepadStatus.LOW_ENERGY
+        disabled -> TelepadStatus.DISABLED
         else -> TelepadStatus.VALID
     }
 
     private fun destination(level: ServerLevel): Pair<TelepadStatus, Telepad?> {
-        if (!addressValid) return TelepadStatus.INVALID_ADDRESS to null
         val entry = TelepadAddresses.of(level)[targetAddress] ?: return TelepadStatus.NOT_FOUND to null
-        if (entry.pos == worldPosition) return TelepadStatus.INVALID_ADDRESS to null
+        if (entry.dimension != level.dimension().location()) return TelepadStatus.WRONG_DIM to null
         if (worldPosition.distSqr(entry.pos) >= RANGE * RANGE) return TelepadStatus.TOO_FAR to null
         if (!entry.enabled) return TelepadStatus.TARGET_DISABLED to null
         if (!level.hasChunkAt(entry.pos)) return TelepadStatus.TARGET_UNLOADED to null
         val pad = level.getBlockEntity(entry.pos) as? Telepad
         if (pad == null || pad.address != targetAddress) {
-            TelepadAddresses.of(level).remove(targetAddress, entry.pos)
+            TelepadAddresses.of(level).remove(targetAddress, entry.pos, entry.dimension)
             return TelepadStatus.NOT_FOUND to null
         }
-        if (pad.disabled || pad.redstoneOff) return TelepadStatus.TARGET_DISABLED to null
-        if (!pad.unobstructed()) return TelepadStatus.OBSTRUCTED to null
-        if (pad.energy.stored < COST) return TelepadStatus.TARGET_NO_ENERGY to null
+        if (pad.disabled) return TelepadStatus.TARGET_DISABLED to null
         return TelepadStatus.VALID to pad
     }
 
     override fun tick() {
         val level = level as? ServerLevel ?: return
         val book = TelepadAddresses.of(level)
-        if (registeredAddress != address) book.remove(registeredAddress, worldPosition)
-        addressValid = book.claim(address, worldPosition, !disabled && !redstoneOff)
+        if (registeredAddress != address) book.remove(registeredAddress, worldPosition, level.dimension().location())
+        addressValid = book.claim(address, worldPosition, !disabled, level.dimension().location())
         registeredAddress = if (addressValid) address else -1
         receivingStatus = receiveStatus().ordinal
         val (result, destination) = destination(level)
-        targetStatus = if (result == TelepadStatus.VALID) receivingStatus else result.ordinal
+        targetStatus = if (!addressValid) TelepadStatus.INVALID_ADDRESS.ordinal else if (result == TelepadStatus.VALID) receivingStatus else result.ordinal
         val occupants = level.getEntitiesOfClass(LivingEntity::class.java, AABB(worldPosition).expandTowards(0.0, 1.0, 0.0)) {
             it.isAlive && !it.isSpectator
         }
-        if (targetStatus == TelepadStatus.VALID.ordinal && destination != null && occupants.isNotEmpty()) {
+        if (!disabled && energy.stored >= COST && result == TelepadStatus.VALID && destination != null && occupants.isNotEmpty()) {
             teleportTime++
             if (teleportTime >= DELAY) {
                 val target = destination.blockPos
-                occupants.forEach { it.teleportTo(target.x + 0.5, target.y + 0.2, target.z + 0.5) }
-                energy.stored -= COST
-                destination.energy.stored -= COST
-                destination.sync()
+                if (destination.addressValid && destination.energy.stored >= COST) {
+                    occupants.forEach {
+                        if (it is net.minecraft.server.level.ServerPlayer) it.teleportTo(target.x.toDouble(), target.y.toDouble(), target.z.toDouble())
+                        else it.teleportTo(target.x + 0.5, target.y + 0.08, target.z + 0.5)
+                    }
+                    energy.stored -= COST
+                    destination.energy.stored = energy.stored - COST
+                    destination.sync()
+                } else if (destination.energy.stored < COST) {
+                    occupants.filterIsInstance<Player>().forEach { it.sendSystemMessage(beamText("target_no_energy")) }
+                }
                 teleportTime = 0
             }
         } else teleportTime = maxOf(0, teleportTime - 1)
@@ -141,6 +145,7 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
     fun status(sending: Boolean): Component {
         val status = TelepadStatus.entries[if (sending) targetStatus else receivingStatus]
         val key = if (sending && status == TelepadStatus.VALID) "sending_active" else status.key
+        if (status == TelepadStatus.WRONG_DIM) return Component.translatableWithFallback("gui.bisquitspace.beam.$key", "Target telepad is in another dimension")
         return if (status == TelepadStatus.TOO_FAR) Component.translatable("gui.bisquitspace.beam.$key", RANGE) else beamText(key)
     }
 
