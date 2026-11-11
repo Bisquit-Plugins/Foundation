@@ -21,7 +21,8 @@ class RocketMenu(id: Int, inventory: Inventory, val rocket: RocketEntity) : Abst
         for (column in 0..8) addSlot(Slot(inventory, column, 8 + column * 18, hotbar))
     }
 
-    override fun stillValid(player: Player) = rocket.isAlive && rocket.distanceToSqr(player) <= 64.0
+    override fun stillValid(player: Player) = player.isAlive && rocket.isAlive && rocket.level() === player.level() &&
+        player.level().isLoaded(rocket.blockPosition()) && rocket.hasPassenger(player) && rocket.distanceToSqr(player) <= 64.0
 
     override fun quickMoveStack(player: Player, index: Int): ItemStack {
         val slot = slots.getOrNull(index)?.takeIf { it.hasItem() } ?: return ItemStack.EMPTY

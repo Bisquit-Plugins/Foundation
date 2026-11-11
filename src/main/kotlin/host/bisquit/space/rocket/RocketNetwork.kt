@@ -37,12 +37,18 @@ data class SteerRocketPayload(val yaw: Float, val pitch: Float) : CustomPacketPa
 internal object RocketNetwork {
     fun register(event: RegisterPayloadHandlersEvent) {
         val registrar = event.registrar("1")
-        registrar.playToServer(IgniteRocketPayload.TYPE, IgniteRocketPayload.CODEC) { _, context -> ridden(context)?.let { (player, rocket) -> rocket.ignite(player) } }
+        registrar.playToServer(IgniteRocketPayload.TYPE, IgniteRocketPayload.CODEC) { _, context ->
+            ridden(context)?.let { (player, rocket) -> if (!player.isSpectator && rocket.firstPassenger === player) rocket.ignite(player) }
+        }
         registrar.playToServer(OpenRocketInventoryPayload.TYPE, OpenRocketInventoryPayload.CODEC) { _, context ->
-            ridden(context)?.let { (player, rocket) -> RocketMenu.open(player, rocket) }
+            ridden(context)?.let { (player, rocket) ->
+                if (!player.isSpectator && player.containerMenu !is RocketMenu) RocketMenu.open(player, rocket)
+            }
         }
         registrar.playToServer(SteerRocketPayload.TYPE, SteerRocketPayload.CODEC) { payload, context ->
-            ridden(context)?.second?.steer(payload.yaw, payload.pitch)
+            val (player, rocket) = ridden(context) ?: return@playToServer
+            if (!player.isSpectator && rocket.firstPassenger === player && payload.yaw.isFinite() &&
+                payload.pitch.isFinite() && payload.pitch in -90f..90f) rocket.steer(payload.yaw, payload.pitch)
         }
     }
 
