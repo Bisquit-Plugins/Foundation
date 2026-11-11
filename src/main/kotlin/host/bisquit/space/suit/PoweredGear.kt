@@ -92,7 +92,7 @@ class SpaceSuitItem(material: Holder<ArmorMaterial>, type: Type, val light: Bool
 
     override fun gravityOverrideIfLow(player: Player): Int {
         val boots = player.getItemBySlot(EquipmentSlot.FEET)
-        return if (equipmentSlot == EquipmentSlot.FEET && SuitModule.GRAVITY in modules(boots) && enabled(boots) && energy(boots) >= gj(2)) 100 else 0
+        return if (SuitModule.GRAVITY in modules(boots) && enabled(boots) && energy(boots) > 0) 100 else 0
     }
     override fun gravityOverrideIfHigh(player: Player) = 0
 }
