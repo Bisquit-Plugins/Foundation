@@ -34,9 +34,10 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
 import net.neoforged.neoforge.items.ItemHandlerHelper
 
-class EmergencyPostBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.EMERGENCY_POST) {
+class EmergencyPostBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.EMERGENCY_POST), host.bisquit.space.oxygen.PartialSealableBlock {
     init { registerDefaultState(stateDefinition.any().setValue(KIT, false)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(KIT) }
+    override fun isSealed(level: net.minecraft.world.level.BlockGetter, pos: BlockPos, state: BlockState, face: Direction) = face.axis.isVertical
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? EmergencyPostBlockEntity)?.click(player, hit.direction, InteractionHand.MAIN_HAND)
         return InteractionResult.sidedSuccess(level.isClientSide)
@@ -103,7 +104,7 @@ class EmergencyPostBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockE
         if (blocked != open) { open = blocked; sync() }
         if (level.random.nextInt(15) == 0) {
             val p = worldPosition
-            scareMobs(level, AABB(p.x - 14.0, p.y - 7.0, p.z - 14.0, p.x + 14.0, p.y + 7.0, p.z + 14.0), p, 12, 5, 1.1) { it is Breathless }
+            scareMobs(level, AABB(p.x - 14.0, p.y - 7.0, p.z - 14.0, p.x + 14.0, p.y + 7.0, p.z + 14.0), p, 12, 5, 1.1, 14 to 7) { it is Breathless }
         }
     }
 

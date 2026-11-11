@@ -185,6 +185,8 @@ object UtilityGameTests {
         helper.setBlock(POS, CoreMachines.DECONSTRUCTOR.get())
         val machine = helper.getBlockEntity<DeconstructorBlockEntity>(POS)
         helper.assertTrue(machine.salvage(ItemStack(Items.IRON_BARS)).isEmpty(), "multi-output recipes must not multiply salvage")
+        val damaged = ItemStack(Items.IRON_PICKAXE).apply { damageValue = 1 }
+        helper.assertTrue(machine.salvage(damaged).isEmpty(), "Damaged tools must not match an undamaged recipe result")
         val top = helper.level.getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(POS), Direction.UP)
         val bottom = helper.level.getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(POS), Direction.DOWN)
         helper.assertTrue(top?.slots == 1 && bottom?.slots == 9, "hoppers insert from other sides and extract from below")
@@ -203,7 +205,7 @@ object UtilityGameTests {
         painter.inventory[1] = ItemStack(CoreBlocks.CLEAR_VACUUM_GLASS.get())
         painter.button(0)
         helper.assertTrue(painter.color == 0x7F6493, "red and blue should mix with the old per-channel averaging")
-        helper.assertTrue(painter.inventory[1].get(DataComponents.DYED_COLOR)?.rgb() == 0x826797, "paint should lighten the mixture by 3% and color the item")
+        helper.assertTrue(painter.inventory[1].get(DataComponents.DYED_COLOR) == null, "Paint must change the palette without adding a permanent item color")
         helper.assertTrue(painter.clearGlass == 0x826797 && painter.inventory[0].count == 1, "the painter should remember the glass palette and keep the dye")
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         painter.inventory[1] = ItemStack(CoreBlocks.SQUARE_LIGHTING_PANEL.get())
@@ -235,7 +237,7 @@ object UtilityGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 150)
     @JvmStatic
-    fun detectorOnlyPowersForPlayersInFront(helper: GameTestHelper) {
+    fun detectorStopsPowerForPlayersInFront(helper: GameTestHelper) {
         val pos = BlockPos(7, 7, 14)
         helper.setBlock(pos, CoreBlocks.CONCEALED_DETECTOR.get().defaultBlockState().setValue(FacingBlock.FACING, Direction.NORTH))
         val player = helper.makeMockPlayer(GameType.CREATIVE)
@@ -250,10 +252,10 @@ object UtilityGameTests {
             player.setPos(front.x + 0.5, front.y.toDouble(), front.z + 0.5)
         }.thenWaitUntil {
             helper.assertTrue(helper.getBlockState(pos).getValue(PlayerDetectorBlock.DETECTED), "a player in front should trigger the detector")
-            helper.assertTrue(helper.level.getSignal(helper.absolutePos(pos), Direction.NORTH) == 15, "the detector should power redstone")
+            helper.assertTrue(helper.level.getSignal(helper.absolutePos(pos), Direction.NORTH) == 0, "A detected player must suppress redstone")
         }.thenExecute { player.discard() }.thenWaitUntil {
             helper.assertTrue(!helper.getBlockState(pos).getValue(PlayerDetectorBlock.DETECTED), "the detector should turn off after the player leaves")
-            helper.assertTrue(helper.level.getSignal(helper.absolutePos(pos), Direction.NORTH) == 0, "the empty detector must not emit power")
+            helper.assertTrue(helper.level.getSignal(helper.absolutePos(pos), Direction.NORTH) == 15, "The empty detector must emit power")
         }.thenSucceed()
     }
 

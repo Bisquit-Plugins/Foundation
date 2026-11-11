@@ -28,7 +28,7 @@ class DungeonFinderItem(properties: Properties) : Item(properties) {
 
     override fun inventoryTick(stack: ItemStack, level: Level, entity: Entity, slot: Int, selected: Boolean) {
         val player = entity as? ServerPlayer ?: return
-        if (player.tickCount % 30 != 0) return
+        if (player.tickCount % (if (selected) 10 else 30) != 0) return
         val serverLevel = player.serverLevel()
         val previous = locations[player]
         val origin = player.blockPosition()

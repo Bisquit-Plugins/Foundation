@@ -58,13 +58,12 @@ class TabletsItem : Item(Properties()) {
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
         val stack = player.getItemInHand(hand)
         val state = player.getData(SurvivalFeature.state)
-        if (state.radiation <= 0 && !player.hasEffect(SurvivalFeature.radiation)) {
+        if (state.radiation <= 0) {
             if (!level.isClientSide) player.sendSystemMessage(suitText("message.noradiation"))
             return InteractionResultHolder.pass(stack)
         }
         if (!level.isClientSide) {
-            player.removeEffect(SurvivalFeature.radiation)
-            player.addEffect(MobEffectInstance(SuitFeature.ANTIRADIATION, 20 * 10, 0, false, false, false))
+            player.addEffect(MobEffectInstance(SuitFeature.ANTIRADIATION, 20 * 10))
             stack.shrink(1)
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide)
@@ -72,13 +71,15 @@ class TabletsItem : Item(Properties()) {
 }
 
 internal class AntiRadiationEffect : MobEffect(MobEffectCategory.HARMFUL, 0x0a640a) {
-    override fun shouldApplyEffectTickThisTick(duration: Int, amplifier: Int) = duration % 20 == 0
+    override fun shouldApplyEffectTickThisTick(duration: Int, amplifier: Int): Boolean {
+        val interval = 20 shr amplifier
+        return interval <= 0 || duration % interval == 0
+    }
     override fun applyEffectTick(entity: LivingEntity, amplifier: Int): Boolean {
         if (entity is Player && !entity.level().isClientSide) {
             val before = entity.getData(SurvivalFeature.state)
             entity.setData(SurvivalFeature.state, before.copy(radiation = (before.radiation - 1).coerceAtLeast(0)))
-            entity.removeEffect(SurvivalFeature.radiation)
-            return before.radiation > 1
+            return before.radiation > 0
         }
         return true
     }

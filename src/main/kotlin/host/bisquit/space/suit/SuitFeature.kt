@@ -89,7 +89,7 @@ object SuitFeature : Feature {
                 effect.tick(context, active)
                 if (module == SuitModule.NIGHTVISION && active) vision = true
                 if (module == SuitModule.JUMP && active) jump = true
-                if (active && player.tickCount % 20 == 0 && (module != SuitModule.STEPASSIST || state.input.forward)) consume(stack, effect.cost)
+                if (active && enabled(stack) && player.tickCount % 20 == 0 && (module != SuitModule.STEPASSIST || state.input.forward)) consume(stack, effect.cost)
             }
         }
         if (!vision && state.nightvision) Nightvision.tick(ModuleTick(player, net.minecraft.world.item.ItemStack.EMPTY, state.input, state), false)
@@ -103,7 +103,7 @@ object SuitFeature : Feature {
         val attacker = event.source.entity as? Player
         if (attacker != null && attacker.mainHandItem.item is PlasmaSwordItem && plasmaHeat(attacker.mainHandItem) >= 10f) {
             event.isCanceled = true
-            attacker.sendSystemMessage(suitText("status.heat.name"))
+            attacker.sendSystemMessage(suitText("message.overheat"))
             return
         }
         val player = event.entity as? Player ?: return

@@ -26,7 +26,10 @@ object FixtureFeature : Feature {
         FixtureParticles.register(modBus)
         attachments.register(modBus)
         FixtureMachines.register(modBus)
-        modBus.addListener(FixtureMachines::registerCapabilities)
+        modBus.addListener { event: net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent ->
+            event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, FixtureMachines.COMPRESSOR.get()) { machine, side -> machine.sidedItems(side) }
+            FixtureMachines.registerCapabilities(event)
+        }
         modBus.addListener { event: BlockEntityTypeAddBlocksEvent -> event.modify(FluidPipes.PIPE.get(), BuiltInRegistries.BLOCK.get(BisquitSpace.id("walkway_pipe"))) }
         NeoForge.EVENT_BUS.addListener(FixtureTorches::placed)
         if (FMLEnvironment.dist.isClient) host.bisquit.space.fixture.client.FixtureClient.register(modBus)

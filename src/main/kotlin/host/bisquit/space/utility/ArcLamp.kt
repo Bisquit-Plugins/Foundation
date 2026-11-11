@@ -216,13 +216,15 @@ internal class BrightAir {
     }
 }
 
-internal fun scareMobs(level: Level, area: AABB, pos: BlockPos, horizontal: Int, vertical: Int, speed: Double, accepts: (PathfinderMob) -> Boolean = { true }) {
+internal fun scareMobs(level: Level, area: AABB, pos: BlockPos, horizontal: Int, vertical: Int, speed: Double, fallback: Pair<Int, Int>? = null, accepts: (PathfinderMob) -> Boolean = { true }) {
     val center = Vec3.atCenterOf(pos)
+    val corner = Vec3.atLowerCornerOf(pos)
     for (mob in level.getEntitiesOfClass(PathfinderMob::class.java, area) { it is Enemy && accepts(it) }) {
-        val target = DefaultRandomPos.getPosAway(mob, horizontal, vertical, center) ?: continue
-        val distance = mob.position().distanceToSqr(center)
+        val target = DefaultRandomPos.getPosAway(mob, horizontal, vertical, center)
+            ?: fallback?.let { DefaultRandomPos.getPosAway(mob, it.first, it.second, center) } ?: continue
+        val distance = mob.position().distanceToSqr(corner)
         val oldTarget = mob.navigation.path?.takeUnless { it.isDone }?.getNextEntityPos(mob)
-        if (target.distanceToSqr(center) > distance && (oldTarget == null || distance > oldTarget.distanceToSqr(center))) {
+        if (target.distanceToSqr(corner) > distance && (oldTarget == null || distance > oldTarget.distanceToSqr(corner))) {
             mob.navigation.moveTo(target.x, target.y, target.z, speed)
         }
     }

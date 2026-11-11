@@ -124,17 +124,34 @@ object SuitGameTests {
     }
 
     @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
-    fun tabletsRemoveSicknessAndReduceRadiation(helper: GameTestHelper) {
+    fun tabletsTreatRadiationWithoutImmediatelyRemovingSickness(helper: GameTestHelper) {
         val player = player(helper)
         val tablets = stack("antiradiation_tablets")
         player.setItemInHand(InteractionHand.MAIN_HAND, tablets)
         player.setData(SurvivalFeature.state, SurvivalState(radiation = 58))
         player.addEffect(MobEffectInstance(SurvivalFeature.radiation, 100))
         tablets.item.use(helper.level, player, InteractionHand.MAIN_HAND)
-        helper.assertFalse(player.hasEffect(SurvivalFeature.radiation), "Tablets must remove the radiation effect")
+        helper.assertTrue(player.hasEffect(SurvivalFeature.radiation), "Tablets must leave sickness until radiation protection clears it")
         helper.assertTrue(tablets.isEmpty && player.hasEffect(SuitFeature.ANTIRADIATION), "A tablet must provide ten seconds of treatment")
         SuitFeature.ANTIRADIATION.get().applyEffectTick(player, 0)
         helper.assertTrue(player.getData(SurvivalFeature.state).radiation == 57, "Treatment must remove one radiation level each second")
+        helper.assertTrue(player.hasEffect(SurvivalFeature.radiation), "Treatment must not remove sickness while radiation is still high")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    fun passiveModulesWorkWithoutChargingDisabledSuit(helper: GameTestHelper) {
+        val player = player(helper)
+        val helmet = module("space_suit_head", "autofeeding")
+        helmet.set(SuitFeature.ENABLED, false)
+        helmet.set(EnergyFeature.ENERGY, gj(20))
+        player.setItemSlot(EquipmentSlot.HEAD, helmet)
+        player.foodData.foodLevel = 10
+        player.inventory.setItem(1, ItemStack(Items.APPLE))
+        player.tickCount = 20
+        SuitFeature.tick(player)
+        helper.assertTrue(player.foodData.foodLevel > 10, "Autofeeding must work while the suit toggle is off")
+        helper.assertTrue(energy(helmet) == gj(20), "A disabled suit must not charge for a passive module")
         helper.succeed()
     }
 

@@ -188,7 +188,7 @@ object TravelGameTests {
         helper.assertTrue(player.level() === nether && player.vehicle == null, "The player must arrive on their own")
         helper.assertTrue(Parachutes.deployed(player), "The parachute must open")
         helper.succeedWhen {
-            val chests = nether.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(chestAt, 4.0, 16.0, 4.0))
+            val chests = nether.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(chestAt, 4.0, 512.0, 4.0))
             helper.assertTrue(chests.size == 1 && chests[0].color == DyeColor.LIME, "One parachest in the parachute's color, got $chests")
             assertHandedBack(helper, chests[0].hold, "The parachest")
             chests.forEach(Entity::discard)

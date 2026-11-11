@@ -84,16 +84,16 @@ object GsFluidGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun atmosphereCollectionRequiresACollectableGas(helper: GameTestHelper) {
-        helper.assertTrue(collectableGas(emptyList()) == null, "Vacuum has no collectable gas")
-        helper.assertTrue(collectableGas(listOf(Atmosphere.Gas.WATER)) == null, "Water vapor has no gas fluid")
-        helper.assertTrue(collectableGas(listOf(Atmosphere.Gas.WATER, Atmosphere.Gas.METHANE)) === SpaceFluids.METHANE, "Select the first collectable gas")
+    fun collectorPumpsGasBlocksInsteadOfManufacturingAtmosphere(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GAS_COLLECTOR.get())
         val machine = helper.getBlockEntity<GasCollectorBlockEntity>(POS)
-        helper.assertTrue(machine.collect(emptyList()) == 0 && machine.fluidTank.isEmpty, "A vacuum must not fill a tank")
-        helper.assertTrue(machine.collect(listOf(Atmosphere.Gas.METHANE)) == 1000, "A collection cycle must gather one bucket")
-        helper.assertTrue(machine.fluidTank.fluid.fluid === SpaceFluids.METHANE.source.get(), "Atmospheric methane must produce methane")
-        helper.assertTrue(machine.collect(listOf(Atmosphere.Gas.HYDROGEN)) == 0, "Collection must not mix gases")
+        val source = POS.offset(-2, 0, -2)
+        helper.setBlock(source, requireNotNull(SpaceFluids.NATURAL_GAS.block).get())
+        machine.collect()
+        helper.assertTrue(machine.fluidTank.fluidAmount == 1000, "A collection cycle must gather one gas source bucket")
+        helper.assertTrue(helper.getBlockState(source).isAir, "Collection must remove the gas source")
+        repeat(100) { machine.collect() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == 1000, "An empty scan volume must not generate atmospheric gas")
         helper.succeed()
     }
 
@@ -102,6 +102,8 @@ object GsFluidGameTests {
     fun collectorNeedsPowerValveAndClearIntake(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GAS_COLLECTOR.get())
         val machine = helper.getBlockEntity<GasCollectorBlockEntity>(POS)
+        val source = POS.offset(-2, 0, -2)
+        helper.setBlock(source, requireNotNull(SpaceFluids.NATURAL_GAS.block).get())
         machine.energy.stored = machine.energy.capacity
         repeat(60) { machine.serverTick() }
         helper.assertTrue(machine.fluidTank.isEmpty, "A collector without an atmospheric valve cannot collect")
@@ -111,8 +113,8 @@ object GsFluidGameTests {
         helper.assertTrue(machine.fluidTank.isEmpty, "A solid block above must obstruct the intake")
         helper.setBlock(POS.above(), Blocks.AIR)
         repeat(60) { machine.serverTick() }
-        helper.assertTrue(machine.fluidTank.fluidAmount > 0 && machine.fluidTank.fluid.fluid === SpaceFluids.NITROGEN.source.get(),
-            "The test dimension's nitrogen atmosphere must collect through the powered machine tick")
+        helper.assertTrue(machine.fluidTank.fluidAmount == 1000 && helper.getBlockState(source).isAir,
+            "The powered machine must collect a gas source in its scan volume")
         machine.energy.stored = 0
         val stored = machine.fluidTank.fluidAmount
         repeat(60) { machine.serverTick() }
@@ -122,15 +124,17 @@ object GsFluidGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun extractorPumpsTheSourceInFrontAndFillsABucket(helper: GameTestHelper) {
+    fun extractorScansBelowAndFillsABucket(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.LIQUID_EXTRACTOR.get())
         val machine = helper.getBlockEntity<LiquidExtractorBlockEntity>(POS)
-        val source = POS.relative(machine.facing)
+        val source = POS.below()
         helper.setBlock(source, Blocks.WATER)
+        helper.setBlock(POS.relative(machine.facing), Blocks.WATER)
         machine.energy.stored = machine.energy.capacity
-        repeat(60) { machine.serverTick() }
+        repeat(160) { machine.serverTick() }
         helper.assertTrue(machine.fluidTank.fluidAmount == 1000, "The source block must become one bucket of stored water")
         helper.assertTrue(helper.getBlockState(source).isAir, "Pumping must remove the source")
+        helper.assertTrue(helper.getBlockState(POS.relative(machine.facing)).`is`(Blocks.WATER), "The extractor must leave sources beside it alone")
         machine.inventory[1] = ItemStack(Items.BUCKET)
         machine.serverTick()
         helper.assertTrue(machine.inventory[1].`is`(Items.WATER_BUCKET) && machine.fluidTank.isEmpty, "The container slot must drain the tank into a bucket")
@@ -139,17 +143,17 @@ object GsFluidGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun extractorUsesRenewableBlockRecipesWithoutLosingOverflow(helper: GameTestHelper) {
+    fun extractorUsesRenewableBlockRecipesAndFillsRemainingSpace(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.LIQUID_EXTRACTOR.get())
         val machine = helper.getBlockEntity<LiquidExtractorBlockEntity>(POS)
-        helper.setBlock(POS.relative(machine.facing), Blocks.ICE)
+        helper.setBlock(POS.offset(-1, -1, -1), Blocks.ICE)
         machine.energy.stored = machine.energy.capacity
         repeat(60) { machine.serverTick() }
         helper.assertTrue(machine.fluidTank.fluidAmount >= 100, "An ice recipe must extract water")
-        helper.assertTrue(helper.getBlockState(POS.relative(machine.facing)).`is`(Blocks.ICE), "Recipe source blocks remain renewable")
+        helper.assertTrue(helper.getBlockState(POS.offset(-1, -1, -1)).`is`(Blocks.ICE), "Recipe source blocks remain renewable")
         machine.fluidTank.fluid = FluidStack(Fluids.WATER, 2999)
-        repeat(60) { machine.serverTick() }
-        helper.assertTrue(machine.fluidTank.fluidAmount == 2999, "A recipe must wait for room for its entire fluid result")
+        repeat(300) { machine.serverTick() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == 3000, "A recipe must fill the remaining tank space")
         helper.succeed()
     }
 

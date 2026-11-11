@@ -14,6 +14,8 @@ import host.bisquit.space.tool.ToolFeature
 import host.bisquit.space.tool.VolcanicPickaxeItem
 import host.bisquit.space.tool.dungeonDirection
 import host.bisquit.space.tool.soundVolume
+import host.bisquit.space.tool.checklistState
+import host.bisquit.space.tool.saveChecklist
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -100,19 +102,16 @@ object ToolGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun atomicBatteryReplenishesAndLimitsOutput(helper: GameTestHelper) {
+    fun atomicBatteryAlwaysReportsEnergyAndLimitsOutput(helper: GameTestHelper) {
         val battery = stack("atomic_battery")
-        val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        val initial = battery.getOrDefault(EnergyFeature.ENERGY, 0)
-        helper.runAfterDelay(10) {
-            battery.inventoryTick(helper.level, player, 0, false)
-            helper.assertTrue(battery.getOrDefault(EnergyFeature.ENERGY, 0) > initial, "An atomic battery must gain charge on inventory ticks")
-            val storage = requireNotNull(battery.getCapability(Capabilities.EnergyStorage.ITEM))
-            helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, false) == gj(7), "Atomic output must be capped at 7 gJ")
-            helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, false) == gj(7), "The radioisotope source must continue supplying depleted batteries")
-            helper.assertTrue(storage.receiveEnergy(100, false) == 0, "Atomic batteries must reject charging")
-            helper.succeed()
-        }
+        val storage = requireNotNull(battery.getCapability(Capabilities.EnergyStorage.ITEM))
+        helper.assertTrue(storage.energyStored == Int.MAX_VALUE && storage.maxEnergyStored == Int.MAX_VALUE,
+            "An unticked atomic battery must report an inexhaustible supply")
+        helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, true) == gj(7), "Simulated atomic output must be capped at 7 gJ")
+        repeat(5) { helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, false) == gj(7), "Every request must receive atomic power without recharging") }
+        helper.assertTrue(storage.energyStored == Int.MAX_VALUE && !battery.has(EnergyFeature.ENERGY), "Discharge must not create a finite stored charge")
+        helper.assertTrue(storage.receiveEnergy(100, false) == 0, "Atomic batteries must reject charging")
+        helper.succeed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY)
@@ -135,15 +134,18 @@ object ToolGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun checklistAttachmentSurvivesPlayerSave(helper: GameTestHelper) {
+    fun checklistBelongsToItsBookAndSurvivesPlayerSave(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val expected = ChecklistState(setOf("moon", "moon.equip_oxygen_suit", "venus.thermal_padding_t2"))
-        player.setData(ToolFeature.checklist, expected)
+        val book = stack("prelaunch_checklist")
+        saveChecklist(book, expected)
+        player.inventory.setItem(0, book)
+        player.inventory.setItem(1, stack("prelaunch_checklist"))
         val saved = player.saveWithoutId(CompoundTag())
-        helper.assertTrue(saved.getCompound(AttachmentHolder.ATTACHMENTS_NBT_KEY).contains("bisquitspace:prelaunch_checklist"), "Checklist must be saved as a player attachment")
         val restored = helper.makeMockPlayer(GameType.SURVIVAL)
         restored.load(saved)
-        helper.assertTrue(restored.getData(ToolFeature.checklist) == expected, "Checklist checks must survive saving and loading")
+        helper.assertTrue(checklistState(restored.inventory.getItem(0)) == expected, "The book's checks must survive saving and loading")
+        helper.assertTrue(checklistState(restored.inventory.getItem(1)).checked.isEmpty(), "A second checklist must have independent checks")
         helper.succeed()
     }
 

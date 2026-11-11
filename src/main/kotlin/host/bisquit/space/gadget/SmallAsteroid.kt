@@ -50,12 +50,6 @@ class SmallAsteroid(type: EntityType<out SmallAsteroid>, level: Level) : Entity(
         xRot += spinPitch
         yRot += spinYaw
         if (deltaMovement.lengthSqr() < 0.05) deltaMovement = deltaMovement.scale(1.001)
-        if (!level().isClientSide) {
-            val hit = ProjectileUtil.getHitResultOnMoveVector(this) { it is LivingEntity && it.isAlive }
-            if (hit is EntityHitResult) {
-                hit.entity.hurt(damageSources().thrown(this, this), Mth.ceil(deltaMovement.length() * 1.6).toFloat())
-            }
-        }
         move(MoverType.SELF, deltaMovement)
     }
 

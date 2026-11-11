@@ -1,6 +1,7 @@
 package host.bisquit.space.utility
 
 import host.bisquit.space.content.core.blocks.PlatformCorner
+import host.bisquit.space.space.celestialBody
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
@@ -149,7 +150,8 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
         val target = destination ?: return stop()
         val level = level ?: return stop()
         if (!player.isAlive || player.level() !== level || player.isPassenger || !intact(target) || !intact(worldPosition)) return stop()
-        val targetY = target.y + 0.875 + if (target.y > worldPosition.y) 0.01 else 0.0
+        val targetY = target.y + if (target.y > worldPosition.y) 0.885
+            else if (level.celestialBody?.value()?.environment?.zeroGravity == true) 0.97 else 0.875
         val delta = targetY - player.y + 0.03
         if (abs(delta) < 0.04) {
             player.teleportTo(player.x, targetY, player.z)

@@ -8,8 +8,6 @@ import host.bisquit.space.fluid.SpaceFluidType
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.machine.*
 import host.bisquit.space.oxygen.Breathability
-import host.bisquit.space.space.Atmosphere
-import host.bisquit.space.space.celestialBody
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
@@ -99,6 +97,7 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
     var heat by saved(0f)
     var fuelTicks by saved(0)
     var outputRate by saved(gj(if (gas) 179 else 80))
+    private var fuelMultiplier = 1f
     private var extracted = 0
     val generating get() = gj(if (gas) heat else (heat - 1).coerceAtLeast(0f))
 
@@ -117,6 +116,7 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
 
     override fun tick() {
         extracted = 0
+        energy.stored += generating
         inventory.transferContainer(0, fluidTank, true)
         if (!gas && level?.random?.nextInt(20) == 0) {
             val world = level ?: return
@@ -125,42 +125,31 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
                 fluidTank.fill(FluidStack(net.minecraft.world.level.material.Fluids.LAVA, 1), EXECUTE)
             }
         }
-        val recipe = fuel(fluidTank.fluid)
-        if (recipe == null || fluidTank.fluidAmount < recipe.fuel.amount) {
-            heat = 0f
-            fuelTicks = 0
-        } else if (energy.space > 0) {
-            if (++fuelTicks >= recipe.duration) {
-                fluidTank.drain(recipe.fuel.amount, EXECUTE)
-                fuelTicks = 0
-            }
-            val factor = (if (gas) AdminConfig.coefficientGasGenerator else AdminConfig.coefficientFuelGenerator).get().toFloat()
-            heat = if (gas) 180 * recipe.multiplier * factor
-                else minOf(heat + maxOf(heat * 0.005f, 0.3f), (81 * recipe.multiplier * factor - 1).coerceAtLeast(0f))
-            outputRate = gj((if (gas) 180 * recipe.multiplier * factor + 1 else 81 * recipe.multiplier * factor - 1).coerceAtLeast(0f))
-            energy.stored += generating
-        }
         val world = level ?: return
         val side = Face.RIGHT.of(facing)
         val target = worldPosition.relative(side)
-        if (!world.hasChunkAt(target)) return
-        val receiver = world.getCapability(Capabilities.EnergyStorage.BLOCK, target, side.opposite) ?: return
-        val offered = powerOutput.extractEnergy(outputRate, true)
-        powerOutput.extractEnergy(receiver.receiveEnergy(offered, false), false)
-    }
-}
-
-/** Selects the most abundant gas that has a corresponding gas fluid. Water vapor is not collectable. */
-fun collectableGas(gases: List<Atmosphere.Gas>): SpaceFluids.Entry? = gases.firstNotNullOfOrNull { gas ->
-    when (gas) {
-        Atmosphere.Gas.NITROGEN -> SpaceFluids.NITROGEN
-        Atmosphere.Gas.OXYGEN -> SpaceFluids.OXYGEN
-        Atmosphere.Gas.CARBON_DIOXIDE -> SpaceFluids.CARBON_DIOXIDE
-        Atmosphere.Gas.METHANE -> SpaceFluids.METHANE
-        Atmosphere.Gas.HYDROGEN -> SpaceFluids.HYDROGEN
-        Atmosphere.Gas.HELIUM -> SpaceFluids.HELIUM
-        Atmosphere.Gas.ARGON -> SpaceFluids.ARGON
-        Atmosphere.Gas.WATER -> null
+        if (world.hasChunkAt(target)) {
+            val receiver = world.getCapability(Capabilities.EnergyStorage.BLOCK, target, side.opposite)
+            if (receiver != null) {
+                val offered = powerOutput.extractEnergy(outputRate, true)
+                powerOutput.extractEnergy(receiver.receiveEnergy(offered, false), false)
+            }
+        }
+        val recipe = fuel(fluidTank.fluid)
+        if (recipe == null || fluidTank.fluidAmount <= if (gas) recipe.fuel.amount else 0) {
+            heat = 0f
+            fuelTicks = 0
+        } else if (energy.space > 0) {
+            fuelTicks = (ticks % recipe.duration).toInt()
+            if (fuelTicks == 0) {
+                fluidTank.drain(recipe.fuel.amount, EXECUTE)
+                fuelMultiplier = recipe.multiplier
+            }
+            val factor = (if (gas) AdminConfig.coefficientGasGenerator else AdminConfig.coefficientFuelGenerator).get().toFloat()
+            heat = if (gas) 180 * fuelMultiplier * factor
+                else minOf(heat + maxOf(heat * 0.005f, 0.3f), (81 * fuelMultiplier * factor - 1).coerceAtLeast(0f))
+            outputRate = gj((if (gas) 180 * fuelMultiplier * factor + 1 else 81 * fuelMultiplier * factor - 1).coerceAtLeast(0f))
+        }
     }
 }
 
@@ -168,27 +157,45 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
     override val energy = EnergyBuffer(gj(20000), gj(75 + 55 * 4))
     override val energyInput = Face.BOTTOM
     override val batterySlot = 0
-    override val inventory = slots(batterySlot(), containerSlot(), inputSlot { it.isItem("atmospheric_valve") }, *Array(4) { upgradeSlot() })
+    override val inventory = slots(batterySlot(), containerSlot(), inputSlot(), *Array(4) { upgradeSlot() })
     override val fluidTank = tank(5000) { it.isGas() }
     override val fluidOutputs = setOf(Face.RIGHT)
     override val menuType = GsFluidMachines.COLLECTOR_MENU
     var progress by saved(0)
     var active by saved(false)
     var visible by saved(false)
+    private var drainX = -2
+    private var drainY = 0
+    private var drainZ = -2
     val radius get() = 2 + 2 * (3..6).count { inventory[it].isItem("module_expander") }
     private val speed get() = (3..6).count { inventory[it].isItem("module_speed") }
-    override val energyUsage get() = gj(75 + 55 * speed - 15 * (3..6).count { inventory[it].isItem("module_energy") }).coerceAtLeast(0)
+    override val energyUsage get(): Int {
+        val efficiency = (3..6).count { inventory[it].isItem("module_energy") }
+        return machinePower(75 + 55 * speed - 15 * efficiency, 90 + 60 * speed - 20 * efficiency).coerceAtLeast(0)
+    }
 
-    private fun atmosphere() = level?.celestialBody?.value()?.environment?.atmosphere?.gases.orEmpty()
-    private fun canCollect() = !disabled && inventory[2].isItem("atmospheric_valve") &&
+    private fun canCollect() = !disabled && !inventory[2].isEmpty &&
         level?.getBlockState(worldPosition.above())?.isSolidRender(checkNotNull(level), worldPosition.above()) == false &&
-        collectableGas(atmosphere())?.let { fluidTank.fill(FluidStack(it.source, 1000), SIMULATE) == 1000 } == true
+        fluidTank.space > 0
     override fun shouldUseEnergy() = canCollect()
 
-    internal fun collect(gases: List<Atmosphere.Gas>): Int = collectableGas(gases)?.let { gas ->
-        val stack = FluidStack(gas.source, 1000)
-        if (fluidTank.fill(stack, SIMULATE) == stack.amount) fluidTank.fill(stack, EXECUTE) else 0
-    } ?: 0
+    internal fun collect() {
+        val world = level ?: return
+        val pos = worldPosition.offset(drainX, drainY, drainZ)
+        if (!world.hasChunkAt(pos)) return
+        val state = world.getBlockState(pos)
+        val source = state.fluidState
+        if (state.block is net.minecraft.world.level.block.LiquidBlock && source.isSource) {
+            val fluid = FluidStack(source.type, 1000)
+            if (!fluid.isGas()) return
+            fluidTank.fill(fluid, EXECUTE)
+            if (FluidStack.isSameFluidSameComponents(fluidTank.fluid, fluid)) world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())
+            return
+        }
+        if (drainX++ == radius) { drainX = -radius; drainZ++ }
+        if (drainZ == radius + 1) { drainZ = -radius; drainY++ }
+        if (drainY == radius + 1) { drainX = -radius; drainY = 0; drainZ = -radius }
+    }
 
     override fun tick() {
         inventory.transferContainer(1, fluidTank, false)
@@ -196,7 +203,7 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
         if (active != running) { active = running; syncBlock() }
         if (!running) { progress = 0; return }
         progress += 1 + speed
-        if (progress >= 30) { collect(atmosphere()); progress = 0 }
+        if (progress >= 30) { collect(); progress = 0 }
     }
 
     fun toggleVisible() { visible = !visible; syncBlock() }
@@ -208,7 +215,7 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
 class GasBurnerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(GsFluidMachines.BURNER.get(), pos, state) {
     override val energy = EnergyBuffer(gj(15000), gj(25))
     override val energyInput = Face.BOTTOM
-    override val energyUsage = gj(25)
+    override val energyUsage get() = machinePower(25, 45)
     override val batterySlot = 0
     override val inventory = slots(batterySlot())
     override val fluidTank = tank(3000) { it.isGas() }
@@ -242,7 +249,10 @@ class GasBurnerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
 class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(GsFluidMachines.EXTRACTOR.get(), pos, state) {
     override val energy = EnergyBuffer(gj(16000), gj(45))
     override val energyInput = Face.LEFT
-    override val energyUsage get() = gj(45 - 15 * (3..6).count { inventory[it].isItem("module_energy") }).coerceAtLeast(0)
+    override val energyUsage get(): Int {
+        val efficiency = (3..6).count { inventory[it].isItem("module_energy") }
+        return machinePower(45 - 15 * efficiency, 60 - 20 * efficiency).coerceAtLeast(0)
+    }
     override val batterySlot = 0
     override val inventory = slots(batterySlot(), containerSlot(), MachineSlot({ false }, insert = null), *Array(4) { upgradeSlot() })
     override val fluidTank = tank(3000) { !it.isGas() }
@@ -251,18 +261,18 @@ class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
     var progress by saved(0)
     var scan by saved(0)
     private val range get() = 1 + 2 * (3..6).count { inventory[it].isItem("module_expander") }
-    override fun shouldUseEnergy() = !disabled && fluidTank.space > 0
+    override fun shouldUseEnergy() = !disabled && progress > 0
 
     override fun tick() {
         inventory.transferContainer(1, fluidTank, false)
-        if (!shouldUseEnergy()) { progress = 0; return }
+        if (disabled || fluidTank.space <= 0) { progress = 0; return }
         if (redstoneOff || !hasEnoughEnergyToRun && !(energyUsage == 0 && energy.stored > 0)) {
-            if (progress > 0 && level?.random?.nextInt(4) == 0) progress--
+            if (progress in 1 until 30 && level?.random?.nextInt(4) == 0) progress++
             return
         }
-        if (++progress < 30) return
-        progress = 0
-        if (pump(worldPosition.relative(facing))) return
+        if (progress == 0) { progress = 30; return }
+        if (--progress > 0) return
+        progress = 30
         val diameter = 2 * range + 1
         val index = scan.mod(diameter * diameter)
         scan = (index + 1).mod(diameter * diameter)
@@ -276,14 +286,12 @@ class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
         val recipe = world.recipeManager.getAllRecipesFor(GsFluidRecipes.LIQUID_EXTRACTING.get())
             .firstOrNull { it.value.matches(FluidMachineInput(block = state), world) }?.value
         if (recipe != null) {
-            if (fluidTank.fill(recipe.fluid, SIMULATE) != recipe.fluid.amount) return false
-            fluidTank.fill(recipe.fluid, EXECUTE)
-            return true
+            return fluidTank.fill(recipe.fluid, EXECUTE) > 0
         }
         val source = state.fluidState
         if (!source.isSource || source.isEmpty || source.type.fluidType.let { (it as? SpaceFluidType)?.gaseous == true }) return false
         val stack = FluidStack(source.type, 1000)
-        if (fluidTank.fill(stack, SIMULATE) != stack.amount) return false
+        if (fluidTank.fill(stack, SIMULATE) <= 0) return false
         if (state.block is net.minecraft.world.level.block.BucketPickup) {
             val pickedUp = (state.block as net.minecraft.world.level.block.BucketPickup).pickupBlock(null, world, pos, state)
             if (pickedUp.isEmpty) return false

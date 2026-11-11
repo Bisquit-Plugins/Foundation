@@ -1,10 +1,15 @@
 package host.bisquit.space.player
 
+import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.gsmachine.installedModules
+import host.bisquit.space.oxygen.Air
+import host.bisquit.space.oxygen.Breathability
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.GameRules
+import net.minecraft.world.level.Level
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
@@ -52,7 +57,19 @@ object PlayerGear {
     }
 
     internal fun onTick(event: PlayerTickEvent.Post) {
-        if (!event.entity.level().isClientSide) event.entity.getData(PlayerFeature.gear).detectChanges()
+        val player = event.entity as? ServerPlayer ?: return
+        rechargeModules(player)
+        player.getData(PlayerFeature.gear).detectChanges()
+    }
+
+    internal fun rechargeModules(player: ServerPlayer) {
+        if (player.tickCount % 10 != 0 || player.level().dimension() != Level.OVERWORLD &&
+            Breathability.sourcedAir(player.level(), player.eyePosition) == Air.NONE) return
+        val gear = inventory(player)
+        for (slot in listOf(GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK)) {
+            val tank = gear[slot]
+            if ("epp" in installedModules(tank) && tank.damageValue > 0) tank.damageValue = (tank.damageValue - AdminConfig.oxygenRecharge.get()).coerceAtLeast(0)
+        }
     }
 
     internal fun onLogin(event: PlayerEvent.PlayerLoggedInEvent) = sync(event.entity)

@@ -27,7 +27,6 @@ import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.DyeItem
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
-import net.minecraft.world.item.component.DyedItemColor
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.item.crafting.ShapedRecipe
@@ -59,18 +58,17 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
     override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0
     override val tier = 2
-    override val inventory = slots(batterySlot(), inputSlot(), *Array(9) { outputSlot() })
+    override val inventory = slots(batterySlot(), inputSlot(), *Array(9) { MachineSlot(insert = null, extract = true) })
     override val menuType = UtilityMachines.DECONSTRUCTOR_MENU
     var progress by saved(0)
 
     override fun shouldUseEnergy() = progress > 0
     override fun tick() {
-        if (!hasEnoughEnergyToRun || inventory[1].isEmpty || disabled) { progress = 0; return }
+        if (!hasEnoughEnergyToRun || inventory[1].isEmpty) { progress = 0; return }
         progress++
         val level = level ?: return
         if (progress * 5 % PROCESS_TIME == 5) {
-            val sound = BuiltInRegistries.SOUND_EVENT.get(BisquitSpace.id("deconstructor"))
-            if (sound != null) level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.25f, level.random.nextFloat() * 0.04f + 0.38f)
+            level.playSound(null, worldPosition, host.bisquit.space.core.registry.ModSounds.BLOCK_DECONSTRUCTOR.get(), SoundSource.BLOCKS, 0.25f, level.random.nextFloat() * 0.04f + 0.38f)
         }
         if (progress < PROCESS_TIME) return
         progress = 0
@@ -91,13 +89,13 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
         fun ingredients(stack: ItemStack): List<Ingredient> {
             val workbench = level.recipeManager.getAllRecipesFor(Workbenches.RECIPES.get()).firstOrNull {
                 val result = it.value().result
-                result.count == 1 && ItemStack.isSameItem(result, stack)
+                result.count == 1 && ItemStack.isSameItem(result, stack) && result.damageValue == stack.damageValue
             }?.value()
             if (workbench != null) return workbench.ingredients
             return level.recipeManager.getAllRecipesFor(RecipeType.CRAFTING).firstOrNull {
                 val recipe = it.value()
                 val result = recipe.getResultItem(level.registryAccess())
-                (recipe is ShapedRecipe || recipe is ShapelessRecipe) && result.count == 1 && ItemStack.isSameItem(result, stack)
+                (recipe is ShapedRecipe || recipe is ShapelessRecipe) && result.count == 1 && ItemStack.isSameItem(result, stack) && result.damageValue == stack.damageValue
             }?.value()?.ingredients.orEmpty()
         }
         fun collect(stack: ItemStack, previous: ItemStack?, depth: Int): List<ItemStack> {
@@ -152,7 +150,6 @@ class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(
         val panel = (target.item as? BlockItem)?.block?.let(::isLightingPanel) == true
         if (type == null && !panel) return
         val paint = lighten(color)
-        target.set(DataComponents.DYED_COLOR, DyedItemColor(paint, true))
         if (panel && player != null) {
             player.setData(UtilityFeature.panelColor, paint)
             UtilityNetwork.syncPaint(player)

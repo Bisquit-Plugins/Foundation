@@ -67,6 +67,12 @@ class BeamNodeBlock(properties: Properties, private val receiver: Boolean) : Blo
         return ItemInteractionResult.sidedSuccess(level.isClientSide)
     }
 
+    override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): net.minecraft.world.InteractionResult {
+        if (!receiver && !player.isShiftKeyDown) return net.minecraft.world.InteractionResult.PASS
+        if (!level.isClientSide) (level.getBlockEntity(pos) as? BeamNode)?.cycleTarget()
+        return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide)
+    }
+
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) =
         if (!receiver) box(4.0, 0.0, 4.0, 12.0, 12.8, 12.0) else when (state.getValue(ATTACHED)) {
             Direction.UP -> box(4.8, 4.8, 4.8, 11.2, 16.0, 11.2)

@@ -140,6 +140,8 @@ object GearGameTests {
         menu.quickMoveStack(player, 0)
         helper.assertTrue(gear[GearSlot.MASK].count == 1 && player.inventory.getItem(9).count == 2,
             "Shift click must equip exactly one mask")
+        helper.assertTrue(menu.quickMoveStack(player, 0).isEmpty && player.inventory.getItem(9).count == 2,
+            "Shift-clicking gear with its slot occupied must leave the source stack in place")
         player.inventory.setItem(10, stack("light_oxygen_tank"))
         player.inventory.setItem(11, stack("heavy_oxygen_tank"))
         menu.quickMoveStack(player, 1)
@@ -148,6 +150,30 @@ object GearGameTests {
         menu.quickMoveStack(player, 40 + GearSlot.MASK.ordinal)
         helper.assertTrue(gear[GearSlot.MASK].isEmpty && player.inventory.countItem(stack("oxygen_mask").item) == 3,
             "Shift click must return equipped items without duplication")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun installedTankModuleRechargesOnlyEquippedTanks(helper: GameTestHelper) {
+        val player = ServerPlayer(helper.level.server, helper.level,
+            GameProfile(UUID.randomUUID(), "tank-module-test"), ClientInformation.createDefault())
+        player.setPos(helper.absolutePos(net.minecraft.core.BlockPos(5, 2, 5)).center)
+        val tank = stack("oxygen_tank_5").apply {
+            damageValue = 100
+            set(host.bisquit.space.gsmachine.GsModification.MODULES.get(), listOf("epp"))
+        }
+        val ordinary = stack("oxygen_tank_6").apply { damageValue = 100 }
+        val carried = tank.copy()
+        val gear = host.bisquit.space.player.PlayerGear.inventory(player)
+        gear[GearSlot.LEFT_TANK] = tank
+        gear[GearSlot.RIGHT_TANK] = ordinary
+        player.inventory.add(carried)
+        player.tickCount = 10
+        host.bisquit.space.player.PlayerGear.rechargeModules(player)
+        helper.assertTrue(tank.damageValue == 100 - host.bisquit.space.admin.AdminConfig.oxygenRecharge.get(), "Installed EPP must replenish an equipped tank every ten ticks")
+        helper.assertTrue(ordinary.damageValue == 100 && player.inventory.items.first { it.`is`(tank.item) }.damageValue == 100,
+            "Ordinary and unequipped tanks must not recharge")
         helper.succeed()
     }
 

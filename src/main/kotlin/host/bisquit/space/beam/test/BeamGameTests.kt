@@ -88,7 +88,7 @@ object BeamGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
     @JvmStatic
-    fun beamTransfersThroughReflectorAndRecoversAfterObstruction(helper: GameTestHelper) {
+    fun beamTransfersThroughReflectorAndOpaqueBlocks(helper: GameTestHelper) {
         val destination = beamCircuit(helper)
         var blockedEnergy = 0
         helper.startSequence().thenWaitUntil {
@@ -97,7 +97,7 @@ object BeamGameTests {
             helper.setBlock(BlockPos(5, 2, 3), Blocks.STONE)
             blockedEnergy = destination.energy.stored
         }.thenExecuteAfter(20) {
-            helper.assertTrue(destination.energy.stored == blockedEnergy, "an opaque block must stop transfer")
+            helper.assertTrue(destination.energy.stored > blockedEnergy, "Legacy wireless beams must pass through opaque blocks")
             helper.setBlock(BlockPos(5, 2, 3), Blocks.AIR)
         }.thenWaitUntil {
             helper.assertTrue(destination.energy.stored > blockedEnergy, "removing the obstruction must resume transfer")
@@ -106,13 +106,13 @@ object BeamGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY, skyAccess = true)
     @JvmStatic
-    fun beamRejectsTargetsOutsideLegacyRange(helper: GameTestHelper) {
+    fun beamDiscoveryConnectsAcrossVerticalChunkSections(helper: GameTestHelper) {
         helper.setBlock(BlockPos(5, 2, 5), block("beam_reflector"))
         helper.setBlock(BlockPos(5, 18, 5), block("beam_reflector"))
         val lower = helper.getBlockEntity<BeamNode>(BlockPos(5, 2, 5))
         val upper = helper.getBlockEntity<BeamNode>(BlockPos(5, 18, 5))
-        helper.assertTrue(!lower.aimAt(upper.blockPos) && !upper.aimAt(lower.blockPos), "sixteen blocks on an axis must be rejected in both directions")
-        helper.assertTrue(lower.target == null && upper.target == null, "a rejected aim must not persist a target")
+        helper.assertTrue(lower.aimAt(upper.blockPos) && upper.aimAt(lower.blockPos), "Signed legacy discovery must connect vertically separated nodes in the scanned chunks")
+        helper.assertFalse(BeamNode.inRange(BlockPos.ZERO, BlockPos(64, 0, 0)), "Nodes outside the scanned chunks must remain out of range")
         helper.succeed()
     }
 
@@ -142,10 +142,11 @@ object BeamGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 260)
     @JvmStatic
-    fun telepadMovesAPlayerAndChargesBothPads(helper: GameTestHelper) {
+    fun unaddressedTelepadMovesAPlayerAndChargesBothPads(helper: GameTestHelper) {
         val source = pad(helper, BlockPos(4, 2, 4), 31001)
         val destination = pad(helper, BlockPos(11, 2, 11), 31002)
         source.selectDestination(destination.address)
+        source.claimAddress(-1)
         val player = player(helper, BlockPos(4, 2, 4))
         var previousSource = source.energy.stored
         var previousDestination = destination.energy.stored
@@ -192,6 +193,20 @@ object BeamGameTests {
         helper.succeed()
     }
 
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun telepadAddressCannotBeClaimedByAnotherDimension(helper: GameTestHelper) {
+        val book = TelepadAddresses()
+        val pos = BlockPos(4, 2, 4)
+        val first = net.minecraft.world.level.Level.OVERWORLD.location()
+        val second = net.minecraft.world.level.Level.NETHER.location()
+        helper.assertTrue(book.claim(42, pos, true, first), "The first dimension must claim the address")
+        helper.assertFalse(book.claim(42, pos, true, second), "The same coordinates in another dimension must not reuse an address")
+        book.remove(42, pos, second)
+        helper.assertTrue(book[42]?.dimension == first, "Removing another dimension's pad must preserve the original address")
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 160)
     @JvmStatic
     fun poweredTurretDamagesZombieAndIgnoresAllowedPlayer(helper: GameTestHelper) {
@@ -213,6 +228,25 @@ object BeamGameTests {
             helper.assertTrue(turret.energy.stored <= turret.energy.capacity - LaserTurret.SHOT_COST, "a shot must consume power")
             player.discard()
         }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 160)
+    @JvmStatic
+    fun turretTreatsOwnedPetsSeparatelyFromEntityLists(helper: GameTestHelper) {
+        helper.setBlock(BlockPos(4, 2, 4), block("laser_turret"))
+        val turret = helper.getBlockEntity<LaserTurret>(BlockPos(4, 2, 4))
+        val owner = java.util.UUID.randomUUID()
+        turret.owner = owner
+        val wolf = helper.spawn(EntityType.WOLF, BlockPos(8, 2, 4))
+        wolf.setTame(true, false)
+        wolf.ownerUUID = owner
+        helper.assertFalse(turret.shouldTarget(wolf), "The owner's pet must always be protected")
+        wolf.ownerUUID = java.util.UUID.randomUUID()
+        turret.entities += BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.WOLF)
+        helper.assertTrue(turret.shouldTarget(wolf), "A stranger's pet must bypass the entity allow list")
+        turret.blacklistMode = true
+        helper.assertFalse(turret.shouldTarget(wolf), "A stranger's pet must bypass the entity target list")
+        helper.succeed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 160)

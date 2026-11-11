@@ -19,6 +19,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
 internal fun item(id: String) = BuiltInRegistries.ITEM.get(BisquitSpace.id(id))
 internal fun ItemStack.isItem(id: String) = !isEmpty && BuiltInRegistries.ITEM.getKey(item) == BisquitSpace.id(id)
+internal fun machinePower(normal: Int, hard: Int) = gj(if (AdminConfig.hardMode.get()) hard else normal)
 
 internal fun upgradeSlot() = MachineSlot({ stack -> UPGRADES.any(stack::isItem) }, insert = null, limit = 1)
 private val UPGRADES = listOf("module_expander", "module_stabiliser", "module_speed", "module_energy")
@@ -96,9 +97,19 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
     private val recipes = RecipeManager.createCheck(if (rocket) GsRecipes.ROCKET_ASSEMBLING.get() else GsRecipes.ASSEMBLING.get())
     private val speed get() = (upgradeStart until upgradeStart + 4).count { inventory[it].isItem("module_speed") }
     private val efficiency get() = (upgradeStart until upgradeStart + 4).count { inventory[it].isItem("module_energy") }
-    override val energyUsage get() = gj(75 + 35 * speed - 15 * efficiency)
+    override val energyUsage get() = machinePower(75 + 35 * speed - 15 * efficiency, 90 + 40 * speed - 20 * efficiency)
 
-    fun recipe() = level?.let { recipes.getRecipeFor(MachineInput(inputSlots.map { inventory[it] }), it).orElse(null)?.value() }
+    fun recipe(): AssemblyRecipe? {
+        val inputs = inputSlots.map { inventory[it] }
+        val pair = inputs.filterNot(ItemStack::isEmpty)
+        if (!rocket && pair.size == 2 && pair.all { it.count == 1 && it.isRepairable } && ItemStack.isSameItem(pair[0], pair[1])) {
+            val first = pair[0]
+            val remaining = first.maxDamage - first.damageValue + pair[1].maxDamage - pair[1].damageValue + first.maxDamage * 5 / 100
+            val repaired = ItemStack(first.item).apply { damageValue = (maxDamage - remaining).coerceAtLeast(0) }
+            return AssemblyRecipe(emptyList(), false, repaired, false)
+        }
+        return level?.let { recipes.getRecipeFor(MachineInput(inputs), it).orElse(null)?.value() }
+    }
     private fun canProcess() = !disabled && recipe()?.let { inventory.fits(listOf(1), it.result) } == true
     override fun shouldUseEnergy() = progress > 0 && canProcess()
 
@@ -125,7 +136,7 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
             SoundSource.BLOCKS, 0.3f, it.random.nextFloat() * 0.1f + 0.9f) }
     }
 
-    fun sidedItems(side: Direction?) = inventory.onSide(if (side == Direction.DOWN) setOf(1) else setOf(0) + inputSlots)
+    fun sidedItems(side: Direction?) = inventory.onSide(if (side == Direction.DOWN) setOf(1) else setOf(0) + if (rocket) 9..10 else 6..10)
 
     private fun rocketSlot(index: Int) = MachineSlot({ stack ->
         when (index) {
@@ -143,7 +154,7 @@ class RecyclerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity
     override val energy = EnergyBuffer(gj(20000), gj(75))
     override val energyInput = Face.LEFT
     override val batterySlot = 0
-    override val inventory = slots(batterySlot(), inputSlot(), containerSlot(), outputSlot(), outputSlot(),
+    override val inventory = slots(batterySlot(), inputSlot(), containerSlot(), outputSlot(), MachineSlot({ false }, insert = null),
         *Array(4) { upgradeSlot() }, MachineSlot({ false }, insert = null))
     override val menuType = GsProcessing.RECYCLER_MENU
     override val fluidTank = tank(3000)
@@ -152,7 +163,7 @@ class RecyclerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity
     val processTime = 130
     private val speed get() = (5..8).count { inventory[it].isItem("module_speed") }
     private val efficiency get() = (5..8).count { inventory[it].isItem("module_energy") }
-    override val energyUsage get() = gj(75 + 55 * speed - 15 * efficiency)
+    override val energyUsage get() = machinePower(75 + 55 * speed - 15 * efficiency, 90 + 60 * speed - 20 * efficiency)
     private val recipes = RecipeManager.createCheck(GsRecipes.RECYCLING.get())
 
     fun recipe() = level?.let { recipes.getRecipeFor(MachineInput(listOf(inventory[1])), it).orElse(null)?.value() }

@@ -83,8 +83,9 @@ class PlayerDetectorBlock(properties: Properties) : UtilityBlock(properties, Uti
     override fun getStateForPlacement(context: net.minecraft.world.item.context.BlockPlaceContext) = defaultBlockState().setValue(FacingBlock.FACING, context.horizontalDirection.opposite)
     override fun isSignalSource(state: BlockState) = true
     override fun getSignal(state: BlockState, level: BlockGetter, pos: BlockPos, side: Direction) =
-        if (state.getValue(DETECTED) && (level !is Level || level.getDirectSignalTo(pos) == 0)) 15 else 0
+        if (!state.getValue(DETECTED) && (level !is Level || level.getDirectSignalTo(pos) == 0)) 15 else 0
     override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
+    override fun getDrops(state: BlockState, params: net.minecraft.world.level.storage.loot.LootParams.Builder) = emptyList<net.minecraft.world.item.ItemStack>()
 
     companion object {
         val MOON = BooleanProperty.create("moon")

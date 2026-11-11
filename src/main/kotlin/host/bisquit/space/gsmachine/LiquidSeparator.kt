@@ -42,7 +42,10 @@ class LiquidSeparatorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
     var reverse by saved(false)
     var progress by saved(0)
     private val speed get() = (4..7).count { inventory[it].isItem("module_speed") }
-    override val energyUsage get() = gj(75 + 35 * speed - 15 * (4..7).count { inventory[it].isItem("module_energy") })
+    override val energyUsage get(): Int {
+        val efficiency = (4..7).count { inventory[it].isItem("module_energy") }
+        return machinePower(75 + 35 * speed - 15 * efficiency, 90 + 40 * speed - 20 * efficiency)
+    }
 
     private fun recipe() = level?.recipeManager?.getAllRecipesFor(GsFluidRecipes.LIQUID_SEPARATING.get())?.firstOrNull { holder ->
         val recipe = holder.value

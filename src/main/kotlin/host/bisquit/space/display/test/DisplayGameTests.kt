@@ -156,7 +156,7 @@ object DisplayGameTests {
                 "map pixels must use the top block's color and height")
         }
         val colors = DisplayMap.build(MapSnapshot(2, 2, listOf(MapSample(0x804020, 68), MapSample(0x804020, 162), MapSample(0x804020, 21), MapSample(0, 68))))
-        helper.assertTrue(colors.contentEquals(intArrayOf(0xFF804020.toInt(), 0xFFFF8040.toInt(), 0xFF402010.toInt(), 0xFF000000.toInt())), "height tint must use the legacy multiplier")
+        helper.assertTrue(colors.contentEquals(intArrayOf(0xFF804020.toInt(), 0xFFFF8040.toInt(), 0xFF804020.toInt(), 0xFF000000.toInt())), "Height tint must use the legacy multiplier only above sea level")
         val pixels = IntArray(DisplayMap.SIZE * DisplayMap.SIZE) { colors[it % 4] }
         helper.assertTrue(DisplayMap.decode(DisplayMap.encode(pixels)).contentEquals(pixels), "map RGB transport must preserve every color")
         helper.succeed()
@@ -180,14 +180,16 @@ object DisplayGameTests {
         unit.link(null)
         val noLink = TelemetryText.lines(unit.data)
         helper.assertTrue(noLink[1].string == net.minecraft.network.chat.Component.translatable("gui.bisquitspace.display.nolink").string, "an unlinked unit should show no link")
+        helper.assertTrue(noLink[3].string.isEmpty(), "An unlinked unit must not display a clock")
+        helper.assertTrue(TelemetryText.lines(TelemetryData())[3].string == "06:00:00", "A screen without a telemetry unit must display the time")
         val rocket = TelemetryText.lines(TelemetryData(name = "Rocket", fuel = 75, countdown = 200, speed = 0.5))
         helper.assertTrue(rocket[2].string.endsWith(": 10") && rocket[4].string.contains("10.00") && rocket[5].string.endsWith(": 75%"), "rocket lines should convert countdown ticks and speed")
         unit.link(zombie)
-        place(helper, pos.south())
-        repeat(4) { helper.useBlock(pos.south()) }
-        val display = screen(helper, pos.south())
+        place(helper, pos.south(5))
+        repeat(4) { helper.useBlock(pos.south(5)) }
+        val display = screen(helper, pos.south(5))
         helper.startSequence().thenWaitUntil {
-            helper.assertTrue(display.telemetry.healthPercent == 50, "the display should copy telemetry from its adjacent unit on the server")
+            helper.assertTrue(display.telemetry.healthPercent == 50, "The display must find a nonadjacent telemetry unit within 32 blocks")
             helper.assertTrue(display.portrait?.id == zombie.uuid && display.portrait?.type == net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.ZOMBIE),
                 "the display should supply the entity identity missing from the unit's data")
         }.thenExecute {
