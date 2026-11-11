@@ -462,77 +462,49 @@
       "source": "galacticraftcore:machine",
       "meta": 0,
       "class": "BlockMachine",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "compressor",
       "source": "galacticraftcore:machine",
       "meta": 12,
       "class": "BlockMachine",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "energy_storage_module",
       "source": "galacticraftcore:machine_tiered",
       "meta": 0,
       "class": "BlockMachineTiered",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "electric_furnace",
       "source": "galacticraftcore:machine_tiered",
       "meta": 4,
       "class": "BlockMachineTiered",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "energy_storage_cluster",
       "source": "galacticraftcore:machine_tiered",
       "meta": 8,
       "class": "BlockMachineTiered",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "electric_arc_furnace",
       "source": "galacticraftcore:machine_tiered",
       "meta": 12,
       "class": "BlockMachineTiered",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "electric_compressor",
       "source": "galacticraftcore:machine2",
       "meta": 0,
       "class": "BlockMachine2",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "circuit_fabricator",
@@ -907,40 +879,28 @@
       "source": "galacticraftcore:aluminum_wire",
       "meta": 0,
       "class": "BlockAluminumWire",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "heavy_aluminum_wire",
       "source": "galacticraftcore:aluminum_wire",
       "meta": 1,
       "class": "BlockAluminumWire",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "switchable_aluminum_wire",
       "source": "galacticraftcore:aluminum_wire",
       "meta": 2,
       "class": "BlockAluminumWire",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "switchable_heavy_aluminum_wire",
       "source": "galacticraftcore:aluminum_wire",
       "meta": 3,
       "class": "BlockAluminumWire",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "fluid_pipe",
