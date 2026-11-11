@@ -50,9 +50,16 @@ internal object DisplayNetwork {
         registrar.playToServer(RequestDisplayMap.TYPE, RequestDisplayMap.CODEC) { payload, context ->
             val player = context.player() as? ServerPlayer ?: return@playToServer
             val level = player.serverLevel()
+            if (!player.isAlive || !level.isLoaded(payload.pos) || !player.canInteractWithBlock(payload.pos, 4.0)) return@playToServer
             if (player !in level.chunkSource.chunkMap.getPlayers(ChunkPos(payload.pos), false)) return@playToServer
             val screen = level.getBlockEntity(payload.pos) as? DisplayBlockEntity ?: return@playToServer
-            if (screen.isCorner && screen.channel == 1) sendMap(screen, player)
+            if (screen.isCorner && screen.channel == 1 && screen.mapPixels != null) {
+                val key = "bisquitspace:display_request"
+                val now = player.server.overworld().gameTime
+                if (player.persistentData.contains(key) && now - player.persistentData.getLong(key) < 20) return@playToServer
+                player.persistentData.putLong(key, now)
+                sendMap(screen, player)
+            }
         }
     }
 
