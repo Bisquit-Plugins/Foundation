@@ -68,8 +68,7 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
         progress++
         val level = level ?: return
         if (progress * 5 % PROCESS_TIME == 5) {
-            val sound = BuiltInRegistries.SOUND_EVENT.get(BisquitSpace.id("deconstructor"))
-            if (sound != null) level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.25f, level.random.nextFloat() * 0.04f + 0.38f)
+            level.playSound(null, worldPosition, host.bisquit.space.core.registry.ModSounds.BLOCK_DECONSTRUCTOR.get(), SoundSource.BLOCKS, 0.25f, level.random.nextFloat() * 0.04f + 0.38f)
         }
         if (progress < PROCESS_TIME) return
         progress = 0

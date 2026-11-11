@@ -73,7 +73,7 @@ class TelemetryBlock(properties: Properties) : UtilityBlock(properties, UtilityR
 class TelemetryBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(UtilityRegistries.TELEMETRY.get(), pos, state) {
     var linkedId: UUID? = null
         private set
-    var data = TelemetryData()
+    var data = TelemetryData(unitPresent = true)
         private set
     private var ticks = 0
     private var pulse = 400
@@ -94,9 +94,9 @@ class TelemetryBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
 
     fun sample() {
         val level = level as? ServerLevel ?: return
-        val id = linkedId ?: run { data = TelemetryData(); return }
+        val id = linkedId ?: run { data = TelemetryData(unitPresent = true); return }
         val entity = level.server.allLevels.firstNotNullOfOrNull { it.getEntity(id) }
-        if (entity == null || !entity.isAlive) { data = TelemetryData(); return }
+        if (entity == null || !entity.isAlive) { data = TelemetryData(unitPresent = true); return }
         val motion = entity.deltaMovement
         val corrected = if (entity is LivingEntity) motion.add(0.0, 0.078, 0.0) else motion
         val speed = (corrected.length() * 2000).toInt()
@@ -117,11 +117,11 @@ class TelemetryBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
         val player = entity as? ServerPlayer
         val tanks = player?.let { p -> listOf(GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK).map { PlayerGear.inventory(p)[it] } }
         val rocket = entity as? RocketEntity
-        data = TelemetryData(entity.name.string, entity.position(), motion.length(), health, maxHealth, hurt, if (health >= 0) pulse / 10 else -1,
+        data = TelemetryData((if (player != null) entity.name else entity.type.description).string, entity.position(), motion.length(), health, maxHealth, hurt, if (health >= 0) pulse / 10 else -1,
             player?.foodData?.foodLevel?.times(5) ?: -1,
             tanks?.get(0)?.let { if (it.isEmpty) 0 else it.maxDamage - it.damageValue } ?: -1,
             tanks?.get(1)?.let { if (it.isEmpty) 0 else it.maxDamage - it.damageValue } ?: -1,
-            rocket?.fuelPercent ?: -1, rocket?.countdown ?: -1)
+            rocket?.fuelPercent ?: -1, rocket?.countdown ?: -1, unitPresent = true)
     }
 
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
@@ -141,6 +141,7 @@ class TelemetryBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
 data class TelemetryData(
     val name: String = "", val position: Vec3 = Vec3.ZERO, val speed: Double = 0.0, val health: Float = -1f, val maxHealth: Float = -1f,
     val hurtTime: Int = -1, val pulse: Int = -1, val food: Int = -1, val oxygenLeft: Int = -1, val oxygenRight: Int = -1, val fuel: Int = -1, val countdown: Int = -1,
+    val unitPresent: Boolean = false,
 ) {
     val healthPercent get() = if (maxHealth > 0) (health * 100 / maxHealth).toInt() else -1
     val oxygenPacked get() = if (oxygenLeft >= 0) oxygenLeft * 4096 + oxygenRight else -1
@@ -149,10 +150,11 @@ data class TelemetryData(
         putString("Name", name); putDouble("X", position.x); putDouble("Y", position.y); putDouble("Z", position.z); putDouble("Speed", speed)
         putFloat("Health", health); putFloat("MaxHealth", maxHealth); putInt("Hurt", hurtTime); putInt("Pulse", pulse); putInt("Food", food)
         putInt("OxygenLeft", oxygenLeft); putInt("OxygenRight", oxygenRight); putInt("Fuel", fuel); putInt("Countdown", countdown)
+        putBoolean("UnitPresent", unitPresent)
     }
     companion object {
         fun load(tag: CompoundTag) = if (!tag.contains("Name")) TelemetryData() else TelemetryData(tag.getString("Name"), Vec3(tag.getDouble("X"), tag.getDouble("Y"), tag.getDouble("Z")),
-            tag.getDouble("Speed"), tag.getFloat("Health"), tag.getFloat("MaxHealth"), tag.getInt("Hurt"), tag.getInt("Pulse"), tag.getInt("Food"), tag.getInt("OxygenLeft"), tag.getInt("OxygenRight"), tag.getInt("Fuel"), tag.getInt("Countdown"))
+            tag.getDouble("Speed"), tag.getFloat("Health"), tag.getFloat("MaxHealth"), tag.getInt("Hurt"), tag.getInt("Pulse"), tag.getInt("Food"), tag.getInt("OxygenLeft"), tag.getInt("OxygenRight"), tag.getInt("Fuel"), tag.getInt("Countdown"), tag.getBoolean("UnitPresent"))
     }
 }
 
