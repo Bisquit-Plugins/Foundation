@@ -186,12 +186,7 @@
       "source": "galacticraftplanets:laser_turret",
       "meta": 0,
       "class": "BlockLaserTurret",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     }
   ],
   "items": [

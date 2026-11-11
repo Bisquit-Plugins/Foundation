@@ -88,44 +88,28 @@
       "source": "galacticraftplanets:beam_reflector",
       "meta": 0,
       "class": "BlockBeamReflector",
-      "todo": [
-        "block_entity",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "beam_receiver",
       "source": "galacticraftplanets:beam_receiver",
       "meta": 0,
       "class": "BlockBeamReceiver",
-      "todo": [
-        "block_entity",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "short_range_telepad",
       "source": "galacticraftplanets:telepad_short",
       "meta": 0,
       "class": "BlockShortRangeTelepad",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "short_range_telepad_part",
       "source": "galacticraftplanets:telepad_fake",
       "meta": 0,
       "class": "BlockTelepadFake",
-      "todo": [
-        "block_entity",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "dense_ice",

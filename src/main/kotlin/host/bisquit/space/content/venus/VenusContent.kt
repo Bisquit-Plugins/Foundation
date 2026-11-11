@@ -52,7 +52,7 @@ internal object VenusContent : ContentModule("venus") {
     val VENUS_SCORCHED_ROCK = rareBlock("venus_scorched_rock", Properties.of().mapColor(MapColor.STONE).strength(0.9f, 0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val SOLAR_ARRAY_MODULE = rareBlock("solar_array_module", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), host.bisquit.space.power.PowerKind.ARRAY_MODULE) }.pickaxe()
     val SOLAR_ARRAY_CONTROLLER = rareBlock("solar_array_controller", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), host.bisquit.space.power.PowerKind.ARRAY_CONTROLLER) }.pickaxe()
-    val LASER_TURRET = rareBlock("laser_turret", Tab.MACHINES) { FacingBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops()) }.pickaxe()
+    val LASER_TURRET = rareBlock("laser_turret", Tab.MACHINES) { host.bisquit.space.beam.BeamMachineBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops(), false) }.pickaxe()
     val SHIELD_CONTROLLER = item("shield_controller", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
     val LEAD_INGOT = item("lead_ingot", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
     val RADIOISOTOPE_CORE = item("radioisotope_core", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)

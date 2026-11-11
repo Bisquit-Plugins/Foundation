@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bisquitspace:models/obj/block/receiver.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "visibility": {
+    "Main": true,
+    "Receiver": false,
+    "Ring": false
+  },
+  "textures": {
+    "particle": "bisquitspace:block/beam_receiver"
+  }
+}

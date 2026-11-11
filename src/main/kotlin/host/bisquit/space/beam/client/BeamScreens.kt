@@ -1,0 +1,159 @@
+package host.bisquit.space.beam.client
+
+import host.bisquit.space.beam.BeamAction
+import host.bisquit.space.beam.BeamActionPayload
+import host.bisquit.space.beam.LaserTurret
+import host.bisquit.space.beam.Telepad
+import host.bisquit.space.beam.beamText
+import host.bisquit.space.machine.MachineMenu
+import host.bisquit.space.machine.client.MachineScreen
+import host.bisquit.space.machine.client.guiTexture
+import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.components.Button
+import net.minecraft.client.gui.components.EditBox
+import net.minecraft.network.chat.Component
+import net.minecraft.world.entity.player.Inventory
+import net.neoforged.neoforge.network.PacketDistributor
+import org.lwjgl.glfw.GLFW
+
+internal class TelepadScreen(menu: MachineMenu<Telepad>, inventory: Inventory, title: Component) :
+    MachineScreen<Telepad>(menu, inventory, title, guiTexture("short_range_telepad"), 209) {
+    init {
+        titleLabelY = 5
+        inventoryLabelY = 115
+        disableButton(122, 16, 48)
+        gauge(99, 114, 176, 0, 54, 7) { machine.energy.stored.toFloat() / machine.energy.capacity }
+        info(98, 113, 56, 9) { energyTooltip(machine.energy) }
+        batteryInfo(152, 105)
+        info(5, 20, 59, 13) { beamText("address_help").string.split('$').map(Component::literal) }
+        info(5, 42, 117, 13) { beamText("destination_help").string.split('$').map(Component::literal) }
+    }
+
+    override fun init() {
+        super.init()
+        address(66, 16, machine.address, BeamAction.ADDRESS)
+        address(122, 38, machine.targetAddress, BeamAction.TARGET_ADDRESS)
+    }
+
+    private fun address(x: Int, y: Int, initial: Int, action: BeamAction) {
+        addRenderableWidget(EditBox(font, leftPos + x, topPos + y, 48, 20, beamText("address")).apply {
+            setMaxLength(6)
+            setFilter { it.isEmpty() || it.all(Char::isDigit) }
+            value = initial.takeIf { it >= 0 }?.toString() ?: ""
+            setEditable(machine.canConfigure(menu.playerInventory.player))
+            setResponder { value ->
+                PacketDistributor.sendToServer(BeamActionPayload(machine.blockPos, action, value.ifEmpty { "-1" }))
+            }
+        })
+    }
+
+    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+        super.renderLabels(graphics, mouseX, mouseY)
+        graphics.text(beamText("address"), 7, 22)
+        graphics.text(beamText("dest_address"), 7, 44)
+        graphics.text(machine.status(false), 7, 66)
+        graphics.text(machine.status(true), 7, 88)
+    }
+
+    override fun keyPressed(key: Int, scan: Int, modifiers: Int): Boolean {
+        val field = focused as? EditBox
+        if (field != null && key != GLFW.GLFW_KEY_ESCAPE && key != GLFW.GLFW_KEY_TAB) {
+            field.keyPressed(key, scan, modifiers)
+            return true
+        }
+        return super.keyPressed(key, scan, modifiers)
+    }
+}
+
+internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory, title: Component) :
+    MachineScreen<LaserTurret>(menu, inventory, title, guiTexture("laser_turret"), 219) {
+    private enum class Page { MAIN, PLAYERS, ENTITIES, PRIORITIES }
+    private var page = Page.MAIN
+    private var selected = 0
+    private var entry: EditBox? = null
+    private val labels = mutableListOf<Pair<Button, () -> Component>>()
+
+    init {
+        gauge(113, 107, 176, 0, 54, 7) { machine.energy.stored.toFloat() / machine.energy.capacity }
+        info(112, 106, 56, 9) { energyTooltip(machine.energy) }
+        batteryInfo(82, 93)
+    }
+
+    private fun send(action: BeamAction, value: String = "") = PacketDistributor.sendToServer(BeamActionPayload(machine.blockPos, action, value))
+
+    private fun button(x: Int, y: Int, width: Int, label: () -> Component, action: () -> Unit) {
+        val button = addRenderableWidget(Button.builder(label()) { action() }.bounds(leftPos + x, topPos + y, width, 20).build())
+        labels += button to label
+    }
+
+    private fun show(page: Page) {
+        this.page = page
+        selected = 0
+        rebuildWidgets()
+    }
+
+    override fun init() {
+        labels.clear()
+        entry = null
+        super.init()
+        button(7, 100, 72, { beamText(if (machine.disabled) "enable" else "disable") }) {
+            minecraft?.gameMode?.handleInventoryButtonClick(menu.containerId, MachineMenu.DISABLE_BUTTON)
+        }
+        when (page) {
+            Page.MAIN -> {
+                button(7, 28, 162, { beamText("blacklist_mode").copy().append(if (machine.blacklistMode) " [x]" else " [ ]") }) { send(BeamAction.LIST_MODE) }
+                button(7, 50, 79, { beamText("players") }) { show(Page.PLAYERS) }
+                button(90, 50, 79, { beamText("entities") }) { show(Page.ENTITIES) }
+                button(7, 72, 162, { beamText("edit_priority") }) { show(Page.PRIORITIES) }
+                button(7, 113, 162, { beamText("target_meteors").copy().append(if (machine.targetMeteors) " [x]" else " [ ]") }) { send(BeamAction.METEORS) }
+            }
+            Page.PLAYERS, Page.ENTITIES -> {
+                entry = addRenderableWidget(EditBox(font, leftPos + 7, topPos + 29, 162, 18, beamText("add"))).apply { setMaxLength(256) }
+                button(7, 51, 79, { beamText("add") }) { entry?.value?.let { send(if (page == Page.PLAYERS) BeamAction.PLAYER else BeamAction.ENTITY, it) } }
+                button(90, 51, 79, { beamText("remove") }) {
+                    entries().getOrNull(selected)?.let { send(if (page == Page.PLAYERS) BeamAction.PLAYER else BeamAction.ENTITY, it) }
+                }
+                button(7, 72, 162, { Component.literal(entries().getOrNull(selected) ?: "...") }) {
+                    selected = (selected + 1) % maxOf(entries().size, 1)
+                }
+                button(100, 113, 69, { beamText("back") }) { show(Page.MAIN) }
+            }
+            Page.PRIORITIES -> {
+                button(7, 28, 162, { beamText("priority_closest").copy().append(" ${machine.priorityClosest}") }) { send(BeamAction.CLOSEST) }
+                button(7, 50, 162, { beamText("priority_health_low").copy().append(" ${machine.priorityLowestHealth}") }) { send(BeamAction.LOW_HEALTH) }
+                button(7, 72, 162, { beamText("priority_health_high").copy().append(" ${machine.priorityHighestHealth}") }) { send(BeamAction.HIGH_HEALTH) }
+                button(100, 113, 69, { beamText("back") }) { show(Page.MAIN) }
+            }
+        }
+        if (page != Page.MAIN) {
+            button(-100, 28, 96, { beamText("ignore_team").copy().append(if (machine.ignoreTeam) " [x]" else " [ ]") }) { send(BeamAction.TEAM) }
+            button(-100, 50, 96, { beamText("power_side").copy().append(": ").append(beamText("side.${machine.energyInput.name.lowercase()}")) }) { send(BeamAction.POWER_SIDE) }
+        }
+    }
+
+    private fun entries() = if (page == Page.PLAYERS) machine.players.toList() else machine.entities.map { it.toString() }
+
+    override fun keyPressed(key: Int, scan: Int, modifiers: Int): Boolean {
+        val field = focused as? EditBox
+        if (field != null && key != GLFW.GLFW_KEY_ESCAPE && key != GLFW.GLFW_KEY_TAB) {
+            field.keyPressed(key, scan, modifiers)
+            return true
+        }
+        return super.keyPressed(key, scan, modifiers)
+    }
+
+    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+        labels.forEach { (button, label) -> button.message = label() }
+        super.render(graphics, mouseX, mouseY, partialTick)
+    }
+
+    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+        super.renderLabels(graphics, mouseX, mouseY)
+        graphics.centered(beamText(when {
+            machine.disabled -> "disabled"
+            machine.energy.stored <= LaserTurret.SHOT_COST -> "no_energy"
+            machine.targetId >= 0 -> "active"
+            else -> "idle"
+        }), 88, 18)
+    }
+}
