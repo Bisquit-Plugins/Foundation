@@ -20,6 +20,12 @@ repositories {
     maven("https://thedarkcolour.github.io/KotlinForForge/") {
         content { includeGroup("thedarkcolour") }
     }
+    maven("https://maven.blamejared.com") {
+        content {
+            includeGroup("mezz.jei")
+            includeGroupByRegex("net\\.mezzdev.*")
+        }
+    }
 }
 
 sourceSets.main {
@@ -60,6 +66,9 @@ neoForge {
 
 dependencies {
     implementation("thedarkcolour:kotlinforforge-neoforge:${property("kff_version")}")
+    // JEI is optional: the plugin compiles against its API, and it is present in development runs only.
+    compileOnly("mezz.jei:jei-1.21.1-neoforge-api:${property("jei_version")}")
+    runtimeOnly("mezz.jei:jei-1.21.1-neoforge:${property("jei_version")}")
 }
 
 // Language files are authored as fragments in src/main/lang/<module>/<locale>.json so that
