@@ -3,7 +3,8 @@
 # at given seconds after the player joins, with screenshots of the screen along the way. Reports client
 # crashes and errors. Opens a game window and needs screen recording permission for the screenshots.
 #
-# usage: tools/client_tour.sh <tour file> [output directory]
+# usage: [TOUR_UNCONFIRMED=1] tools/client_tour.sh <tour file> [output directory]
+# TOUR_UNCONFIRMED leaves the save without the pre-confirmed experimental settings flag.
 # Tour file lines:  "<second> <command>",  "<second> shot <name>"  or  "<second> input <cliclick commands>" (keys and
 # clicks in the game window, such as "kp:f5" or "m:960,600 c:."); '#' starts a comment.
 cd "$(dirname "$0")/.."
@@ -13,6 +14,11 @@ LOG=build/client.log
 SAVE=run/saves/tour
 [ -f "$TOUR" ] || { echo "usage: tools/client_tour.sh <tour file> [output directory]"; exit 1; }
 mkdir -p "$OUT" build
+# The screen is captured whole, so shots and input only happen while the game is the frontmost app.
+front() { osascript -e 'tell application "System Events" to get name of first application process whose frontmost is true' 2>/dev/null; }
+crashed() { grep -qE "Crash report saved|crashed|BUILD FAILED" "$LOG" 2>/dev/null; }
+# The client crashes at startup without the generated fluid resource pack.
+[ -d src/generated/resources/resourcepacks ] || tools/gradle.sh runData >/dev/null 2>&1
 
 # A fresh world: let a dedicated server create one, then move it into the client's saves.
 if [ ! -d run/world ]; then tools/server_run.sh "seed" >/dev/null 2>&1; fi
@@ -20,7 +26,7 @@ rm -rf "$SAVE" run/crash-reports
 mkdir -p run/saves
 cp -R run/world "$SAVE"
 rm -f "$SAVE/session.lock"
-python3 tools/confirm_experimental.py "$SAVE"
+[ -n "$TOUR_UNCONFIRMED" ] || python3 tools/confirm_experimental.py "$SAVE"
 
 # Skip the first-run screens, keep ticking when the window loses focus, and fill the screen so that
 # screenshots show only the game.
@@ -58,27 +64,24 @@ done
 # Seconds in the tour count game time, which starts before the client shows the world: take the clock from the
 # message the tour function prints at second 1.
 waited=0
-until grep -qE "tour clock|Crash report saved|crashed" "$LOG" 2>/dev/null; do
+until crashed || grep -q "tour clock" "$LOG" 2>/dev/null; do
     sleep 0.2; waited=$((waited + 1))
     [ "$waited" -ge 300 ] && break
 done
 start=$(( $(date +%s) - 1 ))
 grep -vE '^\s*(#|$)' "$TOUR" | grep -E '^[0-9]+ (shot|input) ' | sort -n | while read -r second action name; do
-    while [ $(( $(date +%s) - start )) -lt "$second" ]; do
-        grep -qE "Crash report saved|crashed" "$LOG" && break
-        sleep 1
-    done
-    if [ "$action" = input ]; then
+    while [ $(( $(date +%s) - start )) -lt "$second" ] && ! crashed; do sleep 1; done
+    # After a crash the game no longer covers the screen: take no more screenshots.
+    if crashed; then break
+    elif [ "$(front)" != java ]; then echo "$action $name skipped: $(front) is in front, not the game"
+    elif [ "$action" = input ]; then
         # shellcheck disable=SC2086
         cliclick -w 50 $name || echo "input $name failed"
     else
         screencapture -x "$OUT/$name.png" 2>/dev/null || echo "screenshot $name failed"
     fi
 done
-while [ $(( $(date +%s) - start )) -lt $((last + 5)) ]; do
-    grep -qE "Crash report saved|crashed" "$LOG" && break
-    sleep 1
-done
+while [ $(( $(date +%s) - start )) -lt $((last + 5)) ] && ! crashed; do sleep 1; done
 pkill -f "$(pwd)/build/moddev/clientRun" 2>/dev/null
 pkill -f "$(pwd)/.*runClient" 2>/dev/null
 wait 2>/dev/null
