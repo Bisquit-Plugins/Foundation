@@ -756,5 +756,46 @@
     ],
     "result": "by_design",
     "notes": "Modern widgets implement legacy input controls; drawing edits excluded."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/space/CelestialBodies.kt",
+    "old": [
+      "GalaxyRegistry",
+      "CelestialBody",
+      "Planet",
+      "Moon",
+      "Satellite",
+      "SolarSystem"
+    ],
+    "result": "by_design",
+    "notes": "Synced datapack keys replace global mutable celestial registries; dimension, parent and child lookups preserve the hierarchy."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+    "old": [
+      "CelestialBody",
+      "AtmosphereInfo",
+      "ExPlanet",
+      "ExMoon",
+      "BodiesData",
+      "WorldProviderSpace",
+      "WE_WorldProviderSpace",
+      "WorldProviderAdvancedSpace",
+      "WorldProviderVenusSS",
+      "WorldProviderMarsSS",
+      "WorldProviderOverworldOrbit"
+    ],
+    "result": "fixed",
+    "notes": "Added explicit surface class for Titan and Kuiper. Data model uses multipliers rather than legacy gravity reductions. Confirmed Venus orbit lacks IZeroGDimension and retains zero_gravity=false; Overworld and Mars orbit implement it."
+  },
+  {
+    "new": "src/main/kotlin/host/bisquit/space/space/SpaceFeature.kt",
+    "old": [
+      "GalaxyRegistry",
+      "GalacticraftRegistry",
+      "BodiesRegistry"
+    ],
+    "result": "by_design",
+    "notes": "NeoForge synced datapack registration replaces startup registration of mutable provider/body classes."
   }
 ]
