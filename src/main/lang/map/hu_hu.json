@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.map.apply": "Apply ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.map.assign_name": "Assign Name ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.map.can_create_station": "Itt lehet űrállomást létrehozni.",
+  "gui.bisquitspace.map.cancel": "Cancel ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.map.catalog": "Katalógus",
+  "gui.bisquitspace.map.click_again.moons": "Kattintson még egyszer a nagyításhoz (holdak megtekintése)",
+  "gui.bisquitspace.map.click_again.moons_and_stations": "Kattintson még egyszer a nagyításhoz (holdak és műholdak megtekintése)",
+  "gui.bisquitspace.map.click_again.stations": "Kattintson még egyszer a nagyításhoz (műholdak megtekintése)",
+  "gui.bisquitspace.map.click_again.zoom": "Kattintson még egyszer a nagyításhoz",
+  "gui.bisquitspace.map.create_station": "Létrehozás",
+  "gui.bisquitspace.map.exit": "Kilépés",
+  "gui.bisquitspace.map.galaxy.milky_way": "Tejútrendszer",
+  "gui.bisquitspace.map.launch": "Kilövés",
+  "gui.bisquitspace.map.rename": "Rename ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.map.select_station": "Select a Space Station ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.map.station_owner": "Owner: ##NEEDS TRANSLATE##",
+  "gui.bisquitspace.map.tier": "%s -Es Szintű",
+  "key.bisquitspace.celestial_map": "Naprendszer térképének megnyitása"
+}

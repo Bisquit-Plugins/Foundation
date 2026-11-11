@@ -1,0 +1,20 @@
+{
+  "gui.bisquitspace.map.apply": "Zastosuj",
+  "gui.bisquitspace.map.assign_name": "Przypisz nazwę",
+  "gui.bisquitspace.map.can_create_station": "Można tu stworzyć Stację Kosmiczną!",
+  "gui.bisquitspace.map.cancel": "Anuluj",
+  "gui.bisquitspace.map.catalog": "Katalog",
+  "gui.bisquitspace.map.click_again.moons": "Kliknij ponownie by przybliżyć (zobacz księżyce)",
+  "gui.bisquitspace.map.click_again.moons_and_stations": "Kliknij ponownie by przybliżyć (zobacz księżyce i satelity)",
+  "gui.bisquitspace.map.click_again.stations": "Kliknij ponownie by przybliżyć (zobacz satelity)",
+  "gui.bisquitspace.map.click_again.zoom": "Kliknij ponownie by przybliżyć",
+  "gui.bisquitspace.map.create_station": "Stwórz",
+  "gui.bisquitspace.map.exit": "Wyjdź",
+  "gui.bisquitspace.map.galaxy.milky_way": "Droga Mleczna",
+  "gui.bisquitspace.map.launch": "Start",
+  "gui.bisquitspace.map.rename": "Zmień Nazwę",
+  "gui.bisquitspace.map.select_station": "Wybierz Stację Kosmiczną",
+  "gui.bisquitspace.map.station_owner": "Właściciel:",
+  "gui.bisquitspace.map.tier": "Poziom %s",
+  "key.bisquitspace.celestial_map": "Mapa galaktyki"
+}
