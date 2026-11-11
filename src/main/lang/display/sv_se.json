@@ -1,0 +1,16 @@
+{
+  "gui.bisquitspace.display.bpm": "bpm",
+  "gui.bisquitspace.display.countdown": "Nedräkning",
+  "gui.bisquitspace.display.food": "Hunger",
+  "gui.bisquitspace.display.fuel": "Mängd",
+  "gui.bisquitspace.display.health": "Hälsa",
+  "gui.bisquitspace.display.height": "Höjd",
+  "gui.bisquitspace.display.launched": "Avfyrad",
+  "gui.bisquitspace.display.nolink": "No link",
+  "gui.bisquitspace.display.on_launchpad": "På raketramp",
+  "gui.bisquitspace.display.ouch": "aj!!!",
+  "gui.bisquitspace.display.oxygen": "Mängd",
+  "gui.bisquitspace.display.seconds": "s",
+  "gui.bisquitspace.display.speed": "Rörelse",
+  "gui.bisquitspace.display.velocity_unit": "m/s"
+}

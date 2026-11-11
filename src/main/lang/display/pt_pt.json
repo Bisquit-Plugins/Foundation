@@ -1,0 +1,16 @@
+{
+  "gui.bisquitspace.display.bpm": "bpm",
+  "gui.bisquitspace.display.countdown": "Contagem regressiva",
+  "gui.bisquitspace.display.food": "Alimento",
+  "gui.bisquitspace.display.fuel": "Combustível",
+  "gui.bisquitspace.display.health": "Saúde",
+  "gui.bisquitspace.display.height": "Altura",
+  "gui.bisquitspace.display.launched": "Lançado",
+  "gui.bisquitspace.display.nolink": "No link",
+  "gui.bisquitspace.display.on_launchpad": "Na Base",
+  "gui.bisquitspace.display.ouch": "Ai!!!!",
+  "gui.bisquitspace.display.oxygen": "Oxigénio",
+  "gui.bisquitspace.display.seconds": "s",
+  "gui.bisquitspace.display.speed": "Velocidade",
+  "gui.bisquitspace.display.velocity_unit": "m/s"
+}

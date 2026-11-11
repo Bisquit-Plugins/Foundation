@@ -1,0 +1,16 @@
+{
+  "gui.bisquitspace.display.bpm": "уд/мин",
+  "gui.bisquitspace.display.countdown": "Зворотній відлік",
+  "gui.bisquitspace.display.food": "Їжа",
+  "gui.bisquitspace.display.fuel": "Паливо",
+  "gui.bisquitspace.display.health": "здоров'я",
+  "gui.bisquitspace.display.height": "Висота",
+  "gui.bisquitspace.display.launched": "Запущена",
+  "gui.bisquitspace.display.nolink": "Немає зв'язку",
+  "gui.bisquitspace.display.on_launchpad": "На злітному майданчику",
+  "gui.bisquitspace.display.ouch": "ой!!!!",
+  "gui.bisquitspace.display.oxygen": "Кисень",
+  "gui.bisquitspace.display.seconds": "сек",
+  "gui.bisquitspace.display.speed": "Швидкість",
+  "gui.bisquitspace.display.velocity_unit": "м/cек"
+}

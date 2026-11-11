@@ -1,0 +1,16 @@
+{
+  "gui.bisquitspace.display.bpm": "bpm",
+  "gui.bisquitspace.display.countdown": "カウントダウン",
+  "gui.bisquitspace.display.food": "食料",
+  "gui.bisquitspace.display.fuel": "燃料",
+  "gui.bisquitspace.display.health": "体力",
+  "gui.bisquitspace.display.height": "高さ",
+  "gui.bisquitspace.display.launched": "打ち上げ",
+  "gui.bisquitspace.display.nolink": "リンクなし",
+  "gui.bisquitspace.display.on_launchpad": "発射台に置いてある",
+  "gui.bisquitspace.display.ouch": "うわ！！！",
+  "gui.bisquitspace.display.oxygen": "酸素",
+  "gui.bisquitspace.display.seconds": "s",
+  "gui.bisquitspace.display.speed": "速度",
+  "gui.bisquitspace.display.velocity_unit": "m/s"
+}

@@ -64,7 +64,7 @@ object CoreMachines : ContentModule("core_machines") {
     val COMMUNICATIONS_DISH = block("communications_dish", metal(1f, 1.5f).noOcclusion(), Tab.MACHINES).pickaxe()
     val TELEMETRY_UNIT = block("telemetry_unit", Tab.MACHINES) { host.bisquit.space.utility.TelemetryBlock(metal(1f, 1.5f)) }.pickaxe()
     val DISPLAY_SCREEN = block("display_screen", Tab.MACHINES) {
-        ScreenBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.GLASS).noOcclusion())
+        host.bisquit.space.display.DisplayBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.GLASS).noOcclusion())
     }
     val SPIN_THRUSTER = block("spin_thruster", Tab.MACHINES) {
         SpinThrusterBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.METAL).noOcclusion())
