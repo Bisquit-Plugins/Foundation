@@ -7,6 +7,7 @@ import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.MachineTank
 import host.bisquit.space.machine.gui
+import host.bisquit.space.machine.holdsEnergy
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.ItemStack
@@ -25,7 +26,17 @@ abstract class FluidMachine(type: BlockEntityType<*>, pos: BlockPos, state: Bloc
     var active by saved(false)
 
     protected abstract fun canProcess(): Boolean
-    final override fun shouldUseEnergy() = canProcess()
+    override fun shouldUseEnergy() = canProcess()
+
+    override fun insertionOrder(stack: ItemStack): List<Int> {
+        if (holdsEnergy(stack)) return listOf(batterySlot)
+        val rules = inventory?.rules ?: return emptyList()
+        return rules.indices.filter { rules[it].insert?.invoke(stack) == true }
+    }
+
+    protected fun processingBatterySlot(full: Boolean = false) = MachineSlot(::holdsEnergy,
+        insert = { (it.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored ?: 0) > 0 }, extract = true,
+        canExtract = { it.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored == 0 || full && energy.space == 0 })
 
     protected fun process(time: Int, idle: Int = 0, work: () -> Unit) {
         active = canProcess() && hasEnoughEnergyToRun
@@ -66,14 +77,21 @@ abstract class FluidMachine(type: BlockEntityType<*>, pos: BlockPos, state: Bloc
         })
 }
 
-internal fun fluidContainer(accepts: (FluidStack) -> Boolean, output: Boolean = false, valve: Boolean = false) = MachineSlot(
+internal fun fluidContainer(accepts: (FluidStack) -> Boolean, output: Boolean = false, valve: Boolean = false, automationAccepts: (FluidStack) -> Boolean = accepts) = MachineSlot(
     mayPlace = { stack ->
         if (valve && isValve(stack)) true else {
             val handler = stack.getCapability(Capabilities.FluidHandler.ITEM)
-            handler != null && (output || accepts(handler.getFluidInTank(0)))
+            handler != null && (output || handler.getFluidInTank(0).isEmpty || accepts(handler.getFluidInTank(0)))
         }
     },
+    insert = { stack -> stack.getCapability(Capabilities.FluidHandler.ITEM)?.let { handler ->
+        val fluid = handler.getFluidInTank(0)
+        if (output) fluid.amount < handler.getTankCapacity(0) && (fluid.isEmpty || accepts(fluid)) else !fluid.isEmpty && automationAccepts(fluid)
+    } == true },
     extract = true, limit = 1,
+    canExtract = { stack -> stack.getCapability(Capabilities.FluidHandler.ITEM)?.let { handler ->
+        if (output) handler.getFluidInTank(0).amount == handler.getTankCapacity(0) else handler.getFluidInTank(0).isEmpty
+    } == true },
 )
 
 internal fun isValve(stack: ItemStack) = stack.`is`(refiningItem("atmospheric_valve"))

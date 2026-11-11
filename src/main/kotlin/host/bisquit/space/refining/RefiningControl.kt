@@ -29,8 +29,8 @@ data class RefiningControl(val menu: Int, val option: Int) : CustomPacketPayload
                     val machine = menu?.machine as? Terraformer
                     if (machine != null && menu.containerId == payload.menu && menu.stillValid(player)) {
                         when (payload.option) {
-                            0 -> machine.treesDisabled = !machine.treesDisabled
-                            1 -> machine.grassDisabled = !machine.grassDisabled
+                            0 -> machine.toggleOperation(trees = true)
+                            1 -> machine.toggleOperation(trees = false)
                             2 -> machine.bubbleVisible = !machine.bubbleVisible
                         }
                     }

@@ -34,6 +34,45 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object RefiningGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun refineryCombinesOilAliases(helper: GameTestHelper) {
+        val pos = BlockPos(4, 2, 4)
+        helper.setBlock(pos, CoreMachines.REFINERY.get())
+        val machine = helper.getBlockEntity<Refinery>(pos)
+        machine.oilTank.fill(FluidStack(SpaceFluids.OIL_GC.source, 400), FluidAction.EXECUTE)
+        helper.assertTrue(machine.oilTank.fill(FluidStack(SpaceFluids.OIL.source, 600), FluidAction.EXECUTE) == 600,
+            "Both oil aliases must share a refinery tank")
+        helper.assertTrue(machine.oilTank.fluidAmount == 1000, "Normalizing oil must conserve its amount")
+        machine.oilTank.fluid = FluidStack(SpaceFluids.OIL_GC.source, 1000)
+        machine.fuelTank.fluid = FluidStack(SpaceFluids.FUEL_GC.source, 200)
+        val saved = machine.saveWithoutMetadata(helper.level.registryAccess())
+        machine.loadWithComponents(saved, helper.level.registryAccess())
+        helper.assertTrue(machine.oilTank.fluid.fluid.isSame(SpaceFluids.OIL.source.get()) &&
+            machine.fuelTank.fluid.fluid.isSame(SpaceFluids.FUEL.source.get()), "Saved oil and fuel aliases must normalize on reload")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun loaderCyclesAndSavesFluidAndEnergySides(helper: GameTestHelper) {
+        val pos = BlockPos(4, 2, 4)
+        helper.setBlock(pos, CoreMachines.FUEL_LOADER.get())
+        val machine = helper.getBlockEntity<FuelLoader>(pos)
+        machine.cyclePowerSides()
+        helper.assertTrue(machine.energyInput == Face.BACK && machine.fluidInputs == setOf(Face.RIGHT),
+            "First side change must move power to the rear and retain the right fluid input")
+        val saved = machine.saveWithoutMetadata(helper.level.registryAccess())
+        machine.cyclePowerSides()
+        machine.loadWithComponents(saved, helper.level.registryAccess())
+        helper.assertTrue(machine.energyInput == Face.BACK && machine.fluidInputs == setOf(Face.RIGHT),
+            "Side choices must survive saving and loading")
+        repeat(5) { machine.cyclePowerSides() }
+        helper.assertTrue(machine.energyInput == Face.LEFT && machine.fluidInputs == setOf(Face.RIGHT),
+            "Six side changes must return to the default pair")
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
     @JvmStatic
     fun refineryDrainsCanisterAndRefinesOnPower(helper: GameTestHelper) {
@@ -82,7 +121,7 @@ object RefiningGameTests {
         machine.gasTank.fill(FluidStack(SpaceFluids.METHANE.source, 60), FluidAction.EXECUTE)
         helper.succeedWhen {
             helper.assertTrue(machine.liquidTank.fluidAmount > 0, "Liquefier must condense methane")
-            helper.assertTrue(machine.liquidTank.fluid.fluid.isSame(SpaceFluids.LIQUID_METHANE.source.get()), "Methane must produce liquid methane")
+            helper.assertTrue(machine.liquidTank.fluid.fluid.isSame(SpaceFluids.FUEL.source.get()), "Methane must condense directly into rocket fuel")
             helper.assertTrue(machine.gasTank.fluidAmount + machine.liquidTank.fluidAmount * 2 == 60, "Liquefaction must use two gas per liquid")
             helper.assertTrue(machine.energy.stored < machine.energy.capacity, "Liquefaction must consume energy")
         }
@@ -90,22 +129,35 @@ object RefiningGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
     @JvmStatic
-    fun liquefierSeparatesAtmosphereIntoTwoOutputs(helper: GameTestHelper) {
+    fun liquefierKeepsOneAtmosphericProductAtATime(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
         helper.setBlock(pos, MarsBlocks.GAS_LIQUEFIER.get())
         val machine = helper.getBlockEntity<GasLiquefier>(pos)
         machine.energy.stored = machine.energy.capacity
         machine.inventory[1] = item("atmospheric_valve")
         helper.succeedWhen {
-            helper.assertTrue(machine.liquidTank.fluidAmount > 0 && machine.liquidTank2.fluidAmount > 0, "Atmospheric valve must collect air and liquefy two constituents separately")
-            val fluids = setOf(machine.liquidTank.fluid.fluid, machine.liquidTank2.fluid.fluid)
-            helper.assertTrue(fluids == setOf(SpaceFluids.LIQUID_NITROGEN.source.get(), SpaceFluids.LIQUID_OXYGEN.source.get()), "Overworld air must yield nitrogen and oxygen")
+            helper.assertTrue(machine.liquidTank.fluidAmount > 0, "Atmospheric valve must collect and condense air")
+            helper.assertTrue(machine.liquidTank.fluid.fluid.isSame(SpaceFluids.LIQUID_NITROGEN.source.get()), "The first atmospheric constituent must claim the single liquid tank")
             val output = requireNotNull(machine.fluidsFor(Face.RIGHT.of(machine.facing)))
-            helper.assertTrue(output.tanks == 2, "Shared output side must enumerate both liquid tanks")
-            val before = machine.liquidTank2.fluidAmount
-            helper.assertTrue(output.drain(machine.liquidTank2.fluid.copyWithAmount(1), FluidAction.SIMULATE).amount == 1, "Fluid-specific draining must select the second output tank")
-            helper.assertTrue(machine.liquidTank2.fluidAmount == before, "Simulated shared-side draining must preserve fluid")
+            helper.assertTrue(output.tanks == 1, "The output side must expose exactly one tank")
+            helper.assertTrue(output.drain(FluidStack(SpaceFluids.LIQUID_OXYGEN.source, 1), FluidAction.SIMULATE).isEmpty, "A second constituent must not mix with the stored product")
         }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun liquefierTopAcceptsOnlyBatteryAndShiftClickRoutesContainers(helper: GameTestHelper) {
+        val pos = BlockPos(4, 2, 4)
+        helper.setBlock(pos, MarsBlocks.GAS_LIQUEFIER.get())
+        val machine = helper.getBlockEntity<GasLiquefier>(pos)
+        val top = requireNotNull(machine.itemsFor(net.minecraft.core.Direction.UP))
+        helper.assertTrue(top.slots == 1 && !top.insertItem(0, CanisterItem.emptyCanister(), false).isEmpty,
+            "Top automation must not access fluid-container slots")
+        helper.assertTrue(machine.insertionOrder(CanisterItem.emptyCanister()) == listOf(2),
+            "An empty canister must shift-click into the liquid output")
+        helper.assertTrue(machine.insertionOrder(item("methane_canister")) == listOf(1),
+            "A filled gas canister must shift-click into the gas input")
+        helper.succeed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
@@ -114,7 +166,7 @@ object RefiningGameTests {
         val pos = BlockPos(4, 2, 4)
         helper.setBlock(pos, MarsBlocks.GAS_LIQUEFIER.get())
         val machine = helper.getBlockEntity<GasLiquefier>(pos)
-        machine.liquidTank.fill(FluidStack(SpaceFluids.LIQUID_METHANE.source, 1000), FluidAction.EXECUTE)
+        machine.liquidTank.fill(FluidStack(SpaceFluids.FUEL.source, 1000), FluidAction.EXECUTE)
         machine.inventory[2] = CanisterItem.emptyCanister()
         helper.succeedWhen {
             val contents = requireNotNull(machine.inventory[2].getCapability(Capabilities.FluidHandler.ITEM)).getFluidInTank(0)
