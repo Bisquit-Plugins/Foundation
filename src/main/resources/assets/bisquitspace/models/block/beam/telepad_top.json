@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "model": "bisquitspace:models/obj/block/telepad_short.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "visibility": {
+    "Bottom": false,
+    "Top": true,
+    "Connector": true
+  },
+  "textures": {
+    "particle": "bisquitspace:block/telepad_short"
+  }
+}

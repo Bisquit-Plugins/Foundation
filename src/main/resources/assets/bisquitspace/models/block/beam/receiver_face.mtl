@@ -1,0 +1,5 @@
+newmtl None
+map_Kd minecraft:block/white_concrete
+
+newmtl Receiver
+map_Kd bisquitspace:block/beam_receiver
