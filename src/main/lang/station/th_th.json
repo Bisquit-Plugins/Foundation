@@ -1,0 +1,11 @@
+{
+  "commands.bisquitspace.ssinvite.not_found": "ไม่สามารถหาสถานีอวกาศของเราได้ คุณต้องเดินทางไปหาก่อน!",
+  "commands.bisquitspace.ssnewowner.wrong_usage": "ไม่สามารถจำแนก ID# ของสถานีอวกาศได้ - มันมีอยู่หรือเปล่า? การใช้: %s",
+  "commands.bisquitspace.ssuninvite.no_player": "ไม่สามารถหาผู้เล่นของ %s บนสถานีอวกาศได้!",
+  "gui.bisquitspace.station.add_success": "เสร็จสิ้นการเพิ่ม %s ไปยังลิสบนสถานีอวกาศ!",
+  "gui.bisquitspace.station.added": "คุณได้ทำการเพิ่ม %s's ไปยังสถานีอวกาศแล้ว!",
+  "gui.bisquitspace.station.allow_all_false": "คุณได้ปิดไม่ให้ผู้เล่นทุกคนสามารถเข้าถึงสถานีอวกาศได้แล้ว!",
+  "gui.bisquitspace.station.allow_all_true": "คุณได้เปิดให้ผู้เล่นทุกคนสามารถเข้าถึงสถานีอวกาศได้แล้ว!  (ใช้ /ssinvite -all เพื่อยกเลิก)",
+  "gui.bisquitspace.station.change_success": "เปลี่ยนเจ้าของสถานีอวกาศจาก %s เป็น %s",
+  "gui.bisquitspace.station.remove_success": "เสร็จสิ้นการลบ %s จากลิสสถานีอวกาศ!"
+}

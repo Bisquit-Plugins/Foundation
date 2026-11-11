@@ -1,0 +1,11 @@
+{
+  "commands.bisquitspace.ssinvite.not_found": "Nie znaleziono stacji kosmicznej z twoim imieniem, musisz się tam najpierw wybrać!",
+  "commands.bisquitspace.ssnewowner.wrong_usage": "Nie można rozpoznać ID# Stacji Kosmicznej -  czy ona w ogóle istnieje? Wykorzystanie: %s",
+  "commands.bisquitspace.ssuninvite.no_player": "Nie znaleziono gracza o nazwie %s na twojej liście Stacji Kosmicznej!",
+  "gui.bisquitspace.station.add_success": "Dodano gracza %s do listy twojej Stacji Kosmicznej!",
+  "gui.bisquitspace.station.added": "Zostałeś dodany do zaakceptowanych graczy Stacji Kosmicznej %s!",
+  "gui.bisquitspace.station.allow_all_false": "Twoje Stacje Kosmiczne nie są już dostępne publicznie!",
+  "gui.bisquitspace.station.allow_all_true": "Twoje Stacje Kosmiczne są już dostępne publicznie! (Użyj /ssinvite -all aby to cofnąć.)",
+  "gui.bisquitspace.station.change_success": "Przekazano Stację Kosmiczną gracza %s graczowi %s.",
+  "gui.bisquitspace.station.remove_success": "Z powodzeniem usunięto gracza %s z twojej Stacji Kosmicznej"
+}

@@ -1,0 +1,11 @@
+{
+  "commands.bisquitspace.ssinvite.not_found": "Не удалось найти космическую станцию на ваше имя, сначала вы должны слетать туда!",
+  "commands.bisquitspace.ssnewowner.wrong_usage": "ID космической станции не был распознан. Она вообще существует? Использование: %s",
+  "commands.bisquitspace.ssuninvite.no_player": "Не удалось найти игрока с именем %s в списке вашей космической станции!",
+  "gui.bisquitspace.station.add_success": "%s успешно добавлен в список космической станции!",
+  "gui.bisquitspace.station.added": "Вы получили доступ на космическую станцию игрока %s!",
+  "gui.bisquitspace.station.allow_all_false": "Ваши космические станции больше не открыты для всех игроков.",
+  "gui.bisquitspace.station.allow_all_true": "Ваши космические станции теперь открыты для всех игроков! (Используйте /ssinvite -all, чтобы отменить это.)",
+  "gui.bisquitspace.station.change_success": "Владелец космической станции был изменён с %s на %s.",
+  "gui.bisquitspace.station.remove_success": "%s успешно убран из списка космической станции!"
+}

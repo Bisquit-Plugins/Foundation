@@ -1,0 +1,11 @@
+{
+  "commands.bisquitspace.ssinvite.not_found": "Konnte keine Raumstation für dich finden, du musst zuerst einmal dorthin reisen!",
+  "commands.bisquitspace.ssnewowner.wrong_usage": "Die Raumstations-ID konnte nicht erkannt werden - existiert sie überhaupt? Handhabung: %s",
+  "commands.bisquitspace.ssuninvite.no_player": "Der Spieler mit dem Namen %s konnte auf deiner Raumstations-Liste nicht gefunden werden!",
+  "gui.bisquitspace.station.add_success": "%s wurde erfolgreich zur Raumstation-Liste hinzugefügt!",
+  "gui.bisquitspace.station.added": "Dir ist es nun erlaubt, die Raumstation von %s zu betreten!",
+  "gui.bisquitspace.station.allow_all_false": "Es dürfen nicht mehr alle Spieler deine Raumstationen betreten!",
+  "gui.bisquitspace.station.allow_all_true": "Alle Spieler dürfen nun deine Raumstationen betreten! (Benutze /ssinvite -all um dies rückgängig zu machen)",
+  "gui.bisquitspace.station.change_success": "Die Raumstation von %s gehört nun %s.",
+  "gui.bisquitspace.station.remove_success": "%s wurde erfolgreich von der Raumstation-Liste entfernt"
+}

@@ -1,0 +1,11 @@
+{
+  "commands.bisquitspace.ssinvite.not_found": "あなたの宇宙ステーションが見つかりません。まずそこへ行く必要があります！",
+  "commands.bisquitspace.ssnewowner.wrong_usage": "宇宙ステーションIDを認識できません# - 存在するIDですか？ 使用法: %s",
+  "commands.bisquitspace.ssuninvite.no_player": "あなたの宇宙ステーションへ入れるプレイヤーリストに %s が見つかりません！",
+  "gui.bisquitspace.station.add_success": "%sさんが宇宙ステーションに入れます！",
+  "gui.bisquitspace.station.added": "%sの宇宙ステーションに入れます！",
+  "gui.bisquitspace.station.allow_all_false": "あなたの宇宙ステーションには誰も入れません！",
+  "gui.bisquitspace.station.allow_all_true": "あなたの宇宙ステーションには全員が入れます！ ( /ssinvite -all で取り消します)",
+  "gui.bisquitspace.station.change_success": "宇宙ステーションのオーナーを %s から %s に変更しました。",
+  "gui.bisquitspace.station.remove_success": "%sさんが宇宙ステーションに入れなくなりました"
+}

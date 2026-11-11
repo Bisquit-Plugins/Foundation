@@ -1,9 +1,32 @@
 package host.bisquit.space.world.station
 
 import host.bisquit.space.core.Feature
+import host.bisquit.space.map.CelestialMap
+import host.bisquit.space.world.station.client.StationClient
+import host.bisquit.space.world.station.test.StationGameTests
+import host.bisquit.space.world.travel.Journeys
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.fml.loading.FMLEnvironment
+import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.entity.player.PlayerEvent
 
-/** Space stations: one shared void dimension with a region per station. */
+/**
+ * Space stations: each orbit is one shared void dimension ([StationOrbit]) and each station a far-apart square in it
+ * ([StationGrid]). Records live in [StationBook]; [ServerStations] serves the celestial map and travel; [StationBounds]
+ * keeps visitors on their own station.
+ */
 object Stations : Feature {
-    override fun register(modBus: IEventBus) {}
+    override fun register(modBus: IEventBus) {
+        CelestialMap.stations = ServerStations
+        Journeys.stations = ServerStations
+        NeoForge.EVENT_BUS.addListener(StationCommands::register)
+        NeoForge.EVENT_BUS.addListener(StationBounds::onPlayerTick)
+        NeoForge.EVENT_BUS.addListener(StationBounds::onLevelTick)
+        NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerChangedDimensionEvent -> StationBounds.forget(event) }
+        NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerRespawnEvent -> StationBounds.forget(event) }
+        NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerLoggedOutEvent -> StationBounds.forget(event) }
+        if (FMLEnvironment.dist.isClient) StationClient.register(modBus)
+    }
+
+    override val gameTests = listOf(StationGameTests::class.java)
 }
