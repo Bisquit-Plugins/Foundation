@@ -20,7 +20,7 @@ object MarsBlocks : MarsBlockModule("mars_blocks") {
 
     private fun machine() = Properties.of().mapColor(MapColor.METAL).strength(1.8f).sound(SoundType.METAL)
     val TERRAFORMER = marsBlock("terraformer", Tab.MACHINES) { FacingBlock(machine().noOcclusion()) }
-    val CRYOGENIC_CHAMBER = marsBlock("cryogenic_chamber", Tab.MACHINES) { FacingBlock(machine().noOcclusion()) }
+    val CRYOGENIC_CHAMBER = marsBlock("cryogenic_chamber", Tab.MACHINES) { host.bisquit.space.utility.CryogenicBlock(machine().noOcclusion()) }
     val LAUNCH_CONTROLLER = marsBlock("launch_controller", Tab.MACHINES) { FacingBlock(machine().noOcclusion()) }
     val GAS_LIQUEFIER = marsBlock("gas_liquefier", Tab.MACHINES) { FacingBlock(machine()) }
     val METHANE_SYNTHESIZER = marsBlock("methane_synthesizer", Tab.MACHINES) { FacingBlock(machine()) }

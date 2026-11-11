@@ -1,0 +1,320 @@
+package host.bisquit.space.utility.test
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.core.blocks.CoreBlocks
+import host.bisquit.space.content.core.blocks.CoreMachines
+import host.bisquit.space.content.core.blocks.CoreTechnical
+import host.bisquit.space.content.core.blocks.PlatformCorner
+import host.bisquit.space.content.core.items.CoreItems
+import host.bisquit.space.content.mars.MarsBlocks
+import host.bisquit.space.core.block.FacingBlock
+import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.power.PowerPartBlockEntity
+import host.bisquit.space.utility.ArcLampBlock
+import host.bisquit.space.utility.ConcealedRedstoneBlock
+import host.bisquit.space.utility.CryogenicBlockEntity
+import host.bisquit.space.utility.DeconstructorBlockEntity
+import host.bisquit.space.utility.EmergencyPostBlock
+import host.bisquit.space.utility.EmergencyPostBlockEntity
+import host.bisquit.space.utility.HydraulicPlatformBlock
+import host.bisquit.space.utility.MagneticCraftingBlockEntity
+import host.bisquit.space.utility.MagneticCraftingMenu
+import host.bisquit.space.utility.PainterBlockEntity
+import host.bisquit.space.utility.PlatformBlockEntity
+import host.bisquit.space.utility.PlayerDetectorBlock
+import host.bisquit.space.utility.TelemetryBlockEntity
+import host.bisquit.space.utility.TelemetryLinks
+import host.bisquit.space.utility.UtilityFeature
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.core.component.DataComponents
+import net.minecraft.gametest.framework.GameTest
+import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.entity.EntityType
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.level.GameType
+import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.RepeaterBlock
+import net.minecraft.util.RandomSource
+import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
+import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.gametest.GameTestHolder
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+
+@GameTestHolder(BisquitSpace.ID)
+@PrefixGameTestTemplate(false)
+object UtilityGameTests {
+    private val POS = BlockPos(7, 2, 7)
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun lampRestoresAirWhenBroken(helper: GameTestHelper) {
+        val lamp = lamp(helper)
+        val bright = BlockPos(7, 4, 4)
+        helper.startSequence().thenWaitUntil { helper.assertBlockPresent(CoreTechnical.BRIGHT_AIR.get(), bright) }
+            .thenExecute { helper.destroyBlock(lamp) }
+            .thenWaitUntil { helper.assertBlockPresent(Blocks.AIR, bright) }.thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun redstoneTurnsLampOff(helper: GameTestHelper) {
+        val lamp = lamp(helper)
+        val bright = BlockPos(7, 4, 4)
+        helper.startSequence().thenWaitUntil { helper.assertBlockPresent(CoreTechnical.BRIGHT_AIR.get(), bright) }
+            .thenExecute { helper.setBlock(lamp.east(), Blocks.REDSTONE_BLOCK) }
+            .thenWaitUntil {
+                helper.assertBlockPresent(Blocks.AIR, bright)
+                helper.assertTrue(helper.getBlockState(lamp).getValue(ArcLampBlock.POWERED), "redstone should turn off the lamp")
+            }.thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun lampRestoresBreathableAir(helper: GameTestHelper) {
+        val lamp = lamp(helper)
+        val bright = BlockPos(7, 4, 4)
+        helper.setBlock(bright, CoreTechnical.BREATHABLE_AIR.get())
+        helper.startSequence().thenWaitUntil { helper.assertBlockPresent(CoreTechnical.BRIGHT_BREATHABLE_AIR.get(), bright) }
+            .thenExecute { helper.destroyBlock(lamp) }
+            .thenWaitUntil { helper.assertBlockPresent(CoreTechnical.BREATHABLE_AIR.get(), bright) }.thenSucceed()
+    }
+
+    private fun lamp(helper: GameTestHelper): BlockPos {
+        val pos = BlockPos(7, 4, 10)
+        helper.setBlock(pos.below(), Blocks.STONE)
+        helper.setBlock(BlockPos(7, 4, 3), Blocks.STONE)
+        helper.setBlock(pos, CoreMachines.ARC_LAMP.get().defaultBlockState().setValue(ArcLampBlock.FACING, Direction.DOWN))
+        return pos
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @JvmStatic
+    fun emergencyPostGivesKitOnce(helper: GameTestHelper) {
+        helper.setBlock(POS, CoreMachines.EMERGENCY_POST.get().defaultBlockState().setValue(EmergencyPostBlock.KIT, true))
+        val post = helper.getBlockEntity<EmergencyPostBlockEntity>(POS)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        post.click(player, Direction.NORTH, InteractionHand.MAIN_HAND)
+        helper.runAfterDelay(13) {
+            post.click(player, Direction.NORTH, InteractionHand.MAIN_HAND)
+            player.inventory.setItem(9, player.mainHandItem.copy())
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY)
+            post.click(player, Direction.NORTH, InteractionHand.MAIN_HAND)
+            helper.assertTrue(player.inventory.countItem(CoreItems.EMERGENCY_KIT.get()) == 1, "the post should give its kit once")
+            helper.assertTrue(!post.blockState.getValue(EmergencyPostBlock.KIT), "the post should now be empty")
+            helper.succeed()
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun fourPlatformsCarryPlayerUp(helper: GameTestHelper) {
+        val lower = BlockPos(5, 2, 5)
+        val upper = lower.above(6)
+        for (main in listOf(lower, upper)) PlatformBlockEntity.corners(main).forEach { (pos, _) -> helper.setBlock(pos, CoreMachines.HYDRAULIC_PLATFORM.get()) }
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        val from = helper.absolutePos(lower)
+        player.setPos(from.x + 1.0, from.y + 0.875, from.z + 1.0)
+        val platform = helper.getBlockEntity<PlatformBlockEntity>(lower)
+        helper.startSequence().thenWaitUntil {
+            helper.assertTrue(platform.corner == PlatformCorner.NW, "four platform blocks should form a lift")
+            helper.assertTrue(helper.getBlockState(upper).getValue(HydraulicPlatformBlock.CORNER) == PlatformCorner.NW, "upper platform should form")
+        }.thenExecute { helper.assertTrue(platform.start(player, 1), "jump should start the lift") }
+            .thenWaitUntil {
+                helper.assertTrue(player.y >= helper.absolutePos(upper).y + 0.875, "the lift should carry the player to the upper floor")
+                helper.assertTrue(!PlatformBlockEntity.riding(player), "the lift should release its rider")
+            }.thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @JvmStatic
+    fun liftRejectsBlockedShaft(helper: GameTestHelper) {
+        val lower = BlockPos(5, 2, 5)
+        val upper = lower.above(6)
+        for (main in listOf(lower, upper)) PlatformBlockEntity.corners(main).forEach { (pos, _) -> helper.setBlock(pos, CoreMachines.HYDRAULIC_PLATFORM.get()) }
+        helper.setBlock(lower.above(3), Blocks.STONE)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        val from = helper.absolutePos(lower)
+        player.setPos(from.x + 1.0, from.y + 0.875, from.z + 1.0)
+        val platform = helper.getBlockEntity<PlatformBlockEntity>(lower)
+        helper.succeedWhen {
+            helper.assertTrue(platform.corner == PlatformCorner.NW, "platform should form")
+            helper.assertTrue(!platform.start(player, 1), "a blocked shaft must not carry a player through stone")
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 350)
+    @JvmStatic
+    fun deconstructorSalvagesAndUsesPower(helper: GameTestHelper) {
+        helper.setBlock(POS, CoreMachines.DECONSTRUCTOR.get())
+        val machine = helper.getBlockEntity<DeconstructorBlockEntity>(POS)
+        machine.energy.stored = machine.energy.capacity
+        var supplied = machine.energy.capacity
+        helper.onEachTick {
+            if (!machine.inventory[1].isEmpty) supplied += machine.energy.receiveEnergy(machine.energyUsage, false)
+        }
+        machine.inventory[1] = ItemStack(Items.DIAMOND_BLOCK)
+        helper.assertTrue(machine.salvage(machine.inventory[1]).sumOf { it.count } == 9, "a diamond block should resolve to nine salvageable diamonds")
+        val rolled = machine.rollSalvage(machine.salvage(machine.inventory[1]), RandomSource.create(0))
+        helper.assertTrue(rolled.sumOf { it.count } == 8, "seeded 75% rolls should salvage eight of these nine diamonds")
+        helper.succeedWhen {
+            helper.assertTrue(machine.inventory[1].isEmpty, "the crafted input should be consumed")
+            val diamonds = (2..10).sumOf { machine.inventory[it].count }
+            helper.assertTrue(diamonds in 0..9 && (2..10).all { machine.inventory[it].isEmpty || machine.inventory[it].`is`(Items.DIAMOND) }, "only original ingredients may survive the 75% rolls")
+            helper.assertTrue(supplied - machine.energy.stored >= 200 * machine.energyUsage, "deconstruction should consume power throughout the cycle")
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun deconstructorRejectsMultiOutputRecipes(helper: GameTestHelper) {
+        helper.setBlock(POS, CoreMachines.DECONSTRUCTOR.get())
+        val machine = helper.getBlockEntity<DeconstructorBlockEntity>(POS)
+        helper.assertTrue(machine.salvage(ItemStack(Items.IRON_BARS)).isEmpty(), "multi-output recipes must not multiply salvage")
+        val top = helper.level.getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(POS), Direction.UP)
+        val bottom = helper.level.getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(POS), Direction.DOWN)
+        helper.assertTrue(top?.slots == 1 && bottom?.slots == 9, "hoppers insert from other sides and extract from below")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun painterAppliesMixedColor(helper: GameTestHelper) {
+        helper.setBlock(POS, CoreMachines.CHROMATIC_APPLICATOR.get())
+        val painter = helper.getBlockEntity<PainterBlockEntity>(POS)
+        painter.inventory[0] = ItemStack(Items.RED_DYE)
+        painter.button(1)
+        painter.inventory[0] = ItemStack(Items.BLUE_DYE)
+        painter.button(1)
+        painter.inventory[1] = ItemStack(CoreBlocks.CLEAR_VACUUM_GLASS.get())
+        painter.button(0)
+        helper.assertTrue(painter.color == 0x7F6493, "red and blue should mix with the old per-channel averaging")
+        helper.assertTrue(painter.inventory[1].get(DataComponents.DYED_COLOR)?.rgb() == 0x826797, "paint should lighten the mixture by 3% and color the item")
+        helper.assertTrue(painter.clearGlass == 0x826797 && painter.inventory[0].count == 1, "the painter should remember the glass palette and keep the dye")
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        painter.inventory[1] = ItemStack(CoreBlocks.SQUARE_LIGHTING_PANEL.get())
+        painter.button(0, player)
+        helper.assertTrue(player.getData(UtilityFeature.panelColor) == 0x826797, "painting a lighting panel should save the player's panel palette")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun craftingTableKeepsGridAndHopperRecipe(helper: GameTestHelper) {
+        helper.setBlock(POS, CoreMachines.MAGNETIC_CRAFTING_TABLE.get())
+        val table = helper.getBlockEntity<MagneticCraftingBlockEntity>(POS)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        table.grid.setItem(0, ItemStack(Items.OAK_LOG, 2))
+        val menu = MagneticCraftingMenu(0, player.inventory, table)
+        helper.assertTrue(table.consume(player), "the grid should craft planks")
+        menu.removed(player)
+        helper.assertTrue(table.grid.getItem(0).`is`(Items.OAK_LOG), "closing should keep the crafting grid")
+        val partial = table.automation.extractItem(9, 1, false)
+        helper.assertTrue(partial.`is`(Items.OAK_PLANKS) && partial.count == 1 && table.buffer.count == 3, "hopper extraction should buffer a partial result")
+        helper.assertTrue(table.grid.getItem(0).isEmpty, "crafting should consume one input")
+        val saved = table.saveWithoutMetadata(helper.level.registryAccess())
+        table.loadCustomOnly(saved, helper.level.registryAccess())
+        helper.assertTrue(table.memory[0].`is`(Items.OAK_LOG) && table.buffer.count == 3, "memory and partial output should survive saving")
+        helper.assertTrue(table.automation.insertItem(0, ItemStack(Items.OAK_LOG), false).isEmpty, "hoppers should refill the remembered recipe")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 150)
+    @JvmStatic
+    fun detectorOnlyPowersForPlayersInFront(helper: GameTestHelper) {
+        val pos = BlockPos(7, 7, 14)
+        helper.setBlock(pos, CoreBlocks.CONCEALED_DETECTOR.get().defaultBlockState().setValue(FacingBlock.FACING, Direction.NORTH))
+        val player = helper.makeMockPlayer(GameType.CREATIVE)
+        player.isNoGravity = true
+        player.isInvulnerable = true
+        val behind = helper.absolutePos(pos.south())
+        player.setPos(behind.x + 0.5, behind.y.toDouble(), behind.z + 0.5)
+        helper.level.addFreshEntity(player)
+        helper.assertTrue(!helper.getBlockState(pos).getValue(PlayerDetectorBlock.DETECTED), "a player behind the detector should not trigger it")
+        helper.startSequence().thenExecute {
+            val front = helper.absolutePos(pos.north(4))
+            player.setPos(front.x + 0.5, front.y.toDouble(), front.z + 0.5)
+        }.thenWaitUntil {
+            helper.assertTrue(helper.getBlockState(pos).getValue(PlayerDetectorBlock.DETECTED), "a player in front should trigger the detector")
+            helper.assertTrue(helper.level.getSignal(helper.absolutePos(pos), Direction.NORTH) == 15, "the detector should power redstone")
+        }.thenExecute { player.discard() }.thenWaitUntil {
+            helper.assertTrue(!helper.getBlockState(pos).getValue(PlayerDetectorBlock.DETECTED), "the detector should turn off after the player leaves")
+            helper.assertTrue(helper.level.getSignal(helper.absolutePos(pos), Direction.NORTH) == 0, "the empty detector must not emit power")
+        }.thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @JvmStatic
+    fun concealedWireCarriesAndLosesSignal(helper: GameTestHelper) {
+        val start = BlockPos(3, 3, 7)
+        helper.setBlock(start, Blocks.REDSTONE_BLOCK)
+        for (i in 1..6) helper.setBlock(start.east(i), CoreBlocks.CONCEALED_REDSTONE.get())
+        helper.startSequence().thenWaitUntil {
+            helper.assertTrue(helper.getBlockState(start.east(6)).getValue(ConcealedRedstoneBlock.POWER) == 10, "six wires should attenuate a signal to ten")
+        }.thenExecute { helper.setBlock(start, Blocks.AIR) }.thenWaitUntil {
+            helper.assertTrue((1..6).all { helper.getBlockState(start.east(it)).getValue(ConcealedRedstoneBlock.POWER) == 0 }, "wire must lose power when the source is removed")
+        }.thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @JvmStatic
+    fun concealedRepeaterWorksWithoutSupport(helper: GameTestHelper) {
+        helper.setBlock(POS, CoreBlocks.CONCEALED_REPEATER.get().defaultBlockState().setValue(RepeaterBlock.FACING, Direction.WEST))
+        helper.setBlock(POS.west(), Blocks.REDSTONE_BLOCK)
+        helper.succeedWhen {
+            helper.assertTrue(helper.getBlockState(POS).`is`(CoreBlocks.CONCEALED_REPEATER.get()) && helper.getBlockState(POS).getValue(RepeaterBlock.POWERED), "the concealed repeater should work in mid-air")
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun chamberPlacesAndRemovesUpperParts(helper: GameTestHelper) {
+        helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
+        val main = helper.absolutePos(POS)
+        for (height in 1..2) helper.assertTrue(helper.getBlockEntity<PowerPartBlockEntity>(POS.above(height)).main == main, "upper chamber parts should point at the main block")
+        helper.destroyBlock(POS.above(2))
+        helper.assertBlockPresent(Blocks.AIR, POS)
+        helper.assertBlockPresent(Blocks.AIR, POS.above())
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun chamberHealsAndEnforcesCooldown(helper: GameTestHelper) {
+        helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
+        val chamber = helper.getBlockEntity<CryogenicBlockEntity>(POS)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.health = 10f
+        helper.assertTrue(chamber.sleep(player) && player.isSleeping, "the chamber should put the player to sleep")
+        player.stopSleepInBed(false, false)
+        helper.assertTrue(player.health == 15f && player.getData(UtilityFeature.cryoCooldown) > 0, "completed cryogenic sleep should heal five health and start a cooldown")
+        helper.assertTrue(!chamber.sleep(player), "the chamber should reject reuse during cooldown")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun telemetryLinksAndPersistsHealth(helper: GameTestHelper) {
+        helper.setBlock(POS, CoreMachines.TELEMETRY_UNIT.get())
+        val telemetry = helper.getBlockEntity<TelemetryBlockEntity>(POS)
+        val cow = helper.spawn(EntityType.COW, POS.east(2))
+        cow.health = cow.maxHealth / 2
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        val module = ItemStack(CoreItems.FREQUENCY_MODULE.get())
+        player.setItemInHand(InteractionHand.MAIN_HAND, module)
+        TelemetryLinks.onEntityClick(PlayerInteractEvent.EntityInteract(player, InteractionHand.MAIN_HAND, cow))
+        val absolute = helper.absolutePos(POS)
+        helper.getBlockState(POS).useItemOn(module, helper.level, player, InteractionHand.MAIN_HAND, BlockHitResult(Vec3.atCenterOf(absolute), Direction.UP, absolute, false))
+        helper.assertTrue(telemetry.data.health == cow.health && telemetry.data.healthPercent == 50, "telemetry should report the linked entity's health")
+        val saved = telemetry.saveWithoutMetadata(helper.level.registryAccess())
+        telemetry.link(null)
+        telemetry.loadCustomOnly(saved, helper.level.registryAccess())
+        telemetry.sample()
+        helper.assertTrue(telemetry.linkedId == cow.uuid && telemetry.data.healthPercent == 50, "the entity link should survive saving")
+        helper.succeed()
+    }
+}

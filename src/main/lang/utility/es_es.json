@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.arc_lamp.description": "Las lamparas de arco sirven para iluminar una gran zona a parte de espantar a los mobs.",
+  "block.bisquitspace.cryogenic_chamber.description": "Las cámaras criogénicas permiten al jugador dormir durante el día, curando un pequeña porción de vida, teniendo luego que esperar para reutilizarlas.",
+  "block.bisquitspace.telemetry_unit.description": "Esto reune información útil de cohetes enlazados, jugadores y mobs. El mejor emplazamiento es cerca de un monitor de datos. Usa un módulo de frecuencia para establecer enlaces de datos.",
+  "gui.bisquitspace.cryogenic.cant_use": "No puedo usar esto hasta dentro de %d segundos",
+  "gui.bisquitspace.telemetry.fail": "¡Primero necesitarás hacer un seguimiento a una entidad con este módulo de frecuencia! (¡O intentar equipártelo!)",
+  "gui.bisquitspace.telemetry.fail_no_frequency_module": "¡Probablemente necesitaré un módulo de frencuencia en mis manos para hacer uso de esto!",
+  "gui.bisquitspace.telemetry.fail_wearing_it": "¡Necesitaré soltar mi módulo de frecuencia si quiero enlazar esto con la unidad de telemetría!",
+  "gui.bisquitspace.telemetry.succeed": "Enlace telemétrico creado."
+}

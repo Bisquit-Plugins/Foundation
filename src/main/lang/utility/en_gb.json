@@ -1,0 +1,15 @@
+{
+  "block.bisquitspace.arc_lamp.description": "Arc Lamps are used to provide strong light to a large area, also causing most mobs to flee.",
+  "block.bisquitspace.chromatic_applicator.description": "Applies colour to Vacuum Glass, Lighting Panels or other paintable objects. Use any block - or dye - to provide a fresh colour!",
+  "block.bisquitspace.cryogenic_chamber.description": "Cryogenic Chambers will allow a player to sleep during the day, healing a small amount of health, but has a cooldown.",
+  "block.bisquitspace.deconstructor.description": "The Deconstructor will take apart your old rockets and other items, returning any salvageable materials.",
+  "block.bisquitspace.telemetry_unit.description": "This gathers useful data from linked rockets, players and mobs. Best placed near to a Display Screen. Use a Frequency Module to establish data links.",
+  "gui.bisquitspace.cryogenic.cant_use": "I can't use this for another %d seconds",
+  "gui.bisquitspace.paint.apply": "Apply Paint",
+  "gui.bisquitspace.paint.mix": "Mix Colour",
+  "gui.bisquitspace.paint.reset": "Reset Colour",
+  "gui.bisquitspace.telemetry.fail": "First I'll need to track an entity with that Frequency Module! (Or try wearing it!)",
+  "gui.bisquitspace.telemetry.fail_no_frequency_module": "I'll probably need a Frequency Module in my hand to make use of this!",
+  "gui.bisquitspace.telemetry.fail_wearing_it": "I'll need to take off my Frequency Module if I want to link it with this Telemetry Unit!",
+  "gui.bisquitspace.telemetry.succeed": "Telemetry link created."
+}

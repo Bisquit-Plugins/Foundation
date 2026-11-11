@@ -1,0 +1,202 @@
+package host.bisquit.space.utility
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.core.blocks.SpaceGlassBlock
+import host.bisquit.space.crafting.Workbenches
+import host.bisquit.space.energy.EnergyBuffer
+import host.bisquit.space.energy.gj
+import host.bisquit.space.machine.Face
+import host.bisquit.space.machine.MachineBlockEntity
+import host.bisquit.space.machine.MachineFamily
+import host.bisquit.space.machine.MachineSlot
+import host.bisquit.space.machine.batterySlot
+import host.bisquit.space.machine.inputSlot
+import host.bisquit.space.machine.outputSlot
+import net.minecraft.core.BlockPos
+import net.minecraft.core.HolderLookup
+import net.minecraft.core.component.DataComponents
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.sounds.SoundSource
+import net.minecraft.util.RandomSource
+import net.minecraft.world.Containers
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.BlockItem
+import net.minecraft.world.item.DyeItem
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.component.DyedItemColor
+import net.minecraft.world.item.crafting.Ingredient
+import net.minecraft.world.item.crafting.RecipeType
+import net.minecraft.world.item.crafting.ShapedRecipe
+import net.minecraft.world.item.crafting.ShapelessRecipe
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.state.BlockState
+import java.util.WeakHashMap
+
+object UtilityMachines : MachineFamily() {
+    val DECONSTRUCTOR = blockEntity("deconstructor", ::DeconstructorBlockEntity)
+    val PAINTER = blockEntity("chromatic_applicator", ::PainterBlockEntity)
+    val DECONSTRUCTOR_MENU = menu<DeconstructorBlockEntity>("deconstructor") {
+        slot(0, 55, 75)
+        slot(1, 26, 36)
+        grid(2, 112, 18)
+        playerInventory(117)
+    }
+    val PAINTER_MENU = menu<PainterBlockEntity>("chromatic_applicator") {
+        slot(0, 40, 25)
+        slot(1, 122, 25)
+        playerInventory(104)
+    }
+}
+
+/** Recovers the legacy material whitelist recursively, with a separate 75% roll for each recovered unit. */
+class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(UtilityMachines.DECONSTRUCTOR.get(), pos, state) {
+    override val energy = EnergyBuffer(gj(16000), gj(75))
+    override val energyInput = Face.LEFT
+    override val energyUsage get() = energy.maxExtract
+    override val batterySlot = 0
+    override val tier = 2
+    override val inventory = slots(batterySlot(), inputSlot(), *Array(9) { outputSlot() })
+    override val menuType = UtilityMachines.DECONSTRUCTOR_MENU
+    var progress by saved(0)
+
+    override fun shouldUseEnergy() = progress > 0
+    override fun tick() {
+        if (!hasEnoughEnergyToRun || inventory[1].isEmpty || disabled) { progress = 0; return }
+        progress++
+        val level = level ?: return
+        if (progress * 5 % PROCESS_TIME == 5) {
+            val sound = BuiltInRegistries.SOUND_EVENT.get(BisquitSpace.id("deconstructor"))
+            if (sound != null) level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, 0.25f, level.random.nextFloat() * 0.04f + 0.38f)
+        }
+        if (progress < PROCESS_TIME) return
+        progress = 0
+        for (stack in rollSalvage(salvage(inventory[1]), level.random)) {
+            val remaining = inventory.output(2..10, stack)
+            if (!remaining.isEmpty) Containers.dropItemStack(level, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(), remaining)
+        }
+        inventory.extractItem(1, 1, false)
+    }
+
+    internal fun rollSalvage(materials: List<ItemStack>, random: RandomSource): List<ItemStack> = materials.mapNotNull { stack ->
+        val count = (0 until stack.count).count { random.nextFloat() < SALVAGE_CHANCE }
+        if (count == 0) null else stack.copyWithCount(count)
+    }
+
+    fun salvage(input: ItemStack): List<ItemStack> {
+        val level = level ?: return emptyList()
+        fun ingredients(stack: ItemStack): List<Ingredient> {
+            val workbench = level.recipeManager.getAllRecipesFor(Workbenches.RECIPES.get()).firstOrNull {
+                val result = it.value().result
+                result.count == 1 && ItemStack.isSameItem(result, stack)
+            }?.value()
+            if (workbench != null) return workbench.ingredients
+            return level.recipeManager.getAllRecipesFor(RecipeType.CRAFTING).firstOrNull {
+                val recipe = it.value()
+                val result = recipe.getResultItem(level.registryAccess())
+                (recipe is ShapedRecipe || recipe is ShapelessRecipe) && result.count == 1 && ItemStack.isSameItem(result, stack)
+            }?.value()?.ingredients.orEmpty()
+        }
+        fun collect(stack: ItemStack, previous: ItemStack?, depth: Int): List<ItemStack> {
+            if (depth > 10 || stack.isEmpty) return emptyList()
+            if (isSalvage(stack)) return listOf(stack.copy())
+            return ingredients(stack).mapNotNull { it.items.firstOrNull()?.copy() }
+                .filter { previous == null || !ItemStack.matches(it, previous) }
+                .flatMap { collect(it, stack, depth + 1) }
+        }
+        return collect(input.copyWithCount(1), null, 0).groupBy { it.item }.values.map { stacks -> stacks.first().copyWithCount(stacks.sumOf { it.count }) }
+    }
+
+    companion object {
+        const val PROCESS_TIME = 250
+        const val SALVAGE_CHANCE = 0.75f
+        private val MATERIALS = setOf("tier_3_heavy_duty_plate", "compressed_titanium", "titanium_ingot", "heavy_duty_plate_tier_2", "compressed_desh", "desh_ingot",
+            "steel_pole", "heavy_plating", "compressed_meteoric_iron", "meteoric_iron_ingot", "compressed_steel", "compressed_bronze", "compressed_copper",
+            "compressed_tin", "compressed_aluminum", "compressed_iron", "copper_ingot", "tin_ingot", "aluminum_ingot").map { BisquitSpace.id(it) }.toSet()
+        fun isSalvage(stack: ItemStack) = stack.`is`(Items.IRON_INGOT) || stack.`is`(Items.GOLD_INGOT) || stack.`is`(Items.GOLD_NUGGET) || stack.`is`(Items.DIAMOND) || BuiltInRegistries.ITEM.getKey(stack.item) in MATERIALS
+    }
+}
+
+/** The painter has no power or automation. Its color samples and paint targets are reusable. */
+class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(UtilityMachines.PAINTER.get(), pos, state) {
+    override val inventory = slots(MachineSlot(insert = null), MachineSlot(insert = null))
+    override val menuType = UtilityMachines.PAINTER_MENU
+    var color by saved(0xFFFFFF)
+    var glass by saved(-1)
+    var clearGlass by saved(-1)
+    var strongGlass by saved(-1)
+
+    fun button(index: Int, player: Player? = null) {
+        when (index) {
+            0 -> paint(player)
+            1 -> sample(inventory[0])?.let { color = mix(color, it) }
+            2 -> color = 0xFFFFFF
+            else -> return
+        }
+        setChanged()
+        level?.sendBlockUpdated(worldPosition, blockState, blockState, 2)
+    }
+
+    private fun sample(stack: ItemStack): Int? = when (val item = stack.item) {
+        is DyeItem -> item.dyeColor.fireworkColor
+        is BlockItem -> level?.let { item.block.defaultBlockState().getMapColor(it, worldPosition).col }
+        else -> null
+    }
+
+    private fun paint(player: Player?) {
+        val target = inventory[1]
+        val type = glassType(target)
+        val panel = (target.item as? BlockItem)?.block?.let(::isLightingPanel) == true
+        if (type == null && !panel) return
+        val paint = lighten(color)
+        target.set(DataComponents.DYED_COLOR, DyedItemColor(paint, true))
+        if (panel && player != null) {
+            player.setData(UtilityFeature.panelColor, paint)
+            UtilityNetwork.syncPaint(player)
+        }
+        when (type) {
+            0 -> glass = paint
+            1 -> clearGlass = paint
+            2 -> strongGlass = paint
+        }
+        inventory[1] = target
+    }
+
+    fun glassColor(type: Int) = when (type) { 0 -> glass; 1 -> clearGlass; else -> strongGlass }
+
+    override fun onLoad() {
+        super.onLoad()
+        level?.let { loaded.getOrPut(it) { mutableSetOf() }.add(this) }
+    }
+    override fun setRemoved() { level?.let { loaded[it]?.remove(this) }; super.setRemoved() }
+    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+
+    companion object {
+        const val RANGE = 96
+        private val loaded = WeakHashMap<Level, MutableSet<PainterBlockEntity>>()
+        fun nearest(level: Level, pos: BlockPos) = loaded[level]?.asSequence()?.filter { !it.isRemoved && it.blockPos.distSqr(pos) < RANGE * RANGE }
+            ?.minByOrNull { it.blockPos.distSqr(pos) }
+
+        fun glassType(stack: ItemStack): Int? = (stack.item as? BlockItem)?.block?.let(::glassType)
+        fun glassType(block: net.minecraft.world.level.block.Block): Int? {
+            if (block !is SpaceGlassBlock) return null
+            return when {
+                "strong" in BuiltInRegistries.BLOCK.getKey(block).path -> 2
+                "clear" in BuiltInRegistries.BLOCK.getKey(block).path -> 1
+                else -> 0
+            }
+        }
+
+        fun isLightingPanel(block: net.minecraft.world.level.block.Block) = BuiltInRegistries.BLOCK.getKey(block).let { it.namespace == BisquitSpace.ID && it.path.endsWith("lighting_panel") }
+
+        fun mix(a: Int, b: Int) = ((a shr 16 and 255) + (b shr 16 and 255)) / 2 shl 16 or
+            (((a shr 8 and 255) + (b shr 8 and 255)) / 2 shl 8) or (((a and 255) + (b and 255)) / 2)
+
+        fun lighten(color: Int) = minOf(255, ((color shr 16 and 255) * 1.03f).toInt()) shl 16 or
+            (minOf(255, ((color shr 8 and 255) * 1.03f).toInt()) shl 8) or minOf(255, ((color and 255) * 1.03f).toInt())
+    }
+}

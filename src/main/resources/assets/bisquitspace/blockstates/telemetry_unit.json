@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "bisquitspace:block/gc/telemetry_model"
+    },
+    "facing=east": {
+      "model": "bisquitspace:block/gc/telemetry_model",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bisquitspace:block/gc/telemetry_model",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bisquitspace:block/gc/telemetry_model",
+      "y": 270
     }
   }
 }

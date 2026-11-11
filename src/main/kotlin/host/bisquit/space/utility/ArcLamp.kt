@@ -1,0 +1,229 @@
+package host.bisquit.space.utility
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.machine.MachineBlock
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.core.HolderLookup
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.ItemInteractionResult
+import net.minecraft.world.entity.PathfinderMob
+import net.minecraft.world.entity.ai.util.DefaultRandomPos
+import net.minecraft.world.entity.monster.Enemy
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.context.BlockPlaceContext
+import net.minecraft.world.level.BlockGetter
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.LevelReader
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.block.state.StateDefinition
+import net.minecraft.world.level.block.state.properties.BlockStateProperties
+import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.Vec3
+import net.minecraft.world.phys.shapes.CollisionContext
+import kotlin.math.abs
+
+class ArcLampBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.ARC_LAMP) {
+    init { registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP).setValue(POWERED, false)) }
+
+    override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(FACING, POWERED) }
+    override fun getStateForPlacement(context: BlockPlaceContext): BlockState = defaultBlockState()
+        .setValue(FACING, context.clickedFace.opposite).setValue(POWERED, context.level.hasNeighborSignal(context.clickedPos))
+
+    override fun canSurvive(state: BlockState, level: LevelReader, pos: BlockPos): Boolean {
+        val rear = state.getValue(FACING)
+        return level.getBlockState(pos.relative(rear)).isFaceSturdy(level, pos.relative(rear), rear.opposite)
+    }
+
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, from: BlockPos, moving: Boolean) {
+        if (level.isClientSide) return
+        if (!canSurvive(state, level, pos)) level.destroyBlock(pos, true)
+        else {
+            level.setBlock(pos, state.setValue(POWERED, level.hasNeighborSignal(pos)), UPDATE_CLIENTS)
+            (level.getBlockEntity(pos) as? ArcLampBlockEntity)?.updateLight()
+        }
+    }
+
+    override fun getLightEmission(state: BlockState, level: BlockGetter, pos: BlockPos) = if (state.getValue(POWERED)) 0 else 13
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = when (state.getValue(FACING)) {
+        Direction.DOWN -> box(3.2, 0.0, 3.2, 12.8, 9.6, 12.8)
+        Direction.UP -> box(3.2, 6.4, 3.2, 12.8, 16.0, 12.8)
+        Direction.NORTH -> box(3.2, 3.2, 0.0, 12.8, 12.8, 9.6)
+        Direction.SOUTH -> box(3.2, 3.2, 6.4, 12.8, 12.8, 16.0)
+        Direction.WEST -> box(0.0, 3.2, 3.2, 9.6, 12.8, 12.8)
+        Direction.EAST -> box(6.4, 3.2, 3.2, 16.0, 12.8, 12.8)
+    }
+    override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(3.2, 3.2, 3.2, 12.8, 12.8, 12.8)
+
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+        if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        if (!level.isClientSide) (level.getBlockEntity(pos) as? ArcLampBlockEntity)?.rotateBeam()
+        return ItemInteractionResult.sidedSuccess(level.isClientSide)
+    }
+
+    companion object {
+        val FACING = BlockStateProperties.FACING
+        val POWERED = BlockStateProperties.POWERED
+    }
+}
+
+/** Floods transparent space in the lamp's forward cone, lighting air next to surfaces. */
+class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(UtilityRegistries.ARC_LAMP.get(), pos, state) {
+    var rotation = 0
+        private set
+    private var ticks = 0
+    private val lights = BrightAir()
+    val enabled get() = !blockState.getValue(ArcLampBlock.POWERED)
+    val rear: Direction get() = blockState.getValue(ArcLampBlock.FACING)
+    val beam: Direction get() = Direction.from3DDataValue(when (rear) {
+        Direction.DOWN, Direction.UP -> rotation + 2
+        Direction.NORTH -> if (rotation > 1) 7 - rotation else rotation
+        Direction.SOUTH -> if (rotation > 1) rotation + 2 else rotation
+        Direction.WEST -> rotation
+        Direction.EAST -> if (rotation > 1) 5 - rotation else rotation
+    })
+
+    override fun tick() {
+        val level = level ?: return
+        if (level.isClientSide) return
+        if (!enabled || ticks++ % 100 == 0) updateLight()
+        if (enabled && level.random.nextInt(20) == 0) {
+            val ranges = Direction.entries.associateWith { if (it == rear) 2.0 else if (it == beam.opposite) 4.0 else 25.0 }
+            val p = worldPosition
+            scareMobs(level, AABB(p.x - ranges.getValue(Direction.WEST), p.y - ranges.getValue(Direction.DOWN), p.z - ranges.getValue(Direction.NORTH),
+                p.x + ranges.getValue(Direction.EAST), p.y + ranges.getValue(Direction.UP), p.z + ranges.getValue(Direction.SOUTH)), p, 28, 11, 1.3)
+        }
+    }
+
+    fun rotateBeam() {
+        rotation = if (rotation < 2) 3 - rotation else rotation - 2
+        lights.clear(checkNotNull(level))
+        updateLight()
+        sync()
+    }
+
+    fun updateLight() {
+        val level = level ?: return
+        if (level.isClientSide) return
+        if (!enabled) { lights.clear(level); setChanged(); return }
+        val origin = worldPosition
+        val front = origin.relative(beam)
+        var layer = mutableSetOf(origin)
+        val checked = mutableSetOf<BlockPos>()
+        val lit = mutableSetOf<BlockPos>()
+        fun transparent(pos: BlockPos) = level.hasChunkAt(pos) && !level.isOutsideBuildHeight(pos) && level.getBlockState(pos).getLightBlock(level, pos) < 15
+        Direction.entries.filter { it.axis != rear.axis && it.axis != beam.axis }.forEach { direction ->
+            origin.relative(direction).takeIf(::transparent)?.let(layer::add)
+        }
+        var diagonal = origin
+        for (i in 0 until 4) {
+            diagonal = diagonal.relative(beam)
+            if (!transparent(diagonal)) break
+            diagonal = diagonal.relative(rear.opposite)
+            if (!transparent(diagonal)) break
+            layer.add(diagonal)
+        }
+        repeat(14) { distance ->
+            val next = mutableSetOf<BlockPos>()
+            for (pos in layer) {
+                if (distance > 1) {
+                    val delta = pos.subtract(front)
+                    val forward = delta.x * beam.stepX + delta.y * beam.stepY + delta.z * beam.stepZ
+                    val outward = -(delta.x * rear.stepX + delta.y * rear.stepY + delta.z * rear.stepZ)
+                    val radius = maxOf(forward, outward - 2) + 2
+                    if (abs(delta.x) > radius || abs(delta.y) > radius || abs(delta.z) > radius) continue
+                }
+                var surface = false
+                for (direction in Direction.entries) {
+                    val neighbor = pos.relative(direction)
+                    if (!level.hasChunkAt(neighbor) || level.isOutsideBuildHeight(neighbor)) continue
+                    val fresh = checked.add(neighbor)
+                    val state = level.getBlockState(neighbor)
+                    val air = state.isAir || BrightAir.isAir(state)
+                    if (!air) surface = true
+                    if (fresh && direction != rear && direction != beam.opposite && (air || state.getLightBlock(level, neighbor) == 0)) next.add(neighbor)
+                }
+                if (surface) lit.add(pos)
+            }
+            layer = next
+        }
+        lights.replace(level, lit)
+        setChanged()
+    }
+
+    override fun broken() { level?.let(lights::clear) }
+    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.saveAdditional(tag, registries)
+        tag.putInt("Rotation", rotation)
+        lights.save(tag)
+    }
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.loadAdditional(tag, registries)
+        rotation = tag.getInt("Rotation").coerceIn(0, 3)
+        lights.load(tag)
+    }
+}
+
+/** Remembers only air changed by this light, preserving the oxygen block variant on removal. */
+internal class BrightAir {
+    private val positions = mutableSetOf<BlockPos>()
+
+    fun replace(level: Level, wanted: Set<BlockPos>) {
+        positions.filter { it !in wanted }.forEach { darken(level, it) }
+        positions.retainAll(wanted)
+        for (pos in wanted) {
+            if (!level.hasChunkAt(pos) || level.isOutsideBuildHeight(pos)) continue
+            val state = level.getBlockState(pos)
+            val bright = when {
+                state.`is`(Blocks.AIR) -> block("bright_air")
+                state.`is`(block("breathable_air")) -> block("bright_breathable_air")
+                else -> continue
+            }
+            level.setBlock(pos, bright.defaultBlockState(), Block.UPDATE_CLIENTS)
+            positions.add(pos.immutable())
+        }
+    }
+
+    fun clear(level: Level) {
+        val loaded = positions.filter(level::hasChunkAt)
+        loaded.forEach { darken(level, it) }
+        positions.removeAll(loaded.toSet())
+    }
+
+    private fun darken(level: Level, pos: BlockPos) {
+        if (!level.hasChunkAt(pos)) return
+        val state = level.getBlockState(pos)
+        val dark = when {
+            state.`is`(block("bright_air")) -> Blocks.AIR
+            state.`is`(block("bright_breathable_air")) -> block("breathable_air")
+            else -> return
+        }
+        level.setBlock(pos, dark.defaultBlockState(), Block.UPDATE_CLIENTS)
+    }
+
+    fun save(tag: CompoundTag) = tag.putLongArray("BrightAir", positions.map(BlockPos::asLong))
+    fun load(tag: CompoundTag) { positions.clear(); tag.getLongArray("BrightAir").mapTo(positions, BlockPos::of) }
+
+    companion object {
+        private fun block(id: String) = BuiltInRegistries.BLOCK.get(BisquitSpace.id(id))
+        fun isAir(state: BlockState) = listOf("bright_air", "breathable_air", "bright_breathable_air").any { state.`is`(block(it)) }
+    }
+}
+
+internal fun scareMobs(level: Level, area: AABB, pos: BlockPos, horizontal: Int, vertical: Int, speed: Double, accepts: (PathfinderMob) -> Boolean = { true }) {
+    val center = Vec3.atCenterOf(pos)
+    for (mob in level.getEntitiesOfClass(PathfinderMob::class.java, area) { it is Enemy && accepts(it) }) {
+        val target = DefaultRandomPos.getPosAway(mob, horizontal, vertical, center) ?: continue
+        val distance = mob.position().distanceToSqr(center)
+        val oldTarget = mob.navigation.path?.takeUnless { it.isDone }?.getNextEntityPos(mob)
+        if (target.distanceToSqr(center) > distance && (oldTarget == null || distance > oldTarget.distanceToSqr(center))) {
+            mob.navigation.moveTo(target.x, target.y, target.z, speed)
+        }
+    }
+}

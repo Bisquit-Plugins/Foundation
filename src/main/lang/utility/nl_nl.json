@@ -1,0 +1,10 @@
+{
+  "block.bisquitspace.arc_lamp.description": "Booglampen produceren een sterk licht, dat de meeste monsters wegjaagd",
+  "block.bisquitspace.cryogenic_chamber.description": "Cryogenic Chambers will allow a player to sleep during the day, healing a small amount of health, but has a cooldown. ##NEEDS TRANSLATE##",
+  "block.bisquitspace.telemetry_unit.description": "Verzamelt nuttige informatie over verbonden raketten, spelers, en monsters. Plaats naast een beeldscherm. Gebruik een frequentie module om een data verbinding te maken.",
+  "gui.bisquitspace.cryogenic.cant_use": "Ik kan dit niet gebruiken voor %d Seconden ",
+  "gui.bisquitspace.telemetry.fail": "Eerst moet ik een wezen Opsporen met die frequentie module! (Of probeer het te dragen!)",
+  "gui.bisquitspace.telemetry.fail_no_frequency_module": "Ik heb misschien een frequentie module in mijn hand nodig om er gebruik van te maken!",
+  "gui.bisquitspace.telemetry.fail_wearing_it": "Ik moet de frequentie module af doen om een link met de telemetrie eenheid te maken!",
+  "gui.bisquitspace.telemetry.succeed": "Telemetrie Link Gecreëerd"
+}

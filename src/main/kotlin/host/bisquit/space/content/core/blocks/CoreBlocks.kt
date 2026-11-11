@@ -97,13 +97,11 @@ object CoreBlocks : ContentModule("core_blocks") {
         GratingBlock(Properties.of().mapColor(MapColor.METAL).strength(0.5f, 3f).sound(SoundType.METAL).noOcclusion())
     }.pickaxe()
 
-    val CONCEALED_REDSTONE = block("concealed_redstone") { ConcealedRedstoneBlock(metal(1f, 3f)) }.pickaxe()
+    val CONCEALED_REDSTONE = block("concealed_redstone") { host.bisquit.space.utility.ConcealedRedstoneBlock(metal(1f, 3f)) }.pickaxe()
     val CONCEALED_REPEATER = block("concealed_repeater") {
-        object : RepeaterBlock(metal(1f, 3f)) {
-            override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = Shapes.block()
-        }
+        host.bisquit.space.utility.ConcealedRepeaterBlock(metal(1f, 3f))
     }.pickaxe()
-    val CONCEALED_DETECTOR = block("concealed_detector") { ConcealedDetectorBlock(metal(1f, 3f)) }.pickaxe().dropsNothing()
+    val CONCEALED_DETECTOR = block("concealed_detector") { host.bisquit.space.utility.PlayerDetectorBlock(metal(1f, 3f)) }.pickaxe().dropsNothing()
 
     val FALLEN_METEOR = block("fallen_meteor") { FallenMeteorBlock(rock(40f, 40f).noOcclusion()) }
         .pickaxe(ToolLevel.DIAMOND).dropsOre(foreignItem("raw_meteoric_iron"))

@@ -1,0 +1,19 @@
+{
+  "block.bisquitspace.arc_lamp.description": "弧光燈用於給大片區域提供強光,也會使大部分怪物逃離。",
+  "block.bisquitspace.chromatic_applicator.description": "利用任意有色方塊或染料，便可以給真空玻璃，照明面板等可染色方塊塗上鮮豔的色彩！",
+  "block.bisquitspace.cryogenic_chamber.description": "低溫倉允許玩家在日間睡覺，恢復少量生命值，但有個冷卻。",
+  "block.bisquitspace.deconstructor.description": "解構機能夠拆卸廢棄的火箭等物品並回收材料。",
+  "block.bisquitspace.emergency_post.description": "在你的第一個登陸地點附近放置一個應急崗位。打開在裏面查找應急包。亦擊退怪物！",
+  "block.bisquitspace.emergency_post.filled": "應急崗位(含應急包)",
+  "block.bisquitspace.hydraulic_platform.description": "放置四個以形成平台。平台將玩家提升到上方或下方的下一個平台。潛行=下：跳=上。",
+  "block.bisquitspace.telemetry_unit.description": "遙測單元會從與其建立連接的火箭、玩家、怪物中收集數據。最好放置於顯示屏附近。可使用頻率模塊來建立連接。",
+  "gui.bisquitspace.cryogenic.cant_use": "我不能在%d秒內使用這個！",
+  "gui.bisquitspace.paint.apply": "啟用塗層",
+  "gui.bisquitspace.paint.mix": "混合顏色",
+  "gui.bisquitspace.paint.reset": "重置顏色",
+  "gui.bisquitspace.telemetry.fail": "首先我需要用一個頻率模塊跟踪一個實物！（或者試試戴上它！）",
+  "gui.bisquitspace.telemetry.fail_no_frequency_module": "我大概需要一個頻率模塊在我的手中讓這起作用！",
+  "gui.bisquitspace.telemetry.fail_wearing_it": "我需要卸下我的頻率模塊如果我想鏈接這個遙測單元！",
+  "gui.bisquitspace.telemetry.succeed": "遙測鏈接完畢。",
+  "item.bisquitspace.emergency_kit.description": "右擊以裝備氧氣裝備和其他基本物品。警告：一次性！"
+}
