@@ -37,7 +37,8 @@ object SkyClient {
         if (event.camera.fluidInCamera != FogType.NONE) return
         val state = state(event) ?: return
         var color = state.color(state.profile.fog)
-        if (state.profile.density == FogDensity.MARS && state.rain > 0f) {
+        // Mars dust storms and Barnarda C1's frozen storms grey the fog toward 40% of its color as they strengthen.
+        if ((state.profile.density == FogDensity.MARS || state.profile.density == FogDensity.BARNARDA_C1) && state.rain > 0f) {
             val brightness = (1f - state.rain).coerceAtLeast(.4f)
             val base = state.profile.fog.color
             color = net.minecraft.world.phys.Vec3((base.red * brightness).toDouble(), (base.green * brightness).toDouble(), (base.blue * brightness).toDouble())

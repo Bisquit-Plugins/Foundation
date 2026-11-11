@@ -208,7 +208,8 @@ object SkyData {
     private fun barnarda(moon: Boolean) = profile(if (moon) "Barnarda_C1" else "Barnarda_C",
         Sun(4f, texture("gui/celestialbodies/barnards/barnarda_a.png"), rgb(255, 121, 0), smooth = false,
             daylight = if (moon) 1f else 1.2f, minimum = if (moon) .2f else 0f, weatherDimming = moon),
-        sky = ColorCurve(rgb(100, 220, 250), .6f), fog = ColorCurve(rgb(86, 180, 240)), stars = Stars(.5f, 0f),
+        sky = if (moon) ColorCurve(rgb(161, 146, 175), .5f, rainyColor = rgb(47, 47, 47)) else ColorCurve(rgb(100, 220, 250), .6f),
+        fog = ColorCurve(if (moon) rgb(160, 167, 190) else rgb(86, 180, 240)), stars = Stars(.5f, 0f),
         images = listOf(
             body(if (moon) "barnarda_c" else "barnarda_c1", if (moon) 15.5f else 5.5f,
                 listOf(periodZ(1f)), shadow = .55f, clearWeatherOnly = true),
