@@ -20,19 +20,19 @@ object MoonBlocks : GalacticraftBlocks("moon_blocks") {
     val MOON_COPPER_ORE = spaceBlock("moon_copper_ore", rock(5f, 3f)).pickaxe(ToolLevel.STONE)
     val MOON_TIN_ORE = spaceBlock("moon_tin_ore", rock(5f, 3f)).pickaxe(ToolLevel.STONE)
     val MOON_CHEESE_ORE = spaceBlock("moon_cheese_ore") { DropExperienceBlock(UniformInt.of(2, 5), rock(3f, 3f)) }
-        .pickaxe(ToolLevel.STONE).dropsOre(foreignItem("cheese_curd"))
+        .pickaxe(ToolLevel.STONE).drops(Drops.WithLookup { block, lookup -> ContentLoot(lookup).cheese(block, foreignItem("cheese_curd").get()) })
     val MOON_DIRT = spaceBlock("moon_dirt", moonSoil()).shovel()
     val MOON_ROCK = spaceBlock("moon_rock", rock(1.5f, 6f)).pickaxe()
     val MOON_TURF = spaceBlock("moon_turf", moonSoil()).shovel()
     val MOON_SAPPHIRE_ORE = spaceBlock("moon_sapphire_ore") { DropExperienceBlock(UniformInt.of(3, 6), rock(5f, 3f)) }
-        .pickaxe().dropsOre(foreignItem("lunar_sapphire"))
+        .pickaxe().drops(mineralDrop(foreignItem("lunar_sapphire")))
     val MOON_DUNGEON_BRICK = spaceBlock("moon_dungeon_brick", rock(4f, 40f)).pickaxe(ToolLevel.DIAMOND)
 
     val MOON_ROCK_STAIRS = spaceBlock("moon_rock_stairs") { StairBlock(MOON_ROCK.get().defaultBlockState(), rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE)
     val MOON_DUNGEON_BRICK_STAIRS = spaceBlock("moon_dungeon_brick_stairs") { StairBlock(MOON_DUNGEON_BRICK.get().defaultBlockState(), rock(4f, 4f)) }
         .pickaxe(ToolLevel.DIAMOND)
-    val MOON_ROCK_SLAB = spaceBlock("moon_rock_slab") { SlabBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
-    val MOON_DUNGEON_BRICK_SLAB = spaceBlock("moon_dungeon_brick_slab") { SlabBlock(rock(1.5f, 1.5f)) }
+    val MOON_ROCK_SLAB = spaceBlock("moon_rock_slab") { SlabBlock(rock(1.5f, 0f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
+    val MOON_DUNGEON_BRICK_SLAB = spaceBlock("moon_dungeon_brick_slab") { SlabBlock(rock(1.5f, 0f)) }
         .pickaxe(ToolLevel.DIAMOND).drops(Drops.Custom(::slabLoot))
     val MOON_ROCK_WALL = spaceBlock("moon_rock_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE)
     val MOON_DUNGEON_BRICK_WALL = spaceBlock("moon_dungeon_brick_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.DIAMOND)

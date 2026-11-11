@@ -46,7 +46,7 @@ import net.neoforged.neoforge.common.util.TriState
 import java.util.function.Supplier
 
 internal fun groundProperties(hardness: Float, sound: SoundType = SoundType.GRAVEL): Properties =
-    Properties.of().mapColor(MapColor.DIRT).strength(hardness, 0f).sound(sound)
+    Properties.of().mapColor(MapColor.DIRT).strength(hardness, 0f).sound(sound).requiresCorrectToolForDrops()
 
 /** Stone-like blocks; resistance stays zero wherever the 1.12 block never set one. */
 internal fun rockProperties(hardness: Float, resistance: Float = 0f): Properties =

@@ -21,7 +21,7 @@ import net.neoforged.neoforge.client.model.generators.ConfiguredModel
 
 /** GalaxySpace machines, generators, storage clusters, pads and the advanced landing pad. */
 object GsMachines : ContentModule("gs_machines") {
-    private fun machine() = Properties.of().mapColor(MapColor.METAL).strength(1f, 1.5f).sound(SoundType.METAL)
+    private fun machine() = Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL)
     private fun metal() = Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).requiresCorrectToolForDrops()
 
     private val facingMachines = mutableListOf<BlockEntry<FacingBlock>>()
@@ -74,7 +74,7 @@ object GsMachines : ContentModule("gs_machines") {
     })
 
     val ADVANCED_LANDING_PAD_PART = block("advanced_landing_pad_part", tab = null, blockItem = null) {
-        LandingPadPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 3_600_000f).sound(SoundType.METAL))
+        LandingPadPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 1288490200f).sound(SoundType.METAL))
     }.pickaxe().dropsNothing()
 
     override fun blockStates(provider: BlockStateProvider): Unit = with(provider) {

@@ -64,7 +64,7 @@ private fun vacuumGlass(hardness: Float, resistance: Float): Properties = Proper
     .isValidSpawn { _, _, _, _ -> false }.isRedstoneConductor { _, _, _ -> false }
     .isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _ -> false }
 
-private fun lightingPanel(light: Int): Properties = metal(1f, 1.5f).lightLevel { light }
+private fun lightingPanel(light: Int): Properties = metal(1f, 1f).lightLevel { light }
 
 private fun glowstoneTorch(): Properties = Properties.of().noCollission().instabreak().sound(SoundType.WOOD).lightLevel { 12 }.pushReaction(PushReaction.DESTROY)
 
@@ -83,11 +83,11 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     val METEORIC_IRON_BLOCK = spaceBlock("meteoric_iron_block", rock(1f, 8f)).pickaxe()
     val SILICON_BLOCK = spaceBlock("silicon_block", rock(1f, 6f)).pickaxe()
 
-    val TIN_DECORATION_SLAB_1 = spaceBlock("tin_decoration_slab_1") { SlabBlock(rock(2f, 2f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
-    val TIN_DECORATION_SLAB_2 = spaceBlock("tin_decoration_slab_2") { SlabBlock(rock(2f, 2f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
-    val MARS_COBBLESTONE_SLAB = spaceBlock("mars_cobblestone_slab") { SlabBlock(rock(2f, 2f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
-    val MARS_DUNGEON_BRICK_SLAB = spaceBlock("mars_dungeon_brick_slab") { SlabBlock(rock(2f, 2f)) }.pickaxe(ToolLevel.DIAMOND).drops(Drops.Custom(::slabLoot))
-    val DARK_DECORATION_SLAB = spaceBlock("dark_decoration_slab") { SlabBlock(rock(2f, 2f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
+    val TIN_DECORATION_SLAB_1 = spaceBlock("tin_decoration_slab_1") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
+    val TIN_DECORATION_SLAB_2 = spaceBlock("tin_decoration_slab_2") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
+    val MARS_COBBLESTONE_SLAB = spaceBlock("mars_cobblestone_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
+    val MARS_DUNGEON_BRICK_SLAB = spaceBlock("mars_dungeon_brick_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.DIAMOND).drops(Drops.Custom(::slabLoot))
+    val DARK_DECORATION_SLAB = spaceBlock("dark_decoration_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
 
     val TIN_DECORATION_STAIRS_1 = spaceBlock("tin_decoration_stairs_1") { StairBlock(TIN_DECORATION_BLOCK_1.get().defaultBlockState(), rock(2f, 2f)) }
         .pickaxe(ToolLevel.STONE)
@@ -97,7 +97,7 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     val TIN_DECORATION_WALL_1 = spaceBlock("tin_decoration_wall_1") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE)
     val TIN_DECORATION_WALL_2 = spaceBlock("tin_decoration_wall_2") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE)
     val MARS_COBBLESTONE_WALL = spaceBlock("mars_cobblestone_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe()
-    val MARS_DUNGEON_BRICK_WALL = spaceBlock("mars_dungeon_brick_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.DIAMOND)
+    val MARS_DUNGEON_BRICK_WALL = spaceBlock("mars_dungeon_brick_wall") { WallBlock(rock(1.5f, 1.5f)) }.shovel()
 
     val VACUUM_GLASS = spaceBlock("vacuum_glass") { host.bisquit.space.fixture.VacuumGlassBlock(vacuumGlass(0.3f, 1.8f)) }
     val CLEAR_VACUUM_GLASS = spaceBlock("clear_vacuum_glass") { host.bisquit.space.fixture.VacuumGlassBlock(vacuumGlass(0.3f, 1.8f)) }
@@ -117,7 +117,7 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     val CONCEALED_DETECTOR = spaceBlock("concealed_detector") { host.bisquit.space.utility.PlayerDetectorBlock(metal(1f, 3f)) }.pickaxe().dropsNothing()
 
     val FALLEN_METEOR = spaceBlock("fallen_meteor") { host.bisquit.space.fixture.FallenMeteorBlock(rock(40f, 40f).noOcclusion()) }
-        .pickaxe(ToolLevel.DIAMOND).dropsOre(foreignItem("raw_meteoric_iron"))
+        .pickaxe(ToolLevel.DIAMOND).drops(Drops.WithLookup { block, lookup -> ContentLoot(lookup).meteor(block, foreignItem("raw_meteoric_iron").get()) })
 
     val SQUARE_LIGHTING_PANEL = spaceBlock("square_lighting_panel", blockItem = { block, properties -> host.bisquit.space.fixture.LightingPanelItem(block, properties) }) { host.bisquit.space.fixture.LightingPanelBlock(lightingPanel(11), 11) }.pickaxe()
     val SPOTLIGHT_LIGHTING_PANEL = spaceBlock("spotlight_lighting_panel", blockItem = { block, properties -> host.bisquit.space.fixture.LightingPanelItem(block, properties) }) { host.bisquit.space.fixture.LightingPanelBlock(lightingPanel(7), 7) }.pickaxe()

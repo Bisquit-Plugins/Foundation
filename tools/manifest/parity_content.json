@@ -1,0 +1,405 @@
+{
+  "status": "in_progress",
+  "blocks": {
+    "compared": 461,
+    "fixed": [
+      {
+        "id": "advanced_circuit_fabricator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "advanced_compressor",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockMachine4."
+      },
+      {
+        "id": "advanced_oxygen_storage_module",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "advanced_solar_panel",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSolar."
+      },
+      {
+        "id": "advanced_wind_generator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "air_lock_controller",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockAirLockFrame."
+      },
+      {
+        "id": "air_lock_frame",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockAirLockFrame."
+      },
+      {
+        "id": "assembly_machine",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "barnarda_c1_snowy_subsurface",
+        "what": "Preserve the tool requirement of the legacy ROCK material despite its soil map color."
+      },
+      {
+        "id": "barnarda_c1_snowy_surface",
+        "what": "Preserve the tool requirement of the legacy ROCK material despite its soil map color."
+      },
+      {
+        "id": "barnarda_c_dirt",
+        "what": "Preserve the tool requirement of the legacy ROCK material despite its soil map color."
+      },
+      {
+        "id": "barnarda_c_dirt_1",
+        "what": "Preserve the tool requirement of the legacy ROCK material despite its soil map color."
+      },
+      {
+        "id": "barnarda_c_farmland",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class Barnarda_C_Farmland."
+      },
+      {
+        "id": "barnarda_c_stone",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class Barnarda_C_Blocks."
+      },
+      {
+        "id": "barnarda_c_violet_trapdoor",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockTrapDoorGS."
+      },
+      {
+        "id": "basic_solar_panel",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSolar."
+      },
+      {
+        "id": "black_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "blue_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "brown_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "cargo_loader",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockCargoLoader."
+      },
+      {
+        "id": "cargo_unloader",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockCargoLoader."
+      },
+      {
+        "id": "chromatic_applicator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "circuit_fabricator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "coal_generator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "communications_dish",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockDish."
+      },
+      {
+        "id": "compressor",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "cyan_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "dark_decoration_slab",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "dark_diagonal_lighting_panel",
+        "what": "Restore lighting-panel blast resistance to 1."
+      },
+      {
+        "id": "dark_lighting_panel",
+        "what": "Restore lighting-panel blast resistance to 1."
+      },
+      {
+        "id": "deconstructor",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "electric_arc_furnace",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "electric_compressor",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "electric_furnace",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "enceladus_crystal",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class EnceladusCrystal."
+      },
+      {
+        "id": "energy_pad",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "energy_storage_cluster",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "energy_storage_module",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "europa_silicon_ore",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class EuropaBlocks."
+      },
+      {
+        "id": "fuel_generator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "fuel_loader",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockFuelLoader."
+      },
+      {
+        "id": "gas_burner",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "gas_collector",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "gas_generator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "gravitation_module",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "gray_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "green_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "hydroponic_base",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "hydroponic_farm",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "light_blue_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "light_gray_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "lime_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "linear_lighting_panel",
+        "what": "Restore lighting-panel blast resistance to 1."
+      },
+      {
+        "id": "liquid_extractor",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "liquid_separator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "magenta_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "magnetic_crafting_table",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockCrafting."
+      },
+      {
+        "id": "mars_cobblestone_slab",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "mars_dungeon_brick_slab",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "mars_dungeon_brick_wall",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockWallGC."
+      },
+      {
+        "id": "mars_silicon_ore",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class MarsOresBlocks."
+      },
+      {
+        "id": "miner_base",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockMinerBase."
+      },
+      {
+        "id": "modern_solar_panel",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "modern_storage_module",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "modification_table",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "moon_dungeon_brick_slab",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "moon_rock_slab",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "orange_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "oxygen_collector",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockOxygenCollector."
+      },
+      {
+        "id": "oxygen_compressor",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockOxygenCompressor."
+      },
+      {
+        "id": "oxygen_decompressor",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockOxygenCompressor."
+      },
+      {
+        "id": "oxygen_distributor",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockOxygenDistributor."
+      },
+      {
+        "id": "oxygen_sealer",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockOxygenSealer."
+      },
+      {
+        "id": "oxygen_storage_module",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "panel_controller",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "pink_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "planet_shield",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "purple_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "radiation_stabiliser",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "red_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "refinery",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockRefinery."
+      },
+      {
+        "id": "rocket_assembler",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "solar_wind_panel",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "spotlight_lighting_panel",
+        "what": "Restore lighting-panel blast resistance to 1."
+      },
+      {
+        "id": "square_lighting_panel",
+        "what": "Restore lighting-panel blast resistance to 1."
+      },
+      {
+        "id": "tauceti_f_dirt",
+        "what": "Preserve the tool requirement of the legacy ROCK material despite its soil map color."
+      },
+      {
+        "id": "telemetry_unit",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockTelemetry."
+      },
+      {
+        "id": "tin_decoration_slab_1",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "tin_decoration_slab_2",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "universal_recycler",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "white_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "wind_generator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "yellow_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      }
+    ]
+  },
+  "items": {
+    "compared": 0,
+    "fixed": []
+  },
+  "recipes": {
+    "old": 0,
+    "present": 0,
+    "added": [],
+    "corrected": []
+  },
+  "tags": {
+    "compared": 0,
+    "fixed": []
+  },
+  "missing": [
+    {
+      "kind": "block",
+      "old": "BlockBossSpawner and subclasses",
+      "note": "dungeon/DungeonSpawnerBlock.kt sets hardness -1 instead of the legacy 1000000 and has no map color. Constructor properties live outside content and cannot be supplied by the registration."
+    }
+  ],
+  "audit": {
+    "source_index": "tools/helpers/content/audit_index.py",
+    "block_behavior_scope": "Feature-package block behavior excluded as requested. Constructors, registration setters, metadata overrides and content-owned loot inspected."
+  }
+}

@@ -17,12 +17,12 @@ import net.minecraft.world.level.material.PushReaction
 import java.util.function.Supplier
 
 private fun gas(light: Int = 0): Properties =
-    Properties.of().replaceable().noCollission().noLootTable().air().pushReaction(PushReaction.DESTROY).lightLevel { light }
+    Properties.of().strength(0f, 600f).replaceable().noCollission().noLootTable().air().pushReaction(PushReaction.DESTROY).lightLevel { light }
 
 private fun torch(light: Int): Properties =
     Properties.of().noCollission().instabreak().sound(SoundType.WOOD).lightLevel { light }.pushReaction(PushReaction.DESTROY)
 
-private fun unbreakable(): Properties = Properties.of().strength(-1f, 3600000f)
+private fun unbreakable(): Properties = Properties.of().strength(-1f, 0f)
 
 /** Blocks the game places by itself: oxygen, torches in vacuum, multiblock fillers. None are in a creative tab. */
 object CoreTechnical : GalacticraftBlocks("core_technical") {
@@ -53,7 +53,7 @@ object CoreTechnical : GalacticraftBlocks("core_technical") {
     }.pickaxe().drops(Drops.Custom { fixedLoot(CoreMachines.BUGGY_FUELING_PAD, 9f) })
 
     val MULTIBLOCK_PART = spaceBlock("multiblock_part", tab = null, blockItem = null) {
-        host.bisquit.space.power.PowerPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 3600000f).sound(SoundType.METAL).noOcclusion())
+        host.bisquit.space.power.PowerPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 600000000000000f).sound(SoundType.METAL).noOcclusion())
     }.dropsNothing()
     val SPACE_STATION_BASE = spaceBlock("space_station_base", tab = null, blockItem = null) { Block(unbreakable().mapColor(MapColor.STONE).noOcclusion()) }.dropsNothing()
     val BOSS_SPAWNER = spaceBlock("boss_spawner", tab = null, blockItem = null) { host.bisquit.space.dungeon.DungeonSpawnerBlock(host.bisquit.space.dungeon.DungeonTier.MOON) }.dropsNothing()

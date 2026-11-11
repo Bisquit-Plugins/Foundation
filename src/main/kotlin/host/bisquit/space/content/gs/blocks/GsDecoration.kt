@@ -43,7 +43,7 @@ object GsDecoration : ContentModule("gs_decoration") {
 
     val COBALT_ORE = ore("cobalt_ore", "cobalt")
     val NICKEL_ORE = ore("nickel_ore", "nickel")
-    val URANIUM_ORE = ore("uranium_ore", "uranium").dropsOre(gsItem("uranium_fragments"))
+    val URANIUM_ORE = ore("uranium_ore", "uranium").drops(host.bisquit.space.content.core.blocks.mineralDrop(gsItem("uranium_fragments")))
 
     private fun rockBlock(id: String, sound: SoundType = SoundType.STONE) = block(id, rock(1f, sound)).pickaxe(ToolLevel.IRON)
 
@@ -68,15 +68,15 @@ object GsDecoration : ContentModule("gs_decoration") {
     val HYDROGEN_ICE = ice("hydrogen")
     val DRY_ICE = ice("dry")
 
-    private fun glass(id: String) = block(id) {
+    private fun glass(id: String, resistance: Float = 0.2f) = block(id) {
         TransparentBlock(
-            Properties.of().instrument(NoteBlockInstrument.HAT).strength(0.2f, 2f).sound(SoundType.GLASS).noOcclusion()
+            Properties.of().instrument(NoteBlockInstrument.HAT).strength(0.2f, resistance).sound(SoundType.GLASS).noOcclusion()
                 .isValidSpawn { _, _, _, _ -> false }.isRedstoneConductor { _, _, _ -> false }
                 .isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _ -> false },
         )
     }.dropsWithSilkTouch().tag(Tags.Blocks.GLASS_BLOCKS).itemTag(Tags.Items.GLASS_BLOCKS)
 
-    val FUTURISTIC_GLASS = glass("futuristic_glass")
+    val FUTURISTIC_GLASS = glass("futuristic_glass", 2f)
     val COLORED_FUTURISTIC_GLASS = listOf(
         "black", "red", "green", "brown", "blue", "purple", "cyan", "light_gray",
         "gray", "pink", "lime", "yellow", "light_blue", "magenta", "orange", "white",
