@@ -1,6 +1,7 @@
 package host.bisquit.space.logistics
 
 import host.bisquit.space.energy.EnergyBuffer
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlock
@@ -71,7 +72,7 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
         controlEnabled = ready && schedulingEnabled
         pad?.dockedRocket?.configureAutomation(if (ready) destination else null,
             if (controlEnabled) AutoLaunch.entries.getOrNull(launchSelection) else null, blockPos, padRemovalDisabled)
-        val chunks = if (disabled) emptySet() else buildSet {
+        val chunks = if (disabled || !AdminConfig.launchControllerChunkLoad.get()) emptySet() else buildSet {
             add(ChunkPos(blockPos))
             pad?.let { dock ->
                 val kind = (dock.blockState.block as host.bisquit.space.rocket.LandingPadFullBlock).kind

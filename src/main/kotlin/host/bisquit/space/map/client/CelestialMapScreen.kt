@@ -3,6 +3,7 @@ package host.bisquit.space.map.client
 import com.mojang.blaze3d.platform.InputConstants
 import com.mojang.math.Axis
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.map.ChooseDestinationPayload
 import host.bisquit.space.map.CreateStationPayload
 import host.bisquit.space.map.MapBodies
@@ -278,6 +279,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
 
     private fun drawBackdrop() {
         canvas.graphics.fill(0, 0, width, height, BLACK)
+        if (!AdminConfig.enableImgOnGalaxyMap.get()) return
         var x = -40f + imageOffset.x
         while (x < width) {
             var y = -40f + imageOffset.y
@@ -961,8 +963,9 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
                 zoom == -1f -> -10.5f
                 else -> -abs(zoom)
             }
-            val dx = dragX.toFloat()
-            val dy = dragY.toFloat()
+            val sensitivity = AdminConfig.mapMouseScrollSensitivity.get().toFloat() * if (AdminConfig.invertMapMouseScroll.get()) -1f else 1f
+            val dx = dragX.toFloat() * sensitivity
+            val dy = dragY.toFloat() * sensitivity
             pan((dx - dy) * speed * 0.2f, (dy + dx) * speed * 0.2f, dx * speed / 4f, dy * speed / 4f)
         }
         return true

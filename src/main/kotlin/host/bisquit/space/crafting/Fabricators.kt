@@ -50,7 +50,7 @@ object Fabricators : MachineFamily() {
 /** Both fabricators use the same five-input recipes. The advanced model accepts four speed or energy modules. */
 class CircuitFabricatorBlockEntity(pos: BlockPos, state: BlockState, val advanced: Boolean) :
     MachineBlockEntity(if (advanced) Fabricators.ADVANCED.get() else Fabricators.BASIC.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(16000), gj(20), gj(if (advanced) 537.5 else 50))
+    override val energy = EnergyBuffer(gj(16000), gj(if (!advanced && host.bisquit.space.admin.AdminConfig.hardMode.get()) 40 else 20), gj(if (advanced) 537.5 else if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 100 else 50))
     override val energyInput = Face.LEFT
     override val batterySlot: Int? = if (advanced) null else 0
     override val menuType = if (advanced) Fabricators.ADVANCED_MENU else Fabricators.BASIC_MENU
@@ -60,7 +60,7 @@ class CircuitFabricatorBlockEntity(pos: BlockPos, state: BlockState, val advance
     )
     var progress by saved(0)
     var processTime by saved(300)
-    var drawGj by saved(20)
+    var drawGj by saved(if (!advanced && host.bisquit.space.admin.AdminConfig.hardMode.get()) 40 else 20)
         private set
     val powerUsage get() = gj(drawGj)
     override val energyUsage get() = if (advanced) 0 else powerUsage

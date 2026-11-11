@@ -1,5 +1,6 @@
 package host.bisquit.space.gsmachine
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.fluid.CanisterItem
@@ -133,9 +134,10 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
                 fluidTank.drain(recipe.fuel.amount, EXECUTE)
                 fuelTicks = 0
             }
-            heat = if (gas) 180 * recipe.multiplier
-                else minOf(heat + maxOf(heat * 0.005f, 0.3f), 81 * recipe.multiplier - 1)
-            outputRate = gj(if (gas) 180 * recipe.multiplier + 1 else 81 * recipe.multiplier - 1)
+            val factor = (if (gas) AdminConfig.coefficientGasGenerator else AdminConfig.coefficientFuelGenerator).get().toFloat()
+            heat = if (gas) 180 * recipe.multiplier * factor
+                else minOf(heat + maxOf(heat * 0.005f, 0.3f), (81 * recipe.multiplier * factor - 1).coerceAtLeast(0f))
+            outputRate = gj((if (gas) 180 * recipe.multiplier * factor + 1 else 81 * recipe.multiplier * factor - 1).coerceAtLeast(0f))
             energy.stored += generating
         }
         val world = level ?: return

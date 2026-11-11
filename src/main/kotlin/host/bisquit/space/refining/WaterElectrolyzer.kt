@@ -11,7 +11,7 @@ import net.minecraft.world.level.material.Fluids
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
-class WaterElectrolyzer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.ELECTROLYZER.get(), pos, state, 120) {
+class WaterElectrolyzer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.ELECTROLYZER.get(), pos, state, if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 150 else 120) {
     override val tier = 2
     override val energyInput = Face.BOTTOM
     override val fluidTank = tank(4000) { it.fluid.isSame(Fluids.WATER) }

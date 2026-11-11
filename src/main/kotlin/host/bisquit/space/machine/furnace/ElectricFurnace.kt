@@ -51,7 +51,7 @@ object Furnaces : MachineFamily() {
  */
 class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Boolean) :
     MachineBlockEntity(if (arc) Furnaces.ARC_FURNACE.get() else Furnaces.ELECTRIC_FURNACE.get(), pos, state) {
-    override val energy = if (arc) EnergyBuffer(gj(25000), gj(60)) else EnergyBuffer(gj(16000), gj(45))
+    override val energy = if (arc) EnergyBuffer(gj(25000), gj(if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 60)) else EnergyBuffer(gj(16000), gj(if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 60 else 45))
     override val energyInput = Face.LEFT
     override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0

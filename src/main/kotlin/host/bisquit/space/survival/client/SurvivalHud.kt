@@ -79,9 +79,9 @@ internal object SurvivalHud {
         if (!vacuum || player.isCreative) return
         val heat = state.thermalLevel + ThermalRules.LIMIT
         val invalid = abs(state.thermalLevel) >= 10 && !state.thermalNormalising
-        val top = 10.5f
-        val bottom = 57f
-        val thermal = width - 59f
+        val top = if (AdminConfig.oxygenIndicatorBottom.get()) height - 57f else 10.5f
+        val bottom = top + 46.5f
+        val thermal = if (AdminConfig.oxygenIndicatorLeft.get()) 10f else width - 59f
         val scaled = heat.coerceIn(1, 45)
         val markerTop = minOf(scaled + 2, 45)
         val markerBottom = maxOf(markerTop - 2, 0)
@@ -90,8 +90,8 @@ internal object SurvivalHud {
         if (invalid) graphics.quad(GUI, thermal - 5, bottom - markerTop - 3, thermal - 1, bottom - markerBottom + 3, 84f, 56f, 89f, 47f, RED)
 
         val gear = gearOf(player)
-        val left = width - 49f
-        val right = width - 29f
+        val left = thermal + 10f
+        val right = thermal + 30f
         graphics.quad(GUI, right, top, right + 19, bottom, 85f, 0f, 104f, 47f)
         graphics.quad(GUI, left, top, left + 19, bottom, 85f, 0f, 104f, 47f)
         tankFill(left, top, emptiness(gear[GearSlot.LEFT_TANK]), lineFromTop = true)
@@ -190,9 +190,9 @@ internal object SurvivalHud {
         graphics.quad(DETECTORS, x + 53, y + 6, x + 65, y + 21, 81f, 0f, 93f, 14f)
         val font = minecraft.font
         if (comfortable) {
-            graphics.drawString(font, "20.0°C", x.toInt() + 10, y.toInt() + 10, 0xFF00FF00.toInt(), false)
+            graphics.drawString(font, "20.0${if (AdminConfig.enableRenderDegreeSymbol.get()) "°" else ""}C", x.toInt() + 10, y.toInt() + 10, 0xFF00FF00.toInt(), false)
         } else {
-            graphics.drawString(font, "%.1f°C".format(displayedTemperature(modifier)), x.toInt() + 5, y.toInt() + 10, WHITE, false)
+            graphics.drawString(font, ("%.1f${if (AdminConfig.enableRenderDegreeSymbol.get()) "°" else ""}C").format(displayedTemperature(modifier)), x.toInt() + 5, y.toInt() + 10, WHITE, false)
         }
     }
 

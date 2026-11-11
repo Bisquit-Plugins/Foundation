@@ -132,7 +132,7 @@ internal object AdminCommands {
 
     private fun houston(source: CommandSourceStack, player: ServerPlayer, confirm: Boolean): Int {
         if (confirm) {
-            if (!player.isCreative && (player.level().dimension() == Level.OVERWORLD || player.level().celestialBody == null)) {
+            if (!player.isCreative && (AdminConfig.challengeMode.get() || player.level().dimension() == Level.OVERWORLD || player.level().celestialBody == null)) {
                 source.sendFailure(Component.translatable("commands.gchouston.fail"))
                 return 0
             }

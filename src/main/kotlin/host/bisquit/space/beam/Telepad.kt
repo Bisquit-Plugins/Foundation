@@ -28,9 +28,9 @@ enum class TelepadStatus(val key: String) {
 }
 
 class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachines.TELEPAD.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(16000), gj(50))
+    override val energy = EnergyBuffer(gj(16000), gj(if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 115 else 50))
     override val energyInput = Face.FRONT
-    override val energyUsage = gj(50)
+    override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0
     override val inventory = slots(MachineSlot(::holdsEnergy, extract = true))
     override val menuType = BeamMachines.TELEPAD_MENU

@@ -1,6 +1,7 @@
 package host.bisquit.space.fluid
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerFeature
 import host.bisquit.space.survival.Protection
@@ -89,7 +90,7 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
             val block = level.getBlockState(it).block
             block == Blocks.FIRE || block == Blocks.TORCH || block == Blocks.MAGMA_BLOCK
         }
-        if (ignition) explode(level, pos, 5f) else level.scheduleTick(pos, this, 5)
+        if (ignition && AdminConfig.enableGasExplosion.get()) explode(level, pos, 5f) else level.scheduleTick(pos, this, 5)
     }
 
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {

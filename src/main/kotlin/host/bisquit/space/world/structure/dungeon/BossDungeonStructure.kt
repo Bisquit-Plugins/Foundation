@@ -3,6 +3,7 @@ package host.bisquit.space.world.structure.dungeon
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.level.levelgen.structure.Structure
@@ -17,6 +18,7 @@ class BossDungeonStructure(settings: StructureSettings, val configuration: Dunge
     override fun type() = DungeonStructures.TYPE.get()
 
     override fun findGenerationPoint(context: GenerationContext): Optional<GenerationStub> {
+        if (!AdminConfig.enableDungeonsGeneration.get() && configuration.layout.entrance in setOf(EntranceStyle.SHAFT, EntranceStyle.LAVA)) return Optional.empty()
         val x = context.chunkPos().getBlockX(2)
         val z = context.chunkPos().getBlockZ(2)
         val layout = DungeonLayout.build(configuration, context.random(), x, z)

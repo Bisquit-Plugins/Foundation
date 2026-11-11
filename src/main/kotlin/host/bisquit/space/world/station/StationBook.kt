@@ -1,6 +1,7 @@
 package host.bisquit.space.world.station
 
 import com.mojang.authlib.GameProfile
+import host.bisquit.space.admin.AdminConfig
 import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.space.map.Station
@@ -50,7 +51,7 @@ data class StationRecord(
 ) {
     val center: BlockPos get() = StationGrid.center(index)
 
-    fun admits(player: UUID) = openToAll || player == owner || player in invited
+    fun admits(player: UUID) = !AdminConfig.spaceStationsRequirePermission.get() || openToAll || player == owner || player in invited
 
     /** Operators may visit every station, as in 1.12. */
     fun admits(player: ServerPlayer) = admits(player.uuid) || player.server.playerList.isOp(player.gameProfile)
@@ -96,7 +97,7 @@ class StationBook private constructor(private var nextId: Int, records: List<Sta
     fun visible(player: ServerPlayer, orbit: StationOrbit) = records.values.filter { it.orbit == orbit && it.admits(player) }
 
     /** What [player] pays for a station in [orbit], or null when they already own one there. */
-    fun cost(player: ServerPlayer, orbit: StationOrbit) = orbit.cost.takeIf { ownedBy(player.uuid, orbit) == null }
+    fun cost(player: ServerPlayer, orbit: StationOrbit) = orbit.cost.takeIf { !AdminConfig.disableSpaceStationCreation.get() && ownedBy(player.uuid, orbit) == null }
 
     /** Takes the materials from [player] (nothing in creative) and opens their station, or null when refused. */
     fun build(player: ServerPlayer, orbit: StationOrbit): StationRecord? {

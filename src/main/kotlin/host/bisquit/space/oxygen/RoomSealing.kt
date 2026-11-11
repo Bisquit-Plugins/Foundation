@@ -1,6 +1,7 @@
 package host.bisquit.space.oxygen
 
 import net.minecraft.core.BlockPos
+import host.bisquit.space.admin.AdminConfig
 import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
@@ -85,7 +86,7 @@ object RoomSealing {
 
     /** Coalesces neighbor notifications; our own queued replacements never schedule another search. */
     fun changed(level: Level, pos: BlockPos) {
-        if (level.isClientSide) return
+        if (level.isClientSide || !AdminConfig.enableSealerEdgeChecks.get()) return
         val state = levels[level] ?: return
         if (!state.changing) state.edges.add(pos.immutable())
     }

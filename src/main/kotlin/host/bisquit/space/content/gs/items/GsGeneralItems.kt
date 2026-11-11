@@ -138,10 +138,10 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val HELIUM_CANISTER = item("helium_canister") { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.HELIUM_3, Item.Properties()) }
     val HH_CANISTER = item("hh_canister") { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.HELIUM_HYDROGEN, Item.Properties()) }
     val NATUREGAS_CANISTER = item("naturegas_canister") { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.NATURAL_GAS, Item.Properties()) }
-    val OXYGEN_TANK_4 = item("oxygen_tank_4", Item.Properties().rarity(host.bisquit.space.core.registry.SpaceRarity.SPACE).durability(3500))
-    val OXYGEN_TANK_5 = item("oxygen_tank_5", Item.Properties().rarity(host.bisquit.space.core.registry.SpaceRarity.SPACE).durability(4000))
-    val OXYGEN_TANK_6 = item("oxygen_tank_6", Item.Properties().rarity(host.bisquit.space.core.registry.SpaceRarity.SPACE).durability(4500))
-    val OXYGEN_TANK_EPP_1 = item("oxygen_tank_epp_1", Item.Properties().rarity(host.bisquit.space.core.registry.SpaceRarity.SPACE).durability(2500))
+    val OXYGEN_TANK_4 = item("oxygen_tank_4") { host.bisquit.space.admin.ConfiguredOxygenTank(Item.Properties().rarity(host.bisquit.space.core.registry.SpaceRarity.SPACE).durability(3500), host.bisquit.space.admin.AdminConfig.storageOxygenTankTier4) }
+    val OXYGEN_TANK_5 = item("oxygen_tank_5") { host.bisquit.space.admin.ConfiguredOxygenTank(Item.Properties().rarity(host.bisquit.space.core.registry.SpaceRarity.SPACE).durability(4000), host.bisquit.space.admin.AdminConfig.storageOxygenTankTier5) }
+    val OXYGEN_TANK_6 = item("oxygen_tank_6") { host.bisquit.space.admin.ConfiguredOxygenTank(Item.Properties().rarity(host.bisquit.space.core.registry.SpaceRarity.SPACE).durability(4500), host.bisquit.space.admin.AdminConfig.storageOxygenTankTier6) }
+    val OXYGEN_TANK_EPP_1 = item("oxygen_tank_epp_1") { host.bisquit.space.admin.ConfiguredOxygenTank(Item.Properties().rarity(host.bisquit.space.core.registry.SpaceRarity.SPACE).durability(2500), host.bisquit.space.admin.AdminConfig.storageOxygenTankTierEPP) }
     val GEO_SCANNER = item("geo_scanner") { host.bisquit.space.suit.GeologicalScannerItem() }
     val GAS_EXTRACTOR = item("gas_extractor") { host.bisquit.space.suit.GasExtractorItem() }
     val ROCKET_TIER_4 = item("rocket_tier_4", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_4, properties = Item.Properties().rarity(host.bisquit.space.core.registry.SpaceRarity.SPACE)) }

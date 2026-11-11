@@ -20,6 +20,7 @@ data class SurvivalState(
     val oxygenValid: Boolean = true,
     val air: Air = Air.NONE,
     val nextSuffocation: Long = 0,
+    val suffocationHits: Int = 0,
 ) {
     companion object {
         val CODEC: Codec<SurvivalState> = RecordCodecBuilder.create { i ->

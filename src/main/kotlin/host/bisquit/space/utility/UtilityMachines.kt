@@ -54,7 +54,7 @@ object UtilityMachines : MachineFamily() {
 
 /** Recovers the legacy material whitelist recursively, with a separate 75% roll for each recovered unit. */
 class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(UtilityMachines.DECONSTRUCTOR.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(16000), gj(75))
+    override val energy = EnergyBuffer(gj(16000), gj(if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 75))
     override val energyInput = Face.LEFT
     override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0

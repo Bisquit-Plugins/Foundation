@@ -1,6 +1,7 @@
 package host.bisquit.space.gadget
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
@@ -73,7 +74,7 @@ class SmallAsteroid(type: EntityType<out SmallAsteroid>, level: Level) : Entity(
 internal object AsteroidSpawning {
     fun onTick(event: LevelTickEvent.Post) {
         val level = event.level as? ServerLevel ?: return
-        if (level.dimension().location() != BisquitSpace.id("asteroids")) return
+        if (level.dimension().location() != BisquitSpace.id("asteroids") || AdminConfig.disableSmallAsteroids.get()) return
         val random = level.random
         for (player in level.players()) {
             if (random.nextInt(50) != 0 || player.y >= 260) continue

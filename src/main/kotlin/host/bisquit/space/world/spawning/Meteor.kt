@@ -83,7 +83,7 @@ class Meteor(type: EntityType<out Meteor>, level: Level) : Entity(type, level) {
             if (level().getBlockState(above).isAir) {
                 level().setBlockAndUpdate(above, BuiltInRegistries.BLOCK.get(BisquitSpace.id("fallen_meteor")).defaultBlockState())
             }
-            if (hit is EntityHitResult) hit.entity.hurt(damageSources().explosion(this, null), 6f)
+            if (hit is EntityHitResult) hit.entity.hurt(damageSources().explosion(this, null), if (AdminConfig.hardMode.get()) 12f else 6f)
         }
         discard()
     }

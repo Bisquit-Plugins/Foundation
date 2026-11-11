@@ -10,5 +10,21 @@
   "config.bisquitspace.rocket.fuelFactor": "Roket Yakıt Faktörü",
   "config.bisquitspace.world.disableMoonVillageGeneration": "Ayda Köy Yaratmasını Kapat",
   "config.bisquitspace.world.meteorBlockDamageEnabled": "Meteor Bloğunun Hasar Alması",
-  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Yaratma Derecesi"
+  "config.bisquitspace.world.meteorSpawnModifier": "Meteor Yaratma Derecesi",
+  "config.bisquitspace.client.oxygenIndicatorBottom": "Oksijen Göstergesini Aşağıda Göster",
+  "config.bisquitspace.client.oxygenIndicatorLeft": "Oksijen Göstergesini Solda Göster",
+  "config.bisquitspace.controls.invertMapMouseScroll": "Haritada Farenin Tekerleğini Ters Çevir",
+  "config.bisquitspace.controls.mapMouseScrollSensitivity": "Haritadaki Fare Tekerleğinin Hassasiyeti",
+  "config.bisquitspace.difficulty.challengeMode": "โหมดท้าทาย (เริ่มที่ดาวเคราะห์น้อย)",
+  "config.bisquitspace.difficulty.hardMode": "Zor Mod",
+  "config.bisquitspace.difficulty.quickMode": "Hızlı Oyun (daha kolay)",
+  "config.bisquitspace.difficulty.spaceStationEnergyScalar": "Uzay İstasyonu Eneji Değiştirici",
+  "config.bisquitspace.dimensions.disableRocketLaunchDimensions": "Boyutlarda Roketi Engelle",
+  "config.bisquitspace.dimensions.disableRocketsToOverworld": "Roketin Dünyaya Dönmesini Engelle",
+  "config.bisquitspace.general.disableLander": "Ay Lander'ını Kapat",
+  "config.bisquitspace.general.forceOverworldRespawn": "Dünyayı Yeniden Yarat",
+  "config.bisquitspace.general.launchControllerChunkLoad": "Fırlatma Kontrolü Chunk Yükleme",
+  "config.bisquitspace.server.disableSpaceStationCreation": "Uzay İstasyonu Yaratmasını Kapat",
+  "config.bisquitspace.server.enableSealerEdgeChecks": "Mühürlü Odayı Kontrol Et",
+  "config.bisquitspace.server.spaceStationsRequirePermission": "Uzay İstasyonu İzni"
 }

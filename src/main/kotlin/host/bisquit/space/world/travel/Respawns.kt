@@ -1,6 +1,7 @@
 package host.bisquit.space.world.travel
 
 import host.bisquit.space.space.celestialBody
+import host.bisquit.space.admin.AdminConfig
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.portal.DimensionTransition
@@ -36,6 +37,11 @@ internal object Respawns {
         val player = event.entity as? ServerPlayer ?: return
         val level = player.serverLevel()
         if (event.isFromEndFight || !inSpace(level)) return
+        if (AdminConfig.forceOverworldRespawn.get()) {
+            if (event.dimensionTransition.newLevel().dimension() != Level.OVERWORLD)
+                event.dimensionTransition = DimensionTransition(player.server.overworld(), player, DimensionTransition.DO_NOTHING)
+            return
+        }
         val spot = player.getData(Travel.spawnPoints)[level.dimension()] ?: return
         event.dimensionTransition = DimensionTransition(level, Vec3.atBottomCenterOf(spot), Vec3.ZERO, player.yRot, 0f, DimensionTransition.DO_NOTHING)
     }
