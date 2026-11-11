@@ -1064,6 +1064,189 @@
       },
       "result": "fixed",
       "cause": "Surface providers used double GradientNoise instead of float Gradient, skipped the earlier noise constructors' random draws, and seeded crater noise independently. Surface generator also used a salted world seed."
+    },
+    {
+      "body": "phobos",
+      "old_provider": "ChunkProviderPhobos",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 71.42041015625,
+          "min": 63,
+          "max": 80,
+          "quartiles": [
+            69.0,
+            71.0,
+            74.0
+          ],
+          "p95": 78.0,
+          "slopes": {
+            "mean": 0.478505291005291,
+            "min": 0,
+            "max": 3,
+            "quartiles": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "p95": 1.0
+          },
+          "biomes": {
+            "phobos": 1.0
+          }
+        },
+        "new": {
+          "mean": 70.36848958333333,
+          "min": 63,
+          "max": 79,
+          "quartiles": [
+            68.0,
+            70.0,
+            72.0
+          ],
+          "p95": 75.0,
+          "slopes": {
+            "mean": 0.4677579365079365,
+            "min": 0,
+            "max": 3,
+            "quartiles": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "p95": 1.0
+          },
+          "biomes": {
+            "phobos": 1.0
+          }
+        },
+        "mean_absolute_difference": 3.6551106770833335,
+        "largest_difference": 15,
+        "differing_columns": 11326,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 71.42041015625,
+          "min": 63,
+          "max": 80,
+          "quartiles": [
+            69.0,
+            71.0,
+            74.0
+          ],
+          "p95": 78.0,
+          "slopes": {
+            "mean": 0.478505291005291,
+            "min": 0,
+            "max": 3,
+            "quartiles": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "p95": 1.0
+          },
+          "biomes": {
+            "phobos": 1.0
+          }
+        },
+        "new": {
+          "mean": 71.42041015625,
+          "min": 63,
+          "max": 80,
+          "quartiles": [
+            69.0,
+            71.0,
+            74.0
+          ],
+          "p95": 78.0,
+          "slopes": {
+            "mean": 0.478505291005291,
+            "min": 0,
+            "max": 3,
+            "quartiles": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "p95": 1.0
+          },
+          "biomes": {
+            "phobos": 1.0
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 69.853515625,
+            "min": 49,
+            "max": 80,
+            "quartiles": [
+              67.0,
+              70.0,
+              73.0
+            ],
+            "p95": 77.0,
+            "slopes": {
+              "mean": 0.7031663359788359,
+              "min": 0,
+              "max": 7,
+              "quartiles": [
+                0.0,
+                1.0,
+                1.0
+              ],
+              "p95": 2.0
+            },
+            "biomes": {
+              "phobos": 1.0
+            }
+          },
+          "new": {
+            "mean": 69.853515625,
+            "min": 49,
+            "max": 80,
+            "quartiles": [
+              67.0,
+              70.0,
+              73.0
+            ],
+            "p95": 77.0,
+            "slopes": {
+              "mean": 0.7031663359788359,
+              "min": 0,
+              "max": 7,
+              "quartiles": [
+                0.0,
+                1.0,
+                1.0
+              ],
+              "p95": 2.0
+            },
+            "biomes": {
+              "phobos": 1.0
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "Surface providers used double GradientNoise instead of float Gradient, skipped the earlier noise constructors' random draws, and seeded crater noise independently. Surface generator also used a salted world seed."
     }
   ]
 }
