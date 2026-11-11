@@ -72,5 +72,13 @@
         0.68
       ]
     }
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "bisquitspace:heat": 1
+      },
+      "model": "bisquitspace:item/plasma_sword_heat"
+    }
+  ]
 }

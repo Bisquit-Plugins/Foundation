@@ -1,7 +1,7 @@
 {
-  "removed_flags": 126,
-  "remaining_flags": 77,
-  "remaining_entries": 52,
+  "removed_flags": 144,
+  "remaining_flags": 59,
+  "remaining_entries": 36,
   "removed": [
     {
       "manifest": "asteroids.json",
@@ -821,6 +821,136 @@
         "behavior"
       ],
       "evidence": "fluid/CanisterItem.kt, SpaceFluids.kt and corresponding BucketItem/CanisterItem content registrations."
+    },
+    {
+      "manifest": "core_blocks.json",
+      "id": "buggy_fueling_pad_full",
+      "flags": [
+        "block_entity",
+        "behavior",
+        "renderer"
+      ],
+      "evidence": "vehicle/BuggyFuelingPad.kt and its part models cover full-pad assembly, docking, fueling and breakup. CoreTechnical's legacy id has no BlockItem or creative entry, no recipe, and drops nine regular pads."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "light_oxygen_tank",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Original ItemOxygenTank/ItemGSOxygenTank and item JSON use a fixed texture and vanilla damage bar. Current tanks inherit Item's 13-pixel bar and HSV green-to-red color from oxygen depletion in stack.damageValue; ConfiguredOxygenTank supplies the configured capacity."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "medium_oxygen_tank",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Original ItemOxygenTank/ItemGSOxygenTank and item JSON use a fixed texture and vanilla damage bar. Current tanks inherit Item's 13-pixel bar and HSV green-to-red color from oxygen depletion in stack.damageValue; ConfiguredOxygenTank supplies the configured capacity."
+    },
+    {
+      "manifest": "core_items.json",
+      "id": "heavy_oxygen_tank",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Original ItemOxygenTank/ItemGSOxygenTank and item JSON use a fixed texture and vanilla damage bar. Current tanks inherit Item's 13-pixel bar and HSV green-to-red color from oxygen depletion in stack.damageValue; ConfiguredOxygenTank supplies the configured capacity."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "oxygen_tank_4",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Original ItemOxygenTank/ItemGSOxygenTank and item JSON use a fixed texture and vanilla damage bar. Current tanks inherit Item's 13-pixel bar and HSV green-to-red color from oxygen depletion in stack.damageValue; ConfiguredOxygenTank supplies the configured capacity."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "oxygen_tank_5",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Original ItemOxygenTank/ItemGSOxygenTank and item JSON use a fixed texture and vanilla damage bar. Current tanks inherit Item's 13-pixel bar and HSV green-to-red color from oxygen depletion in stack.damageValue; ConfiguredOxygenTank supplies the configured capacity."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "oxygen_tank_6",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Original ItemOxygenTank/ItemGSOxygenTank and item JSON use a fixed texture and vanilla damage bar. Current tanks inherit Item's 13-pixel bar and HSV green-to-red color from oxygen depletion in stack.damageValue; ConfiguredOxygenTank supplies the configured capacity."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "oxygen_tank_epp_1",
+      "flags": [
+        "model"
+      ],
+      "evidence": "Original ItemOxygenTank/ItemGSOxygenTank and item JSON use a fixed texture and vanilla damage bar. Current tanks inherit Item's 13-pixel bar and HSV green-to-red color from oxygen depletion in stack.damageValue; ConfiguredOxygenTank supplies the configured capacity."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "plasma_sword",
+      "flags": [
+        "model"
+      ],
+      "evidence": "suit/client/ItemLooks.kt registers the original player-held overheat predicate from plasmaHeat: sword/pickaxe 20, axe 50. Item models override to imported heated textures and preserve original display transforms."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "plasma_axe",
+      "flags": [
+        "model"
+      ],
+      "evidence": "suit/client/ItemLooks.kt registers the original player-held overheat predicate from plasmaHeat: sword/pickaxe 20, axe 50. Item models override to imported heated textures and preserve original display transforms."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "plasma_pickaxe",
+      "flags": [
+        "model"
+      ],
+      "evidence": "suit/client/ItemLooks.kt registers the original player-held overheat predicate from plasmaHeat: sword/pickaxe 20, axe 50. Item models override to imported heated textures and preserve original display transforms."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "cobalt_helmet",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(bisquitspace:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "cobalt_chest",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(bisquitspace:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "cobalt_legs",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(bisquitspace:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "cobalt_boots",
+      "flags": [
+        "renderer"
+      ],
+      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(bisquitspace:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
+    },
+    {
+      "manifest": "gs_items.json",
+      "id": "jetpack",
+      "flags": [
+        "model"
+      ],
+      "evidence": "models/item/jetpack.json uses the original jetpack OBJ and wing1/wing2/corp groups with ItemRendererJetpack's GUI, ground, both-hand and fixed matrices converted to display transforms."
     }
   ],
   "remaining": [
@@ -1013,40 +1143,6 @@
       "reason": "Only SpinThrusterBlock geometry/state exists in this checkout; no station-spin block entity/controller."
     },
     {
-      "manifest": "core_blocks.json",
-      "id": "buggy_fueling_pad_full",
-      "flags": [
-        "block_entity",
-        "behavior",
-        "renderer"
-      ],
-      "reason": "This legacy internal id is still a ShapedBlock. Modern BuggyFuelingPad has its own multipart state, but this id has no entity/behavior/renderer."
-    },
-    {
-      "manifest": "core_items.json",
-      "id": "light_oxygen_tank",
-      "flags": [
-        "model"
-      ],
-      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
-    },
-    {
-      "manifest": "core_items.json",
-      "id": "medium_oxygen_tank",
-      "flags": [
-        "model"
-      ],
-      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
-    },
-    {
-      "manifest": "core_items.json",
-      "id": "heavy_oxygen_tank",
-      "flags": [
-        "model"
-      ],
-      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
-    },
-    {
       "manifest": "gs_exo.json",
       "id": "proxima_b_mushroom_geyser",
       "flags": [
@@ -1061,102 +1157,6 @@
         "behavior"
       ],
       "reason": "No matching portable-reactor schematic page in crafting/; suit/legacy_items.json also records this missing page."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "oxygen_tank_4",
-      "flags": [
-        "model"
-      ],
-      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "oxygen_tank_5",
-      "flags": [
-        "model"
-      ],
-      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "oxygen_tank_6",
-      "flags": [
-        "model"
-      ],
-      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "oxygen_tank_epp_1",
-      "flags": [
-        "model"
-      ],
-      "reason": "Inventory model is still a fixed full-tank texture, with no original fill-level model selection."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "plasma_sword",
-      "flags": [
-        "model"
-      ],
-      "reason": "Original cold model exists, but heat predicate and heated model override are absent from current item models."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "plasma_axe",
-      "flags": [
-        "model"
-      ],
-      "reason": "Original cold model exists, but heat predicate and heated model override are absent from current item models."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "plasma_pickaxe",
-      "flags": [
-        "model"
-      ],
-      "reason": "Original cold model exists, but heat predicate and heated model override are absent from current item models."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "cobalt_helmet",
-      "flags": [
-        "renderer"
-      ],
-      "reason": "ArmorMaterial has no texture layers and there is no cobalt armor renderer in player/client/render/."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "cobalt_chest",
-      "flags": [
-        "renderer"
-      ],
-      "reason": "ArmorMaterial has no texture layers and there is no cobalt armor renderer in player/client/render/."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "cobalt_legs",
-      "flags": [
-        "renderer"
-      ],
-      "reason": "ArmorMaterial has no texture layers and there is no cobalt armor renderer in player/client/render/."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "cobalt_boots",
-      "flags": [
-        "renderer"
-      ],
-      "reason": "ArmorMaterial has no texture layers and there is no cobalt armor renderer in player/client/render/."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "jetpack",
-      "flags": [
-        "model"
-      ],
-      "reason": "Worn OBJ rendering exists, but inventory item still uses thermal_boots placeholder instead of original jetpack OBJ."
     },
     {
       "manifest": "gs_solar.json",

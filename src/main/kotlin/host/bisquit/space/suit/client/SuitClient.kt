@@ -44,6 +44,7 @@ internal object SuitClient {
     private var ores = emptyList<BlockPos>()
 
     fun register(modBus: IEventBus) {
+        modBus.addListener(ItemLooks::setup)
         modBus.addListener { event: RegisterKeyMappingsEvent -> keys.forEach(event::register) }
         modBus.addListener(::sensorLayers)
         modBus.addListener { event: RegisterGuiLayersEvent ->

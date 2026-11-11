@@ -426,27 +426,21 @@
       "source": "galacticraftcore:oxygen_tank_light_full",
       "meta": 0,
       "class": "ItemOxygenTank",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "medium_oxygen_tank",
       "source": "galacticraftcore:oxygen_tank_med_full",
       "meta": 0,
       "class": "ItemOxygenTank",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "heavy_oxygen_tank",
       "source": "galacticraftcore:oxygen_tank_heavy_full",
       "meta": 0,
       "class": "ItemOxygenTank",
-      "todo": [
-        "model"
-      ]
+      "todo": []
     },
     {
       "id": "infinite_oxygen",
