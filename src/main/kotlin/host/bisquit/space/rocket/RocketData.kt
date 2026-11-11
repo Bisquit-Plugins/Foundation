@@ -11,6 +11,7 @@ import java.util.concurrent.CompletableFuture
 
 /** Rocket models for the entity renderer, launch particle definitions and the crash damage type. */
 object RocketData {
+    val tier3Light = BisquitSpace.id("rocket/tier3_light")
     /** The standalone model the renderer draws for [model]. */
     fun modelId(model: RocketModel) = BisquitSpace.id("rocket/${model.obj}")
 
@@ -19,13 +20,17 @@ object RocketData {
         event.generator.addProvider(event.includeClient(), Provider("Rocket models and particles") { cache ->
             val models = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models")
             val particles = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "particles")
-            RocketTier.entries.map { it.model }.distinct().map { model ->
+            (RocketTier.entries.map { it.model }.distinct().map { it to modelId(it) } + (RocketTier.TIER_3.model to tier3Light)).map { (model, id) ->
                 DataProvider.saveStable(cache, JsonObject().apply {
                     addProperty("loader", "neoforge:obj")
                     addProperty("model", "bisquitspace:models/obj/${model.obj}.obj")
                     addProperty("flip_v", true)
                     addProperty("automatic_culling", false)
-                }, models.json(modelId(model)))
+                    if (model == RocketTier.TIER_3.model) add("visibility", JsonObject().apply {
+                        addProperty("Cube", id == tier3Light)
+                        if (id == tier3Light) listOf("NoseCone", "Boosters", "Rocket").forEach { addProperty(it, false) }
+                    })
+                }, models.json(id))
             } + RocketFeature.particleNames.map { name ->
                 val textures = JsonArray().apply { (0..7).forEach { add("minecraft:generic_$it") } }
                 DataProvider.saveStable(cache, JsonObject().apply { add("textures", textures) }, particles.json(BisquitSpace.id(name)))

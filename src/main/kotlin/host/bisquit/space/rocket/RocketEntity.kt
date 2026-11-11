@@ -196,7 +196,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     private val inVacuum get() = level().celestialBody?.value()?.environment?.atmosphere?.gases?.isEmpty() == true
 
     /** 1.12's flight loop: thrust ramps up along the pitch, a pitched rocket drifts sideways, an empty tank falls. */
-    private fun flightMotion(): Vec3 {
+    internal fun flightMotion(): Vec3 {
         val yaw = Math.toRadians(yRot.toDouble())
         val drift = 50 * sin(Math.toRadians(xRot * 0.01))
         val vertical = if (fuel > 0) {
@@ -204,10 +204,15 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
                 val weight = 1.0 + cargo.items.count { !it.isEmpty } * 0.1
                 return Vec3(-cos(yaw) * drift, min(timeSinceLaunch / 250.0, 1.0) * 5.0 / weight * cos(Math.toRadians(xRot.toDouble())), -sin(yaw) * drift)
             }
-            val speed = if (tier.hasEngine) engine.speed else 1.0
+            val speed = when {
+                tier == RocketTier.TIER_6 -> if (engine == RocketEngine.SUBLIGHT_ENGINE) 5.0 else 1.0
+                tier.hasEngine -> engine.speed
+                else -> 1.0
+            }
             val ramp = timeSinceLaunch / 150.0
             val d = if (inVacuum) min(ramp * 1.2 * speed, tier.maxSpeedVacuum * speed) else min(ramp * speed, tier.maxSpeed * speed)
-            if (d != 0.0) d * tier.thrust * cos(Math.toRadians(xRot.toDouble())) else deltaMovement.y
+            val thrust = tier.thrust * if (tier == RocketTier.TIER_6) speed else 1.0
+            if (d != 0.0) d * thrust * cos(Math.toRadians(xRot.toDouble())) else deltaMovement.y
         } else deltaMovement.y - abs(sin(timeSinceLaunch / 1000.0)) / 20
         return Vec3(-cos(yaw) * drift, vertical, -sin(yaw) * drift)
     }

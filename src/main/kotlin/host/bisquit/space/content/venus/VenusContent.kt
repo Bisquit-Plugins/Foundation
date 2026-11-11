@@ -3,6 +3,7 @@ package host.bisquit.space.content.venus
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.block.FacingBlock
 import host.bisquit.space.core.registry.ContentModule
+import host.bisquit.space.core.registry.SpaceRarity
 import host.bisquit.space.core.registry.Drops
 import host.bisquit.space.core.registry.Tab
 import host.bisquit.space.core.registry.ToolLevel
@@ -53,28 +54,28 @@ internal object VenusContent : ContentModule("venus") {
     val SOLAR_ARRAY_MODULE = rareBlock("solar_array_module", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), host.bisquit.space.power.PowerKind.ARRAY_MODULE) }.pickaxe()
     val SOLAR_ARRAY_CONTROLLER = rareBlock("solar_array_controller", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), host.bisquit.space.power.PowerKind.ARRAY_CONTROLLER) }.pickaxe()
     val LASER_TURRET = rareBlock("laser_turret", Tab.MACHINES) { host.bisquit.space.beam.BeamMachineBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops(), false) }.pickaxe()
-    val SHIELD_CONTROLLER = item("shield_controller", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
-    val LEAD_INGOT = item("lead_ingot", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
-    val RADIOISOTOPE_CORE = item("radioisotope_core", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
-    val THERMAL_FABRIC = item("thermal_fabric", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
-    val SOLAR_DUST = item("solar_dust", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
-    val SOLAR_MODULE_2 = item("solar_module_2", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
-    val THIN_SOLAR_WAFER = item("thin_solar_wafer", Item.Properties().rarity(Rarity.RARE), Tab.ITEMS)
-    val ISOTHERMAL_HELMET = item("isothermal_helmet", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
-    val ISOTHERMAL_CHESTPLATE = item("isothermal_chestplate", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
-    val ISOTHERMAL_LEGGINGS = item("isothermal_leggings", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
-    val ISOTHERMAL_BOOTS = item("isothermal_boots", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.GEAR)
-    val VOLCANIC_PICKAXE = item("volcanic_pickaxe", Tab.GEAR) { PickaxeItem(VolcanicTier, Item.Properties().rarity(Rarity.RARE).attributes(DiggerItem.createAttributes(VolcanicTier, 1f, -2.8f))) }
-    val TIER_3_DUNGEON_KEY = item("tier_3_dungeon_key", Item.Properties().rarity(Rarity.RARE).stacksTo(1), Tab.ITEMS)
-    val ATOMIC_BATTERY = item("atomic_battery", Item.Properties().rarity(Rarity.RARE).durability(100), Tab.ITEMS)
-    val SULPHURIC_ACID_BUCKET = item("sulphuric_acid_bucket", Tab.ITEMS) { net.minecraft.world.item.BucketItem(host.bisquit.space.fluid.SpaceFluids.SULPHURIC_ACID.source.get(), Item.Properties().rarity(Rarity.RARE).stacksTo(1).craftRemainder(Items.BUCKET)) }
+    val SHIELD_CONTROLLER = item("shield_controller", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
+    val LEAD_INGOT = item("lead_ingot", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
+    val RADIOISOTOPE_CORE = item("radioisotope_core", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
+    val THERMAL_FABRIC = item("thermal_fabric", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
+    val SOLAR_DUST = item("solar_dust", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
+    val SOLAR_MODULE_2 = item("solar_module_2", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
+    val THIN_SOLAR_WAFER = item("thin_solar_wafer", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
+    val ISOTHERMAL_HELMET = item("isothermal_helmet", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.GEAR)
+    val ISOTHERMAL_CHESTPLATE = item("isothermal_chestplate", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.GEAR)
+    val ISOTHERMAL_LEGGINGS = item("isothermal_leggings", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.GEAR)
+    val ISOTHERMAL_BOOTS = item("isothermal_boots", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.GEAR)
+    val VOLCANIC_PICKAXE = item("volcanic_pickaxe", Tab.GEAR) { PickaxeItem(VolcanicTier, Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(VolcanicTier, 1f, -2.8f))) }
+    val TIER_3_DUNGEON_KEY = item("tier_3_dungeon_key", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.ITEMS)
+    val ATOMIC_BATTERY = item("atomic_battery", Item.Properties().rarity(SpaceRarity.SPACE).durability(100), Tab.ITEMS)
+    val SULPHURIC_ACID_BUCKET = item("sulphuric_acid_bucket", Tab.ITEMS) { net.minecraft.world.item.BucketItem(host.bisquit.space.fluid.SpaceFluids.SULPHURIC_ACID.source.get(), Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).craftRemainder(Items.BUCKET)) }
     private fun rareBlock(id: String, properties: Properties, tab: Tab? = Tab.BLOCKS) =
         rareBlock(id, tab) { Block(properties) }
 
     private fun <T : Block> rareBlock(
         id: String,
         tab: Tab? = Tab.BLOCKS,
-        blockItem: ((T, Item.Properties) -> BlockItem)? = { block, properties -> BlockItem(block, properties.rarity(Rarity.RARE)) },
+        blockItem: ((T, Item.Properties) -> BlockItem)? = { block, properties -> BlockItem(block, properties.rarity(SpaceRarity.SPACE)) },
         factory: () -> T,
     ) = block(id, tab, blockItem, factory)
 }

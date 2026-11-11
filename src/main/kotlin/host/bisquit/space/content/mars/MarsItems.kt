@@ -21,7 +21,7 @@ import net.minecraft.world.item.HoeItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.PickaxeItem
-import net.minecraft.world.item.Rarity
+import host.bisquit.space.core.registry.SpaceRarity
 import net.minecraft.world.item.ShovelItem
 import net.minecraft.world.item.SwordItem
 import net.minecraft.world.item.Tier
@@ -31,7 +31,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 
 object MarsItems : ContentModule("mars_items") {
-    private fun spaceItem() = Item.Properties().rarity(Rarity.RARE)
+    private fun spaceItem() = Item.Properties().rarity(SpaceRarity.SPACE)
 
     val RAW_DESH = item("raw_desh", spaceItem())
     val DESH_STICK = item("desh_stick", spaceItem())

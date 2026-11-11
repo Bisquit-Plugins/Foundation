@@ -8,6 +8,8 @@ import host.bisquit.space.rocket.RocketTier
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.Sheets
+import net.minecraft.client.renderer.RenderType
+import net.minecraft.util.RandomSource
 import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.texture.OverlayTexture
@@ -40,6 +42,14 @@ internal class RocketRenderer(context: EntityRendererProvider.Context) : EntityR
         val baked = Minecraft.getInstance().modelManager.getModel(ModelResourceLocation.standalone(RocketData.modelId(model)))
         Minecraft.getInstance().blockRenderer.modelRenderer.renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, baked,
             1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null)
+        if (tier == RocketTier.TIER_3) {
+            val lamp = Minecraft.getInstance().modelManager.getModel(ModelResourceLocation.standalone(RocketData.tier3Light))
+            val red = (Minecraft.getInstance().player?.tickCount ?: rocket.tickCount) / 10 % 2 == 0
+            val consumer = buffers.getBuffer(RenderType.debugQuads())
+            lamp.getQuads(null, null, RandomSource.create(42), ModelData.EMPTY, null).forEach { quad ->
+                consumer.putBulkData(pose.last(), quad, if (red) 1f else 0f, if (red) 0f else 1f, 0f, 1f, light, OverlayTexture.NO_OVERLAY)
+            }
+        }
         pose.popPose()
         super.render(rocket, entityYaw, partialTick, pose, buffers, light)
     }

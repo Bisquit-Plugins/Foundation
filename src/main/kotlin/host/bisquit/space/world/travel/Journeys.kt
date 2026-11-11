@@ -91,6 +91,7 @@ object Journeys {
     }
 
     private fun dropChest(level: ServerLevel, at: Vec3, cargo: RocketCargo, player: ServerPlayer) {
+        if (cargo.fuel <= 0 && cargo.items.all { it.isEmpty }) return
         level.getChunkAt(BlockPos.containing(at))
         val chest = Travel.parachest.get().create(level) ?: return
         chest.hold.load(cargo)

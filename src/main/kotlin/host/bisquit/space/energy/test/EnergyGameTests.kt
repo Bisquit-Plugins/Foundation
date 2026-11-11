@@ -27,6 +27,17 @@ import kotlin.math.abs
 object EnergyGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun infiniteBatteryNeverDrains(helper: GameTestHelper) {
+        val stack = ItemStack(host.bisquit.space.content.core.items.CoreItems.INFINITE_BATTERY.get())
+        val storage = requireNotNull(stack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.ITEM))
+        helper.assertTrue(storage.energyStored == storage.maxEnergyStored && storage.energyStored > 0, "The infinite battery must report full charge")
+        repeat(3) { helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, false) == Int.MAX_VALUE, "The infinite battery must supply the requested charge") }
+        helper.assertTrue(storage.energyStored == storage.maxEnergyStored && storage.receiveEnergy(100, false) == 0, "An infinite battery never drains or accepts charge")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun wireCarriesItsTierLimit(helper: GameTestHelper) {
         val light = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get())
         val heavy = helper.clusterLine(2, CoreMachines.HEAVY_ALUMINUM_WIRE.get())

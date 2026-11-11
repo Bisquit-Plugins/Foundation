@@ -8,6 +8,8 @@ import host.bisquit.space.content.core.blocks.MultiblockType
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.fluid.tank.FluidTankBlockEntity
 import host.bisquit.space.machine.storage.EnergyStorageBlockEntity
+import host.bisquit.space.logistics.CargoMachine
+import host.bisquit.space.utility.MagneticCraftingBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
@@ -157,6 +159,28 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
     private fun populate(p: Placement, pos: BlockPos) {
         val semi = (((pos.y * 379 + pos.x) * 373 + pos.z) * 7) and 15
         when (val entity = p.level.getBlockEntity(pos)) {
+            is CargoMachine -> if (!entity.unloading) {
+                repeat(4) { entity.addCargo(ItemStack(Items.POISONOUS_POTATO, 64)) }
+                entity.addCargo(ItemStack(Items.ROTTEN_FLESH, 64))
+                fun cargo(id: String, count: Int = 1) = entity.addCargo(ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id)), count))
+                cargo("steel_pole", semi % 31 + 2)
+                cargo("slimeling_cargo", semi % 2 + 1)
+                cargo("thermal_cloth", semi % 23 + 41)
+                repeat(5) { entity.addCargo(host.bisquit.space.fluid.CanisterItem.emptyCanister()) }
+                when (configuration.baseType) {
+                    BaseType.HUMANOID -> entity.addCargo(ItemStack(Items.GHAST_TEAR, 3))
+                    BaseType.AVIAN -> cargo("strange_seed_1")
+                    BaseType.TUNNELER -> cargo("strange_seed")
+                }
+            }
+            is MagneticCraftingBlockEntity -> when (semi % 4) {
+                1 -> listOf(1, 3).forEach { entity.grid.setItem(it, ItemStack(Items.IRON_INGOT)) }
+                2 -> entity.grid.setItem(semi % 9, ItemStack(if (semi % 13 < 6) Items.CREEPER_HEAD else Items.ZOMBIE_HEAD))
+                3 -> {
+                    listOf(0, 1, 3).forEach { entity.grid.setItem(it, ItemStack(Items.IRON_INGOT)) }
+                    listOf(4, 7).forEach { entity.grid.setItem(it, ItemStack(Items.STICK)) }
+                }
+            }
             is FluidTankBlockEntity -> entity.fill(FluidStack(SpaceFluids.BACTERIAL_SLUDGE.source.get(), 16000), FluidAction.EXECUTE)
             is BrewingStandBlockEntity -> listOf(Potions.POISON, Potions.WEAKNESS, Potions.HARMING).forEachIndexed { slot, potion ->
                 entity.setItem(slot, ItemStack(Items.POTION).apply { set(DataComponents.POTION_CONTENTS, PotionContents(potion)) })

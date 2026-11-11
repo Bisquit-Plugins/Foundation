@@ -20,6 +20,54 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object MachineGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun sneakWrenchMovesPowerSideAndSavesIt(helper: GameTestHelper) {
+        helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
+        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        val oldSide = requireNotNull(furnace.powerInputFace).of(furnace.facing)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.isShiftKeyDown = true
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack(CoreItems.STANDARD_WRENCH.get()))
+        helper.useBlock(ORIGIN, player)
+        val newSide = requireNotNull(furnace.powerInputFace).of(furnace.facing)
+        helper.assertTrue(newSide != oldSide && furnace.energyFor(oldSide) == null && furnace.energyFor(newSide)?.canReceive() == true, "Sneak wrench must move the input capability")
+        val saved = furnace.saveWithoutMetadata(helper.level.registryAccess())
+        val restored = ElectricFurnaceBlockEntity(furnace.blockPos, furnace.blockState, arc = false)
+        restored.loadWithComponents(saved, helper.level.registryAccess())
+        helper.assertTrue(restored.powerInputFace == furnace.powerInputFace && restored.energyFor(newSide)?.canReceive() == true, "Power input must survive save and load")
+        helper.setBlock(BlockPos(4, 1, 0), CoreMachines.ENERGY_STORAGE_MODULE.get())
+        val storage = helper.getBlockEntity<host.bisquit.space.machine.storage.EnergyStorageBlockEntity>(BlockPos(4, 1, 0))
+        val original = storage.powerInputFace to storage.powerOutputFace
+        val configurations = mutableSetOf(original)
+        repeat(5) { storage.cyclePowerSides(); configurations += storage.powerInputFace to storage.powerOutputFace }
+        helper.assertTrue(configurations.size == 6 && configurations.none { it.first == it.second }, "Storage cycles all six distinct horizontal input/output pairs")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun takingFurnaceOutputAwardsSmeltingExperience(helper: GameTestHelper) {
+        val player = net.neoforged.neoforge.common.util.FakePlayer(helper.level, com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "furnace-test"))
+        player.moveTo(helper.absoluteVec(net.minecraft.world.phys.Vec3(8.0, 2.0, 8.0)))
+        for ((index, block) in listOf(CoreMachines.ELECTRIC_FURNACE.get(), CoreMachines.ELECTRIC_ARC_FURNACE.get()).withIndex()) {
+            player.moveTo(helper.absoluteVec(net.minecraft.world.phys.Vec3(4.0 + index * 7, 2.0, 8.0)))
+            val furnace = helper.poweredFurnace(BlockPos(index * 2, 1, 0), block)
+            furnace.inventory[1] = ItemStack(Items.RAW_GOLD)
+            furnace.progress = furnace.processTime - 1
+            furnace.serverTick()
+            helper.assertTrue(furnace.inventory[2].`is`(Items.GOLD_INGOT), "Furnace must smelt before awarding experience")
+            val saved = furnace.saveWithoutMetadata(helper.level.registryAccess())
+            furnace.loadWithComponents(saved, helper.level.registryAccess())
+            val menu = (if (furnace.arc) Furnaces.ARC_FURNACE_MENU else Furnaces.ELECTRIC_FURNACE_MENU).open(0, player.inventory, furnace)
+            if (furnace.arc) menu.quickMoveStack(player, 2)
+            else menu.getSlot(2).let { it.onTake(player, it.remove(64)) }
+            val orbs = helper.level.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb::class.java, player.boundingBox.inflate(2.0))
+            helper.assertTrue(orbs.sumOf { it.value } == 1, "Taking output must award one experience per smelting recipe")
+        }
+        helper.succeed()
+    }
+
     private val ORIGIN = BlockPos(0, 1, 0)
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)

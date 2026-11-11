@@ -61,6 +61,21 @@ import java.util.UUID
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object TravelGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun emptyJourneyDoesNotDropParachest(helper: GameTestHelper) {
+        val player = traveller(helper)
+        val destination = requireNotNull(helper.level.server.getLevel(Level.NETHER))
+        val at = Vec3(player.x, 120.0, player.z)
+        Journeys.travel(player, RocketCargo(List(20) { ItemStack.EMPTY }, 0), Landing(destination, at, parachute = true))
+        helper.runAfterDelay(10) {
+            try {
+                helper.assertTrue(destination.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(at, 16.0, 64.0, 16.0)).isEmpty(), "An empty journey must not drop a parachest")
+                helper.succeed()
+            } finally { leave(player) }
+        }
+    }
+
     private const val ROCKET = "tier_1_rocket_18_cargo"
 
     private fun item(id: String) = BuiltInRegistries.ITEM.get(BisquitSpace.id(id))

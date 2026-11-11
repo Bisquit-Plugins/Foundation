@@ -42,6 +42,9 @@ object EnergyFeature : Feature {
         )
         val batteries = BuiltInRegistries.ITEM.filterIsInstance<BatteryItem>()
         batteries.forEach { battery -> event.registerItem(Capabilities.EnergyStorage.ITEM, { stack, _ -> battery.storage(stack) }, battery) }
+        BuiltInRegistries.ITEM.filterIsInstance<InfiniteBatteryItem>().forEach { battery ->
+            event.registerItem(Capabilities.EnergyStorage.ITEM, { _, _ -> battery.storage }, battery)
+        }
     }
 
     override val gameTests = listOf(EnergyGameTests::class.java)
