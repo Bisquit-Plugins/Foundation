@@ -1,0 +1,8 @@
+{
+  "type": "bisquitspace:tauceti_f_algae_plants",
+  "config": {
+    "attempts": {
+      "algae": 10
+    }
+  }
+}

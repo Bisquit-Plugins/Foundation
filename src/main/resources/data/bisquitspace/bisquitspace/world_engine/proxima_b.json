@@ -1,0 +1,359 @@
+{
+  "stone": {
+    "Name": "bisquitspace:proxima_b_stone"
+  },
+  "sea_level": 70,
+  "sea": {
+    "Name": "minecraft:water"
+  },
+  "biome_map": {
+    "height": 0,
+    "persistence": 1,
+    "octaves": 4,
+    "scale": 2700,
+    "amplitude": 2
+  },
+  "biomes": [
+    {
+      "biome": "bisquitspace:proxima_b_rocky_plains",
+      "min": -0.4,
+      "max": 0,
+      "terrain": {
+        "height": 78,
+        "persistence": 1.4,
+        "octaves": 4,
+        "scale": 280,
+        "amplitude": 1.5
+      },
+      "blend_radius": 10,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:proxima_b_rocky_surface"
+          },
+          "replace": "bisquitspace:proxima_b_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -1
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0
+          },
+          "bottom": {
+            "y": 1,
+            "jitter": 2
+          },
+          "under_liquid": true
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:proxima_b_burnt_forest",
+      "min": 0,
+      "max": 0.8,
+      "terrain": {
+        "height": 72,
+        "persistence": 1.5,
+        "octaves": 4,
+        "scale": 280,
+        "amplitude": 1.5
+      },
+      "blend_radius": 15,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:proxima_b_mud"
+          },
+          "replace": "bisquitspace:proxima_b_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -1
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:proxima_b_grass"
+          },
+          "replace": "bisquitspace:proxima_b_mud",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": 0
+          },
+          "under_liquid": false
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0
+          },
+          "bottom": {
+            "y": 1,
+            "jitter": 2
+          },
+          "under_liquid": true
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:proxima_b_mountains",
+      "min": 0.8,
+      "max": 1,
+      "terrain": {
+        "height": 100,
+        "persistence": 1.5,
+        "octaves": 5,
+        "scale": 280,
+        "amplitude": 1.7
+      },
+      "blend_radius": 15,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:proxima_b_subsurface"
+          },
+          "replace": "bisquitspace:proxima_b_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -1
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:proxima_b_surface"
+          },
+          "replace": "bisquitspace:proxima_b_subsurface",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": 0
+          },
+          "under_liquid": false
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          },
+          "under_liquid": true
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:proxima_b_ice_plains",
+      "min": 1,
+      "max": 1.8,
+      "terrain": {
+        "height": 74,
+        "persistence": 1.2,
+        "octaves": 4,
+        "scale": 280,
+        "amplitude": 1.7
+      },
+      "blend_radius": 15,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:proxima_b_subsurface"
+          },
+          "replace": "bisquitspace:proxima_b_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -1
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:proxima_b_ice_surface"
+          },
+          "replace": "bisquitspace:proxima_b_subsurface",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": 0
+          },
+          "under_liquid": false
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          },
+          "under_liquid": true
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:proxima_b_beach",
+      "min": 1.8,
+      "max": 2,
+      "terrain": {
+        "height": 72,
+        "persistence": 1,
+        "octaves": 4,
+        "scale": 280,
+        "amplitude": 1.7
+      },
+      "blend_radius": 25,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:proxima_b_subsurface"
+          },
+          "replace": "bisquitspace:proxima_b_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -1
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:proxima_b_ash_rock"
+          },
+          "replace": "bisquitspace:proxima_b_subsurface",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": 0
+          },
+          "under_liquid": false
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          },
+          "under_liquid": true
+        }
+      ]
+    },
+    {
+      "biome": "bisquitspace:proxima_b_ocean",
+      "min": 2,
+      "max": 2.6,
+      "terrain": {
+        "height": 55,
+        "persistence": 1.4,
+        "octaves": 4,
+        "scale": 280,
+        "amplitude": 1.7
+      },
+      "blend_radius": 15,
+      "layers": [
+        {
+          "block": {
+            "Name": "bisquitspace:proxima_b_subsurface"
+          },
+          "replace": "bisquitspace:proxima_b_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -4,
+            "jitter": -1
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "bisquitspace:proxima_b_surface"
+          },
+          "replace": "bisquitspace:proxima_b_subsurface",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": 0
+          },
+          "under_liquid": false
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          },
+          "under_liquid": true
+        }
+      ]
+    }
+  ],
+  "caves": {
+    "replace": [
+      "bisquitspace:proxima_b_stone"
+    ],
+    "lava": {
+      "Name": "minecraft:lava"
+    },
+    "lava_level": 12,
+    "range": 8,
+    "frequency": 15,
+    "max_y": 120
+  },
+  "ravines": {
+    "replace": [
+      "bisquitspace:proxima_b_stone"
+    ],
+    "lava": {
+      "Name": "minecraft:lava"
+    },
+    "lava_level": 12,
+    "range": 8,
+    "frequency": 15,
+    "max_y": 120
+  }
+}
