@@ -21,6 +21,13 @@ import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 import java.util.function.Consumer
+import io.netty.channel.embedded.EmbeddedChannel
+import net.minecraft.network.Connection
+import net.minecraft.network.PacketSendListener
+import net.minecraft.network.protocol.Packet
+import net.minecraft.network.protocol.PacketFlow
+import net.minecraft.server.network.CommonListenerCookie
+import net.minecraft.server.network.ServerGamePacketListenerImpl
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
@@ -48,6 +55,7 @@ object MapGameTests {
     fun flightOffersUseDistanceRatherThanProviderTier(helper: GameTestHelper) = withPlayer(helper) { player, _ ->
         val item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(BisquitSpace.id("tier_2_rocket"))
         val rocket = checkNotNull(host.bisquit.space.rocket.RocketItem.create(helper.level, net.minecraft.world.item.ItemStack(item)))
+        rocket.moveTo(helper.absoluteVec(net.minecraft.world.phys.Vec3(8.5, 2.0, 8.5)))
         rocket.fuelTank.fill(net.neoforged.neoforge.fluids.FluidStack(host.bisquit.space.fluid.SpaceFluids.FUEL.source.get(), 1000), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)
         helper.assertTrue(player.startRiding(rocket), "The traveller must ride the test rocket")
         try {
@@ -132,6 +140,10 @@ object MapGameTests {
     /** Runs [test] with a fresh player and the events posted for them, then cleans up and succeeds. */
     private fun withPlayer(helper: GameTestHelper, test: (ServerPlayer, List<DestinationChosenEvent>) -> Unit) {
         val player = ServerPlayer(helper.level.server, helper.level, GameProfile(UUID.randomUUID(), "map-test"), ClientInformation.createDefault())
+        val connection = Connection(PacketFlow.SERVERBOUND).also { EmbeddedChannel(it) }
+        object : ServerGamePacketListenerImpl(helper.level.server, connection, player, CommonListenerCookie.createInitial(player.gameProfile, false)) {
+            override fun send(packet: Packet<*>, listener: PacketSendListener?) {}
+        }
         val chosen = mutableListOf<DestinationChosenEvent>()
         val listener = Consumer<DestinationChosenEvent> { if (it.player === player) chosen += it }
         NeoForge.EVENT_BUS.addListener(DestinationChosenEvent::class.java, listener)
