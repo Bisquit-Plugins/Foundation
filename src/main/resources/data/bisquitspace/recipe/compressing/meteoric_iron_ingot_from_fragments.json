@@ -1,0 +1,36 @@
+{
+  "type": "bisquitspace:compressing_shapeless",
+  "ingredients": [
+    {
+      "item": "bisquitspace:meteoric_iron_fragments"
+    },
+    {
+      "item": "bisquitspace:meteoric_iron_fragments"
+    },
+    {
+      "item": "bisquitspace:meteoric_iron_fragments"
+    },
+    {
+      "item": "bisquitspace:meteoric_iron_fragments"
+    },
+    {
+      "item": "bisquitspace:meteoric_iron_fragments"
+    },
+    {
+      "item": "bisquitspace:meteoric_iron_fragments"
+    },
+    {
+      "item": "bisquitspace:meteoric_iron_fragments"
+    },
+    {
+      "item": "bisquitspace:meteoric_iron_fragments"
+    },
+    {
+      "item": "bisquitspace:meteoric_iron_fragments"
+    }
+  ],
+  "result": {
+    "id": "bisquitspace:meteoric_iron_ingot",
+    "count": 1
+  }
+}

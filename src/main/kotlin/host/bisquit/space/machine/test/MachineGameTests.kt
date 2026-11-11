@@ -1,0 +1,92 @@
+package host.bisquit.space.machine.test
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.core.blocks.CoreMachines
+import host.bisquit.space.content.core.items.CoreItems
+import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.machine.compressor.CompressorBlockEntity
+import host.bisquit.space.machine.furnace.ElectricFurnaceBlockEntity
+import host.bisquit.space.machine.furnace.Furnaces
+import net.minecraft.core.BlockPos
+import net.minecraft.gametest.framework.GameTest
+import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.level.GameType
+import net.minecraft.world.level.block.Block
+import net.neoforged.neoforge.gametest.GameTestHolder
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+
+@GameTestHolder(BisquitSpace.ID)
+@PrefixGameTestTemplate(false)
+object MachineGameTests {
+    private val ORIGIN = BlockPos(0, 1, 0)
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun electricFurnacesSmeltOnPower(helper: GameTestHelper) {
+        val furnace = helper.poweredFurnace(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
+        val arc = helper.poweredFurnace(BlockPos(2, 1, 0), CoreMachines.ELECTRIC_ARC_FURNACE.get())
+        helper.succeedWhen {
+            helper.assertTrue(furnace.inventory[2].`is`(Items.IRON_INGOT), "the electric furnace should smelt raw iron")
+            helper.assertTrue(arc.inventory[2].`is`(Items.IRON_INGOT) && arc.inventory[2].count == 2, "the arc furnace should double raw iron")
+            val used = furnace.energy.capacity - furnace.energy.stored
+            helper.assertTrue(used >= 100 * furnace.energyUsage, "smelting should use power, used $used")
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 300)
+    @JvmStatic
+    fun compressorCompressesIron(helper: GameTestHelper) {
+        helper.setBlock(ORIGIN, CoreMachines.COMPRESSOR.get())
+        val compressor = helper.getBlockEntity<CompressorBlockEntity>(ORIGIN)
+        compressor.inventory[0] = ItemStack(Items.COAL)
+        compressor.inventory[2] = ItemStack(Items.IRON_INGOT)
+        compressor.inventory[6] = ItemStack(Items.IRON_INGOT)
+        helper.succeedWhen {
+            helper.assertTrue(compressor.inventory[1].`is`(CoreItems.COMPRESSED_IRON.get()), "two iron ingots should compress into compressed iron")
+            helper.assertTrue(compressor.inventory[2].isEmpty && compressor.inventory[6].isEmpty, "the ingots should be used up")
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun brokenMachineDropsContents(helper: GameTestHelper) {
+        val furnace = helper.poweredFurnace(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
+        furnace.inventory[0] = ItemStack(CoreItems.BATTERY.get())
+        helper.destroyBlock(ORIGIN)
+        helper.assertItemEntityPresent(Items.RAW_IRON, ORIGIN, 2.0)
+        helper.assertItemEntityPresent(CoreItems.BATTERY.get(), ORIGIN, 2.0)
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun shiftClickFollowsSlotRules(helper: GameTestHelper) {
+        helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
+        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.inventory.setItem(9, ItemStack(CoreItems.BATTERY.get()))
+        player.inventory.setItem(10, ItemStack(Items.RAW_IRON, 3))
+        player.inventory.setItem(11, ItemStack(Items.STICK))
+        val menu = Furnaces.ELECTRIC_FURNACE_MENU.open(0, player.inventory, furnace)
+        // Machine slots are 0 to 2, the player's main inventory starts at 3.
+        for (slot in 3..5) menu.quickMoveStack(player, slot)
+        helper.assertTrue(furnace.inventory[0].`is`(CoreItems.BATTERY.get()), "a battery should go to the battery slot")
+        helper.assertTrue(furnace.inventory[1].`is`(Items.RAW_IRON) && furnace.inventory[1].count == 3, "smeltables should go to the input")
+        helper.assertTrue(furnace.inventory[2].isEmpty, "nothing should be moved into the output")
+        helper.assertTrue(player.inventory.getItem(0).`is`(Items.STICK), "items the machine rejects should move to the hotbar")
+        menu.quickMoveStack(player, 1)
+        helper.assertTrue(furnace.inventory[1].isEmpty && player.inventory.countItem(Items.RAW_IRON) == 3, "machine items should move back to the player")
+        helper.succeed()
+    }
+
+    /** A full electric furnace with one raw iron in it. */
+    private fun GameTestHelper.poweredFurnace(pos: BlockPos, block: Block): ElectricFurnaceBlockEntity {
+        setBlock(pos, block)
+        return getBlockEntity<ElectricFurnaceBlockEntity>(pos).apply {
+            energy.stored = energy.capacity
+            inventory[1] = ItemStack(Items.RAW_IRON)
+        }
+    }
+}

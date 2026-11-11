@@ -1,0 +1,15 @@
+{
+  "type": "bisquitspace:compressing_shapeless",
+  "ingredients": [
+    {
+      "item": "bisquitspace:heavy_duty_plate_tier_2"
+    },
+    {
+      "item": "bisquitspace:compressed_desh"
+    }
+  ],
+  "result": {
+    "id": "bisquitspace:tier_3_heavy_duty_plate",
+    "count": 1
+  }
+}

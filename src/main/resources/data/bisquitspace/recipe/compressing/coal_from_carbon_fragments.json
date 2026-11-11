@@ -1,0 +1,36 @@
+{
+  "type": "bisquitspace:compressing_shapeless",
+  "ingredients": [
+    {
+      "item": "bisquitspace:carbon_fragments"
+    },
+    {
+      "item": "bisquitspace:carbon_fragments"
+    },
+    {
+      "item": "bisquitspace:carbon_fragments"
+    },
+    {
+      "item": "bisquitspace:carbon_fragments"
+    },
+    {
+      "item": "bisquitspace:carbon_fragments"
+    },
+    {
+      "item": "bisquitspace:carbon_fragments"
+    },
+    {
+      "item": "bisquitspace:carbon_fragments"
+    },
+    {
+      "item": "bisquitspace:carbon_fragments"
+    },
+    {
+      "item": "bisquitspace:carbon_fragments"
+    }
+  ],
+  "result": {
+    "id": "minecraft:coal",
+    "count": 1
+  }
+}

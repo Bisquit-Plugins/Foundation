@@ -1,0 +1,25 @@
+{
+  "type": "bisquitspace:compressing_shapeless",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/magnesium"
+      },
+      {
+        "item": "bisquitspace:magnesium_ingot"
+      }
+    ],
+    [
+      {
+        "tag": "c:ingots/magnesium"
+      },
+      {
+        "item": "bisquitspace:magnesium_ingot"
+      }
+    ]
+  ],
+  "result": {
+    "id": "bisquitspace:compressed_magnesium",
+    "count": 1
+  }
+}

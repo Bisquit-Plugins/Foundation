@@ -1,0 +1,119 @@
+package host.bisquit.space.machine
+
+import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.world.Container
+import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.inventory.DataSlot
+import net.minecraft.world.inventory.MenuType
+import net.minecraft.world.inventory.Slot
+import net.minecraft.world.item.ItemStack
+import net.neoforged.neoforge.items.SlotItemHandler
+import net.neoforged.neoforge.registries.DeferredHolder
+import kotlin.reflect.KMutableProperty0
+
+/** A menu type for machines of class [T], with the slot [layout] its screen shows. Made by [MachineFamily.menu]. */
+class MachineMenuType<T : MachineBlockEntity>(private val machineClass: Class<T>, internal val layout: MachineMenu<T>.() -> Unit) {
+    internal lateinit var holder: DeferredHolder<MenuType<*>, MenuType<MachineMenu<T>>>
+
+    fun get(): MenuType<MachineMenu<T>> = holder.get()
+
+    fun open(id: Int, inventory: Inventory, machine: MachineBlockEntity) = MachineMenu(this, id, inventory, machineClass.cast(machine))
+
+    internal fun fromNetwork(id: Int, inventory: Inventory, buffer: RegistryFriendlyByteBuf): MachineMenu<T> {
+        val pos = buffer.readBlockPos()
+        val machine = requireNotNull(machineClass.cast(inventory.player.level().getBlockEntity(pos))) { "No ${machineClass.simpleName} at $pos" }
+        return MachineMenu(this, id, inventory, machine)
+    }
+}
+
+/**
+ * The menu of every machine. Its layout lambda places machine slots and the player inventory; shift-click then moves
+ * machine items to the player, and player items into the first machine slots whose [MachineSlot.mayPlace] accepts
+ * them. The machine's saved fields and energy are synced to the client copy of [machine], which the screen reads.
+ */
+class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val playerInventory: Inventory, val machine: T) :
+    AbstractContainerMenu(type.get(), id) {
+    private val machineSlots = mutableListOf<Int>()
+    private var playerSlots = IntRange.EMPTY
+
+    init {
+        type.layout(this)
+        machine.fields.forEach { track(it::bits) }
+        machine.energy?.let { track(it::stored) }
+    }
+
+    fun slot(index: Int, x: Int, y: Int) {
+        machineSlots += slots.size
+        addSlot(SlotItemHandler(checkNotNull(machine.inventory) { "${machine.javaClass.simpleName} has no inventory" }, index, x, y))
+    }
+
+    /** A grid of machine slots, numbered row by row from [first]. */
+    fun grid(first: Int, x: Int, y: Int, columns: Int = 3, rows: Int = 3) {
+        for (row in 0 until rows) for (column in 0 until columns) slot(first + row * columns + column, x + column * 18, y + row * 18)
+    }
+
+    /** The player's inventory with its top-left slot at ([x], [y]) and the hotbar 58 pixels lower. */
+    fun playerInventory(y: Int = 84, x: Int = 8) {
+        val start = slots.size
+        for (row in 0 until 3) for (column in 0 until 9) addSlot(Slot(playerInventory, column + row * 9 + 9, x + column * 18, y + row * 18))
+        for (column in 0 until 9) addSlot(Slot(playerInventory, column, x + column * 18, y + 58))
+        playerSlots = start until slots.size
+    }
+
+    /** Syncs an int to the client as two 16-bit data slots. */
+    fun track(property: KMutableProperty0<Int>) {
+        var received = 0
+        addDataSlot(object : DataSlot() {
+            override fun get() = property.get() and 0xFFFF
+            override fun set(value: Int) {
+                received = received and 0xFFFF.inv() or (value and 0xFFFF)
+                property.set(received)
+            }
+        })
+        addDataSlot(object : DataSlot() {
+            override fun get() = property.get() ushr 16
+            override fun set(value: Int) {
+                received = received and 0xFFFF or (value shl 16)
+                property.set(received)
+            }
+        })
+    }
+
+    override fun quickMoveStack(player: Player, index: Int): ItemStack {
+        val slot = slots[index]
+        if (!slot.hasItem()) return ItemStack.EMPTY
+        val stack = slot.item
+        val original = stack.copy()
+        if (index in machineSlots) {
+            moveItemStackTo(stack, playerSlots.first, playerSlots.last + 1, true)
+        } else {
+            for (target in machineSlots) {
+                if (stack.isEmpty) break
+                if (slots[target].mayPlace(stack)) moveItemStackTo(stack, target, target + 1, false)
+            }
+            if (stack.count == original.count) {
+                val hotbar = playerSlots.last - 8
+                if (index < hotbar) moveItemStackTo(stack, hotbar, playerSlots.last + 1, false)
+                else moveItemStackTo(stack, playerSlots.first, hotbar, false)
+            }
+        }
+        if (stack.count == original.count) return ItemStack.EMPTY
+        if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
+        slot.onTake(player, stack)
+        return original
+    }
+
+    override fun stillValid(player: Player) = Container.stillValidBlockEntity(machine, player)
+
+    override fun clickMenuButton(player: Player, id: Int): Boolean {
+        if (id != DISABLE_BUTTON) return false
+        machine.toggleDisabled()
+        return true
+    }
+
+    companion object {
+        const val DISABLE_BUTTON = 0
+    }
+}

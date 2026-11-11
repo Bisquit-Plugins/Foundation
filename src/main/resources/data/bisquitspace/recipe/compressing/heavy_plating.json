@@ -1,0 +1,22 @@
+{
+  "type": "bisquitspace:compressing_shaped",
+  "pattern": [
+    "XYZ",
+    "XYZ"
+  ],
+  "key": {
+    "X": {
+      "item": "bisquitspace:compressed_steel"
+    },
+    "Y": {
+      "item": "bisquitspace:compressed_aluminum"
+    },
+    "Z": {
+      "item": "bisquitspace:compressed_bronze"
+    }
+  },
+  "result": {
+    "id": "bisquitspace:heavy_plating",
+    "count": 2
+  }
+}

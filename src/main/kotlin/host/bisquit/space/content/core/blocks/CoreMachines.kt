@@ -3,6 +3,14 @@ package host.bisquit.space.content.core.blocks
 import host.bisquit.space.core.block.FacingBlock
 import host.bisquit.space.core.registry.ContentModule
 import host.bisquit.space.core.registry.Tab
+import host.bisquit.space.energy.wire.WireBlock
+import host.bisquit.space.energy.wire.WireTier
+import host.bisquit.space.machine.MachineBlock
+import host.bisquit.space.machine.compressor.Compressors
+import host.bisquit.space.machine.furnace.Furnaces
+import host.bisquit.space.machine.generator.Generators
+import host.bisquit.space.machine.storage.EnergyStorageBlock
+import host.bisquit.space.machine.storage.EnergyStorageMachines
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
@@ -21,13 +29,13 @@ private fun sealable(): Properties = Properties.of().mapColor(MapColor.CLAY).str
 object CoreMachines : ContentModule("core_machines") {
     private fun machine(id: String, properties: Properties = machine()) = block(id, Tab.MACHINES) { FacingBlock(properties) }.pickaxe()
 
-    val COAL_GENERATOR = machine("coal_generator")
-    val COMPRESSOR = machine("compressor")
-    val ENERGY_STORAGE_MODULE = machine("energy_storage_module")
-    val ELECTRIC_FURNACE = machine("electric_furnace")
-    val ENERGY_STORAGE_CLUSTER = machine("energy_storage_cluster")
-    val ELECTRIC_ARC_FURNACE = machine("electric_arc_furnace")
-    val ELECTRIC_COMPRESSOR = machine("electric_compressor")
+    val COAL_GENERATOR = block("coal_generator", Tab.MACHINES) { MachineBlock(machine(), Generators.COAL_GENERATOR) }.pickaxe()
+    val COMPRESSOR = block("compressor", Tab.MACHINES) { MachineBlock(machine(), Compressors.COMPRESSOR) }.pickaxe()
+    val ENERGY_STORAGE_MODULE = block("energy_storage_module", Tab.MACHINES) { EnergyStorageBlock(machine(), EnergyStorageMachines.MODULE) }.pickaxe()
+    val ELECTRIC_FURNACE = block("electric_furnace", Tab.MACHINES) { MachineBlock(machine(), Furnaces.ELECTRIC_FURNACE) }.pickaxe()
+    val ENERGY_STORAGE_CLUSTER = block("energy_storage_cluster", Tab.MACHINES) { EnergyStorageBlock(machine(), EnergyStorageMachines.CLUSTER) }.pickaxe()
+    val ELECTRIC_ARC_FURNACE = block("electric_arc_furnace", Tab.MACHINES) { MachineBlock(machine(), Furnaces.ARC_FURNACE) }.pickaxe()
+    val ELECTRIC_COMPRESSOR = block("electric_compressor", Tab.MACHINES) { MachineBlock(machine(), Compressors.ELECTRIC_COMPRESSOR) }.pickaxe()
     val CIRCUIT_FABRICATOR = machine("circuit_fabricator")
     val OXYGEN_STORAGE_MODULE = machine("oxygen_storage_module")
     val DECONSTRUCTOR = machine("deconstructor")
@@ -84,10 +92,10 @@ object CoreMachines : ContentModule("core_machines") {
         ArcLampBlock(Properties.of().strength(0.1f, 1.5f).sound(SoundType.METAL).lightLevel { 13 }.noOcclusion())
     }
 
-    val ALUMINUM_WIRE = block("aluminum_wire", Tab.MACHINES) { ConduitBlock("energy", 0.12f, wire()) }
-    val HEAVY_ALUMINUM_WIRE = block("heavy_aluminum_wire", Tab.MACHINES) { ConduitBlock("energy", 0.2f, wire()) }
-    val SWITCHABLE_ALUMINUM_WIRE = block("switchable_aluminum_wire", Tab.MACHINES) { ConduitBlock("energy", 0.12f, wire()) }
-    val SWITCHABLE_HEAVY_ALUMINUM_WIRE = block("switchable_heavy_aluminum_wire", Tab.MACHINES) { ConduitBlock("energy", 0.2f, wire()) }
+    val ALUMINUM_WIRE = block("aluminum_wire", Tab.MACHINES) { WireBlock(WireTier.ALUMINUM, false, wire()) }
+    val HEAVY_ALUMINUM_WIRE = block("heavy_aluminum_wire", Tab.MACHINES) { WireBlock(WireTier.HEAVY, false, wire()) }
+    val SWITCHABLE_ALUMINUM_WIRE = block("switchable_aluminum_wire", Tab.MACHINES) { WireBlock(WireTier.ALUMINUM, true, wire()) }
+    val SWITCHABLE_HEAVY_ALUMINUM_WIRE = block("switchable_heavy_aluminum_wire", Tab.MACHINES) { WireBlock(WireTier.HEAVY, true, wire()) }
     val FLUID_PIPE = block("fluid_pipe", Tab.MACHINES) { ConduitBlock("fluid", 0.15f, fluidPipe()) }
 
     val SEALABLE_ALUMINUM_WIRE = block("sealable_aluminum_wire", sealable(), Tab.MACHINES)
