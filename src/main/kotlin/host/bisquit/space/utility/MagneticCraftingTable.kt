@@ -221,6 +221,7 @@ class MagneticCraftingMenu(id: Int, val inventory: Inventory, val table: Magneti
         if (stack.count == original.count) return ItemStack.EMPTY
         if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
         slot.onTake(player, original.copyWithCount(original.count - stack.count))
+        if (index == 0 && !stack.isEmpty) player.drop(stack, false)
         return original
     }
 

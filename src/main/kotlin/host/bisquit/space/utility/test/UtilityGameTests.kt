@@ -48,6 +48,27 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object UtilityGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun partialShiftCraftKeepsEveryOutput(helper: GameTestHelper) {
+        helper.setBlock(POS, CoreMachines.MAGNETIC_CRAFTING_TABLE.get())
+        val table = helper.getBlockEntity<MagneticCraftingBlockEntity>(POS)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+        for (slot in 0 until 36) player.inventory.setItem(slot, ItemStack(Items.STONE, 64))
+        player.inventory.setItem(0, ItemStack(Items.OAK_PLANKS, 63))
+        table.grid.setItem(0, ItemStack(Items.OAK_LOG))
+        val menu = MagneticCraftingMenu(1, player.inventory, table)
+        helper.assertTrue(!menu.quickMoveStack(player, 0).isEmpty, "One plank must fit in the inventory")
+        val dropped = helper.level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity::class.java, player.boundingBox.inflate(2.0))
+            .filter { it.item.`is`(Items.OAK_PLANKS) }.sumOf { it.item.count }
+        helper.assertTrue(player.inventory.countItem(Items.OAK_PLANKS) == 64 && dropped == 3 && table.grid.isEmpty,
+            "Partial shift crafting must give one plank, drop three and consume exactly one log")
+        helper.assertTrue(menu.quickMoveStack(player, 0).isEmpty, "An exhausted recipe must not craft again")
+        menu.removed(player)
+        helper.succeed()
+    }
+
     private val POS = BlockPos(7, 2, 7)
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
