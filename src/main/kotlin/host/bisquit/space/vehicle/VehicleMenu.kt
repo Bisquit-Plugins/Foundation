@@ -35,7 +35,8 @@ class VehicleMenu(id: Int, inventory: Inventory, val vehicle: GroundVehicle) : A
         super.broadcastChanges()
     }
 
-    override fun stillValid(player: Player) = vehicle.isAlive && vehicle.distanceToSqr(player) <= 64.0
+    override fun stillValid(player: Player) = player.isAlive && vehicle.isAlive && vehicle.level() === player.level() &&
+        player.level().isLoaded(vehicle.blockPosition()) && vehicle.firstPassenger === player && vehicle.distanceToSqr(player) <= 64.0
 
     override fun quickMoveStack(player: Player, index: Int): ItemStack {
         val slot = slots.getOrNull(index) ?: return ItemStack.EMPTY
