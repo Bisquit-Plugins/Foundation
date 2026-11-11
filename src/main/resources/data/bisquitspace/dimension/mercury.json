@@ -1,0 +1,11 @@
+{
+  "type": "bisquitspace:mercury",
+  "generator": {
+    "type": "bisquitspace:surface_terrain",
+    "terrain": "bisquitspace:mercury",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "bisquitspace:mercury"
+    }
+  }
+}

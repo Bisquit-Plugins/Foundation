@@ -1,0 +1,11 @@
+{
+  "type": "bisquitspace:ganymede",
+  "generator": {
+    "type": "bisquitspace:surface_terrain",
+    "terrain": "bisquitspace:ganymede",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "bisquitspace:ganymede"
+    }
+  }
+}

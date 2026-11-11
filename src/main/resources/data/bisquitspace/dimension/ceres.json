@@ -1,0 +1,11 @@
+{
+  "type": "bisquitspace:ceres",
+  "generator": {
+    "type": "bisquitspace:surface_terrain",
+    "terrain": "bisquitspace:ceres",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "bisquitspace:ceres"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "bisquitspace:callisto",
+  "generator": {
+    "type": "bisquitspace:surface_terrain",
+    "terrain": "bisquitspace:callisto",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "bisquitspace:callisto"
+    }
+  }
+}

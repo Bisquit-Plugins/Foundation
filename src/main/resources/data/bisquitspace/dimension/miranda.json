@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:miranda",
+  "generator": {
+    "type": "bisquitspace:surface_terrain",
+    "terrain": "bisquitspace:miranda",
+    "biome_source": {
+      "type": "bisquitspace:zoomed_biomes",
+      "biomes": [
+        "bisquitspace:miranda",
+        "bisquitspace:miranda_low_plains",
+        "bisquitspace:miranda_mid_hills"
+      ],
+      "zooms": 5
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "carvers": {},
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 0,
+    "sky_color": 0,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "features": [
+    [],
+    [
+      "bisquitspace:miranda_lava_lake"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "bisquitspace:miranda_iron_ore",
+      "bisquitspace:miranda_dolomite_ore",
+      "bisquitspace:miranda_diamond_ore",
+      "bisquitspace:miranda_quartz_ore",
+      "bisquitspace:miranda_cobalt_ore",
+      "bisquitspace:miranda_nickel_ore",
+      "bisquitspace:miranda_stone_in_stone_2",
+      "bisquitspace:miranda_stone_in_stone_3",
+      "bisquitspace:miranda_stone_3_in_stone"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.5
+}

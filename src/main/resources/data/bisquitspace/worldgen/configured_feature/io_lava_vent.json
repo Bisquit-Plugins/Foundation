@@ -1,0 +1,8 @@
+{
+  "type": "bisquitspace:lava_vent",
+  "config": {
+    "ground": "bisquitspace:io_ash",
+    "vent": "bisquitspace:io_lava_geyser",
+    "fluid": "minecraft:lava"
+  }
+}

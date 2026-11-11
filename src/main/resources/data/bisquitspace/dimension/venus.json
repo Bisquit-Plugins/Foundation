@@ -1,0 +1,16 @@
+{
+  "type": "bisquitspace:venus",
+  "generator": {
+    "type": "bisquitspace:surface_terrain",
+    "terrain": "bisquitspace:venus",
+    "biome_source": {
+      "type": "bisquitspace:zoomed_biomes",
+      "biomes": [
+        "bisquitspace:venus_flat",
+        "bisquitspace:venus_mountain",
+        "bisquitspace:venus_valley"
+      ],
+      "zooms": 4
+    }
+  }
+}
