@@ -1,0 +1,103 @@
+package host.bisquit.space.world.settlement
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.block.FacingBlock
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.core.HolderLookup
+import net.minecraft.core.NonNullList
+import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.chat.Component
+import net.minecraft.resources.ResourceKey
+import net.minecraft.util.RandomSource
+import net.minecraft.world.ContainerHelper
+import net.minecraft.world.Containers
+import net.minecraft.world.InteractionResult
+import net.minecraft.world.WorldlyContainer
+import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.inventory.Slot
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.EntityBlock
+import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
+import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.material.MapColor
+import net.minecraft.world.phys.BlockHitResult
+
+class CrashedProbeBlock : FacingBlock(Properties.of().mapColor(MapColor.METAL).strength(4.5f, 0.5f)
+    .sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()), EntityBlock {
+    override fun newBlockEntity(pos: BlockPos, state: BlockState) = CrashedProbeBlockEntity(pos, state)
+    override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
+        if (!level.isClientSide) (level.getBlockEntity(pos) as? CrashedProbeBlockEntity)?.let(player::openMenu)
+        return InteractionResult.sidedSuccess(level.isClientSide)
+    }
+    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, replacement: BlockState, moving: Boolean) {
+        if (!state.`is`(replacement.block)) {
+            val probe = level.getBlockEntity(pos) as? CrashedProbeBlockEntity
+            if (probe != null) {
+                Containers.dropContents(level, pos, probe)
+                if (probe.dropCore && !level.isClientSide)
+                    popResource(level, pos, ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("radioisotope_core"))))
+            }
+        }
+        super.onRemove(state, level, pos, replacement, moving)
+    }
+    override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
+        for ((x, y, z) in listOf(Triple(0.65, 1.0, 0.9), Triple(0.2, 1.0, 0.2), Triple(1.0, 0.25, 0.5)))
+            level.addParticle(ParticleTypes.SMOKE, pos.x + x, pos.y + y, pos.z + z, 0.0, 0.0, 0.0)
+    }
+}
+
+class CrashedProbeBlockEntity(pos: BlockPos, state: BlockState) : RandomizableContainerBlockEntity(Settlements.PROBE.get(), pos, state), WorldlyContainer {
+    private var contents = NonNullList.withSize(6, ItemStack.EMPTY)
+    var dropCore = false
+    override fun getContainerSize() = 6
+    override fun getDefaultName() = Component.translatable("container.bisquitspace.crashed_probe")
+    override fun getItems() = contents
+    override fun setItems(items: NonNullList<ItemStack>) { contents = items }
+    override fun createMenu(id: Int, inventory: Inventory) = CrashedProbeMenu(id, inventory, this)
+    override fun getSlotsForFace(side: Direction) = intArrayOf()
+    override fun canPlaceItemThroughFace(slot: Int, stack: ItemStack, side: Direction?) = false
+    override fun canTakeItemThroughFace(slot: Int, stack: ItemStack, side: Direction) = false
+    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.saveAdditional(tag, registries)
+        tag.putBoolean("DropCore", dropCore)
+        if (!trySaveLootTable(tag)) ContainerHelper.saveAllItems(tag, contents, registries)
+    }
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.loadAdditional(tag, registries)
+        dropCore = tag.getBoolean("DropCore")
+        contents = NonNullList.withSize(6, ItemStack.EMPTY)
+        if (!tryLoadLootTable(tag)) ContainerHelper.loadAllItems(tag, contents, registries)
+    }
+    companion object { val LOOT = ResourceKey.create(Registries.LOOT_TABLE, BisquitSpace.id("chests/crashed_probe")) }
+}
+
+class CrashedProbeMenu(id: Int, inventory: Inventory, private val container: net.minecraft.world.Container = net.minecraft.world.SimpleContainer(6)) :
+    AbstractContainerMenu(Settlements.PROBE_MENU.get(), id) {
+    init {
+        checkContainerSize(container, 6)
+        container.startOpen(inventory.player)
+        for (i in 0..5) addSlot(Slot(container, i, 35 + i * 18, 18))
+        for (row in 0..2) for (column in 0..8) addSlot(Slot(inventory, column + row * 9 + 9, 8 + column * 18, 52 + row * 18))
+        for (i in 0..8) addSlot(Slot(inventory, i, 8 + i * 18, 110))
+    }
+    override fun stillValid(player: Player) = container.stillValid(player)
+    override fun removed(player: Player) { super.removed(player); container.stopOpen(player) }
+    override fun quickMoveStack(player: Player, index: Int): ItemStack {
+        val slot = slots[index]
+        if (!slot.hasItem()) return ItemStack.EMPTY
+        val stack = slot.item
+        val copy = stack.copy()
+        if (!(if (index < 6) moveItemStackTo(stack, 6, 42, true) else moveItemStackTo(stack, 0, 6, false))) return ItemStack.EMPTY
+        if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
+        slot.onTake(player, stack)
+        return copy
+    }
+}

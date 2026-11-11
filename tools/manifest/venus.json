@@ -160,11 +160,7 @@
       "source": "galacticraftplanets:crashed_probe",
       "meta": 0,
       "class": "BlockCrashedProbe",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "venus_scorched_rock",

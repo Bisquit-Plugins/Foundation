@@ -1,0 +1,7 @@
+{
+  "type": "bisquitspace:moon_village",
+  "biomes": "#bisquitspace:has_structure/moon_village",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}
