@@ -37,10 +37,10 @@ internal class ChecklistScreen(initial: ChecklistState) : Screen(Component.trans
         }
         page = page.coerceIn(pages.indices)
         val left = (width - 192) / 2
-        y = 25
+        var rowY = 25
         pages[page].forEach { row ->
             val height = font.split(row.text, 100).size * font.lineHeight
-            addRenderableWidget(object : AbstractButton(left + 34 + row.indent, y, 112, height, row.text) {
+            addRenderableWidget(object : AbstractButton(left + 34 + row.indent, rowY, 112, height, row.text) {
                 override fun onPress() {
                     val selected = row.key !in checked
                     (listOf(row.key) + row.children).forEach { if (selected) checked.add(it) else checked.remove(it) }
@@ -53,7 +53,7 @@ internal class ChecklistScreen(initial: ChecklistState) : Screen(Component.trans
                 }
                 override fun updateWidgetNarration(output: NarrationElementOutput) { defaultButtonNarrationText(output) }
             })
-            y += height + font.lineHeight / 2
+            rowY += height + font.lineHeight / 2
         }
         if (page > 0) addRenderableWidget(PageArrow(left + 38, false) { page--; rebuildWidgets() })
         if (page < pages.lastIndex) addRenderableWidget(PageArrow(left + 120, true) { page++; rebuildWidgets() })

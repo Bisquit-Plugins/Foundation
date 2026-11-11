@@ -1,0 +1,224 @@
+# More screens: every NASA workbench page, telepad, miner base, crashed probe, parachest, rocket and vehicle
+# inventories with their HUDs, slimeling and astro wolf screens, alien villager trades.
+guiscale 6
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server execute in bisquitspace:moon run forceload add 0 0 15 15
+wait 20
+server execute in bisquitspace:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
+server execute in bisquitspace:moon run fill 0 151 0 15 160 15 minecraft:air
+server execute in bisquitspace:moon run tp @s 4.5 151 3.5 0 30
+settle
+chat clear
+schematics
+server item replace entity @s weapon.mainhand with bisquitspace:nasa_workbench
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot nasa_00 gui
+button 1
+wait 8
+shot nasa_01 gui
+button 1
+wait 8
+shot nasa_02 gui
+button 1
+wait 8
+shot nasa_03 gui
+button 1
+wait 8
+shot nasa_04 gui
+button 1
+wait 8
+shot nasa_05 gui
+button 1
+wait 8
+shot nasa_06 gui
+button 1
+wait 8
+shot nasa_07 gui
+button 1
+wait 8
+shot nasa_08 gui
+button 1
+wait 8
+shot nasa_09 gui
+button 1
+wait 8
+shot nasa_10 gui
+button 1
+wait 8
+shot nasa_11 gui
+button 1
+wait 8
+shot nasa_12 gui
+button 1
+wait 8
+shot nasa_13 gui
+button 1
+wait 8
+shot nasa_14 gui
+button 1
+wait 8
+shot nasa_15 gui
+button 1
+wait 8
+close
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:short_range_telepad
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot telepad gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server fill 4 151 6 5 152 7 bisquitspace:miner_base
+wait 4
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot miner_base gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server setblock 4 151 6 bisquitspace:venus_crashed_probe
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot crashed_probe gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server setblock 4 151 6 bisquitspace:parachest
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot parachest gui
+close
+wait 2
+server fill 0 151 5 9 156 12 minecraft:air
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+server summon bisquitspace:rocket 4.5 151 6.5 {Item:{id:"bisquitspace:tier_1_rocket",count:1}}
+wait 5
+server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+wait 10
+shot rocket_t1_hud
+press key.bisquitspace.rocket_inventory
+wait 8
+mouse 0 0
+shot rocket_t1_inventory gui
+close
+wait 2
+server ride @s dismount
+server kill @e[type=bisquitspace:rocket]
+server tp @s 4.5 151 3.5 0 30
+wait 5
+server summon bisquitspace:rocket 4.5 151 6.5 {Item:{id:"bisquitspace:cargo_rocket_18_slots",count:1}}
+wait 5
+server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+wait 10
+shot rocket_cargo_hud
+press key.bisquitspace.rocket_inventory
+wait 8
+mouse 0 0
+shot rocket_cargo_inventory gui
+close
+wait 2
+server ride @s dismount
+server kill @e[type=bisquitspace:rocket]
+server tp @s 4.5 151 3.5 0 30
+wait 5
+server summon bisquitspace:rocket 4.5 151 6.5 {Item:{id:"bisquitspace:rocket_tier_6",count:1}}
+wait 5
+server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+wait 10
+shot rocket_t6_hud
+press key.bisquitspace.rocket_inventory
+wait 8
+mouse 0 0
+shot rocket_t6_inventory gui
+close
+wait 2
+server ride @s dismount
+server kill @e[type=bisquitspace:rocket]
+server tp @s 4.5 151 3.5 0 30
+wait 5
+server summon bisquitspace:buggy 4.5 151 6.5
+wait 5
+server ride @s mount @e[type=bisquitspace:buggy,limit=1,sort=nearest]
+wait 10
+shot buggy_hud
+press key.bisquitspace.vehicle_inventory
+wait 8
+mouse 0 0
+shot buggy_inventory gui
+close
+wait 2
+server ride @s dismount
+server kill @e[type=bisquitspace:buggy]
+server tp @s 4.5 151 3.5 0 30
+wait 5
+server summon bisquitspace:mars_rover 4.5 151 6.5
+wait 5
+server ride @s mount @e[type=bisquitspace:mars_rover,limit=1,sort=nearest]
+wait 10
+shot mars_rover_hud
+press key.bisquitspace.vehicle_inventory
+wait 8
+mouse 0 0
+shot mars_rover_inventory gui
+close
+wait 2
+server ride @s dismount
+server kill @e[type=bisquitspace:mars_rover]
+server tp @s 4.5 151 3.5 0 30
+wait 5
+server summon bisquitspace:slimeling 4.5 151 6.5 {NoAI:1b,PersistenceRequired:1b}
+wait 5
+tame bisquitspace:slimeling
+wait 3
+useentity bisquitspace:slimeling
+wait 8
+mouse 0 0
+shot slimeling_screen
+close
+wait 2
+server kill @e[type=bisquitspace:slimeling]
+server summon bisquitspace:astro_wolf 4.5 151 6.5 {NoAI:1b,PersistenceRequired:1b}
+wait 5
+tame bisquitspace:astro_wolf
+wait 3
+hold key.sneak 20
+wait 3
+useentity bisquitspace:astro_wolf
+wait 8
+mouse 0 0
+shot astro_wolf_inventory gui
+close
+wait 25
+server kill @e[type=bisquitspace:astro_wolf]
+server summon bisquitspace:alien_villager 4.5 151 6.5 {NoAI:1b,PersistenceRequired:1b}
+wait 5
+useentity bisquitspace:alien_villager
+wait 10
+mouse 0 0
+shot alien_trades
+close
+wait 2
+quit

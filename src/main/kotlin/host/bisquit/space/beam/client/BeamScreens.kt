@@ -10,6 +10,8 @@ import host.bisquit.space.machine.client.GcCheckbox
 import host.bisquit.space.machine.client.MachineScreen
 import host.bisquit.space.machine.gui
 import host.bisquit.space.machine.client.guiTexture
+import net.minecraft.ChatFormatting
+import host.bisquit.space.beam.TelepadStatus
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.EditBox
@@ -50,11 +52,25 @@ internal class TelepadScreen(menu: MachineMenu<Telepad>, inventory: Inventory, t
     }
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
-        graphics.text(beamText("address"), 7, 22)
-        graphics.text(beamText("dest_address"), 7, 44)
-        graphics.text(machine.status(false), 7, 66)
-        graphics.text(machine.status(true), 7, 88)
+        graphics.centered(title, imageWidth / 2, 5)
+        graphics.text(playerInventoryTitle, 8, inventoryLabelY)
+        graphics.text(beamText("address").copy().append(":"), 7, 22)
+        graphics.text(beamText("dest_address").copy().append(":"), 7, 44)
+        val receiving = coloured(false)
+        val sending = coloured(true)
+        graphics.text(receiving, 7, 66)
+        if (receiving != sending) graphics.text(sending, 7, 88)
+    }
+
+    private fun coloured(sending: Boolean): Component {
+        val status = TelepadStatus.entries[if (sending) machine.targetStatus else machine.receivingStatus]
+        val color = when (status) {
+            TelepadStatus.VALID -> ChatFormatting.GREEN
+            TelepadStatus.DISABLED, TelepadStatus.TARGET_DISABLED -> ChatFormatting.GOLD
+            else -> ChatFormatting.RED
+        }
+        val text = if (sending && status == TelepadStatus.INVALID_ADDRESS) beamText("invalid_target_address") else machine.status(sending)
+        return text.copy().withStyle(color)
     }
 
     override fun keyPressed(key: Int, scan: Int, modifiers: Int): Boolean {

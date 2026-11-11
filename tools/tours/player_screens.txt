@@ -1,0 +1,98 @@
+# The player's own screens: gear and inventory tabs, creative tabs, pause screen and the space race editor, guide book,
+# checklist, main menu, celestial map browsing, display screen channels.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server time set 6000
+server execute in bisquitspace:moon run forceload add 0 0 15 15
+wait 20
+server execute in bisquitspace:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
+server execute in bisquitspace:moon run fill 0 151 0 15 160 15 minecraft:air
+server execute in bisquitspace:moon run tp @s 4.5 151 3.5 0 20
+settle
+chat clear
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:medium_oxygen_tank parachute=bisquitspace:red_parachute frequency_module=bisquitspace:frequency_module thermal_helmet=bisquitspace:thermal_padding_helmet thermal_chestplate=bisquitspace:thermal_padding_chestplate thermal_leggings=bisquitspace:thermal_padding_leggings thermal_boots=bisquitspace:thermal_padding_boots shield_controller=bisquitspace:shield_controller
+wait 10
+open gear
+wait 10
+mouse 0 0
+shot gear_screen
+close
+wait 3
+server gamemode survival
+wait 5
+open inventory
+wait 10
+mouse 0 0
+shot inventory_survival
+close
+server gamemode creative
+wait 5
+open creative
+wait 10
+mouse 0 0
+shot creative_first
+close
+wait 3
+open pause
+wait 10
+mouse 0 0
+shot pause
+close
+wait 3
+open guide
+wait 10
+mouse 0 0
+shot guide_0
+close
+wait 3
+server item replace entity @s weapon.mainhand with bisquitspace:prelaunch_checklist
+wait 3
+use
+wait 10
+mouse 0 0
+shot checklist
+close
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+open title
+wait 20
+mouse 0 0
+shot main_menu
+close
+wait 5
+open map
+wait 20
+mouse 0 0
+shot map_0
+scroll 266 166 3
+wait 10
+shot map_zoom
+scroll 266 166 -6
+wait 10
+shot map_zoomout
+close
+wait 3
+server setblock 4 152 7 bisquitspace:display_screen[facing=north]
+server setblock 4 151 7 minecraft:smooth_stone
+wait 5
+shot display_0
+use 4 152 7 north
+wait 15
+shot display_1
+use 4 152 7 north
+wait 15
+shot display_2
+use 4 152 7 north
+wait 15
+shot display_3
+use 4 152 7 north
+wait 15
+shot display_4
+use 4 152 7 north
+wait 15
+shot display_5
+use 4 152 7 north
+wait 15
+quit

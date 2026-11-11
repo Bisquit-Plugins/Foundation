@@ -18,6 +18,8 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.minecraft.client.tutorial.TutorialSteps
+import host.bisquit.space.crafting.SchematicPages
+import host.bisquit.space.crafting.UnlockedSchematics
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerGear
 import net.minecraft.commands.CommandSource
@@ -30,6 +32,7 @@ import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.InteractionHand
+import net.minecraft.world.entity.TamableAnimal
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.fml.ModList
@@ -45,10 +48,12 @@ import java.nio.file.Path
  * - `wait <ticks>`, `settle [max ticks]` (until the chunks around the player are drawn), `log <text>`, `state`, `quit`
  * - `server <command>` runs a command on the integrated server as the player, with operator rights; failures go to the log
  * - `gear <slot>=<item>|empty ...` fills the player's gear slots (`mask`, `left_tank`, ... as in [GearSlot])
+ * - `tame <type>` makes the player own the nearest such tamable animal; `schematics` unlocks every NASA workbench page
  * - `camera first|back|front`, `look <yaw> <pitch>`, `hud on|off`, `guiscale <n>`, `select <hotbar slot>`
  * - `use [x y z [face]]` right clicks what the crosshair is on, or that block; `useentity <type>` the nearest such entity
  * - `press <key mapping>` clicks a key mapping (`key.use`, `key.bisquitspace.celestial_map`), `hold <key mapping> <ticks>`
  * - `open gear|map|inventory|creative|guide|pause|title`, `close`
+ * - `button <id>` presses a menu button of the open container (as `handleInventoryButtonClick`)
  * - `click <x> <y> [button]`, `mouse <x> <y>`, `scroll <x> <y> <amount>` in GUI coordinates; `rclick` and `rmouse`
  *   take coordinates relative to the open container screen's top-left corner; `key <name>` (`e`, `escape`, `left`)
  *   and `type <text>` go to the open screen
@@ -124,6 +129,16 @@ internal object TourDriver {
                     gear[GearSlot.valueOf(slot.uppercase())] =
                         if (item == "empty") ItemStack.EMPTY else ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)))
                 }
+            }
+            "tame" -> onServer(minecraft) { _, serverPlayer ->
+                val type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(args[0]))
+                serverPlayer.serverLevel().getEntitiesOfClass(TamableAnimal::class.java, serverPlayer.boundingBox.inflate(16.0)) { it.type == type }
+                    .minByOrNull { it.distanceToSqr(serverPlayer) }?.tame(serverPlayer) ?: log.warn("tour: no {} to tame", args[0])
+            }
+            "schematics" -> onServer(minecraft) { _, serverPlayer -> SchematicPages.enabled.forEach { UnlockedSchematics.unlock(serverPlayer, it) } }
+            "button" -> {
+                val container = checkNotNull(screen as? AbstractContainerScreen<*>) { "no container screen open" }
+                checkNotNull(minecraft.gameMode).handleInventoryButtonClick(container.menu.containerId, args[0].toInt())
             }
             "camera" -> minecraft.options.cameraType = when (args[0]) {
                 "back" -> CameraType.THIRD_PERSON_BACK

@@ -1,0 +1,131 @@
+# Worn gear in third person, front and back: four gear sets, the space suits, jetpack and cobalt armor, gear on evolved
+# mobs. Then the space race manager from the pause screen.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server time set 6000
+server execute in bisquitspace:moon run forceload add 0 0 15 15
+wait 20
+server execute in bisquitspace:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
+server execute in bisquitspace:moon run fill 0 151 0 15 160 15 minecraft:air
+server execute in bisquitspace:moon run tp @s 7.5 151 7.5 180 0
+settle
+chat clear
+hud off
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:light_oxygen_tank right_tank=bisquitspace:light_oxygen_tank parachute=bisquitspace:parachute frequency_module=bisquitspace:frequency_module thermal_helmet=bisquitspace:thermal_padding_helmet thermal_chestplate=bisquitspace:thermal_padding_chestplate thermal_leggings=bisquitspace:thermal_padding_leggings thermal_boots=bisquitspace:thermal_padding_boots shield_controller=bisquitspace:shield_controller
+wait 10
+camera front
+wait 5
+shot gear_t1_front
+camera back
+wait 5
+shot gear_t1_back
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:medium_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank parachute=bisquitspace:red_parachute frequency_module=empty thermal_helmet=bisquitspace:isothermal_helmet thermal_chestplate=bisquitspace:isothermal_chestplate thermal_leggings=bisquitspace:isothermal_leggings thermal_boots=bisquitspace:isothermal_boots shield_controller=empty
+wait 10
+camera front
+wait 5
+shot gear_t2_front
+camera back
+wait 5
+shot gear_t2_back
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:oxygen_tank_4 right_tank=bisquitspace:oxygen_tank_5 parachute=bisquitspace:blue_parachute thermal_helmet=bisquitspace:thermal_helm_tier_3 thermal_chestplate=bisquitspace:thermal_chestplate_tier_3 thermal_leggings=bisquitspace:thermal_leggings_tier_3 thermal_boots=bisquitspace:thermal_boots_tier_3 shield_controller=bisquitspace:temp_shield_control
+wait 10
+camera front
+wait 5
+shot gear_t3_front
+camera back
+wait 5
+shot gear_t3_back
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:oxygen_tank_6 right_tank=bisquitspace:infinite_oxygen parachute=bisquitspace:yellow_parachute thermal_helmet=bisquitspace:thermal_helm_tier_4 thermal_chestplate=bisquitspace:thermal_chestplate_tier_4 thermal_leggings=bisquitspace:thermal_leggings_tier_4 thermal_boots=bisquitspace:thermal_boots_tier_4 shield_controller=empty
+wait 10
+camera front
+wait 5
+shot gear_t4_front
+camera back
+wait 5
+shot gear_t4_back
+gear left_tank=bisquitspace:oxygen_tank_epp_1 right_tank=empty parachute=bisquitspace:green_parachute mask=empty thermal_helmet=empty thermal_chestplate=empty thermal_leggings=empty thermal_boots=empty
+wait 10
+camera front
+wait 5
+shot gear_tanks_epp_front
+camera back
+wait 5
+shot gear_tanks_epp_back
+gear mask=empty gear=empty left_tank=empty right_tank=empty parachute=empty frequency_module=empty shield_controller=empty thermal_helmet=empty thermal_chestplate=empty thermal_leggings=empty thermal_boots=empty
+server item replace entity @s armor.head with bisquitspace:space_suit_head
+server item replace entity @s armor.chest with bisquitspace:space_suit_chest
+server item replace entity @s armor.legs with bisquitspace:space_suit_legs
+server item replace entity @s armor.feet with bisquitspace:space_suit_feet
+wait 10
+camera front
+wait 5
+shot armor_space_suit_front
+camera back
+wait 5
+shot armor_space_suit_back
+server item replace entity @s armor.head with bisquitspace:space_suit_light_head
+server item replace entity @s armor.chest with bisquitspace:space_suit_light_chest
+server item replace entity @s armor.legs with bisquitspace:space_suit_light_legs
+server item replace entity @s armor.feet with bisquitspace:space_suit_light_feet
+wait 10
+camera front
+wait 5
+shot armor_space_suit_light_front
+camera back
+wait 5
+shot armor_space_suit_light_back
+server item replace entity @s armor.head with minecraft:air
+server item replace entity @s armor.chest with bisquitspace:jetpack
+server item replace entity @s armor.legs with minecraft:air
+server item replace entity @s armor.feet with minecraft:air
+wait 10
+camera front
+wait 5
+shot armor_jetpack_front
+camera back
+wait 5
+shot armor_jetpack_back
+server item replace entity @s armor.head with bisquitspace:cobalt_helmet
+server item replace entity @s armor.chest with bisquitspace:cobalt_chest
+server item replace entity @s armor.legs with bisquitspace:cobalt_legs
+server item replace entity @s armor.feet with bisquitspace:cobalt_boots
+wait 10
+camera front
+wait 5
+shot armor_cobalt_front
+camera back
+wait 5
+shot armor_cobalt_back
+server item replace entity @s armor.head with minecraft:air
+server item replace entity @s armor.chest with minecraft:air
+server item replace entity @s armor.legs with minecraft:air
+server item replace entity @s armor.feet with minecraft:air
+camera first
+server tp @s 7.5 151 2.5 0 15
+wait 5
+server summon bisquitspace:evolved_zombie 2.5 151 7.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+server summon bisquitspace:evolved_skeleton 4.7 151 7.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+server summon bisquitspace:evolved_creeper 6.9 151 7.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+server summon bisquitspace:evolved_spider 9.1 151 7.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+server summon bisquitspace:evolved_enderman 11.3 151 7.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+server summon bisquitspace:evolved_witch 13.5 151 7.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+wait 20
+shot mobs_front
+server tp @s 7.5 151 12.5 180 15
+wait 10
+shot mobs_back
+server kill @e[type=!minecraft:player]
+wait 5
+hud on
+server tp @s 7.5 151 7.5 180 0
+wait 5
+open pause
+wait 10
+click 750 465
+wait 20
+mouse 0 0
+shot race_0
+wait 5
+quit
