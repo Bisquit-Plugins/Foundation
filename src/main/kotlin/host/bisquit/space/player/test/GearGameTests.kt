@@ -132,5 +132,28 @@ object GearGameTests {
         helper.succeed()
     }
 
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun installedTankModuleRechargesOnlyEquippedTanks(helper: GameTestHelper) {
+        val player = ServerPlayer(helper.level.server, helper.level,
+            GameProfile(UUID.randomUUID(), "tank-module-test"), ClientInformation.createDefault())
+        player.setPos(helper.absolutePos(net.minecraft.core.BlockPos(5, 2, 5)).center)
+        val tank = stack("oxygen_tank_5").apply {
+            damageValue = 100
+            set(host.bisquit.space.gsmachine.GsModification.MODULES.get(), listOf("epp"))
+        }
+        val ordinary = stack("oxygen_tank_6").apply { damageValue = 100 }
+        val carried = tank.copy()
+        val gear = host.bisquit.space.player.PlayerGear.inventory(player)
+        gear[GearSlot.LEFT_TANK] = tank
+        gear[GearSlot.RIGHT_TANK] = ordinary
+        player.inventory.add(carried)
+        player.tickCount = 10
+        host.bisquit.space.player.PlayerGear.rechargeModules(player)
+        helper.assertTrue(tank.damageValue == 100 - host.bisquit.space.admin.AdminConfig.oxygenRecharge.get(), "Installed EPP must replenish an equipped tank every ten ticks")
+        helper.assertTrue(ordinary.damageValue == 100 && carried.damageValue == 100, "Ordinary and unequipped tanks must not recharge")
+        helper.succeed()
+    }
+
     private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id)))
 }
