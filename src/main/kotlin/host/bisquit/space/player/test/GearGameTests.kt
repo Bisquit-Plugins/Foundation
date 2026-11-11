@@ -30,6 +30,27 @@ import java.util.UUID
 object GearGameTests {
     @GameTest(template = "empty")
     @JvmStatic
+    fun gearSnapshotsDoNotExposeTelemetryLinks(helper: GameTestHelper) {
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val gear = player.getData(PlayerFeature.gear)
+        val privateData = CompoundTag().apply { putLong("TelemetryPosition", 123456L); putString("TelemetryDimension", "bisquitspace:moon") }
+        gear[GearSlot.FREQUENCY_MODULE] = stack("frequency_module").apply {
+            set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(privateData))
+        }
+        val buffer = net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), helper.level.registryAccess())
+        try {
+            host.bisquit.space.player.GearPayload.CODEC.encode(buffer, host.bisquit.space.player.GearPayload.of(player))
+            val received = host.bisquit.space.player.GearPayload.CODEC.decode(buffer).stacks[GearSlot.FREQUENCY_MODULE.ordinal]
+            helper.assertTrue(received.`is`(gear[GearSlot.FREQUENCY_MODULE].item) &&
+                !received.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA), "Tracking players need the visible gear, not its private telemetry coordinates")
+            helper.assertTrue(gear[GearSlot.FREQUENCY_MODULE].get(net.minecraft.core.component.DataComponents.CUSTOM_DATA)?.copyTag() == privateData,
+                "Encoding must preserve the server's item and its link")
+        } finally { buffer.release() }
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
     fun maskSlotRules(helper: GameTestHelper) {
         val gear = GearInventory()
         val mask = stack("oxygen_mask")

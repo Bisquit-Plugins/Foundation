@@ -31,7 +31,11 @@ internal data class GearPayload(val player: UUID, val stacks: List<ItemStack>) :
 
             override fun encode(buffer: RegistryFriendlyByteBuf, value: GearPayload) {
                 UUIDUtil.STREAM_CODEC.encode(buffer, value.player)
-                GearSlot.entries.forEach { ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, value.stacks[it.ordinal]) }
+                GearSlot.entries.forEach {
+                    val visible = value.stacks[it.ordinal].copy()
+                    visible.remove(net.minecraft.core.component.DataComponents.CUSTOM_DATA)
+                    ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, visible)
+                }
             }
         }
 
