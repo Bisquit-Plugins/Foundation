@@ -134,11 +134,7 @@
       "source": "galacticraftplanets:mars_machine",
       "meta": 0,
       "class": "BlockMachineMars",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "cryogenic_chamber",
@@ -168,33 +164,21 @@
       "source": "galacticraftplanets:mars_machine_t2",
       "meta": 0,
       "class": "BlockMachineMarsT2",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "methane_synthesizer",
       "source": "galacticraftplanets:mars_machine_t2",
       "meta": 4,
       "class": "BlockMachineMarsT2",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "water_electrolyzer",
       "source": "galacticraftplanets:mars_machine_t2",
       "meta": 8,
       "class": "BlockMachineMarsT2",
-      "todo": [
-        "block_entity",
-        "menu",
-        "behavior"
-      ]
+      "todo": []
     },
     {
       "id": "mars_boss_spawner",
