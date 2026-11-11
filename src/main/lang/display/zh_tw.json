@@ -1,0 +1,16 @@
+{
+  "gui.bisquitspace.display.bpm": "心跳率",
+  "gui.bisquitspace.display.countdown": "倒計時",
+  "gui.bisquitspace.display.food": "食物",
+  "gui.bisquitspace.display.fuel": "燃料",
+  "gui.bisquitspace.display.health": "生命值",
+  "gui.bisquitspace.display.height": "高度",
+  "gui.bisquitspace.display.launched": "已發射",
+  "gui.bisquitspace.display.nolink": "無連接",
+  "gui.bisquitspace.display.on_launchpad": "發射平臺就绪",
+  "gui.bisquitspace.display.ouch": "嗷！！！！",
+  "gui.bisquitspace.display.oxygen": "氧氣",
+  "gui.bisquitspace.display.seconds": "秒",
+  "gui.bisquitspace.display.speed": "速度",
+  "gui.bisquitspace.display.velocity_unit": "米/秒"
+}

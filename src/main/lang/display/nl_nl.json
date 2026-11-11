@@ -1,0 +1,16 @@
+{
+  "gui.bisquitspace.display.bpm": "BPM",
+  "gui.bisquitspace.display.countdown": "Aftelling",
+  "gui.bisquitspace.display.food": "Voedsel",
+  "gui.bisquitspace.display.fuel": "Brandstof",
+  "gui.bisquitspace.display.health": "Gezondheid",
+  "gui.bisquitspace.display.height": "Hoogte",
+  "gui.bisquitspace.display.launched": "Gelanceerd",
+  "gui.bisquitspace.display.nolink": "Geen verbinding",
+  "gui.bisquitspace.display.on_launchpad": "Op lanceerplatform",
+  "gui.bisquitspace.display.ouch": "AU!!!!",
+  "gui.bisquitspace.display.oxygen": "Zuurstof",
+  "gui.bisquitspace.display.seconds": "s",
+  "gui.bisquitspace.display.speed": "Snelheid",
+  "gui.bisquitspace.display.velocity_unit": "m/s"
+}

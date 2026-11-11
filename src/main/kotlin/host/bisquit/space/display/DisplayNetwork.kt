@@ -1,0 +1,66 @@
+package host.bisquit.space.display
+
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.display.client.DisplayClient
+import io.netty.buffer.ByteBuf
+import net.minecraft.core.BlockPos
+import net.minecraft.network.FriendlyByteBuf
+import net.minecraft.network.codec.StreamCodec
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.level.ChunkPos
+import net.neoforged.fml.loading.FMLEnvironment
+import net.neoforged.neoforge.network.PacketDistributor
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
+
+/** RGB is 371,712 bytes, below ClientboundCustomPayloadPacket's 1,048,576-byte limit. */
+internal data class DisplayMapPayload(val dimension: ResourceLocation, val pos: BlockPos, val width: Int, val height: Int, val rgb: ByteArray) : CustomPacketPayload {
+    override fun type() = TYPE
+    companion object {
+        val TYPE = CustomPacketPayload.Type<DisplayMapPayload>(BisquitSpace.id("display_map"))
+        val CODEC: StreamCodec<FriendlyByteBuf, DisplayMapPayload> = StreamCodec.of(
+            { buffer, data ->
+                buffer.writeResourceLocation(data.dimension)
+                buffer.writeBlockPos(data.pos)
+                buffer.writeVarInt(data.width)
+                buffer.writeVarInt(data.height)
+                buffer.writeByteArray(data.rgb)
+            },
+            { buffer -> DisplayMapPayload(buffer.readResourceLocation(), buffer.readBlockPos(), buffer.readVarInt(), buffer.readVarInt(), buffer.readByteArray(DisplayMap.IMAGE_BYTES)) },
+        )
+    }
+}
+
+internal data class RequestDisplayMap(val pos: BlockPos) : CustomPacketPayload {
+    override fun type() = TYPE
+    companion object {
+        val TYPE = CustomPacketPayload.Type<RequestDisplayMap>(BisquitSpace.id("request_display_map"))
+        val CODEC: StreamCodec<ByteBuf, RequestDisplayMap> = BlockPos.STREAM_CODEC.map(::RequestDisplayMap, RequestDisplayMap::pos)
+    }
+}
+
+internal object DisplayNetwork {
+    fun register(event: RegisterPayloadHandlersEvent) {
+        val registrar = event.registrar("1")
+        registrar.playToClient(DisplayMapPayload.TYPE, DisplayMapPayload.CODEC) { payload, _ ->
+            if (FMLEnvironment.dist.isClient) DisplayClient.receive(payload)
+        }
+        registrar.playToServer(RequestDisplayMap.TYPE, RequestDisplayMap.CODEC) { payload, context ->
+            val player = context.player() as? ServerPlayer ?: return@playToServer
+            val level = player.serverLevel()
+            if (player !in level.chunkSource.chunkMap.getPlayers(ChunkPos(payload.pos), false)) return@playToServer
+            val screen = level.getBlockEntity(payload.pos) as? DisplayBlockEntity ?: return@playToServer
+            if (screen.isCorner && screen.channel == 1) sendMap(screen, player)
+        }
+    }
+
+    fun sendMap(screen: DisplayBlockEntity, player: ServerPlayer? = null) {
+        val level = screen.level as? ServerLevel ?: return
+        val pixels = screen.mapPixels ?: return
+        val payload = DisplayMapPayload(level.dimension().location(), screen.blockPos, screen.width, screen.height, DisplayMap.encode(pixels))
+        if (player == null) PacketDistributor.sendToPlayersTrackingChunk(level, ChunkPos(screen.blockPos), payload)
+        else PacketDistributor.sendToPlayer(player, payload)
+    }
+}

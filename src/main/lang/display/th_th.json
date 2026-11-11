@@ -1,0 +1,16 @@
+{
+  "gui.bisquitspace.display.bpm": "bpm",
+  "gui.bisquitspace.display.countdown": "นับถอยหลัง",
+  "gui.bisquitspace.display.food": "อาหาร",
+  "gui.bisquitspace.display.fuel": "เชื้อเพลิง",
+  "gui.bisquitspace.display.health": "พลังชีวิต",
+  "gui.bisquitspace.display.height": "ความสูง",
+  "gui.bisquitspace.display.launched": "ปล่อยจรวดแล้ว",
+  "gui.bisquitspace.display.nolink": "ไม่ได้เชื่อมต่อ",
+  "gui.bisquitspace.display.on_launchpad": "อยู่บนฐานปล่อย",
+  "gui.bisquitspace.display.ouch": "โอ้ย!!!!",
+  "gui.bisquitspace.display.oxygen": "ออกซิเจน",
+  "gui.bisquitspace.display.seconds": "วินาที",
+  "gui.bisquitspace.display.speed": "ความเร็ว",
+  "gui.bisquitspace.display.velocity_unit": "เมตร/วินาที"
+}

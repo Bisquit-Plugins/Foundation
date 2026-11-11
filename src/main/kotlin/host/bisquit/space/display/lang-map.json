@@ -1,0 +1,16 @@
+{
+  "gui.display.nolink": "gui.bisquitspace.display.nolink",
+  "gui.player.ouch": "gui.bisquitspace.display.ouch",
+  "gui.player.health": "gui.bisquitspace.display.health",
+  "gui.player.bpm": "gui.bisquitspace.display.bpm",
+  "gui.player.food": "gui.bisquitspace.display.food",
+  "gui.oxygen_storage.desc.1": "gui.bisquitspace.display.oxygen",
+  "gui.seconds": "gui.bisquitspace.display.seconds",
+  "gui.rocket.on_launchpad": "gui.bisquitspace.display.on_launchpad",
+  "gui.rocket.countdown": "gui.bisquitspace.display.countdown",
+  "gui.rocket.launched": "gui.bisquitspace.display.launched",
+  "gui.rocket.height": "gui.bisquitspace.display.height",
+  "gui.rocket.speed": "gui.bisquitspace.display.speed",
+  "gui.lander.velocityu": "gui.bisquitspace.display.velocity_unit",
+  "gui.message.fuel.name": "gui.bisquitspace.display.fuel"
+}

@@ -665,11 +665,7 @@
       "source": "galacticraftcore:view_screen",
       "meta": 0,
       "class": "BlockScreen",
-      "todo": [
-        "block_entity",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "spin_thruster",
