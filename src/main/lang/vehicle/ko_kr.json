@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "월면차",
+  "entity.bisquitspace.mars_rover": "화성 탐사차",
+  "key.bisquitspace.vehicle_inventory": "우주선 인벤토리 열기",
+  "key.categories.bisquitspace.vehicle": "갤럭티크래프트 아이템",
+  "vehicle.bisquitspace.accelerate": "가속",
+  "vehicle.bisquitspace.decelerate": "감속",
+  "vehicle.bisquitspace.fuel": "연료",
+  "vehicle.bisquitspace.fuel_tank.0": "연료 탱크.",
+  "vehicle.bisquitspace.fuel_tank.1": "연료 탱크를 채우기 위해서",
+  "vehicle.bisquitspace.full": "가득참",
+  "vehicle.bisquitspace.inventory": "인벤토리 / 연료",
+  "vehicle.bisquitspace.storage_space": "저장 용량",
+  "vehicle.bisquitspace.turn": "좌/우회전"
+}

@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "Boghei",
+  "entity.bisquitspace.mars_rover": "Rover martien",
+  "key.bisquitspace.vehicle_inventory": "Ouvrir l'inventaire du vaisseau spatial",
+  "key.categories.bisquitspace.vehicle": "Objets de Galacticraft",
+  "vehicle.bisquitspace.accelerate": "Accélérer",
+  "vehicle.bisquitspace.decelerate": "Ralentir",
+  "vehicle.bisquitspace.fuel": "Carburant",
+  "vehicle.bisquitspace.fuel_tank.0": "Réservoir de carburant, requiert",
+  "vehicle.bisquitspace.fuel_tank.1": "un chargeur à carburant",
+  "vehicle.bisquitspace.full": "Plein",
+  "vehicle.bisquitspace.inventory": "Inventaire / Carburant",
+  "vehicle.bisquitspace.storage_space": "Espace de stockage",
+  "vehicle.bisquitspace.turn": "Tournez à gauche-doite"
+}

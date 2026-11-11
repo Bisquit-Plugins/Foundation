@@ -156,10 +156,10 @@ object CoreItems : ContentModule("core_items") {
     val TIER_1_ROCKET_36_CARGO = item("tier_1_rocket_36_cargo", properties().stacksTo(1), Tab.GEAR)
     val TIER_1_ROCKET_54_CARGO = item("tier_1_rocket_54_cargo", properties().stacksTo(1), Tab.GEAR)
     val PREFUELED_TIER_1_ROCKET = item("prefueled_tier_1_rocket", properties().stacksTo(1), Tab.GEAR)
-    val BUGGY = item("buggy", properties().stacksTo(1), Tab.GEAR)
-    val BUGGY_18_CARGO = item("buggy_18_cargo", properties().stacksTo(1), Tab.GEAR)
-    val BUGGY_36_CARGO = item("buggy_36_cargo", properties().stacksTo(1), Tab.GEAR)
-    val BUGGY_54_CARGO = item("buggy_54_cargo", properties().stacksTo(1), Tab.GEAR)
+    val BUGGY = item("buggy", Tab.GEAR) { host.bisquit.space.vehicle.VehicleItem(properties().stacksTo(1), host.bisquit.space.vehicle.VehicleKind.BUGGY, 0) }
+    val BUGGY_18_CARGO = item("buggy_18_cargo", Tab.GEAR) { host.bisquit.space.vehicle.VehicleItem(properties().stacksTo(1), host.bisquit.space.vehicle.VehicleKind.BUGGY, 1) }
+    val BUGGY_36_CARGO = item("buggy_36_cargo", Tab.GEAR) { host.bisquit.space.vehicle.VehicleItem(properties().stacksTo(1), host.bisquit.space.vehicle.VehicleKind.BUGGY, 2) }
+    val BUGGY_54_CARGO = item("buggy_54_cargo", Tab.GEAR) { host.bisquit.space.vehicle.VehicleItem(properties().stacksTo(1), host.bisquit.space.vehicle.VehicleKind.BUGGY, 3) }
     val PARACHUTE = item("parachute", properties().stacksTo(1), Tab.GEAR)
     val BLACK_PARACHUTE = item("black_parachute", properties().stacksTo(1), Tab.GEAR)
     val LIGHT_BLUE_PARACHUTE = item("light_blue_parachute", properties().stacksTo(1), Tab.GEAR)

@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "Bugina",
+  "entity.bisquitspace.mars_rover": "Marsovské vozítko",
+  "key.bisquitspace.vehicle_inventory": "Otevření inventáře",
+  "key.categories.bisquitspace.vehicle": "Galacticraft Předměty",
+  "vehicle.bisquitspace.accelerate": "Zrychlení",
+  "vehicle.bisquitspace.decelerate": "Zpomelení",
+  "vehicle.bisquitspace.fuel": "Palivo",
+  "vehicle.bisquitspace.fuel_tank.0": "Palivová nádrž. Vyžaduje",
+  "vehicle.bisquitspace.fuel_tank.1": "palivové čerpadlo.",
+  "vehicle.bisquitspace.full": "plný",
+  "vehicle.bisquitspace.inventory": "Inventář / Palivo",
+  "vehicle.bisquitspace.storage_space": "Nákladový prostor",
+  "vehicle.bisquitspace.turn": "Zatáčení vlevo-vpravo"
+}

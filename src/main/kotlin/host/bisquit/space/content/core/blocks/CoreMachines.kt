@@ -74,7 +74,7 @@ object CoreMachines : ContentModule("core_machines") {
     }
     val LANDING_PAD = block("landing_pad", Tab.MACHINES) { ShapedBlock(metal(1f, 6f), Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0)) }.pickaxe()
     val BUGGY_FUELING_PAD = block("buggy_fueling_pad", Tab.MACHINES) {
-        ShapedBlock(metal(1f, 6f), Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0))
+        host.bisquit.space.vehicle.BuggyFuelingPad(metal(1f, 6f))
     }.pickaxe()
     val AIR_LOCK_FRAME = block("air_lock_frame", metal(1f, 1.5f), Tab.MACHINES).pickaxe()
     val AIR_LOCK_CONTROLLER = block("air_lock_controller", metal(1f, 1.5f), Tab.MACHINES).pickaxe()

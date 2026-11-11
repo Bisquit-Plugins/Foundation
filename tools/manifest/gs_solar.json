@@ -799,11 +799,7 @@
       "source": "galaxyspace:mars_rover",
       "meta": 0,
       "class": "ItemMarsRover",
-      "todo": [
-        "entity",
-        "behavior",
-        "renderer"
-      ]
+      "todo": []
     }
   ]
 }

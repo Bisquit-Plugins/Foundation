@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "Månbil",
+  "entity.bisquitspace.mars_rover": "Marsbil",
+  "key.bisquitspace.vehicle_inventory": "Öppna rymdskeppsbagage",
+  "key.categories.bisquitspace.vehicle": "Galacticraft: Föremål",
+  "vehicle.bisquitspace.accelerate": "Gasa",
+  "vehicle.bisquitspace.decelerate": "Backa",
+  "vehicle.bisquitspace.fuel": "Mängd",
+  "vehicle.bisquitspace.fuel_tank.0": "Bränsletank. Fylls",
+  "vehicle.bisquitspace.fuel_tank.1": "med en bränslepump",
+  "vehicle.bisquitspace.full": "full",
+  "vehicle.bisquitspace.inventory": "Koffert",
+  "vehicle.bisquitspace.storage_space": "Lastutrymme",
+  "vehicle.bisquitspace.turn": "Styr höger-vänster"
+}

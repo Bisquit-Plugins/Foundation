@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "บั๊กกี้",
+  "entity.bisquitspace.mars_rover": "รถสำรวจดาวอังคาร",
+  "key.bisquitspace.vehicle_inventory": "เปิดช่องเก็บของยานอวกาศ",
+  "key.categories.bisquitspace.vehicle": "ไอเท็มกาแลคติคคราฟต์",
+  "vehicle.bisquitspace.accelerate": "เพิ่มความเร็ว",
+  "vehicle.bisquitspace.decelerate": "ลดความเร็ว",
+  "vehicle.bisquitspace.fuel": "เชื้อเพลิง",
+  "vehicle.bisquitspace.fuel_tank.0": "ถังเชื้อเพลิงต้องการ",
+  "vehicle.bisquitspace.fuel_tank.1": "เครื่องเติมเชื้อเพลิง",
+  "vehicle.bisquitspace.full": "เต็ม",
+  "vehicle.bisquitspace.inventory": "ช่องเก็บของ / เชื้อเพลิง",
+  "vehicle.bisquitspace.storage_space": "พื้นที่เก็บของ",
+  "vehicle.bisquitspace.turn": "ไปทางซ้าย-ขวา"
+}

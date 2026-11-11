@@ -680,44 +680,28 @@
       "source": "galacticraftcore:buggy",
       "meta": 0,
       "class": "ItemBuggy",
-      "todo": [
-        "behavior",
-        "entity",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "buggy_18_cargo",
       "source": "galacticraftcore:buggy",
       "meta": 1,
       "class": "ItemBuggy",
-      "todo": [
-        "behavior",
-        "entity",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "buggy_36_cargo",
       "source": "galacticraftcore:buggy",
       "meta": 2,
       "class": "ItemBuggy",
-      "todo": [
-        "behavior",
-        "entity",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "buggy_54_cargo",
       "source": "galacticraftcore:buggy",
       "meta": 3,
       "class": "ItemBuggy",
-      "todo": [
-        "behavior",
-        "entity",
-        "renderer"
-      ]
+      "todo": []
     },
     {
       "id": "flag",

@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "Buggy",
+  "entity.bisquitspace.mars_rover": "Rover de Marte",
+  "key.bisquitspace.vehicle_inventory": "Abrir inventario del cohete",
+  "key.categories.bisquitspace.vehicle": "Objetos de Galacticraft",
+  "vehicle.bisquitspace.accelerate": "Acelerar",
+  "vehicle.bisquitspace.decelerate": "Frenar",
+  "vehicle.bisquitspace.fuel": "Combustible",
+  "vehicle.bisquitspace.fuel_tank.0": "Tanque de combustible. Requiere",
+  "vehicle.bisquitspace.fuel_tank.1": "cargador de combustible para llenarlo",
+  "vehicle.bisquitspace.full": "lleno",
+  "vehicle.bisquitspace.inventory": "Inventorio / Combustible",
+  "vehicle.bisquitspace.storage_space": "Espacio de almacenamiento",
+  "vehicle.bisquitspace.turn": "Girar izquierda-derecha"
+}

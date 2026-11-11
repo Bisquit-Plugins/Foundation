@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "Rover",
+  "entity.bisquitspace.mars_rover": "Marsov rover",
+  "key.bisquitspace.vehicle_inventory": "Otvori Raketski Inventar",
+  "key.categories.bisquitspace.vehicle": "Galacticraft Stvari",
+  "vehicle.bisquitspace.accelerate": "Ubrzanje",
+  "vehicle.bisquitspace.decelerate": "Usporavanje",
+  "vehicle.bisquitspace.fuel": "Gorivo",
+  "vehicle.bisquitspace.fuel_tank.0": "Spremnik Goriva. Treba",
+  "vehicle.bisquitspace.fuel_tank.1": "Utovarivač goriva za punjenje",
+  "vehicle.bisquitspace.full": "puno",
+  "vehicle.bisquitspace.inventory": "Inventar / Gorivo",
+  "vehicle.bisquitspace.storage_space": "Mjesto",
+  "vehicle.bisquitspace.turn": "Skreni lijevo-desno"
+}

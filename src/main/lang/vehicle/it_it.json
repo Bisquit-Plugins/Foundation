@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "Rover",
+  "entity.bisquitspace.mars_rover": "Rover marziano",
+  "key.bisquitspace.vehicle_inventory": "Apri l'inventario del razzo",
+  "key.categories.bisquitspace.vehicle": "Oggetti della Galacticraft",
+  "vehicle.bisquitspace.accelerate": "Accelera",
+  "vehicle.bisquitspace.decelerate": "Decelera",
+  "vehicle.bisquitspace.fuel": "Benzina",
+  "vehicle.bisquitspace.fuel_tank.0": "Tanica di benzina. Richiede",
+  "vehicle.bisquitspace.fuel_tank.1": "il caricatore di benzina",
+  "vehicle.bisquitspace.full": "pieno",
+  "vehicle.bisquitspace.inventory": "Inventario / Benzina",
+  "vehicle.bisquitspace.storage_space": "Spazio dell'inventario",
+  "vehicle.bisquitspace.turn": "Gira a destra-sinistra"
+}

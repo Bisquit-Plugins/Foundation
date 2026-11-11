@@ -1,0 +1,15 @@
+{
+  "entity.bisquitspace.buggy": "星球車",
+  "entity.bisquitspace.mars_rover": "火星車",
+  "key.bisquitspace.vehicle_inventory": "打開飛船倉庫",
+  "key.categories.bisquitspace.vehicle": "星系——物品",
+  "vehicle.bisquitspace.accelerate": "加速",
+  "vehicle.bisquitspace.decelerate": "減速",
+  "vehicle.bisquitspace.fuel": "燃料",
+  "vehicle.bisquitspace.fuel_tank.0": "燃料箱。需要",
+  "vehicle.bisquitspace.fuel_tank.1": "燃料裝載器將燃料",
+  "vehicle.bisquitspace.full": "滿",
+  "vehicle.bisquitspace.inventory": "物品欄/燃料",
+  "vehicle.bisquitspace.storage_space": "存儲空間",
+  "vehicle.bisquitspace.turn": "左轉-右轉"
+}
