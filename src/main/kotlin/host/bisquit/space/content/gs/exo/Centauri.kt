@@ -1,6 +1,9 @@
 package host.bisquit.space.content.gs.exo
 
+import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.registry.ContentModule
+import net.minecraft.core.registries.BuiltInRegistries
+import java.util.function.Supplier
 import net.minecraft.world.level.block.Block
 import host.bisquit.space.core.registry.BlockEntry
 import host.bisquit.space.core.registry.ToolLevel
@@ -36,7 +39,8 @@ object Centauri : ContentModule("gs_exo_centauri") {
         ExoGrassBlock(MUD, TALLGRASS_2, null, Properties.of().mapColor(MapColor.GRASS).strength(0.8f).sound(SoundType.GRAVEL).randomTicks())
     }.shovel().dropsOther(MUD)
     private val soil = soilOf(GRASS)
-    val TALLGRASS = block("proxima_b_tallgrass") { ExoPlantBlock(soil, plantProperties().replaceable()) }.dropsNothing()
+    private val grassSoil = soilOf(GRASS, Supplier { BuiltInRegistries.BLOCK.get(BisquitSpace.id("proxima_b_surface")) })
+    val TALLGRASS = block("proxima_b_tallgrass") { ExoPlantBlock(grassSoil, plantProperties().replaceable()) }.dropsNothing()
     val TALLGRASS_2: BlockEntry<ExoPlantBlock> = block("proxima_b_tallgrass_2") { ExoPlantBlock(soil, plantProperties().replaceable()) }.dropsNothing()
 
     private fun terrain(name: String) = block("proxima_b_$name", rockProperties(3f, 3f)).pickaxe(ToolLevel.IRON)

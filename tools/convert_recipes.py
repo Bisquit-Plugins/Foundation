@@ -81,8 +81,10 @@ def content_entries():
         if path == MANIFEST:
             continue
         data = json.loads(path.read_text())
-        yield from data.get('blocks', [])
-        yield from data.get('items', [])
+        for kind in ('blocks', 'items'):
+            entries = data.get(kind, [])
+            if isinstance(entries, list):
+                yield from entries
 
 
 def registry_symbols():

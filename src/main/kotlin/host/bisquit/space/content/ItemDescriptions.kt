@@ -15,7 +15,7 @@ fun Item.Properties.description(vararg keys: String, color: ChatFormatting = Cha
 }
 
 /** Oxygen tanks use damage as their fill gauge and must never be repaired or enchanted. */
-class OxygenTankItem(properties: Properties) : Item(properties.setNoRepair()) {
+open class OxygenTankItem(properties: Properties) : Item(properties.setNoRepair()) {
     override fun isEnchantable(stack: ItemStack) = false
 
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {

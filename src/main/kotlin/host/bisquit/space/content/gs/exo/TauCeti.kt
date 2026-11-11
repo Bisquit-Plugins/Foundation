@@ -13,21 +13,21 @@ object TauCeti : ContentModule("gs_exo_tau_ceti") {
     val GRASS = block("tauceti_f_grass", Properties.of().mapColor(MapColor.GRASS).strength(0f).sound(SoundType.GRAVEL)).shovel()
     val STONE = block("tauceti_f_stone", rockProperties(0f)).pickaxe()
 
-    private val soil = soilOf(GRASS, DIRT)
-    private val algaeStem: Soil = { soil(it) || it.`is`(ALGAE_BASE.get()) || it.`is`(ALGAE.get()) }
+    private val seabed = soilOf(GRASS, DIRT, STONE)
+    private val algaeStem: Soil = { seabed(it) || it.`is`(ALGAE_BASE.get()) || it.`is`(ALGAE.get()) }
 
     val RED_ALGAE = waterPlant("red_algae")
     val ALGAE_BASE: BlockEntry<WaterPlantBlock> = waterPlant("algae_base")
     val ALGAE: BlockEntry<WaterPlantBlock> = waterPlant("algae", algaeStem)
     val ALGAE_TOP = waterPlant("algae_top", algaeStem)
     val SLIME_ALGAE_BASE: BlockEntry<WaterPlantBlock> = waterPlant("slime_algae_base")
-    val SLIME_ALGAE_TOP = waterPlant("slime_algae_top") { soil(it) || it.`is`(SLIME_ALGAE_BASE.get()) }
+    val SLIME_ALGAE_TOP = waterPlant("slime_algae_top") { seabed(it) || it.`is`(SLIME_ALGAE_BASE.get()) }
     val THICK_ALGAE = waterPlant("thick_algae")
     val SMALL_KELP = waterPlant("small_kelp")
 
     val CORALS = listOf("brain", "bubble", "fire", "horn", "tube").flatMap { listOf(waterPlant("${it}_coral"), waterPlant("${it}_coral_fan")) } +
         waterPlant("sponge_coral")
 
-    private fun waterPlant(name: String, soil: (BlockState) -> Boolean = this.soil) =
+    private fun waterPlant(name: String, soil: (BlockState) -> Boolean = seabed) =
         block("tauceti_f_$name") { WaterPlantBlock(soil, plantProperties()) }.dropsNothing()
 }

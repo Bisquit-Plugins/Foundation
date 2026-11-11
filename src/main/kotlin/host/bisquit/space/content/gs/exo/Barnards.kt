@@ -90,7 +90,7 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val LEAVES_BALLS = block("barnarda_c_leaves_balls") { ExoPlantBlock(soil, plantProperties().replaceable().lightLevel { 8 }, hanging = true) }
         .drops(chanceDrop(Items.GLOWSTONE_DUST, 0.8f))
     val GLOW_PLANTS = (1..4).map { plant("barnarda_c_glow_plant_$it", light = 5) }
-    val DESERT_FLOWER = block("barnarda_c_desert_flower", blockItem = ::DoubleHighBlockItem) { ExoDoublePlantBlock(soil, plantProperties().replaceable(), 0.5f) }
+    val DESERT_FLOWER = block("barnarda_c_desert_flower", blockItem = ::DoubleHighBlockItem) { ExoDoublePlantBlock(soilOf(GRASS, DIRT, SAND), plantProperties().replaceable(), 0.5f) }
         .dropsNothing()
     val YELLOW_GRASS = block("barnarda_c_yellow_grass", blockItem = ::DoubleHighBlockItem) { ExoDoublePlantBlock(soil, plantProperties().replaceable()) }.dropsNothing()
 
