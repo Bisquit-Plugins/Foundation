@@ -680,6 +680,207 @@
       },
       "result": "fixed",
       "cause": "Wrong noise constructor draw order; modern point noise replaced the 1.12 2D depth path and cached Y-cell gradients. Restore exact floor frequency and unsalted biome layers with final Voronoi zoom. Surface generator also used a salted world seed."
+    },
+    {
+      "body": "mars",
+      "old_provider": "WorldProviderMars_WE",
+      "method": "column",
+      "before": {
+        "samples": 12288,
+        "old": {
+          "mean": 111.79280598958333,
+          "min": 77,
+          "max": 177,
+          "quartiles": [
+            94.0,
+            103.0,
+            137.0
+          ],
+          "p95": 143.0,
+          "slopes": {
+            "mean": 2.0443121693121693,
+            "min": 0,
+            "max": 22,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 8.0
+          },
+          "biomes": {
+            "mars_high_plains": 0.4047037760416667,
+            "mars_highlands": 0.018961588541666668,
+            "mars_mountains": 0.3600260416666667,
+            "mars_plains": 0.21630859375
+          }
+        },
+        "new": {
+          "mean": 113.65804036458333,
+          "min": 75,
+          "max": 158,
+          "quartiles": [
+            96.0,
+            104.0,
+            139.0
+          ],
+          "p95": 143.0,
+          "slopes": {
+            "mean": 1.925553902116402,
+            "min": 0,
+            "max": 20,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 8.0
+          },
+          "biomes": {
+            "mars_high_plains": 0.4156901041666667,
+            "mars_highlands": 0.002197265625,
+            "mars_mountains": 0.4158528645833333,
+            "mars_plains": 0.166259765625
+          }
+        },
+        "mean_absolute_difference": 25.754720052083332,
+        "largest_difference": 76,
+        "differing_columns": 11964,
+        "biome_agreement": 0.3499348958333333,
+        "largest_biome_share_difference": 0.05582682291666663
+      },
+      "after": {
+        "samples": 12288,
+        "old": {
+          "mean": 111.79280598958333,
+          "min": 77,
+          "max": 177,
+          "quartiles": [
+            94.0,
+            103.0,
+            137.0
+          ],
+          "p95": 143.0,
+          "slopes": {
+            "mean": 2.0443121693121693,
+            "min": 0,
+            "max": 22,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 8.0
+          },
+          "biomes": {
+            "mars_high_plains": 0.4047037760416667,
+            "mars_highlands": 0.018961588541666668,
+            "mars_mountains": 0.3600260416666667,
+            "mars_plains": 0.21630859375
+          }
+        },
+        "new": {
+          "mean": 111.79280598958333,
+          "min": 77,
+          "max": 177,
+          "quartiles": [
+            94.0,
+            103.0,
+            137.0
+          ],
+          "p95": 143.0,
+          "slopes": {
+            "mean": 2.0443121693121693,
+            "min": 0,
+            "max": 22,
+            "quartiles": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "p95": 8.0
+          },
+          "biomes": {
+            "mars_high_plains": 0.4047037760416667,
+            "mars_highlands": 0.018961588541666668,
+            "mars_mountains": 0.3600260416666667,
+            "mars_plains": 0.21630859375
+          }
+        },
+        "mean_absolute_difference": 0,
+        "largest_difference": 0,
+        "differing_columns": 0,
+        "biome_agreement": 1.0,
+        "largest_biome_share_difference": 0.0,
+        "terrain": {
+          "samples": 12288,
+          "old": {
+            "mean": 111.316650390625,
+            "min": 72,
+            "max": 175,
+            "quartiles": [
+              94.0,
+              103.0,
+              137.0
+            ],
+            "p95": 143.0,
+            "slopes": {
+              "mean": 2.0871775793650795,
+              "min": 0,
+              "max": 22,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 8.0
+            },
+            "biomes": {
+              "mars_high_plains": 0.4047037760416667,
+              "mars_highlands": 0.018961588541666668,
+              "mars_mountains": 0.3600260416666667,
+              "mars_plains": 0.21630859375
+            }
+          },
+          "new": {
+            "mean": 111.316650390625,
+            "min": 72,
+            "max": 175,
+            "quartiles": [
+              94.0,
+              103.0,
+              137.0
+            ],
+            "p95": 143.0,
+            "slopes": {
+              "mean": 2.0871775793650795,
+              "min": 0,
+              "max": 22,
+              "quartiles": [
+                0.0,
+                1.0,
+                2.0
+              ],
+              "p95": 8.0
+            },
+            "biomes": {
+              "mars_high_plains": 0.4047037760416667,
+              "mars_highlands": 0.018961588541666668,
+              "mars_mountains": 0.3600260416666667,
+              "mars_plains": 0.21630859375
+            }
+          },
+          "mean_absolute_difference": 0,
+          "largest_difference": 0,
+          "differing_columns": 0,
+          "biome_agreement": 1.0,
+          "largest_biome_share_difference": 0.0,
+          "stone_differing_columns": 0,
+          "fluid_differing_columns": 0
+        }
+      },
+      "result": "fixed",
+      "cause": "WhiteNoise seed derivation omitted pow(seed, 11) before the long conversion and hash. Restore the two-chunk crater search and original division order."
     }
   ]
 }
