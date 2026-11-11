@@ -43,10 +43,12 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
             FluidEffect.NATURAL_GAS -> if (entity is Player && !entity.isCreative) {
                 if (!entity.hasEffect(MobEffects.BLINDNESS)) entity.addEffect(MobEffectInstance(MobEffects.BLINDNESS, 100, 4))
                 val gear = entity.getData(PlayerFeature.gear)
-                val tank = listOf(GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK).map { gear[it] }.firstOrNull(Protection::hasOxygen)
-                if (tank == null) {
+                val tanks = listOf(GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK).map { gear[it] }
+                val tank = tanks.firstOrNull(Protection::hasOxygen)
+                val setup = !gear[GearSlot.MASK].isEmpty && !gear[GearSlot.GEAR].isEmpty && tanks.any { !it.isEmpty }
+                if (tank == null && !setup) {
                     if (!entity.hasEffect(MobEffects.POISON)) entity.addEffect(MobEffectInstance(MobEffects.POISON, 100, 4))
-                } else if (entity.tickCount % 10 == 0 && !tank.`is`(Protection.INFINITE_OXYGEN)) {
+                } else if (tank != null && entity.tickCount % 10 == 0) {
                     tank.damageValue += 1
                 }
             }
@@ -58,7 +60,8 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
     private fun spawnSludgeling(level: Level, pos: BlockPos, entity: Entity) {
         if (entity is Player && entity.abilities.flying) return
         val type = BuiltInRegistries.ENTITY_TYPE.getOptional(BisquitSpace.id("sludgeling")).orElse(null) ?: return
-        if (entity.type == type || level.getEntities(null, AABB(pos).inflate(5.0)) { it.type == type }.size >= 3) return
+        val nearby = AABB(pos.x - 5.0, pos.y - 5.0, pos.z - 5.0, pos.x + 5.0, pos.y + 5.0, pos.z + 5.0)
+        if (entity.type == type || level.getEntities(null, nearby) { it.type == type }.size >= 3) return
         val sludgeling = type.create(level) ?: return
         sludgeling.setPos((pos.x + level.random.nextInt(5) - 2).toDouble(), pos.y.toDouble(), (pos.z + level.random.nextInt(5) - 2).toDouble())
         level.addFreshEntity(sludgeling)
