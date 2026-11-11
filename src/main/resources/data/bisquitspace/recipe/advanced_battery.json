@@ -5,7 +5,7 @@
     "id": "bisquitspace:advanced_battery",
     "count": 1,
     "components": {
-      "minecraft:damage": 100
+      "!bisquitspace:energy": {}
     }
   },
   "pattern": [

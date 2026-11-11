@@ -14,7 +14,15 @@
       "item": "bisquitspace:heavy_duty_plate_tier_6"
     },
     {
-      "item": "bisquitspace:fuel_canister"
+      "type": "neoforge:components",
+      "items": "bisquitspace:fuel_canister",
+      "components": {
+        "bisquitspace:canister_contents": {
+          "id": "bisquitspace:fuel",
+          "amount": 1000
+        }
+      },
+      "strict": false
     },
     {
       "item": "bisquitspace:heavy_duty_plate_tier_6"

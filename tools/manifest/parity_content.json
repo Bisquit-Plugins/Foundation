@@ -1,0 +1,2098 @@
+{
+  "status": "complete_with_out_of_scope_findings",
+  "blocks": {
+    "compared": 461,
+    "fixed": [
+      {
+        "id": "advanced_circuit_fabricator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "advanced_compressor",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockMachine4."
+      },
+      {
+        "id": "advanced_oxygen_storage_module",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "advanced_solar_panel",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSolar."
+      },
+      {
+        "id": "advanced_wind_generator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "air_lock_controller",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockAirLockFrame."
+      },
+      {
+        "id": "air_lock_frame",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockAirLockFrame."
+      },
+      {
+        "id": "assembly_machine",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "barnarda_c1_snowy_subsurface",
+        "what": "Preserve the tool requirement of the legacy ROCK material despite its soil map color."
+      },
+      {
+        "id": "barnarda_c1_snowy_surface",
+        "what": "Preserve the tool requirement of the legacy ROCK material despite its soil map color."
+      },
+      {
+        "id": "barnarda_c_dirt",
+        "what": "Preserve the tool requirement of the legacy ROCK material despite its soil map color."
+      },
+      {
+        "id": "barnarda_c_dirt_1",
+        "what": "Preserve the tool requirement of the legacy ROCK material despite its soil map color."
+      },
+      {
+        "id": "barnarda_c_farmland",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class Barnarda_C_Farmland."
+      },
+      {
+        "id": "barnarda_c_leaves",
+        "what": "Restore Silk Touch drops and the legacy Fortune sapling chances without adding modern sticks."
+      },
+      {
+        "id": "barnarda_c_stone",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class Barnarda_C_Blocks."
+      },
+      {
+        "id": "barnarda_c_violet_trapdoor",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockTrapDoorGS."
+      },
+      {
+        "id": "basic_solar_panel",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSolar."
+      },
+      {
+        "id": "black_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "blue_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "brown_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "cargo_loader",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockCargoLoader."
+      },
+      {
+        "id": "cargo_unloader",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockCargoLoader."
+      },
+      {
+        "id": "chromatic_applicator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "circuit_fabricator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "coal_generator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "communications_dish",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockDish."
+      },
+      {
+        "id": "compressor",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "cyan_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "dark_decoration_slab",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "dark_diagonal_lighting_panel",
+        "what": "Restore lighting-panel blast resistance to 1."
+      },
+      {
+        "id": "dark_lighting_panel",
+        "what": "Restore lighting-panel blast resistance to 1."
+      },
+      {
+        "id": "deconstructor",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "electric_arc_furnace",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "electric_compressor",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "electric_furnace",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "enceladus_crystal",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class EnceladusCrystal."
+      },
+      {
+        "id": "energy_pad",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "energy_storage_cluster",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "energy_storage_module",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "europa_silicon_ore",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class EuropaBlocks."
+      },
+      {
+        "id": "fuel_generator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "fuel_loader",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockFuelLoader."
+      },
+      {
+        "id": "gas_burner",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "gas_collector",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "gas_generator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "gravitation_module",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "gray_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "green_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "hydroponic_base",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "hydroponic_farm",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "light_blue_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "light_gray_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "lime_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "linear_lighting_panel",
+        "what": "Restore lighting-panel blast resistance to 1."
+      },
+      {
+        "id": "liquid_extractor",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "liquid_separator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "magenta_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "magnetic_crafting_table",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockCrafting."
+      },
+      {
+        "id": "mars_cobblestone_slab",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "mars_dungeon_brick_slab",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "mars_dungeon_brick_wall",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockWallGC."
+      },
+      {
+        "id": "mars_silicon_ore",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class MarsOresBlocks."
+      },
+      {
+        "id": "miner_base",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockMinerBase."
+      },
+      {
+        "id": "modern_solar_panel",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "modern_storage_module",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "modification_table",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "moon_dungeon_brick_slab",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "moon_rock_slab",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "orange_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "oxygen_collector",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockOxygenCollector."
+      },
+      {
+        "id": "oxygen_compressor",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockOxygenCompressor."
+      },
+      {
+        "id": "oxygen_decompressor",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockOxygenCompressor."
+      },
+      {
+        "id": "oxygen_distributor",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockOxygenDistributor."
+      },
+      {
+        "id": "oxygen_sealer",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockOxygenSealer."
+      },
+      {
+        "id": "oxygen_storage_module",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "panel_controller",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "pink_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "planet_shield",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "purple_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "radiation_stabiliser",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "red_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "refinery",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockRefinery."
+      },
+      {
+        "id": "rocket_assembler",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "solar_wind_panel",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "spotlight_lighting_panel",
+        "what": "Restore lighting-panel blast resistance to 1."
+      },
+      {
+        "id": "square_lighting_panel",
+        "what": "Restore lighting-panel blast resistance to 1."
+      },
+      {
+        "id": "tauceti_f_dirt",
+        "what": "Preserve the tool requirement of the legacy ROCK material despite its soil map color."
+      },
+      {
+        "id": "telemetry_unit",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockTelemetry."
+      },
+      {
+        "id": "tin_decoration_slab_1",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "tin_decoration_slab_2",
+        "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
+      },
+      {
+        "id": "universal_recycler",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "white_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      },
+      {
+        "id": "wind_generator",
+        "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
+      },
+      {
+        "id": "yellow_futuristic_glass",
+        "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
+      }
+    ]
+  },
+  "items": {
+    "compared": 352,
+    "fixed": [
+      {
+        "id": "astro_miner_schematic",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematicTier2."
+      },
+      {
+        "id": "blackhole_engine",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "buggy_schematic",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematic."
+      },
+      {
+        "id": "cargo_rocket_schematic",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematicTier2."
+      },
+      {
+        "id": "cheeseburger",
+        "what": "Restore the green food tooltip from ItemFood."
+      },
+      {
+        "id": "cobalt_boots",
+        "what": "Restore the compressed-steel armor repair ingredient."
+      },
+      {
+        "id": "cobalt_chest",
+        "what": "Restore the compressed-steel armor repair ingredient."
+      },
+      {
+        "id": "cobalt_helmet",
+        "what": "Restore the compressed-steel armor repair ingredient."
+      },
+      {
+        "id": "cobalt_hoe",
+        "what": "Restore legacy registration values or tooltip lines from ItemHoeGS."
+      },
+      {
+        "id": "cobalt_legs",
+        "what": "Restore the compressed-steel armor repair ingredient."
+      },
+      {
+        "id": "dehydrated_apple",
+        "what": "Restore the green food tooltip from ItemFood."
+      },
+      {
+        "id": "dehydrated_carrot",
+        "what": "Restore the green food tooltip from ItemFood."
+      },
+      {
+        "id": "dehydrated_melon",
+        "what": "Restore the green food tooltip from ItemFood."
+      },
+      {
+        "id": "dehydrated_potato",
+        "what": "Restore the green food tooltip from ItemFood."
+      },
+      {
+        "id": "desh_axe",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "desh_hoe",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "desh_pickaxe",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "desh_shovel",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "desh_sword",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "dungeon_key_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemTierKeysChest."
+      },
+      {
+        "id": "dungeon_key_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemTierKeysChest."
+      },
+      {
+        "id": "grapple",
+        "what": "Restore legacy registration values or tooltip lines from ItemGrappleHook."
+      },
+      {
+        "id": "heavy_duty_plate_tier_2",
+        "what": "Restore legacy registration values or tooltip lines from ItemBasicMars."
+      },
+      {
+        "id": "heavy_duty_plate_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemHeavyDutyPlates."
+      },
+      {
+        "id": "heavy_duty_plate_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemHeavyDutyPlates."
+      },
+      {
+        "id": "heavy_duty_plate_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemHeavyDutyPlates."
+      },
+      {
+        "id": "heavy_oxygen_tank",
+        "what": "Restore legacy registration values or tooltip lines from ItemOxygenTank."
+      },
+      {
+        "id": "heavy_plating",
+        "what": "Restore legacy registration values or tooltip lines from ItemBase."
+      },
+      {
+        "id": "infinite_oxygen",
+        "what": "Restore legacy registration values or tooltip lines from ItemCanisterOxygenInfinite."
+      },
+      {
+        "id": "ion_engine",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "isothermal_boots",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingTier2."
+      },
+      {
+        "id": "isothermal_chestplate",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingTier2."
+      },
+      {
+        "id": "isothermal_helmet",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingTier2."
+      },
+      {
+        "id": "isothermal_leggings",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingTier2."
+      },
+      {
+        "id": "license_t4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "license_t5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "license_t6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "light_oxygen_tank",
+        "what": "Restore legacy registration values or tooltip lines from ItemOxygenTank."
+      },
+      {
+        "id": "lunar_sapphire",
+        "what": "Restore legacy registration values or tooltip lines from ItemMoon."
+      },
+      {
+        "id": "medium_oxygen_tank",
+        "what": "Restore legacy registration values or tooltip lines from ItemOxygenTank."
+      },
+      {
+        "id": "module_lander_1",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "module_lander_2",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "module_lander_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "module_small_fuelcanister",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "oxygen_tank_4",
+        "what": "Disable anvil repair through registration properties."
+      },
+      {
+        "id": "oxygen_tank_5",
+        "what": "Disable anvil repair through registration properties."
+      },
+      {
+        "id": "oxygen_tank_6",
+        "what": "Disable anvil repair through registration properties."
+      },
+      {
+        "id": "oxygen_tank_epp_1",
+        "what": "Disable anvil repair through registration properties."
+      },
+      {
+        "id": "plasma_axe",
+        "what": "Restore legacy registration values or tooltip lines from ItemPlasmaAxe."
+      },
+      {
+        "id": "plasma_engine",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "rocket_body_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_body_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_body_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_body_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_booster_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_booster_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_booster_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_booster_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_cone_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_cone_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_cone_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_cone_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_engine_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_engine_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_engine_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_engine_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_stabiliser_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_stabiliser_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_stabiliser_tier_5",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "rocket_stabiliser_tier_6",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketParts."
+      },
+      {
+        "id": "schematic_body",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_booster",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_cone",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_engine",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_oxygen_tank",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_port_nuclear_reactor",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "schematic_stabiliser",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematics."
+      },
+      {
+        "id": "sticky_desh_pickaxe",
+        "what": "Use diamond-tier harvest exclusions and no repair ingredient, matching TOOLDESH."
+      },
+      {
+        "id": "sublight_engine",
+        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
+      },
+      {
+        "id": "thermal_boots_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_boots_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_chestplate_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_chestplate_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_helm_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_helm_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_leggings_tier_3",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "thermal_leggings_tier_4",
+        "what": "Restore legacy registration values or tooltip lines from ItemThermalPaddingBase."
+      },
+      {
+        "id": "tier_2_rocket_schematic",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematic."
+      },
+      {
+        "id": "tier_3_heavy_duty_plate",
+        "what": "Restore legacy registration values or tooltip lines from ItemBasicAsteroids."
+      },
+      {
+        "id": "tier_3_rocket_schematic",
+        "what": "Restore legacy registration values or tooltip lines from ItemSchematicTier2."
+      },
+      {
+        "id": "titanium_axe",
+        "what": "Remove a repair ingredient not supplied by the old tool material; titanium axe uses the steel harvest tier."
+      },
+      {
+        "id": "titanium_hoe",
+        "what": "Remove a repair ingredient not supplied by the old tool material; titanium axe uses the steel harvest tier."
+      },
+      {
+        "id": "titanium_pickaxe",
+        "what": "Remove a repair ingredient not supplied by the old tool material; titanium axe uses the steel harvest tier."
+      },
+      {
+        "id": "titanium_shovel",
+        "what": "Remove a repair ingredient not supplied by the old tool material; titanium axe uses the steel harvest tier."
+      },
+      {
+        "id": "titanium_sword",
+        "what": "Remove a repair ingredient not supplied by the old tool material; titanium axe uses the steel harvest tier."
+      },
+      {
+        "id": "volcanic_stone",
+        "what": "Restore legacy registration values or tooltip lines from ItemBasicGS."
+      }
+    ]
+  },
+  "recipes": {
+    "old": 692,
+    "present": 684,
+    "present_before": 684,
+    "added": [],
+    "corrected": [
+      "advanced_battery",
+      "advanced_emergency_kit",
+      "arc_lamp",
+      "assembling/geo_scanner",
+      "assembling/rocket_booster_tier_4",
+      "assembling/rocket_booster_tier_5",
+      "assembling/rocket_booster_tier_6",
+      "assembling/rocket_cone_tier_4",
+      "assembling/rocket_cone_tier_5",
+      "assembling/rocket_cone_tier_6",
+      "assembling/schematic_body",
+      "assembling/schematic_booster",
+      "assembling/schematic_cone",
+      "assembling/schematic_engine",
+      "assembling/schematic_oxygen_tank",
+      "assembling/schematic_stabiliser",
+      "circuit_fabricating/advanced_wafer",
+      "circuit_fabricating/basic_wafer",
+      "circuit_fabricating/solar_wafer",
+      "circuit_fabricating/thin_solar_wafer",
+      "compressing/compressed_iron",
+      "compressing/compressed_titanium",
+      "emergency_kit",
+      "extra_battery",
+      "gas_extractor",
+      "jetpack",
+      "modern_battery",
+      "recycling/ethane_canister",
+      "recycling/oil_canister",
+      "space_suit_light_chest",
+      "space_suit_light_feet",
+      "space_suit_light_head",
+      "space_suit_light_legs",
+      "ultimate_battery"
+    ],
+    "files": 732,
+    "comparison": {
+      "crafting_and_smelting": 460,
+      "machine_recipes": 114,
+      "nasa_workbench_layouts": 93,
+      "adventure_compressing": 8,
+      "fluid_machine_recipes": 17
+    },
+    "excluded": [
+      {
+        "count": 8,
+        "note": "Six optional third-party compatibility recipes and two disabled alternate-canister recipes; listed individually in recipes.json."
+      }
+    ],
+    "note": "Old count includes disabled and optional recipes. Three old LOX tank layouts use one dynamic oxygen_refill recipe. Blasting variants are modern additions. GC tier 2/3 workbench pages remain disabled in favor of GalaxySpace defaults."
+  },
+  "tags": {
+    "compared": 80,
+    "legacy_memberships": 154,
+    "fixed": [
+      {
+        "registry": "block",
+        "id": "bisquitspace:cobblestone",
+        "members": [
+          "bisquitspace:barnarda_c_cobblestone",
+          "bisquitspace:haumea_cobblestone",
+          "bisquitspace:mars_cobblestone"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "bisquitspace:sand",
+        "members": [
+          "bisquitspace:barnarda_c_sand"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "bisquitspace:sandstone",
+        "members": [
+          "bisquitspace:barnarda_c_sandstone"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "bisquitspace:turf_moon",
+        "members": [
+          "bisquitspace:moon_turf"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores",
+        "members": [
+          "bisquitspace:aluminum_ore",
+          "bisquitspace:asteroid_aluminum_ore",
+          "bisquitspace:asteroid_ilmenite_ore",
+          "bisquitspace:asteroid_iron_ore",
+          "bisquitspace:barnarda_c1_copper_ore",
+          "bisquitspace:barnarda_c1_iron_ore",
+          "bisquitspace:barnarda_c1_onyx_ore",
+          "bisquitspace:barnarda_c1_tin_ore",
+          "bisquitspace:barnarda_c_aluminum_ore",
+          "bisquitspace:barnarda_c_coal_ore",
+          "bisquitspace:barnarda_c_cobalt_ore",
+          "bisquitspace:barnarda_c_copper_ore",
+          "bisquitspace:barnarda_c_diamond_ore",
+          "bisquitspace:barnarda_c_gold_ore",
+          "bisquitspace:barnarda_c_iron_ore",
+          "bisquitspace:barnarda_c_lapis_ore",
+          "bisquitspace:barnarda_c_nickel_ore",
+          "bisquitspace:barnarda_c_quartz_ore",
+          "bisquitspace:barnarda_c_redstone_ore",
+          "bisquitspace:barnarda_c_silicon_ore",
+          "bisquitspace:barnarda_c_tin_ore",
+          "bisquitspace:ceres_dolomite_ore",
+          "bisquitspace:ceres_meteoriciron_ore",
+          "bisquitspace:cobalt_ore",
+          "bisquitspace:copper_ore",
+          "bisquitspace:enceladus_coal_ore",
+          "bisquitspace:europa_aluminum_ore",
+          "bisquitspace:europa_emerald_ore",
+          "bisquitspace:europa_silicon_ore",
+          "bisquitspace:ganymede_magnesium_ore",
+          "bisquitspace:ganymede_titanium_ore",
+          "bisquitspace:haumea_aluminum_ore",
+          "bisquitspace:io_copper_ore",
+          "bisquitspace:io_sulfur_ore",
+          "bisquitspace:io_volcanic_ore",
+          "bisquitspace:mars_aluminum_ore",
+          "bisquitspace:mars_coal_ore",
+          "bisquitspace:mars_copper_ore",
+          "bisquitspace:mars_desh_ore",
+          "bisquitspace:mars_diamond_ore",
+          "bisquitspace:mars_gold_ore",
+          "bisquitspace:mars_iron_ore",
+          "bisquitspace:mars_redstone_ore",
+          "bisquitspace:mars_silicon_ore",
+          "bisquitspace:mars_tin_ore",
+          "bisquitspace:mercury_iron_ore",
+          "bisquitspace:mercury_magnesium_ore",
+          "bisquitspace:mercury_nickel_ore",
+          "bisquitspace:miranda_cobalt_ore",
+          "bisquitspace:miranda_diamond_ore",
+          "bisquitspace:miranda_dolomite_ore",
+          "bisquitspace:miranda_iron_ore",
+          "bisquitspace:miranda_nickel_ore",
+          "bisquitspace:miranda_quartz_ore",
+          "bisquitspace:moon_cheese_ore",
+          "bisquitspace:moon_copper_ore",
+          "bisquitspace:moon_sapphire_ore",
+          "bisquitspace:moon_tin_ore",
+          "bisquitspace:nickel_ore",
+          "bisquitspace:phobos_desh_ore",
+          "bisquitspace:phobos_iron_ore",
+          "bisquitspace:phobos_meteoriciron_ore",
+          "bisquitspace:phobos_nickel_ore",
+          "bisquitspace:proxima_b_coal_ore",
+          "bisquitspace:proxima_b_copper_ore",
+          "bisquitspace:proxima_b_diamond_ore",
+          "bisquitspace:proxima_b_gold_ore",
+          "bisquitspace:proxima_b_silicon_ore",
+          "bisquitspace:proxima_b_tin_ore",
+          "bisquitspace:silicon_ore",
+          "bisquitspace:tin_ore",
+          "bisquitspace:titan_coal_ore",
+          "bisquitspace:titan_diamond_ore",
+          "bisquitspace:titan_emerald_ore",
+          "bisquitspace:titan_lapis_ore",
+          "bisquitspace:titan_redstone_ore",
+          "bisquitspace:titan_sapphire_ore",
+          "bisquitspace:uranium_ore",
+          "bisquitspace:venus_aluminum_ore",
+          "bisquitspace:venus_copper_ore",
+          "bisquitspace:venus_galena_ore",
+          "bisquitspace:venus_quartz_ore",
+          "bisquitspace:venus_silicon_ore",
+          "bisquitspace:venus_solar_ore",
+          "bisquitspace:venus_tin_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/aluminum",
+        "members": [
+          "bisquitspace:aluminum_ore",
+          "bisquitspace:asteroid_aluminum_ore",
+          "bisquitspace:barnarda_c_aluminum_ore",
+          "bisquitspace:europa_aluminum_ore",
+          "bisquitspace:haumea_aluminum_ore",
+          "bisquitspace:mars_aluminum_ore",
+          "bisquitspace:venus_aluminum_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/cheese",
+        "members": [
+          "bisquitspace:moon_cheese_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/coal",
+        "members": [
+          "bisquitspace:barnarda_c_coal_ore",
+          "bisquitspace:enceladus_coal_ore",
+          "bisquitspace:mars_coal_ore",
+          "bisquitspace:proxima_b_coal_ore",
+          "bisquitspace:titan_coal_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/cobalt",
+        "members": [
+          "bisquitspace:barnarda_c_cobalt_ore",
+          "bisquitspace:cobalt_ore",
+          "bisquitspace:miranda_cobalt_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/copper",
+        "members": [
+          "bisquitspace:barnarda_c1_copper_ore",
+          "bisquitspace:barnarda_c_copper_ore",
+          "bisquitspace:copper_ore",
+          "bisquitspace:io_copper_ore",
+          "bisquitspace:mars_copper_ore",
+          "bisquitspace:moon_copper_ore",
+          "bisquitspace:proxima_b_copper_ore",
+          "bisquitspace:venus_copper_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/desh",
+        "members": [
+          "bisquitspace:mars_desh_ore",
+          "bisquitspace:phobos_desh_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/diamond",
+        "members": [
+          "bisquitspace:barnarda_c_diamond_ore",
+          "bisquitspace:mars_diamond_ore",
+          "bisquitspace:miranda_diamond_ore",
+          "bisquitspace:proxima_b_diamond_ore",
+          "bisquitspace:titan_diamond_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/dolomite",
+        "members": [
+          "bisquitspace:ceres_dolomite_ore",
+          "bisquitspace:miranda_dolomite_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/emerald",
+        "members": [
+          "bisquitspace:europa_emerald_ore",
+          "bisquitspace:titan_emerald_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/gold",
+        "members": [
+          "bisquitspace:barnarda_c_gold_ore",
+          "bisquitspace:mars_gold_ore",
+          "bisquitspace:proxima_b_gold_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/ilmenite",
+        "members": [
+          "bisquitspace:asteroid_ilmenite_ore",
+          "bisquitspace:ganymede_titanium_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/iron",
+        "members": [
+          "bisquitspace:asteroid_iron_ore",
+          "bisquitspace:barnarda_c1_iron_ore",
+          "bisquitspace:barnarda_c_iron_ore",
+          "bisquitspace:mars_iron_ore",
+          "bisquitspace:mercury_iron_ore",
+          "bisquitspace:miranda_iron_ore",
+          "bisquitspace:phobos_iron_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/lapis",
+        "members": [
+          "bisquitspace:barnarda_c_lapis_ore",
+          "bisquitspace:titan_lapis_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/lead",
+        "members": [
+          "bisquitspace:venus_galena_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/magnesium",
+        "members": [
+          "bisquitspace:ganymede_magnesium_ore",
+          "bisquitspace:mercury_magnesium_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/meteoric_iron",
+        "members": [
+          "bisquitspace:ceres_meteoriciron_ore",
+          "bisquitspace:phobos_meteoriciron_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/meteroric_iron",
+        "members": [
+          "bisquitspace:ceres_meteoriciron_ore",
+          "bisquitspace:phobos_meteoriciron_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/nickel",
+        "members": [
+          "bisquitspace:barnarda_c_nickel_ore",
+          "bisquitspace:mercury_nickel_ore",
+          "bisquitspace:miranda_nickel_ore",
+          "bisquitspace:nickel_ore",
+          "bisquitspace:phobos_nickel_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/onyx",
+        "members": [
+          "bisquitspace:barnarda_c1_onyx_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/quartz",
+        "members": [
+          "bisquitspace:barnarda_c_quartz_ore",
+          "bisquitspace:miranda_quartz_ore",
+          "bisquitspace:venus_quartz_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/redstone",
+        "members": [
+          "bisquitspace:barnarda_c_redstone_ore",
+          "bisquitspace:mars_redstone_ore",
+          "bisquitspace:titan_redstone_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/sapphire",
+        "members": [
+          "bisquitspace:moon_sapphire_ore",
+          "bisquitspace:titan_sapphire_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/silicon",
+        "members": [
+          "bisquitspace:barnarda_c_silicon_ore",
+          "bisquitspace:europa_silicon_ore",
+          "bisquitspace:mars_silicon_ore",
+          "bisquitspace:proxima_b_silicon_ore",
+          "bisquitspace:silicon_ore",
+          "bisquitspace:venus_silicon_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/solar",
+        "members": [
+          "bisquitspace:venus_solar_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/sulfur",
+        "members": [
+          "bisquitspace:io_sulfur_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/tin",
+        "members": [
+          "bisquitspace:barnarda_c1_tin_ore",
+          "bisquitspace:barnarda_c_tin_ore",
+          "bisquitspace:mars_tin_ore",
+          "bisquitspace:moon_tin_ore",
+          "bisquitspace:proxima_b_tin_ore",
+          "bisquitspace:tin_ore",
+          "bisquitspace:venus_tin_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/titanium",
+        "members": [
+          "bisquitspace:ganymede_titanium_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/uranium",
+        "members": [
+          "bisquitspace:uranium_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:ores/volcanic",
+        "members": [
+          "bisquitspace:io_volcanic_ore"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:stones",
+        "members": [
+          "bisquitspace:barnarda_c1_stone",
+          "bisquitspace:barnarda_c_stone"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks",
+        "members": [
+          "bisquitspace:aluminum_block",
+          "bisquitspace:cobalt_block",
+          "bisquitspace:copper_block",
+          "bisquitspace:desh_block",
+          "bisquitspace:lead_block",
+          "bisquitspace:magnesium_block",
+          "bisquitspace:meteoric_iron_block",
+          "bisquitspace:nickel_block",
+          "bisquitspace:silicon_block",
+          "bisquitspace:tin_block",
+          "bisquitspace:titanium_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks/aluminum",
+        "members": [
+          "bisquitspace:aluminum_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks/cobalt",
+        "members": [
+          "bisquitspace:cobalt_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks/copper",
+        "members": [
+          "bisquitspace:copper_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks/desh",
+        "members": [
+          "bisquitspace:desh_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks/lead",
+        "members": [
+          "bisquitspace:lead_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks/magnesium",
+        "members": [
+          "bisquitspace:magnesium_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks/meteoric_iron",
+        "members": [
+          "bisquitspace:meteoric_iron_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks/nickel",
+        "members": [
+          "bisquitspace:nickel_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks/silicon",
+        "members": [
+          "bisquitspace:silicon_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks/tin",
+        "members": [
+          "bisquitspace:tin_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "c:storage_blocks/titanium",
+        "members": [
+          "bisquitspace:titanium_block"
+        ]
+      },
+      {
+        "registry": "block",
+        "id": "minecraft:dirt",
+        "members": [
+          "bisquitspace:barnarda_c_dirt",
+          "bisquitspace:barnarda_c_dirt_1"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "bisquitspace:charcoal",
+        "members": [
+          "minecraft:charcoal"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "bisquitspace:cobblestone",
+        "members": [
+          "bisquitspace:barnarda_c_cobblestone",
+          "bisquitspace:haumea_cobblestone",
+          "bisquitspace:mars_cobblestone"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "bisquitspace:item_charcoal",
+        "members": [
+          "minecraft:charcoal"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "bisquitspace:item_coal",
+        "members": [
+          "minecraft:coal"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "bisquitspace:sand",
+        "members": [
+          "bisquitspace:barnarda_c_sand"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "bisquitspace:sandstone",
+        "members": [
+          "bisquitspace:barnarda_c_sandstone"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "bisquitspace:shard_iron",
+        "members": [
+          "bisquitspace:iron_shard"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "bisquitspace:shard_titanium",
+        "members": [
+          "bisquitspace:titanium_shard"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "bisquitspace:turf_moon",
+        "members": [
+          "bisquitspace:moon_turf"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "bisquitspace:wafer_modern",
+        "members": [
+          "bisquitspace:wafer_modern"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:dusts/sulfur",
+        "members": [
+          "bisquitspace:sulfur"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:dusts/titanium",
+        "members": [
+          "bisquitspace:titanium_dust"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ingots/desh",
+        "members": [
+          "bisquitspace:desh_ingot"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ingots/meteoric_iron",
+        "members": [
+          "bisquitspace:meteoric_iron_ingot"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ingots/titanium",
+        "members": [
+          "bisquitspace:titanium_ingot"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores",
+        "members": [
+          "bisquitspace:aluminum_ore",
+          "bisquitspace:asteroid_aluminum_ore",
+          "bisquitspace:asteroid_ilmenite_ore",
+          "bisquitspace:asteroid_iron_ore",
+          "bisquitspace:barnarda_c1_copper_ore",
+          "bisquitspace:barnarda_c1_iron_ore",
+          "bisquitspace:barnarda_c1_onyx_ore",
+          "bisquitspace:barnarda_c1_tin_ore",
+          "bisquitspace:barnarda_c_aluminum_ore",
+          "bisquitspace:barnarda_c_coal_ore",
+          "bisquitspace:barnarda_c_cobalt_ore",
+          "bisquitspace:barnarda_c_copper_ore",
+          "bisquitspace:barnarda_c_diamond_ore",
+          "bisquitspace:barnarda_c_gold_ore",
+          "bisquitspace:barnarda_c_iron_ore",
+          "bisquitspace:barnarda_c_lapis_ore",
+          "bisquitspace:barnarda_c_nickel_ore",
+          "bisquitspace:barnarda_c_quartz_ore",
+          "bisquitspace:barnarda_c_redstone_ore",
+          "bisquitspace:barnarda_c_silicon_ore",
+          "bisquitspace:barnarda_c_tin_ore",
+          "bisquitspace:ceres_dolomite_ore",
+          "bisquitspace:ceres_meteoriciron_ore",
+          "bisquitspace:cobalt_ore",
+          "bisquitspace:copper_ore",
+          "bisquitspace:enceladus_coal_ore",
+          "bisquitspace:europa_aluminum_ore",
+          "bisquitspace:europa_emerald_ore",
+          "bisquitspace:europa_silicon_ore",
+          "bisquitspace:ganymede_magnesium_ore",
+          "bisquitspace:ganymede_titanium_ore",
+          "bisquitspace:haumea_aluminum_ore",
+          "bisquitspace:io_copper_ore",
+          "bisquitspace:io_sulfur_ore",
+          "bisquitspace:io_volcanic_ore",
+          "bisquitspace:mars_aluminum_ore",
+          "bisquitspace:mars_coal_ore",
+          "bisquitspace:mars_copper_ore",
+          "bisquitspace:mars_desh_ore",
+          "bisquitspace:mars_diamond_ore",
+          "bisquitspace:mars_gold_ore",
+          "bisquitspace:mars_iron_ore",
+          "bisquitspace:mars_redstone_ore",
+          "bisquitspace:mars_silicon_ore",
+          "bisquitspace:mars_tin_ore",
+          "bisquitspace:mercury_iron_ore",
+          "bisquitspace:mercury_magnesium_ore",
+          "bisquitspace:mercury_nickel_ore",
+          "bisquitspace:miranda_cobalt_ore",
+          "bisquitspace:miranda_diamond_ore",
+          "bisquitspace:miranda_dolomite_ore",
+          "bisquitspace:miranda_iron_ore",
+          "bisquitspace:miranda_nickel_ore",
+          "bisquitspace:miranda_quartz_ore",
+          "bisquitspace:moon_cheese_ore",
+          "bisquitspace:moon_copper_ore",
+          "bisquitspace:moon_sapphire_ore",
+          "bisquitspace:moon_tin_ore",
+          "bisquitspace:nickel_ore",
+          "bisquitspace:phobos_desh_ore",
+          "bisquitspace:phobos_iron_ore",
+          "bisquitspace:phobos_meteoriciron_ore",
+          "bisquitspace:phobos_nickel_ore",
+          "bisquitspace:proxima_b_coal_ore",
+          "bisquitspace:proxima_b_copper_ore",
+          "bisquitspace:proxima_b_diamond_ore",
+          "bisquitspace:proxima_b_gold_ore",
+          "bisquitspace:proxima_b_silicon_ore",
+          "bisquitspace:proxima_b_tin_ore",
+          "bisquitspace:silicon_ore",
+          "bisquitspace:tin_ore",
+          "bisquitspace:titan_coal_ore",
+          "bisquitspace:titan_diamond_ore",
+          "bisquitspace:titan_emerald_ore",
+          "bisquitspace:titan_lapis_ore",
+          "bisquitspace:titan_redstone_ore",
+          "bisquitspace:titan_sapphire_ore",
+          "bisquitspace:uranium_ore",
+          "bisquitspace:venus_aluminum_ore",
+          "bisquitspace:venus_copper_ore",
+          "bisquitspace:venus_galena_ore",
+          "bisquitspace:venus_quartz_ore",
+          "bisquitspace:venus_silicon_ore",
+          "bisquitspace:venus_solar_ore",
+          "bisquitspace:venus_tin_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/aluminum",
+        "members": [
+          "bisquitspace:aluminum_ore",
+          "bisquitspace:asteroid_aluminum_ore",
+          "bisquitspace:barnarda_c_aluminum_ore",
+          "bisquitspace:europa_aluminum_ore",
+          "bisquitspace:haumea_aluminum_ore",
+          "bisquitspace:mars_aluminum_ore",
+          "bisquitspace:venus_aluminum_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/cheese",
+        "members": [
+          "bisquitspace:moon_cheese_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/coal",
+        "members": [
+          "bisquitspace:barnarda_c_coal_ore",
+          "bisquitspace:enceladus_coal_ore",
+          "bisquitspace:mars_coal_ore",
+          "bisquitspace:proxima_b_coal_ore",
+          "bisquitspace:titan_coal_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/cobalt",
+        "members": [
+          "bisquitspace:barnarda_c_cobalt_ore",
+          "bisquitspace:cobalt_ore",
+          "bisquitspace:miranda_cobalt_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/copper",
+        "members": [
+          "bisquitspace:barnarda_c1_copper_ore",
+          "bisquitspace:barnarda_c_copper_ore",
+          "bisquitspace:copper_ore",
+          "bisquitspace:io_copper_ore",
+          "bisquitspace:mars_copper_ore",
+          "bisquitspace:moon_copper_ore",
+          "bisquitspace:proxima_b_copper_ore",
+          "bisquitspace:venus_copper_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/desh",
+        "members": [
+          "bisquitspace:mars_desh_ore",
+          "bisquitspace:phobos_desh_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/diamond",
+        "members": [
+          "bisquitspace:barnarda_c_diamond_ore",
+          "bisquitspace:mars_diamond_ore",
+          "bisquitspace:miranda_diamond_ore",
+          "bisquitspace:proxima_b_diamond_ore",
+          "bisquitspace:titan_diamond_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/dolomite",
+        "members": [
+          "bisquitspace:ceres_dolomite_ore",
+          "bisquitspace:miranda_dolomite_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/emerald",
+        "members": [
+          "bisquitspace:europa_emerald_ore",
+          "bisquitspace:titan_emerald_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/ilmenite",
+        "members": [
+          "bisquitspace:asteroid_ilmenite_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/iron",
+        "members": [
+          "bisquitspace:asteroid_iron_ore",
+          "bisquitspace:barnarda_c1_iron_ore",
+          "bisquitspace:barnarda_c_iron_ore",
+          "bisquitspace:mars_iron_ore",
+          "bisquitspace:mercury_iron_ore",
+          "bisquitspace:miranda_iron_ore",
+          "bisquitspace:phobos_iron_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/lapis",
+        "members": [
+          "bisquitspace:barnarda_c_lapis_ore",
+          "bisquitspace:titan_lapis_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/lead",
+        "members": [
+          "bisquitspace:venus_galena_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/magnesium",
+        "members": [
+          "bisquitspace:ganymede_magnesium_ore",
+          "bisquitspace:mercury_magnesium_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/meteoric_iron",
+        "members": [
+          "bisquitspace:ceres_meteoriciron_ore",
+          "bisquitspace:phobos_meteoriciron_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/meteroric_iron",
+        "members": [
+          "bisquitspace:ceres_meteoriciron_ore",
+          "bisquitspace:phobos_meteoriciron_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/nickel",
+        "members": [
+          "bisquitspace:barnarda_c_nickel_ore",
+          "bisquitspace:mercury_nickel_ore",
+          "bisquitspace:miranda_nickel_ore",
+          "bisquitspace:nickel_ore",
+          "bisquitspace:phobos_nickel_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/onyx",
+        "members": [
+          "bisquitspace:barnarda_c1_onyx_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/quartz",
+        "members": [
+          "bisquitspace:barnarda_c_quartz_ore",
+          "bisquitspace:miranda_quartz_ore",
+          "bisquitspace:venus_quartz_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/redstone",
+        "members": [
+          "bisquitspace:barnarda_c_redstone_ore",
+          "bisquitspace:mars_redstone_ore",
+          "bisquitspace:titan_redstone_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/sapphire",
+        "members": [
+          "bisquitspace:moon_sapphire_ore",
+          "bisquitspace:titan_sapphire_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/silicon",
+        "members": [
+          "bisquitspace:barnarda_c_silicon_ore",
+          "bisquitspace:europa_silicon_ore",
+          "bisquitspace:mars_silicon_ore",
+          "bisquitspace:proxima_b_silicon_ore",
+          "bisquitspace:silicon_ore",
+          "bisquitspace:venus_silicon_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/solar",
+        "members": [
+          "bisquitspace:venus_solar_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/sulfur",
+        "members": [
+          "bisquitspace:io_sulfur_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/tin",
+        "members": [
+          "bisquitspace:barnarda_c1_tin_ore",
+          "bisquitspace:barnarda_c_tin_ore",
+          "bisquitspace:mars_tin_ore",
+          "bisquitspace:moon_tin_ore",
+          "bisquitspace:proxima_b_tin_ore",
+          "bisquitspace:tin_ore",
+          "bisquitspace:venus_tin_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/titanium",
+        "members": [
+          "bisquitspace:ganymede_titanium_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/uranium",
+        "members": [
+          "bisquitspace:uranium_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:ores/volcanic",
+        "members": [
+          "bisquitspace:io_volcanic_ore"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks",
+        "members": [
+          "bisquitspace:aluminum_block",
+          "bisquitspace:cobalt_block",
+          "bisquitspace:copper_block",
+          "bisquitspace:desh_block",
+          "bisquitspace:lead_block",
+          "bisquitspace:magnesium_block",
+          "bisquitspace:meteoric_iron_block",
+          "bisquitspace:nickel_block",
+          "bisquitspace:silicon_block",
+          "bisquitspace:tin_block",
+          "bisquitspace:titanium_block"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks/aluminum",
+        "members": [
+          "bisquitspace:aluminum_block"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks/cobalt",
+        "members": [
+          "bisquitspace:cobalt_block"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks/copper",
+        "members": [
+          "bisquitspace:copper_block"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks/desh",
+        "members": [
+          "bisquitspace:desh_block"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks/lead",
+        "members": [
+          "bisquitspace:lead_block"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks/magnesium",
+        "members": [
+          "bisquitspace:magnesium_block"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks/meteoric_iron",
+        "members": [
+          "bisquitspace:meteoric_iron_block"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks/nickel",
+        "members": [
+          "bisquitspace:nickel_block"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks/silicon",
+        "members": [
+          "bisquitspace:silicon_block"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks/tin",
+        "members": [
+          "bisquitspace:tin_block"
+        ]
+      },
+      {
+        "registry": "item",
+        "id": "c:storage_blocks/titanium",
+        "members": [
+          "bisquitspace:titanium_block"
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/GCItems.java",
+        "ore": "dustAluminum",
+        "expression": "new ItemStack(GCItems.ic2compat, 1, 0)",
+        "reason": "galacticraftcore:ic2compat:0"
+      },
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/GCItems.java",
+        "ore": "dustAluminium",
+        "expression": "new ItemStack(GCItems.ic2compat, 1, 0)",
+        "reason": "galacticraftcore:ic2compat:0"
+      },
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/GCItems.java",
+        "ore": "crushedAluminum",
+        "expression": "new ItemStack(GCItems.ic2compat, 1, 2)",
+        "reason": "galacticraftcore:ic2compat:0"
+      },
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/GCItems.java",
+        "ore": "crushedPurifiedAluminum",
+        "expression": "new ItemStack(GCItems.ic2compat, 1, 1)",
+        "reason": "galacticraftcore:ic2compat:0"
+      },
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/GCItems.java",
+        "ore": "dustTinyTitanium",
+        "expression": "new ItemStack(GCItems.ic2compat, 1, 7)",
+        "reason": "galacticraftcore:ic2compat:0"
+      },
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/util/CompatibilityManager.java",
+        "ore": "coal",
+        "expression": "new ItemStack(CompatibilityManager.ic2Coal, 1, 252)",
+        "reason": "Unresolved legacy registry field: CompatibilityManager.ic2Coal"
+      },
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/util/CompatibilityManager.java",
+        "ore": "coal",
+        "expression": "new ItemStack(CompatibilityManager.ic2Coal, 1, 250)",
+        "reason": "Unresolved legacy registry field: CompatibilityManager.ic2Coal"
+      },
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/util/CompatibilityManager.java",
+        "ore": "compressedCoal",
+        "expression": "new ItemStack(CompatibilityManager.ic2Coal, 1, 251)",
+        "reason": "Unresolved legacy registry field: CompatibilityManager.ic2Coal"
+      },
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/util/CompatibilityManager.java",
+        "ore": "blockCharcoal",
+        "expression": "new ItemStack(CompatibilityManager.ic2Coal, 1, 250)",
+        "reason": "Unresolved legacy registry field: CompatibilityManager.ic2Coal"
+      },
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/util/CompatibilityManager.java",
+        "ore": "coal",
+        "expression": "new ItemStack(CompatibilityManager.ic2Coal, 1, 18)",
+        "reason": "Unresolved legacy registry field: CompatibilityManager.ic2Coal"
+      },
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/util/CompatibilityManager.java",
+        "ore": "coal",
+        "expression": "new ItemStack(CompatibilityManager.ic2Coal, 1, 16)",
+        "reason": "Unresolved legacy registry field: CompatibilityManager.ic2Coal"
+      },
+      {
+        "file": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/util/CompatibilityManager.java",
+        "ore": "compressedCoal",
+        "expression": "new ItemStack(CompatibilityManager.ic2Coal, 1, 17)",
+        "reason": "Unresolved legacy registry field: CompatibilityManager.ic2Coal"
+      }
+    ],
+    "note": "Aluminum spelling aliases share the canonical aluminum tag. The legacy meteroric typo retains its mapped tag and also gets the canonical meteoric_iron tag. All ore blocks also receive c:ores.",
+    "remaining_missing_memberships": []
+  },
+  "missing": [
+    {
+      "kind": "block",
+      "old": "BlockBossSpawner and subclasses",
+      "note": "dungeon/DungeonSpawnerBlock.kt sets hardness -1 instead of the legacy 1000000 and has no map color. Constructor properties live outside content and cannot be supplied by the registration."
+    },
+    {
+      "kind": "tooltip",
+      "old": "ItemGSOxygenTank",
+      "note": "admin/ConfiguredOxygenTank.kt needs the inherited oxygen-remaining tooltip and no-enchant override. Registration can provide setNoRepair but cannot replace this feature-owned class."
+    },
+    {
+      "kind": "tile_entity",
+      "old": "TileEntityResearchTable",
+      "note": "Registered in GalaxySpace.java; no research-table block entity or registered block counterpart in the new source tree."
+    },
+    {
+      "kind": "gui",
+      "old": "GuiResearchTable / ContainerResearchTable",
+      "note": "GSGuiHandler dispatches the research table. No modern research-table menu or screen counterpart."
+    },
+    {
+      "kind": "entity",
+      "old": "EntityCustomCargoRocket / rocket_fluid_cargo",
+      "note": "Registered GalaxySpace fluid cargo rocket. RocketTier contains cargo and tiers 1-6, with no fluid cargo type."
+    },
+    {
+      "kind": "entity",
+      "old": "EntityMultiSeatRocketTest / rocket_multi_seat",
+      "note": "Registered GalaxySpace test vehicle; no multi-seat rocket entity or tier counterpart."
+    },
+    {
+      "kind": "entity",
+      "old": "EntityLaserBeam / laser_beam",
+      "note": "No registered laser-beam entity counterpart. Modern turret beams render directly; the old entity itself is absent."
+    },
+    {
+      "kind": "entity",
+      "old": "EntityCelestialFake / celestial_screen",
+      "note": "No registered celestial-screen helper entity counterpart. Modern celestial-map rendering is direct."
+    },
+    {
+      "kind": "command",
+      "old": "CommandGCEnergyUnits / gcenergyunits",
+      "note": "No command counterpart in admin/AdminCommands.kt or the remaining command registrations. Display uses FE."
+    },
+    {
+      "kind": "command",
+      "old": "CommandGCHelp / gchelp",
+      "note": "No command counterpart. Guide-book pages exist, but this command is not registered."
+    },
+    {
+      "kind": "command",
+      "old": "CommandKeepDim / gckeeploaded",
+      "note": "No command counterpart for keeping a dimension loaded."
+    },
+    {
+      "kind": "key",
+      "old": "keybind.sensortoggle.name",
+      "note": "The old K binding toggles advanced sensor glasses. No KeyMapping or key handler counterpart in tool/client."
+    },
+    {
+      "kind": "dimension",
+      "old": "WorldProviderBarnarda_C2_WE",
+      "note": "Debug-only legacy provider; barnarda_c2 is a celestial-map body but has no destination dimension JSON."
+    },
+    {
+      "kind": "dimension",
+      "old": "WorldProviderTest_WE2",
+      "note": "Debug-only legacy test planet; no destination dimension counterpart."
+    },
+    {
+      "kind": "tooling",
+      "old": "tools/convert_recipes.py:content_entries",
+      "note": "The existing converter assumes blocks/items are arrays in every manifest. It needs to skip parity_content.json or reject non-list values before it can be rerun. The new audit helpers already filter these report sections."
+    }
+  ],
+  "audit": {
+    "source_index": "tools/helpers/content/audit_index.py",
+    "block_behavior_scope": "Feature-package block behavior excluded as requested. Constructors, registration setters, metadata overrides and content-owned loot inspected.",
+    "authorized_scope_extension": "User approved the grapple test assertion change in gadget/test/GadgetGameTests.kt to match the legacy item with no durability.",
+    "content_scope": "461 blocks and 352 items registered under content/. Five boss spawn-egg manifest entries live in the boss feature and are outside this registration audit."
+  },
+  "coverage": {
+    "compared": {
+      "advancement": 28,
+      "command": 15,
+      "dimension": 29,
+      "effect": 4,
+      "entity": 46,
+      "fluid": 23,
+      "gui": 113,
+      "key": 7,
+      "sound": 17,
+      "tile_entity": 103
+    },
+    "enchantments": 0,
+    "note": "Counterparts checked across the whole source tree. 29 provider classes include normal/world-engine variants; two debug-only destinations are absent. All 23 fluids, four effects, 17 sound events and 28 advancements have counterparts. 103 tile-entity registrations map to content-owned factories except the research table. Stateless old tile entities map to modern block state or plain blocks.",
+    "aliases": {
+      "galacticraftcore:galacticraft.music_space": "bisquitspace:music.space",
+      "EntityAdvMeteor": "world/spawning/Meteor.kt, using blastDivisor and leavesBlock",
+      "rocket_t1 through rocket_tier_6 and rocket_cargo": "rocket/RocketEntity.kt and RocketTier.kt",
+      "GuiSlimelingFeed": "creature/client/SlimelingScreen.kt feeding mode"
+    },
+    "inventory_helper": "tools/helpers/content/audit_coverage.py",
+    "rough_name_coverage": "tools/coverage.py run; unmatched names checked for obsolete language keys, metadata fill states, and third-party compatibility content."
+  },
+  "cleanup": {
+    "compared_custom_loot": true,
+    "lookup_callbacks_converted": 7,
+    "existing_variants_used": [
+      "dense_ice",
+      "c1_dripstones"
+    ],
+    "hand_written_block_loot_files": 0,
+    "note": "Asteroid and Venus tables receive the lookup directly through Drops.WithLookup. Barnarda leaves also use the lookup. Slab, door-half, fixed-count, probability-only and dynamic solar loot remain Custom because their builders need no registry lookup or encode behavior outside existing Drops variants."
+  },
+  "validation": {
+    "command": "tools/check.sh",
+    "result": "OK",
+    "required_game_tests_passed": 429,
+    "asset_problems": 0,
+    "recipe_audits": {
+      "crafting_and_smelting": {
+        "old": 460,
+        "matched": 449,
+        "dynamic_lox_layouts": 3,
+        "excluded": 8,
+        "different": 0,
+        "unrecorded": 0
+      },
+      "machines": {
+        "old": 114,
+        "matched": 114,
+        "different": 0
+      },
+      "nasa_workbench": {
+        "old": 93,
+        "matched": 93,
+        "different": 0
+      }
+    },
+    "tag_audit": {
+      "legacy_tags": 80,
+      "legacy_memberships": 154,
+      "missing_memberships": 0
+    },
+    "diff_check": "git diff --check 7109501..HEAD passed"
+  }
+}

@@ -14,34 +14,26 @@
     "A": {
       "type": "neoforge:components",
       "items": "bisquitspace:space_suit_head",
-      "components": {
-        "minecraft:damage": 200
-      },
-      "strict": false
+      "components": {},
+      "strict": true
     },
     "B": {
       "type": "neoforge:components",
       "items": "bisquitspace:space_suit_chest",
-      "components": {
-        "minecraft:damage": 200
-      },
-      "strict": false
+      "components": {},
+      "strict": true
     },
     "C": {
       "type": "neoforge:components",
       "items": "bisquitspace:space_suit_legs",
-      "components": {
-        "minecraft:damage": 200
-      },
-      "strict": false
+      "components": {},
+      "strict": true
     },
     "D": {
       "type": "neoforge:components",
       "items": "bisquitspace:space_suit_feet",
-      "components": {
-        "minecraft:damage": 200
-      },
-      "strict": false
+      "components": {},
+      "strict": true
     },
     "E": {
       "item": "bisquitspace:thermal_padding_helmet"

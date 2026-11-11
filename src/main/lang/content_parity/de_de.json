@@ -1,0 +1,18 @@
+{
+  "tooltip.bisquitspace.content.astro_miner_schematic": "Astrominer",
+  "tooltip.bisquitspace.content.buggy_schematic": "Mondrover",
+  "tooltip.bisquitspace.content.cargo_rocket_schematic": "Automatische Güterrakete",
+  "tooltip.bisquitspace.content.creative_only": "Nur Kreativ-Modus",
+  "tooltip.bisquitspace.content.dehydrated_apple": "Dehydrierte Äpfel",
+  "tooltip.bisquitspace.content.dehydrated_carrot": "Dehydrierte Karotten",
+  "tooltip.bisquitspace.content.dehydrated_melon": "Dehydrierte Melonen",
+  "tooltip.bisquitspace.content.dehydrated_potato": "Dehydrierte Kartoffeln",
+  "tooltip.bisquitspace.content.infinite": "Unendlich",
+  "tooltip.bisquitspace.content.lunar_sapphire": "Mond-Saphire sind die Währung im Handel mit Alien-Dorfbewohnern.",
+  "tooltip.bisquitspace.content.oxygen_remaining": "Sauerstoff verbleibend",
+  "tooltip.bisquitspace.content.tier1": "Stufe 1",
+  "tooltip.bisquitspace.content.tier2": "Stufe 2",
+  "tooltip.bisquitspace.content.tier3": "Stufe 3",
+  "tooltip.bisquitspace.content.tier_2_rocket_schematic": "Rakete (Stufe 2)",
+  "tooltip.bisquitspace.content.tier_3_rocket_schematic": "Rakete (Stufe 3)"
+}

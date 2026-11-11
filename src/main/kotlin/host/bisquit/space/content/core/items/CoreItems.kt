@@ -1,6 +1,8 @@
 package host.bisquit.space.content.core.items
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.OxygenTankItem
+import host.bisquit.space.content.description
 import host.bisquit.space.core.registry.ContentModule
 import host.bisquit.space.core.registry.Tab
 import host.bisquit.space.energy.BatteryItem
@@ -66,14 +68,14 @@ object CoreItems : ContentModule("core_items") {
     val AMBIENT_THERMAL_CONTROLLER = item("ambient_thermal_controller", properties())
     val METEORIC_IRON_INGOT = item("meteoric_iron_ingot", properties())
     val COMPRESSED_METEORIC_IRON = item("compressed_meteoric_iron", properties())
-    val LUNAR_SAPPHIRE = item("lunar_sapphire", properties())
+    val LUNAR_SAPPHIRE = item("lunar_sapphire", properties().description("lunar_sapphire"))
     val RAW_METEORIC_IRON = item("raw_meteoric_iron", properties())
     val TIN_CANISTER = item("tin_canister", properties())
     val COPPER_CANISTER = item("copper_canister", properties())
     val OXYGEN_VENT = item("oxygen_vent", properties())
     val OXYGEN_FAN = item("oxygen_fan", properties())
     val OXYGEN_CONCENTRATOR = item("oxygen_concentrator", properties())
-    val HEAVY_PLATING = item("heavy_plating", properties())
+    val HEAVY_PLATING = item("heavy_plating", properties().description("tier1"))
     val TIER_1_ROCKET_ENGINE = item("tier_1_rocket_engine", properties())
     val TIER_1_BOOSTER = item("tier_1_booster", properties())
     val ROCKET_FINS = item("rocket_fins", properties())
@@ -107,7 +109,7 @@ object CoreItems : ContentModule("core_items") {
         ShovelItem(steelTier, properties().attributes(DiggerItem.createAttributes(steelTier, 1.5f, -3f)))
     }
     val STEEL_HOE = item("steel_hoe", Tab.GEAR) {
-        HoeItem(steelTier, properties().attributes(DiggerItem.createAttributes(steelTier, -2f, -1f)))
+        HoeItem(steelTier, properties().attributes(DiggerItem.createAttributes(steelTier, -2f, 0f)))
     }
     val STEEL_SWORD = item("steel_sword", Tab.GEAR) {
         SwordItem(steelTier, properties().attributes(SwordItem.createAttributes(steelTier, 3, -2.4f)))
@@ -130,11 +132,18 @@ object CoreItems : ContentModule("core_items") {
 
     val OXYGEN_MASK = item("oxygen_mask", properties(), Tab.GEAR)
     val OXYGEN_GEAR = item("oxygen_gear", properties(), Tab.GEAR)
-    val LIGHT_OXYGEN_TANK = item("light_oxygen_tank", properties().durability(900), Tab.GEAR)
-    val MEDIUM_OXYGEN_TANK = item("medium_oxygen_tank", properties().durability(1800), Tab.GEAR)
-    val HEAVY_OXYGEN_TANK = item("heavy_oxygen_tank", properties().durability(2700), Tab.GEAR)
-    val INFINITE_OXYGEN = item("infinite_oxygen", properties().durability(1001)
-        .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true), Tab.GEAR)
+    val LIGHT_OXYGEN_TANK = item("light_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().durability(900)) }
+    val MEDIUM_OXYGEN_TANK = item("medium_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().durability(1800)) }
+    val HEAVY_OXYGEN_TANK = item("heavy_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().durability(2700)) }
+    val INFINITE_OXYGEN = item("infinite_oxygen", Tab.GEAR) {
+        object : Item(properties().durability(1001).setNoRepair()
+            .description("infinite", color = net.minecraft.ChatFormatting.DARK_GREEN)
+            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)) {
+            override fun isEnchantable(stack: net.minecraft.world.item.ItemStack) = false
+            override fun hasCraftingRemainingItem(stack: net.minecraft.world.item.ItemStack) = true
+            override fun getCraftingRemainingItem(stack: net.minecraft.world.item.ItemStack) = net.minecraft.world.item.ItemStack(OIL_CANISTER.get())
+        }
+    }
     val STANDARD_WRENCH = item("standard_wrench", Tab.GEAR) { host.bisquit.space.tool.StandardWrenchItem(properties().durability(256)) }
     val OIL_CANISTER = item("oil_canister") { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.OIL, properties()) }
     val FUEL_CANISTER = item("fuel_canister") { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.FUEL, properties()) }
@@ -146,8 +155,8 @@ object CoreItems : ContentModule("core_items") {
     val METEOR_CHUNK = item("meteor_chunk") { host.bisquit.space.gadget.MeteorChunkItem(properties().stacksTo(16), false) }
     val HOT_METEOR_CHUNK = item("hot_meteor_chunk") { host.bisquit.space.gadget.MeteorChunkItem(properties().stacksTo(16), true) }
     val TIER_1_DUNGEON_KEY = item("tier_1_dungeon_key", properties().stacksTo(1))
-    val BUGGY_SCHEMATIC = item("buggy_schematic", properties().stacksTo(1))
-    val TIER_2_ROCKET_SCHEMATIC = item("tier_2_rocket_schematic", properties().stacksTo(1))
+    val BUGGY_SCHEMATIC = item("buggy_schematic", properties().description("buggy_schematic").stacksTo(1))
+    val TIER_2_ROCKET_SCHEMATIC = item("tier_2_rocket_schematic", properties().description("tier_2_rocket_schematic").stacksTo(1))
     val PRELAUNCH_CHECKLIST = item("prelaunch_checklist") { host.bisquit.space.tool.PrelaunchChecklistItem(properties().stacksTo(1)) }
     val DUNGEON_FINDER = item("dungeon_finder") { host.bisquit.space.tool.DungeonFinderItem(properties()) }
     val EMERGENCY_KIT = item("emergency_kit") { host.bisquit.space.utility.EmergencyKitItem(properties().stacksTo(1)) }
@@ -183,6 +192,8 @@ object CoreItems : ContentModule("core_items") {
     private fun food(id: String, nutrition: Int, saturation: Float, canned: Boolean = false) = item(id) {
         val food = FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation)
         if (canned) food.usingConvertsTo(TIN_CANISTER)
-        Item(properties().food(food.build()))
+        Item(properties().food(food.build()).apply {
+            if (id.startsWith("dehydrated_") || id == "cheeseburger") description(id, color = net.minecraft.ChatFormatting.GREEN)
+        })
     }
 }

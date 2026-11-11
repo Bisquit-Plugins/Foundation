@@ -52,15 +52,15 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val GRASS_1 = block("barnarda_c_grass_1") { ExoGrassBlock(DIRT, TALL_GRASS, null, grass()) }.shovel().dropsOther(DIRT)
     val DIRT_1 = block("barnarda_c_dirt_1", groundProperties(0.5f)).shovel()
     val COBBLESTONE = block("barnarda_c_cobblestone", rock()).pickaxe()
-    val STONE = block("barnarda_c_stone", rock()).pickaxe().dropsOther(COBBLESTONE)
+    val STONE = block("barnarda_c_stone", rock()).pickaxe().drops(host.bisquit.space.content.core.blocks.mineralDrop(COBBLESTONE))
     val SANDSTONE = block("barnarda_c_sandstone", rock()).pickaxe()
     val STONE_BRICKS = block("barnarda_c_stone_bricks", rock()).pickaxe()
     val PLANKS = block("barnarda_c_oak_planks", blockItem = { block, properties -> FuelBlockItem(block, properties, 180) }) {
-        Block(Properties.of().mapColor(MapColor.WOOD).strength(1.5f, 0f).sound(SoundType.WOOD).instrument(NoteBlockInstrument.BASS))
+        Block(Properties.of().mapColor(MapColor.WOOD).strength(1.5f, 0f).sound(SoundType.WOOD).instrument(NoteBlockInstrument.BASS).requiresCorrectToolForDrops())
     }.axe().tag(BlockTags.PLANKS).itemTag(ItemTags.PLANKS)
     val SAND = block("barnarda_c_sand") { ColoredFallingBlock(ColorRGBA(0x71794a), Properties.of().mapColor(MapColor.SAND).strength(0.5f).sound(SoundType.SAND)) }
         .shovel(ToolLevel.STONE).tag(BlockTags.SAND).itemTag(ItemTags.SAND)
-    val FARMLAND: BlockEntry<ExoFarmlandBlock> = block("barnarda_c_farmland") { ExoFarmlandBlock(DIRT, Properties.ofFullCopy(Blocks.FARMLAND)) }.shovel().dropsOther(DIRT)
+    val FARMLAND: BlockEntry<ExoFarmlandBlock> = block("barnarda_c_farmland") { ExoFarmlandBlock(DIRT, Properties.ofFullCopy(Blocks.FARMLAND).strength(0.6f)) }.shovel(ToolLevel.STONE).dropsOther(DIRT)
 
     private val soil = soilOf(GRASS, DIRT)
 
@@ -103,16 +103,22 @@ object Barnards : ContentModule("gs_exo_barnards") {
 
     val VIOLET_DOOR = block("barnarda_c_violet_door", blockItem = ::DoubleHighBlockItem) { DoorBlock(BlockSetType.OAK, Properties.ofFullCopy(Blocks.OAK_DOOR)) }
         .axe().drops(doorDrops).tag(BlockTags.WOODEN_DOORS).itemTag(ItemTags.WOODEN_DOORS)
-    val VIOLET_TRAPDOOR = block("barnarda_c_violet_trapdoor") { TrapDoorBlock(BlockSetType.OAK, Properties.ofFullCopy(Blocks.OAK_TRAPDOOR)) }
+    val VIOLET_TRAPDOOR = block("barnarda_c_violet_trapdoor") { TrapDoorBlock(BlockSetType.OAK, Properties.ofFullCopy(Blocks.OAK_TRAPDOOR).strength(3f)) }
         .axe().tag(BlockTags.WOODEN_TRAPDOORS).itemTag(ItemTags.WOODEN_TRAPDOORS)
 
     val COAL_ORE = ore("coal", ToolLevel.ANY).dropsOre({ Items.COAL })
     val IRON_ORE = ore("iron", ToolLevel.STONE)
     val GOLD_ORE = ore("gold", ToolLevel.IRON)
-    val REDSTONE_ORE = ore("redstone", ToolLevel.IRON).dropsOre({ Items.REDSTONE }, 3f, 3f)
-    val LAPIS_ORE = ore("lapis", ToolLevel.STONE).dropsOre({ Items.LAPIS_LAZULI }, 3f, 3f)
+    val REDSTONE_ORE = ore("redstone", ToolLevel.IRON).drops(host.bisquit.space.core.registry.Drops.WithLookup { block, lookup ->
+        host.bisquit.space.content.core.blocks.ContentLoot(lookup).bonusOre(block, Items.REDSTONE, 2f)
+    })
+    val LAPIS_ORE = ore("lapis", ToolLevel.STONE).drops(host.bisquit.space.core.registry.Drops.WithLookup { block, lookup ->
+        host.bisquit.space.content.core.blocks.ContentLoot(lookup).bonusOre(block, Items.LAPIS_LAZULI, 2f)
+    })
     val DIAMOND_ORE = ore("diamond", ToolLevel.IRON).dropsOre({ Items.DIAMOND })
-    val SILICON_ORE = ore("silicon", ToolLevel.IRON).dropsOre(RAW_SILICON, 2f, 2f)
+    val SILICON_ORE = ore("silicon", ToolLevel.IRON).drops(host.bisquit.space.core.registry.Drops.WithLookup { block, lookup ->
+        host.bisquit.space.content.core.blocks.ContentLoot(lookup).bonusOre(block, RAW_SILICON.get(), 1f)
+    })
     val COPPER_ORE = ore("copper", ToolLevel.STONE)
     val TIN_ORE = ore("tin", ToolLevel.STONE)
     val ALUMINUM_ORE = ore("aluminum", ToolLevel.ANY)
@@ -131,7 +137,7 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val C1_DRIPSTONES = listOf("base", "large", "medium", "small", "thin").map { size ->
         block("barnarda_c1_dripstone_$size") {
             IcicleBlock(soilOf(C1_ICY_SUBSURFACE), Properties.of().mapColor(MapColor.STONE).instabreak().sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops())
-        }.pickaxe().drops(silkTouchOnly)
+        }.pickaxe().dropsWithSilkTouch()
     }
 
     private fun grass() = Properties.of().mapColor(MapColor.GRASS).strength(0.8f).sound(SoundType.GRASS).randomTicks()

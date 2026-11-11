@@ -5,7 +5,7 @@
     "id": "bisquitspace:ultimate_battery",
     "count": 1,
     "components": {
-      "minecraft:damage": 100
+      "!bisquitspace:energy": {}
     }
   },
   "pattern": [
@@ -20,10 +20,8 @@
     "R": {
       "type": "neoforge:components",
       "items": "bisquitspace:extra_battery",
-      "components": {
-        "minecraft:damage": 100
-      },
-      "strict": false
+      "components": {},
+      "strict": true
     },
     "C": {
       "item": "minecraft:redstone"

@@ -19,6 +19,7 @@ object RecipeFeature : Feature {
 
     override fun register(modBus: IEventBus) {
         serializers.register(modBus)
+        host.bisquit.space.content.ContentTags.register()
         ExtraTags.item(
             TagKey.create(Registries.ITEM, ResourceLocation.parse("bisquitspace:food_cheese")),
             "bisquitspace:cheese_curd",

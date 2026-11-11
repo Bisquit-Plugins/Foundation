@@ -5,7 +5,7 @@
     "id": "bisquitspace:space_suit_light_chest",
     "count": 1,
     "components": {
-      "minecraft:damage": 0
+      "!bisquitspace:energy": {}
     }
   },
   "pattern": [
@@ -29,10 +29,8 @@
     "V": {
       "type": "neoforge:components",
       "items": "bisquitspace:advanced_battery",
-      "components": {
-        "minecraft:damage": 100
-      },
-      "strict": false
+      "components": {},
+      "strict": true
     }
   }
 }

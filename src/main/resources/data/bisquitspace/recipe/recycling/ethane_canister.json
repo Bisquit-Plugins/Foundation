@@ -1,7 +1,15 @@
 {
   "type": "bisquitspace:recycling",
   "ingredient": {
-    "item": "bisquitspace:ethane_canister"
+    "type": "neoforge:components",
+    "items": "bisquitspace:ethane_canister",
+    "components": {
+      "bisquitspace:canister_contents": {
+        "id": "bisquitspace:ethane",
+        "amount": 1000
+      }
+    },
+    "strict": false
   },
   "count": 1,
   "outputs": [

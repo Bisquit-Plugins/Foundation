@@ -1,23 +1,13 @@
 {
-  "type": "bisquitspace:compressing_shapeless",
   "ingredients": [
-    [
-      {
-        "tag": "c:ingots/titanium"
-      },
-      {
-        "item": "bisquitspace:titanium_ingot"
-      }
-    ],
-    [
-      {
-        "tag": "c:ingots/titanium"
-      },
-      {
-        "item": "bisquitspace:titanium_ingot"
-      }
-    ]
+    {
+      "item": "bisquitspace:titanium_ingot"
+    },
+    {
+      "item": "bisquitspace:titanium_ingot"
+    }
   ],
+  "type": "bisquitspace:compressing_shapeless",
   "result": {
     "id": "bisquitspace:compressed_titanium",
     "count": 1

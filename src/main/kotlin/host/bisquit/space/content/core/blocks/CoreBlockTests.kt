@@ -3,15 +3,47 @@ package host.bisquit.space.content.core.blocks
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.test.CoreGameTests
 import net.minecraft.core.BlockPos
+import net.minecraft.core.registries.Registries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.enchantment.Enchantments
+import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.PipeBlock
+import net.minecraft.world.level.storage.loot.LootParams
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object CoreBlockTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun oreCountsRespectTheirIndividualFortuneRules(helper: GameTestHelper) {
+        var tool = ItemStack(Items.DIAMOND_PICKAXE)
+        val enchantments = helper.level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+        tool.enchant(enchantments.getHolderOrThrow(Enchantments.FORTUNE), 5)
+        fun drops(block: Block) = block.defaultBlockState().getDrops(
+            LootParams.Builder(helper.level)
+                .withParameter(LootContextParams.TOOL, tool)
+                .withParameter(LootContextParams.ORIGIN, Vec3.ZERO)
+                .withParameter(LootContextParams.BLOCK_STATE, block.defaultBlockState()),
+        )
+        repeat(32) {
+            helper.assertTrue(drops(MoonBlocks.MOON_CHEESE_ORE.get()).single().count == 2, "Cheese Fortune grants at most one extra curd")
+            helper.assertTrue(drops(MoonBlocks.MOON_SAPPHIRE_ORE.get()).single().count == 1, "Fortune does not multiply lunar sapphire")
+            helper.assertTrue(drops(CoreBlocks.FALLEN_METEOR.get()).single().count in 1..2, "Fortune does not multiply meteor drops")
+        }
+        tool = ItemStack(Items.DIAMOND_PICKAXE).also { it.enchant(enchantments.getHolderOrThrow(Enchantments.SILK_TOUCH), 1) }
+        for (block in listOf(MoonBlocks.MOON_CHEESE_ORE.get(), MoonBlocks.MOON_SAPPHIRE_ORE.get(), CoreBlocks.FALLEN_METEOR.get())) {
+            helper.assertTrue(drops(block).single().`is`(block.asItem()), "Silk Touch must preserve the block")
+        }
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun conduitsJoinOnlyTheirOwnNetwork(helper: GameTestHelper) {

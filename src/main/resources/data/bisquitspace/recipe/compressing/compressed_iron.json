@@ -1,17 +1,13 @@
 {
-  "type": "bisquitspace:compressing_shapeless",
   "ingredients": [
-    [
-      {
-        "tag": "c:ingots/iron"
-      }
-    ],
-    [
-      {
-        "tag": "c:ingots/iron"
-      }
-    ]
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
   ],
+  "type": "bisquitspace:compressing_shapeless",
   "result": {
     "id": "bisquitspace:compressed_iron",
     "count": 1

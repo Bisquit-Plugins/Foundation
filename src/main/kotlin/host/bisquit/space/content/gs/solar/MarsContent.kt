@@ -13,7 +13,7 @@ object MarsContent : ContentModule("gs_mars") {
     val MARS_GOLD_ORE = block("mars_gold_ore", Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val MARS_COAL_ORE = block("mars_coal_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "minecraft:coal", fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.IRON)
     val MARS_REDSTONE_ORE = block("mars_redstone_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "minecraft:redstone", bonus = 4, fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.IRON)
-    val MARS_SILICON_ORE = block("mars_silicon_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "bisquitspace:silicon", bonus = 2, fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.IRON)
+    val MARS_SILICON_ORE = block("mars_silicon_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "bisquitspace:raw_silicon", bonus = 2, fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.IRON)
     val MARS_ALUMINUM_ORE = block("mars_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val MARS_ROVER = item("mars_rover") { host.bisquit.space.vehicle.VehicleItem(Item.Properties().stacksTo(1).rarity(SpaceRarity.SPACE), host.bisquit.space.vehicle.VehicleKind.MARS_ROVER) }
 }
