@@ -115,7 +115,7 @@ object RocketGameTests {
         }
     }
 
-    @GameTest(template = EMPTY, timeoutTicks = 700)
+    @GameTest(template = EMPTY, timeoutTicks = 700, skyAccess = true)
     @JvmStatic
     fun countdownLaunchAndClimb(helper: GameTestHelper) {
         val center = pad(helper, PadKind.STANDARD, BlockPos(1, 2, 1))

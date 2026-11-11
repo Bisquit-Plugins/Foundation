@@ -127,7 +127,8 @@ class. `todo` lists what is still missing, from: `block_entity`, `menu`, `render
   TODO comments (use the manifest's `todo`), no notes about the port.
 - Tests are game tests in `core/test` style, focused on behavior that can break. No smoke tests.
   Each test runs in its own 16x16x16 box of air (`CoreGameTests.EMPTY`) beside other tests: keep everything a
-  test places or spawns within x and z 0..15 of its origin. A test may start ticking many ticks after its
+  test places or spawns within x and z 0..15 of its origin. The box has barrier walls and, unless the test sets
+  `skyAccess = true`, a barrier ceiling at y 16. A test may start ticking many ticks after its
   entities were spawned, so never assert on an exact remaining duration or tick count since setup.
 
 ## Working rules
