@@ -219,7 +219,7 @@ object ConfigGameTests {
             block.defaultBlockState().tick(helper.level, helper.absolutePos(pos), helper.level.random)
             helper.assertTrue(helper.getBlockState(pos).`is`(block), "Disabled gas explosions must leave ignited natural gas in place")
             AdminConfig.allowLiquidGratings.set(false)
-            val grate = BuiltInRegistries.BLOCK.get(BisquitSpace.id("grating")) as host.bisquit.space.content.core.blocks.GratingBlock
+            val grate = BuiltInRegistries.BLOCK.get(BisquitSpace.id("grating")) as host.bisquit.space.fixture.GratingBlock
             helper.assertTrue(!grate.canPlaceLiquid(null, helper.level, helper.absolutePos(pos), grate.defaultBlockState(), net.minecraft.world.level.material.Fluids.WATER), "Disabled liquid gratings must reject water")
         } finally {
             helper.setBlock(pos, Blocks.AIR)

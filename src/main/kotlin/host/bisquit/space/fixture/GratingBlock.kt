@@ -1,5 +1,6 @@
 package host.bisquit.space.fixture
 
+import host.bisquit.space.admin.AdminConfig
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.sounds.SoundEvent
@@ -42,8 +43,8 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
     override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
 
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState {
-        val fluid = context.level.getFluidState(context.clickedPos)
-        return contained(defaultBlockState(), fluid)
+        if (!AdminConfig.allowLiquidGratings.get()) return defaultBlockState()
+        return contained(defaultBlockState(), context.level.getFluidState(context.clickedPos))
     }
 
     private fun contained(state: BlockState, fluid: FluidState): BlockState {
@@ -59,7 +60,7 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
     }
 
     override fun canPlaceLiquid(player: Player?, level: BlockGetter, pos: BlockPos, state: BlockState, fluid: Fluid) =
-        (fluid.isSame(Fluids.WATER) || fluid.isSame(Fluids.LAVA)) && (state.getValue(LIQUID) == GratingLiquid.EMPTY || !state.fluidState.isSource && state.fluidState.type.isSame(fluid))
+        AdminConfig.allowLiquidGratings.get() && (fluid.isSame(Fluids.WATER) || fluid.isSame(Fluids.LAVA)) && (state.getValue(LIQUID) == GratingLiquid.EMPTY || !state.fluidState.isSource && state.fluidState.type.isSame(fluid))
 
     override fun placeLiquid(level: LevelAccessor, pos: BlockPos, state: BlockState, fluid: FluidState): Boolean {
         if (!canPlaceLiquid(null, level, pos, state, fluid.type)) return false

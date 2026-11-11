@@ -156,37 +156,6 @@ class SpaceGlassBlock(properties: Properties) : Block(properties) {
     }
 }
 
-/** A thin floor grating hanging in the top of the block that water can flow through. */
-class GratingBlock(properties: Properties) : ShapedBlock(properties, box(0.0, 14.0, 0.0, 16.0, 16.0, 16.0)), SimpleWaterloggedBlock {
-    init {
-        registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false))
-    }
-
-    override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
-        builder.add(WATERLOGGED)
-    }
-
-    override fun getStateForPlacement(context: BlockPlaceContext): BlockState =
-        defaultBlockState().setValue(WATERLOGGED, host.bisquit.space.admin.AdminConfig.allowLiquidGratings.get() && context.level.getFluidState(context.clickedPos).type == Fluids.WATER)
-
-    override fun canPlaceLiquid(player: net.minecraft.world.entity.player.Player?, level: BlockGetter, pos: BlockPos, state: BlockState, fluid: net.minecraft.world.level.material.Fluid) =
-        host.bisquit.space.admin.AdminConfig.allowLiquidGratings.get() && !state.getValue(WATERLOGGED) && fluid == Fluids.WATER
-
-    override fun getFluidState(state: BlockState): FluidState =
-        if (state.getValue(WATERLOGGED)) Fluids.WATER.getSource(false) else super.getFluidState(state)
-
-    override fun updateShape(
-        state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos,
-    ): BlockState {
-        if (state.getValue(WATERLOGGED)) level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level))
-        return state
-    }
-
-    companion object {
-        val WATERLOGGED = BlockStateProperties.WATERLOGGED
-    }
-}
-
 /** A meteor that falls like sand when unsupported. */
 class FallenMeteorBlock(properties: Properties) : FallingBlock(properties) {
     override fun codec(): MapCodec<FallenMeteorBlock> = simpleCodec(::FallenMeteorBlock)

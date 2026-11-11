@@ -1802,7 +1802,7 @@
       "language_key": "gc.configgui.allow_liquids_grating",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/content/core/blocks/BlockTypes.kt",
+        "file": "src/main/kotlin/host/bisquit/space/fixture/GratingBlock.kt",
         "symbol": "GratingBlock.getStateForPlacement, canPlaceLiquid"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
