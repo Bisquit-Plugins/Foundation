@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Toggled downfall",
+  "config.bisquitspace.weather.enableWeatherDamage": "Weather damage",
+  "config.bisquitspace.weather.stormDamageRate": "Dust storm damage multiplier",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Toxic rain damage multiplier",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Extra planetary weather"
+}

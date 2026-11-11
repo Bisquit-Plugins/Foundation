@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Sää vaihdettu",
+  "config.bisquitspace.weather.enableWeatherDamage": "Sään aiheuttama vahinko",
+  "config.bisquitspace.weather.stormDamageRate": "Pölymyrskyn vahinkokerroin",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Myrkyllisen sateen vahinkokerroin",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Planeettojen lisäsää"
+}

@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Опади перемкнено",
+  "config.bisquitspace.weather.enableWeatherDamage": "Шкода від погоди",
+  "config.bisquitspace.weather.stormDamageRate": "Множник шкоди від пилових бур",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Множник шкоди від токсичного дощу",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Додаткова погода на планетах"
+}

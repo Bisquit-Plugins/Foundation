@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Počasí změněno",
+  "config.bisquitspace.weather.enableWeatherDamage": "Poškození počasím",
+  "config.bisquitspace.weather.stormDamageRate": "Násobitel poškození prachovou bouří",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Násobitel poškození toxickým deštěm",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Další planetární počasí"
+}

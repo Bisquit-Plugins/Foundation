@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Précipitations inversées",
+  "config.bisquitspace.weather.enableWeatherDamage": "Dégâts météorologiques",
+  "config.bisquitspace.weather.stormDamageRate": "Multiplicateur des dégâts des tempêtes de poussière",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Multiplicateur des dégâts de la pluie toxique",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Météo planétaire supplémentaire"
+}

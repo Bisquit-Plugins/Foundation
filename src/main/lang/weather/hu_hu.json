@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Csapadék átváltva",
+  "config.bisquitspace.weather.enableWeatherDamage": "Időjárási sebzés",
+  "config.bisquitspace.weather.stormDamageRate": "Porvihar sebzésszorzója",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Mérgező eső sebzésszorzója",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "További bolygóidőjárás"
+}

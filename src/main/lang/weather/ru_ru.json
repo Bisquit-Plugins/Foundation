@@ -1,0 +1,7 @@
+{
+  "commands.bisquitspace.downfall.success": "Осадки переключены",
+  "config.bisquitspace.weather.enableWeatherDamage": "Урон от погоды",
+  "config.bisquitspace.weather.stormDamageRate": "Множитель урона от пылевых бурь",
+  "config.bisquitspace.weather.toxicRainDamageRate": "Множитель урона от токсичного дождя",
+  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Дополнительная погода на планетах"
+}
