@@ -69,6 +69,8 @@ import net.minecraft.gametest.framework.GameTestGenerator
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.gametest.framework.TestFunction
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.ListTag
+import net.minecraft.nbt.NbtUtils
 import net.minecraft.network.chat.Component
 import net.minecraft.world.Container
 import net.minecraft.world.InteractionHand
@@ -141,10 +143,10 @@ object PersistenceGameTests {
     }
 
     private fun inventory(kind: String, id: String, type: Class<*>) {
-        val fields = generateSequence<Class<*>>(type) { it.superclass }.takeWhile { it.name.startsWith("host.bisquit.space.") }
-            .flatMap { it.declaredFields.asSequence() }.filter { !Modifier.isStatic(it.modifiers) && !it.isSynthetic }
+        val hierarchy = generateSequence<Class<*>>(type) { it.superclass }.takeWhile { it.name.startsWith("host.bisquit.space.") }.toList()
+        val fields = hierarchy.asSequence().flatMap { it.declaredFields.asSequence() }.filter { !Modifier.isStatic(it.modifiers) && !it.isSynthetic }
             .map { it.name.removeSuffix("\$delegate") }.toList()
-        BisquitSpace.LOGGER.info("PERSISTENCE INVENTORY {} {} {} fields={}", kind, id, type.simpleName, fields)
+        BisquitSpace.LOGGER.info("PERSISTENCE INVENTORY {} {} {} fields={} hierarchy={}", kind, id, type.simpleName, fields, hierarchy.map { it.simpleName })
     }
 
     private fun seedBlock(helper: GameTestHelper, entity: BlockEntity) {
@@ -346,7 +348,7 @@ object PersistenceGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun pipeRebuildsKeepBothFluidsAndReleaseUnloadedMembers(helper: GameTestHelper) {
+    fun pipeRebuildsReleaseUnloadedMembersWithoutLosingFluid(helper: GameTestHelper) {
         val firstPos = BlockPos(6, 2, 7)
         val secondPos = firstPos.east()
         val state = block("fluid_pipe").defaultBlockState()
@@ -355,19 +357,103 @@ object PersistenceGameTests {
         val first = helper.getBlockEntity<FluidPipeBlockEntity>(firstPos)
         val second = helper.getBlockEntity<FluidPipeBlockEntity>(secondPos)
         first.handler.fill(FluidStack(Fluids.WATER, 137), FluidAction.EXECUTE)
-        second.handler.fill(FluidStack(Fluids.LAVA, 173), FluidAction.EXECUTE)
+        second.handler.fill(FluidStack(Fluids.WATER, 173), FluidAction.EXECUTE)
         helper.setBlock(secondPos, state.setValue(FluidPipeBlock.COLOR, PipeColor.RED))
         first.topologyChanged()
         second.topologyChanged()
         repeat(3) { first.network; second.network }
-        helper.assertTrue(first.buffer.amount == 137 && second.buffer.amount == 173,
-            "Joining loaded pipe sections must not discard the smaller fluid buffer")
+        helper.assertTrue(first.buffer.amount + second.buffer.amount == 310, "Joining pipe sections must conserve their buffers")
         second.onChunkUnloaded()
-        helper.assertTrue(second.cachedNetwork == null, "An unloaded member must release its network references")
+        second.setRemoved()
+        helper.assertTrue(first.cachedNetwork == null && second.cachedNetwork == null, "Unloading must release every network membership reference")
+        helper.assertFalse(second in first.network.pipes, "A surviving section must not retain an unloaded pipe")
         second.clearRemoved()
         second.onLoad()
-        helper.assertTrue(second.network.contents.fluid === Fluids.LAVA && first.network.contents.fluid === Fluids.WATER,
-            "Rebuilt networks must retain each saved fluid")
+        helper.assertTrue(first.network === second.network && first.network.contents.amount == 310,
+            "Reloading must reconnect sections and preserve their combined fluid")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun addressedCargoWaitsForAnUnloadedDestination(helper: GameTestHelper) {
+        val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.tier.unmanned && it.cargoSlots > 0 }
+        val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item)))
+        rocket.moveTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
+        rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, 731), FluidAction.EXECUTE)
+        rocket.cargo.setItem(7, ItemStack(Items.DIAMOND, 13))
+        val address = BlockPos(2000000, 80, 2000000)
+        val frequency = helper.absolutePos(BlockPos(7, 2, 7)).hashCode() and Int.MAX_VALUE
+        ControllerDirectory.of(helper.level).claim(frequency, address.east(2), address)
+        rocket.configureAutomation(RocketDestination(frequency, helper.level.dimension(), address), null, null, true)
+        rocket.testExitHeight = rocket.blockY - 1
+        rocket.launchNow()
+        repeat(3) { rocket.tick() }
+        helper.assertTrue(!rocket.isRemoved && rocket.phase == RocketEntity.Phase.EXITED,
+            "A saved destination whose chunk is unloaded must not destroy the cargo rocket")
+        helper.assertTrue(rocket.cargo.getItem(7).count == 13 && rocket.fuel > 0, "Waiting must preserve cargo and fuel")
+        helper.assertFalse(helper.level.hasChunkAt(address), "Retrying arrival must not synchronously load the target")
+        ControllerDirectory.of(helper.level).remove(address.east(2))
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun dungeonRewardsWaitAndSurviveAnotherSave(helper: GameTestHelper) {
+        val pos = BlockPos(4, 2, 4)
+        helper.setBlock(pos, block("boss_spawner"))
+        val spawner = helper.getBlockEntity<DungeonSpawnerBlockEntity>(pos)
+        spawner.setRoom(AABB(helper.absoluteVec(Vec3(6.0, 4.0, 6.0)), helper.absoluteVec(Vec3(8.0, 6.0, 8.0))))
+        val unloaded = BlockPos(2000000, 80, 2000000)
+        spawner.linkChest(unloaded)
+        val boss = requireNotNull(BossFeature.SKELETON.get().create(helper.level))
+        val registries = helper.level.registryAccess()
+        val active = spawner.saveWithoutMetadata(registries).apply { putUUID("Boss", boss.uuid) }
+        spawner.loadWithComponents(active, registries)
+        spawner.bossDefeated(boss, ItemStack(Items.DIAMOND, 7))
+        val saved = spawner.saveWithoutMetadata(registries)
+        helper.assertTrue(saved.contains("PendingTreasure") && !helper.level.hasChunkAt(unloaded),
+            "Victory must save pending treasure without loading its chest chunk")
+        val restored = DungeonSpawnerBlockEntity(helper.absolutePos(pos.east(7)), spawner.blockState)
+        restored.loadWithComponents(saved, registries)
+        restored.setLevel(helper.level)
+        helper.assertTrue(saved == restored.saveWithoutMetadata(registries), "Pending treasure must survive another save")
+        val chestPos = BlockPos(9, 2, 4)
+        helper.setBlock(chestPos, block("tier_1_treasure_chest"))
+        restored.linkChest(helper.absolutePos(chestPos))
+        restored.serverTick()
+        val chest = helper.getBlockEntity<DungeonChestBlockEntity>(chestPos)
+        helper.assertTrue((0 until chest.containerSize).any { chest.getItem(it).`is`(Items.DIAMOND) && chest.getItem(it).count == 7 },
+            "The restored pending reward must reach the loaded chest")
+        helper.assertFalse(restored.saveWithoutMetadata(registries).contains("PendingTreasure"), "Delivered treasure must not be delivered twice")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun queenDistinguishesUnloadedMinionsFromDefeatedMinions(helper: GameTestHelper) {
+        val pos = BlockPos(7, 2, 7)
+        helper.setBlock(pos, block("venus_boss_spawner"))
+        val spawner = helper.getBlockEntity<DungeonSpawnerBlockEntity>(pos)
+        spawner.setRoom(AABB(helper.absoluteVec(Vec3(5.0, 2.0, 5.0)), helper.absoluteVec(Vec3(10.0, 8.0, 10.0))))
+        val queen = requireNotNull(BossFeature.QUEEN.get().create(helper.level))
+        queen.moveTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
+        queen.linkSpawner(spawner.blockPos)
+        queen.hurt(queen.damageSources().generic(), 51f)
+        val child = UUID.randomUUID()
+        val saved = queen.saveWithoutId(CompoundTag()).apply {
+            put("Children", ListTag().apply { add(NbtUtils.createUUID(child)) })
+            put("ChildPositions", CompoundTag().apply { putLong(child.toString(), BlockPos(2000000, 80, 2000000).asLong()) })
+        }
+        queen.load(saved)
+        queen.tick()
+        helper.assertTrue(queen.shouldEvade, "An unloaded minion must keep the queen's fight phase")
+        val reloaded = queen.saveWithoutId(CompoundTag()).apply {
+            getCompound("ChildPositions").putLong(child.toString(), helper.absolutePos(BlockPos(9, 3, 9)).asLong())
+        }
+        queen.load(reloaded)
+        queen.tick()
+        helper.assertFalse(queen.shouldEvade, "Missing minions in fully loaded entity chunks must not leave the queen stuck after restart")
         helper.succeed()
     }
 

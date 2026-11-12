@@ -136,16 +136,10 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
             val level = requireNotNull(start.level)
             val found = linkedSetOf<FluidPipeBlockEntity>()
             val queue = ArrayDeque<FluidPipeBlockEntity>()
-            var fluid = start.buffer
             queue.add(start)
             while (queue.isNotEmpty()) {
                 val pipe = queue.removeFirst()
                 if (pipe in found || pipe.isRemoved) continue
-                val stored = pipe.buffer
-                if (!stored.isEmpty) {
-                    if (!fluid.isEmpty && !FluidStack.isSameFluidSameComponents(fluid, stored)) continue
-                    fluid = stored
-                }
                 pipe.cachedNetwork?.invalidate()
                 found.add(pipe)
                 for (side in Direction.entries) {
@@ -156,7 +150,14 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
                 }
             }
             return FluidNetwork(found.toList()).also { network ->
-                if (!fluid.isEmpty) network.store(fluid.copyWithAmount(minOf(found.sumOf { it.buffer.amount }, network.capacity)))
+                val fluids = mutableListOf<FluidStack>()
+                for (pipe in found) {
+                    val stored = pipe.buffer
+                    if (stored.isEmpty) continue
+                    val same = fluids.firstOrNull { FluidStack.isSameFluidSameComponents(it, stored) }
+                    if (same != null) same.grow(stored.amount) else fluids.add(stored.copy())
+                }
+                fluids.maxByOrNull { it.amount }?.let { network.store(it.copyWithAmount(minOf(it.amount, network.capacity))) }
                 found.forEach { it.cachedNetwork = network }
             }
         }
