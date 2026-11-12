@@ -4,16 +4,17 @@ import host.bisquit.space.BisquitSpace
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
-import net.minecraft.world.entity.SpawnPlacementTypes
 import net.minecraft.world.entity.MobSpawnType
+import net.minecraft.world.entity.SpawnPlacementTypes
 import net.minecraft.world.entity.monster.EnderMan
 import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.entity.monster.Witch
-import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.LightLayer
+import net.minecraft.world.level.levelgen.Heightmap
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent
 import net.neoforged.neoforge.registries.DeferredRegister
+import java.util.function.Supplier
 
 object MobEntities {
     val register = DeferredRegister.create(Registries.ENTITY_TYPE, BisquitSpace.ID)
@@ -32,7 +33,7 @@ object MobEntities {
             .clientTrackingRange(3).updateInterval(100).build(BisquitSpace.id("ice_spike").toString())
     }
 
-    val all = listOf<java.util.function.Supplier<out EntityType<out Monster>>>(
+    val all = listOf<Supplier<out EntityType<out Monster>>>(
         EVOLVED_ZOMBIE, EVOLVED_SKELETON, EVOLVED_SPIDER, EVOLVED_CREEPER, EVOLVED_ENDERMAN,
         EVOLVED_WITCH, SLUDGELING, JUICER, EVOLVED_COLD_BLAZE,
     )
@@ -66,7 +67,8 @@ object MobEntities {
                         Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random) &&
                             (MobSpawnType.ignoresLightRequirements(reason) ||
                                 (level.getBrightness(LightLayer.SKY, pos) <= random.nextInt(32) &&
-                                    (if (level.level.isThundering) level.getMaxLocalRawBrightness(pos, 10) else level.getMaxLocalRawBrightness(pos)) <= random.nextInt(8)))
+                                    (if (level.level.isThundering) level.getMaxLocalRawBrightness(pos,
+                                        10) else level.getMaxLocalRawBrightness(pos)) <= random.nextInt(8)))
                     }
                 }, RegisterSpawnPlacementsEvent.Operation.REPLACE)
         }

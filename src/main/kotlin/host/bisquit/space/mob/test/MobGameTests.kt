@@ -3,6 +3,7 @@ package host.bisquit.space.mob.test
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.mob.*
+import net.minecraft.core.BlockPos
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
@@ -14,13 +15,13 @@ import net.minecraft.world.entity.MobSpawnType
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.item.Items
-import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.block.Blocks
-import net.minecraft.core.BlockPos
+import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.common.NeoForgeMod
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
-import net.neoforged.neoforge.common.NeoForgeMod
+import kotlin.math.abs
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
@@ -56,7 +57,7 @@ object MobGameTests {
         juicer.setPos(destination.x + 0.3, destination.y - 2.0, destination.z + 0.3)
         juicer.deltaMovement = Vec3.ZERO
         juicer.tick()
-        helper.assertTrue(kotlin.math.abs(juicer.deltaMovement.x - 0.1) < 0.0001 && kotlin.math.abs(juicer.deltaMovement.z - 0.1) < 0.0001,
+        helper.assertTrue(abs(juicer.deltaMovement.x - 0.1) < 0.0001 && abs(juicer.deltaMovement.z - 0.1) < 0.0001,
             "Juicer horizontal approach must halve the remaining distance")
         juicer.discard()
         helper.succeed()
@@ -65,7 +66,8 @@ object MobGameTests {
     private fun checkMob(helper: GameTestHelper, type: EntityType<out Monster>, health: Double, attack: Double) {
         val mob = helper.spawn(type, 0, 1, 0)
         helper.assertTrue(mob.maxHealth.toDouble() == health, "$type max health: ${mob.maxHealth}, expected $health")
-        helper.assertTrue(mob.getAttributeValue(Attributes.ATTACK_DAMAGE) == attack, "$type attack damage: ${mob.getAttributeValue(Attributes.ATTACK_DAMAGE)}, expected $attack")
+        helper.assertTrue(mob.getAttributeValue(Attributes.ATTACK_DAMAGE) == attack,
+            "$type attack damage: ${mob.getAttributeValue(Attributes.ATTACK_DAMAGE)}, expected $attack")
         helper.assertTrue((mob as? Breathless)?.canBreatheWithoutOxygen == true, "$type requires oxygen")
         val table = helper.level.server.reloadableRegistries().getLootTable(mob.lootTable)
         helper.assertTrue(table !== LootTable.EMPTY, "$type loot table did not load")
@@ -118,8 +120,8 @@ object MobGameTests {
         helper.assertTrue(tag.getByte("ExplosionRadius").toInt() == 3, "Evolved creeper explosion radius must be 3")
         val speed = creeper.getAttributeValue(Attributes.MOVEMENT_SPEED)
         creeper.setBaby(true)
-        helper.assertTrue(creeper.isBaby && kotlin.math.abs(creeper.bbWidth - 0.35f) < 0.0001f, "Baby creeper must be half size")
-        helper.assertTrue(kotlin.math.abs(creeper.getAttributeValue(Attributes.MOVEMENT_SPEED) - speed * 1.5) < 0.0001, "Baby creeper must move 50% faster")
+        helper.assertTrue(creeper.isBaby && abs(creeper.bbWidth - 0.35f) < 0.0001f, "Baby creeper must be half size")
+        helper.assertTrue(abs(creeper.getAttributeValue(Attributes.MOVEMENT_SPEED) - speed * 1.5) < 0.0001, "Baby creeper must move 50% faster")
         val restored = MobEntities.EVOLVED_CREEPER.get().create(helper.level)
         helper.assertTrue(restored != null, "Could not create evolved creeper")
         restored?.let {

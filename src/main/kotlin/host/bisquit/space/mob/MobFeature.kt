@@ -1,13 +1,12 @@
 package host.bisquit.space.mob
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.content.Modules
+import host.bisquit.space.core.Feature
 import host.bisquit.space.mob.client.MobClient
 import host.bisquit.space.mob.test.MobGameTests
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 
-/** Mobs, bosses and their renderers. */
 object MobFeature : Feature {
     override val gameTests = listOf(MobGameTests::class.java)
 

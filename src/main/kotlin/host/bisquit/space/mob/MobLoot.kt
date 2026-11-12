@@ -9,8 +9,8 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.GameRules
 import net.minecraft.world.level.storage.loot.LootContext
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryType
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.level.storage.loot.providers.number.LootNumberProviderType
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider
 import net.neoforged.neoforge.event.EventHooks
@@ -41,7 +41,8 @@ class MobDropCount(private val roll: DropRoll) : NumberProvider {
     override fun getInt(context: LootContext): Int {
         val enchantment = context.level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.LOOTING)
         val attacker = context.getParamOrNull(LootContextParams.ATTACKING_ENTITY) as? LivingEntity
-        val looting = EventHooks.getEntityLootEnchantmentLevel(enchantment, attacker?.let { EnchantmentHelper.getEnchantmentLevel(enchantment, it) } ?: 0, context).coerceAtLeast(0)
+        val looting = EventHooks.getEntityLootEnchantmentLevel(enchantment, attacker?.let { EnchantmentHelper.getEnchantmentLevel(enchantment, it) } ?: 0,
+            context).coerceAtLeast(0)
         val random = context.random
         val challenge = AdminConfig.challenge(2) || context.level.gameRules.getBoolean(MobLoot.CHALLENGE_DROPS)
         return when (roll) {
