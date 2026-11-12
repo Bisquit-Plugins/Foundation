@@ -15,6 +15,7 @@ import host.bisquit.space.player.GlassPalette
 import host.bisquit.space.player.PlayerFeature
 import host.bisquit.space.player.PlayerGear
 import host.bisquit.space.utility.PainterBlockEntity
+import io.netty.buffer.Unpooled
 import net.minecraft.core.BlockPos
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
@@ -36,6 +37,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import net.neoforged.neoforge.network.connection.ConnectionType
 import java.util.UUID
 
 @GameTestHolder(BisquitSpace.ID)
@@ -63,7 +65,7 @@ object GearGameTests {
         val restored = helper.makeMockPlayer(GameType.SURVIVAL)
         restored.load(saved)
         helper.assertTrue(restored.getData(PlayerFeature.glassPalette) == expected, "The player's glass palette must survive a save and reload")
-        val buffer = RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), helper.level.registryAccess())
+        val buffer = RegistryFriendlyByteBuf(Unpooled.buffer(), helper.level.registryAccess(), ConnectionType.OTHER)
         try {
             GlassPalette.STREAM_CODEC.encode(buffer, restored.getData(PlayerFeature.glassPalette))
             helper.assertTrue(GlassPalette.STREAM_CODEC.decode(buffer) == expected, "Attachment synchronization must preserve all three glass colors")
@@ -82,7 +84,7 @@ object GearGameTests {
         gear[GearSlot.FREQUENCY_MODULE] = stack("frequency_module").apply {
             set(DataComponents.CUSTOM_DATA, CustomData.of(privateData))
         }
-        val buffer = RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), helper.level.registryAccess())
+        val buffer = RegistryFriendlyByteBuf(Unpooled.buffer(), helper.level.registryAccess(), ConnectionType.OTHER)
         try {
             GearPayload.CODEC.encode(buffer, GearPayload.of(player))
             val received = GearPayload.CODEC.decode(buffer).stacks[GearSlot.FREQUENCY_MODULE.ordinal]
