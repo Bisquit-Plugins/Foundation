@@ -9,6 +9,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage
  * output allowance and sets the receive rate to 2.5 times the draw.
  */
 class EnergyBuffer(val capacity: Int, maxExtract: Int, var maxReceive: Int = maxExtract * 5 / 2) : IEnergyStorage, TieredEnergy {
+    internal var changed: () -> Unit = {}
     var maxExtract = maxExtract
         set(value) {
             field = value.coerceAtLeast(0)
@@ -18,11 +19,14 @@ class EnergyBuffer(val capacity: Int, maxExtract: Int, var maxReceive: Int = max
 
     var stored = 0
         set(value) {
-            field = value.coerceIn(0, capacity)
+            val next = value.coerceIn(0, capacity)
+            if (field == next) return
+            field = next
+            changed()
         }
 
     var poweredByTier = 1
-        private set
+        internal set
 
     private var extractLeft = maxExtract
 

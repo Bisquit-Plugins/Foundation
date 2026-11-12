@@ -35,7 +35,14 @@ data class RocketCargo(val items: List<ItemStack>, val fuel: Int) {
 class CargoHold(private val changed: () -> Unit = {}, private val viewers: (Int) -> Unit = {}) {
     var items: SimpleContainer = container(3)
         private set
-    val fuel = FluidTank(CAPACITY)
+    val fuel = object : FluidTank(CAPACITY) {
+        override fun onContentsChanged() = changed()
+        override fun setFluid(stack: FluidStack) {
+            if (FluidStack.matches(fluid, stack)) return
+            super.setFluid(stack)
+            changed()
+        }
+    }
 
     val fuelData = object : ContainerData {
         override fun get(index: Int) = fuel.fluidAmount
