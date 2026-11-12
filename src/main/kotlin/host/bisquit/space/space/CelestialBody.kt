@@ -218,7 +218,8 @@ data class Atmosphere(
 }
 
 private inline fun <reified E : Enum<E>> enumCodec(): Codec<E> = Codec.STRING.comapFlatMap(
-    { name -> enumValues<E>().find { it.name.lowercase() == name }?.let { DataResult.success(it) } ?: DataResult.error { "Unknown ${E::class.simpleName}: $name" } },
+    { name -> enumValues<E>()
+        .find { it.name.lowercase() == name }?.let { DataResult.success(it) } ?: DataResult.error { "Unknown ${E::class.simpleName}: $name" } },
     { it.name.lowercase() },
 )
 
@@ -232,6 +233,7 @@ private val VEC2: Codec<Vec2> = Codec.FLOAT.listOf().comapFlatMap(
 )
 
 private val HEX_COLOR: Codec<Int> = Codec.STRING.comapFlatMap(
-    { text -> text.removePrefix("#").takeIf { it.length == 6 }?.toIntOrNull(16)?.let { DataResult.success(it) } ?: DataResult.error { "Not an #RRGGBB color: $text" } },
+    { text -> text.removePrefix("#").takeIf { it.length == 6 }?.toIntOrNull(16)
+        ?.let { DataResult.success(it) } ?: DataResult.error { "Not an #RRGGBB color: $text" } },
     { "#%06X".format(it) },
 )
