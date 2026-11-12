@@ -72,7 +72,6 @@ class LiquefierScreen(menu: MachineMenu<GasLiquefier>, inventory: Inventory, tit
     init {
         fluidGauge(7, 28, 16, 38, machine.gasTank)
         fluidGauge(132, 28, 16, 38, machine.liquidTank)
-        fluidGauge(153, 28, 16, 38, machine.liquidTank2)
         batteryInfo(34, 50)
         energyGauge(42, 17, 176, 38, 28, 16, 208, 0)
         disableButton(39, 28) { gui(if (machine.disabled) "refining.liquefy" else "refining.stop_liquefying") }

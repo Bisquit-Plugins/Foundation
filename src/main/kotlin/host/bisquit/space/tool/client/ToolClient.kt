@@ -17,6 +17,7 @@ import host.bisquit.space.tool.ToolFeature
 import host.bisquit.space.tool.dungeonDirection
 import host.bisquit.space.tool.soundVolume
 import net.minecraft.client.Minecraft
+import net.minecraft.network.chat.Component
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.resources.sounds.SoundInstance
@@ -48,12 +49,18 @@ internal object ToolClient {
     private var tick = 0
     internal val prints = mutableMapOf<Long, List<Footprint>>()
     private var dimension: net.minecraft.resources.ResourceLocation? = null
+    private val sensorKey = net.minecraft.client.KeyMapping(
+        "key.bisquitspace.sensor_toggle", net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME,
+        com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_K, "key.categories.bisquitspace",
+    )
+    private var advancedSensor = false
     private val hud = BisquitSpace.id("textures/gui/hud.png")
     private val indicator = BisquitSpace.id("textures/gui/indicator.png")
 
     fun register(modBus: IEventBus) {
         modBus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(BisquitSpace.id("handheld_tools")) { graphics, _ -> renderHud(graphics) } }
         modBus.addListener(::sensorLayers)
+        modBus.addListener { event: net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent -> event.register(sensorKey) }
         modBus.addListener(::finderModel)
         modBus.addListener(::finderRenderer)
         NeoForge.EVENT_BUS.addListener(::selectMusic)
@@ -126,6 +133,7 @@ internal object ToolClient {
             clear()
             dimension = level.dimension().location()
         }
+        while (sensorKey.consumeClick()) advancedSensor = !advancedSensor
         if (minecraft.isPaused) return
         tick++
         prints.entries.removeIf { (_, values) -> values.all { it.expired(level.gameTime) } }
@@ -155,6 +163,8 @@ internal object ToolClient {
         val height = graphics.guiHeight()
         if (player.getItemBySlot(EquipmentSlot.HEAD).item is SensorGlassesItem) {
             graphics.blit(hud, width / 2 - height, 0, height * 2, height, 0f, 0f, 256, 256, 256, 256)
+            val mode = Component.translatable(if (advancedSensor) "gui.bisquitspace.sensor.advanced_on" else "gui.bisquitspace.sensor.advanced_off")
+            graphics.drawString(minecraft.font, Component.translatable("gui.bisquitspace.sensor.advanced").append(": ").append(mode), width / 2 - 50, 4, 0x03b88f, false)
             for (pos in ores) {
                 val delta = pos.center.subtract(player.position())
                 val distance = delta.length() * 0.5

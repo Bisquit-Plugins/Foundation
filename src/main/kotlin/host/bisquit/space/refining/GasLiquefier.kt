@@ -19,7 +19,6 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
     override val fluidTank = tank(4000) { gasIndex(it) >= 0 }
     val gasTank get() = fluidTank
     val liquidTank = tank(2000) { stack -> products.any { stack.fluid.isSame(it.source.get()) } }
-    val liquidTank2 = tank(0) { false }
     override val fluidPorts = listOf(
         MachineFluidPort(gasTank, inputs = setOf(Face.LEFT)),
         MachineFluidPort(liquidTank, outputs = setOf(Face.RIGHT), outputRate = 1),
