@@ -166,7 +166,8 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
     private fun colorSliders(x: Int, y: Int, width: Int, height: Int, initial: RaceColor, gap: Int, update: (RaceColor) -> Unit): List<RaceSlider> {
         var current = initial
         return listOf(16 to initial.red, 8 to initial.green, 0 to initial.blue).mapIndexed { index, (channel, value) ->
-            addRenderableWidget(RaceSlider(x + index * (width + gap), y, width, height, Component.translatable("race.color.${listOf("red", "green", "blue")[index]}"), value, channel) {
+            addRenderableWidget(RaceSlider(x + index * (width + gap), y, width, height,
+                Component.translatable("race.color.${listOf("red", "green", "blue")[index]}"), value, channel) {
                 current = when (index) {
                     0 -> current.copy(red = it)
                     1 -> current.copy(green = it)
@@ -244,7 +245,8 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
     override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
         if (button == 0 && panel == Panel.MAIN && editable) {
             if (mouseX >= flagX && mouseX < flagX + 81 && mouseY >= flagY && mouseY < flagY + 58) { show(Panel.DESIGN_FLAG); return true }
-            if (mouseX >= colorX && mouseX < colorX + 45 && mouseY >= flagY + 58 / 2 - 45 / 2 && mouseY < flagY + 58 / 2 + 45 / 2) { show(Panel.TEAM_COLOR); return true }
+            if (mouseX >= colorX && mouseX < colorX + 45 && mouseY >= flagY + 58 / 2 - 45 / 2
+                && mouseY < flagY + 58 / 2 + 45 / 2) { show(Panel.TEAM_COLOR); return true }
         }
         if (panel == Panel.DESIGN_FLAG && editor.tool == FlagTool.SELECT && children().none { it.isMouseOver(mouseX, mouseY) }) editor.selection = null
         val handled = super.mouseClicked(mouseX, mouseY, button)
@@ -272,7 +274,8 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
                 if (mouseX >= colorX && mouseX < colorX + 45 && mouseY >= flagY && mouseY < flagY + 58)
                     graphics.renderTooltip(font, Component.translatable("race.team_color"), mouseX, mouseY)
             }
-            Panel.ADD_PLAYER -> graphics.drawCenteredString(font, Component.translatable("gui.space_race.create.player_radius.name"), width / 2, bottom + 3, 0xb42828)
+            Panel.ADD_PLAYER -> graphics.drawCenteredString(font, Component.translatable("gui.space_race.create.player_radius.name"), width / 2,
+                bottom + 3, 0xb42828)
             Panel.DESIGN_FLAG -> {
                 val x = width / 2 + (RaceTeam.FLAG_WIDTH * width / 130.0).toInt() / 2 + 10
                 val size = right - 10 - x
@@ -303,12 +306,15 @@ internal class JoinSpaceRaceScreen(parent: Screen?, private val team: RaceTeam) 
         graphics.drawCenteredString(font, title, width / 2, top - 15, -1)
         drawFlag(graphics, team.flag, width / 2 - 81 / 2, top + 10, 81, 58)
         graphics.drawCenteredString(font, SpaceRaces.teamTitle(team), width / 2, top + 10 + 58 + 5, team.color.rgb)
-        graphics.drawCenteredString(font, Component.translatable("gui.space_race.join.owner.name").append(": ${team.ownerName}"), width / 2, top + 10 + 58 + 25, 0x969696)
-        graphics.drawCenteredString(font, Component.translatable("gui.space_race.join.member_count.name", team.memberCount), width / 2, top + 10 + 58 + 40, 0x969696)
+        graphics.drawCenteredString(font, Component.translatable("gui.space_race.join.owner.name").append(": ${team.ownerName}"), width / 2,
+            top + 10 + 58 + 25, 0x969696)
+        graphics.drawCenteredString(font, Component.translatable("gui.space_race.join.member_count.name", team.memberCount), width / 2,
+            top + 10 + 58 + 40, 0x969696)
     }
 }
 
-internal class RaceProgressScreen(parent: Screen, private val team: RaceTeam) : RaceScreen(parent, Component.translatable("gui.space_race.create.server_stats.name")) {
+internal class RaceProgressScreen(parent: Screen, private val team: RaceTeam) : RaceScreen(parent,
+    Component.translatable("gui.space_race.create.server_stats.name")) {
     private var offset = 0
     override fun init() { button(left + 15, top + 10, 50, 15, "gui.space_race.create.back.name") { onClose() } }
     override fun mouseScrolled(mouseX: Double, mouseY: Double, scrollX: Double, scrollY: Double): Boolean {

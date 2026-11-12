@@ -7,6 +7,7 @@ import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.network.chat.Component
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -51,6 +52,7 @@ internal class FlagCanvas(
         (((mouseX - x) * RaceTeam.FLAG_WIDTH / width).toInt().coerceIn(0 until RaceTeam.FLAG_WIDTH)) to
             (((mouseY - y) * RaceTeam.FLAG_HEIGHT / height).toInt().coerceIn(0 until RaceTeam.FLAG_HEIGHT))
 
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun onClick(mouseX: Double, mouseY: Double) {
         val (px, py) = point(mouseX, mouseY)
         if (editor.tool == FlagTool.SELECT) {
@@ -64,7 +66,7 @@ internal class FlagCanvas(
             val (px, py) = point(mouseX, mouseY)
             selectionStart?.let { (startX, startY) -> editor.selection = (min(startX, px)..max(startX, px)) to (min(startY, py)..max(startY, py)) }
         } else if (isMouseOver(mouseX, mouseY)) {
-            val steps = max(kotlin.math.abs(dragX) * RaceTeam.FLAG_WIDTH / width, kotlin.math.abs(dragY) * RaceTeam.FLAG_HEIGHT / height).toInt().coerceAtLeast(1)
+            val steps = max(abs(dragX) * RaceTeam.FLAG_WIDTH / width, abs(dragY) * RaceTeam.FLAG_HEIGHT / height).toInt().coerceAtLeast(1)
             for (step in 0..steps) {
                 val (px, py) = point(mouseX - dragX * step / steps, mouseY - dragY * step / steps)
                 apply(px, py)

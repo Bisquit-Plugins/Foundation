@@ -69,7 +69,9 @@ internal class RaceSlider(
         value = next.coerceIn(0.0, 1.0)
         change(value)
     }
-    private fun at(mouseX: Double, mouseY: Double) = setValue(if (vertical) (mouseY - y) / (height - 1).coerceAtLeast(1) else (mouseX - x) / (width - 1).coerceAtLeast(1))
+    private fun at(mouseX: Double, mouseY: Double) =
+        setValue(if (vertical) (mouseY - y) / (height - 1).coerceAtLeast(1) else (mouseX - x) / (width - 1).coerceAtLeast(1))
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun onClick(mouseX: Double, mouseY: Double) = at(mouseX, mouseY)
     override fun onDrag(mouseX: Double, mouseY: Double, dragX: Double, dragY: Double) = at(mouseX, mouseY)
     override fun keyPressed(key: Int, scanCode: Int, modifiers: Int): Boolean {
@@ -107,6 +109,7 @@ internal class GradientList(x: Int, y: Int, width: Int, height: Int, text: Compo
     private var offset = 0
     private val maxOffset get() = (entries.size * 20 - height).coerceAtLeast(0)
     private fun scrollTo(mouseY: Double) { offset = ((mouseY - y - 7) / (height - 15) * maxOffset).toInt().coerceIn(0, maxOffset) }
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun onClick(mouseX: Double, mouseY: Double) {
         if (mouseX >= x + width - 10) scrollTo(mouseY)
         else selected = entries.getOrNull(((mouseY - y + offset) / 20).toInt())?.id
