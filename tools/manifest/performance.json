@@ -1,0 +1,674 @@
+[
+  {
+    "where": "tools/perf/scenarios.py:measurement protocol",
+    "cost": "Dedicated-server workloads, not an estimate of production MSPT. Kotlin paths below are relative to src/main/kotlin/host/bisquit/space/.",
+    "fix": "Added repeatable RCON workloads using server_run.sh's lifecycle with isolated ports, fixed seed 20261111, three TPS samples six seconds apart, and JFR during machine workloads.",
+    "measured": null,
+    "note": "Baseline source cd4c954. Baseline Kotlin output was Gradle cache artifact 87fdf45f83a037b77862e91805570156. Corrected room and entity baselines reused those original binaries with compilation disabled. Never compile while the benchmark server is starting. No real players were present. Measurements include the whole dimension, not isolated function costs. Machine fields contain 256 machines, 256 hot coal generators, and 5120 connected heavy wires. Initial unsealed-room and shrinking-entity runs were discarded. Valid replacements are before-oxygen and before-entities, with all ten rooms sealed and all 250 entities present. Results and console logs are in build/perf/."
+  },
+  {
+    "where": "machine/MachineBlockEntity.kt:serverTick/useEnergy/pushEnergy/pushFluid",
+    "cost": "Every machine tick starts its buffer, checks redstone and battery capability, runs its subclass, pushes energy and fluids, and marks changed fields or energy dirty. Fluid outputs queried adjacent block capabilities on every transfer tick.",
+    "fix": "Cached fluid receiver capabilities per absolute direction with BlockCapabilityCache. Existing energy output cache remains. No transfer rates or tick ordering changed.",
+    "measured": null,
+    "note": "Capability invalidation handles replaced blocks, side changes, and chunk lifecycle. Added fluidOutputFollowsReplacedStorage. Fluid ports with dynamic side settings are still recomputed so wrench changes take effect immediately. Dirty writes correspond to actual saved field, inventory, fluid or energy changes. No blanket idle skip because idle discharge and battery charging are behavior."
+  },
+  {
+    "where": "machine/MachineBlockEntity.kt:syncIfChanged; oxygen/OxygenDistributor.kt:tick; refining/Terraformer.kt:tick; gsmachine/AreaMachines.kt:tick; beam/Telepad.kt:tick; power/PowerBlockEntity.kt:tick",
+    "cost": "Full block-entity update packets every 3, 5 or 20 ticks, including inventory and tanks, even when the complete synced state was unchanged.",
+    "fix": "Compare the full update tag on the existing send interval and suppress identical updates. Skip periodic client updates in dimensions without players. Menu sync remains independent.",
+    "measured": null,
+    "note": "All serialized fields participate, including in-place stack edits. New chunk watchers still receive the normal full update tag. Added periodicUpdatesDetectInventoryAndEnergyChanges. With players, snapshot serialization still costs work; payload reduction was not measured without real clients."
+  },
+  {
+    "where": "energy/wire/WireGrid.kt:tickEnd/build/drop/chunkChanged",
+    "cost": "Every level tick walked every indexed wire and allocated a deduplicated network set, O(W), even when topology was unchanged.",
+    "fix": "Cache the deduplicated network set until a build or drop changes membership, preserving the original HashMap-derived dispatch order.",
+    "measured": null,
+    "note": "Existing wire split/rejoin and redstone tests remain unchanged. Added bothReceiversKeepPowerAfterNetworksJoinAndSplit to exercise cached dispatch membership across merges and splits. Chunk load/unload drops affected networks. Preserving dispatch order matters when independent networks share a receiver. Rebuild itself remains a loaded-only breadth-first search over wires and six neighboring positions per wire."
+  },
+  {
+    "where": "energy/wire/WireNetwork.kt:receive/startTick/findAcceptors/tickEnd/share",
+    "cost": "Each producer's simulation and execution filtered and summed all acceptors, O(P*A) per tick. Receiver demand is sampled at tick start and resampled at level end; proportional distribution is O(A).",
+    "fix": "Aggregate initial demand by position once per tick and subtract each producer's demand when it becomes a producer. Each offer now uses O(1) demand accounting.",
+    "measured": null,
+    "note": "Preserved producer exclusion, pending energy, tier selection, receiver deduplication, end-of-tick resampling and rounding. Baseline machine JFR contained 78 samples whose first mod frame was receive and 55 in findAcceptors, the largest sampled mod costs. Added replacingReceiverRefreshesNetworkDemand. No caching of changing receiver energy demand across ticks."
+  },
+  {
+    "where": "fluid/pipe/FluidNetwork.kt:contents/fill/store/tick/distribute/find",
+    "cost": "Each contents query scanned all pipe buffers. Multiple pullers and simulated fills repeated that O(N) sum. Pull/distribution queried six neighboring capabilities per participating pipe. Executed fills redistribute saved shares over all pipes.",
+    "fix": "Cache aggregate contents until a buffer write or network invalidation, and use per-pipe invalidating capability caches for endpoints.",
+    "measured": null,
+    "note": "Returned fluid stacks remain independent copies. Pipe share serialization, pull/output order, rotating fairness and mixed-fluid merge behavior are unchanged. Added pipeCachesFollowFillsAndReplacedEndpoints; existing split, dye, wrench and saved-share tests remain unchanged. O(N) share writes per successful transfer remain because shares are the existing save format."
+  },
+  {
+    "where": "fluid/pipe/FluidPipeBlockEntity.kt:tick/sync; fluid/pipe/FluidPipeBlock.kt:tick",
+    "cost": "One constant-time network tick guard per pipe, one network pull pass per game time, output at level end. Visual sync compares fluid identity and fraction before sending. Connection shapes update on scheduled block changes.",
+    "fix": "Cached adjacent fluid handlers without retaining unloaded capabilities.",
+    "measured": null,
+    "note": "Existing visual change filtering was already appropriate. No scan interval was changed."
+  },
+  {
+    "where": "oxygen/RoomSealing.kt:update/tick/Scan/Replace/Recover",
+    "cost": "Per-sealer availability/cooldown bookkeeping each tick. A shared per-level queue executes at most 1250 face checks or replacements per tick. A scan starts with 1250 block budget per available participating sealer, validates observed states, and revisits after 75 plus loaded-sealer count ticks. Initial delay is 126 plus loaded-sealer count.",
+    "fix": null,
+    "measured": null,
+    "note": "Already coalesces neighbor changes through a room index, merges sealers found in the same room, cancels obsolete jobs, and guards unloaded positions. Work is bounded per tick even when total room work is large. Changing search/recheck timing or sharing incomplete jobs further could change when a room seals. Kept the algorithm. Leak traces go only to glasses wearers every 20 level ticks, at most 90 positions from the nearest sealer."
+  },
+  {
+    "where": "oxygen/OxygenSealer.kt:beforeTick/tick",
+    "cost": "One vent sealability check, supply-slot work, oxygen consumption and RoomSealing bookkeeping per tick. Thermal inventory controls energy receive and usage values.",
+    "fix": null,
+    "measured": null,
+    "note": "Vent sealability can depend on current block behavior; did not cache it without an explicit invalidation contract. No independent full room scan runs in the block entity ticker."
+  },
+  {
+    "where": "oxygen/OxygenTorches.kt:bubble/update/contact; oxygen/LoadedBlocks.kt:forEachLoadedBlock",
+    "cost": "Each distributor scanned a cube every 20 active ticks or 4 inactive ticks. At maximum radius that is 29 cubed, 24389 block visits, even when there are no torches. Torch contact searches are bounded to depth five.",
+    "fix": "Use loaded chunk sections and their current palette predicate to skip sections with no torches, then inspect only the bounded intersection. Preserve each torch's existing breathability and contact calculation.",
+    "measured": null,
+    "note": "No persistent block-position cache. Palette changes are visible on the next existing scan. No random calls occur in the reordered torch scan. Client calls return immediately. Existing oxygen torch tests remain unchanged."
+  },
+  {
+    "where": "oxygen/OxygenMachines.kt:OxygenCollector.tick/plantOxygen",
+    "cost": "One random 1-in-10 collection attempt per tick; in non-oxygen atmospheres, each powered attempt read all 1331 positions in an 11-cubed cube.",
+    "fix": "Read loaded sections directly and skip palettes containing no leaves or crops; retain the same count, floor(count * 0.75), random attempt, energy use and collection tick.",
+    "measured": null,
+    "note": "Added collectorRescansChangedSectionPalette, covering insertion and removal of plants. Dense planted sections still require a full bounded count because the result must reflect changes immediately on the collection attempt."
+  },
+  {
+    "where": "oxygen/OxygenDistributor.kt:tick; OxygenBubbles.contains",
+    "cost": "Radius and oxygen update every tick; a registered-distributor set is updated every tick. Each breathability query scans live distributors in the level and allocated a center vector per candidate.",
+    "fix": "Avoid center-vector allocation with BlockPos.distToCenterSqr; suppress unchanged periodic updates and accelerate torch scans separately.",
+    "measured": null,
+    "note": "Radius growth/contraction and actual squared-distance threshold are unchanged. The remaining O(distributors in this level) candidate scan reads live radii and availability, with no stale spatial membership. No production player profile was available to justify a more complex spatial index."
+  },
+  {
+    "where": "oxygen/OxygenMachines.kt:OxygenStorage.tick/OxygenProcessor.beforeTick/tick",
+    "cost": "Storage performs one supply operation and computes a 16-step fill state each tick, updating the block only when the step changes. Processors inspect one tank stack and move one or two oxygen units per working tick.",
+    "fix": null,
+    "measured": null,
+    "note": "Bounded work with idle guards. Stack copying on successful durability changes preserves item component notifications. Adjacent output capability caching is provided by the shared machine fix."
+  },
+  {
+    "where": "oxygen/AirLock.kt:tick/findOpening",
+    "cost": "Every five ticks, optional player AABB query and connected-frame search of depth at most 26, validating an opening whose extents sum to at most 24; fill/clear compares old blocks.",
+    "fix": null,
+    "measured": null,
+    "note": "Loaded guards already exist. Frame connectivity includes diagonals and horizontal mode, so a naive six-neighbor cache would be incorrect. Retained the existing five-tick response."
+  },
+  {
+    "where": "oxygen/Breathability.kt:sourcedAir; oxygen/RoomSealing.kt:airAt",
+    "cost": "Evaluates the registered air sources and overlapping head cells per player tick. Contact through permeable blocks uses a depth-five traversal; ordinary air and liquids terminate it.",
+    "fix": null,
+    "measured": null,
+    "note": "Queries must see room replacements, distributor radius changes and block changes within the current tick. Did not add a time-only cache that could return stale air. All traversal reads are loaded-guarded."
+  },
+  {
+    "where": "refining/Terraformer.kt:tick/scan/terraformable/plant",
+    "cost": "An active-state change or each 60th tick scans 30 cubed, 27000 candidate cells, repeatedly allocating the center and Mars resource id. Terrain operations happen each 15th tick and planting each 50th tick.",
+    "fix": "Hoisted the center vector and fixed resource id out of the scan. Guard cached terrain/plant targets and water neighbors against unloaded chunks. Periodic unchanged payloads are suppressed.",
+    "measured": null,
+    "note": "Preserved candidate list order, random selection/draws on loaded terrain, scan interval and operations. Did not cache terrain candidates indefinitely because world changes and the original 60-tick refresh are visible."
+  },
+  {
+    "where": "power/PowerBlockEntity.kt:tick/sampleSun/scanPanels/scanArray",
+    "cost": "Panel controllers read up to 100 panel positions each tick; arrays flood connected modules each 20 ticks. Advanced solar samples up to 900 blocks each 20 ticks; basic panels read nine skylight positions. Wind/geothermal perform bounded per-tick math and periodic checks.",
+    "fix": "Guard panel rows and basic skylight samples against unloaded chunks. Use changed-only periodic sync for animated generators.",
+    "measured": null,
+    "note": "Loaded sample results and cadence remain unchanged. Unknown basic-panel samples do not generate chunks. Advanced samples already treat unloaded positions as transparent. Array traversal intentionally follows the original connected-module graph beyond the counted 16-block extent; imposing a cap would require a behavior decision."
+  },
+  {
+    "where": "machine/generator/CoalGenerator.kt:tick; machine/storage/EnergyStorage.kt:tick; gsmachine/GsUtility.kt:ModernStorageBlockEntity.tick",
+    "cost": "Constant-size fuel/heat or charge/discharge work per tick. Fill block states update only when their 16-step value changes; shared machine code marks changed stored energy dirty.",
+    "fix": null,
+    "measured": null,
+    "note": "Heat, burn counters, idle discharge and storage loss are saved gameplay state and cannot be advanced on a slower visible interval. Existing source capability cache remains."
+  },
+  {
+    "where": "machine/furnace/ElectricFurnace.kt:shouldUseEnergy/tick/result",
+    "cost": "Usually two result/matching checks and output-fit simulations per tick; additional result work on completion. Vanilla CachedCheck remembers a recipe id, but still validates matches and assembles a result. Unmatched nonempty inputs may scan all smelting recipes repeatedly.",
+    "fix": null,
+    "measured": null,
+    "note": "A cross-tick assembled-result cache needs a policy for externally supplied recipes that inspect world state, recipe/tag reloads and stack components. Did not assume every public-server smelting recipe is purely keyed by item id. Bounded current positive matches use vanilla's existing cache."
+  },
+  {
+    "where": "machine/compressor/Compressors.kt:CompressingGrid.result/changed; CompressorBlockEntity.tick; ElectricCompressorBlockEntity.tick; fixture/AdvancedCompressor.kt:tick",
+    "cost": "Cached recipe output until an input inventory callback; per-tick output-capacity checks over one or two slots. Completion consumes nine grid slots, may rematch between outputs, and plays a sound. Automation scans recipe ingredients only when inserting into an unmatched grid.",
+    "fix": null,
+    "measured": null,
+    "note": "Already caches recipe matches and bounds tick work. Kept recipe ordering, tier-dependent progress, per-output rematches and sounds. Did not introduce a second cache over the existing one."
+  },
+  {
+    "where": "crafting/Fabricators.kt:tick/updatePower; gsmachine/GsMachines.kt:AssemblyBlockEntity.recipe/tick/RecyclerBlockEntity.tick",
+    "cost": "Fabricators validate a five-input cached recipe each tick; assemblers build 9- or 12-slot inputs, check repair or recipe matches, and simulate outputs; recyclers match one input and simulate two outputs plus a tank. Upgrade scans cover four slots.",
+    "fix": null,
+    "measured": null,
+    "note": "Existing RecipeManager CachedCheck is used. Repair results depend on damage/components and fluid/output acceptance changes during a tick. Retained current evaluation and progress ordering; no world-independent custom-recipe contract was imposed."
+  },
+  {
+    "where": "crafting/Workbenches.kt:WorkbenchBlockEntity.tick",
+    "cost": "Each noncompact workbench verifies its small multiblock every tick and creates parts once. A boundary part read could synchronously load a neighboring chunk.",
+    "fix": "Skip verification until all part positions are loaded.",
+    "measured": null,
+    "note": "Compact workbenches still return immediately. Loaded multiblock validation and destruction timing are unchanged."
+  },
+  {
+    "where": "refining/FluidMachine.kt:process/emptyContainer/fillContainer; refining/Refinery.kt:tick; refining/GasLiquefier.kt:tick; refining/MethaneSynthesizer.kt:tick; refining/WaterElectrolyzer.kt:tick",
+    "cost": "Constant-size tank, container, valve and power checks every tick, with one-to-several-tick process cycles. Liquefier enumerates a small fixed gas/product set and atmosphere composition. Container utilities may copy stacks while probing capabilities.",
+    "fix": null,
+    "measured": null,
+    "note": "No broad idle return because containers/valves must continue working without processing and idle process counters are visible/saved. Shared output capability caching applies. Reads above machines stay in the same chunk column."
+  },
+  {
+    "where": "refining/FuelLoader.kt:tick/receiver/findReceiver",
+    "cost": "Scans six nearby directions for a dock every 100 ticks, then queries its unsided fluid capability and fills two units each powered tick.",
+    "fix": null,
+    "measured": null,
+    "note": "Dock handler internals resolve live rocket/vehicle membership, so even a cached capability must keep that query. Discovery cadence and loaded guards were already correct."
+  },
+  {
+    "where": "gsmachine/GsFluidMachines.kt:FluidGeneratorBlockEntity.tick/fuel",
+    "cost": "Per-tick fixed fuel recipe list copy/search, container transfer, adjacent FE lookup/output and heat/fuel math. Liquid generators perform a 1-in-20 geyser test.",
+    "fix": null,
+    "measured": null,
+    "note": "Fuel recipe sets are small. A recipe-list cache would require reload invalidation. Output rate and heat remain live. Compared against the larger wire-demand and room scan costs before choosing changes."
+  },
+  {
+    "where": "gsmachine/GsFluidMachines.kt:GasCollectorBlockEntity.tick/collect/GasBurnerBlockEntity.tick/LiquidExtractorBlockEntity.tick/pump",
+    "cost": "Collector advances a single scan cursor on each 30-progress cycle. Extractor probes one column per 30-tick cycle and searches extracting recipes; burner attempts fire each 20 working ticks. Container and upgrade checks are fixed-size.",
+    "fix": null,
+    "measured": null,
+    "note": "Collection/extraction positions already have loaded guards. Preserved cursor behavior, world modification, partial fills and progress timing. No whole-volume scan occurs each tick."
+  },
+  {
+    "where": "gsmachine/LiquidSeparator.kt:recipe/tick",
+    "cost": "Twice per tick, searches a small separating recipe list and simulates input/output tank acceptance; three container transfer probes and four-slot upgrade scans.",
+    "fix": null,
+    "measured": null,
+    "note": "Reverse mode and free capacity can change which recipe is the first valid match. Caching only by fluid identity would be incorrect. Kept live acceptance checks."
+  },
+  {
+    "where": "gsmachine/Hydroponics.kt:HydroponicBaseBlockEntity.tick/HydroponicFarmBlockEntity.updatePlant",
+    "cost": "Up to three vertical module lookups and three farm updates per tick, crop checks over fixed lists, and harvest only at the existing progress threshold. Farm sync happens only when crop or progress/100 changes.",
+    "fix": null,
+    "measured": null,
+    "note": "Vertical checks remain within the loaded base chunk. Existing quantized farm sync and module limit already bound cost."
+  },
+  {
+    "where": "gsmachine/AreaMachines.kt:AreaBlockEntity.tick/AreaEffects.gravity/at/entityTick; gsmachine/GsUtility.kt:EnergyPadBlockEntity.tick",
+    "cost": "Each gravity module queries nearby living entities every tick, and each living-entity pre-tick scans the level's registered area machines for overlapping effects. Gravity is removed and reapplied so independent celestial modifiers compose. Shield post-ticks test meteor identity. Energy pads query players in one block and inspect carried gear when charging.",
+    "fix": "Suppress unchanged periodic area-machine packets. Celestial body lookups and unchanged natural gravity modifiers are optimized separately.",
+    "measured": null,
+    "note": "The module tick and entity pre-tick both apply gravity/fall-distance effects. Removing one pass or batching all modules at another phase would change effects within a tick. A live spatial index needs invalidation for active state, radius, bubble changes and NBT/configuration edits; deferred without a real-player crowded-area profile. No throttling was applied."
+  },
+  {
+    "where": "beam/BeamNode.kt:attachedEnergy/updateMode/tick/route/cycleTarget",
+    "cost": "Endpoint mode/transfer/route processing repeatedly queried the same adjacent energy capability, including every reflector route traversal. Routes walk their links every tick; discovery scans loaded block entities within neighboring chunks every 20 ticks only while targetless.",
+    "fix": "Cache the endpoint capability with BlockCapabilityCache, rebuilding the cache when the attachment position changes.",
+    "measured": null,
+    "note": "Added receiverCapabilityFollowsNeighborReplacement. Live mode and route validation remain so replacement, direction changes and loops are observed immediately. Route caching would need invalidation across all reflectors and attached machine capabilities."
+  },
+  {
+    "where": "beam/LaserTurret.kt:tick/selectTarget/canHit",
+    "cost": "Target acquisition every 20 ticks queries an AABB with horizontal radius 90 and full world height, filters candidates, sorts priorities and raycasts eligible targets. Charge/shot bookkeeping runs every tick.",
+    "fix": null,
+    "measured": null,
+    "note": "Large meteor targeting range is gameplay. Existing loadedBetween guards raycasts. Splitting queries or changing order can alter tie-breaking and targets; no unsupported target cache or slower scan was introduced."
+  },
+  {
+    "where": "beam/Telepad.kt:tick/destination; beam/TelepadAddresses.kt:claim/remove",
+    "cost": "Each tick claims an address, resolves a destination, queries occupants in a one-block landing volume and adjusts teleport time. Address dirty marking already compares values. Full BE sync ran every three ticks.",
+    "fix": "Periodic full state sync now sends only changed tags. Immediate action/teleport sync is retained.",
+    "measured": null,
+    "note": "Kept occupant query, destination and 150-tick teleport timing, including the existing destination energy calculation. No gameplay bug fixes were mixed into this task."
+  },
+  {
+    "where": "logistics/CargoMachine.kt:tick/load/unload; logistics/CargoVehicle.kt:adjacentPad/adjacentCargo",
+    "cost": "Every tick finds an adjacent dock through bounded pad footprints, queries live docked entities, checks 14 cargo slots and simulates one-item acceptance. Transfers occur every 15 ticks or 9 on tier-two power.",
+    "fix": null,
+    "measured": null,
+    "note": "Status is updated every tick even between transfers, so skipping discovery on nontransfer ticks could visibly stale the menu or miss a moving vehicle. Existing discovery reads are loaded-guarded."
+  },
+  {
+    "where": "logistics/LaunchController.kt:tick/updateTickets; logistics/ControllerDirectory.kt:claim/valid/destination",
+    "cost": "Per controller each tick, bounded adjacent-pad discovery, frequency claim, validity search over live claims in all levels, destination lookup across dimensions, rocket query and construction of a small desired chunk set. Ticket mutations are only set differences.",
+    "fix": null,
+    "measured": null,
+    "note": "Claims already dirty SavedData only on changes. Frequencies can conflict across dimensions and controllers in unloaded chunks, so a directory-only cache needs lifecycle/replacement invalidation. Kept exact readiness/automation timing and intentional chunk tickets."
+  },
+  {
+    "where": "miner/MinerBase.kt:tick/link/findTargetPoints",
+    "cost": "Base tick reads its linked entity and updates display offsets. An active miner called link on the same base every tick, dirtying and sending its 73-slot inventory repeatedly. Initial asteroid target search built a new AsteroidTerrain sampler for every one of up to 4225 candidate chunks.",
+    "fix": "Make linking an already-linked miner idempotent, and reuse one deterministic sampler for the whole asteroid target search.",
+    "measured": null,
+    "note": "Link changes still save and sync immediately. Asteroid search positions, sorting, ties and maximum 100 targets are unchanged. Existing miner deployment/link/target tests remain unchanged. Target search does not load chunks."
+  },
+  {
+    "where": "miner/AstroMiner.kt:serverTick/prepareMove/tryMineBlock; miner/MinerTickets.kt:update; miner/MinerOwners.kt:remember",
+    "cost": "Active miner validates its seven base parts, remembers its owner record, advances AI/movement, checks up to twelve head offsets per mining step and runs drops/claims for mined blocks. Desired tickets cover current and forward chunks; ticket changes are differences. SynchedEntityData compares values before marking dirty.",
+    "fix": "Repeated base link packets and target sampler construction fixed in MinerBase.",
+    "measured": null,
+    "note": "Mining reads can intentionally reach a newly needed forward chunk before the following ticket update. Skipping such a block can skip ore; treating it as an obstruction changes the return route. Delaying movement until tickets are ready is a behavior decision, so did not silently change it. Ownership attachment allocation is bounded per active miner and does not dirty SavedData every tick."
+  },
+  {
+    "where": "space/CelestialBodies.kt:Level.celestialBody/forDimension",
+    "cost": "Repeated server entity, player, power and weather handlers streamed the complete celestial-body registry on every environment lookup, including negative results in nonspace dimensions.",
+    "fix": "Resolve the frozen mapping once per ServerLevel, including a cached absent result, using weak level keys. Client lookups retain their existing path.",
+    "measured": null,
+    "note": "A level's dimension and registry access are fixed during its lifetime; a new server level receives its own entry. Added bodyLookupStaysScopedToEachServerLevel, comparing populated and absent mappings against registry lookup."
+  },
+  {
+    "where": "world/physics/Gravity.kt:GravityEvents.onTick/applyGravity/entityGravity/chickenHasAir",
+    "cost": "Every living entity tick replaced the same celestial AttributeModifier, marking the attribute dirty and causing recalculation/sync even when gravity had not changed. Chicken contact searches have depth five; item and arrow gravity is constant-size arithmetic.",
+    "fix": "Only replace the celestial modifier when its amount or operation changes.",
+    "measured": null,
+    "note": "Existing tests cover repeated application, body change, armor exemptions, oxygen and removal. No cached multiplier bypasses armor or gravity-module changes. The modifier is still read live each tick."
+  },
+  {
+    "where": "survival/SurvivalFeature.kt:tick; survival/OxygenRules.kt:tick/tickMob; survival/ThermalRules.kt:tick",
+    "cost": "Each living player computes sourced air, gear/tanks and thermal state per tick. Tank drain is every nine ticks, recharge every ten, and suffocation uses its configured interval. Mobs reject most oxygen work until the suffocation interval or breathless test. Thermal checks inspect four padding slots.",
+    "fix": "Shared celestial lookup and source-query allocation improvements apply.",
+    "measured": null,
+    "note": "Survival attachment sync already happens only when state changes and only to the owner. Thermal normalization can act every tick in conditioned air; slowing it or gear validation changes gameplay. Retained all damage and counter timing."
+  },
+  {
+    "where": "survival/AtmosphereRules.kt:PressureRules.tick/RadiationRules.tick/CorrosionRules.tick",
+    "cost": "Pressure and legacy radiation exposure default to canceled; radiation decay and armor cure still run as specified. Corrosion scans armor every 20 ticks and updates temporary shield lifetime on its original schedule.",
+    "fix": null,
+    "measured": null,
+    "note": "No unnecessary scans when pressure exposure is canceled. Radiation-protection cure can be immediate and shield expiry can happen between interval boundaries, so did not move those checks."
+  },
+  {
+    "where": "survival/PlantFoodRules.kt:tickPlants/decayPlant",
+    "cost": "For EACH player tick in an eligible atmosphere, walks ALL tracked block-ticking chunks in that level, chooses a random column per chunk, and performs up to roughly its height in reads/random draws. Cost scales O(players * ticking chunks * column height), including chunks far from that player.",
+    "fix": null,
+    "measured": null,
+    "note": "This is the largest unmeasured per-player risk. Moving it to once per level, limiting it to nearby chunks, skipping air runs, or using random ticks changes decay frequency and the shared RNG sequence. Needs an explicit behavior decision. No-player RCON scenarios cannot exercise it. The chunk list tracks load/unload and shouldTickBlocksAt rejects nonticking chunks."
+  },
+  {
+    "where": "player/PlayerGear.kt:onTick/rechargeModules; player/GearInventory.kt:detectChanges; player/GlassPalette.kt:update",
+    "cost": "Every player tick compares the fixed gear slot set against snapshots and finds the nearest loaded painter. Recharging module checks run every ten ticks. Changed gear sends all gear stacks to tracking clients and self.",
+    "fix": null,
+    "measured": null,
+    "note": "Gear snapshots are copied only after actual changes; comparing every tick detects direct ItemStack edits by oxygen, suits and other mods. Painter search is over registered loaded painters, not all block entities. Partial gear packets would require protocol/client changes, outside scope."
+  },
+  {
+    "where": "suit/SuitFeature.kt:tick; suit/Modules.kt:tick/tickFlight; suit/WolfThermalProtection.kt:tickWolfThermal",
+    "cost": "Player tick scans four armor stacks and installed modules, resets flight/step attributes, applies active movement/effects and probes emergency equipment. Module energy payment is every 20 ticks except impulse costs. Wolf thermal protection runs from an entity handler.",
+    "fix": null,
+    "measured": null,
+    "note": "Flight permission reset participates in the existing flying-state check, and step modifiers can be added by more than one module. Combining their removal/reapplication requires preserving module order and energy thresholds. Movement and potion refresh timing were not altered."
+  },
+  {
+    "where": "suit/PlasmaTools.kt:tickPlasma/inventoryTick; gadget/GadgetItems.kt:MeteorChunkItem.inventoryTick",
+    "cost": "Plasma tool heat updates once per 20 ticks, with a small carried-cell search only near depletion. Hot meteor items copy/update custom NBT and reduce their burn counter each tick until cooling.",
+    "fix": null,
+    "measured": null,
+    "note": "Replacing item NBT format or changing burn countdown cadence is outside the save-format and timing constraints. Bounded inventory work; no area or chunk scans."
+  },
+  {
+    "where": "weather/WeatherFeature.kt:beforeLevelTick/levelTick/entityTick; weather/WeatherState.kt:snapshot/set",
+    "cost": "Weather timers advance in occupied custom-weather dimensions each tick and changed maps sync to that dimension. Every living entity copied the storm map and could query sky, heightmap and breathable air on EVERY active-storm tick even though damage is every 20 or 15 ticks.",
+    "fix": "Reuse an immutable snapshot until storm data changes; perform exposure queries only on damage-capable ticks, with damage enabled and a potentially affected entity.",
+    "measured": null,
+    "note": "Added weatherSnapshotRefreshesAfterStormChanges. Existing damage/timer tests remain unchanged. Timer SavedData is dirty only on changed states. Full changed timer payloads remain because dropping timer fields would change the client protocol/state. Random meteor and lightning request sequences are unchanged."
+  },
+  {
+    "where": "weather/WeatherEffects.kt:weatherExposed; gadget/SmallAsteroid.kt:AsteroidSpawning.onTick; world/spawning/Spawning.kt:playerTick",
+    "cost": "Weather exposure performs loaded-local sky/height/air checks. Ambient asteroid and meteor handlers perform fixed random rolls per player and nearest-player queries only on eligible rolls; spawn positions may be outside the current entity-ticking area.",
+    "fix": "Exposure frequency is reduced to the original actual damage ticks in WeatherFeature.",
+    "measured": null,
+    "note": "Did not change random draw order, spawn distribution or meteor view-distance clamping. Skipping entities merely because their spawn chunk is unloaded changes spawn outcomes and requires a behavior decision."
+  },
+  {
+    "where": "tool/Footprints.kt:onPlayerTick/expire/onBlockChanged/sync",
+    "cost": "Moving players check one support block and occasionally append a footprint. New/removed footprints send the chunk's complete footprint list to its watchers. Every 100 ticks scans stored footprints for age and loaded support changes.",
+    "fix": null,
+    "measured": null,
+    "note": "Movement and lifespan intervals already gate work. Full-list payloads can grow on busy paths, but changing to deltas requires client/protocol work. Expiration skips support reads in unloaded chunks."
+  },
+  {
+    "where": "tool/DungeonFinderItem.kt:inventoryTick",
+    "cost": "Selected compass updates every ten ticks, carried compass every 30; nearest-structure search of radius 100 is cached per player chunk and dimension. A target packet is sent on each update interval.",
+    "fix": null,
+    "measured": null,
+    "note": "Structure location may generate structure-start chunks by vanilla design. Suppressing that search changes which destinations the finder can locate. Needs a choice between locating unexplored dungeons and strictly avoiding generation. Existing chunk/dimension cache is retained."
+  },
+  {
+    "where": "race/SpaceRaces.kt:tick/sync; race/RaceData.kt:tick/teamOf",
+    "cost": "Every server tick checks arrivals for online players, constructs their UUID set, and scans teams/members to increment occupied teams' saved tick counters. Team changes broadcast full team data, including a 48 by 32 color flag, to online players.",
+    "fix": null,
+    "measured": null,
+    "note": "setDirty in tick reflects a genuinely changed persisted counter. Updating it less often or storing derived counters would change save semantics. Full flag/team sync is change-triggered, not each tick. A persistent member index needs invalidation for every team edit/import; not justified by the measured machine costs."
+  },
+  {
+    "where": "world/zerog/Drift.kt:tickLevel/drift; world/zerog/Freefall.kt; world/zerog/StationSpins.kt:ServerSpin.tick/SpinSync.onPlayerTick",
+    "cost": "Each weightless level tick filters its loaded entities, applies drift and bounded collision probes, and shares station-spin lookup by station square during that tick. Spin data and broadcasts change only during acceleration/firing transitions. Player square changes trigger spin sync.",
+    "fix": "Shared natural gravity and celestial body lookup improvements apply.",
+    "measured": null,
+    "note": "Existing loadedBlock reads avoid generating chunks. Station structure scans run on thruster/neighbor changes, not every tick. Drift and station carry must retain per-tick entity ordering and motion."
+  },
+  {
+    "where": "world/station/StationBounds.kt:onPlayerTick/onLevelTick; world/station/StationBook.kt; world/zerog/StationSpins.kt:StationSpins.set",
+    "cost": "Per player constant-size bounds checks and a 20-tick permission check; nonplayer station-fall traversal every 20 ticks. Border payload is resent on square changes or each 200 ticks. Station records dirty only on edits; spin dirty writes represent changed spin state.",
+    "fix": null,
+    "measured": null,
+    "note": "Station fall/travel can intentionally generate a destination landing region. This is a travel action, not an accidental scan. Changing it requires a separate travel policy."
+  },
+  {
+    "where": "world/travel/Parachutes.kt:tick; world/travel/Journeys.kt:onPlayerTick; world/travel/Respawns.kt:onPlayerTick",
+    "cost": "Constant-time per-player parachute, riding advancement, pending landing and respawn bookkeeping. Waiting rockets reopen the celestial map every 100 player ticks.",
+    "fix": null,
+    "measured": null,
+    "note": "Map reopening is explicitly preserved legacy behavior. Removing its periodic payload could change recovery after closing or losing the screen. Ordinary grounded players return quickly."
+  },
+  {
+    "where": "world/travel/ArrivalVehicle.kt:tick; world/travel/Parachest.kt:tick; world/travel/Vehicles.kt:tick",
+    "cost": "Arrival vehicles perform movement/collision, a nearby-entity push query, temporary nearest-player mounting and one canister fill probe per tick. Parachests descend until landing. Vehicles.kt adds no server tick work beyond its base.",
+    "fix": null,
+    "measured": null,
+    "note": "Movement, collision and landing interactions are visible each tick. No unbounded world scan or per-tick SavedData write was found."
+  },
+  {
+    "where": "vehicle/GroundVehicle.kt:tick; rocket/RocketEntity.kt:tick/tickAutomation/scorchExhaust",
+    "cost": "Vehicle/rocket ticks run movement, collision, input, damage/steering counters and phase-specific fuel/launch logic. Rocket exhaust occasionally edits nearby blocks; idle automation queries current launch settings and cargo conditions.",
+    "fix": "Shared celestial lookup and natural gravity improvements apply.",
+    "measured": null,
+    "note": "SynchedEntityData already suppresses equal values. No arbitrary tick throttling of movement, launch countdowns or cargo launch readiness. Exhaust and flight may intentionally encounter new chunks and need separate behavior choices to defer."
+  },
+  {
+    "where": "rocket/LandingPad.kt:LandingPadBlockEntity.tick; vehicle/BuggyFuelingPad.kt:tick/complete/center",
+    "cost": "Per-tick multiblock footprint verification and live docked-vehicle queries. Boundary footprints/centers were read without a loaded guard.",
+    "fix": "Require loaded footprint positions before recurring formation/completeness validation and guard center lookups.",
+    "measured": null,
+    "note": "No cached docked entity bypasses replacement/movement. Validation resumes on loaded ticks. Ordinary fully loaded behavior remains unchanged."
+  },
+  {
+    "where": "utility/Telemetry.kt:TelemetryBlockEntity.tick/sample",
+    "cost": "Every two ticks samples a linked UUID across loaded dimensions, computes telemetry, and sent a complete BE packet plus dirty mark even for unlinked or unchanged units.",
+    "fix": "Sync only when TelemetryData changes; mark changed persisted pulse dirty independently when its displayed value is unchanged.",
+    "measured": null,
+    "note": "Sampling cadence and pulse math are unchanged. Missing entities are retried without chunk loads; no cached entity reference can hide a cross-dimension move."
+  },
+  {
+    "where": "display/DisplayBlockEntity.kt:tick; display/DisplayMap.kt:sample/build; display/DisplayNetwork.kt:sendMap",
+    "cost": "Connection verification occurs after load/changes. Only a screen corner produces a map, at most each 99 ticks and only with chunk watchers. Telemetry channel corners scan loaded block entities within 32 blocks every two ticks, then sync only on changed data/portrait.",
+    "fix": null,
+    "measured": null,
+    "note": "Map payloads are large but already watcher- and interval-gated. Telemetry selection uses nearest-unit order; caching it needs block/chunk and link invalidation. No client map/rendering code was changed."
+  },
+  {
+    "where": "utility/ArcLamp.kt:tick/updateLight; BrightAir.clear/replace; scareMobs",
+    "cost": "Enabled lamps flood their bounded forward cone each 100 ticks and randomly query/pathfind nearby enemies at 1-in-20 ticks. Disabled lamps cleared and called setChanged on EVERY tick, even with no remembered lights.",
+    "fix": "Return immediately from empty light clearing and mark the disabled lamp dirty only when saved light positions were actually removed.",
+    "measured": null,
+    "note": "Unloaded remembered lights are still retried on subsequent ticks, with loaded guards. Light propagation and random scare/pathfinding attempts retain their intervals and random sequence. Event-only relighting would alter the current 100-tick refresh behavior."
+  },
+  {
+    "where": "utility/EmergencyPost.kt:tick",
+    "cost": "Eight light locations initialize once. Every tick checks up to four open flap collision shapes; a 1-in-15 roll can query nearby hostile mobs and ask for an escape path.",
+    "fix": "Skip collision reads for unloaded flap neighbors.",
+    "measured": null,
+    "note": "Scare frequency, random draws and flap cooldown remain unchanged. No scan of all loaded entities occurs."
+  },
+  {
+    "where": "utility/HydraulicPlatform.kt:tick/form/intact/reset/move/under",
+    "cost": "Four-corner formation/integrity checks each tick; the owner corner scans players while idle, or moves one rider each tick. Start searches vertically up to 15 blocks and checks a narrow clearance volume. Reset/under could read neighboring unloaded chunks.",
+    "fix": "Guard reset and player-under position reads against unloaded chunks.",
+    "measured": null,
+    "note": "Rider motion and sync occur only while moving. Existing formation/search loaded checks are retained. No movement interval or acceleration changed."
+  },
+  {
+    "where": "utility/ConcealedRedstone.kt:PlayerDetectorBlockEntity.tick; utility/CryogenicChamber.kt:tick/CryogenicSleep.onTick",
+    "cost": "Detector queries one directional player AABB every 25 ticks and updates only on detection changes. Cryochambers inspect the level's players each tick; player sleep cooldown decreases only while positive.",
+    "fix": null,
+    "measured": null,
+    "note": "Detector hysteresis and sleep/wake response are visible. Counts are bounded by players, with no chunk scan. Concealed wire/repeater updates are neighbor/scheduled events rather than every-tick floods."
+  },
+  {
+    "where": "utility/UtilityMachines.kt:DeconstructorBlockEntity.tick/salvage/PainterBlockEntity.nearest",
+    "cost": "Deconstructor increments progress while powered and recursively searches crafting/workbench recipes only at each 250-tick completion, bounded to depth ten. Painter lookup scans the registered loaded painter set per player tick; painting itself is user-triggered.",
+    "fix": null,
+    "measured": null,
+    "note": "Salvage recipe search can spike with large recipe packs, but memoizing it requires reload and random salvage/output semantics to stay separate. No per-tick full recipe recursion occurs."
+  },
+  {
+    "where": "fixture/Dish.kt:tick; fixture/NaturalFixtures.kt:MeteorBlockEntity.tick; creature/SlimelingEggBlock.kt:tick",
+    "cost": "Dish performs constant-size angle math. Hot meteor BE decrements a saved heat counter until zero and syncs each 100 heat units. A hatching egg decrements its saved countdown and spawns once; dormant eggs return immediately.",
+    "fix": null,
+    "measured": null,
+    "note": "These dirty marks represent actual saved state changes. No zero-heat or dormant egg scan occurs. Dish client animation was not edited."
+  },
+  {
+    "where": "fixture/Geysers.kt:tick/active; fixture/OxygenTorches.kt:tick/randomTick; fixture/GratingBlock.kt:tick; fixture/NaturalFixtures.kt:FallenMeteorBlock.tick/DenseIceBlock.randomTick",
+    "cost": "Scheduled geyser activity/particle emission, local torch breathability checks, neighboring liquid flow and same-column falling/ice checks. IO vents schedule 20-29 ticks; other geysers may schedule every tick. Gratings delegate source flow and use four horizontal neighbors for finite flow.",
+    "fix": null,
+    "measured": null,
+    "note": "Geyser particle payload frequency is visible and client work is outside scope. Flow order affects liquid distribution. Same-column falling searches do not add horizontal chunk generation; ordinary scheduled fluid behavior is retained."
+  },
+  {
+    "where": "fluid/FluidFlow.kt:tick/spread/moveFinite; fluid/SpaceLiquidBlock.kt:tick/entityInside; fluid/tank/FluidTankBlockEntity.kt:tick/column; fluid/tank/TankSpills.kt:tick",
+    "cost": "Scheduled finite gas movement checks up to five neighbors and redistributes quanta; natural gas ignition scans 27 cells every five ticks. Nonempty tanks check below each tick; capability operations can scan a vertical tank column. Deferred spills process a bounded pending list at level end.",
+    "fix": null,
+    "measured": null,
+    "note": "Finite gas and tank/pipe reads already guard relevant unloaded positions. Vanilla classic fluid spreading is retained. Gas ignition and block contact effects have observable cadence. Tank light queries on nonserver threads return no level BE by vanilla's thread guard; unlike vine lighting they do not synchronously request a full chunk."
+  },
+  {
+    "where": "dungeon/DungeonSpawnerBlockEntity.kt:serverTick/suppressMobs; boss/Boss.kt:tick",
+    "cost": "Each loaded spawner queries prohibited monsters and room players every tick, and queries nearby bosses when its active UUID is absent. Boss tick also checks room players and updates its boss bar.",
+    "fix": null,
+    "measured": null,
+    "note": "Verified the legacy TileEntityDungeonSpawner also runs these queries each server tick. Slowing suppression, player entry or abandonment detection changes behavior. A dedicated occupancy/entity-event index would need spawn, movement, teleport and chunk lifecycle coverage, not just a timer cache."
+  },
+  {
+    "where": "boss/SkeletonBoss.kt:aiStep; boss/SpiderQueen.kt:tick; boss/BlazeBoss.kt:aiStep/attack goal; boss/GhastBoss.kt:goals; boss/BossGoals.kt:tick",
+    "cost": "Skeleton boss checks nearby level players and throw counters. Spider queen tracks at most six children and runs target movement/ranged timing. Blaze phases summon four minions once. Ghast movement collision-probes along a requested path; firing/ranged goals use current targets and line of sight.",
+    "fix": "Shared gravity/celestial lookup improvements apply.",
+    "measured": null,
+    "note": "Boss movement, attack cadence, room abandonment and target selection remain unchanged. Bounded boss populations did not justify altering AI scheduling."
+  },
+  {
+    "where": "mob/EvolvedMobs.kt; mob/CrawlingMobs.kt:tick/aiStep/findJumpTarget; mob/CeilingNavigation.kt:tick; mob/EvolvedColdBlaze.kt:aiStep/customServerAiStep/attack goal; mob/IceSpike.kt:tick",
+    "cost": "Most evolved mobs use vanilla AI. Juicers perform periodic ceiling-target probes on their existing jump cooldown, then constant-size movement each tick. Cold blaze adjusts target height every 100 ticks and attacks on its existing timers. IceSpike has no added server tick scan.",
+    "fix": "Avoid repeated natural gravity attribute replacement and celestial registry searches through the shared handlers.",
+    "measured": null,
+    "note": "No AI, navigation, target or attack intervals changed. The 200-mob benchmark uses live AI rather than NoAI entities."
+  },
+  {
+    "where": "creature/AstroWolf.kt:tick/tickSpaceGear; creature/Slimeling.kt:tick; creature/AlienVillager.kt:aiStep",
+    "cost": "Wolves searched breathable air every tick, though tank drain uses it only each 40th tick; thermal damage is each 20th tick. Slimeling grows each second tick while immature. Alien villager restocks once when its delay reaches zero.",
+    "fix": "Run wolf gear checks on their existing 20-tick boundaries and air queries only on the existing 40-tick tank-drain boundaries.",
+    "measured": null,
+    "note": "Thermal and oxygen event ticks, gear changes and damage remain unchanged. Existing creature and suit game tests are retained. No caching of changing air across a needed query."
+  },
+  {
+    "where": "boss/Projectiles.kt:tick/finishBossFireballLaunch; gadget/EmbeddedProjectile.kt:tick; gadget/Grapple.kt:tick; gadget/MeteorChunk.kt:tick; gadget/SmallAsteroid.kt:tick; world/spawning/Meteor.kt:tick",
+    "cost": "Projectiles run normal collision/raycast/entity queries along their movement vector; embedded ones inspect their support block and expire on the original timer. Meteors perform collision plus movement and impact. Grapples inspect one shooter; hot chunks cool after their lifetime.",
+    "fix": "Shared natural-gravity lookups improve applicable entities.",
+    "measured": null,
+    "note": "Throttling movement or collision changes hits, mining/explosions or grappling. No global entity scan was introduced by these overrides."
+  },
+  {
+    "where": "gadget/Flag.kt:tick; gadget/Schematics.kt:tick",
+    "cost": "Flags perform one support/movement check per tick and find their owner's race flag every 20 ticks. Hanging schematics validate support every eleven ticks.",
+    "fix": null,
+    "measured": null,
+    "note": "Flag design only syncs on change through entity data. Support checks stay near the ticking entity. Existing support/expiry timing is retained."
+  },
+  {
+    "where": "content/mars/MarsBlockTypes.kt:CavernousVineBlock.getLightEmission",
+    "cost": "Lighting examined up to five vine blocks through Level.getBlockState. On the lighting worker this requests a full chunk while the server thread is waiting for that same chunk's lighting, causing a deadlock.",
+    "fix": "Read the already available light-generation chunk through getChunkForLighting, which exposes the required terrain without waiting for full chunk completion.",
+    "measured": {"before": "256-chunk Mars forceload deadlocked; watchdog terminated a tick longer than 60 seconds", "after": null},
+    "note": "Captured server and light-worker stacks in build/perf/before/threads.txt and watchdog log in mars-deadlock.log. Added vineLightFollowsLengthInLightingChunk covering extension/removal and matching level/chunk reads. No vine light formula, segment or growth behavior changed."
+  },
+  {
+    "where": "content/mars/MarsBlockTypes.kt:CavernousVineBlock.randomTick/entityInside; content/gs/exo/ExoBlocks.kt:randomTick/entityInside; content/gs/exo/BarnardsBlocks.kt:randomTick/entityInside; content/gs/solar/SolarBlocks.kt:entityInside/stepOn",
+    "cost": "Random ticks perform bounded crop/grass/farmland updates or same-column vine/fruit-stalk scans. Contact hooks apply local damage/motion/effects without entity queries. Farmland uses its vanilla nearby-water scan.",
+    "fix": "Only the separate vine lighting deadlock was changed.",
+    "measured": null,
+    "note": "Retained random draw order, crop growth and contact behavior. Bonemeal actions are user-triggered rather than per-tick full-volume work."
+  },
+  {
+    "where": "world/terrain/SurfaceChunkGenerator.kt:fillFromNoise; world/engine/WorldEngineGenerator.kt:fillFromNoise; world/asteroids/AsteroidFieldGenerator.kt:fillFromNoise",
+    "cost": "For each generated chunk, wrote terrain into sections and updated two packed heightmaps for every visited block, repeatedly raising each column's height while filling bottom-up.",
+    "fix": "Fill identical terrain first, then prime both world-generation heightmaps in one vanilla top-down pass.",
+    "measured": null,
+    "note": "Confirmed Heightmap.primeHeightmaps in Minecraft sources. No noise, block palette, random draws, surface/cave order or generation seed changed. Existing terrain parity and generator game tests remain unchanged."
+  },
+  {
+    "where": "world/terrain/SurfaceChunkGenerator.kt:column/getBaseColumn/getBaseHeight; world/asteroids/AsteroidFieldGenerator.kt:getBaseColumn/getBaseHeight",
+    "cost": "Each base-height or base-column request regenerated an entire 16 by 16 chunk, even for adjacent columns in the same structure query.",
+    "fix": "Keep one private immutable generated chunk per generator for base-column queries, keyed by sampler identity and chunk coordinates. Publish immutable results through a volatile reference; no new threads.",
+    "measured": null,
+    "note": "Bounded to one cached chunk per dimension, not per worker or unbounded positions. Returned column arrays are fresh. Changing seed replaces the sampler and invalidates the cache. Added surface and asteroid reseeding/neighbor-column tests."
+  },
+  {
+    "where": "world/terrain/TerrainGenerator.kt:generate/buildSurface/carveCraters; world/terrain/TerrainShape.kt:fill; world/terrain/CaveCarver.kt; world/terrain/LegacyDensityNoise.kt; world/terrain/ZoomedBiomeSource.kt",
+    "cost": "Each generated chunk builds column palettes, samples terrain/density noise, performs crater neighborhood tests and scans vertical columns for surface/bedrock/layers and cave carving. Density interpolation and noise samplers are already shared for the generator/column where appropriate.",
+    "fix": "Repeated whole-chunk base-column generation is cached separately; heightmap writes are optimized separately.",
+    "measured": null,
+    "note": "Loops include legacy random bedrock, ice and layer draws, even on some air cells. Skipping them changes later random output. Did not substitute heightmaps for a surface definition that differs after caves/layers."
+  },
+  {
+    "where": "world/engine/PlanetTerrain.kt:generate/heightsInRegion/blendedHeight/layer; world/engine/Carver.kt; world/engine/EngineNoise.kt",
+    "cost": "Per chunk builds a biome margin grid, skips blending when uniform, samples terrain noise once per column, fills 256 vertical cells and applies deterministic carvers/layers. Mixed-biome columns accumulate weighted blend kernels. Heightmap-independent structure queries use direct heightAt.",
+    "fix": "Chunk heightmap publication is optimized separately.",
+    "measured": null,
+    "note": "Column noise and biome grids were already reused. Weighted kernel samples and integer/float rounding determine exact terrain; changing their accumulation or random loop traversal risks parity. No speculative noise cache was added inside inner loops."
+  },
+  {
+    "where": "world/asteroids/AsteroidTerrain.kt:generateRegion/shape/centers; world/asteroids/HollowPopulation.kt; world/asteroids/FieldNoise.kt",
+    "cost": "Each requested region enumerates nearby asteroid centers, overlays complete cached asteroid volumes, and scatters deterministic debris. Shape generation samples turbulence per voxel but precomputes column/axis skew arrays. A synchronized LRU stores at most 32 complete asteroid shapes.",
+    "fix": "Base-column callers reuse a generated chunk; miner searches reuse a sampler instead of rebuilding it per candidate chunk.",
+    "measured": null,
+    "note": "The shape cache and column reuse already avoid repeated skew noise. Changing the LRU size or lock design needs memory/contention evidence. No multithreading, cache growth, ore draw or hollow decoration change was made."
+  },
+  {
+    "where": "world/terrain/OreVeinFeature.kt:place; world/terrain/NickelDepositFeature.kt:place; world/terrain/SurfaceLakeFeature.kt:place; world/terrain/SurfaceFeatures.kt:place",
+    "cost": "Generation-only bounded ore ellipsoids, 64-cell nickel pockets, lake volumes and vapor spheres/vent columns. Positions/shape tests occur inside nested loops; ensureCanWrite protects ore writes. These operate on WorldGenRegion rather than arbitrary live-level area scans.",
+    "fix": null,
+    "measured": null,
+    "note": "Random predicate calls, overlapping writes and decorator order affect ore/terrain parity. No recurring server tick cost after generation. Broader feature changes were not justified by the 256-chunk generation timings."
+  },
+  {
+    "where": "world/exo/BarnardaPlantsFeature.kt; world/exo/ProximaPlantsFeature.kt; world/exo/TauCetiPlantsFeature.kt; world/exo/ExoTrees.kt; world/exo/ExoLakes.kt; world/exo/MushroomFeature.kt; world/exo/SnowFeatures.kt; world/exo/IcyDripstoneFeature.kt",
+    "cost": "Generation-only configured plant/tree/lake attempts and bounded support/gap scans. Barnarda mountains can scan 256 columns down from 255, drawing random altitude limits during the scan. Dripstone scans 55 ceiling and 40 floor heights per attempt. Surface placement uses heightmaps for sampled columns.",
+    "fix": null,
+    "measured": null,
+    "note": "Repeated noise is not evaluated in these placement loops. Replacing random-height scans by direct heightmap jumps changes random consumption and sometimes the selected surface. Tree coordinate/matrix writes and duplicated legacy attempts were retained to preserve parity."
+  },
+  {
+    "where": "world/structure/dungeon; world/settlement:piece generation/groundHeight/crashed probes/villages/bases",
+    "cost": "Generation-only bounded piece volumes, footprint heightmap queries and loot/entity initialization. Structure positioning can request many base columns from a chunk generator.",
+    "fix": "Repeated surface/asteroid base-column generation now reuses the latest generated chunk.",
+    "measured": null,
+    "note": "Did not alter structure placement, piece ordering, ground averaging or random decoration. Ordinary feature/structure access is constrained by the world-generation region."
+  },
+  {
+    "where": "world/engine/PlanetDecorations.kt:MarsEggFeature.place/EnceladusCrystalFeature.place/TritonStripedGeyserFeature.place",
+    "cost": "Generation-only bounded egg, crystal and striped-vent attempts, each inspecting a few neighboring blocks after the configured biome chance.",
+    "fix": null,
+    "measured": null,
+    "note": "No repeated chunk-wide scan or repeated column noise. Random attempt counts and placement rules were retained."
+  },
+  {
+    "where": "machine/MachineMenu.kt:broadcastChanges; player/GearNetwork.kt; oxygen/OxygenNetwork.kt; race/SpaceRaces.kt:sync; display/DisplayNetwork.kt",
+    "cost": "Menus compare fixed fields/inventory and changed fluid stacks every tick while open. Gear sends full changed loadouts, oxygen traces send at most 90 positions each second to wearers, races send full flags on team changes, and map screens send large images at their existing watcher-gated interval.",
+    "fix": "Redundant world machine packets, miner links and telemetry updates were removed separately.",
+    "measured": null,
+    "note": "Did not introduce packet deltas or change codecs/client state. Network byte rates and actual player hot paths remain unmeasured without real connected players. Change-triggered full payloads were kept when already bounded and semantically necessary."
+  },
+  {
+    "where": "race/RaceData.kt; weather/WeatherState.kt; world/zerog/StationSpins.kt; logistics/ControllerDirectory.kt; beam/TelepadAddresses.kt; world/station/StationBook.kt; admin/GearSaves.kt",
+    "cost": "SavedData writes are counter/state changes, directory edits or explicit gear-save actions. Online race counters and occupied weather timers genuinely change every tick; station spin changes during acceleration. Address/frequency claims already compare old/new values before marking dirty.",
+    "fix": null,
+    "measured": null,
+    "note": "No unconditional unchanged SavedData dirty loop was found. Dirty flags coalesce until a save; they do not serialize the entire file on each call. Batching real counter changes or deriving them from world time would require a save-semantics decision."
+  },
+  {
+    "where": "tools/perf/scenarios.py:machines/terraformer",
+    "cost": "256 active terraformers, 256 hot wired coal generators, fixed loaded field, 20-second warmup.",
+    "fix": "Combined server performance changes.",
+    "measured": {"before": {"ms_per_tick": [3.826, 3.728, 3.784]}, "after": null},
+    "note": "Original input/energy/radius state was verified by data get block. Workload is an active scan of empty sky, not terrain mutation."
+  },
+  {
+    "where": "tools/perf/scenarios.py:machines/panel_controller",
+    "cost": "256 panel controllers plus the same wired field and coal generators.",
+    "fix": "Combined server performance changes.",
+    "measured": {"before": {"ms_per_tick": [5.757, 5.729, 5.718]}, "after": null},
+    "note": "No remote panel rows are installed; this measures the repeated discovery and network overhead."
+  },
+  {
+    "where": "tools/perf/scenarios.py:machines/advanced_solar_panel",
+    "cost": "256 active advanced solar panels plus the same wired field and coal generators, fixed clear daytime.",
+    "fix": "Combined server performance changes.",
+    "measured": {"before": {"ms_per_tick": [5.502, 5.468, 5.443]}, "after": null},
+    "note": "Verified nine clear solar samples and nonzero generation."
+  },
+  {
+    "where": "tools/perf/scenarios.py:machines/electric_furnace",
+    "cost": "256 powered electric furnaces smelting raw iron, plus the wired field and generators.",
+    "fix": "Combined server performance changes.",
+    "measured": {"before": {"ms_per_tick": [5.744, 5.789, 5.714]}, "after": null},
+    "note": "Verified nonzero progress and iron output after sampling."
+  },
+  {
+    "where": "tools/perf/scenarios.py:machines/electric_compressor",
+    "cost": "256 powered electric compressors processing paired iron ingots, plus the wired field and generators.",
+    "fix": "Combined server performance changes.",
+    "measured": {"before": {"ms_per_tick": [9.556, 9.660, 9.466]}, "after": null},
+    "note": "Verified compressed iron in both output slots and ongoing progress."
+  },
+  {
+    "where": "tools/perf/scenarios.py:machines/gravitation_module",
+    "cost": "256 powered active gravity modules, plus the wired field and generators.",
+    "fix": "Combined server performance changes.",
+    "measured": {"before": {"ms_per_tick": [14.479, 14.473, 14.432]}, "after": null},
+    "note": "Verified active state and nonempty energy. No live players were available for module-overlap profiling."
+  },
+  {
+    "where": "tools/perf/scenarios.py:oxygen/ten_rooms",
+    "cost": "Ten enclosed 9-cubed rooms, each with sealer, distributor, collector, persistent leaves, a pipe, infinite battery and oxygen supply. Warmup 65 seconds.",
+    "fix": "Combined server performance changes.",
+    "measured": {"before": {"ms_per_tick": [0.606, 0.596, 0.600]}, "after": null},
+    "note": "Before numbers are from corrected before-oxygen run using original binaries. All ten sealers were individually asserted sealed. Earlier 13-wide rooms exceeded the search budget and were discarded."
+  },
+  {
+    "where": "tools/perf/scenarios.py:entities/200_mobs_50_creatures",
+    "cost": "Moon: 100 evolved zombies, 100 evolved spiders, 25 slimelings and 25 astro wolves, live AI, persistent and invulnerable, inside a bounded barrier enclosure.",
+    "fix": "Combined server performance changes.",
+    "measured": {"before": {"ms_per_tick": [2.639, 2.528, 2.621]}, "after": null},
+    "note": "Before numbers are from corrected before-entities run using original binaries. Final entity count was exactly 250. Initial environment-vulnerable run fell to 143 and its numbers were discarded."
+  },
+  {
+    "where": "tools/perf/scenarios.py:generation/mars",
+    "cost": "Fresh seed, force-load 256 chunks from block coordinates 4096..4351 in both horizontal axes, then check all chunks loaded.",
+    "fix": "Vine lighting deadlock removed; generation heightmaps optimized.",
+    "measured": {"before": {"status": "watchdog terminated a tick exceeding 60 seconds", "seconds": null}, "after": null},
+    "note": "The baseline cannot have a finite completion time because it deadlocks. Recorded the failure rather than inventing a duration."
+  },
+  {
+    "where": "tools/perf/scenarios.py:generation/venus",
+    "cost": "Fresh 16 by 16 force-loaded chunk square at 4096..4351.",
+    "fix": "Prime heightmaps after terrain fill and cache repeated base-column generation.",
+    "measured": {"before": {"seconds": 1.708, "chunks": 256}, "after": null},
+    "note": "Wall time includes the force-load response and loaded-condition confirmation; excludes server startup and unloading. Generation timings are single runs on a shared machine."
+  },
+  {
+    "where": "tools/perf/scenarios.py:generation/barnarda_c",
+    "cost": "Fresh 16 by 16 force-loaded chunk square at 4096..4351.",
+    "fix": "Prime heightmaps after terrain fill.",
+    "measured": {"before": {"seconds": 4.418, "chunks": 256}, "after": null},
+    "note": "Same seed, coordinates and completion criterion as baseline. No vegetation or noise behavior changed."
+  },
+  {
+    "where": "tools/perf/scenarios.py:generation/asteroids",
+    "cost": "Fresh 16 by 16 force-loaded chunk square at 4096..4351.",
+    "fix": "Prime heightmaps after terrain fill and cache repeated base-column generation.",
+    "measured": {"before": {"seconds": 1.348, "chunks": 256}, "after": null},
+    "note": "No asteroid palette, density, hollow decoration or random stream change."
+  }
+]
