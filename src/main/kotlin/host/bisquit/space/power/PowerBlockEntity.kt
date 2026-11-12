@@ -118,7 +118,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
                 solarStrength = if (level.canSeeSky(worldPosition.above())) 1 else 0
             }
         }
-        if (kind.animated && ticks % 20 == 0L) level.sendBlockUpdated(worldPosition, blockState, blockState, 2)
+        if (kind.animated && ticks % 20 == 0L) syncIfChanged()
     }
 
     private fun movePanel(sun: Float, modern: Boolean) {

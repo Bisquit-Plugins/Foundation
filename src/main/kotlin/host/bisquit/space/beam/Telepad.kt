@@ -139,7 +139,7 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
                 teleportTime = 0
             }
         } else teleportTime = maxOf(0, teleportTime - 1)
-        if (ticks % 3 == 0L) sync()
+        if (ticks % 3 == 0L) syncIfChanged()
     }
 
     fun status(sending: Boolean): Component {

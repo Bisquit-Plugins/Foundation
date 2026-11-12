@@ -98,7 +98,7 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
         if (kind == AreaKind.GRAVITY) {
             level.getEntitiesOfClass(LivingEntity::class.java, bounds()).forEach(AreaEffects::gravity)
         }
-        if (ticks % 5 == 0L) level.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
+        if (ticks % 5 == 0L) syncIfChanged()
     }
 
     fun contains(point: Vec3): Boolean = if (kind == AreaKind.GRAVITY) active && bounds().contains(point)

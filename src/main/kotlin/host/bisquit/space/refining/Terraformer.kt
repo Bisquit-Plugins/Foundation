@@ -93,7 +93,7 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         terrainCount = terrain.size
         grassCount = grass.size
         radius = (radius + if (hasEnoughEnergyToRun && canProcess()) .1f else -.1f).coerceIn(0f, MAX_RADIUS)
-        if (ticks % 3 == 0L) world.sendBlockUpdated(blockPos, blockState, blockState, 2)
+        if (ticks % 3 == 0L) syncIfChanged()
         lastActive = active
     }
 

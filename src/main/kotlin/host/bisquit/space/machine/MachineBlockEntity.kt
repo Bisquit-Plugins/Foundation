@@ -97,6 +97,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     private var lastEnergy = 0
     private var dirty = false
     private var output: BlockCapabilityCache<IEnergyStorage, *>? = null
+    private var lastUpdateTag: CompoundTag? = null
     private val fluidReceivers = arrayOfNulls<BlockCapabilityCache<IFluidHandler, *>>(Direction.entries.size)
 
     val facing: Direction get() = blockState.getValue(FacingBlock.FACING)
@@ -147,6 +148,17 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     protected open fun tick() {}
     protected open fun beforeTick() {}
+
+    /** Keeps periodic world updates on their original interval, without resending identical saved values. */
+    internal fun syncIfChanged(): Boolean {
+        val world = level as? ServerLevel ?: return false
+        if (world.players().isEmpty()) return false
+        val next = getUpdateTag(world.registryAccess())
+        if (next == lastUpdateTag) return false
+        lastUpdateTag = next
+        world.sendBlockUpdated(worldPosition, blockState, blockState, 2)
+        return true
+    }
 
     internal fun serverTick() {
         ticks++

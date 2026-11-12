@@ -54,7 +54,7 @@ class OxygenDistributor(pos: BlockPos, state: BlockState) : OxygenMachine(Oxygen
         active = running && radius >= 1f
         val world = level ?: return
         if (radius > 0) OxygenBubbles.add(this) else OxygenBubbles.remove(this)
-        if (ticks % 3 == 0L) world.sendBlockUpdated(blockPos, blockState, blockState, 2)
+        if (ticks % 3 == 0L) syncIfChanged()
         if (ticks % (if (active) 20 else 4) == 0L) OxygenTorches.bubble(this)
     }
 
