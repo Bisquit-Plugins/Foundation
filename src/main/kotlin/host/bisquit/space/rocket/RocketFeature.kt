@@ -33,7 +33,7 @@ object RocketFeature : Feature {
         EntityType.Builder.of(::RocketEntity, MobCategory.MISC).sized(1.2f, 3.5f).fireImmune()
             .clientTrackingRange(16).updateInterval(1).build("bisquitspace:rocket")
     }
-    @Suppress("JAVA_TYPE_MISMATCH")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val landingPad = blockEntities.register("landing_pad") { ->
         BlockEntityType.Builder.of(::LandingPadBlockEntity, *PadKind.entries.map { it.full }.toTypedArray()).build(null)
     }
