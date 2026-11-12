@@ -6,6 +6,7 @@ import host.bisquit.space.boss.BossFeature
 import net.minecraft.client.model.BlazeModel
 import net.minecraft.client.model.GhastModel
 import net.minecraft.client.model.geom.ModelLayerLocation
+import net.minecraft.world.entity.Entity
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.ModelEvent
@@ -23,8 +24,8 @@ object BossClient {
             event.registerLayerDefinition(SKELETON, BossGeometry::skeleton)
             event.registerLayerDefinition(CREEPER, BossGeometry::creeper)
             event.registerLayerDefinition(QUEEN, BossGeometry::queen)
-            event.registerLayerDefinition(BLAZE, BlazeModel<net.minecraft.world.entity.Entity>::createBodyLayer)
-            event.registerLayerDefinition(GHAST, GhastModel<net.minecraft.world.entity.Entity>::createBodyLayer)
+            event.registerLayerDefinition(BLAZE, BlazeModel<Entity>::createBodyLayer)
+            event.registerLayerDefinition(GHAST, GhastModel<Entity>::createBodyLayer)
         }
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
             event.registerEntityRenderer(BossFeature.SKELETON.get(), ::SkeletonBossRenderer)
