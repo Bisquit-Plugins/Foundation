@@ -33,7 +33,8 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
     private fun fluid(tanks: List<FluidTankBlockEntity>): FluidStack {
         val sample = tanks.first().contents
         if (sample.isEmpty) return FluidStack.EMPTY
-        return sample.copyWithAmount(tanks.takeWhile { it.contents.isEmpty || FluidStack.isSameFluidSameComponents(it.contents, sample) }.sumOf { it.contents.amount })
+        return sample.copyWithAmount(tanks.takeWhile { it.contents.isEmpty || FluidStack.isSameFluidSameComponents(it.contents,
+            sample) }.sumOf { it.contents.amount })
     }
 
     private fun storeLocal(fluid: FluidStack) {
@@ -67,7 +68,8 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         if (tank != 0) return 0
         val tanks = column()
         val sample = tanks.first().contents
-        return if (sample.isEmpty) CAPACITY else tanks.takeWhile { it.contents.isEmpty || FluidStack.isSameFluidSameComponents(it.contents, sample) }.size * CAPACITY
+        return if (sample.isEmpty) CAPACITY else tanks.takeWhile { it.contents.isEmpty || FluidStack.isSameFluidSameComponents(it.contents,
+            sample) }.size * CAPACITY
     }
     override fun getFluidInTank(tank: Int) = if (tank == 0) fluid(column()) else FluidStack.EMPTY
     override fun isFluidValid(tank: Int, stack: FluidStack) = tank == 0

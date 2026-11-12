@@ -1,21 +1,20 @@
 package host.bisquit.space.fluid
 
-import com.google.gson.JsonObject
 import com.google.gson.JsonArray
+import com.google.gson.JsonObject
 import host.bisquit.space.BisquitSpace
+import net.minecraft.SharedConstants
 import net.minecraft.data.CachedOutput
 import net.minecraft.data.DataProvider
 import net.minecraft.data.PackOutput
-import net.minecraft.SharedConstants
 import net.minecraft.network.chat.Component
 import net.minecraft.server.packs.PackType
 import net.minecraft.server.packs.repository.Pack
 import net.minecraft.server.packs.repository.PackSource
-import net.neoforged.neoforge.event.AddPackFindersEvent
 import net.neoforged.neoforge.data.event.GatherDataEvent
+import net.neoforged.neoforge.event.AddPackFindersEvent
 import java.util.concurrent.CompletableFuture
 
-/** Models for the buckets that used Forge's universal bucket in 1.12. */
 object FluidData {
     fun packs(event: AddPackFindersEvent) {
         event.addPackFinders(BisquitSpace.id("resourcepacks/fluids"), PackType.CLIENT_RESOURCES,
