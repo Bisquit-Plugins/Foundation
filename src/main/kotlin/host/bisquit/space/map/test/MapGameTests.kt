@@ -11,6 +11,7 @@ import host.bisquit.space.map.CreateStationPayload
 import host.bisquit.space.map.DestinationChosenEvent
 import host.bisquit.space.map.MapBodies
 import host.bisquit.space.map.MapRoute
+import host.bisquit.space.map.OpenMapPayload
 import host.bisquit.space.map.SpaceStations
 import host.bisquit.space.map.Station
 import host.bisquit.space.map.TravelOffer
@@ -46,6 +47,23 @@ import io.netty.channel.embedded.EmbeddedChannel
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object MapGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun unchangedMapDataWaitsUntilScreenCloses(helper: GameTestHelper) {
+        val player = AdminGameTests.mockPlayer(helper)
+        val payload = OpenMapPayload(1, listOf(CelestialBodies.MOON), false, emptyMap(), emptyMap())
+        try {
+            helper.assertTrue(CelestialMap.deliver(player, payload), "The initial map must open")
+            helper.assertFalse(CelestialMap.deliver(player, payload.copy()), "An open map must not receive identical periodic data")
+            helper.assertTrue(CelestialMap.deliver(player, payload.copy(tier = 2)), "Changed travel data must reach the open map")
+            CelestialMap.screenClosed(player)
+            helper.assertTrue(CelestialMap.deliver(player, payload.copy(tier = 2)), "The next existing retry must reopen a closed map")
+        } finally {
+            CelestialMap.forget(player.uuid)
+        }
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun staleTravelOfferCannotCreateAStation(helper: GameTestHelper) {

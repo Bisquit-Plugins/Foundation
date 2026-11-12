@@ -12,12 +12,16 @@ import com.mojang.serialization.Codec
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.codec.ByteBufCodecs
+import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.attachment.AttachmentType
+import net.neoforged.neoforge.attachment.AttachmentSyncHandler
+import net.neoforged.neoforge.attachment.IAttachmentHolder
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.tick.EntityTickEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
@@ -35,7 +39,7 @@ object SurvivalFeature : Feature {
     val state = attachments.register("survival") { ->
         AttachmentType.builder { -> SurvivalState() }
             .serialize(SurvivalState.CODEC)
-            .sync({ holder, player -> holder === player }, SurvivalState.STREAM_CODEC)
+            .sync(SurvivalHudSync)
             .build()
     }
 
@@ -78,8 +82,26 @@ object SurvivalFeature : Feature {
         CorrosionRules.tick(player, environment)
         after = RadiationRules.tick(player, environment, after)
         PressureRules.tick(player, environment)
-        if (after != before) player.setData(state, after)
+        if (after != before) {
+            after.lastSyncedHud = before.lastSyncedHud
+            player.setData(state, after)
+        }
     }
 
     override val gameTests = listOf(SurvivalGameTests::class.java)
+}
+
+/** Suffocation counters remain server state; the HUD only receives changes it displays. */
+internal object SurvivalHudSync : AttachmentSyncHandler<SurvivalState> {
+    override fun sendToPlayer(holder: IAttachmentHolder, player: ServerPlayer) = holder === player
+
+    override fun write(buffer: RegistryFriendlyByteBuf, attachment: SurvivalState, initialSync: Boolean) {
+        val hud = attachment.hudState()
+        if (!initialSync && attachment.lastSyncedHud == hud) return
+        SurvivalState.STREAM_CODEC.encode(buffer, hud)
+        attachment.lastSyncedHud = hud
+    }
+
+    override fun read(holder: IAttachmentHolder, buffer: RegistryFriendlyByteBuf, previousValue: SurvivalState?) =
+        SurvivalState.STREAM_CODEC.decode(buffer)
 }

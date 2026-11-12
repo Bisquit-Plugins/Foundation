@@ -13,6 +13,10 @@ import host.bisquit.space.survival.OxygenRules
 import host.bisquit.space.survival.PlantFoodRules
 import host.bisquit.space.survival.SurvivalFeature
 import host.bisquit.space.survival.SurvivalState
+import host.bisquit.space.survival.SurvivalHudSync
+import io.netty.buffer.Unpooled
+import net.minecraft.network.RegistryFriendlyByteBuf
+import net.neoforged.neoforge.network.connection.ConnectionType
 import host.bisquit.space.survival.gear
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
@@ -36,6 +40,33 @@ import kotlin.math.abs
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object SurvivalGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun hudSyncIgnoresServerSuffocationCountdown(helper: GameTestHelper) {
+        val buffer = RegistryFriendlyByteBuf(Unpooled.buffer(), helper.level.registryAccess(), ConnectionType.OTHER)
+        try {
+            val initial = SurvivalState(oxygenValid = false, nextSuffocation = 100)
+            SurvivalHudSync.write(buffer, initial, true)
+            helper.assertTrue(buffer.isReadable, "Initial HUD state must be sent")
+            buffer.clear()
+            val countdown = initial.copy(nextSuffocation = 99, suffocationHits = 1)
+            countdown.lastSyncedHud = initial.lastSyncedHud
+            SurvivalHudSync.write(buffer, countdown, false)
+            helper.assertFalse(buffer.isReadable, "Server countdown changes must not resend an identical HUD")
+            val changed = countdown.copy(oxygenValid = true)
+            changed.lastSyncedHud = countdown.lastSyncedHud
+            SurvivalHudSync.write(buffer, changed, false)
+            helper.assertTrue(buffer.isReadable, "Oxygen validity changes must reach the HUD immediately")
+            buffer.clear()
+            SurvivalHudSync.write(buffer, changed, true)
+            helper.assertTrue(buffer.isReadable, "A new client must receive a snapshot even when state is unchanged")
+            helper.assertTrue(countdown.nextSuffocation == 99L && countdown.suffocationHits == 1, "Networking must preserve server damage counters")
+        } finally {
+            buffer.release()
+        }
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun nativeEppTanksRechargeOnlyInOverworldOrSuppliedOxygen(helper: GameTestHelper) {

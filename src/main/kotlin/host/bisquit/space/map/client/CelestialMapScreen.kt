@@ -12,6 +12,7 @@ import host.bisquit.space.map.MapRole
 import host.bisquit.space.map.MapRoute
 import host.bisquit.space.rocket.RocketEntity
 import host.bisquit.space.map.OpenMapPayload
+import host.bisquit.space.map.MapScreenClosed
 import host.bisquit.space.map.RenameStationPayload
 import host.bisquit.space.map.Station
 import host.bisquit.space.space.CelestialBodies
@@ -131,6 +132,11 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     override fun isPauseScreen() = false
 
     override fun shouldCloseOnEsc() = browsing
+
+    override fun removed() {
+        super.removed()
+        if (!browsing && mc.connection != null) PacketDistributor.sendToServer(MapScreenClosed)
+    }
 
     override fun renderBackground(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {}
 

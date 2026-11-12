@@ -2,6 +2,7 @@ package host.bisquit.space.fixture
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.machine.MachineBlock
+import host.bisquit.space.machine.renderUpdatePacket
 import host.bisquit.space.utility.UtilityFeature
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -102,7 +103,7 @@ class LightingPanelEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fixtur
         put("Base", NbtUtils.writeBlockState(base))
         putInt("Color", color)
     }
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdatePacket() = renderUpdatePacket()
 }
 
 /** Sneak-use a panel item on an opaque block to remember that exact block state for placement. */

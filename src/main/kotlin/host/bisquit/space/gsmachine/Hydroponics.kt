@@ -164,6 +164,8 @@ class HydroponicFarmBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
         putInt("crop", crop)
-        putInt("progress", progress)
+        val maxAge = (hydroponicCrops.getOrNull(crop)?.block as? CropBlock)?.maxAge ?: 0
+        val age = progress * maxAge / HydroponicBaseBlockEntity.PROCESS_TIME
+        putInt("progress", if (maxAge == 0) 0 else (age * HydroponicBaseBlockEntity.PROCESS_TIME + maxAge - 1) / maxAge)
     }
 }

@@ -219,8 +219,10 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
         if (channel == 1 && (mapPixels == null || world.gameTime - mapTick >= MAP_INTERVAL) &&
             world.chunkSource.chunkMap.getPlayers(ChunkPos(blockPos), false).isNotEmpty()) {
             mapTick = world.gameTime
-            mapPixels = DisplayMap.build(DisplayMap.sample(world, blockPos))
-            DisplayNetwork.sendMap(this)
+            val pixels = DisplayMap.build(DisplayMap.sample(world, blockPos))
+            val changed = mapPixels?.contentEquals(pixels) != true
+            mapPixels = pixels
+            if (changed) DisplayNetwork.sendMap(this)
         }
         if (channel == 4 && world.gameTime % 2L == 0L) {
             val origin = corner.below(height - 1)

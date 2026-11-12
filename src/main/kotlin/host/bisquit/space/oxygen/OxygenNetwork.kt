@@ -7,6 +7,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.entity.EquipmentSlot
 import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
@@ -48,6 +49,7 @@ object OxygenNetwork {
             if (player.getItemBySlot(EquipmentSlot.HEAD).item !is SensorGlassesItem) continue
             val nearest = sealers.asSequence().filter { !it.isRemoved && it.blockPos.distToCenterSqr(player.position()) < TRACE_RANGE * TRACE_RANGE }
                 .minByOrNull { it.blockPos.distToCenterSqr(player.position()) } ?: continue
+            if (player !in level.chunkSource.chunkMap.getPlayers(ChunkPos(nearest.blockPos), false)) continue
             PacketDistributor.sendToPlayer(player, LeakTracePayload(nearest.blockPos, if (nearest.sealed) emptyList() else nearest.leakTrace.take(MAX_ROUTE)))
         }
     }

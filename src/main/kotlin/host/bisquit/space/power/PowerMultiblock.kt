@@ -1,5 +1,7 @@
 package host.bisquit.space.power
 
+import host.bisquit.space.machine.renderUpdatePacket
+
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.core.blocks.MultiblockPartBlock
 import host.bisquit.space.content.core.blocks.MultiblockType
@@ -70,7 +72,7 @@ class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { main?.let { putLong("Main", it.asLong()) } }
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdatePacket() = renderUpdatePacket()
 }
 
 class PowerPartBlock(properties: Properties) : Block(properties), EntityBlock {

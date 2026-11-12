@@ -138,6 +138,13 @@ object MachineGameTests {
         verifyRenderTags(helper, "FluidTankBlockEntity", setOf("Fluid"))
     }
 
+    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    fun fixtureAndPartRenderTags(helper: GameTestHelper) {
+        verifyRenderTags(helper, "LightingPanelEntity", setOf("Base", "Color"), finish = false)
+        verifyRenderTags(helper, "MeteorBlockEntity", setOf("Heat"), finish = false)
+        verifyRenderTags(helper, "PowerPartBlockEntity", emptySet(), setOf("Main"))
+    }
+
     private fun verifyRenderTags(helper: GameTestHelper, family: String, required: Set<String>, optional: Set<String> = emptySet(),
         allowEmpty: Boolean = false, finish: Boolean = true) {
         var found = 0

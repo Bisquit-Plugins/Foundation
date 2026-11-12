@@ -2,6 +2,7 @@ package host.bisquit.space.fixture
 
 import com.mojang.serialization.MapCodec
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.machine.renderUpdatePacket
 import host.bisquit.space.mob.MobEntities
 import host.bisquit.space.space.celestialBody
 import net.minecraft.core.BlockPos
@@ -110,7 +111,7 @@ class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureE
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.loadAdditional(tag,
         registries); heat = tag.getInt("Heat").coerceIn(0, MAX_HEAT) }
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putInt("Heat", heat) }
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdatePacket() = renderUpdatePacket()
     companion object { const val MAX_HEAT = 5000 }
 }
 
