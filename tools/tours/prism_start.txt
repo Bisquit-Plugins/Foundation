@@ -1,0 +1,12 @@
+# Production client start-up: a fresh world in creative, the title screen, the JEI category list.
+settle
+wait 40
+server gamemode creative
+state
+wait 10
+shot world
+jei list
+open title
+wait 20
+shot title
+quit

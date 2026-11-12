@@ -1,0 +1,11 @@
+# Dedicated server started without -Dbisquitspace.tourCommands (PRISM_SERVER_JVM_ARGS= tools/prism_client.sh --server):
+# the /tour command must not exist, even for an operator.
+settle
+wait 40
+gear mask=bisquitspace:oxygen_mask
+wait 20
+server tour schematics
+wait 20
+server help tour
+wait 20
+quit
