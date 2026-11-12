@@ -6,7 +6,9 @@
 # usage: tools/prod_server.sh [command ...]     boot, run the commands, stop ("sleep <seconds>" waits)
 #        tools/prod_server.sh --start           boot and return once RCON is up (the server keeps running)
 #        tools/prod_server.sh --stop            stop a server started with --start, print errors
-# PROD_NO_BUILD=1 reuses the jar in build/libs; PROD_KEEP_WORLD=1 keeps the world from the last run.
+# PROD_NO_BUILD=1 reuses the jar in build/libs; PROD_KEEP_WORLD=1 keeps the world from the last run; PROD_JVM_ARGS
+# adds JVM options (tools/client_tour.sh --server passes -Dbisquitspace.tourCommands=true for its /tour command);
+# PROD_OPS="<name> ..." makes those offline players operators.
 # Game port 25596, RCON port 25595 (password "check"), online-mode off.
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
@@ -76,11 +78,22 @@ level-seed=${SERVER_SEED:-20261111}
 spawn-protection=0
 max-tick-time=-1
 PROPS
+# Operators by offline-mode UUID: "op <name>" would look the name up as a Mojang account.
+python3 - "$DIR/ops.json" $PROD_OPS <<'PY'
+import hashlib, json, sys, uuid
+def offline(name):
+    digest = bytearray(hashlib.md5(f"OfflinePlayer:{name}".encode()).digest())
+    digest[6] = digest[6] & 0x0F | 0x30
+    digest[8] = digest[8] & 0x3F | 0x80
+    return str(uuid.UUID(bytes=bytes(digest)))
+ops = [{"uuid": offline(name), "name": name, "level": 4, "bypassesPlayerLimit": False} for name in sys.argv[2:]]
+open(sys.argv[1], "w").write(json.dumps(ops, indent=2))
+PY
 [ -n "$PROD_KEEP_WORLD" ] || rm -rf "$DIR/world"
 rm -rf "$DIR/crash-reports" "$DIR/logs"
 
 echo "== booting"
-(cd "$DIR" && exec "$JAVA" @user_jvm_args.txt "@libraries/net/neoforged/neoforge/$NEO/unix_args.txt" nogui </dev/null >console.log 2>&1) &
+(cd "$DIR" && exec "$JAVA" $PROD_JVM_ARGS @user_jvm_args.txt "@libraries/net/neoforged/neoforge/$NEO/unix_args.txt" nogui </dev/null >console.log 2>&1) &
 echo $! >"$DIR/server.pid"
 waited=0
 until grep -qE 'RCON running on' "$LOG" 2>/dev/null; do
