@@ -3,8 +3,8 @@
   "counts": {
     "items": 814,
     "blocks": 470,
-    "obtainable_items": 715,
-    "unexpected_unobtainable": 99
+    "obtainable_items": 727,
+    "unexpected_unobtainable": 87
   },
   "items": {
     "bisquitspace:advanced_battery": {
@@ -441,89 +441,49 @@
       ]
     },
     "bisquitspace:barnarda_c1_dripstone_base": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c1_dripstone_base",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_base.json",
-        "missing": {
-          "node": "block:bisquitspace:barnarda_c1_dripstone_base",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:barnarda_c1_dripstone_base",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_base.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c1_dripstone_base"
+      ]
     },
     "bisquitspace:barnarda_c1_dripstone_large": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c1_dripstone_large",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_large.json",
-        "missing": {
-          "node": "block:bisquitspace:barnarda_c1_dripstone_large",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:barnarda_c1_dripstone_large",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_large.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c1_dripstone_large"
+      ]
     },
     "bisquitspace:barnarda_c1_dripstone_medium": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c1_dripstone_medium",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_medium.json",
-        "missing": {
-          "node": "block:bisquitspace:barnarda_c1_dripstone_medium",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:barnarda_c1_dripstone_medium",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_medium.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c1_dripstone_medium"
+      ]
     },
     "bisquitspace:barnarda_c1_dripstone_small": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c1_dripstone_small",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_small.json",
-        "missing": {
-          "node": "block:bisquitspace:barnarda_c1_dripstone_small",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:barnarda_c1_dripstone_small",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_small.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c1_dripstone_small"
+      ]
     },
     "bisquitspace:barnarda_c1_dripstone_thin": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c1_dripstone_thin",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_thin.json",
-        "missing": {
-          "node": "block:bisquitspace:barnarda_c1_dripstone_thin",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:barnarda_c1_dripstone_thin",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_thin.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c1_dripstone_thin"
+      ]
     },
     "bisquitspace:barnarda_c1_icy_subsurface": {
       "status": "obtainable",
@@ -751,13 +711,13 @@
       ]
     },
     "bisquitspace:barnarda_c_grass": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c_grass",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c_grass.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c_grass"
+      ]
     },
     "bisquitspace:barnarda_c_grass_1": {
       "status": "unobtainable",
@@ -765,7 +725,15 @@
       "evidence": null,
       "missing": {
         "node": "bisquitspace:barnarda_c_grass_1",
-        "reason": "no source"
+        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c_grass_1.json",
+        "missing": {
+          "node": "block:bisquitspace:barnarda_c_grass_1",
+          "source": "BlockItem placement",
+          "missing": {
+            "node": "bisquitspace:barnarda_c_grass_1",
+            "reason": "cycle"
+          }
+        }
       }
     },
     "bisquitspace:barnarda_c_green_fern": {
@@ -2513,13 +2481,13 @@
       ]
     },
     "bisquitspace:dry_ice": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:dry_ice",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 24,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/dry_ice.json",
+      "prerequisites": [
+        "block:bisquitspace:dry_ice"
+      ]
     },
     "bisquitspace:dry_ice_crystal": {
       "status": "obtainable",
@@ -3528,7 +3496,15 @@
       "evidence": null,
       "missing": {
         "node": "bisquitspace:hydrogen_ice",
-        "reason": "no source"
+        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/hydrogen_ice.json",
+        "missing": {
+          "node": "block:bisquitspace:hydrogen_ice",
+          "source": "BlockItem placement",
+          "missing": {
+            "node": "bisquitspace:hydrogen_ice",
+            "reason": "cycle"
+          }
+        }
       }
     },
     "bisquitspace:hydrogen_ice_crystal": {
@@ -3543,7 +3519,11 @@
           "source": "BlockItem placement",
           "missing": {
             "node": "bisquitspace:hydrogen_ice",
-            "reason": "no source"
+            "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/hydrogen_ice.json",
+            "missing": {
+              "node": "block:bisquitspace:hydrogen_ice",
+              "reason": "cycle"
+            }
           }
         }
       }
@@ -4221,13 +4201,14 @@
       ]
     },
     "bisquitspace:mars_desh_ore": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:mars_desh_ore",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 24,
+      "kind": "silk_touch",
+      "source": "src/main/kotlin/host/bisquit/space/content/mars/MarsBlockTypes.kt",
+      "prerequisites": [
+        "block:bisquitspace:mars_desh_ore",
+        "minecraft:diamond_pickaxe"
+      ]
     },
     "bisquitspace:mars_diamond_ore": {
       "status": "obtainable",
@@ -4342,13 +4323,12 @@
     },
     "bisquitspace:mars_stone": {
       "status": "obtainable",
-      "step": 25,
-      "kind": "recipe",
-      "source": "src/main/resources/data/bisquitspace/recipe/mars_stone.json",
+      "step": 24,
+      "kind": "silk_touch",
+      "source": "src/main/kotlin/host/bisquit/space/content/mars/MarsBlockTypes.kt",
       "prerequisites": [
-        "bisquitspace:mars_cobblestone",
-        "minecraft:furnace",
-        "minecraft:coal"
+        "block:bisquitspace:mars_stone",
+        "minecraft:diamond_pickaxe"
       ]
     },
     "bisquitspace:mars_tin_ore": {
@@ -4479,7 +4459,15 @@
       "evidence": null,
       "missing": {
         "node": "bisquitspace:methane_ice",
-        "reason": "no source"
+        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/methane_ice.json",
+        "missing": {
+          "node": "block:bisquitspace:methane_ice",
+          "source": "BlockItem placement",
+          "missing": {
+            "node": "bisquitspace:methane_ice",
+            "reason": "cycle"
+          }
+        }
       }
     },
     "bisquitspace:methane_ice_crystal": {
@@ -4494,7 +4482,11 @@
           "source": "BlockItem placement",
           "missing": {
             "node": "bisquitspace:methane_ice",
-            "reason": "no source"
+            "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/methane_ice.json",
+            "missing": {
+              "node": "block:bisquitspace:methane_ice",
+              "reason": "cycle"
+            }
           }
         }
       }
@@ -5109,13 +5101,13 @@
       ]
     },
     "bisquitspace:nitrogen_ice": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:nitrogen_ice",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/nitrogen_ice.json",
+      "prerequisites": [
+        "block:bisquitspace:nitrogen_ice"
+      ]
     },
     "bisquitspace:nitrogen_ice_crystal": {
       "status": "obtainable",
@@ -5190,7 +5182,7 @@
         "minecraft:deepslate_redstone_ore",
         "minecraft:coal_ore",
         "bisquitspace:moon_cheese_ore",
-        "bisquitspace:phobos_desh_ore",
+        "bisquitspace:mars_desh_ore",
         "bisquitspace:asteroid_ilmenite_ore",
         "bisquitspace:beam_core"
       ]
@@ -5293,13 +5285,13 @@
       ]
     },
     "bisquitspace:oxygen_ice": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:oxygen_ice",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 43,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/oxygen_ice.json",
+      "prerequisites": [
+        "block:bisquitspace:oxygen_ice"
+      ]
     },
     "bisquitspace:oxygen_ice_crystal": {
       "status": "obtainable",
@@ -5733,13 +5725,13 @@
       ]
     },
     "bisquitspace:proxima_b_grass": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:proxima_b_grass",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/proxima_b_grass.json",
+      "prerequisites": [
+        "block:bisquitspace:proxima_b_grass"
+      ]
     },
     "bisquitspace:proxima_b_ice_surface": {
       "status": "obtainable",
@@ -8846,21 +8838,13 @@
       ]
     },
     "bisquitspace:venus_scorched_rock": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:venus_scorched_rock",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/venus_scorched_rock.json",
-        "missing": {
-          "node": "block:bisquitspace:venus_scorched_rock",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:venus_scorched_rock",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 34,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/venus_scorched_rock.json",
+      "prerequisites": [
+        "block:bisquitspace:venus_scorched_rock"
+      ]
     },
     "bisquitspace:venus_silicon_ore": {
       "status": "obtainable",
@@ -9365,89 +9349,49 @@
       ]
     },
     "bisquitspace:barnarda_c1_dripstone_base": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c1_dripstone_base",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_base.json",
-        "missing": {
-          "node": "block:bisquitspace:barnarda_c1_dripstone_base",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:barnarda_c1_dripstone_base",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_base.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c1_dripstone_base"
+      ]
     },
     "bisquitspace:barnarda_c1_dripstone_large": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c1_dripstone_large",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_large.json",
-        "missing": {
-          "node": "block:bisquitspace:barnarda_c1_dripstone_large",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:barnarda_c1_dripstone_large",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_large.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c1_dripstone_large"
+      ]
     },
     "bisquitspace:barnarda_c1_dripstone_medium": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c1_dripstone_medium",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_medium.json",
-        "missing": {
-          "node": "block:bisquitspace:barnarda_c1_dripstone_medium",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:barnarda_c1_dripstone_medium",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_medium.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c1_dripstone_medium"
+      ]
     },
     "bisquitspace:barnarda_c1_dripstone_small": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c1_dripstone_small",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_small.json",
-        "missing": {
-          "node": "block:bisquitspace:barnarda_c1_dripstone_small",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:barnarda_c1_dripstone_small",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_small.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c1_dripstone_small"
+      ]
     },
     "bisquitspace:barnarda_c1_dripstone_thin": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c1_dripstone_thin",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_thin.json",
-        "missing": {
-          "node": "block:bisquitspace:barnarda_c1_dripstone_thin",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:barnarda_c1_dripstone_thin",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c1_dripstone_thin.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c1_dripstone_thin"
+      ]
     },
     "bisquitspace:barnarda_c1_icy_subsurface": {
       "status": "obtainable",
@@ -9666,13 +9610,13 @@
       ]
     },
     "bisquitspace:barnarda_c_grass": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:barnarda_c_grass",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c_grass.json",
+      "prerequisites": [
+        "block:bisquitspace:barnarda_c_grass"
+      ]
     },
     "bisquitspace:barnarda_c_grass_1": {
       "status": "unobtainable",
@@ -9680,7 +9624,15 @@
       "evidence": null,
       "missing": {
         "node": "bisquitspace:barnarda_c_grass_1",
-        "reason": "no source"
+        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/barnarda_c_grass_1.json",
+        "missing": {
+          "node": "block:bisquitspace:barnarda_c_grass_1",
+          "source": "BlockItem placement",
+          "missing": {
+            "node": "bisquitspace:barnarda_c_grass_1",
+            "reason": "cycle"
+          }
+        }
       }
     },
     "bisquitspace:barnarda_c_green_fern": {
@@ -10520,13 +10472,13 @@
       ]
     },
     "bisquitspace:dry_ice": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:dry_ice",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 24,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/dry_ice.json",
+      "prerequisites": [
+        "block:bisquitspace:dry_ice"
+      ]
     },
     "bisquitspace:dry_leaves": {
       "status": "unobtainable",
@@ -11074,7 +11026,15 @@
       "evidence": null,
       "missing": {
         "node": "bisquitspace:hydrogen_ice",
-        "reason": "no source"
+        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/hydrogen_ice.json",
+        "missing": {
+          "node": "block:bisquitspace:hydrogen_ice",
+          "source": "BlockItem placement",
+          "missing": {
+            "node": "bisquitspace:hydrogen_ice",
+            "reason": "cycle"
+          }
+        }
       }
     },
     "bisquitspace:hydroponic_base": {
@@ -11507,13 +11467,14 @@
       ]
     },
     "bisquitspace:mars_desh_ore": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:mars_desh_ore",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 24,
+      "kind": "silk_touch",
+      "source": "src/main/kotlin/host/bisquit/space/content/mars/MarsBlockTypes.kt",
+      "prerequisites": [
+        "block:bisquitspace:mars_desh_ore",
+        "minecraft:diamond_pickaxe"
+      ]
     },
     "bisquitspace:mars_diamond_ore": {
       "status": "obtainable",
@@ -11619,13 +11580,12 @@
     },
     "bisquitspace:mars_stone": {
       "status": "obtainable",
-      "step": 25,
-      "kind": "recipe",
-      "source": "src/main/resources/data/bisquitspace/recipe/mars_stone.json",
+      "step": 24,
+      "kind": "silk_touch",
+      "source": "src/main/kotlin/host/bisquit/space/content/mars/MarsBlockTypes.kt",
       "prerequisites": [
-        "bisquitspace:mars_cobblestone",
-        "minecraft:furnace",
-        "minecraft:coal"
+        "block:bisquitspace:mars_stone",
+        "minecraft:diamond_pickaxe"
       ]
     },
     "bisquitspace:mars_tin_ore": {
@@ -11706,7 +11666,15 @@
       "evidence": null,
       "missing": {
         "node": "bisquitspace:methane_ice",
-        "reason": "no source"
+        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/methane_ice.json",
+        "missing": {
+          "node": "block:bisquitspace:methane_ice",
+          "source": "BlockItem placement",
+          "missing": {
+            "node": "bisquitspace:methane_ice",
+            "reason": "cycle"
+          }
+        }
       }
     },
     "bisquitspace:methane_synthesizer": {
@@ -12158,13 +12126,13 @@
       ]
     },
     "bisquitspace:nitrogen_ice": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:nitrogen_ice",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/nitrogen_ice.json",
+      "prerequisites": [
+        "block:bisquitspace:nitrogen_ice"
+      ]
     },
     "bisquitspace:oil": {
       "status": "obtainable",
@@ -12250,13 +12218,13 @@
       ]
     },
     "bisquitspace:oxygen_ice": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:oxygen_ice",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 43,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/oxygen_ice.json",
+      "prerequisites": [
+        "block:bisquitspace:oxygen_ice"
+      ]
     },
     "bisquitspace:oxygen_sealer": {
       "status": "obtainable",
@@ -12483,13 +12451,13 @@
       ]
     },
     "bisquitspace:proxima_b_grass": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:proxima_b_grass",
-        "reason": "no source"
-      }
+      "status": "obtainable",
+      "step": 49,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/proxima_b_grass.json",
+      "prerequisites": [
+        "block:bisquitspace:proxima_b_grass"
+      ]
     },
     "bisquitspace:proxima_b_ice_surface": {
       "status": "obtainable",
@@ -13609,21 +13577,13 @@
       ]
     },
     "bisquitspace:venus_scorched_rock": {
-      "status": "unobtainable",
-      "expected": false,
-      "evidence": null,
-      "missing": {
-        "node": "bisquitspace:venus_scorched_rock",
-        "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/venus_scorched_rock.json",
-        "missing": {
-          "node": "block:bisquitspace:venus_scorched_rock",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "bisquitspace:venus_scorched_rock",
-            "reason": "cycle"
-          }
-        }
-      }
+      "status": "obtainable",
+      "step": 34,
+      "kind": "loot",
+      "source": "src/generated/resources/data/bisquitspace/loot_table/blocks/venus_scorched_rock.json",
+      "prerequisites": [
+        "block:bisquitspace:venus_scorched_rock"
+      ]
     },
     "bisquitspace:venus_silicon_ore": {
       "status": "obtainable",

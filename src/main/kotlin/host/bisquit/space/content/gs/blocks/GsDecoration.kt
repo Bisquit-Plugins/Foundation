@@ -60,7 +60,7 @@ object GsDecoration : ContentModule("gs_decoration") {
 
     private fun ice(gas: String) = block("${gas}_ice") {
         HalfTransparentBlock(Properties.of().mapColor(MapColor.ICE).strength(1f).friction(0.8f).sound(SoundType.GLASS).noOcclusion())
-    }.pickaxe().dropsOther(gsItem("${gas}_ice_crystal"))
+    }.pickaxe().drops(host.bisquit.space.content.core.blocks.mineralDrop(gsItem("${gas}_ice_crystal")))
 
     val OXYGEN_ICE = ice("oxygen")
     val NITROGEN_ICE = ice("nitrogen")

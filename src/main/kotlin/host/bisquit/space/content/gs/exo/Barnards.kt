@@ -48,8 +48,8 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val YELLOW_FRUITS = item("barnarda_c_yellow_fruits", Item.Properties().food(FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build()))
 
     val DIRT: BlockEntry<TillableBlock> = block("barnarda_c_dirt") { TillableBlock(FARMLAND, groundProperties(0.5f)) }.shovel()
-    val GRASS = block("barnarda_c_grass") { ExoGrassBlock(DIRT, TALL_GRASS, FARMLAND, grass()) }.shovel().dropsOther(DIRT)
-    val GRASS_1 = block("barnarda_c_grass_1") { ExoGrassBlock(DIRT, TALL_GRASS, null, grass()) }.shovel().dropsOther(DIRT)
+    val GRASS = block("barnarda_c_grass") { ExoGrassBlock(DIRT, TALL_GRASS, FARMLAND, grass()) }.shovel().drops(host.bisquit.space.content.core.blocks.mineralDrop(DIRT))
+    val GRASS_1 = block("barnarda_c_grass_1") { ExoGrassBlock(DIRT, TALL_GRASS, null, grass()) }.shovel().drops(host.bisquit.space.content.core.blocks.mineralDrop(DIRT))
     val DIRT_1 = block("barnarda_c_dirt_1", groundProperties(0.5f)).shovel()
     val COBBLESTONE = block("barnarda_c_cobblestone", rock()).pickaxe()
     val STONE = block("barnarda_c_stone", rock()).pickaxe().drops(host.bisquit.space.content.core.blocks.mineralDrop(COBBLESTONE))

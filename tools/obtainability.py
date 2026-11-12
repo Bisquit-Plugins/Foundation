@@ -272,6 +272,8 @@ class Audit:
         kind = config.get('type', '').removeprefix(MOD)
         if kind == 'barnarda_c1_icy_dripstone':
             outputs[kind] = ('world/exo/IcyDripstoneFeature.kt', ['barnarda_c1_dripstone_' + s for s in ('base', 'large', 'medium', 'small', 'thin')])
+        if kind.startswith('barnarda_c1_') and kind.endswith('_plants'):
+            outputs[kind] = ('world/exo/SnowFeatures.kt', ['barnarda_c1_dripstone_' + s for s in ('base', 'large', 'medium', 'small', 'thin')])
         if kind.startswith('barnarda_c_'):
             if kind.endswith('_tree') or '_tree_' in kind or kind.endswith('_bush'):
                 outputs[kind] = ('world/exo/ExoTrees.kt', ['barnarda_c_test_log', 'barnarda_c_leaves'])
@@ -303,6 +305,8 @@ class Audit:
             code, blocks = outputs[kind]
             for block in blocks:
                 self.block(ident(block), body, str(KOTLIN.relative_to(ROOT) / code))
+        if kind == 'venus_crashed_probe':
+            self.block(ident('venus_scorched_rock'), body, 'src/main/kotlin/host/bisquit/space/world/settlement/CrashedProbeFeature.kt')
 
     def structures(self):
         # Only structures actually referenced by a structure set generate.
@@ -449,6 +453,8 @@ class Audit:
         ]
         for output, inputs, code in interactions:
             self.edge(ident(output), [ident(n) if ':' not in n else n for n in inputs], str(KOTLIN.relative_to(ROOT) / code), 'interaction')
+        for block in ('mars_desh_ore', 'mars_stone'):
+            self.edge(ident(block), ['block:' + ident(block), 'minecraft:diamond_pickaxe'], 'src/main/kotlin/host/bisquit/space/content/mars/MarsBlockTypes.kt', 'silk_touch')
         for block in ('asteroid_decoration', 'concealed_detector', 'dark_decoration_slab'):
             self.block(ident(block), ident('asteroids'), 'src/main/kotlin/host/bisquit/space/world/settlement/BasePieces.kt')
         for block in ('mars_cavernous_vine', 'bacterial_sludge'):

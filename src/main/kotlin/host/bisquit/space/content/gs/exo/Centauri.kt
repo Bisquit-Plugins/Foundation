@@ -37,7 +37,7 @@ object Centauri : ContentModule("gs_exo_centauri") {
 
     val GRASS: BlockEntry<ExoGrassBlock> = block("proxima_b_grass") {
         ExoGrassBlock(MUD, TALLGRASS_2, null, Properties.of().mapColor(MapColor.GRASS).strength(0.8f).sound(SoundType.GRAVEL).randomTicks())
-    }.shovel().dropsOther(MUD)
+    }.shovel().drops(host.bisquit.space.content.core.blocks.mineralDrop(MUD))
     private val soil = soilOf(GRASS)
     private val grassSoil = soilOf(GRASS, Supplier { BuiltInRegistries.BLOCK.get(BisquitSpace.id("proxima_b_surface")) })
     val TALLGRASS = block("proxima_b_tallgrass") { ExoPlantBlock(grassSoil, plantProperties().replaceable()) }.dropsNothing()
