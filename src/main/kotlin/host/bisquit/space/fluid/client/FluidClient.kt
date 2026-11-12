@@ -34,7 +34,8 @@ object FluidClient {
                 ItemBlockRenderTypes.setRenderLayer(fluid.source.get(), RenderType.translucent())
                 ItemBlockRenderTypes.setRenderLayer(fluid.flowing.get(), RenderType.translucent())
                 fluid.canisterId?.let { id ->
-                    ItemProperties.register(BuiltInRegistries.ITEM.get(BisquitSpace.id(id)), BisquitSpace.id("fill")) { stack, _, _, _ -> CanisterItem.fillFraction(stack) }
+                    ItemProperties.register(BuiltInRegistries.ITEM.get(BisquitSpace.id(id)), BisquitSpace.id("fill")) { stack, _, _,
+                        _ -> CanisterItem.fillFraction(stack) }
                 }
             }
         }

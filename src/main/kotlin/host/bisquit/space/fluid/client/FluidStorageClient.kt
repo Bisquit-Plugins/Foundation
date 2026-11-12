@@ -11,8 +11,8 @@ import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.texture.OverlayTexture
-import net.minecraft.client.renderer.texture.TextureAtlas
 import net.minecraft.core.Direction
+import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.level.block.PipeBlock
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
@@ -78,10 +78,10 @@ private fun fluidBox(fluid: FluidStack, poses: PoseStack, buffers: MultiBufferSo
 ) {
     val extension = IClientFluidTypeExtensions.of(fluid.fluid)
     val texture = extension.getStillTexture(fluid) ?: return
-    val sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(texture)
+    val sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(texture)
     val tint = extension.getTintColor(fluid)
     val alpha = ((tint ushr 24) * opacity).toInt()
-    val vertex = buffers.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS))
+    val vertex = buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS))
     val pose = poses.last()
     val brightness = maxOf(light and 0xffff, fluid.fluidType.getLightLevel(fluid) shl 4) or (light and -0x10000)
     fun point(x: Float, y: Float, z: Float, u: Float, v: Float, nx: Float, ny: Float, nz: Float) {
