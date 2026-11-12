@@ -1,14 +1,12 @@
 package host.bisquit.space.compat.jei
 
 import host.bisquit.space.fluid.SpaceFluids
-import host.bisquit.space.oxygen.OxygenProcessor
 import mezz.jei.api.neoforge.NeoForgeTypes
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection
 import mezz.jei.api.helpers.IGuiHelper
 import mezz.jei.api.recipe.RecipeIngredientRole.INPUT
 import mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT
 import mezz.jei.api.recipe.RecipeType
-import net.minecraft.core.BlockPos
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.item.Items
 import net.neoforged.neoforge.fluids.FluidStack

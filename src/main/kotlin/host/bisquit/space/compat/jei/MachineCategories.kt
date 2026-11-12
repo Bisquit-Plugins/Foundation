@@ -7,9 +7,11 @@ import host.bisquit.space.machine.compressor.CompressingRecipe
 import host.bisquit.space.machine.compressor.Compressors
 import host.bisquit.space.machine.compressor.ShapedCompressingRecipe
 import mezz.jei.api.helpers.IGuiHelper
+import mezz.jei.api.recipe.RecipeIngredientRole
 import mezz.jei.api.recipe.RecipeIngredientRole.INPUT
 import mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT
 import mezz.jei.api.recipe.RecipeType
+import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
@@ -130,11 +132,11 @@ internal class MachineCategories(gui: IGuiHelper) {
             layout = { builder, holder ->
                 val recipe = holder.value
                 builder.modernFluid(gui, INPUT, 16, 36, listOf(recipe.fuel) + recipe.alternatives.map { it.copyWithAmount(recipe.fuel.amount) })
-                builder.addSlot(mezz.jei.api.recipe.RecipeIngredientRole.RENDER_ONLY, 122, 35)
+                builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 122, 35)
                     .addItemStack(ItemStack(item(if (recipe.gas) "gas_generator" else "fuel_generator")))
             }, extras = { graphics, holder ->
                 arrow.draw(graphics, 45, 40)
-                val font = net.minecraft.client.Minecraft.getInstance().font
+                val font = Minecraft.getInstance().font
                 graphics.drawString(font, Component.literal("${holder.value.duration} t"), 86, 20, 0xFFFFFF, false)
                 graphics.drawString(font, Component.literal("×${holder.value.multiplier}"), 86, 57, 0xFFFFFF, false)
             }, recipeId = RecipeHolder<GeneratorFuelRecipe>::id,

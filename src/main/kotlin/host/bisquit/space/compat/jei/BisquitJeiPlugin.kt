@@ -155,7 +155,8 @@ class BisquitJeiPlugin : IModPlugin {
         })
         registration.addGuiContainerHandler(ProcessorScreen::class.java, object : IGuiContainerHandler<ProcessorScreen> {
             override fun getGuiClickableAreas(screen: ProcessorScreen, mouseX: Double, mouseY: Double) = listOf(
-                IGuiClickableArea.createBasic(113, 20, 54, 7, if (screen.menu.machine.decompress) oxygen.decompressing.recipeType else oxygen.compressing.recipeType),
+                IGuiClickableArea.createBasic(113, 20, 54, 7,
+                    if (screen.menu.machine.decompress) oxygen.decompressing.recipeType else oxygen.compressing.recipeType),
             )
         })
         registration.addGuiContainerHandler(WorkbenchScreen::class.java, object : IGuiContainerHandler<WorkbenchScreen> {
@@ -207,7 +208,9 @@ private object CanisterSubtype : ISubtypeInterpreter<ItemStack> {
 }
 
 /** MachineMenu is shared by all machines, so a universal class registration must also check the actual menu type. */
-private class DirectMachineTransfer<R : Any>(private val type: RecipeType<R>, private val inputs: Map<MenuType<*>, IntRange>) : IRecipeTransferInfo<MachineMenu<*>, R> {
+private class DirectMachineTransfer<R : Any>(
+    private val type: RecipeType<R>, private val inputs: Map<MenuType<*>, IntRange>,
+) : IRecipeTransferInfo<MachineMenu<*>, R> {
     override fun getContainerClass() = MachineMenu::class.java
     override fun getMenuType(): Optional<MenuType<MachineMenu<*>>> = Optional.empty()
     override fun getRecipeType() = type
