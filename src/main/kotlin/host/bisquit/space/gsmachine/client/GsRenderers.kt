@@ -24,7 +24,7 @@ import net.neoforged.neoforge.client.model.data.ModelData
 class HydroponicRenderer(context: BlockEntityRendererProvider.Context) : BlockEntityRenderer<HydroponicFarmBlockEntity> {
     private val blocks = context.blockRenderDispatcher
 
-    @Suppress("JAVA_TYPE_MISMATCH")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(farm: HydroponicFarmBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
         val plant = farm.plantState ?: return
         pose.pushPose()
