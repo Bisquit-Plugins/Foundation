@@ -140,9 +140,10 @@ class CavernousVineBlock : Block(Properties.of().mapColor(MapColor.PLANT).streng
     }
 
     override fun getLightEmission(state: BlockState, level: BlockGetter, pos: BlockPos): Int {
+        val blocks = if (level is Level) level.chunkSource.getChunkForLighting(pos.x shr 4, pos.z shr 4) ?: return 0 else level
         var length = 0
         var cursor = pos
-        while (length < 5 && level.getBlockState(cursor).`is`(this)) {
+        while (length < 5 && blocks.getBlockState(cursor).`is`(this)) {
             length++
             cursor = cursor.below()
         }
