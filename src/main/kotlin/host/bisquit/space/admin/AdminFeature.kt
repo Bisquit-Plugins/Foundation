@@ -1,15 +1,14 @@
 package host.bisquit.space.admin
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.admin.test.AdminGameTests
 import host.bisquit.space.admin.test.ConfigGameTests
-import net.neoforged.bus.api.IEventBus
+import host.bisquit.space.core.Feature
 import net.neoforged.bus.api.EventPriority
+import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.ModLoadingContext
 import net.neoforged.fml.config.ModConfig
 import net.neoforged.neoforge.common.NeoForge
 
-/** Server configuration, commands and game rules. */
 object AdminFeature : Feature {
     override fun register(modBus: IEventBus) {
         val container = ModLoadingContext.get().activeContainer

@@ -4,10 +4,12 @@ import com.mojang.authlib.GameProfile
 import com.mojang.brigadier.exceptions.CommandSyntaxException
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.admin.AdminRules
 import host.bisquit.space.admin.GearSaves
 import host.bisquit.space.admin.MinerCounts
 import host.bisquit.space.boss.BossFeature
 import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.map.CelestialMap
 import host.bisquit.space.miner.MinerOwners
 import host.bisquit.space.miner.OwnedMiner
@@ -35,14 +37,17 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.network.CommonListenerCookie
 import net.minecraft.server.network.ServerGamePacketListenerImpl
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent
+import net.neoforged.neoforge.event.entity.player.PlayerEvent
+import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
-import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import java.util.UUID
 
 @GameTestHolder(BisquitSpace.ID)
@@ -66,7 +71,7 @@ object AdminGameTests {
         run(player, "gcinv clear admin-test")
         helper.assertTrue(PlayerGear.inventory(player).isEmpty, "Clear must empty gear")
         PlayerGear.inventory(player)[GearSlot.MASK] = stack("oxygen_mask")
-        val drops = mutableListOf<net.minecraft.world.entity.item.ItemEntity>()
+        val drops = mutableListOf<ItemEntity>()
         val old = player.captureDrops(drops)
         try { run(player, "gcinv drop admin-test") } finally { player.captureDrops(old) }
         helper.assertTrue(PlayerGear.inventory(player).isEmpty && drops.single().item.`is`(stack("oxygen_mask").item), "Drop must transfer gear into drops")
@@ -172,7 +177,7 @@ object AdminGameTests {
             val rocket = requireNotNull(RocketItem.create(helper.level, stack("tier_1_rocket")))
             rocket.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
             helper.assertTrue(rocket.fuelTank.capacity == 3000, "Fuel factor must scale actual tank capacity")
-            rocket.fuelTank.fluid = net.neoforged.neoforge.fluids.FluidStack(host.bisquit.space.fluid.SpaceFluids.FUEL.source.get(), 30)
+            rocket.fuelTank.fluid = FluidStack(SpaceFluids.FUEL.source.get(), 30)
             rocket.launchNow()
             repeat(3) { rocket.tick() }
             helper.assertTrue(rocket.fuel < 30 && rocket.fuel % 3 == 0, "Fuel factor must scale consumption as well as capacity")
@@ -196,7 +201,7 @@ object AdminGameTests {
             AdminConfig.bossHealthMultiplier.set(2.0)
             helper.level.addFreshEntity(boss)
             helper.assertTrue(boss.maxHealth == original * 2 && boss.health == boss.maxHealth, "Boss health must scale at spawn")
-            host.bisquit.space.admin.AdminRules.onEntityJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(boss, helper.level))
+            AdminRules.onEntityJoin(EntityJoinLevelEvent(boss, helper.level))
             helper.assertTrue(boss.maxHealth == original * 2, "Rejoining must not scale a boss twice")
         } finally {
             boss.discard()
