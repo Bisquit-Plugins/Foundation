@@ -10,7 +10,7 @@ import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.holdsEnergy
 import host.bisquit.space.power.PowerPartBlockEntity
 import host.bisquit.space.world.asteroids.AsteroidFieldGenerator
-import host.bisquit.space.world.asteroids.asteroidCentersForChunk
+import host.bisquit.space.world.asteroids.AsteroidTerrain
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
@@ -47,6 +47,7 @@ class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMach
     fun linkedMiner() = linkedMinerId?.let { (level as? ServerLevel)?.getEntity(it) as? AstroMiner }
 
     fun link(miner: AstroMiner): Boolean {
+        if (linkedMinerId == miner.uuid) return true
         if (linkedMinerId != null && linkedMinerId != miner.uuid) return false
         linkedMinerId = miner.uuid
         setChanged()
@@ -93,9 +94,10 @@ class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMach
         val main = worldPosition
         val generator = world.chunkSource.generator as? AsteroidFieldGenerator
         if (generator != null && world.dimension().location() == BisquitSpace.id("asteroids")) {
+            val terrain = AsteroidTerrain(generator.field.value(), world.seed)
             val targets = sortedMapOf<Int, BlockPos>()
             for (cx in ((main.x - 512) shr 4)..((main.x + 512) shr 4)) for (cz in ((main.z - 512) shr 4)..((main.z + 512) shr 4)) {
-                for (asteroid in asteroidCentersForChunk(world.seed, generator.field.value(), ChunkPos(cx, cz))) {
+                for (asteroid in terrain.centers(cx, cz)) {
                     val p = asteroid.position
                     if ((p.x - main.x) * facing.stepX + (p.z - main.z) * facing.stepZ < 16) continue
                     val distance = (main.x - p.x) * (main.x - p.x) + (main.z - p.z) * (main.z - p.z)
