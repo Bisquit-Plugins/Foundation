@@ -257,6 +257,8 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     open fun isSlotLocked(slot: Int) = false
 
+    open fun insertionLimit(slot: Int, stack: ItemStack) = stack.count
+
     open fun dropInventory(level: net.minecraft.world.level.Level, pos: BlockPos) {
         inventory?.dropAll(level, pos)
     }

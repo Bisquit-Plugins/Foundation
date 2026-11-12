@@ -25,6 +25,7 @@ import host.bisquit.space.utility.PlayerDetectorBlock
 import host.bisquit.space.utility.TelemetryBlockEntity
 import host.bisquit.space.utility.TelemetryLinks
 import host.bisquit.space.utility.UtilityFeature
+import host.bisquit.space.utility.UtilityMachines
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
@@ -48,6 +49,47 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object UtilityGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun painterShiftClickMovesOnePaintableAndLeavesDyesInPlayerInventory(helper: GameTestHelper) {
+        val pos = BlockPos(5, 2, 5)
+        helper.setBlock(pos, CoreMachines.CHROMATIC_APPLICATOR.get())
+        val painter = helper.getBlockEntity<PainterBlockEntity>(pos)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.inventory.setItem(9, ItemStack(CoreBlocks.VACUUM_GLASS.get(), 16))
+        player.inventory.setItem(10, ItemStack(Items.RED_DYE, 8))
+        val menu = UtilityMachines.PAINTER_MENU.open(0, player.inventory, painter)
+        menu.quickMoveStack(player, 2)
+        helper.assertTrue(painter.inventory[1].count == 1 && player.inventory.getItem(9).count == 15,
+            "Painter shift-click must move exactly one paintable to slot one")
+        menu.quickMoveStack(player, 2)
+        helper.assertTrue(painter.inventory[1].count == 1, "Shift-click must not merge another item into an occupied paint slot")
+        menu.quickMoveStack(player, 3)
+        helper.assertTrue(painter.inventory[0].isEmpty && painter.inventory[1].count == 1,
+            "Dyes must never shift-click into either painter slot")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun deconstructorShiftClickNeverFillsOutputs(helper: GameTestHelper) {
+        val pos = BlockPos(5, 2, 5)
+        helper.setBlock(pos, CoreMachines.DECONSTRUCTOR.get())
+        val machine = helper.getBlockEntity<DeconstructorBlockEntity>(pos)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        machine.inventory[1] = ItemStack(Items.COBBLESTONE, 64)
+        player.inventory.setItem(9, ItemStack(Items.DIAMOND, 4))
+        val menu = UtilityMachines.DECONSTRUCTOR_MENU.open(0, player.inventory, machine)
+        menu.quickMoveStack(player, 11)
+        helper.assertTrue((2..10).all { machine.inventory[it].isEmpty }, "A full input must not route shift-clicked items to outputs")
+        machine.inventory[1] = ItemStack.EMPTY
+        player.inventory.setItem(9, ItemStack(Items.DIAMOND, 4))
+        menu.quickMoveStack(player, 11)
+        helper.assertTrue(machine.inventory[1].count == 4, "Shift-click must still fill the deconstructor input")
+        helper.assertTrue(menu.getSlot(2).mayPlace(ItemStack(Items.DIAMOND)), "Output slots must retain legacy manual placement")
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun partialShiftCraftKeepsEveryOutput(helper: GameTestHelper) {

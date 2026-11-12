@@ -105,7 +105,12 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
             val order = machine.insertionOrder(stack)
             for (target in machineSlots.filter { slots[it].slotIndex in order }.sortedBy { order.indexOf(slots[it].slotIndex) }) {
                 if (stack.isEmpty) break
-                if (slots[target].mayPlace(stack)) moveItemStackTo(stack, target, target + 1, false)
+                if (slots[target].mayPlace(stack)) {
+                    val offered = stack.copyWithCount(minOf(stack.count, machine.insertionLimit(slots[target].slotIndex, stack)))
+                    val before = offered.count
+                    moveItemStackTo(offered, target, target + 1, false)
+                    stack.shrink(before - offered.count)
+                }
             }
             if (stack.count == original.count) {
                 val hotbar = playerSlots.last - 8

@@ -310,8 +310,8 @@
     "ContainerPainter",
     "ColorUtil"
   ],
-  "result": "open",
-  "notes": "Fixed damaged-result recipe matching, deconstructor output manual placement, ignored disable button and invalid sound lookup, and removed invented permanent painted-item color. Remaining shift-click rules need machine/MachineMenu.kt: painter moves exactly one paintable to slot 1 and no dye automatically; deconstructor must not shift-click into outputs. Its final generic menu has no local override hook."
+  "result": "fixed",
+  "notes": "Fixed damaged-result recipe matching, deconstructor output manual placement, ignored disable button and invalid sound lookup, and removed invented permanent painted-item color. Remaining shift-click rules need machine/MachineMenu.kt: painter moves exactly one paintable to slot 1 and no dye automatically; deconstructor must not shift-click into outputs. Its final generic menu has no local override hook. Added per-slot shift-click quantity limits to the shared menu. Painter routes one paintable into an empty slot 1 and excludes dyes; deconstructor routes only to battery/input. Game tests exercise the menu transfers and preserve manual output placement."
 },
 {
   "new": "src/main/kotlin/host/bisquit/space/utility/UtilityNetwork.kt",
