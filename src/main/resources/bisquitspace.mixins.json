@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "host.bisquit.space.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["EntityGravityMixin"],
+  "mixins": ["EntityGravityMixin", "LevelDayLengthMixin"],
   "client": ["WorldOpenFlowsMixin", "HumanoidModelFreefallMixin"],
   "injectors": {
     "defaultRequire": 1

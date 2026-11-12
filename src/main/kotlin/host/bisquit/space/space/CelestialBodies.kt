@@ -6,7 +6,6 @@ import net.minecraft.core.Registry
 import net.minecraft.core.RegistryAccess
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
-import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
 import java.util.Collections
 import java.util.Optional
@@ -35,11 +34,9 @@ val RegistryAccess.celestialBodies: Registry<CelestialBody> get() = registryOrTh
 
 /** The body this level is the destination of, or null for dimensions outside space such as the Nether. */
 val Level.celestialBody: Holder.Reference<CelestialBody>? get() =
-    if (this is ServerLevel) levelBodies.getOrPut(this) {
-        Optional.ofNullable(registryAccess().celestialBodies.forDimension(dimension()))
-    }.orElse(null) else registryAccess().celestialBodies.forDimension(dimension())
+    levelBodies.getOrPut(this) { Optional.ofNullable(registryAccess().celestialBodies.forDimension(dimension())) }.orElse(null)
 
-private val levelBodies = Collections.synchronizedMap(WeakHashMap<ServerLevel, Optional<Holder.Reference<CelestialBody>>>())
+private val levelBodies = Collections.synchronizedMap(WeakHashMap<Level, Optional<Holder.Reference<CelestialBody>>>())
 
 fun Registry<CelestialBody>.forDimension(dimension: ResourceKey<Level>): Holder.Reference<CelestialBody>? =
     holders().filter { it.value().destination?.dimension == dimension }.findFirst().orElse(null)
