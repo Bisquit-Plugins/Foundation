@@ -1,7 +1,7 @@
 package host.bisquit.space.logistics
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.Feature
 import host.bisquit.space.logistics.client.LogisticsClient
 import host.bisquit.space.logistics.test.LogisticsTests
 import net.neoforged.bus.api.EventPriority
@@ -12,7 +12,6 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent
 import net.neoforged.neoforge.common.world.chunk.TicketController
 
-/** Cargo rockets, the launch controller, cargo loaders and unloaders. */
 object LogisticsFeature : Feature {
     val tickets = TicketController(BisquitSpace.id("launch_controller")) { level, helper ->
         helper.blockTickets.forEach { (pos, savedTickets) ->

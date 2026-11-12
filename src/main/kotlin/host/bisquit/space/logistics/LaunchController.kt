@@ -1,20 +1,21 @@
 package host.bisquit.space.logistics
 
-import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlock
 import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.gui
+import host.bisquit.space.rocket.LandingPadFullBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
-import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
@@ -102,7 +103,7 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
         val chunks = if (!AdminConfig.launchControllerChunkLoad.get()) emptySet() else buildSet {
             add(ChunkPos(blockPos))
             pad?.let { dock ->
-                val kind = (dock.blockState.block as host.bisquit.space.rocket.LandingPadFullBlock).kind
+                val kind = (dock.blockState.block as LandingPadFullBlock).kind
                 kind.area(dock.blockPos).forEach { add(ChunkPos(it)) }
             }
         }
