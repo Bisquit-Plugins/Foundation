@@ -44,22 +44,26 @@ object SurvivalGameTests {
     @JvmStatic
     fun hudSyncIgnoresServerSuffocationCountdown(helper: GameTestHelper) {
         val buffer = RegistryFriendlyByteBuf(Unpooled.buffer(), helper.level.registryAccess(), ConnectionType.OTHER)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
         try {
             val initial = SurvivalState(oxygenValid = false, nextSuffocation = 100)
             SurvivalHudSync.write(buffer, initial, true)
-            helper.assertTrue(buffer.isReadable, "Initial HUD state must be sent")
+            val shown = SurvivalHudSync.read(player, buffer, null)
+            helper.assertTrue(!shown.oxygenValid && !buffer.isReadable, "Initial HUD state must be sent and read in full")
             buffer.clear()
             val countdown = initial.copy(nextSuffocation = 99, suffocationHits = 1)
             countdown.lastSyncedHud = initial.lastSyncedHud
             SurvivalHudSync.write(buffer, countdown, false)
-            helper.assertFalse(buffer.isReadable, "Server countdown changes must not resend an identical HUD")
+            helper.assertTrue(buffer.readableBytes() == 1, "Server countdown changes must not resend an identical HUD")
+            helper.assertTrue(SurvivalHudSync.read(player, buffer, shown) === shown, "An unchanged HUD keeps the client's value")
+            buffer.clear()
             val changed = countdown.copy(oxygenValid = true)
             changed.lastSyncedHud = countdown.lastSyncedHud
             SurvivalHudSync.write(buffer, changed, false)
-            helper.assertTrue(buffer.isReadable, "Oxygen validity changes must reach the HUD immediately")
+            helper.assertTrue(SurvivalHudSync.read(player, buffer, shown).oxygenValid, "Oxygen validity changes must reach the HUD immediately")
             buffer.clear()
             SurvivalHudSync.write(buffer, changed, true)
-            helper.assertTrue(buffer.isReadable, "A new client must receive a snapshot even when state is unchanged")
+            helper.assertTrue(SurvivalHudSync.read(player, buffer, null).oxygenValid, "A new client must receive a snapshot even when state is unchanged")
             helper.assertTrue(countdown.nextSuffocation == 99L && countdown.suffocationHits == 1, "Networking must preserve server damage counters")
         } finally {
             buffer.release()

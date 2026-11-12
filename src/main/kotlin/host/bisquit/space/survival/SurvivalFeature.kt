@@ -91,17 +91,22 @@ object SurvivalFeature : Feature {
     override val gameTests = listOf(SurvivalGameTests::class.java)
 }
 
-/** Suffocation counters remain server state; the HUD only receives changes it displays. */
+/**
+ * Suffocation counters remain server state; the HUD only receives changes it displays. NeoForge sends a packet for
+ * every change of the attachment, so an unchanged HUD is sent as a single false.
+ */
 internal object SurvivalHudSync : AttachmentSyncHandler<SurvivalState> {
     override fun sendToPlayer(holder: IAttachmentHolder, player: ServerPlayer) = holder === player
 
     override fun write(buffer: RegistryFriendlyByteBuf, attachment: SurvivalState, initialSync: Boolean) {
         val hud = attachment.hudState()
-        if (!initialSync && attachment.lastSyncedHud == hud) return
+        val changed = initialSync || attachment.lastSyncedHud != hud
+        buffer.writeBoolean(changed)
+        if (!changed) return
         SurvivalState.STREAM_CODEC.encode(buffer, hud)
         attachment.lastSyncedHud = hud
     }
 
     override fun read(holder: IAttachmentHolder, buffer: RegistryFriendlyByteBuf, previousValue: SurvivalState?) =
-        SurvivalState.STREAM_CODEC.decode(buffer)
+        if (buffer.readBoolean()) SurvivalState.STREAM_CODEC.decode(buffer) else previousValue ?: SurvivalState()
 }
