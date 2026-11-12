@@ -133,6 +133,17 @@ val blockAtlas by tasks.registering {
 }
 sourceSets.main { resources.srcDir(blockAtlas) }
 
+// Generated data is not committed, and generating it needs the mod's own resources, so it cannot run before
+// processResources. The jar generates first and takes those files itself, in place of any copy that
+// processResources made earlier.
+tasks.jar {
+    dependsOn("runData")
+    val generated = layout.projectDirectory.dir("src/generated/resources").asFile
+    val processed = layout.buildDirectory.dir("resources/main").get().asFile
+    eachFile { if (file.startsWith(processed) && generated.resolve(path).isFile) exclude() }
+    from(generated) { exclude(".cache/**") }
+}
+
 tasks.processResources {
     val props = mapOf("mod_id" to modId, "mod_version" to modVersion)
     inputs.properties(props)
