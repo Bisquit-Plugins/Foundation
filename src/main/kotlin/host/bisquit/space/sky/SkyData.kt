@@ -66,6 +66,9 @@ data class SkyImage(
 )
 
 enum class Clouds { NONE, VANILLA, BASE, LAYERED }
+
+/** AsmodeusCore's CustomCloudRender: a base layer and one more at each of [levels] (times 5 when fancy), tinted [color]. */
+data class CloudLayers(val levels: List<Float> = listOf(1f), val color: SkyColor = rgb(150, 150, 150), val speed: Float = 1f)
 enum class Weather { NONE, VANILLA, DUST, TITAN, VENUS }
 enum class FogDensity { NONE, MARS, TITAN, PROXIMA, BARNARDA_C1, TAUCETI_F }
 data class SkyProfile(
@@ -82,6 +85,7 @@ data class SkyProfile(
     val atmosphere: Atmosphere? = null,
     val clouds: Clouds = Clouds.NONE,
     val cloudHeight: Float = Float.NaN,
+    val cloudLayers: CloudLayers = CloudLayers(),
     val sunrise: Boolean = false,
     val skyColored: Boolean = false,
     val weather: Weather = Weather.NONE,
@@ -129,8 +133,8 @@ object SkyData {
         "venus" to profile("Venus", Sun(30f / .745f, texture("gui/planets/atmosphericsun.png"), rgb(255, 194, 180), smooth = false),
             sky = ColorCurve(rgb(255, 207, 81), night = rgb(118, 89, 21)),
             fog = ColorCurve(rgb(203, 147, 0), night = rgb(131, 108, 46)), stars = Stars(.75f, 0f, 35000, 1),
-            backgrounds = false, planetBelow = false, skyColored = true,
-            weather = Weather.VENUS, special = SpecialDrawing.VENUS,
+            backgrounds = false, planetBelow = false, skyColored = true, clouds = Clouds.LAYERED, cloudHeight = 128f,
+            cloudLayers = CloudLayers(listOf(1f, 4f, 8f), rgb(81, 61, 0), 3f), weather = Weather.VENUS, special = SpecialDrawing.VENUS,
             skyClass = "micdoodle8.mods.galacticraft.planets.venus.client.SkyProviderVenus"),
         "mercury" to profile("Mercury", Sun(20.5f, blankSun, expandAura = 32f, darken = 1.25f),
             images = listOf(body("venus", .5f, listOf(scale(.6f), rotate(-180f, 50f, 1f, 0f), rotate(90f, 190f, 50f, 0f))))),
@@ -243,12 +247,12 @@ object SkyData {
         name: String, sun: Sun, sky: ColorCurve = ColorCurve(), fog: ColorCurve = ColorCurve(), stars: Stars = Stars(),
         images: List<SkyImage> = emptyList(), backgrounds: Boolean = true, alwaysLitBackgrounds: Boolean = false,
         planetBelow: Boolean = true, atmosphere: Atmosphere? = null, clouds: Clouds = Clouds.NONE, cloudHeight: Float = Float.NaN,
-        sunrise: Boolean = false, skyColored: Boolean = false, weather: Weather = Weather.NONE, density: FogDensity = FogDensity.NONE,
+        cloudLayers: CloudLayers = CloudLayers(), sunrise: Boolean = false, skyColored: Boolean = false, weather: Weather = Weather.NONE, density: FogDensity = FogDensity.NONE,
         special: SpecialDrawing = SpecialDrawing.NONE, skyClass: String = "SkyProvider$name", fixedAngle: Float? = null,
     ) = SkyProfile(skyClass, "WorldProvider$name" + if (name in setOf("Mars", "Haumea", "Europa", "Enceladus", "Triton", "Proxima_B", "Barnarda_C",
         "Barnarda_C1", "TauCeti_F")) "_WE" else "",
         sun, sky, fog, stars, images, backgrounds, alwaysLitBackgrounds,
-        planetBelow, atmosphere, clouds, cloudHeight, sunrise, skyColored, weather, density, special, fixedAngle)
+        planetBelow, atmosphere, clouds, cloudHeight, cloudLayers, sunrise, skyColored, weather, density, special, fixedAngle)
 
     private fun body(id: String, size: Float, transforms: List<SkyTransform>, alpha: Float = 1f, light: ImageLight = ImageLight.CONSTANT,
         tint: Float = 1f, shadow: Float = 0f, atmosphere: Atmosphere? = null, clearWeatherOnly: Boolean = false, blend: Blend = Blend.OPAQUE) =
