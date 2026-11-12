@@ -40,7 +40,7 @@ internal object GearObjModels {
     }
 
     /** OBJ geometry has no parent models; its bake method never uses the ModelBaker argument. */
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     private fun bake(name: String, group: String): List<BakedQuad> {
         val location = BisquitSpace.id("models/obj/$name.obj")
         val model = ObjLoader.INSTANCE.loadModel(ObjModel.ModelSettings(location, false, true, true, false, null))
