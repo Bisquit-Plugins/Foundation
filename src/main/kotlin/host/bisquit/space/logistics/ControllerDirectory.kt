@@ -46,7 +46,7 @@ class ControllerDirectory : SavedData() {
     }
 
     companion object {
-        private val FACTORY = Factory(::ControllerDirectory, { tag, _ ->
+        internal val FACTORY = Factory(::ControllerDirectory, { tag, _ ->
             ControllerDirectory().apply {
                 tag.allKeys.forEach { key ->
                     val frequency = key.toIntOrNull() ?: return@forEach
@@ -64,8 +64,7 @@ class ControllerDirectory : SavedData() {
 
         fun valid(level: ServerLevel, frequency: Int, source: BlockPos): Boolean = frequency >= 0 &&
             level.server.allLevels.none { world -> of(world).claims.any { (pos, claimed) ->
-                claimed == frequency && (world !== level || pos != source) && world.hasChunkAt(pos) &&
-                    (world.getBlockEntity(pos) as? LaunchController)?.frequency == frequency
+                claimed == frequency && (world !== level || pos != source)
             } }
 
         /** Prefer an address in this dimension; an interplanetary frequency must identify one other dimension. */

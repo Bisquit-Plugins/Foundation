@@ -20,6 +20,9 @@ import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.EntityBlock
 import net.minecraft.world.level.block.RenderShape
+import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.block.entity.BlockEntityTicker
+import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.phys.BlockHitResult
@@ -88,6 +91,9 @@ class PowerPartBlock(properties: Properties) : Block(properties), EntityBlock {
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(MultiblockPartBlock.TYPE) }
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = PowerPartBlockEntity(pos, state)
+    override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =
+        if (level.isClientSide || type != PowerMachines.PART.get()) null
+        else BlockEntityTicker { _, _, _, part -> (part as? PowerPartBlockEntity)?.serverTick() }
     override fun getRenderShape(state: BlockState) = RenderShape.INVISIBLE
     override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
     override fun propagatesSkylightDown(state: BlockState, level: BlockGetter, pos: BlockPos) = true
