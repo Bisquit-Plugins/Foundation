@@ -4,6 +4,7 @@ import com.google.gson.JsonParser
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.fluid.CanisterItem
 import host.bisquit.space.fluid.SpaceFluids
+import host.bisquit.space.fluid.GasFluid
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerFeature
 import net.minecraft.core.BlockPos
@@ -29,6 +30,71 @@ import java.nio.file.Path
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object FluidGameTests {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    @JvmStatic
+    fun finiteGasSpreadsUnderCeilingWithoutCreatingGas(helper: GameTestHelper) {
+        val gas = SpaceFluids.NATURAL_GAS.source.get()
+        val source = BlockPos(7, 4, 7)
+        for (x in 0..15) for (z in 0..15) helper.setBlock(x, 5, z, Blocks.STONE)
+        helper.setBlock(source, gas.getSource(false).createLegacyBlock())
+        helper.succeedWhen {
+            val cells = BlockPos.betweenClosed(BlockPos(0, 4, 0), BlockPos(15, 4, 15))
+                .map { helper.level.getFluidState(helper.absolutePos(it)) }.filter { gas.isSame(it.type) }
+            helper.assertTrue(cells.size > 1, "Gas must spread sideways beneath the ceiling")
+            helper.assertTrue(cells.sumOf { it.amount } == 8, "Finite gas must conserve its eight quanta")
+            helper.assertTrue(cells.none { it.isSource }, "Spreading finite gas must not leave permanent sources")
+            helper.assertTrue(helper.level.getFluidState(helper.absolutePos(source.below())).isEmpty, "Gas must never flow down")
+        }
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    @JvmStatic
+    fun finiteGasRisesInTheOpen(helper: GameTestHelper) {
+        val gas = SpaceFluids.NATURAL_GAS.source.get()
+        val source = BlockPos(7, 3, 7)
+        helper.setBlock(source, gas.getSource(false).createLegacyBlock())
+        helper.succeedWhen {
+            helper.assertTrue(helper.level.getFluidState(helper.absolutePos(source)).isEmpty, "Finite gas must vacate its original cell")
+            helper.assertTrue((4..15).any { gas.isSame(helper.level.getFluidState(helper.absolutePos(BlockPos(7, it, 7))).type) }, "Gas must rise above the source")
+            helper.assertTrue(helper.level.getFluidState(helper.absolutePos(source.below())).isEmpty, "Gas must not descend")
+        }
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun zeroQuantaGasesStayPut(helper: GameTestHelper) {
+        for ((index, entry) in listOf(SpaceFluids.HELIUM_3, SpaceFluids.ETHANE).withIndex()) {
+            val source = BlockPos(4 + index * 6, 4, 7)
+            val absolute = helper.absolutePos(source)
+            val gas = entry.source.get()
+            helper.setBlock(source, gas.getSource(false).createLegacyBlock())
+            repeat(8) { gas.tick(helper.level, absolute, helper.level.getFluidState(absolute)) }
+            helper.assertTrue(helper.level.getFluidState(absolute).isSource, "Zero-quanta gas must retain its source")
+            net.minecraft.core.Direction.entries.forEach {
+                helper.assertTrue(helper.level.getFluidState(absolute.relative(it)).isEmpty, "${entry.id} must not spread in any direction")
+            }
+        }
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun classicGasFlowDecaysWhenUnfed(helper: GameTestHelper) {
+        val entry = SpaceFluids.NATURAL_GAS
+        val gas = entry.source.get() as GasFluid
+        val source = BlockPos(7, 4, 7)
+        val cells = BlockPos.betweenClosed(BlockPos(0, 4, 0), BlockPos(15, 4, 15)).map { helper.absolutePos(it) }
+        for (x in 0..15) for (z in 0..15) helper.setBlock(x, 5, z, Blocks.STONE)
+        helper.setBlock(source, entry.source.get().getSource(false).createLegacyBlock())
+        repeat(8) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas.isSame(state.type)) gas.tickClassic(helper.level, pos, state) } }
+        helper.assertTrue(cells.count { gas.isSame(helper.level.getFluidState(it).type) } > 1, "Classic gas must spread beneath a ceiling")
+        helper.assertTrue(!helper.level.getFluidState(helper.absolutePos(source.west(7))).isEmpty, "Eight quanta must reach seven cells sideways")
+        helper.setBlock(source, Blocks.AIR)
+        repeat(16) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas.isSame(state.type)) gas.tickClassic(helper.level, pos, state) } }
+        helper.assertTrue(cells.none { gas.isSame(helper.level.getFluidState(it).type) }, "Every unfed classic gas cell must decay")
+        helper.succeed()
+    }
+
     @GameTest(template = "empty")
     @JvmStatic
     fun everyManifestFluidIsRegistered(helper: GameTestHelper) {

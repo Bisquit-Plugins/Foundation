@@ -43,19 +43,26 @@ object SpaceFluids {
         val effect: FluidEffect = FluidEffect.NONE,
         val blockLight: Int = 0,
         dropOff: Int = 1,
+        val gasQuanta: Int = 8,
+        val finite: Boolean = false,
     ) {
         val type = types.register(id) { ->
             SpaceFluidType(
                 FluidType.Properties.create().density(density).viscosity(viscosity).temperature(temperature)
-                    .lightLevel(0).canSwim(!gaseous).canDrown(!gaseous).canExtinguish(false)
+                    .lightLevel(0).canSwim(!gaseous || finite).canDrown(!gaseous || finite).canExtinguish(false)
+                    .canPushEntity(density >= 0)
                     .supportsBoating(!gaseous).canConvertToSource(false)
                     .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                     .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY),
                 gaseous,
             )
         }
-        val source: DeferredHolder<Fluid, FluidSource> = fluids.register(id) { -> FluidSource(properties(dropOff)) }
-        val flowing: DeferredHolder<Fluid, FluidFlowing> = fluids.register("flowing_$id") { -> FluidFlowing(properties(dropOff)) }
+        val source: DeferredHolder<Fluid, BaseFlowingFluid> = fluids.register(id) { ->
+            if (gaseous) GasFluid(properties(dropOff), true, gasQuanta, finite) else FluidSource(properties(dropOff))
+        }
+        val flowing: DeferredHolder<Fluid, BaseFlowingFluid> = fluids.register("flowing_$id") { ->
+            if (gaseous) GasFluid(properties(dropOff), false, gasQuanta, finite) else FluidFlowing(properties(dropOff))
+        }
         val block = if (hasBlock) blocks.register(id) { ->
             SpaceLiquidBlock(source.get(), this, BlockBehaviour.Properties.of().mapColor(MapColor.WATER)
                 .replaceable().noCollission().strength(100f).pushReaction(PushReaction.DESTROY)
@@ -91,10 +98,10 @@ object SpaceFluids {
     val HELIUM = Entry("helium", 1, 1, 295, true)
     val SULPHURIC_ACID = Entry("sulphuric_acid", 6229, 1400, still = "block/fluids/sulphuric_acid_still", flowingTexture = "block/fluids/sulphuric_acid_flow", hasBlock = true, bucketId = "sulphuric_acid_bucket", effect = FluidEffect.ACID, blockLight = 1, dropOff = 2)
     val LIQUID_ETHANE_METHANE = Entry("liquid_ethane_methane", 1200, 140, 90, still = "fluids/liquid_ethanemethane_still", flowingTexture = "fluids/liquid_ethanemethane_flowing", hasBlock = true, bucketId = "liquid_ethane_methane_bucket", ownBucket = true, canisterId = "em_canister", effect = FluidEffect.CRYOGENIC)
-    val HELIUM_3 = Entry("helium_3", -1000, 1000, 0, true, "fluids/liquid_helium3_still", "fluids/liquid_helium3_flowing", true, "helium_3_bucket", "helium_canister", true)
-    val ETHANE = Entry("ethane", -1000, 1000, 0, true, "fluids/liquid_ethane_still", "fluids/liquid_ethane_flowing", true, "ethane_bucket", "ethane_canister", true)
+    val HELIUM_3 = Entry("helium_3", -1000, 1000, 0, true, "fluids/liquid_helium3_still", "fluids/liquid_helium3_flowing", true, "helium_3_bucket", "helium_canister", true, gasQuanta = 0)
+    val ETHANE = Entry("ethane", -1000, 1000, 0, true, "fluids/liquid_ethane_still", "fluids/liquid_ethane_flowing", true, "ethane_bucket", "ethane_canister", true, gasQuanta = 0)
     val HELIUM_HYDROGEN = Entry("helium_hydrogen", 1200, 140, 90, still = "fluids/liquid_heliumhydrogen_still", flowingTexture = "fluids/liquid_heliumhydrogen_flowing", hasBlock = true, bucketId = "helium_hydrogen_bucket", ownBucket = true, canisterId = "hh_canister")
-    val NATURAL_GAS = Entry("natural_gas", -800, 1000, 10, true, "fluids/liquid_naturegas_still", "fluids/liquid_naturegas_flowing", true, "natural_gas_bucket", "naturegas_canister", true, FluidEffect.NATURAL_GAS)
+    val NATURAL_GAS = Entry("natural_gas", -800, 1000, 10, true, "fluids/liquid_naturegas_still", "fluids/liquid_naturegas_flowing", true, "natural_gas_bucket", "naturegas_canister", true, FluidEffect.NATURAL_GAS, finite = true)
 
     val all = listOf(OIL, FUEL, OIL_GC, FUEL_GC, OXYGEN, HYDROGEN, BACTERIAL_SLUDGE, METHANE, ATMOSPHERIC_GASES, LIQUID_METHANE, LIQUID_OXYGEN, LIQUID_NITROGEN, NITROGEN, CARBON_DIOXIDE, ARGON, LIQUID_ARGON, HELIUM, SULPHURIC_ACID, LIQUID_ETHANE_METHANE, HELIUM_3, ETHANE, HELIUM_HYDROGEN, NATURAL_GAS)
 
