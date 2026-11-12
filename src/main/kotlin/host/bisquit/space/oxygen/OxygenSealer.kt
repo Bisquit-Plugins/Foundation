@@ -5,7 +5,6 @@ import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineSlot
-import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.gui
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction

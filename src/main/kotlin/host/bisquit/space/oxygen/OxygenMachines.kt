@@ -9,7 +9,6 @@ import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.MachineFamily
 import host.bisquit.space.machine.MachineSlot
-import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.gui
 import host.bisquit.space.machine.holdsEnergy
 import host.bisquit.space.player.GearSlot

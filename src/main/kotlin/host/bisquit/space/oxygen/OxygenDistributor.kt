@@ -3,7 +3,6 @@ package host.bisquit.space.oxygen
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
-import host.bisquit.space.machine.batterySlot
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.world.level.Level

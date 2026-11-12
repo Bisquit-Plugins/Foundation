@@ -35,9 +35,9 @@ class AirLockControllerBlock(properties: Properties) : MachineBlock(properties, 
         }
     }
 
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, next: BlockState, moving: Boolean) {
-        if (!state.`is`(next.block) && !level.isClientSide) (level.getBlockEntity(pos) as? AirLockController)?.clearOpening()
-        super.onRemove(state, level, pos, next, moving)
+    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
+        if (!state.`is`(newState.block) && !level.isClientSide) (level.getBlockEntity(pos) as? AirLockController)?.clearOpening()
+        super.onRemove(state, level, pos, newState, moving)
     }
 }
 
