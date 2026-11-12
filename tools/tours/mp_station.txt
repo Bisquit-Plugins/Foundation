@@ -23,9 +23,30 @@ click 43 98
 wait 20
 mouse 0 0
 shot map_station_offer
-click 748 76
+click 730 92
 wait 40
 mouse 0 0
 shot map_station_created
+click 402 277
+wait 20
+mouse 0 0
+shot map_station_selected
+click 744 20
+arrive bisquitspace:overworld_station
+settle 300
+wait 40
 state
+shot station_arrived
+look 90 20
+wait 5
+shot station_look
+server gamemode survival
+wait 60
+shot station_hud
+server gamemode creative
+open map
+wait 20
+mouse 0 0
+shot map_key
+close
 quit
