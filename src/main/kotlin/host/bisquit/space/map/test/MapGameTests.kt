@@ -2,32 +2,46 @@ package host.bisquit.space.map.test
 
 import com.mojang.authlib.GameProfile
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.test.AdminGameTests
 import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.fluid.SpaceFluids
+import host.bisquit.space.machine.test.MachineGameTests
 import host.bisquit.space.map.CelestialMap
+import host.bisquit.space.map.CreateStationPayload
 import host.bisquit.space.map.DestinationChosenEvent
+import host.bisquit.space.map.MapBodies
+import host.bisquit.space.map.MapRoute
 import host.bisquit.space.map.SpaceStations
 import host.bisquit.space.map.Station
 import host.bisquit.space.map.TravelOffer
+import host.bisquit.space.rocket.RocketEngine
+import host.bisquit.space.rocket.RocketItem
 import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.CelestialBody
 import host.bisquit.space.space.celestialBodies
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.network.Connection
+import net.minecraft.network.PacketSendListener
+import net.minecraft.network.protocol.Packet
+import net.minecraft.network.protocol.PacketFlow
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ClientInformation
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.server.network.CommonListenerCookie
+import net.minecraft.server.network.ServerGamePacketListenerImpl
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.common.crafting.SizedIngredient
+import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 import java.util.function.Consumer
 import io.netty.channel.embedded.EmbeddedChannel
-import net.minecraft.network.Connection
-import net.minecraft.network.PacketSendListener
-import net.minecraft.network.protocol.Packet
-import net.minecraft.network.protocol.PacketFlow
-import net.minecraft.server.network.CommonListenerCookie
-import net.minecraft.server.network.ServerGamePacketListenerImpl
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
@@ -35,16 +49,16 @@ object MapGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun staleTravelOfferCannotCreateAStation(helper: GameTestHelper) {
-        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val player = AdminGameTests.mockPlayer(helper)
         val previous = CelestialMap.stations
         var builds = 0
         CelestialMap.stations = object : SpaceStations by SpaceStations.None {
-            override fun cost(player: ServerPlayer, planet: ResourceKey<CelestialBody>) = emptyList<net.neoforged.neoforge.common.crafting.SizedIngredient>()
+            override fun cost(player: ServerPlayer, planet: ResourceKey<CelestialBody>) = emptyList<SizedIngredient>()
             override fun create(player: ServerPlayer, planet: ResourceKey<CelestialBody>): Boolean { builds++; return true }
         }
         try {
             CelestialMap.offer(player, 1, true)
-            host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, host.bisquit.space.map.CreateStationPayload(CelestialBodies.OVERWORLD))
+            MachineGameTests.deliverPacket(player, CreateStationPayload(CelestialBodies.OVERWORLD))
             helper.assertTrue(builds == 0, "A stale offer without the exited rocket must not build or charge for a station")
         } finally {
             CelestialMap.stations = previous
@@ -56,15 +70,16 @@ object MapGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun mapRoutesConsumeFuelAndRequireInterstellarEngines(helper: GameTestHelper) {
-        val bodies = host.bisquit.space.map.MapBodies(helper.level.registryAccess().celestialBodies)
+        val bodies = MapBodies(helper.level.registryAccess().celestialBodies)
         val source = checkNotNull(bodies[CelestialBodies.OVERWORLD])
         val moon = checkNotNull(bodies[CelestialBodies.MOON])
-        val fuel = host.bisquit.space.rocket.RocketEngine.FUEL_ENGINE
-        val route = host.bisquit.space.map.MapRoute.between(bodies, source, moon, 1, fuel, 1000, false)
-        helper.assertTrue(route.allowed && route.tier == 1 && route.fuel == 870 && route.duration > 0, "Lunar travel must use its orbital distance for fuel and transit")
+        val fuel = RocketEngine.FUEL_ENGINE
+        val route = MapRoute.between(bodies, source, moon, 1, fuel, 1000, false)
+        helper.assertTrue(route.allowed && route.tier == 1 && route.fuel == 870 && route.duration > 0,
+            "Lunar travel must use its orbital distance for fuel and transit")
         val remote = checkNotNull(bodies[ResourceKey.create(CelestialBodies.REGISTRY, BisquitSpace.id("proxima_b"))])
-        val slow = host.bisquit.space.map.MapRoute.between(bodies, source, remote, 6, fuel, 1000, false)
-        val fast = host.bisquit.space.map.MapRoute.between(bodies, source, remote, 6, host.bisquit.space.rocket.RocketEngine.SUBLIGHT_ENGINE, 1000, false)
+        val slow = MapRoute.between(bodies, source, remote, 6, fuel, 1000, false)
+        val fast = MapRoute.between(bodies, source, remote, 6, RocketEngine.SUBLIGHT_ENGINE, 1000, false)
         helper.assertTrue(!slow.allowed && fast.allowed && fast.speed > slow.speed, "Interstellar travel requires a sublight engine and uses its transit speed")
         helper.succeed()
     }
@@ -74,14 +89,15 @@ object MapGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun flightOffersUseDistanceRatherThanProviderTier(helper: GameTestHelper) = withPlayer(helper) { player, _ ->
-        val item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(BisquitSpace.id("tier_2_rocket"))
-        val rocket = checkNotNull(host.bisquit.space.rocket.RocketItem.create(helper.level, net.minecraft.world.item.ItemStack(item)))
-        rocket.moveTo(helper.absoluteVec(net.minecraft.world.phys.Vec3(8.5, 2.0, 8.5)))
-        rocket.fuelTank.fill(net.neoforged.neoforge.fluids.FluidStack(host.bisquit.space.fluid.SpaceFluids.FUEL.source.get(), 1000), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)
+        val item = BuiltInRegistries.ITEM.get(BisquitSpace.id("tier_2_rocket"))
+        val rocket = checkNotNull(RocketItem.create(helper.level, ItemStack(item)))
+        rocket.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+        rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), 1000), IFluidHandler.FluidAction.EXECUTE)
         helper.assertTrue(player.startRiding(rocket), "The traveller must ride the test rocket")
         try {
             val offer = CelestialMap.offer(player, 2, false)
-            helper.assertTrue(CelestialBodies.VENUS in offer.bodies, "Asmodeus travel reaches Venus with tier 2 by orbital distance, despite its provider tier 3")
+            helper.assertTrue(CelestialBodies.VENUS in offer.bodies,
+                "Asmodeus travel reaches Venus with tier 2 by orbital distance, despite its provider tier 3")
             val mercury = ResourceKey.create(CelestialBodies.REGISTRY, BisquitSpace.id("mercury"))
             helper.assertFalse(mercury in offer.bodies, "Mercury's distance still requires tier 3")
         } finally {
@@ -133,7 +149,8 @@ object MapGameTests {
         CelestialMap.offer(player, 2, false)
         helper.assertTrue(CelestialMap.choose(player, CelestialBodies.MARS, null), "Mars must be accepted for tier 2")
         val event = chosen.singleOrNull()
-        helper.assertTrue(event?.player === player && event.body.`is`(CelestialBodies.MARS) && event.station == null, "Expected one event for Mars, got $chosen")
+        helper.assertTrue(event?.player === player && event.body.`is`(CelestialBodies.MARS) && event.station == null,
+            "Expected one event for Mars, got $chosen")
         helper.assertFalse(CelestialMap.choose(player, CelestialBodies.MARS, null), "An offer is used up by one choice")
     }
 

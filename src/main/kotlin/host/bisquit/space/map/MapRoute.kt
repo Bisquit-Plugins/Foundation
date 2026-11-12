@@ -6,7 +6,7 @@ import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
-/** Distance, tier, fuel return and transit speed used by the Asmodeus celestial map. */
+/** Distance, tier, fuel return and transit speed used by the celestial map. */
 data class MapRoute(val tier: Int, val fuel: Int, val duration: Double, val speed: Long, val allowed: Boolean) {
     companion object {
         fun between(bodies: MapBodies, source: MapBody, target: MapBody, rocketTier: Int, engine: RocketEngine, fuel: Int, creative: Boolean): MapRoute {
