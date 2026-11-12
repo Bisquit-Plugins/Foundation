@@ -67,7 +67,8 @@ object ConfigGameTests {
                     ResourceKey.create(Registries.LOOT_TABLE, BisquitSpace.id("entities/$id")))
                 for (enabled in listOf(true, false, true)) {
                     AdminConfig.enableAdvancedRocketCraft.set(enabled)
-                    val drops = (1L..128L).flatMap { table.getRandomItems(params, it) }
+                    val random = net.minecraft.util.RandomSource.create(1234L)
+                    val drops = (1..128).flatMap { table.getRandomItems(params, random) }
                     helper.assertTrue(drops.size == 128, "Removing a loot choice must still award one schematic each roll")
                     helper.assertTrue(drops.any { it.`is`(stack("schematic_box").item) } == enabled,
                         "$id schematic boxes must follow the option without reloading its table")

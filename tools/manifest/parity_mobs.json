@@ -819,7 +819,7 @@
       "BaseHangar"
     ],
     "result": "fixed",
-    "notes": "Fixed control-room entrance from dark slab to asteroid decoration. Compared multiblocks, power/fluid/crafting/brewing/cargo/schematic contents and deterministic counts. Legacy store cargo loaders lock slots 1-14 and clear them on breaking; logistics/CargoMachine.kt, machine/MachineMenu.kt and machine/MachineBlock.kt lack this lock. Those files are outside the allowed packages. Added saved/synced cargo locks, blocked all menu interaction with locked slots 1-14, cleared locked cargo before break drops, and locked generated base loaders. Cargo automation exposes no slots on the power input side. Game tests cover reload, menu access, drops and sided automation."
+    "notes": "Fixed control-room entrance from dark slab to asteroid decoration. Compared multiblocks, power/fluid/crafting/brewing/cargo/schematic contents and deterministic counts. Legacy store cargo loaders lock slots 1-14 and clear them on breaking; logistics/CargoMachine.kt, machine/MachineMenu.kt and machine/MachineBlock.kt lack this lock. Those files are outside the allowed packages. Added saved/synced cargo locks, blocked all menu interaction with locked slots 1-14, cleared locked cargo before break drops, and locked generated base loaders. Cargo automation exposes no slots on the power input side. Game tests cover reload, menu access, drops and sided automation. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/world/settlement/BaseRoomContents.kt",

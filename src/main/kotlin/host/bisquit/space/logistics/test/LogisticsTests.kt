@@ -184,7 +184,7 @@ object LogisticsTests {
         helper.succeedWhen {
             helper.assertTrue(rocket.cargo.isEmpty && unloader.state == CargoState.TARGET_EMPTY, "The unloader empties cargo and reports it")
             val output = requireNotNull(helper.level.getCapability(Capabilities.ItemHandler.BLOCK, unloader.blockPos, Direction.NORTH))
-            helper.assertTrue(output.extractItem(1, 64, true).count == 2, "Pipes can extract the unloaded items")
+            helper.assertTrue(output.extractItem(0, 64, true).count == 2, "Pipes can extract the unloaded items")
         }
     }
 
