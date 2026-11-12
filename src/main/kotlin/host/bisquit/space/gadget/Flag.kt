@@ -3,8 +3,8 @@ package host.bisquit.space.gadget
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
-import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.damagesource.DamageSource
@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.SoundType
+import host.bisquit.space.race.SpaceRaces
 
 class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
     var ownerName: String
@@ -39,7 +40,7 @@ class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
         super.tick()
         val world = level() as? ServerLevel
         if (world != null && (tickCount - 1) % 20 == 0) {
-            val current = host.bisquit.space.race.SpaceRaces.data(world).all
+            val current = SpaceRaces.data(world).all
                 .firstOrNull { ownerName in it.members.values }?.flag ?: FlagDesign.DEFAULT
             if (design != current) design = current
         }

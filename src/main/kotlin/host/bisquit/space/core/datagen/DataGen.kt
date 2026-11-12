@@ -7,36 +7,36 @@ import com.google.gson.GsonBuilder
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.registries.Registries
 import net.minecraft.data.CachedOutput
 import net.minecraft.data.DataProvider
-import java.nio.file.Files
 import net.minecraft.data.PackOutput
-import net.minecraft.resources.ResourceKey
 import net.minecraft.data.loot.BlockLootSubProvider
 import net.minecraft.data.loot.LootTableProvider
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.recipes.RecipeProvider
+import net.minecraft.data.tags.EntityTypeTagsProvider
+import net.minecraft.data.tags.ItemTagsProvider
+import net.minecraft.resources.ResourceKey
+import net.minecraft.tags.TagKey
 import net.minecraft.world.flag.FeatureFlags
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.storage.loot.entries.LootItem
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator
-import net.minecraft.core.registries.Registries
-import net.minecraft.world.item.enchantment.Enchantments
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider
 import net.neoforged.neoforge.common.data.BlockTagsProvider
 import net.neoforged.neoforge.common.data.ExistingFileHelper
-import net.minecraft.data.tags.EntityTypeTagsProvider
-import net.minecraft.data.tags.ItemTagsProvider
-import net.minecraft.tags.TagKey
 import net.neoforged.neoforge.data.event.GatherDataEvent
+import java.nio.file.Files
 import java.util.concurrent.CompletableFuture
 
-/** Wires every module's entries and hooks into the vanilla data generators. Run with `./gradlew runData`. */
+/** Wires every module's entries and hooks into the vanilla data generators. Run with `tools/gradle.sh runData`. */
 object DataGen {
     fun gather(event: GatherDataEvent) {
         val output = event.generator.packOutput

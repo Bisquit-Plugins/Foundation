@@ -1,7 +1,7 @@
 package host.bisquit.space.gadget
 
-import host.bisquit.space.world.physics.gravityScale
 import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.world.physics.gravityScale
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
@@ -9,6 +9,7 @@ import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.EntityDimensions
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Pose
 import net.minecraft.world.entity.monster.EnderMan
 import net.minecraft.world.item.ItemStack
@@ -65,8 +66,9 @@ class MeteorChunk(type: EntityType<out MeteorChunk>, level: Level) : EmbeddedPro
         if (level().isClientSide) return
         val target = hit.entity
         if (hot && target !is EnderMan) target.igniteForSeconds(2f)
-        if (target.hurt(damageSources().thrown(this, owner ?: this), Mth.ceil(deltaMovement.length() * if (AdminConfig.hardMode.get()) 3.2 else 1.6).toFloat())) {
-            if (target is net.minecraft.world.entity.LivingEntity) target.arrowCount++
+        if (target.hurt(damageSources().thrown(this, owner ?: this),
+            Mth.ceil(deltaMovement.length() * if (AdminConfig.hardMode.get()) 3.2 else 1.6).toFloat())) {
+            if (target is LivingEntity) target.arrowCount++
             if (target !is EnderMan) discard()
         } else {
             deltaMovement = deltaMovement.scale(-0.10000000149011612)

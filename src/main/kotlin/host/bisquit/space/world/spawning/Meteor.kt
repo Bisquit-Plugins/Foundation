@@ -1,9 +1,9 @@
 package host.bisquit.space.world.spawning
 
-import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.BisquitSpace
-import net.minecraft.core.registries.BuiltInRegistries
+import host.bisquit.space.admin.AdminConfig
 import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
@@ -83,7 +83,8 @@ class Meteor(type: EntityType<out Meteor>, level: Level) : Entity(type, level) {
 
     private fun impact(hit: HitResult) {
         if (!level().isClientSide) {
-            level().explode(this, x, y, z, (meteorSize / blastDivisor + 2).toFloat(), false, if (AdminConfig.meteorBlockDamage.get()) Level.ExplosionInteraction.TNT else Level.ExplosionInteraction.NONE)
+            level().explode(this, x, y, z, (meteorSize / blastDivisor + 2).toFloat(), false,
+                if (AdminConfig.meteorBlockDamage.get()) Level.ExplosionInteraction.TNT else Level.ExplosionInteraction.NONE)
             val pos = if (hit is BlockHitResult) hit.blockPos else {
                 level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, (hit as? EntityHitResult)?.entity?.blockPosition() ?: blockPosition())
             }

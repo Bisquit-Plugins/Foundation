@@ -5,17 +5,17 @@ import host.bisquit.space.boss.Boss
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.dungeon.*
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.item.ItemEntity
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
-import net.minecraft.world.phys.AABB
 import net.minecraft.world.level.block.entity.HopperBlockEntity
-import net.minecraft.core.Direction
+import net.minecraft.world.phys.AABB
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
@@ -97,16 +97,19 @@ object DungeonGameTests {
             val reward = contents(chest).first().copy()
             helper.assertTrue(spawner.bossId == null && spawner.cooldownUntil > System.currentTimeMillis(), "Defeat must start the 15-minute cooldown")
             val remaining = spawner.cooldownUntil - System.currentTimeMillis()
-            helper.assertTrue(remaining <= DungeonSpawnerBlockEntity.COOLDOWN_MILLIS && remaining > DungeonSpawnerBlockEntity.COOLDOWN_MILLIS - 10000, "Cooldown must last fifteen minutes")
+            helper.assertTrue(remaining <= DungeonSpawnerBlockEntity.COOLDOWN_MILLIS && remaining > DungeonSpawnerBlockEntity.COOLDOWN_MILLIS - 10000,
+                "Cooldown must last fifteen minutes")
             val restored = DungeonSpawnerBlockEntity(spawner.blockPos, spawner.blockState)
             restored.loadWithComponents(spawner.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
-            helper.assertTrue(restored.cooldownUntil == spawner.cooldownUntil && restored.chestPos == chest.blockPos, "Cooldown and chest link must survive saving")
+            helper.assertTrue(restored.cooldownUntil == spawner.cooldownUntil && restored.chestPos == chest.blockPos,
+                "Cooldown and chest link must survive saving")
             spawner.serverTick()
             helper.assertTrue(spawner.bossId == null, "Cooldown must prevent a new fight")
             val chestCopy = DungeonChestBlockEntity(chest.blockPos, chest.blockState)
             chestCopy.setLevel(helper.level)
             chestCopy.loadWithComponents(chest.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
-            helper.assertTrue(chestCopy.locked && !chestCopy.lootPending && contents(chestCopy).any { ItemStack.matches(it, reward) }, "Locked generated treasure must survive saving")
+            helper.assertTrue(chestCopy.locked && !chestCopy.lootPending && contents(chestCopy).any { ItemStack.matches(it, reward) },
+                "Locked generated treasure must survive saving")
             helper.assertTrue(chest.tryUnlock(player, ItemStack(tier.key)), "The dropped tier's key must unlock the reward")
             helper.assertTrue(contents(chest).any { ItemStack.matches(it, reward) }, "Generating chest loot must preserve the guaranteed reward")
             val expired = spawner.saveWithoutMetadata(helper.level.registryAccess())
@@ -154,13 +157,16 @@ object DungeonGameTests {
         helper.assertTrue(chest.createMenu(0, player.inventory, player) != null, "Unlocked chest must create a vanilla chest menu")
         val loot = contents(chest).map(ItemStack::copy)
         chest.tryUnlock(player, key)
-        helper.assertTrue(key.count == 1 && contents(chest).zip(loot).all { (a, b) -> ItemStack.matches(a, b) }, "Opening again must neither consume a key nor reroll loot")
+        helper.assertTrue(key.count == 1 && contents(chest).zip(loot).all { (a, b) -> ItemStack.matches(a, b) },
+            "Opening again must neither consume a key nor reroll loot")
         val restored = DungeonChestBlockEntity(chest.blockPos, chest.blockState)
         restored.loadWithComponents(chest.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
-        helper.assertTrue(!restored.locked && !restored.lootPending && contents(restored).zip(loot).all { (a, b) -> ItemStack.matches(a, b) }, "Unlocked contents must survive saving")
+        helper.assertTrue(!restored.locked && !restored.lootPending && contents(restored).zip(loot).all { (a, b) -> ItemStack.matches(a, b) },
+            "Unlocked contents must survive saving")
         val offered = ItemStack(Items.DIAMOND)
         helper.assertTrue(HopperBlockEntity.addItem(null, chest, offered, Direction.UP).count == 1, "Hoppers must not insert items")
-        helper.assertTrue(chest.getSlotsForFace(Direction.DOWN).isEmpty() && !chest.canTakeItemThroughFace(0, chest.getItem(0), Direction.DOWN), "Hoppers must not extract items")
+        helper.assertTrue(chest.getSlotsForFace(Direction.DOWN).isEmpty() && !chest.canTakeItemThroughFace(0, chest.getItem(0), Direction.DOWN),
+            "Hoppers must not extract items")
         chest.receiveTreasure(ItemStack(Items.DIAMOND))
         helper.assertTrue(contents(chest).single().`is`(Items.DIAMOND), "A reused chest must only gain guaranteed treasure after its loot table was consumed")
         helper.assertTrue(chest.removeItem(contentsSlot(chest), 1).isEmpty, "Locked rewards must not be extractable")

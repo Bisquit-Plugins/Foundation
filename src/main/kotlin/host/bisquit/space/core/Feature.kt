@@ -13,6 +13,5 @@ import net.neoforged.bus.api.IEventBus
 interface Feature {
     fun register(modBus: IEventBus)
 
-    /** Classes holding this feature's `@GameTest` functions. */
     val gameTests: List<Class<*>> get() = emptyList()
 }

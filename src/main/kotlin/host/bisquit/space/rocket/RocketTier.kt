@@ -68,12 +68,13 @@ enum class RocketTier(
     TIER_6(6, 4500, 2.2f, 11f, setOf(PadKind.ADVANCED), 2.75, 0.0, 2.5, 1.4, 2.0, 4, 2,
         Exhaust.Balls(listOf(0f, 90f, 180f, 270f), center = true), 3.2, RocketModel("tier6rocket", 0.8f, -0.2f, 180f), hasEngine = true);
 
-    val fuelCapacity get() = baseFuelCapacity * if (AdminConfig.SERVER_SPEC.isLoaded) AdminConfig.rocketFuelFactor.get() else AdminConfig.rocketFuelFactor.default
+    val fuelCapacity get() =
+        baseFuelCapacity * if (AdminConfig.SERVER_SPEC.isLoaded) AdminConfig.rocketFuelFactor.get() else AdminConfig.rocketFuelFactor.default
 
     fun accepts(pad: PadKind) = pad in pads
 }
 
-/** GalaxySpace engine modules. Ion and sublight engines multiply launch speed. */
+/** Ion and sublight engines multiply launch speed. */
 enum class RocketEngine(val speed: Double) : StringRepresentable {
     FUEL_ENGINE(1.0), ION_ENGINE(2.0), PLASMA_ENGINE(1.0), SUBLIGHT_ENGINE(5.0), BLACKHOLE_ENGINE(1.0);
 

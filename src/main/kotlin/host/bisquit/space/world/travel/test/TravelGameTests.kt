@@ -2,9 +2,12 @@ package host.bisquit.space.world.travel.test
 
 import com.mojang.authlib.GameProfile
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.test.AdminGameTests
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.fluid.SpaceFluids
+import host.bisquit.space.machine.test.MachineGameTests
 import host.bisquit.space.map.CelestialMap
+import host.bisquit.space.map.ChooseDestinationPayload
 import host.bisquit.space.map.DestinationChosenEvent
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerGear
@@ -20,8 +23,9 @@ import host.bisquit.space.world.travel.EntryPod
 import host.bisquit.space.world.travel.Journeys
 import host.bisquit.space.world.travel.Lander
 import host.bisquit.space.world.travel.LanderKey
-import host.bisquit.space.world.travel.LandingBalloons
+import host.bisquit.space.world.travel.LanderKeysPayload
 import host.bisquit.space.world.travel.Landing
+import host.bisquit.space.world.travel.LandingBalloons
 import host.bisquit.space.world.travel.Parachest
 import host.bisquit.space.world.travel.ParachestBlock
 import host.bisquit.space.world.travel.ParachestBlockEntity
@@ -48,6 +52,7 @@ import net.minecraft.world.entity.EntityType
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.level.GameType
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.AABB
@@ -65,18 +70,18 @@ object TravelGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun landerRejectsForgedKeyMasksAndInactiveRiders(helper: GameTestHelper) {
-        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val player = AdminGameTests.mockPlayer(helper)
         val lander = requireNotNull(Travel.lander.get().create(helper.level))
         lander.moveTo(helper.absoluteVec(Vec3(8.5, 5.0, 8.5)))
         helper.level.addFreshEntity(lander)
         player.startRiding(lander, true)
-        for (mask in listOf(-1, Int.MAX_VALUE)) host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
-            host.bisquit.space.world.travel.LanderKeysPayload(mask))
+        for (mask in listOf(-1, Int.MAX_VALUE)) MachineGameTests.deliverPacket(player,
+            LanderKeysPayload(mask))
         helper.assertTrue(lander.keys == 0, "Invalid masks must not set flight controls")
-        player.setGameMode(net.minecraft.world.level.GameType.SPECTATOR)
+        player.setGameMode(GameType.SPECTATOR)
         player.startRiding(lander, true)
-        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
-            host.bisquit.space.world.travel.LanderKeysPayload(LanderKey.JUMP.bit))
+        MachineGameTests.deliverPacket(player,
+            LanderKeysPayload(LanderKey.JUMP.bit))
         helper.assertTrue(lander.keys == 0, "A spectator must not steer the lander")
         player.stopRiding()
         lander.discard()
@@ -89,7 +94,8 @@ object TravelGameTests {
         val moon = Arrivals.configured(CelestialBodies.MOON, Arrivals.of(CelestialBodies.MOON), true)
         val mars = Arrivals.configured(CelestialBodies.MARS, Arrivals.of(CelestialBodies.MARS), true)
         val venus = Arrivals.configured(CelestialBodies.VENUS, Arrivals.of(CelestialBodies.VENUS), true)
-        helper.assertTrue(moon.vehicle == null && moon.chestHeight == 220.0 && moon.chestRange == 4.0, "Moon uses a parachute and a chest four blocks away at y=220")
+        helper.assertTrue(moon.vehicle == null && moon.chestHeight == 220.0 && moon.chestRange == 4.0,
+            "Moon uses a parachute and a chest four blocks away at y=220")
         helper.assertTrue(mars.vehicle == Vehicle.BALLOONS && mars.height == 250.0, "Mars retains its balloons at the lower entry height")
         helper.assertTrue(venus.vehicle == Vehicle.VENUS_ENTRY_POD && venus.height == 900.0, "Venus ignores disableLander")
         helper.succeed()
@@ -113,7 +119,8 @@ object TravelGameTests {
         val falling = CargoHold().apply { load(cargo().copy(fuel = CargoHold.CAPACITY + 1000)) }
         val landed = CargoHold().apply { copyFrom(falling) }
         helper.assertTrue(falling.fuel.fluidAmount == CargoHold.CAPACITY + 1000, "The falling chest keeps the complete return payload")
-        helper.assertTrue(landed.fuel.fluidAmount == CargoHold.CAPACITY && landed.items.getItem(3).count == 5, "Placing the chest caps fuel while preserving its cargo")
+        helper.assertTrue(landed.fuel.fluidAmount == CargoHold.CAPACITY && landed.items.getItem(3).count == 5,
+            "Placing the chest caps fuel while preserving its cargo")
         helper.succeed()
     }
 
@@ -126,7 +133,8 @@ object TravelGameTests {
         Journeys.travel(player, RocketCargo(List(20) { ItemStack.EMPTY }, 0), Landing(destination, at, parachute = true))
         helper.runAfterDelay(10) {
             try {
-                helper.assertTrue(destination.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(at, 16.0, 64.0, 16.0)).isEmpty(), "An empty journey must not drop a parachest")
+                helper.assertTrue(destination.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(at, 16.0, 64.0, 16.0)).isEmpty(),
+                    "An empty journey must not drop a parachest")
                 helper.succeed()
             } finally { leave(player) }
         }
@@ -255,16 +263,18 @@ object TravelGameTests {
                     "The rocket must reach space and the server must offer its travel map")
             }
             .thenExecute {
-                repeat(2) { host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
-                    host.bisquit.space.map.ChooseDestinationPayload(CelestialBodies.OVERWORLD, null)) }
+                repeat(2) { MachineGameTests.deliverPacket(player,
+                    ChooseDestinationPayload(CelestialBodies.OVERWORLD, null)) }
                 val chests = helper.level.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(player.position(), 16.0, 64.0, 16.0))
                 try {
                     helper.assertTrue(rocket.isRemoved && player.vehicle == null, "The rocket is captured and removed")
                     helper.assertTrue(player.y == 250.0 && Parachutes.deployed(player), "The Overworld receives players under a parachute from 250")
                     helper.assertTrue(chests.size == 1, "Exactly one parachest for a choice sent twice, got ${chests.size}")
                     val items = chests[0].hold.items
-                    helper.assertTrue(items.getItem(0).`is`(Items.EMERALD) && items.getItem(19).`is`(item(ROCKET)), "The parachest has the cargo and the rocket")
-                    helper.assertTrue(chests[0].hold.fuel.fluidAmount in 1..300 && chests[0].color == DyeColor.WHITE, "The rocket's fuel, under a plain parachute")
+                    helper.assertTrue(items.getItem(0).`is`(Items.EMERALD) && items.getItem(19).`is`(item(ROCKET)),
+                        "The parachest has the cargo and the rocket")
+                    helper.assertTrue(chests[0].hold.fuel.fluidAmount in 1..300 && chests[0].color == DyeColor.WHITE,
+                        "The rocket's fuel, under a plain parachute")
                 } finally {
                     chests.forEach(Entity::discard)
                     leave(player)
@@ -284,7 +294,8 @@ object TravelGameTests {
             .thenExecute {
                 NeoForge.EVENT_BUS.post(DestinationChosenEvent(player, station, 3))
                 try {
-                    helper.assertTrue(player.vehicle === rocket && rocket.isAlive && rocket.phase == RocketEntity.Phase.EXITED, "A refused player stays in their rocket")
+                    helper.assertTrue(player.vehicle === rocket && rocket.isAlive && rocket.phase == RocketEntity.Phase.EXITED,
+                        "A refused player stays in their rocket")
                     helper.assertTrue(player.level() === helper.level, "A refused player stays where they are")
                 } finally {
                     rocket.discard()
@@ -294,7 +305,6 @@ object TravelGameTests {
             .thenSucceed()
     }
 
-    /** A stone floor under the test box, its top at relative y 2. */
     private fun floor(helper: GameTestHelper) {
         for (x in 1..14) for (z in 1..14) helper.setBlock(BlockPos(x, 1, z), Blocks.STONE)
     }
@@ -337,7 +347,8 @@ object TravelGameTests {
         floor(helper)
         val balloons = falling(helper, Travel.landingBalloons.get(), Vec3(8.5, 12.0, 8.5), 0.0)
         helper.succeedWhen {
-            helper.assertTrue(balloons.onGround() && balloons.groundHits == LandingBalloons.BOUNCES, "Balloons land and finish bouncing, hits ${balloons.groundHits}")
+            helper.assertTrue(balloons.onGround() && balloons.groundHits == LandingBalloons.BOUNCES,
+                "Balloons land and finish bouncing, hits ${balloons.groundHits}")
             helper.assertTrue(balloons.canDismount, "Once down, the rider may step out")
             balloons.discard()
         }

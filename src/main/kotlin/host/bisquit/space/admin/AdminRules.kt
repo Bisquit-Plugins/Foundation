@@ -1,15 +1,15 @@
 package host.bisquit.space.admin
 
-import host.bisquit.space.boss.Boss
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.boss.Boss
 import host.bisquit.space.mob.MobEntities
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.entity.MobCategory
-import net.minecraft.world.level.biome.MobSpawnSettings
-import net.neoforged.neoforge.event.level.LevelEvent
-import net.neoforged.neoforge.event.level.BlockDropsEvent
 import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.level.biome.MobSpawnSettings
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent
+import net.neoforged.neoforge.event.level.BlockDropsEvent
+import net.neoforged.neoforge.event.level.LevelEvent
 
 internal object AdminRules {
     fun onDrops(event: BlockDropsEvent) {

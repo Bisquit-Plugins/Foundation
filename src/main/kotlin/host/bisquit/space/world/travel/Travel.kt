@@ -42,6 +42,7 @@ object Travel : Feature {
     val parachest = entities.register("parachest") { ->
         EntityType.Builder.of(::Parachest, MobCategory.MISC).sized(1f, 1f).clientTrackingRange(8).updateInterval(1).build("${BisquitSpace.ID}:parachest")
     }
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val parachestBlock = blockEntities.register("parachest") { ->
         BlockEntityType.Builder.of(::ParachestBlockEntity, BuiltInRegistries.BLOCK.get(BisquitSpace.id("parachest"))).build(null)
     }
@@ -54,7 +55,7 @@ object Travel : Feature {
         AttachmentType.builder { -> false }.serialize(Codec.BOOL).sync(ByteBufCodecs.BOOL).build()
     }
 
-    /** Where a player respawns after dying in each space dimension, as 1.12's per-dimension spawn points. */
+    /** Where a player respawns after dying in each space dimension. */
     val spawnPoints = attachments.register("space_spawn_points") { ->
         AttachmentType.builder { -> mapOf<ResourceKey<Level>, BlockPos>() }
             .serialize(Codec.unboundedMap(ResourceKey.codec(Registries.DIMENSION), BlockPos.CODEC)).copyOnDeath().build()

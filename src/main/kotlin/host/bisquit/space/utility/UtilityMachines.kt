@@ -1,25 +1,24 @@
 package host.bisquit.space.utility
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.content.core.blocks.SpaceGlassBlock
+import host.bisquit.space.core.registry.ModSounds
 import host.bisquit.space.crafting.Workbenches
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
+import host.bisquit.space.fixture.VacuumGlassBlock
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.MachineFamily
 import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.batterySlot
-import host.bisquit.space.machine.inputSlot
-import host.bisquit.space.machine.outputSlot
 import host.bisquit.space.machine.holdsEnergy
+import host.bisquit.space.machine.inputSlot
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
-import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
-import net.minecraft.resources.ResourceLocation
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.RandomSource
 import net.minecraft.world.Containers
@@ -33,6 +32,7 @@ import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.item.crafting.ShapedRecipe
 import net.minecraft.world.item.crafting.ShapelessRecipe
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import java.util.WeakHashMap
 
@@ -52,9 +52,9 @@ object UtilityMachines : MachineFamily() {
     }
 }
 
-/** Recovers the legacy material whitelist recursively, with a separate 75% roll for each recovered unit. */
+/** Recovers the material whitelist recursively, with a separate 75% roll for each recovered unit. */
 class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(UtilityMachines.DECONSTRUCTOR.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(16000), gj(if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 75))
+    override val energy = EnergyBuffer(gj(16000), gj(if (AdminConfig.hardMode.get()) 90 else 75))
     override val energyInput = Face.LEFT
     override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0
@@ -70,13 +70,14 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
         progress++
         val level = level ?: return
         if (progress * 5 % PROCESS_TIME == 5) {
-            level.playSound(null, worldPosition, host.bisquit.space.core.registry.ModSounds.BLOCK_DECONSTRUCTOR.get(), SoundSource.BLOCKS, 0.25f, level.random.nextFloat() * 0.04f + 0.38f)
+            level.playSound(null, worldPosition, ModSounds.BLOCK_DECONSTRUCTOR.get(), SoundSource.BLOCKS, 0.25f, level.random.nextFloat() * 0.04f + 0.38f)
         }
         if (progress < PROCESS_TIME) return
         progress = 0
         for (stack in rollSalvage(salvage(inventory[1]), level.random)) {
             val remaining = inventory.output(2..10, stack)
-            if (!remaining.isEmpty) Containers.dropItemStack(level, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(), remaining)
+            if (!remaining.isEmpty) Containers.dropItemStack(level, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(),
+                remaining)
         }
         inventory.extractItem(1, 1, false)
     }
@@ -97,7 +98,8 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
             return level.recipeManager.getAllRecipesFor(RecipeType.CRAFTING).firstOrNull {
                 val recipe = it.value()
                 val result = recipe.getResultItem(level.registryAccess())
-                (recipe is ShapedRecipe || recipe is ShapelessRecipe) && result.count == 1 && ItemStack.isSameItem(result, stack) && result.damageValue == stack.damageValue
+                (recipe is ShapedRecipe || recipe is ShapelessRecipe) && result.count == 1 && ItemStack.isSameItem(result,
+                    stack) && result.damageValue == stack.damageValue
             }?.value()?.ingredients.orEmpty()
         }
         fun collect(stack: ItemStack, previous: ItemStack?, depth: Int): List<ItemStack> {
@@ -113,10 +115,12 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
     companion object {
         const val PROCESS_TIME = 250
         const val SALVAGE_CHANCE = 0.75f
-        private val MATERIALS = setOf("tier_3_heavy_duty_plate", "compressed_titanium", "titanium_ingot", "heavy_duty_plate_tier_2", "compressed_desh", "desh_ingot",
+        private val MATERIALS = setOf("tier_3_heavy_duty_plate", "compressed_titanium", "titanium_ingot", "heavy_duty_plate_tier_2", "compressed_desh",
+            "desh_ingot",
             "steel_pole", "heavy_plating", "compressed_meteoric_iron", "meteoric_iron_ingot", "compressed_steel", "compressed_bronze", "compressed_copper",
             "compressed_tin", "compressed_aluminum", "compressed_iron", "copper_ingot", "tin_ingot", "aluminum_ingot").map { BisquitSpace.id(it) }.toSet()
-        fun isSalvage(stack: ItemStack) = stack.`is`(Items.IRON_INGOT) || stack.`is`(Items.GOLD_INGOT) || stack.`is`(Items.GOLD_NUGGET) || stack.`is`(Items.DIAMOND) || BuiltInRegistries.ITEM.getKey(stack.item) in MATERIALS
+        fun isSalvage(stack: ItemStack) = stack.`is`(Items.IRON_INGOT) || stack.`is`(Items.GOLD_INGOT) || stack.`is`(Items.GOLD_NUGGET) ||
+            stack.`is`(Items.DIAMOND) || BuiltInRegistries.ITEM.getKey(stack.item) in MATERIALS
     }
 }
 
@@ -184,8 +188,8 @@ class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(
             ?.minByOrNull { it.blockPos.distSqr(pos) }
 
         fun glassType(stack: ItemStack): Int? = (stack.item as? BlockItem)?.block?.let(::glassType)
-        fun glassType(block: net.minecraft.world.level.block.Block): Int? {
-            if (block !is SpaceGlassBlock && block !is host.bisquit.space.fixture.VacuumGlassBlock) return null
+        fun glassType(block: Block): Int? {
+            if (block !is SpaceGlassBlock && block !is VacuumGlassBlock) return null
             return when {
                 "strong" in BuiltInRegistries.BLOCK.getKey(block).path -> 2
                 "clear" in BuiltInRegistries.BLOCK.getKey(block).path -> 1
@@ -193,7 +197,7 @@ class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(
             }
         }
 
-        fun isLightingPanel(block: net.minecraft.world.level.block.Block) = BuiltInRegistries.BLOCK.getKey(block).let { it.namespace == BisquitSpace.ID && it.path.endsWith("lighting_panel") }
+        fun isLightingPanel(block: Block) = BuiltInRegistries.BLOCK.getKey(block).let { it.namespace == BisquitSpace.ID && it.path.endsWith("lighting_panel") }
 
         fun mix(a: Int, b: Int) = ((a shr 16 and 255) + (b shr 16 and 255)) / 2 shl 16 or
             (((a shr 8 and 255) + (b shr 8 and 255)) / 2 shl 8) or (((a and 255) + (b and 255)) / 2)

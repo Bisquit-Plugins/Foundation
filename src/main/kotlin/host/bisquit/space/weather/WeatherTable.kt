@@ -39,7 +39,6 @@ data class BodyWeather(
     val vanilla: Boolean = false,
 )
 
-/** WeatherData, the body providers, and the three AsmodeusCore calculateWeather functions. */
 object WeatherTable {
     val dust = WeatherDescription(WeatherKind.DUST_STORM, 72000, 12000..35999)
     val frozen = WeatherDescription(WeatherKind.FROZEN_STORM, 120000, 12000..17999)

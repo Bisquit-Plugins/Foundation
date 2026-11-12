@@ -47,7 +47,8 @@ class MinerBaseBlock(properties: Properties) : MachineBlock(properties, MinerMac
             listOf(ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("miner_base")), 8))
         else super.getDrops(state, builder)
 
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         if (stack.item is AstroMinerItem) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION
         if (isWrench(stack) && (level.getBlockEntity(pos) as? MinerBase)?.linkedMinerId != null)
             return ItemInteractionResult.sidedSuccess(level.isClientSide)
@@ -61,9 +62,9 @@ class MinerBaseBlock(properties: Properties) : MachineBlock(properties, MinerMac
         super.onRemove(state, level, pos, newState, moving)
     }
 
-    override fun onPlace(state: BlockState, level: Level, pos: BlockPos, old: BlockState, moving: Boolean) {
-        super.onPlace(state, level, pos, old, moving)
-        if (old.`is`(this) && old.getValue(FACING) != state.getValue(FACING)) cube(pos).forEach(level::invalidateCapabilities)
+    override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
+        super.onPlace(state, level, pos, oldState, moving)
+        if (oldState.`is`(this) && oldState.getValue(FACING) != state.getValue(FACING)) cube(pos).forEach(level::invalidateCapabilities)
     }
 }
 

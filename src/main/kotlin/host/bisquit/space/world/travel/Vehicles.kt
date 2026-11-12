@@ -24,7 +24,7 @@ enum class LanderKey { FORWARD, BACK, LEFT, RIGHT, JUMP, SNEAK;
 }
 
 /**
- * 1.12's Moon lander. It falls from 900 at 2.5 blocks a tick, pulled down by 0.008 a tick; pitching it drifts it
+ * Moon lander. It falls from 900 at 2.5 blocks a tick, pulled down by 0.008 a tick; pitching it drifts it
  * sideways and the engine slows it. Touching down faster than 2 blocks a tick throws the rider out and explodes.
  */
 class Lander(type: EntityType<Lander>, level: Level) : ArrivalVehicle(type, level) {
@@ -82,7 +82,7 @@ class Lander(type: EntityType<Lander>, level: Level) : ArrivalVehicle(type, leve
         discard()
     }
 
-    /** 1.12's lander flame, pushed out along the pitch. */
+    /** Lander flame, pushed out along the pitch. */
     private fun exhaust() {
         val pitch = Math.toRadians(xRot.toDouble())
         val yaw = Math.toRadians(yRot.toDouble())
@@ -188,7 +188,7 @@ class EntryPod(type: EntityType<EntryPod>, level: Level) : ArrivalVehicle(type, 
         else -> deltaMovement
     }
 
-    /** Asteroid pods light up their landing spot, as 1.12's left a bright air block above them. */
+    /** Asteroid pods place bright air above their landing spot. */
     override fun landed(speed: Double) {
         val light = blockPosition().above(2)
         if (!venus && level().getBlockState(light).isAir) level().setBlockAndUpdate(light, BuiltInRegistries.BLOCK.get(BRIGHT_AIR).defaultBlockState())

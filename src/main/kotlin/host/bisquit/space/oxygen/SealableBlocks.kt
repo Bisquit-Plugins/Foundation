@@ -1,9 +1,9 @@
 package host.bisquit.space.oxygen
 
 import host.bisquit.space.BisquitSpace
-import host.bisquit.space.core.datagen.ExtraTags
 import host.bisquit.space.content.core.blocks.MultiblockPartBlock
 import host.bisquit.space.content.core.blocks.MultiblockType
+import host.bisquit.space.core.datagen.ExtraTags
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -33,8 +33,10 @@ object SealableBlocks {
         "compact_nasa_workbench", "communications_dish", "display_screen", "nasa_workbench", "air_lock_seal", "terraformer",
         "launch_controller", "geothermal_generator", "solar_array_controller", "laser_turret",
     )
-    private val horizontalFaces = setOf("vacuum_glass", "clear_vacuum_glass", "strong_vacuum_glass", "tin_vacuum_glass", "tin_clear_vacuum_glass", "tin_strong_vacuum_glass")
-    private val undersides = setOf("landing_pad", "buggy_fueling_pad", "landing_pad_full", "buggy_fueling_pad_full", "hydraulic_platform", "advanced_landing_pad", "advanced_landing_pad_full")
+    private val horizontalFaces = setOf("vacuum_glass", "clear_vacuum_glass", "strong_vacuum_glass", "tin_vacuum_glass", "tin_clear_vacuum_glass",
+        "tin_strong_vacuum_glass")
+    private val undersides = setOf("landing_pad", "buggy_fueling_pad", "landing_pad_full", "buggy_fueling_pad_full", "hydraulic_platform",
+        "advanced_landing_pad", "advanced_landing_pad_full")
     private val verticalFaces = setOf("emergency_post", "solar_array_module")
     private val porous = setOf("grating", "multiblock_part", "cryogenic_chamber", "advanced_landing_pad_part")
 
@@ -58,7 +60,8 @@ object SealableBlocks {
             in verticalFaces -> return face.axis == Direction.Axis.Y
             in porous -> return false
         }
-        if (state.isAir || state.`is`(BlockTags.LEAVES) || state.`is`(BlockTags.WOOL) || state.`is`(Blocks.GRAVEL) || state.`is`(Blocks.SPONGE) || state.`is`(Blocks.WET_SPONGE)) return false
+        if (state.isAir || state.`is`(BlockTags.LEAVES) || state.`is`(BlockTags.WOOL) || state.`is`(Blocks.GRAVEL) || state.`is`(Blocks.SPONGE) ||
+            state.`is`(Blocks.WET_SPONGE)) return false
         if (state.`is`(TAG) || state.isCollisionShapeFullBlock(level, pos)) return true
         if (block is SlabBlock) return when (state.getValue(SlabBlock.TYPE)) {
             SlabType.DOUBLE -> true

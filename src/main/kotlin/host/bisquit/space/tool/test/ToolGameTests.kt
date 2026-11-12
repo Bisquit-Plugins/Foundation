@@ -10,12 +10,11 @@ import host.bisquit.space.space.celestialBodies
 import host.bisquit.space.tool.ChecklistState
 import host.bisquit.space.tool.Footprint
 import host.bisquit.space.tool.Footprints
-import host.bisquit.space.tool.ToolFeature
 import host.bisquit.space.tool.VolcanicPickaxeItem
-import host.bisquit.space.tool.dungeonDirection
-import host.bisquit.space.tool.soundVolume
 import host.bisquit.space.tool.checklistState
+import host.bisquit.space.tool.dungeonDirection
 import host.bisquit.space.tool.saveChecklist
+import host.bisquit.space.tool.soundVolume
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -36,7 +35,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.attachment.AttachmentHolder
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.util.FakePlayerFactory
 import net.neoforged.neoforge.gametest.GameTestHolder
@@ -83,7 +81,8 @@ object ToolGameTests {
         player.setItemSlot(EquipmentSlot.MAINHAND, stack("sticky_desh_pickaxe"))
         helper.level.setBlockAndUpdate(pos, egg.defaultBlockState())
         player.gameMode.destroyBlock(pos)
-        helper.assertTrue(helper.level.getEntitiesOfClass(ItemEntity::class.java, AABB(pos).inflate(1.0)).any { it.item.`is`(egg.asItem()) }, "Sticky desh pickaxe must collect the slimeling egg")
+        helper.assertTrue(helper.level.getEntitiesOfClass(ItemEntity::class.java, AABB(pos).inflate(1.0)).any { it.item.`is`(egg.asItem()) },
+            "Sticky desh pickaxe must collect the slimeling egg")
         val plain = stack("desh_pickaxe")
         plain.enchant(helper.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1)
         plain.damageValue = 10
@@ -124,11 +123,13 @@ object ToolGameTests {
         helper.level.setBlockAndUpdate(pos, Blocks.FURNACE.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH))
         val context = UseOnContext(player, InteractionHand.MAIN_HAND, BlockHitResult(pos.center, Direction.UP, pos, false))
         wrench.item.onItemUseFirst(wrench, context)
-        helper.assertTrue(helper.level.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.EAST, "Wrench must rotate a furnace clockwise")
+        helper.assertTrue(helper.level.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.EAST,
+            "Wrench must rotate a furnace clockwise")
         helper.assertTrue(wrench.damageValue == 1, "Rotation must use one durability")
         player.isShiftKeyDown = true
         wrench.item.onItemUseFirst(wrench, context)
-        helper.assertTrue(wrench.damageValue == 1 && helper.level.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.EAST, "Sneaking must bypass rotation")
+        helper.assertTrue(wrench.damageValue == 1 && helper.level.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.EAST,
+            "Sneaking must bypass rotation")
         helper.succeed()
     }
 

@@ -1,20 +1,23 @@
 package host.bisquit.space.refining
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineFluidPort
 import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.inputSlot
-import host.bisquit.space.oxygen.OxygenBubbles
 import host.bisquit.space.oxygen.OxygenAirBlock
+import host.bisquit.space.oxygen.OxygenBubbles
 import host.bisquit.space.space.Atmosphere
 import host.bisquit.space.space.celestialBody
 import net.minecraft.core.BlockPos
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
-class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.SYNTHESIZER.get(), pos, state, if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 45) {
+class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.SYNTHESIZER.get(), pos, state,
+    if (AdminConfig.hardMode.get()) 90 else 45) {
     override val tier = 2
     override val energyInput = Face.BOTTOM
     override val fluidTank = tank(4000) { it.fluid.isSame(SpaceFluids.HYDROGEN.source.get()) }
@@ -32,7 +35,7 @@ class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(Refini
     )
     override val menuType = RefiningMachines.SYNTHESIZER_MENU
 
-    override fun insertionOrder(stack: net.minecraft.world.item.ItemStack) = if (isValve(stack)) listOf(2) else super.insertionOrder(stack)
+    override fun insertionOrder(stack: ItemStack) = if (isValve(stack)) listOf(2) else super.insertionOrder(stack)
     var carbonPartial by saved(0)
 
     override fun onLoad() {
@@ -47,7 +50,8 @@ class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(Refini
     override fun tick() {
         val world = level ?: return
         if (!hasCarbonDioxide()) carbonDioxideTank.fluid = FluidStack.EMPTY
-        else if (isValve(inventory[2]) && world.getBlockState(worldPosition.above()).isAir && world.getBlockState(worldPosition.above()).block !is OxygenAirBlock && !OxygenBubbles.contains(world, worldPosition.center.add(0.0, .5, 0.0))) {
+        else if (isValve(inventory[2]) && world.getBlockState(worldPosition.above()).isAir && world.getBlockState(worldPosition.above())
+            .block !is OxygenAirBlock && !OxygenBubbles.contains(world, worldPosition.center.add(0.0, .5, 0.0))) {
             carbonDioxideTank.fill(FluidStack(SpaceFluids.CARBON_DIOXIDE.source, ATMOSPHERIC_INPUT), FluidAction.EXECUTE)
         }
         fillContainer(4, methaneTank)

@@ -7,6 +7,7 @@ import host.bisquit.space.space.celestialBody
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
@@ -28,6 +29,7 @@ import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
@@ -39,7 +41,8 @@ class FallenMeteorBlock(properties: Properties) : Block(properties), EntityBlock
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(2.4, 0.8, 2.4, 13.6, 12.0, 13.6)
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) { level.scheduleTick(pos, this, 10) }
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos, moving: Boolean) { level.scheduleTick(pos, this, 10) }
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos,
+        moving: Boolean) { level.scheduleTick(pos, this, 10) }
     override fun setPlacedBy(level: Level, pos: BlockPos, state: BlockState, placer: LivingEntity?, stack: ItemStack) {
         (level.getBlockEntity(pos) as? MeteorBlockEntity)?.setHeat(0)
     }
@@ -62,7 +65,7 @@ class FallenMeteorBlock(properties: Properties) : Block(properties), EntityBlock
         val hardness = state.getDestroySpeed(level, pos)
         if (hardness < 0f) return 0f
         val power = if (BuiltInRegistries.ITEM.getKey(player.mainHandItem.item) == BisquitSpace.id("titanium_pickaxe")) 2 else 1
-        return power * player.getDestroySpeed(state) / hardness / 30f
+        return power * player.getDigSpeed(state, null) / hardness / 30f
     }
 
     override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity) {
@@ -70,7 +73,7 @@ class FallenMeteorBlock(properties: Properties) : Block(properties), EntityBlock
         level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.5f, 2.6f + (level.random.nextFloat() - level.random.nextFloat()) * 0.8f)
         if (!entity.isOnFire) entity.igniteForSeconds(2f)
         entity.knockback(1.0, pos.x + 0.5 - entity.x, entity.z - pos.z)
-        (level as? ServerLevel)?.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, pos.x + 0.5, pos.y + 0.7, pos.z + 0.5, 8, 0.5, 0.5, 0.5, 0.0)
+        (level as? ServerLevel)?.sendParticles(ParticleTypes.LARGE_SMOKE, pos.x + 0.5, pos.y + 0.7, pos.z + 0.5, 8, 0.5, 0.5, 0.5, 0.0)
     }
 
     override fun getDrops(state: BlockState, params: LootParams.Builder): MutableList<ItemStack> {
@@ -80,7 +83,8 @@ class FallenMeteorBlock(properties: Properties) : Block(properties), EntityBlock
         return drops
     }
 
-    override fun getExpDrop(state: BlockState, level: LevelAccessor, pos: BlockPos, blockEntity: BlockEntity?, breaker: Entity?, tool: ItemStack) = 3 + level.random.nextInt(5)
+    override fun getExpDrop(state: BlockState, level: LevelAccessor, pos: BlockPos, blockEntity: BlockEntity?, breaker: Entity?,
+        tool: ItemStack) = 3 + level.random.nextInt(5)
 }
 
 class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureEntities.METEOR.get(), pos, state) {
@@ -103,7 +107,8 @@ class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureE
     }
 
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.saveAdditional(tag, registries); tag.putInt("Heat", heat) }
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.loadAdditional(tag, registries); heat = tag.getInt("Heat").coerceIn(0, MAX_HEAT) }
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.loadAdditional(tag,
+        registries); heat = tag.getInt("Heat").coerceIn(0, MAX_HEAT) }
     override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
     companion object { const val MAX_HEAT = 5000 }
@@ -129,10 +134,11 @@ class DenseIceBlock(properties: Properties) : HalfTransparentBlock(properties.ra
     private fun evaporates(level: Level) = level.dimension() == Level.NETHER || level.dimension() != Level.OVERWORLD && level.celestialBody != null
 }
 
-class CreeperEggBlock : DragonEggBlock(Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).strength(3f, 9f).noOcclusion()) {
+class CreeperEggBlock : DragonEggBlock(Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3f, 9f).noOcclusion()) {
     override fun codec(): MapCodec<DragonEggBlock> = simpleCodec { CreeperEggBlock() }
     override fun attack(state: BlockState, level: Level, pos: BlockPos, player: Player) {}
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult) = InteractionResult.PASS
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState) = ItemStack.EMPTY
     override fun canHarvestBlock(state: BlockState, level: BlockGetter, pos: BlockPos, player: Player) =
         if (player.mainHandItem.isEmpty) player.hasCorrectToolForDrops(state) else sticky(player.mainHandItem)
@@ -153,7 +159,8 @@ class CreeperEggBlock : DragonEggBlock(Properties.of().mapColor(net.minecraft.wo
 }
 
 class VenusWebBlock(properties: Properties, private val glowing: Boolean) : Block(properties) {
-    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(5.6, if (glowing) 4.0 else 0.0, 5.6, 10.4, 16.0, 10.4)
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(5.6, if (glowing) 4.0 else 0.0, 5.6, 10.4,
+        16.0, 10.4)
     override fun canSurvive(state: BlockState, level: LevelReader, pos: BlockPos): Boolean {
         val above = level.getBlockState(pos.above())
         return above.isSolid || (above.block as? VenusWebBlock)?.glowing == false
@@ -165,6 +172,6 @@ class VenusWebBlock(properties: Properties, private val glowing: Boolean) : Bloc
 
 class ScorchedRockBlock(properties: Properties) : Block(properties) {
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
-        level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, pos.x + random.nextDouble(), pos.y + 1.0, pos.z + random.nextDouble(), 0.0, 0.0, 0.0)
+        level.addParticle(ParticleTypes.SMOKE, pos.x + random.nextDouble(), pos.y + 1.0, pos.z + random.nextDouble(), 0.0, 0.0, 0.0)
     }
 }

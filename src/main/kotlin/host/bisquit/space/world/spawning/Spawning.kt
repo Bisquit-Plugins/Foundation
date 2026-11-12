@@ -1,7 +1,7 @@
 package host.bisquit.space.world.spawning
 
-import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.core.Feature
 import host.bisquit.space.space.celestialBody
 import host.bisquit.space.world.spawning.client.MeteorClient
@@ -16,8 +16,8 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import net.neoforged.neoforge.event.level.LevelEvent
+import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 
 object Spawning : Feature {
@@ -76,4 +76,5 @@ object Spawning : Feature {
 }
 
 /** Denominator of the per-player, per-tick small meteor roll; zero disables meteors. */
-fun meteorInterval(frequency: Float) = if (frequency > 0f && AdminConfig.meteorSpawnMultiplier.get() > 0) (frequency * 750.0 / AdminConfig.meteorSpawnMultiplier.get()).toInt().coerceIn(1, Int.MAX_VALUE / 3) else 0
+fun meteorInterval(frequency: Float) = if (frequency > 0f &&
+    AdminConfig.meteorSpawnMultiplier.get() > 0) (frequency * 750.0 / AdminConfig.meteorSpawnMultiplier.get()).toInt().coerceIn(1, Int.MAX_VALUE / 3) else 0

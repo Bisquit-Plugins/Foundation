@@ -3,27 +3,28 @@ package host.bisquit.space.crafting.test
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.crafting.CircuitFabricatorBlockEntity
+import host.bisquit.space.crafting.CircuitInput
 import host.bisquit.space.crafting.CraftingFeature
 import host.bisquit.space.crafting.CraftingRecipeIds
-import host.bisquit.space.crafting.CircuitInput
 import host.bisquit.space.crafting.Fabricators
 import host.bisquit.space.crafting.SchematicPages
 import host.bisquit.space.crafting.UnlockedSchematics
 import host.bisquit.space.crafting.WorkbenchBlockEntity
+import host.bisquit.space.crafting.WorkbenchInput
 import host.bisquit.space.crafting.WorkbenchMenu
 import host.bisquit.space.crafting.Workbenches
 import host.bisquit.space.energy.gj
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.core.component.DataComponents
 import net.minecraft.network.chat.Component
-import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.level.GameType
 import net.neoforged.neoforge.attachment.AttachmentHolder
 import net.neoforged.neoforge.capabilities.Capabilities
@@ -55,9 +56,12 @@ object CraftingGameTests {
     @JvmStatic
     fun rocketCraftingModesSelectCompletePageSets(helper: GameTestHelper) {
         fun page(name: String) = checkNotNull(SchematicPages.find(BisquitSpace.id(name)))
-        helper.assertTrue(page("tier_2_rocket_gc").enabledFor(false) && page("tier_3_rocket_gc").enabledFor(false), "Simple crafting must restore both Galacticraft rocket pages")
-        helper.assertTrue(!page("tier_2_rocket").enabledFor(false) && !page("rocket_cone").enabledFor(false), "Simple crafting must hide advanced component pages")
-        helper.assertTrue(page("tier_2_rocket").enabledFor(true) && !page("tier_2_rocket_gc").enabledFor(true), "Advanced crafting must replace Galacticraft tier two")
+        helper.assertTrue(page("tier_2_rocket_gc").enabledFor(false) && page("tier_3_rocket_gc").enabledFor(false),
+            "Simple crafting must restore both Galacticraft rocket pages")
+        helper.assertTrue(!page("tier_2_rocket").enabledFor(false) && !page("rocket_cone").enabledFor(false),
+            "Simple crafting must hide advanced component pages")
+        helper.assertTrue(page("tier_2_rocket").enabledFor(true) && !page("tier_2_rocket_gc").enabledFor(true),
+            "Advanced crafting must replace Galacticraft tier two")
         helper.assertTrue(page("oxygen_tank").enabledFor(false), "The oxygen tank schematic remains available in either mode")
         helper.succeed()
     }
@@ -97,9 +101,11 @@ object CraftingGameTests {
         }
         helper.succeedWhen {
             machines.forEach { machine ->
-                helper.assertTrue(machine.inventory[6].`is`(stack("basic_wafer").item) && machine.inventory[6].count == 3, "The old ingredients must make three basic wafers")
+                helper.assertTrue(machine.inventory[6].`is`(stack("basic_wafer").item) && machine.inventory[6].count == 3,
+                    "The old ingredients must make three basic wafers")
                 helper.assertTrue((1..5).all { machine.inventory[it].isEmpty }, "Fabricating must consume all five ingredients")
-                helper.assertTrue(machine.energy.capacity - machine.energy.stored >= gj(if (machine.advanced) 10000 else 5900), "Fabricating must draw the legacy amount of power")
+                helper.assertTrue(machine.energy.capacity - machine.energy.stored >= gj(if (machine.advanced) 10000 else 5900),
+                    "Fabricating must draw the legacy amount of power")
             }
         }
     }
@@ -110,15 +116,18 @@ object CraftingGameTests {
         val manager = helper.level.recipeManager
         val circuits = manager.getAllRecipesFor(Fabricators.RECIPES.get()).map { it.id().path }.toSet()
         val workbench = manager.getAllRecipesFor(Workbenches.RECIPES.get()).map { it.id().path }.toSet()
-        helper.assertTrue(circuits == CraftingRecipeIds.CIRCUIT_FABRICATING.toSet(), "Missing or unexpected circuit recipes: ${CraftingRecipeIds.CIRCUIT_FABRICATING.toSet() - circuits}")
-        helper.assertTrue(workbench == CraftingRecipeIds.NASA_WORKBENCH.toSet(), "Missing or unexpected workbench recipes: ${CraftingRecipeIds.NASA_WORKBENCH.toSet() - workbench}")
+        helper.assertTrue(circuits == CraftingRecipeIds.CIRCUIT_FABRICATING.toSet(),
+            "Missing or unexpected circuit recipes: ${CraftingRecipeIds.CIRCUIT_FABRICATING.toSet() - circuits}")
+        helper.assertTrue(workbench == CraftingRecipeIds.NASA_WORKBENCH.toSet(),
+            "Missing or unexpected workbench recipes: ${CraftingRecipeIds.NASA_WORKBENCH.toSet() - workbench}")
         helper.assertTrue(circuits.size == 6 && workbench.size == 93, "All six circuit and 93 workbench recipes must load")
         manager.getAllRecipesFor(Workbenches.RECIPES.get()).forEach { holder ->
             val recipe = holder.value()
             val page = SchematicPages.find(recipe.page)
-            helper.assertTrue(page != null && recipe.inputs.keys.all { index -> page.slots.any { it.index == index } }, "${holder.id()} uses an unknown page or slot")
+            helper.assertTrue(page != null && recipe.inputs.keys.all { index -> page.slots.any { it.index == index } },
+                "${holder.id()} uses an unknown page or slot")
             helper.assertTrue(!recipe.result.isEmpty && recipe.inputs.values.all { !it.isEmpty }, "${holder.id()} contains a missing item")
-            val input = host.bisquit.space.crafting.WorkbenchInput(recipe.page, List(checkNotNull(page).matrixSize) { index ->
+            val input = WorkbenchInput(recipe.page, List(checkNotNull(page).matrixSize) { index ->
                 recipe.inputs[index]?.items?.firstOrNull()?.copy() ?: ItemStack.EMPTY
             })
             helper.assertTrue(recipe.matches(input, helper.level), "${holder.id()} must match its declared ingredients and components")
@@ -168,7 +177,8 @@ object CraftingGameTests {
         helper.assertTrue(add.matrix.getItem(0).isEmpty, "Unlocking must consume exactly one schematic")
         helper.assertTrue(Workbenches.menuFor(0, player.inventory, pos, tierTwo) != null, "The unlocked tier 2 page must open")
         add.matrix.setItem(0, stack("tier_2_rocket_schematic"))
-        helper.assertTrue(add.clickMenuButton(player, WorkbenchMenu.UNLOCK) && add.matrix.getItem(0).isEmpty, "A duplicate unlock is consumed and can share the page with new teammates")
+        helper.assertTrue(add.clickMenuButton(player, WorkbenchMenu.UNLOCK) && add.matrix.getItem(0).isEmpty,
+            "A duplicate unlock is consumed and can share the page with new teammates")
         add.matrix.setItem(0, stack("tier_2_rocket_schematic"))
         add.quickMoveStack(player, 0)
         helper.assertTrue(player.inventory.countItem(stack("tier_2_rocket_schematic").item) == 1, "Unused schematics must be removable from the add page")
@@ -182,7 +192,8 @@ object CraftingGameTests {
         val tierTwo = checkNotNull(SchematicPages.find(BisquitSpace.id("tier_2_rocket")))
         UnlockedSchematics.unlock(player, tierTwo)
         val saved = player.saveWithoutId(CompoundTag())
-        helper.assertTrue(saved.getCompound(AttachmentHolder.ATTACHMENTS_NBT_KEY).contains("bisquitspace:unlocked_schematics"), "The earned schematic list must be saved on the player")
+        helper.assertTrue(saved.getCompound(AttachmentHolder.ATTACHMENTS_NBT_KEY).contains("bisquitspace:unlocked_schematics"),
+            "The earned schematic list must be saved on the player")
         val loaded = helper.makeMockPlayer(GameType.SURVIVAL)
         loaded.load(saved)
         helper.assertTrue(UnlockedSchematics.of(loaded).canOpen(tierTwo), "Loading the attachment must restore earned pages")
@@ -214,9 +225,11 @@ object CraftingGameTests {
         helper.setBlock(POS, BuiltInRegistries.BLOCK.get(BisquitSpace.id("nasa_workbench")))
         val machine = helper.getBlockEntity<WorkbenchBlockEntity>(POS)
         machine.createParts()
-        helper.assertTrue(Workbenches.offsets.all { Workbenches.isPart(helper.level.getBlockState(helper.absolutePos(POS.offset(it)))) }, "The full workbench must place all eleven old fake parts")
+        helper.assertTrue(Workbenches.offsets.all { Workbenches.isPart(helper.level.getBlockState(helper.absolutePos(POS.offset(it)))) },
+            "The full workbench must place all eleven old fake parts")
         helper.destroyBlock(POS)
-        helper.assertTrue(Workbenches.offsets.all { helper.level.isEmptyBlock(helper.absolutePos(POS.offset(it))) }, "Breaking the main block must remove the fake parts")
+        helper.assertTrue(Workbenches.offsets.all { helper.level.isEmptyBlock(helper.absolutePos(POS.offset(it))) },
+            "Breaking the main block must remove the fake parts")
         helper.succeed()
     }
 

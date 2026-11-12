@@ -3,9 +3,9 @@ package host.bisquit.space.admin
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.machine.compressor.ShapedCompressingRecipe
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.TagKey
-import net.minecraft.core.registries.Registries
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.CraftingInput
@@ -20,9 +20,12 @@ internal object ChallengeRecipes {
         listOf(
             ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.COBBLESTONE)), "XXX", "XXX", "XXX"), ItemStack(Blocks.GRAVEL, 9)),
             ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.GRAVEL)), "XXX", "XXX", "XXX"), ItemStack(Blocks.SAND, 9)),
-            ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.SAND), 'B' to Ingredient.of(Items.WATER_BUCKET)), "XXX", "XBX", "XXX"), ItemStack(Blocks.CLAY, 8)),
-            ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.SAND), 'F' to Ingredient.of(Items.ROTTEN_FLESH), 'E' to Ingredient.of(Items.FERMENTED_SPIDER_EYE)), "XFX", "FEF", "XFX"), ItemStack(Blocks.SOUL_SAND, 4)),
-            ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.STONE), 'B' to Ingredient.of(Items.BLAZE_POWDER)), "XXX", "XBX", "XXX"), ItemStack(Blocks.OBSIDIAN)),
+            ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.SAND), 'B' to Ingredient.of(Items.WATER_BUCKET)), "XXX",
+                "XBX", "XXX"), ItemStack(Blocks.CLAY, 8)),
+            ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.SAND), 'F' to Ingredient.of(Items.ROTTEN_FLESH),
+                'E' to Ingredient.of(Items.FERMENTED_SPIDER_EYE)), "XFX", "FEF", "XFX"), ItemStack(Blocks.SOUL_SAND, 4)),
+            ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.STONE), 'B' to Ingredient.of(Items.BLAZE_POWDER)), "XXX",
+                "XBX", "XXX"), ItemStack(Blocks.OBSIDIAN)),
         )
     }
 

@@ -19,6 +19,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.state.BlockState
 import java.util.UUID
+import kotlin.math.floor
 
 class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMachines.BASE.get(), pos, state) {
     override val energy = EnergyBuffer(gj(16000), gj(if (AdminConfig.hardMode.get()) 20 else 12), gj(30))
@@ -40,7 +41,8 @@ class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMach
 
     val complete: Boolean get() {
         val world = level ?: return false
-        return !isRemoved && parts(worldPosition).all { world.hasChunkAt(it.pos) && (world.getBlockEntity(it.pos) as? PowerPartBlockEntity)?.main == worldPosition }
+        return !isRemoved && parts(worldPosition).all { world.hasChunkAt(it.pos) && (world.getBlockEntity(it.pos) as? PowerPartBlockEntity)
+            ?.main == worldPosition }
     }
 
     fun linkedMiner() = linkedMinerId?.let { (level as? ServerLevel)?.getEntity(it) as? AstroMiner }
@@ -73,9 +75,9 @@ class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMach
             else -> miner.displayState.id
         }
         if (miner != null) {
-            minerDX = kotlin.math.floor(miner.x).toInt() - worldPosition.x - 1
-            minerDY = kotlin.math.floor(miner.y).toInt() - worldPosition.y - 1
-            minerDZ = kotlin.math.floor(miner.z).toInt() - worldPosition.z - 1
+            minerDX = floor(miner.x).toInt() - worldPosition.x - 1
+            minerDY = floor(miner.y).toInt() - worldPosition.y - 1
+            minerDZ = floor(miner.z).toInt() - worldPosition.z - 1
             minerCount = miner.mineCount
         }
     }

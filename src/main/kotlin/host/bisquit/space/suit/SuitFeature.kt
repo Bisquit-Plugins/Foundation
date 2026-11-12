@@ -1,10 +1,10 @@
 package host.bisquit.space.suit
 
+import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.Feature
 import host.bisquit.space.creature.AstroWolf
-import com.mojang.serialization.Codec
-import host.bisquit.space.BisquitSpace
 import host.bisquit.space.energy.EnergyFeature
+import host.bisquit.space.energy.FE_PER_GJ
 import host.bisquit.space.energy.gj
 import host.bisquit.space.gsmachine.SuitModule
 import host.bisquit.space.oxygen.environment
@@ -12,31 +12,33 @@ import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerFeature
 import host.bisquit.space.suit.client.SuitClient
 import host.bisquit.space.suit.test.SuitGameTests
+import com.mojang.serialization.Codec
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.tags.DamageTypeTags
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.common.NeoForgeMod
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent
-import net.neoforged.neoforge.event.tick.PlayerTickEvent
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
 import net.neoforged.neoforge.event.tick.EntityTickEvent
+import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 import java.util.WeakHashMap
 
-/** GalaxySpace space suit modules, the jetpack and other powered gear. */
 object SuitFeature : Feature {
     private val components = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, BisquitSpace.ID)
     private val effects = DeferredRegister.create(Registries.MOB_EFFECT, BisquitSpace.ID)
-    val ANTIRADIATION = effects.register<net.minecraft.world.effect.MobEffect>("antiradiation", ::AntiRadiationEffect)
+    val ANTIRADIATION = effects.register<MobEffect>("antiradiation", ::AntiRadiationEffect)
     val ENABLED = components.registerComponentType<Boolean>("suit_enabled") {
         it.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL)
     }
@@ -89,10 +91,11 @@ object SuitFeature : Feature {
                 effect.tick(context, active)
                 if (module == SuitModule.NIGHTVISION && active) vision = true
                 if (module == SuitModule.JUMP && active) jump = true
-                if (active && enabled(stack) && player.tickCount % 20 == 0 && (module != SuitModule.STEPASSIST || state.input.forward)) consume(stack, effect.cost)
+                if (active && enabled(stack) && player.tickCount % 20 == 0 && (module != SuitModule.STEPASSIST || state.input.forward)) consume(stack,
+                    effect.cost)
             }
         }
-        if (!vision && state.nightvision) Nightvision.tick(ModuleTick(player, net.minecraft.world.item.ItemStack.EMPTY, state.input, state), false)
+        if (!vision && state.nightvision) Nightvision.tick(ModuleTick(player, ItemStack.EMPTY, state.input, state), false)
         if (!jump) state.jumpCharge = 0f
         val chest = player.getItemBySlot(EquipmentSlot.CHEST)
         if (chest.item is JetpackItem) tickFlight(player, chest, state.input.jump)
@@ -116,7 +119,7 @@ object SuitFeature : Feature {
                 is JetpackItem -> absorption += 0.15f
                 else -> continue
             }
-            consume(stack, minOf(5f, energy(stack) / host.bisquit.space.energy.FE_PER_GJ))
+            consume(stack, minOf(5f, energy(stack) / FE_PER_GJ))
         }
         event.amount *= 1f - absorption
     }

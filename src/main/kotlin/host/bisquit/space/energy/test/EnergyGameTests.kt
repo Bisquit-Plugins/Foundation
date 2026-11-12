@@ -2,8 +2,11 @@ package host.bisquit.space.energy.test
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.core.blocks.CoreMachines
+import host.bisquit.space.content.core.items.CoreItems
 import host.bisquit.space.core.block.FacingBlock
 import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.energy.EnergyBuffer
+import host.bisquit.space.energy.gj
 import host.bisquit.space.energy.wire.WireBlock
 import host.bisquit.space.energy.wire.WireGrid
 import host.bisquit.space.machine.furnace.ElectricFurnaceBlockEntity
@@ -17,6 +20,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import kotlin.math.abs
@@ -27,7 +31,7 @@ object EnergyGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun transferLimitsCanChangeThroughExistingViews(helper: GameTestHelper) {
-        val buffer = host.bisquit.space.energy.EnergyBuffer(10000, 100)
+        val buffer = EnergyBuffer(10000, 100)
         val input = buffer.input
         val output = buffer.output
         buffer.stored = 1000
@@ -46,11 +50,12 @@ object EnergyGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun infiniteBatteryNeverDrains(helper: GameTestHelper) {
-        val stack = ItemStack(host.bisquit.space.content.core.items.CoreItems.INFINITE_BATTERY.get())
-        val storage = requireNotNull(stack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.ITEM))
+        val stack = ItemStack(CoreItems.INFINITE_BATTERY.get())
+        val storage = requireNotNull(stack.getCapability(Capabilities.EnergyStorage.ITEM))
         helper.assertTrue(storage.energyStored == storage.maxEnergyStored && storage.energyStored > 0, "The infinite battery must report full charge")
         repeat(3) { helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, false) == Int.MAX_VALUE, "The infinite battery must supply the requested charge") }
-        helper.assertTrue(storage.energyStored == storage.maxEnergyStored && storage.receiveEnergy(100, false) == 0, "An infinite battery never drains or accepts charge")
+        helper.assertTrue(storage.energyStored == storage.maxEnergyStored && storage.receiveEnergy(100, false) == 0,
+            "An infinite battery never drains or accepts charge")
         helper.succeed()
     }
 
@@ -60,7 +65,7 @@ object EnergyGameTests {
         val light = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get())
         val heavy = helper.clusterLine(2, CoreMachines.HEAVY_ALUMINUM_WIRE.get())
         helper.runAfterDelay(10) {
-            helper.assertTrue(light.stored > host.bisquit.space.energy.gj(840) * 10, "Aluminum wire must not impose an IC2 output cap on machines")
+            helper.assertTrue(light.stored > gj(840) * 10, "Aluminum wire must not impose an IC2 output cap on machines")
             helper.assertTrue(heavy.stored == light.stored, "Both wire tiers must carry the full requested amount")
             helper.succeed()
         }

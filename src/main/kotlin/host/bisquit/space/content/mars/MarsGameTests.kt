@@ -7,7 +7,9 @@ import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.enchantment.Enchantments
+import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
@@ -19,7 +21,7 @@ object MarsGameTests {
     fun vineLightFollowsLengthInLightingChunk(helper: GameTestHelper) {
         val vine = MarsBlocks.CAVERNOUS_VINE.get()
         val pos = BlockPos(8, 8, 8)
-        helper.setBlock(pos.above(), net.minecraft.world.level.block.Blocks.STONE)
+        helper.setBlock(pos.above(), Blocks.STONE)
         helper.setBlock(pos, vine)
         val absolute = helper.absolutePos(pos)
         val chunk = requireNotNull(helper.level.chunkSource.getChunkForLighting(absolute.x shr 4, absolute.z shr 4))
@@ -28,7 +30,7 @@ object MarsGameTests {
         helper.setBlock(pos.below(), vine)
         helper.assertTrue(emission() == 11, "Extending a vine must change its light immediately")
         helper.assertTrue(emission() == vine.defaultBlockState().getLightEmission(chunk, absolute), "Lighting and level reads must agree")
-        helper.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.AIR)
+        helper.setBlock(pos.below(), Blocks.AIR)
         helper.assertTrue(emission() == 15, "Removing the bottom must restore the light")
         helper.succeed()
     }
@@ -44,7 +46,7 @@ object MarsGameTests {
 
         val stone = MarsTerrain.STONE.get()
         val ore = MarsTerrain.DESH_ORE.get()
-        fun assertDrop(block: Block, tool: ItemStack, item: net.minecraft.world.level.ItemLike, count: Int) {
+        fun assertDrop(block: Block, tool: ItemStack, item: ItemLike, count: Int) {
             val loot = drops(block, tool)
             helper.assertTrue(loot.size == 1 && loot.single().`is`(item.asItem()) && loot.single().count == count, "Unexpected drops for $block: $loot")
         }

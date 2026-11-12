@@ -3,6 +3,7 @@ package host.bisquit.space.player
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.player.client.ClientGear
 import net.minecraft.core.UUIDUtil
+import net.minecraft.core.component.DataComponents
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
@@ -33,7 +34,7 @@ internal data class GearPayload(val player: UUID, val stacks: List<ItemStack>) :
                 UUIDUtil.STREAM_CODEC.encode(buffer, value.player)
                 GearSlot.entries.forEach {
                     val visible = value.stacks[it.ordinal].copy()
-                    visible.remove(net.minecraft.core.component.DataComponents.CUSTOM_DATA)
+                    visible.remove(DataComponents.CUSTOM_DATA)
                     ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, visible)
                 }
             }

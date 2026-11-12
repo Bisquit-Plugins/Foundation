@@ -3,6 +3,7 @@ package host.bisquit.space.mob
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.space.celestialBody
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.world.Difficulty
@@ -21,6 +22,7 @@ import net.minecraft.world.entity.monster.*
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.ServerLevelAccessor
+import kotlin.math.sqrt
 
 internal val Level.mobDifficulty: Int
     get() = when (difficulty) {
@@ -31,7 +33,7 @@ internal val Level.mobDifficulty: Int
 
 internal fun LivingEntity.evolvedJumpPower(base: Double, minimum: Double): Float {
     val gravity = level().celestialBody?.value()?.environment?.gravity?.toDouble() ?: 1.0
-    val factor = kotlin.math.sqrt(1.0 / gravity).coerceIn(0.75, 2.5)
+    val factor = sqrt(1.0 / gravity).coerceIn(0.75, 2.5)
     return (base / factor).coerceAtLeast(minimum).toFloat() + jumpBoostPower
 }
 
@@ -129,7 +131,7 @@ class EvolvedCreeper(type: EntityType<out EvolvedCreeper>, level: Level) : Creep
         refreshDimensions()
     }
 
-    override fun onSyncedDataUpdated(key: net.minecraft.network.syncher.EntityDataAccessor<*>) {
+    override fun onSyncedDataUpdated(key: EntityDataAccessor<*>) {
         super.onSyncedDataUpdated(key)
         if (key == BABY) refreshDimensions()
     }

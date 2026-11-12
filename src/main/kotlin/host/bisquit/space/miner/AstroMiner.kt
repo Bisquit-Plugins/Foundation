@@ -15,6 +15,7 @@ import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.tags.DamageTypeTags
 import net.minecraft.util.Mth
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.damagesource.DamageTypes
@@ -25,6 +26,7 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
@@ -425,7 +427,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         if (tryBlockLimit == 0) return false
         val player = owner() ?: return true
         if (!world.mayInteract(player, pos) || NeoForge.EVENT_BUS.post(BlockEvent.BreakEvent(world, pos, state, player)).isCanceled) {
-            blockingBlock = net.minecraft.world.level.block.Blocks.STONE
+            blockingBlock = Blocks.STONE
             return true
         }
         tryBlockLimit--
@@ -437,7 +439,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
                 inventoryDrops++
             }
         }
-        world.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL)
+        world.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL)
         minedThisTick += pos.immutable()
         return false
     }
@@ -518,7 +520,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     }
 
     override fun hurt(source: DamageSource, amount: Float): Boolean {
-        if (isRemoved || source.`is`(DamageTypes.CACTUS) || source.`is`(net.minecraft.tags.DamageTypeTags.IS_FIRE)) return true
+        if (isRemoved || source.`is`(DamageTypes.CACTUS) || source.`is`(DamageTypeTags.IS_FIRE)) return true
         if (level().isClientSide) return true
         val attacker = source.entity
         if (attacker is Player && attacker.isCreative) { discard(); return true }

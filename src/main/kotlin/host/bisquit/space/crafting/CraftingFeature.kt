@@ -15,7 +15,6 @@ import net.neoforged.neoforge.common.extensions.IMenuTypeExtension
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 
-/** The circuit fabricator, the NASA workbench and schematics. */
 object CraftingFeature : Feature {
     private val attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, BisquitSpace.ID)
     private val menus = DeferredRegister.create(Registries.MENU, BisquitSpace.ID)

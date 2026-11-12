@@ -1,24 +1,23 @@
 package host.bisquit.space.boss
 
-import host.bisquit.space.core.datagen.ExtraTags
-import host.bisquit.space.core.Feature
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.boss.client.BossClient
 import host.bisquit.space.boss.test.BossGameTests
 import host.bisquit.space.content.Modules
+import host.bisquit.space.core.Feature
+import host.bisquit.space.core.datagen.ExtraTags
 import net.minecraft.core.registries.Registries
+import net.minecraft.tags.EntityTypeTags
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.entity.ai.attributes.Attributes
-import net.minecraft.tags.EntityTypeTags
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent
-import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent
 import net.neoforged.neoforge.event.entity.EntityMountEvent
+import net.neoforged.neoforge.registries.DeferredRegister
 
-/** Dungeon bosses and their projectiles. */
 object BossFeature : Feature {
     private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, BisquitSpace.ID)
 

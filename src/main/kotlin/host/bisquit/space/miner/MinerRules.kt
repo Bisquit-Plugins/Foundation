@@ -1,8 +1,8 @@
 package host.bisquit.space.miner
 
 import host.bisquit.space.BisquitSpace
-import host.bisquit.space.core.datagen.ExtraTags
 import host.bisquit.space.content.core.blocks.SpaceGlassBlock
+import host.bisquit.space.core.datagen.ExtraTags
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries

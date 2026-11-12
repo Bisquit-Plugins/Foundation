@@ -30,7 +30,7 @@ enum class DungeonTier(
     val spawnSound get() = if (this == MOON) null else ModSounds.AMBIENCE_SCARYSCAPE.get()
     val lootTable: ResourceKey<LootTable> get() = ResourceKey.create(Registries.LOOT_TABLE, BisquitSpace.id("chests/dungeon_tier_$number"))
 
-    /** Hand-placed spawners use the legacy spawner's 15-block search bounds. */
+    /** Hand-placed spawners use 15-block search bounds. */
     fun defaultRoom(pos: BlockPos) = AABB(
         pos.x - 15.0, pos.y - 15.0, pos.z - 15.0,
         pos.x + 15.0, pos.y + 15.0, pos.z + 15.0,

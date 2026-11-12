@@ -42,7 +42,8 @@ import java.util.function.Supplier
 
 /** The glowing violet log: an axe cuts it into a plain [log] and knocks out some [juice]. */
 class GlowingLogBlock(private val log: Supplier<out Block>, private val juice: ItemLike, properties: Properties) : RotatedPillarBlock(properties) {
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hitResult: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hitResult: BlockHitResult): ItemInteractionResult {
         if (!stack.canPerformAction(ItemAbilities.AXE_STRIP)) return super.useItemOn(stack, state, level, pos, player, hand, hitResult)
         level.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1f, 1f)
         if (!level.isClientSide) {
@@ -77,7 +78,8 @@ class ReedsBlock(private val soil: Soil, private val fruit: ItemLike, private va
         return defaultBlockState().takeIf { nearWater && soil(context.level.getBlockState(ground)) }
     }
 
-    override fun updateShape(state: BlockState, direction: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos): BlockState =
+    override fun updateShape(state: BlockState, direction: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos,
+        neighborPos: BlockPos): BlockState =
         if (state.canSurvive(level, pos)) state else AIR_STATE
 
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
@@ -134,7 +136,8 @@ class IcicleBlock(private val anchor: Soil, properties: Properties) : Block(prop
             .takeIf { anchored && context.clickedFace.axis == Direction.Axis.Y }
     }
 
-    override fun updateShape(state: BlockState, direction: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos): BlockState {
+    override fun updateShape(state: BlockState, direction: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos,
+        neighborPos: BlockPos): BlockState {
         val holder = if (state.getValue(HANGING)) Direction.UP else Direction.DOWN
         return if (direction == holder && neighbor.isAir) neighbor else state
     }

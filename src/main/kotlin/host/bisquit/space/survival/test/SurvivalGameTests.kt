@@ -10,8 +10,11 @@ import host.bisquit.space.oxygen.test.withSource
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.space.Environment
 import host.bisquit.space.survival.OxygenRules
+import host.bisquit.space.survival.PlantFoodRules
 import host.bisquit.space.survival.SurvivalFeature
+import host.bisquit.space.survival.SurvivalState
 import host.bisquit.space.survival.gear
+import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
@@ -19,12 +22,14 @@ import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.common.util.FakePlayer
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
-import net.neoforged.neoforge.common.util.FakePlayer
 import java.util.UUID
 import kotlin.math.abs
 
@@ -39,16 +44,16 @@ object SurvivalGameTests {
         alien.tickCount = 10
         val tank = stack("oxygen_tank_epp_1").apply { damageValue = 100 }
         gear(alien)[GearSlot.LEFT_TANK] = tank
-        OxygenRules.tick(alien, testEnvironment(breathable = true), Air.NONE, host.bisquit.space.survival.SurvivalState())
+        OxygenRules.tick(alien, testEnvironment(breathable = true), Air.NONE, SurvivalState())
         helper.assertTrue(tank.damageValue == 100, "A breathable alien atmosphere must not recharge native EPP tanks")
         for (air in listOf(Air.BREATHABLE, Air.CONDITIONED)) {
-            OxygenRules.tick(alien, testEnvironment(breathable = true), air, host.bisquit.space.survival.SurvivalState())
+            OxygenRules.tick(alien, testEnvironment(breathable = true), air, SurvivalState())
         }
         helper.assertTrue(tank.damageValue < 100, "Supplied oxygen must recharge native EPP tanks away from Overworld")
         val overworld = player(helper).apply { tickCount = 10 }
         val homeTank = stack("oxygen_tank_epp_1").apply { damageValue = 100 }
         gear(overworld)[GearSlot.LEFT_TANK] = homeTank
-        OxygenRules.tick(overworld, testEnvironment(breathable = true), Air.NONE, host.bisquit.space.survival.SurvivalState())
+        OxygenRules.tick(overworld, testEnvironment(breathable = true), Air.NONE, SurvivalState())
         helper.assertTrue(homeTank.damageValue < 100, "Overworld must recharge native EPP tanks without supplied oxygen")
         helper.succeed()
     }
@@ -57,11 +62,11 @@ object SurvivalGameTests {
     @JvmStatic
     fun vacuumFoodRequiresAirExceptForSpaceFood(helper: GameTestHelper) {
         val player = player(helper)
-        val apple = ItemStack(net.minecraft.world.item.Items.APPLE)
-        helper.assertTrue(host.bisquit.space.survival.PlantFoodRules.foodBlocked(player, apple, testEnvironment()), "Ordinary food must fail in vacuum")
-        helper.assertFalse(host.bisquit.space.survival.PlantFoodRules.foodBlocked(player, stack("dehydrated_apple"), testEnvironment()), "Galacticraft food must remain usable in vacuum")
+        val apple = ItemStack(Items.APPLE)
+        helper.assertTrue(PlantFoodRules.foodBlocked(player, apple, testEnvironment()), "Ordinary food must fail in vacuum")
+        helper.assertFalse(PlantFoodRules.foodBlocked(player, stack("dehydrated_apple"), testEnvironment()), "Galacticraft food must remain usable in vacuum")
         withSource(BreathableSource { _, _ -> Air.BREATHABLE }) {
-            helper.assertFalse(host.bisquit.space.survival.PlantFoodRules.foodBlocked(player, apple, testEnvironment()), "Sourced air must permit ordinary food")
+            helper.assertFalse(PlantFoodRules.foodBlocked(player, apple, testEnvironment()), "Sourced air must permit ordinary food")
         }
         helper.succeed()
     }
@@ -69,17 +74,18 @@ object SurvivalGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun extremePlantsRequireConditionedAir(helper: GameTestHelper) {
-        val pos = net.minecraft.core.BlockPos(5, 2, 5)
-        helper.setBlock(pos, net.minecraft.world.level.block.Blocks.OAK_LEAVES)
+        val pos = BlockPos(5, 2, 5)
+        helper.setBlock(pos, Blocks.OAK_LEAVES)
         withSource(BreathableSource { _, _ -> Air.BREATHABLE }) {
-            host.bisquit.space.survival.PlantFoodRules.decayPlant(helper.level, helper.absolutePos(pos), true)
+            PlantFoodRules.decayPlant(helper.level, helper.absolutePos(pos), true)
         }
-        helper.assertTrue(helper.getBlockState(pos).`is`(BuiltInRegistries.BLOCK.get(BisquitSpace.id("dry_leaves"))), "Ordinary oxygen must not protect leaves in extreme temperatures")
-        helper.setBlock(pos, net.minecraft.world.level.block.Blocks.OAK_LEAVES)
+        helper.assertTrue(helper.getBlockState(pos).`is`(BuiltInRegistries.BLOCK.get(BisquitSpace.id("dry_leaves"))),
+            "Ordinary oxygen must not protect leaves in extreme temperatures")
+        helper.setBlock(pos, Blocks.OAK_LEAVES)
         withSource(BreathableSource { _, _ -> Air.CONDITIONED }) {
-            host.bisquit.space.survival.PlantFoodRules.decayPlant(helper.level, helper.absolutePos(pos), true)
+            PlantFoodRules.decayPlant(helper.level, helper.absolutePos(pos), true)
         }
-        helper.assertTrue(helper.getBlockState(pos).`is`(net.minecraft.world.level.block.Blocks.OAK_LEAVES), "Conditioned oxygen must preserve leaves")
+        helper.assertTrue(helper.getBlockState(pos).`is`(Blocks.OAK_LEAVES), "Conditioned oxygen must preserve leaves")
         helper.succeed()
     }
 

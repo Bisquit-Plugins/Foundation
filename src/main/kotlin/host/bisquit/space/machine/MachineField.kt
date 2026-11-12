@@ -5,14 +5,14 @@ import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
 /** A `by saved(...)` property of a [MachineBlockEntity]: saved under its name and synced to open screens as 32 bits. */
-sealed class MachineField<T>(initial: T) : ReadWriteProperty<Any?, T> {
+sealed class MachineField<T>(initial: T) : ReadWriteProperty<MachineBlockEntity, T> {
     var value = initial
     lateinit var name: String
     internal var changed: () -> Unit = {}
 
-    override fun getValue(thisRef: Any?, property: KProperty<*>) = value
+    override fun getValue(thisRef: MachineBlockEntity, property: KProperty<*>) = value
 
-    override fun setValue(thisRef: Any?, property: KProperty<*>, value: T) {
+    override fun setValue(thisRef: MachineBlockEntity, property: KProperty<*>, value: T) {
         if (value == this.value) return
         this.value = value
         changed()

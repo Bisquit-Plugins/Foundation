@@ -1,18 +1,19 @@
 package host.bisquit.space.map
 
-import host.bisquit.space.space.CelestialBody
 import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.rocket.RocketEntity
 import host.bisquit.space.space.CelestialBodies
+import host.bisquit.space.space.CelestialBody
 import host.bisquit.space.space.CelestialBody.Kind
 import host.bisquit.space.space.celestialBodies
 import host.bisquit.space.space.celestialBody
-import host.bisquit.space.rocket.RocketEntity
 import net.minecraft.core.Holder
 import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
 import net.neoforged.bus.api.Event
 import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.network.PacketDistributor
 import java.util.UUID
 import kotlin.jvm.optionals.getOrNull
@@ -47,7 +48,8 @@ object CelestialMap {
             else map[key]?.let { target -> MapRoute.between(map, source, target, tier, rocket.engine, rocket.fuel, player.abilities.instabuild) }
                 ?.let { body.reachable && providerAllows(map, source, map[key], tier) && it.tier <= tier && it.allowed } == true
         val stationBodies = registry.entrySet()
-            .filter { (key, body) -> body.kind == Kind.STATION && reachable(key, body) && body.parent?.let { stations.visible(player, it).isNotEmpty() } == true }
+            .filter { (key, body) -> body.kind == Kind.STATION && reachable(key, body) && body.parent?.let { stations.visible(player,
+                it).isNotEmpty() } == true }
             .map { it.key }
         val planets = registry.entrySet().filter { (key, body) -> body.kind != Kind.STATION && reachable(key, body) &&
             (key != CelestialBodies.OVERWORLD || !AdminConfig.disableRocketsToOverworld.get()) }.map { it.key }
@@ -65,13 +67,14 @@ object CelestialMap {
             map[key]?.let { target -> MapRoute.between(map, source, target, offer.tier, ship.engine, ship.fuel, player.abilities.instabuild) }
         } }
         val source = map[player.level().celestialBody?.key() ?: CelestialBodies.OVERWORLD]
-        val valid = key in offer.bodies && body.reachable && (route?.let { providerAllows(map, source, map[key], offer.tier) && it.tier <= offer.tier && it.allowed } ?: body.reachableWith(offer.tier)) &&
+        val valid = key in offer.bodies && body.reachable && (route?.let { providerAllows(map, source, map[key],
+            offer.tier) && it.tier <= offer.tier && it.allowed } ?: body.reachableWith(offer.tier)) &&
             (key != CelestialBodies.OVERWORLD || !AdminConfig.disableRocketsToOverworld.get()) && when (body.kind) {
             Kind.STATION -> station != null && body.parent?.let { planet -> stations.visible(player, planet).any { it.id == station } } == true
             else -> station == null
         }
         if (!valid) return false
-        if (rocket != null && route != null) rocket.fuelTank.drain((rocket.fuel - route.fuel).coerceAtLeast(0), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)
+        if (rocket != null && route != null) rocket.fuelTank.drain((rocket.fuel - route.fuel).coerceAtLeast(0), IFluidHandler.FluidAction.EXECUTE)
         offers.remove(player.uuid)
         NeoForge.EVENT_BUS.post(DestinationChosenEvent(player, holder, station))
         return true

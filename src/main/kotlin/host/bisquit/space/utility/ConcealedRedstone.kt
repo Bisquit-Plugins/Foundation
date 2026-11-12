@@ -4,6 +4,9 @@ import host.bisquit.space.core.block.FacingBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.util.RandomSource
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
@@ -13,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.BooleanProperty
+import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
@@ -80,12 +84,12 @@ class ConcealedRepeaterBlock(properties: Properties) : RepeaterBlock(properties)
 class PlayerDetectorBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.DETECTOR) {
     init { registerDefaultState(stateDefinition.any().setValue(FacingBlock.FACING, Direction.NORTH).setValue(MOON, false).setValue(DETECTED, false)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(FacingBlock.FACING, MOON, DETECTED) }
-    override fun getStateForPlacement(context: net.minecraft.world.item.context.BlockPlaceContext) = defaultBlockState().setValue(FacingBlock.FACING, context.horizontalDirection.opposite)
+    override fun getStateForPlacement(context: BlockPlaceContext) = defaultBlockState().setValue(FacingBlock.FACING, context.horizontalDirection.opposite)
     override fun isSignalSource(state: BlockState) = true
     override fun getSignal(state: BlockState, level: BlockGetter, pos: BlockPos, side: Direction) =
         if (!state.getValue(DETECTED) && (level !is Level || level.getDirectSignalTo(pos) == 0)) 15 else 0
     override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
-    override fun getDrops(state: BlockState, params: net.minecraft.world.level.storage.loot.LootParams.Builder) = emptyList<net.minecraft.world.item.ItemStack>()
+    override fun getDrops(state: BlockState, params: LootParams.Builder) = emptyList<ItemStack>()
 
     companion object {
         val MOON = BooleanProperty.create("moon")
@@ -108,7 +112,7 @@ class PlayerDetectorBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlock
             Direction.EAST -> AABB(p.x + 1.0, p.y - 6.0, p.z - 6.5, p.x + 15.0, p.y + 2.0, p.z + 7.5)
             else -> AABB(p.x - 14.0, p.y - 6.0, p.z - 6.5, p.x.toDouble(), p.y + 2.0, p.z + 7.5)
         }.inflate(hysteresis)
-        val detected = level.getEntitiesOfClass(net.minecraft.world.entity.player.Player::class.java, area).any { !it.isSpectator }
+        val detected = level.getEntitiesOfClass(Player::class.java, area).any { !it.isSpectator }
         if (blockState.getValue(PlayerDetectorBlock.DETECTED) != detected) {
             level.setBlockAndUpdate(p, blockState.setValue(PlayerDetectorBlock.DETECTED, detected))
             level.updateNeighborsAt(p, blockState.block)

@@ -20,7 +20,8 @@ internal object BeamDamage {
             override fun getName() = "Beam damage"
             override fun run(output: CachedOutput) = event.lookupProvider.thenCompose { registries ->
                 val ordinary = registries.lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.CACTUS).value()
-                DataProvider.saveStable(output, registries, DamageType.DIRECT_CODEC, DamageType("bisquitspace.laser_turret", DamageScaling.NEVER, ordinary.exhaustion()), path)
+                DataProvider.saveStable(output, registries, DamageType.DIRECT_CODEC, DamageType("bisquitspace.laser_turret", DamageScaling.NEVER,
+                    ordinary.exhaustion()), path)
             }
         })
     }

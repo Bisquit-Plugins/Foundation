@@ -54,7 +54,8 @@ data class Planet(
                 Caverns.CODEC.optionalFieldOf("caverns").forGetter { Optional.ofNullable(it.caverns) },
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("craters").forGetter { Optional.ofNullable(it.craters) },
             ).apply(i) { stone, bedrock, seaLevel, sea, biomeMap, biomes, caves, ravines, caverns, craters ->
-                Planet(stone, bedrock, seaLevel, sea.getOrNull(), biomeMap, biomes, caves.getOrNull(), ravines.getOrNull(), caverns.getOrNull(), craters.getOrNull())
+                Planet(stone, bedrock, seaLevel, sea.getOrNull(), biomeMap, biomes, caves.getOrNull(), ravines.getOrNull(), caverns.getOrNull(),
+                    craters.getOrNull())
             }
         }
 

@@ -41,7 +41,8 @@ internal object AdminCommands {
             .then(argument("body", ResourceLocationArgument.id())
                 .suggests { context, builder -> SharedSuggestionProvider.suggestResource(context.source.registryAccess().celestialBodies.keySet(), builder) }
                 .executes { teleport(it.source, ResourceLocationArgument.getId(it, "body"), it.source.playerOrException) }
-                .then(playerArgument().executes { teleport(it.source, ResourceLocationArgument.getId(it, "body"), target(it.source, StringArgumentType.getString(it, "player"))) })))
+                .then(playerArgument().executes { teleport(it.source, ResourceLocationArgument.getId(it, "body"), target(it.source,
+                    StringArgumentType.getString(it, "player"))) })))
 
         dispatcher.register(literal("gckit").requires { it.hasPermission(2) }
             .executes { kit(it.source, it.source.playerOrException) }
@@ -63,14 +64,17 @@ internal object AdminCommands {
         val miner = literal("gcastrominer").requires { it.hasPermission(2) }
         for (operation in listOf("show", "reset")) {
             miner.then(literal(operation).executes { miner(it.source, it.source.playerOrException, if (operation == "reset") 0 else null) }
-                .then(playerArgument().executes { miner(it.source, target(it.source, StringArgumentType.getString(it, "player")), if (operation == "reset") 0 else null) }))
+                .then(playerArgument().executes { miner(it.source, target(it.source, StringArgumentType.getString(it, "player")),
+                    if (operation == "reset") 0 else null) }))
         }
         miner.then(literal("set").then(argument("count", IntegerArgumentType.integer(1))
             .executes { miner(it.source, it.source.playerOrException, IntegerArgumentType.getInteger(it, "count")) }
-            .then(playerArgument().executes { miner(it.source, target(it.source, StringArgumentType.getString(it, "player")), IntegerArgumentType.getInteger(it, "count")) })))
+            .then(playerArgument().executes { miner(it.source, target(it.source, StringArgumentType.getString(it, "player")),
+                IntegerArgumentType.getInteger(it, "count")) })))
         miner.then(argument("operation", StringArgumentType.word())
             .executes { miner(it.source, it.source.playerOrException, legacyCount(StringArgumentType.getString(it, "operation"))) }
-            .then(playerArgument().executes { miner(it.source, target(it.source, StringArgumentType.getString(it, "player")), legacyCount(StringArgumentType.getString(it, "operation"))) }))
+            .then(playerArgument().executes { miner(it.source, target(it.source, StringArgumentType.getString(it, "player")),
+                legacyCount(StringArgumentType.getString(it, "operation"))) }))
         dispatcher.register(miner)
     }
 
@@ -132,7 +136,8 @@ internal object AdminCommands {
 
     private fun houston(source: CommandSourceStack, player: ServerPlayer, confirm: Boolean): Int {
         if (confirm) {
-            if (!player.isCreative && (AdminConfig.challengeMode.get() || player.level().dimension() == Level.OVERWORLD || player.level().celestialBody == null)) {
+            if (!player.isCreative && (AdminConfig.challengeMode.get() || player.level().dimension() == Level.OVERWORLD || player.level()
+                .celestialBody == null)) {
                 source.sendFailure(Component.translatable("commands.gchouston.fail"))
                 return 0
             }
@@ -140,7 +145,8 @@ internal object AdminCommands {
             val until = confirmation.remove(player.uuid)
             if (until == null || now > until) {
                 confirmation[player.uuid] = now + 250
-                source.sendSuccess({ Component.translatable("commands.gchouston.confirm.1").append(" ").append(Component.translatable("commands.gchouston.confirm.2")) }, false)
+                source.sendSuccess({ Component.translatable("commands.gchouston.confirm.1").append(" ")
+                    .append(Component.translatable("commands.gchouston.confirm.2")) }, false)
                 return 0
             }
         }

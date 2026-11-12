@@ -58,7 +58,7 @@ data class WorkbenchInput(val page: ResourceLocation, val stacks: List<ItemStack
     override fun size() = stacks.size
 }
 
-/** Slot numbers are the original workbench matrix numbers, starting at one. Unspecified slots must be empty. */
+/** Slot numbers are the workbench matrix numbers, starting at one. Unspecified slots must be empty. */
 class NasaWorkbenchRecipe(val page: ResourceLocation, val inputs: Map<Int, Ingredient>, result: ItemStack) :
     MachineRecipe<WorkbenchInput>(result) {
     init {

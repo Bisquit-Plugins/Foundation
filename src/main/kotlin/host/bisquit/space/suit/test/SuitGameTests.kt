@@ -16,17 +16,20 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EquipmentSlot
+import net.minecraft.world.entity.animal.Cow
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
@@ -51,10 +54,12 @@ object SuitGameTests {
         val storage = requireNotNull(stack.getCapability(Capabilities.EnergyStorage.ITEM))
         helper.assertTrue(storage.maxEnergyStored == gj(capacity), "$id must store $capacity gJ")
         helper.assertTrue(!stack.isDamageableItem, "Battery charge must not use durability")
-        helper.assertTrue(storage.receiveEnergy(Int.MAX_VALUE, true) == gj(200) && storage.energyStored == 0, "Simulation must respect the old transfer rate without changing charge")
+        helper.assertTrue(storage.receiveEnergy(Int.MAX_VALUE, true) == gj(200) && storage.energyStored == 0,
+            "Simulation must respect the old transfer rate without changing charge")
         repeat(capacity / 200 + 1) { storage.receiveEnergy(Int.MAX_VALUE, false) }
         helper.assertTrue(storage.energyStored == gj(capacity), "The battery must charge to capacity")
-        helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, true) == gj(200) && storage.energyStored == gj(capacity), "Simulated extraction must preserve charge")
+        helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, true) == gj(200) && storage.energyStored == gj(capacity),
+            "Simulated extraction must preserve charge")
         repeat(capacity / 200 + 1) { storage.extractEnergy(Int.MAX_VALUE, false) }
         helper.assertTrue(storage.energyStored == 0 && storage.extractEnergy(1, false) == 0, "The battery must discharge without going below zero")
         helper.succeed()
@@ -79,11 +84,13 @@ object SuitGameTests {
     @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
     fun conflictingAndWrongSlotModulesCannotRun(helper: GameTestHelper) {
         val helmet = module("space_suit_head", "sensor", "nightvision", "speed")
-        helper.assertTrue(modules(helmet).count { it == SuitModule.SENSOR || it == SuitModule.NIGHTVISION } == 1, "Conflicting vision modules must not both be active")
+        helper.assertTrue(modules(helmet).count { it == SuitModule.SENSOR || it == SuitModule.NIGHTVISION } == 1,
+            "Conflicting vision modules must not both be active")
         helper.assertFalse(SuitModule.SPEED in modules(helmet), "Leg modules must never run in a helmet")
         val expanded = module("space_suit_chest", "energy", "protection")
         helper.assertTrue(modules(expanded).size == 1, "Energy and protection must conflict")
-        helper.assertTrue(requireNotNull(expanded.getCapability(Capabilities.EnergyStorage.ITEM)).maxEnergyStored == gj(180000), "The energy module must expand heavy suit capacity")
+        helper.assertTrue(requireNotNull(expanded.getCapability(Capabilities.EnergyStorage.ITEM)).maxEnergyStored == gj(180000),
+            "The energy module must expand heavy suit capacity")
         helper.succeed()
     }
 
@@ -175,7 +182,7 @@ object SuitGameTests {
         val player = player(helper)
         val cage = stack("animal_cage")
         val animal = helper.spawnWithNoFreeWill(EntityType.COW, BlockPos(6, 2, 6))
-        animal.customName = net.minecraft.network.chat.Component.literal("Passenger")
+        animal.customName = Component.literal("Passenger")
         player.setItemInHand(InteractionHand.MAIN_HAND, cage)
         cage.item.interactLivingEntity(cage, player, animal, InteractionHand.MAIN_HAND)
         helper.assertTrue(animal.isRemoved && data(cage).contains("entityData"), "The cage must capture the animal's data")
@@ -183,7 +190,7 @@ object SuitGameTests {
         cage.item.useOn(UseOnContext(player, InteractionHand.MAIN_HAND, BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false)))
         helper.assertFalse(data(cage).contains("entityData"), "Releasing the cow must empty the cage")
         helper.assertTrue(data(cage).getInt("destroyedLvl") == 1, "Releasing must use one of three cage uses")
-        val released = helper.level.getEntitiesOfClass(net.minecraft.world.entity.animal.Cow::class.java, net.minecraft.world.phys.AABB(pos.above()))
+        val released = helper.level.getEntitiesOfClass(Cow::class.java, AABB(pos.above()))
         helper.assertTrue(released.any { it.customName?.string == "Passenger" }, "The released cow must preserve its name")
         helper.succeed()
     }

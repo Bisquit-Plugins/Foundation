@@ -1,6 +1,7 @@
 package host.bisquit.space.refining
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.gui
 import host.bisquit.space.machine.inputSlot
@@ -8,7 +9,6 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Items
@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.Fluids
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
-class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.TERRAFORMER.get(), pos, state, if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 60 else 30) {
+class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.TERRAFORMER.get(), pos, state, if (AdminConfig.hardMode.get()) 60 else 30) {
     override val energyInput = Face.LEFT
     override val batterySlot = 1
     override val fluidTank = tank(2000) { it.fluid.isSame(Fluids.WATER) }
@@ -111,7 +111,8 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         val doTrees = !treesDisabled && first(6..9) != null
         val center = worldPosition.center
         for (pos in BlockPos.betweenClosed(worldPosition.offset(-extent, -extent, -extent), worldPosition.offset(extent - 1, extent - 1, extent - 1))) {
-            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || center.distanceToSqr(pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble()) >= radius * radius) continue
+            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || center.distanceToSqr(pos.x.toDouble(), pos.y.toDouble(),
+                pos.z.toDouble()) >= radius * radius) continue
             if (doGrass && terraformable(world, pos)) terrain += pos.immutable()
             else if (doTrees && world.getBlockState(pos).`is`(Blocks.GRASS_BLOCK) && world.getBlockState(pos.above()).isAir) grass += pos.immutable()
         }
@@ -121,7 +122,8 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         val pos = grass.removeAt(world.random.nextInt(grass.size)).above()
         if (!world.hasChunkAt(pos)) return
         val available = (6..9).filter { !inventory[it].isEmpty }
-        if (available.isEmpty() || grownTrees.any { it.distSqr(pos) < 9 } || !world.getBlockState(pos).isAir || !world.getBlockState(pos.below()).`is`(Blocks.GRASS_BLOCK)) return
+        if (available.isEmpty() || grownTrees.any { it.distSqr(pos) < 9 } || !world.getBlockState(pos).isAir || !world.getBlockState(pos.below())
+            .`is`(Blocks.GRASS_BLOCK)) return
         val slot = available[world.random.nextInt(available.size)]
         val block = (inventory[slot].item as? BlockItem)?.block ?: return
         world.setBlockAndUpdate(pos, block.defaultBlockState())

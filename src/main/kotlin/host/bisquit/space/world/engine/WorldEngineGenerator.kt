@@ -21,8 +21,8 @@ import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.structure.StructureSet
-import java.util.concurrent.CompletableFuture
 import java.util.EnumSet
+import java.util.concurrent.CompletableFuture
 
 /**
  * The `bisquitspace:world_engine` chunk generator: a [Planet]'s height-field terrain, decorated afterwards by
@@ -79,7 +79,8 @@ class WorldEngineGenerator private constructor(val planet: Holder<Planet>, priva
         })
     }
 
-    override fun applyCarvers(region: WorldGenRegion, seed: Long, randomState: RandomState, biomeManager: BiomeManager, structures: StructureManager, chunk: ChunkAccess, step: GenerationStep.Carving) {}
+    override fun applyCarvers(region: WorldGenRegion, seed: Long, randomState: RandomState, biomeManager: BiomeManager, structures: StructureManager,
+        chunk: ChunkAccess, step: GenerationStep.Carving) {}
 
     override fun buildSurface(region: WorldGenRegion, structures: StructureManager, randomState: RandomState, chunk: ChunkAccess) {}
 

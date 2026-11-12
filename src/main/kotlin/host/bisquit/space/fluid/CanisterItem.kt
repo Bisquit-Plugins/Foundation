@@ -4,14 +4,14 @@ import host.bisquit.space.BisquitSpace
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
-import net.minecraft.world.item.Item
-import net.minecraft.world.item.ItemStack
 import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResultHolder
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
@@ -33,7 +33,8 @@ class CanisterItem(val fluid: SpaceFluids.Entry, properties: Properties) : Item(
     override fun getBarColor(stack: ItemStack) = 0x3BB5E8
     override fun hasCraftingRemainingItem(stack: ItemStack) = true
     override fun getCraftingRemainingItem(stack: ItemStack) = emptyCanister()
-    override fun getName(stack: ItemStack): Component = if (fillFraction(stack) == 0f) Component.translatable("item.bisquitspace.empty_canister") else super.getName(stack)
+    override fun getName(stack: ItemStack): Component =
+        if (fillFraction(stack) == 0f) Component.translatable("item.bisquitspace.empty_canister") else super.getName(stack)
 
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
         val stack = player.getItemInHand(hand)
@@ -41,7 +42,8 @@ class CanisterItem(val fluid: SpaceFluids.Entry, properties: Properties) : Item(
         val handler = Handler(stack)
         if (handler.drain(125, FluidAction.SIMULATE).amount != 125) return InteractionResultHolder.pass(stack)
         val hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY)
-        if (hit.type != HitResult.Type.BLOCK || !level.mayInteract(player, hit.blockPos) || !player.mayUseItemAt(hit.blockPos, hit.direction, stack)) return InteractionResultHolder.pass(stack)
+        if (hit.type != HitResult.Type.BLOCK || !level.mayInteract(player, hit.blockPos) || !player.mayUseItemAt(hit.blockPos, hit.direction,
+            stack)) return InteractionResultHolder.pass(stack)
         val frozen = when (level.getBlockState(hit.blockPos).block) {
             Blocks.WATER -> Blocks.ICE
             Blocks.LAVA -> Blocks.OBSIDIAN

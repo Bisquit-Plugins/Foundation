@@ -5,10 +5,11 @@ import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
-import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache
+import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
@@ -79,7 +80,7 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         sentFraction = fraction
         renderFluid = visual
         renderFraction = fraction.coerceIn(0f, 1f)
-        PacketDistributor.sendToPlayersTrackingChunk(world, net.minecraft.world.level.ChunkPos(blockPos),
+        PacketDistributor.sendToPlayersTrackingChunk(world, ChunkPos(blockPos),
             FluidContentsPayload(blockPos, visual, renderFraction))
     }
 

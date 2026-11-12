@@ -2,16 +2,16 @@ package host.bisquit.space.utility
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.machine.MachineMenu
+import host.bisquit.space.utility.client.PainterColors
 import io.netty.buffer.ByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.player.Player
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.network.PacketDistributor
-import host.bisquit.space.utility.client.PainterColors
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 
 data class PainterButtonPayload(val button: Int) : CustomPacketPayload {
     override fun type() = TYPE

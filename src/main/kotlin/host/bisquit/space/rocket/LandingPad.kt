@@ -25,8 +25,8 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import kotlin.math.abs
 
@@ -80,7 +80,7 @@ enum class PadKind(val radius: Int, private val singleId: String, private val fu
 class LandingPadBlock(val kind: PadKind, properties: Properties) : Block(properties) {
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = PadKind.shape()
 
-    /** As in 1.12: no stacking, and no more than one square's width of pads in a row. */
+    /** No stacking, and no more than one square's width of pads in a row. */
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState? {
         val level = context.level
         val pos = context.clickedPos

@@ -1,17 +1,46 @@
 package host.bisquit.space.content.core.blocks
 
 import host.bisquit.space.core.block.FacingBlock
-import host.bisquit.space.core.registry.ContentModule
 import host.bisquit.space.core.registry.Tab
+import host.bisquit.space.crafting.Fabricators
+import host.bisquit.space.crafting.WorkbenchBlock
+import host.bisquit.space.display.DisplayBlock
+import host.bisquit.space.dungeon.DungeonChestBlock
+import host.bisquit.space.dungeon.DungeonTier
 import host.bisquit.space.energy.wire.WireBlock
 import host.bisquit.space.energy.wire.WireTier
+import host.bisquit.space.fixture.DishBlock
+import host.bisquit.space.fixture.EnclosedWireBlock
+import host.bisquit.space.fixture.FixtureMachines
+import host.bisquit.space.fluid.pipe.FluidPipeBlock
+import host.bisquit.space.fluid.tank.FluidTankBlock
+import host.bisquit.space.logistics.LogisticsMachines
 import host.bisquit.space.machine.MachineBlock
 import host.bisquit.space.machine.compressor.Compressors
 import host.bisquit.space.machine.furnace.Furnaces
 import host.bisquit.space.machine.generator.Generators
 import host.bisquit.space.machine.storage.EnergyStorageBlock
 import host.bisquit.space.machine.storage.EnergyStorageMachines
-import net.minecraft.world.level.block.Block
+import host.bisquit.space.oxygen.AirLockControllerBlock
+import host.bisquit.space.oxygen.AirLockFrameBlock
+import host.bisquit.space.oxygen.OxygenDetectorBlock
+import host.bisquit.space.oxygen.OxygenMachines
+import host.bisquit.space.oxygen.OxygenStorageBlock
+import host.bisquit.space.power.PowerBlock
+import host.bisquit.space.power.PowerKind
+import host.bisquit.space.refining.ProcessingBlock
+import host.bisquit.space.refining.RefiningMachines
+import host.bisquit.space.rocket.LandingPadBlock
+import host.bisquit.space.rocket.PadKind
+import host.bisquit.space.utility.ArcLampBlock
+import host.bisquit.space.utility.EmergencyPostBlock
+import host.bisquit.space.utility.HydraulicPlatformBlock
+import host.bisquit.space.utility.MagneticCraftingBlock
+import host.bisquit.space.utility.TelemetryBlock
+import host.bisquit.space.utility.UtilityMachines
+import host.bisquit.space.vehicle.BuggyFuelingPad
+import host.bisquit.space.world.travel.ParachestBlock
+import host.bisquit.space.world.zerog.SpinThrusterBlock
 import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
@@ -36,63 +65,70 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
     val ENERGY_STORAGE_CLUSTER = spaceBlock("energy_storage_cluster", Tab.MACHINES) { EnergyStorageBlock(machine(), EnergyStorageMachines.CLUSTER) }.pickaxe()
     val ELECTRIC_ARC_FURNACE = spaceBlock("electric_arc_furnace", Tab.MACHINES) { MachineBlock(machine(), Furnaces.ARC_FURNACE) }.pickaxe()
     val ELECTRIC_COMPRESSOR = spaceBlock("electric_compressor", Tab.MACHINES) { MachineBlock(machine(), Compressors.ELECTRIC_COMPRESSOR) }.pickaxe()
-    val CIRCUIT_FABRICATOR = spaceBlock("circuit_fabricator", Tab.MACHINES) { MachineBlock(machine(), host.bisquit.space.crafting.Fabricators.BASIC) }.pickaxe()
-    val OXYGEN_STORAGE_MODULE = spaceBlock("oxygen_storage_module", Tab.MACHINES) { host.bisquit.space.oxygen.OxygenStorageBlock(machine(), host.bisquit.space.oxygen.OxygenMachines.STORAGE) }.pickaxe()
-    val DECONSTRUCTOR = spaceBlock("deconstructor", Tab.MACHINES) { MachineBlock(machine(), host.bisquit.space.utility.UtilityMachines.DECONSTRUCTOR) }.pickaxe()
-    val CHROMATIC_APPLICATOR = spaceBlock("chromatic_applicator", Tab.MACHINES) { MachineBlock(machine(), host.bisquit.space.utility.UtilityMachines.PAINTER) }.pickaxe()
-    val ADVANCED_COMPRESSOR = spaceBlock("advanced_compressor", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(metal(1f, 1f), host.bisquit.space.fixture.FixtureMachines.COMPRESSOR) }.pickaxe()
+    val CIRCUIT_FABRICATOR = spaceBlock("circuit_fabricator", Tab.MACHINES) { MachineBlock(machine(), Fabricators.BASIC) }.pickaxe()
+    val OXYGEN_STORAGE_MODULE = spaceBlock("oxygen_storage_module", Tab.MACHINES) { OxygenStorageBlock(machine(), OxygenMachines.STORAGE) }.pickaxe()
+    val DECONSTRUCTOR = spaceBlock("deconstructor", Tab.MACHINES) { MachineBlock(machine(), UtilityMachines.DECONSTRUCTOR) }.pickaxe()
+    val CHROMATIC_APPLICATOR = spaceBlock("chromatic_applicator", Tab.MACHINES) { MachineBlock(machine(), UtilityMachines.PAINTER) }.pickaxe()
+    val ADVANCED_COMPRESSOR = spaceBlock("advanced_compressor", Tab.MACHINES) { MachineBlock(metal(1f, 1f), FixtureMachines.COMPRESSOR) }.pickaxe()
 
-    val OXYGEN_DISTRIBUTOR = spaceBlock("oxygen_distributor", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL).noOcclusion(), host.bisquit.space.oxygen.OxygenMachines.DISTRIBUTOR) }.pickaxe()
-    val OXYGEN_COLLECTOR = spaceBlock("oxygen_collector", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), host.bisquit.space.oxygen.OxygenMachines.COLLECTOR) }.pickaxe()
-    val OXYGEN_COMPRESSOR = spaceBlock("oxygen_compressor", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), host.bisquit.space.oxygen.OxygenMachines.COMPRESSOR) }.pickaxe()
-    val OXYGEN_DECOMPRESSOR = spaceBlock("oxygen_decompressor", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), host.bisquit.space.oxygen.OxygenMachines.DECOMPRESSOR) }.pickaxe()
-    val OXYGEN_SEALER = spaceBlock("oxygen_sealer", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), host.bisquit.space.oxygen.OxygenMachines.SEALER) }.pickaxe()
-    val REFINERY = spaceBlock("refinery", Tab.MACHINES) { host.bisquit.space.refining.ProcessingBlock(rock(1f, 1f).sound(SoundType.METAL), host.bisquit.space.refining.RefiningMachines.REFINERY, refinery = true) }.pickaxe()
-    val FUEL_LOADER = spaceBlock("fuel_loader", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), host.bisquit.space.refining.RefiningMachines.FUEL_LOADER) }.pickaxe()
-    val CARGO_LOADER = spaceBlock("cargo_loader", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), host.bisquit.space.logistics.LogisticsMachines.LOADER) }.pickaxe()
-    val CARGO_UNLOADER = spaceBlock("cargo_unloader", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), host.bisquit.space.logistics.LogisticsMachines.UNLOADER) }.pickaxe()
-    val BASIC_SOLAR_PANEL = spaceBlock("basic_solar_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(metal(1f, 1f).noOcclusion(), host.bisquit.space.power.PowerKind.BASIC_SOLAR) }.pickaxe()
-    val ADVANCED_SOLAR_PANEL = spaceBlock("advanced_solar_panel", Tab.MACHINES) { host.bisquit.space.power.PowerBlock(metal(1f, 1f).noOcclusion(), host.bisquit.space.power.PowerKind.ADVANCED_SOLAR) }.pickaxe()
-    val COMPACT_NASA_WORKBENCH = spaceBlock("compact_nasa_workbench", Tab.MACHINES) { host.bisquit.space.crafting.WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(), compact = true) }.pickaxe()
+    val OXYGEN_DISTRIBUTOR = spaceBlock("oxygen_distributor", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL).noOcclusion(),
+        OxygenMachines.DISTRIBUTOR) }.pickaxe()
+    val OXYGEN_COLLECTOR = spaceBlock("oxygen_collector", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL),
+        OxygenMachines.COLLECTOR) }.pickaxe()
+    val OXYGEN_COMPRESSOR = spaceBlock("oxygen_compressor", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL),
+        OxygenMachines.COMPRESSOR) }.pickaxe()
+    val OXYGEN_DECOMPRESSOR = spaceBlock("oxygen_decompressor", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL),
+        OxygenMachines.DECOMPRESSOR) }.pickaxe()
+    val OXYGEN_SEALER = spaceBlock("oxygen_sealer", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), OxygenMachines.SEALER) }.pickaxe()
+    val REFINERY = spaceBlock("refinery", Tab.MACHINES) { ProcessingBlock(rock(1f, 1f).sound(SoundType.METAL), RefiningMachines.REFINERY,
+        refinery = true) }.pickaxe()
+    val FUEL_LOADER = spaceBlock("fuel_loader", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), RefiningMachines.FUEL_LOADER) }.pickaxe()
+    val CARGO_LOADER = spaceBlock("cargo_loader", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), LogisticsMachines.LOADER) }.pickaxe()
+    val CARGO_UNLOADER = spaceBlock("cargo_unloader", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), LogisticsMachines.UNLOADER) }.pickaxe()
+    val BASIC_SOLAR_PANEL = spaceBlock("basic_solar_panel", Tab.MACHINES) { PowerBlock(metal(1f, 1f).noOcclusion(), PowerKind.BASIC_SOLAR) }.pickaxe()
+    val ADVANCED_SOLAR_PANEL = spaceBlock("advanced_solar_panel", Tab.MACHINES) { PowerBlock(metal(1f, 1f).noOcclusion(), PowerKind.ADVANCED_SOLAR) }.pickaxe()
+    val COMPACT_NASA_WORKBENCH = spaceBlock("compact_nasa_workbench", Tab.MACHINES) { WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(),
+        compact = true) }.pickaxe()
 
-    val PARACHEST = spaceBlock("parachest", Tab.MACHINES) { host.bisquit.space.world.travel.ParachestBlock(Properties.of().mapColor(MapColor.WOOD).strength(3f).sound(SoundType.WOOD).noOcclusion()) }.axe()
+    val PARACHEST = spaceBlock("parachest",
+        Tab.MACHINES) { ParachestBlock(Properties.of().mapColor(MapColor.WOOD).strength(3f).sound(SoundType.WOOD).noOcclusion()) }.axe()
     val TIER_1_TREASURE_CHEST = spaceBlock("tier_1_treasure_chest", Tab.MACHINES) {
-        host.bisquit.space.dungeon.DungeonChestBlock(host.bisquit.space.dungeon.DungeonTier.MOON)
+        DungeonChestBlock(DungeonTier.MOON)
     }.pickaxe()
 
-    val OXYGEN_DETECTOR = spaceBlock("oxygen_detector", Tab.MACHINES) { host.bisquit.space.oxygen.OxygenDetectorBlock(metal(1f, 1f)) }.pickaxe()
-    val COMMUNICATIONS_DISH = spaceBlock("communications_dish", Tab.MACHINES) { host.bisquit.space.fixture.DishBlock(metal(1f, 1f).noOcclusion()) }.pickaxe()
-    val TELEMETRY_UNIT = spaceBlock("telemetry_unit", Tab.MACHINES) { host.bisquit.space.utility.TelemetryBlock(metal(1f, 1f)) }.pickaxe()
+    val OXYGEN_DETECTOR = spaceBlock("oxygen_detector", Tab.MACHINES) { OxygenDetectorBlock(metal(1f, 1f)) }.pickaxe()
+    val COMMUNICATIONS_DISH = spaceBlock("communications_dish", Tab.MACHINES) { DishBlock(metal(1f, 1f).noOcclusion()) }.pickaxe()
+    val TELEMETRY_UNIT = spaceBlock("telemetry_unit", Tab.MACHINES) { TelemetryBlock(metal(1f, 1f)) }.pickaxe()
     val DISPLAY_SCREEN = spaceBlock("display_screen", Tab.MACHINES) {
-        host.bisquit.space.display.DisplayBlock(Properties.of().strength(0.1f).sound(SoundType.GLASS).noOcclusion())
+        DisplayBlock(Properties.of().strength(0.1f).sound(SoundType.GLASS).noOcclusion())
     }
     val SPIN_THRUSTER = spaceBlock("spin_thruster", Tab.MACHINES) {
-        host.bisquit.space.world.zerog.SpinThrusterBlock(Properties.of().strength(0.1f).sound(SoundType.METAL).noOcclusion())
+        SpinThrusterBlock(Properties.of().strength(0.1f).sound(SoundType.METAL).noOcclusion())
     }
-    val NASA_WORKBENCH = spaceBlock("nasa_workbench", Tab.MACHINES) { host.bisquit.space.crafting.WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(), compact = false) }.pickaxe()
-    val MAGNETIC_CRAFTING_TABLE = spaceBlock("magnetic_crafting_table", Tab.MACHINES) { host.bisquit.space.utility.MagneticCraftingBlock(metal(0.6f, 0.6f)) }.pickaxe()
+    val NASA_WORKBENCH = spaceBlock("nasa_workbench", Tab.MACHINES) { WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(), compact = false) }.pickaxe()
+    val MAGNETIC_CRAFTING_TABLE = spaceBlock("magnetic_crafting_table", Tab.MACHINES) { MagneticCraftingBlock(metal(0.6f, 0.6f)) }.pickaxe()
     val FLUID_TANK = spaceBlock("fluid_tank", Tab.MACHINES) {
-        host.bisquit.space.fluid.tank.FluidTankBlock(Properties.of().strength(3f, 4.8f).sound(SoundType.GLASS).noOcclusion())
+        FluidTankBlock(Properties.of().strength(3f, 4.8f).sound(SoundType.GLASS).noOcclusion())
     }
-    val LANDING_PAD = spaceBlock("landing_pad", Tab.MACHINES) { host.bisquit.space.rocket.LandingPadBlock(host.bisquit.space.rocket.PadKind.STANDARD, metal(1f, 6f)) }.pickaxe()
+    val LANDING_PAD = spaceBlock("landing_pad", Tab.MACHINES) { LandingPadBlock(PadKind.STANDARD, metal(1f, 6f)) }.pickaxe()
     val BUGGY_FUELING_PAD = spaceBlock("buggy_fueling_pad", Tab.MACHINES) {
-        host.bisquit.space.vehicle.BuggyFuelingPad(metal(1f, 6f))
+        BuggyFuelingPad(metal(1f, 6f))
     }.pickaxe()
-    val AIR_LOCK_FRAME = spaceBlock("air_lock_frame", Tab.MACHINES) { host.bisquit.space.oxygen.AirLockFrameBlock(rock(1f, 1f).sound(SoundType.METAL)) }.pickaxe()
-    val AIR_LOCK_CONTROLLER = spaceBlock("air_lock_controller", Tab.MACHINES) { host.bisquit.space.oxygen.AirLockControllerBlock(rock(1f, 1f).sound(SoundType.METAL)) }.pickaxe()
-    val EMERGENCY_POST = spaceBlock("emergency_post", Tab.MACHINES) { host.bisquit.space.utility.EmergencyPostBlock(metal(4f, 42f).lightLevel { 15 }.noOcclusion()) }.pickaxe()
-    val HYDRAULIC_PLATFORM = spaceBlock("hydraulic_platform", Tab.MACHINES) { host.bisquit.space.utility.HydraulicPlatformBlock(metal(1f, 6f).noOcclusion()) }.pickaxe()
+    val AIR_LOCK_FRAME = spaceBlock("air_lock_frame", Tab.MACHINES) { AirLockFrameBlock(rock(1f, 1f).sound(SoundType.METAL)) }.pickaxe()
+    val AIR_LOCK_CONTROLLER = spaceBlock("air_lock_controller", Tab.MACHINES) { AirLockControllerBlock(rock(1f, 1f).sound(SoundType.METAL)) }.pickaxe()
+    val EMERGENCY_POST = spaceBlock("emergency_post", Tab.MACHINES) { EmergencyPostBlock(metal(4f, 42f).lightLevel { 15 }.noOcclusion()) }.pickaxe()
+    val HYDRAULIC_PLATFORM = spaceBlock("hydraulic_platform", Tab.MACHINES) { HydraulicPlatformBlock(metal(1f, 6f).noOcclusion()) }.pickaxe()
     val ARC_LAMP = spaceBlock("arc_lamp", Tab.MACHINES) {
-        host.bisquit.space.utility.ArcLampBlock(Properties.of().strength(0.1f).sound(SoundType.METAL).lightLevel { if (it.getValue(host.bisquit.space.utility.ArcLampBlock.POWERED)) 0 else 13 }.noOcclusion())
+        ArcLampBlock(Properties.of().strength(0.1f).sound(SoundType.METAL).lightLevel { if (it.getValue(ArcLampBlock.POWERED)) 0 else 13 }.noOcclusion())
     }
 
     val ALUMINUM_WIRE = spaceBlock("aluminum_wire", Tab.MACHINES) { WireBlock(WireTier.ALUMINUM, false, wire()) }
     val HEAVY_ALUMINUM_WIRE = spaceBlock("heavy_aluminum_wire", Tab.MACHINES) { WireBlock(WireTier.HEAVY, false, wire()) }
     val SWITCHABLE_ALUMINUM_WIRE = spaceBlock("switchable_aluminum_wire", Tab.MACHINES) { WireBlock(WireTier.ALUMINUM, true, wire()) }
     val SWITCHABLE_HEAVY_ALUMINUM_WIRE = spaceBlock("switchable_heavy_aluminum_wire", Tab.MACHINES) { WireBlock(WireTier.HEAVY, true, wire()) }
-    val FLUID_PIPE = spaceBlock("fluid_pipe", Tab.MACHINES) { host.bisquit.space.fluid.pipe.FluidPipeBlock(fluidPipe()) }
+    val FLUID_PIPE = spaceBlock("fluid_pipe", Tab.MACHINES) { FluidPipeBlock(fluidPipe()) }
 
-    val SEALABLE_ALUMINUM_WIRE = spaceBlock("sealable_aluminum_wire", Tab.MACHINES) { host.bisquit.space.fixture.EnclosedWireBlock(host.bisquit.space.energy.wire.WireTier.ALUMINUM, sealable()) }
-    val SEALABLE_HEAVY_ALUMINUM_WIRE = spaceBlock("sealable_heavy_aluminum_wire", Tab.MACHINES) { host.bisquit.space.fixture.EnclosedWireBlock(host.bisquit.space.energy.wire.WireTier.HEAVY, sealable()) }
-    val SEALABLE_FLUID_PIPE = spaceBlock("sealable_fluid_pipe", Tab.MACHINES) { host.bisquit.space.fluid.pipe.FluidPipeBlock(sealable(), enclosed = true) }
+    val SEALABLE_ALUMINUM_WIRE = spaceBlock("sealable_aluminum_wire", Tab.MACHINES) { EnclosedWireBlock(WireTier.ALUMINUM, sealable()) }
+    val SEALABLE_HEAVY_ALUMINUM_WIRE = spaceBlock("sealable_heavy_aluminum_wire", Tab.MACHINES) { EnclosedWireBlock(WireTier.HEAVY, sealable()) }
+    val SEALABLE_FLUID_PIPE = spaceBlock("sealable_fluid_pipe", Tab.MACHINES) { FluidPipeBlock(sealable(), enclosed = true) }
 }

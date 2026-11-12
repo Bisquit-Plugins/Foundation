@@ -21,6 +21,7 @@ import net.minecraft.world.entity.animal.Wolf
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
+import kotlin.math.abs
 
 class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, level), Breathless {
     val gear = AstroWolfInventory().apply { addListener { syncGear() } }
@@ -53,7 +54,7 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
 
     internal fun tickSpaceGear(environment: Environment?, breathable: Boolean) {
         if (environment == null) return
-        if (tickCount % 20 == 0 && kotlin.math.abs(environment.thermalModifier(level())) >= 1f && thermalSuit.isEmpty) {
+        if (tickCount % 20 == 0 && abs(environment.thermalModifier(level())) >= 1f && thermalSuit.isEmpty) {
             hurt(damageSources().source(HazardDamage.THERMAL), 0.2f)
         }
         if (tickCount % 40 == 0 && !breathable && canBreatheWithoutOxygen) {

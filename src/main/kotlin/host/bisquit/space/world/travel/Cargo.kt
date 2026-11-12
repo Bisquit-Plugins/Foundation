@@ -20,7 +20,7 @@ import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.FluidUtil
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank
 
-/** What a rocket hands back where it lands, in 1.12's order: its cargo, the pads it launched from, the rocket itself; and its fuel in mB. */
+/** What a rocket hands back where it lands, in order: its cargo, the pads it launched from, the rocket itself; and its fuel in mB. */
 data class RocketCargo(val items: List<ItemStack>, val fuel: Int) {
     companion object {
         fun of(rocket: RocketEntity) =
@@ -37,7 +37,6 @@ class CargoHold(private val changed: () -> Unit = {}, private val viewers: (Int)
         private set
     val fuel = FluidTank(CAPACITY)
 
-    /** The fuel level, for menus. */
     val fuelData = object : ContainerData {
         override fun get(index: Int) = fuel.fluidAmount
         override fun set(index: Int, value: Int) {}
@@ -56,7 +55,7 @@ class CargoHold(private val changed: () -> Unit = {}, private val viewers: (Int)
         fuel.fluid = other.fuel.fluid.copyWithAmount(other.fuel.fluidAmount.coerceAtMost(CAPACITY))
     }
 
-    /** Fills a fuel canister in the last slot from the tank, as 1.12 did every tick. */
+    /** Fills a fuel canister in the last slot from the tank every tick. */
     fun fillCanister() {
         val slot = items.containerSize - 1
         val canister = items.getItem(slot)
@@ -94,7 +93,7 @@ class CargoHold(private val changed: () -> Unit = {}, private val viewers: (Int)
     }
 }
 
-/** 1.12's parachest screen: cargo rows, the launch pad and rocket slots, the fuel canister slot and the fuel gauge. */
+/** Parachest screen: cargo rows, the launch pad and rocket slots, the fuel canister slot and the fuel gauge. */
 class CargoMenu(
     id: Int,
     inventory: Inventory,

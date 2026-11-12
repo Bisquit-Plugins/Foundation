@@ -15,12 +15,12 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.RandomSource
-import net.minecraft.world.entity.Entity
-import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.player.Player
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
@@ -102,7 +102,8 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
         }
         if (entry.effect !in listOf(FluidEffect.OIL, FluidEffect.SLUDGE, FluidEffect.ACID)) return
         if (random.nextInt(1200) == 0) {
-            level.playLocalSound(pos, SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS, random.nextFloat() * 0.25f + 0.75f, 0.00001f + random.nextFloat() * 0.5f, false)
+            level.playLocalSound(pos, SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS, random.nextFloat() * 0.25f + 0.75f,
+                0.00001f + random.nextFloat() * 0.5f, false)
         }
     }
 

@@ -77,7 +77,8 @@ abstract class FluidMachine(type: BlockEntityType<*>, pos: BlockPos, state: Bloc
         })
 }
 
-internal fun fluidContainer(accepts: (FluidStack) -> Boolean, output: Boolean = false, valve: Boolean = false, automationAccepts: (FluidStack) -> Boolean = accepts) = MachineSlot(
+internal fun fluidContainer(accepts: (FluidStack) -> Boolean, output: Boolean = false, valve: Boolean = false,
+    automationAccepts: (FluidStack) -> Boolean = accepts) = MachineSlot(
     mayPlace = { stack ->
         if (valve && isValve(stack)) true else {
             val handler = stack.getCapability(Capabilities.FluidHandler.ITEM)

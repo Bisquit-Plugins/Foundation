@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.space.machine.MachineFamily
 import host.bisquit.space.machine.MachineRecipe
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
@@ -49,7 +50,7 @@ class GeneratorFuelRecipe(val fuel: FluidStack, val gas: Boolean, val duration: 
     }
 }
 
-/** The old extractor maps blocks, including every metadata variant, to a renewable fluid source. */
+/** The extractor maps blocks to a renewable fluid source. */
 class LiquidExtractingRecipe(val blocks: List<Block>, val fluid: FluidStack) :
     MachineRecipe<FluidMachineInput>(ItemStack.EMPTY) {
     override fun matches(input: FluidMachineInput, level: Level) = input.block?.block in blocks
@@ -64,7 +65,7 @@ class LiquidExtractingRecipe(val blocks: List<Block>, val fluid: FluidStack) :
             ).apply(i, ::LiquidExtractingRecipe)
         }
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, LiquidExtractingRecipe> = StreamCodec.composite(
-            ByteBufCodecs.registry(net.minecraft.core.registries.Registries.BLOCK).apply(ByteBufCodecs.list()), LiquidExtractingRecipe::blocks,
+            ByteBufCodecs.registry(Registries.BLOCK).apply(ByteBufCodecs.list()), LiquidExtractingRecipe::blocks,
             FluidStack.STREAM_CODEC, LiquidExtractingRecipe::fluid,
             ::LiquidExtractingRecipe,
         )

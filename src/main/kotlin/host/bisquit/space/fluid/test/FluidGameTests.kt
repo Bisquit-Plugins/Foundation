@@ -3,21 +3,23 @@ package host.bisquit.space.fluid.test
 import com.google.gson.JsonParser
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.fluid.CanisterItem
-import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.fluid.GasFluid
+import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerFeature
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.entity.EntityType
 import net.minecraft.world.effect.MobEffects
-import net.minecraft.world.level.GameType
+import net.minecraft.world.entity.EntityType
 import net.minecraft.world.item.BucketItem
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
@@ -55,7 +57,8 @@ object FluidGameTests {
         helper.setBlock(source, gas.getSource(false).createLegacyBlock())
         helper.succeedWhen {
             helper.assertTrue(helper.level.getFluidState(helper.absolutePos(source)).isEmpty, "Finite gas must vacate its original cell")
-            helper.assertTrue((4..15).any { gas.isSame(helper.level.getFluidState(helper.absolutePos(BlockPos(7, it, 7))).type) }, "Gas must rise above the source")
+            helper.assertTrue((4..15).any { gas.isSame(helper.level.getFluidState(helper.absolutePos(BlockPos(7, it, 7))).type) },
+                "Gas must rise above the source")
             helper.assertTrue(helper.level.getFluidState(helper.absolutePos(source.below())).isEmpty, "Gas must not descend")
         }
     }
@@ -70,7 +73,7 @@ object FluidGameTests {
             helper.setBlock(source, gas.getSource(false).createLegacyBlock())
             repeat(8) { gas.tick(helper.level, absolute, helper.level.getFluidState(absolute)) }
             helper.assertTrue(helper.level.getFluidState(absolute).isSource, "Zero-quanta gas must retain its source")
-            net.minecraft.core.Direction.entries.forEach {
+            Direction.entries.forEach {
                 helper.assertTrue(helper.level.getFluidState(absolute.relative(it)).isEmpty, "${entry.id} must not spread in any direction")
             }
         }
@@ -86,11 +89,13 @@ object FluidGameTests {
         val cells = BlockPos.betweenClosed(BlockPos(0, 4, 0), BlockPos(15, 4, 15)).map { helper.absolutePos(it) }
         for (x in 0..15) for (z in 0..15) helper.setBlock(x, 5, z, Blocks.STONE)
         helper.setBlock(source, entry.source.get().getSource(false).createLegacyBlock())
-        repeat(8) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas.isSame(state.type)) gas.tickClassic(helper.level, pos, state) } }
+        repeat(8) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas.isSame(state.type)) gas.tickClassic(helper.level, pos,
+            state) } }
         helper.assertTrue(cells.count { gas.isSame(helper.level.getFluidState(it).type) } > 1, "Classic gas must spread beneath a ceiling")
         helper.assertTrue(!helper.level.getFluidState(helper.absolutePos(source.west(7))).isEmpty, "Eight quanta must reach seven cells sideways")
         helper.setBlock(source, Blocks.AIR)
-        repeat(16) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas.isSame(state.type)) gas.tickClassic(helper.level, pos, state) } }
+        repeat(16) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas.isSame(state.type)) gas.tickClassic(helper.level, pos,
+            state) } }
         helper.assertTrue(cells.none { gas.isSame(helper.level.getFluidState(it).type) }, "Every unfed classic gas cell must decay")
         helper.succeed()
     }
@@ -142,10 +147,13 @@ object FluidGameTests {
             helper.assertTrue(handler.fill(fluid, FluidAction.SIMULATE) == 1000, "${entry.id}: simulated fill amount")
             helper.assertTrue(handler.getFluidInTank(0).isEmpty, "Simulation must not fill canister")
             helper.assertTrue(handler.fill(fluid, FluidAction.EXECUTE) == 1000, "Canister capacity must be 1000 mB")
-            helper.assertTrue(handler.container.item === BuiltInRegistries.ITEM.get(BisquitSpace.id(requireNotNull(entry.canisterId))), "Empty canister must change to ${entry.canisterId}")
+            helper.assertTrue(handler.container.item === BuiltInRegistries.ITEM.get(BisquitSpace.id(requireNotNull(entry.canisterId))),
+                "Empty canister must change to ${entry.canisterId}")
             helper.assertTrue(handler.fill(fluid, FluidAction.EXECUTE) == 0, "Full canister must reject overflow")
-            helper.assertTrue(handler.drain(375, FluidAction.SIMULATE).amount == 375 && handler.getFluidInTank(0).amount == 1000, "Drain simulation must preserve contents")
-            helper.assertTrue(handler.drain(375, FluidAction.EXECUTE).amount == 375 && handler.getFluidInTank(0).amount == 625, "Partial drain must retain 625 mB")
+            helper.assertTrue(handler.drain(375, FluidAction.SIMULATE).amount == 375 && handler.getFluidInTank(0).amount == 1000,
+                "Drain simulation must preserve contents")
+            helper.assertTrue(handler.drain(375, FluidAction.EXECUTE).amount == 375 && handler.getFluidInTank(0).amount == 625,
+                "Partial drain must retain 625 mB")
             val saved = handler.container.save(helper.level.registryAccess())
             require(saved is CompoundTag)
             val restored = ItemStack.parseOptional(helper.level.registryAccess(), saved)
@@ -155,7 +163,8 @@ object FluidGameTests {
             helper.assertTrue(resumed.fill(FluidStack(other.source.get(), 100), FluidAction.EXECUTE) == 0, "Canister must reject mixed fluids")
             val drained = resumed.drain(2000, FluidAction.EXECUTE)
             helper.assertTrue(drained.amount == 625 && drained.fluid === entry.source.get(), "Final drain must return remaining fluid")
-            helper.assertTrue(resumed.container.item === BuiltInRegistries.ITEM.get(BisquitSpace.id("oil_canister")), "Emptied canister must become an oil_canister")
+            helper.assertTrue(resumed.container.item === BuiltInRegistries.ITEM.get(BisquitSpace.id("oil_canister")),
+                "Emptied canister must become an oil_canister")
             val empty = requireNotNull(resumed.container.getCapability(Capabilities.FluidHandler.ITEM))
             helper.assertTrue(empty.getFluidInTank(0).isEmpty && CanisterItem.fillFraction(resumed.container) == 0f, "Empty canister must contain no fluid")
             helper.assertTrue(empty.fill(FluidStack(SpaceFluids.FUEL.source.get(), 1), FluidAction.EXECUTE) == 1, "Empty canister must accept another fluid")
@@ -183,7 +192,7 @@ object FluidGameTests {
             helper.assertTrue(handler.drain(999, FluidAction.EXECUTE).isEmpty, "Buckets must drain one full bucket at a time")
             val drained = handler.drain(1000, FluidAction.EXECUTE)
             helper.assertTrue(drained.amount == 1000 && drained.fluid === entry.source.get(), "Bucket must expose ${entry.id}")
-            helper.assertTrue(handler.container.item === net.minecraft.world.item.Items.BUCKET, "Drained bucket must return an empty bucket")
+            helper.assertTrue(handler.container.item === Items.BUCKET, "Drained bucket must return an empty bucket")
         }
         helper.succeed()
     }
@@ -234,7 +243,8 @@ object FluidGameTests {
         tank.damageValue = tank.maxDamage
         gear[GearSlot.LEFT_TANK] = tank
         gas.entityInside(helper.level, helper.absolutePos(BlockPos.ZERO), player)
-        helper.assertTrue(player.hasEffect(MobEffects.BLINDNESS) && !player.hasEffect(MobEffects.POISON), "Complete oxygen gear protects against gas poison even with an empty tank")
+        helper.assertTrue(player.hasEffect(MobEffects.BLINDNESS) && !player.hasEffect(MobEffects.POISON),
+            "Complete oxygen gear protects against gas poison even with an empty tank")
         helper.succeed()
     }
 

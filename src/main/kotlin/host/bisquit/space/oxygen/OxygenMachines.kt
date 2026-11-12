@@ -9,14 +9,14 @@ import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.MachineFamily
 import host.bisquit.space.machine.MachineSlot
-import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.gui
 import host.bisquit.space.machine.holdsEnergy
 import host.bisquit.space.player.GearSlot
-import host.bisquit.space.survival.Protection
 import host.bisquit.space.space.Atmosphere
+import host.bisquit.space.survival.Protection
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.tags.BlockTags
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.CropBlock
@@ -122,7 +122,7 @@ class OxygenCollector(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMa
     }
 
     internal fun plantOxygen(): Int {
-        val world = level as? net.minecraft.server.level.ServerLevel ?: return 0
+        val world = level as? ServerLevel ?: return 0
         var plants = 0
         forEachLoadedBlock(world, worldPosition.offset(-5, -5, -5), worldPosition.offset(5, 5, 5), {
             it.`is`(BlockTags.LEAVES) || it.`is`(BlockTags.CROPS) || it.block is CropBlock

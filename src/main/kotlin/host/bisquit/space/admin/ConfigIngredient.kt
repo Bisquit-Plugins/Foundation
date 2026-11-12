@@ -3,15 +3,15 @@ package host.bisquit.space.admin
 import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.space.BisquitSpace
-import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.world.item.CreativeModeTab
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.Ingredient
 import net.neoforged.neoforge.common.crafting.ICustomIngredient
 import net.neoforged.neoforge.common.crafting.IngredientType
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
 
 /** Recipe ingredients retain their display stacks while server configuration controls matching. */
 data class ConfigIngredient(val ingredient: Ingredient, val option: String, val value: Boolean) : ICustomIngredient {

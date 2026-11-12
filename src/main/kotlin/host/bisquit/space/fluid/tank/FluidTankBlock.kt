@@ -38,7 +38,8 @@ class FluidTankBlock(properties: Properties) : Block(properties), EntityBlock {
         .setValue(UP, context.level.getBlockState(context.clickedPos.above()).block is FluidTankBlock)
         .setValue(DOWN, context.level.getBlockState(context.clickedPos.below()).block is FluidTankBlock)
 
-    override fun updateShape(state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos): BlockState = when (side) {
+    override fun updateShape(state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos,
+        neighborPos: BlockPos): BlockState = when (side) {
         Direction.UP -> state.setValue(UP, neighbor.block is FluidTankBlock)
         Direction.DOWN -> state.setValue(DOWN, neighbor.block is FluidTankBlock)
         else -> state
@@ -61,12 +62,14 @@ class FluidTankBlock(properties: Properties) : Block(properties), EntityBlock {
         super.onRemove(state, level, pos, newState, movedByPiston)
     }
 
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         if (hand == InteractionHand.OFF_HAND) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         if (stack.getCapability(Capabilities.FluidHandler.ITEM) == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         if (level.isClientSide) return ItemInteractionResult.SUCCESS
         val tank = level.getBlockEntity(pos) as? FluidTankBlockEntity ?: return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-        return if (FluidUtil.interactWithFluidHandler(player, hand, tank)) ItemInteractionResult.CONSUME else ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        return if (FluidUtil.interactWithFluidHandler(player, hand,
+            tank)) ItemInteractionResult.CONSUME else ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
     }
 
     companion object {

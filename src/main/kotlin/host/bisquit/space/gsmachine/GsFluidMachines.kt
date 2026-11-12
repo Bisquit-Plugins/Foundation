@@ -14,12 +14,14 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
-import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.BaseFireBlock
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.BucketPickup
+import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.energy.IEnergyStorage
@@ -121,8 +123,8 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
         if (!gas && level?.random?.nextInt(20) == 0) {
             val world = level ?: return
             if (BuiltInRegistries.BLOCK.getKey(world.getBlockState(worldPosition.below()).block).path == "io_lava_geyser" &&
-                world.getFluidState(worldPosition.below(2)).let { it.isSource && it.type === net.minecraft.world.level.material.Fluids.LAVA }) {
-                fluidTank.fill(FluidStack(net.minecraft.world.level.material.Fluids.LAVA, 1), EXECUTE)
+                world.getFluidState(worldPosition.below(2)).let { it.isSource && it.type === Fluids.LAVA }) {
+                fluidTank.fill(FluidStack(Fluids.LAVA, 1), EXECUTE)
             }
         }
         val world = level ?: return
@@ -185,7 +187,7 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
         if (!world.hasChunkAt(pos)) return
         val state = world.getBlockState(pos)
         val source = state.fluidState
-        if (state.block is net.minecraft.world.level.block.LiquidBlock && source.isSource) {
+        if (state.block is LiquidBlock && source.isSource) {
             val fluid = FluidStack(source.type, 1000)
             if (!fluid.isGas()) return
             fluidTank.fill(fluid, EXECUTE)
@@ -294,10 +296,11 @@ class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
         if (!source.isSource || source.isEmpty || source.type.fluidType.let { (it as? SpaceFluidType)?.gaseous == true }) return false
         val stack = FluidStack(source.type, 1000)
         if (fluidTank.fill(stack, SIMULATE) <= 0) return false
-        if (state.block is net.minecraft.world.level.block.BucketPickup) {
-            val pickedUp = (state.block as net.minecraft.world.level.block.BucketPickup).pickupBlock(null, world, pos, state)
+        val block = state.block
+        if (block is BucketPickup) {
+            val pickedUp = block.pickupBlock(null, world, pos, state)
             if (pickedUp.isEmpty) return false
-        } else if (state.block is net.minecraft.world.level.block.LiquidBlock) world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())
+        } else if (state.block is LiquidBlock) world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())
         else return false
         fluidTank.fill(stack, EXECUTE)
         return true

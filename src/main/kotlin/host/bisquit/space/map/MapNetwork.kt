@@ -2,6 +2,7 @@ package host.bisquit.space.map
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.map.client.MapClient
+import host.bisquit.space.rocket.RocketEntity
 import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.CelestialBody
 import net.minecraft.network.RegistryFriendlyByteBuf
@@ -111,8 +112,8 @@ internal object MapNetwork {
     private fun IPayloadContext.serverPlayer(action: (ServerPlayer) -> Unit) {
         val player = player() as? ServerPlayer ?: return
         if (!player.isAlive || player.isSpectator) return
-        val rocket = player.vehicle as? host.bisquit.space.rocket.RocketEntity ?: return
-        if (!rocket.isAlive || rocket.phase != host.bisquit.space.rocket.RocketEntity.Phase.EXITED ||
+        val rocket = player.vehicle as? RocketEntity ?: return
+        if (!rocket.isAlive || rocket.phase != RocketEntity.Phase.EXITED ||
             CelestialMap.offers[player.uuid]?.tier != rocket.tier.tier) return
         action(player)
     }

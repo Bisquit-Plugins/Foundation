@@ -26,7 +26,6 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 import net.neoforged.neoforge.network.PacketDistributor
 
-/** Storms and other weather on the planets, and what they do. */
 object WeatherFeature : Feature {
     override val gameTests = listOf(WeatherGameTests::class.java)
 
@@ -123,7 +122,8 @@ object WeatherFeature : Feature {
 
     fun sync(level: ServerLevel) {
         val profile = weatherProfile(level) ?: return
-        PacketDistributor.sendToPlayersInDimension(level, WeatherPayload(level.dimension().location(), effectiveStorms(profile, WeatherState.of(level).snapshot)))
+        PacketDistributor.sendToPlayersInDimension(level, WeatherPayload(level.dimension().location(), effectiveStorms(profile,
+            WeatherState.of(level).snapshot)))
     }
 }
 

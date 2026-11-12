@@ -1,15 +1,16 @@
 package host.bisquit.space.race
 
-import host.bisquit.space.race.client.RaceClient
 import host.bisquit.space.admin.AdminConfig
-import host.bisquit.space.crafting.SchematicPages
 import host.bisquit.space.crafting.SchematicPage
+import host.bisquit.space.crafting.SchematicPages
 import host.bisquit.space.crafting.UnlockedSchematics
-import host.bisquit.space.space.celestialBody
+import host.bisquit.space.race.client.RaceClient
 import host.bisquit.space.space.celestialBodies
+import host.bisquit.space.space.celestialBody
 import host.bisquit.space.space.forDimension
 import net.minecraft.network.chat.ClickEvent
 import net.minecraft.network.chat.Component
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
@@ -55,7 +56,7 @@ object SpaceRaces {
         recordArrival(player, body.key().location())
     }
 
-    private fun recordArrival(player: ServerPlayer, body: net.minecraft.resources.ResourceLocation) {
+    private fun recordArrival(player: ServerPlayer, body: ResourceLocation) {
         val data = data(player.serverLevel())
         if (!data.arrive(player.uuid, body)) return
         sync(player.server)
@@ -132,5 +133,6 @@ object SpaceRaces {
         PacketDistributor.sendToPlayer(player, RaceStatusPayload(data.teamOf(player.uuid)?.id ?: 0, data.invitation(player.uuid) ?: 0, open))
     }
 
-    internal fun teamTitle(team: RaceTeam): Component = if (team.name == RaceTeam.DEFAULT_NAME) Component.translatable(team.name) else Component.literal(team.name)
+    internal fun teamTitle(team: RaceTeam): Component =
+        if (team.name == RaceTeam.DEFAULT_NAME) Component.translatable(team.name) else Component.literal(team.name)
 }

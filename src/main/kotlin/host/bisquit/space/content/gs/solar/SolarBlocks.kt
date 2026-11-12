@@ -1,24 +1,18 @@
 package host.bisquit.space.content.gs.solar
 
 import host.bisquit.space.BisquitSpace
-import host.bisquit.space.core.block.FacingBlock
 import host.bisquit.space.core.registry.Drops
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.Entity
-import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.player.Player
-import net.minecraft.world.effect.MobEffectInstance
-import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.enchantment.EnchantmentHelper
+import net.minecraft.world.item.Items
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
-import net.minecraft.world.level.block.RenderShape
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.level.storage.loot.LootPool
@@ -51,38 +45,19 @@ class SolarDropBlock(
     private fun drops(params: LootParams.Builder): List<ItemStack> {
         val tool = params.getOptionalParameter(LootContextParams.TOOL) ?: ItemStack.EMPTY
         val enchantments = params.level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-        if (silk && EnchantmentHelper.getItemEnchantmentLevel(enchantments.getHolderOrThrow(Enchantments.SILK_TOUCH), tool) > 0) {
+        if (silk && tool.getEnchantmentLevel(enchantments.getHolderOrThrow(Enchantments.SILK_TOUCH)) > 0) {
             return listOf(ItemStack(this))
         }
         val random = params.level.random
-        val tier = if (fortune) EnchantmentHelper.getItemEnchantmentLevel(enchantments.getHolderOrThrow(Enchantments.FORTUNE), tool) else 0
+        val tier = if (fortune) tool.getEnchantmentLevel(enchantments.getHolderOrThrow(Enchantments.FORTUNE)) else 0
         val count = if (tier > 0) {
             base * (random.nextInt(tier + 2) - 1).coerceAtLeast(0).inc() + bonus
         } else {
             base + if (randomBonus > 0) random.nextInt(randomBonus + 1) else bonus
         }
         val item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(drop))
-        return if (item == net.minecraft.world.item.Items.AIR) emptyList() else listOf(ItemStack(item, count))
+        return if (item == Items.AIR) emptyList() else listOf(ItemStack(item, count))
     }
-}
-
-class SolarCrystalBlock(properties: Properties) : FacingBlock(properties) {
-    override fun getDrops(state: BlockState, params: LootParams.Builder) =
-        super.getDrops(state, params.withDynamicDrop(SOLAR_DROP) { consumer ->
-            consumer.accept(ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("unknow_crystal"))))
-        })
-}
-
-class SolarTreasureChest(properties: Properties) : FacingBlock(properties) {
-    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
-
-    companion object {
-        private val SHAPE = box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0)
-    }
-}
-
-class SolarBossSpawner(properties: Properties) : Block(properties) {
-    override fun getRenderShape(state: BlockState) = RenderShape.INVISIBLE
 }
 
 class IoAshBlock(properties: Properties) : Block(properties) {
@@ -95,18 +70,5 @@ class IoAshBlock(properties: Properties) : Block(properties) {
 
     companion object {
         private val SHAPE = box(0.0, 0.0, 0.0, 16.0, 14.0, 16.0)
-    }
-}
-
-class EuropaGeyserBlock(properties: Properties, private val lift: Double) : Block(properties) {
-    override fun stepOn(level: Level, pos: BlockPos, state: BlockState, entity: Entity) {
-        entity.deltaMovement = entity.deltaMovement.add(0.0, lift, 0.0)
-    }
-}
-
-class IoGeyserBlock(properties: Properties, private val poison: Boolean) : Block(properties) {
-    override fun stepOn(level: Level, pos: BlockPos, state: BlockState, entity: Entity) {
-        if (poison && entity is Player) entity.addEffect(MobEffectInstance(MobEffects.POISON, 800))
-        if (!poison && entity is LivingEntity) entity.igniteForSeconds(5f)
     }
 }

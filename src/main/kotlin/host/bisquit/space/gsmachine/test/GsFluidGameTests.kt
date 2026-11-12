@@ -3,11 +3,12 @@ package host.bisquit.space.gsmachine.test
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.gs.blocks.GsMachines
 import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.energy.gj
 import host.bisquit.space.fluid.CanisterItem
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.gsmachine.*
 import host.bisquit.space.machine.Face
-import host.bisquit.space.space.Atmosphere
+import host.bisquit.space.machine.MachineTank
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.gametest.framework.GameTest
@@ -36,7 +37,7 @@ object GsFluidGameTests {
         machine.fluidTank.fill(FluidStack(Fluids.LAVA, 20), EXECUTE)
         machine.heat = 10f
         machine.serverTick()
-        helper.assertTrue(machine.energy.stored == host.bisquit.space.energy.gj(9),
+        helper.assertTrue(machine.energy.stored == gj(9),
             "Generation must use heat from before this tick's warmup")
         helper.assertTrue(machine.fluidTank.fluidAmount == 20, "Fuel must wait for the tile's fifth tick")
         machine.serverTick()
@@ -79,8 +80,10 @@ object GsFluidGameTests {
         val machine = helper.getBlockEntity<FluidGeneratorBlockEntity>(POS)
         val input = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Face.LEFT.of(machine.facing)))
         helper.assertTrue(input.fill(FluidStack(Fluids.WATER, 1000), EXECUTE) == 0, "Water is not a listed generator fuel")
-        helper.assertTrue(input.fill(FluidStack(SpaceFluids.FUEL_GC.source, 1000), SIMULATE) == 1000, "The fuel recipe must also accept Galacticraft's historical fuel id")
-        helper.assertTrue(input.fill(FluidStack(SpaceFluids.OIL_GC.source, 1000), SIMULATE) == 1000, "The oil recipe must also accept Galacticraft's historical oil id")
+        helper.assertTrue(input.fill(FluidStack(SpaceFluids.FUEL_GC.source, 1000), SIMULATE) == 1000,
+            "The fuel recipe must also accept Galacticraft's historical fuel id")
+        helper.assertTrue(input.fill(FluidStack(SpaceFluids.OIL_GC.source, 1000), SIMULATE) == 1000,
+            "The oil recipe must also accept Galacticraft's historical oil id")
         machine.inventory[0] = ItemStack(Items.LAVA_BUCKET)
         repeat(60) { machine.serverTick() }
         helper.assertTrue(machine.energy.stored > 0, "Listed lava fuel must generate power")
@@ -197,8 +200,10 @@ object GsFluidGameTests {
         machine.energy.stored = machine.energy.capacity
         repeat(30) { machine.serverTick() }
         helper.assertTrue(machine.fluidTank.isEmpty, "Separation must consume the input")
-        helper.assertTrue(machine.firstTank.fluidAmount == 100 && machine.firstTank.fluid.fluid === SpaceFluids.HYDROGEN.source.get(), "Water produces 100 mB hydrogen")
-        helper.assertTrue(machine.secondTank.fluidAmount == 50 && machine.secondTank.fluid.fluid === SpaceFluids.OXYGEN.source.get(), "Water produces 50 mB oxygen")
+        helper.assertTrue(machine.firstTank.fluidAmount == 100 && machine.firstTank.fluid.fluid === SpaceFluids.HYDROGEN.source.get(),
+            "Water produces 100 mB hydrogen")
+        helper.assertTrue(machine.secondTank.fluidAmount == 50 && machine.secondTank.fluid.fluid === SpaceFluids.OXYGEN.source.get(),
+            "Water produces 50 mB oxygen")
         val first = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Face.RIGHT.of(machine.facing)))
         helper.assertTrue(first.fill(FluidStack(SpaceFluids.HYDROGEN.source, 1), EXECUTE) == 0, "Output sides must not accept fluid")
         helper.assertTrue(first.drain(1, SIMULATE).amount == 1, "The right output must expose the first tank")
@@ -206,7 +211,8 @@ object GsFluidGameTests {
         val reversed = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Direction.UP))
         helper.assertTrue(reversed.fill(FluidStack(Fluids.WATER, 1), EXECUTE) == 0, "Reverse mode makes the top an output")
         repeat(30) { machine.serverTick() }
-        helper.assertTrue(machine.fluidTank.fluidAmount == 50 && machine.firstTank.isEmpty && machine.secondTank.isEmpty, "Reverse mode must recombine both outputs")
+        helper.assertTrue(machine.fluidTank.fluidAmount == 50 && machine.firstTank.isEmpty && machine.secondTank.isEmpty,
+            "Reverse mode must recombine both outputs")
         helper.succeed()
     }
 
@@ -226,7 +232,7 @@ object GsFluidGameTests {
         machine.secondTank.fluid = FluidStack.EMPTY
         machine.loadWithComponents(tag, helper.level.registryAccess())
         helper.assertTrue(machine.firstTank.fluidAmount == 2999 && machine.secondTank.fluidAmount == 1, "Both extra tanks must survive saving and loading")
-        val target = host.bisquit.space.machine.MachineTank(3000, { true }, {})
+        val target = MachineTank(3000, { true }, {})
         val sync = ExtraTankSync(target)
         sync.fluidId = machine.outputSync[0].fluidId
         sync.amount = machine.outputSync[0].amount
@@ -247,7 +253,8 @@ object GsFluidGameTests {
         repeat(140) { machine.serverTick() }
         helper.assertTrue(machine.fluidTank.fluidAmount == 2999 && machine.inventory[1].count == 1, "A full tank must retain the input and fluid")
         val output = checkNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, machine.blockPos, Face.RIGHT.of(machine.facing)))
-        helper.assertTrue(output.drain(1000, EXECUTE).amount == 1000 && output.fill(FluidStack(Fluids.WATER, 1), EXECUTE) == 0, "The fluid side must only extract")
+        helper.assertTrue(output.drain(1000, EXECUTE).amount == 1000 && output.fill(FluidStack(Fluids.WATER, 1), EXECUTE) == 0,
+            "The fluid side must only extract")
         helper.succeed()
     }
 

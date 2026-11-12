@@ -1,19 +1,21 @@
 package host.bisquit.space.refining
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineFluidPort
+import host.bisquit.space.oxygen.OxygenAirBlock
 import host.bisquit.space.space.Atmosphere
 import host.bisquit.space.space.celestialBody
-import host.bisquit.space.oxygen.OxygenAirBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
-class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.LIQUEFIER.get(), pos, state, if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 60) {
+class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.LIQUEFIER.get(), pos, state, if (AdminConfig.hardMode.get()) 90 else 60) {
     override val tier = 2
     override val energyInput = Face.BOTTOM
     override val fluidTank = tank(4000) { gasIndex(it) >= 0 }
@@ -32,11 +34,12 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
 
     override fun automationSlots(side: Direction?) = if (side == Direction.UP) listOf(0) else listOf(0, 1, 2)
 
-    override fun insertionOrder(stack: net.minecraft.world.item.ItemStack): List<Int> {
+    override fun insertionOrder(stack: ItemStack): List<Int> {
         if (isValve(stack)) return listOf(1)
         val handler = stack.getCapability(Capabilities.FluidHandler.ITEM) ?: return super.insertionOrder(stack)
         val contained = handler.getFluidInTank(0)
-        return if (contained.isEmpty || contained.amount < handler.getTankCapacity(0) && FluidStack.isSameFluidSameComponents(contained, liquidTank.fluid)) listOf(2)
+        return if (contained.isEmpty || contained.amount < handler.getTankCapacity(0) && FluidStack.isSameFluidSameComponents(contained,
+            liquidTank.fluid)) listOf(2)
             else listOf(1)
     }
 

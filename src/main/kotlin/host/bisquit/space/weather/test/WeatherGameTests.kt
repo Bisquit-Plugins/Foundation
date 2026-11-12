@@ -1,13 +1,5 @@
 package host.bisquit.space.weather.test
 
-import host.bisquit.space.BisquitSpace
-import host.bisquit.space.core.test.CoreGameTests
-import host.bisquit.space.oxygen.Air
-import host.bisquit.space.oxygen.BreathableSource
-import host.bisquit.space.oxygen.test.withSource
-import host.bisquit.space.space.celestialBodies
-import host.bisquit.space.weather.*
-import io.netty.buffer.Unpooled
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
@@ -23,6 +15,15 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import net.neoforged.neoforge.network.connection.ConnectionType
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.oxygen.Air
+import host.bisquit.space.oxygen.BreathableSource
+import host.bisquit.space.oxygen.test.withSource
+import host.bisquit.space.space.celestialBodies
+import host.bisquit.space.weather.*
+import io.netty.buffer.Unpooled
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
@@ -80,7 +81,8 @@ object WeatherGameTests {
         helper.assertTrue(tickStorm(WeatherTable.frozen, state, random, cycle = false) == state, "doWeatherCycle must pause")
         helper.assertTrue(weatherDamage(WeatherKind.DUST_STORM, state.active, 20, true, false, true, 1f) == .5f, "Pausing timers must not remove storm damage")
         val rain = tickStorm(WeatherTable.rain, state, random, cycle = false)
-        helper.assertTrue(rain.remaining == state.remaining && rain.intensity > state.intensity, "Ordinary rain freezes its timer but keeps fading toward the current weather")
+        helper.assertTrue(rain.remaining == state.remaining && rain.intensity > state.intensity,
+            "Ordinary rain freezes its timer but keeps fading toward the current weather")
         val venus = tickStorm(WeatherTable.venusRain, state, random, cycle = false)
         helper.assertTrue(venus.remaining == state.remaining - 1, "Venus has an independent rain cycle")
         helper.succeed()
@@ -98,7 +100,7 @@ object WeatherGameTests {
         helper.assertTrue(restored.snapshot == data.snapshot, "Saving must preserve all storm states and intensity timers")
         restored[WeatherKind.DUST_STORM] = StormState()
         helper.assertTrue(restored.snapshot != data.snapshot, "Dimension state must not share mutable maps")
-        val buffer = RegistryFriendlyByteBuf(Unpooled.buffer(), helper.level.registryAccess())
+        val buffer = RegistryFriendlyByteBuf(Unpooled.buffer(), helper.level.registryAccess(), ConnectionType.OTHER)
         try {
             val payload = WeatherPayload(BisquitSpace.id("mars"), data.snapshot)
             WeatherPayload.CODEC.encode(buffer, payload)
@@ -115,7 +117,8 @@ object WeatherGameTests {
         val exposed = player(helper)
         applyWeatherEffects(exposed, WeatherKind.DUST_STORM, true, 20, true, true, 1f)
         helper.assertTrue(exposed.health == 19.5f, "Exposed players take 0.5 cactus damage every 20 ticks")
-        helper.assertFalse(exposed.hasEffect(MobEffects.BLINDNESS) || exposed.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Dust must not invent blindness or slowness")
+        helper.assertFalse(exposed.hasEffect(MobEffects.BLINDNESS) || exposed.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
+            "Dust must not invent blindness or slowness")
         val sheltered = player(helper)
         applyWeatherEffects(sheltered, WeatherKind.DUST_STORM, true, 20, false, true, 1f)
         applyWeatherEffects(sheltered, WeatherKind.DUST_STORM, true, 19, true, true, 1f)
@@ -171,9 +174,11 @@ object WeatherGameTests {
                 meteors++
                 if (request.fallenBlock) blocks++
                 helper.assertTrue(request.dx in -30..29 && request.dz in -30..29 && request.dy in 200..219, "Meteor spawn offsets must match meteoric rain")
-                helper.assertTrue(request.motionX >= -.5 && request.motionX < .5 && request.motionZ >= -.5 && request.motionZ < .5 && request.size in 0..2, "Meteor velocity and size must match meteoric rain")
+                helper.assertTrue(request.motionX >= -.5 && request.motionX < .5 && request.motionZ >= -.5 && request.motionZ < .5 && request.size in 0..2,
+                    "Meteor velocity and size must match meteoric rain")
             }
-            helper.assertTrue(meteorRequest(false, random) == null && meteorRequest(true, random, eligible = false) == null, "Inactive storms and ineligible players must never request meteors")
+            helper.assertTrue(meteorRequest(false, random) == null && meteorRequest(true, random, eligible = false) == null,
+                "Inactive storms and ineligible players must never request meteors")
         }
         helper.assertTrue(meteors in 4700..5300, "Expected about 5000 meteors in 60000 ticks, got $meteors")
         helper.assertTrue(blocks in 120..280, "The <=3 roll must request fallen blocks about 4% of the time, got $blocks")
@@ -208,17 +213,20 @@ object WeatherGameTests {
     @JvmStatic
     fun weatherTableCoversBodiesAndLightningConditions(helper: GameTestHelper) {
         val bodies = helper.level.registryAccess().celestialBodies.keySet()
-        helper.assertTrue(WeatherTable.bodies.keys == bodies, "Weather table and celestial registry disagree: ${bodies - WeatherTable.bodies.keys}, ${WeatherTable.bodies.keys - bodies}")
+        helper.assertTrue(WeatherTable.bodies.keys == bodies,
+            "Weather table and celestial registry disagree: ${bodies - WeatherTable.bodies.keys}, ${WeatherTable.bodies.keys - bodies}")
         helper.assertTrue(LightningFrequency.BARNARDA_C.denominator(1f, 0f) == 0, "Barnarda C requires thunder")
         helper.assertTrue(LightningFrequency.BARNARDA_C.denominator(1f, 1f) == 1000, "Barnarda C lightning frequency must be 10 * 100")
-        helper.assertTrue(LightningFrequency.TAUCETI_F.denominator(1f, 0f) == 1000 && LightningFrequency.TAUCETI_F.denominator(1f, 1f) == 2000, "Tau Ceti F lightning must use the provider's rain and thunder frequencies")
+        helper.assertTrue(LightningFrequency.TAUCETI_F.denominator(1f, 0f) == 1000 && LightningFrequency.TAUCETI_F.denominator(1f, 1f) == 2000,
+            "Tau Ceti F lightning must use the provider's rain and thunder frequencies")
         helper.assertTrue(lightningRequests(LightningFrequency.TAUCETI_F, 0f, 0f, RandomSource.create(5L)) == 0, "Clear weather must not create lightning")
         val random = RandomSource.create(54L)
         var rain = WeatherTable.venusRain.initialState(random)
         repeat(99) { rain = tickStorm(WeatherTable.venusRain, rain, random) }
         helper.assertFalse(rain.active, "Venus starts with 100 clear ticks")
         rain = tickStorm(WeatherTable.venusRain, rain, random)
-        helper.assertTrue(rain.active && rain.remaining in 1000..4599 && rain.targetIntensity >= .15f && rain.targetIntensity < .6f, "Venus needs its own rain and intensity timers")
+        helper.assertTrue(rain.active && rain.remaining in 1000..4599 && rain.targetIntensity >= .15f && rain.targetIntensity < .6f,
+            "Venus needs its own rain and intensity timers")
         helper.succeed()
     }
 

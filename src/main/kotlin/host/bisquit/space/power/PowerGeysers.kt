@@ -4,9 +4,9 @@ import host.bisquit.space.BisquitSpace
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 
-/** GalaxySpace's IEnergyGeyser rules, including the Venus spout's open shaft to sulphuric acid. */
 object PowerGeysers {
     fun active(level: Level, spout: BlockPos): Boolean {
         val id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(spout).block)
@@ -27,5 +27,5 @@ object PowerGeysers {
         }
     }
 
-    private fun acid(block: net.minecraft.world.level.block.Block) = BuiltInRegistries.BLOCK.getKey(block) == BisquitSpace.id("sulphuric_acid")
+    private fun acid(block: Block) = BuiltInRegistries.BLOCK.getKey(block) == BisquitSpace.id("sulphuric_acid")
 }

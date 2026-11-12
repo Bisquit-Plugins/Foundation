@@ -10,6 +10,7 @@ import net.minecraft.core.Direction
 import net.minecraft.world.Container
 import net.minecraft.world.level.Level
 import net.neoforged.neoforge.items.wrapper.InvWrapper
+import kotlin.math.abs
 
 /** A docked vehicle's cargo bay, shared by rockets and adapters for ground vehicles. */
 interface CargoVehicle {
@@ -23,8 +24,8 @@ internal fun adjacentPad(level: Level, pos: BlockPos, controller: Boolean = fals
         else PadKind.entries.firstNotNullOfOrNull { kind ->
             kind.area(next).firstOrNull { center -> level.hasChunkAt(center) && level.getBlockState(center).`is`(kind.full) &&
                 (!controller || center.y == pos.y &&
-                    (kotlin.math.abs(center.x - pos.x) == kind.radius + 1 && kotlin.math.abs(center.z - pos.z) <= kind.radius ||
-                        kotlin.math.abs(center.z - pos.z) == kind.radius + 1 && kotlin.math.abs(center.x - pos.x) <= kind.radius)) }
+                    (abs(center.x - pos.x) == kind.radius + 1 && abs(center.z - pos.z) <= kind.radius ||
+                        abs(center.z - pos.z) == kind.radius + 1 && abs(center.x - pos.x) <= kind.radius)) }
                 ?.let { level.getBlockEntity(it) as? LandingPadBlockEntity }
         }
     }

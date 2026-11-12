@@ -11,6 +11,7 @@ import net.minecraft.world.InteractionHand
 import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.BlockItem
+import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.DyeItem
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.BlockPlaceContext
@@ -32,10 +33,13 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
+import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.fluids.FluidStack
 
 open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val enclosed: Boolean = false) : PipeBlock(0.15f, properties), EntityBlock {
     init {
-        registerDefaultState(PROPERTY_BY_DIRECTION.values.fold(stateDefinition.any().setValue(COLOR, PipeColor.NONE)) { state, side -> state.setValue(side, false) })
+        registerDefaultState(PROPERTY_BY_DIRECTION.values.fold(stateDefinition.any().setValue(COLOR, PipeColor.NONE)) { state, side -> state.setValue(side,
+            false) })
     }
 
     override fun codec(): MapCodec<FluidPipeBlock> = simpleCodec { FluidPipeBlock(it, pull, enclosed) }
@@ -59,7 +63,7 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
         val neighborPos = pos.relative(side)
         val neighbor = level.getBlockState(neighborPos)
         val connects = if (neighbor.block is FluidPipeBlock) state.getValue(COLOR).connects(neighbor.getValue(COLOR))
-        else level.hasChunkAt(neighborPos) && level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, neighborPos, side.opposite) != null
+        else level.hasChunkAt(neighborPos) && level.getCapability(Capabilities.FluidHandler.BLOCK, neighborPos, side.opposite) != null
         updated.setValue(PROPERTY_BY_DIRECTION.getValue(side), connects)
     }
 
@@ -88,14 +92,15 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
         if (updated != state) level.setBlockAndUpdate(pos, updated)
     }
 
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         if (!enclosed && BuiltInRegistries.ITEM.getKey(stack.item) == BisquitSpace.id("standard_wrench")) {
             if (!level.isClientSide) {
                 val pipe = level.getBlockEntity(pos) as? FluidPipeBlockEntity
                 if (pipe != null && pipe.ticks < 10) return ItemInteractionResult.CONSUME
                 val saved = pipe?.saveWithoutMetadata(level.registryAccess())
                 val target = BuiltInRegistries.BLOCK.get(BisquitSpace.id(if (pull) "fluid_pipe" else "pull_fluid_pipe"))
-                pipe?.store(net.neoforged.neoforge.fluids.FluidStack.EMPTY)
+                pipe?.store(FluidStack.EMPTY)
                 level.setBlockAndUpdate(pos, target.withPropertiesOf(state))
                 if (saved != null) (level.getBlockEntity(pos) as? FluidPipeBlockEntity)?.loadWithComponents(saved, level.registryAccess())
             }
@@ -106,7 +111,7 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
         val color = PipeColor.entries.first { it.dye == dye.dyeColor }
         if (!level.isClientSide && state.getValue(COLOR) != color) {
             (level.getBlockEntity(pos) as? FluidPipeBlockEntity)?.topologyChanged()
-            state.getValue(COLOR).dye?.takeUnless { it == net.minecraft.world.item.DyeColor.WHITE }?.let { popResource(level, pos, ItemStack(DyeItem.byColor(it))) }
+            state.getValue(COLOR).dye?.takeUnless { it == DyeColor.WHITE }?.let { popResource(level, pos, ItemStack(DyeItem.byColor(it))) }
             level.setBlockAndUpdate(pos, connections(state.setValue(COLOR, color), level, pos))
             if (!player.isCreative) stack.shrink(1)
         }
@@ -117,7 +122,8 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
         if (state.block != newState.block && !level.isClientSide) {
             val pipe = level.getBlockEntity(pos) as? FluidPipeBlockEntity
             pipe?.network?.remove(pipe)
-            if (newState.block !is FluidPipeBlock) state.getValue(COLOR).dye?.takeUnless { it == net.minecraft.world.item.DyeColor.WHITE }?.let { popResource(level, pos, ItemStack(DyeItem.byColor(it))) }
+            if (newState.block !is FluidPipeBlock) state.getValue(COLOR).dye?.takeUnless { it == DyeColor.WHITE }?.let { popResource(level, pos,
+                ItemStack(DyeItem.byColor(it))) }
         }
         super.onRemove(state, level, pos, newState, movedByPiston)
     }

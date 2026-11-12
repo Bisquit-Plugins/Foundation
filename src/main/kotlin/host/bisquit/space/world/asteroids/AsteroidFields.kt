@@ -1,7 +1,7 @@
 package host.bisquit.space.world.asteroids
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.Feature
 import host.bisquit.space.world.asteroids.test.AsteroidFieldTests
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.Registries

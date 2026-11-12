@@ -47,7 +47,7 @@ object WorldEngineGameTests {
         "triton" to mapOf("triton_plains" to "triton_grunt", "triton_mountains" to "triton_grunt"),
     )
 
-    /** Surface heights the 1.12 parameters allow, craters included; cave mouths may dip below. */
+    /** Surface heights the terrain parameters allow, craters included; cave mouths may dip below. */
     private val heights = mapOf("mars" to 60..210, "haumea" to 40..130, "europa" to 60..160, "enceladus" to 50..140, "triton" to 55..160)
 
     @GameTest(template = CoreGameTests.EMPTY)

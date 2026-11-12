@@ -69,7 +69,8 @@ object PlayerGear {
         val gear = inventory(player)
         for (slot in listOf(GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK)) {
             val tank = gear[slot]
-            if ("epp" in installedModules(tank) && tank.damageValue > 0) tank.damageValue = (tank.damageValue - AdminConfig.oxygenRecharge.get()).coerceAtLeast(0)
+            if ("epp" in installedModules(tank) && tank.damageValue > 0) tank.damageValue = (tank.damageValue - AdminConfig.oxygenRecharge.get())
+                .coerceAtLeast(0)
         }
     }
 

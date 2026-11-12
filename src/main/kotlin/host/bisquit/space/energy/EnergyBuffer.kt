@@ -4,7 +4,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage
 
 /**
  * The energy store of a block entity. Extraction is limited to [maxExtract] per tick in total (call [startTick] once
- * a tick); consuming machines also use [maxExtract] as their draw per tick, as in 1.12. The buffer itself is the
+ * a tick); consuming machines also use [maxExtract] as their draw per tick. The buffer itself is the
  * unrestricted view; machines expose [input] and [output] on their sides. Changing [maxExtract] refreshes the
  * output allowance and sets the receive rate to 2.5 times the draw.
  */
@@ -21,7 +21,6 @@ class EnergyBuffer(val capacity: Int, maxExtract: Int, var maxReceive: Int = max
             field = value.coerceIn(0, capacity)
         }
 
-    /** Tier of the power last received. */
     var poweredByTier = 1
         private set
 

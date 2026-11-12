@@ -70,7 +70,8 @@ object AsteroidFieldTests {
             helper.assertTrue(generator.field.`is`(BisquitSpace.id(name)), "$name references the wrong field")
             helper.assertTrue(stem.type().`is`(BisquitSpace.id(name)), "$name references the wrong dimension type")
             val type = stem.type().value()
-            helper.assertTrue(type.minY() == 0 && type.height() == 256 && !type.hasSkyLight() && type.ambientLight() == 0f, "$name has wrong height or lighting")
+            helper.assertTrue(type.minY() == 0 && type.height() == 256 && !type.hasSkyLight() && type.ambientLight() == 0f,
+                "$name has wrong height or lighting")
             generator.validate()
             val field = generator.field.value()
             generator.createState(registries.lookupOrThrow(Registries.STRUCTURE_SET), level.chunkSource.randomState(), SEED)
@@ -80,7 +81,8 @@ object AsteroidFieldTests {
             var solid = 0
             var unexpected = 0
             for (cx in start.x - 2..start.x + 2) for (cz in start.z - 2..start.z + 2) {
-                val chunk = ProtoChunk(ChunkPos(cx, cz), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 256), registries.registryOrThrow(Registries.BIOME), null)
+                val chunk = ProtoChunk(ChunkPos(cx, cz), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 256),
+                    registries.registryOrThrow(Registries.BIOME), null)
                 generator.fillFromNoise(Blender.empty(), level.chunkSource.randomState(), level.structureManager(), chunk).join()
                 for (x in 0 until 16) for (z in 0 until 16) for (y in 0 until 256) {
                     val state = chunk.getBlockState(BlockPos(cx * 16 + x, y, cz * 16 + z))
@@ -93,8 +95,10 @@ object AsteroidFieldTests {
             helper.assertTrue(unexpected == 0, "$name generated $unexpected blocks outside its parameter palette")
             val column = generator.getBaseColumn(center.position.x, center.position.z, LevelHeightAccessor.create(0, 256), level.chunkSource.randomState())
             val expected = AsteroidTerrain(field, SEED).generate(start.x, start.z)
-            helper.assertTrue((0 until 256).all { column.getBlock(it) == expected[center.position.x, it, center.position.z] }, "$name base column differs from filled chunk")
-            val height = generator.getBaseHeight(center.position.x, center.position.z, Heightmap.Types.WORLD_SURFACE_WG, LevelHeightAccessor.create(0, 256), level.chunkSource.randomState())
+            helper.assertTrue((0 until 256).all { column.getBlock(it) == expected[center.position.x, it, center.position.z] },
+                "$name base column differs from filled chunk")
+            val height = generator.getBaseHeight(center.position.x, center.position.z, Heightmap.Types.WORLD_SURFACE_WG, LevelHeightAccessor.create(0,
+                256), level.chunkSource.randomState())
             helper.assertTrue(height == (255 downTo 0).first { !column.getBlock(it).isAir } + 1, "$name base height disagrees with its blocks")
         }
         helper.succeed()

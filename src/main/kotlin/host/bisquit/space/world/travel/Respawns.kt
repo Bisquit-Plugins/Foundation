@@ -1,17 +1,17 @@
 package host.bisquit.space.world.travel
 
-import host.bisquit.space.space.celestialBody
 import host.bisquit.space.admin.AdminConfig
-import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.level.Level
-import net.minecraft.world.level.portal.DimensionTransition
-import net.minecraft.world.phys.Vec3
+import host.bisquit.space.space.celestialBody
+import host.bisquit.space.world.station.StationOrbit
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.BedBlock
-import host.bisquit.space.world.station.StationOrbit
+import net.minecraft.world.level.portal.DimensionTransition
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import net.neoforged.neoforge.event.entity.player.PlayerRespawnPositionEvent
@@ -20,7 +20,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import kotlin.math.floor
 
 /**
- * 1.12's respawn rules for space dimensions: dying there respawns the player in the same dimension, at the bed they
+ * Respawn rules for space dimensions: dying there respawns the player in the same dimension, at the bed they
  * slept in there or else where they first stepped out of their arrival vehicle. Those spots are kept per dimension, so
  * a bed on the Moon does not replace the one at home. Without a valid spot they use this dimension's spawn.
  */
@@ -33,7 +33,8 @@ internal object Respawns {
         val body = level.celestialBody?.value() ?: return
         if (!inSpace(level) || level.getBlockState(event.pos).block !is BedBlock || body.environment?.atmosphere?.breathable != false) return
         if (!player.getData(Travel.bedWarning)) {
-            player.sendSystemMessage(Component.translatableWithFallback("gui.bed_fail.message", "Uh oh, what if the oxygen runs out when I am asleep?  I'll need a Cryogenic Chamber to sleep in space!"))
+            player.sendSystemMessage(Component.translatableWithFallback("gui.bed_fail.message",
+                "Uh oh, what if the oxygen runs out when I am asleep?  I'll need a Cryogenic Chamber to sleep in space!"))
             player.setData(Travel.bedWarning, true)
         }
         if (StationOrbit.forDimension(level.dimension()) != null) {
@@ -46,7 +47,8 @@ internal object Respawns {
     fun onSleep(event: CanPlayerSleepEvent) {
         val level = event.level
         if (!inSpace(level)) return
-        if (StationOrbit.forDimension(level.dimension()) != null || level.dimension().location().path in setOf("moon", "venus", "asteroids", "kuiper_belt", "barnarda_c"))
+        if (StationOrbit.forDimension(level.dimension()) != null || level.dimension().location().path in setOf("moon", "venus", "asteroids", "kuiper_belt",
+            "barnarda_c"))
             event.problem = Player.BedSleepingProblem.NOT_POSSIBLE_HERE
     }
 

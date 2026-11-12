@@ -6,7 +6,6 @@ import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 
-/** GalaxySpace's nickel pockets, including their asteroid-rock envelope and occasional copper cell. */
 object NickelDepositFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
     private val matrix = listOf(
         listOf("0000", "0110", "0110", "0000"),

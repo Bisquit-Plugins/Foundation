@@ -8,7 +8,6 @@ import net.minecraft.core.particles.SimpleParticleType
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.codec.ByteBufCodecs
-import com.mojang.serialization.Codec
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -21,8 +20,8 @@ import net.neoforged.neoforge.common.extensions.IMenuTypeExtension
 import net.neoforged.neoforge.event.entity.EntityMountEvent
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
 import net.neoforged.neoforge.registries.DeferredRegister
+import com.mojang.serialization.Codec
 
-/** Crewed rockets of all six tiers and the landing pads they launch from. */
 object RocketFeature : Feature {
     private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, BisquitSpace.ID)
     private val blockEntities = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, BisquitSpace.ID)
@@ -34,6 +33,7 @@ object RocketFeature : Feature {
         EntityType.Builder.of(::RocketEntity, MobCategory.MISC).sized(1.2f, 3.5f).fireImmune()
             .clientTrackingRange(16).updateInterval(1).build("bisquitspace:rocket")
     }
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val landingPad = blockEntities.register("landing_pad") { ->
         BlockEntityType.Builder.of(::LandingPadBlockEntity, *PadKind.entries.map { it.full }.toTypedArray()).build(null)
     }

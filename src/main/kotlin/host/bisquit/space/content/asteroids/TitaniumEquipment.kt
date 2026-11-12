@@ -1,15 +1,15 @@
 package host.bisquit.space.content.asteroids
 
 import host.bisquit.space.BisquitSpace
-import net.minecraft.tags.BlockTags
-import net.minecraft.world.item.Tier
-import net.minecraft.world.item.ArmorItem
-import net.minecraft.world.item.ArmorMaterial
 import net.minecraft.core.Holder
-import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.crafting.Ingredient
+import net.minecraft.tags.BlockTags
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EquipmentSlot
+import net.minecraft.world.item.ArmorItem
+import net.minecraft.world.item.ArmorMaterial
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Tier
+import net.minecraft.world.item.crafting.Ingredient
 
 internal object TitaniumTier : Tier {
     override fun getUses() = 760

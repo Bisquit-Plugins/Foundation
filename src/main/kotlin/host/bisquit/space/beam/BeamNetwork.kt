@@ -4,6 +4,7 @@ import host.bisquit.space.BisquitSpace
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineMenu
 import net.minecraft.core.BlockPos
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
@@ -18,7 +19,8 @@ internal data class BeamActionPayload(val pos: BlockPos, val action: BeamAction,
     companion object {
         val TYPE = CustomPacketPayload.Type<BeamActionPayload>(BisquitSpace.id("beam_action"))
         val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, BeamActionPayload> {
-            override fun decode(buffer: RegistryFriendlyByteBuf) = BeamActionPayload(buffer.readBlockPos(), buffer.readEnum(BeamAction::class.java), buffer.readUtf(256))
+            override fun decode(buffer: RegistryFriendlyByteBuf) = BeamActionPayload(buffer.readBlockPos(), buffer.readEnum(BeamAction::class.java),
+                buffer.readUtf(256))
             override fun encode(buffer: RegistryFriendlyByteBuf, value: BeamActionPayload) {
                 buffer.writeBlockPos(value.pos)
                 buffer.writeEnum(value.action)
@@ -60,7 +62,7 @@ internal object BeamNetwork {
                             }
                             BeamAction.ENTITY -> ResourceLocation.tryParse(payload.value)?.let {
                                 if (it in machine.entities) machine.entities.remove(it)
-                                else if (machine.entities.size < 256 && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(it)) machine.entities.add(it)
+                                else if (machine.entities.size < 256 && BuiltInRegistries.ENTITY_TYPE.containsKey(it)) machine.entities.add(it)
                             }
                             BeamAction.CLOSEST, BeamAction.LOW_HEALTH, BeamAction.HIGH_HEALTH -> {
                                 val old = when (payload.action) {

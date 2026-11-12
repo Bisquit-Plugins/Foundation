@@ -1,6 +1,6 @@
 package host.bisquit.space.crafting
 
-/** Layouts from the legacy containers, ordered by the default schematic page ids. */
+/** Layouts ordered by the default schematic page ids. */
 internal val legacySchematicPages = listOf(
     SchematicPage(
         name = "tier_1_rocket", order = 0, texture = "textures/gui/rocketbench.png",

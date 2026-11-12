@@ -3,19 +3,19 @@ package host.bisquit.space.gsmachine
 import host.bisquit.space.core.Feature
 import host.bisquit.space.core.datagen.ExtraTags
 import host.bisquit.space.gsmachine.client.GsMachineClient
+import host.bisquit.space.gsmachine.test.GsFluidGameTests
 import host.bisquit.space.gsmachine.test.GsMachineGameTests
+import net.minecraft.core.registries.Registries
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.tags.TagKey
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.common.NeoForge
-import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceLocation
-import net.minecraft.tags.TagKey
 
-/** GalaxySpace's machines. */
 object GsMachineFeature : Feature {
-    override val gameTests = listOf(GsMachineGameTests::class.java, host.bisquit.space.gsmachine.test.GsFluidGameTests::class.java)
+    override val gameTests = listOf(GsMachineGameTests::class.java, GsFluidGameTests::class.java)
     private val families = listOf(GsRecipes, GsProcessing, GsUtility, GsAreas, GsHydroponics, GsModification, GsFluidRecipes, GsFluidMachines)
 
     override fun register(modBus: IEventBus) {

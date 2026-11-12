@@ -65,10 +65,10 @@ internal fun stationAt(level: ServerLevel, x: Double, z: Double): StationRecord?
     return ServerStations.book(level.server).at(orbit, index)
 }
 
-/** Spinning stations up and down on the server, 1.12's `SpinManager`, now one per station instead of one per dimension. */
+/** Spinning stations up and down on the server, independently per station. */
 internal object ServerSpin {
     /**
-     * 1.12's `refresh(pos, true)`, run after a thruster at [pos] was placed, turned or saw a neighbour change: measures
+     * After a thruster at [pos] is placed, turned or sees a neighbour change, measures
      * the station again from where it was last measured. A thruster not joined to that structure counts only when the
      * structure has no thrusters of its own; then the thruster's own structure becomes the station.
      */
@@ -86,7 +86,7 @@ internal object ServerSpin {
         update(level, station, spin.drivenBy(scan.structure))
     }
 
-    /** 1.12's `removeThruster` and `updateSpinSpeed`: the structure is not measured again. */
+    /** The structure is not measured again. */
     fun removed(level: ServerLevel, pos: BlockPos) {
         val station = stationAt(level, pos.x + 0.5, pos.z + 0.5) ?: return
         val spin = StationSpins.of(level.server)[station.id] ?: return
@@ -122,7 +122,7 @@ internal object ServerSpin {
 }
 
 /**
- * How 1.12 weighed a block: by hardness from 0.1 to 30, a quarter of that for wood, 1 for still liquid. Air and flowing
+ * Block mass: by hardness from 0.1 to 30, a quarter of that for wood, 1 for still liquid. Air and flowing
  * liquid are not part of a station. Thrusters run unless powered by redstone.
  */
 internal fun spinPart(level: Level, pos: BlockPos): SpinPart? {

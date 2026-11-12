@@ -13,7 +13,8 @@ import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import java.util.function.Supplier
 
-class ProcessingBlock(properties: Properties, entity: Supplier<out BlockEntityType<out MachineBlockEntity>>, private val refinery: Boolean) : MachineBlock(properties, entity) {
+class ProcessingBlock(properties: Properties, entity: Supplier<out BlockEntityType<out MachineBlockEntity>>,
+    private val refinery: Boolean) : MachineBlock(properties, entity) {
     init { registerDefaultState(defaultBlockState().setValue(ACTIVE, false)) }
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {

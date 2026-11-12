@@ -9,9 +9,11 @@ import net.minecraft.network.chat.Component
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundSource
+import net.minecraft.world.CompoundContainer
 import net.minecraft.world.WorldlyContainer
-import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.inventory.ChestMenu
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.entity.ChestBlockEntity
 import net.minecraft.world.level.block.state.BlockState
@@ -19,6 +21,9 @@ import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.phys.Vec3
+import java.util.Collections
+import java.util.UUID
+import java.util.WeakHashMap
 
 class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEntity(DungeonFeature.CHEST.get(), pos, state), WorldlyContainer {
     val tier = (state.block as DungeonChestBlock).tier
@@ -27,7 +32,7 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
     var lootPending = false
         private set
     private var lootSeed = 0L
-    private val warningTime = mutableMapOf<java.util.UUID, Long>()
+    private val warningTime = mutableMapOf<UUID, Long>()
 
     override fun onLoad() {
         super.onLoad()
@@ -93,9 +98,9 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
         if (!treasure.isEmpty) setItem(random.nextInt(containerSize), treasure.copy())
         sync()
         level?.players()?.forEach { player ->
-            val menu = player.containerMenu as? net.minecraft.world.inventory.ChestMenu
+            val menu = player.containerMenu as? ChestMenu
             val container = menu?.container
-            if (container === this || container is net.minecraft.world.CompoundContainer && container.contains(this)) player.closeContainer()
+            if (container === this || container is CompoundContainer && container.contains(this)) player.closeContainer()
         }
     }
 
@@ -123,7 +128,7 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
     override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
 
     companion object {
-        private val loadedChests = java.util.Collections.newSetFromMap(java.util.WeakHashMap<DungeonChestBlockEntity, Boolean>())
+        private val loadedChests = Collections.newSetFromMap(WeakHashMap<DungeonChestBlockEntity, Boolean>())
 
         fun findClosest(entity: Entity, tier: Int) = loadedChests.asSequence()
             .filter { !it.isRemoved && it.level === entity.level() && it.tier.number == tier }

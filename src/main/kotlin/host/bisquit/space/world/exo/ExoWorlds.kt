@@ -1,12 +1,12 @@
 package host.bisquit.space.world.exo
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.Feature
+import host.bisquit.space.world.exo.test.ExoTerrainGameTests
+import host.bisquit.space.world.exo.test.ExoVegetationGameTests
 import net.minecraft.core.registries.Registries
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.registries.DeferredRegister
-import host.bisquit.space.world.exo.test.ExoTerrainGameTests
-import host.bisquit.space.world.exo.test.ExoVegetationGameTests
 
 /** The exoplanet dimensions (Proxima b, Barnarda C and C1, Tau Ceti f) and their trees and other vegetation features. */
 object ExoWorlds : Feature {

@@ -28,6 +28,7 @@ class FuelLoader(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachin
         level?.sendBlockUpdated(blockPos, blockState, blockState, 2)
     }
 
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     private fun receiver(): IFluidHandler? {
         val world = level ?: return null
         val target = attached ?: return null

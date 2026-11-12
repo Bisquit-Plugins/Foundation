@@ -9,9 +9,9 @@ import host.bisquit.space.oxygen.SealableBlocks
 import host.bisquit.space.space.Environment
 import host.bisquit.space.space.celestialBody
 import host.bisquit.space.world.station.StationOrbit
-import net.minecraft.world.entity.Entity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.Attributes

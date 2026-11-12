@@ -9,21 +9,18 @@ import net.minecraft.server.level.ServerPlayer
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 import net.neoforged.neoforge.network.handling.IPayloadContext
 
-/** The rider pressed the launch key (jump). */
 data object IgniteRocketPayload : CustomPacketPayload {
     val TYPE = CustomPacketPayload.Type<IgniteRocketPayload>(BisquitSpace.id("ignite_rocket"))
     val CODEC: StreamCodec<ByteBuf, IgniteRocketPayload> = StreamCodec.unit(this)
     override fun type() = TYPE
 }
 
-/** The rider pressed the rocket inventory key. */
 data object OpenRocketInventoryPayload : CustomPacketPayload {
     val TYPE = CustomPacketPayload.Type<OpenRocketInventoryPayload>(BisquitSpace.id("open_rocket_inventory"))
     val CODEC: StreamCodec<ByteBuf, OpenRocketInventoryPayload> = StreamCodec.unit(this)
     override fun type() = TYPE
 }
 
-/** The rider turned the rocket. */
 data class SteerRocketPayload(val yaw: Float, val pitch: Float) : CustomPacketPayload {
     override fun type() = TYPE
 

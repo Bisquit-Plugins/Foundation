@@ -8,7 +8,6 @@ import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 
-/** The celestial map screen: browsing bodies and choosing a destination. See [CelestialMap] for the travel API. */
 object MapFeature : Feature {
     override fun register(modBus: IEventBus) {
         modBus.addListener(MapNetwork::register)

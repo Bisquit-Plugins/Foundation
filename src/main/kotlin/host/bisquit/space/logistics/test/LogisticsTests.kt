@@ -30,14 +30,14 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.network.CommonListenerCookie
 import net.minecraft.server.network.ServerGamePacketListenerImpl
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.inventory.ClickType
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.item.ItemEntity
+import net.minecraft.world.inventory.ClickType
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.Level
-import net.minecraft.world.entity.Entity
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
@@ -122,7 +122,8 @@ object LogisticsTests {
         return (helper.level.getBlockEntity(helper.absolutePos(pos)) as LaunchController).apply { energy.stored = energy.capacity }
     }
 
-    private fun route(helper: GameTestHelper, condition: AutoLaunch = AutoLaunch.INSTANT, rocketItem: String = "cargo_rocket_18_slots"): Pair<RocketEntity, LaunchController> {
+    private fun route(helper: GameTestHelper, condition: AutoLaunch = AutoLaunch.INSTANT, rocketItem: String = "cargo_rocket_18_slots"): Pair<RocketEntity,
+        LaunchController> {
         val source = pad(helper, SOURCE)
         pad(helper, TARGET)
         val first = controller(helper, SOURCE.east(2))
@@ -198,7 +199,8 @@ object LogisticsTests {
         helper.assertTrue(!second.setFrequency(frequency), "A second controller cannot own the same frequency")
         first.serverTick()
         helper.assertTrue(!first.frequencyValid, "A duplicate frequency also invalidates the original controller")
-        helper.assertTrue(ControllerDirectory.of(helper.level).address(frequency)?.controller == first.blockPos, "A conflicting claim cannot overwrite the address")
+        helper.assertTrue(ControllerDirectory.of(helper.level).address(frequency)?.controller == first.blockPos,
+            "A conflicting claim cannot overwrite the address")
         val tag = ControllerDirectory.of(helper.level).save(CompoundTag(), helper.level.registryAccess())
         helper.assertTrue(tag.getCompound(frequency.toString()).getLong("Controller") == first.blockPos.asLong(), "Frequency ownership is persisted")
         helper.level.removeBlock(first.blockPos, false)
@@ -210,7 +212,8 @@ object LogisticsTests {
     @JvmStatic
     fun controllerPushesDestination(helper: GameTestHelper) {
         val (rocket, controller) = route(helper)
-        helper.assertTrue(rocket.destination?.pad == helper.absolutePos(TARGET) && rocket.destination?.dimension == helper.level.dimension(), "The docked rocket receives its destination address")
+        helper.assertTrue(rocket.destination?.pad == helper.absolutePos(TARGET) && rocket.destination?.dimension == helper.level.dimension(),
+            "The docked rocket receives its destination address")
         val reloaded = requireNotNull(RocketItem.create(helper.level, rocket.item))
         reloaded.load(rocket.saveWithoutId(CompoundTag()))
         helper.assertTrue(reloaded.destination == rocket.destination, "A rocket's route survives an entity save and reload")
@@ -264,7 +267,8 @@ object LogisticsTests {
             val landed = requireNotNull(arrived)
             helper.assertTrue(landed.phase == RocketEntity.Phase.IDLE && landed.fuel in 1..1999, "Landing keeps the remaining fuel after flight consumption")
             helper.assertTrue(landed.cargo.getItem(7).`is`(Items.EMERALD) && landed.cargo.getItem(7).count == 23, "All cargo survives the flight")
-            helper.assertTrue((helper.level.getBlockEntity(helper.absolutePos(SOURCE)) as? LandingPadBlockEntity) != null, "The controller retains the launch pad")
+            helper.assertTrue((helper.level.getBlockEntity(helper.absolutePos(SOURCE)) as? LandingPadBlockEntity) != null,
+                "The controller retains the launch pad")
         }
     }
 
@@ -275,7 +279,8 @@ object LogisticsTests {
         helper.level.removeBlock(helper.absolutePos(TARGET), false)
         NeoForge.EVENT_BUS.post(RocketLeftAtmosphereEvent(rocket))
         helper.assertTrue(rocket.isRemoved, "A missing destination at atmosphere exit destroys the rocket as in 1.12")
-        helper.assertTrue(helper.level.getEntitiesOfClass(RocketEntity::class.java, AABB(helper.absolutePos(TARGET)).inflate(1.0)).isEmpty(), "No replacement appears at the missing pad")
+        helper.assertTrue(helper.level.getEntitiesOfClass(RocketEntity::class.java, AABB(helper.absolutePos(TARGET)).inflate(1.0)).isEmpty(),
+            "No replacement appears at the missing pad")
         helper.succeed()
     }
 
@@ -334,14 +339,16 @@ object LogisticsTests {
             helper.assertTrue(receiver.setFrequency(frequency), "The destination controller registers in its own level")
             controller.destinationFrequency = frequency
             controller.serverTick()
-            helper.assertTrue(rocket.destination == RocketDestination(frequency, target.dimension(), center), "The directory resolves another dimension without a chunk scan")
+            helper.assertTrue(rocket.destination == RocketDestination(frequency, target.dimension(), center),
+                "The directory resolves another dimension without a chunk scan")
             rocket.cargo.setItem(0, ItemStack(Items.DIAMOND, 7))
             val fuel = rocket.fuel
             player.startRiding(rocket, true)
             NeoForge.EVENT_BUS.post(RocketLeftAtmosphereEvent(rocket))
             helper.assertTrue(!rocket.isRemoved && player.level() === helper.level && player.vehicle === rocket,
                 "A crewed rocket must refuse an interdimension controller route to the Nether")
-            helper.assertTrue(rocket.fuel == fuel && rocket.cargo.getItem(0).count == 7, "Refusing a controlled destination preserves the departure cargo and fuel")
+            helper.assertTrue(rocket.fuel == fuel && rocket.cargo.getItem(0).count == 7,
+                "Refusing a controlled destination preserves the departure cargo and fuel")
         } finally {
             arrival?.ejectPassengers()
             arrival?.discard()

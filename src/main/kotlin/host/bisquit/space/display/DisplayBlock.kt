@@ -2,8 +2,8 @@ package host.bisquit.space.display
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.world.InteractionResult
 import net.minecraft.world.InteractionHand
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -22,8 +22,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
+import host.bisquit.space.machine.MachineBlock
+import host.bisquit.space.oxygen.PartialSealableBlock
 
-class DisplayBlock(properties: Properties) : Block(properties), EntityBlock, host.bisquit.space.oxygen.PartialSealableBlock {
+class DisplayBlock(properties: Properties) : Block(properties), EntityBlock, PartialSealableBlock {
     init {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
             .setValue(UP, false).setValue(DOWN, false).setValue(LEFT, false).setValue(RIGHT, false))
@@ -49,8 +51,9 @@ class DisplayBlock(properties: Properties) : Block(properties), EntityBlock, hos
         return InteractionResult.sidedSuccess(level.isClientSide)
     }
 
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
-        if (!host.bisquit.space.machine.MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
+        if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         if (!level.isClientSide) {
             val facing = state.getValue(FACING)
             level.setBlock(pos, defaultBlockState().setValue(FACING, if (facing.axis.isHorizontal) facing.clockWise else Direction.NORTH), Block.UPDATE_ALL)

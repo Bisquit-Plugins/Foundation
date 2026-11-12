@@ -7,7 +7,6 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.BlockGetter
-import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
@@ -76,7 +75,8 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
             val main = worldPosition.offset(dx, 0, dz)
             val positions = corners(main)
             if (positions.all { (pos, _) ->
-                level.hasChunkAt(pos) && level.getBlockState(pos).let { it.block is HydraulicPlatformBlock && it.getValue(HydraulicPlatformBlock.CORNER) == PlatformCorner.NONE } &&
+                level.hasChunkAt(pos) && level.getBlockState(pos)
+                    .let { it.block is HydraulicPlatformBlock && it.getValue(HydraulicPlatformBlock.CORNER) == PlatformCorner.NONE } &&
                     level.getBlockState(pos.above()).block !is HydraulicPlatformBlock && level.getBlockState(pos.below()).block !is HydraulicPlatformBlock
             }) {
                 positions.forEach { (pos, corner) -> level.setBlockAndUpdate(pos, level.getBlockState(pos).setValue(HydraulicPlatformBlock.CORNER, corner)) }
@@ -88,7 +88,8 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
     private fun intact(main: BlockPos): Boolean {
         val level = level ?: return false
         return corners(main).all { (pos, corner) ->
-            !level.hasChunkAt(pos) || level.getBlockState(pos).let { it.block is HydraulicPlatformBlock && it.getValue(HydraulicPlatformBlock.CORNER) == corner }
+            !level.hasChunkAt(pos) || level.getBlockState(pos)
+                .let { it.block is HydraulicPlatformBlock && it.getValue(HydraulicPlatformBlock.CORNER) == corner }
         }
     }
 
@@ -110,7 +111,8 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
 
     fun start(player: Player, direction: Int): Boolean {
         val level = level ?: return false
-        if (level.isClientSide || direction !in listOf(-1, 1) || corner != PlatformCorner.NW || !inCenter(player) || riding(player) || rider != null) return false
+        if (level.isClientSide || direction !in listOf(-1,
+            1) || corner != PlatformCorner.NW || !inCenter(player) || riding(player) || rider != null) return false
         for (distance in 1 until 16) {
             val target = worldPosition.above(distance * direction)
             if (level.isOutsideBuildHeight(target) || corners(target).any { !level.hasChunkAt(it.first) }) return false
@@ -141,7 +143,8 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
         val high = maxOf(worldPosition.y, target.y) + 0.875 + player.bbHeight
         val volume = AABB(worldPosition.x + 1 - 9 / 16.0, low, worldPosition.z + 1 - 9 / 16.0,
             worldPosition.x + 1 + 9 / 16.0, high, worldPosition.z + 1 + 9 / 16.0)
-        return BlockPos.betweenClosed(BlockPos.containing(volume.minX, volume.minY, volume.minZ), BlockPos.containing(volume.maxX, volume.maxY, volume.maxZ)).any { pos ->
+        return BlockPos.betweenClosed(BlockPos.containing(volume.minX, volume.minY, volume.minZ), BlockPos.containing(volume.maxX, volume.maxY,
+            volume.maxZ)).any { pos ->
             val state = level.getBlockState(pos)
             state.block !is HydraulicPlatformBlock && state.getCollisionShape(level, pos).toAabbs().any { it.move(pos).intersects(volume) }
         }
@@ -203,7 +206,8 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
     companion object {
         private val riders = WeakHashMap<Player, PlatformBlockEntity>()
         fun riding(player: Player) = riders.containsKey(player)
-        fun corners(main: BlockPos) = listOf(main to PlatformCorner.NW, main.east() to PlatformCorner.NE, main.south() to PlatformCorner.SW, main.east().south() to PlatformCorner.SE)
+        fun corners(main: BlockPos) = listOf(main to PlatformCorner.NW, main.east() to PlatformCorner.NE, main.south() to PlatformCorner.SW,
+            main.east().south() to PlatformCorner.SE)
         fun under(player: Player): PlatformBlockEntity? {
             val p = player.blockPosition()
             return BlockPos.betweenClosed(p.offset(-1, -1, -1), p.offset(0, 0, 0)).firstNotNullOfOrNull { pos ->

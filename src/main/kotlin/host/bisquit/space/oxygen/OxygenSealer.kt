@@ -5,7 +5,6 @@ import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineSlot
-import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.gui
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -18,7 +17,8 @@ class OxygenSealer(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMachi
     override val energyUsage get() = gj(if (thermal) 20 else 5)
     override val batterySlot = 0
     override val redstoneControl = false
-    override val inventory = slots(oxygenBatterySlot(), supplySlot(), MachineSlot({ BuiltInRegistries.ITEM.getKey(it.item) == BisquitSpace.id("ambient_thermal_controller") }, insert = null, limit = 1))
+    override val inventory = slots(oxygenBatterySlot(), supplySlot(),
+        MachineSlot({ BuiltInRegistries.ITEM.getKey(it.item) == BisquitSpace.id("ambient_thermal_controller") }, insert = null, limit = 1))
     override val menuType = OxygenMachines.SEALER_MENU
 
     override fun automationSlots(side: Direction?) = listOf(0, 1)

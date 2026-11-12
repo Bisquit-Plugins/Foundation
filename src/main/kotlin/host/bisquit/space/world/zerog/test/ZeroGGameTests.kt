@@ -15,9 +15,9 @@ import host.bisquit.space.world.zerog.PUSH_PER_TICK
 import host.bisquit.space.world.zerog.SPIN_DOWN
 import host.bisquit.space.world.zerog.SpinPart
 import host.bisquit.space.world.zerog.SpinThrusterBlock
-import host.bisquit.space.world.zerog.Step
 import host.bisquit.space.world.zerog.StationSpin
 import host.bisquit.space.world.zerog.StationSpins
+import host.bisquit.space.world.zerog.Step
 import host.bisquit.space.world.zerog.Thrust
 import host.bisquit.space.world.zerog.drift
 import host.bisquit.space.world.zerog.entityFloats

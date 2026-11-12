@@ -1,14 +1,15 @@
 package host.bisquit.space.creature
 
+import host.bisquit.space.core.registry.ModSounds
 import host.bisquit.space.mob.Breathless
 import host.bisquit.space.mob.evolvedJumpPower
-import host.bisquit.space.core.registry.ModSounds
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
-import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.EntityDataAccessor
+import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
@@ -28,6 +29,9 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
 import net.neoforged.neoforge.event.EventHooks
+import net.neoforged.neoforge.fluids.FluidType
+import kotlin.math.floor
+import kotlin.math.sqrt
 
 class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(type, level), Breathless {
     override val canBreatheWithoutOxygen = true
@@ -115,7 +119,7 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
     override fun applyTamingSideEffects() = updateAttributes()
     override fun getOwner(): LivingEntity? = super.getOwner() ?: level().players().firstOrNull { it.name.string == ownerName }
     override fun isOwnedBy(entity: LivingEntity) = ownerUUID == entity.uuid || owner === entity
-    override fun canDrownInFluidType(type: net.neoforged.neoforge.fluids.FluidType) = false
+    override fun canDrownInFluidType(type: FluidType) = false
     override fun isFood(stack: ItemStack) = false
     override fun getJumpPower() = evolvedJumpPower(0.48, 0.28)
     override fun isBaby() = growth < MAX_GROWTH * 0.33f
@@ -177,7 +181,7 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
             SlimelingAction.GROW -> if (growth < MAX_GROWTH) { growth += 5000; true } else false
             SlimelingAction.BREED -> if (!isBaby && !isInLove) { setInLove(player); true } else false
             SlimelingAction.STRENGTHEN -> if (strength < 1f) { strength += 0.1f; true } else false
-            SlimelingAction.HEAL -> if (health < kotlin.math.floor(maxHealth)) { heal(5f); true } else false
+            SlimelingAction.HEAL -> if (health < floor(maxHealth)) { heal(5f); true } else false
             else -> false
         }
         if (applied) feedingCredit = 0
@@ -243,7 +247,7 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
         if (tag.contains("Color")) color = tag.getInt("Color")
         strength = tag.getFloat("Strength")
         kills = tag.getInt("Kills")
-        net.minecraft.resources.ResourceLocation.tryParse(tag.getString("FavoriteFood"))?.let {
+        ResourceLocation.tryParse(tag.getString("FavoriteFood"))?.let {
             val item = BuiltInRegistries.ITEM.get(it)
             if (item in FOODS) entityData.set(FOOD, BuiltInRegistries.ITEM.getId(item))
         }
@@ -274,7 +278,7 @@ internal object SlimelingColors {
         0x00ffff, 0x0000ff, 0xff00ff, 0xff0000, 0xffa000, 0xffff00)
 
     private fun channel(color: Int, shift: Int) = (color shr shift and 255).toDouble()
-    private fun distance(first: Int, second: Int): Double = kotlin.math.sqrt(listOf(0, 8, 16).sumOf {
+    private fun distance(first: Int, second: Int): Double = sqrt(listOf(0, 8, 16).sumOf {
         val difference = channel(first, it) - channel(second, it)
         difference * difference
     })

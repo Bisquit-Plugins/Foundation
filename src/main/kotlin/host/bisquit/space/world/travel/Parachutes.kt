@@ -5,7 +5,7 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 
 /**
- * 1.12's parachute: opened by an arrival that uses one, it holds the fall at half a block a tick, halves sideways speed
+ * Parachute: opened by an arrival that uses one, it holds the fall at half a block a tick, halves sideways speed
  * and spares the player fall damage until they touch the ground. The deployed state is synced to every client in sight.
  */
 object Parachutes {

@@ -115,10 +115,14 @@ internal class VillageLayout(private val random: RandomSource, x: Int, z: Int) {
         }
         for (side in 0..1) if (hasBuilding && random.nextInt(3) > 0) {
             when (path.direction) {
-                Direction.SOUTH -> road(if (side == 0) b.minX() - 1 else b.maxX() + 1, b.minY(), b.maxZ() - 2, if (side == 0) Direction.WEST else Direction.EAST, path.genDepth)
-                Direction.WEST -> road(b.minX(), b.minY(), if (side == 0) b.minZ() - 1 else b.maxZ() + 1, if (side == 0) Direction.NORTH else Direction.SOUTH, path.genDepth)
-                Direction.NORTH -> road(if (side == 0) b.minX() - 1 else b.maxX() + 1, b.minY(), b.minZ(), if (side == 0) Direction.WEST else Direction.EAST, path.genDepth)
-                Direction.EAST -> road(b.maxX() - 2, b.minY(), if (side == 0) b.minZ() - 1 else b.maxZ() + 1, if (side == 0) Direction.NORTH else Direction.SOUTH, path.genDepth)
+                Direction.SOUTH -> road(if (side == 0) b.minX() - 1 else b.maxX() + 1, b.minY(), b.maxZ() - 2,
+                    if (side == 0) Direction.WEST else Direction.EAST, path.genDepth)
+                Direction.WEST -> road(b.minX(), b.minY(), if (side == 0) b.minZ() - 1 else b.maxZ() + 1,
+                    if (side == 0) Direction.NORTH else Direction.SOUTH, path.genDepth)
+                Direction.NORTH -> road(if (side == 0) b.minX() - 1 else b.maxX() + 1, b.minY(), b.minZ(),
+                    if (side == 0) Direction.WEST else Direction.EAST, path.genDepth)
+                Direction.EAST -> road(b.maxX() - 2, b.minY(), if (side == 0) b.minZ() - 1 else b.maxZ() + 1,
+                    if (side == 0) Direction.NORTH else Direction.SOUTH, path.genDepth)
                 else -> Unit
             }
         }

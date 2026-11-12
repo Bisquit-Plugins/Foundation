@@ -36,7 +36,8 @@ internal data class DungeonTargetPayload(val dimension: ResourceLocation, val ta
     companion object {
         val TYPE = CustomPacketPayload.Type<DungeonTargetPayload>(BisquitSpace.id("dungeon_target"))
         val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, DungeonTargetPayload> {
-            override fun decode(buffer: RegistryFriendlyByteBuf) = DungeonTargetPayload(buffer.readResourceLocation(), if (buffer.readBoolean()) buffer.readBlockPos() else null)
+            override fun decode(buffer: RegistryFriendlyByteBuf) = DungeonTargetPayload(buffer.readResourceLocation(),
+                if (buffer.readBoolean()) buffer.readBlockPos() else null)
             override fun encode(buffer: RegistryFriendlyByteBuf, value: DungeonTargetPayload) {
                 buffer.writeResourceLocation(value.dimension)
                 buffer.writeBoolean(value.target != null)

@@ -85,7 +85,6 @@ data class SkyProfile(
 
 fun rgb(r: Int, g: Int, b: Int, scale: Float = 1f) = SkyColor(r / 255f * scale, g / 255f * scale, b / 255f * scale)
 
-/** Values from SkyProviderBase and the named legacy sky/world providers, using their default client settings. */
 object SkyData {
     val blankSun = texture("gui/celestialbodies/sun_blank.png")
     val whiteSun = texture("gui/celestialbodies/white.png")
@@ -132,10 +131,12 @@ object SkyData {
                 body("jupiter", 5f, listOf(scale(.8f, .6f, .8f), x(90f), dayY()), tint = .2f,
                     atmosphere = Atmosphere(4.5f, rgb(120, 110, 120, .3f))),
                 body("mars", 1f, listOf(scale(.8f, .6f, .8f), x(30f), dayZ(), z(188f)), tint = .2f))),
-        "pluto" to profile("Pluto", Sun(.4f, blankSun, expandAura = -4f, smooth = false, darken = 1.25f, daylight = 1.2f, multiplier = .25f, minimum = 0f, weatherDimming = false),
+        "pluto" to profile("Pluto", Sun(.4f, blankSun, expandAura = -4f, smooth = false, darken = 1.25f, daylight = 1.2f, multiplier = .25f, minimum = 0f,
+            weatherDimming = false),
             sky = ColorCurve(rgb(12, 12, 12)), fog = ColorCurve(rgb(32, 32, 32)),
             images = listOf(body("charon", 20f, listOf(scale(.6f), rotate(-180f, 50f, 1f, 0f), x(25f))))),
-        "haumea" to profile("Haumea", Sun(.35f, blankSun, expandAura = -4f, smooth = false, darken = 1.25f, daylight = 1.2f, multiplier = .15f, minimum = 0f, weatherDimming = false),
+        "haumea" to profile("Haumea", Sun(.35f, blankSun, expandAura = -4f, smooth = false, darken = 1.25f, daylight = 1.2f, multiplier = .15f,
+            minimum = 0f, weatherDimming = false),
             stars = Stars(1f, .4f), images = listOf(SkyImage(texture("gui/celestialbodies/sol/haumea_rings.png"), 500f,
                 listOf(scale(.8f, .6f, .8f), x(80f), dayY()), body = "haumea", light = ImageLight.STARS))),
         "phobos" to profile("Phobos", Sun(5.2f, blankSun, darken = 1.25f, daylight = 1.2f, multiplier = .9f, minimum = 0f, weatherDimming = false),
@@ -176,7 +177,8 @@ object SkyData {
                 SkyImage(texture("gui/celestialbodies/sol/saturn_rings.png"), 50f,
                     listOf(scale(.6f), x(240f), z(330f), dayY(-1f)), body = "saturn", light = ImageLight.TITAN)),
             clouds = Clouds.VANILLA, cloudHeight = 180f, skyColored = true, weather = Weather.TITAN, density = FogDensity.TITAN),
-        "miranda" to profile("Miranda", Sun(3.5f, blankSun, darken = 1.25f, daylight = 1.2f, multiplier = .35f, minimum = 0f, weatherDimming = false), images = listOf(
+        "miranda" to profile("Miranda", Sun(3.5f, blankSun, darken = 1.25f, daylight = 1.2f, multiplier = .35f, minimum = 0f, weatherDimming = false),
+            images = listOf(
             body("uranus", 40f, listOf(x(100f)), atmosphere = Atmosphere(34f, rgb(120, 160, 180, .9f))),
             SkyImage(texture("gui/celestialbodies/uranus_rings.png"), 106f,
                 listOf(scale(.6f, 1f, 1f), x(100f), SkyTransform.Translate(50f, 0f, 13.5f)), body = "uranus"))),
@@ -186,7 +188,8 @@ object SkyData {
         "asteroids" to profile("Asteroids", Sun(4.5f, whiteSun), stars = Stars(0f, 1f), planetBelow = false,
             images = listOf(body("ceres", 4.5f, listOf(scale(.6f), rotate(-170f, 50f, 1f, 0f), rotate(90f, 190f, 50f, 0f), y(80f)))),
             skyClass = "asmodeuscore.core.astronomy.sky.galacticraft.SkyProviderAsteroids", skyColored = true, fixedAngle = .25f),
-        "kuiper_belt" to profile("KuiperBelt", Sun(.4f, blankSun, expandAura = -4f, darken = 1.25f, daylight = 1.2f, multiplier = 1f, minimum = 0f, weatherDimming = false),
+        "kuiper_belt" to profile("KuiperBelt", Sun(.4f, blankSun, expandAura = -4f, darken = 1.25f, daylight = 1.2f, multiplier = 1f, minimum = 0f,
+            weatherDimming = false),
             planetBelow = false, skyColored = true, fixedAngle = .22f),
         "proxima_b" to profile("Proxima_B", Sun(8.5f, texture("gui/celestialbodies/proxima/proxima.png"), rgb(255, 121, 0), 25f,
             smooth = false, daylight = 1.2f, minimum = 0f, weatherDimming = false, hiddenInRain = true),
@@ -228,7 +231,8 @@ object SkyData {
         planetBelow: Boolean = true, atmosphere: Atmosphere? = null, clouds: Clouds = Clouds.NONE, cloudHeight: Float = Float.NaN,
         sunrise: Boolean = false, skyColored: Boolean = false, weather: Weather = Weather.NONE, density: FogDensity = FogDensity.NONE,
         special: SpecialDrawing = SpecialDrawing.NONE, skyClass: String = "SkyProvider$name", fixedAngle: Float? = null,
-    ) = SkyProfile(skyClass, "WorldProvider$name" + if (name in setOf("Mars", "Haumea", "Europa", "Enceladus", "Triton", "Proxima_B", "Barnarda_C", "Barnarda_C1", "TauCeti_F")) "_WE" else "",
+    ) = SkyProfile(skyClass, "WorldProvider$name" + if (name in setOf("Mars", "Haumea", "Europa", "Enceladus", "Triton", "Proxima_B", "Barnarda_C",
+        "Barnarda_C1", "TauCeti_F")) "_WE" else "",
         sun, sky, fog, stars, images, backgrounds, alwaysLitBackgrounds,
         planetBelow, atmosphere, clouds, cloudHeight, sunrise, skyColored, weather, density, special, fixedAngle)
 

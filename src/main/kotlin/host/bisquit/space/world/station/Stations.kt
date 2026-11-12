@@ -1,18 +1,18 @@
 package host.bisquit.space.world.station
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.core.Feature
 import host.bisquit.space.map.CelestialMap
 import host.bisquit.space.world.station.client.StationClient
 import host.bisquit.space.world.station.test.StationGameTests
 import host.bisquit.space.world.travel.Journeys
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerPlayer
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
-import net.minecraft.ChatFormatting
-import net.minecraft.network.chat.Component
-import net.minecraft.server.level.ServerPlayer
 
 /**
  * Space stations: each orbit is one shared void dimension ([StationOrbit]) and each station a far-apart square in it

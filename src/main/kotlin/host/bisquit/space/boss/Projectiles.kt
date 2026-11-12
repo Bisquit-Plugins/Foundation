@@ -1,9 +1,10 @@
 package host.bisquit.space.boss
 
-import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.world.damagesource.DamageSource
+import net.minecraft.world.effect.MobEffectInstance
+import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
@@ -14,9 +15,6 @@ import net.minecraft.world.entity.projectile.LargeFireball
 import net.minecraft.world.entity.projectile.Projectile
 import net.minecraft.world.entity.projectile.ProjectileDeflection
 import net.minecraft.world.entity.projectile.ProjectileUtil
-import net.minecraft.world.entity.projectile.ThrowableProjectile
-import net.minecraft.world.effect.MobEffectInstance
-import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.EntityHitResult
 import net.minecraft.world.phys.HitResult
@@ -75,7 +73,8 @@ class TntProjectile(type: EntityType<out TntProjectile>, level: Level) : Firebal
 
     override fun readAdditionalSaveData(tag: CompoundTag) {
         super.readAdditionalSaveData(tag)
-        acceleration = if (tag.contains("AccelerationX")) Vec3(tag.getDouble("AccelerationX"), tag.getDouble("AccelerationY"), tag.getDouble("AccelerationZ")) else null
+        acceleration = if (tag.contains("AccelerationX")) Vec3(tag.getDouble("AccelerationX"), tag.getDouble("AccelerationY"),
+            tag.getDouble("AccelerationZ")) else null
     }
 
     override fun shouldBurn() = false

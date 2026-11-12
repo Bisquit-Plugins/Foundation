@@ -12,7 +12,7 @@ import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import java.util.WeakHashMap
 
-/** The legacy counter can be corrected without deleting ownership records or waking fictitious miners. */
+/** The counter can be corrected without deleting ownership records or waking fictitious miners. */
 object MinerCounts {
     private val attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, BisquitSpace.ID)
     private val adjustment = attachments.register("miner_count_adjustment") { ->

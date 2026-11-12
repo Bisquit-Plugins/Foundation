@@ -7,8 +7,8 @@ import host.bisquit.space.space.CelestialBody
 import host.bisquit.space.space.CelestialBody.Kind
 import host.bisquit.space.space.celestialBodies
 import host.bisquit.space.space.celestialBody
-import host.bisquit.space.space.parentOf
 import host.bisquit.space.space.forDimension
+import host.bisquit.space.space.parentOf
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.ResourceLocation

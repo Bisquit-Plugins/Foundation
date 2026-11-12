@@ -1,50 +1,53 @@
 package host.bisquit.space.creature
 
+import host.bisquit.space.BisquitSpace
 import host.bisquit.space.energy.BatteryItem
 import host.bisquit.space.energy.EnergyFeature
+import host.bisquit.space.fluid.CanisterItem
 import host.bisquit.space.mob.Breathless
 import host.bisquit.space.mob.MobEntities
-import host.bisquit.space.player.PlayerFeature
 import host.bisquit.space.player.GearSlot
-import host.bisquit.space.fluid.CanisterItem
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.SimpleFluidContent
-import host.bisquit.space.BisquitSpace
+import host.bisquit.space.player.PlayerFeature
+import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.damagesource.DamageSource
+import net.minecraft.world.effect.MobEffectInstance
+import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.AgeableMob
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.ExperienceOrb
-import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.LightningBolt
+import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.MobSpawnType
-import net.minecraft.world.effect.MobEffects
-import net.minecraft.world.effect.MobEffectInstance
-import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.ai.goal.*
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation
+import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.monster.Zombie
 import net.minecraft.world.entity.npc.AbstractVillager
 import net.minecraft.world.entity.npc.InventoryCarrier
-import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.entity.ai.navigation.GroundPathNavigation
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.SpawnEggItem
 import net.minecraft.world.item.trading.ItemCost
 import net.minecraft.world.item.trading.MerchantOffer
-import net.minecraft.core.component.DataComponents
 import net.minecraft.world.level.Level
+import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.SimpleFluidContent
 import java.util.Optional
+import java.util.UUID
 
 class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : AbstractVillager(type, level), Breathless {
     override val canBreatheWithoutOxygen = true
     private var restockDelay = 0
-    private val warningTimes = mutableMapOf<java.util.UUID, Long>()
+    private val warningTimes = mutableMapOf<UUID, Long>()
 
     init { setCanPickUpLoot(true) }
 
@@ -56,10 +59,10 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         goalSelector.addGoal(1, LookAtTradingPlayerGoal(this))
         goalSelector.addGoal(2, object : FleeSunGoal(this, 0.6) {
             override fun canUse() = !level().isDay && level().canSeeSky(blockPosition()) && setWantedPos()
-            override fun getHidePos(): net.minecraft.world.phys.Vec3? {
+            override fun getHidePos(): Vec3? {
                 repeat(10) {
                     val pos = blockPosition().offset(random.nextInt(20) - 10, random.nextInt(6) - 3, random.nextInt(20) - 10)
-                    if (!level().canSeeSky(pos) && level().getBlockState(pos.below()).isSolid) return net.minecraft.world.phys.Vec3.atBottomCenterOf(pos)
+                    if (!level().canSeeSky(pos) && level().getBlockState(pos.below()).isSolid) return Vec3.atBottomCenterOf(pos)
                 }
                 return null
             }
@@ -71,15 +74,17 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         goalSelector.addGoal(10, LookAtPlayerGoal(this, Mob::class.java, 8f))
     }
 
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun mobInteract(player: Player, hand: InteractionHand): InteractionResult {
-        if (!isAlive || isTrading || isBaby || player.isShiftKeyDown || player.getItemInHand(hand).item is net.minecraft.world.item.SpawnEggItem) {
+        if (!isAlive || isTrading || isBaby || player.isShiftKeyDown || player.getItemInHand(hand).item is SpawnEggItem) {
             return super.mobInteract(player, hand)
         }
         if (!level().isClientSide) {
             if (player.getData(PlayerFeature.gear)[GearSlot.FREQUENCY_MODULE].isEmpty) {
                 val last = warningTimes[player.uuid]
                 if (last == null || level().gameTime - last >= 20) {
-                    player.sendSystemMessage(Component.translatableWithFallback("gui.village.warning.no_freq_mod", "You need a Frequency Module to communicate with the villagers."))
+                    player.sendSystemMessage(Component.translatableWithFallback("gui.village.warning.no_freq_mod",
+                        "You need a Frequency Module to communicate with the villagers."))
                     warningTimes[player.uuid] = level().gameTime
                 }
                 return InteractionResult.CONSUME
@@ -96,7 +101,7 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         fun price(min: Int, max: Int) = min + random.nextInt(max - min + 1)
         fun sell(id: String, min: Int, max: Int, damage: Int = 0) {
             val result = ItemStack(item(id)).apply {
-                // 1.12 stored fill and charge as damage: a canister is empty at 1001, a battery at 100.
+                // A canister is empty at damage 1001, a battery at damage 100.
                 when (val item = this.item) {
                     is CanisterItem -> set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(item.fluid.source.get(), 1001 - damage)))
                     is BatteryItem -> set(EnergyFeature.ENERGY, item.capacity * (100 - damage) / 100)

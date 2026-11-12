@@ -1,6 +1,7 @@
 package host.bisquit.space.machine
 
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.Container
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
@@ -10,12 +11,14 @@ import net.minecraft.world.inventory.DataSlot
 import net.minecraft.world.inventory.MenuType
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
+import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.items.SlotItemHandler
+import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.registries.DeferredHolder
 import kotlin.reflect.KMutableProperty0
-import net.minecraft.server.level.ServerPlayer
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.network.PacketDistributor
+import host.bisquit.space.beam.LaserTurret
+import host.bisquit.space.beam.Telepad
+import host.bisquit.space.oxygen.AirLockController
 
 /** A menu type for machines of class [T], with the slot [layout] its screen shows. Made by [MachineFamily.menu]. */
 class MachineMenuType<T : MachineBlockEntity>(private val machineClass: Class<T>, internal val layout: MachineMenu<T>.() -> Unit) {
@@ -148,9 +151,9 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
         if (player.level().isClientSide || !player.isAlive || player.isSpectator || player.containerMenu !== this ||
             !stillValid(player) || id != DISABLE_BUTTON) return false
         when (machine) {
-            is host.bisquit.space.beam.Telepad -> if (!machine.canConfigure(player)) return false
-            is host.bisquit.space.beam.LaserTurret -> if (!machine.canConfigure(player)) return false
-            is host.bisquit.space.oxygen.AirLockController -> if (machine.owner.isNotEmpty() && machine.owner != player.gameProfile.name) return false
+            is Telepad -> if (!machine.canConfigure(player)) return false
+            is LaserTurret -> if (!machine.canConfigure(player)) return false
+            is AirLockController -> if (machine.owner.isNotEmpty() && machine.owner != player.gameProfile.name) return false
         }
         machine.toggleDisabled()
         return true

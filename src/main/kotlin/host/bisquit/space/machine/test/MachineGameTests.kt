@@ -1,21 +1,43 @@
 package host.bisquit.space.machine.test
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.test.AdminGameTests
 import host.bisquit.space.content.core.blocks.CoreMachines
 import host.bisquit.space.content.core.items.CoreItems
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.machine.compressor.CompressorBlockEntity
+import host.bisquit.space.machine.compressor.ElectricCompressorBlockEntity
 import host.bisquit.space.machine.furnace.ElectricFurnaceBlockEntity
 import host.bisquit.space.machine.furnace.Furnaces
+import host.bisquit.space.machine.storage.EnergyStorageBlockEntity
+import host.bisquit.space.machine.storage.EnergyStorageMachines
+import host.bisquit.space.oxygen.OxygenDistributor
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.network.ConnectionProtocol
+import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.ExperienceOrb
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.common.util.FakePlayer
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import net.neoforged.neoforge.network.registration.ChannelAttributes
+import net.neoforged.neoforge.network.registration.NetworkChannel
+import net.neoforged.neoforge.network.registration.NetworkPayloadSetup
+import net.neoforged.neoforge.network.registration.NetworkRegistry
+import com.mojang.authlib.GameProfile
+import java.util.UUID
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
@@ -41,8 +63,8 @@ object MachineGameTests {
     @JvmStatic
     fun periodicUpdatesObserveEnergyChangedAfterMachineTick(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.OXYGEN_DISTRIBUTOR.get())
-        val machine = helper.getBlockEntity<host.bisquit.space.oxygen.OxygenDistributor>(ORIGIN)
-        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val machine = helper.getBlockEntity<OxygenDistributor>(ORIGIN)
+        val player = AdminGameTests.mockPlayer(helper)
         helper.level.addNewPlayer(player)
         try {
             for (energy in listOf(100, 200)) {
@@ -54,18 +76,18 @@ object MachineGameTests {
                 helper.assertTrue(machine.getUpdatePacket() == null, "Only the changed final payload must be sent")
             }
         } finally {
-            helper.level.removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED)
+            helper.level.removePlayerImmediately(player, Entity.RemovalReason.DISCARDED)
         }
         helper.succeed()
     }
 
-    internal fun deliverPacket(player: net.minecraft.server.level.ServerPlayer, payload: net.minecraft.network.protocol.common.custom.CustomPacketPayload) {
+    internal fun deliverPacket(player: ServerPlayer, payload: CustomPacketPayload) {
         val id = payload.type().id()
-        net.neoforged.neoforge.network.registration.ChannelAttributes.setPayloadSetup(player.connection.connection,
-            net.neoforged.neoforge.network.registration.NetworkPayloadSetup(mapOf(net.minecraft.network.ConnectionProtocol.PLAY to
-                mapOf(id to net.neoforged.neoforge.network.registration.NetworkChannel(id, "1")))))
-        net.neoforged.neoforge.network.registration.NetworkRegistry.handleModdedPayload(player.connection,
-            net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(payload))
+        ChannelAttributes.setPayloadSetup(player.connection.connection,
+            NetworkPayloadSetup(mapOf(ConnectionProtocol.PLAY to
+                mapOf(id to NetworkChannel(id, "1")))))
+        NetworkRegistry.handleModdedPayload(player.connection,
+            ServerboundCustomPayloadPacket(payload))
     }
 
     @GameTest(template = CoreGameTests.EMPTY)
@@ -73,17 +95,17 @@ object MachineGameTests {
     fun forgedMachineButtonsAndIndexesDoNothing(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
         val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
-        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val player = AdminGameTests.mockPlayer(helper)
         val menu = Furnaces.ELECTRIC_FURNACE_MENU.open(1, player.inventory, furnace)
         furnace.inventory[1] = ItemStack(Items.RAW_IRON, 3)
         helper.assertFalse(menu.clickMenuButton(player, 0), "An unopened menu must reject buttons")
         player.containerMenu = menu
-        player.moveTo(helper.absoluteVec(net.minecraft.world.phys.Vec3(14.5, 2.0, 14.5)))
+        player.moveTo(helper.absoluteVec(Vec3(14.5, 2.0, 14.5)))
         helper.assertFalse(menu.clickMenuButton(player, 0), "A distant menu must reject buttons")
         helper.assertTrue(menu.quickMoveStack(player, -1).isEmpty && menu.quickMoveStack(player, Int.MAX_VALUE).isEmpty,
             "Invalid slot indexes must return empty")
         helper.assertTrue(!furnace.disabled && furnace.inventory[1].count == 3, "Forged input must preserve the machine and items")
-        player.moveTo(helper.absoluteVec(net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5)))
+        player.moveTo(helper.absoluteVec(Vec3(1.5, 2.0, 1.5)))
         helper.assertTrue(menu.clickMenuButton(player, 0) && furnace.disabled, "A valid button must still work")
         helper.succeed()
     }
@@ -92,12 +114,12 @@ object MachineGameTests {
     @JvmStatic
     fun storageShiftClickDrainsChargedBatteries(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ENERGY_STORAGE_MODULE.get())
-        val storage = helper.getBlockEntity<host.bisquit.space.machine.storage.EnergyStorageBlockEntity>(ORIGIN)
+        val storage = helper.getBlockEntity<EnergyStorageBlockEntity>(ORIGIN)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val battery = ItemStack(CoreItems.BATTERY.get())
-        requireNotNull(battery.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.ITEM)).receiveEnergy(100, false)
+        requireNotNull(battery.getCapability(Capabilities.EnergyStorage.ITEM)).receiveEnergy(100, false)
         player.inventory.setItem(9, battery)
-        val menu = host.bisquit.space.machine.storage.EnergyStorageMachines.MENU.open(0, player.inventory, storage)
+        val menu = EnergyStorageMachines.MENU.open(0, player.inventory, storage)
         menu.quickMoveStack(player, 2)
         helper.assertTrue(storage.inventory[0].isEmpty && !storage.inventory[1].isEmpty, "Charged batteries must shift-click into the discharge slot")
         helper.succeed()
@@ -107,7 +129,7 @@ object MachineGameTests {
     @JvmStatic
     fun electricCompressorRejectsMismatchedOutput(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_COMPRESSOR.get())
-        val compressor = helper.getBlockEntity<host.bisquit.space.machine.compressor.ElectricCompressorBlockEntity>(ORIGIN)
+        val compressor = helper.getBlockEntity<ElectricCompressorBlockEntity>(ORIGIN)
         compressor.energy.stored = compressor.energy.capacity
         compressor.inventory[3] = ItemStack(Items.IRON_INGOT, 2)
         compressor.inventory[7] = ItemStack(Items.IRON_INGOT, 2)
@@ -127,30 +149,33 @@ object MachineGameTests {
         val oldSide = requireNotNull(furnace.powerInputFace).of(furnace.facing)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         player.isShiftKeyDown = true
-        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack(CoreItems.STANDARD_WRENCH.get()))
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(CoreItems.STANDARD_WRENCH.get()))
         helper.useBlock(ORIGIN, player)
         val newSide = requireNotNull(furnace.powerInputFace).of(furnace.facing)
-        helper.assertTrue(newSide != oldSide && furnace.energyFor(oldSide) == null && furnace.energyFor(newSide)?.canReceive() == true, "Sneak wrench must move the input capability")
+        helper.assertTrue(newSide != oldSide && furnace.energyFor(oldSide) == null && furnace.energyFor(newSide)?.canReceive() == true,
+            "Sneak wrench must move the input capability")
         val saved = furnace.saveWithoutMetadata(helper.level.registryAccess())
         val restored = ElectricFurnaceBlockEntity(furnace.blockPos, furnace.blockState, arc = false)
         restored.loadWithComponents(saved, helper.level.registryAccess())
-        helper.assertTrue(restored.powerInputFace == furnace.powerInputFace && restored.energyFor(newSide)?.canReceive() == true, "Power input must survive save and load")
+        helper.assertTrue(restored.powerInputFace == furnace.powerInputFace && restored.energyFor(newSide)?.canReceive() == true,
+            "Power input must survive save and load")
         helper.setBlock(BlockPos(4, 1, 0), CoreMachines.ENERGY_STORAGE_MODULE.get())
-        val storage = helper.getBlockEntity<host.bisquit.space.machine.storage.EnergyStorageBlockEntity>(BlockPos(4, 1, 0))
+        val storage = helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(4, 1, 0))
         val original = storage.powerInputFace to storage.powerOutputFace
         val configurations = mutableSetOf(original)
         repeat(5) { storage.cyclePowerSides(); configurations += storage.powerInputFace to storage.powerOutputFace }
-        helper.assertTrue(configurations.size == 6 && configurations.none { it.first == it.second }, "Storage cycles all six distinct horizontal input/output pairs")
+        helper.assertTrue(configurations.size == 6 && configurations.none { it.first == it.second },
+            "Storage cycles all six distinct horizontal input/output pairs")
         helper.succeed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun takingFurnaceOutputAwardsSmeltingExperience(helper: GameTestHelper) {
-        val player = net.neoforged.neoforge.common.util.FakePlayer(helper.level, com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "furnace-test"))
-        player.moveTo(helper.absoluteVec(net.minecraft.world.phys.Vec3(8.0, 2.0, 8.0)))
+        val player = FakePlayer(helper.level, GameProfile(UUID.randomUUID(), "furnace-test"))
+        player.moveTo(helper.absoluteVec(Vec3(8.0, 2.0, 8.0)))
         for ((index, block) in listOf(CoreMachines.ELECTRIC_FURNACE.get(), CoreMachines.ELECTRIC_ARC_FURNACE.get()).withIndex()) {
-            player.moveTo(helper.absoluteVec(net.minecraft.world.phys.Vec3(4.0 + index * 7, 2.0, 8.0)))
+            player.moveTo(helper.absoluteVec(Vec3(4.0 + index * 7, 2.0, 8.0)))
             val furnace = helper.poweredFurnace(BlockPos(index * 2, 1, 0), block)
             furnace.inventory[1] = ItemStack(Items.RAW_GOLD)
             furnace.progress = furnace.processTime - 1
@@ -161,7 +186,7 @@ object MachineGameTests {
             val menu = (if (furnace.arc) Furnaces.ARC_FURNACE_MENU else Furnaces.ELECTRIC_FURNACE_MENU).open(0, player.inventory, furnace)
             if (furnace.arc) menu.quickMoveStack(player, 2)
             else menu.getSlot(2).let { it.onTake(player, it.remove(64)) }
-            val orbs = helper.level.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb::class.java, player.boundingBox.inflate(2.0))
+            val orbs = helper.level.getEntitiesOfClass(ExperienceOrb::class.java, player.boundingBox.inflate(2.0))
             helper.assertTrue(orbs.sumOf { it.value } == 1, "Taking output must award one experience per smelting recipe")
         }
         helper.succeed()
@@ -203,12 +228,12 @@ object MachineGameTests {
         val compressor = helper.getBlockEntity<CompressorBlockEntity>(ORIGIN)
         compressor.inventory[2] = ItemStack(Items.IRON_INGOT, 5)
         compressor.inventory[6] = ItemStack(Items.IRON_INGOT)
-        val input = requireNotNull(compressor.itemsFor(net.minecraft.core.Direction.UP))
+        val input = requireNotNull(compressor.itemsFor(Direction.UP))
         val target = (0 until input.slots).first { input.getStackInSlot(it).`is`(Items.IRON_INGOT) }
         input.insertItem(target, ItemStack(Items.IRON_INGOT), false)
         helper.assertTrue(compressor.inventory[2].count == 5 && compressor.inventory[6].count == 2,
             "Automation must top up the least-filled matching ingredient")
-        val output = requireNotNull(compressor.itemsFor(net.minecraft.core.Direction.DOWN))
+        val output = requireNotNull(compressor.itemsFor(Direction.DOWN))
         helper.assertTrue(output.slots == 1 && output.insertItem(0, ItemStack(Items.COAL), false).count == 1,
             "The bottom must expose only the output")
         helper.succeed()
@@ -246,7 +271,6 @@ object MachineGameTests {
         helper.succeed()
     }
 
-    /** A full electric furnace with one raw iron in it. */
     private fun GameTestHelper.poweredFurnace(pos: BlockPos, block: Block): ElectricFurnaceBlockEntity {
         setBlock(pos, block)
         return getBlockEntity<ElectricFurnaceBlockEntity>(pos).apply {

@@ -6,6 +6,7 @@ import host.bisquit.space.gsmachine.SuitModule
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerFeature
 import host.bisquit.space.survival.Protection
+import net.minecraft.core.Direction
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
@@ -137,7 +138,7 @@ internal fun tickFlight(player: Player, stack: ItemStack, thrust: Boolean): Bool
     player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT)?.addOrUpdateTransientModifier(
         AttributeModifier(FLIGHT_PERMISSION, 1.0, AttributeModifier.Operation.ADD_VALUE),
     )
-    player.deltaMovement = player.deltaMovement.with(net.minecraft.core.Direction.Axis.Y, minOf(player.deltaMovement.y + power * 0.15f, 0.6000000238418579))
+    player.deltaMovement = player.deltaMovement.with(Direction.Axis.Y, minOf(player.deltaMovement.y + power * 0.15f, 0.6000000238418579))
     player.fallDistance = 0f
     player.hurtMarked = true
     return true

@@ -2,7 +2,6 @@ package host.bisquit.space.world.travel
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.admin.AdminConfig
-import net.minecraft.world.level.Level
 import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.CelestialBody
 import host.bisquit.space.world.asteroids.AsteroidField
@@ -13,6 +12,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
 import kotlin.math.abs
@@ -30,7 +30,7 @@ data class Landing(
 )
 
 /**
- * How a body receives travellers, as its 1.12 teleport type did: in [vehicle] from [height] above the point they left
+ * How a body receives travellers: in [vehicle] from [height] above the point they left
  * from, or with no vehicle under a parachute from [height] while a parachest drops from [chestHeight] up to 5 blocks
  * away. In an asteroid field the point moves onto the nearest asteroid with a clear way down.
  */
@@ -56,7 +56,7 @@ data class Arrival(val vehicle: Vehicle?, val height: Double, val chestHeight: D
     }
 }
 
-/** Scales distant landings into the legacy square while preserving their direction from the origin. */
+/** Scales distant landings into the arrival square while preserving their direction from the origin. */
 internal fun constrainLanding(fromX: Double, fromZ: Double): Pair<Double, Double> {
     val limit = AdminConfig.otherPlanetWorldBorders.get() - 2
     var x = fromX
@@ -68,7 +68,7 @@ internal fun constrainLanding(fromX: Double, fromZ: Double): Pair<Double, Double
     return x to z
 }
 
-/** The arrival of every reachable body, from the 1.12 teleport types of Galacticraft, GalaxySpace and AsmodeusCore. */
+/** The arrival of every reachable body. */
 object Arrivals {
     private val LANDER = Arrival(Vehicle.LANDER, 900.0)
     private val BALLOONS = Arrival(Vehicle.BALLOONS, 900.0)
@@ -102,7 +102,7 @@ object Arrivals {
 }
 
 /**
- * 1.12's `TeleportTypeAsteroids` entry: the nearest of up to five asteroids within 160 blocks that a pod can drop
+ * Asteroid arrival: the nearest of up to five asteroids within 160 blocks that a pod can drop
  * onto, clearing asteroid rock out of its way; failing that, a small rock platform under the arrival point.
  */
 internal class AsteroidLanding(private val level: ServerLevel, private val field: AsteroidField) {

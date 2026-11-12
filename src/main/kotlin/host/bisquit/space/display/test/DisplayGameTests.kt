@@ -14,8 +14,11 @@ import host.bisquit.space.utility.TelemetryBlockEntity
 import host.bisquit.space.utility.TelemetryData
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.network.chat.Component
+import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
@@ -72,7 +75,8 @@ object DisplayGameTests {
         val right = screen(helper, START.east(2))
         val middle = screen(helper, START.east().below())
         helper.assertTrue(left.width == 1 && left.height == 1 && right.width == 1 && right.height == 2,
-            "legacy split should be top-left single and right column, got left ${left.width}x${left.height}, right ${right.width}x${right.height}, middle ${middle.width}x${middle.height}")
+            "legacy split should be top-left single and right column, got left ${left.width}x${left.height}, " +
+                "right ${right.width}x${right.height}, middle ${middle.width}x${middle.height}")
         helper.assertTrue(middle.width == 2 && middle.height == 1 && screen(helper, START.below()).corner == middle.corner,
             "the bottom-left two screens should become a horizontal pair")
         helper.succeed()
@@ -116,7 +120,7 @@ object DisplayGameTests {
     fun wrenchSplitsAndRotatedScreenStillWorks(helper: GameTestHelper) {
         wall(helper, 3)
         val player = helper.makeMockPlayer(GameType.CREATIVE)
-        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack(CoreItems.STANDARD_WRENCH.get()))
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(CoreItems.STANDARD_WRENCH.get()))
         helper.useBlock(START, player)
         val rotated = screen(helper, START)
         helper.assertTrue(rotated.facing == Direction.EAST && rotated.width == 1 && rotated.height == 1, "wrench rotation must split the old screen")
@@ -133,7 +137,8 @@ object DisplayGameTests {
         for (original in tiles) {
             val copy = DisplayBlockEntity(original.blockPos, original.blockState)
             copy.loadCustomOnly(original.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
-            helper.assertTrue(copy.channel == original.channel && copy.width == 3 && copy.height == 2 && copy.corner == original.corner && copy.isCorner == original.isCorner,
+            helper.assertTrue(copy.channel == original.channel && copy.width == 3 && copy.height == 2 && copy.corner == original.corner &&
+                copy.isCorner == original.isCorner,
                 "channel, dimensions, offsets and corner must survive saving")
         }
         helper.succeed()
@@ -156,7 +161,8 @@ object DisplayGameTests {
                 "map pixels must use the top block's color and height")
         }
         val colors = DisplayMap.build(MapSnapshot(2, 2, listOf(MapSample(0x804020, 68), MapSample(0x804020, 162), MapSample(0x804020, 21), MapSample(0, 68))))
-        helper.assertTrue(colors.contentEquals(intArrayOf(0xFF804020.toInt(), 0xFFFF8040.toInt(), 0xFF804020.toInt(), 0xFF000000.toInt())), "Height tint must use the legacy multiplier only above sea level")
+        helper.assertTrue(colors.contentEquals(intArrayOf(0xFF804020.toInt(), 0xFFFF8040.toInt(), 0xFF804020.toInt(), 0xFF000000.toInt())),
+            "Height tint must use the legacy multiplier only above sea level")
         val pixels = IntArray(DisplayMap.SIZE * DisplayMap.SIZE) { colors[it % 4] }
         helper.assertTrue(DisplayMap.decode(DisplayMap.encode(pixels)).contentEquals(pixels), "map RGB transport must preserve every color")
         helper.succeed()
@@ -175,27 +181,30 @@ object DisplayGameTests {
         zombie.health = zombie.maxHealth / 2
         unit.link(zombie)
         val lines = TelemetryText.lines(unit.data)
-        helper.assertTrue(lines[0].string == zombie.name.string && lines[2].string.endsWith(": 50%") && lines[3].string.startsWith("40 "), "zombies should show their name, health and pulse")
+        helper.assertTrue(lines[0].string == zombie.name.string && lines[2].string.endsWith(": 50%") && lines[3].string.startsWith("40 "),
+            "zombies should show their name, health and pulse")
         helper.assertTrue(lines[4].string.isEmpty() && lines[5].string.isEmpty(), "zombies should not show player oxygen or food")
         unit.link(null)
         val noLink = TelemetryText.lines(unit.data)
-        helper.assertTrue(noLink[1].string == net.minecraft.network.chat.Component.translatable("gui.bisquitspace.display.nolink").string, "an unlinked unit should show no link")
+        helper.assertTrue(noLink[1].string == Component.translatable("gui.bisquitspace.display.nolink").string, "an unlinked unit should show no link")
         helper.assertTrue(noLink[3].string.isEmpty(), "An unlinked unit must not display a clock")
         helper.assertTrue(TelemetryText.lines(TelemetryData())[3].string == "06:00:00", "A screen without a telemetry unit must display the time")
         val rocket = TelemetryText.lines(TelemetryData(name = "Rocket", fuel = 75, countdown = 200, speed = 0.5))
-        helper.assertTrue(rocket[2].string.endsWith(": 10") && rocket[4].string.contains("10.00") && rocket[5].string.endsWith(": 75%"), "rocket lines should convert countdown ticks and speed")
+        helper.assertTrue(rocket[2].string.endsWith(": 10") && rocket[4].string.contains("10.00") && rocket[5].string.endsWith(": 75%"),
+            "rocket lines should convert countdown ticks and speed")
         unit.link(zombie)
         place(helper, pos.south(5))
         repeat(4) { helper.useBlock(pos.south(5)) }
         val display = screen(helper, pos.south(5))
         helper.startSequence().thenWaitUntil {
             helper.assertTrue(display.telemetry.healthPercent == 50, "The display must find a nonadjacent telemetry unit within 32 blocks")
-            helper.assertTrue(display.portrait?.id == zombie.uuid && display.portrait?.type == net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.ZOMBIE),
+            helper.assertTrue(display.portrait?.id == zombie.uuid && display.portrait?.type == BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.ZOMBIE),
                 "the display should supply the entity identity missing from the unit's data")
         }.thenExecute {
             val copy = DisplayBlockEntity(display.blockPos, display.blockState)
             copy.loadCustomOnly(display.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
-            helper.assertTrue(copy.telemetry == display.telemetry && copy.portrait == display.portrait, "the telemetry snapshot and preview identity should survive saving")
+            helper.assertTrue(copy.telemetry == display.telemetry && copy.portrait == display.portrait,
+                "the telemetry snapshot and preview identity should survive saving")
             unit.link(null)
         }.thenWaitUntil {
             helper.assertTrue(display.telemetry.name.isEmpty() && display.portrait == null, "unlinking must reach the display's synchronized snapshot")

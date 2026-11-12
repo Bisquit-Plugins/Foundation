@@ -1,14 +1,14 @@
 package host.bisquit.space.survival
 
-import host.bisquit.space.admin.AdminConfig
-import com.mojang.serialization.Codec
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.core.Feature
 import host.bisquit.space.oxygen.Breathability
 import host.bisquit.space.oxygen.environment
 import host.bisquit.space.space.Environment
 import host.bisquit.space.survival.client.SurvivalHud
 import host.bisquit.space.survival.test.SurvivalGameTests
+import com.mojang.serialization.Codec
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.codec.ByteBufCodecs
@@ -25,7 +25,6 @@ import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent
 
-/** What a hostile environment does to players and mobs: suffocation, heat and cold, pressure, radiation, and the HUD for them. */
 object SurvivalFeature : Feature {
     const val SHIELD_SECONDS = 600
 
@@ -40,7 +39,8 @@ object SurvivalFeature : Feature {
             .build()
     }
 
-    val radiation = effects.register<MobEffect>("radiation") { -> HazardEffect(0xBB4D1E, HazardDamage.SOLAR, 20) { 3f * AdminConfig.radiationDamageMultiplier.get().toFloat() } }
+    val radiation = effects.register<MobEffect>("radiation") { -> HazardEffect(0xBB4D1E, HazardDamage.SOLAR,
+        20) { 3f * AdminConfig.radiationDamageMultiplier.get().toFloat() } }
     val overheat = effects.register<MobEffect>("overheat") { -> HazardEffect(0x965000, HazardDamage.HEAT, 20) { 0.2f * it } }
     val hypothermia = effects.register<MobEffect>("hypothermia") { -> HazardEffect(0x1E90FF, HazardDamage.COLD, 15) { 0.2f * it } }
 

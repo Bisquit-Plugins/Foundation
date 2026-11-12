@@ -5,17 +5,17 @@ import host.bisquit.space.content.gs.blocks.ActivePadBlock
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.*
-import host.bisquit.space.world.physics.AntiGravity
-import host.bisquit.space.world.physics.gravityScale
-import host.bisquit.space.world.physics.GravityArmor
 import host.bisquit.space.space.celestialBody
+import host.bisquit.space.world.physics.AntiGravity
+import host.bisquit.space.world.physics.GravityArmor
+import host.bisquit.space.world.physics.gravityScale
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.Attributes
@@ -65,7 +65,8 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
     override val batterySlot = 0
     override val inventory = slots(batterySlot(1), *Array(4) { upgradeSlot() },
         *if (kind == AreaKind.SHIELD) arrayOf(outputSlot()) else emptyArray())
-    override val menuType = when (kind) { AreaKind.GRAVITY -> GsAreas.GRAVITY_MENU; AreaKind.RADIATION -> GsAreas.RADIATION_MENU; AreaKind.SHIELD -> GsAreas.SHIELD_MENU }
+    override val menuType = when (kind) { AreaKind.GRAVITY -> GsAreas.GRAVITY_MENU; AreaKind.RADIATION -> GsAreas.RADIATION_MENU; AreaKind.SHIELD ->
+        GsAreas.SHIELD_MENU }
     var bubbleSize by saved(0f)
     var visible by saved(kind != AreaKind.GRAVITY)
     var strength by saved(1f)
@@ -181,7 +182,7 @@ internal object AreaEffects {
         }
         if (entity.level().celestialBody == null || entity.level().dimension() == Level.OVERWORLD) return
         if (entity is AntiGravity || entity is Player && (entity.abilities.flying ||
-                (entity.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET).item as? GravityArmor)?.gravityOverrideIfLow(entity)?.let { it > 0 } == true)) return
+                (entity.getItemBySlot(EquipmentSlot.FEET).item as? GravityArmor)?.gravityOverrideIfLow(entity)?.let { it > 0 } == true)) return
         val modules = at(entity.level()).filter { it.kind == AreaKind.GRAVITY && it.contains(entity.position()) }
         if (modules.isEmpty()) return
         val scale = gravityScale(entity.level())
@@ -198,7 +199,8 @@ internal object AreaEffects {
         val total = modifiers.filter { it.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL }.fold(1.0) { n, m -> n * (1 + m.amount()) }
         val base = 1 + modifiers.filter { it.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_BASE }.sumOf { it.amount() }
         if (total * base != 0.0) {
-            attribute.addOrUpdateTransientModifier(AttributeModifier(gravityId, (target - attribute.value) / (total * base), AttributeModifier.Operation.ADD_VALUE))
+            attribute.addOrUpdateTransientModifier(AttributeModifier(gravityId, (target - attribute.value) / (total * base),
+                AttributeModifier.Operation.ADD_VALUE))
         }
         entity.fallDistance = (entity.fallDistance - gravity.toFloat() * 10).coerceAtLeast(0f)
     }

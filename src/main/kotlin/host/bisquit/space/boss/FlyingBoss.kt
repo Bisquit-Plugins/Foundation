@@ -17,6 +17,7 @@ abstract class FlyingBoss(type: EntityType<out Boss>, level: Level, tier: Int, k
     override fun checkFallDamage(y: Double, grounded: Boolean, state: BlockState, pos: BlockPos) {}
     override fun onClimbable() = false
     override fun isInWater() = false
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun isPushedByFluid() = false
 
     override fun travel(input: Vec3) {

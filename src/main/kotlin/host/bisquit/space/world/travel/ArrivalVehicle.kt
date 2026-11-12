@@ -34,7 +34,7 @@ enum class Vehicle(private val type: () -> EntityType<out ArrivalVehicle>) {
 }
 
 /**
- * An arrival vehicle, as 1.12's `EntityLanderBase`: it holds still for [HOLD_TICKS] while the world around it loads,
+ * An arrival vehicle holds still for [HOLD_TICKS] while the world around it loads,
  * then descends by the rules of its kind. It carries what the rocket brought in [hold], keeps its rider in while it
  * flies, and once empty opens its hold like a parachest. Physics run on the server; clients only draw.
  */
@@ -62,10 +62,10 @@ abstract class ArrivalVehicle(type: EntityType<out ArrivalVehicle>, level: Level
 
     protected open fun shouldMove() = tickCount >= HOLD_TICKS && !onGround()
 
-    /** One tick of 1.12's `tickInAir` or `tickOnGround`, updating [getDeltaMovement]. */
+    /** One tick in air or on ground, updating [getDeltaMovement]. */
     protected abstract fun steer()
 
-    /** The motion this tick will move by, as 1.12's `getMotionVec`. */
+    /** The motion this tick will move by. */
     protected abstract fun motion(): Vec3
 
     /** The tick the vehicle touches the ground, falling at [speed] blocks per tick. */
@@ -119,7 +119,7 @@ abstract class ArrivalVehicle(type: EntityType<out ArrivalVehicle>, level: Level
         return InteractionResult.CONSUME
     }
 
-    /** 1.12's `EntityAdvancedMotion.attackEntityFrom`: high up or hit by a mob it shrugs it off, otherwise it breaks into its hold. */
+    /** High up or hit by a mob it shrugs it off, otherwise it breaks into its hold. */
     override fun hurt(source: DamageSource, amount: Float): Boolean {
         if (level().isClientSide || isRemoved || source.`is`(DamageTypes.CACTUS) || !allowsDamage(source)) return true
         val attacker = source.entity

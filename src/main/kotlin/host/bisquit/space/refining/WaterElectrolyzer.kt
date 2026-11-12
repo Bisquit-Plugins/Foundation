@@ -1,17 +1,20 @@
 package host.bisquit.space.refining
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineFluidPort
 import host.bisquit.space.machine.MachineSlot
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.Fluids
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
-class WaterElectrolyzer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.ELECTROLYZER.get(), pos, state, if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 150 else 120) {
+class WaterElectrolyzer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.ELECTROLYZER.get(), pos, state,
+    if (AdminConfig.hardMode.get()) 150 else 120) {
     override val tier = 2
     override val energyInput = Face.BOTTOM
     override val fluidTank = tank(4000) { it.fluid.isSame(Fluids.WATER) }
@@ -31,7 +34,7 @@ class WaterElectrolyzer(pos: BlockPos, state: BlockState) : FluidMachine(Refinin
 
     override fun automationSlots(side: Direction?) = listOf(0, 1)
 
-    override fun insertionOrder(stack: net.minecraft.world.item.ItemStack) = if (isValve(stack)) listOf(2, 3) else super.insertionOrder(stack)
+    override fun insertionOrder(stack: ItemStack) = if (isValve(stack)) listOf(2, 3) else super.insertionOrder(stack)
 
     override fun canProcess() = !disabled && !waterTank.isEmpty && (oxygenTank.space > 0 || hydrogenTank.space > 0)
 

@@ -1,7 +1,7 @@
 package host.bisquit.space.mob
 
-import host.bisquit.space.boss.QueenMinion
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.boss.QueenMinion
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
@@ -16,6 +16,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.goal.*
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
+import net.minecraft.world.entity.ai.navigation.PathNavigation
 import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.ClipContext
@@ -25,6 +26,7 @@ import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForgeMod
 import net.neoforged.neoforge.fluids.FluidType
+import kotlin.math.abs
 
 class Sludgeling(type: EntityType<out Sludgeling>, level: Level) : Monster(type, level), Breathless {
     override val canBreatheWithoutOxygen = true
@@ -80,7 +82,7 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
         builder.define(FALLING, false)
     }
 
-    override fun createNavigation(level: Level): net.minecraft.world.entity.ai.navigation.PathNavigation = CeilingNavigation(this, level)
+    override fun createNavigation(level: Level): PathNavigation = CeilingNavigation(this, level)
 
     override fun registerGoals() {
         goalSelector.addGoal(4, MeleeAttackGoal(this, 1.0, true))
@@ -122,7 +124,8 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
     private fun findJumpTarget() {
         val support = BlockPos.containing(x, y + if (hanging) 1.0 else -0.5, z)
         if (!isDungeonBrick(support)) return
-        val hit = level().clip(ClipContext(position(), position().add(0.0, if (hanging) -10.0 else 10.0, 0.0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this))
+        val hit = level().clip(ClipContext(position(), position().add(0.0, if (hanging) -10.0 else 10.0, 0.0), ClipContext.Block.COLLIDER,
+            ClipContext.Fluid.NONE, this))
         if (hit.type == HitResult.Type.BLOCK && isDungeonBrick(hit.blockPos)) {
             jumpTarget = if (hanging) hit.blockPos else hit.blockPos.below()
             falling = true
@@ -134,9 +137,10 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
         if (level().isClientSide) return
         val destination = jumpTarget ?: return
         val difference = Vec3(destination.x - x + 0.5, destination.y - y + 0.6, destination.z - z + 0.5)
-        deltaMovement = Vec3((difference.x / 2).coerceIn(-0.2123, 0.2123), (difference.y / 2).coerceIn(-0.2123, 0.2123), (difference.z / 2).coerceIn(-0.2123, 0.2123))
+        deltaMovement = Vec3((difference.x / 2).coerceIn(-0.2123, 0.2123), (difference.y / 2).coerceIn(-0.2123, 0.2123),
+            (difference.z / 2).coerceIn(-0.2123, 0.2123))
         val ascending = difference.y > 0
-        val arrived = difference.y != 0.0 && kotlin.math.abs(destination.y - (y + deltaMovement.y)) < if (ascending) 0.4 else 0.8
+        val arrived = difference.y != 0.0 && abs(destination.y - (y + deltaMovement.y)) < if (ascending) 0.4 else 0.8
         if (arrived) {
             setPos(destination.x + 0.5, destination.y + if (ascending) 0.2 else 1.0, destination.z + 0.5)
             jumpTarget = null

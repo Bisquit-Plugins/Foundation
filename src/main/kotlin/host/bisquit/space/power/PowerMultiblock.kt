@@ -83,7 +83,8 @@ class PowerPartBlock(properties: Properties) : Block(properties), EntityBlock {
     override fun propagatesSkylightDown(state: BlockState, level: BlockGetter, pos: BlockPos) = true
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) =
-        if (state.getValue(MultiblockPartBlock.TYPE) in setOf(MultiblockType.SOLAR, MultiblockType.SOLAR_PANEL) && level.getBlockState(pos.above()).block is PowerPartBlock)
+        if (state.getValue(MultiblockPartBlock.TYPE) in setOf(MultiblockType.SOLAR,
+            MultiblockType.SOLAR_PANEL) && level.getBlockState(pos.above()).block is PowerPartBlock)
             box(4.8, 0.0, 4.8, 11.2, 16.0, 11.2)
         else state.getValue(MultiblockPartBlock.TYPE).shape
 
@@ -94,11 +95,13 @@ class PowerPartBlock(properties: Properties) : Block(properties), EntityBlock {
         return level.getBlockState(main).useWithoutItem(level, player, hit.withPosition(main))
     }
 
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         val main = main(level, pos) ?: return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         return level.getBlockState(main).useItemOn(stack, level, player, hand, hit.withPosition(main))
     }
 
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState): ItemStack =
         main(level, pos)?.let { main -> level.getBlockState(main).block.getCloneItemStack(level, main, level.getBlockState(main)) } ?: ItemStack.EMPTY
 

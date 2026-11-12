@@ -3,18 +3,19 @@ package host.bisquit.space.admin.test
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.admin.ChallengeRecipes
+import host.bisquit.space.content.gs.blocks.GsMachines
 import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.fixture.GratingBlock
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.gsmachine.FluidGeneratorBlockEntity
-import host.bisquit.space.content.gs.blocks.GsMachines
 import host.bisquit.space.machine.compressor.ShapelessCompressingRecipe
+import host.bisquit.space.map.CelestialMap
 import host.bisquit.space.oxygen.Air
 import host.bisquit.space.oxygen.test.testEnvironment
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerGear
 import host.bisquit.space.power.PowerFormula
 import host.bisquit.space.rocket.RocketItem
-import host.bisquit.space.map.CelestialMap
 import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.celestialBodies
 import host.bisquit.space.survival.OxygenRules
@@ -30,23 +31,27 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.NonNullList
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceKey
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.resources.ResourceKey
+import net.minecraft.util.RandomSource
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.level.storage.loot.LootParams
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
+import kotlin.math.abs
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
@@ -67,7 +72,7 @@ object ConfigGameTests {
                     ResourceKey.create(Registries.LOOT_TABLE, BisquitSpace.id("entities/$id")))
                 for (enabled in listOf(true, false, true)) {
                     AdminConfig.enableAdvancedRocketCraft.set(enabled)
-                    val random = net.minecraft.util.RandomSource.create(1234L)
+                    val random = RandomSource.create(1234L)
                     val drops = (1..128).flatMap { table.getRandomItems(params, random) }
                     helper.assertTrue(drops.size == 128, "Removing a loot choice must still award one schematic each roll")
                     helper.assertTrue(drops.any { it.`is`(stack("schematic_box").item) } == enabled,
@@ -88,7 +93,7 @@ object ConfigGameTests {
         val player = AdminGameTests.mockPlayer(helper)
         val rocket = requireNotNull(RocketItem.create(helper.level, stack("tier_1_rocket")))
         rocket.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
-        rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), 100), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)
+        rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), 100), IFluidHandler.FluidAction.EXECUTE)
         PlayerGear.inventory(player)[GearSlot.PARACHUTE] = stack("parachute")
         try {
             AdminConfig.disableRocketLaunchDimensions.set(listOf(helper.level.dimension().location().toString()))
@@ -97,7 +102,8 @@ object ConfigGameTests {
             helper.assertTrue(rocket.ignite(player), "Removing the source restriction must permit ignition")
             CelestialMap.offer(player, 1, false)
             AdminConfig.disableRocketsToOverworld.set(true)
-            helper.assertTrue(CelestialBodies.OVERWORLD !in CelestialMap.destinationsForTier(helper.level.registryAccess().celestialBodies, 1), "The Overworld must disappear from offered destinations")
+            helper.assertTrue(CelestialBodies.OVERWORLD !in CelestialMap.destinationsForTier(helper.level.registryAccess().celestialBodies, 1),
+                "The Overworld must disappear from offered destinations")
             helper.assertTrue(!CelestialMap.choose(player, CelestialBodies.OVERWORLD, null), "A map offer created before the restriction must also be refused")
         } finally {
             AdminConfig.disableRocketLaunchDimensions.set(dimensions)
@@ -122,7 +128,8 @@ object ConfigGameTests {
             AdminConfig.spaceStationsRequirePermission.set(false)
             helper.assertTrue(station.admits(guest), "Disabling permissions must admit strangers without changing invitations")
             AdminConfig.disableSpaceStationCreation.set(true)
-            helper.assertTrue(book.cost(player, StationOrbit.MARS) == null && book.build(player, StationOrbit.MARS) == null, "Disabled creation must hide the cost and refuse building")
+            helper.assertTrue(book.cost(player, StationOrbit.MARS) == null && book.build(player, StationOrbit.MARS) == null,
+                "Disabled creation must hide the cost and refuse building")
         } finally {
             AdminConfig.spaceStationsRequirePermission.set(permissions)
             AdminConfig.disableSpaceStationCreation.set(creation)
@@ -223,7 +230,7 @@ object ConfigGameTests {
             val freefall = Freefall()
             freefall.before(Vec3.ZERO, false, false)
             val step = freefall.after(Vec3.ZERO, Controls(forward = 1f, jump = true), Body(false, 0f, 0f), true)
-            helper.assertTrue(kotlin.math.abs(step.motion.z - 1.0 / 600) < 0.000001 && step.motion.y == 0.002, "Hard mode must use weaker freefall controls")
+            helper.assertTrue(abs(step.motion.z - 1.0 / 600) < 0.000001 && step.motion.y == 0.002, "Hard mode must use weaker freefall controls")
             AdminConfig.challengeMode.set(true)
             AdminConfig.challengeFlags.set(1)
             val cobblestone = CraftingInput.of(3, 3, List(9) { ItemStack(Items.COBBLESTONE) })
@@ -253,8 +260,9 @@ object ConfigGameTests {
             block.defaultBlockState().tick(helper.level, helper.absolutePos(pos), helper.level.random)
             helper.assertTrue(helper.getBlockState(pos).`is`(block), "Disabled gas explosions must leave ignited natural gas in place")
             AdminConfig.allowLiquidGratings.set(false)
-            val grate = BuiltInRegistries.BLOCK.get(BisquitSpace.id("grating")) as host.bisquit.space.fixture.GratingBlock
-            helper.assertTrue(!grate.canPlaceLiquid(null, helper.level, helper.absolutePos(pos), grate.defaultBlockState(), net.minecraft.world.level.material.Fluids.WATER), "Disabled liquid gratings must reject water")
+            val grate = BuiltInRegistries.BLOCK.get(BisquitSpace.id("grating")) as GratingBlock
+            helper.assertTrue(!grate.canPlaceLiquid(null, helper.level, helper.absolutePos(pos), grate.defaultBlockState(), Fluids.WATER),
+                "Disabled liquid gratings must reject water")
         } finally {
             helper.setBlock(pos, Blocks.AIR)
             AdminConfig.enableGasExplosion.set(gas)

@@ -1,17 +1,20 @@
 package host.bisquit.space.content.gs.exo
 
 import host.bisquit.space.BisquitSpace
-import host.bisquit.space.core.registry.ContentModule
-import net.minecraft.core.registries.BuiltInRegistries
-import java.util.function.Supplier
-import net.minecraft.world.level.block.Block
+import host.bisquit.space.content.core.blocks.mineralDrop
 import host.bisquit.space.core.registry.BlockEntry
+import host.bisquit.space.core.registry.ContentModule
 import host.bisquit.space.core.registry.ToolLevel
+import host.bisquit.space.fixture.GeyserBlock
+import host.bisquit.space.fixture.GeyserKind
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.Items
+import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.RotatedPillarBlock
 import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
+import java.util.function.Supplier
 
 /** Alpha Centauri system: the planet Proxima B. */
 object Centauri : ContentModule("gs_exo_centauri") {
@@ -23,12 +26,12 @@ object Centauri : ContentModule("gs_exo_centauri") {
     val GOLD_ORE = terrain("gold_ore")
     val TIN_ORE = terrain("tin_ore")
     val COPPER_ORE = terrain("copper_ore")
-    val COAL_ORE = terrain("coal_ore").drops(host.bisquit.space.content.core.blocks.mineralDrop { Items.COAL })
-    val SILICON_ORE = terrain("silicon_ore").drops(host.bisquit.space.content.core.blocks.mineralDrop(RAW_SILICON))
-    val DIAMOND_ORE = terrain("diamond_ore").drops(host.bisquit.space.content.core.blocks.mineralDrop { Items.DIAMOND })
+    val COAL_ORE = terrain("coal_ore").drops(mineralDrop { Items.COAL })
+    val SILICON_ORE = terrain("silicon_ore").drops(mineralDrop(RAW_SILICON))
+    val DIAMOND_ORE = terrain("diamond_ore").drops(mineralDrop { Items.DIAMOND })
     val ROCKY_SURFACE = terrain("rocky_surface")
     val MUSHROOM_SKIN = terrain("mushroom_skin")
-    val MUSHROOM_GEYSER = block("proxima_b_mushroom_geyser") { host.bisquit.space.fixture.GeyserBlock(rockProperties(3f, 3f), host.bisquit.space.fixture.GeyserKind.MUSHROOM) }.pickaxe(ToolLevel.IRON)
+    val MUSHROOM_GEYSER = block("proxima_b_mushroom_geyser") { GeyserBlock(rockProperties(3f, 3f), GeyserKind.MUSHROOM) }.pickaxe(ToolLevel.IRON)
     val MUD: BlockEntry<Block> = terrain("mud")
 
     val BURNT_LOG = block("proxima_b_log_1") { RotatedPillarBlock(logProperties()) }.log(ToolLevel.IRON)

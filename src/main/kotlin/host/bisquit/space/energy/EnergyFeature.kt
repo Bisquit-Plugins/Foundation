@@ -18,7 +18,6 @@ import net.neoforged.neoforge.event.level.LevelEvent
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 
-/** Energy storage, wires and energy networks, all in Forge Energy. */
 object EnergyFeature : Feature {
     private val components = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, BisquitSpace.ID)
 

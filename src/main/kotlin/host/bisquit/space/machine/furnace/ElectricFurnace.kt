@@ -1,6 +1,7 @@
 package host.bisquit.space.machine.furnace
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
@@ -9,24 +10,26 @@ import host.bisquit.space.machine.MachineFamily
 import host.bisquit.space.machine.MachineMenu
 import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.batterySlot
-import host.bisquit.space.machine.inputSlot
+import host.bisquit.space.machine.holdsEnergy
 import host.bisquit.space.machine.outputSlot
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.ExperienceOrb
-import net.minecraft.world.item.crafting.AbstractCookingRecipe
-import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.AbstractCookingRecipe
 import net.minecraft.world.item.crafting.RecipeManager
 import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.item.crafting.SingleRecipeInput
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.common.Tags
+import net.neoforged.neoforge.event.EventHooks
 
 object Furnaces : MachineFamily() {
     val ELECTRIC_FURNACE = blockEntity("electric_furnace", { pos, state -> ElectricFurnaceBlockEntity(pos, state, arc = false) })
@@ -52,7 +55,8 @@ object Furnaces : MachineFamily() {
  */
 class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Boolean) :
     MachineBlockEntity(if (arc) Furnaces.ARC_FURNACE.get() else Furnaces.ELECTRIC_FURNACE.get(), pos, state) {
-    override val energy = if (arc) EnergyBuffer(gj(25000), gj(if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 60)) else EnergyBuffer(gj(16000), gj(if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 60 else 45))
+    override val energy = if (arc) EnergyBuffer(gj(25000), gj(if (AdminConfig.hardMode.get()) 90 else 60)) else EnergyBuffer(gj(16000),
+        gj(if (AdminConfig.hardMode.get()) 60 else 45))
     override val energyInput = Face.LEFT
     override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0
@@ -69,7 +73,7 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
     private val recipesUsed = mutableMapOf<ResourceLocation, Int>()
 
     override fun insertionOrder(stack: ItemStack) = when {
-        host.bisquit.space.machine.holdsEnergy(stack) -> listOf(0)
+        holdsEnergy(stack) -> listOf(0)
         !result(stack).isEmpty -> listOf(1)
         else -> emptyList()
     }
@@ -109,7 +113,7 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
 
     private fun canProcess() = result(inventory[1]).let { !it.isEmpty && inventory.fits(outputs, it) }
 
-    fun takeOutput(player: net.minecraft.world.entity.player.Player, stack: ItemStack) {
+    fun takeOutput(player: Player, stack: ItemStack) {
         if (player !is ServerPlayer) return
         val level = player.serverLevel()
         val recipes = recipesUsed.mapNotNull { (id, count) ->
@@ -124,7 +128,7 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
         recipes.forEach { player.triggerRecipeCrafted(it, listOf(inventory[1])) }
         recipesUsed.clear()
         stack.onCraftedBy(level, player, stack.count)
-        net.neoforged.neoforge.event.EventHooks.firePlayerSmeltedEvent(player, stack)
+        EventHooks.firePlayerSmeltedEvent(player, stack)
         setChanged()
     }
 

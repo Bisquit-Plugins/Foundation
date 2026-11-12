@@ -9,7 +9,6 @@ import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
-import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.projectile.Projectile
@@ -22,7 +21,7 @@ import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.EventHooks
 
-/** Meteor chunks and hooks share the legacy arrow-style embedding, lifetime and pickup rules. */
+/** Meteor chunks and hooks share arrow-style embedding, lifetime and pickup rules. */
 abstract class EmbeddedProjectile(type: EntityType<out EmbeddedProjectile>, level: Level) : Projectile(type, level) {
     var pickup = 0
     protected var groundTicks = 0
@@ -131,7 +130,8 @@ abstract class EmbeddedProjectile(type: EntityType<out EmbeddedProjectile>, leve
     override fun readAdditionalSaveData(tag: CompoundTag) {
         super.readAdditionalSaveData(tag)
         hitPos = if (tag.contains("HitPos")) BlockPos.of(tag.getLong("HitPos")) else null
-        hitState = if (tag.contains("HitState")) NbtUtils.readBlockState(registryAccess().lookupOrThrow(Registries.BLOCK), tag.getCompound("HitState")) else null
+        hitState = if (tag.contains("HitState")) NbtUtils.readBlockState(registryAccess().lookupOrThrow(Registries.BLOCK),
+            tag.getCompound("HitState")) else null
         entityData.set(STUCK, tag.getBoolean("Stuck"))
         groundTicks = tag.getInt("GroundTicks")
         pickup = tag.getInt("Pickup")

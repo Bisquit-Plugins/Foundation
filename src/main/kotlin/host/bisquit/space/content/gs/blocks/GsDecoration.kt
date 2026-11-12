@@ -1,6 +1,7 @@
 package host.bisquit.space.content.gs.blocks
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.core.blocks.mineralDrop
 import host.bisquit.space.core.registry.ContentModule
 import host.bisquit.space.core.registry.Drops
 import host.bisquit.space.core.registry.ToolLevel
@@ -30,7 +31,7 @@ import java.util.function.Supplier
 
 /** GalaxySpace ores, metal and decoration blocks, machine frames, surface ices, futuristic glass and dry leaves. */
 object GsDecoration : ContentModule("gs_decoration") {
-    /** 1.12 `Material.ROCK`: needs a pickaxe to drop anything. */
+    /** Needs a pickaxe to drop anything. */
     private fun rock(hardness: Float, sound: SoundType = SoundType.STONE) = Properties.of().mapColor(MapColor.STONE)
         .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(hardness).sound(sound)
 
@@ -43,7 +44,7 @@ object GsDecoration : ContentModule("gs_decoration") {
 
     val COBALT_ORE = ore("cobalt_ore", "cobalt")
     val NICKEL_ORE = ore("nickel_ore", "nickel")
-    val URANIUM_ORE = ore("uranium_ore", "uranium").drops(host.bisquit.space.content.core.blocks.mineralDrop(gsItem("uranium_fragments")))
+    val URANIUM_ORE = ore("uranium_ore", "uranium").drops(mineralDrop(gsItem("uranium_fragments")))
 
     private fun rockBlock(id: String, sound: SoundType = SoundType.STONE) = block(id, rock(1f, sound)).pickaxe(ToolLevel.IRON)
 
@@ -82,7 +83,7 @@ object GsDecoration : ContentModule("gs_decoration") {
         "gray", "pink", "lime", "yellow", "light_blue", "magenta", "orange", "white",
     ).map { glass("${it}_futuristic_glass") }
 
-    /** Drops a stick or two one time in twenty, like the 1.12 block. */
+    /** Drops a stick or two one time in twenty. */
     val DRY_LEAVES = block("dry_leaves") {
         DryLeavesBlock(
             Properties.of().mapColor(MapColor.WOOD).strength(0.2f).sound(SoundType.GRASS).noOcclusion().ignitedByLava()

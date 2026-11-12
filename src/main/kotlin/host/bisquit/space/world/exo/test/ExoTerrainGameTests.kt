@@ -13,6 +13,7 @@ import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.RegistryOps
 import net.minecraft.resources.ResourceKey
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.dimension.LevelStem
 import net.neoforged.neoforge.gametest.GameTestHolder
@@ -24,9 +25,13 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object ExoTerrainGameTests {
     private const val SEED = 8_675_309L
     private val surfaces = mapOf(
-        "proxima_b" to listOf("proxima_b_rocky_surface", "proxima_b_grass", "proxima_b_surface", "proxima_b_ice_surface", "proxima_b_ash_rock", "proxima_b_surface"),
-        "barnarda_c" to listOf("minecraft:gravel", "barnarda_c_grass", "barnarda_c_sand", "barnarda_c_grass", "barnarda_c_grass", "barnarda_c_grass", "barnarda_c_grass", "barnarda_c_grass", "barnarda_c_grass", "barnarda_c_grass", "minecraft:snow", "barnarda_c_grass", "barnarda_c_sand", "barnarda_c_grass"),
-        "barnarda_c1" to listOf("barnarda_c1_snowy_surface", "barnarda_c1_snowy_surface", "barnarda_c1_snowy_surface", "minecraft:packed_ice", "minecraft:packed_ice"),
+        "proxima_b" to listOf("proxima_b_rocky_surface", "proxima_b_grass", "proxima_b_surface", "proxima_b_ice_surface", "proxima_b_ash_rock",
+            "proxima_b_surface"),
+        "barnarda_c" to listOf("minecraft:gravel", "barnarda_c_grass", "barnarda_c_sand", "barnarda_c_grass", "barnarda_c_grass", "barnarda_c_grass",
+            "barnarda_c_grass", "barnarda_c_grass", "barnarda_c_grass", "barnarda_c_grass", "minecraft:snow", "barnarda_c_grass", "barnarda_c_sand",
+            "barnarda_c_grass"),
+        "barnarda_c1" to listOf("barnarda_c1_snowy_surface", "barnarda_c1_snowy_surface", "barnarda_c1_snowy_surface", "minecraft:packed_ice",
+            "minecraft:packed_ice"),
         "tauceti_f" to List(4) { "tauceti_f_stone" },
     )
 
@@ -123,5 +128,5 @@ object ExoTerrainGameTests {
     private fun planet(helper: GameTestHelper, name: String): Planet =
         helper.level.registryAccess().registryOrThrow(WorldEngine.PLANETS).getOrThrow(ResourceKey.create(WorldEngine.PLANETS, BisquitSpace.id(name)))
 
-    private fun block(name: String) = BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(if (':' in name) name else "${BisquitSpace.ID}:$name"))
+    private fun block(name: String) = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(if (':' in name) name else "${BisquitSpace.ID}:$name"))
 }

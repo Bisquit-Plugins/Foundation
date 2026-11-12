@@ -18,7 +18,8 @@ internal data class SlimelingActionPayload(val entity: Int, val action: Slimelin
     companion object {
         val TYPE = CustomPacketPayload.Type<SlimelingActionPayload>(BisquitSpace.id("slimeling_action"))
         val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, SlimelingActionPayload> {
-            override fun decode(buffer: RegistryFriendlyByteBuf) = SlimelingActionPayload(buffer.readVarInt(), buffer.readEnum(SlimelingAction::class.java), buffer.readUtf(30))
+            override fun decode(buffer: RegistryFriendlyByteBuf) = SlimelingActionPayload(buffer.readVarInt(),
+                buffer.readEnum(SlimelingAction::class.java), buffer.readUtf(30))
             override fun encode(buffer: RegistryFriendlyByteBuf, value: SlimelingActionPayload) {
                 buffer.writeVarInt(value.entity)
                 buffer.writeEnum(value.action)

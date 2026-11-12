@@ -7,9 +7,9 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.*
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.VineBlock
 import net.minecraft.world.level.block.BushBlock
 import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.VineBlock
 import net.minecraft.world.level.block.state.BlockState
 import java.util.Locale
 
@@ -51,7 +51,8 @@ class PlasmaSwordItem(tier: Tier, properties: Properties) : SwordItem(tier, prop
         if (!level.isClientSide && state.getDestroySpeed(level, pos) != 0f) { heat(stack, 1.5f, 20f); wear(stack, 2) }
         return true
     }
-    override fun getDestroySpeed(stack: ItemStack, state: BlockState) = if (stack.damageValue >= stack.maxDamage || plasmaHeat(stack) >= 20f) 0f else super.getDestroySpeed(stack, state)
+    override fun getDestroySpeed(stack: ItemStack,
+        state: BlockState) = if (stack.damageValue >= stack.maxDamage || plasmaHeat(stack) >= 20f) 0f else super.getDestroySpeed(stack, state)
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) = plasmaTooltip(stack, tooltip)
 }
 
@@ -69,7 +70,8 @@ class PlasmaAxeItem(tier: Tier, properties: Properties) : AxeItem(tier, properti
     }
     override fun getDestroySpeed(stack: ItemStack, state: BlockState): Float = when {
         stack.damageValue >= stack.maxDamage || plasmaHeat(stack) >= 50f -> 0f
-        state.soundType in listOf(SoundType.WOOD, SoundType.NETHER_WOOD, SoundType.CHERRY_WOOD, SoundType.BAMBOO_WOOD) || state.block is BushBlock || state.block is VineBlock -> 30f
+        state.soundType in listOf(SoundType.WOOD, SoundType.NETHER_WOOD, SoundType.CHERRY_WOOD,
+            SoundType.BAMBOO_WOOD) || state.block is BushBlock || state.block is VineBlock -> 30f
         else -> super.getDestroySpeed(stack, state)
     }
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) = plasmaTooltip(stack, tooltip)
@@ -87,6 +89,7 @@ class PlasmaPickaxeItem(tier: Tier, properties: Properties) : PickaxeItem(tier, 
         if (!level.isClientSide && state.getDestroySpeed(level, pos) != 0f) { heat(stack, 0.5f, 20f); wear(stack, 1) }
         return true
     }
-    override fun getDestroySpeed(stack: ItemStack, state: BlockState) = if (stack.damageValue >= stack.maxDamage || plasmaHeat(stack) >= 20f) 0f else super.getDestroySpeed(stack, state)
+    override fun getDestroySpeed(stack: ItemStack,
+        state: BlockState) = if (stack.damageValue >= stack.maxDamage || plasmaHeat(stack) >= 20f) 0f else super.getDestroySpeed(stack, state)
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) = plasmaTooltip(stack, tooltip)
 }

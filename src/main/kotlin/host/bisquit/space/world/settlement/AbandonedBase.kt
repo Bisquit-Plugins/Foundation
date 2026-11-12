@@ -89,7 +89,7 @@ internal class BaseLayout(val configuration: BaseConfiguration, random: RandomSo
         var minZ = z - sz / 2
         val largeA = random.nextInt(configuration.roomsOnSide - 1)
         val largeB = largeA + 1 + random.nextInt(configuration.roomsOnSide - largeA - 1)
-        // Upper decks are drawn before the lower deck's rooms in the legacy layout.
+        // Upper decks are drawn before the lower deck's rooms.
         val upper = if (tier == 1) {
             val saved = pieces.toList()
             pieces.clear()

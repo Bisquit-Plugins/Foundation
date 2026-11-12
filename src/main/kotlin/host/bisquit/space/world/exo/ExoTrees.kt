@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
+import kotlin.math.abs
 
 internal fun exoState(name: String): BlockState = BuiltInRegistries.BLOCK.get(BisquitSpace.id(name)).defaultBlockState()
 
@@ -48,7 +49,8 @@ internal class MatrixTreeFeature(
             val block = when {
                 jungle && value == '1' -> wood
                 jungle && value == '2' -> foliage
-                !jungle && value in "234" -> if (small) wood.setValue(RotatedPillarBlock.AXIS, if (value == '3') Direction.Axis.X else Direction.Axis.Y) else wood
+                !jungle && value in "234" -> if (small) wood.setValue(RotatedPillarBlock.AXIS,
+                    if (value == '3') Direction.Axis.X else Direction.Axis.Y) else wood
                 !jungle && value in "17" -> foliage
                 else -> continue
             }
@@ -61,7 +63,7 @@ internal class MatrixTreeFeature(
     }
 }
 
-/** WorldGenFrozenTree's three ordered coordinate shapes; the old provider never enabled this generator. */
+/** Three ordered coordinate shapes for a frozen tree. */
 internal class FrozenTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
         val level = context.level()
@@ -80,7 +82,8 @@ internal class FrozenTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeature
     }
 
     private companion object {
-        val FROZEN_GROUND = setOf("surface", "subsurface", "stone", "ice_surface", "ash_rock", "gold_ore", "tin_ore", "copper_ore", "coal_ore", "silicon_ore", "diamond_ore", "rocky_surface", "mushroom_skin", "mushroom_geyser", "mud").map { "proxima_b_$it" }.toSet()
+        val FROZEN_GROUND = setOf("surface", "subsurface", "stone", "ice_surface", "ash_rock", "gold_ore", "tin_ore", "copper_ore", "coal_ore",
+            "silicon_ore", "diamond_ore", "rocky_surface", "mushroom_skin", "mushroom_geyser", "mud").map { "proxima_b_$it" }.toSet()
     }
 }
 
@@ -103,7 +106,7 @@ private fun finishLeaves(level: WorldGenLevel, positions: List<BlockPos>) {
     }
 }
 
-/** WorldGenTree_Jungle's roots and two crowns, retaining the initial random clearance walk. */
+/** Roots and two crowns with an initial random clearance walk. */
 internal class JungleTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
         val random = context.random()
@@ -122,7 +125,7 @@ internal class JungleTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeature
             val dy = y - pos.y
             val radius = 1 - dy / 2
             for (x in pos.x - radius..pos.x + radius) for (z in pos.z - radius..pos.z + radius) {
-                if (kotlin.math.abs(x - pos.x) == radius && kotlin.math.abs(z - pos.z) == radius) random.nextInt(2)
+                if (abs(x - pos.x) == radius && abs(z - pos.z) == radius) random.nextInt(2)
             }
         }
         val wood = exoState("barnarda_c_test_log")

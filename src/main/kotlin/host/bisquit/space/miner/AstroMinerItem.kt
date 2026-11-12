@@ -6,10 +6,11 @@ import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.UseOnContext
 
 class AstroMinerItem(properties: Properties) : Item(properties) {
-    override fun onItemUseFirst(stack: net.minecraft.world.item.ItemStack, context: UseOnContext) = deploy(context)
+    override fun onItemUseFirst(stack: ItemStack, context: UseOnContext) = deploy(context)
     override fun useOn(context: UseOnContext) = deploy(context)
 
     private fun deploy(context: UseOnContext): InteractionResult {

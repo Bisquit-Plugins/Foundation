@@ -22,7 +22,8 @@ data class WeatherPayload(val dimension: ResourceLocation, val storms: Map<Weath
                 val storms = buildMap {
                     repeat(count) {
                         val kind = buffer.readEnum(WeatherKind::class.java)
-                        put(kind, StormState(buffer.readBoolean(), buffer.readVarInt(), buffer.readVarInt(), buffer.readFloat(), buffer.readFloat(), buffer.readVarInt()))
+                        put(kind, StormState(buffer.readBoolean(), buffer.readVarInt(), buffer.readVarInt(), buffer.readFloat(), buffer.readFloat(),
+                            buffer.readVarInt()))
                     }
                 }
                 return WeatherPayload(dimension, storms)

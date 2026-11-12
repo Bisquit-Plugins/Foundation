@@ -1,11 +1,11 @@
 package host.bisquit.space.world.engine
 
-import net.minecraft.util.Mth
-import host.bisquit.space.BisquitSpace
-import host.bisquit.space.content.mars.CavernousVineBlock
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.util.Mth
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.FallingBlock
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.mars.CavernousVineBlock
 import java.util.Random
 import kotlin.math.max
 import kotlin.math.min
@@ -179,7 +179,8 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
         x >= centerX - 16 - radius * 2 && z >= centerZ - 16 - radius * 2 && x <= centerX + 16 + radius * 2 && z <= centerZ + 16 + radius * 2
 
     /** Digs the blocks of this chunk within [radius] of a tunnel point that [inside] accepts, unless the tunnel would breach liquid. */
-    private inline fun carve(carving: Carving, x: Double, y: Double, z: Double, radius: Double, vRadius: Double, inside: (dx: Double, dy: Double, dz: Double, by: Int) -> Boolean) {
+    private inline fun carve(carving: Carving, x: Double, y: Double, z: Double, radius: Double, vRadius: Double, inside: (dx: Double, dy: Double,
+        dz: Double, by: Int) -> Boolean) {
         val x0 = max(Mth.floor(x - radius) - minX - 1, 0)
         val x1 = min(Mth.floor(x + radius) - minX + 1, 16)
         val y0 = max(Mth.floor(y - vRadius) - 1, carving.minY)
@@ -199,7 +200,7 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
         }
     }
 
-    /** Checks the shell of the box (and its top and bottom faces) for liquid, as World Engine does. */
+    /** Checks the shell of the box (and its top and bottom faces) for liquid. */
     private fun touchesLiquid(x0: Int, x1: Int, y0: Int, y1: Int, z0: Int, z1: Int): Boolean {
         for (bx in x0 until x1) for (bz in z0 until z1) {
             var by = y1 + 1

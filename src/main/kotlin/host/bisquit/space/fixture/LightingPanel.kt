@@ -6,8 +6,8 @@ import host.bisquit.space.utility.UtilityFeature
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
-import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtUtils
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
@@ -18,7 +18,6 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.Level
@@ -29,8 +28,10 @@ import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.IntegerProperty
 import net.minecraft.world.phys.BlockHitResult
+import kotlin.math.abs
 
-class LightingPanelBlock(properties: Properties, val light: Int) : Block(properties.lightLevel { if (it.getValue(POWERED)) 0 else light }.noOcclusion()), EntityBlock {
+class LightingPanelBlock(properties: Properties, val light: Int) : Block(properties.lightLevel { if (it.getValue(POWERED)) 0 else light }.noOcclusion()),
+    EntityBlock {
     init { registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TURN, 0).setValue(POWERED, false)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(FACING, TURN, POWERED) }
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = LightingPanelEntity(pos, state)
@@ -38,7 +39,7 @@ class LightingPanelBlock(properties: Properties, val light: Int) : Block(propert
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState {
         val player = context.player
         val pos = context.clickedPos
-        val facing = if (player != null && kotlin.math.abs(player.x - pos.x) < 2 && kotlin.math.abs(player.z - pos.z) < 2) {
+        val facing = if (player != null && abs(player.x - pos.x) < 2 && abs(player.z - pos.z) < 2) {
             when { player.eyeY - pos.y > 2 -> Direction.UP; pos.y > player.eyeY -> Direction.DOWN; else -> player.direction.opposite }
         } else player?.direction?.opposite ?: Direction.NORTH
         return defaultBlockState().setValue(FACING, facing).setValue(POWERED, context.level.hasNeighborSignal(pos))
@@ -56,14 +57,16 @@ class LightingPanelBlock(properties: Properties, val light: Int) : Block(propert
         }
     }
 
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         if (!level.isClientSide) {
             val id = BuiltInRegistries.BLOCK.getKey(this).path
             val turns = when (id) { "linear_lighting_panel", "dark_lighting_panel" -> 2; "dark_diagonal_lighting_panel" -> 4; else -> 1 }
             val turn = state.getValue(TURN) + 1
             val order = listOf(Direction.DOWN, Direction.UP, Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST)
-            val next = if (turn < turns) state.setValue(TURN, turn) else state.setValue(TURN, 0).setValue(FACING, order[(order.indexOf(state.getValue(FACING)) + 1) % order.size])
+            val next = if (turn < turns) state.setValue(TURN, turn) else state.setValue(TURN, 0).setValue(FACING,
+                order[(order.indexOf(state.getValue(FACING)) + 1) % order.size])
             level.setBlockAndUpdate(pos, next)
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide)
@@ -88,10 +91,11 @@ class LightingPanelEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fixtur
         setChanged()
         level?.sendBlockUpdated(blockPos, blockState, blockState, Block.UPDATE_CLIENTS)
     }
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.saveAdditional(tag, registries); tag.put("Base", NbtUtils.writeBlockState(base)); tag.putInt("Color", color) }
+    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.saveAdditional(tag, registries); tag.put("Base",
+        NbtUtils.writeBlockState(base)); tag.putInt("Color", color) }
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
-        if (tag.contains("Base")) base = NbtUtils.readBlockState(registries.lookupOrThrow(net.minecraft.core.registries.Registries.BLOCK), tag.getCompound("Base"))
+        if (tag.contains("Base")) base = NbtUtils.readBlockState(registries.lookupOrThrow(Registries.BLOCK), tag.getCompound("Base"))
         if (tag.contains("Color")) color = tag.getInt("Color")
     }
     override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)

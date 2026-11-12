@@ -20,7 +20,7 @@ import java.util.UUID
  * The rule that keeps stations apart. A player in a station dimension belongs to the station square they are in
  * ([StationGrid]): they see its edge as a world border, which their client cannot cross, and the server puts back
  * anyone who gets past it anyway. Only the station's owner, invited players and operators may be there; anyone else,
- * and anything that drops below the orbit's fall height, falls to the planet below as 1.12 did.
+ * and anything that drops below the orbit's fall height, falls to the planet below .
  */
 internal object StationBounds {
     /** The station square each player was last sent, so the border goes out once per square. */
@@ -79,6 +79,7 @@ internal object StationBounds {
         val level = server.getLevel(dimension) ?: return
         val landing = Arrivals.of(orbit.planet).landing(level, entity.position(), entity.random)
         if (entity is ServerPlayer) Journeys.travel(entity, RocketCargo(listOf(), 0), landing)
-        else entity.changeDimension(DimensionTransition(level, landing.position, entity.deltaMovement, entity.yRot, entity.xRot, DimensionTransition.DO_NOTHING))
+        else entity.changeDimension(DimensionTransition(level, landing.position, entity.deltaMovement, entity.yRot, entity.xRot,
+            DimensionTransition.DO_NOTHING))
     }
 }

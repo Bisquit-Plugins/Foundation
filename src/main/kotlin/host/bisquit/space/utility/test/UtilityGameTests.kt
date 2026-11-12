@@ -31,18 +31,19 @@ import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.RepeaterBlock
-import net.minecraft.util.RandomSource
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
@@ -102,7 +103,7 @@ object UtilityGameTests {
         table.grid.setItem(0, ItemStack(Items.OAK_LOG))
         val menu = MagneticCraftingMenu(1, player.inventory, table)
         helper.assertTrue(!menu.quickMoveStack(player, 0).isEmpty, "One plank must fit in the inventory")
-        val dropped = helper.level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity::class.java, player.boundingBox.inflate(2.0))
+        val dropped = helper.level.getEntitiesOfClass(ItemEntity::class.java, player.boundingBox.inflate(2.0))
             .filter { it.item.`is`(Items.OAK_PLANKS) }.sumOf { it.item.count }
         helper.assertTrue(player.inventory.countItem(Items.OAK_PLANKS) == 64 && dropped == 3 && table.grid.isEmpty,
             "Partial shift crafting must give one plank, drop three and consume exactly one log")
@@ -216,7 +217,8 @@ object UtilityGameTests {
         helper.succeedWhen {
             helper.assertTrue(machine.inventory[1].isEmpty, "the crafted input should be consumed")
             val diamonds = (2..10).sumOf { machine.inventory[it].count }
-            helper.assertTrue(diamonds in 0..9 && (2..10).all { machine.inventory[it].isEmpty || machine.inventory[it].`is`(Items.DIAMOND) }, "only original ingredients may survive the 75% rolls")
+            helper.assertTrue(diamonds in 0..9 && (2..10).all { machine.inventory[it].isEmpty || machine.inventory[it].`is`(Items.DIAMOND) },
+                "only original ingredients may survive the 75% rolls")
             helper.assertTrue(supplied - machine.energy.stored >= 200 * machine.energyUsage, "deconstruction should consume power throughout the cycle")
         }
     }
@@ -310,7 +312,8 @@ object UtilityGameTests {
         helper.startSequence().thenWaitUntil {
             helper.assertTrue(helper.getBlockState(start.east(6)).getValue(ConcealedRedstoneBlock.POWER) == 10, "six wires should attenuate a signal to ten")
         }.thenExecute { helper.setBlock(start, Blocks.AIR) }.thenWaitUntil {
-            helper.assertTrue((1..6).all { helper.getBlockState(start.east(it)).getValue(ConcealedRedstoneBlock.POWER) == 0 }, "wire must lose power when the source is removed")
+            helper.assertTrue((1..6).all { helper.getBlockState(start.east(it)).getValue(ConcealedRedstoneBlock.POWER) == 0 },
+                "wire must lose power when the source is removed")
         }.thenSucceed()
     }
 
@@ -320,7 +323,8 @@ object UtilityGameTests {
         helper.setBlock(POS, CoreBlocks.CONCEALED_REPEATER.get().defaultBlockState().setValue(RepeaterBlock.FACING, Direction.WEST))
         helper.setBlock(POS.west(), Blocks.REDSTONE_BLOCK)
         helper.succeedWhen {
-            helper.assertTrue(helper.getBlockState(POS).`is`(CoreBlocks.CONCEALED_REPEATER.get()) && helper.getBlockState(POS).getValue(RepeaterBlock.POWERED), "the concealed repeater should work in mid-air")
+            helper.assertTrue(helper.getBlockState(POS).`is`(CoreBlocks.CONCEALED_REPEATER.get()) && helper.getBlockState(POS)
+                .getValue(RepeaterBlock.POWERED), "the concealed repeater should work in mid-air")
         }
     }
 
@@ -329,7 +333,8 @@ object UtilityGameTests {
     fun chamberPlacesAndRemovesUpperParts(helper: GameTestHelper) {
         helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
         val main = helper.absolutePos(POS)
-        for (height in 1..2) helper.assertTrue(helper.getBlockEntity<PowerPartBlockEntity>(POS.above(height)).main == main, "upper chamber parts should point at the main block")
+        for (height in 1..2) helper.assertTrue(helper.getBlockEntity<PowerPartBlockEntity>(POS.above(height)).main == main,
+            "upper chamber parts should point at the main block")
         helper.destroyBlock(POS.above(2))
         helper.assertBlockPresent(Blocks.AIR, POS)
         helper.assertBlockPresent(Blocks.AIR, POS.above())
@@ -345,7 +350,8 @@ object UtilityGameTests {
         player.health = 10f
         helper.assertTrue(chamber.sleep(player) && player.isSleeping, "the chamber should put the player to sleep")
         player.stopSleepInBed(false, false)
-        helper.assertTrue(player.health == 15f && player.getData(UtilityFeature.cryoCooldown) > 0, "completed cryogenic sleep should heal five health and start a cooldown")
+        helper.assertTrue(player.health == 15f && player.getData(UtilityFeature.cryoCooldown) > 0,
+            "completed cryogenic sleep should heal five health and start a cooldown")
         helper.assertTrue(!chamber.sleep(player), "the chamber should reject reuse during cooldown")
         helper.succeed()
     }
@@ -362,7 +368,8 @@ object UtilityGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, module)
         TelemetryLinks.onEntityClick(PlayerInteractEvent.EntityInteract(player, InteractionHand.MAIN_HAND, cow))
         val absolute = helper.absolutePos(POS)
-        helper.getBlockState(POS).useItemOn(module, helper.level, player, InteractionHand.MAIN_HAND, BlockHitResult(Vec3.atCenterOf(absolute), Direction.UP, absolute, false))
+        helper.getBlockState(POS).useItemOn(module, helper.level, player, InteractionHand.MAIN_HAND, BlockHitResult(Vec3.atCenterOf(absolute),
+            Direction.UP, absolute, false))
         helper.assertTrue(telemetry.data.health == cow.health && telemetry.data.healthPercent == 50, "telemetry should report the linked entity's health")
         val saved = telemetry.saveWithoutMetadata(helper.level.registryAccess())
         telemetry.link(null)

@@ -2,32 +2,42 @@ package host.bisquit.space.player.test
 
 import com.mojang.authlib.GameProfile
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.admin.test.AdminGameTests
+import host.bisquit.space.content.core.blocks.CoreMachines
+import host.bisquit.space.gsmachine.GsModification
 import host.bisquit.space.player.GearInventory
 import host.bisquit.space.player.GearInventorySlot
 import host.bisquit.space.player.GearMenu
+import host.bisquit.space.player.GearPayload
 import host.bisquit.space.player.GearSlot
-import host.bisquit.space.player.PlayerFeature
 import host.bisquit.space.player.GlassPalette
-import host.bisquit.space.content.core.blocks.CoreMachines
+import host.bisquit.space.player.PlayerFeature
+import host.bisquit.space.player.PlayerGear
 import host.bisquit.space.utility.PainterBlockEntity
+import io.netty.buffer.Unpooled
 import net.minecraft.core.BlockPos
-import net.minecraft.world.phys.Vec3
+import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.server.level.ClientInformation
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.level.GameRules
 import net.minecraft.world.level.GameType
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.attachment.AttachmentHolder
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import net.neoforged.neoforge.network.connection.ConnectionType
 import java.util.UUID
 
 @GameTestHolder(BisquitSpace.ID)
@@ -55,7 +65,7 @@ object GearGameTests {
         val restored = helper.makeMockPlayer(GameType.SURVIVAL)
         restored.load(saved)
         helper.assertTrue(restored.getData(PlayerFeature.glassPalette) == expected, "The player's glass palette must survive a save and reload")
-        val buffer = net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), helper.level.registryAccess())
+        val buffer = RegistryFriendlyByteBuf(Unpooled.buffer(), helper.level.registryAccess(), ConnectionType.OTHER)
         try {
             GlassPalette.STREAM_CODEC.encode(buffer, restored.getData(PlayerFeature.glassPalette))
             helper.assertTrue(GlassPalette.STREAM_CODEC.decode(buffer) == expected, "Attachment synchronization must preserve all three glass colors")
@@ -68,19 +78,19 @@ object GearGameTests {
     @GameTest(template = "empty")
     @JvmStatic
     fun gearSnapshotsDoNotExposeTelemetryLinks(helper: GameTestHelper) {
-        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val player = AdminGameTests.mockPlayer(helper)
         val gear = player.getData(PlayerFeature.gear)
         val privateData = CompoundTag().apply { putLong("TelemetryPosition", 123456L); putString("TelemetryDimension", "bisquitspace:moon") }
         gear[GearSlot.FREQUENCY_MODULE] = stack("frequency_module").apply {
-            set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(privateData))
+            set(DataComponents.CUSTOM_DATA, CustomData.of(privateData))
         }
-        val buffer = net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), helper.level.registryAccess())
+        val buffer = RegistryFriendlyByteBuf(Unpooled.buffer(), helper.level.registryAccess(), ConnectionType.OTHER)
         try {
-            host.bisquit.space.player.GearPayload.CODEC.encode(buffer, host.bisquit.space.player.GearPayload.of(player))
-            val received = host.bisquit.space.player.GearPayload.CODEC.decode(buffer).stacks[GearSlot.FREQUENCY_MODULE.ordinal]
+            GearPayload.CODEC.encode(buffer, GearPayload.of(player))
+            val received = GearPayload.CODEC.decode(buffer).stacks[GearSlot.FREQUENCY_MODULE.ordinal]
             helper.assertTrue(received.`is`(gear[GearSlot.FREQUENCY_MODULE].item) &&
-                !received.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA), "Tracking players need the visible gear, not its private telemetry coordinates")
-            helper.assertTrue(gear[GearSlot.FREQUENCY_MODULE].get(net.minecraft.core.component.DataComponents.CUSTOM_DATA)?.copyTag() == privateData,
+                !received.has(DataComponents.CUSTOM_DATA), "Tracking players need the visible gear, not its private telemetry coordinates")
+            helper.assertTrue(gear[GearSlot.FREQUENCY_MODULE].get(DataComponents.CUSTOM_DATA)?.copyTag() == privateData,
                 "Encoding must preserve the server's item and its link")
         } finally { buffer.release() }
         helper.succeed()
@@ -195,20 +205,20 @@ object GearGameTests {
     fun installedTankModuleRechargesOnlyEquippedTanks(helper: GameTestHelper) {
         val player = ServerPlayer(helper.level.server, helper.level,
             GameProfile(UUID.randomUUID(), "tank-module-test"), ClientInformation.createDefault())
-        player.setPos(helper.absolutePos(net.minecraft.core.BlockPos(5, 2, 5)).center)
+        player.setPos(helper.absolutePos(BlockPos(5, 2, 5)).center)
         val tank = stack("oxygen_tank_5").apply {
             damageValue = 100
-            set(host.bisquit.space.gsmachine.GsModification.MODULES.get(), listOf("epp"))
+            set(GsModification.MODULES.get(), listOf("epp"))
         }
         val ordinary = stack("oxygen_tank_6").apply { damageValue = 100 }
         val carried = tank.copy()
-        val gear = host.bisquit.space.player.PlayerGear.inventory(player)
+        val gear = PlayerGear.inventory(player)
         gear[GearSlot.LEFT_TANK] = tank
         gear[GearSlot.RIGHT_TANK] = ordinary
         player.inventory.add(carried)
         player.tickCount = 10
-        host.bisquit.space.player.PlayerGear.rechargeModules(player)
-        helper.assertTrue(tank.damageValue == 100 - host.bisquit.space.admin.AdminConfig.oxygenRecharge.get(), "Installed EPP must replenish an equipped tank every ten ticks")
+        PlayerGear.rechargeModules(player)
+        helper.assertTrue(tank.damageValue == 100 - AdminConfig.oxygenRecharge.get(), "Installed EPP must replenish an equipped tank every ten ticks")
         helper.assertTrue(ordinary.damageValue == 100 && player.inventory.items.first { it.`is`(tank.item) }.damageValue == 100,
             "Ordinary and unequipped tanks must not recharge")
         helper.succeed()

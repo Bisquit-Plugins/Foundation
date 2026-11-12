@@ -3,11 +3,12 @@ package host.bisquit.space.world.engine
 import host.bisquit.space.world.asteroids.AsteroidFields
 import host.bisquit.space.world.asteroids.AsteroidTerrain
 import host.bisquit.space.world.terrain.ChunkContext
+import host.bisquit.space.world.terrain.Primer as TerrainPrimer
 import host.bisquit.space.world.terrain.SurfaceWorlds
-import host.bisquit.space.world.terrain.ZoomedBiomeSource
 import host.bisquit.space.world.terrain.TerrainGenerator
-import net.minecraft.gametest.framework.GameTestHelper
+import host.bisquit.space.world.terrain.ZoomedBiomeSource
 import net.minecraft.core.registries.Registries
+import net.minecraft.gametest.framework.GameTestHelper
 import java.nio.file.Path
 import kotlin.io.path.bufferedWriter
 import kotlin.io.path.createDirectories
@@ -30,7 +31,8 @@ internal object TerrainParity {
                 if (selected != null && name !in selected) continue
                 val planet = entry.value
                 val terrain = PlanetTerrain(planet, SEED)
-                val bare = PlanetTerrain(planet.copy(caves = null, ravines = null, caverns = null, biomes = planet.biomes.map { it.copy(layers = emptyList()) }), SEED)
+                val bare = PlanetTerrain(planet.copy(caves = null, ravines = null, caverns = null,
+                    biomes = planet.biomes.map { it.copy(layers = emptyList()) }), SEED)
                 for ((cx, cz) in places) {
                     val heights = terrain.heightsInRegion(cx - 128, cz - 128, 256, 256, 4)
                     val primers = mutableMapOf<Pair<Int, Int>, Primer>()
@@ -60,8 +62,9 @@ internal object TerrainParity {
                 val bare = TerrainGenerator(terrain, SEED, { x, z -> layout.biomeAtBlock(SEED, x, z) }) { x, z -> layout.biomeAt(SEED, x, z) }
                 for ((cx, cz) in places) {
                     for (chunkX in (cx - 128 shr 4)..(cx + 127 shr 4)) for (chunkZ in (cz - 128 shr 4)..(cz + 127 shr 4)) {
-                        val chunk = ChunkContext(chunkX, chunkZ, { x, z -> terrain.palette(layout.biomeAtBlock(SEED, x, z)) }) { x, z -> terrain.palette(layout.biomeAt(SEED, x, z)) }
-                        val primer = host.bisquit.space.world.terrain.Primer()
+                        val chunk = ChunkContext(chunkX, chunkZ, { x, z -> terrain.palette(layout.biomeAtBlock(SEED, x, z)) }) { x,
+                            z -> terrain.palette(layout.biomeAt(SEED, x, z)) }
+                        val primer = TerrainPrimer()
                         shape.fill(chunk, primer)
                         val shaped = bare.shape(chunkX, chunkZ)
                         for (lx in 0..15) for (lz in 0..15) {

@@ -3,6 +3,7 @@ package host.bisquit.space.fluid.test
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.fluid.CanisterItem
 import host.bisquit.space.fluid.SpaceFluids
+import host.bisquit.space.fluid.pipe.FluidNetwork
 import host.bisquit.space.fluid.pipe.FluidPipeBlock
 import host.bisquit.space.fluid.pipe.FluidPipeBlockEntity
 import host.bisquit.space.fluid.pipe.PipeColor
@@ -17,8 +18,8 @@ import net.minecraft.world.InteractionHand
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
-import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.PipeBlock
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
@@ -27,6 +28,7 @@ import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import kotlin.math.abs
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
@@ -63,8 +65,10 @@ object FluidPipeGameTests {
         helper.setBlock(BlockPos(x, y, 0), BuiltInRegistries.BLOCK.get(BisquitSpace.id(id)))
     }
 
-    private fun pipe(helper: GameTestHelper, x: Int) = requireNotNull(helper.level.getBlockEntity(helper.absolutePos(BlockPos(x, 0, 0))) as? FluidPipeBlockEntity)
-    private fun tank(helper: GameTestHelper, x: Int, y: Int = 0) = requireNotNull(helper.level.getBlockEntity(helper.absolutePos(BlockPos(x, y, 0))) as? FluidTankBlockEntity)
+    private fun pipe(helper: GameTestHelper, x: Int) = requireNotNull(helper.level.getBlockEntity(helper.absolutePos(BlockPos(x, 0,
+        0))) as? FluidPipeBlockEntity)
+    private fun tank(helper: GameTestHelper, x: Int, y: Int = 0) = requireNotNull(helper.level.getBlockEntity(helper.absolutePos(BlockPos(x, y,
+        0))) as? FluidTankBlockEntity)
     private fun fuel(amount: Int) = FluidStack(SpaceFluids.FUEL.source.get(), amount)
 
     @GameTest(template = "empty", timeoutTicks = 100)
@@ -118,7 +122,8 @@ object FluidPipeGameTests {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val dye = ItemStack(Items.RED_DYE, 2)
         player.setItemInHand(InteractionHand.MAIN_HAND, dye)
-        helper.level.getBlockState(pos).useItemOn(dye, helper.level, player, InteractionHand.MAIN_HAND, BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false))
+        helper.level.getBlockState(pos).useItemOn(dye, helper.level, player, InteractionHand.MAIN_HAND, BlockHitResult(Vec3.atCenterOf(pos), Direction.UP,
+            pos, false))
         helper.assertTrue(pipe(helper, 1).color == PipeColor.RED && dye.count == 1, "Dyeing must set color and consume one dye")
         helper.assertTrue(!pipe(helper, 1).blockState.getValue(PipeBlock.EAST), "Dyeing must remove incompatible visual connection")
         helper.assertTrue(pipe(helper, 0).network !== pipe(helper, 2).network, "Dyeing must split network immediately")
@@ -137,7 +142,8 @@ object FluidPipeGameTests {
         val capability = helper.level.getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(BlockPos(1, 0, 0)), Direction.WEST)
         helper.assertTrue(capability != null, "Connected pipe side must expose a fluid handler")
         pipe(helper, 1).tick()
-        helper.assertTrue(tank(helper, 0).contents.amount == 400 && pipe(helper, 1).buffer.amount == 100, "Pull rate must be 100 mB per tick without feeding source back")
+        helper.assertTrue(tank(helper, 0).contents.amount == 400 && pipe(helper, 1).buffer.amount == 100,
+            "Pull rate must be 100 mB per tick without feeding source back")
         helper.succeed()
     }
 
@@ -243,12 +249,13 @@ object FluidPipeGameTests {
         place(helper, 2, "fluid_tank")
         pipe(helper, 1).handler.fill(fuel(199), FluidAction.EXECUTE)
         pipe(helper, 1).tick()
-        host.bisquit.space.fluid.pipe.FluidNetwork.tickEnd(helper.level)
+        FluidNetwork.tickEnd(helper.level)
         val left = tank(helper, 0).contents.amount
         val right = tank(helper, 2).contents.amount
-        helper.assertTrue(left + right == 199 && kotlin.math.abs(left - right) == 1, "Consumers must receive equal shares with a conserved remainder")
+        helper.assertTrue(left + right == 199 && abs(left - right) == 1, "Consumers must receive equal shares with a conserved remainder")
         helper.assertTrue(pipe(helper, 1).buffer.isEmpty && !pipe(helper, 1).renderFluid.isEmpty, "Fluid crossing an emptied pipe must still render")
-        helper.assertTrue(pipe(helper, 1).getUpdateTag(helper.level.registryAccess()).getFloat("Fraction") == 199f / 200, "Newly tracking clients must see the transfer")
+        helper.assertTrue(pipe(helper, 1).getUpdateTag(helper.level.registryAccess()).getFloat("Fraction") == 199f / 200,
+            "Newly tracking clients must see the transfer")
         helper.succeed()
     }
 
@@ -262,7 +269,8 @@ object FluidPipeGameTests {
         val hit = BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false)
         fun use(stack: ItemStack) {
             player.setItemInHand(InteractionHand.MAIN_HAND, stack)
-            helper.assertTrue(state.useItemOn(stack, helper.level, player, InteractionHand.MAIN_HAND, hit).consumesAction(), "Fluid container interaction must succeed")
+            helper.assertTrue(state.useItemOn(stack, helper.level, player, InteractionHand.MAIN_HAND, hit).consumesAction(),
+                "Fluid container interaction must succeed")
         }
         use(ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("fuel_bucket"))))
         helper.assertTrue(tank(helper, 0).contents.amount == 1000 && player.mainHandItem.item == Items.BUCKET, "Filled bucket must empty into tank")
@@ -271,7 +279,8 @@ object FluidPipeGameTests {
         use(player.mainHandItem)
         helper.assertTrue(tank(helper, 0).contents.amount == 1000, "Filled canister must empty into tank")
         use(ItemStack(Items.BUCKET))
-        helper.assertTrue(tank(helper, 0).contents.isEmpty && player.mainHandItem.item == BuiltInRegistries.ITEM.get(BisquitSpace.id("fuel_bucket")), "Empty bucket must fill from tank")
+        helper.assertTrue(tank(helper, 0).contents.isEmpty && player.mainHandItem.item == BuiltInRegistries.ITEM.get(BisquitSpace.id("fuel_bucket")),
+            "Empty bucket must fill from tank")
         helper.succeed()
     }
 }

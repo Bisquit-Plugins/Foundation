@@ -27,7 +27,8 @@ data class SchematicPage(
     private val defaultEnabled: Boolean = true,
     val decoration: PageSprite? = null,
 ) {
-    val enabled get() = enabledFor(if (AdminConfig.SERVER_SPEC.isLoaded) AdminConfig.enableAdvancedRocketCraft.get() else AdminConfig.enableAdvancedRocketCraft.default)
+    val enabled get() =
+        enabledFor(if (AdminConfig.SERVER_SPEC.isLoaded) AdminConfig.enableAdvancedRocketCraft.get() else AdminConfig.enableAdvancedRocketCraft.default)
     internal fun enabledFor(advanced: Boolean) = when (name) {
         "tier_2_rocket_gc", "tier_3_rocket_gc" -> !advanced
         "tier_2_rocket", "rocket_cone", "rocket_body", "rocket_engine", "rocket_booster", "rocket_fins" -> advanced

@@ -1,6 +1,8 @@
 package host.bisquit.space.crafting
 
 import net.minecraft.core.BlockPos
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.Container
 import net.minecraft.world.SimpleContainer
 import net.minecraft.world.entity.player.Inventory
@@ -8,6 +10,9 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
+import host.bisquit.space.BisquitSpace
+import host.bisquit.space.fluid.CanisterItem
+import host.bisquit.space.race.SpaceRaces
 
 /** One ephemeral crafting matrix for any page. Changing pages or closing drops its remaining ingredients. */
 class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, val page: SchematicPage) :
@@ -52,8 +57,8 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
 
     private fun accepts(index: Int, stack: ItemStack): Boolean {
         if (page.result == null) {
-            val id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.item)
-            return id.namespace == host.bisquit.space.BisquitSpace.ID &&
+            val id = BuiltInRegistries.ITEM.getKey(stack.item)
+            return id.namespace == BisquitSpace.ID &&
                 (SchematicPages.all.any { it.schematic == id.path } || id.path == "schematic_port_nuclear_reactor")
         }
         return player.level().recipeManager.getAllRecipesFor(Workbenches.RECIPES.get())
@@ -80,7 +85,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         for (location in page.slots) {
             val ingredient = matrix.getItem(location.index)
             if (ingredient.isEmpty) continue
-            val remainder = if (ingredient.item is host.bisquit.space.fluid.CanisterItem) ItemStack.EMPTY else ingredient.craftingRemainingItem
+            val remainder = if (ingredient.item is CanisterItem) ItemStack.EMPTY else ingredient.craftingRemainingItem
             matrix.removeItem(location.index, 1)
             if (!remainder.isEmpty && !player.inventory.add(remainder)) {
                 if (matrix.getItem(location.index).isEmpty) matrix.setItem(location.index, remainder) else player.drop(remainder, false)
@@ -123,7 +128,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
             val item = matrix.getItem(0)
             val unlock = SchematicPages.forItem(item) ?: return false
             UnlockedSchematics.unlock(player, unlock)
-            if (player is net.minecraft.server.level.ServerPlayer) host.bisquit.space.race.SpaceRaces.shareSchematic(player, unlock)
+            if (player is ServerPlayer) SpaceRaces.shareSchematic(player, unlock)
             matrix.removeItem(0, 1)
             return true
         }
@@ -142,7 +147,8 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         }
     }
 
-    override fun stillValid(player: Player) = player.isAlive && allowed(player) && player.level().isLoaded(pos) && player.level().getBlockEntity(pos) is WorkbenchBlockEntity &&
+    override fun stillValid(player: Player) = player.isAlive && allowed(player) && player.level().isLoaded(pos) && player.level()
+        .getBlockEntity(pos) is WorkbenchBlockEntity &&
         player.distanceToSqr(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5) <= 64.0
 
     companion object {

@@ -76,7 +76,8 @@ object GapsGameTests {
             "compressed_tin", "compressed_steel", "compressed_tin", "compressed_tin", "minecraft:glass", "compressed_tin",
             "compressed_tin", "tin_canister", "compressed_tin",
         ))
-        helper.assertTrue(!canister.has(CanisterItem.CONTENTS) && CanisterItem.fillFraction(canister) == 0f, "Crafted canister must remove the default full oil contents")
+        helper.assertTrue(!canister.has(CanisterItem.CONTENTS) && CanisterItem.fillFraction(canister) == 0f,
+            "Crafted canister must remove the default full oil contents")
         helper.succeed()
     }
 
@@ -90,7 +91,8 @@ object GapsGameTests {
         val input = CraftingInput.of(2, 1, listOf(canister, tank))
         val holder = helper.level.recipeManager.getRecipeFor(RecipeType.CRAFTING, input, helper.level).orElseThrow()
         helper.assertTrue(holder.id() == BisquitSpace.id("heavy_oxygen_tank_2"), "Listed LOX and empty tank must match the refill recipe")
-        helper.assertTrue(holder.value().assemble(input, helper.level.registryAccess()).get(DataComponents.DAMAGE) == 0, "Refill must produce a full oxygen tank")
+        helper.assertTrue(holder.value().assemble(input, helper.level.registryAccess()).get(DataComponents.DAMAGE) == 0,
+            "Refill must produce a full oxygen tank")
         tank.damageValue = 2699
         helper.assertTrue(!holder.value().matches(input, helper.level), "Refill must reject a different tank state")
         tank.damageValue = 2700
@@ -136,7 +138,8 @@ object GapsGameTests {
         helper.assertTrue(handler.fill(fuel, FluidAction.EXECUTE) == 3000 && rover.fuelAmount == 3000, "Fuel through a pad part must reach the rover")
         val rocket = helper.spawn(RocketFeature.rocket.get(), Vec3(5.5, 1.1875, 5.5))
         rocket.load(stack("rocket_tier_5"))
-        helper.assertTrue(handler.fill(FluidStack(SpaceFluids.FUEL.source.get(), 100), FluidAction.EXECUTE) == 100 && rocket.fuel == 100, "Rocket tank must take priority over the rover")
+        helper.assertTrue(handler.fill(FluidStack(SpaceFluids.FUEL.source.get(), 100), FluidAction.EXECUTE) == 100 && rocket.fuel == 100,
+            "Rocket tank must take priority over the rover")
         rocket.discard()
         rover.fuelTank.drain(1, FluidAction.EXECUTE)
         helper.setBlock(center.offset(2, 0, 2), Blocks.AIR)
@@ -162,7 +165,8 @@ object GapsGameTests {
         val tank = stack("light_oxygen_tank")
         player.getData(PlayerFeature.gear)[GearSlot.LEFT_TANK] = tank
         gas.defaultBlockState().entityInside(helper.level, helper.absolutePos(BlockPos(5, 1, 5)), player)
-        helper.assertTrue(player.hasEffect(MobEffects.BLINDNESS) && !player.hasEffect(MobEffects.POISON) && tank.damageValue == 1, "Tank oxygen must prevent gas poisoning and consume one unit every ten ticks")
+        helper.assertTrue(player.hasEffect(MobEffects.BLINDNESS) && !player.hasEffect(MobEffects.POISON) && tank.damageValue == 1,
+            "Tank oxygen must prevent gas poisoning and consume one unit every ten ticks")
         tank.damageValue = tank.maxDamage
         gas.defaultBlockState().entityInside(helper.level, helper.absolutePos(BlockPos(5, 1, 5)), player)
         helper.assertTrue(player.hasEffect(MobEffects.POISON), "Empty oxygen tanks must not protect from gas")

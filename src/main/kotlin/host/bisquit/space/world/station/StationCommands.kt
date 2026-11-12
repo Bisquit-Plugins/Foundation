@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component
 import net.neoforged.neoforge.event.RegisterCommandsEvent
 
 /**
- * 1.12's station commands. Any player may run `/ssinvite <player> | +all | -all` and `/ssuninvite <player>` for the
+ * Any player may run `/ssinvite <player> | +all | -all` and `/ssuninvite <player>` for the
  * stations they own; `/ssnewowner <station> <player>` needs permission level 2.
  */
 internal object StationCommands {

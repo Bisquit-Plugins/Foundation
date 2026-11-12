@@ -1,12 +1,16 @@
 package host.bisquit.space.beam
 
+import host.bisquit.space.beam.client.TelepadParticle
 import host.bisquit.space.content.core.blocks.MultiblockType
 import host.bisquit.space.machine.MachineBlock
 import host.bisquit.space.power.PowerMultiblock
 import host.bisquit.space.power.PowerPart
+import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
@@ -26,10 +30,7 @@ import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
-import net.minecraft.util.RandomSource
 import net.neoforged.fml.loading.FMLEnvironment
-import host.bisquit.space.beam.client.TelepadParticle
-import net.minecraft.client.multiplayer.ClientLevel
 
 class BeamNodeBlock(properties: Properties, private val receiver: Boolean) : Block(properties), EntityBlock {
     init { registerDefaultState(stateDefinition.any().setValue(ATTACHED, Direction.DOWN)) }
@@ -58,7 +59,8 @@ class BeamNodeBlock(properties: Properties, private val receiver: Boolean) : Blo
         }
     }
 
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         if (!level.isClientSide) {
             (level.getBlockEntity(pos) as? BeamNode)?.cycleTarget()
@@ -67,10 +69,10 @@ class BeamNodeBlock(properties: Properties, private val receiver: Boolean) : Blo
         return ItemInteractionResult.sidedSuccess(level.isClientSide)
     }
 
-    override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): net.minecraft.world.InteractionResult {
-        if (!receiver && !player.isShiftKeyDown) return net.minecraft.world.InteractionResult.PASS
+    override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
+        if (!receiver && !player.isShiftKeyDown) return InteractionResult.PASS
         if (!level.isClientSide) (level.getBlockEntity(pos) as? BeamNode)?.cycleTarget()
-        return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.sidedSuccess(level.isClientSide)
     }
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) =

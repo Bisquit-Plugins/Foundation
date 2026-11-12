@@ -2,8 +2,8 @@ package host.bisquit.space.machine
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.block.FacingBlock
-import host.bisquit.space.energy.TieredSource
 import host.bisquit.space.energy.EnergyBuffer
+import host.bisquit.space.energy.TieredSource
 import host.bisquit.space.energy.gj
 import host.bisquit.space.energy.receive
 import net.minecraft.ChatFormatting
@@ -27,13 +27,13 @@ import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.energy.IEnergyStorage
-import net.neoforged.neoforge.items.IItemHandler
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.items.IItemHandler
 import kotlin.properties.PropertyDelegateProvider
 
-/** A side of a machine relative to where it faces, as 1.12 machines described their power and item sides. */
+/** A side of a machine relative to where it faces. */
 enum class Face {
     FRONT, BACK, LEFT, RIGHT, TOP, BOTTOM;
 
@@ -123,7 +123,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     protected open fun inventoryChanged(slot: Int) {}
 
-    open fun insertionOrder(stack: net.minecraft.world.item.ItemStack) = inventory?.rules?.indices?.toList().orEmpty()
+    open fun insertionOrder(stack: ItemStack) = inventory?.rules?.indices?.toList().orEmpty()
 
     /** One saved fluid tank. [fluidInputs] and [fluidOutputs] expose it relative to [facing]. */
     protected fun tank(capacity: Int, accepts: (FluidStack) -> Boolean = { true }) =
@@ -149,7 +149,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected open fun tick() {}
     protected open fun beforeTick() {}
 
-    /** Queues the original periodic update; payload equality is checked later, at the actual broadcast. */
+    /** Queues the periodic update; payload equality is checked later, at the actual broadcast. */
     internal fun syncIfChanged(): Boolean {
         val world = level as? ServerLevel ?: return false
         if (world.players().isEmpty()) return false
@@ -226,7 +226,8 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected fun discharge(slot: Int) {
         val buffer = energy ?: return
         val item = inventory?.get(slot)?.getCapability(Capabilities.EnergyStorage.ITEM) ?: return
-        val received = buffer.receiveTiered(item.extractEnergy(buffer.receiveEnergy(buffer.maxReceive, true), false), false, (item as? TieredSource)?.energyTier ?: 1)
+        val received = buffer.receiveTiered(item.extractEnergy(buffer.receiveEnergy(buffer.maxReceive, true), false), false,
+            (item as? TieredSource)?.energyTier ?: 1)
         if (received > 0) setChanged()
     }
 
@@ -290,7 +291,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         inventory?.takeIf { it.rules.any { slot -> slot.insert != null || slot.extract } }?.automation { automationSlots(side) }
 
     /**
-     * The status line of 1.12 electric machines: off under redstone, no power, [missingInput], ready while disabled,
+     * The status line of electric machines: off under redstone, no power, [missingInput], ready while disabled,
      * low power, then [active]. Works on the client from synced values.
      */
     fun status(active: Component?, missingInput: Component? = null, short: Boolean = false): Component {
@@ -338,5 +339,4 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     }
 }
 
-/** A translated machine GUI text, `gui.bisquitspace.<key>`. */
 fun gui(key: String, vararg args: Any): MutableComponent = Component.translatable("gui.${BisquitSpace.ID}.$key", *args)

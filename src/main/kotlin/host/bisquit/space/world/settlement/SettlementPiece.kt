@@ -1,11 +1,11 @@
 package host.bisquit.space.world.settlement
 
 import host.bisquit.space.BisquitSpace
-import net.minecraft.nbt.NbtOps
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.NbtOps
 import net.minecraft.util.RandomSource
 import net.minecraft.world.entity.Mob
 import net.minecraft.world.level.ChunkPos

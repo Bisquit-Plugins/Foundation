@@ -35,7 +35,8 @@ internal object OxygenRules {
         if (atmosphere || exempt) return state.copy(oxygenValid = true, suffocationHits = 0, nextSuffocation = cooldown)
         if (air == Air.NONE && (player.tickCount - 1) % DRAIN_INTERVAL == 0) tanks.firstOrNull(Protection::hasOxygen)?.let(::drain)
 
-        val valid = if (player.onClimbable()) state.oxygenValid else air != Air.NONE || !gear[GearSlot.MASK].isEmpty && !gear[GearSlot.GEAR].isEmpty && tanks.any(Protection::hasOxygen)
+        val valid = if (player.onClimbable()) state.oxygenValid else air != Air.NONE || !gear[GearSlot.MASK].isEmpty && !gear[GearSlot.GEAR].isEmpty &&
+            tanks.any(Protection::hasOxygen)
         if (valid) return state.copy(oxygenValid = true, suffocationHits = 0, nextSuffocation = cooldown)
         if (cooldown > 0) return state.copy(oxygenValid = false, nextSuffocation = cooldown)
         player.hurt(HazardDamage.OXYGEN_SUFFOCATION, SUFFOCATION_DAMAGE * (2 + state.suffocationHits) / 2)

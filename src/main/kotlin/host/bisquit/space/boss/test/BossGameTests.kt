@@ -1,30 +1,33 @@
 package host.bisquit.space.boss.test
 
-import host.bisquit.space.mob.IceSpike
-import host.bisquit.space.mob.MobEntities
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.boss.*
 import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.mob.MobEntities
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.tags.EntityTypeTags
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.effect.MobEffectInstance
+import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.item.ItemEntity
-import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.projectile.LargeFireball
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
-import net.minecraft.world.InteractionHand
 import net.minecraft.world.level.GameType
-import net.minecraft.tags.EntityTypeTags
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.event.tick.EntityTickEvent
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import kotlin.math.abs
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
@@ -32,15 +35,15 @@ object BossGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun ghastFireballLaunchSurvivesReload(helper: GameTestHelper) {
-        val fireball = net.minecraft.world.entity.projectile.LargeFireball(EntityType.FIREBALL, helper.level)
+        val fireball = LargeFireball(EntityType.FIREBALL, helper.level)
         val origin = helper.absoluteVec(Vec3(4.0, 10.0, 4.0))
         fireball.setPos(origin)
         prepareBossFireball(fireball, Vec3(1.0, 0.0, 0.0))
-        val restored = net.minecraft.world.entity.projectile.LargeFireball(EntityType.FIREBALL, helper.level)
+        val restored = LargeFireball(EntityType.FIREBALL, helper.level)
         restored.load(fireball.saveWithoutId(CompoundTag()))
         restored.tick()
-        finishBossFireballLaunch(net.neoforged.neoforge.event.tick.EntityTickEvent.Post(restored))
-        helper.assertTrue(restored.position() == origin && kotlin.math.abs(restored.deltaMovement.x - 0.095) < 1e-6,
+        finishBossFireballLaunch(EntityTickEvent.Post(restored))
+        helper.assertTrue(restored.position() == origin && abs(restored.deltaMovement.x - 0.095) < 1e-6,
             "A reloaded boss fireball must accelerate from rest without advancing on its first tick")
         helper.succeed()
     }
@@ -53,7 +56,8 @@ object BossGameTests {
         val origin = projectile.position()
         helper.assertTrue(projectile.deltaMovement == Vec3.ZERO, "TNT starts at rest before acceleration")
         projectile.tick()
-        helper.assertTrue(projectile.position() == origin && projectile.deltaMovement.length() > 0.09, "The first tick must accelerate without advancing the projectile")
+        helper.assertTrue(projectile.position() == origin && projectile.deltaMovement.length() > 0.09,
+            "The first tick must accelerate without advancing the projectile")
         val tag = projectile.saveWithoutId(CompoundTag())
         val restored = TntProjectile(BossFeature.TNT.get(), helper.level)
         restored.load(tag)
@@ -237,7 +241,7 @@ object BossGameTests {
         val queen = helper.spawnWithNoFreeWill(BossFeature.QUEEN.get(), 0, 20, 0)
         queen.hurt(queen.damageSources().generic(), 51f)
         helper.assertTrue(queen.shouldEvade, "Crossing two thirds health must start the queen's ceiling phase")
-        helper.assertTrue(!queen.addEffect(net.minecraft.world.effect.MobEffectInstance(MobEffects.POISON, 100)), "Queen must resist poison")
+        helper.assertTrue(!queen.addEffect(MobEffectInstance(MobEffects.POISON, 100)), "Queen must resist poison")
         helper.assertTrue(queen.type.`is`(EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS), "Queen must retain arthropod weakness")
         queen.discard()
         helper.succeed()
