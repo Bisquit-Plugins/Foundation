@@ -24,6 +24,7 @@ import org.joml.Vector3f
 internal class RocketRenderer(context: EntityRendererProvider.Context) : EntityRenderer<RocketEntity>(context) {
     private val tier1 = context.bakeLayer(Tier1RocketModel.LAYER)
 
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(rocket: RocketEntity, entityYaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
         val tier = rocket.tier
         if (tier == RocketTier.TIER_1) return renderTier1(rocket, entityYaw, partialTick, pose, buffers, light)

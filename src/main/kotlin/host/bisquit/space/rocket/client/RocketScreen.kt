@@ -1,6 +1,7 @@
 package host.bisquit.space.rocket.client
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.rocket.RocketEntity
 import host.bisquit.space.rocket.RocketMenu
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphics
@@ -36,7 +37,8 @@ internal class RocketScreen(menu: RocketMenu, inventory: Inventory, title: Compo
         val x = mouseX - leftPos
         val y = mouseY - topPos
         if (x in gaugeX - 1 until gaugeX + 35 && y in 6 until 46) {
-            graphics.renderComponentTooltip(font, listOf(Component.translatable("gui.bisquitspace.fuel_tank.0"), Component.translatable("gui.bisquitspace.fuel_tank.1")), mouseX, mouseY)
+            graphics.renderComponentTooltip(font, listOf(Component.translatable("gui.bisquitspace.fuel_tank.0"),
+                Component.translatable("gui.bisquitspace.fuel_tank.1")), mouseX, mouseY)
         } else renderTooltip(graphics, mouseX, mouseY)
     }
 
@@ -54,7 +56,8 @@ internal class RocketScreen(menu: RocketMenu, inventory: Inventory, title: Compo
                 menu.launchDelay > 0 && menu.launchStatus == 1 -> listOf("gui.message.not_enough.name" to "Not Enough", "gui.bisquitspace.fuel" to "Fuel")
                 menu.launchDelay > 0 && menu.launchStatus == 2 -> listOf("gui.message.frequency.name" to "Frequency", "gui.message.not_set.name" to "Not Set")
                 menu.launchDelay > 0 && menu.launchStatus == 3 -> listOf("gui.message.success.name" to "Success")
-                menu.rocket.phase != host.bisquit.space.rocket.RocketEntity.Phase.IDLE -> listOf("gui.cargorocket.status.launched.0" to "Already", "gui.cargorocket.status.launched.1" to "Launched")
+                menu.rocket.phase != RocketEntity.Phase.IDLE -> listOf("gui.cargorocket.status.launched.0" to "Already",
+                    "gui.cargorocket.status.launched.1" to "Launched")
                 else -> listOf("gui.cargorocket.status.waiting.0" to "Waiting for", "gui.cargorocket.status.waiting.1" to "ignition")
             }
             graphics.drawString(font, Component.translatableWithFallback("gui.message.status.name", "Status").append(":"), 8, 9, dark, false)

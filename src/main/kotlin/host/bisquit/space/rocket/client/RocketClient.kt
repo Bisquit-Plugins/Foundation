@@ -40,7 +40,8 @@ internal object RocketClient {
 
     fun register(bus: IEventBus) {
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers -> event.registerEntityRenderer(RocketFeature.rocket.get(), ::RocketRenderer) }
-        bus.addListener { event: EntityRenderersEvent.RegisterLayerDefinitions -> event.registerLayerDefinition(Tier1RocketModel.LAYER, Tier1RocketModel::create) }
+        bus.addListener { event: EntityRenderersEvent.RegisterLayerDefinitions -> event.registerLayerDefinition(Tier1RocketModel.LAYER,
+            Tier1RocketModel::create) }
         bus.addListener { event: ModelEvent.RegisterAdditional ->
             event.register(ModelResourceLocation.standalone(RocketData.tier3Light))
             RocketTier.entries.map { it.model }.distinct().forEach { event.register(ModelResourceLocation.standalone(RocketData.modelId(it))) }
@@ -98,7 +99,8 @@ internal object RocketClient {
     private fun showControls() {
         val client = Minecraft.getInstance()
         val options = client.options
-        fun line(keys: String, action: String) = client.player?.displayClientMessage(Component.literal("$keys  - ").append(Component.translatable(action)), false)
+        fun line(keys: String, action: String) =
+            client.player?.displayClientMessage(Component.literal("$keys  - ").append(Component.translatable(action)), false)
         line(options.keyJump.translatedKeyMessage.string, "gui.bisquitspace.rocket.launch")
         line("${options.keyLeft.translatedKeyMessage.string} / ${options.keyRight.translatedKeyMessage.string}", "gui.bisquitspace.rocket.turn")
         line("${options.keyUp.translatedKeyMessage.string} / ${options.keyDown.translatedKeyMessage.string}", "gui.bisquitspace.rocket.up_down")
