@@ -10,6 +10,7 @@ import com.mojang.blaze3d.vertex.VertexBuffer
 import com.mojang.blaze3d.vertex.VertexFormat
 import com.mojang.math.Axis
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.fluid.client.FluidClient
 import host.bisquit.foundation.sky.Angle
 import host.bisquit.foundation.sky.ColorCurve
 import host.bisquit.foundation.sky.ImageLight
@@ -48,7 +49,7 @@ internal sealed interface StationSky {
     /** Draws the sky unless the camera is in fog, fluid, blindness or darkness, as the planet skies do. */
     fun render(level: ClientLevel, partialTick: Float, modelView: Matrix4f, camera: Camera, projection: Matrix4f, foggy: Boolean, setupFog: Runnable) {
         val entity = camera.entity
-        if (foggy || camera.fluidInCamera != FogType.NONE ||
+        if (foggy || camera.fluidInCamera != FogType.NONE || FluidClient.submerged(camera) ||
             entity is LivingEntity && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS))) return
         val pose = PoseStack()
         pose.mulPose(modelView)

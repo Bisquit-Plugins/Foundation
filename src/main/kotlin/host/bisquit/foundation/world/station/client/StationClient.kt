@@ -2,6 +2,7 @@ package host.bisquit.foundation.world.station.client
 
 import com.mojang.blaze3d.vertex.PoseStack
 import host.bisquit.foundation.sky.client.SkyState
+import host.bisquit.foundation.fluid.client.FluidClient
 import host.bisquit.foundation.world.station.StationOrbit
 import net.minecraft.client.Camera
 import net.minecraft.client.Minecraft
@@ -30,7 +31,8 @@ internal object StationClient {
     /** `WorldProviderVenusSS.getFogColor`: amber by day, near black by night. */
     private fun venusFog(event: ViewportEvent.ComputeFogColor) {
         val level = Minecraft.getInstance().level ?: return
-        if (event.camera.fluidInCamera != FogType.NONE || level.dimensionType().effectsLocation() != StationOrbit.VENUS.body.location()) return
+        if (event.camera.fluidInCamera != FogType.NONE || FluidClient.submerged(event.camera) ||
+            level.dimensionType().effectsLocation() != StationOrbit.VENUS.body.location()) return
         val night = SkyState(level, PlanetStationSky.VENUS.profile, event.partialTick.toFloat(), event.camera.position).stars
         val day = 1f - night
         event.red = (203f * day + night) / 255f

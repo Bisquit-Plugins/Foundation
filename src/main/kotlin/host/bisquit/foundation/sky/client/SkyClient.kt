@@ -2,6 +2,7 @@ package host.bisquit.foundation.sky.client
 
 import com.mojang.blaze3d.shaders.FogShape
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.fluid.client.FluidClient
 import host.bisquit.foundation.sky.FogDensity
 import host.bisquit.foundation.sky.SkyData
 import net.minecraft.client.Minecraft
@@ -39,7 +40,7 @@ object SkyClient {
 
     /** Mars dust storms and Barnarda C1's frozen storms grey the fog toward 40% of its color as they strengthen. */
     private fun fogColor(event: ViewportEvent.ComputeFogColor) {
-        if (event.camera.fluidInCamera != FogType.NONE) return
+        if (event.camera.fluidInCamera != FogType.NONE || FluidClient.submerged(event.camera)) return
         val state = state(event) ?: return
         var color = state.color(state.profile.fog)
         if ((state.profile.density == FogDensity.MARS || state.profile.density == FogDensity.BARNARDA_C1) && state.rain > 0f) {
@@ -81,7 +82,7 @@ object SkyClient {
      * render distance would come first.
      */
     private fun fogDistance(event: ViewportEvent.RenderFog) {
-        if (event.type != FogType.NONE) return
+        if (event.type != FogType.NONE || FluidClient.submerged(event.camera)) return
         val state = state(event) ?: return
         if (state.profile.density == FogDensity.NONE) return
         var density = 1f - state.density()

@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.Tesselator
 import com.mojang.blaze3d.vertex.VertexFormat
 import com.mojang.math.Axis
 import host.bisquit.foundation.admin.AdminConfig
+import host.bisquit.foundation.fluid.client.FluidClient
 import host.bisquit.foundation.sky.Blend
 import host.bisquit.foundation.sky.ImageLight
 import host.bisquit.foundation.sky.SkyColor
@@ -39,7 +40,7 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
         projection: Matrix4f, foggy: Boolean, setupFog: Runnable) {
         setupFog.run()
         val entity = camera.entity
-        if (foggy || camera.fluidInCamera != FogType.NONE ||
+        if (foggy || camera.fluidInCamera != FogType.NONE || FluidClient.submerged(camera) ||
             entity is LivingEntity && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS))) return
         val state = SkyState(level, profile, partialTick, camera.position)
         val pose = PoseStack()
