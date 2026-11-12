@@ -19,6 +19,7 @@ object AdminFeature : Feature {
         MinerCounts.register(modBus)
         QuickCraftingRecipe.register.register(modBus)
         ConfigIngredient.register.register(modBus)
+        AdvancedRocketLootCondition.register.register(modBus)
         modBus.addListener(ConfigIngredient::onCreativeContents)
         NeoForge.EVENT_BUS.addListener(AdminCommands::register)
         NeoForge.EVENT_BUS.addListener(AdminCommands::onLogout)

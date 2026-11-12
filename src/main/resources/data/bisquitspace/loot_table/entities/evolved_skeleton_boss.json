@@ -5,7 +5,7 @@
     "entries": [
       {"type": "minecraft:item", "name": "bisquitspace:buggy_schematic"},
       {"type": "minecraft:item", "name": "bisquitspace:tier_2_rocket_schematic"},
-      {"type": "minecraft:item", "name": "bisquitspace:schematic_box"},
+      {"type": "minecraft:item", "name": "bisquitspace:schematic_box", "conditions": [{"condition": "bisquitspace:advanced_rocket_craft"}]},
       {"type": "minecraft:item", "name": "bisquitspace:schematic_oxygen_tank"}
     ]
   }]

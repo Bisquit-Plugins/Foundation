@@ -29,6 +29,8 @@ import host.bisquit.space.world.zerog.Freefall
 import net.minecraft.core.BlockPos
 import net.minecraft.core.NonNullList
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
+import net.minecraft.resources.ResourceKey
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
@@ -37,6 +39,9 @@ import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.storage.loot.LootParams
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.gametest.GameTestHolder
@@ -46,6 +51,34 @@ import java.util.UUID
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object ConfigGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun bossSchematicBoxesFollowLiveAdvancedCraftingOption(helper: GameTestHelper) {
+        val original = AdminConfig.enableAdvancedRocketCraft.get()
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        val params = LootParams.Builder(helper.level)
+            .withParameter(LootContextParams.THIS_ENTITY, player)
+            .withParameter(LootContextParams.ORIGIN, helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+            .withParameter(LootContextParams.DAMAGE_SOURCE, player.damageSources().generic())
+            .create(LootContextParamSets.ENTITY)
+        try {
+            for (id in listOf("evolved_skeleton_boss", "evolved_creeper_boss")) {
+                val table = helper.level.server.reloadableRegistries().getLootTable(
+                    ResourceKey.create(Registries.LOOT_TABLE, BisquitSpace.id("entities/$id")))
+                for (enabled in listOf(true, false, true)) {
+                    AdminConfig.enableAdvancedRocketCraft.set(enabled)
+                    val drops = (1L..128L).flatMap { table.getRandomItems(params, it) }
+                    helper.assertTrue(drops.size == 128, "Removing a loot choice must still award one schematic each roll")
+                    helper.assertTrue(drops.any { it.`is`(stack("schematic_box").item) } == enabled,
+                        "$id schematic boxes must follow the option without reloading its table")
+                }
+            }
+        } finally {
+            AdminConfig.enableAdvancedRocketCraft.set(original)
+        }
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun rocketRestrictionsApplyToIgnitionAndStaleMapOffers(helper: GameTestHelper) {

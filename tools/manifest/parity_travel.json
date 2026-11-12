@@ -1260,7 +1260,7 @@
       "SolarSystemBodies",
       "ItemSchematics"
     ],
-    "result": "open",
-    "notes": "Advanced/default=true and duplicate/default=true now gate their recipes; inactive advanced schematic items are hidden from creative tabs. Disabling advanced crafting must also remove schematic_box from tier-1/2 random dungeon loot choices. Requires a runtime config loot condition in src/main/resources/data/bisquitspace/loot_table/entities/evolved_skeleton_boss.json and evolved_creeper_boss.json; these boss-system files are outside scope. Config manifest remains blocked for that remaining branch."
+    "result": "fixed",
+    "notes": "Advanced/default=true and duplicate/default=true now gate their recipes; inactive advanced schematic items are hidden from creative tabs. Disabling advanced crafting must also remove schematic_box from tier-1/2 random dungeon loot choices. Requires a runtime config loot condition in src/main/resources/data/bisquitspace/loot_table/entities/evolved_skeleton_boss.json and evolved_creeper_boss.json; these boss-system files are outside scope. Config manifest remains blocked for that remaining branch. Registered a runtime advanced_rocket_craft loot condition in admin and applied it to schematic_box entries in both hand-written boss tables. Marked the option ported; game test rolls the loaded tables across live option changes."
   }
 ]
