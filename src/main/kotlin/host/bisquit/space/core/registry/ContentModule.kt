@@ -53,7 +53,6 @@ abstract class ContentModule(val name: String) {
         return entry
     }
 
-    /** Registers a plain [Block] with the given properties. */
     protected fun block(id: String, properties: BlockBehaviour.Properties, tab: Tab? = Tab.BLOCKS): BlockEntry<Block> =
         block(id, tab) { Block(properties) }
 
@@ -64,7 +63,6 @@ abstract class ContentModule(val name: String) {
         return entry
     }
 
-    /** Registers a plain [Item]. */
     protected fun item(id: String, properties: Item.Properties = Item.Properties(), tab: Tab? = Tab.ITEMS): ItemEntry<Item> =
         item(id, tab) { Item(properties) }
 
