@@ -26,7 +26,7 @@ object SkyClient {
         }
         NeoForge.EVENT_BUS.addListener(::fogColor)
         NeoForge.EVENT_BUS.addListener(::fogDistance)
-        RocketOverworldSky.register(modBus)
+        OverworldSky.register(modBus)
     }
 
     private fun state(event: ViewportEvent): SkyState? {

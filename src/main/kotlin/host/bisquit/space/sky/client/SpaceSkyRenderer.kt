@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.Tesselator
 import com.mojang.blaze3d.vertex.VertexFormat
 import com.mojang.math.Axis
 import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.sky.Blend
 import host.bisquit.space.sky.ImageLight
 import host.bisquit.space.sky.SkyColor
 import host.bisquit.space.sky.SkyData
@@ -46,7 +47,7 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
         RenderSystem.depthMask(false)
         RenderSystem.disableCull()
         try {
-            val color = state.color(profile.sky)
+            val color = if (profile.vanillaSky) level.getSkyColor(camera.position, partialTick) else state.color(profile.sky)
             val altitude = if (profile.special == SpecialDrawing.VENUS) 0f else (camera.position.y / 400.0).toFloat()
             FogRenderer.levelFogColor()
             SkyGeometry.skyPlane(pose.last().pose(), 16f,
@@ -121,16 +122,17 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
         val brightness = state.light(ImageLight.SUN).coerceAtMost(1f)
         val size = profile.sun.size + 5.5f + profile.sun.expandAura
         RenderSystem.defaultBlendFunc()
-        if (visible) SkyGeometry.aura(pose, size, profile.sun.aura, brightness,
-            if (brightness > 0f) 1f / brightness - state.rain else 0f)
-        if (profile.sun.smooth) {
-            RenderSystem.lineWidth(2f)
-            RenderSystem.polygonMode(GL11.GL_FRONT_AND_BACK, GL11.GL_LINE)
+        profile.sun.aura?.let { aura ->
+            if (visible) SkyGeometry.aura(pose, size, aura, brightness, if (brightness > 0f) 1f / brightness - state.rain else 0f)
+            if (profile.sun.smooth) {
+                RenderSystem.lineWidth(2f)
+                RenderSystem.polygonMode(GL11.GL_FRONT_AND_BACK, GL11.GL_LINE)
+            }
+            SkyGeometry.aura(pose, size + 5f, aura, brightness,
+                if (profile.sun.smooth && brightness > 0f) 1f / brightness - state.rain else .5f * brightness,
+                smooth = profile.sun.smooth)
+            RenderSystem.polygonMode(GL11.GL_FRONT_AND_BACK, GL11.GL_FILL)
         }
-        SkyGeometry.aura(pose, size + 5f, profile.sun.aura, brightness,
-            if (profile.sun.smooth && brightness > 0f) 1f / brightness - state.rain else .5f * brightness,
-            smooth = profile.sun.smooth)
-        RenderSystem.polygonMode(GL11.GL_FRONT_AND_BACK, GL11.GL_FILL)
         if (visible) {
             RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE,
                 GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO)
@@ -149,8 +151,6 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
         pose.pushPose()
         pose.mulPose(Axis.YP.rotationDegrees(-90f))
         pose.mulPose(Axis.XP.rotationDegrees(state.angle * 360f))
-        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE,
-            GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO)
         val brightness = when {
             profile.sun.hiddenInRain && state.raining -> 0f
             profile.alwaysLitBackgrounds -> 1f
@@ -159,7 +159,6 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
         for (image in SkyData.backgrounds) image(pose, state, image, brightness)
         for (image in SkyData.galaxy) image(pose, state, image, brightness - .2f)
         pose.popPose()
-        RenderSystem.defaultBlendFunc()
     }
 
     fun transform(pose: PoseStack, state: SkyState, image: SkyImage) {
@@ -171,15 +170,19 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
         }
     }
 
+    /** Draws [image] blended as 1.12 did; it leaves the default blend function set. */
     fun image(pose: PoseStack, state: SkyState, image: SkyImage, alpha: Float = image.alpha * state.light(image.light)) {
         if (image.clearWeatherOnly && state.raining) return
         pose.pushPose()
         transform(pose, state, image)
         val titan = image.light == ImageLight.TITAN
-        SkyGeometry.image(pose.last().pose(), image.texture, image.size,
-            if (titan) image.alpha else alpha, if (titan) state.light(image.light) else image.tint)
+        val drawn = if (titan) image.alpha else alpha
+        if (image.blend == Blend.ADDITIVE) RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA,
+            GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO)
+        if (image.blend != Blend.OPAQUE || drawn >= .1f) SkyGeometry.image(pose.last().pose(), image.texture, image.size,
+            if (image.blend == Blend.OPAQUE) 1f else drawn, if (titan) state.light(image.light) else image.tint)
+        RenderSystem.defaultBlendFunc()
         if (image.shadow > 0f) {
-            RenderSystem.defaultBlendFunc()
             SkyGeometry.rectangle(pose.last().pose(), -image.size, -image.size, image.size, image.size, -100f, SkyColor(0f, 0f, 0f), image.shadow)
         }
         image.atmosphere?.let { atmosphere ->
