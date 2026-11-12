@@ -20,6 +20,7 @@ import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.structure.StructureSet
 import java.util.concurrent.CompletableFuture
+import java.util.EnumSet
 
 /**
  * Shared Galacticraft Asteroids / GalaxySpace Kuiper Belt generator.
@@ -63,8 +64,6 @@ class AsteroidFieldGenerator(val field: Holder<AsteroidField>) : ChunkGenerator(
 
     override fun fillFromNoise(blender: Blender, randomState: RandomState, structures: StructureManager, chunk: ChunkAccess): CompletableFuture<ChunkAccess> {
         val volume = terrain.generate(chunk.pos.x, chunk.pos.z)
-        val floor = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG)
-        val surface = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG)
         for (sectionY in maxOf(chunk.minBuildHeight, 0) until minOf(chunk.maxBuildHeight, 256) step 16) {
             val section = chunk.getSection(chunk.getSectionIndex(sectionY))
             section.acquire()
@@ -72,13 +71,12 @@ class AsteroidFieldGenerator(val field: Holder<AsteroidField>) : ChunkGenerator(
                 for (y in sectionY until minOf(sectionY + 16, 256)) for (x in 0 until 16) for (z in 0 until 16) {
                     val state = volume[volume.minX + x, y, volume.minZ + z]
                     section.setBlockState(x, y and 15, z, state, false)
-                    floor.update(x, y, z, state)
-                    surface.update(x, y, z, state)
                 }
             } finally {
                 section.release()
             }
         }
+        Heightmap.primeHeightmaps(chunk, EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG))
         return CompletableFuture.completedFuture(chunk)
     }
 

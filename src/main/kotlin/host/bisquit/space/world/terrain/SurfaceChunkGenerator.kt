@@ -22,6 +22,7 @@ import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.structure.StructureSet
 import java.util.concurrent.CompletableFuture
+import java.util.EnumSet
 
 /**
  * The chunk generator of the Galacticraft-style bodies (`bisquitspace:surface_terrain`): the whole [Terrain] is built
@@ -57,8 +58,6 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
 
     override fun fillFromNoise(blender: Blender, randomState: RandomState, structureManager: StructureManager, chunk: ChunkAccess): CompletableFuture<ChunkAccess> {
         val primer = generator(randomState).generate(chunk.pos.x, chunk.pos.z)
-        val oceanFloor = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG)
-        val worldSurface = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG)
         val minY = chunk.minBuildHeight.coerceAtLeast(0)
         val maxY = chunk.maxBuildHeight.coerceAtMost(Primer.HEIGHT)
         for (y in minY until maxY) {
@@ -67,10 +66,9 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
                 val state = primer[x, y, z]
                 if (state.isAir) continue
                 section.setBlockState(x, y and 15, z, state, false)
-                oceanFloor.update(x, y, z, state)
-                worldSurface.update(x, y, z, state)
             }
         }
+        Heightmap.primeHeightmaps(chunk, EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG))
         return CompletableFuture.completedFuture(chunk)
     }
 
