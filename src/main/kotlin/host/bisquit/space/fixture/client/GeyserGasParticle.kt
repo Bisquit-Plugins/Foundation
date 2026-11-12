@@ -1,6 +1,7 @@
 package host.bisquit.space.fixture.client
 
 import host.bisquit.space.fixture.GeyserParticle
+import net.minecraft.client.Camera
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.particle.ParticleRenderType
@@ -8,6 +9,7 @@ import net.minecraft.client.particle.TextureSheetParticle
 import net.minecraft.client.renderer.texture.TextureAtlas
 import net.minecraft.resources.ResourceLocation
 import kotlin.math.max
+import com.mojang.blaze3d.vertex.VertexConsumer
 
 internal class GeyserGasParticle(level: ClientLevel, x: Double, y: Double, z: Double, dx: Double, dy: Double, dz: Double, private val options: GeyserParticle) :
     TextureSheetParticle(level, x, y, z, 0.0, 0.0, 0.0) {
@@ -71,7 +73,7 @@ internal class GeyserGasParticle(level: ClientLevel, x: Double, y: Double, z: Do
         return initialSize * (0.5f - fraction * fraction * 0.5f)
     }
 
-    override fun render(consumer: com.mojang.blaze3d.vertex.VertexConsumer, camera: net.minecraft.client.Camera, partialTick: Float) {
+    override fun render(consumer: VertexConsumer, camera: Camera, partialTick: Float) {
         if (options.acid) alpha *= 0.994f
         super.render(consumer, camera, partialTick)
     }
