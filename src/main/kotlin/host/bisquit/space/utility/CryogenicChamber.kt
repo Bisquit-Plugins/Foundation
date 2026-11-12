@@ -4,7 +4,6 @@ import host.bisquit.space.content.core.blocks.MultiblockType
 import host.bisquit.space.core.block.FacingBlock
 import host.bisquit.space.power.PowerMultiblock
 import host.bisquit.space.power.PowerPart
-import host.bisquit.space.space.celestialBody
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
@@ -28,7 +27,6 @@ import net.minecraft.world.phys.shapes.CollisionContext
 import net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent
 import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent
-import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 
 class CryogenicBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.CRYOGENIC_CHAMBER) {
@@ -138,12 +136,5 @@ internal object CryogenicSleep {
             player.heal(5f)
             player.setData(UtilityFeature.cryoCooldown, 6000)
         }
-    }
-
-    fun onMorning(event: SleepFinishedTimeEvent) {
-        val level = event.level as? ServerLevel ?: return
-        if (level.players().none { it.sleepingPos.orElse(null)?.let(level::getBlockEntity) is CryogenicBlockEntity }) return
-        val day = level.celestialBody?.value()?.environment?.dayLength ?: return
-        if (day > 0) event.setTimeAddition((level.dayTime / day + 1) * day)
     }
 }

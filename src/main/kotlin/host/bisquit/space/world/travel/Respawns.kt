@@ -2,6 +2,7 @@ package host.bisquit.space.world.travel
 
 import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.space.celestialBody
+import host.bisquit.space.utility.CryogenicBlock
 import host.bisquit.space.world.station.StationOrbit
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
@@ -21,7 +22,7 @@ import kotlin.math.floor
 
 /**
  * Respawn rules for space dimensions: dying there respawns the player in the same dimension, at the bed they
- * slept in there or else where they first stepped out of their arrival vehicle. Those spots are kept per dimension, so
+ * used there or else where they first stepped out of their arrival vehicle. Those spots are kept per dimension, so
  * a bed on the Moon does not replace the one at home. Without a valid spot they use this dimension's spawn.
  */
 internal object Respawns {
@@ -44,12 +45,9 @@ internal object Respawns {
         if (level.dimensionType().bedWorks()) remember(player, level, event.pos, bed = true)
     }
 
+    /** Only a cryogenic chamber lets a player sleep in space; a bed there still marks where they respawn. */
     fun onSleep(event: CanPlayerSleepEvent) {
-        val level = event.level
-        if (!inSpace(level)) return
-        if (StationOrbit.forDimension(level.dimension()) != null || level.dimension().location().path in setOf("moon", "venus", "asteroids", "kuiper_belt",
-            "barnarda_c"))
-            event.problem = Player.BedSleepingProblem.NOT_POSSIBLE_HERE
+        if (inSpace(event.level) && event.state.block !is CryogenicBlock) event.problem = Player.BedSleepingProblem.NOT_POSSIBLE_HERE
     }
 
     private fun remember(player: ServerPlayer, level: Level, pos: BlockPos, bed: Boolean) {

@@ -44,7 +44,6 @@ object UtilityFeature : Feature {
         NeoForge.EVENT_BUS.addListener(CryogenicSleep::onContinue)
         NeoForge.EVENT_BUS.addListener(CryogenicSleep::onStart)
         NeoForge.EVENT_BUS.addListener(CryogenicSleep::onWake)
-        NeoForge.EVENT_BUS.addListener(CryogenicSleep::onMorning)
         NeoForge.EVENT_BUS.addListener(TelemetryLinks::onEntityClick)
         NeoForge.EVENT_BUS.addListener(TelemetryLinks::onGearChanged)
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerLoggedInEvent -> UtilityNetwork.syncPaint(event.entity) }

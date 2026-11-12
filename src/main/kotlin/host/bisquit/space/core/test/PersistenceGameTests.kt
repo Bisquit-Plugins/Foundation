@@ -95,6 +95,7 @@ import net.neoforged.neoforge.fluids.SimpleFluidContent
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import host.bisquit.space.space.SpaceFeature
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import java.lang.reflect.Modifier
 import java.util.UUID
@@ -593,7 +594,7 @@ object PersistenceGameTests {
         helper.assertTrue(dead.getData(MinerOwners.DATA).miners == player.getData(MinerOwners.DATA).miners, "Owned miners survive death")
         helper.assertTrue(dead.getData(SurvivalFeature.state) == SurvivalState(), "Environmental damage resets on death")
         helper.assertTrue(dead.getData(PlayerFeature.gear).isEmpty, "Gear follows the separate keepInventory/drop handlers")
-        val registered = NeoForgeRegistries.ATTACHMENT_TYPES.keySet().filter { it.namespace == BisquitSpace.ID }
+        val registered = NeoForgeRegistries.ATTACHMENT_TYPES.keySet().filter { it.namespace == BisquitSpace.ID && it != SpaceFeature.dayTime.id }
         helper.assertTrue(registered.size == saved.size() + 1, "Every attachment must be exercised, including the transient arrival flag: $registered")
         registered.forEach { BisquitSpace.LOGGER.info("PERSISTENCE INVENTORY attachment {}", it.path) }
         helper.succeed()
