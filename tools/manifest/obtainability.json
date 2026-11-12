@@ -7,16 +7,16 @@
     "silk_touch": "Vanilla enchanted tools are available under the requested vanilla-item seed assumption."
   },
   "counts": {
-    "items": 814,
-    "blocks": 470,
+    "items": 813,
+    "blocks": 469,
     "standalone_items": 374,
     "obtainable_items": 728,
-    "unobtainable_items": 86,
-    "expected_unobtainable_items": 86,
+    "unobtainable_items": 85,
+    "expected_unobtainable_items": 85,
     "unexpected_unobtainable": 0,
     "unexpected_unobtainable_blocks": 0,
     "obtainable_blocks": 423,
-    "expected_unobtainable_blocks": 47,
+    "expected_unobtainable_blocks": 46,
     "unexpected_unobtainable_fluids": 0,
     "recipes": 730,
     "advancements": 30,
@@ -7860,19 +7860,6 @@
       },
       "missing": {
         "node": "foundation:tauceti_f_slime_algae_top",
-        "reason": "no source"
-      }
-    },
-    "foundation:tauceti_f_small_kelp": {
-      "status": "unobtainable",
-      "expected": true,
-      "evidence": {
-        "source": "GalaxySpace/src/main/java/galaxyspace/systems/TauCetiSystem/planets/tauceti_f/blocks/TauCeti_F_Watergrass.java",
-        "line": 427,
-        "reason": "Non-full underwater plants drop no item and isShearable returns false."
-      },
-      "missing": {
-        "node": "foundation:tauceti_f_small_kelp",
         "reason": "no source"
       }
     },
@@ -17756,37 +17743,6 @@
         "prerequisites": [
           "body:foundation:tauceti_f"
         ]
-      }
-    },
-    "foundation:tauceti_f_small_kelp": {
-      "status": "unobtainable",
-      "expected": true,
-      "evidence": {
-        "source": "GalaxySpace/src/main/java/galaxyspace/systems/TauCetiSystem/planets/tauceti_f/blocks/TauCeti_F_Watergrass.java",
-        "line": 427,
-        "reason": "Non-full underwater plants drop no item and isShearable returns false."
-      },
-      "missing": {
-        "node": "foundation:tauceti_f_small_kelp",
-        "reason": "no source"
-      },
-      "has_item": true,
-      "world_state": {
-        "status": "unobtainable",
-        "expected": true,
-        "evidence": {
-          "source": "GalaxySpace/src/main/java/galaxyspace/systems/TauCetiSystem/planets/tauceti_f/blocks/TauCeti_F_Watergrass.java",
-          "line": 427,
-          "reason": "Non-full underwater plants drop no item and isShearable returns false."
-        },
-        "missing": {
-          "node": "block:foundation:tauceti_f_small_kelp",
-          "source": "BlockItem placement",
-          "missing": {
-            "node": "foundation:tauceti_f_small_kelp",
-            "reason": "no source"
-          }
-        }
       }
     },
     "foundation:tauceti_f_sponge_coral": {
@@ -28942,10 +28898,6 @@
       "placement: BlockItem placement"
     ],
     "foundation:tauceti_f_slime_algae_top": [
-      "placeable block",
-      "placement: BlockItem placement"
-    ],
-    "foundation:tauceti_f_small_kelp": [
       "placeable block",
       "placement: BlockItem placement"
     ],

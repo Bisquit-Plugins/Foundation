@@ -23,7 +23,6 @@ object TauCeti : ContentModule("gs_exo_tau_ceti") {
     val SLIME_ALGAE_BASE: BlockEntry<WaterPlantBlock> = waterPlant("slime_algae_base")
     val SLIME_ALGAE_TOP = waterPlant("slime_algae_top") { seabed(it) || it.`is`(SLIME_ALGAE_BASE.get()) }
     val THICK_ALGAE = waterPlant("thick_algae")
-    val SMALL_KELP = waterPlant("small_kelp")
 
     val CORALS = listOf("brain", "bubble", "fire", "horn", "tube").flatMap { listOf(waterPlant("${it}_coral"), waterPlant("${it}_coral_fan")) } +
         waterPlant("sponge_coral")

@@ -91,7 +91,6 @@
     {"id": "tauceti_f_slime_algae_base", "source": "galaxyspace:tauceti_f_watergrass", "meta": 4, "class": "TauCeti_F_Watergrass", "todo": []},
     {"id": "tauceti_f_slime_algae_top", "source": "galaxyspace:tauceti_f_watergrass", "meta": 5, "class": "TauCeti_F_Watergrass", "todo": []},
     {"id": "tauceti_f_thick_algae", "source": "galaxyspace:tauceti_f_watergrass", "meta": 6, "class": "TauCeti_F_Watergrass", "todo": []},
-    {"id": "tauceti_f_small_kelp", "source": "galaxyspace:tauceti_f_watergrass", "meta": 7, "class": "TauCeti_F_Watergrass", "todo": []},
     {"id": "tauceti_f_brain_coral", "source": "galaxyspace:tauceti_f_corals", "meta": 0, "class": "TauCeti_F_Corals", "todo": []},
     {"id": "tauceti_f_brain_coral_fan", "source": "galaxyspace:tauceti_f_corals", "meta": 1, "class": "TauCeti_F_Corals", "todo": []},
     {"id": "tauceti_f_bubble_coral", "source": "galaxyspace:tauceti_f_corals", "meta": 2, "class": "TauCeti_F_Corals", "todo": []},

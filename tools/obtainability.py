@@ -788,7 +788,7 @@ class Audit:
         evidence(['schematic_port_nuclear_reactor'], 'ItemSchematics', 'Registered texture/item only; no enabled workbench page, recipe or treasure source.', 'class ItemSchematics')
         evidence(['proxima_b_tallgrass', 'proxima_b_tallgrass_2'], 'Proxima_B_Dandelions', 'No block item drops; shearing is disabled.', 'public Item getItemDropped')
         evidence(['tauceti_f_algae', 'tauceti_f_algae_base', 'tauceti_f_algae_top', 'tauceti_f_red_algae', 'tauceti_f_slime_algae_base',
-                  'tauceti_f_slime_algae_top', 'tauceti_f_small_kelp', 'tauceti_f_thick_algae'], 'TauCeti_F_Watergrass',
+                  'tauceti_f_slime_algae_top', 'tauceti_f_thick_algae'], 'TauCeti_F_Watergrass',
                  'Non-full underwater plants drop no item and isShearable returns false.', 'public boolean isShearable')
         evidence([item.removeprefix(MOD) for item in self.items if item.startswith(MOD + 'tauceti_f_') and 'coral' in item], 'TauCeti_F_Corals',
                  'Corals have no active world generation or recipe; getItemDropped yields no block and shearing is disabled.', 'public boolean isShearable')
