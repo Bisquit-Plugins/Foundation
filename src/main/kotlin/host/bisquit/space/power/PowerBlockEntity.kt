@@ -228,7 +228,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
             validSpout = false
         }
     }
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdatePacket() = updatePacketIfChanged()
 
     companion object {
         private val FANS = listOf("iron_fan", "steel_fan", "plastic_fan", "carbon_fan").map(BisquitSpace::id)

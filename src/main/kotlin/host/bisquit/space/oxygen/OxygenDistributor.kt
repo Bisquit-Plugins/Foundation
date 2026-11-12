@@ -75,5 +75,5 @@ class OxygenDistributor(pos: BlockPos, state: BlockState) : OxygenMachine(Oxygen
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdatePacket() = updatePacketIfChanged()
 }

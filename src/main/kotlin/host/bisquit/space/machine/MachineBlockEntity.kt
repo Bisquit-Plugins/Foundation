@@ -149,15 +149,21 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected open fun tick() {}
     protected open fun beforeTick() {}
 
-    /** Keeps periodic world updates on their original interval, without resending identical saved values. */
+    /** Queues the original periodic update; payload equality is checked later, at the actual broadcast. */
     internal fun syncIfChanged(): Boolean {
         val world = level as? ServerLevel ?: return false
         if (world.players().isEmpty()) return false
-        val next = getUpdateTag(world.registryAccess())
-        if (next == lastUpdateTag) return false
-        lastUpdateTag = next
         world.sendBlockUpdated(worldPosition, blockState, blockState, 2)
         return true
+    }
+
+    /** Networks may change energy after the machine tick, so compare the final state when vanilla requests its packet. */
+    internal fun updatePacketIfChanged(): ClientboundBlockEntityDataPacket? {
+        val world = level ?: return null
+        val next = getUpdateTag(world.registryAccess())
+        if (next == lastUpdateTag) return null
+        lastUpdateTag = next
+        return ClientboundBlockEntityDataPacket.create(this) { _, _ -> next }
     }
 
     internal fun serverTick() {
@@ -303,7 +309,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     override fun getDisplayName(): Component = blockState.block.name
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdatePacket(): ClientboundBlockEntityDataPacket? = ClientboundBlockEntityDataPacket.create(this)
 
     override fun createMenu(id: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu? =
         menuType?.open(id, playerInventory, this)

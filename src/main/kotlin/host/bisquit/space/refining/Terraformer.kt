@@ -158,7 +158,7 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
     })
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdatePacket() = updatePacketIfChanged()
 
     companion object {
         const val MAX_RADIUS = 15f
