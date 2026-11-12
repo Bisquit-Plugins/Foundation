@@ -52,7 +52,8 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
             checkbox("launch_when", 27, 38, { machine.schedulingEnabled }, ControllerSetting.SCHEDULING)
             addRenderableWidget(CycleButton.builder<AutoLaunch> { logisticsGui(it.key) }.withValues(AutoLaunch.entries)
                 .withInitialValue(AutoLaunch.entries.getOrElse(machine.launchSelection) { AutoLaunch.CARGO_IS_UNLOADED }).displayOnlyValue()
-                .create(leftPos + 52, topPos + 52, 99, 20, logisticsGui("launch_when")) { _, condition -> send(ControllerSetting.CONDITION, condition.ordinal) }).active = owner
+                .create(leftPos + 52, topPos + 52, 99, 20, logisticsGui("launch_when")) { _, condition -> send(ControllerSetting.CONDITION,
+                    condition.ordinal) }).active = owner
             return
         }
         frequency = frequencyField(66, 16, ControllerSetting.FREQUENCY, machine.frequency)
@@ -69,11 +70,13 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
     }
 
     private fun checkbox(key: String, x: Int, y: Int, selected: () -> Boolean, setting: ControllerSetting) {
-        addRenderableWidget(GcCheckbox(leftPos + x, topPos + y, logisticsGui(key), selected = selected) { send(setting, if (selected()) 0 else 1) }).active = owner
+        addRenderableWidget(GcCheckbox(leftPos + x, topPos + y, logisticsGui(key), selected = selected) { send(setting,
+            if (selected()) 0 else 1) }).active = owner
     }
 
     private fun frequencyField(x: Int, y: Int, setting: ControllerSetting, initial: Int) =
-        addRenderableWidget(EditBox(font, leftPos + x, topPos + y, 48, 20, logisticsGui(if (setting == ControllerSetting.FREQUENCY) "frequency" else "dest_frequency")).apply {
+        addRenderableWidget(EditBox(font, leftPos + x, topPos + y, 48, 20,
+            logisticsGui(if (setting == ControllerSetting.FREQUENCY) "frequency" else "dest_frequency")).apply {
             setMaxLength(6)
             setEditable(owner)
             setFilter { value -> value.isEmpty() || value.all(Char::isDigit) }
