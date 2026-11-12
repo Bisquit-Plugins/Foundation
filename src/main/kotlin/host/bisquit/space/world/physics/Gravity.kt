@@ -94,7 +94,9 @@ internal fun applyGravity(entity: LivingEntity, environment: Environment?, chick
     )
     if (scale == 1.0) {
         attribute.removeModifier(GRAVITY_MODIFIER)
-    } else {
+    } else if (attribute.getModifier(GRAVITY_MODIFIER)?.let {
+        it.amount() == scale - 1.0 && it.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+    } != true) {
         attribute.addOrUpdateTransientModifier(
             AttributeModifier(GRAVITY_MODIFIER, scale - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
         )
