@@ -26,7 +26,7 @@ object OxygenBubbles {
     }
 
     fun contains(level: Level, pos: Vec3) = !level.isClientSide && levels[level]?.any {
-        !it.isRemoved && it.radius > 0 && it.blockPos.center.distanceToSqr(pos) < it.radius * it.radius
+        !it.isRemoved && it.radius > 0 && it.blockPos.distToCenterSqr(pos) < it.radius * it.radius
     } == true
 
     fun clear(level: Level) { if (!level.isClientSide) levels.remove(level) }

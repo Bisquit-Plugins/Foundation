@@ -13,6 +13,7 @@ import net.minecraft.world.level.StructureManager
 import net.minecraft.world.level.biome.BiomeManager
 import net.minecraft.world.level.biome.BiomeSource
 import net.minecraft.world.level.biome.Climate
+import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.chunk.ChunkAccess
 import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState
@@ -95,7 +96,7 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
 
     override fun getBaseColumn(x: Int, z: Int, level: LevelHeightAccessor, randomState: RandomState) = NoiseColumn(0, column(x, z, randomState))
 
-    private fun column(x: Int, z: Int, randomState: RandomState): Array<net.minecraft.world.level.block.state.BlockState> {
+    private fun column(x: Int, z: Int, randomState: RandomState): Array<BlockState> {
         val generator = generator(randomState)
         val cx = x shr 4
         val cz = z shr 4
