@@ -120,6 +120,13 @@ object WeatherFeature : Feature {
         PacketDistributor.sendToPlayer(player, WeatherPayload(level.dimension().location(), effectiveStorms(profile, WeatherState.of(level).snapshot)))
     }
 
+    /**
+     * Levels whose rain and thunder this feature drives. Vanilla's weather cycle would otherwise step them toward the
+     * Overworld's weather every tick and send that to clients between our own updates, flickering storm-dependent fog.
+     */
+    @JvmStatic
+    fun drivesWeather(level: ServerLevel) = weatherProfile(level)?.vanilla == false
+
     fun sync(level: ServerLevel) {
         val profile = weatherProfile(level) ?: return
         PacketDistributor.sendToPlayersInDimension(level, WeatherPayload(level.dimension().location(), effectiveStorms(profile,
