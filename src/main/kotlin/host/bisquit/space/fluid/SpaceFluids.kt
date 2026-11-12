@@ -42,7 +42,7 @@ object SpaceFluids {
         ownBucket: Boolean = false,
         val effect: FluidEffect = FluidEffect.NONE,
         val blockLight: Int = 0,
-        dropOff: Int = 1,
+        val dropOff: Int = 1,
         val gasQuanta: Int = 8,
         val finite: Boolean = false,
     ) {

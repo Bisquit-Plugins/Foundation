@@ -1,11 +1,13 @@
 package host.bisquit.space.fixture.test
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.core.block.FacingBlock
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.energy.wire.WireGrid
 import host.bisquit.space.fixture.*
 import host.bisquit.space.fluid.pipe.FluidPipeBlockEntity
+import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.fluid.tank.FluidTankBlockEntity
 import host.bisquit.space.machine.compressor.ElectricCompressorBlockEntity
 import host.bisquit.space.machine.furnace.ElectricFurnaceBlockEntity
@@ -269,6 +271,57 @@ object FixtureGameTests {
             helper.assertTrue(helper.level.getFluidState(helper.absolutePos(water.below())).type.isSame(Fluids.WATER), "Water must flow down through the mesh")
             helper.assertTrue(helper.level.getFluidState(helper.absolutePos(lava.below())).type.isSame(Fluids.LAVA), "Lava must flow down through the mesh")
         }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 300)
+    @JvmStatic
+    fun oilFlowsIntoAndThroughGrating(helper: GameTestHelper) {
+        val pos = BlockPos(7, 5, 7)
+        val grating = block("grating") as GratingBlock
+        val oil = SpaceFluids.OIL.source.get()
+        helper.setBlock(pos, grating)
+        helper.setBlock(pos.above(), oil.getSource(false).createLegacyBlock())
+        helper.startSequence().thenWaitUntil {
+            val held = helper.getBlockState(pos)
+            helper.assertTrue(held.`is`(grating) && oil.isSame(held.fluidState.type), "Incoming oil must become a contained fluid without removing the mesh")
+            helper.assertTrue(!held.fluidState.isSource, "Flowing oil must retain its flowing level inside the mesh")
+            helper.assertTrue(oil.isSame(helper.level.getFluidState(helper.absolutePos(pos.below())).type), "Oil must flow on below the grating")
+        }.thenExecute { helper.setBlock(pos.above(), Blocks.AIR) }.thenWaitUntil {
+            val held = helper.getBlockState(pos)
+            helper.assertTrue(held.`is`(grating) && held.fluidState.isEmpty, "Unfed oil must drain away while leaving the mesh")
+        }.thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun gratingSupportsWorldLiquidsAndHonorsTheConfig(helper: GameTestHelper) {
+        val pos = BlockPos(7, 5, 7)
+        val absolute = helper.absolutePos(pos)
+        val grating = block("grating") as GratingBlock
+        for (entry in SpaceFluids.all.filter { !it.gaseous && it.block != null }) {
+            helper.setBlock(pos, grating)
+            val fluid = entry.source.get().getSource(false)
+            helper.assertTrue(grating.placeLiquid(helper.level, absolute, helper.getBlockState(pos), fluid), "Grating must accept ${entry.id}")
+            helper.assertTrue(helper.getBlockState(pos).fluidState == fluid, "Grating must preserve ${entry.id}'s source")
+            val bucket = grating.pickupBlock(null, helper.level, absolute, helper.getBlockState(pos))
+            helper.assertTrue(bucket.item == entry.source.get().bucket, "Pickup must return ${entry.id}'s own bucket")
+        }
+        for (entry in SpaceFluids.all.filter { it.gaseous }) {
+            helper.assertFalse(grating.canPlaceLiquid(null, helper.level, absolute, helper.getBlockState(pos), entry.source.get()), "Gratings must reject ${entry.id}")
+        }
+        val previous = AdminConfig.allowLiquidGratings.get()
+        try {
+            AdminConfig.allowLiquidGratings.set(false)
+            for (liquid in GratingLiquid.entries.filter { it != GratingLiquid.EMPTY }) {
+                helper.assertFalse(grating.placeLiquid(helper.level, absolute, helper.getBlockState(pos), liquid.fluid.getSource(false)), "Disabled liquid gratings must reject $liquid")
+            }
+            helper.setBlock(pos.above(), SpaceFluids.OIL.source.get().getSource(false).createLegacyBlock())
+            helper.getBlockState(pos).tick(helper.level, absolute, helper.level.random)
+            helper.assertTrue(helper.getBlockState(pos).fluidState.isEmpty, "Disabled liquid gratings must not pull in neighboring oil")
+        } finally {
+            AdminConfig.allowLiquidGratings.set(previous)
+        }
+        helper.succeed()
     }
 
     private fun block(id: String) = BuiltInRegistries.BLOCK.get(BisquitSpace.id(id))
