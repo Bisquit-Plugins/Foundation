@@ -219,8 +219,11 @@ object TravelGameTests {
     @JvmStatic
     fun arrivesInVenusEntryPod(helper: GameTestHelper) = arrivesIn(helper, Vehicle.VENUS_ENTRY_POD)
 
-    /** The parachest lands in a chunk the player's arrival is still loading, so it shows up a few ticks later. */
-    @GameTest(template = CoreGameTests.EMPTY)
+    /**
+     * The parachest appears once its Nether chunk has generated, which is slow on a busy test server, and may already
+     * have landed as a block when the test looks.
+     */
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 1200)
     @JvmStatic
     fun arrivesUnderParachuteWithParachest(helper: GameTestHelper) {
         val player = traveller(helper)
@@ -231,10 +234,18 @@ object TravelGameTests {
         helper.assertTrue(player.level() === nether && player.vehicle == null, "The player must arrive on their own")
         helper.assertTrue(Parachutes.deployed(player), "The parachute must open")
         helper.succeedWhen {
-            val chests = nether.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(chestAt, 4.0, 512.0, 4.0))
-            helper.assertTrue(chests.size == 1 && chests[0].color == DyeColor.LIME, "One parachest in the parachute's color, got $chests")
-            assertHandedBack(helper, chests[0].hold, "The parachest")
-            chests.forEach(Entity::discard)
+            val falling = nether.getEntitiesOfClass(Parachest::class.java, AABB.ofSize(chestAt, 4.0, 512.0, 4.0))
+            val landed = BlockPos.betweenClosed(BlockPos.containing(chestAt.x - 3, 0.0, chestAt.z - 3), BlockPos.containing(chestAt.x + 3, 255.0, chestAt.z + 3))
+                .mapNotNull { nether.getBlockEntity(it) as? ParachestBlockEntity }
+            helper.assertTrue(falling.size + landed.size == 1, "One parachest, falling or landed, got $falling and $landed")
+            val color = falling.firstOrNull()?.color ?: landed.first().blockState.getValue(ParachestBlock.COLOR)
+            helper.assertTrue(color == DyeColor.LIME, "The parachest takes the parachute's color, got $color")
+            assertHandedBack(helper, falling.firstOrNull()?.hold ?: landed.first().hold, "The parachest")
+            falling.forEach(Entity::discard)
+            landed.forEach {
+                it.hold.items.clearContent()
+                nether.setBlockAndUpdate(it.blockPos, Blocks.AIR.defaultBlockState())
+            }
             leave(player)
         }
     }

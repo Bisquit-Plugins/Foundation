@@ -30,6 +30,7 @@ import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
@@ -76,6 +77,25 @@ object VehicleGameTests {
         helper.runAfterDelay(3) {
             helper.assertTrue(center.complete(), "Pad must assemble without a manual tick")
             helper.succeed()
+        }
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun fuelledBuggyDrivesForwardUnderItsRider(helper: GameTestHelper) {
+        for (x in 1..14) for (z in 1..14) helper.setBlock(BlockPos(x, 1, z), Blocks.STONE)
+        val buggy = requireNotNull(VehicleFeature.buggy.get().create(helper.level))
+        buggy.moveTo(helper.absoluteVec(Vec3(7.5, 2.0, 7.5)))
+        buggy.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), 500), FluidAction.EXECUTE)
+        helper.level.addFreshEntity(buggy)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.startRiding(buggy, true)
+        val start = buggy.position()
+        helper.onEachTick { buggy.setInput(VehicleInput(forward = true)) }
+        helper.succeedWhen {
+            helper.assertTrue(buggy.position().subtract(start).horizontalDistance() > 2.0, "A fuelled buggy must move while its rider holds forward")
+            player.stopRiding()
+            buggy.discard()
         }
     }
 
