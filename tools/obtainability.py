@@ -61,9 +61,11 @@ class Audit:
         self.items = set()
         self.biome_bodies = defaultdict(set)
         self.body_data = {}
+        self.all_bodies = {}
         self.sources = {}
         self.recipes = {}
         self.expected = {}
+        self.advancements = {}
         self.load()
 
     def load(self):
@@ -107,6 +109,10 @@ class Audit:
         with zipfile.ZipFile(jars[0]) as archive:
             vanilla = {f'minecraft:{Path(name).stem}' for name in archive.namelist()
                        if name.startswith('assets/minecraft/models/item/') and name.endswith('.json')}
+        # Bow pulling and other model variants are not registered items.
+        declarations = (REFERENCE / 'mc-sources/net/minecraft/world/item/Items.java').read_text()
+        registered = {'minecraft:' + name.lower() for name in re.findall(r'public static final Item ([A-Z_0-9]+)\s*=', declarations)}
+        vanilla &= registered
         self.vanilla = vanilla
         for item in sorted(vanilla):
             self.known[item] = {'step': 0, 'kind': 'vanilla_seed', 'source': str(jars[0].relative_to(ROOT))}
@@ -200,6 +206,7 @@ class Audit:
 
     def world(self):
         for name, body, source in self.entries('bisquitspace/celestial_body'):
+            self.all_bodies[name] = body
             if body.get('destination'):
                 self.body_data[body['destination']['dimension']] = (name, body, source)
         for dimension, data, source in self.entries('dimension'):
@@ -336,6 +343,8 @@ class Audit:
                   'src/main/kotlin/host/bisquit/space/world/settlement/VillagePieces.kt', 'village_spawn')
 
     def loot(self):
+        boss_keys = {'evolved_skeleton_boss': 'tier_1_dungeon_key', 'evolved_creeper_boss': 'tier_2_dungeon_key',
+                     'spider_queen': 'tier_3_dungeon_key', 'blaze_boss': 'dungeon_key_tier_4', 'ghast_boss': 'dungeon_key_tier_5'}
         for name, data, source in self.entries('loot_table'):
             category, _, leaf = name.removeprefix(MOD).partition('/')
             prerequisite = 'loot:' + name
@@ -343,20 +352,35 @@ class Audit:
                 prerequisite = 'block:' + ident(leaf)
             elif category == 'entities':
                 prerequisite = 'entity:' + ident(leaf)
-            self.loot_entries(data, [prerequisite], source)
+            needs = [prerequisite]
+            if category == 'entities' and leaf in boss_keys:
+                needs.append(ident(boss_keys[leaf]))
+            self.loot_entries(data, needs, source)
         for block, description in self.blocks.items():
             if description['item']:
                 self.edge('block:' + block, [block], 'BlockItem placement', 'placement')
 
     def loot_entries(self, data, needs, source):
         # Every branch with a positive probability is a possible acquisition.
-        for entry in walk(data):
-            if entry.get('type') == 'minecraft:item':
-                if entry.get('weight', 1) <= 0:
-                    continue
-                self.edge(entry['name'], needs, source, 'loot')
-            elif entry.get('type') == 'minecraft:loot_table':
-                self.edge('loot:' + entry['value'], needs, source, 'loot_reference')
+        if isinstance(data, list):
+            for child in data:
+                self.loot_entries(child, needs, source)
+            return
+        if not isinstance(data, dict):
+            return
+        for condition in data.get('conditions', []):
+            if condition.get('condition') == 'bisquitspace:advanced_rocket_craft':
+                if condition.get('enabled', True) is False:
+                    return
+            if condition.get('condition') == 'minecraft:random_chance' and condition['chance'] <= 0:
+                return
+        if data.get('type') == 'minecraft:item' and data.get('weight', 1) > 0:
+            self.edge(data['name'], needs, source, 'loot')
+        elif data.get('type') == 'minecraft:loot_table':
+            self.edge('loot:' + data['value'], needs, source, 'loot_reference')
+        for key in ('pools', 'entries', 'children'):
+            if key in data:
+                self.loot_entries(data[key], needs, source)
 
     def recipes_graph(self):
         machines = {
@@ -437,6 +461,10 @@ class Audit:
                 if recipe.get('fluid', {}).get('amount', 0) > 0:
                     self.edge('fluid:' + recipe['fluid']['id'], needs, source, 'machine_recipe')
                 continue
+            if kind == 'oxygen_refill':
+                for tank in ('light_oxygen_tank', 'medium_oxygen_tank', 'heavy_oxygen_tank'):
+                    self.edge('filled_tank:' + ident(tank), [ident(tank), {ident('liquid_oxygen_canister'), ident('infinite_oxygen')}],
+                              source, 'oxygen_refill')
             if 'result' in recipe:
                 self.edge(recipe['result']['id'], needs, source, 'recipe')
 
@@ -453,6 +481,15 @@ class Audit:
         ]
         for output, inputs, code in interactions:
             self.edge(ident(output), [ident(n) if ':' not in n else n for n in inputs], str(KOTLIN.relative_to(ROOT) / code), 'interaction')
+        spawns = [
+            ('astro_wolf', ['minecraft:bone', 'oxygen_mask', 'body:minecraft:overworld'], 'creature/CreatureFeature.kt'),
+            ('slimeling', ['block:bisquitspace:red_slimeling_egg'], 'creature/SlimelingEggBlock.kt'),
+            ('sludgeling', ['block:bisquitspace:bacterial_sludge'], 'fluid/SpaceLiquidBlock.kt'),
+            ('juicer', ['entity:bisquitspace:spider_queen'], 'boss/SpiderQueen.kt'),
+            ('evolved_witch', ['entity:bisquitspace:alien_villager', 'minecraft:trident'], 'creature/AlienVillager.kt'),
+        ]
+        for entity, needs, code in spawns:
+            self.edge('entity:' + ident(entity), [ident(n) if ':' not in n else n for n in needs], str(KOTLIN.relative_to(ROOT) / code), 'code_spawn')
         for block in ('mars_desh_ore', 'mars_stone'):
             self.edge(ident(block), ['block:' + ident(block), 'minecraft:diamond_pickaxe'], 'src/main/kotlin/host/bisquit/space/content/mars/MarsBlockTypes.kt', 'silk_touch')
         for block in ('asteroid_decoration', 'concealed_detector', 'dark_decoration_slab'):
@@ -460,6 +497,37 @@ class Audit:
         for block in ('mars_cavernous_vine', 'bacterial_sludge'):
             self.block(ident(block), ident('mars'), 'src/main/kotlin/host/bisquit/space/world/engine/Carver.kt')
         self.block(ident('parachest'), ident('moon'), 'src/main/kotlin/host/bisquit/space/world/travel/Journeys.kt')
+        self.edge('loot:' + ident('chests/crashed_probe'), ['block:' + ident('venus_crashed_probe')],
+                  'src/main/kotlin/host/bisquit/space/world/settlement/CrashedProbeFeature.kt', 'structure_chest')
+        self.edge('block:' + ident('dry_leaves'), ['body:' + ident('moon'), 'minecraft:oak_leaves'],
+                  'src/main/kotlin/host/bisquit/space/survival/PlantFoodRules.kt', 'plant_decay')
+        self.edge(ident('dry_leaves'), ['block:' + ident('dry_leaves'), 'minecraft:diamond_pickaxe'],
+                  'src/main/kotlin/host/bisquit/space/content/gs/blocks/GsBlockTypes.kt', 'silk_touch')
+        # Runtime multiblocks and block substitutions are attainable world states,
+        # even though most intentionally have no inventory form.
+        substitutions = [
+            ('landing_pad_full', ['landing_pad'], 'rocket/LandingPad.kt'),
+            ('buggy_fueling_pad_full', ['buggy_fueling_pad'], 'rocket/LandingPad.kt'),
+            ('advanced_landing_pad_full', ['advanced_landing_pad'], 'rocket/LandingPad.kt'),
+            ('advanced_landing_pad_part', ['advanced_landing_pad'], 'rocket/LandingPad.kt'),
+            ('miner_base_full', ['miner_base'], 'miner/MinerBase.kt'),
+            ('short_range_telepad_part', ['short_range_telepad'], 'beam/Telepad.kt'),
+            ('multiblock_part', ['basic_solar_panel'], 'power/PowerMultiblock.kt'),
+            ('pull_fluid_pipe', ['fluid_pipe', 'standard_wrench'], 'fluid/pipe/FluidPipeBlock.kt'),
+            ('air_lock_seal', ['air_lock_controller', 'air_lock_frame', 'energy'], 'oxygen/AirLock.kt'),
+            ('breathable_air', ['oxygen_sealer', 'fluid:bisquitspace:oxygen', 'energy'], 'oxygen/OxygenSealer.kt'),
+            ('bright_breathable_air', ['oxygen_sealer', 'fluid:bisquitspace:oxygen', 'energy', 'body:bisquitspace:asteroids'], 'oxygen/OxygenSealer.kt'),
+            ('space_station_base', ['body:bisquitspace:overworld_station'], 'world/station/StationPlatform.kt'),
+            ('space_wart', ['body:bisquitspace:asteroids'], 'world/settlement/BaseRoomContents.kt'),
+            ('glowstone_wall_torch', ['glowstone_torch'], 'content/core/blocks/CoreTechnical.kt'),
+            ('unlit_torch', ['minecraft:torch', 'body:bisquitspace:moon'], 'oxygen/OxygenTorches.kt'),
+            ('unlit_wall_torch', ['minecraft:torch', 'body:bisquitspace:moon'], 'oxygen/OxygenTorches.kt'),
+            ('unlit_wall_torch_lit', ['minecraft:torch', 'oxygen_distributor', 'fluid:bisquitspace:oxygen', 'body:bisquitspace:moon'], 'oxygen/OxygenTorches.kt'),
+            ('barnarda_c_farmland', ['block:bisquitspace:barnarda_c_grass', 'minecraft:iron_hoe'], 'content/gs/exo/ExoBlocks.kt'),
+        ]
+        for output, inputs, code in substitutions:
+            self.edge('block:' + ident(output), [ident(n) if ':' not in n and n != 'energy' else n for n in inputs],
+                      str(KOTLIN.relative_to(ROOT) / code), 'block_transformation')
         # SolarDropBlock resolves the dynamic solar_drop entry at runtime.
         for path in sorted((KOTLIN / 'content/gs/solar').glob('*Content.kt')):
             for line in path.read_text().splitlines():
@@ -480,20 +548,29 @@ class Audit:
         ]
         for output, inputs, source in conversions:
             self.edge('fluid:' + ident(output), [*(ident(i) if ':' not in i else i for i in inputs), 'energy'], str(KOTLIN.relative_to(ROOT) / source), 'code_conversion')
+        for tank in ('light_oxygen_tank', 'medium_oxygen_tank', 'heavy_oxygen_tank'):
+            self.edge('filled_tank:' + ident(tank), [ident(tank), ident('oxygen_compressor'), 'fluid:' + ident('oxygen'), 'energy'],
+                      'src/main/kotlin/host/bisquit/space/oxygen/OxygenMachines.kt', 'oxygen_compression')
         source = str(KOTLIN.relative_to(ROOT) / 'refining/GasLiquefier.kt')
         for gas, liquid in [('methane', 'fuel'), ('oxygen', 'liquid_oxygen'), ('nitrogen', 'liquid_nitrogen'), ('argon', 'liquid_argon')]:
             self.edge('fluid:' + ident(liquid), [ident('gas_liquefier'), 'energy', 'fluid:' + ident(gas)], source, 'liquefaction')
         for body, (_, data, body_source) in self.body_data.items():
             dest = data['destination']
             gases = dest.get('atmosphere', {}).get('gases', ['nitrogen', 'oxygen'] if body == 'minecraft:overworld' else [])
+            if any(gas in ('methane', 'oxygen', 'nitrogen', 'argon') for gas in gases[:3]):
+                self.edge('fluid:' + ident('atmospheric_gases'), [ident('gas_liquefier'), ident('atmospheric_valve'), 'energy', 'body:' + body], source, 'atmospheric_intake')
             for gas, liquid in [('methane', 'fuel'), ('oxygen', 'liquid_oxygen'), ('nitrogen', 'liquid_nitrogen'), ('argon', 'liquid_argon')]:
                 if gas in gases[:3]:
                     self.edge('fluid:' + ident(liquid), [ident('gas_liquefier'), ident('atmospheric_valve'), 'energy', 'body:' + body], source, 'atmospheric_liquefaction')
+            if 'carbon_dioxide' in gases:
+                self.edge('fluid:' + ident('carbon_dioxide'), [ident('methane_synthesizer'), ident('atmospheric_valve'), 'energy', 'body:' + body],
+                          'src/main/kotlin/host/bisquit/space/refining/MethaneSynthesizer.kt', 'atmospheric_intake')
             if dest.get('meteor_frequency', 0) > 0:
                 self.block(ident('fallen_meteor'), body, str(KOTLIN.relative_to(ROOT) / 'world/spawning/Meteor.kt'))
         # Any early generator supplies FE; coal generation needs no prior FE.
         for generator, extra in [('coal_generator', ['minecraft:coal']), ('basic_solar_panel', []), ('advanced_solar_panel', [])]:
-            self.edge('energy', [ident(generator), *extra], str(KOTLIN.relative_to(ROOT) / 'machine/Generators.kt'), 'generation')
+            code = 'machine/generator/CoalGenerator.kt' if generator == 'coal_generator' else 'power/PowerBlockEntity.kt'
+            self.edge('energy', [ident(generator), *extra], str(KOTLIN.relative_to(ROOT) / code), 'generation')
         for fluid in self.fluids:
             name = ident(fluid['id'])
             source = str(KOTLIN.relative_to(ROOT) / 'fluid/SpaceFluids.kt')
@@ -533,8 +610,7 @@ class Audit:
             if tier >= 5:
                 needs[-1] = ident('advanced_landing_pad')
             if not dest.get('atmosphere', {}).get('breathable', False):
-                needs.extend([ident('oxygen_mask'), ident('oxygen_gear'), {ident('light_oxygen_tank'), ident('medium_oxygen_tank'), ident('heavy_oxygen_tank')},
-                              ident('oxygen_compressor'), 'fluid:' + ident('oxygen')])
+                needs.extend([ident('oxygen_mask'), ident('oxygen_gear'), {'filled_tank:' + ident(tank) for tank in ('light_oxygen_tank', 'medium_oxygen_tank', 'heavy_oxygen_tank')}])
             # ThermalRules.kt: strength must outpace the worst daily modifier.
             temperature = abs(dest.get('temperature', 0))
             if temperature:
@@ -555,7 +631,42 @@ class Audit:
                 needs.extend([ident('tin_ingot'), ident('advanced_wafer'), 'minecraft:iron_ingot', ident('aluminum_ingot')])
                 if 'overworld' not in dimension:
                     needs.extend([ident('heavy_duty_plate_tier_4'), ident('hematite')])
-            self.edge('body:' + dimension, needs, source, 'travel')
+            self.edge('travel_gear:' + dimension, needs[1:], source, 'travel_gear')
+            for origin, (origin_name, _, _) in self.body_data.items():
+                if origin == dimension:
+                    continue
+                required, distance, same_system = self.route(origin_name, name)
+                route_rockets = {rocket for rocket in rockets if int(re.search(r'\d', rocket)[0]) >= required
+                                 and int(re.search(r'\d', rocket)[0]) >= distance}
+                route_needs = ['body:' + origin, 'travel_gear:' + dimension, route_rockets]
+                if not same_system:
+                    route_needs.extend([ident('modification_table'), ident('sublight_engine')])
+                self.edge('body:' + dimension, route_needs,
+                          source + '; route from ' + origin + ' (map/MapRoute.kt)', 'travel')
+
+    def route(self, origin, target):
+        def parent(name):
+            return self.all_bodies[name].get('parent')
+
+        def system(name):
+            while self.all_bodies[name]['kind'] != 'system':
+                name = parent(name)
+            return name
+
+        def planet(name):
+            return parent(name) if self.all_bodies[name]['kind'] in ('moon', 'station') else name
+
+        start = self.all_bodies[planet(origin)].get('orbit', {}).get('distance', 0)
+        end = self.all_bodies[planet(target)].get('orbit', {}).get('distance', 0)
+        child = self.all_bodies[target]['kind'] in ('moon', 'station')
+        distance = abs(math.floor((start - end) * 100)) / 100
+        if child:
+            distance += self.all_bodies[target].get('orbit', {}).get('distance', 0) / 100
+        elif self.all_bodies[origin]['kind'] in ('moon', 'station'):
+            distance += self.all_bodies[origin].get('orbit', {}).get('distance', 0) / 100
+        same_system = system(origin) == system(target)
+        required = min(6, max((tier for tier in range(7) if distance >= (.25 if child else .2) * tier), default=0) + 1) if same_system else 6
+        return required, distance, same_system
 
     def condition(self, condition):
         kind = condition['type']
@@ -564,6 +675,219 @@ class Audit:
         if kind == 'neoforge:tag_empty':
             return not self.tag('item', condition['tag'])
         raise ValueError(f'Unsupported load condition: {condition}')
+
+    def advancement_graph(self):
+        custom = {'bisquitspace:launch_rocket': ['body:bisquitspace:moon'],
+                  'bisquitspace:create_space_station': ['body:bisquitspace:overworld_station'],
+                  'bisquitspace:boss_moon': ['entity:bisquitspace:evolved_skeleton_boss']}
+        trigger_source = REFERENCE / 'mc-sources/net/minecraft/advancements/CriteriaTriggers.java'
+        vanilla_triggers = {'minecraft:' + name for name in re.findall(r'register\("([^"]+)"', trigger_source.read_text())}
+        for name, data, source in self.entries('advancement'):
+            self.advancements[name] = data
+            if data.get('parent') and not self.get('advancement', data['parent'])[0]:
+                self.errors.append(source + ': missing parent ' + data['parent'])
+            icon = data.get('display', {}).get('icon', {}).get('id')
+            if icon and icon not in self.items | self.vanilla:
+                self.errors.append(source + ': unknown icon ' + icon)
+            for criterion, value in data['criteria'].items():
+                trigger = value['trigger']
+                needs = []
+                if trigger in custom:
+                    needs.extend(custom[trigger])
+                elif trigger not in vanilla_triggers:
+                    self.errors.append(source + ': unknown trigger ' + trigger)
+                conditions = value.get('conditions', {})
+                if trigger == 'minecraft:inventory_changed':
+                    for predicate in conditions.get('items', []):
+                        values = self.group(predicate['items'])
+                        if not values or values - self.items - self.vanilla:
+                            self.errors.append(source + ': invalid item predicate ' + str(predicate))
+                        needs.append(values)
+                elif trigger == 'minecraft:changed_dimension':
+                    for field in ('from', 'to'):
+                        if field in conditions:
+                            dimension = conditions[field]
+                            if dimension not in self.body_data and not dimension.startswith('minecraft:'):
+                                self.errors.append(source + ': unknown dimension ' + dimension)
+                            needs.append('body:' + dimension)
+                elif trigger == 'minecraft:enter_block':
+                    block = conditions['block']
+                    if block not in self.blocks:
+                        self.errors.append(source + ': unknown block ' + block)
+                    needs.append('block:' + block)
+                self.edge('criterion:' + name + '/' + criterion, needs, source, 'advancement_criterion')
+            requirements = data.get('requirements', [[criterion] for criterion in data['criteria']])
+            for group in requirements:
+                if set(group) - data['criteria'].keys():
+                    self.errors.append(source + ': unknown required criterion')
+            self.edge('advancement:' + name, [{'criterion:' + name + '/' + criterion for criterion in group} for group in requirements], source, 'advancement')
+            seen = {name}
+            parent = data.get('parent')
+            while parent:
+                if parent in seen:
+                    self.errors.append(source + ': parent cycle ' + parent)
+                    break
+                seen.add(parent)
+                parent = self.get('advancement', parent)[0].get('parent')
+
+    def legacy_exceptions(self):
+        # These are decisions about the supplied legacy corpus, never a fallback
+        # for an unknown item. New gaps must remain unexpected.
+        files = defaultdict(list)
+        for directory in ('Galacticraft-Legacy/src/main/java', 'GalaxySpace/src/main/java'):
+            for path in (REFERENCE / directory).rglob('*.java'):
+                files[path.stem].append(path)
+        self.legacy_files = files
+
+        def evidence(items, classname, reason, anchor):
+            namespace, _, name = classname.rpartition(':')
+            matches = [path for path in files[name] if not namespace or namespace in path.parts]
+            if len(matches) != 1:
+                raise ValueError(f'Ambiguous legacy class {classname}: {matches}')
+            path = matches[0]
+            lines = path.read_text().splitlines()
+            line = next((i + 1 for i, text in enumerate(lines) if anchor in text), None)
+            if line is None:
+                raise ValueError(f'Missing evidence {anchor} in {path}')
+            proof = {'source': str(path.relative_to(REFERENCE)), 'line': line, 'reason': reason}
+            for item in items:
+                self.expected[ident(item)] = proof
+
+        evidence([item.removeprefix(MOD) for item in self.items if item.endswith('_spawn_egg')], 'GCItems',
+                 'Spawn eggs have no legacy survival recipe, loot or trade source; the new individual eggs replace creative entity spawning.', 'public class GCItems')
+        for item in sorted(self.items):
+            if 'prefueled' in item:
+                old = self.sources[item]['class']
+                evidence([item], old, 'Prefueled creative rocket variant; normal rockets retain fuel as stack data without changing item id.', 'getSubItems')
+        evidence(['infinite_battery'], 'ItemBatteryInfinite', 'Creative infinite energy item; no survival acquisition.', 'class ItemBatteryInfinite')
+        evidence(['infinite_oxygen'], 'ItemCanisterOxygenInfinite', 'Creative infinite oxygen supply; no survival acquisition.', 'class ItemCanisterOxygenInfinite')
+        evidence(['barnarda_c_desert_flower', 'barnarda_c_green_fern', 'barnarda_c_hopper_flower', 'barnarda_c_red_fern',
+                  'barnarda_c_tall_grass', 'barnarda_c_tallgrass_dark', 'barnarda_c_yellow_grass'],
+                 'Barnarda_C_Dandelions', 'Plants drop seeds/reeds or nothing, not these block items; shearing is disabled.', 'public Item getItemDropped')
+        evidence(['barnarda_c_leaves_balls', 'barnarda_c_light_balls'], 'Barnarda_C_Dandelions',
+                 'Harvest yields glowstone dust instead of the plant.', 'public Item getItemDropped')
+        evidence(['barnarda_c_water_grass'], 'Barnarda_C_Water_Grass', 'getItemDropped returns null.', 'public Item getItemDropped')
+        evidence(['barnarda_c_farmland'], 'Barnarda_C_Farmland', 'Farmland drops dirt; it can be made in-world with a hoe.', 'public Item getItemDropped')
+        evidence(['barnarda_c_birch_log'], 'BRBlocks', 'Registered birch log is unused by the active legacy tree generators; only violet logs generate.', 'BARNARDA_C_BIRCH_LOG')
+        evidence(['barnarda_c_grass_1'], 'Barnarda_C_Grass', 'Second registered grass variant is unused by active legacy generation or transformations.', 'GRASS_1(1')
+        evidence(['barnarda_c_sandstone', 'barnarda_c_violet_door', 'barnarda_c_violet_trapdoor'], 'CraftingRecipesBarnarda_C',
+                 'No legacy recipe or active world source. The entire block recipe method only crafts stone bricks and planks; beach sandstone is vanilla.', 'private static void addBlockRecipes')
+        evidence(['blackhole_engine', 'plasma_engine'], 'ItemRocketModules', 'Registered unused engine variants; only ion and sublight engines have acquisition/module paths.', 'class ItemRocketModules')
+        evidence(['plasma_axe', 'plasma_pickaxe', 'plasma_sword'], 'CraftingRecipesOverworld',
+                 'Plasma tool crafting is inside a block comment; no other survival source.', 'GSItems.PlasmaSword')
+        evidence(['empty_plasma_cell'], 'ItemPlasmaPickaxe', 'Only returned while using a plasma tool, whose crafting is disabled.', 'EMPTY_PLASMA_CELL')
+        evidence(['concealed_detector'], 'BlockConcealedDetector', 'quantityDropped returns zero and canSilkHarvest returns false.', 'public int quantityDropped')
+        evidence(['dungeon_finder'], 'GCItems', 'Registered locator has no recipe, loot or trade source in the supplied legacy corpus.', 'GCItems.dungeonFinder =')
+        evidence(['guide_book'], 'ItemBasicGS', 'Guide item is registered and usable but has no legacy recipe, loot, trade or login grant.', 'GUIDE_BOOK(19')
+        evidence(['enceladus_crystal'], 'EnceladusCrystal', 'Non-full tile-entity block drops unknown crystal rather than itself; no Silk Touch path.', 'public Item getItemDropped')
+        evidence(['hydrogen_ice', 'hydrogen_ice_crystal', 'methane_ice', 'methane_ice_crystal'], 'BlockSurfaceIce',
+                 'Registered ice variants have no active legacy generation or crafting source. Oxygen, nitrogen and dry ice generate.', 'class BlockSurfaceIce')
+        evidence(['laser_turret'], 'RecipeManagerVenus', 'No recipe, loot or world placement source for the registered laser turret in the supplied legacy corpus.', 'public static void addUniversalRecipes')
+        evidence(['mars_boss_spawner', 'venus_boss_spawner'], 'BlockBossSpawner', 'Technical dungeon spawners have no item drop or survival recipe.', 'class BlockBossSpawner')
+        evidence(['mars_rover'], 'GalaxySpace:CraftingRecipesMars', 'Registered rover has no active recipe or other survival source.', 'public class CraftingRecipesMars')
+        evidence(['schematic_port_nuclear_reactor'], 'ItemSchematics', 'Registered texture/item only; no enabled workbench page, recipe or treasure source.', 'class ItemSchematics')
+        evidence(['proxima_b_tallgrass', 'proxima_b_tallgrass_2'], 'Proxima_B_Dandelions', 'No block item drops; shearing is disabled.', 'public Item getItemDropped')
+        evidence(['tauceti_f_algae', 'tauceti_f_algae_base', 'tauceti_f_algae_top', 'tauceti_f_red_algae', 'tauceti_f_slime_algae_base',
+                  'tauceti_f_slime_algae_top', 'tauceti_f_small_kelp', 'tauceti_f_thick_algae'], 'TauCeti_F_Watergrass',
+                 'Non-full underwater plants drop no item and isShearable returns false.', 'public boolean isShearable')
+        evidence([item.removeprefix(MOD) for item in self.items if item.startswith(MOD + 'tauceti_f_') and 'coral' in item], 'TauCeti_F_Corals',
+                 'Corals have no active world generation or recipe; getItemDropped yields no block and shearing is disabled.', 'public boolean isShearable')
+        evidence(['tauceti_f_grass'], 'WorldProviderTauCeti_F_WE', 'Active layers use stone and dirt, never the registered grass variant.', 'terrainGenerator.worldStoneBlock')
+        evidence(['titanium_dust'], 'CompatModuleIC2Asteroids', 'Dust is produced by optional external-mod processing, absent with only GC, GS and AsmodeusCore.', 'titaniumDust')
+        evidence(['unlit_torch'], 'BlockUnlitTorch', 'Harvest always returns the lit torch inventory item; extinguished torches exist only in-world.', 'ret.add(new ItemStack(this.litVersion))')
+        evidence(['venus_vapor_spout'], 'BlockSpout', 'Tile-entity spout drops soft Venus rock; no Silk Touch inventory path.', 'public Item getItemDropped')
+        evidence(['fluid:bisquitspace:oil_gc', 'fluid:bisquitspace:fuel_gc'], 'GCFluids',
+                 'Alternative legacy fluid ids, selected only by the old-fluid-id compatibility option; the default oil/fuel sources use canonical ids.', 'class GCFluids')
+        evidence(['fluid:bisquitspace:liquid_methane'], 'TileEntityGasLiquefier',
+                 'Methane liquefies to rocket fuel, not the registered unused liquidmethane fluid.', 'METHANE(0')
+        evidence(['fluid:bisquitspace:argon', 'fluid:bisquitspace:helium'], 'AsteroidsModule',
+                 'Registered compatibility gases have no standalone survival output in this three-mod set. Atmospheric argon is processed directly into liquid argon.', 'registerFluid("argon"')
+
+    def item_uses(self):
+        uses = {item: set(self.uses[item]) for item in self.items}
+        # Items with behavior rather than recipe consumers. Source files are
+        # cited so these claims can be checked independently of reachability.
+        behavior = {
+            'power/PowerBlockEntity.kt': ['iron_fan', 'steel_fan', 'plastic_fan', 'carbon_fan'],
+            'suit/PlasmaTools.kt': ['filled_plasma_cell', 'plasma_axe', 'plasma_pickaxe', 'plasma_sword'],
+            'suit/UtilityItems.kt': ['animal_cage', 'guide_book', 'colonist_kit', 'advanced_emergency_kit', 'antiradiation_tablets', 'emergency_portable_teleport'],
+            'tool/HandheldTools.kt': ['dungeon_finder', 'standard_wrench'],
+            'suit/PoweredTools.kt': ['gas_extractor', 'geo_scanner', 'fluid_manipulator'],
+            'gadget/Flag.kt': ['flag'],
+            'gadget/Grapple.kt': ['grapple'],
+            'gadget/MeteorChunk.kt': ['hot_meteor_chunk'],
+            'tool/Checklist.kt': ['prelaunch_checklist'],
+            'player/GearInventory.kt': ['infinite_oxygen', 'oxygen_tank_6', 'sensor_glasses', 'shield_controller', 'temp_shield_control'],
+            'creature/CreatureInventory.kt': ['slimeling_cargo'],
+            'creature/AstroWolf.kt': ['wolf_thermal_suit'],
+            'gsmachine/GsMachines.kt': ['module_energy', 'module_expander', 'module_speed', 'module_stabiliser'],
+            'content/gs/exo/Barnards.kt': ['barnarda_c_violet_reeds'],
+            'miner/AstroMinerItem.kt': ['astro_miner'],
+            'world/travel/Vehicles.kt': ['buggy', 'buggy_18_cargo', 'buggy_36_cargo', 'buggy_54_cargo', 'mars_rover'],
+            'gsmachine/ModificationTable.kt': ['ion_engine', 'sublight_engine', 'oxygen_tank_epp_1'],
+            'energy/BatteryItem.kt': ['battery', 'infinite_battery', 'advanced_battery', 'extra_battery', 'modern_battery', 'ultimate_battery'],
+            'tool/AtomicBatteryItem.kt': ['atomic_battery'],
+            'dungeon/DungeonTier.kt': ['tier_1_dungeon_key', 'tier_2_dungeon_key', 'tier_3_dungeon_key', 'dungeon_key_tier_4', 'dungeon_key_tier_5'],
+        }
+        for source, items in behavior.items():
+            for item in items:
+                if ident(item) in uses:
+                    uses[ident(item)].add('behavior: src/main/kotlin/host/bisquit/space/' + source)
+        for item in self.items:
+            if item in self.blocks:
+                uses[item].add('placeable block')
+            if item.endswith('_spawn_egg'):
+                uses[item].add('spawn entity in creative')
+            if re.search(r'(?:sword|axe|pickaxe|shovel|spade|hoe)$', item):
+                uses[item].add('tool or weapon: content registrations')
+            if re.search(r'(?:helmet|helm_tier_[34]|chestplate|leggings|boots|cobalt_chest|cobalt_legs|space_suit_(?:light_)?(?:head|chest|legs|feet)|jetpack)$', item):
+                uses[item].add('wearable: player/GearInventory.kt and content registrations')
+            if 'rocket' in item and re.search(r'(?:tier_[123]_rocket|rocket_tier_[456]|cargo_rocket)', item) and not any(p in item for p in ('engine', 'fins', 'schematic')):
+                uses[item].add('vehicle: rocket/RocketItem.kt')
+            if re.search(r'(?:dehydrated_|cheeseburger|canned_beef|cheese_curd|cheese_slice|barnarda_c_yellow_fruits)', item):
+                uses[item].add('food: content registrations')
+        return {item: sorted(values) for item, values in sorted(uses.items())}
+
+    def reverse_audit(self):
+        findings = []
+        for item in sorted(self.expected.keys() & self.known.keys()):
+            findings.append({'item': item, 'reason': 'Legacy-unobtainable item has a survival path', 'path': self.known[item]})
+        for name, recipe in self.recipes.items():
+            result = recipe.get('result', {}).get('id', '')
+            if 'dungeon_key' in result or result == ident('schematic_box'):
+                findings.append({'recipe': name, 'reason': 'Boss key or traded schematic box is craftable'})
+            if 'schematic' in result and result not in (ident('blank_schematic'), ident('schematic_box')):
+                inputs = recipe.get('ingredients', [])
+                inputs = inputs.values() if isinstance(inputs, dict) else inputs
+                if not any(result in self.group(ingredient) for ingredient in inputs if ingredient):
+                    findings.append({'recipe': name, 'reason': 'Schematic crafting does not require its original'})
+        return findings
+
+    def unused_audit(self, uses):
+        dormant = {
+            'blackhole_engine': ('ItemRocketModules', 'Unused legacy engine; only ion and sublight modules install.'),
+            'plasma_engine': ('ItemRocketModules', 'Unused legacy engine; only ion and sublight modules install.'),
+            'empty_plasma_cell': ('ItemBasicGS', 'Empty spent cell has no legacy refill recipe.'),
+            'schematic_port_nuclear_reactor': ('ItemSchematics', 'No enabled legacy reactor schematic page.'),
+            'strange_seed': ('ItemStrangeSeed', 'Legacy ItemStrangeSeed is a plain Item; it has no planting or crafting use.'),
+            'strange_seed_1': ('ItemStrangeSeed', 'Legacy ItemStrangeSeed is a plain Item; it has no planting or crafting use.'),
+            'tier_3_rocket_schematic': ('CraftingRecipesOverworld', 'Advanced rocket crafting removes the GC tier 3 workbench page, as in the default old GS configuration.'),
+            'uranium_fragments': ('ItemBasicGS', 'Registered and dropped by old uranium ore/treasure, with no active recipe or fuel consumer.'),
+        }
+        result = {}
+        for item, consumers in uses.items():
+            if consumers:
+                continue
+            old = dormant.get(item.removeprefix(MOD))
+            if old:
+                classname, reason = old
+                matches = self.legacy_files[classname]
+                if len(matches) != 1:
+                    raise ValueError(f'Ambiguous unused item evidence for {item}')
+                result[item] = {'expected': True, 'source': str(matches[0].relative_to(REFERENCE)), 'reason': reason}
+            else:
+                result[item] = {'expected': False, 'reason': 'No recipe or runtime consumer identified'}
+        return result
 
     @staticmethod
     def thermal_safe(dest, strength):
@@ -627,22 +951,69 @@ class Audit:
         self.recipes_graph()
         self.code()
         self.travel()
+        self.advancement_graph()
+        self.legacy_exceptions()
         self.solve()
+        for block in self.blocks:
+            if 'block:' + block not in self.known and block in self.expected:
+                self.expected['block:' + block] = self.expected[block]
+        for source in sorted({edge.source for edge in self.edges if edge.source.startswith('src/main/kotlin')}):
+            if not (ROOT / source).is_file():
+                self.errors.append('Missing code citation: ' + source)
         entries = {item: self.result(item) for item in sorted(self.items)}
-        blocks = {block: self.result(block if self.blocks[block]['item'] else 'block:' + block) for block in sorted(self.blocks)}
+        blocks = {block: {**self.result(block if self.blocks[block]['item'] else 'block:' + block),
+                          'has_item': self.blocks[block]['item'], 'world_state': self.result('block:' + block)} for block in sorted(self.blocks)}
         bodies = {dimension: self.result('body:' + dimension) for dimension in sorted(self.body_data)}
+        advancements = {name: self.result('advancement:' + name) for name in self.advancements}
+        uses = self.item_uses()
+        unused = self.unused_audit(uses)
+        reverse = self.reverse_audit()
         unknown = [item for item, result in entries.items() if result['status'] == 'unobtainable' and not result['expected']]
-        report = {'assumptions': __doc__, 'counts': {'items': len(entries), 'blocks': len(blocks), 'obtainable_items': len(entries) - sum(v['status'] == 'unobtainable' for v in entries.values()),
-                  'unexpected_unobtainable': len(unknown)}, 'items': entries, 'blocks': blocks, 'bodies': bodies,
-                  'fluids': {ident(f['id']): self.result('fluid:' + ident(f['id'])) for f in self.fluids},
+        unknown_blocks = [block for block, value in blocks.items() if value['status'] == 'unobtainable' and not value['expected']]
+        fluids = {ident(fluid['id']): self.result('fluid:' + ident(fluid['id'])) for fluid in self.fluids}
+        unknown_fluids = [fluid for fluid, value in fluids.items() if value['status'] == 'unobtainable' and not value['expected']]
+        for name, value in advancements.items():
+            if value['status'] != 'obtainable':
+                self.errors.append('Unachievable advancement: ' + name)
+        fixes = [
+            {'id': 'overworld_oil', 'cause': 'GC EventHandlerGC.generateOil had no modern feature; fuel was behind interstellar travel.'},
+            {'id': 'compressing/compressed_bronze', 'cause': 'Missing legacy nonempty-ore-dictionary guard for optional bronze ingots.'},
+            {'id': 'compressing/compressed_steel', 'cause': 'Missing legacy nonempty-ore-dictionary guard for optional steel ingots.'},
+            {'id': 'astro_wolf', 'cause': 'Missing GSEventHandler.onEntityInteract mask conversion left wolf thermal suits without a survival-obtainable target.'},
+            *({'id': item, 'cause': 'Legacy Silk Touch preservation was missing while ordinary drops remained correct.'}
+              for item in ('oxygen_ice', 'nitrogen_ice', 'dry_ice', 'barnarda_c_grass', 'proxima_b_grass', 'dry_leaves')),
+        ]
+        report = {'assumptions': {'scope': __doc__, 'configuration': 'Default server configuration, advanced rocket crafting and sublight engines enabled.',
+                                 'travel': 'Declared provider tier plus distance tier, reachable departure body, fuel, pad, loader, oxygen and thermal gear; interstellar routes require an installed sublight engine.',
+                                 'pressure_and_radiation': 'Cancelled by default in survival/AtmosphereRules.kt; corrosion damages armor, not the player, so a shield is optional.',
+                                 'silk_touch': 'Vanilla enchanted tools are available under the requested vanilla-item seed assumption.'},
+                  'counts': {'items': len(entries), 'blocks': len(blocks), 'standalone_items': len(self.items - self.blocks.keys()),
+                             'obtainable_items': len(entries) - sum(v['status'] == 'unobtainable' for v in entries.values()),
+                             'unobtainable_items': sum(v['status'] == 'unobtainable' for v in entries.values()),
+                             'expected_unobtainable_items': sum(v['status'] == 'unobtainable' and v['expected'] for v in entries.values()),
+                             'unexpected_unobtainable': len(unknown), 'unexpected_unobtainable_blocks': len(unknown_blocks),
+                             'obtainable_blocks': sum(v['status'] == 'obtainable' for v in blocks.values()),
+                             'expected_unobtainable_blocks': sum(v['status'] == 'unobtainable' and v['expected'] for v in blocks.values()),
+                             'unexpected_unobtainable_fluids': len(unknown_fluids),
+                             'recipes': len(self.recipes), 'advancements': len(advancements), 'bodies': len(bodies),
+                             'gaps_found': len(fixes), 'gaps_fixed': len(fixes)},
+                  'items': entries, 'blocks': blocks, 'bodies': bodies,
+                  'fluids': fluids,
                   'progression': sorted([{'body': k, **v} for k, v in bodies.items() if v['status'] == 'obtainable'], key=lambda v: (v['step'], v['body'])),
-                  'unused_items': sorted(item for item in self.items if not self.uses[item]), 'errors': sorted(set(self.errors))}
+                  'advancements': advancements, 'item_uses': uses, 'unused_items': unused,
+                  'entities': {name.removeprefix(MOD + 'entities/'): self.result('entity:' + ident(name.removeprefix(MOD + 'entities/')))
+                               for name, _, _ in self.entries('loot_table') if name.startswith(MOD + 'entities/')},
+                  'reverse_audit': {'findings': reverse, 'extra_obtainability_removed': [], 'checked': 'Legacy-unobtainable items, creative variants, boss keys and schematic acquisition/duplication.'},
+                  'fixes': fixes,
+                  'proof_nodes': {node: value for node, value in sorted(self.known.items()) if node not in self.items and not node.startswith('minecraft:')},
+                  'errors': sorted(set(self.errors))}
         (ROOT / 'tools/manifest/obtainability.json').write_text(json.dumps(report, indent=2) + '\n')
         print(json.dumps(report['counts']))
         print('Unexpected unobtainable:', ', '.join(item.removeprefix(MOD) for item in unknown))
         print('Unreachable bodies:', ', '.join(k for k, v in bodies.items() if v['status'] != 'obtainable'))
         print('Errors:', len(report['errors']))
-        return bool(unknown or report['errors'])
+        return bool(unknown or unknown_blocks or unknown_fluids or reverse or any(not v['expected'] for v in unused.values()) or report['errors'] or
+                    any(value['status'] != 'obtainable' for value in bodies.values()))
 
 
 if __name__ == '__main__':
