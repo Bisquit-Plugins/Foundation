@@ -11,7 +11,6 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 
-/** Shared machine framework and the machines built on it. */
 object MachineFeature : Feature {
     /**
      * The kit's own reference families. A family that lives in another feature is not listed here: that

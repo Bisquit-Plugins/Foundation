@@ -1,5 +1,7 @@
 package host.bisquit.space.machine.compressor
 
+import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.admin.ChallengeRecipes
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
@@ -93,7 +95,7 @@ class CompressingGrid(private val machine: MachineBlockEntity, private val first
     private fun find(): ItemStack {
         val level = machine.level ?: return ItemStack.EMPTY
         val input = CraftingInput.of(3, 3, slots.map { inventory[it] })
-        host.bisquit.space.admin.ChallengeRecipes.find(input, level).takeUnless(ItemStack::isEmpty)?.let { return it }
+        ChallengeRecipes.find(input, level).takeUnless(ItemStack::isEmpty)?.let { return it }
         return recipes.getRecipeFor(input, level).map { it.value().assemble(input, level.registryAccess()) }.orElse(ItemStack.EMPTY)
     }
 
@@ -160,7 +162,7 @@ class CompressorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEnti
  */
 class ElectricCompressorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(Compressors.ELECTRIC_COMPRESSOR.get(), pos, state) {
     private val grid = CompressingGrid(this, 3)
-    override val energy = EnergyBuffer(gj(16000), gj(if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 75))
+    override val energy = EnergyBuffer(gj(16000), gj(if (AdminConfig.hardMode.get()) 90 else 75))
     override val energyInput = Face.LEFT
     override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0

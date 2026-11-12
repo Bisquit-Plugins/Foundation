@@ -38,6 +38,7 @@ abstract class MachineFamily {
         factory: (BlockPos, BlockState) -> T,
         vararg blocks: String = arrayOf(id),
     ): DeferredHolder<BlockEntityType<*>, BlockEntityType<T>> {
+        @Suppress("JAVA_TYPE_MISMATCH")
         val holder = blockEntityTypes.register(id) { ->
             val valid = blocks.map { block ->
                 BuiltInRegistries.BLOCK.get(BisquitSpace.id(block)).also { check(it !== Blocks.AIR) { "No block $block for $id" } }

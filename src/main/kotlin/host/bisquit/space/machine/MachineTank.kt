@@ -97,7 +97,8 @@ internal data class MachineTankPayload(val menu: Int, val tank: Int, val fluid: 
                 FluidStack.OPTIONAL_STREAM_CODEC.encode(buffer, value.fluid)
             }
 
-            override fun decode(buffer: RegistryFriendlyByteBuf) = MachineTankPayload(buffer.readVarInt(), buffer.readVarInt(), FluidStack.OPTIONAL_STREAM_CODEC.decode(buffer))
+            override fun decode(buffer: RegistryFriendlyByteBuf) = MachineTankPayload(buffer.readVarInt(), buffer.readVarInt(),
+                FluidStack.OPTIONAL_STREAM_CODEC.decode(buffer))
         }
     }
 }

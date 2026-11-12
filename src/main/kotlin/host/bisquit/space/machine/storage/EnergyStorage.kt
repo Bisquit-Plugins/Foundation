@@ -9,12 +9,12 @@ import host.bisquit.space.machine.MachineFamily
 import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.holdsEnergy
 import net.minecraft.core.BlockPos
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.IntegerProperty
-import net.minecraft.world.item.ItemStack
 import net.neoforged.neoforge.capabilities.Capabilities
 import java.util.function.Supplier
 
