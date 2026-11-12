@@ -1,6 +1,7 @@
 package host.bisquit.space.sky.test
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.sky.Clouds
 import host.bisquit.space.sky.SkyData
 import host.bisquit.space.sky.Weather
 import host.bisquit.space.space.celestialBodies
@@ -23,7 +24,8 @@ object SkyGameTests {
     @GameTest(template = "empty")
     @JvmStatic
     fun everyDimensionHasSkyData(helper: GameTestHelper) {
-        helper.assertTrue(SkyData.profiles.keys == expected, "Sky profiles must cover all 22 bodies: missing ${expected - SkyData.profiles.keys}, extra ${SkyData.profiles.keys - expected}")
+        helper.assertTrue(SkyData.profiles.keys == expected,
+            "Sky profiles must cover all 22 bodies: missing ${expected - SkyData.profiles.keys}, extra ${SkyData.profiles.keys - expected}")
         val registry = helper.level.registryAccess().celestialBodies
         for (id in expected) helper.assertTrue(registry.containsKey(BisquitSpace.id(id)), "Sky has no registered body $id")
         helper.succeed()
@@ -40,7 +42,7 @@ object SkyGameTests {
                     addAll(SkyData.backgrounds.map { it.texture })
                     addAll(SkyData.galaxy.map { it.texture })
                 }
-                if (profile.clouds != host.bisquit.space.sky.Clouds.NONE) add(SkyData.cloudTexture)
+                if (profile.clouds != Clouds.NONE) add(SkyData.cloudTexture)
                 when (profile.weather) {
                     Weather.DUST -> add(SkyData.dustTexture)
                     Weather.TITAN, Weather.VENUS -> add(SkyData.rainTexture)
