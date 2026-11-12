@@ -15,12 +15,12 @@ import net.neoforged.neoforge.registries.DeferredRegister
 
 object FluidPipes {
     private val types = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, BisquitSpace.ID)
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val PIPE = types.register("fluid_pipe") { ->
         BlockEntityType.Builder.of(::FluidPipeBlockEntity, *listOf("fluid_pipe", "pull_fluid_pipe", "sealable_fluid_pipe")
             .map { BuiltInRegistries.BLOCK.get(BisquitSpace.id(it)) }.toTypedArray()).build(null)
     }
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val TANK = types.register("fluid_tank") { ->
         BlockEntityType.Builder.of(::FluidTankBlockEntity, BuiltInRegistries.BLOCK.get(BisquitSpace.id("fluid_tank"))).build(null)
     }
