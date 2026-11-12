@@ -46,7 +46,7 @@ internal class MeteorChunkRenderer(context: EntityRendererProvider.Context) : En
 
 internal class SmallAsteroidRenderer(context: EntityRendererProvider.Context) : EntityRenderer<SmallAsteroid>(context) {
     override fun getTextureLocation(entity: SmallAsteroid) = InventoryMenu.BLOCK_ATLAS
-    @Suppress("JAVA_TYPE_MISMATCH")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(entity: SmallAsteroid, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
         pose.pushPose()
         pose.translate(0.0, 0.5, 0.0)
@@ -101,7 +101,7 @@ internal object GrappleGeometry {
     fun quads(): List<BakedQuad> = cached ?: bake().also { cached = it }
 
     /** OBJ baking uses its geometry and materials directly and never reads the ModelBaker. */
-    @Suppress("JAVA_TYPE_MISMATCH")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     private fun bake(): List<BakedQuad> {
         val location = BisquitSpace.id("models/obj/grapple.obj")
         val model = ObjLoader.INSTANCE.loadModel(ObjModel.ModelSettings(location, false, true, true, false, null))
