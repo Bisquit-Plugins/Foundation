@@ -10,10 +10,13 @@ import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.level.LightLayer
 import net.minecraft.world.level.material.FogType
+import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent
 import net.neoforged.neoforge.client.event.ViewportEvent
 import net.neoforged.neoforge.common.NeoForge
+import kotlin.math.PI
+import kotlin.math.cos
 
 object SkyClient {
     fun register(modBus: IEventBus) {
@@ -33,18 +36,18 @@ object SkyClient {
         return SkyState(level, profile, event.partialTick.toFloat(), event.camera.position)
     }
 
+    /** Mars dust storms and Barnarda C1's frozen storms grey the fog toward 40% of its color as they strengthen. */
     private fun fogColor(event: ViewportEvent.ComputeFogColor) {
         if (event.camera.fluidInCamera != FogType.NONE) return
         val state = state(event) ?: return
         var color = state.color(state.profile.fog)
-        // Mars dust storms and Barnarda C1's frozen storms grey the fog toward 40% of its color as they strengthen.
         if ((state.profile.density == FogDensity.MARS || state.profile.density == FogDensity.BARNARDA_C1) && state.rain > 0f) {
             val brightness = (1f - state.rain).coerceAtLeast(.4f)
             val base = state.profile.fog.color
-            color = net.minecraft.world.phys.Vec3((base.red * brightness).toDouble(), (base.green * brightness).toDouble(), (base.blue * brightness).toDouble())
+            color = Vec3((base.red * brightness).toDouble(), (base.green * brightness).toDouble(), (base.blue * brightness).toDouble())
         }
         if (state.profile.density != FogDensity.NONE) {
-            val daylight = (kotlin.math.cos(state.angle * kotlin.math.PI * 2).toFloat() * 2f + .5f).coerceIn(0f, 1f)
+            val daylight = (cos(state.angle * PI * 2).toFloat() * 2f + .5f).coerceIn(0f, 1f)
             val thunder = 1f - state.level.getThunderLevel(state.partialTick) * .5f
             color = color.multiply(
                 ((daylight * .94f + .06f) * (1f - state.rain * .5f) * thunder).toDouble(),
