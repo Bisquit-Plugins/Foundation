@@ -76,6 +76,10 @@ internal object ServerSpin {
         val station = stationAt(level, pos.x + 0.5, pos.z + 0.5) ?: return
         val spins = StationSpins.of(level.server)
         val spin = spins[station.id] ?: StationSpin()
+        val bounds = spin.structure?.bounds
+        if (bounds != null && ((bounds.minX() shr 4)..(bounds.maxX() shr 4)).any { x ->
+            ((bounds.minZ() shr 4)..(bounds.maxZ() shr 4)).any { z -> !level.hasChunk(x, z) }
+        }) return
         val part = parts(level, station)
         val savedStart = spin.structure?.start
         if (savedStart != null && !level.hasChunkAt(savedStart)) return
