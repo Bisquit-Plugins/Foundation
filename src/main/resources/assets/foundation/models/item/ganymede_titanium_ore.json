@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/ganymede_titanium_ore",
+  "textures": {
+    "all": "foundation:block/solarsystem/ganymede/ganymede_titanium_ore"
+  }
+}

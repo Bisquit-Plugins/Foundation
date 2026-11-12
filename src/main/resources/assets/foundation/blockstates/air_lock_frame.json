@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "foundation:block/gc/air_lock_frame_model"
+    }
+  }
+}

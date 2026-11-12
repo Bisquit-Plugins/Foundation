@@ -12,11 +12,11 @@ server tp @s 0.5 121 0.5
 settle
 wait 20
 chat clear
-gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank parachute=bisquitspace:red_parachute
+gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:heavy_oxygen_tank parachute=foundation:red_parachute
 schematics
-server summon bisquitspace:rocket 0.5 1150 0.5 {Item:{id:"bisquitspace:tier_1_rocket",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}},Phase:2}
+server summon foundation:rocket 0.5 1150 0.5 {Item:{id:"foundation:tier_1_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Phase:2}
 wait 5
-server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+server ride @s mount @e[type=foundation:rocket,limit=1,sort=nearest]
 wait 200
 state
 click 43 98
@@ -32,7 +32,7 @@ wait 20
 mouse 0 0
 shot map_station_selected
 click 744 20
-arrive bisquitspace:overworld_station
+arrive foundation:overworld_station
 settle 300
 wait 40
 state

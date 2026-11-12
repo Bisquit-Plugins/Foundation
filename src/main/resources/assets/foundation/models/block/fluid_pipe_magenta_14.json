@@ -1,0 +1,8 @@
+{
+  "parent": "foundation:block/gc/fluid_pipe_ned",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "foundation:block/pipe_oxygen_magenta",
+    "pipeTex": "foundation:block/pipe_oxygen_magenta"
+  }
+}

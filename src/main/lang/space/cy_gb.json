@@ -1,15 +1,15 @@
 {
-  "celestial_body.bisquitspace.asteroids": "Asteroids ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.jupiter": "Jupiter ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.mars": "Mars ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.mercury": "Mercury ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.moon": "Moon ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.neptune": "Neptune ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.overworld": "Overworld ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.overworld_station": "Overworld Space Station ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.saturn": "Saturn ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.sol_system": "Sol ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.sun": "Sol ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.uranus": "Uranus ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.venus": "Venus ##NEEDS TRANSLATE##"
+  "celestial_body.foundation.asteroids": "Asteroids ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.jupiter": "Jupiter ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.mars": "Mars ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.mercury": "Mercury ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.moon": "Moon ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.neptune": "Neptune ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.overworld": "Overworld ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.overworld_station": "Overworld Space Station ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.saturn": "Saturn ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.sol_system": "Sol ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.sun": "Sol ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.uranus": "Uranus ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.venus": "Venus ##NEEDS TRANSLATE##"
 }

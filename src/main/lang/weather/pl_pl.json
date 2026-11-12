@@ -1,7 +1,7 @@
 {
-  "commands.bisquitspace.downfall.success": "Przełączono opady",
-  "config.bisquitspace.weather.enableWeatherDamage": "Obrażenia od pogody",
-  "config.bisquitspace.weather.stormDamageRate": "Mnożnik obrażeń od burz pyłowych",
-  "config.bisquitspace.weather.toxicRainDamageRate": "Mnożnik obrażeń od toksycznego deszczu",
-  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Dodatkowa pogoda na planetach"
+  "commands.foundation.downfall.success": "Przełączono opady",
+  "config.foundation.weather.enableWeatherDamage": "Obrażenia od pogody",
+  "config.foundation.weather.stormDamageRate": "Mnożnik obrażeń od burz pyłowych",
+  "config.foundation.weather.toxicRainDamageRate": "Mnożnik obrażeń od toksycznego deszczu",
+  "config.foundation.weather.enableExtraWeatherOnBodies": "Dodatkowa pogoda na planetach"
 }

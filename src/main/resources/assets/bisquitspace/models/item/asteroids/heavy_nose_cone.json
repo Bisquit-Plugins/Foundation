@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "bisquitspace:item/heavy_nose_cone_joined"
-  },
-  "display": {}
-}

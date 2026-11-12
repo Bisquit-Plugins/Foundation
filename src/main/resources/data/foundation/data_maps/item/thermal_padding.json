@@ -1,0 +1,20 @@
+{
+  "values": {
+    "foundation:thermal_padding_helmet": 1,
+    "foundation:thermal_padding_chestplate": 1,
+    "foundation:thermal_padding_leggings": 1,
+    "foundation:thermal_padding_boots": 1,
+    "foundation:isothermal_helmet": 2,
+    "foundation:isothermal_chestplate": 2,
+    "foundation:isothermal_leggings": 2,
+    "foundation:isothermal_boots": 2,
+    "foundation:thermal_helm_tier_3": 3,
+    "foundation:thermal_chestplate_tier_3": 3,
+    "foundation:thermal_leggings_tier_3": 3,
+    "foundation:thermal_boots_tier_3": 3,
+    "foundation:thermal_helm_tier_4": 4,
+    "foundation:thermal_chestplate_tier_4": 4,
+    "foundation:thermal_leggings_tier_4": 4,
+    "foundation:thermal_boots_tier_4": 4
+  }
+}

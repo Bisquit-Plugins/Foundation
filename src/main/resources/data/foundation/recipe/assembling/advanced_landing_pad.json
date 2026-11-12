@@ -1,0 +1,37 @@
+{
+  "type": "foundation:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/titanium"
+    },
+    {
+      "tag": "c:plates/titanium"
+    },
+    {
+      "tag": "c:plates/titanium"
+    },
+    {
+      "item": "foundation:compressed_sdhd120"
+    },
+    {
+      "item": "foundation:compressed_sdhd120"
+    },
+    {
+      "item": "foundation:compressed_sdhd120"
+    },
+    {
+      "item": "foundation:meteoric_iron_block"
+    },
+    {
+      "item": "foundation:meteoric_iron_block"
+    },
+    {
+      "item": "foundation:meteoric_iron_block"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "foundation:advanced_landing_pad",
+    "count": 5
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "container.bisquitspace.player_gear": "宇宙装備",
-  "key.bisquitspace.player_gear": "宇宙装備インベントリを開く",
-  "key.categories.bisquitspace": "Bisquit Space",
-  "tab.bisquitspace.inventory": "インベントリ",
-  "tab.bisquitspace.player_gear": "宇宙装備"
+  "container.foundation.player_gear": "宇宙装備",
+  "key.foundation.player_gear": "宇宙装備インベントリを開く",
+  "key.categories.foundation": "Foundation",
+  "tab.foundation.inventory": "インベントリ",
+  "tab.foundation.player_gear": "宇宙装備"
 }

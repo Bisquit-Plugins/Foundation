@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:energy_storage_cluster",
+    "count": 1
+  },
+  "pattern": [
+    "BSB",
+    "SWS",
+    "BSB"
+  ],
+  "key": {
+    "B": {
+      "item": "foundation:energy_storage_module"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "tag": "foundation:wafer_advanced"
+    }
+  }
+}

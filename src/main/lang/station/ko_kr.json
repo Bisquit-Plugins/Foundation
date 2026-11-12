@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "당신의 플레이어 이름으로 정거장을 찾을 수 없습니다. 먼저 그곳에 직접 도착해야 합니다!",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "우주정거장 ID#를 인식할 수 없습니다 - 그것은 존재합니까? 사용법: %s",
-  "commands.bisquitspace.ssuninvite.no_player": "%s를 우주정거장 리스트에서 찾을 수 없습니다!",
-  "gui.bisquitspace.station.add_success": "%s 를(을) 우주정거장 리스트에 성공적으로 추가 하였습니다!",
-  "gui.bisquitspace.station.added": "당신은 %s의 우주 정거장에 입장할 수 있는 허가를 받았습니다!",
-  "gui.bisquitspace.station.allow_all_false": "당신의 우주정거장은 모든 플레이어들에게 개방되지 않았습니다.",
-  "gui.bisquitspace.station.allow_all_true": "당신의 우주정거장은 모든 플레이어들에게 개방되었습니다!  (사용법 /ssinvite -all로 취소할 수 있습니다.)",
-  "gui.bisquitspace.station.change_success": "%s 의 우주정거장이 %s 의 우주정거장으로 주인이 변경되었습니다.",
-  "gui.bisquitspace.station.remove_success": "%s 를(을) 우주정거장 리스트에서 성공적으로 제거 하였습니다!"
+  "commands.foundation.ssinvite.not_found": "당신의 플레이어 이름으로 정거장을 찾을 수 없습니다. 먼저 그곳에 직접 도착해야 합니다!",
+  "commands.foundation.ssnewowner.wrong_usage": "우주정거장 ID#를 인식할 수 없습니다 - 그것은 존재합니까? 사용법: %s",
+  "commands.foundation.ssuninvite.no_player": "%s를 우주정거장 리스트에서 찾을 수 없습니다!",
+  "gui.foundation.station.add_success": "%s 를(을) 우주정거장 리스트에 성공적으로 추가 하였습니다!",
+  "gui.foundation.station.added": "당신은 %s의 우주 정거장에 입장할 수 있는 허가를 받았습니다!",
+  "gui.foundation.station.allow_all_false": "당신의 우주정거장은 모든 플레이어들에게 개방되지 않았습니다.",
+  "gui.foundation.station.allow_all_true": "당신의 우주정거장은 모든 플레이어들에게 개방되었습니다!  (사용법 /ssinvite -all로 취소할 수 있습니다.)",
+  "gui.foundation.station.change_success": "%s 의 우주정거장이 %s 의 우주정거장으로 주인이 변경되었습니다.",
+  "gui.foundation.station.remove_success": "%s 를(을) 우주정거장 리스트에서 성공적으로 제거 하였습니다!"
 }

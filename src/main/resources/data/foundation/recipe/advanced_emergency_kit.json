@@ -1,0 +1,54 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:advanced_emergency_kit",
+    "count": 1
+  },
+  "pattern": [
+    "EAB",
+    "CID",
+    "FGH"
+  ],
+  "key": {
+    "A": {
+      "type": "neoforge:components",
+      "items": "foundation:space_suit_head",
+      "components": {},
+      "strict": true
+    },
+    "B": {
+      "type": "neoforge:components",
+      "items": "foundation:space_suit_chest",
+      "components": {},
+      "strict": true
+    },
+    "C": {
+      "type": "neoforge:components",
+      "items": "foundation:space_suit_legs",
+      "components": {},
+      "strict": true
+    },
+    "D": {
+      "type": "neoforge:components",
+      "items": "foundation:space_suit_feet",
+      "components": {},
+      "strict": true
+    },
+    "E": {
+      "item": "foundation:thermal_padding_helmet"
+    },
+    "F": {
+      "item": "foundation:thermal_padding_chestplate"
+    },
+    "G": {
+      "item": "foundation:thermal_padding_leggings"
+    },
+    "H": {
+      "item": "foundation:thermal_padding_boots"
+    },
+    "I": {
+      "item": "foundation:emergency_kit"
+    }
+  }
+}

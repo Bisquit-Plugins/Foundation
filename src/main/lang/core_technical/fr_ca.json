@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.air_lock_seal": "Joint de sas",
-  "block.bisquitspace.buggy_fueling_pad_full": "Buggy Fueling Pad",
-  "block.bisquitspace.landing_pad_full": "Rocket Launch Pad ##NEEDS TRANSLATE##",
-  "block.bisquitspace.space_station_base": "Space Station Arrival Block ##NEEDS TRANSLATE##",
-  "block.bisquitspace.unlit_torch": "Torche",
-  "block.bisquitspace.unlit_torch_lit": "Torche",
-  "block.bisquitspace.unlit_wall_torch": "Torche",
-  "block.bisquitspace.unlit_wall_torch_lit": "Torche"
+  "block.foundation.air_lock_seal": "Joint de sas",
+  "block.foundation.buggy_fueling_pad_full": "Buggy Fueling Pad",
+  "block.foundation.landing_pad_full": "Rocket Launch Pad ##NEEDS TRANSLATE##",
+  "block.foundation.space_station_base": "Space Station Arrival Block ##NEEDS TRANSLATE##",
+  "block.foundation.unlit_torch": "Torche",
+  "block.foundation.unlit_torch_lit": "Torche",
+  "block.foundation.unlit_wall_torch": "Torche",
+  "block.foundation.unlit_wall_torch_lit": "Torche"
 }

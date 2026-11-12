@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "foundation:medium_oxygen_tank",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 0
+    }
+  },
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "foundation:liquid_oxygen_canister",
+      "components": {
+        "foundation:canister_contents": {
+          "id": "foundation:liquid_oxygen",
+          "amount": 167
+        }
+      },
+      "strict": false
+    },
+    {
+      "type": "neoforge:components",
+      "items": "foundation:medium_oxygen_tank",
+      "components": {
+        "minecraft:damage": 1800
+      },
+      "strict": false
+    }
+  ]
+}

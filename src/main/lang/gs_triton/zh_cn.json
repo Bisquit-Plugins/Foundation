@@ -1,7 +1,7 @@
 {
-  "block.bisquitspace.triton_grunt": "海卫一地表岩石",
-  "block.bisquitspace.triton_subgrunt": "海卫一地底岩石",
-  "block.bisquitspace.triton_stone": "海卫一石头",
-  "block.bisquitspace.triton_geyser": "海卫一间歇泉",
-  "block.bisquitspace.triton_geyser_2": "海卫一小型间歇泉"
+  "block.foundation.triton_grunt": "海卫一地表岩石",
+  "block.foundation.triton_subgrunt": "海卫一地底岩石",
+  "block.foundation.triton_stone": "海卫一石头",
+  "block.foundation.triton_geyser": "海卫一间歇泉",
+  "block.foundation.triton_geyser_2": "海卫一小型间歇泉"
 }

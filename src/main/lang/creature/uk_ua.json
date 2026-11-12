@@ -1,7 +1,7 @@
 {
   "container.slimeling_inventory.name": "Інвентар слаймлінга",
-  "entity.bisquitspace.alien_villager": "Інопланетний житель",
-  "entity.bisquitspace.slimeling": "Слаймлінг",
+  "entity.foundation.alien_villager": "Інопланетний житель",
+  "entity.foundation.slimeling": "Слаймлінг",
   "gui.message.breed.name": "Розмножувати",
   "gui.message.grow.name": "Рости",
   "gui.message.heal.name": "лікувати",

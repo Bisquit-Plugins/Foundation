@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "foundation:block/gc/arclamp_base_side_model",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "foundation:block/gc/arclamp_base_side_model",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "foundation:block/gc/arclamp_base_side_model"
+    },
+    "facing=south": {
+      "model": "foundation:block/gc/arclamp_base_side_model",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "foundation:block/gc/arclamp_base_model",
+      "x": 180
+    },
+    "facing=down": {
+      "model": "foundation:block/gc/arclamp_base_model"
+    }
+  }
+}

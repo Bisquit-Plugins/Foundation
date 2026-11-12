@@ -1,5 +1,5 @@
 {
-  "config.bisquitspace.client.disableAmbientLightning": "번개 미사용 (금성)",
-  "config.bisquitspace.client.disableVehicleCameraChanges": "바이브크래프트: 3인칭 및 확대/축소 없애기",
-  "config.bisquitspace.client.moreStars": "더 많은 별 표시하기"
+  "config.foundation.client.disableAmbientLightning": "번개 미사용 (금성)",
+  "config.foundation.client.disableVehicleCameraChanges": "바이브크래프트: 3인칭 및 확대/축소 없애기",
+  "config.foundation.client.moreStars": "더 많은 별 표시하기"
 }

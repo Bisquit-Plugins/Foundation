@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "foundation:block/overworld/machine",
+    "down": "foundation:block/overworld/machine",
+    "up": "foundation:block/overworld/machine",
+    "north": "foundation:block/overworld/panel_controller",
+    "east": "foundation:block/overworld/machine",
+    "south": "foundation:block/overworld/machine_output",
+    "west": "foundation:block/overworld/machine"
+  }
+}

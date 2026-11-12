@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:solarflares",
+    "count": 1
+  },
+  "pattern": [
+    "YXY",
+    "XYX",
+    "YXY"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:part_solarflares"
+    },
+    "Y": {
+      "item": "foundation:steel_pole"
+    }
+  }
+}

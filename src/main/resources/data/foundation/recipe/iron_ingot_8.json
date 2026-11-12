@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "result": {
+    "id": "minecraft:iron_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:barnarda_c1_iron_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

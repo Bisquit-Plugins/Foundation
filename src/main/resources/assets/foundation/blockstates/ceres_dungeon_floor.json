@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "foundation:block/ceres_dungeon_floor"
+    }
+  }
+}

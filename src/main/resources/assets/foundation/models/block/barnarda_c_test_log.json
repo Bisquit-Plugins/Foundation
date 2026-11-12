@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "foundation:block/barnardssystem/barnarda_c/log_oak_top",
+    "side": "foundation:block/barnardssystem/barnarda_c/log_oak_side"
+  }
+}

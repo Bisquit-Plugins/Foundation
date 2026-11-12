@@ -1,0 +1,37 @@
+{
+  "type": "foundation:assembling",
+  "ingredients": [
+    {
+      "item": "foundation:compressed_sdhd120"
+    },
+    {
+      "tag": "c:plates/desh"
+    },
+    {
+      "item": "foundation:compressed_sdhd120"
+    },
+    {
+      "tag": "c:plates/desh"
+    },
+    {
+      "tag": "c:ingots/nickel"
+    },
+    {
+      "tag": "c:plates/desh"
+    },
+    {
+      "tag": "c:plates/desh"
+    },
+    {
+      "tag": "c:ingots/nickel"
+    },
+    {
+      "tag": "c:plates/desh"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "foundation:space_suit_legs",
+    "count": 1
+  }
+}

@@ -1,7 +1,7 @@
 {
   "container.slimeling_inventory.name": "Ekwipunek szlamelinga",
-  "entity.bisquitspace.alien_villager": "Kosmita osadnik",
-  "entity.bisquitspace.slimeling": "Szlameling",
+  "entity.foundation.alien_villager": "Kosmita osadnik",
+  "entity.foundation.slimeling": "Szlameling",
   "gui.message.breed.name": "Rozmnażanie",
   "gui.message.grow.name": "Rośnięcie",
   "gui.message.heal.name": "Leczenie",

@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.europa_grunt": "木衛二表面冰",
-  "block.bisquitspace.europa_stone": "木衛二石頭",
-  "block.bisquitspace.europa_brown_ice": "棕色木衛二冰",
-  "block.bisquitspace.europa_emerald_ore": "木衛二綠寶石礦",
-  "block.bisquitspace.europa_silicon_ore": "木衛二矽礦",
-  "block.bisquitspace.europa_aluminum_ore": "木衛二鋁礦",
-  "block.bisquitspace.europa_geyser": "木衛二間歇泉",
-  "block.bisquitspace.europa_uwgeyser": "木衛二水下間歇泉"
+  "block.foundation.europa_grunt": "木衛二表面冰",
+  "block.foundation.europa_stone": "木衛二石頭",
+  "block.foundation.europa_brown_ice": "棕色木衛二冰",
+  "block.foundation.europa_emerald_ore": "木衛二綠寶石礦",
+  "block.foundation.europa_silicon_ore": "木衛二矽礦",
+  "block.foundation.europa_aluminum_ore": "木衛二鋁礦",
+  "block.foundation.europa_geyser": "木衛二間歇泉",
+  "block.foundation.europa_uwgeyser": "木衛二水下間歇泉"
 }

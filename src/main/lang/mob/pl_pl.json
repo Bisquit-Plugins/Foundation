@@ -1,10 +1,10 @@
 {
-  "entity.bisquitspace.evolved_creeper": "Wyewoluowany creeper",
-  "entity.bisquitspace.evolved_enderman": "Wyewoluowany enderman",
-  "entity.bisquitspace.evolved_skeleton": "Wyewoluowany szkielet",
-  "entity.bisquitspace.evolved_spider": "Wyewoluowany pająk",
-  "entity.bisquitspace.evolved_witch": "Wyewoluowana wiedźma",
-  "entity.bisquitspace.evolved_zombie": "Wyewoluowany zombie",
-  "entity.bisquitspace.juicer": "Moczek",
-  "entity.bisquitspace.sludgeling": "Osadeling"
+  "entity.foundation.evolved_creeper": "Wyewoluowany creeper",
+  "entity.foundation.evolved_enderman": "Wyewoluowany enderman",
+  "entity.foundation.evolved_skeleton": "Wyewoluowany szkielet",
+  "entity.foundation.evolved_spider": "Wyewoluowany pająk",
+  "entity.foundation.evolved_witch": "Wyewoluowana wiedźma",
+  "entity.foundation.evolved_zombie": "Wyewoluowany zombie",
+  "entity.foundation.juicer": "Moczek",
+  "entity.foundation.sludgeling": "Osadeling"
 }

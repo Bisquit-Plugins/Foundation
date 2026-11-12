@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "bisquitspace:item/reinforced_plate_t3"
-  },
-  "display": {}
-}

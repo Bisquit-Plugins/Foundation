@@ -1,8 +1,8 @@
 {
   "container.slimeling_inventory.name": "スライムリングのインベントリ",
-  "entity.bisquitspace.alien_villager": "宇宙の村人",
-  "entity.bisquitspace.astro_wolf": "アストロウルフ",
-  "entity.bisquitspace.slimeling": "スライムリング",
+  "entity.foundation.alien_villager": "宇宙の村人",
+  "entity.foundation.astro_wolf": "アストロウルフ",
+  "entity.foundation.slimeling": "スライムリング",
   "gui.message.breed.name": "繁殖",
   "gui.message.grow.name": "成長",
   "gui.message.heal.name": "回復",

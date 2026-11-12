@@ -1,7 +1,7 @@
 {
-  "container.bisquitspace.player_gear": "Space gear",
-  "key.bisquitspace.player_gear": "Open space gear inventory",
-  "key.categories.bisquitspace": "Bisquit Space",
-  "tab.bisquitspace.inventory": "Inventory",
-  "tab.bisquitspace.player_gear": "Space gear"
+  "container.foundation.player_gear": "Space gear",
+  "key.foundation.player_gear": "Open space gear inventory",
+  "key.categories.foundation": "Foundation",
+  "tab.foundation.inventory": "Inventory",
+  "tab.foundation.player_gear": "Space gear"
 }

@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "Could not find space station for your username, you need to travel there first!",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "Impossibile riconoscere la Stazione con ID: ID# - Esiste? Utilizzo: %s",
-  "commands.bisquitspace.ssuninvite.no_player": "Couldn't find player with username %s on your Space Station list!",
-  "gui.bisquitspace.station.add_success": "Hai aggiunto %s alla lista!",
-  "gui.bisquitspace.station.added": "Sei stato aggiunto alla lista dei giocatori abilitati alla stazione spaziale di %s !",
-  "gui.bisquitspace.station.allow_all_false": "Le tue stazioni spaziali non sono più aperte agli altri giocatori!",
-  "gui.bisquitspace.station.allow_all_true": "Le tue stazioni spaziali sono ora aperte a tutti i giocatori! (Usa /ssinvite -all per modificare)",
-  "gui.bisquitspace.station.change_success": "Il proprietario della Stazione Spaziale è stato cambiato da %s ad %s .",
-  "gui.bisquitspace.station.remove_success": "Hai rimosso %s dalla lista!"
+  "commands.foundation.ssinvite.not_found": "Could not find space station for your username, you need to travel there first!",
+  "commands.foundation.ssnewowner.wrong_usage": "Impossibile riconoscere la Stazione con ID: ID# - Esiste? Utilizzo: %s",
+  "commands.foundation.ssuninvite.no_player": "Couldn't find player with username %s on your Space Station list!",
+  "gui.foundation.station.add_success": "Hai aggiunto %s alla lista!",
+  "gui.foundation.station.added": "Sei stato aggiunto alla lista dei giocatori abilitati alla stazione spaziale di %s !",
+  "gui.foundation.station.allow_all_false": "Le tue stazioni spaziali non sono più aperte agli altri giocatori!",
+  "gui.foundation.station.allow_all_true": "Le tue stazioni spaziali sono ora aperte a tutti i giocatori! (Usa /ssinvite -all per modificare)",
+  "gui.foundation.station.change_success": "Il proprietario della Stazione Spaziale è stato cambiato da %s ad %s .",
+  "gui.foundation.station.remove_success": "Hai rimosso %s dalla lista!"
 }

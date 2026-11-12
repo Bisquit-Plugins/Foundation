@@ -1,5 +1,5 @@
 {
-  "config.bisquitspace.client.disableAmbientLightning": "Venus - Blitze deaktivieren",
-  "config.bisquitspace.client.disableVehicleCameraChanges": "Vivecraft - Third-Person und Zoom deaktivieren",
-  "config.bisquitspace.client.moreStars": "Mehr Sterne anzeigen"
+  "config.foundation.client.disableAmbientLightning": "Venus - Blitze deaktivieren",
+  "config.foundation.client.disableVehicleCameraChanges": "Vivecraft - Third-Person und Zoom deaktivieren",
+  "config.foundation.client.moreStars": "Mehr Sterne anzeigen"
 }

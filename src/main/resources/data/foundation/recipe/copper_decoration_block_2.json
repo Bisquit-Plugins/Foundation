@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:copper_decoration_block_2",
+    "count": 4
+  },
+  "pattern": [
+    "YY ",
+    "YY ",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/copper"
+    },
+    "Y": [
+      {
+        "item": "minecraft:andesite"
+      },
+      {
+        "item": "minecraft:diorite"
+      },
+      {
+        "item": "minecraft:granite"
+      },
+      {
+        "item": "minecraft:polished_andesite"
+      },
+      {
+        "item": "minecraft:polished_diorite"
+      },
+      {
+        "item": "minecraft:polished_granite"
+      },
+      {
+        "item": "minecraft:stone"
+      }
+    ]
+  }
+}

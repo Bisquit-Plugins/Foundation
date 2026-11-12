@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "foundation:block/asteroids/block_multi_model"
+    }
+  }
+}

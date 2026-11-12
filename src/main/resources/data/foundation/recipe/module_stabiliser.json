@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:module_stabiliser",
+    "count": 1
+  },
+  "pattern": [
+    " Z ",
+    "XYX",
+    "BCB"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "Y": {
+      "item": "foundation:module_base"
+    },
+    "Z": {
+      "item": "foundation:dolomite_crystal"
+    },
+    "C": {
+      "item": "foundation:unknow_crystal"
+    },
+    "B": {
+      "tag": "c:ingots/magnesium"
+    }
+  }
+}

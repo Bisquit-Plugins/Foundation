@@ -5,23 +5,23 @@ server gamemode creative
 server gamerule doDaylightCycle false
 server gamerule doMobSpawning false
 server time set 6000
-server execute in bisquitspace:moon run forceload add 0 0 31 31
+server execute in foundation:moon run forceload add 0 0 31 31
 wait 20
-server execute in bisquitspace:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone
-server execute in bisquitspace:moon run fill 0 151 0 31 170 31 minecraft:air
-server execute in bisquitspace:moon run tp @s 8.5 152 1.5 0 20
+server execute in foundation:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone
+server execute in foundation:moon run fill 0 151 0 31 170 31 minecraft:air
+server execute in foundation:moon run tp @s 8.5 152 1.5 0 20
 settle
 wait 30
 close
 chat clear
-server fill 1 151 8 4 153 8 bisquitspace:vacuum_glass
-server fill 6 151 8 6 153 10 bisquitspace:clear_vacuum_glass
-server fill 6 151 8 8 151 8 bisquitspace:clear_vacuum_glass
-server fill 10 152 8 14 152 8 bisquitspace:strong_vacuum_glass
-server fill 12 151 8 12 153 8 bisquitspace:strong_vacuum_glass
-server setblock 16 151 8 bisquitspace:tin_vacuum_glass
-server setblock 17 151 8 bisquitspace:tin_clear_vacuum_glass
-server setblock 18 151 8 bisquitspace:tin_strong_vacuum_glass
+server fill 1 151 8 4 153 8 foundation:vacuum_glass
+server fill 6 151 8 6 153 10 foundation:clear_vacuum_glass
+server fill 6 151 8 8 151 8 foundation:clear_vacuum_glass
+server fill 10 152 8 14 152 8 foundation:strong_vacuum_glass
+server fill 12 151 8 12 153 8 foundation:strong_vacuum_glass
+server setblock 16 151 8 foundation:tin_vacuum_glass
+server setblock 17 151 8 foundation:tin_clear_vacuum_glass
+server setblock 18 151 8 foundation:tin_strong_vacuum_glass
 wait 20
 shot glass
 server tp @s 8.5 156 14 180 40
@@ -30,13 +30,13 @@ shot glass_back
 server fill 0 151 5 31 160 12 minecraft:air
 server tp @s 8.5 152 1.5 0 30
 wait 5
-server setblock 4 151 7 bisquitspace:grating[liquid=water]
-server setblock 6 151 7 bisquitspace:grating[liquid=lava]
-server setblock 8 151 7 bisquitspace:grating
+server setblock 4 151 7 foundation:grating[liquid=water]
+server setblock 6 151 7 foundation:grating[liquid=lava]
+server setblock 8 151 7 foundation:grating
 server setblock 10 151 7 minecraft:torch
-server setblock 11 151 7 bisquitspace:unlit_torch
-server setblock 12 151 7 bisquitspace:glowstone_torch
-server setblock 14 151 7 bisquitspace:fallen_meteor
+server setblock 11 151 7 foundation:unlit_torch
+server setblock 12 151 7 foundation:glowstone_torch
+server setblock 14 151 7 foundation:fallen_meteor
 server time set 18000
 wait 20
 shot grating_torches_night
@@ -44,7 +44,7 @@ server time set 6000
 wait 10
 shot grating_torches
 server fill 0 151 5 31 160 12 minecraft:air
-server item replace entity @s weapon.mainhand with bisquitspace:communications_dish
+server item replace entity @s weapon.mainhand with foundation:communications_dish
 use 8 150 9 up
 wait 20
 server item replace entity @s weapon.mainhand with minecraft:air
@@ -55,20 +55,20 @@ server fill 0 151 5 31 170 14 minecraft:air
 server kill @e[type=item]
 server tp @s 8.5 151 3.5 0 30
 wait 5
-server item replace entity @s hotbar.0 with bisquitspace:mars_rover
-server item replace entity @s hotbar.1 with bisquitspace:flag
-server item replace entity @s hotbar.2 with bisquitspace:hydroponic_farm
-server item replace entity @s hotbar.3 with bisquitspace:modern_storage_module
-server item replace entity @s hotbar.4 with bisquitspace:plasma_sword
-server item replace entity @s hotbar.5 with bisquitspace:plasma_axe
-server item replace entity @s hotbar.6 with bisquitspace:plasma_pickaxe
-server item replace entity @s hotbar.7 with bisquitspace:jetpack
-server item replace entity @s hotbar.8 with bisquitspace:buggy
-server item replace entity @s hotbar.9 with bisquitspace:sensor_glasses
-server summon item 6.5 151.2 6.5 {Item:{id:"bisquitspace:mars_rover",count:1},PickupDelay:32767,Age:-32768}
-server summon item 8.5 151.2 6.5 {Item:{id:"bisquitspace:flag",count:1},PickupDelay:32767,Age:-32768}
-server summon item 10.5 151.2 6.5 {Item:{id:"bisquitspace:plasma_sword",count:1},PickupDelay:32767,Age:-32768}
-server summon item 12.5 151.2 6.5 {Item:{id:"bisquitspace:jetpack",count:1},PickupDelay:32767,Age:-32768}
+server item replace entity @s hotbar.0 with foundation:mars_rover
+server item replace entity @s hotbar.1 with foundation:flag
+server item replace entity @s hotbar.2 with foundation:hydroponic_farm
+server item replace entity @s hotbar.3 with foundation:modern_storage_module
+server item replace entity @s hotbar.4 with foundation:plasma_sword
+server item replace entity @s hotbar.5 with foundation:plasma_axe
+server item replace entity @s hotbar.6 with foundation:plasma_pickaxe
+server item replace entity @s hotbar.7 with foundation:jetpack
+server item replace entity @s hotbar.8 with foundation:buggy
+server item replace entity @s hotbar.9 with foundation:sensor_glasses
+server summon item 6.5 151.2 6.5 {Item:{id:"foundation:mars_rover",count:1},PickupDelay:32767,Age:-32768}
+server summon item 8.5 151.2 6.5 {Item:{id:"foundation:flag",count:1},PickupDelay:32767,Age:-32768}
+server summon item 10.5 151.2 6.5 {Item:{id:"foundation:plasma_sword",count:1},PickupDelay:32767,Age:-32768}
+server summon item 12.5 151.2 6.5 {Item:{id:"foundation:jetpack",count:1},PickupDelay:32767,Age:-32768}
 wait 20
 shot dropped
 open inventory
@@ -111,9 +111,9 @@ camera first
 select 9
 server kill @e[type=item]
 server gamemode survival
-server execute in bisquitspace:moon run tp @s 300.5 200 300.5
+server execute in foundation:moon run tp @s 300.5 200 300.5
 settle
-server execute in bisquitspace:moon run spreadplayers 300 300 0 5 false @s
+server execute in foundation:moon run spreadplayers 300 300 0 5 false @s
 wait 40
 hold key.forward 40
 wait 50
@@ -121,7 +121,7 @@ look 180 60
 wait 5
 shot footprints
 server gamemode creative
-server execute in bisquitspace:mars run spreadplayers 0 0 0 5 false @s
+server execute in foundation:mars run spreadplayers 0 0 0 5 false @s
 wait 20
 settle
 wait 40
@@ -130,14 +130,14 @@ wait 200
 look 0 0
 shot mars_dust
 server toggleduststorm
-server execute in bisquitspace:venus run spreadplayers 0 0 0 5 false @s
+server execute in foundation:venus run spreadplayers 0 0 0 5 false @s
 wait 20
 settle
 wait 40
 shot venus
 wait 200
 shot venus2
-server execute in bisquitspace:titan run spreadplayers 0 0 0 5 false @s
+server execute in foundation:titan run spreadplayers 0 0 0 5 false @s
 wait 20
 settle
 wait 40
@@ -145,7 +145,7 @@ server toggleduststorm
 wait 200
 shot titan_storm
 server toggleduststorm
-server execute in bisquitspace:proxima_b run spreadplayers 0 0 0 5 false @s
+server execute in foundation:proxima_b run spreadplayers 0 0 0 5 false @s
 wait 20
 settle
 wait 40

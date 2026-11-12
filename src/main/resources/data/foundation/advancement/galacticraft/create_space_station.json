@@ -1,0 +1,28 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.foundation.galacticraft.create_space_station.title"
+    },
+    "description": {
+      "translate": "advancement.foundation.galacticraft.create_space_station.description"
+    },
+    "icon": {
+      "id": "foundation:full_solar_panel"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "create_space_station": {
+      "trigger": "foundation:create_space_station"
+    }
+  },
+  "requirements": [
+    [
+      "create_space_station"
+    ]
+  ],
+  "parent": "foundation:galacticraft/moon"
+}

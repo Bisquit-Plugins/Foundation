@@ -1,0 +1,7 @@
+{
+  "type": "foundation:moon_village",
+  "biomes": "#foundation:has_structure/moon_village",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

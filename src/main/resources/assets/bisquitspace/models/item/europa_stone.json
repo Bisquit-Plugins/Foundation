@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:block/europa_stone",
-  "textures": {
-    "all": "bisquitspace:block/solarsystem/europa/europa_stone"
-  }
-}

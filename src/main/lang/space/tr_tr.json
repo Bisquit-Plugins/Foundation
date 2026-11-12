@@ -1,15 +1,15 @@
 {
-  "celestial_body.bisquitspace.asteroids": "Asteroit",
-  "celestial_body.bisquitspace.jupiter": "Jüpiter",
-  "celestial_body.bisquitspace.mars": "Mars",
-  "celestial_body.bisquitspace.mercury": "Merkür",
-  "celestial_body.bisquitspace.moon": "Ay",
-  "celestial_body.bisquitspace.neptune": "Neptün",
-  "celestial_body.bisquitspace.overworld": "Dünya",
-  "celestial_body.bisquitspace.overworld_station": "Dünya Uzay İstasyonu",
-  "celestial_body.bisquitspace.saturn": "Satürn",
-  "celestial_body.bisquitspace.sol_system": "Güneş Sistemi",
-  "celestial_body.bisquitspace.sun": "Yıldız",
-  "celestial_body.bisquitspace.uranus": "Uranüs",
-  "celestial_body.bisquitspace.venus": "Venüs"
+  "celestial_body.foundation.asteroids": "Asteroit",
+  "celestial_body.foundation.jupiter": "Jüpiter",
+  "celestial_body.foundation.mars": "Mars",
+  "celestial_body.foundation.mercury": "Merkür",
+  "celestial_body.foundation.moon": "Ay",
+  "celestial_body.foundation.neptune": "Neptün",
+  "celestial_body.foundation.overworld": "Dünya",
+  "celestial_body.foundation.overworld_station": "Dünya Uzay İstasyonu",
+  "celestial_body.foundation.saturn": "Satürn",
+  "celestial_body.foundation.sol_system": "Güneş Sistemi",
+  "celestial_body.foundation.sun": "Yıldız",
+  "celestial_body.foundation.uranus": "Uranüs",
+  "celestial_body.foundation.venus": "Venüs"
 }

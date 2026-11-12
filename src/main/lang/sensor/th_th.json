@@ -1,6 +1,6 @@
 {
-  "gui.bisquitspace.sensor.advanced": "โหมดแอดวานซ์",
-  "gui.bisquitspace.sensor.advanced_off": "ปิด",
-  "gui.bisquitspace.sensor.advanced_on": "เปิด",
-  "key.bisquitspace.sensor_toggle": "สลับโหมดแว่นเซนเซอร์"
+  "gui.foundation.sensor.advanced": "โหมดแอดวานซ์",
+  "gui.foundation.sensor.advanced_off": "ปิด",
+  "gui.foundation.sensor.advanced_on": "เปิด",
+  "key.foundation.sensor_toggle": "สลับโหมดแว่นเซนเซอร์"
 }

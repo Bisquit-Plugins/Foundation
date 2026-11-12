@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/europa_aluminum_ore",
+  "textures": {
+    "all": "foundation:block/solarsystem/europa/europa_aluminum_ore"
+  }
+}

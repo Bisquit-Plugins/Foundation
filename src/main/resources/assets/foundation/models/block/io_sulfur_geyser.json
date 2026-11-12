@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "foundation:block/solarsystem/io/io_grunt",
+    "down": "foundation:block/solarsystem/io/io_grunt",
+    "up": "foundation:block/solarsystem/io/io_sulfur_geyser",
+    "north": "foundation:block/solarsystem/io/io_grunt",
+    "east": "foundation:block/solarsystem/io/io_grunt",
+    "south": "foundation:block/solarsystem/io/io_grunt",
+    "west": "foundation:block/solarsystem/io/io_grunt"
+  }
+}

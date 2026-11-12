@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:item/fluid/helium_canister_0",
+  "textures": {
+    "layer0": "foundation:item/canisters/helium_canister_4"
+  }
+}

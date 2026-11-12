@@ -1,15 +1,15 @@
 {
-  "block.bisquitspace.proxima_b_ash_rock": "Roche Cendrée De Proxima B",
-  "block.bisquitspace.proxima_b_coal_ore": "Minerai De Charbon (Proxima B)",
-  "block.bisquitspace.proxima_b_copper_ore": "Minerai De Cuivre (Proxima B)",
-  "block.bisquitspace.proxima_b_diamond_ore": "Minerai De Diamant (Proxima B)",
-  "block.bisquitspace.proxima_b_gold_ore": "Minerai D'Or (Proxima B)",
-  "block.bisquitspace.proxima_b_ice_surface": "Surface Gelée De Proxima B",
-  "block.bisquitspace.proxima_b_log_1": "Bûche Brûlée de Proxima B",
-  "block.bisquitspace.proxima_b_log_2": "Bûche Congelée de Proxima B",
-  "block.bisquitspace.proxima_b_silicon_ore": "Minerai De Silicium (Proxima B)",
-  "block.bisquitspace.proxima_b_stone": "Roche De Proxima B",
-  "block.bisquitspace.proxima_b_subsurface": "Souterrain De Proxima B",
-  "block.bisquitspace.proxima_b_surface": "Surface De Proxima B",
-  "block.bisquitspace.proxima_b_tin_ore": "Minerai D'Étain (Proxima B)"
+  "block.foundation.proxima_b_ash_rock": "Roche Cendrée De Proxima B",
+  "block.foundation.proxima_b_coal_ore": "Minerai De Charbon (Proxima B)",
+  "block.foundation.proxima_b_copper_ore": "Minerai De Cuivre (Proxima B)",
+  "block.foundation.proxima_b_diamond_ore": "Minerai De Diamant (Proxima B)",
+  "block.foundation.proxima_b_gold_ore": "Minerai D'Or (Proxima B)",
+  "block.foundation.proxima_b_ice_surface": "Surface Gelée De Proxima B",
+  "block.foundation.proxima_b_log_1": "Bûche Brûlée de Proxima B",
+  "block.foundation.proxima_b_log_2": "Bûche Congelée de Proxima B",
+  "block.foundation.proxima_b_silicon_ore": "Minerai De Silicium (Proxima B)",
+  "block.foundation.proxima_b_stone": "Roche De Proxima B",
+  "block.foundation.proxima_b_subsurface": "Souterrain De Proxima B",
+  "block.foundation.proxima_b_surface": "Surface De Proxima B",
+  "block.foundation.proxima_b_tin_ore": "Minerai D'Étain (Proxima B)"
 }

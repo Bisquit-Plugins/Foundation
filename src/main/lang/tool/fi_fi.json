@@ -1,6 +1,6 @@
 {
-  "tool.bisquitspace.gui.frequency_module.desc.0": "Can receive weak sound ##NEEDS TRANSLATE##",
-  "tool.bisquitspace.gui.frequency_module.desc.1": "waves and distant signals ##NEEDS TRANSLATE##",
-  "tool.bisquitspace.gui.infinite_item.desc": "Infinite ##NEEDS TRANSLATE##",
-  "tool.bisquitspace.gui.tracking.message": "Tracking activated. Now I'll need to right-click this on a Telemetry Unit to complete the link. ##NEEDS TRANSLATE##"
+  "tool.foundation.gui.frequency_module.desc.0": "Can receive weak sound ##NEEDS TRANSLATE##",
+  "tool.foundation.gui.frequency_module.desc.1": "waves and distant signals ##NEEDS TRANSLATE##",
+  "tool.foundation.gui.infinite_item.desc": "Infinite ##NEEDS TRANSLATE##",
+  "tool.foundation.gui.tracking.message": "Tracking activated. Now I'll need to right-click this on a Telemetry Unit to complete the link. ##NEEDS TRANSLATE##"
 }

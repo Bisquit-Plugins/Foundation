@@ -1,0 +1,36 @@
+{
+  "type": "foundation:compressing_shapeless",
+  "ingredients": [
+    {
+      "item": "foundation:meteoric_iron_fragments"
+    },
+    {
+      "item": "foundation:meteoric_iron_fragments"
+    },
+    {
+      "item": "foundation:meteoric_iron_fragments"
+    },
+    {
+      "item": "foundation:meteoric_iron_fragments"
+    },
+    {
+      "item": "foundation:meteoric_iron_fragments"
+    },
+    {
+      "item": "foundation:meteoric_iron_fragments"
+    },
+    {
+      "item": "foundation:meteoric_iron_fragments"
+    },
+    {
+      "item": "foundation:meteoric_iron_fragments"
+    },
+    {
+      "item": "foundation:meteoric_iron_fragments"
+    }
+  ],
+  "result": {
+    "id": "foundation:meteoric_iron_ingot",
+    "count": 1
+  }
+}

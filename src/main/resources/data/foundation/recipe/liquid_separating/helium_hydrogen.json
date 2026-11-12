@@ -1,0 +1,15 @@
+{
+  "type": "foundation:liquid_separating",
+  "input": {
+    "id": "foundation:helium_hydrogen",
+    "amount": 10
+  },
+  "first": {
+    "id": "foundation:helium_3",
+    "amount": 2
+  },
+  "second": {
+    "id": "foundation:hydrogen",
+    "amount": 8
+  }
+}

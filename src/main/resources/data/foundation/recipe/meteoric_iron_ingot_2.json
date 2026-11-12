@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "foundation:meteoric_iron_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:raw_meteoric_iron"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

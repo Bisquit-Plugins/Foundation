@@ -1,0 +1,31 @@
+{
+  "kind": "station",
+  "parent": "foundation:venus",
+  "orbit": {
+    "distance": 5.5,
+    "period": 20.0
+  },
+  "size": 0.2667,
+  "icon": "foundation:textures/gui/celestialbodies/space_station.png",
+  "destination": {
+    "dimension": "foundation:venus_station",
+    "tier": 1,
+    "exit_height": 1000,
+    "fuel_usage": 0.5,
+    "gravity": 0.15,
+    "arrow_gravity": 0.1,
+    "fall_damage": 0.4,
+    "day_length": 24000,
+    "temperature": 0.8,
+    "thermal_swing": 0.5,
+    "solar_energy": 2.0,
+    "radiation": false,
+    "meteor_frequency": 0.0,
+    "atmosphere": {
+      "breathable": false,
+      "pressure": 0.0,
+      "wind": 0.4,
+      "sound_volume": 0.05
+    }
+  }
+}

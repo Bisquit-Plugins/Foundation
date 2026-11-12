@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "minecraft:cobblestone",
+    "count": 2
+  },
+  "ingredients": [
+    {
+      "item": "foundation:asteroid_rock_1"
+    },
+    {
+      "item": "foundation:asteroid_rock_2"
+    }
+  ]
+}

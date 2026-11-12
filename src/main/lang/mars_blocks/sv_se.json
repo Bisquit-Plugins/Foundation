@@ -1,14 +1,14 @@
 {
-  "block.bisquitspace.mars_cavernous_vine": "Grottnässlor",
-  "block.bisquitspace.mars_creeper_egg": "Smygarägg",
-  "block.bisquitspace.tier_2_treasure_chest": "Marsiansk skattkista",
-  "block.bisquitspace.red_slimeling_egg": "Rött slemvarelseägg",
-  "block.bisquitspace.blue_slimeling_egg": "Blått slemvarelseägg",
-  "block.bisquitspace.yellow_slimeling_egg": "Gult slemvarelseägg",
-  "block.bisquitspace.terraformer": "Terraformare",
-  "block.bisquitspace.cryogenic_chamber": "Kryogenisk kammare",
-  "block.bisquitspace.launch_controller": "Raketfjärrstyrare",
-  "block.bisquitspace.gas_liquefier": "Gaskyl",
-  "block.bisquitspace.methane_synthesizer": "Metanframställare",
-  "block.bisquitspace.water_electrolyzer": "Vattenelektrolys"
+  "block.foundation.mars_cavernous_vine": "Grottnässlor",
+  "block.foundation.mars_creeper_egg": "Smygarägg",
+  "block.foundation.tier_2_treasure_chest": "Marsiansk skattkista",
+  "block.foundation.red_slimeling_egg": "Rött slemvarelseägg",
+  "block.foundation.blue_slimeling_egg": "Blått slemvarelseägg",
+  "block.foundation.yellow_slimeling_egg": "Gult slemvarelseägg",
+  "block.foundation.terraformer": "Terraformare",
+  "block.foundation.cryogenic_chamber": "Kryogenisk kammare",
+  "block.foundation.launch_controller": "Raketfjärrstyrare",
+  "block.foundation.gas_liquefier": "Gaskyl",
+  "block.foundation.methane_synthesizer": "Metanframställare",
+  "block.foundation.water_electrolyzer": "Vattenelektrolys"
 }

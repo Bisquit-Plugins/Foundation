@@ -60,19 +60,19 @@ def inventory():
                 name = cls.removeprefix('WorldProvider').removesuffix('_WE').lower()
                 name = {'overworldorbit': 'overworld_station', 'mars_we': 'mars', 'marsss': 'mars_station',
                         'venusss': 'venus_station', 'kuiperbelt': 'kuiper_belt'}.get(name, name)
-                resource = ROOT / 'src/main/resources/data/bisquitspace/dimension' / (name + '.json')
+                resource = ROOT / 'src/main/resources/data/foundation/dimension' / (name + '.json')
                 found['dimension'][cls] = {'source': source, 'candidates': [str(resource.relative_to(ROOT))] if resource.exists() else []}
 
-    sounds = json.loads((ROOT / 'src/main/resources/assets/bisquitspace/sounds.json').read_text())
+    sounds = json.loads((ROOT / 'src/main/resources/assets/foundation/sounds.json').read_text())
     for folder in ('Galacticraft-Legacy/src/main/resources/assets', 'GalaxySpace/src/main/resources/assets', 'AsmodeusCore-src/assets'):
         for path in (recipes.REFERENCE / folder).glob('*/sounds.json'):
             for id in json.loads(path.read_text()):
                 found['sound'][path.parent.name + ':' + id] = {'source': str(path.relative_to(recipes.REFERENCE)),
-                    'candidates': ['src/main/resources/assets/bisquitspace/sounds.json'] if id in sounds else []}
+                    'candidates': ['src/main/resources/assets/foundation/sounds.json'] if id in sounds else []}
     for folder in ('Galacticraft-Legacy/src/main/resources/assets', 'GalaxySpace/src/main/resources/assets', 'AsmodeusCore-src/assets'):
         for path in (recipes.REFERENCE / folder).glob('*/advancements/**/*.json'):
             name = str(path).split('/advancements/', 1)[1]
-            candidates = [str(p.relative_to(ROOT)) for p in (ROOT / 'src/main/resources/data/bisquitspace/advancement').rglob(Path(name).name)]
+            candidates = [str(p.relative_to(ROOT)) for p in (ROOT / 'src/main/resources/data/foundation/advancement').rglob(Path(name).name)]
             found['advancement'][path.parts[path.parts.index('advancements') - 1] + ':' + name.removesuffix('.json')] = {
                 'source': str(path.relative_to(recipes.REFERENCE)), 'candidates': candidates}
     return {kind: [{'old': name, **entry} for name, entry in sorted(values.items())] for kind, values in sorted(found.items())}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "foundation:block/tauceti_f_fire_coral"
+    },
+    "waterlogged=true": {
+      "model": "foundation:block/tauceti_f_fire_coral"
+    }
+  }
+}

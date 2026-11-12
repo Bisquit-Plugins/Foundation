@@ -1,0 +1,33 @@
+{
+  "kind": "moon",
+  "parent": "foundation:neptune",
+  "orbit": {
+    "distance": 25.0,
+    "period": -200.0,
+    "phase": 3.1416
+  },
+  "size": 0.0017,
+  "icon": "foundation:textures/gui/celestialbodies/sol/moons/triton.png",
+  "ring_color": "#0066E6",
+  "destination": {
+    "dimension": "foundation:triton",
+    "tier": 6,
+    "exit_height": 1000,
+    "fuel_usage": 0.8,
+    "gravity": 0.2625,
+    "arrow_gravity": 0.1,
+    "fall_damage": 0.16,
+    "day_length": 145200,
+    "temperature": -7.9,
+    "thermal_swing": 0.001,
+    "solar_energy": 0.0,
+    "radiation": true,
+    "meteor_frequency": 3.0,
+    "atmosphere": {
+      "breathable": false,
+      "pressure": 0.0,
+      "wind": 0.0,
+      "sound_volume": 0.0
+    }
+  }
+}

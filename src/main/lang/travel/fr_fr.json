@@ -1,12 +1,12 @@
 {
-  "entity.bisquitspace.entry_pod": "Sas d'entrée",
-  "entity.bisquitspace.lander": "Atterrisseur spatial",
-  "entity.bisquitspace.landing_balloons": "Ballons d'atterissage",
-  "entity.bisquitspace.parachest": "Coffre parachuté",
-  "entity.bisquitspace.venus_entry_pod": "Sas d'entrée de Vénus",
-  "gui.bisquitspace.lander.velocity": "Vitesse d'entrée",
-  "gui.bisquitspace.lander.velocity_unit": "m/s",
-  "gui.bisquitspace.lander.warning": "ALERTE!",
-  "gui.bisquitspace.lander.warning2": "Tenir \"",
-  "gui.bisquitspace.lander.warning3": "\" ralentir!"
+  "entity.foundation.entry_pod": "Sas d'entrée",
+  "entity.foundation.lander": "Atterrisseur spatial",
+  "entity.foundation.landing_balloons": "Ballons d'atterissage",
+  "entity.foundation.parachest": "Coffre parachuté",
+  "entity.foundation.venus_entry_pod": "Sas d'entrée de Vénus",
+  "gui.foundation.lander.velocity": "Vitesse d'entrée",
+  "gui.foundation.lander.velocity_unit": "m/s",
+  "gui.foundation.lander.warning": "ALERTE!",
+  "gui.foundation.lander.warning2": "Tenir \"",
+  "gui.foundation.lander.warning3": "\" ralentir!"
 }

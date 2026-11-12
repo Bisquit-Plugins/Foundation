@@ -1,6 +1,6 @@
 {
-  "gui.bisquitspace.sensor.advanced": "Geavanceerd",
-  "gui.bisquitspace.sensor.advanced_off": "UIT",
-  "gui.bisquitspace.sensor.advanced_on": "AAN",
-  "key.bisquitspace.sensor_toggle": "Verander sensorbril instelling"
+  "gui.foundation.sensor.advanced": "Geavanceerd",
+  "gui.foundation.sensor.advanced_off": "UIT",
+  "gui.foundation.sensor.advanced_on": "AAN",
+  "key.foundation.sensor_toggle": "Verander sensorbril instelling"
 }

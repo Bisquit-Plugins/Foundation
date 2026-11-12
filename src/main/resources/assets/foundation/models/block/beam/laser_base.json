@@ -1,0 +1,20 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/laser.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "visibility": {
+    "baseCube": false,
+    "baseConnector0": true,
+    "baseConnector1": true,
+    "phalange": false,
+    "phalangeAxle": false,
+    "turretLeft": false,
+    "turretRight": false,
+    "turretLeft_off": false,
+    "turretRight_off": false
+  },
+  "textures": {
+    "particle": "foundation:block/laser"
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "entity.bisquitspace.evolved_creeper": "Rymdsmygare",
-  "entity.bisquitspace.evolved_skeleton": "Rymdskelett",
-  "entity.bisquitspace.evolved_spider": "Rymdspindel",
-  "entity.bisquitspace.evolved_zombie": "Rymdzombie",
-  "entity.bisquitspace.sludgeling": "Sörjigel"
+  "entity.foundation.evolved_creeper": "Rymdsmygare",
+  "entity.foundation.evolved_skeleton": "Rymdskelett",
+  "entity.foundation.evolved_spider": "Rymdspindel",
+  "entity.foundation.evolved_zombie": "Rymdzombie",
+  "entity.foundation.sludgeling": "Sörjigel"
 }

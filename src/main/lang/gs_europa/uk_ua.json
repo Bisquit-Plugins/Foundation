@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.europa_grunt": "Поверхневий Лід Європи",
-  "block.bisquitspace.europa_stone": "Камінь Європи",
-  "block.bisquitspace.europa_brown_ice": "Бурий Лід Європи",
-  "block.bisquitspace.europa_emerald_ore": "Смарагдова Руда",
-  "block.bisquitspace.europa_silicon_ore": "Кремнієва Руда",
-  "block.bisquitspace.europa_aluminum_ore": "Алюмінієва Руда",
-  "block.bisquitspace.europa_geyser": "Гейзер Європи",
-  "block.bisquitspace.europa_uwgeyser": "Гейзер Європи"
+  "block.foundation.europa_grunt": "Поверхневий Лід Європи",
+  "block.foundation.europa_stone": "Камінь Європи",
+  "block.foundation.europa_brown_ice": "Бурий Лід Європи",
+  "block.foundation.europa_emerald_ore": "Смарагдова Руда",
+  "block.foundation.europa_silicon_ore": "Кремнієва Руда",
+  "block.foundation.europa_aluminum_ore": "Алюмінієва Руда",
+  "block.foundation.europa_geyser": "Гейзер Європи",
+  "block.foundation.europa_uwgeyser": "Гейзер Європи"
 }

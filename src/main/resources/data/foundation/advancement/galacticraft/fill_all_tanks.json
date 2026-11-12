@@ -1,0 +1,76 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.foundation.galacticraft.fill_all_tanks.title"
+    },
+    "description": {
+      "translate": "advancement.foundation.galacticraft.fill_all_tanks.description"
+    },
+    "icon": {
+      "id": "foundation:heavy_oxygen_tank"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "small_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "foundation:light_oxygen_tank",
+            "predicates": {
+              "minecraft:damage": {
+                "damage": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "medium_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "foundation:medium_oxygen_tank",
+            "predicates": {
+              "minecraft:damage": {
+                "damage": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "heavy_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "foundation:heavy_oxygen_tank",
+            "predicates": {
+              "minecraft:damage": {
+                "damage": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "small_tank"
+    ],
+    [
+      "medium_tank"
+    ],
+    [
+      "heavy_tank"
+    ]
+  ],
+  "parent": "foundation:galacticraft/fill_tank"
+}

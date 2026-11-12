@@ -1,0 +1,7 @@
+{
+  "parent": "block/tinted_cross",
+  "textures": {
+    "cross": "foundation:block/barnardssystem/barnarda_c/tallgrass_dark"
+  },
+  "render_type": "minecraft:cutout"
+}

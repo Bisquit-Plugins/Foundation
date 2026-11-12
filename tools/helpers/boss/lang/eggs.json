@@ -1,7 +1,7 @@
 {
-  "entity.evolved_skeleton_boss.name": "item.bisquitspace.evolved_skeleton_boss_spawn_egg",
-  "entity.creeper_boss.name": "item.bisquitspace.evolved_creeper_boss_spawn_egg",
-  "entity.spider_queen.name": "item.bisquitspace.spider_queen_spawn_egg",
-  "entity.evolved_boss_blaze.name": "item.bisquitspace.blaze_boss_spawn_egg",
-  "entity.evolved_boss_ghast.name": "item.bisquitspace.ghast_boss_spawn_egg"
+  "entity.evolved_skeleton_boss.name": "item.foundation.evolved_skeleton_boss_spawn_egg",
+  "entity.creeper_boss.name": "item.foundation.evolved_creeper_boss_spawn_egg",
+  "entity.spider_queen.name": "item.foundation.spider_queen_spawn_egg",
+  "entity.evolved_boss_blaze.name": "item.foundation.blaze_boss_spawn_egg",
+  "entity.evolved_boss_ghast.name": "item.foundation.ghast_boss_spawn_egg"
 }

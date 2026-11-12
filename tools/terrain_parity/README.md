@@ -33,7 +33,7 @@ source files have SHA-256 hashes in `old-provenance.json`.
 
 The old layout uses the registered biome ordering, the original GenLayer methods
 and the final Voronoi zoom. Labels supplied to the old sampler normalize old biome
-entries to Bisquit Space ids, including anonymous World Engine entries.
+entries to Foundation ids, including anonymous World Engine entries.
 Mars is `WorldProviderMars_WE`: `SolarSystemBodies` registers it when
 `enableWorldEngine` and `enableMarsWorldEngine` are true, both old defaults.
 
@@ -45,7 +45,7 @@ constructor argument. Noise/terrain method bodies are otherwise unchanged.
 
 The new sampler is `TerrainParity`, called by the registered
 `WorldEngineGameTests.exportTerrainParity` game test. With no
-`bisquitspace.terrainParity` property it does no work. With that property it writes
+`foundation.terrainParity` property it does no work. With that property it writes
 CSV using `PlanetTerrain`, `TerrainShape.filler`, `TerrainGenerator.shape` and
 `AsteroidTerrain.centers` directly. It never requests server chunk generation.
 The server only supplies decoded registries and block states.
@@ -53,11 +53,11 @@ The server only supplies decoded registries and block states.
 For a new-only export:
 
 ```sh
-JAVA_TOOL_OPTIONS="-Dbisquitspace.terrainParity=$PWD/build/terrain_parity/new-after.csv" tools/gradle.sh runGameTestServer
+JAVA_TOOL_OPTIONS="-Dfoundation.terrainParity=$PWD/build/terrain_parity/new-after.csv" tools/gradle.sh runGameTestServer
 python3 tools/terrain_parity/compare.py --skip-old --skip-new
 ```
 
-`bisquitspace.terrainParity.bodies` is an optional comma-separated body filter.
+`foundation.terrainParity.bodies` is an optional comma-separated body filter.
 The old executable also accepts an optional file of arbitrary `x,z` columns:
 
 ```sh

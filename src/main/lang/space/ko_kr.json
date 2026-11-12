@@ -1,15 +1,15 @@
 {
-  "celestial_body.bisquitspace.asteroids": "소행성대",
-  "celestial_body.bisquitspace.jupiter": "목성",
-  "celestial_body.bisquitspace.mars": "화성",
-  "celestial_body.bisquitspace.mercury": "수성",
-  "celestial_body.bisquitspace.moon": "달",
-  "celestial_body.bisquitspace.neptune": "해왕성",
-  "celestial_body.bisquitspace.overworld": "오버월드 (지구)",
-  "celestial_body.bisquitspace.overworld_station": "오버월드 우주정거장",
-  "celestial_body.bisquitspace.saturn": "토성",
-  "celestial_body.bisquitspace.sol_system": "Sol (우리태양계)",
-  "celestial_body.bisquitspace.sun": "Sol (우리 해)",
-  "celestial_body.bisquitspace.uranus": "천왕성",
-  "celestial_body.bisquitspace.venus": "금성"
+  "celestial_body.foundation.asteroids": "소행성대",
+  "celestial_body.foundation.jupiter": "목성",
+  "celestial_body.foundation.mars": "화성",
+  "celestial_body.foundation.mercury": "수성",
+  "celestial_body.foundation.moon": "달",
+  "celestial_body.foundation.neptune": "해왕성",
+  "celestial_body.foundation.overworld": "오버월드 (지구)",
+  "celestial_body.foundation.overworld_station": "오버월드 우주정거장",
+  "celestial_body.foundation.saturn": "토성",
+  "celestial_body.foundation.sol_system": "Sol (우리태양계)",
+  "celestial_body.foundation.sun": "Sol (우리 해)",
+  "celestial_body.foundation.uranus": "천왕성",
+  "celestial_body.foundation.venus": "금성"
 }

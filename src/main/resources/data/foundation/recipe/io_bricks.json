@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:io_bricks",
+    "count": 8
+  },
+  "pattern": [
+    "XXX",
+    "XYX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:io_dungeon_bricks"
+    },
+    "Y": {
+      "item": "minecraft:lava_bucket"
+    }
+  }
+}

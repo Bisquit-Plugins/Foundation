@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "foundation:block/asteroids/ore_ilmenite_asteroids_model"
+    }
+  }
+}

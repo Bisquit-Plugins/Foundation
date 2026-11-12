@@ -46,7 +46,7 @@ GROUPS = {
 
 def world(name):
     images, night, below, ground = WORLDS[name]
-    dimension = f"minecraft:{name}" if name == "overworld" else f"bisquitspace:{name}"
+    dimension = f"minecraft:{name}" if name == "overworld" else f"foundation:{name}"
     enter = f"station {name.removesuffix('_station')}" if name.endswith("_station") else f"server execute in {dimension} run tp @s 8 200 8 0 0"
     lines = [
         "server weather clear",

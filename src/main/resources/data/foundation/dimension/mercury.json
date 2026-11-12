@@ -1,0 +1,11 @@
+{
+  "type": "foundation:mercury",
+  "generator": {
+    "type": "foundation:surface_terrain",
+    "terrain": "foundation:mercury",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "foundation:mercury"
+    }
+  }
+}

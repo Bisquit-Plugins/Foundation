@@ -14,7 +14,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "build/terrain_parity"
-DATA = ROOT / "src/main/resources/data/bisquitspace/bisquitspace"
+DATA = ROOT / "src/main/resources/data/foundation/foundation"
 SEED = 20261111
 JDK = Path(os.environ.get("JAVA_HOME_21", "/Users/yolki/Library/Java/JavaVirtualMachines/temurin-21.0.11/Contents/Home"))
 
@@ -42,8 +42,8 @@ def run_old(selected):
 def run_new(selected, destination):
     env = os.environ.copy()
     env["JAVA_TOOL_OPTIONS"] = (env.get("JAVA_TOOL_OPTIONS", "") +
-        " -Dbisquitspace.terrainParity=" + str(destination.resolve()) +
-        " -Dbisquitspace.terrainParity.bodies=" + ",".join(selected))
+        " -Dfoundation.terrainParity=" + str(destination.resolve()) +
+        " -Dfoundation.terrainParity.bodies=" + ",".join(selected))
     log = BUILD / "new-run.log"
     # Data generation supplies the tags, recipes and damage types required by the game-test world.
     for task in ("runData", "runGameTestServer"):
@@ -159,7 +159,7 @@ def write_manifest(result, new_csv, record_body=None):
     document = {"seed":SEED, "places":[[0,0],[10000,-7000],[-30000,45000]], "area_blocks":[256,256], "sample_step":4,
         "surface_columns_per_body":12288, "asteroid_chunks_per_field":4096,
         "height_stage":"Primary before/after numbers measure bare stone height. after.terrain also compares highest solid, stone height and top fluid after seas and craters. Surface painting, caves, caverns, structures and decoration are excluded.",
-        "biome_labels":"Old provider biome entries are normalized to the corresponding Bisquit Space biome ids; anonymous WE_BaseBiome entries use their declared order.",
+        "biome_labels":"Old provider biome entries are normalized to the corresponding Foundation biome ids; anonymous WE_BaseBiome entries use their declared order.",
         "different_noise_bodies":[], "before_source_commit":"7c6ee4b",
         "before_csv_sha256":hashlib.sha256((BUILD / "new-before.csv").read_bytes()).hexdigest() if (BUILD / "new-before.csv").exists() else existing.get("before_csv_sha256"),
         "after_csv_sha256":hashlib.sha256(new_csv.read_bytes()).hexdigest(),

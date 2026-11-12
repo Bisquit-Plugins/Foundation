@@ -1,8 +1,0 @@
-{
-  "parent": "bisquitspace:block/ceres_io_dungeon_bricks",
-  "textures": {
-    "side": "bisquitspace:block/solarsystem/io/io_bricks",
-    "overlay": "bisquitspace:block/solarsystem/io/io_bricks_layer"
-  },
-  "render_type": "minecraft:cutout"
-}

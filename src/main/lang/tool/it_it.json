@@ -1,6 +1,6 @@
 {
-  "tool.bisquitspace.gui.frequency_module.desc.0": "Può ricevere basse frequenze",
-  "tool.bisquitspace.gui.frequency_module.desc.1": "onde e segnali distanti",
-  "tool.bisquitspace.gui.infinite_item.desc": "Infinito",
-  "tool.bisquitspace.gui.tracking.message": "Tracking activated. Now I'll need to right-click this on a Telemetry Unit to complete the link."
+  "tool.foundation.gui.frequency_module.desc.0": "Può ricevere basse frequenze",
+  "tool.foundation.gui.frequency_module.desc.1": "onde e segnali distanti",
+  "tool.foundation.gui.infinite_item.desc": "Infinito",
+  "tool.foundation.gui.tracking.message": "Tracking activated. Now I'll need to right-click this on a Telemetry Unit to complete the link."
 }

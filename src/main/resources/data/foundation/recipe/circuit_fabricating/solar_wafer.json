@@ -1,0 +1,24 @@
+{
+  "type": "foundation:circuit_fabricating",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "tag": "foundation:item_silicon"
+    },
+    {
+      "tag": "foundation:item_silicon"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    }
+  ],
+  "result": {
+    "id": "foundation:solar_wafer",
+    "count": 9
+  }
+}

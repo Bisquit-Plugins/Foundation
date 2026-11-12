@@ -1,5 +1,0 @@
-{
-  "loader": "neoforge:obj",
-  "model": "bisquitspace:models/obj/block/receiver.obj",
-  "flip_v": true
-}

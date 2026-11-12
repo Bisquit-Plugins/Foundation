@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Copies 1.12 model JSON files into assets/bisquitspace/models, rewriting texture and parent references.
+"""Copies 1.12 model JSON files into assets/foundation/models, rewriting texture and parent references.
 
 usage: convert_model.py <source.json> <models-relative target, e.g. block/tin_ore> [more pairs...]
 
 Texture references go through tools/asset_map.json. Parents in an old mod namespace are rewritten to
-bisquitspace:<same path>; convert the parent too if it is not a vanilla model."""
+foundation:<same path>; convert the parent too if it is not a vanilla model."""
 import json
 import sys
 from pathlib import Path

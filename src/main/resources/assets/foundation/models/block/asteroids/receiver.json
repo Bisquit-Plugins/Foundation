@@ -1,0 +1,5 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/block/receiver.obj",
+  "flip_v": true
+}

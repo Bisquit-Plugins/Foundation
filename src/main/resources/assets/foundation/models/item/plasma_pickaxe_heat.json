@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:item/plasma_pickaxe",
+  "textures": {
+    "layer0": "foundation:item/tools/plasma_pickaxe_heat"
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.phobos_regolite": "フォボスのレゴリス",
-  "block.bisquitspace.phobos_stone": "フォボスの石",
-  "block.bisquitspace.phobos_iron_ore": "鉄鉱石",
-  "block.bisquitspace.phobos_meteoriciron_ore": "流星鉄鉱石",
-  "block.bisquitspace.phobos_nickel_ore": "ニッケル鉱石",
-  "block.bisquitspace.phobos_desh_ore": "デッシュ鉱石"
+  "block.foundation.phobos_regolite": "フォボスのレゴリス",
+  "block.foundation.phobos_stone": "フォボスの石",
+  "block.foundation.phobos_iron_ore": "鉄鉱石",
+  "block.foundation.phobos_meteoriciron_ore": "流星鉄鉱石",
+  "block.foundation.phobos_nickel_ore": "ニッケル鉱石",
+  "block.foundation.phobos_desh_ore": "デッシュ鉱石"
 }

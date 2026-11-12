@@ -1,0 +1,41 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "sky_color": 12093014,
+    "fog_color": 13806209,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "foundation:mars_ice",
+      "foundation:mars_regolith_blob",
+      "foundation:mars_desh_ore",
+      "foundation:mars_copper_ore",
+      "foundation:mars_tin_ore",
+      "foundation:mars_iron_ore",
+      "foundation:mars_diamond_ore",
+      "foundation:mars_gold_ore",
+      "foundation:mars_coal_ore",
+      "foundation:mars_redstone_ore",
+      "foundation:mars_silicon_ore",
+      "foundation:mars_aluminum_ore"
+    ],
+    [],
+    [],
+    [
+      "foundation:mars_high_plains_eggs"
+    ]
+  ]
+}

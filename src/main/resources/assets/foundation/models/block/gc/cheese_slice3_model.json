@@ -1,0 +1,45 @@
+{
+  "textures": {
+    "particle": "foundation:block/cheese_2",
+    "bottom": "foundation:block/cheese_1",
+    "top": "foundation:block/cheese_1",
+    "side": "foundation:block/cheese_2",
+    "inside": "foundation:block/cheese_3"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        8,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#inside"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

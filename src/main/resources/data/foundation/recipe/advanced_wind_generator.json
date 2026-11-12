@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:advanced_wind_generator",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "MYM",
+    "CZC"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:ingots/lead"
+    },
+    "Y": {
+      "item": "foundation:desh_stick"
+    },
+    "M": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "Z": {
+      "item": "foundation:advanced_machine_frame"
+    },
+    "C": {
+      "tag": "c:plates/desh"
+    }
+  }
+}

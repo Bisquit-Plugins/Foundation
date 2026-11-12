@@ -1,6 +1,6 @@
 {
-  "boss.bisquitspace.room_abandoned": "Boss despawned, don't leave the boss room while fighting! Re-enter room to respawn boss. ##NEEDS TRANSLATE##",
-  "entity.bisquitspace.evolved_creeper_boss": "Evolved Creeper Boss ##NEEDS TRANSLATE##",
-  "entity.bisquitspace.evolved_skeleton_boss": "Evolved Skeleton Boss",
-  "entity.bisquitspace.tnt_projectile": "Projectile TNT"
+  "boss.foundation.room_abandoned": "Boss despawned, don't leave the boss room while fighting! Re-enter room to respawn boss. ##NEEDS TRANSLATE##",
+  "entity.foundation.evolved_creeper_boss": "Evolved Creeper Boss ##NEEDS TRANSLATE##",
+  "entity.foundation.evolved_skeleton_boss": "Evolved Skeleton Boss",
+  "entity.foundation.tnt_projectile": "Projectile TNT"
 }

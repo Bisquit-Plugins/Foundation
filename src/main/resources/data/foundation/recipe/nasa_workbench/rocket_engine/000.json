@@ -1,0 +1,80 @@
+{
+  "type": "foundation:nasa_workbench",
+  "page": "foundation:rocket_engine",
+  "ingredients": {
+    "1": {
+      "item": "foundation:tier_3_heavy_duty_plate"
+    },
+    "2": {
+      "item": "foundation:fluid_pipe"
+    },
+    "3": {
+      "item": "foundation:tier_3_heavy_duty_plate"
+    },
+    "4": {
+      "item": "foundation:fluid_pipe"
+    },
+    "5": {
+      "item": "foundation:tier_3_heavy_duty_plate"
+    },
+    "6": {
+      "item": "foundation:tier_3_heavy_duty_plate"
+    },
+    "7": {
+      "item": "foundation:tier_3_heavy_duty_plate"
+    },
+    "8": {
+      "type": "neoforge:components",
+      "items": "foundation:fuel_canister",
+      "components": {
+        "foundation:canister_contents": {
+          "id": "foundation:fuel",
+          "amount": 1000
+        }
+      },
+      "strict": false
+    },
+    "9": {
+      "type": "neoforge:components",
+      "items": "foundation:fuel_canister",
+      "components": {
+        "foundation:canister_contents": {
+          "id": "foundation:fuel",
+          "amount": 1000
+        }
+      },
+      "strict": false
+    },
+    "10": {
+      "item": "foundation:tier_3_heavy_duty_plate"
+    },
+    "11": {
+      "item": "foundation:tier_3_heavy_duty_plate"
+    },
+    "12": {
+      "item": "foundation:rocket_booster_tier_3"
+    },
+    "13": {
+      "item": "foundation:fluid_pipe"
+    },
+    "14": {
+      "item": "foundation:tier_3_rocket_engine"
+    },
+    "15": {
+      "item": "foundation:fluid_pipe"
+    },
+    "16": {
+      "item": "foundation:rocket_booster_tier_3"
+    },
+    "17": {
+      "item": "foundation:rocket_booster_tier_3"
+    },
+    "18": {
+      "item": "foundation:rocket_booster_tier_3"
+    }
+  },
+  "result": {
+    "id": "foundation:rocket_engine_tier_3",
+    "count": 1
+  }
+}

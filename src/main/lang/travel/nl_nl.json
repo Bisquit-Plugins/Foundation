@@ -1,11 +1,11 @@
 {
-  "entity.bisquitspace.entry_pod": "Astroïde Lander",
-  "entity.bisquitspace.lander": "Ruimte Lander",
-  "entity.bisquitspace.landing_balloons": "Landing Balonnen",
-  "entity.bisquitspace.parachest": "Parachute-kist",
-  "gui.bisquitspace.lander.velocity": "Binnenkomst Snelheid",
-  "gui.bisquitspace.lander.velocity_unit": "m/s",
-  "gui.bisquitspace.lander.warning": "WAARSCHUWING!",
-  "gui.bisquitspace.lander.warning2": "Houd \"",
-  "gui.bisquitspace.lander.warning3": "\" ingedrukt, om te remmen!"
+  "entity.foundation.entry_pod": "Astroïde Lander",
+  "entity.foundation.lander": "Ruimte Lander",
+  "entity.foundation.landing_balloons": "Landing Balonnen",
+  "entity.foundation.parachest": "Parachute-kist",
+  "gui.foundation.lander.velocity": "Binnenkomst Snelheid",
+  "gui.foundation.lander.velocity_unit": "m/s",
+  "gui.foundation.lander.warning": "WAARSCHUWING!",
+  "gui.foundation.lander.warning2": "Houd \"",
+  "gui.foundation.lander.warning3": "\" ingedrukt, om te remmen!"
 }

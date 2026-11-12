@@ -1,0 +1,12 @@
+{
+  "type": "foundation:recycling",
+  "ingredient": {
+    "item": "foundation:dry_ice_crystal"
+  },
+  "count": 1,
+  "outputs": [],
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 50
+  }
+}

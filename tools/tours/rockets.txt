@@ -16,7 +16,7 @@ settle
 wait 40
 close
 chat clear
-server item replace entity @s weapon.mainhand with bisquitspace:tier_1_rocket
+server item replace entity @s weapon.mainhand with foundation:tier_1_rocket
 wait 15
 camera first
 shot hand_tier_1_rocket
@@ -24,7 +24,7 @@ camera front
 wait 3
 shot hand3p_tier_1_rocket
 camera first
-server item replace entity @s weapon.mainhand with bisquitspace:tier_2_rocket
+server item replace entity @s weapon.mainhand with foundation:tier_2_rocket
 wait 15
 camera first
 shot hand_tier_2_rocket
@@ -32,7 +32,7 @@ camera front
 wait 3
 shot hand3p_tier_2_rocket
 camera first
-server item replace entity @s weapon.mainhand with bisquitspace:tier_3_rocket
+server item replace entity @s weapon.mainhand with foundation:tier_3_rocket
 wait 15
 camera first
 shot hand_tier_3_rocket
@@ -40,7 +40,7 @@ camera front
 wait 3
 shot hand3p_tier_3_rocket
 camera first
-server item replace entity @s weapon.mainhand with bisquitspace:rocket_tier_4
+server item replace entity @s weapon.mainhand with foundation:rocket_tier_4
 wait 15
 camera first
 shot hand_rocket_tier_4
@@ -48,7 +48,7 @@ camera front
 wait 3
 shot hand3p_rocket_tier_4
 camera first
-server item replace entity @s weapon.mainhand with bisquitspace:rocket_tier_5
+server item replace entity @s weapon.mainhand with foundation:rocket_tier_5
 wait 15
 camera first
 shot hand_rocket_tier_5
@@ -56,7 +56,7 @@ camera front
 wait 3
 shot hand3p_rocket_tier_5
 camera first
-server item replace entity @s weapon.mainhand with bisquitspace:rocket_tier_6
+server item replace entity @s weapon.mainhand with foundation:rocket_tier_6
 wait 15
 camera first
 shot hand_rocket_tier_6
@@ -64,7 +64,7 @@ camera front
 wait 3
 shot hand3p_rocket_tier_6
 camera first
-server item replace entity @s weapon.mainhand with bisquitspace:cargo_rocket_18_slots
+server item replace entity @s weapon.mainhand with foundation:cargo_rocket_18_slots
 wait 15
 camera first
 shot hand_cargo_rocket_18_slots
@@ -73,35 +73,35 @@ wait 3
 shot hand3p_cargo_rocket_18_slots
 camera first
 server item replace entity @s weapon.mainhand with minecraft:air
-server summon item -3 201 -2 {Item:{id:"bisquitspace:tier_1_rocket",count:1},NoGravity:1b,PickupDelay:32767}
-server summon item -1.5 201 -2 {Item:{id:"bisquitspace:tier_2_rocket",count:1},NoGravity:1b,PickupDelay:32767}
-server summon item 0 201 -2 {Item:{id:"bisquitspace:tier_3_rocket",count:1},NoGravity:1b,PickupDelay:32767}
-server summon item 1.5 201 -2 {Item:{id:"bisquitspace:rocket_tier_5",count:1},NoGravity:1b,PickupDelay:32767}
-server summon item 3 201 -2 {Item:{id:"bisquitspace:cargo_rocket_18_slots",count:1},NoGravity:1b,PickupDelay:32767}
+server summon item -3 201 -2 {Item:{id:"foundation:tier_1_rocket",count:1},NoGravity:1b,PickupDelay:32767}
+server summon item -1.5 201 -2 {Item:{id:"foundation:tier_2_rocket",count:1},NoGravity:1b,PickupDelay:32767}
+server summon item 0 201 -2 {Item:{id:"foundation:tier_3_rocket",count:1},NoGravity:1b,PickupDelay:32767}
+server summon item 1.5 201 -2 {Item:{id:"foundation:rocket_tier_5",count:1},NoGravity:1b,PickupDelay:32767}
+server summon item 3 201 -2 {Item:{id:"foundation:cargo_rocket_18_slots",count:1},NoGravity:1b,PickupDelay:32767}
 server fill -3 201 1 3 203 1 minecraft:stone
-server summon item_frame -2 202 0 {Facing:2,Item:{id:"bisquitspace:tier_1_rocket",count:1}}
-server summon item_frame 0 202 0 {Facing:2,Item:{id:"bisquitspace:tier_3_rocket",count:1}}
-server summon item_frame 2 202 0 {Facing:2,Item:{id:"bisquitspace:rocket_tier_6",count:1}}
+server summon item_frame -2 202 0 {Facing:2,Item:{id:"foundation:tier_1_rocket",count:1}}
+server summon item_frame 0 202 0 {Facing:2,Item:{id:"foundation:tier_3_rocket",count:1}}
+server summon item_frame 2 202 0 {Facing:2,Item:{id:"foundation:rocket_tier_6",count:1}}
 server tp @s 0.5 202 -5.5 0 15
 wait 20
 shot dropped_framed
 server kill @e[type=!minecraft:player]
 server fill -3 201 1 3 203 1 minecraft:air
-server item replace entity @s hotbar.0 with bisquitspace:tier_1_rocket
-server item replace entity @s hotbar.1 with bisquitspace:tier_2_rocket
-server item replace entity @s hotbar.2 with bisquitspace:tier_3_rocket
-server item replace entity @s hotbar.3 with bisquitspace:rocket_tier_4
-server item replace entity @s hotbar.4 with bisquitspace:rocket_tier_5
-server item replace entity @s hotbar.5 with bisquitspace:rocket_tier_6
-server item replace entity @s hotbar.6 with bisquitspace:cargo_rocket_18_slots
+server item replace entity @s hotbar.0 with foundation:tier_1_rocket
+server item replace entity @s hotbar.1 with foundation:tier_2_rocket
+server item replace entity @s hotbar.2 with foundation:tier_3_rocket
+server item replace entity @s hotbar.3 with foundation:rocket_tier_4
+server item replace entity @s hotbar.4 with foundation:rocket_tier_5
+server item replace entity @s hotbar.5 with foundation:rocket_tier_6
+server item replace entity @s hotbar.6 with foundation:cargo_rocket_18_slots
 select 8
 wait 5
 shot hotbar 0 0 1000 1000
 server clear @s
 # launch, tier 1
-server fill -1 201 -1 1 201 1 bisquitspace:landing_pad
+server fill -1 201 -1 1 201 1 foundation:landing_pad
 server tp @s 0.5 201 -12.5 0 -10
-server summon bisquitspace:rocket 0.5 201.2 0.5 {Item:{id:"bisquitspace:tier_1_rocket",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}},Phase:1,Countdown:60}
+server summon foundation:rocket 0.5 201.2 0.5 {Item:{id:"foundation:tier_1_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Phase:1,Countdown:60}
 wait 30
 shot t1_ignited
 wait 40
@@ -111,19 +111,19 @@ shot t1_climb
 wait 30
 look 0 -45
 shot t1_high
-server kill @e[type=bisquitspace:rocket]
+server kill @e[type=foundation:rocket]
 look 0 -10
 # cargo rocket launch
-server summon bisquitspace:rocket 0.5 201.2 0.5 {Item:{id:"bisquitspace:cargo_rocket_18_slots",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}},Phase:1,Countdown:30}
+server summon foundation:rocket 0.5 201.2 0.5 {Item:{id:"foundation:cargo_rocket_18_slots",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Phase:1,Countdown:30}
 wait 15
 shot cargo_ignited
 wait 30
 shot cargo_liftoff
 wait 20
 shot cargo_climb
-server kill @e[type=bisquitspace:rocket]
+server kill @e[type=foundation:rocket]
 # landings onto the pad
-server summon bisquitspace:rocket 0.5 280 0.5 {Item:{id:"bisquitspace:tier_2_rocket",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}},Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:201L}}
+server summon foundation:rocket 0.5 280 0.5 {Item:{id:"foundation:tier_2_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:201L}}
 look 0 -30
 wait 20
 shot t2_landing_high
@@ -132,19 +132,19 @@ wait 80
 shot t2_landing_mid
 wait 100
 shot t2_landing_low
-server kill @e[type=bisquitspace:rocket]
-server summon bisquitspace:rocket 0.5 280 0.5 {Item:{id:"bisquitspace:cargo_rocket_18_slots",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}},Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:201L}}
+server kill @e[type=foundation:rocket]
+server summon foundation:rocket 0.5 280 0.5 {Item:{id:"foundation:cargo_rocket_18_slots",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:201L}}
 look 0 -30
 wait 20
 shot cargo_landing_high
 look 0 -10
 wait 80
 shot cargo_landing_mid
-server kill @e[type=bisquitspace:rocket]
+server kill @e[type=foundation:rocket]
 server fill -1 201 -1 1 201 1 minecraft:air
-server fill -1 201 -1 1 201 1 bisquitspace:advanced_landing_pad
+server fill -1 201 -1 1 201 1 foundation:advanced_landing_pad
 server tp @s 0.5 201 -16.5 0 -10
-server summon bisquitspace:rocket 0.5 300 0.5 {Item:{id:"bisquitspace:rocket_tier_5",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}},Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:201L}}
+server summon foundation:rocket 0.5 300 0.5 {Item:{id:"foundation:rocket_tier_5",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:201L}}
 look 0 -35
 wait 25
 shot t5_landing_high

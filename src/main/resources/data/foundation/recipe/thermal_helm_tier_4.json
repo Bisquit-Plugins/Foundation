@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:thermal_helm_tier_4",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:thermal_cloth_t4"
+    }
+  }
+}

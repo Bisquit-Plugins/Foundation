@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine",
+    "up": "foundation:block/machine",
+    "north": "foundation:block/machine_input",
+    "east": "foundation:block/overworld/radiation_stabiliser",
+    "south": "foundation:block/machine",
+    "west": "foundation:block/overworld/radiation_stabiliser"
+  }
+}

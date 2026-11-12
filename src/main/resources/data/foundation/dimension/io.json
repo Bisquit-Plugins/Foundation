@@ -1,0 +1,16 @@
+{
+  "type": "foundation:io",
+  "generator": {
+    "type": "foundation:surface_terrain",
+    "terrain": "foundation:io",
+    "biome_source": {
+      "type": "foundation:zoomed_biomes",
+      "biomes": [
+        "foundation:io",
+        "foundation:io_low_hills",
+        "foundation:io_low_plains"
+      ],
+      "zooms": 4
+    }
+  }
+}

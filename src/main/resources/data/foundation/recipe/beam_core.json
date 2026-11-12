@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:beam_core",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "YZY",
+    "XYX"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:redstone"
+    },
+    "Y": {
+      "tag": "c:plates/iron"
+    },
+    "Z": {
+      "item": "minecraft:glass_pane"
+    }
+  }
+}

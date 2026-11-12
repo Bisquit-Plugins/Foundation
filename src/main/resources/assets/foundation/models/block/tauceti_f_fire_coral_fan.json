@@ -1,0 +1,7 @@
+{
+  "parent": "block/tinted_cross",
+  "textures": {
+    "cross": "foundation:block/taucetisystem/tauceti_f/fire_coral_fan"
+  },
+  "render_type": "minecraft:cutout"
+}

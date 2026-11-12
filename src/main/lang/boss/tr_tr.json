@@ -1,6 +1,6 @@
 {
-  "boss.bisquitspace.room_abandoned": "Yaratık yok oldu, yaratık ile savaşırken odadan ayrılmayın! Odaya tekrar girerek savaşa devam edebilirsiniz.",
-  "entity.bisquitspace.evolved_creeper_boss": "Evrimleşmiş Creeper Patronu",
-  "entity.bisquitspace.evolved_skeleton_boss": "Gelişmiş İskelet Patronu",
-  "entity.bisquitspace.tnt_projectile": "Projectile TNT"
+  "boss.foundation.room_abandoned": "Yaratık yok oldu, yaratık ile savaşırken odadan ayrılmayın! Odaya tekrar girerek savaşa devam edebilirsiniz.",
+  "entity.foundation.evolved_creeper_boss": "Evrimleşmiş Creeper Patronu",
+  "entity.foundation.evolved_skeleton_boss": "Gelişmiş İskelet Patronu",
+  "entity.foundation.tnt_projectile": "Projectile TNT"
 }

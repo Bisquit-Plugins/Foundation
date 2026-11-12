@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:block/europa_emerald_ore",
-  "textures": {
-    "all": "bisquitspace:block/solarsystem/europa/europa_emerald_ore"
-  }
-}

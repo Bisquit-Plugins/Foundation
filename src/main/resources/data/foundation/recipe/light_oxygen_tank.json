@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:light_oxygen_tank",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 900
+    }
+  },
+  "pattern": [
+    "Z",
+    "X",
+    "Y"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:tin_canister"
+    },
+    "Y": {
+      "tag": "c:plates/copper"
+    },
+    "Z": {
+      "item": "minecraft:lime_wool"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "foundation:callisto",
+  "generator": {
+    "type": "foundation:surface_terrain",
+    "terrain": "foundation:callisto",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "foundation:callisto"
+    }
+  }
+}

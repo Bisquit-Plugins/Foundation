@@ -104,7 +104,7 @@
       "source": "CommandGCHelp",
       "name": "gchelp",
       "decision": "obsolete",
-      "reason": "Only linked to the old Galacticraft wiki, not documentation for Bisquit Space. Vanilla /help lists the ported commands."
+      "reason": "Only linked to the old Galacticraft wiki, not documentation for Foundation. Vanilla /help lists the ported commands."
     },
     {
       "source": "CommandJoinSpaceRace",
@@ -288,7 +288,7 @@
       "notes": "The saved property is a string list so it can contain *, despite the old int[] runtime field.",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/rocket/RocketEntity.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/rocket/RocketEntity.kt",
         "symbol": "ignite, tickAutomation"
       },
       "reason": "Numeric ids 1 and -1 become minecraft:the_end and minecraft:the_nether; enforced for manual and automated ignition.",
@@ -319,7 +319,7 @@
       "language_key": "gc.configgui.rocket_disable_overworld_return",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/map/CelestialMap.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/map/CelestialMap.kt",
         "symbol": "destinationsForTier, choose"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -346,7 +346,7 @@
       "language_key": "gc.configgui.planet_worldborders",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/travel/Arrivals.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/travel/Arrivals.kt",
         "symbol": "Arrival.landing"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -393,7 +393,7 @@
       "language_key": "gc.configgui.force_overworld_respawn",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/travel/Respawns.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/travel/Respawns.kt",
         "symbol": "onRespawn"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -502,7 +502,7 @@
       "language_key": "gc.configgui.more_stars",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/StarField.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/StarField.kt",
         "symbol": "draw / generate / onConfigReload"
       },
       "reason": "Controls star counts and fixed versus randomized radius. Asmodeus skies use 1000/500, Venus uses 35000/6000, and the rocket Overworld uses 1200 for its reduced lists. Cached geometry is invalidated on value changes and ModConfigEvent.Reloading.",
@@ -558,7 +558,7 @@
       "config_path": "display.disableRocketParticles",
       "property": "disableRocketParticles",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/rocket/client/RocketExhaust.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/rocket/client/RocketExhaust.kt",
         "symbol": "tick"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -577,7 +577,7 @@
       "language_key": "gc.configgui.disable_vehicle_camera_changes",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/rocket/client/RocketClient.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/rocket/client/RocketClient.kt",
         "symbol": "onTick / register"
       },
       "reason": "Guards automatic perspective changes and detached-camera distances in RocketClient, VehicleClient and TravelClient. The legacy held-item camera layer does not exist in this mod.",
@@ -607,7 +607,7 @@
       "language_key": "gc.configgui.oxygen_indicator_left",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/client/SurvivalHud.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/client/SurvivalHud.kt",
         "symbol": "View.tanks"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -639,7 +639,7 @@
       "language_key": "gc.configgui.oxygen_indicator_bottom",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/client/SurvivalHud.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/client/SurvivalHud.kt",
         "symbol": "View.tanks"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -671,7 +671,7 @@
       "language_key": "gc.configgui.disable_rocket_icon_rotation",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/rocket/client/RocketClient.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/rocket/client/RocketClient.kt",
         "symbol": "register"
       },
       "reason": "Rocket inventory icons use static baked OBJ item models and fixed JSON display transforms. No time-based GUI icon rotation exists; RocketRenderer rotates world entities, which this option never controlled.",
@@ -697,7 +697,7 @@
       "language_key": "gc.configgui.oil_gen_factor",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -722,7 +722,7 @@
       "language_key": "gc.configgui.external_oil_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -745,7 +745,7 @@
       "language_key": "gc.configgui.enable_retrogen_oil",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "The 1.12 oil-retrogen hook used obsolete chunk population flags. This mod has no equivalent retroactive chunk regeneration system.",
@@ -768,7 +768,7 @@
       "language_key": "gc.configgui.enable_copper_ore_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -791,7 +791,7 @@
       "language_key": "gc.configgui.enable_tin_ore_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -814,7 +814,7 @@
       "language_key": "gc.configgui.enable_aluminum_ore_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -837,7 +837,7 @@
       "language_key": "gc.configgui.enable_silicon_ore_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -861,7 +861,7 @@
       "language_key": "gc.configgui.disable_cheese_moon",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -884,7 +884,7 @@
       "language_key": "gc.configgui.disable_tin_moon",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -907,7 +907,7 @@
       "language_key": "gc.configgui.disable_copper_moon",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -930,7 +930,7 @@
       "language_key": "gc.configgui.disable_sapphire_moon",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -956,7 +956,7 @@
       "config_path": "world.disableMoonVillageGeneration",
       "property": "disableMoonVillages",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/settlement/MoonVillage.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/settlement/MoonVillage.kt",
         "symbol": "findGenerationPoint"
       },
       "reason": "Legacy default retained. Uses COMMON so village generation never depends on SERVER config loading."
@@ -1065,7 +1065,7 @@
       "language_key": "gc.configgui.disable_lander",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/travel/Arrivals.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/travel/Arrivals.kt",
         "symbol": "Arrivals.of"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -1136,7 +1136,7 @@
       "config_path": "rocket.disableExplosion",
       "property": "disableRocketExplosion",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/rocket/RocketEntity.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/rocket/RocketEntity.kt",
         "symbol": "crash"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -1155,7 +1155,7 @@
       "language_key": "gc.configgui.space_stations_require_permission",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/station/StationBook.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/station/StationBook.kt",
         "symbol": "StationRecord.admits"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -1186,7 +1186,7 @@
       "language_key": "gc.configgui.disable_space_station_creation",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/station/StationBook.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/station/StationBook.kt",
         "symbol": "cost, build"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -1229,7 +1229,7 @@
       "language_key": "gc.configgui.space_station_energy_scalar",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/power/PowerBlockEntity.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/power/PowerBlockEntity.kt",
         "symbol": "tick"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -1303,7 +1303,7 @@
       "language_key": "gc.configgui.quick_mode",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/machine/compressor/CompressingRecipe.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/machine/compressor/CompressingRecipe.kt",
         "symbol": "assemble; admin/QuickCraftingRecipe.getResultItem; admin/AdminRules.onDrops"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -1338,7 +1338,7 @@
       "language_key": "gc.configgui.hard_mode",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/OxygenRules.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/OxygenRules.kt",
         "symbol": "tick; world/zerog/Freefall; machine and refining energy draws; admin/ChallengeRecipes.allowSteel"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -1412,7 +1412,7 @@
       "language_key": "gc.configgui.asteroids_start",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/ChallengeStart.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/ChallengeStart.kt",
         "symbol": "onLogin; admin/ChallengeRecipes.find; mob/MobDropCount.getInt; world/asteroids/HollowPopulation.populate; admin/AdminRules.onSpawns; admin/AdminCommands.houston"
       },
       "reason": "COMMON loads before world generation; flags 1/2/4/8 gate compressor recipes, challenge drops and Asteroid Endermen, hollow-asteroid trees, and initial asteroid pod supplies. Gameplay is evaluated by the server.",
@@ -1438,7 +1438,7 @@
       "language_key": "gc.configgui.asteroids_flags",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminConfig.kt",
         "symbol": "challenge; admin/ChallengeStart.onLogin; admin/ChallengeRecipes.find; mob/MobDropCount.getInt; world/asteroids/HollowPopulation.populate; admin/AdminRules.onSpawns"
       },
       "reason": "COMMON loads before world generation; flags 1/2/4/8 gate compressor recipes, challenge drops and Asteroid Endermen, hollow-asteroid trees, and initial asteroid pod supplies. Gameplay is evaluated by the server.",
@@ -1467,7 +1467,7 @@
       "min": 50,
       "max": 250,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/OxygenRules.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/OxygenRules.kt",
         "symbol": "SUFFOCATION_INTERVAL"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -1491,7 +1491,7 @@
       "min": 0,
       "max": 1000,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/OxygenRules.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/OxygenRules.kt",
         "symbol": "SUFFOCATION_DAMAGE"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -1515,7 +1515,7 @@
       "min": 0.01,
       "max": 1000,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/AdminRules.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminRules.kt",
         "symbol": "onEntityJoin"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -1534,7 +1534,7 @@
       "language_key": "gc.configgui.enable_sealer_edge_checks",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/oxygen/RoomSealing.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/oxygen/RoomSealing.kt",
         "symbol": "changed"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -1590,7 +1590,7 @@
       "language_key": "gc.configgui.disable_ore_dict_space_metals",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/recipe/RecipeFeature.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/recipe/RecipeFeature.kt",
         "symbol": "register"
       },
       "reason": "OreDictionary-specific recipe rewrites are replaced by datapack item tags and recipes. Existing c:plates and c:ingots ingredients accept other mods; use strict item ingredients or override the tags in a datapack.",
@@ -1667,7 +1667,7 @@
       "min": 1,
       "max": 5,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/rocket/RocketEntity.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/rocket/RocketEntity.kt",
         "symbol": "burnFuel: tier.burn"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -1686,7 +1686,7 @@
       "language_key": "gc.configgui.map_scroll_sensitivity",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/map/client/CelestialMapScreen.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/map/client/CelestialMapScreen.kt",
         "symbol": "mouseDragged"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -1715,7 +1715,7 @@
       "language_key": "gc.configgui.map_scroll_invert",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/map/client/CelestialMapScreen.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/map/client/CelestialMapScreen.kt",
         "symbol": "mouseDragged"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -1749,7 +1749,7 @@
       "min": 0,
       "max": 1,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/spawning/Spawning.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/spawning/Spawning.kt",
         "symbol": "meteorInterval: default multiplier 1"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -1771,7 +1771,7 @@
       "config_path": "world.meteorBlockDamageEnabled",
       "property": "meteorBlockDamage",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/spawning/Meteor.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/spawning/Meteor.kt",
         "symbol": "onHit: ExplosionInteraction.TNT"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -1805,7 +1805,7 @@
       "language_key": "gc.configgui.allow_liquids_grating",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/fixture/GratingBlock.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/fixture/GratingBlock.kt",
         "symbol": "GratingBlock.getStateForPlacement, canPlaceLiquid"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -1846,7 +1846,7 @@
       "language_key": "gc.configgui.enable_space_race_manager_popup",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminConfig.kt",
         "symbol": "enableSpaceRaceManagerPopup",
         "path": "race.enableSpaceRaceManagerPopup"
       },
@@ -1871,7 +1871,7 @@
       "description": "If you don't want each player's chunks to load when they log in, set to false",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/miner/MinerOwners.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/miner/MinerOwners.kt",
         "symbol": "login"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -1937,7 +1937,7 @@
       "language_key": "gc.configgui.launch_controller_chunk_load",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/logistics/LaunchController.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/logistics/LaunchController.kt",
         "symbol": "tick"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -1966,7 +1966,7 @@
       "language_key": "gc.configgui.launch_controller_all_dims",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/logistics/LogisticsFeature.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/logistics/LogisticsFeature.kt",
         "symbol": "register"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -1987,7 +1987,7 @@
       "language_key": "gc.configgui.disable_iron_gen_mars",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2010,7 +2010,7 @@
       "language_key": "gc.configgui.disable_copper_gen_mars",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2033,7 +2033,7 @@
       "language_key": "gc.configgui.disable_tin_gen_mars",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2056,7 +2056,7 @@
       "language_key": "gc.configgui.disable_desh_gen_mars",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2129,7 +2129,7 @@
       "min": 0,
       "max": 10000,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/miner/MinerOwners.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/miner/MinerOwners.kt",
         "symbol": "LIMIT"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -2148,7 +2148,7 @@
       "language_key": "gc.configgui.disable_small_asteroids",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/gadget/SmallAsteroid.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/gadget/SmallAsteroid.kt",
         "symbol": "AsteroidSpawning.onTick"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -2174,7 +2174,7 @@
       "language_key": "gc.configgui.disable_iron_gen_asteroids",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2199,7 +2199,7 @@
       "language_key": "gc.configgui.disable_aluminum_gen_asteroids",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2224,7 +2224,7 @@
       "language_key": "gc.configgui.disable_ilmenite_gen_asteroids",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2264,7 +2264,7 @@
       "language_key": "gc.configgui.disable_ambient_lightning",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/weather/client/AmbientLightning.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/weather/client/AmbientLightning.kt",
         "symbol": "tick / render"
       },
       "reason": "Disables the client-only Venus background lightning bolts and their distant thunder.",
@@ -2291,7 +2291,7 @@
       "language_key": "gc.configgui.disable_venus_aluminum_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2314,7 +2314,7 @@
       "language_key": "gc.configgui.disable_venus_copper_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2337,7 +2337,7 @@
       "language_key": "gc.configgui.disable_venus_galena_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2360,7 +2360,7 @@
       "language_key": "gc.configgui.disable_venus_quartz_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2383,7 +2383,7 @@
       "language_key": "gc.configgui.disable_venus_silicon_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2406,7 +2406,7 @@
       "language_key": "gc.configgui.disable_venus_tin_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2429,7 +2429,7 @@
       "language_key": "gc.configgui.disable_venus_solar_gen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -2452,7 +2452,7 @@
       "language_key": "gc.configgui.enableOxygenForPlantsAndFoods",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminConfig.kt",
         "symbol": "enableOxygenForPlantsAndFoods"
       },
       "reason": "Plant decay and ordinary food interaction rules are implemented in survival/PlantFoodRules.kt.",
@@ -2477,7 +2477,7 @@
       "language_key": "gc.configgui.enableGasExplosion",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/fluid/SpaceLiquidBlock.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/fluid/SpaceLiquidBlock.kt",
         "symbol": "tick"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -2519,7 +2519,7 @@
       "language_key": "gc.configgui.enableAdvancedRocketCraft",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminConfig.kt",
         "symbol": "enableAdvancedRocketCraft",
         "path": "crafting.enableAdvancedRocketCraft"
       },
@@ -2557,7 +2557,7 @@
       "config_path": "survival.enableAdvancedThermalSystem",
       "property": "thermalEnabled",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/ThermalRules.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/ThermalRules.kt",
         "symbol": "ThermalRules.tick"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -2576,7 +2576,7 @@
       "language_key": "gc.configgui.enableZeroGravityOnAsteroids",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/physics/Gravity.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/physics/Gravity.kt",
         "symbol": "Gravity"
       },
       "reason": "Asteroid gravity is already controlled by the synced celestial environment datapack fields gravity and zero_gravity. Override the asteroids celestial_body JSON.",
@@ -2600,7 +2600,7 @@
       "language_key": "gc.configgui.enableDungeonsGeneration",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/BossDungeonStructure.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/structure/dungeon/BossDungeonStructure.kt",
         "symbol": "findGenerationPoint"
       },
       "reason": "COMMON loads before generation. Disables GalaxySpace Ceres/Io dungeon entry points; Galacticraft Moon/Mars/Venus keep their legacy generation.",
@@ -2634,7 +2634,7 @@
       "config_path": "survival.enableRadiationSystem",
       "property": "radiationEnabled",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/AtmosphereRules.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/AtmosphereRules.kt",
         "symbol": "RadiationRules.tick"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -2656,7 +2656,7 @@
       "config_path": "survival.enablePressureSystem",
       "property": "pressureEnabled",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/AtmosphereRules.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/AtmosphereRules.kt",
         "symbol": "PressureRules.tick"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -2675,7 +2675,7 @@
       "language_key": "gc.configgui.enableSolarRadiationOnMoon",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/AtmosphereRules.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/AtmosphereRules.kt",
         "symbol": "RadiationRules.tick"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -2701,7 +2701,7 @@
       "language_key": "gc.configgui.enableExtraWeatherOnBodies",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/weather/WeatherConfig.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/weather/WeatherConfig.kt",
         "symbol": "enableExtraWeatherOnBodies"
       },
       "reason": "Defined and read by the weather feature.",
@@ -2754,7 +2754,7 @@
       "language_key": "gc.configgui.enableMethaneParticle",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/fluid/SpaceLiquidBlock.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/fluid/SpaceLiquidBlock.kt",
         "symbol": "animateTick"
       },
       "reason": "Guards the two smoke particles above exposed ethane-methane liquid in the client display tick.",
@@ -2780,10 +2780,10 @@
       "language_key": "gc.configgui.enableMarsWorldEngine",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/engine/WorldEngine.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/engine/WorldEngine.kt",
         "symbol": "WorldEngine"
       },
-      "reason": "The WorldProvider-class selector is replaced by the generator codec in dimension datapack JSON. Select bisquitspace:world_engine or bisquitspace:surface there.",
+      "reason": "The WorldProvider-class selector is replaced by the generator codec in dimension datapack JSON. Select foundation:world_engine or foundation:surface there.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/SolarSystemBodies.java:408:\t\tif(GSConfigCore.enableWorldEngine && GSConfigCore.enableMarsWorldEngine) {",
@@ -2834,7 +2834,7 @@
       "language_key": "gc.configgui.speedTimeTravel",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/map/CelestialMap.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/map/CelestialMap.kt",
         "symbol": "choose"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -2870,7 +2870,7 @@
       "language_key": "gc.configgui.enableUnreachable",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -2894,10 +2894,10 @@
       "language_key": "gc.configgui.enableWorldEngine",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/engine/WorldEngine.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/engine/WorldEngine.kt",
         "symbol": "WorldEngine"
       },
-      "reason": "The WorldProvider-class selector is replaced by the generator codec in dimension datapack JSON. Select bisquitspace:world_engine or bisquitspace:surface there.",
+      "reason": "The WorldProvider-class selector is replaced by the generator codec in dimension datapack JSON. Select foundation:world_engine or foundation:surface there.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/SolarSystemBodies.java:312:\t\t\tBodiesRegistry.setProviderData(enceladusSaturn, GSConfigCore.enableWorldEngine ? WorldProviderEnceladus_WE.class : WorldProviderEnceladus.class, GSConfigDimensions.dimensionIDEnceladus, 5);",
@@ -2935,7 +2935,7 @@
       "language_key": "gc.configgui.enableSpaceSuitHUD",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/suit/client/SuitClient.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/suit/client/SuitClient.kt",
         "symbol": "render"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -2961,7 +2961,7 @@
       "language_key": "gc.configgui.spacesuit_pos",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/suit/client/SuitClient.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/suit/client/SuitClient.kt",
         "symbol": "render"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -3102,7 +3102,7 @@
       "language_key": "gs.configgui.storageOxygenTankTier4",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/ConfiguredOxygenTank.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/ConfiguredOxygenTank.kt",
         "symbol": "getMaxDamage; content/gs/items/GsGeneralItems.OXYGEN_TANK_4"
       },
       "reason": "Registration keeps fixed durability defaults. Item.getMaxDamage reads the synced SERVER capacity only after loading; drains, fills and gauges share that capacity.",
@@ -3128,7 +3128,7 @@
       "language_key": "gs.configgui.storageOxygenTankTier5",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/ConfiguredOxygenTank.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/ConfiguredOxygenTank.kt",
         "symbol": "getMaxDamage; content/gs/items/GsGeneralItems.OXYGEN_TANK_5"
       },
       "reason": "Registration keeps fixed durability defaults. Item.getMaxDamage reads the synced SERVER capacity only after loading; drains, fills and gauges share that capacity.",
@@ -3154,7 +3154,7 @@
       "language_key": "gs.configgui.storageOxygenTankTier6",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/ConfiguredOxygenTank.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/ConfiguredOxygenTank.kt",
         "symbol": "getMaxDamage; content/gs/items/GsGeneralItems.OXYGEN_TANK_6"
       },
       "reason": "Registration keeps fixed durability defaults. Item.getMaxDamage reads the synced SERVER capacity only after loading; drains, fills and gauges share that capacity.",
@@ -3180,7 +3180,7 @@
       "language_key": "gs.configgui.storageOxygenTankTierEPP",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/ConfiguredOxygenTank.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/ConfiguredOxygenTank.kt",
         "symbol": "getMaxDamage; content/gs/items/GsGeneralItems.OXYGEN_TANK_EPP_1"
       },
       "reason": "Registration keeps fixed durability defaults. Item.getMaxDamage reads the synced SERVER capacity only after loading; drains, fills and gauges share that capacity.",
@@ -3211,7 +3211,7 @@
       "min": 0,
       "max": 10000,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/OxygenRules.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/OxygenRules.kt",
         "symbol": "RECHARGE_AMOUNT"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -3590,7 +3590,7 @@
       "language_key": "gc.configgui.enableMercury",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3613,7 +3613,7 @@
       "language_key": "gc.configgui.enableVenus",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -3634,7 +3634,7 @@
       "language_key": "gc.configgui.enableCeres",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3657,7 +3657,7 @@
       "language_key": "gc.configgui.enablePluto",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3681,7 +3681,7 @@
       "language_key": "gc.configgui.enableKuiperBelt",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3704,7 +3704,7 @@
       "language_key": "gc.configgui.enableHaumea",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3727,7 +3727,7 @@
       "language_key": "gc.configgui.enableMakemake",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -3748,7 +3748,7 @@
       "language_key": "gc.configgui.enablePhobos",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3771,7 +3771,7 @@
       "language_key": "gc.configgui.enableDeimos",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -3792,7 +3792,7 @@
       "language_key": "gc.configgui.enableEuropa",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3815,7 +3815,7 @@
       "language_key": "gc.configgui.enableIo",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3838,7 +3838,7 @@
       "language_key": "gc.configgui.enableGanymede",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3861,7 +3861,7 @@
       "language_key": "gc.configgui.enableCallisto",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3884,7 +3884,7 @@
       "language_key": "gc.configgui.enableEnceladus",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3907,7 +3907,7 @@
       "language_key": "gc.configgui.enableTitan",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3930,7 +3930,7 @@
       "language_key": "gc.configgui.enableMiranda",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -3953,7 +3953,7 @@
       "language_key": "gc.configgui.enableOberon",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -3974,7 +3974,7 @@
       "language_key": "gc.configgui.enableProteus",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -3995,7 +3995,7 @@
       "language_key": "gc.configgui.enableTriton",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -4018,7 +4018,7 @@
       "language_key": "gc.configgui.enableVenusSpaceStation",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/station/Stations.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/station/Stations.kt",
         "symbol": "register"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -4044,7 +4044,7 @@
       "language_key": "gc.configgui.enableMarsSpaceStation",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/station/Stations.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/station/Stations.kt",
         "symbol": "register"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -4070,7 +4070,7 @@
       "language_key": "gc.configgui.enableJupiter",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -4094,7 +4094,7 @@
       "language_key": "gc.configgui.enableSaturn",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -4119,7 +4119,7 @@
       "language_key": "gc.configgui.enableUranus",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -4144,7 +4144,7 @@
       "language_key": "gc.configgui.enableNeptune",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -4169,7 +4169,7 @@
       "language_key": "gc.configgui.enableJupiterMoons",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -4193,7 +4193,7 @@
       "language_key": "gc.configgui.enableSaturnMoons",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -4218,7 +4218,7 @@
       "language_key": "gc.configgui.enableUranusMoons",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -4243,7 +4243,7 @@
       "language_key": "gc.configgui.enableNeptuneMoons",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "CelestialBody.destination"
       },
       "reason": "Body, orbit and dimension registration is datapack data in celestial_body and dimension JSON. Override those entries instead of conditionally registering legacy providers.",
@@ -4268,7 +4268,7 @@
       "language_key": "gc.configgui.coefficientGasGenerator",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/gsmachine/GsFluidMachines.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/gsmachine/GsFluidMachines.kt",
         "symbol": "FluidGeneratorBlockEntity.tick"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -4294,7 +4294,7 @@
       "language_key": "gc.configgui.coefficientFuelGenerator",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/gsmachine/GsFluidMachines.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/gsmachine/GsFluidMachines.kt",
         "symbol": "FluidGeneratorBlockEntity.tick"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -4320,7 +4320,7 @@
       "language_key": "gc.configgui.coefficientThermodynamicGenerator",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/power/PowerFormula.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/power/PowerFormula.kt",
         "symbol": "geothermal"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -4341,7 +4341,7 @@
       "language_key": "gc.configgui.coefficientSolarWindPanel",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/power/PowerFormula.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/power/PowerFormula.kt",
         "symbol": "solar"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -4362,7 +4362,7 @@
       "language_key": "gc.configgui.coefficientSolarPanel",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/power/PowerFormula.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/power/PowerFormula.kt",
         "symbol": "solar, controller"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -4391,7 +4391,7 @@
       "language_key": "gc.configgui.coefficientWindTurbine",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/power/PowerFormula.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/power/PowerFormula.kt",
         "symbol": "wind"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -4422,7 +4422,7 @@
       "min": 0.01,
       "max": 1000,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/gsmachine/GsMachines.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/gsmachine/GsMachines.kt",
         "symbol": "AssemblyBlockEntity.processTime: 3600"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -4441,7 +4441,7 @@
       "language_key": "gc.configgui.enableDuplicateSchematic",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminConfig.kt",
         "symbol": "enableDuplicateSchematic",
         "path": "crafting.enableDuplicateSchematic"
       },
@@ -4556,7 +4556,7 @@
       "language_key": "gc.configgui.enableOverworldOres",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -4579,7 +4579,7 @@
       "language_key": "gc.configgui.enableOresGeneration",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -4615,7 +4615,7 @@
       "language_key": "gc.configgui.enableNatureGasGen",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -4638,7 +4638,7 @@
       "language_key": "gc.configgui.enableMarsNewOres",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/terrain/SurfaceWorlds.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/terrain/SurfaceWorlds.kt",
         "symbol": "register"
       },
       "reason": "World generation is handled by datapacks. Biome modifiers select placed features; configured/placed feature JSON controls ore, oil and gas distribution. Asteroid cores and debris are asteroid_field data. Override those entries for this legacy generation switch; no SERVER value is read during registry loading.",
@@ -4678,7 +4678,7 @@
       "language_key": "ac.configgui.speedTimeTravel",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminConfig.kt",
         "symbol": "speedTimeTravel",
         "path": "map.speedTimeTravel"
       },
@@ -4702,7 +4702,7 @@
       "language_key": "ac.configgui.renderBodyPosY",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/SpaceSkyRenderer.kt",
         "symbol": "render / planetBelow"
       },
       "reason": "Replaces the existing 255-block threshold for the body drawn below the camera.",
@@ -4728,7 +4728,7 @@
       "language_key": "ac.configgui.enableRenderDegreeSymbol",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/client/SurvivalHud.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/client/SurvivalHud.kt",
         "symbol": "temperaturePanel"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -4754,7 +4754,7 @@
       "language_key": "ac.configgui.enableRenderBody",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/SpaceSkyRenderer.kt",
         "symbol": "render / planetBelow"
       },
       "reason": "Guards the body drawn below the camera above renderBodyPosY; other celestial images remain visible.",
@@ -4795,7 +4795,7 @@
       "language_key": "ac.configgui.enableNewTierSystem",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "Destination.tier"
       },
       "reason": "The legacy possible-dimensions-list versus client-tier compatibility switch has no equivalent. There is one server-validated synced celestial tier policy.",
@@ -4833,7 +4833,7 @@
       "language_key": "ac.configgui.enableImgOnGalaxyMap",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/map/client/CelestialMapScreen.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/map/client/CelestialMapScreen.kt",
         "symbol": "drawBackdrop"
       },
       "reason": "Legacy default retained; read by the existing behavior after config loading.",
@@ -4860,7 +4860,7 @@
       "language_key": "ac.configgui.enableTimeTravelSystem",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/map/CelestialMap.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/map/CelestialMap.kt",
         "symbol": "choose"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -4901,7 +4901,7 @@
       "min": -10000,
       "max": 10000,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/client/SurvivalHud.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/client/SurvivalHud.kt",
         "symbol": "temperaturePanel: width - 72f"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -4925,7 +4925,7 @@
       "min": -10000,
       "max": 10000,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/client/SurvivalHud.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/client/SurvivalHud.kt",
         "symbol": "temperaturePanel: 67f / 15.5f"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -4944,7 +4944,7 @@
       "language_key": "gc.configgui.enableSkyOverworld",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/OverworldSky.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/OverworldSky.kt",
         "symbol": "height / Effects.renderSky"
       },
       "reason": "The all-altitude Asmodeus SkyProviderOverworld is absent. The only Overworld override is Galacticraft's distinct rocket-ascent sky above y=200, which this option did not select.",
@@ -4967,7 +4967,7 @@
       "language_key": "gc.configgui.enableSkyOverworldOrbit",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/SpaceSkyRenderer.kt",
         "symbol": "render"
       },
       "reason": "No active legacy reader outside the configuration class. The property never changed gameplay or display.",
@@ -4988,7 +4988,7 @@
       "language_key": "gc.configgui.enableSkyMoon",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceEffects.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/SpaceEffects.kt",
         "symbol": "renderSky"
       },
       "reason": "The Moon has a single port of the Asmodeus sky. The original Galacticraft Moon provider that false retained is absent; returning to vanilla or suppressing the sky would not reproduce the legacy switch.",
@@ -5011,7 +5011,7 @@
       "language_key": "gc.configgui.enableSkyAsteroids",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceEffects.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/SpaceEffects.kt",
         "symbol": "renderSky"
       },
       "reason": "Asteroids has a single port of the Asmodeus sky. The original Galacticraft Asteroids provider that false retained is absent; returning to vanilla or suppressing the sky would not reproduce the legacy switch.",
@@ -5034,7 +5034,7 @@
       "language_key": "gc.configgui.enableCloudsVenus",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceEffects.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/SpaceEffects.kt",
         "symbol": "renderClouds"
       },
       "reason": "The Venus profile has Clouds.NONE. The three-layer Asmodeus CustomCloudRender selected by this option is absent, so there is no Venus cloud draw to guard.",
@@ -5057,7 +5057,7 @@
       "language_key": "gc.configgui.enableBetterMoonOnSky",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/OverworldSky.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/OverworldSky.kt",
         "symbol": "Effects.moon"
       },
       "reason": "The optional 192000-tick Moon orbit existed only in the all-altitude Asmodeus Overworld and orbit sky providers, both absent. The surviving Moon quad belongs to the distinct Galacticraft rocket-ascent sky.",
@@ -5083,7 +5083,7 @@
       "language_key": "gc.configgui.сelestialBodyTiers",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
         "symbol": "Destination.tier"
       },
       "reason": "Destination tier is already a synced celestial_body datapack field. Override tier there instead of parsing translated legacy planet names on the client.",
@@ -5108,10 +5108,10 @@
       "language_key": "gc.configgui.asteroidsCoreBlocks",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/world/asteroids/AsteroidField.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/world/asteroids/AsteroidField.kt",
         "symbol": "cores"
       },
-      "reason": "Custom cores and weights already live in the cores field of data/bisquitspace/bisquitspace/asteroid_field/asteroids.json. The 1.12 metadata-string parser is obsolete.",
+      "reason": "Custom cores and weights already live in the cores field of data/foundation/foundation/asteroid_field/asteroids.json. The 1.12 metadata-string parser is obsolete.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/mixins/MixinChunkProviderAsteroids.java:31:        String[] coreBlocksFromConfig = AsmodeusConfig.asteroidsCoreBlocks;"
@@ -5131,7 +5131,7 @@
       "language_key": "ac.configgui.enableRenderAtmosphere",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SkyGeometry.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/SkyGeometry.kt",
         "symbol": "atmosphere"
       },
       "reason": "Guards all planet atmosphere draws, including body images, the planet below and Callisto transit rendering.",
@@ -5157,7 +5157,7 @@
       "language_key": "ac.configgui.enableRotateStars",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/SpaceSkyRenderer.kt",
         "symbol": "render"
       },
       "reason": "The only legacy rotation check is commented out in SkyProviderBase. This property never affected the sky.",
@@ -5178,7 +5178,7 @@
       "language_key": "ac.configgui.enableColorStars",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/sky/client/SpaceSkyRenderer.kt",
         "symbol": "stars"
       },
       "reason": "For Asmodeus skies, tints white layers to legacy WHITE and adds two orange, one blue and one light-blue layer with the legacy cumulative rotations. Venus and the Galacticraft rocket Overworld sky remain white.",
@@ -5220,7 +5220,7 @@
       "language_key": "ac.configgui.enableWeatherDamage",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/weather/WeatherConfig.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/weather/WeatherConfig.kt",
         "symbol": "enableWeatherDamage"
       },
       "reason": "Defined and read by the weather feature.",
@@ -5244,7 +5244,7 @@
       "language_key": "ac.configgui.enableSublightEngine",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminConfig.kt",
         "symbol": "enableSublightEngine",
         "path": "map.enableSublightEngine"
       },
@@ -5272,7 +5272,7 @@
       "language_key": "ac.configgui.stormDamageRate",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/weather/WeatherConfig.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/weather/WeatherConfig.kt",
         "symbol": "stormDamageRate"
       },
       "reason": "Defined and read by the weather feature.",
@@ -5295,7 +5295,7 @@
       "language_key": "ac.configgui.toxicRainDamageRate",
       "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/weather/WeatherConfig.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/weather/WeatherConfig.kt",
         "symbol": "toxicRainDamageRate"
       },
       "reason": "Defined and read by the weather feature.",
@@ -5323,7 +5323,7 @@
       "min": 0,
       "max": 1000,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/AtmosphereRules.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/AtmosphereRules.kt",
         "symbol": "PressureRules.tick: 2.5f"
       },
       "reason": "Wired to the existing rule with the legacy default."
@@ -5347,7 +5347,7 @@
       "min": 0,
       "max": 1000,
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/survival/SurvivalFeature.kt",
+        "file": "src/main/kotlin/host/bisquit/foundation/survival/SurvivalFeature.kt",
         "symbol": "radiation: 3f"
       },
       "reason": "Wired to the existing rule with the legacy default."

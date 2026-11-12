@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:parachute",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "Y Y",
+    " Y "
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:canvas"
+    },
+    "Y": {
+      "tag": "c:strings"
+    }
+  }
+}

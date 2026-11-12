@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:oxygen_tank_5",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 4000
+    }
+  },
+  "pattern": [
+    "XYX",
+    "ZCZ",
+    "ZZZ"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:oxygen_concentrator"
+    },
+    "Y": {
+      "item": "foundation:fluid_pipe"
+    },
+    "C": {
+      "item": "foundation:oxygen_tank_4"
+    },
+    "Z": {
+      "item": "foundation:compressed_titanium"
+    }
+  }
+}

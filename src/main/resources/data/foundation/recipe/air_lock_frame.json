@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:air_lock_frame",
+    "count": 4
+  },
+  "pattern": [
+    "XXX",
+    "YZY",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/aluminum"
+    },
+    "Y": {
+      "tag": "c:plates/steel"
+    },
+    "Z": {
+      "item": "foundation:oxygen_concentrator"
+    }
+  }
+}

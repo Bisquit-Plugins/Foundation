@@ -1,14 +1,14 @@
 {
-  "block.bisquitspace.mars_cavernous_vine": "Kavernozni Vine",
-  "block.bisquitspace.mars_creeper_egg": "Jaje Kripera",
-  "block.bisquitspace.tier_2_treasure_chest": "Tier 2 Škrinja sa Blagom",
-  "block.bisquitspace.red_slimeling_egg": "Crveno Slimeling Jaje",
-  "block.bisquitspace.blue_slimeling_egg": "Plavo Slimeling Jaje",
-  "block.bisquitspace.yellow_slimeling_egg": "Žuto Slimeling Jaje",
-  "block.bisquitspace.terraformer": "Teraformer",
-  "block.bisquitspace.cryogenic_chamber": "Komora Za Spavanje",
-  "block.bisquitspace.launch_controller": "Kontrola Leta",
-  "block.bisquitspace.gas_liquefier": "Plinski Liqufier",
-  "block.bisquitspace.methane_synthesizer": "Metan Sintisajzer",
-  "block.bisquitspace.water_electrolyzer": "Vodeni Elektrizer"
+  "block.foundation.mars_cavernous_vine": "Kavernozni Vine",
+  "block.foundation.mars_creeper_egg": "Jaje Kripera",
+  "block.foundation.tier_2_treasure_chest": "Tier 2 Škrinja sa Blagom",
+  "block.foundation.red_slimeling_egg": "Crveno Slimeling Jaje",
+  "block.foundation.blue_slimeling_egg": "Plavo Slimeling Jaje",
+  "block.foundation.yellow_slimeling_egg": "Žuto Slimeling Jaje",
+  "block.foundation.terraformer": "Teraformer",
+  "block.foundation.cryogenic_chamber": "Komora Za Spavanje",
+  "block.foundation.launch_controller": "Kontrola Leta",
+  "block.foundation.gas_liquefier": "Plinski Liqufier",
+  "block.foundation.methane_synthesizer": "Metan Sintisajzer",
+  "block.foundation.water_electrolyzer": "Vodeni Elektrizer"
 }

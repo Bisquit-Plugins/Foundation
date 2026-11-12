@@ -19,8 +19,8 @@ GC = REFERENCE / 'Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft
 GS = REFERENCE / 'GalaxySpace/src/main/java/galaxyspace'
 ASSETS = REFERENCE / 'Galacticraft-Legacy/src/main/resources/assets'
 MANIFEST = ROOT / 'tools/manifest/recipes.json'
-OUTPUT = ROOT / 'src/main/resources/data/bisquitspace/recipe'
-PACKAGE = ROOT / 'src/main/kotlin/host/bisquit/space/recipe'
+OUTPUT = ROOT / 'src/main/resources/data/foundation/recipe'
+PACKAGE = ROOT / 'src/main/kotlin/host/bisquit/foundation/recipe'
 
 
 def uncomment(text):
@@ -395,7 +395,7 @@ def ore_tag(name):
             if material in ('aluminium', 'natural_aluminum'):
                 material = 'aluminum'
             return f'c:{group}/{material}'
-    return 'bisquitspace:' + snake(name)
+    return 'foundation:' + snake(name)
 
 
 class MissingId(ValueError):
@@ -408,7 +408,7 @@ class Converter:
         for entry in content_entries():
             key = (entry['source'], entry['meta'])
             # Wall torches share the old block id; the standing item owns crafting.
-            self.ids.setdefault(key, 'bisquitspace:' + entry['id'])
+            self.ids.setdefault(key, 'foundation:' + entry['id'])
         for old, variants in VANILLA_VARIANTS.items():
             for meta, new in enumerate(variants):
                 self.ids['minecraft:' + old, meta] = 'minecraft:' + new
@@ -530,10 +530,10 @@ def ore_members(symbols, converter):
 
 def write_feature(members):
     lines = [
-        'package host.bisquit.space.recipe', '',
-        'import host.bisquit.space.core.Feature',
-        'import host.bisquit.space.core.datagen.ExtraTags',
-        'import host.bisquit.space.recipe.test.RecipeGameTests',
+        'package host.bisquit.foundation.recipe', '',
+        'import host.bisquit.foundation.core.Feature',
+        'import host.bisquit.foundation.core.datagen.ExtraTags',
+        'import host.bisquit.foundation.recipe.test.RecipeGameTests',
         'import net.minecraft.core.registries.Registries',
         'import net.minecraft.resources.ResourceLocation',
         'import net.minecraft.tags.TagKey',
@@ -555,7 +555,7 @@ def write_feature(members):
 def write_test_ids(ids):
     directory = PACKAGE / 'test'
     directory.mkdir(parents=True, exist_ok=True)
-    lines = ['package host.bisquit.space.recipe.test', '',
+    lines = ['package host.bisquit.foundation.recipe.test', '',
              '/** Recipe ids from every converted manifest entry, including its blasting variant. */',
              'internal val convertedRecipeIds = listOf(']
     lines += [f'    "{recipe_id}",' for recipe_id in sorted(ids)]
@@ -622,7 +622,7 @@ def convert(recipes, symbols, previous):
         print(group, len(subset), Counter(e['status'] for e in subset))
     print('JSON files:', len(files), 'including', len(files) - sum(e['status'] == 'converted' for e in entries), 'blasting variants')
     print('Skipped:', Counter(e['reason'] for e in entries if e['status'] == 'skipped'))
-    print('Custom tags:', sorted(t for t in members if t.startswith('bisquitspace:')))
+    print('Custom tags:', sorted(t for t in members if t.startswith('foundation:')))
 
 
 def main():

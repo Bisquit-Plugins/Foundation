@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "elements": [
+    {
+      "from": [
+        0,
+        6,
+        0
+      ],
+      "to": [
+        16,
+        10,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#east",
+          "cullface": "east"
+        }
+      }
+    }
+  ],
+  "textures": {
+    "particle": "foundation:block/solar_top",
+    "down": "foundation:block/solar_top",
+    "up": "foundation:block/solar_top",
+    "north": "foundation:block/solar_side",
+    "east": "foundation:block/solar_side",
+    "south": "foundation:block/solar_side",
+    "west": "foundation:block/solar_side"
+  }
+}

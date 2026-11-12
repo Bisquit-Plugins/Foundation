@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:miner_base",
+    "count": 4
+  },
+  "pattern": [
+    "XCX",
+    "W W",
+    "XBX"
+  ],
+  "key": {
+    "B": {
+      "item": "foundation:energy_storage_module"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "W": {
+      "item": "foundation:beam_core"
+    },
+    "X": {
+      "item": "foundation:compressed_desh"
+    }
+  }
+}

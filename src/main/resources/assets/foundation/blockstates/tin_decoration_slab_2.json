@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "foundation:block/gc/half_slab_tin_2"
+    },
+    "type=top": {
+      "model": "foundation:block/gc/upper_slab_tin_2"
+    },
+    "type=double": {
+      "model": "foundation:block/gc/deco_block_1_model"
+    }
+  }
+}

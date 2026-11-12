@@ -6,119 +6,119 @@ server time set 6000
 wait 40
 close
 chat clear
-server execute in bisquitspace:moon run spreadplayers 0 0 0 5 false @s
+server execute in foundation:moon run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop00_moon
 state
-server execute in bisquitspace:mars run spreadplayers 0 0 0 5 false @s
+server execute in foundation:mars run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop01_mars
 state
-server execute in bisquitspace:venus run spreadplayers 0 0 0 5 false @s
+server execute in foundation:venus run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop02_venus
 state
-server execute in bisquitspace:mercury run spreadplayers 0 0 0 5 false @s
+server execute in foundation:mercury run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop03_mercury
 state
-server execute in bisquitspace:phobos run spreadplayers 0 0 0 5 false @s
+server execute in foundation:phobos run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop04_phobos
 state
-server execute in bisquitspace:deimos run spreadplayers 0 0 0 5 false @s
+server execute in foundation:deimos run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop05_deimos
 state
-server execute in bisquitspace:ceres run spreadplayers 0 0 0 5 false @s
+server execute in foundation:ceres run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop06_ceres
 state
-server execute in bisquitspace:io run spreadplayers 0 0 0 5 false @s
+server execute in foundation:io run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop07_io
 state
-server execute in bisquitspace:europa run spreadplayers 0 0 0 5 false @s
+server execute in foundation:europa run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop08_europa
 state
-server execute in bisquitspace:ganymede run spreadplayers 0 0 0 5 false @s
+server execute in foundation:ganymede run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop09_ganymede
 state
-server execute in bisquitspace:callisto run spreadplayers 0 0 0 5 false @s
+server execute in foundation:callisto run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop10_callisto
 state
-server execute in bisquitspace:titan run spreadplayers 0 0 0 5 false @s
+server execute in foundation:titan run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop11_titan
 state
-server execute in bisquitspace:mercury run spreadplayers 0 0 0 5 false @s
+server execute in foundation:mercury run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop12_mercury
 state
-server execute in bisquitspace:phobos run spreadplayers 0 0 0 5 false @s
+server execute in foundation:phobos run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop13_phobos
 state
-server execute in bisquitspace:moon run spreadplayers 0 0 0 5 false @s
+server execute in foundation:moon run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop14_moon
 state
-server execute in bisquitspace:mercury run spreadplayers 0 0 0 5 false @s
+server execute in foundation:mercury run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40
 wait 60
 shot hop15_mercury
 state
-server execute in bisquitspace:phobos run spreadplayers 0 0 0 5 false @s
+server execute in foundation:phobos run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 server execute as @s at @s run tp @s ~ ~40 ~ 45 40

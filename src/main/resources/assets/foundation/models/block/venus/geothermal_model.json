@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine",
+    "up": "foundation:block/geothermal_vent",
+    "north": "foundation:block/geothermal",
+    "east": "foundation:block/machine_output",
+    "south": "foundation:block/geothermal",
+    "west": "foundation:block/machine_side"
+  }
+}

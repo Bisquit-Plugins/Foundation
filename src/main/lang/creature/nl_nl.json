@@ -1,6 +1,6 @@
 {
-  "entity.bisquitspace.alien_villager": "Alien Dorpeling",
-  "entity.bisquitspace.slimeling": "Slimeling ##NEEDS TRANSLATE##",
+  "entity.foundation.alien_villager": "Alien Dorpeling",
+  "entity.foundation.slimeling": "Slimeling ##NEEDS TRANSLATE##",
   "gui.message.breed.name": "Paren",
   "gui.message.grow.name": "Groeien",
   "gui.message.heal.name": "Genezen",

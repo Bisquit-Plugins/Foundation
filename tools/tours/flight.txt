@@ -8,20 +8,20 @@ server forceload add -16 -16 15 15
 wait 20
 server fill -6 120 -6 6 120 6 minecraft:smooth_stone
 server fill -6 121 -6 6 140 6 minecraft:air
-server fill -1 121 -1 1 121 1 bisquitspace:landing_pad
+server fill -1 121 -1 1 121 1 foundation:landing_pad
 server tp @s 3.5 121 -4.5 30 10
 settle
 wait 40
 close
 chat clear
-gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank parachute=bisquitspace:red_parachute
-server summon bisquitspace:rocket 0.5 121.2 0.5 {Item:{id:"bisquitspace:tier_1_rocket",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}}}
+gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:heavy_oxygen_tank parachute=foundation:red_parachute
+server summon foundation:rocket 0.5 121.2 0.5 {Item:{id:"foundation:tier_1_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}}}
 wait 10
 close
 hud off
 shot t1_pad
 hud on
-server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+server ride @s mount @e[type=foundation:rocket,limit=1,sort=nearest]
 wait 10
 shot t1_seated
 hold key.jump 4

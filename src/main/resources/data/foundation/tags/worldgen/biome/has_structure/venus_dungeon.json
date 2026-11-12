@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "foundation:venus_mountain",
+    "foundation:venus_flat",
+    "foundation:venus_valley"
+  ]
+}

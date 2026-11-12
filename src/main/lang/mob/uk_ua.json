@@ -1,11 +1,11 @@
 {
-  "entity.bisquitspace.evolved_cold_blaze": "Еволюціонувавший Крижаний Блейз",
-  "entity.bisquitspace.evolved_creeper": "Еволюціонувавший кріпер",
-  "entity.bisquitspace.evolved_enderman": "Еволюціонувавший Мандрівник Края",
-  "entity.bisquitspace.evolved_skeleton": "Еволюціонувавший скелет",
-  "entity.bisquitspace.evolved_spider": "Еволюціонувавший павук",
-  "entity.bisquitspace.evolved_witch": "Еволюціонувавша відьма",
-  "entity.bisquitspace.evolved_zombie": "Еволюціонувавший зомбі",
-  "entity.bisquitspace.juicer": "Маленький павук",
-  "entity.bisquitspace.sludgeling": "Сладжлінг"
+  "entity.foundation.evolved_cold_blaze": "Еволюціонувавший Крижаний Блейз",
+  "entity.foundation.evolved_creeper": "Еволюціонувавший кріпер",
+  "entity.foundation.evolved_enderman": "Еволюціонувавший Мандрівник Края",
+  "entity.foundation.evolved_skeleton": "Еволюціонувавший скелет",
+  "entity.foundation.evolved_spider": "Еволюціонувавший павук",
+  "entity.foundation.evolved_witch": "Еволюціонувавша відьма",
+  "entity.foundation.evolved_zombie": "Еволюціонувавший зомбі",
+  "entity.foundation.juicer": "Маленький павук",
+  "entity.foundation.sludgeling": "Сладжлінг"
 }

@@ -1,10 +1,10 @@
 {
-  "boss.bisquitspace.room_abandoned": "Disparition du Boss, ne quittez pas la salle du boss durant le combat ! Ré-entrez dans la salle pour le faire apparaitre.",
-  "entity.bisquitspace.blaze_boss": "Boss Blaze évolué",
-  "entity.bisquitspace.evolved_creeper_boss": "Boss Creeper évolué",
-  "entity.bisquitspace.evolved_skeleton_boss": "Boss squelette évolué",
-  "entity.bisquitspace.ghast_boss": "Boss Ghast évolué",
-  "entity.bisquitspace.spider_queen": "Reine Araignée",
-  "entity.bisquitspace.tnt_projectile": "Projectile TNT",
-  "entity.bisquitspace.web_shot": "Tirage Web"
+  "boss.foundation.room_abandoned": "Disparition du Boss, ne quittez pas la salle du boss durant le combat ! Ré-entrez dans la salle pour le faire apparaitre.",
+  "entity.foundation.blaze_boss": "Boss Blaze évolué",
+  "entity.foundation.evolved_creeper_boss": "Boss Creeper évolué",
+  "entity.foundation.evolved_skeleton_boss": "Boss squelette évolué",
+  "entity.foundation.ghast_boss": "Boss Ghast évolué",
+  "entity.foundation.spider_queen": "Reine Araignée",
+  "entity.foundation.tnt_projectile": "Projectile TNT",
+  "entity.foundation.web_shot": "Tirage Web"
 }

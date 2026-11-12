@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:air_lock_controller",
+    "count": 1
+  },
+  "pattern": [
+    "YYY",
+    "WZW",
+    "YYY"
+  ],
+  "key": {
+    "W": {
+      "item": "foundation:compressed_meteoric_iron"
+    },
+    "Y": {
+      "tag": "c:plates/steel"
+    },
+    "Z": {
+      "item": "foundation:basic_wafer"
+    }
+  }
+}

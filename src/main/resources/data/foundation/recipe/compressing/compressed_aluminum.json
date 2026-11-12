@@ -1,0 +1,25 @@
+{
+  "type": "foundation:compressing_shapeless",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/aluminum"
+      },
+      {
+        "item": "foundation:aluminum_ingot"
+      }
+    ],
+    [
+      {
+        "tag": "c:ingots/aluminum"
+      },
+      {
+        "item": "foundation:aluminum_ingot"
+      }
+    ]
+  ],
+  "result": {
+    "id": "foundation:compressed_aluminum",
+    "count": 1
+  }
+}

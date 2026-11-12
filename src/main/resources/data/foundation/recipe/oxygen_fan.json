@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:oxygen_fan",
+    "count": 1
+  },
+  "pattern": [
+    "Z Z",
+    " Y ",
+    "ZXZ"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:dusts/redstone"
+    },
+    "Y": {
+      "tag": "foundation:wafer_basic"
+    },
+    "Z": {
+      "tag": "c:plates/steel"
+    }
+  }
+}

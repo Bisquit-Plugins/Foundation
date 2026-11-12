@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:entity",
+  "pools": [{
+    "rolls": 1,
+    "entries": [
+      {"type": "minecraft:item", "name": "foundation:buggy_schematic"},
+      {"type": "minecraft:item", "name": "foundation:tier_2_rocket_schematic"},
+      {"type": "minecraft:item", "name": "foundation:schematic_box", "conditions": [{"condition": "foundation:advanced_rocket_craft"}]},
+      {"type": "minecraft:item", "name": "foundation:schematic_oxygen_tank"}
+    ]
+  }]
+}

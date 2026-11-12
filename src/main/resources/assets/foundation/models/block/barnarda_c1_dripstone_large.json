@@ -1,0 +1,7 @@
+{
+  "parent": "block/tinted_cross",
+  "textures": {
+    "cross": "foundation:block/barnardssystem/barnarda_c1/icy_stalagmite_large"
+  },
+  "render_type": "minecraft:translucent"
+}

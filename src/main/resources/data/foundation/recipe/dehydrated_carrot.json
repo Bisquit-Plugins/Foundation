@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "foundation:dehydrated_carrot",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "foundation:tin_canister"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:carrot"
+    }
+  ]
+}

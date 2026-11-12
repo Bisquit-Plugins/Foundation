@@ -1,6 +1,6 @@
 {
-  "block.bisquitspace.ganymede_grunt": "Ganymede Surface Rock",
-  "block.bisquitspace.ganymede_stone": "Ganymede Stone",
-  "block.bisquitspace.ganymede_magnesium_ore": "Magnesium Ore",
-  "block.bisquitspace.ganymede_titanium_ore": "Ilmenite Ore"
+  "block.foundation.ganymede_grunt": "Ganymede Surface Rock",
+  "block.foundation.ganymede_stone": "Ganymede Stone",
+  "block.foundation.ganymede_magnesium_ore": "Magnesium Ore",
+  "block.foundation.ganymede_titanium_ore": "Ilmenite Ore"
 }

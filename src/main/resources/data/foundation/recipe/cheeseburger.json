@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "foundation:cheeseburger",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "foundation:cheese_slice"
+    },
+    {
+      "item": "foundation:cooked_beef_patty"
+    },
+    {
+      "item": "foundation:burger_bun"
+    }
+  ]
+}

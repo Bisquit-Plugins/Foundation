@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.europa_grunt": "Tierra superficial de Europa",
-  "block.bisquitspace.europa_stone": "Piedra de Europa",
-  "block.bisquitspace.europa_brown_ice": "Hielo marrón de Europa",
-  "block.bisquitspace.europa_emerald_ore": "Mena de esmeralda (Europa)",
-  "block.bisquitspace.europa_silicon_ore": "Mena de silicio (Europa)",
-  "block.bisquitspace.europa_aluminum_ore": "Mena de Aluminio (Europa)",
-  "block.bisquitspace.europa_geyser": "Géiser de Europa",
-  "block.bisquitspace.europa_uwgeyser": "Géiser de Europa (hielo)"
+  "block.foundation.europa_grunt": "Tierra superficial de Europa",
+  "block.foundation.europa_stone": "Piedra de Europa",
+  "block.foundation.europa_brown_ice": "Hielo marrón de Europa",
+  "block.foundation.europa_emerald_ore": "Mena de esmeralda (Europa)",
+  "block.foundation.europa_silicon_ore": "Mena de silicio (Europa)",
+  "block.foundation.europa_aluminum_ore": "Mena de Aluminio (Europa)",
+  "block.foundation.europa_geyser": "Géiser de Europa",
+  "block.foundation.europa_uwgeyser": "Géiser de Europa (hielo)"
 }

@@ -1,7 +1,7 @@
 {
   "container.slimeling_inventory.name": "Slimeling Inventory",
-  "entity.bisquitspace.alien_villager": "Alien Villager",
-  "entity.bisquitspace.slimeling": "Slimeling",
+  "entity.foundation.alien_villager": "Alien Villager",
+  "entity.foundation.slimeling": "Slimeling",
   "gui.message.breed.name": "Breed",
   "gui.message.grow.name": "Grow",
   "gui.message.heal.name": "Heal",

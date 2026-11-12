@@ -1,0 +1,24 @@
+{
+  "type": "foundation:circuit_fabricating",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "tag": "foundation:item_silicon"
+    },
+    {
+      "tag": "foundation:item_silicon"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone_torch"
+    }
+  ],
+  "result": {
+    "id": "foundation:basic_wafer",
+    "count": 3
+  }
+}

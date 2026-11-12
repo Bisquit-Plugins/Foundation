@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:advanced_compressor",
+    "count": 1
+  },
+  "pattern": [
+    "WXW",
+    "WYW",
+    "VZV"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:aluminum_wire"
+    },
+    "W": {
+      "tag": "c:plates/steel"
+    },
+    "X": {
+      "item": "minecraft:anvil"
+    },
+    "Y": {
+      "tag": "c:plates/meteoric_iron"
+    },
+    "Z": {
+      "tag": "foundation:wafer_advanced"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "foundation:titan",
+  "generator": {
+    "type": "foundation:surface_terrain",
+    "terrain": "foundation:titan",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "foundation:titan"
+    }
+  }
+}

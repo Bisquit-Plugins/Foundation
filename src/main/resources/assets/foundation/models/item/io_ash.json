@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/io_ash",
+  "textures": {
+    "all": "foundation:block/solarsystem/io/io_ash"
+  }
+}

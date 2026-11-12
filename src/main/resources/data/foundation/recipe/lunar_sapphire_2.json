@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "result": {
+    "id": "foundation:lunar_sapphire",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:moon_sapphire_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

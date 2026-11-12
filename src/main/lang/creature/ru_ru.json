@@ -1,8 +1,8 @@
 {
   "container.slimeling_inventory.name": "Инвентарь слаймлинга",
-  "entity.bisquitspace.alien_villager": "Инопланетный житель",
-  "entity.bisquitspace.astro_wolf": "Астро Волк",
-  "entity.bisquitspace.slimeling": "Слаймлинг",
+  "entity.foundation.alien_villager": "Инопланетный житель",
+  "entity.foundation.astro_wolf": "Астро Волк",
+  "entity.foundation.slimeling": "Слаймлинг",
   "gui.message.breed.name": "Размножать",
   "gui.message.grow.name": "Расти",
   "gui.message.heal.name": "Лечить",

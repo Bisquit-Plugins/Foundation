@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:display_screen",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "YGY",
+    "XYX"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "tag": "foundation:wafer_basic"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine_painter",
+    "up": "foundation:block/machine_painter",
+    "north": "foundation:block/machine_painter",
+    "east": "foundation:block/machine",
+    "south": "foundation:block/machine_painter",
+    "west": "foundation:block/machine"
+  }
+}

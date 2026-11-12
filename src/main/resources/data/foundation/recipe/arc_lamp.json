@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:arc_lamp",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "YZY",
+    "XYX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:desh_ingot"
+    },
+    "Y": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "Z": {
+      "type": "neoforge:components",
+      "items": "foundation:battery",
+      "components": {
+        "foundation:energy": 9375
+      },
+      "strict": false
+    }
+  }
+}

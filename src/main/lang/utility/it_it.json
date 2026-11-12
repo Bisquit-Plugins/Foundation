@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.arc_lamp.description": "Arc Lamps are used to provide strong light to a large area, also causing most mobs to flee.",
-  "block.bisquitspace.cryogenic_chamber.description": "Le Camere Criogeniche permettono al player di dormire durante il giorno, curandoli, ma ha un tempo di ricarica.",
-  "block.bisquitspace.telemetry_unit.description": "This gathers useful data from linked rockets, players and mobs. Best placed near to a Display Screen. Use a Frequency Module to establish data links.",
-  "gui.bisquitspace.cryogenic.cant_use": "Non posso usarlo per altri %d secondi",
-  "gui.bisquitspace.telemetry.fail": "First I'll need to track an entity with that Frequency Module! (Or try wearing it!)",
-  "gui.bisquitspace.telemetry.fail_no_frequency_module": "Ho bisogno di un modulo delle frequenze se voglio usarlo",
-  "gui.bisquitspace.telemetry.fail_wearing_it": "I'll need to take off my Frequency Module if I want to link it with this Telemetry Unit!",
-  "gui.bisquitspace.telemetry.succeed": "Telemetry link created."
+  "block.foundation.arc_lamp.description": "Arc Lamps are used to provide strong light to a large area, also causing most mobs to flee.",
+  "block.foundation.cryogenic_chamber.description": "Le Camere Criogeniche permettono al player di dormire durante il giorno, curandoli, ma ha un tempo di ricarica.",
+  "block.foundation.telemetry_unit.description": "This gathers useful data from linked rockets, players and mobs. Best placed near to a Display Screen. Use a Frequency Module to establish data links.",
+  "gui.foundation.cryogenic.cant_use": "Non posso usarlo per altri %d secondi",
+  "gui.foundation.telemetry.fail": "First I'll need to track an entity with that Frequency Module! (Or try wearing it!)",
+  "gui.foundation.telemetry.fail_no_frequency_module": "Ho bisogno di un modulo delle frequenze se voglio usarlo",
+  "gui.foundation.telemetry.fail_wearing_it": "I'll need to take off my Frequency Module if I want to link it with this Telemetry Unit!",
+  "gui.foundation.telemetry.succeed": "Telemetry link created."
 }

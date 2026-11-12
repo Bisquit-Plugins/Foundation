@@ -1,0 +1,12 @@
+{
+  "type": "foundation:recycling",
+  "ingredient": {
+    "item": "foundation:oxygen_ice"
+  },
+  "count": 1,
+  "outputs": [],
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 100
+  }
+}

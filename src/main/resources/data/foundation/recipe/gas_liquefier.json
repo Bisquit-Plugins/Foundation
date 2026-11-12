@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:gas_liquefier",
+    "count": 1
+  },
+  "pattern": [
+    "TVS",
+    "FWS",
+    "PXO"
+  ],
+  "key": {
+    "P": {
+      "item": "foundation:oxygen_decompressor"
+    },
+    "S": {
+      "type": "neoforge:components",
+      "items": "foundation:medium_oxygen_tank",
+      "components": {
+        "minecraft:damage": 1800
+      },
+      "strict": false
+    },
+    "T": {
+      "type": "neoforge:components",
+      "items": "foundation:heavy_oxygen_tank",
+      "components": {
+        "minecraft:damage": 2700
+      },
+      "strict": false
+    },
+    "V": {
+      "item": "foundation:oxygen_vent"
+    },
+    "F": {
+      "item": "foundation:fluid_pipe"
+    },
+    "W": {
+      "item": "foundation:fluid_manipulator"
+    },
+    "X": {
+      "item": "foundation:compressed_bronze"
+    },
+    "O": {
+      "item": "foundation:oxygen_compressor"
+    }
+  }
+}

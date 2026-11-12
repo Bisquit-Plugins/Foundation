@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "foundation:block/tauceti_f_bubble_coral_fan"
+    },
+    "waterlogged=true": {
+      "model": "foundation:block/tauceti_f_bubble_coral_fan"
+    }
+  }
+}

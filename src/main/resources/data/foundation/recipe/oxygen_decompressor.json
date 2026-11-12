@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:oxygen_decompressor",
+    "count": 1
+  },
+  "pattern": [
+    "XVX",
+    "WZW",
+    "XYX"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:oxygen_fan"
+    },
+    "W": {
+      "tag": "c:plates/aluminum"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "item": "minecraft:redstone_torch"
+    },
+    "Z": {
+      "item": "foundation:oxygen_concentrator"
+    }
+  }
+}

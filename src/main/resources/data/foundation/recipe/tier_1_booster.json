@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:tier_1_booster",
+    "count": 1
+  },
+  "pattern": [
+    "ZYZ",
+    "ZWZ",
+    "XVX"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:oxygen_vent"
+    },
+    "W": {
+      "type": "neoforge:components",
+      "items": "foundation:fuel_canister",
+      "components": {
+        "foundation:canister_contents": {
+          "id": "foundation:fuel",
+          "amount": 1000
+        }
+      },
+      "strict": false
+    },
+    "X": {
+      "item": "foundation:heavy_plating"
+    },
+    "Y": {
+      "item": "minecraft:yellow_wool"
+    },
+    "Z": {
+      "item": "foundation:compressed_meteoric_iron"
+    }
+  }
+}

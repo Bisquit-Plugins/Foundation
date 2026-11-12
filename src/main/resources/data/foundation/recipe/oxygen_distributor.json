@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:oxygen_distributor",
+    "count": 1
+  },
+  "pattern": [
+    "WXW",
+    "YZY",
+    "WXW"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:plates/steel"
+    },
+    "X": {
+      "item": "foundation:oxygen_fan"
+    },
+    "Y": {
+      "item": "foundation:oxygen_vent"
+    },
+    "Z": {
+      "tag": "c:plates/aluminum"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "planet",
+  "parent": "foundation:proxima",
+  "orbit": {
+    "distance": 0.25,
+    "period": 3.0,
+    "phase": 1.0472
+  },
+  "size": 0.8,
+  "icon": "foundation:textures/gui/celestialbodies/proxima/proxima_d.png",
+  "ring_color": "#0066E6"
+}

@@ -1,0 +1,327 @@
+{
+  "stone": {
+    "Name": "foundation:europa_stone"
+  },
+  "sea_level": 64,
+  "biome_map": {
+    "height": 0,
+    "persistence": 1.0,
+    "octaves": 4,
+    "scale": 1300.0,
+    "amplitude": 6.0
+  },
+  "biomes": [
+    {
+      "biome": "foundation:europa_ravine",
+      "min": -0.5,
+      "max": 0.0,
+      "terrain": {
+        "height": 70,
+        "persistence": 1.2,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.5
+      },
+      "blend_radius": 2,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:packed_ice"
+          },
+          "replace": "foundation:europa_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -15,
+            "jitter": -3
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:water"
+          },
+          "replace": "foundation:europa_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -63
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "foundation:europa_plains",
+      "min": -0.85,
+      "max": 0.35,
+      "terrain": {
+        "height": 120,
+        "persistence": 1.9,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 2,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:packed_ice"
+          },
+          "replace": "foundation:europa_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -55,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "foundation:dry_ice"
+          },
+          "replace": "minecraft:packed_ice",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:water"
+          },
+          "replace": "foundation:europa_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -100
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "foundation:europa_hill_plains",
+      "min": -1.5,
+      "max": 1.0,
+      "terrain": {
+        "height": 140,
+        "persistence": 1.9,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 5,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:packed_ice"
+          },
+          "replace": "foundation:europa_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -65,
+            "jitter": -3
+          }
+        },
+        {
+          "block": {
+            "Name": "foundation:europa_surface_ice_2"
+          },
+          "replace": "minecraft:packed_ice",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:water"
+          },
+          "replace": "foundation:europa_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -105
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "foundation:europa_spikes",
+      "min": -3.0,
+      "max": 2.5,
+      "terrain": {
+        "height": 130,
+        "persistence": 1.6,
+        "octaves": 5,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 1,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:packed_ice"
+          },
+          "replace": "foundation:europa_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "y": 65,
+            "jitter": -3
+          }
+        },
+        {
+          "block": {
+            "Name": "foundation:europa_grunt"
+          },
+          "replace": "minecraft:packed_ice",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:water"
+          },
+          "replace": "foundation:europa_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -100
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "foundation:europa_plains",
+      "min": -5.5,
+      "max": 5.0,
+      "terrain": {
+        "height": 120,
+        "persistence": 1.9,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.7
+      },
+      "blend_radius": 2,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:packed_ice"
+          },
+          "replace": "foundation:europa_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -55,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "foundation:dry_ice"
+          },
+          "replace": "minecraft:packed_ice",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:water"
+          },
+          "replace": "foundation:europa_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -100
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "gui.bisquitspace.sensor.advanced": "Avancerat läge",
-  "gui.bisquitspace.sensor.advanced_off": "AV",
-  "gui.bisquitspace.sensor.advanced_on": "PÅ",
-  "key.bisquitspace.sensor_toggle": "Växla sensorglasögonläge"
+  "gui.foundation.sensor.advanced": "Avancerat läge",
+  "gui.foundation.sensor.advanced_off": "AV",
+  "gui.foundation.sensor.advanced_on": "PÅ",
+  "key.foundation.sensor_toggle": "Växla sensorglasögonläge"
 }

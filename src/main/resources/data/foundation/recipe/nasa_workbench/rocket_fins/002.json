@@ -1,0 +1,46 @@
+{
+  "type": "foundation:nasa_workbench",
+  "page": "foundation:rocket_fins",
+  "ingredients": {
+    "1": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    },
+    "2": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    },
+    "3": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    },
+    "4": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    },
+    "5": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    },
+    "6": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    },
+    "7": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    },
+    "8": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    },
+    "9": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    },
+    "10": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    },
+    "11": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    },
+    "12": {
+      "item": "foundation:heavy_duty_plate_tier_5"
+    }
+  },
+  "result": {
+    "id": "foundation:rocket_stabiliser_tier_5",
+    "count": 1
+  }
+}

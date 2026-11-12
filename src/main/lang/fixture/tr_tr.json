@@ -1,15 +1,15 @@
 {
-  "block.bisquitspace.communications_dish": "İletişim Anteni",
-  "block.bisquitspace.dense_ice": "Yoğun Buz",
-  "block.bisquitspace.fallen_meteor": "Düşmüş Meteor",
-  "block.bisquitspace.mars_creeper_egg": "Creeper Yumurtası",
-  "block.bisquitspace.sealable_aluminum_wire": "Mühürlenebilir Alüminyum Teli",
-  "block.bisquitspace.sealable_heavy_aluminum_wire": "Mühürlenebilir Ağır Alüminyum Teli",
-  "block.bisquitspace.unlit_torch": "Meşale",
-  "block.bisquitspace.unlit_torch_lit": "Meşale",
-  "block.bisquitspace.unlit_wall_torch": "Meşale",
-  "block.bisquitspace.unlit_wall_torch_lit": "Meşale",
-  "block.bisquitspace.walkway": "Yürüme Bloğu",
-  "block.bisquitspace.walkway_pipe": "Yürüme Bloğu",
-  "block.bisquitspace.walkway_wire": "Yürüme Bloğu"
+  "block.foundation.communications_dish": "İletişim Anteni",
+  "block.foundation.dense_ice": "Yoğun Buz",
+  "block.foundation.fallen_meteor": "Düşmüş Meteor",
+  "block.foundation.mars_creeper_egg": "Creeper Yumurtası",
+  "block.foundation.sealable_aluminum_wire": "Mühürlenebilir Alüminyum Teli",
+  "block.foundation.sealable_heavy_aluminum_wire": "Mühürlenebilir Ağır Alüminyum Teli",
+  "block.foundation.unlit_torch": "Meşale",
+  "block.foundation.unlit_torch_lit": "Meşale",
+  "block.foundation.unlit_wall_torch": "Meşale",
+  "block.foundation.unlit_wall_torch_lit": "Meşale",
+  "block.foundation.walkway": "Yürüme Bloğu",
+  "block.foundation.walkway_pipe": "Yürüme Bloğu",
+  "block.foundation.walkway_wire": "Yürüme Bloğu"
 }

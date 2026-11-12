@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/io_copper_ore",
+  "textures": {
+    "all": "foundation:block/solarsystem/io/io_copper_ore"
+  }
+}

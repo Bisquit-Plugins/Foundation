@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "foundation:block/barnarda_c_test_glow_log"
+    },
+    "axis=z": {
+      "model": "foundation:block/barnarda_c_test_glow_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "foundation:block/barnarda_c_test_glow_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

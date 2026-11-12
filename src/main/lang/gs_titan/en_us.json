@@ -1,11 +1,11 @@
 {
-  "block.bisquitspace.titan_grunt": "Titan Surface Rock",
-  "block.bisquitspace.titan_subgrunt": "Titan Subsurface Rock",
-  "block.bisquitspace.titan_stone": "Titan Stone",
-  "block.bisquitspace.titan_sapphire_ore": "Sapphire Ore",
-  "block.bisquitspace.titan_emerald_ore": "Emerald Ore",
-  "block.bisquitspace.titan_diamond_ore": "Diamond Ore",
-  "block.bisquitspace.titan_coal_ore": "Coal Ore",
-  "block.bisquitspace.titan_lapis_ore": "Lapis Ore",
-  "block.bisquitspace.titan_redstone_ore": "Redstone Ore"
+  "block.foundation.titan_grunt": "Titan Surface Rock",
+  "block.foundation.titan_subgrunt": "Titan Subsurface Rock",
+  "block.foundation.titan_stone": "Titan Stone",
+  "block.foundation.titan_sapphire_ore": "Sapphire Ore",
+  "block.foundation.titan_emerald_ore": "Emerald Ore",
+  "block.foundation.titan_diamond_ore": "Diamond Ore",
+  "block.foundation.titan_coal_ore": "Coal Ore",
+  "block.foundation.titan_lapis_ore": "Lapis Ore",
+  "block.foundation.titan_redstone_ore": "Redstone Ore"
 }

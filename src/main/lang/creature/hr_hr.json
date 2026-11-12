@@ -1,6 +1,6 @@
 {
-  "entity.bisquitspace.alien_villager": "Vanzemaljac",
-  "entity.bisquitspace.slimeling": "Slimeling",
+  "entity.foundation.alien_villager": "Vanzemaljac",
+  "entity.foundation.slimeling": "Slimeling",
   "gui.message.breed.name": "Množi",
   "gui.message.grow.name": "Rasti",
   "gui.message.heal.name": "Izliječi",

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:flag",
+    "count": 1
+  },
+  "pattern": [
+    "XYY",
+    "XYY",
+    "X  "
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:steel_pole"
+    },
+    "Y": {
+      "item": "foundation:canvas"
+    }
+  }
+}

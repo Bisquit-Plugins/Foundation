@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "foundation:block/gc/magnetic_table_model",
+      "x": 180
+    },
+    "facing=up": {
+      "model": "foundation:block/gc/magnetic_table_model"
+    },
+    "facing=north": {
+      "model": "foundation:block/gc/magnetic_table_model",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "foundation:block/gc/magnetic_table_model",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "foundation:block/gc/magnetic_table_model",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "foundation:block/gc/magnetic_table_model",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

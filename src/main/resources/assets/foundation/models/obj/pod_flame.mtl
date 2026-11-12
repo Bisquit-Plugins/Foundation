@@ -1,0 +1,11 @@
+newmtl None
+Ka 0.000000 0.000000 0.000000
+Kd 0.8 0.8 0.8
+d 1
+map_Kd foundation:block/pod_flame
+
+newmtl None_spacePod.png
+Ka 0.000000 0.000000 0.000000
+Kd 0.800000 0.800000 0.800000
+d 1.000000
+map_Kd foundation:block/space_pod

@@ -1,7 +1,7 @@
 {
-  "entity.bisquitspace.evolved_creeper": "Vyvinutý syčák",
-  "entity.bisquitspace.evolved_skeleton": "Vyvinutý kostlivec",
-  "entity.bisquitspace.evolved_spider": "Vyvinutý pavouk",
-  "entity.bisquitspace.evolved_zombie": "Vyvinutý zombie",
-  "entity.bisquitspace.sludgeling": "Bahenní vcela"
+  "entity.foundation.evolved_creeper": "Vyvinutý syčák",
+  "entity.foundation.evolved_skeleton": "Vyvinutý kostlivec",
+  "entity.foundation.evolved_spider": "Vyvinutý pavouk",
+  "entity.foundation.evolved_zombie": "Vyvinutý zombie",
+  "entity.foundation.sludgeling": "Bahenní vcela"
 }

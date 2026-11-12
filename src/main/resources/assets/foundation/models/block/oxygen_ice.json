@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "foundation:block/overworld/blocks_ice/oxygen_ice"
+  },
+  "render_type": "minecraft:translucent"
+}

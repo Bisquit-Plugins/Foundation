@@ -1,0 +1,20 @@
+{
+  "type": "foundation:recycling",
+  "ingredient": {
+    "item": "foundation:europa_brown_ice"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "foundation:hematite",
+        "count": 1
+      },
+      "chance": 20
+    }
+  ],
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 100
+  }
+}

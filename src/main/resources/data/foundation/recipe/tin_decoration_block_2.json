@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:tin_decoration_block_2",
+    "count": 4
+  },
+  "pattern": [
+    "XX ",
+    "XX ",
+    " Y "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:stones"
+    },
+    "Y": {
+      "tag": "c:plates/tin"
+    }
+  }
+}

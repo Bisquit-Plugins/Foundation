@@ -1,7 +1,7 @@
 {
-  "commands.bisquitspace.downfall.success": "已切換降水",
-  "config.bisquitspace.weather.enableWeatherDamage": "天氣傷害",
-  "config.bisquitspace.weather.stormDamageRate": "沙塵暴傷害倍率",
-  "config.bisquitspace.weather.toxicRainDamageRate": "有毒降雨傷害倍率",
-  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "額外行星天氣"
+  "commands.foundation.downfall.success": "已切換降水",
+  "config.foundation.weather.enableWeatherDamage": "天氣傷害",
+  "config.foundation.weather.stormDamageRate": "沙塵暴傷害倍率",
+  "config.foundation.weather.toxicRainDamageRate": "有毒降雨傷害倍率",
+  "config.foundation.weather.enableExtraWeatherOnBodies": "額外行星天氣"
 }

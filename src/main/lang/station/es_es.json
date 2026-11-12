@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "¡No se encuentran estaciones espaciales para tu nombre de usuario, necesitas viajar a ellas primero!",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "No se reconoce ID de estación espacial# -¿Realmente existe? Uso: %s",
-  "commands.bisquitspace.ssuninvite.no_player": "¡No se encuentra jugador con nombre %s en tu lista de estación espacial!",
-  "gui.bisquitspace.station.add_success": "¡Se ha añadido a %s a la lista de la estación espacial!",
-  "gui.bisquitspace.station.added": "¡Has sido añadido a los jugadores aceptados en la estación espacial %s!",
-  "gui.bisquitspace.station.allow_all_false": "¡Tu estación espacial ya no está abierta a todos los jugadores!",
-  "gui.bisquitspace.station.allow_all_true": "¡Tu estación espacial está ahora abierta a todos los jugadores!  (Usa /ssinvite -all para deshacer esto.)",
-  "gui.bisquitspace.station.change_success": "Cambiado el propietario de la estación espacial de %s al nuevo propietario %s.",
-  "gui.bisquitspace.station.remove_success": "¡Se ha eliminado %s de la lista de la estación espacial!"
+  "commands.foundation.ssinvite.not_found": "¡No se encuentran estaciones espaciales para tu nombre de usuario, necesitas viajar a ellas primero!",
+  "commands.foundation.ssnewowner.wrong_usage": "No se reconoce ID de estación espacial# -¿Realmente existe? Uso: %s",
+  "commands.foundation.ssuninvite.no_player": "¡No se encuentra jugador con nombre %s en tu lista de estación espacial!",
+  "gui.foundation.station.add_success": "¡Se ha añadido a %s a la lista de la estación espacial!",
+  "gui.foundation.station.added": "¡Has sido añadido a los jugadores aceptados en la estación espacial %s!",
+  "gui.foundation.station.allow_all_false": "¡Tu estación espacial ya no está abierta a todos los jugadores!",
+  "gui.foundation.station.allow_all_true": "¡Tu estación espacial está ahora abierta a todos los jugadores!  (Usa /ssinvite -all para deshacer esto.)",
+  "gui.foundation.station.change_success": "Cambiado el propietario de la estación espacial de %s al nuevo propietario %s.",
+  "gui.foundation.station.remove_success": "¡Se ha eliminado %s de la lista de la estación espacial!"
 }

@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:orion_drive",
+    "count": 1
+  },
+  "pattern": [
+    "ABC",
+    "DOE",
+    "FGH"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:ores/diamond"
+    },
+    "B": {
+      "tag": "c:ores/lapis"
+    },
+    "C": {
+      "tag": "c:ores/gold"
+    },
+    "D": {
+      "tag": "c:ores/redstone"
+    },
+    "E": {
+      "tag": "c:ores/coal"
+    },
+    "F": {
+      "tag": "c:ores/cheese"
+    },
+    "G": {
+      "tag": "c:ores/desh"
+    },
+    "H": {
+      "tag": "c:ores/ilmenite"
+    },
+    "O": {
+      "item": "foundation:beam_core"
+    }
+  }
+}

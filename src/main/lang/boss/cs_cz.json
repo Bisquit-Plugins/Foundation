@@ -1,6 +1,6 @@
 {
-  "boss.bisquitspace.room_abandoned": "Boss zmizel, neopouštějte místnost během boje! Vstupem do místnosti se boss znovu objeví.",
-  "entity.bisquitspace.evolved_creeper_boss": "Vyvinutý creeper - Boss",
-  "entity.bisquitspace.evolved_skeleton_boss": "Vyvinutý kostlivec (Boss)",
-  "entity.bisquitspace.tnt_projectile": "TNT projektil"
+  "boss.foundation.room_abandoned": "Boss zmizel, neopouštějte místnost během boje! Vstupem do místnosti se boss znovu objeví.",
+  "entity.foundation.evolved_creeper_boss": "Vyvinutý creeper - Boss",
+  "entity.foundation.evolved_skeleton_boss": "Vyvinutý kostlivec (Boss)",
+  "entity.foundation.tnt_projectile": "TNT projektil"
 }

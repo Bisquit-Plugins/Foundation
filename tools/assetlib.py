@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # The 1.12.2 reference sources live next to the main checkout, not inside git worktrees.
 REFERENCE = Path("/Users/yolki/IdeaProjects/BisquitSpace")
-MOD_ID = "bisquitspace"
+MOD_ID = "foundation"
 ASSETS = ROOT / "src/main/resources/assets" / MOD_ID
 ASSET_MAP = ROOT / "tools/asset_map.json"
 
@@ -22,7 +22,7 @@ _asset_map = None
 
 
 def asset_map():
-    """Old `namespace:path/with.ext` (lowercased) -> new path under assets/bisquitspace, as written by import_assets.py."""
+    """Old `namespace:path/with.ext` (lowercased) -> new path under assets/foundation, as written by import_assets.py."""
     global _asset_map
     if _asset_map is None:
         _asset_map = json.loads(ASSET_MAP.read_text())
@@ -30,7 +30,7 @@ def asset_map():
 
 
 def map_texture(ref, default_namespace="minecraft"):
-    """Translate a 1.12 texture reference such as `galacticraftcore:blocks/tin` to `bisquitspace:block/tin`.
+    """Translate a 1.12 texture reference such as `galacticraftcore:blocks/tin` to `foundation:block/tin`.
     References into `minecraft` get only the blocks/ -> block/ and items/ -> item/ rename. Unknown ones are returned unchanged."""
     if ref.startswith("#"):
         return ref

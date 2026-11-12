@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:dark_diagonal_lighting_panel",
+    "count": 1
+  },
+  "pattern": [
+    " X ",
+    "XY ",
+    " Z "
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:glass_pane"
+    },
+    "Y": {
+      "item": "foundation:glowstone_torch"
+    },
+    "Z": {
+      "tag": "c:plates/steel"
+    }
+  }
+}

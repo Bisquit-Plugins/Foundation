@@ -1,0 +1,28 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.foundation.galacticraft.launch_rocket.title"
+    },
+    "description": {
+      "translate": "advancement.foundation.galacticraft.launch_rocket.description"
+    },
+    "icon": {
+      "id": "minecraft:flint_and_steel"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "launched_rocket": {
+      "trigger": "foundation:launch_rocket"
+    }
+  },
+  "requirements": [
+    [
+      "launched_rocket"
+    ]
+  ],
+  "parent": "foundation:galacticraft/fuel_loader"
+}

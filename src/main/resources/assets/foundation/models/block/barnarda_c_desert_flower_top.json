@@ -1,0 +1,7 @@
+{
+  "parent": "block/tinted_cross",
+  "textures": {
+    "cross": "foundation:block/barnardssystem/barnarda_c/desert_flower_up"
+  },
+  "render_type": "minecraft:cutout"
+}

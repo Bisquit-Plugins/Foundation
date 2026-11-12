@@ -1,0 +1,15 @@
+{
+  "type": "foundation:compressing_shapeless",
+  "ingredients": [
+    {
+      "item": "foundation:dense_ice"
+    },
+    {
+      "item": "foundation:dense_ice"
+    }
+  ],
+  "result": {
+    "id": "minecraft:ice",
+    "count": 1
+  }
+}

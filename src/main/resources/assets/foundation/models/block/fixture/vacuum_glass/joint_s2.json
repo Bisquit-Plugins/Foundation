@@ -1,0 +1,8 @@
+{
+  "parent": "foundation:block/fixture/glass/joint_s2",
+  "textures": {
+    "0": "foundation:block/space_glass_vanilla",
+    "1": "foundation:block/space_glass_frame_white",
+    "particle": "foundation:block/space_glass_vanilla"
+  }
+}

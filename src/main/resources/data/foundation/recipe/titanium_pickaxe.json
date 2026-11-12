@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:titanium_pickaxe",
+    "count": 1
+  },
+  "pattern": [
+    "YYY",
+    " X ",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:iron_ingot"
+    },
+    "Y": {
+      "item": "foundation:compressed_titanium"
+    }
+  }
+}

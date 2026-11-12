@@ -1,8 +1,8 @@
 {
-  "entity.bisquitspace.evolved_cold_blaze": "Blaze de hielo evolucionado",
-  "entity.bisquitspace.evolved_creeper": "Creeper evolucionado",
-  "entity.bisquitspace.evolved_skeleton": "Esqueleto evolucionado",
-  "entity.bisquitspace.evolved_spider": "Araña evolucionada",
-  "entity.bisquitspace.evolved_zombie": "Zombie evolucionado",
-  "entity.bisquitspace.sludgeling": "Gusano de lodo"
+  "entity.foundation.evolved_cold_blaze": "Blaze de hielo evolucionado",
+  "entity.foundation.evolved_creeper": "Creeper evolucionado",
+  "entity.foundation.evolved_skeleton": "Esqueleto evolucionado",
+  "entity.foundation.evolved_spider": "Araña evolucionada",
+  "entity.foundation.evolved_zombie": "Zombie evolucionado",
+  "entity.foundation.sludgeling": "Gusano de lodo"
 }

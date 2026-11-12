@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:oxygen_storage_module",
+    "count": 1
+  },
+  "pattern": [
+    "SSS",
+    "BBB",
+    "SSS"
+  ],
+  "key": {
+    "B": {
+      "type": "neoforge:components",
+      "items": "foundation:heavy_oxygen_tank",
+      "components": {
+        "minecraft:damage": 2700
+      },
+      "strict": false
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  }
+}

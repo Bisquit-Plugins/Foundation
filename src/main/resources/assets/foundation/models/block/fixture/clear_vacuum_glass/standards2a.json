@@ -1,0 +1,9 @@
+{
+  "parent": "foundation:block/fixture/glass/standards2a",
+  "textures": {
+    "edge": "minecraft:block/glass_pane_top",
+    "particle": "minecraft:block/glass",
+    "0": "foundation:block/space_glass_clear",
+    "1": "foundation:block/space_glass_frame_white"
+  }
+}

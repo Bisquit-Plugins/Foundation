@@ -1,11 +1,11 @@
 {
-  "block.bisquitspace.titan_grunt": "Roche De Surface Titanienne",
-  "block.bisquitspace.titan_subgrunt": "Roche Souterraine Titanienne",
-  "block.bisquitspace.titan_stone": "Roche Titanienne",
-  "block.bisquitspace.titan_sapphire_ore": "Minerai De Saphir (Titan)",
-  "block.bisquitspace.titan_emerald_ore": "Minerai D'Émeraude (Titan)",
-  "block.bisquitspace.titan_diamond_ore": "Minerai De Diamant (Titan)",
-  "block.bisquitspace.titan_coal_ore": "Minerai De Charbon (Titan)",
-  "block.bisquitspace.titan_lapis_ore": "Minerai De Lapis (Titan)",
-  "block.bisquitspace.titan_redstone_ore": "Minerai De Redstone (Titan)"
+  "block.foundation.titan_grunt": "Roche De Surface Titanienne",
+  "block.foundation.titan_subgrunt": "Roche Souterraine Titanienne",
+  "block.foundation.titan_stone": "Roche Titanienne",
+  "block.foundation.titan_sapphire_ore": "Minerai De Saphir (Titan)",
+  "block.foundation.titan_emerald_ore": "Minerai D'Émeraude (Titan)",
+  "block.foundation.titan_diamond_ore": "Minerai De Diamant (Titan)",
+  "block.foundation.titan_coal_ore": "Minerai De Charbon (Titan)",
+  "block.foundation.titan_lapis_ore": "Minerai De Lapis (Titan)",
+  "block.foundation.titan_redstone_ore": "Minerai De Redstone (Titan)"
 }

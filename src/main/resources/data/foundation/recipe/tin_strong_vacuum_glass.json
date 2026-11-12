@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:tin_strong_vacuum_glass",
+    "count": 5
+  },
+  "pattern": [
+    "YXY",
+    "XXX",
+    "YXY"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:strong_vacuum_glass"
+    },
+    "Y": {
+      "item": "foundation:tin_decoration_block_2"
+    }
+  }
+}

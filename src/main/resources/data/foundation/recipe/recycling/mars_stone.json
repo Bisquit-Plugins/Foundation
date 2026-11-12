@@ -1,0 +1,16 @@
+{
+  "type": "foundation:recycling",
+  "ingredient": {
+    "item": "foundation:mars_stone"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "minecraft:stone",
+        "count": 1
+      },
+      "chance": 100
+    }
+  ]
+}

@@ -1,15 +1,15 @@
 {
-  "celestial_body.bisquitspace.asteroids": "Aszteroidák",
-  "celestial_body.bisquitspace.jupiter": "Jupiter",
-  "celestial_body.bisquitspace.mars": "Mars",
-  "celestial_body.bisquitspace.mercury": "Merkúr",
-  "celestial_body.bisquitspace.moon": "Hold",
-  "celestial_body.bisquitspace.neptune": "Neptunusz",
-  "celestial_body.bisquitspace.overworld": "Föld",
-  "celestial_body.bisquitspace.overworld_station": "Overworld Space Station ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.saturn": "Szaturnusz",
-  "celestial_body.bisquitspace.sol_system": "Naprendszer",
-  "celestial_body.bisquitspace.sun": "Sol ##NEEDS TRANSLATE##",
-  "celestial_body.bisquitspace.uranus": "Uránusz",
-  "celestial_body.bisquitspace.venus": "Vénusz"
+  "celestial_body.foundation.asteroids": "Aszteroidák",
+  "celestial_body.foundation.jupiter": "Jupiter",
+  "celestial_body.foundation.mars": "Mars",
+  "celestial_body.foundation.mercury": "Merkúr",
+  "celestial_body.foundation.moon": "Hold",
+  "celestial_body.foundation.neptune": "Neptunusz",
+  "celestial_body.foundation.overworld": "Föld",
+  "celestial_body.foundation.overworld_station": "Overworld Space Station ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.saturn": "Szaturnusz",
+  "celestial_body.foundation.sol_system": "Naprendszer",
+  "celestial_body.foundation.sun": "Sol ##NEEDS TRANSLATE##",
+  "celestial_body.foundation.uranus": "Uránusz",
+  "celestial_body.foundation.venus": "Vénusz"
 }

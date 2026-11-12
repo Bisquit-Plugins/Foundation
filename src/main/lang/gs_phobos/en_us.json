@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.phobos_regolite": "Phobos Regolite",
-  "block.bisquitspace.phobos_stone": "Phobos Stone",
-  "block.bisquitspace.phobos_iron_ore": "Iron Ore",
-  "block.bisquitspace.phobos_meteoriciron_ore": "Meteoric Iron Ore",
-  "block.bisquitspace.phobos_nickel_ore": "Nickel Ore",
-  "block.bisquitspace.phobos_desh_ore": "Desh Ore"
+  "block.foundation.phobos_regolite": "Phobos Regolite",
+  "block.foundation.phobos_stone": "Phobos Stone",
+  "block.foundation.phobos_iron_ore": "Iron Ore",
+  "block.foundation.phobos_meteoriciron_ore": "Meteoric Iron Ore",
+  "block.foundation.phobos_nickel_ore": "Nickel Ore",
+  "block.foundation.phobos_desh_ore": "Desh Ore"
 }

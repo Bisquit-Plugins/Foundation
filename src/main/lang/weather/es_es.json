@@ -1,7 +1,7 @@
 {
-  "commands.bisquitspace.downfall.success": "Precipitación alternada",
-  "config.bisquitspace.weather.enableWeatherDamage": "Daño por el clima",
-  "config.bisquitspace.weather.stormDamageRate": "Multiplicador de daño de tormentas de polvo",
-  "config.bisquitspace.weather.toxicRainDamageRate": "Multiplicador de daño de lluvia tóxica",
-  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Clima planetario adicional"
+  "commands.foundation.downfall.success": "Precipitación alternada",
+  "config.foundation.weather.enableWeatherDamage": "Daño por el clima",
+  "config.foundation.weather.stormDamageRate": "Multiplicador de daño de tormentas de polvo",
+  "config.foundation.weather.toxicRainDamageRate": "Multiplicador de daño de lluvia tóxica",
+  "config.foundation.weather.enableExtraWeatherOnBodies": "Clima planetario adicional"
 }

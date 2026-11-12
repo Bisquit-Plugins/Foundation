@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "down=false,up=false": {
+      "model": "foundation:block/gc/tank_ud"
+    },
+    "down=true,up=false": {
+      "model": "foundation:block/gc/tank_u"
+    },
+    "down=false,up=true": {
+      "model": "foundation:block/gc/tank_d"
+    },
+    "down=true,up=true": {
+      "model": "foundation:block/gc/tank"
+    }
+  }
+}

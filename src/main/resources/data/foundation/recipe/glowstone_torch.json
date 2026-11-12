@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:glowstone_torch",
+    "count": 4
+  },
+  "pattern": [
+    "Y",
+    "X"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:rods/wooden"
+    },
+    "Y": {
+      "tag": "c:dusts/glowstone"
+    }
+  }
+}

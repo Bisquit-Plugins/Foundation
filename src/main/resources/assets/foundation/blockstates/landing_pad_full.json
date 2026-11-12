@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "foundation:block/gc/landing_pad_full_model"
+    }
+  }
+}

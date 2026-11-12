@@ -1,0 +1,12 @@
+{
+  "type": "foundation:recycling",
+  "ingredient": {
+    "item": "foundation:oxygen_ice_crystal"
+  },
+  "count": 1,
+  "outputs": [],
+  "fluid": {
+    "id": "foundation:oxygen",
+    "amount": 25
+  }
+}

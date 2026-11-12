@@ -5,14 +5,14 @@ server gamemode creative
 server gamerule doDaylightCycle false
 server gamerule doMobSpawning false
 server time set 6000
-server execute in bisquitspace:moon run forceload add 0 0 15 15
+server execute in foundation:moon run forceload add 0 0 15 15
 wait 20
-server execute in bisquitspace:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
-server execute in bisquitspace:moon run fill 0 151 0 15 160 15 minecraft:air
-server execute in bisquitspace:moon run tp @s 4.5 151 3.5 0 20
+server execute in foundation:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
+server execute in foundation:moon run fill 0 151 0 15 160 15 minecraft:air
+server execute in foundation:moon run tp @s 4.5 151 3.5 0 20
 settle
 chat clear
-gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:medium_oxygen_tank parachute=bisquitspace:red_parachute frequency_module=bisquitspace:frequency_module thermal_helmet=bisquitspace:thermal_padding_helmet thermal_chestplate=bisquitspace:thermal_padding_chestplate thermal_leggings=bisquitspace:thermal_padding_leggings thermal_boots=bisquitspace:thermal_padding_boots shield_controller=bisquitspace:shield_controller
+gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:medium_oxygen_tank parachute=foundation:red_parachute frequency_module=foundation:frequency_module thermal_helmet=foundation:thermal_padding_helmet thermal_chestplate=foundation:thermal_padding_chestplate thermal_leggings=foundation:thermal_padding_leggings thermal_boots=foundation:thermal_padding_boots shield_controller=foundation:shield_controller
 wait 10
 open gear
 wait 10
@@ -47,7 +47,7 @@ mouse 0 0
 shot guide_0
 close
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:prelaunch_checklist
+server item replace entity @s weapon.mainhand with foundation:prelaunch_checklist
 wait 3
 use
 wait 10
@@ -74,7 +74,7 @@ wait 10
 shot map_zoomout
 close
 wait 3
-server setblock 4 152 7 bisquitspace:display_screen[facing=north]
+server setblock 4 152 7 foundation:display_screen[facing=north]
 server setblock 4 151 7 minecraft:smooth_stone
 wait 5
 shot display_0

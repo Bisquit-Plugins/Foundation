@@ -1,7 +1,7 @@
 {
   "container.slimeling_inventory.name": "Schleimling Inventar",
-  "entity.bisquitspace.alien_villager": "Alien-Dorfbewohner",
-  "entity.bisquitspace.slimeling": "Schleimling",
+  "entity.foundation.alien_villager": "Alien-Dorfbewohner",
+  "entity.foundation.slimeling": "Schleimling",
   "gui.message.breed.name": "Aufziehen",
   "gui.message.grow.name": "Wachsen",
   "gui.message.heal.name": "Heilen",

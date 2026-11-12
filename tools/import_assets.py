@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bulk-copies textures (with .mcmeta), sounds and OBJ/MTL models from the 1.12.2 sources into
-assets/bisquitspace and records where each file went in tools/asset_map.json.
+assets/foundation and records where each file went in tools/asset_map.json.
 
 textures/blocks -> textures/block, textures/items -> textures/item, everything lowercased.
 When two sources want the same path with different bytes, the later one gets a _<source> suffix.
@@ -54,7 +54,7 @@ def main():
         def fix(match):
             namespace, path = match.group(2), match.group(3)
             new = mapping.get(f"{namespace}:textures/{path.lower()}.png")
-            return f"{match.group(1)}bisquitspace:{new[len('textures/'):-len('.png')]}" if new else match.group(0)
+            return f"{match.group(1)}foundation:{new[len('textures/'):-len('.png')]}" if new else match.group(0)
         mtl.write_text(re.sub(r"(map_K[da]\s+)([a-z0-9_]+):(\S+)", fix, mtl.read_text(errors="replace")))
 
     ASSET_MAP.write_text(json.dumps(mapping, indent=0, sort_keys=True))

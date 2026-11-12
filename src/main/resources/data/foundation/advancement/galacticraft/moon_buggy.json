@@ -1,0 +1,35 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.foundation.galacticraft.moon_buggy.title"
+    },
+    "description": {
+      "translate": "advancement.foundation.galacticraft.moon_buggy.description"
+    },
+    "icon": {
+      "id": "foundation:buggy"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_buggy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "foundation:buggy"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_buggy"
+    ]
+  ],
+  "parent": "foundation:galacticraft/moon_buggy_schematic"
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:modern_battery",
+    "count": 1,
+    "components": {
+      "!foundation:energy": {}
+    }
+  },
+  "pattern": [
+    "RTR",
+    "TYT",
+    "TCT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "R": {
+      "type": "neoforge:components",
+      "items": "foundation:advanced_battery",
+      "components": {},
+      "strict": true
+    },
+    "C": {
+      "item": "minecraft:redstone"
+    },
+    "Y": {
+      "item": "foundation:sulfur"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine",
+    "up": "foundation:block/machine",
+    "north": "foundation:block/overworld/rocket_assembler",
+    "east": "foundation:block/machine_input",
+    "south": "foundation:block/overworld/rocket_assembler",
+    "west": "foundation:block/machine"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "foundation:recycling",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "foundation:ethane_canister",
+    "components": {
+      "foundation:canister_contents": {
+        "id": "foundation:ethane",
+        "amount": 1000
+      }
+    },
+    "strict": false
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "foundation:raw_plastic",
+        "count": 3
+      },
+      "chance": 100
+    }
+  ]
+}

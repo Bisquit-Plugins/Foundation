@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/io_sulfur_ore",
+  "textures": {
+    "all": "foundation:block/solarsystem/io/io_sulfur_ore"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "foundation:recycling",
+  "ingredient": {
+    "item": "foundation:raw_meteoric_iron"
+  },
+  "count": 2,
+  "outputs": [
+    {
+      "stack": {
+        "id": "minecraft:iron_ingot",
+        "count": 1
+      },
+      "chance": 100
+    },
+    {
+      "stack": {
+        "id": "foundation:nickel_nugget",
+        "count": 1
+      },
+      "chance": 30
+    }
+  ]
+}

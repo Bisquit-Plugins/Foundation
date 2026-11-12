@@ -1,0 +1,7 @@
+{
+  "type": "foundation:mars",
+  "generator": {
+    "type": "foundation:world_engine",
+    "planet": "foundation:mars"
+  }
+}

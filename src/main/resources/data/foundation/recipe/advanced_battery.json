@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:advanced_battery",
+    "count": 1,
+    "components": {
+      "!foundation:energy": {}
+    }
+  },
+  "pattern": [
+    " T ",
+    "TRT",
+    "TCT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:plates/nickel"
+    },
+    "R": {
+      "type": "neoforge:components",
+      "items": "foundation:battery",
+      "components": {},
+      "strict": true
+    },
+    "C": {
+      "item": "minecraft:redstone"
+    }
+  }
+}

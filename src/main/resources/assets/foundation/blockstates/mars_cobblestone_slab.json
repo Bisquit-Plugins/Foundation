@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "foundation:block/gc/half_slab_mars_cobblestone"
+    },
+    "type=top": {
+      "model": "foundation:block/gc/upper_slab_mars_cobblestone"
+    },
+    "type=double": {
+      "model": "foundation:block/gc_planets/cobblestone_model"
+    }
+  }
+}

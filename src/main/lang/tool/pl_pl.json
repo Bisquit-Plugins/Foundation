@@ -1,15 +1,15 @@
 {
-  "tool.bisquitspace.checklist.craft_grapple_hook.key": "Skonstruuj hak chwytak",
-  "tool.bisquitspace.checklist.create_grapple.key": "Stwórz hak chwytak",
-  "tool.bisquitspace.checklist.equip_oxygen_suit.key": "Wyekwipuj strój astronauty",
-  "tool.bisquitspace.checklist.equip_parachute.key": "Wyekwipuj spadochron",
-  "tool.bisquitspace.checklist.equip_shield_controller.key": "Wyekwipuj kontroler tarczy",
-  "tool.bisquitspace.checklist.thermal_padding.key": "Wyekwipuj strój termalny",
-  "tool.bisquitspace.checklist.thermal_padding_t2.key": "Wyekwipuj strój termalny poziomu 2",
-  "tool.bisquitspace.gui.frequency_module.desc.0": "Odbiera słabe fale",
-  "tool.bisquitspace.gui.frequency_module.desc.1": "dźwiękowe i odległe sygnały",
-  "tool.bisquitspace.gui.infinite_item.desc": "Nieskończony",
-  "tool.bisquitspace.gui.message.low_energy_output.name": "Mało produkcji energii",
-  "tool.bisquitspace.gui.tracking.message": "Śledzenie aktywne. Teraz muszę kliknąć prawym przyciskiem myszy na urządzeniu telemetrycznym żeby zakończyć połączenie.",
-  "tool.bisquitspace.item.volcanic_pickaxe.description": "Wykopuje obszar 3x3 zależnie w jaki spoglądasz kierunek"
+  "tool.foundation.checklist.craft_grapple_hook.key": "Skonstruuj hak chwytak",
+  "tool.foundation.checklist.create_grapple.key": "Stwórz hak chwytak",
+  "tool.foundation.checklist.equip_oxygen_suit.key": "Wyekwipuj strój astronauty",
+  "tool.foundation.checklist.equip_parachute.key": "Wyekwipuj spadochron",
+  "tool.foundation.checklist.equip_shield_controller.key": "Wyekwipuj kontroler tarczy",
+  "tool.foundation.checklist.thermal_padding.key": "Wyekwipuj strój termalny",
+  "tool.foundation.checklist.thermal_padding_t2.key": "Wyekwipuj strój termalny poziomu 2",
+  "tool.foundation.gui.frequency_module.desc.0": "Odbiera słabe fale",
+  "tool.foundation.gui.frequency_module.desc.1": "dźwiękowe i odległe sygnały",
+  "tool.foundation.gui.infinite_item.desc": "Nieskończony",
+  "tool.foundation.gui.message.low_energy_output.name": "Mało produkcji energii",
+  "tool.foundation.gui.tracking.message": "Śledzenie aktywne. Teraz muszę kliknąć prawym przyciskiem myszy na urządzeniu telemetrycznym żeby zakończyć połączenie.",
+  "tool.foundation.item.volcanic_pickaxe.description": "Wykopuje obszar 3x3 zależnie w jaki spoglądasz kierunek"
 }

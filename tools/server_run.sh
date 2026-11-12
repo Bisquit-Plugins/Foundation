@@ -1,7 +1,7 @@
 #!/bin/sh
 # Boots a real dedicated server in a fresh world, runs the given console commands over RCON once it is up,
 # stops it, and prints the replies and any errors. Unlike the game test server, this loads datapack dimensions.
-# usage: tools/server_run.sh "execute in bisquitspace:mars run forceload add 0 0 63 63" "forceload query" ...
+# usage: tools/server_run.sh "execute in foundation:mars run forceload add 0 0 63 63" "forceload query" ...
 cd "$(dirname "$0")/.."
 LOG=build/server.log
 PORT=25599

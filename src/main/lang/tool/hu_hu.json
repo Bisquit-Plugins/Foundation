@@ -1,6 +1,6 @@
 {
-  "tool.bisquitspace.gui.frequency_module.desc.0": "Képes észlelni halk hanghullámokat",
-  "tool.bisquitspace.gui.frequency_module.desc.1": "és távoli jeleket",
-  "tool.bisquitspace.gui.infinite_item.desc": "Csak Kreatív Módban!",
-  "tool.bisquitspace.gui.tracking.message": "Tracking activated. Now I'll need to right-click this on a Telemetry Unit to complete the link. ##NEEDS TRANSLATE##"
+  "tool.foundation.gui.frequency_module.desc.0": "Képes észlelni halk hanghullámokat",
+  "tool.foundation.gui.frequency_module.desc.1": "és távoli jeleket",
+  "tool.foundation.gui.infinite_item.desc": "Csak Kreatív Módban!",
+  "tool.foundation.gui.tracking.message": "Tracking activated. Now I'll need to right-click this on a Telemetry Unit to complete the link. ##NEEDS TRANSLATE##"
 }

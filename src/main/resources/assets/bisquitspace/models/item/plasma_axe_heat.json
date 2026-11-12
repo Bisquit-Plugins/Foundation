@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:item/plasma_axe",
-  "textures": {
-    "layer0": "bisquitspace:item/tools/plasma_axe_heat"
-  }
-}

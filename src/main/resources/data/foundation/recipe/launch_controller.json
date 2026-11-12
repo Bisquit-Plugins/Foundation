@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:launch_controller",
+    "count": 1
+  },
+  "pattern": [
+    "ZVZ",
+    "YXY",
+    "ZWZ"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:frequency_module"
+    },
+    "W": {
+      "item": "foundation:aluminum_wire"
+    },
+    "X": {
+      "item": "foundation:advanced_wafer"
+    },
+    "Y": {
+      "item": "foundation:compressed_desh"
+    },
+    "Z": {
+      "item": "foundation:desh_ingot"
+    }
+  }
+}

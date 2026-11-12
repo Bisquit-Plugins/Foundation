@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/europa_grunt",
+  "textures": {
+    "all": "foundation:block/solarsystem/europa/europa_grunt"
+  }
+}

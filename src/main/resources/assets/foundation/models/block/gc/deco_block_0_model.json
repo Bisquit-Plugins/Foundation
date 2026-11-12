@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "down": "foundation:block/deco_block_up",
+    "up": "foundation:block/deco_block",
+    "north": "foundation:block/deco_block_side",
+    "south": "foundation:block/deco_block_side",
+    "west": "foundation:block/deco_block_side",
+    "east": "foundation:block/deco_block_side",
+    "particle": "foundation:block/deco_block"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "entity.alien_villager.name": "item.bisquitspace.alien_villager_spawn_egg",
-  "entity.slimeling.name": "item.bisquitspace.slimeling_spawn_egg",
-  "entity.astro_wolf.name": "item.bisquitspace.astro_wolf_spawn_egg"
+  "entity.alien_villager.name": "item.foundation.alien_villager_spawn_egg",
+  "entity.slimeling.name": "item.foundation.slimeling_spawn_egg",
+  "entity.astro_wolf.name": "item.foundation.astro_wolf_spawn_egg"
 }

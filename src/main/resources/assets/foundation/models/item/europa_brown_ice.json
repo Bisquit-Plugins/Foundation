@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/europa_brown_ice",
+  "textures": {
+    "all": "foundation:block/solarsystem/europa/europa_brown_ice"
+  }
+}

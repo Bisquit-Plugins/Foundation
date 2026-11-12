@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.mercury_surface": "水星地表の土壌",
-  "block.bisquitspace.mercury_subsurface": "水星地中の土壌",
-  "block.bisquitspace.mercury_stone": "水星の石",
-  "block.bisquitspace.mercury_iron_ore": "鉄鉱石",
-  "block.bisquitspace.mercury_nickel_ore": "ニッケル鉱石",
-  "block.bisquitspace.mercury_magnesium_ore": "マグネシウム鉱石"
+  "block.foundation.mercury_surface": "水星地表の土壌",
+  "block.foundation.mercury_subsurface": "水星地中の土壌",
+  "block.foundation.mercury_stone": "水星の石",
+  "block.foundation.mercury_iron_ore": "鉄鉱石",
+  "block.foundation.mercury_nickel_ore": "ニッケル鉱石",
+  "block.foundation.mercury_magnesium_ore": "マグネシウム鉱石"
 }

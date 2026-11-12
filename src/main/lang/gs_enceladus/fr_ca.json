@@ -1,6 +1,6 @@
 {
-  "block.bisquitspace.enceladus_snow": "Enceladus Ice",
-  "block.bisquitspace.enceladus_grunt": "Enceladus Subsurface Grunt",
-  "block.bisquitspace.enceladus_coal_ore": "Coal Ore",
-  "block.bisquitspace.enceladus_crystal": "Unknow Crystal"
+  "block.foundation.enceladus_snow": "Enceladus Ice",
+  "block.foundation.enceladus_grunt": "Enceladus Subsurface Grunt",
+  "block.foundation.enceladus_coal_ore": "Coal Ore",
+  "block.foundation.enceladus_crystal": "Unknow Crystal"
 }

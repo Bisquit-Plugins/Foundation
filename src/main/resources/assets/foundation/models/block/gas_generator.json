@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine",
+    "up": "foundation:block/machine",
+    "north": "foundation:block/overworld/gas_generator",
+    "east": "foundation:block/machine_fuel_input",
+    "south": "foundation:block/overworld/gas_generator",
+    "west": "foundation:block/machine_output"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "foundation:vapor_pool",
+  "config": {
+    "shell": "foundation:io_grunt",
+    "fluid": "foundation:sulphuric_acid",
+    "vent": "foundation:io_sulfur_geyser"
+  }
+}

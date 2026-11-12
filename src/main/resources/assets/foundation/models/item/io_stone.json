@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/io_stone",
+  "textures": {
+    "all": "foundation:block/solarsystem/io/io_stone"
+  }
+}

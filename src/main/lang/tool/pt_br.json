@@ -1,9 +1,9 @@
 {
-  "tool.bisquitspace.checklist.create_grapple.key": "Criar Gancho",
-  "tool.bisquitspace.checklist.equip_oxygen_suit.key": "Equipar-se de Aparelho de Respiração",
-  "tool.bisquitspace.checklist.equip_parachute.key": "Equipar-se de Paraquedas",
-  "tool.bisquitspace.gui.frequency_module.desc.0": "Capaz de receber ondas sonoras",
-  "tool.bisquitspace.gui.frequency_module.desc.1": "fracas e sinais distantes",
-  "tool.bisquitspace.gui.infinite_item.desc": "Infinito",
-  "tool.bisquitspace.gui.tracking.message": "Rastreamento ativado. Agora tenho que clicar com o botão direito do mouse numa Unidade de Telemetria para completar a ligação."
+  "tool.foundation.checklist.create_grapple.key": "Criar Gancho",
+  "tool.foundation.checklist.equip_oxygen_suit.key": "Equipar-se de Aparelho de Respiração",
+  "tool.foundation.checklist.equip_parachute.key": "Equipar-se de Paraquedas",
+  "tool.foundation.gui.frequency_module.desc.0": "Capaz de receber ondas sonoras",
+  "tool.foundation.gui.frequency_module.desc.1": "fracas e sinais distantes",
+  "tool.foundation.gui.infinite_item.desc": "Infinito",
+  "tool.foundation.gui.tracking.message": "Rastreamento ativado. Agora tenho que clicar com o botão direito do mouse numa Unidade de Telemetria para completar a ligação."
 }

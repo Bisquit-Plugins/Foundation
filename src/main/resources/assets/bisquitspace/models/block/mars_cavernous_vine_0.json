@@ -1,7 +1,0 @@
-{
-  "parent": "bisquitspace:block/mars_vine_model",
-  "textures": {
-    "cross": "bisquitspace:block/vine_0"
-  },
-  "render_type": "minecraft:cutout"
-}

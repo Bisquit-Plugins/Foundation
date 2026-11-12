@@ -1,11 +1,11 @@
 {
-  "entity.bisquitspace.entry_pod": "Entry Pod",
-  "entity.bisquitspace.lander": "Space Lander",
-  "entity.bisquitspace.landing_balloons": "Palloni da Atterraggio",
-  "entity.bisquitspace.parachest": "Cassa del razzo",
-  "gui.bisquitspace.lander.velocity": "Velocità",
-  "gui.bisquitspace.lander.velocity_unit": "m/s",
-  "gui.bisquitspace.lander.warning": "ATTENZIONE!",
-  "gui.bisquitspace.lander.warning2": "Tieni premuto \"",
-  "gui.bisquitspace.lander.warning3": "\" per rallentare!"
+  "entity.foundation.entry_pod": "Entry Pod",
+  "entity.foundation.lander": "Space Lander",
+  "entity.foundation.landing_balloons": "Palloni da Atterraggio",
+  "entity.foundation.parachest": "Cassa del razzo",
+  "gui.foundation.lander.velocity": "Velocità",
+  "gui.foundation.lander.velocity_unit": "m/s",
+  "gui.foundation.lander.warning": "ATTENZIONE!",
+  "gui.foundation.lander.warning2": "Tieni premuto \"",
+  "gui.foundation.lander.warning3": "\" per rallentare!"
 }

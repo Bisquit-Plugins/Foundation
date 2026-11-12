@@ -1,0 +1,10 @@
+{
+  "type": "foundation:generator_fuel",
+  "fuel": {
+    "id": "minecraft:lava",
+    "amount": 1
+  },
+  "gas": false,
+  "duration": 5,
+  "multiplier": 0.6
+}

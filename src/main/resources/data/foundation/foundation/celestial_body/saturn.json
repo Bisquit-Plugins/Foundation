@@ -1,0 +1,12 @@
+{
+  "kind": "planet",
+  "parent": "foundation:sun",
+  "orbit": {
+    "distance": 2.25,
+    "period": 29.46,
+    "phase": 1.5708
+  },
+  "size": 1.5,
+  "icon": "foundation:textures/gui/celestialbodies/sol/saturn.png",
+  "ring_color": "#0066E6"
+}

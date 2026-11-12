@@ -5,7 +5,7 @@ state
 shot joined
 server gamemode creative
 server time set 6000
-gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank
+gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:heavy_oxygen_tank
 schematics
 wait 10
 open gear

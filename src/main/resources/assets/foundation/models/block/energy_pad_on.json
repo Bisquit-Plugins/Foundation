@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/energy_pad",
+  "textures": {
+    "top": "foundation:block/overworld/energy_pad_top_on"
+  }
+}

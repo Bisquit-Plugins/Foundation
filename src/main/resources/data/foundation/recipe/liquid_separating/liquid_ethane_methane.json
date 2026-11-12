@@ -1,0 +1,15 @@
+{
+  "type": "foundation:liquid_separating",
+  "input": {
+    "id": "foundation:liquid_ethane_methane",
+    "amount": 10
+  },
+  "first": {
+    "id": "foundation:methane",
+    "amount": 5
+  },
+  "second": {
+    "id": "foundation:ethane",
+    "amount": 5
+  }
+}

@@ -1,11 +1,11 @@
 {
-  "entity.bisquitspace.entry_pod": "Entry Pod ##NEEDS TRANSLATE##",
-  "entity.bisquitspace.lander": "Space Lander",
-  "entity.bisquitspace.landing_balloons": "Landing Balloons ##NEEDS TRANSLATE##",
-  "entity.bisquitspace.parachest": "Parachest ##NEEDS TRANSLATE##",
-  "gui.bisquitspace.lander.velocity": "Entry Velocity",
-  "gui.bisquitspace.lander.velocity_unit": "m/s",
-  "gui.bisquitspace.lander.warning": "WARNING!",
-  "gui.bisquitspace.lander.warning2": "Hold \"",
-  "gui.bisquitspace.lander.warning3": "\" to slow down!"
+  "entity.foundation.entry_pod": "Entry Pod ##NEEDS TRANSLATE##",
+  "entity.foundation.lander": "Space Lander",
+  "entity.foundation.landing_balloons": "Landing Balloons ##NEEDS TRANSLATE##",
+  "entity.foundation.parachest": "Parachest ##NEEDS TRANSLATE##",
+  "gui.foundation.lander.velocity": "Entry Velocity",
+  "gui.foundation.lander.velocity_unit": "m/s",
+  "gui.foundation.lander.warning": "WARNING!",
+  "gui.foundation.lander.warning2": "Hold \"",
+  "gui.foundation.lander.warning3": "\" to slow down!"
 }

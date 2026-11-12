@@ -1,11 +1,11 @@
 {
-  "block.bisquitspace.titan_grunt": "Поверхность Титана",
-  "block.bisquitspace.titan_subgrunt": "Подповерхность Титана",
-  "block.bisquitspace.titan_stone": "Камень Титана",
-  "block.bisquitspace.titan_sapphire_ore": "Сапфировая Руда",
-  "block.bisquitspace.titan_emerald_ore": "Изумрудная Руда",
-  "block.bisquitspace.titan_diamond_ore": "Алмазная Руда",
-  "block.bisquitspace.titan_coal_ore": "Угольная Руда",
-  "block.bisquitspace.titan_lapis_ore": "Лазуритовая Руда",
-  "block.bisquitspace.titan_redstone_ore": "Руда Красного Камня"
+  "block.foundation.titan_grunt": "Поверхность Титана",
+  "block.foundation.titan_subgrunt": "Подповерхность Титана",
+  "block.foundation.titan_stone": "Камень Титана",
+  "block.foundation.titan_sapphire_ore": "Сапфировая Руда",
+  "block.foundation.titan_emerald_ore": "Изумрудная Руда",
+  "block.foundation.titan_diamond_ore": "Алмазная Руда",
+  "block.foundation.titan_coal_ore": "Угольная Руда",
+  "block.foundation.titan_lapis_ore": "Лазуритовая Руда",
+  "block.foundation.titan_redstone_ore": "Руда Красного Камня"
 }

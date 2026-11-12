@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:advanced_solar_panel",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "XZX",
+    "VWV"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "W": {
+      "tag": "foundation:wafer_advanced"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "item": "foundation:full_solar_panel"
+    },
+    "Z": {
+      "item": "foundation:steel_pole"
+    }
+  }
+}

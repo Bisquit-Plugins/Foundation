@@ -1,14 +1,14 @@
 {
-  "block.bisquitspace.mars_cavernous_vine": "Grot Lianen",
-  "block.bisquitspace.mars_creeper_egg": "Creeper Ei",
-  "block.bisquitspace.tier_2_treasure_chest": "Tier 2 Schatkist",
-  "block.bisquitspace.red_slimeling_egg": "Rood Slimeling Ei",
-  "block.bisquitspace.blue_slimeling_egg": "Blauw Slimeling Ei",
-  "block.bisquitspace.yellow_slimeling_egg": "Geel Slimeling Ei",
-  "block.bisquitspace.terraformer": "Terravormer",
-  "block.bisquitspace.cryogenic_chamber": "Cryogene Kamer",
-  "block.bisquitspace.launch_controller": "Lanceer Controleur",
-  "block.bisquitspace.gas_liquefier": "Gas Condensor",
-  "block.bisquitspace.methane_synthesizer": "Methaan Synthesizer",
-  "block.bisquitspace.water_electrolyzer": "Water Electrolyzer ##NEEDS TRANSLATE##"
+  "block.foundation.mars_cavernous_vine": "Grot Lianen",
+  "block.foundation.mars_creeper_egg": "Creeper Ei",
+  "block.foundation.tier_2_treasure_chest": "Tier 2 Schatkist",
+  "block.foundation.red_slimeling_egg": "Rood Slimeling Ei",
+  "block.foundation.blue_slimeling_egg": "Blauw Slimeling Ei",
+  "block.foundation.yellow_slimeling_egg": "Geel Slimeling Ei",
+  "block.foundation.terraformer": "Terravormer",
+  "block.foundation.cryogenic_chamber": "Cryogene Kamer",
+  "block.foundation.launch_controller": "Lanceer Controleur",
+  "block.foundation.gas_liquefier": "Gas Condensor",
+  "block.foundation.methane_synthesizer": "Methaan Synthesizer",
+  "block.foundation.water_electrolyzer": "Water Electrolyzer ##NEEDS TRANSLATE##"
 }

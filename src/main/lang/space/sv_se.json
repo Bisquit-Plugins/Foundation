@@ -1,15 +1,15 @@
 {
-  "celestial_body.bisquitspace.asteroids": "Huvudbältet",
-  "celestial_body.bisquitspace.jupiter": "Jupiter",
-  "celestial_body.bisquitspace.mars": "Mars",
-  "celestial_body.bisquitspace.mercury": "Merkurius",
-  "celestial_body.bisquitspace.moon": "Månen",
-  "celestial_body.bisquitspace.neptune": "Neptunus",
-  "celestial_body.bisquitspace.overworld": "Midgård",
-  "celestial_body.bisquitspace.overworld_station": "Terrestriell rymdstation",
-  "celestial_body.bisquitspace.saturn": "Saturnus",
-  "celestial_body.bisquitspace.sol_system": "Solen",
-  "celestial_body.bisquitspace.sun": "Solen",
-  "celestial_body.bisquitspace.uranus": "Uranus",
-  "celestial_body.bisquitspace.venus": "Venus"
+  "celestial_body.foundation.asteroids": "Huvudbältet",
+  "celestial_body.foundation.jupiter": "Jupiter",
+  "celestial_body.foundation.mars": "Mars",
+  "celestial_body.foundation.mercury": "Merkurius",
+  "celestial_body.foundation.moon": "Månen",
+  "celestial_body.foundation.neptune": "Neptunus",
+  "celestial_body.foundation.overworld": "Midgård",
+  "celestial_body.foundation.overworld_station": "Terrestriell rymdstation",
+  "celestial_body.foundation.saturn": "Saturnus",
+  "celestial_body.foundation.sol_system": "Solen",
+  "celestial_body.foundation.sun": "Solen",
+  "celestial_body.foundation.uranus": "Uranus",
+  "celestial_body.foundation.venus": "Venus"
 }

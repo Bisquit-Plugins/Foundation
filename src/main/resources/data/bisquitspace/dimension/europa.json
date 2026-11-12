@@ -1,7 +1,0 @@
-{
-  "type": "bisquitspace:europa",
-  "generator": {
-    "type": "bisquitspace:world_engine",
-    "planet": "bisquitspace:europa"
-  }
-}

@@ -1,15 +1,15 @@
 {
-  "celestial_body.bisquitspace.asteroids": "Asteroidy",
-  "celestial_body.bisquitspace.jupiter": "Jupiter",
-  "celestial_body.bisquitspace.mars": "Mars",
-  "celestial_body.bisquitspace.mercury": "Merkur",
-  "celestial_body.bisquitspace.moon": "Měsic",
-  "celestial_body.bisquitspace.neptune": "Neptun",
-  "celestial_body.bisquitspace.overworld": "Zemský povrh",
-  "celestial_body.bisquitspace.overworld_station": "Vesmírná stanice kolem Země",
-  "celestial_body.bisquitspace.saturn": "Saturn",
-  "celestial_body.bisquitspace.sol_system": "Solární soustava",
-  "celestial_body.bisquitspace.sun": "Slunce",
-  "celestial_body.bisquitspace.uranus": "Uran",
-  "celestial_body.bisquitspace.venus": "Venuše"
+  "celestial_body.foundation.asteroids": "Asteroidy",
+  "celestial_body.foundation.jupiter": "Jupiter",
+  "celestial_body.foundation.mars": "Mars",
+  "celestial_body.foundation.mercury": "Merkur",
+  "celestial_body.foundation.moon": "Měsic",
+  "celestial_body.foundation.neptune": "Neptun",
+  "celestial_body.foundation.overworld": "Zemský povrh",
+  "celestial_body.foundation.overworld_station": "Vesmírná stanice kolem Země",
+  "celestial_body.foundation.saturn": "Saturn",
+  "celestial_body.foundation.sol_system": "Solární soustava",
+  "celestial_body.foundation.sun": "Slunce",
+  "celestial_body.foundation.uranus": "Uran",
+  "celestial_body.foundation.venus": "Venuše"
 }

@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:block/io_ash",
-  "textures": {
-    "all": "bisquitspace:block/solarsystem/io/io_ash"
-  }
-}

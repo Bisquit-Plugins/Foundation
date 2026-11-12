@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "foundation:dehydrated_potato",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "foundation:tin_canister"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:potato"
+    }
+  ]
+}

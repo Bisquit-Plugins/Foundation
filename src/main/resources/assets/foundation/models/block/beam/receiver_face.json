@@ -1,0 +1,15 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/block/receiver.obj",
+  "flip_v": true,
+  "mtl_override": "foundation:models/block/beam/receiver_face.mtl",
+  "automatic_culling": false,
+  "visibility": {
+    "Main": false,
+    "Receiver": true,
+    "Ring": false
+  },
+  "textures": {
+    "particle": "foundation:block/beam_receiver"
+  }
+}

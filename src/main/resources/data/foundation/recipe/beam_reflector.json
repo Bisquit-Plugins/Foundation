@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:beam_reflector",
+    "count": 1
+  },
+  "pattern": [
+    " Y ",
+    "ZX ",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:compressed_titanium"
+    },
+    "Y": {
+      "item": "foundation:beam_core"
+    },
+    "Z": {
+      "item": "minecraft:lever"
+    }
+  }
+}

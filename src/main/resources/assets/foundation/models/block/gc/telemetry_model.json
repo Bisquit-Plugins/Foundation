@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/cargo_pad",
+    "down": "foundation:block/cargo_pad",
+    "up": "foundation:block/cargo_pad",
+    "north": "foundation:block/cargo_pad",
+    "east": "foundation:block/cargo_pad",
+    "south": "foundation:block/cargo_pad",
+    "west": "foundation:block/cargo_pad"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "foundation:block/gc/machine_tiered_lr",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "front": "foundation:block/machine_fuelloader",
+    "rear": "foundation:block/machine_fuelloader",
+    "side": "foundation:block/machine_side",
+    "el_in": "foundation:block/machine_input",
+    "el_out": "foundation:block/machine_oil_input",
+    "top": "foundation:block/machine",
+    "base": "foundation:block/machine"
+  }
+}

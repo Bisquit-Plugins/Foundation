@@ -1,0 +1,11 @@
+{
+  "type": "foundation:phobos",
+  "generator": {
+    "type": "foundation:surface_terrain",
+    "terrain": "foundation:phobos",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "foundation:phobos"
+    }
+  }
+}

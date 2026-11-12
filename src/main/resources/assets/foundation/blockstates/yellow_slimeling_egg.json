@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "broken=false": {
+      "model": "foundation:block/yellow_slimeling_egg"
+    },
+    "broken=true": {
+      "model": "foundation:block/yellow_slimeling_egg_broken"
+    }
+  }
+}

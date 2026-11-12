@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:deconstructor",
+    "count": 1
+  },
+  "pattern": [
+    "WCW",
+    "VAV",
+    "WBW"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:anvil"
+    },
+    "B": {
+      "item": "minecraft:furnace"
+    },
+    "C": {
+      "item": "minecraft:shears"
+    },
+    "V": {
+      "item": "foundation:aluminum_wire"
+    },
+    "W": {
+      "tag": "c:plates/steel"
+    }
+  }
+}

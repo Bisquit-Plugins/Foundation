@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:planet_shield",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "VCV",
+    "ZZZ"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "X": {
+      "item": "foundation:fluid_manipulator"
+    },
+    "C": {
+      "item": "foundation:modern_machine_frame"
+    },
+    "Z": {
+      "item": "foundation:heavy_duty_plate_tier_4"
+    },
+    "Y": {
+      "item": "foundation:gravitation_module"
+    }
+  }
+}

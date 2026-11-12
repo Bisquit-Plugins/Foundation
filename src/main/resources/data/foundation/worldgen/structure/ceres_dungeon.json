@@ -1,0 +1,114 @@
+{
+  "type": "foundation:boss_dungeon",
+  "biomes": "#foundation:has_structure/ceres_dungeon",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "configuration": {
+    "palette": {
+      "wall": {
+        "Name": "foundation:ceres_bricks"
+      },
+      "floor": {
+        "Name": "foundation:ceres_dungeon_floor"
+      },
+      "ceiling": {
+        "Name": "foundation:ceres_dungeon_top"
+      },
+      "accent": {
+        "Name": "minecraft:packed_ice"
+      },
+      "glass": {
+        "Name": "foundation:futuristic_glass"
+      },
+      "web": {
+        "Name": "foundation:venus_web_string"
+      },
+      "web_tip": {
+        "Name": "foundation:venus_glowing_web_string"
+      },
+      "torch": {
+        "Name": "foundation:unlit_wall_torch"
+      }
+    },
+    "layout": {
+      "y": 30,
+      "length": {
+        "min": 8,
+        "max": 16
+      },
+      "hallway_height": 7,
+      "room_height": 7,
+      "width": 3,
+      "entrance_width": 3,
+      "treasure_width": 3,
+      "treasure_height": 3,
+      "room_size": {
+        "min": 6,
+        "max": 10
+      },
+      "spawner_size": {
+        "min": 8,
+        "max": 12
+      },
+      "chest_size": {
+        "min": 8,
+        "max": 12
+      },
+      "style": "ASMODEUS",
+      "entrance": "SHAFT",
+      "alternating_spawners": false
+    },
+    "entrance": {
+      "radius": 4,
+      "size": {
+        "min": 6,
+        "max": 10
+      },
+      "height": {
+        "min": 5,
+        "max": 7
+      },
+      "floor_offset": 0,
+      "crater_offset": 0,
+      "crater_scale": 10,
+      "crater_factor": 1,
+      "crater_bottom": 1,
+      "corridor_attempts": 10
+    },
+    "boss": {
+      "size": {
+        "min": 24,
+        "max": 24
+      },
+      "height": {
+        "min": 11,
+        "max": 11
+      },
+      "floor_offset": 0,
+      "style": "ICE",
+      "spawner_half_height": false
+    },
+    "contents": {
+      "spawner": {
+        "Name": "foundation:ceres_boss_spawner"
+      },
+      "treasure": {
+        "Name": "foundation:ceres_treasure_chest"
+      },
+      "loot": "foundation:chests/dungeon_tier_4",
+      "mobs": [
+        "foundation:evolved_spider",
+        "foundation:evolved_creeper",
+        "foundation:evolved_skeleton",
+        "foundation:evolved_zombie"
+      ],
+      "cobweb_chance": 0.05,
+      "corridor_style": "TORCH",
+      "light_interval": 4,
+      "torch_ceiling_offset": 3,
+      "chest_height": 2,
+      "ice_chest": true
+    }
+  }
+}

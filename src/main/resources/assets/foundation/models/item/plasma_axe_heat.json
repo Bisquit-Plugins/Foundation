@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:item/plasma_axe",
+  "textures": {
+    "layer0": "foundation:item/tools/plasma_axe_heat"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "sky_color": 4019887,
+    "fog_color": 9217999,
+    "water_color": 1179494,
+    "water_fog_color": 329011,
+    "grass_color": 8530073,
+    "foliage_color": 9985279
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "foundation:barnarda_c_coal_ore",
+      "foundation:barnarda_c_iron_ore",
+      "foundation:barnarda_c_gold_ore",
+      "foundation:barnarda_c_redstone_ore",
+      "foundation:barnarda_c_lapis_ore",
+      "foundation:barnarda_c_diamond_ore",
+      "foundation:barnarda_c_silicon_ore",
+      "foundation:barnarda_c_copper_ore",
+      "foundation:barnarda_c_tin_ore",
+      "foundation:barnarda_c_aluminum_ore",
+      "foundation:barnarda_c_quartz_ore",
+      "foundation:barnarda_c_cobalt_ore",
+      "foundation:barnarda_c_nickel_ore",
+      "foundation:barnarda_c_dirt_blob",
+      "foundation:barnarda_c_gravel_blob",
+      "foundation:barnarda_c_granite_blob",
+      "foundation:barnarda_c_diorite_blob",
+      "foundation:barnarda_c_andesite_blob"
+    ],
+    [],
+    [],
+    [
+      "foundation:barnarda_c_desert_plants"
+    ],
+    []
+  ]
+}

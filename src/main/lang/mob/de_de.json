@@ -1,10 +1,10 @@
 {
-  "entity.bisquitspace.evolved_creeper": "Entwickelter Creeper",
-  "entity.bisquitspace.evolved_enderman": "Entwickelter Enderman",
-  "entity.bisquitspace.evolved_skeleton": "Entwickeltes Skelett",
-  "entity.bisquitspace.evolved_spider": "Entwickelte Spinne",
-  "entity.bisquitspace.evolved_witch": "Entwickelte Hexe",
-  "entity.bisquitspace.evolved_zombie": "Entwickelter Zombie",
-  "entity.bisquitspace.juicer": "Juicer\t\t\t\t\t\t ",
-  "entity.bisquitspace.sludgeling": "Schlammling"
+  "entity.foundation.evolved_creeper": "Entwickelter Creeper",
+  "entity.foundation.evolved_enderman": "Entwickelter Enderman",
+  "entity.foundation.evolved_skeleton": "Entwickeltes Skelett",
+  "entity.foundation.evolved_spider": "Entwickelte Spinne",
+  "entity.foundation.evolved_witch": "Entwickelte Hexe",
+  "entity.foundation.evolved_zombie": "Entwickelter Zombie",
+  "entity.foundation.juicer": "Juicer\t\t\t\t\t\t ",
+  "entity.foundation.sludgeling": "Schlammling"
 }

@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.air_lock_seal": "Légzsilip-Ajtó",
-  "block.bisquitspace.buggy_fueling_pad_full": "Rover-Üzemanyagtöltő Platform",
-  "block.bisquitspace.landing_pad_full": "Kész Rakéta-Kilövőállás",
-  "block.bisquitspace.space_station_base": "Space Station Arrival Block ##NEEDS TRANSLATE##",
-  "block.bisquitspace.unlit_torch": "Fáklya",
-  "block.bisquitspace.unlit_torch_lit": "Fáklya",
-  "block.bisquitspace.unlit_wall_torch": "Fáklya",
-  "block.bisquitspace.unlit_wall_torch_lit": "Fáklya"
+  "block.foundation.air_lock_seal": "Légzsilip-Ajtó",
+  "block.foundation.buggy_fueling_pad_full": "Rover-Üzemanyagtöltő Platform",
+  "block.foundation.landing_pad_full": "Kész Rakéta-Kilövőállás",
+  "block.foundation.space_station_base": "Space Station Arrival Block ##NEEDS TRANSLATE##",
+  "block.foundation.unlit_torch": "Fáklya",
+  "block.foundation.unlit_torch_lit": "Fáklya",
+  "block.foundation.unlit_wall_torch": "Fáklya",
+  "block.foundation.unlit_wall_torch_lit": "Fáklya"
 }

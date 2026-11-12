@@ -1,0 +1,13 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/orb.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "visibility": {
+    "inner_Icosphere": true,
+    "outer_Icosphere.001": false
+  },
+  "textures": {
+    "particle": "foundation:block/laser"
+  }
+}

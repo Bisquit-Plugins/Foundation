@@ -1,7 +1,0 @@
-{
-  "parent": "bisquitspace:block/gc/glass/spaceglass_ns_inventory",
-  "textures": {
-    "0": "bisquitspace:block/space_glass_inventory"
-  },
-  "render_type": "minecraft:translucent"
-}

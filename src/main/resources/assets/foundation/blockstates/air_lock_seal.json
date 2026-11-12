@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "connection=x": {
+      "model": "foundation:block/air_lock_seal"
+    },
+    "connection=z": {
+      "model": "foundation:block/air_lock_seal",
+      "y": 90
+    },
+    "connection=flat": {
+      "model": "foundation:block/air_lock_seal_1"
+    }
+  }
+}

@@ -7,8 +7,8 @@ wait 40
 close
 chat clear
 server weather clear
-server execute in bisquitspace:moon run tp @s 8 200 8 0 0
-arrive bisquitspace:moon
+server execute in foundation:moon run tp @s 8 200 8 0 0
+arrive foundation:moon
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~12 ~ 30 35
@@ -24,8 +24,8 @@ wait 40
 aim sun
 wait 5
 shot light_moon_dusk_sun
-server execute in bisquitspace:mars run tp @s 8 200 8 0 0
-arrive bisquitspace:mars
+server execute in foundation:mars run tp @s 8 200 8 0 0
+arrive foundation:mars
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~12 ~ 30 35

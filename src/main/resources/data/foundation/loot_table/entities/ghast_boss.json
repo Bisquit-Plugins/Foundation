@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:entity",
+  "pools": [{
+    "rolls": 1,
+    "entries": [
+      {"type": "minecraft:item", "name": "foundation:ion_engine"},
+      {"type": "minecraft:item", "name": "foundation:sublight_engine"}
+    ]
+  }]
+}

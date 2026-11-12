@@ -1,5 +1,5 @@
 {
-  "config.bisquitspace.client.disableAmbientLightning": "Wyłącz pioruny (Wenus)",
-  "config.bisquitspace.client.disableVehicleCameraChanges": "Vivecraft: Wyłącz trzecią osobę i przybliżenie",
-  "config.bisquitspace.client.moreStars": "Pokazuj więcej gwiazd"
+  "config.foundation.client.disableAmbientLightning": "Wyłącz pioruny (Wenus)",
+  "config.foundation.client.disableVehicleCameraChanges": "Vivecraft: Wyłącz trzecią osobę i przybliżenie",
+  "config.foundation.client.moreStars": "Pokazuj więcej gwiazd"
 }

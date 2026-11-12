@@ -1,7 +1,7 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s fick slut på syre!",
-  "death.attack.bisquitspace.thermal": "%1$s avsaknade temperaturkontroll.",
-  "hud.bisquitspace.invalid_thermal": "Undermåligt temperaturskydd!",
-  "hud.bisquitspace.oxygen_invalid": "Ingen syretillförsel!",
-  "hud.bisquitspace.warning": "FARA!"
+  "death.attack.foundation.oxygen_suffocation": "%1$s fick slut på syre!",
+  "death.attack.foundation.thermal": "%1$s avsaknade temperaturkontroll.",
+  "hud.foundation.invalid_thermal": "Undermåligt temperaturskydd!",
+  "hud.foundation.oxygen_invalid": "Ingen syretillförsel!",
+  "hud.foundation.warning": "FARA!"
 }

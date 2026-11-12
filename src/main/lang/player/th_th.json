@@ -1,7 +1,7 @@
 {
-  "container.bisquitspace.player_gear": "อุปกรณ์อวกาศ",
-  "key.bisquitspace.player_gear": "เปิดช่องเก็บอุปกรณ์อวกาศ",
-  "key.categories.bisquitspace": "Bisquit Space",
-  "tab.bisquitspace.inventory": "ช่องเก็บของ",
-  "tab.bisquitspace.player_gear": "อุปกรณ์อวกาศ"
+  "container.foundation.player_gear": "อุปกรณ์อวกาศ",
+  "key.foundation.player_gear": "เปิดช่องเก็บอุปกรณ์อวกาศ",
+  "key.categories.foundation": "Foundation",
+  "tab.foundation.inventory": "ช่องเก็บของ",
+  "tab.foundation.player_gear": "อุปกรณ์อวกาศ"
 }

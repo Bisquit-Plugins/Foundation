@@ -1,7 +1,7 @@
 {
   "container.slimeling_inventory.name": "ช่องเก็บของสไลม์ลิ่ง",
-  "entity.bisquitspace.alien_villager": "ชาวบ้านอวกาศ",
-  "entity.bisquitspace.slimeling": "สไลม์ลิ่ง",
+  "entity.foundation.alien_villager": "ชาวบ้านอวกาศ",
+  "entity.foundation.slimeling": "สไลม์ลิ่ง",
   "gui.message.breed.name": "ให้อาหาร",
   "gui.message.grow.name": "ทำให้โต",
   "gui.message.heal.name": "เพิ่มเลือด",

@@ -1,0 +1,13 @@
+{
+  "type": "foundation:venus_station",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "foundation:venus_station",
+      "layers": [],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.ceres_grunt": "Roche De Surface De Cérès",
-  "block.bisquitspace.ceres_subgrunt": "Roche Souterraine De Cérès",
-  "block.bisquitspace.ceres_dolomite_ore": "Minerai De Dolomite (Cérès)",
-  "block.bisquitspace.ceres_meteoriciron_ore": "Minerai De Fer Météorique (Cérès)",
-  "block.bisquitspace.ceres_dungeon_top": "Dessus De Donjon De Cérès",
-  "block.bisquitspace.ceres_dungeon_floor": "Sol De Donjon De Cérès",
-  "block.bisquitspace.ceres_bricks": "Brique De Donjon De Cérès",
-  "block.bisquitspace.ceres_treasure_chest": "Coffre Au Trésor Tier 4"
+  "block.foundation.ceres_grunt": "Roche De Surface De Cérès",
+  "block.foundation.ceres_subgrunt": "Roche Souterraine De Cérès",
+  "block.foundation.ceres_dolomite_ore": "Minerai De Dolomite (Cérès)",
+  "block.foundation.ceres_meteoriciron_ore": "Minerai De Fer Météorique (Cérès)",
+  "block.foundation.ceres_dungeon_top": "Dessus De Donjon De Cérès",
+  "block.foundation.ceres_dungeon_floor": "Sol De Donjon De Cérès",
+  "block.foundation.ceres_bricks": "Brique De Donjon De Cérès",
+  "block.foundation.ceres_treasure_chest": "Coffre Au Trésor Tier 4"
 }

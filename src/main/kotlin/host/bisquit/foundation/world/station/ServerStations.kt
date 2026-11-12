@@ -1,0 +1,42 @@
+package host.bisquit.foundation.world.station
+
+import host.bisquit.foundation.map.SpaceStations
+import host.bisquit.foundation.progress.ProgressTriggers
+import host.bisquit.foundation.space.CelestialBody
+import host.bisquit.foundation.world.travel.Landing
+import host.bisquit.foundation.world.travel.StationArrivals
+import net.minecraft.core.Holder
+import net.minecraft.resources.ResourceKey
+import net.minecraft.server.MinecraftServer
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.phys.Vec3
+
+/** Stations as the celestial map and travel see them, backed by the server's [StationBook]. */
+internal object ServerStations : SpaceStations, StationArrivals {
+    fun book(server: MinecraftServer): StationBook = server.overworld().dataStorage.computeIfAbsent(StationBook.FACTORY, StationBook.NAME)
+
+    override fun visible(player: ServerPlayer, planet: ResourceKey<CelestialBody>) =
+        StationOrbit.around(planet)?.let { orbit -> book(player.server).visible(player, orbit).map { it.shown } }.orEmpty()
+
+    override fun cost(player: ServerPlayer, planet: ResourceKey<CelestialBody>) =
+        StationOrbit.around(planet)?.let { book(player.server).cost(player, it) }
+
+    override fun create(player: ServerPlayer, planet: ResourceKey<CelestialBody>): Boolean {
+        val orbit = StationOrbit.around(planet) ?: return false
+        val level = player.server.getLevel(orbit.dimension) ?: return false
+        val station = book(player.server).build(player, orbit) ?: return false
+        StationPlatform.place(level, station.center, orbit)
+        ProgressTriggers.spaceStationCreated(player)
+        return true
+    }
+
+    override fun rename(player: ServerPlayer, station: Int, name: String) = book(player.server).rename(player.uuid, station, name)
+
+    /** Standing on the arrival block, no parachute, with rocket cargo in a parachest nearby. */
+    override fun landing(player: ServerPlayer, body: Holder.Reference<CelestialBody>, station: Int): Landing? {
+        val record = book(player.server)[station]?.takeIf { it.orbit.body == body.key() && it.admits(player) } ?: return null
+        val level = player.server.getLevel(record.orbit.dimension) ?: return null
+        val base = Vec3.atBottomCenterOf(record.center)
+        return Landing(level, base.add(0.0, 1.0, 0.0), chest = base.add(-9.0, 26.0, -2.0))
+    }
+}

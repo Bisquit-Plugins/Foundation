@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/titan_subgrunt",
+  "textures": {
+    "all": "foundation:block/solarsystem/titan/titan_subgrunt"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "result": {
+    "id": "minecraft:gold_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:barnarda_c_gold_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

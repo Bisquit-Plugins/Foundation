@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine",
+    "up": "foundation:block/machine",
+    "north": "foundation:block/energy_storage_module_15",
+    "south": "foundation:block/energy_storage_module_15",
+    "east": "foundation:block/machine_output",
+    "west": "foundation:block/machine_input"
+  }
+}

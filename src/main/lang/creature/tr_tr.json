@@ -1,6 +1,6 @@
 {
-  "entity.bisquitspace.alien_villager": "Uzaylı Köylü",
-  "entity.bisquitspace.slimeling": "Slimeling",
+  "entity.foundation.alien_villager": "Uzaylı Köylü",
+  "entity.foundation.slimeling": "Slimeling",
   "gui.message.breed.name": "Yetiştir",
   "gui.message.grow.name": "Büyüt",
   "gui.message.heal.name": "İyileştir",

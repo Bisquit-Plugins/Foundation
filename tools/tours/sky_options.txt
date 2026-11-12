@@ -8,8 +8,8 @@ wait 40
 close
 chat clear
 server weather clear
-server execute in bisquitspace:moon run tp @s 8 200 8 0 0
-arrive bisquitspace:moon
+server execute in foundation:moon run tp @s 8 200 8 0 0
+arrive foundation:moon
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -46,8 +46,8 @@ wait 5
 shot opt_body_180_posy150
 config client.renderBodyPosY 255
 server weather clear
-server execute in bisquitspace:europa run tp @s 8 200 8 0 0
-arrive bisquitspace:europa
+server execute in foundation:europa run tp @s 8 200 8 0 0
+arrive foundation:europa
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~40 ~
@@ -59,8 +59,8 @@ config client.enableRenderAtmosphere false
 wait 5
 shot opt_atmo_off
 config client.enableRenderAtmosphere true
-server execute in bisquitspace:mars run tp @s 8 300 8 0 0
-arrive bisquitspace:mars
+server execute in foundation:mars run tp @s 8 300 8 0 0
+arrive foundation:mars
 settle 200
 fly
 daytime 0
@@ -71,8 +71,8 @@ config client.enableRenderAtmosphere false
 wait 5
 shot opt_mars_atmo_off
 config client.enableRenderAtmosphere true
-server execute in bisquitspace:venus run tp @s 8 200 8 0 0
-arrive bisquitspace:venus
+server execute in foundation:venus run tp @s 8 200 8 0 0
+arrive foundation:venus
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~30 ~

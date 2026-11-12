@@ -1,0 +1,7 @@
+{
+  "type": "foundation:proxima_b",
+  "generator": {
+    "type": "foundation:world_engine",
+    "planet": "foundation:proxima_b"
+  }
+}

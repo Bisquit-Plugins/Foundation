@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "foundation:nickel_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:mercury_nickel_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

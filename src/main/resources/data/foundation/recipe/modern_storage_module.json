@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:modern_storage_module",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "WVW",
+    "XYX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:magnesium_ingot"
+    },
+    "Y": {
+      "item": "foundation:energy_storage_cluster"
+    },
+    "W": {
+      "item": "foundation:wafer_modern"
+    },
+    "V": {
+      "item": "foundation:modern_machine_frame"
+    }
+  }
+}

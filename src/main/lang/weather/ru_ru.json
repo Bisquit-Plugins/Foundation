@@ -1,7 +1,7 @@
 {
-  "commands.bisquitspace.downfall.success": "Осадки переключены",
-  "config.bisquitspace.weather.enableWeatherDamage": "Урон от погоды",
-  "config.bisquitspace.weather.stormDamageRate": "Множитель урона от пылевых бурь",
-  "config.bisquitspace.weather.toxicRainDamageRate": "Множитель урона от токсичного дождя",
-  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Дополнительная погода на планетах"
+  "commands.foundation.downfall.success": "Осадки переключены",
+  "config.foundation.weather.enableWeatherDamage": "Урон от погоды",
+  "config.foundation.weather.stormDamageRate": "Множитель урона от пылевых бурь",
+  "config.foundation.weather.toxicRainDamageRate": "Множитель урона от токсичного дождя",
+  "config.foundation.weather.enableExtraWeatherOnBodies": "Дополнительная погода на планетах"
 }

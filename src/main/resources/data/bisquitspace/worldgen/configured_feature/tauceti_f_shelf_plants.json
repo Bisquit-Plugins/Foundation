@@ -1,9 +1,0 @@
-{
-  "type": "bisquitspace:tauceti_f_shelf_plants",
-  "config": {
-    "attempts": {
-      "red_algae": 80,
-      "slime_algae": 2
-    }
-  }
-}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:steel_fan",
+    "count": 1
+  },
+  "pattern": [
+    " X ",
+    "YZY",
+    " W "
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:advanced_wafer"
+    },
+    "Y": {
+      "item": "foundation:heavy_duty_plate_tier_2"
+    },
+    "Z": {
+      "item": "foundation:oxygen_fan"
+    },
+    "W": {
+      "item": "minecraft:redstone"
+    }
+  }
+}

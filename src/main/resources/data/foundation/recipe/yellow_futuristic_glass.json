@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:yellow_futuristic_glass",
+    "count": 8
+  },
+  "pattern": [
+    "XXX",
+    "XWX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:futuristic_glass"
+    },
+    "W": {
+      "item": "minecraft:yellow_dye"
+    }
+  }
+}

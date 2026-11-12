@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "minecraft:gold_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:proxima_b_gold_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

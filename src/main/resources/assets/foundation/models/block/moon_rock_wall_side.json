@@ -1,0 +1,8 @@
+{
+  "parent": "foundation:block/gc/wall_side",
+  "textures": {
+    "wall": "foundation:block/bottom",
+    "wall_bot": "foundation:block/bottom",
+    "wall_top": "foundation:block/bottom"
+  }
+}

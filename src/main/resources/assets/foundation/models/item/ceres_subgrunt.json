@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/ceres_subgrunt",
+  "textures": {
+    "all": "foundation:block/solarsystem/ceres/ceres_subgrunt"
+  }
+}

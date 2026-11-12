@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "moon=false": {
+      "model": "foundation:block/gc/deco_block_1_model"
+    },
+    "moon=true": {
+      "model": "foundation:block/gc/moon_stone_model"
+    }
+  }
+}

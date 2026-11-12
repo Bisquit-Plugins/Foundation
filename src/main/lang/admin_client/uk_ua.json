@@ -1,5 +1,5 @@
 {
-  "config.bisquitspace.client.disableAmbientLightning": "Відключити блискавки на Венері",
-  "config.bisquitspace.client.disableVehicleCameraChanges": "Відключити масштаб і вид від третьої особи в транспорті",
-  "config.bisquitspace.client.moreStars": "Показувати більше зірок"
+  "config.foundation.client.disableAmbientLightning": "Відключити блискавки на Венері",
+  "config.foundation.client.disableVehicleCameraChanges": "Відключити масштаб і вид від третьої особи в транспорті",
+  "config.foundation.client.moreStars": "Показувати більше зірок"
 }

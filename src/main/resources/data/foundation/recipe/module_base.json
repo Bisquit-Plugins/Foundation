@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:module_base",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "CZC",
+    "XBX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/tin"
+    },
+    "Y": {
+      "item": "minecraft:gold_ingot"
+    },
+    "Z": {
+      "item": "foundation:compressed_cobaltum"
+    },
+    "C": {
+      "item": "minecraft:redstone"
+    },
+    "B": {
+      "item": "foundation:basic_wafer"
+    }
+  }
+}

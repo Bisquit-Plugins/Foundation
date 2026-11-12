@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:titanium_hoe",
+    "count": 1
+  },
+  "pattern": [
+    "YY ",
+    " X ",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:iron_ingot"
+    },
+    "Y": {
+      "item": "foundation:compressed_titanium"
+    }
+  }
+}

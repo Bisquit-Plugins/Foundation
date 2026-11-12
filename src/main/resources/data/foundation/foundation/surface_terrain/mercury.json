@@ -1,0 +1,39 @@
+{
+  "shape": {
+    "type": "galacticraft",
+    "mid_height": 80,
+    "height": 20,
+    "small_features": 1,
+    "mountains": 0,
+    "valleys": 0
+  },
+  "biomes": [
+    {
+      "biome": "foundation:mercury",
+      "top": "foundation:mercury_surface",
+      "filler": "foundation:mercury_subsurface",
+      "stone": "foundation:mercury_stone",
+      "base_height": 1.0,
+      "height_variation": 0.5
+    }
+  ],
+  "sea_level": 80,
+  "craters": {
+    "probability": 300
+  },
+  "caves": [
+    {
+      "carve": [
+        "foundation:mercury_subsurface",
+        "foundation:mercury_stone"
+      ],
+      "surface": [
+        "foundation:mercury_surface"
+      ],
+      "lava_below": {
+        "y": 20,
+        "block": "minecraft:lava"
+      }
+    }
+  ]
+}

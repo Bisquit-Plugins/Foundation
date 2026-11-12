@@ -1,14 +1,14 @@
 {
-  "block.bisquitspace.mars_cavernous_vine": "Пещерные лианы",
-  "block.bisquitspace.mars_creeper_egg": "Яйцо крипера",
-  "block.bisquitspace.tier_2_treasure_chest": "Сундук с сокровищами 2-го уровня",
-  "block.bisquitspace.red_slimeling_egg": "Красное яйцо Слаймлинга",
-  "block.bisquitspace.blue_slimeling_egg": "Синее яйцо Слаймлинга",
-  "block.bisquitspace.yellow_slimeling_egg": "Желтое яйцо Слаймлинга",
-  "block.bisquitspace.terraformer": "Терраформер",
-  "block.bisquitspace.cryogenic_chamber": "Криогенная камера",
-  "block.bisquitspace.launch_controller": "Контроллер запуска",
-  "block.bisquitspace.gas_liquefier": "Сжижитель газа",
-  "block.bisquitspace.methane_synthesizer": "Синтезатор метана",
-  "block.bisquitspace.water_electrolyzer": "Электролизёр воды"
+  "block.foundation.mars_cavernous_vine": "Пещерные лианы",
+  "block.foundation.mars_creeper_egg": "Яйцо крипера",
+  "block.foundation.tier_2_treasure_chest": "Сундук с сокровищами 2-го уровня",
+  "block.foundation.red_slimeling_egg": "Красное яйцо Слаймлинга",
+  "block.foundation.blue_slimeling_egg": "Синее яйцо Слаймлинга",
+  "block.foundation.yellow_slimeling_egg": "Желтое яйцо Слаймлинга",
+  "block.foundation.terraformer": "Терраформер",
+  "block.foundation.cryogenic_chamber": "Криогенная камера",
+  "block.foundation.launch_controller": "Контроллер запуска",
+  "block.foundation.gas_liquefier": "Сжижитель газа",
+  "block.foundation.methane_synthesizer": "Синтезатор метана",
+  "block.foundation.water_electrolyzer": "Электролизёр воды"
 }

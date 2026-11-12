@@ -6,19 +6,19 @@ usage: tools/prod_world_check.py >build/prod_world.txt && tools/prod_server.sh @
 import json
 from pathlib import Path
 
-DATA = Path("src/main/resources/data/bisquitspace")
+DATA = Path("src/main/resources/data/foundation")
 STRUCTURES = {"abandoned_base": "asteroids", "ceres_dungeon": "ceres", "io_dungeon": "io", "mars_dungeon": "mars",
               "moon_dungeon": "moon", "moon_village": "moon", "venus_dungeon": "venus"}
 
 
 def blocks():
-    states = [Path("src/main/resources/assets/bisquitspace/blockstates"), Path("src/generated/resources/assets/bisquitspace/blockstates")]
+    states = [Path("src/main/resources/assets/foundation/blockstates"), Path("src/generated/resources/assets/foundation/blockstates")]
     return sorted({file.stem for folder in states if folder.is_dir() for file in folder.glob("*.json")})
 
 
 def entities():
-    lang = json.loads(Path("build/generated/lang/assets/bisquitspace/lang/en_us.json").read_text())
-    return sorted(key.removeprefix("entity.bisquitspace.") for key in lang if key.startswith("entity.bisquitspace.") and key.count(".") == 2)
+    lang = json.loads(Path("build/generated/lang/assets/foundation/lang/en_us.json").read_text())
+    return sorted(key.removeprefix("entity.foundation.") for key in lang if key.startswith("entity.foundation.") and key.count(".") == 2)
 
 
 def grid(dimension, ids, origin):
@@ -29,30 +29,30 @@ def grid(dimension, ids, origin):
     yield f"{run} fill {origin} 99 {origin} {origin + side} 99 {origin + side} minecraft:stone"
     yield f"{run} fill {origin} 100 {origin} {origin + side} 104 {origin + side} minecraft:air"
     for index, block in enumerate(ids):
-        yield f"{run} setblock {origin + 2 * (index % (side // 2))} 100 {origin + 2 * (index // (side // 2))} bisquitspace:{block}"
+        yield f"{run} setblock {origin + 2 * (index % (side // 2))} 100 {origin + 2 * (index // (side // 2))} foundation:{block}"
 
 
 def main():
     for dimension in sorted(file.stem for file in (DATA / "dimension").glob("*.json")):
-        print(f"execute in bisquitspace:{dimension} run forceload add 0 0 95 95")
+        print(f"execute in foundation:{dimension} run forceload add 0 0 95 95")
     print("sleep 120")
     for dimension in sorted(file.stem for file in (DATA / "dimension").glob("*.json")):
-        print(f"execute in bisquitspace:{dimension} run forceload query")
-    for dimension, origin in (("minecraft:overworld", 2000), ("bisquitspace:moon", 2000)):
+        print(f"execute in foundation:{dimension} run forceload query")
+    for dimension, origin in (("minecraft:overworld", 2000), ("foundation:moon", 2000)):
         print("\n".join(grid(dimension, blocks(), origin)))
     print("sleep 30")
-    for dimension in ("minecraft:overworld", "bisquitspace:moon"):
+    for dimension in ("minecraft:overworld", "foundation:moon"):
         run = f"execute in {dimension} run"
         print(f"{run} forceload add 3000 3000 3063 3063")
         print("sleep 3")
         print(f"{run} fill 3000 99 3000 3063 99 3063 minecraft:stone")
         for index, entity in enumerate(entities()):
-            print(f"{run} summon bisquitspace:{entity} {3004 + 8 * (index % 7)} 101 {3004 + 8 * (index // 7)}")
+            print(f"{run} summon foundation:{entity} {3004 + 8 * (index % 7)} 101 {3004 + 8 * (index // 7)}")
         print("sleep 20")
         print(f"{run} kill @e[x=3000,z=3000,dx=64,dz=64,y=0,dy=400,type=!minecraft:player]")
     print("sleep 5")
     for structure, dimension in STRUCTURES.items():
-        print(f"execute in bisquitspace:{dimension} run locate structure bisquitspace:{structure}")
+        print(f"execute in foundation:{dimension} run locate structure foundation:{structure}")
     print("save-all flush")
 
 

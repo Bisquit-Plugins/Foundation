@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "item": "foundation:titanium_ingot"
+    },
+    {
+      "item": "foundation:titanium_ingot"
+    }
+  ],
+  "type": "foundation:compressing_shapeless",
+  "result": {
+    "id": "foundation:compressed_titanium",
+    "count": 1
+  }
+}

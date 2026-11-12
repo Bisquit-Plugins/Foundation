@@ -1,0 +1,25 @@
+{
+  "type": "foundation:compressing_shapeless",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/magnesium"
+      },
+      {
+        "item": "foundation:magnesium_ingot"
+      }
+    ],
+    [
+      {
+        "tag": "c:ingots/magnesium"
+      },
+      {
+        "item": "foundation:magnesium_ingot"
+      }
+    ]
+  ],
+  "result": {
+    "id": "foundation:compressed_magnesium",
+    "count": 1
+  }
+}

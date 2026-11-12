@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.arc_lamp.description": "Obloukové lampy jsou používány jako silný zdroj světla pro rozsáhlé oblasti, také nutí většinu zvířat utéct.",
-  "block.bisquitspace.cryogenic_chamber.description": "Kryogenická komora dovolí hráci spát pres den, uzdravovat se ze zranení, ale vyžaduje cas pro znovu nabití.",
-  "block.bisquitspace.telemetry_unit.description": "Toto sbírá užitečná data z propojených raket, hráčů a zvířat. Nejlepší je umístit jednotku blízko obrazovky. Spojení se navazuje pomocí frekvenčního modulu.",
-  "gui.bisquitspace.cryogenic.cant_use": "Nemohu to použít dalších %d vterin.",
-  "gui.bisquitspace.telemetry.fail": "Nejdříve je potřeba použít frekvenční modul na sledované entitě (nebo na sobě).",
-  "gui.bisquitspace.telemetry.fail_no_frequency_module": "Pro použití je potřeba frekvenční modul.",
-  "gui.bisquitspace.telemetry.fail_wearing_it": "Pro navazování telemetrického spojení je potřeba si sundat frekvenční modul.",
-  "gui.bisquitspace.telemetry.succeed": "Telemetrické spojení navázáno."
+  "block.foundation.arc_lamp.description": "Obloukové lampy jsou používány jako silný zdroj světla pro rozsáhlé oblasti, také nutí většinu zvířat utéct.",
+  "block.foundation.cryogenic_chamber.description": "Kryogenická komora dovolí hráci spát pres den, uzdravovat se ze zranení, ale vyžaduje cas pro znovu nabití.",
+  "block.foundation.telemetry_unit.description": "Toto sbírá užitečná data z propojených raket, hráčů a zvířat. Nejlepší je umístit jednotku blízko obrazovky. Spojení se navazuje pomocí frekvenčního modulu.",
+  "gui.foundation.cryogenic.cant_use": "Nemohu to použít dalších %d vterin.",
+  "gui.foundation.telemetry.fail": "Nejdříve je potřeba použít frekvenční modul na sledované entitě (nebo na sobě).",
+  "gui.foundation.telemetry.fail_no_frequency_module": "Pro použití je potřeba frekvenční modul.",
+  "gui.foundation.telemetry.fail_wearing_it": "Pro navazování telemetrického spojení je potřeba si sundat frekvenční modul.",
+  "gui.foundation.telemetry.succeed": "Telemetrické spojení navázáno."
 }

@@ -833,1039 +833,1039 @@
     "fixed": [
       {
         "registry": "block",
-        "id": "bisquitspace:cobblestone",
+        "id": "foundation:cobblestone",
         "members": [
-          "bisquitspace:barnarda_c_cobblestone",
-          "bisquitspace:haumea_cobblestone",
-          "bisquitspace:mars_cobblestone"
+          "foundation:barnarda_c_cobblestone",
+          "foundation:haumea_cobblestone",
+          "foundation:mars_cobblestone"
         ]
       },
       {
         "registry": "block",
-        "id": "bisquitspace:sand",
+        "id": "foundation:sand",
         "members": [
-          "bisquitspace:barnarda_c_sand"
+          "foundation:barnarda_c_sand"
         ]
       },
       {
         "registry": "block",
-        "id": "bisquitspace:sandstone",
+        "id": "foundation:sandstone",
         "members": [
-          "bisquitspace:barnarda_c_sandstone"
+          "foundation:barnarda_c_sandstone"
         ]
       },
       {
         "registry": "block",
-        "id": "bisquitspace:turf_moon",
+        "id": "foundation:turf_moon",
         "members": [
-          "bisquitspace:moon_turf"
+          "foundation:moon_turf"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores",
         "members": [
-          "bisquitspace:aluminum_ore",
-          "bisquitspace:asteroid_aluminum_ore",
-          "bisquitspace:asteroid_ilmenite_ore",
-          "bisquitspace:asteroid_iron_ore",
-          "bisquitspace:barnarda_c1_copper_ore",
-          "bisquitspace:barnarda_c1_iron_ore",
-          "bisquitspace:barnarda_c1_onyx_ore",
-          "bisquitspace:barnarda_c1_tin_ore",
-          "bisquitspace:barnarda_c_aluminum_ore",
-          "bisquitspace:barnarda_c_coal_ore",
-          "bisquitspace:barnarda_c_cobalt_ore",
-          "bisquitspace:barnarda_c_copper_ore",
-          "bisquitspace:barnarda_c_diamond_ore",
-          "bisquitspace:barnarda_c_gold_ore",
-          "bisquitspace:barnarda_c_iron_ore",
-          "bisquitspace:barnarda_c_lapis_ore",
-          "bisquitspace:barnarda_c_nickel_ore",
-          "bisquitspace:barnarda_c_quartz_ore",
-          "bisquitspace:barnarda_c_redstone_ore",
-          "bisquitspace:barnarda_c_silicon_ore",
-          "bisquitspace:barnarda_c_tin_ore",
-          "bisquitspace:ceres_dolomite_ore",
-          "bisquitspace:ceres_meteoriciron_ore",
-          "bisquitspace:cobalt_ore",
-          "bisquitspace:copper_ore",
-          "bisquitspace:enceladus_coal_ore",
-          "bisquitspace:europa_aluminum_ore",
-          "bisquitspace:europa_emerald_ore",
-          "bisquitspace:europa_silicon_ore",
-          "bisquitspace:ganymede_magnesium_ore",
-          "bisquitspace:ganymede_titanium_ore",
-          "bisquitspace:haumea_aluminum_ore",
-          "bisquitspace:io_copper_ore",
-          "bisquitspace:io_sulfur_ore",
-          "bisquitspace:io_volcanic_ore",
-          "bisquitspace:mars_aluminum_ore",
-          "bisquitspace:mars_coal_ore",
-          "bisquitspace:mars_copper_ore",
-          "bisquitspace:mars_desh_ore",
-          "bisquitspace:mars_diamond_ore",
-          "bisquitspace:mars_gold_ore",
-          "bisquitspace:mars_iron_ore",
-          "bisquitspace:mars_redstone_ore",
-          "bisquitspace:mars_silicon_ore",
-          "bisquitspace:mars_tin_ore",
-          "bisquitspace:mercury_iron_ore",
-          "bisquitspace:mercury_magnesium_ore",
-          "bisquitspace:mercury_nickel_ore",
-          "bisquitspace:miranda_cobalt_ore",
-          "bisquitspace:miranda_diamond_ore",
-          "bisquitspace:miranda_dolomite_ore",
-          "bisquitspace:miranda_iron_ore",
-          "bisquitspace:miranda_nickel_ore",
-          "bisquitspace:miranda_quartz_ore",
-          "bisquitspace:moon_cheese_ore",
-          "bisquitspace:moon_copper_ore",
-          "bisquitspace:moon_sapphire_ore",
-          "bisquitspace:moon_tin_ore",
-          "bisquitspace:nickel_ore",
-          "bisquitspace:phobos_desh_ore",
-          "bisquitspace:phobos_iron_ore",
-          "bisquitspace:phobos_meteoriciron_ore",
-          "bisquitspace:phobos_nickel_ore",
-          "bisquitspace:proxima_b_coal_ore",
-          "bisquitspace:proxima_b_copper_ore",
-          "bisquitspace:proxima_b_diamond_ore",
-          "bisquitspace:proxima_b_gold_ore",
-          "bisquitspace:proxima_b_silicon_ore",
-          "bisquitspace:proxima_b_tin_ore",
-          "bisquitspace:silicon_ore",
-          "bisquitspace:tin_ore",
-          "bisquitspace:titan_coal_ore",
-          "bisquitspace:titan_diamond_ore",
-          "bisquitspace:titan_emerald_ore",
-          "bisquitspace:titan_lapis_ore",
-          "bisquitspace:titan_redstone_ore",
-          "bisquitspace:titan_sapphire_ore",
-          "bisquitspace:uranium_ore",
-          "bisquitspace:venus_aluminum_ore",
-          "bisquitspace:venus_copper_ore",
-          "bisquitspace:venus_galena_ore",
-          "bisquitspace:venus_quartz_ore",
-          "bisquitspace:venus_silicon_ore",
-          "bisquitspace:venus_solar_ore",
-          "bisquitspace:venus_tin_ore"
+          "foundation:aluminum_ore",
+          "foundation:asteroid_aluminum_ore",
+          "foundation:asteroid_ilmenite_ore",
+          "foundation:asteroid_iron_ore",
+          "foundation:barnarda_c1_copper_ore",
+          "foundation:barnarda_c1_iron_ore",
+          "foundation:barnarda_c1_onyx_ore",
+          "foundation:barnarda_c1_tin_ore",
+          "foundation:barnarda_c_aluminum_ore",
+          "foundation:barnarda_c_coal_ore",
+          "foundation:barnarda_c_cobalt_ore",
+          "foundation:barnarda_c_copper_ore",
+          "foundation:barnarda_c_diamond_ore",
+          "foundation:barnarda_c_gold_ore",
+          "foundation:barnarda_c_iron_ore",
+          "foundation:barnarda_c_lapis_ore",
+          "foundation:barnarda_c_nickel_ore",
+          "foundation:barnarda_c_quartz_ore",
+          "foundation:barnarda_c_redstone_ore",
+          "foundation:barnarda_c_silicon_ore",
+          "foundation:barnarda_c_tin_ore",
+          "foundation:ceres_dolomite_ore",
+          "foundation:ceres_meteoriciron_ore",
+          "foundation:cobalt_ore",
+          "foundation:copper_ore",
+          "foundation:enceladus_coal_ore",
+          "foundation:europa_aluminum_ore",
+          "foundation:europa_emerald_ore",
+          "foundation:europa_silicon_ore",
+          "foundation:ganymede_magnesium_ore",
+          "foundation:ganymede_titanium_ore",
+          "foundation:haumea_aluminum_ore",
+          "foundation:io_copper_ore",
+          "foundation:io_sulfur_ore",
+          "foundation:io_volcanic_ore",
+          "foundation:mars_aluminum_ore",
+          "foundation:mars_coal_ore",
+          "foundation:mars_copper_ore",
+          "foundation:mars_desh_ore",
+          "foundation:mars_diamond_ore",
+          "foundation:mars_gold_ore",
+          "foundation:mars_iron_ore",
+          "foundation:mars_redstone_ore",
+          "foundation:mars_silicon_ore",
+          "foundation:mars_tin_ore",
+          "foundation:mercury_iron_ore",
+          "foundation:mercury_magnesium_ore",
+          "foundation:mercury_nickel_ore",
+          "foundation:miranda_cobalt_ore",
+          "foundation:miranda_diamond_ore",
+          "foundation:miranda_dolomite_ore",
+          "foundation:miranda_iron_ore",
+          "foundation:miranda_nickel_ore",
+          "foundation:miranda_quartz_ore",
+          "foundation:moon_cheese_ore",
+          "foundation:moon_copper_ore",
+          "foundation:moon_sapphire_ore",
+          "foundation:moon_tin_ore",
+          "foundation:nickel_ore",
+          "foundation:phobos_desh_ore",
+          "foundation:phobos_iron_ore",
+          "foundation:phobos_meteoriciron_ore",
+          "foundation:phobos_nickel_ore",
+          "foundation:proxima_b_coal_ore",
+          "foundation:proxima_b_copper_ore",
+          "foundation:proxima_b_diamond_ore",
+          "foundation:proxima_b_gold_ore",
+          "foundation:proxima_b_silicon_ore",
+          "foundation:proxima_b_tin_ore",
+          "foundation:silicon_ore",
+          "foundation:tin_ore",
+          "foundation:titan_coal_ore",
+          "foundation:titan_diamond_ore",
+          "foundation:titan_emerald_ore",
+          "foundation:titan_lapis_ore",
+          "foundation:titan_redstone_ore",
+          "foundation:titan_sapphire_ore",
+          "foundation:uranium_ore",
+          "foundation:venus_aluminum_ore",
+          "foundation:venus_copper_ore",
+          "foundation:venus_galena_ore",
+          "foundation:venus_quartz_ore",
+          "foundation:venus_silicon_ore",
+          "foundation:venus_solar_ore",
+          "foundation:venus_tin_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/aluminum",
         "members": [
-          "bisquitspace:aluminum_ore",
-          "bisquitspace:asteroid_aluminum_ore",
-          "bisquitspace:barnarda_c_aluminum_ore",
-          "bisquitspace:europa_aluminum_ore",
-          "bisquitspace:haumea_aluminum_ore",
-          "bisquitspace:mars_aluminum_ore",
-          "bisquitspace:venus_aluminum_ore"
+          "foundation:aluminum_ore",
+          "foundation:asteroid_aluminum_ore",
+          "foundation:barnarda_c_aluminum_ore",
+          "foundation:europa_aluminum_ore",
+          "foundation:haumea_aluminum_ore",
+          "foundation:mars_aluminum_ore",
+          "foundation:venus_aluminum_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/cheese",
         "members": [
-          "bisquitspace:moon_cheese_ore"
+          "foundation:moon_cheese_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/coal",
         "members": [
-          "bisquitspace:barnarda_c_coal_ore",
-          "bisquitspace:enceladus_coal_ore",
-          "bisquitspace:mars_coal_ore",
-          "bisquitspace:proxima_b_coal_ore",
-          "bisquitspace:titan_coal_ore"
+          "foundation:barnarda_c_coal_ore",
+          "foundation:enceladus_coal_ore",
+          "foundation:mars_coal_ore",
+          "foundation:proxima_b_coal_ore",
+          "foundation:titan_coal_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/cobalt",
         "members": [
-          "bisquitspace:barnarda_c_cobalt_ore",
-          "bisquitspace:cobalt_ore",
-          "bisquitspace:miranda_cobalt_ore"
+          "foundation:barnarda_c_cobalt_ore",
+          "foundation:cobalt_ore",
+          "foundation:miranda_cobalt_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/copper",
         "members": [
-          "bisquitspace:barnarda_c1_copper_ore",
-          "bisquitspace:barnarda_c_copper_ore",
-          "bisquitspace:copper_ore",
-          "bisquitspace:io_copper_ore",
-          "bisquitspace:mars_copper_ore",
-          "bisquitspace:moon_copper_ore",
-          "bisquitspace:proxima_b_copper_ore",
-          "bisquitspace:venus_copper_ore"
+          "foundation:barnarda_c1_copper_ore",
+          "foundation:barnarda_c_copper_ore",
+          "foundation:copper_ore",
+          "foundation:io_copper_ore",
+          "foundation:mars_copper_ore",
+          "foundation:moon_copper_ore",
+          "foundation:proxima_b_copper_ore",
+          "foundation:venus_copper_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/desh",
         "members": [
-          "bisquitspace:mars_desh_ore",
-          "bisquitspace:phobos_desh_ore"
+          "foundation:mars_desh_ore",
+          "foundation:phobos_desh_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/diamond",
         "members": [
-          "bisquitspace:barnarda_c_diamond_ore",
-          "bisquitspace:mars_diamond_ore",
-          "bisquitspace:miranda_diamond_ore",
-          "bisquitspace:proxima_b_diamond_ore",
-          "bisquitspace:titan_diamond_ore"
+          "foundation:barnarda_c_diamond_ore",
+          "foundation:mars_diamond_ore",
+          "foundation:miranda_diamond_ore",
+          "foundation:proxima_b_diamond_ore",
+          "foundation:titan_diamond_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/dolomite",
         "members": [
-          "bisquitspace:ceres_dolomite_ore",
-          "bisquitspace:miranda_dolomite_ore"
+          "foundation:ceres_dolomite_ore",
+          "foundation:miranda_dolomite_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/emerald",
         "members": [
-          "bisquitspace:europa_emerald_ore",
-          "bisquitspace:titan_emerald_ore"
+          "foundation:europa_emerald_ore",
+          "foundation:titan_emerald_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/gold",
         "members": [
-          "bisquitspace:barnarda_c_gold_ore",
-          "bisquitspace:mars_gold_ore",
-          "bisquitspace:proxima_b_gold_ore"
+          "foundation:barnarda_c_gold_ore",
+          "foundation:mars_gold_ore",
+          "foundation:proxima_b_gold_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/ilmenite",
         "members": [
-          "bisquitspace:asteroid_ilmenite_ore",
-          "bisquitspace:ganymede_titanium_ore"
+          "foundation:asteroid_ilmenite_ore",
+          "foundation:ganymede_titanium_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/iron",
         "members": [
-          "bisquitspace:asteroid_iron_ore",
-          "bisquitspace:barnarda_c1_iron_ore",
-          "bisquitspace:barnarda_c_iron_ore",
-          "bisquitspace:mars_iron_ore",
-          "bisquitspace:mercury_iron_ore",
-          "bisquitspace:miranda_iron_ore",
-          "bisquitspace:phobos_iron_ore"
+          "foundation:asteroid_iron_ore",
+          "foundation:barnarda_c1_iron_ore",
+          "foundation:barnarda_c_iron_ore",
+          "foundation:mars_iron_ore",
+          "foundation:mercury_iron_ore",
+          "foundation:miranda_iron_ore",
+          "foundation:phobos_iron_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/lapis",
         "members": [
-          "bisquitspace:barnarda_c_lapis_ore",
-          "bisquitspace:titan_lapis_ore"
+          "foundation:barnarda_c_lapis_ore",
+          "foundation:titan_lapis_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/lead",
         "members": [
-          "bisquitspace:venus_galena_ore"
+          "foundation:venus_galena_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/magnesium",
         "members": [
-          "bisquitspace:ganymede_magnesium_ore",
-          "bisquitspace:mercury_magnesium_ore"
+          "foundation:ganymede_magnesium_ore",
+          "foundation:mercury_magnesium_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/meteoric_iron",
         "members": [
-          "bisquitspace:ceres_meteoriciron_ore",
-          "bisquitspace:phobos_meteoriciron_ore"
+          "foundation:ceres_meteoriciron_ore",
+          "foundation:phobos_meteoriciron_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/meteroric_iron",
         "members": [
-          "bisquitspace:ceres_meteoriciron_ore",
-          "bisquitspace:phobos_meteoriciron_ore"
+          "foundation:ceres_meteoriciron_ore",
+          "foundation:phobos_meteoriciron_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/nickel",
         "members": [
-          "bisquitspace:barnarda_c_nickel_ore",
-          "bisquitspace:mercury_nickel_ore",
-          "bisquitspace:miranda_nickel_ore",
-          "bisquitspace:nickel_ore",
-          "bisquitspace:phobos_nickel_ore"
+          "foundation:barnarda_c_nickel_ore",
+          "foundation:mercury_nickel_ore",
+          "foundation:miranda_nickel_ore",
+          "foundation:nickel_ore",
+          "foundation:phobos_nickel_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/onyx",
         "members": [
-          "bisquitspace:barnarda_c1_onyx_ore"
+          "foundation:barnarda_c1_onyx_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/quartz",
         "members": [
-          "bisquitspace:barnarda_c_quartz_ore",
-          "bisquitspace:miranda_quartz_ore",
-          "bisquitspace:venus_quartz_ore"
+          "foundation:barnarda_c_quartz_ore",
+          "foundation:miranda_quartz_ore",
+          "foundation:venus_quartz_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/redstone",
         "members": [
-          "bisquitspace:barnarda_c_redstone_ore",
-          "bisquitspace:mars_redstone_ore",
-          "bisquitspace:titan_redstone_ore"
+          "foundation:barnarda_c_redstone_ore",
+          "foundation:mars_redstone_ore",
+          "foundation:titan_redstone_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/sapphire",
         "members": [
-          "bisquitspace:moon_sapphire_ore",
-          "bisquitspace:titan_sapphire_ore"
+          "foundation:moon_sapphire_ore",
+          "foundation:titan_sapphire_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/silicon",
         "members": [
-          "bisquitspace:barnarda_c_silicon_ore",
-          "bisquitspace:europa_silicon_ore",
-          "bisquitspace:mars_silicon_ore",
-          "bisquitspace:proxima_b_silicon_ore",
-          "bisquitspace:silicon_ore",
-          "bisquitspace:venus_silicon_ore"
+          "foundation:barnarda_c_silicon_ore",
+          "foundation:europa_silicon_ore",
+          "foundation:mars_silicon_ore",
+          "foundation:proxima_b_silicon_ore",
+          "foundation:silicon_ore",
+          "foundation:venus_silicon_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/solar",
         "members": [
-          "bisquitspace:venus_solar_ore"
+          "foundation:venus_solar_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/sulfur",
         "members": [
-          "bisquitspace:io_sulfur_ore"
+          "foundation:io_sulfur_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/tin",
         "members": [
-          "bisquitspace:barnarda_c1_tin_ore",
-          "bisquitspace:barnarda_c_tin_ore",
-          "bisquitspace:mars_tin_ore",
-          "bisquitspace:moon_tin_ore",
-          "bisquitspace:proxima_b_tin_ore",
-          "bisquitspace:tin_ore",
-          "bisquitspace:venus_tin_ore"
+          "foundation:barnarda_c1_tin_ore",
+          "foundation:barnarda_c_tin_ore",
+          "foundation:mars_tin_ore",
+          "foundation:moon_tin_ore",
+          "foundation:proxima_b_tin_ore",
+          "foundation:tin_ore",
+          "foundation:venus_tin_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/titanium",
         "members": [
-          "bisquitspace:ganymede_titanium_ore"
+          "foundation:ganymede_titanium_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/uranium",
         "members": [
-          "bisquitspace:uranium_ore"
+          "foundation:uranium_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:ores/volcanic",
         "members": [
-          "bisquitspace:io_volcanic_ore"
+          "foundation:io_volcanic_ore"
         ]
       },
       {
         "registry": "block",
         "id": "c:stones",
         "members": [
-          "bisquitspace:barnarda_c1_stone",
-          "bisquitspace:barnarda_c_stone"
+          "foundation:barnarda_c1_stone",
+          "foundation:barnarda_c_stone"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks",
         "members": [
-          "bisquitspace:aluminum_block",
-          "bisquitspace:cobalt_block",
-          "bisquitspace:copper_block",
-          "bisquitspace:desh_block",
-          "bisquitspace:lead_block",
-          "bisquitspace:magnesium_block",
-          "bisquitspace:meteoric_iron_block",
-          "bisquitspace:nickel_block",
-          "bisquitspace:silicon_block",
-          "bisquitspace:tin_block",
-          "bisquitspace:titanium_block"
+          "foundation:aluminum_block",
+          "foundation:cobalt_block",
+          "foundation:copper_block",
+          "foundation:desh_block",
+          "foundation:lead_block",
+          "foundation:magnesium_block",
+          "foundation:meteoric_iron_block",
+          "foundation:nickel_block",
+          "foundation:silicon_block",
+          "foundation:tin_block",
+          "foundation:titanium_block"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks/aluminum",
         "members": [
-          "bisquitspace:aluminum_block"
+          "foundation:aluminum_block"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks/cobalt",
         "members": [
-          "bisquitspace:cobalt_block"
+          "foundation:cobalt_block"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks/copper",
         "members": [
-          "bisquitspace:copper_block"
+          "foundation:copper_block"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks/desh",
         "members": [
-          "bisquitspace:desh_block"
+          "foundation:desh_block"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks/lead",
         "members": [
-          "bisquitspace:lead_block"
+          "foundation:lead_block"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks/magnesium",
         "members": [
-          "bisquitspace:magnesium_block"
+          "foundation:magnesium_block"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks/meteoric_iron",
         "members": [
-          "bisquitspace:meteoric_iron_block"
+          "foundation:meteoric_iron_block"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks/nickel",
         "members": [
-          "bisquitspace:nickel_block"
+          "foundation:nickel_block"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks/silicon",
         "members": [
-          "bisquitspace:silicon_block"
+          "foundation:silicon_block"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks/tin",
         "members": [
-          "bisquitspace:tin_block"
+          "foundation:tin_block"
         ]
       },
       {
         "registry": "block",
         "id": "c:storage_blocks/titanium",
         "members": [
-          "bisquitspace:titanium_block"
+          "foundation:titanium_block"
         ]
       },
       {
         "registry": "block",
         "id": "minecraft:dirt",
         "members": [
-          "bisquitspace:barnarda_c_dirt",
-          "bisquitspace:barnarda_c_dirt_1"
+          "foundation:barnarda_c_dirt",
+          "foundation:barnarda_c_dirt_1"
         ]
       },
       {
         "registry": "item",
-        "id": "bisquitspace:charcoal",
+        "id": "foundation:charcoal",
         "members": [
           "minecraft:charcoal"
         ]
       },
       {
         "registry": "item",
-        "id": "bisquitspace:cobblestone",
+        "id": "foundation:cobblestone",
         "members": [
-          "bisquitspace:barnarda_c_cobblestone",
-          "bisquitspace:haumea_cobblestone",
-          "bisquitspace:mars_cobblestone"
+          "foundation:barnarda_c_cobblestone",
+          "foundation:haumea_cobblestone",
+          "foundation:mars_cobblestone"
         ]
       },
       {
         "registry": "item",
-        "id": "bisquitspace:item_charcoal",
+        "id": "foundation:item_charcoal",
         "members": [
           "minecraft:charcoal"
         ]
       },
       {
         "registry": "item",
-        "id": "bisquitspace:item_coal",
+        "id": "foundation:item_coal",
         "members": [
           "minecraft:coal"
         ]
       },
       {
         "registry": "item",
-        "id": "bisquitspace:sand",
+        "id": "foundation:sand",
         "members": [
-          "bisquitspace:barnarda_c_sand"
+          "foundation:barnarda_c_sand"
         ]
       },
       {
         "registry": "item",
-        "id": "bisquitspace:sandstone",
+        "id": "foundation:sandstone",
         "members": [
-          "bisquitspace:barnarda_c_sandstone"
+          "foundation:barnarda_c_sandstone"
         ]
       },
       {
         "registry": "item",
-        "id": "bisquitspace:shard_iron",
+        "id": "foundation:shard_iron",
         "members": [
-          "bisquitspace:iron_shard"
+          "foundation:iron_shard"
         ]
       },
       {
         "registry": "item",
-        "id": "bisquitspace:shard_titanium",
+        "id": "foundation:shard_titanium",
         "members": [
-          "bisquitspace:titanium_shard"
+          "foundation:titanium_shard"
         ]
       },
       {
         "registry": "item",
-        "id": "bisquitspace:turf_moon",
+        "id": "foundation:turf_moon",
         "members": [
-          "bisquitspace:moon_turf"
+          "foundation:moon_turf"
         ]
       },
       {
         "registry": "item",
-        "id": "bisquitspace:wafer_modern",
+        "id": "foundation:wafer_modern",
         "members": [
-          "bisquitspace:wafer_modern"
+          "foundation:wafer_modern"
         ]
       },
       {
         "registry": "item",
         "id": "c:dusts/sulfur",
         "members": [
-          "bisquitspace:sulfur"
+          "foundation:sulfur"
         ]
       },
       {
         "registry": "item",
         "id": "c:dusts/titanium",
         "members": [
-          "bisquitspace:titanium_dust"
+          "foundation:titanium_dust"
         ]
       },
       {
         "registry": "item",
         "id": "c:ingots/desh",
         "members": [
-          "bisquitspace:desh_ingot"
+          "foundation:desh_ingot"
         ]
       },
       {
         "registry": "item",
         "id": "c:ingots/meteoric_iron",
         "members": [
-          "bisquitspace:meteoric_iron_ingot"
+          "foundation:meteoric_iron_ingot"
         ]
       },
       {
         "registry": "item",
         "id": "c:ingots/titanium",
         "members": [
-          "bisquitspace:titanium_ingot"
+          "foundation:titanium_ingot"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores",
         "members": [
-          "bisquitspace:aluminum_ore",
-          "bisquitspace:asteroid_aluminum_ore",
-          "bisquitspace:asteroid_ilmenite_ore",
-          "bisquitspace:asteroid_iron_ore",
-          "bisquitspace:barnarda_c1_copper_ore",
-          "bisquitspace:barnarda_c1_iron_ore",
-          "bisquitspace:barnarda_c1_onyx_ore",
-          "bisquitspace:barnarda_c1_tin_ore",
-          "bisquitspace:barnarda_c_aluminum_ore",
-          "bisquitspace:barnarda_c_coal_ore",
-          "bisquitspace:barnarda_c_cobalt_ore",
-          "bisquitspace:barnarda_c_copper_ore",
-          "bisquitspace:barnarda_c_diamond_ore",
-          "bisquitspace:barnarda_c_gold_ore",
-          "bisquitspace:barnarda_c_iron_ore",
-          "bisquitspace:barnarda_c_lapis_ore",
-          "bisquitspace:barnarda_c_nickel_ore",
-          "bisquitspace:barnarda_c_quartz_ore",
-          "bisquitspace:barnarda_c_redstone_ore",
-          "bisquitspace:barnarda_c_silicon_ore",
-          "bisquitspace:barnarda_c_tin_ore",
-          "bisquitspace:ceres_dolomite_ore",
-          "bisquitspace:ceres_meteoriciron_ore",
-          "bisquitspace:cobalt_ore",
-          "bisquitspace:copper_ore",
-          "bisquitspace:enceladus_coal_ore",
-          "bisquitspace:europa_aluminum_ore",
-          "bisquitspace:europa_emerald_ore",
-          "bisquitspace:europa_silicon_ore",
-          "bisquitspace:ganymede_magnesium_ore",
-          "bisquitspace:ganymede_titanium_ore",
-          "bisquitspace:haumea_aluminum_ore",
-          "bisquitspace:io_copper_ore",
-          "bisquitspace:io_sulfur_ore",
-          "bisquitspace:io_volcanic_ore",
-          "bisquitspace:mars_aluminum_ore",
-          "bisquitspace:mars_coal_ore",
-          "bisquitspace:mars_copper_ore",
-          "bisquitspace:mars_desh_ore",
-          "bisquitspace:mars_diamond_ore",
-          "bisquitspace:mars_gold_ore",
-          "bisquitspace:mars_iron_ore",
-          "bisquitspace:mars_redstone_ore",
-          "bisquitspace:mars_silicon_ore",
-          "bisquitspace:mars_tin_ore",
-          "bisquitspace:mercury_iron_ore",
-          "bisquitspace:mercury_magnesium_ore",
-          "bisquitspace:mercury_nickel_ore",
-          "bisquitspace:miranda_cobalt_ore",
-          "bisquitspace:miranda_diamond_ore",
-          "bisquitspace:miranda_dolomite_ore",
-          "bisquitspace:miranda_iron_ore",
-          "bisquitspace:miranda_nickel_ore",
-          "bisquitspace:miranda_quartz_ore",
-          "bisquitspace:moon_cheese_ore",
-          "bisquitspace:moon_copper_ore",
-          "bisquitspace:moon_sapphire_ore",
-          "bisquitspace:moon_tin_ore",
-          "bisquitspace:nickel_ore",
-          "bisquitspace:phobos_desh_ore",
-          "bisquitspace:phobos_iron_ore",
-          "bisquitspace:phobos_meteoriciron_ore",
-          "bisquitspace:phobos_nickel_ore",
-          "bisquitspace:proxima_b_coal_ore",
-          "bisquitspace:proxima_b_copper_ore",
-          "bisquitspace:proxima_b_diamond_ore",
-          "bisquitspace:proxima_b_gold_ore",
-          "bisquitspace:proxima_b_silicon_ore",
-          "bisquitspace:proxima_b_tin_ore",
-          "bisquitspace:silicon_ore",
-          "bisquitspace:tin_ore",
-          "bisquitspace:titan_coal_ore",
-          "bisquitspace:titan_diamond_ore",
-          "bisquitspace:titan_emerald_ore",
-          "bisquitspace:titan_lapis_ore",
-          "bisquitspace:titan_redstone_ore",
-          "bisquitspace:titan_sapphire_ore",
-          "bisquitspace:uranium_ore",
-          "bisquitspace:venus_aluminum_ore",
-          "bisquitspace:venus_copper_ore",
-          "bisquitspace:venus_galena_ore",
-          "bisquitspace:venus_quartz_ore",
-          "bisquitspace:venus_silicon_ore",
-          "bisquitspace:venus_solar_ore",
-          "bisquitspace:venus_tin_ore"
+          "foundation:aluminum_ore",
+          "foundation:asteroid_aluminum_ore",
+          "foundation:asteroid_ilmenite_ore",
+          "foundation:asteroid_iron_ore",
+          "foundation:barnarda_c1_copper_ore",
+          "foundation:barnarda_c1_iron_ore",
+          "foundation:barnarda_c1_onyx_ore",
+          "foundation:barnarda_c1_tin_ore",
+          "foundation:barnarda_c_aluminum_ore",
+          "foundation:barnarda_c_coal_ore",
+          "foundation:barnarda_c_cobalt_ore",
+          "foundation:barnarda_c_copper_ore",
+          "foundation:barnarda_c_diamond_ore",
+          "foundation:barnarda_c_gold_ore",
+          "foundation:barnarda_c_iron_ore",
+          "foundation:barnarda_c_lapis_ore",
+          "foundation:barnarda_c_nickel_ore",
+          "foundation:barnarda_c_quartz_ore",
+          "foundation:barnarda_c_redstone_ore",
+          "foundation:barnarda_c_silicon_ore",
+          "foundation:barnarda_c_tin_ore",
+          "foundation:ceres_dolomite_ore",
+          "foundation:ceres_meteoriciron_ore",
+          "foundation:cobalt_ore",
+          "foundation:copper_ore",
+          "foundation:enceladus_coal_ore",
+          "foundation:europa_aluminum_ore",
+          "foundation:europa_emerald_ore",
+          "foundation:europa_silicon_ore",
+          "foundation:ganymede_magnesium_ore",
+          "foundation:ganymede_titanium_ore",
+          "foundation:haumea_aluminum_ore",
+          "foundation:io_copper_ore",
+          "foundation:io_sulfur_ore",
+          "foundation:io_volcanic_ore",
+          "foundation:mars_aluminum_ore",
+          "foundation:mars_coal_ore",
+          "foundation:mars_copper_ore",
+          "foundation:mars_desh_ore",
+          "foundation:mars_diamond_ore",
+          "foundation:mars_gold_ore",
+          "foundation:mars_iron_ore",
+          "foundation:mars_redstone_ore",
+          "foundation:mars_silicon_ore",
+          "foundation:mars_tin_ore",
+          "foundation:mercury_iron_ore",
+          "foundation:mercury_magnesium_ore",
+          "foundation:mercury_nickel_ore",
+          "foundation:miranda_cobalt_ore",
+          "foundation:miranda_diamond_ore",
+          "foundation:miranda_dolomite_ore",
+          "foundation:miranda_iron_ore",
+          "foundation:miranda_nickel_ore",
+          "foundation:miranda_quartz_ore",
+          "foundation:moon_cheese_ore",
+          "foundation:moon_copper_ore",
+          "foundation:moon_sapphire_ore",
+          "foundation:moon_tin_ore",
+          "foundation:nickel_ore",
+          "foundation:phobos_desh_ore",
+          "foundation:phobos_iron_ore",
+          "foundation:phobos_meteoriciron_ore",
+          "foundation:phobos_nickel_ore",
+          "foundation:proxima_b_coal_ore",
+          "foundation:proxima_b_copper_ore",
+          "foundation:proxima_b_diamond_ore",
+          "foundation:proxima_b_gold_ore",
+          "foundation:proxima_b_silicon_ore",
+          "foundation:proxima_b_tin_ore",
+          "foundation:silicon_ore",
+          "foundation:tin_ore",
+          "foundation:titan_coal_ore",
+          "foundation:titan_diamond_ore",
+          "foundation:titan_emerald_ore",
+          "foundation:titan_lapis_ore",
+          "foundation:titan_redstone_ore",
+          "foundation:titan_sapphire_ore",
+          "foundation:uranium_ore",
+          "foundation:venus_aluminum_ore",
+          "foundation:venus_copper_ore",
+          "foundation:venus_galena_ore",
+          "foundation:venus_quartz_ore",
+          "foundation:venus_silicon_ore",
+          "foundation:venus_solar_ore",
+          "foundation:venus_tin_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/aluminum",
         "members": [
-          "bisquitspace:aluminum_ore",
-          "bisquitspace:asteroid_aluminum_ore",
-          "bisquitspace:barnarda_c_aluminum_ore",
-          "bisquitspace:europa_aluminum_ore",
-          "bisquitspace:haumea_aluminum_ore",
-          "bisquitspace:mars_aluminum_ore",
-          "bisquitspace:venus_aluminum_ore"
+          "foundation:aluminum_ore",
+          "foundation:asteroid_aluminum_ore",
+          "foundation:barnarda_c_aluminum_ore",
+          "foundation:europa_aluminum_ore",
+          "foundation:haumea_aluminum_ore",
+          "foundation:mars_aluminum_ore",
+          "foundation:venus_aluminum_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/cheese",
         "members": [
-          "bisquitspace:moon_cheese_ore"
+          "foundation:moon_cheese_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/coal",
         "members": [
-          "bisquitspace:barnarda_c_coal_ore",
-          "bisquitspace:enceladus_coal_ore",
-          "bisquitspace:mars_coal_ore",
-          "bisquitspace:proxima_b_coal_ore",
-          "bisquitspace:titan_coal_ore"
+          "foundation:barnarda_c_coal_ore",
+          "foundation:enceladus_coal_ore",
+          "foundation:mars_coal_ore",
+          "foundation:proxima_b_coal_ore",
+          "foundation:titan_coal_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/cobalt",
         "members": [
-          "bisquitspace:barnarda_c_cobalt_ore",
-          "bisquitspace:cobalt_ore",
-          "bisquitspace:miranda_cobalt_ore"
+          "foundation:barnarda_c_cobalt_ore",
+          "foundation:cobalt_ore",
+          "foundation:miranda_cobalt_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/copper",
         "members": [
-          "bisquitspace:barnarda_c1_copper_ore",
-          "bisquitspace:barnarda_c_copper_ore",
-          "bisquitspace:copper_ore",
-          "bisquitspace:io_copper_ore",
-          "bisquitspace:mars_copper_ore",
-          "bisquitspace:moon_copper_ore",
-          "bisquitspace:proxima_b_copper_ore",
-          "bisquitspace:venus_copper_ore"
+          "foundation:barnarda_c1_copper_ore",
+          "foundation:barnarda_c_copper_ore",
+          "foundation:copper_ore",
+          "foundation:io_copper_ore",
+          "foundation:mars_copper_ore",
+          "foundation:moon_copper_ore",
+          "foundation:proxima_b_copper_ore",
+          "foundation:venus_copper_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/desh",
         "members": [
-          "bisquitspace:mars_desh_ore",
-          "bisquitspace:phobos_desh_ore"
+          "foundation:mars_desh_ore",
+          "foundation:phobos_desh_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/diamond",
         "members": [
-          "bisquitspace:barnarda_c_diamond_ore",
-          "bisquitspace:mars_diamond_ore",
-          "bisquitspace:miranda_diamond_ore",
-          "bisquitspace:proxima_b_diamond_ore",
-          "bisquitspace:titan_diamond_ore"
+          "foundation:barnarda_c_diamond_ore",
+          "foundation:mars_diamond_ore",
+          "foundation:miranda_diamond_ore",
+          "foundation:proxima_b_diamond_ore",
+          "foundation:titan_diamond_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/dolomite",
         "members": [
-          "bisquitspace:ceres_dolomite_ore",
-          "bisquitspace:miranda_dolomite_ore"
+          "foundation:ceres_dolomite_ore",
+          "foundation:miranda_dolomite_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/emerald",
         "members": [
-          "bisquitspace:europa_emerald_ore",
-          "bisquitspace:titan_emerald_ore"
+          "foundation:europa_emerald_ore",
+          "foundation:titan_emerald_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/ilmenite",
         "members": [
-          "bisquitspace:asteroid_ilmenite_ore"
+          "foundation:asteroid_ilmenite_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/iron",
         "members": [
-          "bisquitspace:asteroid_iron_ore",
-          "bisquitspace:barnarda_c1_iron_ore",
-          "bisquitspace:barnarda_c_iron_ore",
-          "bisquitspace:mars_iron_ore",
-          "bisquitspace:mercury_iron_ore",
-          "bisquitspace:miranda_iron_ore",
-          "bisquitspace:phobos_iron_ore"
+          "foundation:asteroid_iron_ore",
+          "foundation:barnarda_c1_iron_ore",
+          "foundation:barnarda_c_iron_ore",
+          "foundation:mars_iron_ore",
+          "foundation:mercury_iron_ore",
+          "foundation:miranda_iron_ore",
+          "foundation:phobos_iron_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/lapis",
         "members": [
-          "bisquitspace:barnarda_c_lapis_ore",
-          "bisquitspace:titan_lapis_ore"
+          "foundation:barnarda_c_lapis_ore",
+          "foundation:titan_lapis_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/lead",
         "members": [
-          "bisquitspace:venus_galena_ore"
+          "foundation:venus_galena_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/magnesium",
         "members": [
-          "bisquitspace:ganymede_magnesium_ore",
-          "bisquitspace:mercury_magnesium_ore"
+          "foundation:ganymede_magnesium_ore",
+          "foundation:mercury_magnesium_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/meteoric_iron",
         "members": [
-          "bisquitspace:ceres_meteoriciron_ore",
-          "bisquitspace:phobos_meteoriciron_ore"
+          "foundation:ceres_meteoriciron_ore",
+          "foundation:phobos_meteoriciron_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/meteroric_iron",
         "members": [
-          "bisquitspace:ceres_meteoriciron_ore",
-          "bisquitspace:phobos_meteoriciron_ore"
+          "foundation:ceres_meteoriciron_ore",
+          "foundation:phobos_meteoriciron_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/nickel",
         "members": [
-          "bisquitspace:barnarda_c_nickel_ore",
-          "bisquitspace:mercury_nickel_ore",
-          "bisquitspace:miranda_nickel_ore",
-          "bisquitspace:nickel_ore",
-          "bisquitspace:phobos_nickel_ore"
+          "foundation:barnarda_c_nickel_ore",
+          "foundation:mercury_nickel_ore",
+          "foundation:miranda_nickel_ore",
+          "foundation:nickel_ore",
+          "foundation:phobos_nickel_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/onyx",
         "members": [
-          "bisquitspace:barnarda_c1_onyx_ore"
+          "foundation:barnarda_c1_onyx_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/quartz",
         "members": [
-          "bisquitspace:barnarda_c_quartz_ore",
-          "bisquitspace:miranda_quartz_ore",
-          "bisquitspace:venus_quartz_ore"
+          "foundation:barnarda_c_quartz_ore",
+          "foundation:miranda_quartz_ore",
+          "foundation:venus_quartz_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/redstone",
         "members": [
-          "bisquitspace:barnarda_c_redstone_ore",
-          "bisquitspace:mars_redstone_ore",
-          "bisquitspace:titan_redstone_ore"
+          "foundation:barnarda_c_redstone_ore",
+          "foundation:mars_redstone_ore",
+          "foundation:titan_redstone_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/sapphire",
         "members": [
-          "bisquitspace:moon_sapphire_ore",
-          "bisquitspace:titan_sapphire_ore"
+          "foundation:moon_sapphire_ore",
+          "foundation:titan_sapphire_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/silicon",
         "members": [
-          "bisquitspace:barnarda_c_silicon_ore",
-          "bisquitspace:europa_silicon_ore",
-          "bisquitspace:mars_silicon_ore",
-          "bisquitspace:proxima_b_silicon_ore",
-          "bisquitspace:silicon_ore",
-          "bisquitspace:venus_silicon_ore"
+          "foundation:barnarda_c_silicon_ore",
+          "foundation:europa_silicon_ore",
+          "foundation:mars_silicon_ore",
+          "foundation:proxima_b_silicon_ore",
+          "foundation:silicon_ore",
+          "foundation:venus_silicon_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/solar",
         "members": [
-          "bisquitspace:venus_solar_ore"
+          "foundation:venus_solar_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/sulfur",
         "members": [
-          "bisquitspace:io_sulfur_ore"
+          "foundation:io_sulfur_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/tin",
         "members": [
-          "bisquitspace:barnarda_c1_tin_ore",
-          "bisquitspace:barnarda_c_tin_ore",
-          "bisquitspace:mars_tin_ore",
-          "bisquitspace:moon_tin_ore",
-          "bisquitspace:proxima_b_tin_ore",
-          "bisquitspace:tin_ore",
-          "bisquitspace:venus_tin_ore"
+          "foundation:barnarda_c1_tin_ore",
+          "foundation:barnarda_c_tin_ore",
+          "foundation:mars_tin_ore",
+          "foundation:moon_tin_ore",
+          "foundation:proxima_b_tin_ore",
+          "foundation:tin_ore",
+          "foundation:venus_tin_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/titanium",
         "members": [
-          "bisquitspace:ganymede_titanium_ore"
+          "foundation:ganymede_titanium_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/uranium",
         "members": [
-          "bisquitspace:uranium_ore"
+          "foundation:uranium_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:ores/volcanic",
         "members": [
-          "bisquitspace:io_volcanic_ore"
+          "foundation:io_volcanic_ore"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks",
         "members": [
-          "bisquitspace:aluminum_block",
-          "bisquitspace:cobalt_block",
-          "bisquitspace:copper_block",
-          "bisquitspace:desh_block",
-          "bisquitspace:lead_block",
-          "bisquitspace:magnesium_block",
-          "bisquitspace:meteoric_iron_block",
-          "bisquitspace:nickel_block",
-          "bisquitspace:silicon_block",
-          "bisquitspace:tin_block",
-          "bisquitspace:titanium_block"
+          "foundation:aluminum_block",
+          "foundation:cobalt_block",
+          "foundation:copper_block",
+          "foundation:desh_block",
+          "foundation:lead_block",
+          "foundation:magnesium_block",
+          "foundation:meteoric_iron_block",
+          "foundation:nickel_block",
+          "foundation:silicon_block",
+          "foundation:tin_block",
+          "foundation:titanium_block"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks/aluminum",
         "members": [
-          "bisquitspace:aluminum_block"
+          "foundation:aluminum_block"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks/cobalt",
         "members": [
-          "bisquitspace:cobalt_block"
+          "foundation:cobalt_block"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks/copper",
         "members": [
-          "bisquitspace:copper_block"
+          "foundation:copper_block"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks/desh",
         "members": [
-          "bisquitspace:desh_block"
+          "foundation:desh_block"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks/lead",
         "members": [
-          "bisquitspace:lead_block"
+          "foundation:lead_block"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks/magnesium",
         "members": [
-          "bisquitspace:magnesium_block"
+          "foundation:magnesium_block"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks/meteoric_iron",
         "members": [
-          "bisquitspace:meteoric_iron_block"
+          "foundation:meteoric_iron_block"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks/nickel",
         "members": [
-          "bisquitspace:nickel_block"
+          "foundation:nickel_block"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks/silicon",
         "members": [
-          "bisquitspace:silicon_block"
+          "foundation:silicon_block"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks/tin",
         "members": [
-          "bisquitspace:tin_block"
+          "foundation:tin_block"
         ]
       },
       {
         "registry": "item",
         "id": "c:storage_blocks/titanium",
         "members": [
-          "bisquitspace:titanium_block"
+          "foundation:titanium_block"
         ]
       }
     ],
@@ -2045,7 +2045,7 @@
     "enchantments": 0,
     "note": "Counterparts checked across the whole source tree. 29 provider classes include normal/world-engine variants; two debug-only destinations are absent. All 23 fluids, four effects, 17 sound events and 28 advancements have counterparts. 103 tile-entity registrations map to content-owned factories except the research table. Stateless old tile entities map to modern block state or plain blocks.",
     "aliases": {
-      "galacticraftcore:galacticraft.music_space": "bisquitspace:music.space",
+      "galacticraftcore:galacticraft.music_space": "foundation:music.space",
       "EntityAdvMeteor": "world/spawning/Meteor.kt, using blastDivisor and leavesBlock",
       "rocket_t1 through rocket_tier_6 and rocket_cargo": "rocket/RocketEntity.kt and RocketTier.kt",
       "GuiSlimelingFeed": "creature/client/SlimelingScreen.kt feeding mode"

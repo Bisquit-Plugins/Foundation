@@ -1,6 +1,6 @@
 {
-  "entity.bisquitspace.alien_villager": "Aldeão Alienígena",
-  "entity.bisquitspace.slimeling": "Slimeling",
+  "entity.foundation.alien_villager": "Aldeão Alienígena",
+  "entity.foundation.slimeling": "Slimeling",
   "gui.message.breed.name": "Procriar",
   "gui.message.grow.name": "Crescer",
   "gui.message.heal.name": "Curar",

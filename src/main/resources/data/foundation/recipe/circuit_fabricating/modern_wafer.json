@@ -1,0 +1,24 @@
+{
+  "type": "foundation:circuit_fabricating",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "foundation:lunar_sapphire"
+    },
+    {
+      "item": "foundation:lunar_sapphire"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "foundation:advanced_wafer"
+    }
+  ],
+  "result": {
+    "id": "foundation:wafer_modern",
+    "count": 1
+  }
+}

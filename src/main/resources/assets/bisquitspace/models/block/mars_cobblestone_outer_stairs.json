@@ -1,8 +1,0 @@
-{
-  "parent": "block/outer_stairs",
-  "textures": {
-    "bottom": "bisquitspace:block/cobblestone",
-    "top": "bisquitspace:block/cobblestone",
-    "side": "bisquitspace:block/cobblestone"
-  }
-}

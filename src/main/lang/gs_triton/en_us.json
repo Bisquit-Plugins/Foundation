@@ -1,7 +1,7 @@
 {
-  "block.bisquitspace.triton_grunt": "Triton Surface Rock",
-  "block.bisquitspace.triton_subgrunt": "Triton Subsurface Rock",
-  "block.bisquitspace.triton_stone": "Triton Stone",
-  "block.bisquitspace.triton_geyser": "Triton Geyser",
-  "block.bisquitspace.triton_geyser_2": "Small Triton Geyser"
+  "block.foundation.triton_grunt": "Triton Surface Rock",
+  "block.foundation.triton_subgrunt": "Triton Subsurface Rock",
+  "block.foundation.triton_stone": "Triton Stone",
+  "block.foundation.triton_geyser": "Triton Geyser",
+  "block.foundation.triton_geyser_2": "Small Triton Geyser"
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:canvas",
+    "count": 1
+  },
+  "pattern": [
+    " XY",
+    "XXX",
+    "YX "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:strings"
+    },
+    "Y": {
+      "tag": "c:rods/wooden"
+    }
+  }
+}

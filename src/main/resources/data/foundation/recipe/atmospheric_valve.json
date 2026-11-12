@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:atmospheric_valve",
+    "count": 1
+  },
+  "pattern": [
+    "   ",
+    "XYX",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:desh_ingot"
+    },
+    "Y": {
+      "item": "foundation:oxygen_vent"
+    }
+  }
+}

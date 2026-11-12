@@ -1,7 +1,7 @@
 {
-  "commands.bisquitspace.downfall.success": "Vrijeme promijenjeno",
-  "config.bisquitspace.weather.enableWeatherDamage": "Šteta od vremenskih uvjeta",
-  "config.bisquitspace.weather.stormDamageRate": "Množitelj štete pješčane oluje",
-  "config.bisquitspace.weather.toxicRainDamageRate": "Množitelj štete otrovne kiše",
-  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Dodatni planetarni vremenski uvjeti"
+  "commands.foundation.downfall.success": "Vrijeme promijenjeno",
+  "config.foundation.weather.enableWeatherDamage": "Šteta od vremenskih uvjeta",
+  "config.foundation.weather.stormDamageRate": "Množitelj štete pješčane oluje",
+  "config.foundation.weather.toxicRainDamageRate": "Množitelj štete otrovne kiše",
+  "config.foundation.weather.enableExtraWeatherOnBodies": "Dodatni planetarni vremenski uvjeti"
 }

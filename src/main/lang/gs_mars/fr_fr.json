@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.mars_diamond_ore": "Minerai De Diamant (Mars)",
-  "block.bisquitspace.mars_gold_ore": "Minerai D'Or (Mars)",
-  "block.bisquitspace.mars_coal_ore": "Minerai De Charbon (Mars)",
-  "block.bisquitspace.mars_redstone_ore": "Minerai De Redstone (Mars)",
-  "block.bisquitspace.mars_silicon_ore": "Minerai De Silicium (Mars)",
-  "block.bisquitspace.mars_aluminum_ore": "Minerai D'Aluminium (Mars)"
+  "block.foundation.mars_diamond_ore": "Minerai De Diamant (Mars)",
+  "block.foundation.mars_gold_ore": "Minerai D'Or (Mars)",
+  "block.foundation.mars_coal_ore": "Minerai De Charbon (Mars)",
+  "block.foundation.mars_redstone_ore": "Minerai De Redstone (Mars)",
+  "block.foundation.mars_silicon_ore": "Minerai De Silicium (Mars)",
+  "block.foundation.mars_aluminum_ore": "Minerai D'Aluminium (Mars)"
 }

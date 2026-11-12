@@ -1,6 +1,6 @@
 {
-  "block.bisquitspace.ganymede_grunt": "ガニメデ地表の土壌",
-  "block.bisquitspace.ganymede_stone": "ガニメデ地中の土壌",
-  "block.bisquitspace.ganymede_magnesium_ore": "マグネシウム鉱石",
-  "block.bisquitspace.ganymede_titanium_ore": "イルメナイト鉱石"
+  "block.foundation.ganymede_grunt": "ガニメデ地表の土壌",
+  "block.foundation.ganymede_stone": "ガニメデ地中の土壌",
+  "block.foundation.ganymede_magnesium_ore": "マグネシウム鉱石",
+  "block.foundation.ganymede_titanium_ore": "イルメナイト鉱石"
 }

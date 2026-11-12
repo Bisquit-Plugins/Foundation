@@ -1,6 +1,6 @@
 #!/bin/sh
 # Plays a tour in a production client, installed the way a player installs the mod: the Prism Launcher instance
-# "BisquitSpace Test" (Minecraft 1.21.1, NeoForge 21.1.265) with the mod jar from build/libs, KotlinForForge and JEI
+# "Foundation Test" (Minecraft 1.21.1, NeoForge 21.1.265) with the mod jar from build/libs, KotlinForForge and JEI
 # in mods/. (Re)creates the instance, launches it offline as the player Tour, waits for the game to quit (the tour
 # ends with `quit`; after PRISM_TIMEOUT seconds, default 900, it is killed) and prints crashes and errors from the
 # instance's log. Touches nothing in Prism outside the instance directory, and refuses to run while Prism is open,
@@ -11,11 +11,11 @@
 # an operator) instead of a fresh singleplayer world made by that server. --no-jei leaves JEI out. --no-tour starts
 # the game without the tour property (a player's setup): the game stays open until PRISM_TIMEOUT and is then closed.
 # PRISM_NO_BUILD=1 reuses the jar in build/libs; PROD_NO_BUILD, PROD_KEEP_WORLD pass through to tools/prod_server.sh;
-# PRISM_SERVER_JVM_ARGS replaces the server's -Dbisquitspace.tourCommands=true (set it empty to start the server without /tour).
+# PRISM_SERVER_JVM_ARGS replaces the server's -Dfoundation.tourCommands=true (set it empty to start the server without /tour).
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
 PRISM="/Applications/Prism Launcher.app/Contents/MacOS/prismlauncher"
-NAME="BisquitSpace Test"
+NAME="Foundation Test"
 INST="$HOME/Library/Application Support/PrismLauncher/instances/$NAME"
 GAME="$INST/minecraft"
 JAVA="${JAVA_HOME_21:-/Users/yolki/Library/Java/JavaVirtualMachines/temurin-21.0.11/Contents/Home}/bin/java"
@@ -40,7 +40,7 @@ pgrep -f "Prism Launcher.app/Contents/MacOS/prismlauncher" >/dev/null && { echo 
 if [ -z "$PRISM_NO_BUILD" ]; then
     tools/gradle.sh jar >build/prism-build.log 2>&1 || { grep -E "^e: |ERROR|What went wrong" -A3 build/prism-build.log | head -40; exit 1; }
 fi
-JAR=$(ls build/libs/bisquitspace-*.jar 2>/dev/null | grep -v -- "-sources" | head -1)
+JAR=$(ls build/libs/foundation-*.jar 2>/dev/null | grep -v -- "-sources" | head -1)
 [ -n "$JAR" ] || { echo "no mod jar in build/libs"; exit 1; }
 [ -f "$KFF" ] || PROD_NO_BUILD=1 tools/prod_server.sh >/dev/null 2>&1
 [ -f "$KFF" ] || { echo "no KotlinForForge in $KFF"; exit 1; }
@@ -59,7 +59,7 @@ mkdir -p "$GAME/mods" "$GAME/saves"
 mkdir -p "$OUT"
 OUT=$(cd "$OUT" && pwd)
 ARGS=""
-[ -n "$TOUR_ON" ] && ARGS="-Dbisquitspace.tour=$ROOT/$TOUR -Dbisquitspace.tour.out=$OUT"
+[ -n "$TOUR_ON" ] && ARGS="-Dfoundation.tour=$ROOT/$TOUR -Dfoundation.tour.out=$OUT"
 cat >"$INST/instance.cfg" <<CFG
 [General]
 ConfigVersion=1.3
@@ -116,7 +116,7 @@ guiScale:${TOUR_GUI_SCALE:-4}
 OPTIONS
 
 if [ -n "$SERVER" ]; then
-    PROD_OPS=Tour PROD_JVM_ARGS="${PRISM_SERVER_JVM_ARGS--Dbisquitspace.tourCommands=true}" tools/prod_server.sh --start || exit 1
+    PROD_OPS=Tour PROD_JVM_ARGS="${PRISM_SERVER_JVM_ARGS--Dfoundation.tourCommands=true}" tools/prod_server.sh --start || exit 1
     PLAY="--server $SERVER"
 else
     cp -R "$TEMPLATE" "$GAME/saves/tour"
@@ -151,7 +151,7 @@ echo "== crash reports"
 for report in "$GAME"/crash-reports/*.txt; do [ -f "$report" ] && { echo "$report"; sed -n '1,40p' "$report" | cut -c1-220; }; done 2>/dev/null | head -60
 echo "== client errors and warnings from the mod"
 grep -E "\[.*/(ERROR|FATAL)\]" "$LOG" | cut -c1-260 | sed -E 's/^\[[^]]*\] //' | sort | uniq -c | sort -rn | head -"${TOUR_LOG_LINES:-25}"
-grep -E "/WARN\]" "$LOG" | grep -iE "bisquit" | cut -c1-260 | sed -E 's/^\[[^]]*\] //' | sort | uniq -c | sort -rn | head -"${TOUR_LOG_LINES:-25}"
+grep -E "/WARN\]" "$LOG" | grep -iE "bisquit|foundation" | cut -c1-260 | sed -E 's/^\[[^]]*\] //' | sort | uniq -c | sort -rn | head -"${TOUR_LOG_LINES:-25}"
 echo "== command failures"
 grep -iE "Unknown or incomplete command|Incorrect argument|Failed to execute|tour: .* failed|tour: command failed|tour: chat: .*(Could not|Unknown|Incorrect|not loaded|No (entity|player)|Invalid|Expected)|Lost connection|Disconnected|kicked" "$LOG" | cut -c1-200 | head -10
 [ -n "$SERVER" ] && tools/prod_server.sh --stop

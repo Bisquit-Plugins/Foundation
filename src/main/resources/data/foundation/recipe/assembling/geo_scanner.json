@@ -1,0 +1,43 @@
+{
+  "type": "foundation:assembling",
+  "ingredients": [
+    {
+      "item": "foundation:compressed_titanium"
+    },
+    {
+      "item": "foundation:frequency_module"
+    },
+    {
+      "item": "foundation:compressed_titanium"
+    },
+    {
+      "item": "foundation:wafer_modern"
+    },
+    {
+      "item": "foundation:clear_vacuum_glass"
+    },
+    {
+      "item": "foundation:sensor_lens"
+    },
+    {
+      "item": "foundation:compressed_titanium"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "foundation:advanced_battery",
+      "components": {},
+      "strict": true
+    },
+    {
+      "item": "foundation:compressed_titanium"
+    }
+  ],
+  "shaped": true,
+  "result": {
+    "id": "foundation:geo_scanner",
+    "count": 1,
+    "components": {
+      "!foundation:energy": {}
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:license_t5",
+    "count": 1
+  },
+  "pattern": [
+    "XY ",
+    "   ",
+    "   "
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:blank_schematic"
+    },
+    "Y": [
+      {
+        "item": "foundation:rocket_tier_4"
+      },
+      {
+        "item": "foundation:rocket_tier_4_inventory_27"
+      },
+      {
+        "item": "foundation:rocket_tier_4_inventory_36"
+      },
+      {
+        "item": "foundation:rocket_tier_4_inventory_54"
+      },
+      {
+        "item": "foundation:rocket_tier_4_prefueled"
+      }
+    ]
+  }
+}

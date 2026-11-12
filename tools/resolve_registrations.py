@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Resolves merge conflicts in content registration files where two branches each replaced different
 placeholder lines of the same block: for every pair of lines, keeps the one that names a real class
-(a fully qualified host.bisquit.space reference). Stops if both sides changed the same line.
+(a fully qualified host.bisquit.foundation reference). Stops if both sides changed the same line.
 
 usage: resolve_registrations.py <file> [file ...]"""
 import re
 import sys
 from pathlib import Path
 
-REAL = "host.bisquit.space."
+REAL = "host.bisquit.foundation."
 
 
 def resolve(match):

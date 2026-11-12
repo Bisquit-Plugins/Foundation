@@ -1,7 +1,7 @@
 {
-  "container.bisquitspace.player_gear": "Ruimteuitrusting",
-  "key.bisquitspace.player_gear": "Ruimteuitrustingsinventaris openen",
-  "key.categories.bisquitspace": "Bisquit Space",
-  "tab.bisquitspace.inventory": "Inventaris",
-  "tab.bisquitspace.player_gear": "Ruimteuitrusting"
+  "container.foundation.player_gear": "Ruimteuitrusting",
+  "key.foundation.player_gear": "Ruimteuitrustingsinventaris openen",
+  "key.categories.foundation": "Foundation",
+  "tab.foundation.inventory": "Inventaris",
+  "tab.foundation.player_gear": "Ruimteuitrusting"
 }

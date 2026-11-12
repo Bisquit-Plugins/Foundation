@@ -5,28 +5,28 @@ server gamemode creative
 server gamerule doDaylightCycle false
 server gamerule doMobSpawning false
 server time set 6000
-server execute in bisquitspace:moon run forceload add 0 0 31 31
+server execute in foundation:moon run forceload add 0 0 31 31
 wait 10
-server execute in bisquitspace:moon run tp @s 8.5 151 1.5 0 15
-arrive bisquitspace:moon
+server execute in foundation:moon run tp @s 8.5 151 1.5 0 15
+arrive foundation:moon
 server fill 0 150 0 31 150 31 minecraft:smooth_stone
 server fill 0 151 0 31 165 31 minecraft:air
 settle
 wait 20
 close
 chat clear
-gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank
-server setblock 4 151 6 bisquitspace:grating[liquid=water]
-server setblock 6 151 6 bisquitspace:grating[liquid=lava]
-server setblock 8 151 6 bisquitspace:grating[liquid=empty]
+gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:heavy_oxygen_tank
+server setblock 4 151 6 foundation:grating[liquid=water]
+server setblock 6 151 6 foundation:grating[liquid=lava]
+server setblock 8 151 6 foundation:grating[liquid=empty]
 server setblock 12 151 6 minecraft:torch
-server setblock 13 151 6 bisquitspace:unlit_torch
-server setblock 14 151 6 bisquitspace:unlit_torch_lit
-server setblock 20 151 9 bisquitspace:oxygen_distributor[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:1,id:"bisquitspace:infinite_oxygen",count:1}]},radius:4f,bubbleVisible:0b}
+server setblock 13 151 6 foundation:unlit_torch
+server setblock 14 151 6 foundation:unlit_torch_lit
+server setblock 20 151 9 foundation:oxygen_distributor[facing=north]{Items:{Items:[{Slot:0,id:"foundation:infinite_battery",count:1},{Slot:1,id:"foundation:infinite_oxygen",count:1}]},radius:4f,bubbleVisible:0b}
 server setblock 19 151 6 minecraft:torch
-server setblock 21 151 6 bisquitspace:unlit_torch
-server setblock 8 151 12 bisquitspace:fallen_meteor{Heat:5000}
-server setblock 10 151 12 bisquitspace:fallen_meteor{Heat:0}
+server setblock 21 151 6 foundation:unlit_torch
+server setblock 8 151 12 foundation:fallen_meteor{Heat:5000}
+server setblock 10 151 12 foundation:fallen_meteor{Heat:0}
 wait 80
 server tp @s 12.5 153 1.5 0 30
 wait 10
@@ -35,7 +35,7 @@ server time set 18000
 wait 20
 shot gratings_torches_night
 server time set 6000
-server setblock 16 151 22 bisquitspace:communications_dish{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1}]}}
+server setblock 16 151 22 foundation:communications_dish{Items:{Items:[{Slot:0,id:"foundation:infinite_battery",count:1}]}}
 server tp @s 16.5 153 12.5 0 10
 wait 60
 shot dish
@@ -43,7 +43,7 @@ wait 100
 shot dish_later
 server fill 0 151 0 31 165 31 minecraft:air
 server kill @e[type=!minecraft:player]
-server fill 2 150 2 20 150 6 bisquitspace:moon_turf
+server fill 2 150 2 20 150 6 foundation:moon_turf
 server tp @s 3.5 151 4.5 -90 20
 server gamemode survival
 wait 5
@@ -55,30 +55,30 @@ shot footprints
 server gamemode creative
 server fill 2 150 2 20 150 6 minecraft:smooth_stone
 server tp @s 8.5 151 4.5 0 10
-server item replace entity @s weapon.mainhand with bisquitspace:plasma_sword
+server item replace entity @s weapon.mainhand with foundation:plasma_sword
 wait 8
 shot plasma_sword_cold
-server item replace entity @s weapon.mainhand with bisquitspace:plasma_sword[minecraft:custom_data={plasma_heat:100f}]
+server item replace entity @s weapon.mainhand with foundation:plasma_sword[minecraft:custom_data={plasma_heat:100f}]
 wait 8
 shot plasma_sword_hot
 camera front
 wait 3
 shot plasma_sword_hot_3p
 camera first
-server item replace entity @s weapon.mainhand with bisquitspace:plasma_pickaxe
+server item replace entity @s weapon.mainhand with foundation:plasma_pickaxe
 wait 8
 shot plasma_pickaxe_cold
-server item replace entity @s weapon.mainhand with bisquitspace:plasma_pickaxe[minecraft:custom_data={plasma_heat:100f}]
+server item replace entity @s weapon.mainhand with foundation:plasma_pickaxe[minecraft:custom_data={plasma_heat:100f}]
 wait 8
 shot plasma_pickaxe_hot
 camera front
 wait 3
 shot plasma_pickaxe_hot_3p
 camera first
-server item replace entity @s weapon.mainhand with bisquitspace:plasma_axe
+server item replace entity @s weapon.mainhand with foundation:plasma_axe
 wait 8
 shot plasma_axe_cold
-server item replace entity @s weapon.mainhand with bisquitspace:plasma_axe[minecraft:custom_data={plasma_heat:100f}]
+server item replace entity @s weapon.mainhand with foundation:plasma_axe[minecraft:custom_data={plasma_heat:100f}]
 wait 8
 shot plasma_axe_hot
 camera front
@@ -86,17 +86,17 @@ wait 3
 shot plasma_axe_hot_3p
 camera first
 server item replace entity @s weapon.mainhand with minecraft:air
-server item replace entity @s armor.head with bisquitspace:cobalt_helmet
-server item replace entity @s armor.chest with bisquitspace:cobalt_chest
-server item replace entity @s armor.legs with bisquitspace:cobalt_legs
-server item replace entity @s armor.feet with bisquitspace:cobalt_boots
+server item replace entity @s armor.head with foundation:cobalt_helmet
+server item replace entity @s armor.chest with foundation:cobalt_chest
+server item replace entity @s armor.legs with foundation:cobalt_legs
+server item replace entity @s armor.feet with foundation:cobalt_boots
 camera front
 wait 10
 shot cobalt_front
 camera back
 wait 3
 shot cobalt_back
-server item replace entity @s armor.chest with bisquitspace:jetpack
+server item replace entity @s armor.chest with foundation:jetpack
 wait 5
 shot jetpack_back
 camera front
@@ -108,21 +108,21 @@ server item replace entity @s armor.chest with minecraft:air
 server item replace entity @s armor.legs with minecraft:air
 server item replace entity @s armor.feet with minecraft:air
 server setblock 3 149 20 minecraft:water
-server setblock 3 150 20 bisquitspace:europa_geyser
+server setblock 3 150 20 foundation:europa_geyser
 server setblock 6 149 20 minecraft:water
-server setblock 6 150 20 bisquitspace:europa_uwgeyser
+server setblock 6 150 20 foundation:europa_uwgeyser
 server setblock 9 149 20 minecraft:lava
-server setblock 9 150 20 bisquitspace:io_lava_geyser
-server setblock 12 149 20 bisquitspace:sulphuric_acid
-server setblock 12 150 20 bisquitspace:io_sulfur_geyser
+server setblock 9 150 20 foundation:io_lava_geyser
+server setblock 12 149 20 foundation:sulphuric_acid
+server setblock 12 150 20 foundation:io_sulfur_geyser
 server setblock 15 149 20 minecraft:ice
-server setblock 15 150 20 bisquitspace:triton_geyser
+server setblock 15 150 20 foundation:triton_geyser
 server setblock 18 149 20 minecraft:ice
-server setblock 18 150 20 bisquitspace:triton_geyser_2
-server setblock 21 149 20 bisquitspace:sulphuric_acid
-server setblock 21 150 20 bisquitspace:proxima_b_mushroom_geyser
+server setblock 18 150 20 foundation:triton_geyser_2
+server setblock 21 149 20 foundation:sulphuric_acid
+server setblock 21 150 20 foundation:proxima_b_mushroom_geyser
 server setblock 24 149 20 minecraft:stone
-server setblock 24 150 20 bisquitspace:venus_vapor_spout
+server setblock 24 150 20 foundation:venus_vapor_spout
 server tp @s 13.5 152 11.5 0 10
 wait 100
 shot geysers
@@ -130,18 +130,18 @@ wait 40
 shot geysers_later
 server fill 0 151 0 31 165 31 minecraft:air
 server kill @e[type=!minecraft:player]
-server fill 14 151 14 15 152 15 bisquitspace:miner_base
+server fill 14 151 14 15 152 15 foundation:miner_base
 wait 5
-server data merge block 14 151 14 {Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1}]}}
+server data merge block 14 151 14 {Items:{Items:[{Slot:0,id:"foundation:infinite_battery",count:1}]}}
 wait 20
-server item replace entity @s weapon.mainhand with bisquitspace:astro_miner
+server item replace entity @s weapon.mainhand with foundation:astro_miner
 server tp @s 14.5 153 8.5 0 20
 wait 5
 use 14 152 14 up
 wait 20
 server item replace entity @s weapon.mainhand with minecraft:air
 shot miner_docked
-server data merge entity @e[type=bisquitspace:astro_miner,limit=1] {Energy:7500}
+server data merge entity @e[type=foundation:astro_miner,limit=1] {Energy:7500}
 wait 30
 shot miner_leaving
 wait 40

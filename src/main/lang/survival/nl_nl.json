@@ -1,7 +1,7 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s had geen zuurstof meer!",
-  "death.attack.bisquitspace.thermal": "%1$s Vergat Thermische Bescherming",
-  "hud.bisquitspace.invalid_thermal": "Onvoeldoende Thermische Bescherming!",
-  "hud.bisquitspace.oxygen_invalid": "Zuustof setup is ongeldig!",
-  "hud.bisquitspace.warning": "WAARSCHUWING!"
+  "death.attack.foundation.oxygen_suffocation": "%1$s had geen zuurstof meer!",
+  "death.attack.foundation.thermal": "%1$s Vergat Thermische Bescherming",
+  "hud.foundation.invalid_thermal": "Onvoeldoende Thermische Bescherming!",
+  "hud.foundation.oxygen_invalid": "Zuustof setup is ongeldig!",
+  "hud.foundation.warning": "WAARSCHUWING!"
 }

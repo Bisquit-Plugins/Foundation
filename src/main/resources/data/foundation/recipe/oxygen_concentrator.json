@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:oxygen_concentrator",
+    "count": 1
+  },
+  "pattern": [
+    "ZWZ",
+    "WYW",
+    "ZXZ"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:plates/tin"
+    },
+    "X": {
+      "item": "foundation:oxygen_vent"
+    },
+    "Y": {
+      "item": "foundation:tin_canister"
+    },
+    "Z": {
+      "tag": "c:plates/steel"
+    }
+  }
+}

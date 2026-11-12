@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:desh_sword",
+    "count": 1
+  },
+  "pattern": [
+    "X",
+    "X",
+    "Y"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:desh_ingot"
+    },
+    "Y": {
+      "item": "foundation:desh_stick"
+    }
+  }
+}

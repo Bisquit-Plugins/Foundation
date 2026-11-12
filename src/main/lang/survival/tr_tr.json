@@ -1,7 +1,7 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s oksijen yetersizliğinden öldü!",
-  "death.attack.bisquitspace.thermal": "%1$s termal koruması olmadığı için öldü.",
-  "hud.bisquitspace.invalid_thermal": "Termal korumanız geçersizdir!",
-  "hud.bisquitspace.oxygen_invalid": "Oksijen Kurulumu Geçersiz!",
-  "hud.bisquitspace.warning": "UYARI!"
+  "death.attack.foundation.oxygen_suffocation": "%1$s oksijen yetersizliğinden öldü!",
+  "death.attack.foundation.thermal": "%1$s termal koruması olmadığı için öldü.",
+  "hud.foundation.invalid_thermal": "Termal korumanız geçersizdir!",
+  "hud.foundation.oxygen_invalid": "Oksijen Kurulumu Geçersiz!",
+  "hud.foundation.warning": "UYARI!"
 }

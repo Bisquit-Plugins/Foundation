@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "空间站里找不到你的名字，你得先上去一趟！",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "无法识别此空间站 ID# -真的有这么个东西？用法：%s",
-  "commands.bisquitspace.ssuninvite.no_player": "你的空间站访客名单里没有玩家%s！",
-  "gui.bisquitspace.station.add_success": "已将%s添加至空间站访客名单。",
-  "gui.bisquitspace.station.added": "你现在得到授权，可以自由进出%s的空间站。",
-  "gui.bisquitspace.station.allow_all_false": "你的空间站现在不再对任何玩家开放。",
-  "gui.bisquitspace.station.allow_all_true": "你的空间站现在对所有玩家开放。(通过指令 /ssinvite -all 开启。)",
-  "gui.bisquitspace.station.change_success": "空间站所有权从%s转移至%s。",
-  "gui.bisquitspace.station.remove_success": "已将%s从空间站访客名单中移除。"
+  "commands.foundation.ssinvite.not_found": "空间站里找不到你的名字，你得先上去一趟！",
+  "commands.foundation.ssnewowner.wrong_usage": "无法识别此空间站 ID# -真的有这么个东西？用法：%s",
+  "commands.foundation.ssuninvite.no_player": "你的空间站访客名单里没有玩家%s！",
+  "gui.foundation.station.add_success": "已将%s添加至空间站访客名单。",
+  "gui.foundation.station.added": "你现在得到授权，可以自由进出%s的空间站。",
+  "gui.foundation.station.allow_all_false": "你的空间站现在不再对任何玩家开放。",
+  "gui.foundation.station.allow_all_true": "你的空间站现在对所有玩家开放。(通过指令 /ssinvite -all 开启。)",
+  "gui.foundation.station.change_success": "空间站所有权从%s转移至%s。",
+  "gui.foundation.station.remove_success": "已将%s从空间站访客名单中移除。"
 }

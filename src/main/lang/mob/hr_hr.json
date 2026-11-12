@@ -1,7 +1,7 @@
 {
-  "entity.bisquitspace.evolved_creeper": "Evoulirani Kriper",
-  "entity.bisquitspace.evolved_skeleton": "Evoulirani Kostur",
-  "entity.bisquitspace.evolved_spider": "Evoulirani Pauk",
-  "entity.bisquitspace.evolved_zombie": "Evoulirani Zombi",
-  "entity.bisquitspace.sludgeling": "Sludgeling"
+  "entity.foundation.evolved_creeper": "Evoulirani Kriper",
+  "entity.foundation.evolved_skeleton": "Evoulirani Kostur",
+  "entity.foundation.evolved_spider": "Evoulirani Pauk",
+  "entity.foundation.evolved_zombie": "Evoulirani Zombi",
+  "entity.foundation.sludgeling": "Sludgeling"
 }

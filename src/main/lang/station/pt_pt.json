@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "Could not find space station for your username, you need to travel there first! ##NEEDS TRANSLATE##",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "Cannot recognise Space Station ID# - does it even exist? Usage: %s ##NEEDS TRANSLATE##",
-  "commands.bisquitspace.ssuninvite.no_player": "Couldn't find player with username %s on your Space Station list! ##NEEDS TRANSLATE##",
-  "gui.bisquitspace.station.add_success": "Adiciou-se %s com sucesso à lista da estação espacial!",
-  "gui.bisquitspace.station.added": "Você foi adicionado à lista de jogadores aceitos da estação espacial de %s!",
-  "gui.bisquitspace.station.allow_all_false": "Tuas Estações Espaciais não estão mais abertas a todos os jogadores!",
-  "gui.bisquitspace.station.allow_all_true": "Tuas Estações Espaciais agora estão abertas para todos os jogadores! (Usa /ssinvite -all para defazer.)",
-  "gui.bisquitspace.station.change_success": "Mudou-se a posse da Estação Espacial de %s para %s.",
-  "gui.bisquitspace.station.remove_success": "Removeu-se %s com sucesso lista da estação espacial!"
+  "commands.foundation.ssinvite.not_found": "Could not find space station for your username, you need to travel there first! ##NEEDS TRANSLATE##",
+  "commands.foundation.ssnewowner.wrong_usage": "Cannot recognise Space Station ID# - does it even exist? Usage: %s ##NEEDS TRANSLATE##",
+  "commands.foundation.ssuninvite.no_player": "Couldn't find player with username %s on your Space Station list! ##NEEDS TRANSLATE##",
+  "gui.foundation.station.add_success": "Adiciou-se %s com sucesso à lista da estação espacial!",
+  "gui.foundation.station.added": "Você foi adicionado à lista de jogadores aceitos da estação espacial de %s!",
+  "gui.foundation.station.allow_all_false": "Tuas Estações Espaciais não estão mais abertas a todos os jogadores!",
+  "gui.foundation.station.allow_all_true": "Tuas Estações Espaciais agora estão abertas para todos os jogadores! (Usa /ssinvite -all para defazer.)",
+  "gui.foundation.station.change_success": "Mudou-se a posse da Estação Espacial de %s para %s.",
+  "gui.foundation.station.remove_success": "Removeu-se %s com sucesso lista da estação espacial!"
 }

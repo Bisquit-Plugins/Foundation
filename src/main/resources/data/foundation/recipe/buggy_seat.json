@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:buggy_seat",
+    "count": 1
+  },
+  "pattern": [
+    "  Y",
+    " ZY",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "tag": "c:plates/steel"
+    },
+    "Z": {
+      "tag": "c:plates/iron"
+    }
+  }
+}

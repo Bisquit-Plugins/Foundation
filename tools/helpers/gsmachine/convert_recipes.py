@@ -11,7 +11,7 @@ import convert_recipes as legacy
 symbols = legacy.registry_symbols()
 converter = legacy.Converter()
 PACKAGE = Path(__file__).parent
-OUT = ROOT / 'src/main/resources/data/bisquitspace/recipe'
+OUT = ROOT / 'src/main/resources/data/foundation/recipe'
 inventory = []
 files = {}
 
@@ -75,7 +75,7 @@ def assembly(body, shaped, source):
         inputs = [key.get(c, []) for row in pattern for c in row]
     else:
         inputs = [ingredient(a) for a in args]
-    emit('assembling', source, result['id'].split(':')[1], dict(type='bisquitspace:assembling', ingredients=inputs, shaped=shaped, result=result))
+    emit('assembling', source, result['id'].split(':')[1], dict(type='foundation:assembling', ingredients=inputs, shaped=shaped, result=result))
 
 
 text = legacy.uncomment((legacy.GS / 'systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java').read_text())
@@ -103,7 +103,7 @@ for path in sorted(legacy.GS.rglob('*.java')):
             chance = int(args[3] if len(args) == 6 else args[2]) if len(args) > 3 else 100
             chance2 = int(args[4]) if len(args) == 6 else 100
             fluid = args[-1]
-            data = dict(type='bisquitspace:recycling', ingredient={'item': inp['id']}, count=inp['count'], outputs=[])
+            data = dict(type='foundation:recycling', ingredient={'item': inp['id']}, count=inp['count'], outputs=[])
             if primary:
                 data['outputs'].append(dict(stack=primary, chance=chance))
             if secondary:
@@ -112,8 +112,8 @@ for path in sorted(legacy.GS.rglob('*.java')):
                 amount = int(re.search(r',\s*(\d+)\s*\)', fluid)[1])
                 fluid_name = re.search(r'"([^"]+)"', fluid)
                 name = fluid_name[1] if fluid_name else re.search(r'(?:GSFluids|FluidRegistry)\.(\w+)', fluid)[1]
-                names = {'WATER': 'minecraft:water', 'Helium3': 'bisquitspace:helium_3', 'Ethane': 'bisquitspace:ethane', 'sulphuricacid': 'bisquitspace:sulphuric_acid'}
-                data['fluid'] = dict(id=names.get(name, 'bisquitspace:' + name.lower()), amount=amount)
+                names = {'WATER': 'minecraft:water', 'Helium3': 'foundation:helium_3', 'Ethane': 'foundation:ethane', 'sulphuricacid': 'foundation:sulphuric_acid'}
+                data['fluid'] = dict(id=names.get(name, 'foundation:' + name.lower()), amount=amount)
             emit('recycling', source, inp['id'].split(':')[1], data)
         except (ValueError, KeyError) as error:
             inventory.append(dict(kind='recycling', source=source, missing=str(error)))
@@ -124,10 +124,10 @@ for tier, rocket, first, key in [(3, 'AsteroidsItems.tier3Rocket', 0, 2), (4, 'G
         inputs.append(ingredient(f'new ItemStack(GSItems.ROCKET_MODULES, 1, {key})'))
         inputs.extend([{'item': 'minecraft:chest'}] * chests)
         result = stack(f'new ItemStack({rocket}, 1, {chests})')
-        emit('rocket_assembling', f'CraftingRecipesOverworld.addRocketRecipe tier={tier} chests={chests}', f'tier_{tier}_{chests}', dict(type='bisquitspace:rocket_assembling', ingredients=inputs, result=result))
+        emit('rocket_assembling', f'CraftingRecipesOverworld.addRocketRecipe tier={tier} chests={chests}', f'tier_{tier}_{chests}', dict(type='foundation:rocket_assembling', ingredients=inputs, result=result))
 
 legacy.save_json(PACKAGE / 'recipe_inventory.json', inventory)
-lines = ['package host.bisquit.space.gsmachine.test', '', 'internal val machineRecipeIds = listOf(']
+lines = ['package host.bisquit.foundation.gsmachine.test', '', 'internal val machineRecipeIds = listOf(']
 lines += [f'    "{kind}/{name}",' for kind, name in sorted(files)]
 lines += [')', '']
 (PACKAGE / 'test').mkdir(exist_ok=True)

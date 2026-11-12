@@ -1,0 +1,7 @@
+{
+  "parent": "foundation:block/gc/glass/spaceglass_ns_inventory",
+  "textures": {
+    "0": "foundation:block/space_glass_clear_inventory"
+  },
+  "render_type": "minecraft:translucent"
+}

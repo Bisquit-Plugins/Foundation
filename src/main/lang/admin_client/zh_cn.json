@@ -1,5 +1,5 @@
 {
-  "config.bisquitspace.client.disableAmbientLightning": "关闭金星雷暴",
-  "config.bisquitspace.client.disableVehicleCameraChanges": "Vivecraft：关闭第三人称和放大功能",
-  "config.bisquitspace.client.moreStars": "显示更多天体"
+  "config.foundation.client.disableAmbientLightning": "关闭金星雷暴",
+  "config.foundation.client.disableVehicleCameraChanges": "Vivecraft：关闭第三人称和放大功能",
+  "config.foundation.client.moreStars": "显示更多天体"
 }

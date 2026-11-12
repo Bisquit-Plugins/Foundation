@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.mars_diamond_ore": "Diamond Ore",
-  "block.bisquitspace.mars_gold_ore": "Gold Ore",
-  "block.bisquitspace.mars_coal_ore": "Coal Ore",
-  "block.bisquitspace.mars_redstone_ore": "Redstone Ore",
-  "block.bisquitspace.mars_silicon_ore": "Silicon Ore",
-  "block.bisquitspace.mars_aluminum_ore": "Aluminum Ore"
+  "block.foundation.mars_diamond_ore": "Diamond Ore",
+  "block.foundation.mars_gold_ore": "Gold Ore",
+  "block.foundation.mars_coal_ore": "Coal Ore",
+  "block.foundation.mars_redstone_ore": "Redstone Ore",
+  "block.foundation.mars_silicon_ore": "Silicon Ore",
+  "block.foundation.mars_aluminum_ore": "Aluminum Ore"
 }

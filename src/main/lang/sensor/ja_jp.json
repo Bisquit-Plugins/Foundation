@@ -1,6 +1,6 @@
 {
-  "gui.bisquitspace.sensor.advanced": "アドバンスモード",
-  "gui.bisquitspace.sensor.advanced_off": "OFF",
-  "gui.bisquitspace.sensor.advanced_on": "ON",
-  "key.bisquitspace.sensor_toggle": "センサーグラスのモード切替"
+  "gui.foundation.sensor.advanced": "アドバンスモード",
+  "gui.foundation.sensor.advanced_off": "OFF",
+  "gui.foundation.sensor.advanced_on": "ON",
+  "key.foundation.sensor_toggle": "センサーグラスのモード切替"
 }

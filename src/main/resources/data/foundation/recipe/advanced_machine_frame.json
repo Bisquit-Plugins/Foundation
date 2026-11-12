@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:advanced_machine_frame",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "WVW",
+    "XYX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/titanium"
+    },
+    "Y": {
+      "item": "foundation:advanced_wafer"
+    },
+    "W": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "V": {
+      "item": "foundation:basic_machine_frame"
+    }
+  }
+}

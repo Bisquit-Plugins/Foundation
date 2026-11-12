@@ -1,7 +1,7 @@
 {
-  "entity.bisquitspace.evolved_creeper": "Creeper evoluto",
-  "entity.bisquitspace.evolved_skeleton": "Scheletro evoluto",
-  "entity.bisquitspace.evolved_spider": "Ragno evoluto",
-  "entity.bisquitspace.evolved_zombie": "Zombie evoluto",
-  "entity.bisquitspace.sludgeling": "Sludgeling"
+  "entity.foundation.evolved_creeper": "Creeper evoluto",
+  "entity.foundation.evolved_skeleton": "Scheletro evoluto",
+  "entity.foundation.evolved_spider": "Ragno evoluto",
+  "entity.foundation.evolved_zombie": "Zombie evoluto",
+  "entity.foundation.sludgeling": "Sludgeling"
 }

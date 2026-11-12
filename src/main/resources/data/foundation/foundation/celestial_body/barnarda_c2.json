@@ -1,0 +1,19 @@
+{
+  "kind": "moon",
+  "parent": "foundation:barnarda_c",
+  "orbit": {
+    "distance": 19.75,
+    "period": 60.5,
+    "phase": 1.5708,
+    "stretch": [
+      1.5,
+      0.8
+    ],
+    "offset": [
+      0.5,
+      0.0
+    ]
+  },
+  "icon": "foundation:textures/gui/celestialbodies/barnards/moons/barnarda_c2.png",
+  "ring_color": "#0066E6"
+}

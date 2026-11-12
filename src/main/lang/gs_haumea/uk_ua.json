@@ -1,6 +1,6 @@
 {
-  "block.bisquitspace.haumea_ground": "Ґрунт Гаумеа",
-  "block.bisquitspace.haumea_stone": "Камінь Гаумеа",
-  "block.bisquitspace.haumea_cobblestone": "Кругляк Гаумеа",
-  "block.bisquitspace.haumea_aluminum_ore": "Алюмінієва Руда"
+  "block.foundation.haumea_ground": "Ґрунт Гаумеа",
+  "block.foundation.haumea_stone": "Камінь Гаумеа",
+  "block.foundation.haumea_cobblestone": "Кругляк Гаумеа",
+  "block.foundation.haumea_aluminum_ore": "Алюмінієва Руда"
 }

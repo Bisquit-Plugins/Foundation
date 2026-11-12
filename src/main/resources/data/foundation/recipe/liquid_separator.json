@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:liquid_separator",
+    "count": 1
+  },
+  "pattern": [
+    "XZX",
+    "ZCZ",
+    "VBV"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:fluid_manipulator"
+    },
+    "Z": {
+      "item": "foundation:fluid_tank"
+    },
+    "C": {
+      "item": "foundation:basic_machine_frame"
+    },
+    "V": {
+      "item": "foundation:wafer_modern"
+    },
+    "B": {
+      "item": "foundation:heavy_aluminum_wire"
+    }
+  }
+}

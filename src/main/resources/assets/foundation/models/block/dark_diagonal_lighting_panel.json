@@ -1,0 +1,8 @@
+{
+  "parent": "foundation:block/gc/panel_lighting",
+  "textures": {
+    "texture": "foundation:block/panel_light_off",
+    "lights": "foundation:block/panel_light_sfdiag",
+    "particle": "minecraft:block/glass"
+  }
+}

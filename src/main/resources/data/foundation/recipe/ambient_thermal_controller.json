@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:ambient_thermal_controller",
+    "count": 1
+  },
+  "pattern": [
+    "WVW",
+    "YXY",
+    "YZY"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:oxygen_vent"
+    },
+    "W": {
+      "tag": "c:dusts/redstone"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "tag": "c:plates/bronze"
+    },
+    "Z": {
+      "tag": "foundation:wafer_basic"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.foundation.galacticraft.moon.title"
+    },
+    "description": {
+      "translate": "advancement.foundation.galacticraft.moon.description"
+    },
+    "icon": {
+      "id": "foundation:moon_turf"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "traveled_to_moon": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "foundation:moon"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "traveled_to_moon"
+    ]
+  ],
+  "parent": "foundation:galacticraft/launch_rocket"
+}

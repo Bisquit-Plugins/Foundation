@@ -1,11 +1,11 @@
 {
-  "entity.bisquitspace.entry_pod": "Entry Pod ##NEEDS TRANSLATE##",
-  "entity.bisquitspace.lander": " Gofod Lander",
-  "entity.bisquitspace.landing_balloons": "Landing Balloons ##NEEDS TRANSLATE##",
-  "entity.bisquitspace.parachest": " Parachest",
-  "gui.bisquitspace.lander.velocity": " Cyflymder Mynediad",
-  "gui.bisquitspace.lander.velocity_unit": " m / s",
-  "gui.bisquitspace.lander.warning": " RHYBUDD !",
-  "gui.bisquitspace.lander.warning2": " Hold \"",
-  "gui.bisquitspace.lander.warning3": " \" i arafu i lawr !"
+  "entity.foundation.entry_pod": "Entry Pod ##NEEDS TRANSLATE##",
+  "entity.foundation.lander": " Gofod Lander",
+  "entity.foundation.landing_balloons": "Landing Balloons ##NEEDS TRANSLATE##",
+  "entity.foundation.parachest": " Parachest",
+  "gui.foundation.lander.velocity": " Cyflymder Mynediad",
+  "gui.foundation.lander.velocity_unit": " m / s",
+  "gui.foundation.lander.warning": " RHYBUDD !",
+  "gui.foundation.lander.warning2": " Hold \"",
+  "gui.foundation.lander.warning3": " \" i arafu i lawr !"
 }

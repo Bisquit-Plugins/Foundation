@@ -1,0 +1,98 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.foundation.galacticraft.oxygen_gear.title"
+    },
+    "description": {
+      "translate": "advancement.foundation.galacticraft.oxygen_gear.description"
+    },
+    "icon": {
+      "id": "foundation:oxygen_mask"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "small_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "foundation:light_oxygen_tank",
+            "predicates": {
+              "minecraft:damage": {
+                "damage": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "medium_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "foundation:medium_oxygen_tank",
+            "predicates": {
+              "minecraft:damage": {
+                "damage": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "heavy_tank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "foundation:heavy_oxygen_tank",
+            "predicates": {
+              "minecraft:damage": {
+                "damage": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "oxygen_mask": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "foundation:oxygen_mask"
+          }
+        ]
+      }
+    },
+    "oxygen_gear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "foundation:oxygen_gear"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "small_tank",
+      "medium_tank",
+      "heavy_tank"
+    ],
+    [
+      "oxygen_mask"
+    ],
+    [
+      "oxygen_gear"
+    ]
+  ],
+  "parent": "foundation:galacticraft/fill_tank"
+}

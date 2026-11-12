@@ -1,0 +1,52 @@
+{
+  "type": "foundation:nasa_workbench",
+  "page": "foundation:astro_miner",
+  "ingredients": {
+    "1": {
+      "item": "foundation:heavy_plating"
+    },
+    "2": {
+      "item": "foundation:orion_drive"
+    },
+    "3": {
+      "item": "foundation:heavy_plating"
+    },
+    "4": {
+      "item": "foundation:orion_drive"
+    },
+    "5": {
+      "item": "foundation:heavy_plating"
+    },
+    "6": {
+      "item": "foundation:advanced_wafer"
+    },
+    "7": {
+      "tag": "c:chests/wooden"
+    },
+    "8": {
+      "tag": "c:chests/wooden"
+    },
+    "9": {
+      "item": "foundation:orion_drive"
+    },
+    "10": {
+      "item": "foundation:orion_drive"
+    },
+    "11": {
+      "item": "foundation:heavy_plating"
+    },
+    "12": {
+      "item": "foundation:orion_drive"
+    },
+    "13": {
+      "item": "foundation:beam_core"
+    },
+    "14": {
+      "item": "foundation:steel_pole"
+    }
+  },
+  "result": {
+    "id": "foundation:astro_miner",
+    "count": 1
+  }
+}

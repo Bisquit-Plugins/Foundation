@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.arc_lamp.description": "Lâmpadas a Arco Voltaico são usadas para fornecer a luz forte para uma grande área, além de afugentar a maioria dos mobs.",
-  "block.bisquitspace.cryogenic_chamber.description": "Câmara Criogênicas irão permitir que um jogador durma durante o dia, restaurando uma pequena quantidade de saúde, mas têm um tempo de recarga.",
-  "block.bisquitspace.telemetry_unit.description": "Coleta dados úteis de foguetes conectados, jogadores e mobs. Melhor colocada na proximidade de uma Tela de Exibição. Use um Módulo de Frequência para estabelecer conexões de dados.",
-  "gui.bisquitspace.cryogenic.cant_use": "Não posso usar isso pelos próximos %d segundos",
-  "gui.bisquitspace.telemetry.fail": "Primeiro vou precisar de rastrear uma entidade com o Módulo de Frequência! (Ou tente usá-lo na cabeça!)",
-  "gui.bisquitspace.telemetry.fail_no_frequency_module": "Acho que vou precisar do Módulo de Frequência em mãos para fazer uso disto!",
-  "gui.bisquitspace.telemetry.fail_wearing_it": "Vou precisar de tirar meu Módulo de Frequência se quiser ligar isso com esta Unidade de Telemetria!",
-  "gui.bisquitspace.telemetry.succeed": "Ligação de Telemetria criado."
+  "block.foundation.arc_lamp.description": "Lâmpadas a Arco Voltaico são usadas para fornecer a luz forte para uma grande área, além de afugentar a maioria dos mobs.",
+  "block.foundation.cryogenic_chamber.description": "Câmara Criogênicas irão permitir que um jogador durma durante o dia, restaurando uma pequena quantidade de saúde, mas têm um tempo de recarga.",
+  "block.foundation.telemetry_unit.description": "Coleta dados úteis de foguetes conectados, jogadores e mobs. Melhor colocada na proximidade de uma Tela de Exibição. Use um Módulo de Frequência para estabelecer conexões de dados.",
+  "gui.foundation.cryogenic.cant_use": "Não posso usar isso pelos próximos %d segundos",
+  "gui.foundation.telemetry.fail": "Primeiro vou precisar de rastrear uma entidade com o Módulo de Frequência! (Ou tente usá-lo na cabeça!)",
+  "gui.foundation.telemetry.fail_no_frequency_module": "Acho que vou precisar do Módulo de Frequência em mãos para fazer uso disto!",
+  "gui.foundation.telemetry.fail_wearing_it": "Vou precisar de tirar meu Módulo de Frequência se quiser ligar isso com esta Unidade de Telemetria!",
+  "gui.foundation.telemetry.succeed": "Ligação de Telemetria criado."
 }

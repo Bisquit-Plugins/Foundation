@@ -1,7 +1,7 @@
 {
-  "block.bisquitspace.triton_grunt": "トリトン地表の土壌",
-  "block.bisquitspace.triton_subgrunt": "トリトン地中の土壌",
-  "block.bisquitspace.triton_stone": "トリトンの石",
-  "block.bisquitspace.triton_geyser": "トリトンの間欠泉",
-  "block.bisquitspace.triton_geyser_2": "トリトンの小型間欠泉"
+  "block.foundation.triton_grunt": "トリトン地表の土壌",
+  "block.foundation.triton_subgrunt": "トリトン地中の土壌",
+  "block.foundation.triton_stone": "トリトンの石",
+  "block.foundation.triton_geyser": "トリトンの間欠泉",
+  "block.foundation.triton_geyser_2": "トリトンの小型間欠泉"
 }

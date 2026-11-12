@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:slimeling_cargo",
+    "count": 1
+  },
+  "pattern": [
+    "XWX",
+    "XYX",
+    " Z "
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:diamond"
+    },
+    "X": {
+      "item": "minecraft:leather"
+    },
+    "Y": {
+      "tag": "c:slime_balls"
+    },
+    "Z": {
+      "item": "minecraft:chest"
+    }
+  }
+}

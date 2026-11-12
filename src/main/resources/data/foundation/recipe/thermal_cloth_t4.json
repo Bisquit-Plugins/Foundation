@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:thermal_cloth_t4",
+    "count": 1
+  },
+  "pattern": [
+    "XZX",
+    "CYC",
+    "XZX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:solar_dust"
+    },
+    "Y": {
+      "item": "foundation:ice_bucket"
+    },
+    "Z": {
+      "item": "foundation:unknow_crystal"
+    },
+    "C": {
+      "item": "foundation:thermal_cloth_t3"
+    }
+  }
+}

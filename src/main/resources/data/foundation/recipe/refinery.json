@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:refinery",
+    "count": 1
+  },
+  "pattern": [
+    " Z ",
+    "WZW",
+    "XYX"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:stones"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "item": "minecraft:furnace"
+    },
+    "Z": {
+      "item": "foundation:copper_canister"
+    }
+  }
+}

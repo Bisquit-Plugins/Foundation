@@ -1,8 +1,8 @@
 {
-  "item.bisquitspace.evolved_cold_blaze_spawn_egg": "Œuf d'apparition de Evolved Ice Blaze",
-  "item.bisquitspace.evolved_creeper_spawn_egg": "Œuf d'apparition de Evolved Creeper",
-  "item.bisquitspace.evolved_skeleton_spawn_egg": "Œuf d'apparition de Evolved Skeleton",
-  "item.bisquitspace.evolved_spider_spawn_egg": "Œuf d'apparition de Evolved Spider",
-  "item.bisquitspace.evolved_zombie_spawn_egg": "Œuf d'apparition de Evolved Zombie",
-  "item.bisquitspace.sludgeling_spawn_egg": "Œuf d'apparition de Boueux"
+  "item.foundation.evolved_cold_blaze_spawn_egg": "Œuf d'apparition de Evolved Ice Blaze",
+  "item.foundation.evolved_creeper_spawn_egg": "Œuf d'apparition de Evolved Creeper",
+  "item.foundation.evolved_skeleton_spawn_egg": "Œuf d'apparition de Evolved Skeleton",
+  "item.foundation.evolved_spider_spawn_egg": "Œuf d'apparition de Evolved Spider",
+  "item.foundation.evolved_zombie_spawn_egg": "Œuf d'apparition de Evolved Zombie",
+  "item.foundation.sludgeling_spawn_egg": "Œuf d'apparition de Boueux"
 }

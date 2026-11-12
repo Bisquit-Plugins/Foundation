@@ -1,15 +1,15 @@
 {
-  "block.bisquitspace.proxima_b_ash_rock": "Proxima B Ash Rock",
-  "block.bisquitspace.proxima_b_coal_ore": "Coal Ore",
-  "block.bisquitspace.proxima_b_copper_ore": "Copper Ore",
-  "block.bisquitspace.proxima_b_diamond_ore": "Diamond Ore",
-  "block.bisquitspace.proxima_b_gold_ore": "Gold Ore",
-  "block.bisquitspace.proxima_b_ice_surface": "Proxima B Ice Surface",
-  "block.bisquitspace.proxima_b_log_1": "Burnt Wood",
-  "block.bisquitspace.proxima_b_log_2": "Frozen Wood",
-  "block.bisquitspace.proxima_b_silicon_ore": "Silicon Ore",
-  "block.bisquitspace.proxima_b_stone": "Proxima B Stone",
-  "block.bisquitspace.proxima_b_subsurface": "Proxima B Subsurface",
-  "block.bisquitspace.proxima_b_surface": "Proxima B Surface",
-  "block.bisquitspace.proxima_b_tin_ore": "Tin Ore"
+  "block.foundation.proxima_b_ash_rock": "Proxima B Ash Rock",
+  "block.foundation.proxima_b_coal_ore": "Coal Ore",
+  "block.foundation.proxima_b_copper_ore": "Copper Ore",
+  "block.foundation.proxima_b_diamond_ore": "Diamond Ore",
+  "block.foundation.proxima_b_gold_ore": "Gold Ore",
+  "block.foundation.proxima_b_ice_surface": "Proxima B Ice Surface",
+  "block.foundation.proxima_b_log_1": "Burnt Wood",
+  "block.foundation.proxima_b_log_2": "Frozen Wood",
+  "block.foundation.proxima_b_silicon_ore": "Silicon Ore",
+  "block.foundation.proxima_b_stone": "Proxima B Stone",
+  "block.foundation.proxima_b_subsurface": "Proxima B Subsurface",
+  "block.foundation.proxima_b_surface": "Proxima B Surface",
+  "block.foundation.proxima_b_tin_ore": "Tin Ore"
 }

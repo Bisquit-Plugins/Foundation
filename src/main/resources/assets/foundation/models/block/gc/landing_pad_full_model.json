@@ -1,0 +1,51 @@
+{
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#east",
+          "cullface": "east"
+        }
+      }
+    }
+  ],
+  "textures": {
+    "particle": "foundation:block/landing_pad",
+    "down": "foundation:block/landing_pad",
+    "up": "foundation:block/landing_pad",
+    "north": "foundation:block/landing_pad",
+    "east": "foundation:block/landing_pad",
+    "south": "foundation:block/landing_pad",
+    "west": "foundation:block/landing_pad"
+  }
+}

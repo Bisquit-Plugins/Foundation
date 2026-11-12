@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/ganymede_stone",
+  "textures": {
+    "all": "foundation:block/solarsystem/ganymede/ganymede_stone"
+  }
+}

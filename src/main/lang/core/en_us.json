@@ -1,6 +1,6 @@
 {
-  "itemGroup.bisquitspace.blocks": "Bisquit Space: Blocks",
-  "itemGroup.bisquitspace.machines": "Bisquit Space: Machines",
-  "itemGroup.bisquitspace.items": "Bisquit Space: Items",
-  "itemGroup.bisquitspace.gear": "Bisquit Space: Gear"
+  "itemGroup.foundation.blocks": "Foundation: Blocks",
+  "itemGroup.foundation.machines": "Foundation: Machines",
+  "itemGroup.foundation.items": "Foundation: Items",
+  "itemGroup.foundation.gear": "Foundation: Gear"
 }

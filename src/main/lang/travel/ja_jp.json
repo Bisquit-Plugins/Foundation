@@ -1,12 +1,12 @@
 {
-  "entity.bisquitspace.entry_pod": "突入ポッド",
-  "entity.bisquitspace.lander": "着陸船",
-  "entity.bisquitspace.landing_balloons": "着陸バルーン",
-  "entity.bisquitspace.parachest": "パラシュートチェスト",
-  "entity.bisquitspace.venus_entry_pod": "金星突入ポッド",
-  "gui.bisquitspace.lander.velocity": "速度",
-  "gui.bisquitspace.lander.velocity_unit": "m/s",
-  "gui.bisquitspace.lander.warning": "警告！",
-  "gui.bisquitspace.lander.warning2": "\"",
-  "gui.bisquitspace.lander.warning3": "\" キーを長押しで減速"
+  "entity.foundation.entry_pod": "突入ポッド",
+  "entity.foundation.lander": "着陸船",
+  "entity.foundation.landing_balloons": "着陸バルーン",
+  "entity.foundation.parachest": "パラシュートチェスト",
+  "entity.foundation.venus_entry_pod": "金星突入ポッド",
+  "gui.foundation.lander.velocity": "速度",
+  "gui.foundation.lander.velocity_unit": "m/s",
+  "gui.foundation.lander.warning": "警告！",
+  "gui.foundation.lander.warning2": "\"",
+  "gui.foundation.lander.warning3": "\" キーを長押しで減速"
 }

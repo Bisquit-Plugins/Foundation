@@ -1,0 +1,97 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/tier5rocket.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "gui_light": "front",
+  "textures": {
+    "particle": "foundation:model/rocket_tier_5"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        84.7356,
+        -30.0,
+        35.2644
+      ],
+      "translation": [
+        5.1025,
+        -3.1299,
+        -7.6989
+      ],
+      "scale": [
+        0.1025,
+        0.1025,
+        0.1025
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "translation": [
+        1.08,
+        3.24,
+        1.08
+      ],
+      "scale": [
+        0.135,
+        0.135,
+        0.135
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        -180.0,
+        2.3831,
+        -180.0
+      ],
+      "translation": [
+        -1.0342,
+        -3.24,
+        -1.124
+      ],
+      "scale": [
+        0.135,
+        0.135,
+        0.135
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -90.0,
+        0.0,
+        -97.7577
+      ],
+      "translation": [
+        -23.3151,
+        25.92,
+        0.457
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        131.9711,
+        -9.3126,
+        -103.1286
+      ],
+      "translation": [
+        -68.5023,
+        -3.096,
+        7.5106
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "entity.bisquitspace.alien_villager": "Aldeano alien",
-  "entity.bisquitspace.astro_wolf": "Astrolobo",
-  "entity.bisquitspace.slimeling": "Slimeling",
+  "entity.foundation.alien_villager": "Aldeano alien",
+  "entity.foundation.astro_wolf": "Astrolobo",
+  "entity.foundation.slimeling": "Slimeling",
   "gui.message.breed.name": "Criar",
   "gui.message.grow.name": "Crecer",
   "gui.message.heal.name": "Curar",

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "foundation:mars_highlands",
+    "foundation:mars_mountains",
+    "foundation:mars_high_plains",
+    "foundation:mars_plains"
+  ]
+}

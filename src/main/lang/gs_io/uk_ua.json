@@ -1,15 +1,15 @@
 {
-  "block.bisquitspace.io_grunt": "Поверхність Іо",
-  "block.bisquitspace.io_stone": "Камінь Іо",
-  "block.bisquitspace.io_ash": "Попіл Іо",
-  "block.bisquitspace.io_copper_ore": "Мідна Руда",
-  "block.bisquitspace.io_sulfur_ore": "Сірчана Руда",
-  "block.bisquitspace.io_volcanic_ore": "Вулканічна Руда",
-  "block.bisquitspace.io_lava_geyser": "Лавовий Гейзер Іо",
-  "block.bisquitspace.io_sulfur_geyser": "Сірчаний Гейзер Іо",
-  "block.bisquitspace.io_top": "Стеля Підземелля Іо",
-  "block.bisquitspace.io_floor": "Підлога Підземелля Іо",
-  "block.bisquitspace.io_dungeon_bricks": "Цегла Підземелля Іо",
-  "block.bisquitspace.io_bricks": "Цегла Скарбниці Іо",
-  "block.bisquitspace.io_treasure_chest": "Скриня з Скарбами 5-го рівня"
+  "block.foundation.io_grunt": "Поверхність Іо",
+  "block.foundation.io_stone": "Камінь Іо",
+  "block.foundation.io_ash": "Попіл Іо",
+  "block.foundation.io_copper_ore": "Мідна Руда",
+  "block.foundation.io_sulfur_ore": "Сірчана Руда",
+  "block.foundation.io_volcanic_ore": "Вулканічна Руда",
+  "block.foundation.io_lava_geyser": "Лавовий Гейзер Іо",
+  "block.foundation.io_sulfur_geyser": "Сірчаний Гейзер Іо",
+  "block.foundation.io_top": "Стеля Підземелля Іо",
+  "block.foundation.io_floor": "Підлога Підземелля Іо",
+  "block.foundation.io_dungeon_bricks": "Цегла Підземелля Іо",
+  "block.foundation.io_bricks": "Цегла Скарбниці Іо",
+  "block.foundation.io_treasure_chest": "Скриня з Скарбами 5-го рівня"
 }

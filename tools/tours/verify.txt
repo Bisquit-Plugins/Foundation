@@ -8,15 +8,15 @@ server time set 6000
 wait 40
 close
 chat clear
-server execute in bisquitspace:moon run forceload add 0 0 31 31
+server execute in foundation:moon run forceload add 0 0 31 31
 wait 10
-server execute in bisquitspace:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone
-server execute in bisquitspace:moon run fill 0 151 0 31 170 31 minecraft:air
-server execute in bisquitspace:moon run tp @s 8.5 152 1.5 0 15
+server execute in foundation:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone
+server execute in foundation:moon run fill 0 151 0 31 170 31 minecraft:air
+server execute in foundation:moon run tp @s 8.5 152 1.5 0 15
 settle
 wait 20
-server summon bisquitspace:lander 6.5 152 9.5 {NoGravity:1b}
-server summon bisquitspace:spider_queen 14 151 9 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f]}
+server summon foundation:lander 6.5 152 9.5 {NoGravity:1b}
+server summon foundation:spider_queen 14 151 9 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f]}
 hud off
 wait 20
 shot lander_queen
@@ -26,11 +26,11 @@ shot queen_close
 hud on
 server kill @e[type=!minecraft:player]
 wait 5
-server item replace entity @s hotbar.0 with bisquitspace:mars_rover
-server item replace entity @s hotbar.1 with bisquitspace:flag
-server item replace entity @s hotbar.2 with bisquitspace:hydroponic_farm
-server item replace entity @s hotbar.3 with bisquitspace:dungeon_finder
-server item replace entity @s armor.head with bisquitspace:sensor_glasses
+server item replace entity @s hotbar.0 with foundation:mars_rover
+server item replace entity @s hotbar.1 with foundation:flag
+server item replace entity @s hotbar.2 with foundation:hydroponic_farm
+server item replace entity @s hotbar.3 with foundation:dungeon_finder
+server item replace entity @s armor.head with foundation:sensor_glasses
 open inventory
 wait 10
 mouse 0 0
@@ -56,7 +56,7 @@ jei oxygen_compressor
 wait 10
 shot jei_oxygen_compressor
 close
-server execute in bisquitspace:barnarda_c1 run spreadplayers 0 0 0 5 false @s
+server execute in foundation:barnarda_c1 run spreadplayers 0 0 0 5 false @s
 wait 10
 settle 300
 wait 40

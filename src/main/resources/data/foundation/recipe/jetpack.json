@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:jetpack",
+    "count": 1,
+    "components": {
+      "!foundation:energy": {}
+    }
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "EFE"
+  ],
+  "key": {
+    "A": {
+      "item": "foundation:fluid_pipe"
+    },
+    "B": {
+      "item": "foundation:battery"
+    },
+    "C": {
+      "tag": "c:plates/steel"
+    },
+    "D": {
+      "item": "foundation:steel_chestplate"
+    },
+    "E": {
+      "type": "neoforge:components",
+      "items": "foundation:fuel_canister",
+      "components": {
+        "foundation:canister_contents": {
+          "id": "foundation:fuel",
+          "amount": 1000
+        }
+      },
+      "strict": false
+    },
+    "F": {
+      "item": "foundation:heavy_aluminum_wire"
+    }
+  }
+}

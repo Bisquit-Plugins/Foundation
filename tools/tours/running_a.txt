@@ -6,18 +6,18 @@ server gamemode creative
 server gamerule doDaylightCycle false
 server gamerule doMobSpawning false
 server time set 6000
-server execute in bisquitspace:mars run forceload add 0 0 31 31
+server execute in foundation:mars run forceload add 0 0 31 31
 wait 10
-server execute in bisquitspace:mars run tp @s 8.5 202 -6.5 0 15
-arrive bisquitspace:mars
+server execute in foundation:mars run tp @s 8.5 202 -6.5 0 15
+arrive foundation:mars
 server fill 0 200 0 31 200 31 minecraft:smooth_stone
 server fill 0 201 0 31 215 31 minecraft:air
 settle
 wait 20
 close
 chat clear
-gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank
-server setblock 8 201 10 bisquitspace:oxygen_distributor[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:1,id:"bisquitspace:infinite_oxygen",count:1}]},radius:6f}
+gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:heavy_oxygen_tank
+server setblock 8 201 10 foundation:oxygen_distributor[facing=north]{Items:{Items:[{Slot:0,id:"foundation:infinite_battery",count:1},{Slot:1,id:"foundation:infinite_oxygen",count:1}]},radius:6f}
 wait 40
 server tp @s 8.5 205 -8.5 0 15
 wait 10
@@ -30,24 +30,24 @@ server tp @s 8.5 205 -8.5 0 15
 wait 10
 shot distributor_hidden
 server setblock 8 201 10 minecraft:air
-server setblock 8 201 14 bisquitspace:terraformer[facing=north]{Items:{Items:[{Slot:1,id:"bisquitspace:infinite_battery",count:1}]},radius:8f}
+server setblock 8 201 14 foundation:terraformer[facing=north]{Items:{Items:[{Slot:1,id:"foundation:infinite_battery",count:1}]},radius:8f}
 wait 40
 server tp @s 8.5 206 -6.5 0 20
 wait 10
 shot terraformer_bubble
 server fill 0 201 0 31 215 31 minecraft:air
 server kill @e[type=!minecraft:player]
-server setblock 4 201 8 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"bisquitspace:oxygen",amount:4000}}
-server setblock 6 201 8 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"bisquitspace:fuel",amount:4000}}
-server setblock 8 201 8 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"bisquitspace:fuel",amount:12000}}
-server setblock 10 201 8 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"bisquitspace:oil",amount:8000}}
-server setblock 12 201 8 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"minecraft:water",amount:16000}}
-server setblock 16 201 8 bisquitspace:fluid_tank[up=true,down=false]{Fluid:{id:"bisquitspace:oil",amount:16000}}
-server setblock 16 202 8 bisquitspace:fluid_tank[up=false,down=true]{Fluid:{id:"bisquitspace:oil",amount:5000}}
-server fill 4 201 4 12 201 4 bisquitspace:fluid_pipe[east=true,west=true]{Buffer:{id:"bisquitspace:fuel",amount:150}}
-server fill 4 201 2 12 201 2 bisquitspace:fluid_pipe[east=true,west=true]{Buffer:{id:"bisquitspace:oxygen",amount:120}}
-server fill 14 201 2 14 201 6 bisquitspace:walkway_pipe[north=true,south=true]{Buffer:{id:"minecraft:water",amount:100}}
-server fill 18 201 2 18 201 6 bisquitspace:fluid_pipe[north=true,south=true]
+server setblock 4 201 8 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"foundation:oxygen",amount:4000}}
+server setblock 6 201 8 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"foundation:fuel",amount:4000}}
+server setblock 8 201 8 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"foundation:fuel",amount:12000}}
+server setblock 10 201 8 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"foundation:oil",amount:8000}}
+server setblock 12 201 8 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"minecraft:water",amount:16000}}
+server setblock 16 201 8 foundation:fluid_tank[up=true,down=false]{Fluid:{id:"foundation:oil",amount:16000}}
+server setblock 16 202 8 foundation:fluid_tank[up=false,down=true]{Fluid:{id:"foundation:oil",amount:5000}}
+server fill 4 201 4 12 201 4 foundation:fluid_pipe[east=true,west=true]{Buffer:{id:"foundation:fuel",amount:150}}
+server fill 4 201 2 12 201 2 foundation:fluid_pipe[east=true,west=true]{Buffer:{id:"foundation:oxygen",amount:120}}
+server fill 14 201 2 14 201 6 foundation:walkway_pipe[north=true,south=true]{Buffer:{id:"minecraft:water",amount:100}}
+server fill 18 201 2 18 201 6 foundation:fluid_pipe[north=true,south=true]
 server tp @s 10.5 204 -3.5 0 30
 wait 40
 shot tanks_pipes
@@ -56,14 +56,14 @@ wait 5
 shot tanks_close
 server fill 0 201 0 31 215 31 minecraft:air
 server time set 18000
-server setblock 6 201 8 bisquitspace:arc_lamp[facing=down,powered=false]
-server setblock 10 204 8 bisquitspace:arc_lamp[facing=up,powered=false]
+server setblock 6 201 8 foundation:arc_lamp[facing=down,powered=false]
+server setblock 10 204 8 foundation:arc_lamp[facing=up,powered=false]
 server fill 9 205 7 11 205 9 minecraft:stone
-server setblock 14 201 8 bisquitspace:square_lighting_panel[facing=up,powered=false]
-server setblock 16 201 8 bisquitspace:spotlight_lighting_panel[facing=up,powered=false]
-server setblock 18 201 8 bisquitspace:linear_lighting_panel[facing=up,powered=false]
-server setblock 20 201 8 bisquitspace:dark_lighting_panel[facing=up,powered=false]
-server setblock 22 201 8 bisquitspace:dark_diagonal_lighting_panel[facing=up,powered=false]
+server setblock 14 201 8 foundation:square_lighting_panel[facing=up,powered=false]
+server setblock 16 201 8 foundation:spotlight_lighting_panel[facing=up,powered=false]
+server setblock 18 201 8 foundation:linear_lighting_panel[facing=up,powered=false]
+server setblock 20 201 8 foundation:dark_lighting_panel[facing=up,powered=false]
+server setblock 22 201 8 foundation:dark_diagonal_lighting_panel[facing=up,powered=false]
 server tp @s 12.5 203 1.5 0 20
 wait 40
 shot lamps_night
@@ -73,11 +73,11 @@ shot lamps_one_off
 server time set 6000
 server fill 0 201 0 31 215 31 minecraft:air
 server setblock 6 200 7 minecraft:smooth_stone
-server setblock 4 201 20 bisquitspace:energy_storage_module[facing=north]{Items:{Items:[{Slot:1,id:"bisquitspace:infinite_battery",count:1}]}}
-server setblock 12 201 20 bisquitspace:energy_storage_module[facing=north]
-server setblock 5 201 20 bisquitspace:beam_receiver[facing=west]{Target:2199023354059L}
-server setblock 8 203 24 bisquitspace:beam_reflector{Target:3023657058505L}
-server setblock 11 201 20 bisquitspace:beam_receiver[facing=east]
+server setblock 4 201 20 foundation:energy_storage_module[facing=north]{Items:{Items:[{Slot:1,id:"foundation:infinite_battery",count:1}]}}
+server setblock 12 201 20 foundation:energy_storage_module[facing=north]
+server setblock 5 201 20 foundation:beam_receiver[facing=west]{Target:2199023354059L}
+server setblock 8 203 24 foundation:beam_reflector{Target:3023657058505L}
+server setblock 11 201 20 foundation:beam_receiver[facing=east]
 server tp @s 8.5 204 13.5 0 20
 wait 60
 shot beam
@@ -87,9 +87,9 @@ shot beam2
 server fill 0 201 0 31 215 31 minecraft:air
 server kill @e[type=!minecraft:player]
 server fill 6 201 6 10 205 10 minecraft:glass hollow
-server setblock 8 201 8 bisquitspace:oxygen_sealer[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:1,id:"bisquitspace:infinite_oxygen",count:1}]}}
+server setblock 8 201 8 foundation:oxygen_sealer[facing=north]{Items:{Items:[{Slot:0,id:"foundation:infinite_battery",count:1},{Slot:1,id:"foundation:infinite_oxygen",count:1}]}}
 server setblock 7 202 9 minecraft:torch
-server setblock 9 202 7 bisquitspace:oxygen_detector
+server setblock 9 202 7 foundation:oxygen_detector
 server setblock 14 201 8 minecraft:torch
 wait 200
 server tp @s 8.5 203 2.5 0 20

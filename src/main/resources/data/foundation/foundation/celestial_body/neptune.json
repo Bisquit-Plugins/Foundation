@@ -1,0 +1,12 @@
+{
+  "kind": "planet",
+  "parent": "foundation:sun",
+  "orbit": {
+    "distance": 2.75,
+    "period": 164.84,
+    "phase": 3.1416
+  },
+  "size": 1.2,
+  "icon": "foundation:textures/gui/celestialbodies/sol/neptune.png",
+  "ring_color": "#0066E6"
+}

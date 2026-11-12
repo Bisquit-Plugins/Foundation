@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.phobos_regolite": "Реголит Фобоса",
-  "block.bisquitspace.phobos_stone": "Камень Фобоса",
-  "block.bisquitspace.phobos_iron_ore": "Железная Руда",
-  "block.bisquitspace.phobos_meteoriciron_ore": "Руда Метеоритного Железа",
-  "block.bisquitspace.phobos_nickel_ore": "Никелевая Руда",
-  "block.bisquitspace.phobos_desh_ore": "Руда Дэш"
+  "block.foundation.phobos_regolite": "Реголит Фобоса",
+  "block.foundation.phobos_stone": "Камень Фобоса",
+  "block.foundation.phobos_iron_ore": "Железная Руда",
+  "block.foundation.phobos_meteoriciron_ore": "Руда Метеоритного Железа",
+  "block.foundation.phobos_nickel_ore": "Никелевая Руда",
+  "block.foundation.phobos_desh_ore": "Руда Дэш"
 }

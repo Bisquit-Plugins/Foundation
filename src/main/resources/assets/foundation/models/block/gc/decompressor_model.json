@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine",
+    "up": "foundation:block/machine",
+    "north": "foundation:block/oxygen_decompressor",
+    "east": "foundation:block/machine_input",
+    "south": "foundation:block/oxygen_compressor_back",
+    "west": "foundation:block/machine_oxygen_output"
+  }
+}

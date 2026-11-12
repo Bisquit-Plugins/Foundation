@@ -1,8 +1,8 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "¡%1$s se quedó sin oxígeno!",
-  "death.attack.bisquitspace.thermal": "%1$s olvidó la protección térmica",
-  "hud.bisquitspace.invalid_thermal": "Protección térmica inválida",
-  "hud.bisquitspace.oxygen_invalid": "¡La configuración de oxígeno es inválida!",
-  "hud.bisquitspace.warning": "¡ALERTA!",
-  "message.bisquitspace.shield_broken": "¡Tu controlador de escudo fue destruido!"
+  "death.attack.foundation.oxygen_suffocation": "¡%1$s se quedó sin oxígeno!",
+  "death.attack.foundation.thermal": "%1$s olvidó la protección térmica",
+  "hud.foundation.invalid_thermal": "Protección térmica inválida",
+  "hud.foundation.oxygen_invalid": "¡La configuración de oxígeno es inválida!",
+  "hud.foundation.warning": "¡ALERTA!",
+  "message.foundation.shield_broken": "¡Tu controlador de escudo fue destruido!"
 }

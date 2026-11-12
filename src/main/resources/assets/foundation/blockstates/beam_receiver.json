@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "foundation:block/asteroids/receiver_down"
+    },
+    "facing=up": {
+      "model": "foundation:block/asteroids/receiver_up"
+    },
+    "facing=east": {
+      "model": "foundation:block/asteroids/receiver_east"
+    },
+    "facing=south": {
+      "model": "foundation:block/asteroids/receiver_south"
+    },
+    "facing=west": {
+      "model": "foundation:block/asteroids/receiver_west"
+    },
+    "facing=north": {
+      "model": "foundation:block/asteroids/receiver_north"
+    }
+  }
+}

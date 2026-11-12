@@ -1,0 +1,10 @@
+{
+  "type": "foundation:generator_fuel",
+  "fuel": {
+    "id": "foundation:liquid_methane",
+    "amount": 1
+  },
+  "gas": false,
+  "duration": 50,
+  "multiplier": 1.4
+}

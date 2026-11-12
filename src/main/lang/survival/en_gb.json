@@ -1,7 +1,7 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s ran out of oxygen!",
-  "death.attack.bisquitspace.thermal": "%1$s forgot thermal protection",
-  "hud.bisquitspace.invalid_thermal": "Invalid Thermal Protection!",
-  "hud.bisquitspace.oxygen_invalid": "Oxygen Setup is Invalid!",
-  "hud.bisquitspace.warning": "WARNING!"
+  "death.attack.foundation.oxygen_suffocation": "%1$s ran out of oxygen!",
+  "death.attack.foundation.thermal": "%1$s forgot thermal protection",
+  "hud.foundation.invalid_thermal": "Invalid Thermal Protection!",
+  "hud.foundation.oxygen_invalid": "Oxygen Setup is Invalid!",
+  "hud.foundation.warning": "WARNING!"
 }

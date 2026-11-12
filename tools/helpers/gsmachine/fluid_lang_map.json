@@ -16,13 +16,13 @@
   "gui.battery_slot.desc.1": "gsfluid.gui.battery_slot.desc.1",
   "gui.energy_storage.desc.0": "gsfluid.gui.energy_storage.desc.0",
   "gui.electric_compressor.desc.0": "gsfluid.gui.electric_compressor.desc.0",
-  "tile.fuel_generator.name": "block.bisquitspace.fuel_generator",
-  "tile.gas_generator.name": "block.bisquitspace.gas_generator",
-  "tile.gas_collector.name": "block.bisquitspace.gas_collector",
-  "tile.gas_burner.name": "block.bisquitspace.gas_burner",
-  "tile.liquid_extractor.name": "block.bisquitspace.liquid_extractor",
-  "tile.liquid_separator.name": "block.bisquitspace.liquid_separator",
-  "tile.universal_recycler.name": "block.bisquitspace.universal_recycler",
-  "tile.hydroponic_base.name": "block.bisquitspace.hydroponic_base",
-  "tile.hydroponic_farm.name": "block.bisquitspace.hydroponic_farm"
+  "tile.fuel_generator.name": "block.foundation.fuel_generator",
+  "tile.gas_generator.name": "block.foundation.gas_generator",
+  "tile.gas_collector.name": "block.foundation.gas_collector",
+  "tile.gas_burner.name": "block.foundation.gas_burner",
+  "tile.liquid_extractor.name": "block.foundation.liquid_extractor",
+  "tile.liquid_separator.name": "block.foundation.liquid_separator",
+  "tile.universal_recycler.name": "block.foundation.universal_recycler",
+  "tile.hydroponic_base.name": "block.foundation.hydroponic_base",
+  "tile.hydroponic_farm.name": "block.foundation.hydroponic_farm"
 }

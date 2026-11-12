@@ -1,0 +1,37 @@
+{
+  "type": "foundation:assembling",
+  "ingredients": [
+    {
+      "tag": "c:glass_blocks"
+    },
+    {
+      "tag": "c:glass_blocks"
+    },
+    {
+      "tag": "c:glass_blocks"
+    },
+    {
+      "item": "foundation:single_solar_module"
+    },
+    {
+      "item": "foundation:single_solar_module"
+    },
+    {
+      "item": "foundation:single_solar_module"
+    },
+    {
+      "item": "foundation:compressed_desh"
+    },
+    {
+      "item": "foundation:wafer_modern"
+    },
+    {
+      "item": "foundation:compressed_desh"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "foundation:single_solar_panel",
+    "count": 1
+  }
+}

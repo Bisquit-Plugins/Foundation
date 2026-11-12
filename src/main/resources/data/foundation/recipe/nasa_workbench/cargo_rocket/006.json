@@ -1,0 +1,58 @@
+{
+  "type": "foundation:nasa_workbench",
+  "page": "foundation:cargo_rocket",
+  "ingredients": {
+    "1": {
+      "item": "foundation:nose_cone"
+    },
+    "2": {
+      "item": "foundation:advanced_wafer"
+    },
+    "3": {
+      "item": "foundation:heavy_duty_plate_tier_2"
+    },
+    "4": {
+      "item": "foundation:heavy_duty_plate_tier_2"
+    },
+    "5": {
+      "item": "foundation:heavy_duty_plate_tier_2"
+    },
+    "6": {
+      "item": "foundation:heavy_duty_plate_tier_2"
+    },
+    "7": {
+      "item": "foundation:heavy_duty_plate_tier_2"
+    },
+    "8": {
+      "item": "foundation:heavy_duty_plate_tier_2"
+    },
+    "9": {
+      "item": "foundation:rocket_fins"
+    },
+    "10": {
+      "item": "foundation:rocket_fins"
+    },
+    "11": {
+      "item": "foundation:tier_1_rocket_engine"
+    },
+    "12": {
+      "item": "foundation:rocket_fins"
+    },
+    "13": {
+      "item": "foundation:rocket_fins"
+    },
+    "14": {
+      "tag": "c:chests/wooden"
+    },
+    "15": {
+      "tag": "c:chests/wooden"
+    },
+    "16": {
+      "tag": "c:chests/wooden"
+    }
+  },
+  "result": {
+    "id": "foundation:cargo_rocket_54_slots",
+    "count": 1
+  }
+}

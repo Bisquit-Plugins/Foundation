@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "corner=none": {
+      "model": "foundation:block/gc/platform_unset"
+    },
+    "corner=nw": {
+      "model": "foundation:block/gc/platform",
+      "y": 270
+    },
+    "corner=ne": {
+      "model": "foundation:block/gc/platform",
+      "y": 180
+    },
+    "corner=se": {
+      "model": "foundation:block/gc/platform",
+      "y": 90
+    },
+    "corner=sw": {
+      "model": "foundation:block/gc/platform"
+    }
+  }
+}

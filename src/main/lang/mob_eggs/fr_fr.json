@@ -1,9 +1,9 @@
 {
-  "item.bisquitspace.evolved_cold_blaze_spawn_egg": "Œuf d'apparition de Blaze de glace évolué",
-  "item.bisquitspace.evolved_creeper_spawn_egg": "Œuf d'apparition de Creeper évolué",
-  "item.bisquitspace.evolved_skeleton_spawn_egg": "Œuf d'apparition de Squelette évolué",
-  "item.bisquitspace.evolved_spider_spawn_egg": "Œuf d'apparition de Araignée évolué",
-  "item.bisquitspace.evolved_zombie_spawn_egg": "Œuf d'apparition de Zombie évolué",
-  "item.bisquitspace.juicer_spawn_egg": "Œuf d'apparition de Juicer",
-  "item.bisquitspace.sludgeling_spawn_egg": "Œuf d'apparition de Boueux"
+  "item.foundation.evolved_cold_blaze_spawn_egg": "Œuf d'apparition de Blaze de glace évolué",
+  "item.foundation.evolved_creeper_spawn_egg": "Œuf d'apparition de Creeper évolué",
+  "item.foundation.evolved_skeleton_spawn_egg": "Œuf d'apparition de Squelette évolué",
+  "item.foundation.evolved_spider_spawn_egg": "Œuf d'apparition de Araignée évolué",
+  "item.foundation.evolved_zombie_spawn_egg": "Œuf d'apparition de Zombie évolué",
+  "item.foundation.juicer_spawn_egg": "Œuf d'apparition de Juicer",
+  "item.foundation.sludgeling_spawn_egg": "Œuf d'apparition de Boueux"
 }

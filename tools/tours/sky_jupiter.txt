@@ -7,8 +7,8 @@ wait 40
 close
 chat clear
 server weather clear
-server execute in bisquitspace:phobos run tp @s 8 200 8 0 0
-arrive bisquitspace:phobos
+server execute in foundation:phobos run tp @s 8 200 8 0 0
+arrive foundation:phobos
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -47,8 +47,8 @@ look 0 10
 wait 5
 shot sky_phobos_high_out
 server weather clear
-server execute in bisquitspace:ceres run tp @s 8 200 8 0 0
-arrive bisquitspace:ceres
+server execute in foundation:ceres run tp @s 8 200 8 0 0
+arrive foundation:ceres
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -90,8 +90,8 @@ look 0 10
 wait 5
 shot sky_ceres_high_out
 server weather clear
-server execute in bisquitspace:io run tp @s 8 200 8 0 0
-arrive bisquitspace:io
+server execute in foundation:io run tp @s 8 200 8 0 0
+arrive foundation:io
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -133,8 +133,8 @@ look 0 10
 wait 5
 shot sky_io_high_out
 server weather clear
-server execute in bisquitspace:europa run tp @s 8 200 8 0 0
-arrive bisquitspace:europa
+server execute in foundation:europa run tp @s 8 200 8 0 0
+arrive foundation:europa
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -176,8 +176,8 @@ look 0 10
 wait 5
 shot sky_europa_high_out
 server weather clear
-server execute in bisquitspace:ganymede run tp @s 8 200 8 0 0
-arrive bisquitspace:ganymede
+server execute in foundation:ganymede run tp @s 8 200 8 0 0
+arrive foundation:ganymede
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -219,8 +219,8 @@ look 0 10
 wait 5
 shot sky_ganymede_high_out
 server weather clear
-server execute in bisquitspace:callisto run tp @s 8 200 8 0 0
-arrive bisquitspace:callisto
+server execute in foundation:callisto run tp @s 8 200 8 0 0
+arrive foundation:callisto
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~

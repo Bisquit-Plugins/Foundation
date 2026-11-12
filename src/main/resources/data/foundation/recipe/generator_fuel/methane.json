@@ -1,0 +1,10 @@
+{
+  "type": "foundation:generator_fuel",
+  "fuel": {
+    "id": "foundation:methane",
+    "amount": 3
+  },
+  "gas": true,
+  "duration": 4,
+  "multiplier": 1.2
+}

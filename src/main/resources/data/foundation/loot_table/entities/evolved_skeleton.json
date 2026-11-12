@@ -1,0 +1,132 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "name": "main",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "foundation:mob_drop_count",
+                "roll": "BONES"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "foundation:mob_drop_count",
+                "roll": "EXTRA_BONE"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:lapis_lazuli",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "foundation:mob_drop_count",
+                "roll": "LAPIS"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance_with_enchanted_bonus",
+          "enchantment": "minecraft:looting",
+          "unenchanted_chance": 0.025,
+          "enchanted_chance": {
+            "type": "minecraft:linear",
+            "base": 0.045,
+            "per_level_above_first": 0.02
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "foundation:mob_item",
+          "name": "foundation:fluid_pipe",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "foundation:medium_oxygen_tank",
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "type": "foundation:mob_drop_count",
+                "roll": "MEDIUM_TANK"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "foundation:tin_canister",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:pumpkin_seeds",
+              "weight": 3,
+              "conditions": [
+                {
+                  "condition": "minecraft:value_check",
+                  "value": {
+                    "type": "foundation:mob_drop_count",
+                    "roll": "CHALLENGE"
+                  },
+                  "range": 1
+                }
+              ]
+            },
+            {
+              "type": "minecraft:empty",
+              "weight": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

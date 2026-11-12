@@ -1,0 +1,28 @@
+{
+  "type": "foundation:assembling",
+  "ingredients": [
+    {
+      "item": "foundation:dolomite_meal"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "foundation:dolomite_meal"
+    },
+    {
+      "item": "foundation:compressed_cobaltum"
+    },
+    {
+      "item": "foundation:single_solar_panel"
+    },
+    {
+      "item": "foundation:compressed_cobaltum"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "foundation:modern_single_solar_panel",
+    "count": 1
+  }
+}

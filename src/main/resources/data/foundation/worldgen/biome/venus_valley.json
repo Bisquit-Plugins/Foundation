@@ -1,0 +1,49 @@
+{
+  "carvers": {},
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 13341440,
+    "sky_color": 16764753,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "features": [
+    [],
+    [
+      "foundation:venus_valley_lava_lake"
+    ],
+    [
+      "foundation:venus_vapor_pool",
+      "foundation:venus_crashed_probe"
+    ],
+    [],
+    [],
+    [],
+    [
+      "foundation:venus_aluminum_ore",
+      "foundation:venus_copper_ore",
+      "foundation:venus_galena_ore",
+      "foundation:venus_quartz_ore",
+      "foundation:venus_silicon_ore",
+      "foundation:venus_tin_ore",
+      "foundation:venus_solar_ore"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 4.0
+}

@@ -1,7 +1,7 @@
 {
-  "entity.bisquitspace.evolved_creeper": "Fejlett Creeper",
-  "entity.bisquitspace.evolved_skeleton": "Fejlett Csontváz",
-  "entity.bisquitspace.evolved_spider": "Fejlett Pók",
-  "entity.bisquitspace.evolved_zombie": "Fejlett Zombi",
-  "entity.bisquitspace.sludgeling": "Iszaphernyó"
+  "entity.foundation.evolved_creeper": "Fejlett Creeper",
+  "entity.foundation.evolved_skeleton": "Fejlett Csontváz",
+  "entity.foundation.evolved_spider": "Fejlett Pók",
+  "entity.foundation.evolved_zombie": "Fejlett Zombi",
+  "entity.foundation.sludgeling": "Iszaphernyó"
 }

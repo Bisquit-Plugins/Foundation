@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:concealed_redstone",
+    "count": 4
+  },
+  "pattern": [
+    " X ",
+    "XYX",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:tin_decoration_block_2"
+    },
+    "Y": {
+      "tag": "c:dusts/redstone"
+    }
+  }
+}

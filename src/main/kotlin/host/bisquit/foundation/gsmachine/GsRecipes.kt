@@ -1,0 +1,123 @@
+package host.bisquit.foundation.gsmachine
+
+import com.mojang.serialization.Codec
+import com.mojang.serialization.MapCodec
+import com.mojang.serialization.codecs.RecordCodecBuilder
+import host.bisquit.foundation.machine.MachineFamily
+import host.bisquit.foundation.machine.MachineRecipe
+import net.minecraft.core.NonNullList
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.network.codec.ByteBufCodecs
+import net.minecraft.network.codec.StreamCodec
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.crafting.Ingredient
+import net.minecraft.world.item.crafting.RecipeInput
+import net.minecraft.world.level.Level
+import net.neoforged.neoforge.common.util.RecipeMatcher
+import net.neoforged.neoforge.fluids.FluidStack
+
+class MachineInput(val stacks: List<ItemStack>) : RecipeInput {
+    override fun getItem(index: Int) = stacks[index]
+    override fun size() = stacks.size
+}
+
+/** Assembly uses a 3x3 grid; rocket assembly matches its twelve occupied component positions shapelessly. */
+class AssemblyRecipe(val inputs: List<Ingredient>, val shaped: Boolean, result: ItemStack, val rocket: Boolean) :
+    MachineRecipe<MachineInput>(result) {
+    override fun getType() = if (rocket) GsRecipes.ROCKET_ASSEMBLING.get() else GsRecipes.ASSEMBLING.get()
+    override fun getSerializer() = if (rocket) GsRecipes.ROCKET_SERIALIZER.get() else GsRecipes.ASSEMBLY_SERIALIZER.get()
+    override fun getIngredients() = NonNullList.of(Ingredient.EMPTY, *inputs.toTypedArray())
+
+    override fun matches(input: MachineInput, level: Level): Boolean {
+        if (!shaped) {
+            val stacks = input.stacks.filterNot(ItemStack::isEmpty)
+            return stacks.size == inputs.size && RecipeMatcher.findMatches(stacks, inputs) != null
+        }
+        if (input.size() != 9 || inputs.size != 9) return false
+        return inputs.indices.all { inputs[it].test(input.getItem(it)) } ||
+            inputs.indices.all { inputs[it / 3 * 3 + 2 - it % 3].test(input.getItem(it)) }
+    }
+
+    companion object {
+        fun codec(rocket: Boolean): MapCodec<AssemblyRecipe> = RecordCodecBuilder.mapCodec { instance ->
+            instance.group(
+                Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(AssemblyRecipe::inputs),
+                Codec.BOOL.optionalFieldOf("shaped", false).forGetter(AssemblyRecipe::shaped),
+                ItemStack.STRICT_CODEC.fieldOf("result").forGetter(AssemblyRecipe::result),
+            ).apply(instance) { ingredients, shaped, result -> AssemblyRecipe(ingredients, shaped, result, rocket) }
+        }
+
+        fun streamCodec(rocket: Boolean): StreamCodec<RegistryFriendlyByteBuf, AssemblyRecipe> = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), AssemblyRecipe::inputs,
+            ByteBufCodecs.BOOL, AssemblyRecipe::shaped,
+            ItemStack.STREAM_CODEC, AssemblyRecipe::result,
+        ) { ingredients, shaped, result -> AssemblyRecipe(ingredients, shaped, result, rocket) }
+    }
+}
+
+data class RecyclingOutput(val stack: ItemStack, val chance: Int) {
+    companion object {
+        val CODEC: Codec<RecyclingOutput> = RecordCodecBuilder.create { instance ->
+            instance.group(
+                ItemStack.STRICT_CODEC.fieldOf("stack").forGetter(RecyclingOutput::stack),
+                Codec.intRange(0, 100).fieldOf("chance").forGetter(RecyclingOutput::chance),
+            ).apply(instance, ::RecyclingOutput)
+        }
+        val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, RecyclingOutput> = StreamCodec.composite(
+            ItemStack.STREAM_CODEC, RecyclingOutput::stack, ByteBufCodecs.VAR_INT, RecyclingOutput::chance, ::RecyclingOutput,
+        )
+    }
+}
+
+data class RecyclingFluid(val id: String, val amount: Int) {
+    fun stack() = if (amount <= 0) FluidStack.EMPTY else FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(id)), amount)
+    companion object {
+        val EMPTY = RecyclingFluid("", 0)
+        val CODEC: Codec<RecyclingFluid> = RecordCodecBuilder.create { instance ->
+            instance.group(
+                Codec.STRING.fieldOf("id").forGetter(RecyclingFluid::id),
+                Codec.INT.fieldOf("amount").forGetter(RecyclingFluid::amount),
+            ).apply(instance, ::RecyclingFluid)
+        }
+        val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, RecyclingFluid> = StreamCodec.composite(
+            ByteBufCodecs.STRING_UTF8, RecyclingFluid::id, ByteBufCodecs.VAR_INT, RecyclingFluid::amount, ::RecyclingFluid,
+        )
+    }
+}
+
+class RecyclingRecipe(val input: Ingredient, val count: Int, val outputs: List<RecyclingOutput>, val fluid: RecyclingFluid) :
+    MachineRecipe<MachineInput>(outputs.firstOrNull()?.stack ?: ItemStack.EMPTY) {
+    override fun matches(input: MachineInput, level: Level) = input.size() == 1 && this.input.test(input.getItem(0)) && input.getItem(0).count >= count
+    override fun getIngredients() = NonNullList.of(Ingredient.EMPTY, input)
+    override fun getType() = GsRecipes.RECYCLING.get()
+    override fun getSerializer() = GsRecipes.RECYCLING_SERIALIZER.get()
+
+    companion object {
+        val CODEC: MapCodec<RecyclingRecipe> = RecordCodecBuilder.mapCodec { instance ->
+            instance.group(
+                Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(RecyclingRecipe::input),
+                Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(RecyclingRecipe::count),
+                RecyclingOutput.CODEC.listOf().fieldOf("outputs").forGetter(RecyclingRecipe::outputs),
+                RecyclingFluid.CODEC.optionalFieldOf("fluid", RecyclingFluid.EMPTY).forGetter(RecyclingRecipe::fluid),
+            ).apply(instance, ::RecyclingRecipe)
+        }
+        val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, RecyclingRecipe> = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, RecyclingRecipe::input,
+            ByteBufCodecs.VAR_INT, RecyclingRecipe::count,
+            RecyclingOutput.STREAM_CODEC.apply(ByteBufCodecs.list()), RecyclingRecipe::outputs,
+            RecyclingFluid.STREAM_CODEC, RecyclingRecipe::fluid,
+            ::RecyclingRecipe,
+        )
+    }
+}
+
+object GsRecipes : MachineFamily() {
+    val ASSEMBLING = recipeType<AssemblyRecipe>("assembling")
+    val ROCKET_ASSEMBLING = recipeType<AssemblyRecipe>("rocket_assembling")
+    val RECYCLING = recipeType<RecyclingRecipe>("recycling")
+    val ASSEMBLY_SERIALIZER = recipeSerializer("assembling", AssemblyRecipe.codec(false), AssemblyRecipe.streamCodec(false))
+    val ROCKET_SERIALIZER = recipeSerializer("rocket_assembling", AssemblyRecipe.codec(true), AssemblyRecipe.streamCodec(true))
+    val RECYCLING_SERIALIZER = recipeSerializer("recycling", RecyclingRecipe.CODEC, RecyclingRecipe.STREAM_CODEC)
+}

@@ -1,7 +1,7 @@
 {
-  "commands.bisquitspace.downfall.success": "Csapadék átváltva",
-  "config.bisquitspace.weather.enableWeatherDamage": "Időjárási sebzés",
-  "config.bisquitspace.weather.stormDamageRate": "Porvihar sebzésszorzója",
-  "config.bisquitspace.weather.toxicRainDamageRate": "Mérgező eső sebzésszorzója",
-  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "További bolygóidőjárás"
+  "commands.foundation.downfall.success": "Csapadék átváltva",
+  "config.foundation.weather.enableWeatherDamage": "Időjárási sebzés",
+  "config.foundation.weather.stormDamageRate": "Porvihar sebzésszorzója",
+  "config.foundation.weather.toxicRainDamageRate": "Mérgező eső sebzésszorzója",
+  "config.foundation.weather.enableExtraWeatherOnBodies": "További bolygóidőjárás"
 }

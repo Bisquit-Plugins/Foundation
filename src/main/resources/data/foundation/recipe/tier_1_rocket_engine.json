@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:tier_1_rocket_engine",
+    "count": 1
+  },
+  "pattern": [
+    " YV",
+    "XWX",
+    "XZX"
+  ],
+  "key": {
+    "V": {
+      "item": "minecraft:stone_button"
+    },
+    "W": [
+      {
+        "item": "foundation:copper_canister"
+      },
+      {
+        "item": "foundation:tin_canister"
+      }
+    ],
+    "X": {
+      "item": "foundation:heavy_plating"
+    },
+    "Y": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "Z": {
+      "item": "foundation:oxygen_vent"
+    }
+  }
+}

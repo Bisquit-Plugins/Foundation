@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.air_lock_seal": "Luchtsluis Slot",
-  "block.bisquitspace.buggy_fueling_pad_full": "Maanwagen tank platform",
-  "block.bisquitspace.landing_pad_full": "Raket Lanceerplatform",
-  "block.bisquitspace.space_station_base": "Ruimte Station Arriveer Blok",
-  "block.bisquitspace.unlit_torch": "Fakkel",
-  "block.bisquitspace.unlit_torch_lit": "Fakkel",
-  "block.bisquitspace.unlit_wall_torch": "Fakkel",
-  "block.bisquitspace.unlit_wall_torch_lit": "Fakkel"
+  "block.foundation.air_lock_seal": "Luchtsluis Slot",
+  "block.foundation.buggy_fueling_pad_full": "Maanwagen tank platform",
+  "block.foundation.landing_pad_full": "Raket Lanceerplatform",
+  "block.foundation.space_station_base": "Ruimte Station Arriveer Blok",
+  "block.foundation.unlit_torch": "Fakkel",
+  "block.foundation.unlit_torch_lit": "Fakkel",
+  "block.foundation.unlit_wall_torch": "Fakkel",
+  "block.foundation.unlit_wall_torch_lit": "Fakkel"
 }

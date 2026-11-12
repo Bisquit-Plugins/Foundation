@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:item/fluid/naturegas_canister_0",
+  "textures": {
+    "layer0": "foundation:item/canisters/naturegas_canister_1"
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "block.bisquitspace.triton_grunt": "Поверхність Тритона",
-  "block.bisquitspace.triton_subgrunt": "Підповерхність Тритона",
-  "block.bisquitspace.triton_stone": "Камінь Тритона",
-  "block.bisquitspace.triton_geyser": "Гейзер Тритона",
-  "block.bisquitspace.triton_geyser_2": "Маленький Гейзер Тритона"
+  "block.foundation.triton_grunt": "Поверхність Тритона",
+  "block.foundation.triton_subgrunt": "Підповерхність Тритона",
+  "block.foundation.triton_stone": "Камінь Тритона",
+  "block.foundation.triton_geyser": "Гейзер Тритона",
+  "block.foundation.triton_geyser_2": "Маленький Гейзер Тритона"
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/pluto_grunt_1",
+  "textures": {
+    "all": "foundation:block/solarsystem/pluto/pluto_grunt_1"
+  }
+}

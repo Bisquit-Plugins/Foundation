@@ -1,15 +1,15 @@
 {
-  "block.bisquitspace.communications_dish": "Communications Dish ##NEEDS TRANSLATE##",
-  "block.bisquitspace.dense_ice": "Dense Ice ##NEEDS TRANSLATE##",
-  "block.bisquitspace.fallen_meteor": "Pudonnut meteoriitti",
-  "block.bisquitspace.mars_creeper_egg": "Creeper Egg ##NEEDS TRANSLATE##",
-  "block.bisquitspace.sealable_aluminum_wire": "Sealable Aluminum Wire ##NEEDS TRANSLATE##",
-  "block.bisquitspace.sealable_heavy_aluminum_wire": "Sealable Heavy Aluminum Wire ##NEEDS TRANSLATE##",
-  "block.bisquitspace.unlit_torch": "Soihtu",
-  "block.bisquitspace.unlit_torch_lit": "Soihtu",
-  "block.bisquitspace.unlit_wall_torch": "Soihtu",
-  "block.bisquitspace.unlit_wall_torch_lit": "Soihtu",
-  "block.bisquitspace.walkway": "Walkway ##NEEDS TRANSLATE##",
-  "block.bisquitspace.walkway_pipe": "Walkway ##NEEDS TRANSLATE##",
-  "block.bisquitspace.walkway_wire": "Walkway ##NEEDS TRANSLATE##"
+  "block.foundation.communications_dish": "Communications Dish ##NEEDS TRANSLATE##",
+  "block.foundation.dense_ice": "Dense Ice ##NEEDS TRANSLATE##",
+  "block.foundation.fallen_meteor": "Pudonnut meteoriitti",
+  "block.foundation.mars_creeper_egg": "Creeper Egg ##NEEDS TRANSLATE##",
+  "block.foundation.sealable_aluminum_wire": "Sealable Aluminum Wire ##NEEDS TRANSLATE##",
+  "block.foundation.sealable_heavy_aluminum_wire": "Sealable Heavy Aluminum Wire ##NEEDS TRANSLATE##",
+  "block.foundation.unlit_torch": "Soihtu",
+  "block.foundation.unlit_torch_lit": "Soihtu",
+  "block.foundation.unlit_wall_torch": "Soihtu",
+  "block.foundation.unlit_wall_torch_lit": "Soihtu",
+  "block.foundation.walkway": "Walkway ##NEEDS TRANSLATE##",
+  "block.foundation.walkway_pipe": "Walkway ##NEEDS TRANSLATE##",
+  "block.foundation.walkway_wire": "Walkway ##NEEDS TRANSLATE##"
 }

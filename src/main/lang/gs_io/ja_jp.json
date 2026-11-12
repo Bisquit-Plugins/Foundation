@@ -1,15 +1,15 @@
 {
-  "block.bisquitspace.io_grunt": "イオ地表の土壌",
-  "block.bisquitspace.io_stone": "イオの石",
-  "block.bisquitspace.io_ash": "イオの灰",
-  "block.bisquitspace.io_copper_ore": "銅鉱石",
-  "block.bisquitspace.io_sulfur_ore": "硫黄鉱石",
-  "block.bisquitspace.io_volcanic_ore": "火山鉱石",
-  "block.bisquitspace.io_lava_geyser": "イオの溶岩間欠泉",
-  "block.bisquitspace.io_sulfur_geyser": "イオの硫黄間欠泉",
-  "block.bisquitspace.io_top": "イオダンジョンの天井",
-  "block.bisquitspace.io_floor": "イオダンジョンの床",
-  "block.bisquitspace.io_bricks": "[WIP]イオダンジョンのレンガ",
-  "block.bisquitspace.io_dungeon_bricks": "イオダンジョンのレンガ",
-  "block.bisquitspace.io_treasure_chest": "レベル5 宝箱"
+  "block.foundation.io_grunt": "イオ地表の土壌",
+  "block.foundation.io_stone": "イオの石",
+  "block.foundation.io_ash": "イオの灰",
+  "block.foundation.io_copper_ore": "銅鉱石",
+  "block.foundation.io_sulfur_ore": "硫黄鉱石",
+  "block.foundation.io_volcanic_ore": "火山鉱石",
+  "block.foundation.io_lava_geyser": "イオの溶岩間欠泉",
+  "block.foundation.io_sulfur_geyser": "イオの硫黄間欠泉",
+  "block.foundation.io_top": "イオダンジョンの天井",
+  "block.foundation.io_floor": "イオダンジョンの床",
+  "block.foundation.io_bricks": "[WIP]イオダンジョンのレンガ",
+  "block.foundation.io_dungeon_bricks": "イオダンジョンのレンガ",
+  "block.foundation.io_treasure_chest": "レベル5 宝箱"
 }

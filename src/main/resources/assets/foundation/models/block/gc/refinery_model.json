@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine",
+    "up": "foundation:block/machine_input",
+    "north": "foundation:block/refinery_front",
+    "east": "foundation:block/machine_oil_input",
+    "south": "foundation:block/refinery_side",
+    "west": "foundation:block/machine_fuel_input"
+  }
+}

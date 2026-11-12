@@ -1,10 +1,10 @@
 {
-  "item.bisquitspace.evolved_creeper_spawn_egg": "Entwickelter Creeper-Spawn-Ei",
-  "item.bisquitspace.evolved_enderman_spawn_egg": "Entwickelter Enderman-Spawn-Ei",
-  "item.bisquitspace.evolved_skeleton_spawn_egg": "Entwickeltes Skelett-Spawn-Ei",
-  "item.bisquitspace.evolved_spider_spawn_egg": "Entwickelte Spinne-Spawn-Ei",
-  "item.bisquitspace.evolved_witch_spawn_egg": "Entwickelte Hexe-Spawn-Ei",
-  "item.bisquitspace.evolved_zombie_spawn_egg": "Entwickelter Zombie-Spawn-Ei",
-  "item.bisquitspace.juicer_spawn_egg": "Juicer\t\t\t\t\t\t -Spawn-Ei",
-  "item.bisquitspace.sludgeling_spawn_egg": "Schlammling-Spawn-Ei"
+  "item.foundation.evolved_creeper_spawn_egg": "Entwickelter Creeper-Spawn-Ei",
+  "item.foundation.evolved_enderman_spawn_egg": "Entwickelter Enderman-Spawn-Ei",
+  "item.foundation.evolved_skeleton_spawn_egg": "Entwickeltes Skelett-Spawn-Ei",
+  "item.foundation.evolved_spider_spawn_egg": "Entwickelte Spinne-Spawn-Ei",
+  "item.foundation.evolved_witch_spawn_egg": "Entwickelte Hexe-Spawn-Ei",
+  "item.foundation.evolved_zombie_spawn_egg": "Entwickelter Zombie-Spawn-Ei",
+  "item.foundation.juicer_spawn_egg": "Juicer\t\t\t\t\t\t -Spawn-Ei",
+  "item.foundation.sludgeling_spawn_egg": "Schlammling-Spawn-Ei"
 }

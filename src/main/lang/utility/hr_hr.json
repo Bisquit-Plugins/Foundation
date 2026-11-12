@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.arc_lamp.description": "Arc Lampe se koriste za velika mjesta i naprave da se čudovišta ne stvaraju.",
-  "block.bisquitspace.cryogenic_chamber.description": "Kriogenska Kapsula će omogućiti igraču da spava tijekom dana, liječeći malu količinu zdravlja, ali ima čekanje.",
-  "block.bisquitspace.telemetry_unit.description": "To okuplja korisne podatke iz povezanih raketa, igrača i rulja. Najbolji smješteni u blizini na ekran. Koristite frekvencijski modul za uspostavu podatkovne veze.",
-  "gui.bisquitspace.cryogenic.cant_use": "Nemogu koristiti ovo još %d sekundi",
-  "gui.bisquitspace.telemetry.fail": "Prvo ću morati pratiti subjekt s tim frekvencijskim modulom! (Ili ga probaj obuči!)",
-  "gui.bisquitspace.telemetry.fail_no_frequency_module": "Vjerojatno ću trebati frekvencijski modul u ruci da mogu iskoristiti ovo!",
-  "gui.bisquitspace.telemetry.fail_wearing_it": "Ja ću morati da skinem frekvencijski modul, ako ga želim povezati s ovom telemetrijskom jedinicom!",
-  "gui.bisquitspace.telemetry.succeed": "Telemetrijska veza stvorena."
+  "block.foundation.arc_lamp.description": "Arc Lampe se koriste za velika mjesta i naprave da se čudovišta ne stvaraju.",
+  "block.foundation.cryogenic_chamber.description": "Kriogenska Kapsula će omogućiti igraču da spava tijekom dana, liječeći malu količinu zdravlja, ali ima čekanje.",
+  "block.foundation.telemetry_unit.description": "To okuplja korisne podatke iz povezanih raketa, igrača i rulja. Najbolji smješteni u blizini na ekran. Koristite frekvencijski modul za uspostavu podatkovne veze.",
+  "gui.foundation.cryogenic.cant_use": "Nemogu koristiti ovo još %d sekundi",
+  "gui.foundation.telemetry.fail": "Prvo ću morati pratiti subjekt s tim frekvencijskim modulom! (Ili ga probaj obuči!)",
+  "gui.foundation.telemetry.fail_no_frequency_module": "Vjerojatno ću trebati frekvencijski modul u ruci da mogu iskoristiti ovo!",
+  "gui.foundation.telemetry.fail_wearing_it": "Ja ću morati da skinem frekvencijski modul, ako ga želim povezati s ovom telemetrijskom jedinicom!",
+  "gui.foundation.telemetry.succeed": "Telemetrijska veza stvorena."
 }

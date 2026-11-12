@@ -10,7 +10,7 @@ const fields = new Set([
 const options = JSON.parse(fs.readFileSync(path.join(root, 'tools/manifest/config.json'), 'utf8')).options
     .filter(option => fields.has(option.field));
 const mapping = Object.fromEntries(options.flatMap(option => ['', '.tooltip'].map(suffix => [
-    option.language_key + suffix, `config.bisquitspace.client.${option.field}${suffix}`,
+    option.language_key + suffix, `config.foundation.client.${option.field}${suffix}`,
 ])));
 const mapFile = path.join(__dirname, 'lang_map.json');
 fs.writeFileSync(mapFile, JSON.stringify(mapping, null, 2) + '\n');
@@ -26,7 +26,7 @@ const labels = {
     renderBodyPosY: 'Minimum height for body rendering',
 };
 for (const option of options) {
-    const key = `config.bisquitspace.client.${option.field}`;
+    const key = `config.foundation.client.${option.field}`;
     english[key] ??= labels[option.field] ?? option.name.replace(/([a-z])([A-Z])/g, '$1 $2');
     english[`${key}.tooltip`] ??= option.description;
 }

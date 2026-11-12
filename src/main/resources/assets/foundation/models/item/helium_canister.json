@@ -1,0 +1,35 @@
+{
+  "parent": "foundation:item/fluid/helium_canister_0",
+  "overrides": [
+    {
+      "predicate": {
+        "foundation:fill": 0.001
+      },
+      "model": "foundation:item/fluid/helium_canister_1"
+    },
+    {
+      "predicate": {
+        "foundation:fill": 0.201
+      },
+      "model": "foundation:item/fluid/helium_canister_2"
+    },
+    {
+      "predicate": {
+        "foundation:fill": 0.401
+      },
+      "model": "foundation:item/fluid/helium_canister_3"
+    },
+    {
+      "predicate": {
+        "foundation:fill": 0.601
+      },
+      "model": "foundation:item/fluid/helium_canister_4"
+    },
+    {
+      "predicate": {
+        "foundation:fill": 0.801
+      },
+      "model": "foundation:item/fluid/helium_canister_5"
+    }
+  ]
+}

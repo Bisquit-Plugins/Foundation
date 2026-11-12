@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "Kan geen ruimtestation vinden voor je gebruikersnaam. Je moet er eerst heen reizen!",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "Kan ruimtestation ID# niet vinden - bestaat het wel? Gebruik: %s",
-  "commands.bisquitspace.ssuninvite.no_player": "Kon de speler met de gebruikersnaam %s niet vinden op je ruimte station lijst!",
-  "gui.bisquitspace.station.add_success": "%s is Succesvol toegevoegd bij de lijst van geaccepteerde Spelers!",
-  "gui.bisquitspace.station.added": "Je bent Toegevoegd bij %s's geaccepteerde spelers van het ruimtestation!",
-  "gui.bisquitspace.station.allow_all_false": "Jouw Ruimte Stations zijn niet meer open voor alle spelers!",
-  "gui.bisquitspace.station.allow_all_true": "Jouw Ruimte Stations zijn nu open voor alle spelers! (Gebruik /ssinvite -all om het ongedaan te maken.)",
-  "gui.bisquitspace.station.change_success": "Ruimte Station Eigenaar veranderd van %s naar %s.",
-  "gui.bisquitspace.station.remove_success": "%s Is succesvol Verwijderd van de ruimtestation lijst!"
+  "commands.foundation.ssinvite.not_found": "Kan geen ruimtestation vinden voor je gebruikersnaam. Je moet er eerst heen reizen!",
+  "commands.foundation.ssnewowner.wrong_usage": "Kan ruimtestation ID# niet vinden - bestaat het wel? Gebruik: %s",
+  "commands.foundation.ssuninvite.no_player": "Kon de speler met de gebruikersnaam %s niet vinden op je ruimte station lijst!",
+  "gui.foundation.station.add_success": "%s is Succesvol toegevoegd bij de lijst van geaccepteerde Spelers!",
+  "gui.foundation.station.added": "Je bent Toegevoegd bij %s's geaccepteerde spelers van het ruimtestation!",
+  "gui.foundation.station.allow_all_false": "Jouw Ruimte Stations zijn niet meer open voor alle spelers!",
+  "gui.foundation.station.allow_all_true": "Jouw Ruimte Stations zijn nu open voor alle spelers! (Gebruik /ssinvite -all om het ongedaan te maken.)",
+  "gui.foundation.station.change_success": "Ruimte Station Eigenaar veranderd van %s naar %s.",
+  "gui.foundation.station.remove_success": "%s Is succesvol Verwijderd van de ruimtestation lijst!"
 }

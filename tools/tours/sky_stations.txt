@@ -8,7 +8,7 @@ close
 chat clear
 server weather clear
 station overworld
-arrive bisquitspace:overworld_station
+arrive foundation:overworld_station
 settle 300
 fly
 daytime 0
@@ -31,7 +31,7 @@ wait 5
 shot sky_overworld_station_midnight_moon
 server weather clear
 station mars
-arrive bisquitspace:mars_station
+arrive foundation:mars_station
 settle 300
 fly
 daytime 0
@@ -63,7 +63,7 @@ wait 5
 shot sky_mars_station_midnight_up
 server weather clear
 station venus
-arrive bisquitspace:venus_station
+arrive foundation:venus_station
 settle 300
 fly
 daytime 0

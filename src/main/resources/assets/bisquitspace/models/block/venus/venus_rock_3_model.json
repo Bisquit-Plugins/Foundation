@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "bisquitspace:block/venus_rock_3"
-  }
-}

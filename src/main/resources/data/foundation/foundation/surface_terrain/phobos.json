@@ -1,0 +1,39 @@
+{
+  "shape": {
+    "type": "galacticraft",
+    "mid_height": 70,
+    "height": 15,
+    "small_features": 10,
+    "mountains": 5,
+    "valleys": 1
+  },
+  "biomes": [
+    {
+      "biome": "foundation:phobos",
+      "top": "foundation:phobos_regolite",
+      "filler": "foundation:phobos_stone",
+      "stone": "foundation:phobos_stone",
+      "base_height": 1.0,
+      "height_variation": 0.5
+    }
+  ],
+  "sea_level": 70,
+  "craters": {
+    "probability": 500,
+    "floor": {
+      "block": "foundation:dry_ice",
+      "chance": 8
+    }
+  },
+  "caves": [
+    {
+      "carve": [
+        "foundation:phobos_stone"
+      ],
+      "surface": [
+        "foundation:phobos_regolite"
+      ]
+    }
+  ],
+  "ice_layer": "minecraft:packed_ice"
+}

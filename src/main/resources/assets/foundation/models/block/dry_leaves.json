@@ -1,0 +1,7 @@
+{
+  "parent": "block/leaves",
+  "textures": {
+    "all": "foundation:block/overworld/dry_leaves"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

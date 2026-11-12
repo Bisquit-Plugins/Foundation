@@ -1,0 +1,51 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "foundation:block/moon_rock_wall_post"
+      }
+    },
+    {
+      "when": {
+        "north": "low|tall"
+      },
+      "apply": {
+        "model": "foundation:block/moon_rock_wall_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "low|tall"
+      },
+      "apply": {
+        "model": "foundation:block/moon_rock_wall_side",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "low|tall"
+      },
+      "apply": {
+        "model": "foundation:block/moon_rock_wall_side",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "low|tall"
+      },
+      "apply": {
+        "model": "foundation:block/moon_rock_wall_side",
+        "uvlock": true,
+        "y": 270
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:sensor_lens",
+    "count": 1
+  },
+  "pattern": [
+    "ZXZ",
+    "XYX",
+    "ZXZ"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:glass_pane"
+    },
+    "Y": {
+      "item": "foundation:compressed_meteoric_iron"
+    },
+    "Z": {
+      "tag": "c:dusts/redstone"
+    }
+  }
+}

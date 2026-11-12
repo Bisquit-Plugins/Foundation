@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:terraformer",
+    "count": 1
+  },
+  "pattern": [
+    "XWX",
+    "XZX",
+    "WVW"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:oxygen_concentrator"
+    },
+    "W": {
+      "item": "foundation:compressed_desh"
+    },
+    "X": {
+      "item": "foundation:desh_ingot"
+    },
+    "Z": {
+      "item": "foundation:tin_canister"
+    }
+  }
+}

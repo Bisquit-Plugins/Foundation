@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:block/ceres_dolomite_ore",
-  "textures": {
-    "all": "bisquitspace:block/solarsystem/ceres/ceres_dolomite_ore"
-  }
-}

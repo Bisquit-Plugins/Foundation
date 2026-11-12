@@ -1,0 +1,7 @@
+{
+  "type": "foundation:tauceti_f",
+  "generator": {
+    "type": "foundation:world_engine",
+    "planet": "foundation:tauceti_f"
+  }
+}

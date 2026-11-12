@@ -1,10 +1,10 @@
 {
-  "entity.bisquitspace.evolved_creeper": "진화된 크리퍼",
-  "entity.bisquitspace.evolved_enderman": "진화된 엔더맨",
-  "entity.bisquitspace.evolved_skeleton": "진화된 스켈레톤",
-  "entity.bisquitspace.evolved_spider": "진화된 거미",
-  "entity.bisquitspace.evolved_witch": "진화된 마녀",
-  "entity.bisquitspace.evolved_zombie": "진화된 좀비",
-  "entity.bisquitspace.juicer": "과즙기",
-  "entity.bisquitspace.sludgeling": "슬러지링"
+  "entity.foundation.evolved_creeper": "진화된 크리퍼",
+  "entity.foundation.evolved_enderman": "진화된 엔더맨",
+  "entity.foundation.evolved_skeleton": "진화된 스켈레톤",
+  "entity.foundation.evolved_spider": "진화된 거미",
+  "entity.foundation.evolved_witch": "진화된 마녀",
+  "entity.foundation.evolved_zombie": "진화된 좀비",
+  "entity.foundation.juicer": "과즙기",
+  "entity.foundation.sludgeling": "슬러지링"
 }

@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:block/mars_silicon_ore",
-  "textures": {
-    "all": "bisquitspace:block/solarsystem/mars/mars_silicon"
-  }
-}

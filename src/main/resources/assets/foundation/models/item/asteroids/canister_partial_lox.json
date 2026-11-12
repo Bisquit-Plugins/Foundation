@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "foundation:item/canister_partial_lox_0"
+  },
+  "display": {}
+}

@@ -1,6 +1,6 @@
 {
-  "gui.bisquitspace.sensor.advanced": "고급 모드",
-  "gui.bisquitspace.sensor.advanced_off": "꺼짐",
-  "gui.bisquitspace.sensor.advanced_on": "켜짐",
-  "key.bisquitspace.sensor_toggle": "감지경 모드 활성화"
+  "gui.foundation.sensor.advanced": "고급 모드",
+  "gui.foundation.sensor.advanced_off": "꺼짐",
+  "gui.foundation.sensor.advanced_on": "켜짐",
+  "key.foundation.sensor_toggle": "감지경 모드 활성화"
 }

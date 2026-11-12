@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/callisto_grunt",
+  "textures": {
+    "all": "foundation:block/solarsystem/callisto/callisto_grunt"
+  }
+}

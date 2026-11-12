@@ -1,15 +1,15 @@
 {
-  "entity.bisquitspace.buggy": " Buggy",
-  "entity.bisquitspace.mars_rover": "Crwydryn Mawrth",
-  "key.bisquitspace.vehicle_inventory": " [ GC ] Rhestr llong ofod Agored",
-  "key.categories.bisquitspace.vehicle": "Galacticraft Items ##NEEDS TRANSLATE##",
-  "vehicle.bisquitspace.accelerate": " Accelerate",
-  "vehicle.bisquitspace.decelerate": " arafu",
-  "vehicle.bisquitspace.fuel": " Tanwydd",
-  "vehicle.bisquitspace.fuel_tank.0": "Fuel tank. Requires ##NEEDS TRANSLATE##",
-  "vehicle.bisquitspace.fuel_tank.1": "fuel loader to fill ##NEEDS TRANSLATE##",
-  "vehicle.bisquitspace.full": " amser",
-  "vehicle.bisquitspace.inventory": " Rhestr / Tanwydd",
-  "vehicle.bisquitspace.storage_space": "Storage Space ##NEEDS TRANSLATE##",
-  "vehicle.bisquitspace.turn": " Trowch i'r chwith - dde"
+  "entity.foundation.buggy": " Buggy",
+  "entity.foundation.mars_rover": "Crwydryn Mawrth",
+  "key.foundation.vehicle_inventory": " [ GC ] Rhestr llong ofod Agored",
+  "key.categories.foundation.vehicle": "Galacticraft Items ##NEEDS TRANSLATE##",
+  "vehicle.foundation.accelerate": " Accelerate",
+  "vehicle.foundation.decelerate": " arafu",
+  "vehicle.foundation.fuel": " Tanwydd",
+  "vehicle.foundation.fuel_tank.0": "Fuel tank. Requires ##NEEDS TRANSLATE##",
+  "vehicle.foundation.fuel_tank.1": "fuel loader to fill ##NEEDS TRANSLATE##",
+  "vehicle.foundation.full": " amser",
+  "vehicle.foundation.inventory": " Rhestr / Tanwydd",
+  "vehicle.foundation.storage_space": "Storage Space ##NEEDS TRANSLATE##",
+  "vehicle.foundation.turn": " Trowch i'r chwith - dde"
 }

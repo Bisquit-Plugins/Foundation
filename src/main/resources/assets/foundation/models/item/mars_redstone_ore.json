@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/mars_redstone_ore",
+  "textures": {
+    "all": "foundation:block/solarsystem/mars/mars_redstone"
+  }
+}

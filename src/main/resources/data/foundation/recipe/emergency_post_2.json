@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "foundation:emergency_post",
+    "count": 1,
+    "components": {
+      "minecraft:block_state": {
+        "kit": "true"
+      }
+    }
+  },
+  "ingredients": [
+    {
+      "item": "foundation:emergency_post"
+    },
+    {
+      "item": "foundation:emergency_kit"
+    }
+  ]
+}

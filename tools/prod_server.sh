@@ -7,7 +7,7 @@
 #        tools/prod_server.sh --start           boot and return once RCON is up (the server keeps running)
 #        tools/prod_server.sh --stop            stop a server started with --start, print errors
 # PROD_NO_BUILD=1 reuses the jar in build/libs; PROD_KEEP_WORLD=1 keeps the world from the last run; PROD_JVM_ARGS
-# adds JVM options (tools/client_tour.sh --server passes -Dbisquitspace.tourCommands=true for its /tour command);
+# adds JVM options (tools/client_tour.sh --server passes -Dfoundation.tourCommands=true for its /tour command);
 # PROD_OPS="<name> ..." makes those offline players operators.
 # Game port 25596, RCON port 25595 (password "check"), online-mode off.
 cd "$(dirname "$0")/.."
@@ -62,7 +62,7 @@ if [ -z "$PROD_NO_BUILD" ]; then
     rm -rf src/generated build/libs
     tools/gradle.sh runData jar >"$OUT" 2>&1 || { grep -E "^e: |ERROR|What went wrong" -A3 "$OUT" | head -40; exit 1; }
 fi
-JAR=$(ls build/libs/bisquitspace-*.jar 2>/dev/null | grep -v -- "-sources" | head -1)
+JAR=$(ls build/libs/foundation-*.jar 2>/dev/null | grep -v -- "-sources" | head -1)
 [ -n "$JAR" ] || { echo "no mod jar in build/libs"; exit 1; }
 rm -f "$DIR"/mods/*.jar
 cp "$JAR" "$KFF" "$DIR/mods/"

@@ -13,10 +13,10 @@ settle
 wait 40
 close
 chat clear
-gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:medium_oxygen_tank parachute=bisquitspace:red_parachute thermal_helmet=bisquitspace:thermal_padding_helmet thermal_chestplate=bisquitspace:thermal_padding_chestplate thermal_leggings=bisquitspace:thermal_padding_leggings thermal_boots=bisquitspace:thermal_padding_boots
-server summon bisquitspace:rocket 0.5 1150 0.5 {Item:{id:"bisquitspace:tier_1_rocket",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}},Phase:2}
+gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:medium_oxygen_tank parachute=foundation:red_parachute thermal_helmet=foundation:thermal_padding_helmet thermal_chestplate=foundation:thermal_padding_chestplate thermal_leggings=foundation:thermal_padding_leggings thermal_boots=foundation:thermal_padding_boots
+server summon foundation:rocket 0.5 1150 0.5 {Item:{id:"foundation:tier_1_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Phase:2}
 wait 5
-server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+server ride @s mount @e[type=foundation:rocket,limit=1,sort=nearest]
 wait 20
 camera back
 shot exit_back
@@ -62,7 +62,7 @@ shot hud_dismounted
 gear mask=empty
 wait 100
 shot hud_nomask
-gear left_tank=empty right_tank=empty mask=bisquitspace:oxygen_mask
+gear left_tank=empty right_tank=empty mask=foundation:oxygen_mask
 wait 100
 shot hud_notanks
 quit

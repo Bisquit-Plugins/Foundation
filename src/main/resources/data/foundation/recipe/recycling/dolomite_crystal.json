@@ -1,0 +1,16 @@
+{
+  "type": "foundation:recycling",
+  "ingredient": {
+    "item": "foundation:dolomite_crystal"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "foundation:dolomite_meal",
+        "count": 6
+      },
+      "chance": 100
+    }
+  ]
+}

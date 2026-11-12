@@ -1,0 +1,158 @@
+{
+  "music.space": {
+    "sounds": [
+      {
+        "name": "foundation:music/mars_jc",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/mimas_jc",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/orbit_jc",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/scary_ambience",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/spacerace_jc",
+        "stream": true
+      }
+    ]
+  },
+  "player.unlockchest": {
+    "sounds": [
+      {
+        "name": "foundation:player/unlockchest",
+        "stream": false
+      }
+    ]
+  },
+  "player.parachute": {
+    "sounds": [
+      {
+        "name": "foundation:player/parachute",
+        "stream": false
+      }
+    ]
+  },
+  "player.openairlock": {
+    "sounds": [
+      {
+        "name": "foundation:player/openairlock",
+        "stream": false
+      }
+    ]
+  },
+  "player.closeairlock": {
+    "sounds": [
+      {
+        "name": "foundation:player/closeairlock",
+        "stream": false
+      }
+    ]
+  },
+  "entity.slime_death": {
+    "sounds": [
+      {
+        "name": "foundation:entity/slime_death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.ooh": {
+    "sounds": [
+      {
+        "name": "foundation:entity/ooh",
+        "stream": false
+      }
+    ]
+  },
+  "entity.ouch": {
+    "sounds": [
+      {
+        "name": "foundation:entity/ouch",
+        "stream": false
+      }
+    ]
+  },
+  "entity.bosslaugh": {
+    "sounds": [
+      {
+        "name": "foundation:entity/bosslaugh",
+        "stream": false
+      }
+    ]
+  },
+  "entity.bossdeath": {
+    "sounds": [
+      {
+        "name": "foundation:entity/bossdeath",
+        "stream": false
+      }
+    ]
+  },
+  "entity.astrominer": {
+    "sounds": [
+      {
+        "name": "foundation:entity/astrominer",
+        "stream": false
+      }
+    ]
+  },
+  "ambience.singledrip": {
+    "sounds": [
+      "foundation:ambience/singledrip1",
+      "foundation:ambience/singledrip2",
+      "foundation:ambience/singledrip3",
+      "foundation:ambience/singledrip4",
+      "foundation:ambience/singledrip5",
+      "foundation:ambience/singledrip6",
+      "foundation:ambience/singledrip7",
+      "foundation:ambience/singledrip8"
+    ]
+  },
+  "ambience.scaryscape": {
+    "sounds": [
+      {
+        "name": "foundation:ambience/scaryscape",
+        "stream": false
+      }
+    ]
+  },
+  "shuttle.shuttle": {
+    "sounds": [
+      {
+        "name": "foundation:shuttle/shuttle",
+        "stream": false
+      }
+    ]
+  },
+  "block.deconstructor": {
+    "sounds": [
+      {
+        "name": "foundation:deconstructor",
+        "stream": false
+      }
+    ]
+  },
+  "laser.charge": {
+    "sounds": [
+      {
+        "name": "foundation:laser/charge",
+        "stream": false
+      }
+    ]
+  },
+  "laser.shoot": {
+    "sounds": [
+      {
+        "name": "foundation:laser/shoot",
+        "stream": false
+      }
+    ]
+  }
+}

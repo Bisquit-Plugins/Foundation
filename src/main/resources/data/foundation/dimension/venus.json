@@ -1,0 +1,16 @@
+{
+  "type": "foundation:venus",
+  "generator": {
+    "type": "foundation:surface_terrain",
+    "terrain": "foundation:venus",
+    "biome_source": {
+      "type": "foundation:zoomed_biomes",
+      "biomes": [
+        "foundation:venus_flat",
+        "foundation:venus_mountain",
+        "foundation:venus_valley"
+      ],
+      "zooms": 4
+    }
+  }
+}

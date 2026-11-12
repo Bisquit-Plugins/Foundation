@@ -1,0 +1,8 @@
+{
+  "parent": "foundation:block/ceres_io_dungeon_bricks",
+  "textures": {
+    "side": "foundation:block/solarsystem/ceres/ceres_bricks",
+    "overlay": "foundation:block/solarsystem/ceres/ceres_bricks_layer"
+  },
+  "render_type": "minecraft:cutout"
+}

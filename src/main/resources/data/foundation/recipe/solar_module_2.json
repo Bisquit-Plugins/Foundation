@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:solar_module_2",
+    "count": 3
+  },
+  "pattern": [
+    "XXX",
+    "YYY",
+    "ZZZ"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:glass"
+    },
+    "Y": {
+      "tag": "foundation:wafer_solar_thin"
+    },
+    "Z": {
+      "item": "foundation:aluminum_wire"
+    }
+  }
+}

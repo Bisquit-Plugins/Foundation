@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "foundation:mars_stone",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:mars_cobblestone"
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

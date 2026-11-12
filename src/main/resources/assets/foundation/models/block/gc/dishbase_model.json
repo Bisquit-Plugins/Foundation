@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/dishbase",
+    "down": "foundation:block/dishbase",
+    "up": "foundation:block/dishbase",
+    "north": "foundation:block/dishbase",
+    "east": "foundation:block/dishbase",
+    "south": "foundation:block/dishbase",
+    "west": "foundation:block/dishbase"
+  }
+}

@@ -5,11 +5,11 @@ server gamemode creative
 server gamerule doDaylightCycle false
 server gamerule doMobSpawning false
 server time set 6000
-server execute in bisquitspace:moon run forceload add 0 0 15 15
+server execute in foundation:moon run forceload add 0 0 15 15
 wait 20
-server execute in bisquitspace:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
-server execute in bisquitspace:moon run fill 0 151 0 15 160 15 minecraft:air
-server execute in bisquitspace:moon run tp @s 7.5 151 7.5 180 0
+server execute in foundation:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
+server execute in foundation:moon run fill 0 151 0 15 160 15 minecraft:air
+server execute in foundation:moon run tp @s 7.5 151 7.5 180 0
 settle
 chat clear
 open title
@@ -18,7 +18,7 @@ mouse 0 0
 shot main_menu
 close
 wait 5
-server item replace entity @s weapon.mainhand with bisquitspace:prelaunch_checklist
+server item replace entity @s weapon.mainhand with foundation:prelaunch_checklist
 wait 3
 use
 wait 10
@@ -65,7 +65,7 @@ wait 20
 shot map_overworld2
 close
 wait 3
-server item replace entity @s armor.chest with bisquitspace:jetpack
+server item replace entity @s armor.chest with foundation:jetpack
 hud off
 wait 5
 camera back
@@ -84,7 +84,7 @@ shot jet_front
 camera first
 server item replace entity @s armor.chest with minecraft:air
 hud on
-gear shield_controller=bisquitspace:shield_controller
+gear shield_controller=foundation:shield_controller
 server gamemode survival
 wait 10
 open inventory
@@ -101,30 +101,30 @@ shot inv_noshield
 close
 server gamemode creative
 wait 5
-server summon bisquitspace:slimeling 7.5 151 4.5 {NoAI:1b,PersistenceRequired:1b}
+server summon foundation:slimeling 7.5 151 4.5 {NoAI:1b,PersistenceRequired:1b}
 wait 5
-tame bisquitspace:slimeling
+tame foundation:slimeling
 wait 3
-useentity bisquitspace:slimeling
+useentity foundation:slimeling
 wait 8
 mouse 0 0
 shot slimeling_screen
 close
 wait 2
-server kill @e[type=bisquitspace:slimeling]
-server summon bisquitspace:astro_wolf 7.5 151 4.5 {NoAI:1b,PersistenceRequired:1b}
+server kill @e[type=foundation:slimeling]
+server summon foundation:astro_wolf 7.5 151 4.5 {NoAI:1b,PersistenceRequired:1b}
 wait 5
-tame bisquitspace:astro_wolf
+tame foundation:astro_wolf
 wait 3
 hold key.sneak 20
 wait 3
-useentity bisquitspace:astro_wolf
+useentity foundation:astro_wolf
 wait 8
 mouse 0 0
 shot astro_wolf
 close
 wait 25
-server kill @e[type=bisquitspace:astro_wolf]
+server kill @e[type=foundation:astro_wolf]
 wait 5
 shot world_before_race
 open pause

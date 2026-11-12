@@ -1,4 +1,4 @@
 {
-  "config.bisquitspace.client.disableAmbientLightning": "Disable Lightning (Venus)",
-  "config.bisquitspace.client.moreStars": "Show More Stars"
+  "config.foundation.client.disableAmbientLightning": "Disable Lightning (Venus)",
+  "config.foundation.client.moreStars": "Show More Stars"
 }

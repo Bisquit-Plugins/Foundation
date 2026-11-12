@@ -1,0 +1,25 @@
+{
+  "type": "foundation:compressing_shapeless",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/copper"
+      },
+      {
+        "item": "foundation:copper_ingot"
+      }
+    ],
+    [
+      {
+        "tag": "c:ingots/copper"
+      },
+      {
+        "item": "foundation:copper_ingot"
+      }
+    ]
+  ],
+  "result": {
+    "id": "foundation:compressed_copper",
+    "count": 1
+  }
+}

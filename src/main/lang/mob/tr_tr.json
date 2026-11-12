@@ -1,7 +1,7 @@
 {
-  "entity.bisquitspace.evolved_creeper": "Gelişmiş Creeper",
-  "entity.bisquitspace.evolved_skeleton": "Gelişmiş İskelet",
-  "entity.bisquitspace.evolved_spider": "Gelişmiş Örümcek",
-  "entity.bisquitspace.evolved_zombie": "Gelişmiş Zombi",
-  "entity.bisquitspace.sludgeling": "Sludgeling"
+  "entity.foundation.evolved_creeper": "Gelişmiş Creeper",
+  "entity.foundation.evolved_skeleton": "Gelişmiş İskelet",
+  "entity.foundation.evolved_spider": "Gelişmiş Örümcek",
+  "entity.foundation.evolved_zombie": "Gelişmiş Zombi",
+  "entity.foundation.sludgeling": "Sludgeling"
 }

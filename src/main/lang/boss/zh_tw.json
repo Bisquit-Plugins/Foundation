@@ -1,10 +1,10 @@
 {
-  "boss.bisquitspace.room_abandoned": "Boss消失，戰鬥時不要離開這個Boss的房間！重新進入這個房間會重新生成Boss。",
-  "entity.bisquitspace.blaze_boss": "冰焰人之王",
-  "entity.bisquitspace.evolved_creeper_boss": "進化苦力怕王",
-  "entity.bisquitspace.evolved_skeleton_boss": "骷髏王（進化體）",
-  "entity.bisquitspace.ghast_boss": "惡靈之王",
-  "entity.bisquitspace.spider_queen": "蜘蛛女王",
-  "entity.bisquitspace.tnt_projectile": "發射的TNT",
-  "entity.bisquitspace.web_shot": "蛛網射擊"
+  "boss.foundation.room_abandoned": "Boss消失，戰鬥時不要離開這個Boss的房間！重新進入這個房間會重新生成Boss。",
+  "entity.foundation.blaze_boss": "冰焰人之王",
+  "entity.foundation.evolved_creeper_boss": "進化苦力怕王",
+  "entity.foundation.evolved_skeleton_boss": "骷髏王（進化體）",
+  "entity.foundation.ghast_boss": "惡靈之王",
+  "entity.foundation.spider_queen": "蜘蛛女王",
+  "entity.foundation.tnt_projectile": "發射的TNT",
+  "entity.foundation.web_shot": "蛛網射擊"
 }

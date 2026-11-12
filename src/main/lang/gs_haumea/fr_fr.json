@@ -1,6 +1,6 @@
 {
-  "block.bisquitspace.haumea_ground": "Roche De Surface D'Hauméa",
-  "block.bisquitspace.haumea_stone": "Roche D'Hauméa",
-  "block.bisquitspace.haumea_cobblestone": "Pierres D'Hauméa",
-  "block.bisquitspace.haumea_aluminum_ore": "Minerai D'Aluminium (Hauméa)"
+  "block.foundation.haumea_ground": "Roche De Surface D'Hauméa",
+  "block.foundation.haumea_stone": "Roche D'Hauméa",
+  "block.foundation.haumea_cobblestone": "Pierres D'Hauméa",
+  "block.foundation.haumea_aluminum_ore": "Minerai D'Aluminium (Hauméa)"
 }

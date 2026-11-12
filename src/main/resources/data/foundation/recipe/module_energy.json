@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:module_energy",
+    "count": 1
+  },
+  "pattern": [
+    " Z ",
+    "XYX",
+    "BCB"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "Y": {
+      "item": "foundation:module_base"
+    },
+    "Z": {
+      "item": "foundation:solar_dust"
+    },
+    "C": {
+      "item": "foundation:wafer_modern"
+    },
+    "B": {
+      "tag": "c:ingots/cobalt"
+    }
+  }
+}

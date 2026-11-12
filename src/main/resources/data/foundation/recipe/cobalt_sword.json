@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:cobalt_sword",
+    "count": 1
+  },
+  "pattern": [
+    " X ",
+    " X ",
+    " Y "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:ingots/cobalt"
+    },
+    "Y": {
+      "tag": "c:rods/wooden"
+    }
+  }
+}

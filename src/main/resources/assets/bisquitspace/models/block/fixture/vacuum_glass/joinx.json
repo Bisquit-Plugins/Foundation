@@ -1,8 +1,0 @@
-{
-  "parent": "bisquitspace:block/fixture/glass/joinx",
-  "textures": {
-    "0": "bisquitspace:block/space_glass_vanilla",
-    "1": "bisquitspace:block/space_glass_frame_white",
-    "particle": "bisquitspace:block/space_glass_vanilla"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "parent": "block/cube_column",
-  "textures": {
-    "end": "bisquitspace:block/proximasystem/proxima_b/tree_1_top",
-    "side": "bisquitspace:block/proximasystem/proxima_b/tree_1_side"
-  }
-}

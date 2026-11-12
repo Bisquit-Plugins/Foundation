@@ -1,0 +1,12 @@
+{
+  "kind": "planet",
+  "parent": "foundation:tauceti",
+  "orbit": {
+    "distance": 0.25,
+    "period": 2.0,
+    "phase": 3.1416
+  },
+  "size": 1.25,
+  "icon": "foundation:textures/gui/celestialbodies/tauceti/tauceti_g.png",
+  "ring_color": "#0066E6"
+}

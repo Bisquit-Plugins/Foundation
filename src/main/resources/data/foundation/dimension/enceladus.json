@@ -1,0 +1,7 @@
+{
+  "type": "foundation:enceladus",
+  "generator": {
+    "type": "foundation:world_engine",
+    "planet": "foundation:enceladus"
+  }
+}

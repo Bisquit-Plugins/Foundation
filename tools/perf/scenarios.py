@@ -100,9 +100,9 @@ def main(label):
         return f'Items:{{Size:{size},Items:[{",".join(items)}]}}'
 
     def machine_nbt(kind):
-        battery = item(0, "bisquitspace:infinite_battery")
+        battery = item(0, "foundation:infinite_battery")
         if kind == "terraformer":
-            slots = [item(1, "bisquitspace:infinite_battery"), item(2, "minecraft:bone_meal", 64),
+            slots = [item(1, "foundation:infinite_battery"), item(2, "minecraft:bone_meal", 64),
                      item(6, "minecraft:oak_sapling", 64), item(10, "minecraft:wheat_seeds", 64)]
             return 'Energy:20000,radius:15.0f,Tank:{Fluid:{id:"minecraft:water",amount:2000}},' + inventory(14, slots)
         if kind == "electric_furnace":
@@ -112,7 +112,7 @@ def main(label):
         if kind == "gravitation_module":
             return "Energy:20000," + inventory(5, [battery])
         if kind == "oxygen_distributor":
-            return 'Energy:20000,radius:10.0f,Tank:{Fluid:{id:"bisquitspace:oxygen",amount:6000}},' + inventory(2, [battery, item(1, "bisquitspace:infinite_oxygen")])
+            return 'Energy:20000,radius:10.0f,Tank:{Fluid:{id:"foundation:oxygen",amount:6000}},' + inventory(2, [battery, item(1, "foundation:infinite_oxygen")])
         return "Energy:20000"
 
     try:
@@ -143,7 +143,7 @@ def main(label):
             if name == "mars" and os.environ.get("PERF_SKIP_MARS"):
                 results["generation/mars"] = {"seconds": None, "note": "Watchdog terminated a tick exceeding 60 seconds in CavernousVineBlock.getLightEmission; see threads.txt and mars-deadlock.log"}
                 continue
-            dimension_name = "bisquitspace:" + name
+            dimension_name = "foundation:" + name
             duration = loaded(dimension_name, 4096, 4351)
             results["generation/" + name] = {"seconds": duration, "chunks": 256}
             print("generation/" + name, duration, flush=True)
@@ -155,12 +155,12 @@ def main(label):
         for kind in (() if small_run else machine_kinds):
             command("fill 0 197 0 63 205 63 air")
             command("kill @e[type=minecraft:item]")
-            command("fill 0 200 0 63 200 63 bisquitspace:heavy_aluminum_wire")
+            command("fill 0 200 0 63 200 63 foundation:heavy_aluminum_wire")
             for x in range(0, 64, 4):
-                command(f"fill {x + 1} 201 0 {x + 1} 201 63 bisquitspace:heavy_aluminum_wire")
+                command(f"fill {x + 1} 201 0 {x + 1} 201 63 foundation:heavy_aluminum_wire")
                 for z in range(0, 64, 4):
-                    command(f"setblock {x} 201 {z} bisquitspace:{kind}[facing=north]{{{machine_nbt(kind)}}}")
-                    command(f'setblock {x} 199 {z} bisquitspace:coal_generator[facing=north]{{heat:150.0f,burnTime:100000,configuredPowerOutput:4}}')
+                    command(f"setblock {x} 201 {z} foundation:{kind}[facing=north]{{{machine_nbt(kind)}}}")
+                    command(f'setblock {x} 199 {z} foundation:coal_generator[facing=north]{{heat:150.0f,burnTime:100000,configuredPowerOutput:4}}')
             samples("minecraft:overworld", "machines/" + kind)
             command(f"data get block 0 201 0")
         if not small_run:
@@ -171,19 +171,19 @@ def main(label):
         if machines_only:
             return
 
-        moon = "bisquitspace:moon"
+        moon = "foundation:moon"
         loaded(moon, 0, 127)
         for room in range(0 if entities_only else 10):
             x, z = room % 5 * 24, room // 5 * 40
             dimension(moon, f"fill {x} 198 {z} {x + 8} 206 {z + 8} glass hollow")
             dimension(moon, f"fill {x + 1} 199 {z + 1} {x + 7} 199 {z + 7} oak_leaves[persistent=true]")
             for dx, kind in ((2, "oxygen_sealer"), (4, "oxygen_distributor"), (6, "oxygen_collector")):
-                slots = [item(0, "bisquitspace:infinite_battery")]
+                slots = [item(0, "foundation:infinite_battery")]
                 if kind != "oxygen_collector":
-                    slots.append(item(1, "bisquitspace:infinite_oxygen"))
+                    slots.append(item(1, "foundation:infinite_oxygen"))
                 nbt = "Energy:20000," + inventory(3 if kind == "oxygen_sealer" else 2 if kind == "oxygen_distributor" else 1, slots)
-                dimension(moon, f"setblock {x + dx} 200 {z + 4} bisquitspace:{kind}[facing=north]{{{nbt}}}")
-            dimension(moon, f"setblock {x + 5} 200 {z + 4} bisquitspace:fluid_pipe")
+                dimension(moon, f"setblock {x + dx} 200 {z + 4} foundation:{kind}[facing=north]{{{nbt}}}")
+            dimension(moon, f"setblock {x + 5} 200 {z + 4} foundation:fluid_pipe")
         if not entities_only:
             samples(moon, "oxygen/ten_rooms", warmup=65)
             dimension(moon, "data get block 2 200 4")
@@ -203,7 +203,7 @@ def main(label):
         for index in range(250):
             kind = "evolved_zombie" if index < 100 else "evolved_spider" if index < 200 else "slimeling" if index < 225 else "astro_wolf"
             x, z = 2 + index % 16 * 4, 2 + index // 16 * 4
-            dimension(moon, f'summon bisquitspace:{kind} {x} 197 {z} {{PersistenceRequired:1b,Invulnerable:1b,Tags:["perf"]}}')
+            dimension(moon, f'summon foundation:{kind} {x} 197 {z} {{PersistenceRequired:1b,Invulnerable:1b,Tags:["perf"]}}')
         samples(moon, "entities/200_mobs_50_creatures")
         dimension(moon, 'execute if entity @e[tag=perf]')
         dimension(moon, "forceload remove all")

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "foundation:block/venus/web_torch_1"
+    }
+  }
+}

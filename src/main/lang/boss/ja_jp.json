@@ -1,10 +1,10 @@
 {
-  "boss.bisquitspace.room_abandoned": "ボスが消滅しました。戦闘中に部屋を出ないでください！もう一回入るとボスが再出現します。",
-  "entity.bisquitspace.blaze_boss": "宇宙のブレイズキング",
-  "entity.bisquitspace.evolved_creeper_boss": "進化型クリーパーのボス",
-  "entity.bisquitspace.evolved_skeleton_boss": "宇宙のスケルトンキング",
-  "entity.bisquitspace.ghast_boss": "宇宙のガストキング",
-  "entity.bisquitspace.spider_queen": "スパイダークイーン",
-  "entity.bisquitspace.tnt_projectile": "TNT弾",
-  "entity.bisquitspace.web_shot": "ウェブショット"
+  "boss.foundation.room_abandoned": "ボスが消滅しました。戦闘中に部屋を出ないでください！もう一回入るとボスが再出現します。",
+  "entity.foundation.blaze_boss": "宇宙のブレイズキング",
+  "entity.foundation.evolved_creeper_boss": "進化型クリーパーのボス",
+  "entity.foundation.evolved_skeleton_boss": "宇宙のスケルトンキング",
+  "entity.foundation.ghast_boss": "宇宙のガストキング",
+  "entity.foundation.spider_queen": "スパイダークイーン",
+  "entity.foundation.tnt_projectile": "TNT弾",
+  "entity.foundation.web_shot": "ウェブショット"
 }

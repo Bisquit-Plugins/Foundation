@@ -1,0 +1,33 @@
+{
+  "kind": "moon",
+  "parent": "foundation:jupiter",
+  "orbit": {
+    "distance": 30.0,
+    "period": 200.0,
+    "phase": 1.0472
+  },
+  "size": 0.0017,
+  "icon": "foundation:textures/gui/celestialbodies/sol/moons/callisto.png",
+  "ring_color": "#0066E6",
+  "destination": {
+    "dimension": "foundation:callisto",
+    "tier": 4,
+    "exit_height": 1000,
+    "fuel_usage": 0.8,
+    "gravity": 0.325,
+    "arrow_gravity": 0.1,
+    "fall_damage": 0.16,
+    "day_length": 154000,
+    "temperature": -5.8,
+    "thermal_swing": 0.1,
+    "solar_energy": 0.0,
+    "radiation": false,
+    "meteor_frequency": 3.0,
+    "atmosphere": {
+      "breathable": false,
+      "pressure": 0.0,
+      "wind": 0.0,
+      "sound_volume": 0.0
+    }
+  }
+}

@@ -1,14 +1,14 @@
 {
-  "block.bisquitspace.mars_cavernous_vine": "Cavernous Vines",
-  "block.bisquitspace.mars_creeper_egg": "Creeper Yumurtası",
-  "block.bisquitspace.tier_2_treasure_chest": "Tier 2 Hazine Sandığı",
-  "block.bisquitspace.red_slimeling_egg": "Kırmızı Slimeling Yumurtası",
-  "block.bisquitspace.blue_slimeling_egg": "Mavi Slimeling Yumurtası",
-  "block.bisquitspace.yellow_slimeling_egg": "Sarı Slimeling Yumurtası",
-  "block.bisquitspace.terraformer": "Terraformer",
-  "block.bisquitspace.cryogenic_chamber": "Kriyojenik Odası",
-  "block.bisquitspace.launch_controller": "Fırlatma Kontrollü",
-  "block.bisquitspace.gas_liquefier": "Gaz Sıvılaştırıcı",
-  "block.bisquitspace.methane_synthesizer": "Metan Birleştirici",
-  "block.bisquitspace.water_electrolyzer": "Su Elektroliz Cihazı"
+  "block.foundation.mars_cavernous_vine": "Cavernous Vines",
+  "block.foundation.mars_creeper_egg": "Creeper Yumurtası",
+  "block.foundation.tier_2_treasure_chest": "Tier 2 Hazine Sandığı",
+  "block.foundation.red_slimeling_egg": "Kırmızı Slimeling Yumurtası",
+  "block.foundation.blue_slimeling_egg": "Mavi Slimeling Yumurtası",
+  "block.foundation.yellow_slimeling_egg": "Sarı Slimeling Yumurtası",
+  "block.foundation.terraformer": "Terraformer",
+  "block.foundation.cryogenic_chamber": "Kriyojenik Odası",
+  "block.foundation.launch_controller": "Fırlatma Kontrollü",
+  "block.foundation.gas_liquefier": "Gaz Sıvılaştırıcı",
+  "block.foundation.methane_synthesizer": "Metan Birleştirici",
+  "block.foundation.water_electrolyzer": "Su Elektroliz Cihazı"
 }

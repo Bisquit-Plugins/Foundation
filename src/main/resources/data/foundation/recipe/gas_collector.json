@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:gas_collector",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "ZCV",
+    "XWX"
+  ],
+  "key": {
+    "W": {
+      "item": "foundation:tin_canister"
+    },
+    "Z": {
+      "item": "foundation:oxygen_fan"
+    },
+    "C": {
+      "item": "foundation:advanced_machine_frame"
+    },
+    "X": {
+      "tag": "c:plates/desh"
+    },
+    "Y": {
+      "item": "foundation:oxygen_vent"
+    },
+    "V": {
+      "item": "foundation:fluid_manipulator"
+    }
+  }
+}

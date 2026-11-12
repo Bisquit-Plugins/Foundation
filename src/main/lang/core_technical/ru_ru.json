@@ -1,11 +1,11 @@
 {
-  "block.bisquitspace.air_lock_seal": "Уплотнитель воздушного шлюза",
-  "block.bisquitspace.buggy_fueling_pad_full": "Заправочная платформа для багги",
-  "block.bisquitspace.landing_pad_full": "Взлётная площадка",
-  "block.bisquitspace.pull_fluid_pipe": "Жидкостная труба",
-  "block.bisquitspace.space_station_base": "Основание космической станции",
-  "block.bisquitspace.unlit_torch": "Факел",
-  "block.bisquitspace.unlit_torch_lit": "Факел",
-  "block.bisquitspace.unlit_wall_torch": "Факел",
-  "block.bisquitspace.unlit_wall_torch_lit": "Факел"
+  "block.foundation.air_lock_seal": "Уплотнитель воздушного шлюза",
+  "block.foundation.buggy_fueling_pad_full": "Заправочная платформа для багги",
+  "block.foundation.landing_pad_full": "Взлётная площадка",
+  "block.foundation.pull_fluid_pipe": "Жидкостная труба",
+  "block.foundation.space_station_base": "Основание космической станции",
+  "block.foundation.unlit_torch": "Факел",
+  "block.foundation.unlit_torch_lit": "Факел",
+  "block.foundation.unlit_wall_torch": "Факел",
+  "block.foundation.unlit_wall_torch_lit": "Факел"
 }

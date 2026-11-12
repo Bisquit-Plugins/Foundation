@@ -1,0 +1,319 @@
+{
+  "stone": {
+    "Name": "foundation:barnarda_c1_stone"
+  },
+  "sea_level": 68,
+  "sea": {
+    "Name": "minecraft:ice"
+  },
+  "biome_map": {
+    "height": 0,
+    "persistence": 1.2,
+    "octaves": 4,
+    "scale": 1200,
+    "amplitude": 1
+  },
+  "biomes": [
+    {
+      "biome": "foundation:barnarda_c1_lowlands",
+      "min": -0.5,
+      "max": 0,
+      "terrain": {
+        "height": 60,
+        "persistence": 1.4,
+        "octaves": 4,
+        "scale": 280,
+        "amplitude": 1.5
+      },
+      "blend_radius": 80,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0
+          },
+          "bottom": {
+            "y": 1,
+            "jitter": 2
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "foundation:barnarda_c1_snowy_subsurface"
+          },
+          "replace": "foundation:barnarda_c1_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -10,
+            "jitter": -4
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "foundation:barnarda_c1_snowy_surface"
+          },
+          "replace": "foundation:barnarda_c1_snowy_subsurface",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          },
+          "under_liquid": false
+        }
+      ]
+    },
+    {
+      "biome": "foundation:barnarda_c1_plains",
+      "min": 0,
+      "max": 0.3,
+      "terrain": {
+        "height": 70,
+        "persistence": 1.5,
+        "octaves": 4,
+        "scale": 280,
+        "amplitude": 1.5
+      },
+      "blend_radius": 80,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0
+          },
+          "bottom": {
+            "y": 1,
+            "jitter": 2
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "foundation:barnarda_c1_snowy_subsurface"
+          },
+          "replace": "foundation:barnarda_c1_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -10,
+            "jitter": -4
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "foundation:barnarda_c1_snowy_surface"
+          },
+          "replace": "foundation:barnarda_c1_snowy_subsurface",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          },
+          "under_liquid": false
+        }
+      ]
+    },
+    {
+      "biome": "foundation:barnarda_c1_hills",
+      "min": 0.3,
+      "max": 0.5,
+      "terrain": {
+        "height": 90,
+        "persistence": 2.2,
+        "octaves": 4,
+        "scale": 280,
+        "amplitude": 1.5
+      },
+      "blend_radius": 140,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0
+          },
+          "bottom": {
+            "y": 1,
+            "jitter": 2
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "foundation:barnarda_c1_snowy_subsurface"
+          },
+          "replace": "foundation:barnarda_c1_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -10,
+            "jitter": -4
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "foundation:barnarda_c1_snowy_surface"
+          },
+          "replace": "foundation:barnarda_c1_snowy_subsurface",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          },
+          "under_liquid": false
+        }
+      ]
+    },
+    {
+      "biome": "foundation:barnarda_c1_ice_mountains",
+      "min": 0.5,
+      "max": 0.9,
+      "terrain": {
+        "height": 120,
+        "persistence": 2.8,
+        "octaves": 4,
+        "scale": 280,
+        "amplitude": 1.5
+      },
+      "blend_radius": 180,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0
+          },
+          "bottom": {
+            "y": 1,
+            "jitter": 2
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "foundation:barnarda_c1_icy_subsurface"
+          },
+          "replace": "foundation:barnarda_c1_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -10,
+            "jitter": -4
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "minecraft:packed_ice"
+          },
+          "replace": "foundation:barnarda_c1_icy_subsurface",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          },
+          "under_liquid": false
+        }
+      ]
+    },
+    {
+      "biome": "foundation:barnarda_c1_highlands",
+      "min": 0.9,
+      "max": 1.8,
+      "terrain": {
+        "height": 150,
+        "persistence": 3.8,
+        "octaves": 4,
+        "scale": 280,
+        "amplitude": 1.5
+      },
+      "blend_radius": 140,
+      "layers": [
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0
+          },
+          "bottom": {
+            "y": 1,
+            "jitter": 2
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "foundation:barnarda_c1_icy_subsurface"
+          },
+          "replace": "foundation:barnarda_c1_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -10,
+            "jitter": -4
+          },
+          "under_liquid": true
+        },
+        {
+          "block": {
+            "Name": "minecraft:packed_ice"
+          },
+          "replace": "foundation:barnarda_c1_icy_subsurface",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          },
+          "under_liquid": false
+        }
+      ]
+    }
+  ],
+  "caves": {
+    "replace": [
+      "foundation:barnarda_c1_stone"
+    ],
+    "lava_level": 0,
+    "range": 8,
+    "frequency": 15,
+    "max_y": 120
+  },
+  "ravines": {
+    "replace": [
+      "foundation:barnarda_c1_stone"
+    ],
+    "lava": {
+      "Name": "minecraft:lava"
+    },
+    "lava_level": 15,
+    "range": 32,
+    "frequency": 15,
+    "max_y": 120
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "has_dungeons": true,
+  "kind": "planet",
+  "parent": "foundation:sun",
+  "orbit": {
+    "distance": 1.7,
+    "period": 15.0,
+    "phase": 2.0
+  },
+  "size": 0.5,
+  "icon": "foundation:textures/gui/celestialbodies/sol/ceres.png",
+  "ring_color": "#000000",
+  "destination": {
+    "dimension": "foundation:ceres",
+    "tier": 3,
+    "exit_height": 1000,
+    "fuel_usage": 0.8,
+    "gravity": 0.2,
+    "arrow_gravity": 0.1,
+    "fall_damage": 0.16,
+    "day_length": 10000,
+    "temperature": -4.0,
+    "thermal_swing": 0.01,
+    "solar_energy": 0.192,
+    "radiation": true,
+    "meteor_frequency": 3.0,
+    "atmosphere": {
+      "breathable": false,
+      "pressure": 0.0,
+      "wind": 0.0,
+      "sound_volume": 0.0
+    }
+  }
+}

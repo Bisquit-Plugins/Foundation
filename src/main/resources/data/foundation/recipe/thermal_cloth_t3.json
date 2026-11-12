@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:thermal_cloth_t3",
+    "count": 1
+  },
+  "pattern": [
+    "XZX",
+    "CYC",
+    "XZX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:dolomite_meal"
+    },
+    "Y": {
+      "type": "neoforge:components",
+      "items": "foundation:liquid_nitrogen_canister",
+      "components": {
+        "foundation:canister_contents": {
+          "id": "foundation:liquid_nitrogen",
+          "amount": 1000
+        }
+      },
+      "strict": false
+    },
+    "Z": {
+      "item": "foundation:volcanic_stone"
+    },
+    "C": {
+      "item": "foundation:thermal_fabric"
+    }
+  }
+}

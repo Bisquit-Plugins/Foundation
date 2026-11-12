@@ -1,0 +1,30 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "foundation:asteroids",
+  "spawners": [
+    {
+      "type": "foundation:evolved_zombie",
+      "weight": 3000,
+      "minCount": 1,
+      "maxCount": 3
+    },
+    {
+      "type": "foundation:evolved_spider",
+      "weight": 2000,
+      "minCount": 1,
+      "maxCount": 2
+    },
+    {
+      "type": "foundation:evolved_skeleton",
+      "weight": 1500,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "foundation:evolved_creeper",
+      "weight": 2000,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

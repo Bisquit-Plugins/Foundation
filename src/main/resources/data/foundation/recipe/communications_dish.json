@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:communications_dish",
+    "count": 1
+  },
+  "pattern": [
+    "XFX",
+    " X ",
+    "WYW"
+  ],
+  "key": {
+    "F": {
+      "item": "foundation:frequency_module"
+    },
+    "W": {
+      "tag": "foundation:wafer_advanced"
+    },
+    "X": {
+      "tag": "c:plates/aluminum"
+    },
+    "Y": {
+      "tag": "c:storage_blocks/iron"
+    }
+  }
+}

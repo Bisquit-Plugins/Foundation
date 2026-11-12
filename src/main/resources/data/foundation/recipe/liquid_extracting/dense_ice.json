@@ -1,0 +1,10 @@
+{
+  "type": "foundation:liquid_extracting",
+  "blocks": [
+    "foundation:dense_ice"
+  ],
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 100
+  }
+}

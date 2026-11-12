@@ -1,15 +1,15 @@
 {
-  "entity.bisquitspace.buggy": "Rover",
-  "entity.bisquitspace.mars_rover": "Marsjáró",
-  "key.bisquitspace.vehicle_inventory": "Űrjármű felszerelésének megnyitása",
-  "key.categories.bisquitspace.vehicle": "Galacticraft Eszközök",
-  "vehicle.bisquitspace.accelerate": "Gyorsítás",
-  "vehicle.bisquitspace.decelerate": "Lassítás",
-  "vehicle.bisquitspace.fuel": "Üzemanyag",
-  "vehicle.bisquitspace.fuel_tank.0": "Üzemanyagtartály. Üzemanyag-Töltő",
-  "vehicle.bisquitspace.fuel_tank.1": "szügséges a feltöltéséhez.",
-  "vehicle.bisquitspace.full": "megtelve",
-  "vehicle.bisquitspace.inventory": "Eszköztár és üzemanyagszint",
-  "vehicle.bisquitspace.storage_space": "Teherkapacitás",
-  "vehicle.bisquitspace.turn": "Jobbra-Balra Fordulás"
+  "entity.foundation.buggy": "Rover",
+  "entity.foundation.mars_rover": "Marsjáró",
+  "key.foundation.vehicle_inventory": "Űrjármű felszerelésének megnyitása",
+  "key.categories.foundation.vehicle": "Galacticraft Eszközök",
+  "vehicle.foundation.accelerate": "Gyorsítás",
+  "vehicle.foundation.decelerate": "Lassítás",
+  "vehicle.foundation.fuel": "Üzemanyag",
+  "vehicle.foundation.fuel_tank.0": "Üzemanyagtartály. Üzemanyag-Töltő",
+  "vehicle.foundation.fuel_tank.1": "szügséges a feltöltéséhez.",
+  "vehicle.foundation.full": "megtelve",
+  "vehicle.foundation.inventory": "Eszköztár és üzemanyagszint",
+  "vehicle.foundation.storage_space": "Teherkapacitás",
+  "vehicle.foundation.turn": "Jobbra-Balra Fordulás"
 }

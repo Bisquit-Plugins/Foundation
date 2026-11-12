@@ -1,0 +1,5 @@
+newmtl Connector
+map_Kd foundation:block/telepad_short0
+
+newmtl Main
+map_Kd foundation:block/telepad_short

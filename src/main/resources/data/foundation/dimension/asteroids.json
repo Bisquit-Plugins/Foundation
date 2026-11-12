@@ -1,0 +1,7 @@
+{
+  "type": "foundation:asteroids",
+  "generator": {
+    "type": "foundation:asteroid_field",
+    "field": "foundation:asteroids"
+  }
+}

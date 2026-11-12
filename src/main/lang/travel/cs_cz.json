@@ -1,11 +1,11 @@
 {
-  "entity.bisquitspace.entry_pod": "Přistávací modul",
-  "entity.bisquitspace.lander": "Přistávací modul",
-  "entity.bisquitspace.landing_balloons": "Přistávací balóny",
-  "entity.bisquitspace.parachest": "Truhla na padáku",
-  "gui.bisquitspace.lander.velocity": "Vstupní rychlost",
-  "gui.bisquitspace.lander.velocity_unit": "m/s",
-  "gui.bisquitspace.lander.warning": "Varování!",
-  "gui.bisquitspace.lander.warning2": "Zastav \"",
-  "gui.bisquitspace.lander.warning3": "\" zpomal!"
+  "entity.foundation.entry_pod": "Přistávací modul",
+  "entity.foundation.lander": "Přistávací modul",
+  "entity.foundation.landing_balloons": "Přistávací balóny",
+  "entity.foundation.parachest": "Truhla na padáku",
+  "gui.foundation.lander.velocity": "Vstupní rychlost",
+  "gui.foundation.lander.velocity_unit": "m/s",
+  "gui.foundation.lander.warning": "Varování!",
+  "gui.foundation.lander.warning2": "Zastav \"",
+  "gui.foundation.lander.warning3": "\" zpomal!"
 }

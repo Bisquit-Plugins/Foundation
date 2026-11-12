@@ -1,6 +1,6 @@
 #!/bin/sh
 # Opens the real client in a throwaway singleplayer world and plays a tour script inside the game: the commands are
-# listed in src/main/kotlin/host/bisquit/space/devtour/client/TourDriver.kt. Screenshots are taken in-game, so the
+# listed in src/main/kotlin/host/bisquit/foundation/devtour/client/TourDriver.kt. Screenshots are taken in-game, so the
 # window may stay behind others. End the script with `quit`; after TOUR_TIMEOUT seconds (default 900) the client is
 # killed. Reports client crashes and errors at the end.
 #
@@ -22,7 +22,7 @@ mkdir -p "$OUT" build
 
 rm -rf run/crash-reports
 if [ -n "$SERVER" ]; then
-    PROD_OPS=Tour PROD_JVM_ARGS=-Dbisquitspace.tourCommands=true tools/prod_server.sh --start || exit 1
+    PROD_OPS=Tour PROD_JVM_ARGS=-Dfoundation.tourCommands=true tools/prod_server.sh --start || exit 1
     PLAY="-PquickPlayMultiplayer=$SERVER"
 else
     # A fresh world: let a dedicated server create one, then move it into the client's saves.

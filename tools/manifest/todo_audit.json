@@ -918,7 +918,7 @@
       "flags": [
         "renderer"
       ],
-      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(bisquitspace:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
+      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(foundation:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
     },
     {
       "manifest": "gs_items.json",
@@ -926,7 +926,7 @@
       "flags": [
         "renderer"
       ],
-      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(bisquitspace:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
+      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(foundation:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
     },
     {
       "manifest": "gs_items.json",
@@ -934,7 +934,7 @@
       "flags": [
         "renderer"
       ],
-      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(bisquitspace:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
+      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(foundation:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
     },
     {
       "manifest": "gs_items.json",
@@ -942,7 +942,7 @@
       "flags": [
         "renderer"
       ],
-      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(bisquitspace:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
+      "evidence": "content/gs/items/GsGeneralItems.kt supplies ArmorMaterial.Layer(foundation:cobalt); original cobalt_1/2 textures are copied to textures/models/armor/cobalt_layer_1/2.png."
     },
     {
       "manifest": "gs_items.json",

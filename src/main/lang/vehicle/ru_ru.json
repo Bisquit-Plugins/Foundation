@@ -1,15 +1,15 @@
 {
-  "entity.bisquitspace.buggy": "Багги",
-  "entity.bisquitspace.mars_rover": "Марсоход",
-  "key.bisquitspace.vehicle_inventory": "Открыть инвентарь космического корабля",
-  "key.categories.bisquitspace.vehicle": "Galacticraft: Предметы",
-  "vehicle.bisquitspace.accelerate": "Ускориться",
-  "vehicle.bisquitspace.decelerate": "Замедлиться",
-  "vehicle.bisquitspace.fuel": "Топливо",
-  "vehicle.bisquitspace.fuel_tank.0": "Топливный резервуар. Требуется",
-  "vehicle.bisquitspace.fuel_tank.1": "загрузчик топлива для заполнения",
-  "vehicle.bisquitspace.full": "осталось",
-  "vehicle.bisquitspace.inventory": "Инвентарь / Топливо",
-  "vehicle.bisquitspace.storage_space": "Размер хранилища",
-  "vehicle.bisquitspace.turn": "Поверните влево, вправо."
+  "entity.foundation.buggy": "Багги",
+  "entity.foundation.mars_rover": "Марсоход",
+  "key.foundation.vehicle_inventory": "Открыть инвентарь космического корабля",
+  "key.categories.foundation.vehicle": "Galacticraft: Предметы",
+  "vehicle.foundation.accelerate": "Ускориться",
+  "vehicle.foundation.decelerate": "Замедлиться",
+  "vehicle.foundation.fuel": "Топливо",
+  "vehicle.foundation.fuel_tank.0": "Топливный резервуар. Требуется",
+  "vehicle.foundation.fuel_tank.1": "загрузчик топлива для заполнения",
+  "vehicle.foundation.full": "осталось",
+  "vehicle.foundation.inventory": "Инвентарь / Топливо",
+  "vehicle.foundation.storage_space": "Размер хранилища",
+  "vehicle.foundation.turn": "Поверните влево, вправо."
 }

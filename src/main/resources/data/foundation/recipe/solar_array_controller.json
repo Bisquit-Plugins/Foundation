@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:solar_array_controller",
+    "count": 1
+  },
+  "pattern": [
+    "X X",
+    "YZY",
+    "XYX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "Z": {
+      "tag": "foundation:wafer_advanced"
+    }
+  }
+}

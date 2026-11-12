@@ -1,7 +1,0 @@
-{
-  "type": "bisquitspace:haumea",
-  "generator": {
-    "type": "bisquitspace:world_engine",
-    "planet": "bisquitspace:haumea"
-  }
-}

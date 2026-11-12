@@ -1,6 +1,6 @@
 {
-  "block.bisquitspace.haumea_ground": "Tierra de Haumea",
-  "block.bisquitspace.haumea_stone": "Piedra de Haumea",
-  "block.bisquitspace.haumea_cobblestone": "Roca de Haumea",
-  "block.bisquitspace.haumea_aluminum_ore": "Mena de aluminio (Haumea)"
+  "block.foundation.haumea_ground": "Tierra de Haumea",
+  "block.foundation.haumea_stone": "Piedra de Haumea",
+  "block.foundation.haumea_cobblestone": "Roca de Haumea",
+  "block.foundation.haumea_aluminum_ore": "Mena de aluminio (Haumea)"
 }

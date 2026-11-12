@@ -34,7 +34,7 @@ def main():
     for folder in ('Galacticraft-Legacy/src/main/java', 'GalaxySpace/src/main/java', 'AsmodeusCore-src', 'AsmodeusCore-decompiled'):
         for path in (REFERENCE / folder).rglob('*.java'):
             sources[path.stem].append(path)
-    content = '\n'.join(p.read_text() for p in (ROOT / 'src/main/kotlin/host/bisquit/space/content').rglob('*.kt'))
+    content = '\n'.join(p.read_text() for p in (ROOT / 'src/main/kotlin/host/bisquit/foundation/content').rglob('*.kt'))
     for group in GROUPS:
         data = json.loads((ROOT / 'tools/manifest' / (group + '.json')).read_text())
         chunks = []

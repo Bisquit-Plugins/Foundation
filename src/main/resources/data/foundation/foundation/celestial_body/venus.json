@@ -1,0 +1,39 @@
+{
+  "has_dungeons": true,
+  "kind": "planet",
+  "parent": "foundation:sun",
+  "orbit": {
+    "distance": 0.745,
+    "period": 0.6153,
+    "phase": 2.0
+  },
+  "icon": "foundation:textures/gui/celestialbodies/venus.png",
+  "ring_color": "#0066E6",
+  "destination": {
+    "dimension": "foundation:venus",
+    "tier": 3,
+    "exit_height": 1200,
+    "fuel_usage": 0.9,
+    "gravity": 0.5312,
+    "arrow_gravity": 0.55,
+    "fall_damage": 0.38,
+    "day_length": 720000,
+    "retrograde": true,
+    "temperature": 5.0,
+    "solar_energy": 2.4184,
+    "radiation": false,
+    "meteor_frequency": 5400.0,
+    "atmosphere": {
+      "gases": [
+        "carbon_dioxide",
+        "nitrogen"
+      ],
+      "breathable": false,
+      "pressure": 92,
+      "corrosive": true,
+      "precipitation": true,
+      "wind": 2.0,
+      "sound_volume": 5.0
+    }
+  }
+}

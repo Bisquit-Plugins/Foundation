@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/enceladus_grunt",
+  "textures": {
+    "all": "foundation:block/solarsystem/enceladus/enceladus_grunt"
+  }
+}

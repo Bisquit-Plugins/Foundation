@@ -1,11 +1,11 @@
 {
-  "block.bisquitspace.air_lock_seal": "Śluza powietrzna (Zamknięta)",
-  "block.bisquitspace.buggy_fueling_pad_full": "Platforma tankująca Buggy",
-  "block.bisquitspace.landing_pad_full": "Platforma startowa",
-  "block.bisquitspace.pull_fluid_pipe": "Rura na ciecze",
-  "block.bisquitspace.space_station_base": "Główny blok stacji kosmicznej",
-  "block.bisquitspace.unlit_torch": "Pochodnia",
-  "block.bisquitspace.unlit_torch_lit": "Pochodnia",
-  "block.bisquitspace.unlit_wall_torch": "Pochodnia",
-  "block.bisquitspace.unlit_wall_torch_lit": "Pochodnia"
+  "block.foundation.air_lock_seal": "Śluza powietrzna (Zamknięta)",
+  "block.foundation.buggy_fueling_pad_full": "Platforma tankująca Buggy",
+  "block.foundation.landing_pad_full": "Platforma startowa",
+  "block.foundation.pull_fluid_pipe": "Rura na ciecze",
+  "block.foundation.space_station_base": "Główny blok stacji kosmicznej",
+  "block.foundation.unlit_torch": "Pochodnia",
+  "block.foundation.unlit_torch_lit": "Pochodnia",
+  "block.foundation.unlit_wall_torch": "Pochodnia",
+  "block.foundation.unlit_wall_torch_lit": "Pochodnia"
 }

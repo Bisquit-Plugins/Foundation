@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "foundation:aluminum_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:asteroid_aluminum_ore"
+  },
+  "experience": 0.5,
+  "cookingtime": 200
+}

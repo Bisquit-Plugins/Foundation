@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/crafting_table_top",
+    "down": "foundation:block/crafting_table_base",
+    "up": "foundation:block/crafting_table_top",
+    "north": "foundation:block/crafting_table_side",
+    "east": "foundation:block/crafting_table_side",
+    "south": "foundation:block/crafting_table_side",
+    "west": "foundation:block/crafting_table_side"
+  }
+}

@@ -1,12 +1,12 @@
 {
-  "entity.bisquitspace.entry_pod": "Eintrittskapsel",
-  "entity.bisquitspace.lander": "Weltraum-Landekapsel",
-  "entity.bisquitspace.landing_balloons": "Landeballons",
-  "entity.bisquitspace.parachest": "Paratruhe",
-  "entity.bisquitspace.venus_entry_pod": "Venus Eintrittskapsel",
-  "gui.bisquitspace.lander.velocity": "Eintrittsgeschwindigkeit",
-  "gui.bisquitspace.lander.velocity_unit": "m/s",
-  "gui.bisquitspace.lander.warning": "WARNUNG!",
-  "gui.bisquitspace.lander.warning2": "Halte \"",
-  "gui.bisquitspace.lander.warning3": "\", um zu verlangsamen!"
+  "entity.foundation.entry_pod": "Eintrittskapsel",
+  "entity.foundation.lander": "Weltraum-Landekapsel",
+  "entity.foundation.landing_balloons": "Landeballons",
+  "entity.foundation.parachest": "Paratruhe",
+  "entity.foundation.venus_entry_pod": "Venus Eintrittskapsel",
+  "gui.foundation.lander.velocity": "Eintrittsgeschwindigkeit",
+  "gui.foundation.lander.velocity_unit": "m/s",
+  "gui.foundation.lander.warning": "WARNUNG!",
+  "gui.foundation.lander.warning2": "Halte \"",
+  "gui.foundation.lander.warning3": "\", um zu verlangsamen!"
 }

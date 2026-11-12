@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:gas_extractor",
+    "count": 1,
+    "components": {
+      "!foundation:energy": {}
+    }
+  },
+  "pattern": [
+    "XY ",
+    "YZC",
+    " CV"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:fluid_pipe"
+    },
+    "Y": {
+      "tag": "c:dyes/cyan"
+    },
+    "Z": {
+      "item": "foundation:oxygen_vent"
+    },
+    "C": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "item": "foundation:advanced_wafer"
+    }
+  }
+}

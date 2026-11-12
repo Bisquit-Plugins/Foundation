@@ -1,0 +1,35 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.foundation.galacticraft.key_t1.title"
+    },
+    "description": {
+      "translate": "advancement.foundation.galacticraft.key_t1.description"
+    },
+    "icon": {
+      "id": "foundation:tier_1_dungeon_key"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_key": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "foundation:tier_1_dungeon_key"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_key"
+    ]
+  ],
+  "parent": "foundation:galacticraft/moon_dungeon"
+}

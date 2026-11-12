@@ -1,0 +1,19 @@
+{
+  "type": "foundation:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/coal"
+    },
+    {
+      "tag": "c:plates/aluminum"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "foundation:compressed_sdhd120",
+    "count": 1
+  }
+}

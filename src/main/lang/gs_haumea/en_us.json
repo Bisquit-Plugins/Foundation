@@ -1,6 +1,6 @@
 {
-  "block.bisquitspace.haumea_ground": "Haumea Surface Rock",
-  "block.bisquitspace.haumea_stone": "Haumea Stone",
-  "block.bisquitspace.haumea_cobblestone": "Haumea Cobblestone",
-  "block.bisquitspace.haumea_aluminum_ore": "Aluminum Ore"
+  "block.foundation.haumea_ground": "Haumea Surface Rock",
+  "block.foundation.haumea_stone": "Haumea Stone",
+  "block.foundation.haumea_cobblestone": "Haumea Cobblestone",
+  "block.foundation.haumea_aluminum_ore": "Aluminum Ore"
 }

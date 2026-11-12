@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:block/callisto_stone",
-  "textures": {
-    "all": "bisquitspace:block/solarsystem/callisto/callisto_stone"
-  }
-}

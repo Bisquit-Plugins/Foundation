@@ -1,0 +1,22 @@
+{
+  "type": "foundation:compressing_shaped",
+  "pattern": [
+    "XYZ",
+    "XYZ"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:compressed_steel"
+    },
+    "Y": {
+      "item": "foundation:compressed_aluminum"
+    },
+    "Z": {
+      "item": "foundation:compressed_bronze"
+    }
+  },
+  "result": {
+    "id": "foundation:heavy_plating",
+    "count": 2
+  }
+}

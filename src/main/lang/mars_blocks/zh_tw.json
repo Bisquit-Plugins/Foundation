@@ -1,14 +1,14 @@
 {
-  "block.bisquitspace.mars_cavernous_vine": "巖穴藤蔓",
-  "block.bisquitspace.mars_creeper_egg": "苦力怕蛋",
-  "block.bisquitspace.tier_2_treasure_chest": "二階寶箱",
-  "block.bisquitspace.red_slimeling_egg": "紅色黏滑怪蛋",
-  "block.bisquitspace.blue_slimeling_egg": "藍色黏滑怪蛋",
-  "block.bisquitspace.yellow_slimeling_egg": "黃色黏滑怪蛋",
-  "block.bisquitspace.terraformer": "地形改造機",
-  "block.bisquitspace.cryogenic_chamber": "低溫倉",
-  "block.bisquitspace.launch_controller": "發射控制器",
-  "block.bisquitspace.gas_liquefier": "氣體液化器",
-  "block.bisquitspace.methane_synthesizer": "甲烷合成器",
-  "block.bisquitspace.water_electrolyzer": "水電解器"
+  "block.foundation.mars_cavernous_vine": "巖穴藤蔓",
+  "block.foundation.mars_creeper_egg": "苦力怕蛋",
+  "block.foundation.tier_2_treasure_chest": "二階寶箱",
+  "block.foundation.red_slimeling_egg": "紅色黏滑怪蛋",
+  "block.foundation.blue_slimeling_egg": "藍色黏滑怪蛋",
+  "block.foundation.yellow_slimeling_egg": "黃色黏滑怪蛋",
+  "block.foundation.terraformer": "地形改造機",
+  "block.foundation.cryogenic_chamber": "低溫倉",
+  "block.foundation.launch_controller": "發射控制器",
+  "block.foundation.gas_liquefier": "氣體液化器",
+  "block.foundation.methane_synthesizer": "甲烷合成器",
+  "block.foundation.water_electrolyzer": "水電解器"
 }

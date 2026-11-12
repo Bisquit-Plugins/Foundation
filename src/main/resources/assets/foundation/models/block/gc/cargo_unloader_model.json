@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine",
+    "up": "foundation:block/machine",
+    "north": "foundation:block/machine_cargounloader",
+    "east": "foundation:block/machine_input",
+    "south": "foundation:block/machine_cargounloader",
+    "west": "foundation:block/machine_item_output"
+  }
+}

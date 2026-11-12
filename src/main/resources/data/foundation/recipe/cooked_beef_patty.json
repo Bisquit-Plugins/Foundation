@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "foundation:cooked_beef_patty",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:raw_beef_patty"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

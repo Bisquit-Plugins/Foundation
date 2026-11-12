@@ -1,6 +1,6 @@
 {
-  "gui.bisquitspace.sensor.advanced": "Modalità avanzata",
-  "gui.bisquitspace.sensor.advanced_off": "OFF",
-  "gui.bisquitspace.sensor.advanced_on": "ON",
-  "key.bisquitspace.sensor_toggle": "Attiva/Disattiva gli occhiali-sensore"
+  "gui.foundation.sensor.advanced": "Modalità avanzata",
+  "gui.foundation.sensor.advanced_off": "OFF",
+  "gui.foundation.sensor.advanced_on": "ON",
+  "key.foundation.sensor_toggle": "Attiva/Disattiva gli occhiali-sensore"
 }

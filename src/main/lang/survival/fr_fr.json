@@ -1,12 +1,12 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s a manqué d'oxygène !",
-  "death.attack.bisquitspace.pressure": "%1$s est mort écrase comme une crêpe.",
-  "death.attack.bisquitspace.solar": "%1$s est mort d'un bain de radiation.",
-  "death.attack.bisquitspace.thermal": "%1$s a oublié sa protection thermique !",
-  "hud.bisquitspace.high_pressure": "Pression Atmosphérique Élevée!",
-  "hud.bisquitspace.high_radiation": "Niv. De Radiation Élevé!",
-  "hud.bisquitspace.invalid_thermal": "Protection thermique invalides !",
-  "hud.bisquitspace.oxygen_invalid": "La configuration d'oxygène est invalide!",
-  "hud.bisquitspace.warning": "ALERTE!",
-  "message.bisquitspace.shield_broken": "Votre contrôleur de bouclier est tombé en panne !"
+  "death.attack.foundation.oxygen_suffocation": "%1$s a manqué d'oxygène !",
+  "death.attack.foundation.pressure": "%1$s est mort écrase comme une crêpe.",
+  "death.attack.foundation.solar": "%1$s est mort d'un bain de radiation.",
+  "death.attack.foundation.thermal": "%1$s a oublié sa protection thermique !",
+  "hud.foundation.high_pressure": "Pression Atmosphérique Élevée!",
+  "hud.foundation.high_radiation": "Niv. De Radiation Élevé!",
+  "hud.foundation.invalid_thermal": "Protection thermique invalides !",
+  "hud.foundation.oxygen_invalid": "La configuration d'oxygène est invalide!",
+  "hud.foundation.warning": "ALERTE!",
+  "message.foundation.shield_broken": "Votre contrôleur de bouclier est tombé en panne !"
 }

@@ -1,8 +1,8 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s задихнувся в космосі!",
-  "death.attack.bisquitspace.thermal": "%1$s забув тепловий захист",
-  "hud.bisquitspace.invalid_thermal": "Неправильна тепловий захист!",
-  "hud.bisquitspace.oxygen_invalid": "Чи не налаштоване кисневе обладнання!",
-  "hud.bisquitspace.warning": "НЕБЕЗПЕКА!",
-  "message.bisquitspace.shield_broken": "Контролер щита зруйнувався!"
+  "death.attack.foundation.oxygen_suffocation": "%1$s задихнувся в космосі!",
+  "death.attack.foundation.thermal": "%1$s забув тепловий захист",
+  "hud.foundation.invalid_thermal": "Неправильна тепловий захист!",
+  "hud.foundation.oxygen_invalid": "Чи не налаштоване кисневе обладнання!",
+  "hud.foundation.warning": "НЕБЕЗПЕКА!",
+  "message.foundation.shield_broken": "Контролер щита зруйнувався!"
 }

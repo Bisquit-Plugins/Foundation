@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "foundation:block/venus/laser_turret"
+    },
+    "facing=east": {
+      "model": "foundation:block/venus/laser_turret",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "foundation:block/venus/laser_turret",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "foundation:block/venus/laser_turret",
+      "y": 180
+    }
+  }
+}

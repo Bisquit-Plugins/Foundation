@@ -1,12 +1,12 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s задохнулся в космосе!",
-  "death.attack.bisquitspace.pressure": "%1$s был раздавлен атмосферным давлением.",
-  "death.attack.bisquitspace.solar": "%1$s был облучен солнечной радиацией.",
-  "death.attack.bisquitspace.thermal": "%1$s забыл тепловую защиту",
-  "hud.bisquitspace.high_pressure": "Высокое атмосферное давление!",
-  "hud.bisquitspace.high_radiation": "Критический уровень облучения!",
-  "hud.bisquitspace.invalid_thermal": "Неправильная тепловая защита!",
-  "hud.bisquitspace.oxygen_invalid": "Не настроено кислородное оборудование!",
-  "hud.bisquitspace.warning": "ОПАСНОСТЬ!",
-  "message.bisquitspace.shield_broken": "Контроллер щита разрушился!"
+  "death.attack.foundation.oxygen_suffocation": "%1$s задохнулся в космосе!",
+  "death.attack.foundation.pressure": "%1$s был раздавлен атмосферным давлением.",
+  "death.attack.foundation.solar": "%1$s был облучен солнечной радиацией.",
+  "death.attack.foundation.thermal": "%1$s забыл тепловую защиту",
+  "hud.foundation.high_pressure": "Высокое атмосферное давление!",
+  "hud.foundation.high_radiation": "Критический уровень облучения!",
+  "hud.foundation.invalid_thermal": "Неправильная тепловая защита!",
+  "hud.foundation.oxygen_invalid": "Не настроено кислородное оборудование!",
+  "hud.foundation.warning": "ОПАСНОСТЬ!",
+  "message.foundation.shield_broken": "Контроллер щита разрушился!"
 }

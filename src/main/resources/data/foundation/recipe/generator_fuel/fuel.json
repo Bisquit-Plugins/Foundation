@@ -1,0 +1,11 @@
+{
+  "type": "foundation:generator_fuel",
+  "fuel": {
+    "id": "foundation:fuel",
+    "amount": 1
+  },
+  "gas": false,
+  "duration": 20,
+  "multiplier": 1.2,
+  "alternatives": [{"id": "foundation:fuel_gc", "amount": 1}]
+}

@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.mars_diamond_ore": "Алмазная Руда",
-  "block.bisquitspace.mars_gold_ore": "Золотая Руда",
-  "block.bisquitspace.mars_coal_ore": "Угольная Руда",
-  "block.bisquitspace.mars_redstone_ore": "Руда Красного Камня",
-  "block.bisquitspace.mars_silicon_ore": "Кремниевая Руда",
-  "block.bisquitspace.mars_aluminum_ore": "Алюминиевая Руда"
+  "block.foundation.mars_diamond_ore": "Алмазная Руда",
+  "block.foundation.mars_gold_ore": "Золотая Руда",
+  "block.foundation.mars_coal_ore": "Угольная Руда",
+  "block.foundation.mars_redstone_ore": "Руда Красного Камня",
+  "block.foundation.mars_silicon_ore": "Кремниевая Руда",
+  "block.foundation.mars_aluminum_ore": "Алюминиевая Руда"
 }

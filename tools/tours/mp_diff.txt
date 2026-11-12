@@ -13,9 +13,9 @@ settle
 wait 20
 chat clear
 select 8
-server setblock 2 201 16 bisquitspace:coal_generator[facing=north]
-server fill 3 201 16 6 201 16 bisquitspace:aluminum_wire
-server setblock 7 201 16 bisquitspace:electric_furnace[facing=north]
+server setblock 2 201 16 foundation:coal_generator[facing=north]
+server fill 3 201 16 6 201 16 foundation:aluminum_wire
+server setblock 7 201 16 foundation:electric_furnace[facing=north]
 server give @s minecraft:coal 16
 server give @s minecraft:raw_iron 16
 wait 5
@@ -37,10 +37,10 @@ shot wired_furnace gui
 close
 server data get block 7 201 16
 server data get block 2 201 16
-server setblock 2 201 24 bisquitspace:fluid_tank{Fluid:{id:"bisquitspace:fuel",amount:16000}}
-server setblock 3 201 24 bisquitspace:pull_fluid_pipe
-server fill 4 201 24 8 201 24 bisquitspace:fluid_pipe
-server setblock 9 201 24 bisquitspace:fluid_tank
+server setblock 2 201 24 foundation:fluid_tank{Fluid:{id:"foundation:fuel",amount:16000}}
+server setblock 3 201 24 foundation:pull_fluid_pipe
+server fill 4 201 24 8 201 24 foundation:fluid_pipe
+server setblock 9 201 24 foundation:fluid_tank
 server tp @s 5.5 203 20.5 0 30
 wait 20
 shot pipes_1

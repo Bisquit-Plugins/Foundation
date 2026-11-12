@@ -1,10 +1,10 @@
 {
-  "boss.bisquitspace.room_abandoned": "由于全部玩家在战斗时离开房间，BOSS消失！重新进入房间，BOSS将再次现身！",
-  "entity.bisquitspace.blaze_boss": "冰焰人之王",
-  "entity.bisquitspace.evolved_creeper_boss": "太空爬行者王",
-  "entity.bisquitspace.evolved_skeleton_boss": "太空骷髅王",
-  "entity.bisquitspace.ghast_boss": "恶魂之王",
-  "entity.bisquitspace.spider_queen": "蜘蛛女王",
-  "entity.bisquitspace.tnt_projectile": "TNT弹",
-  "entity.bisquitspace.web_shot": "蛛丝"
+  "boss.foundation.room_abandoned": "由于全部玩家在战斗时离开房间，BOSS消失！重新进入房间，BOSS将再次现身！",
+  "entity.foundation.blaze_boss": "冰焰人之王",
+  "entity.foundation.evolved_creeper_boss": "太空爬行者王",
+  "entity.foundation.evolved_skeleton_boss": "太空骷髅王",
+  "entity.foundation.ghast_boss": "恶魂之王",
+  "entity.foundation.spider_queen": "蜘蛛女王",
+  "entity.foundation.tnt_projectile": "TNT弹",
+  "entity.foundation.web_shot": "蛛丝"
 }

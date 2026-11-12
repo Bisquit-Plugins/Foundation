@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:assembly_machine",
+    "count": 1
+  },
+  "pattern": [
+    "VWV",
+    "XYX",
+    "ZWC"
+  ],
+  "key": {
+    "V": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "foundation:aluminum_wire"
+    },
+    "X": {
+      "item": "foundation:basic_wafer"
+    },
+    "Y": {
+      "item": "minecraft:crafting_table"
+    },
+    "Z": {
+      "item": "foundation:compressor"
+    },
+    "C": {
+      "item": "foundation:circuit_fabricator"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s이(가) 산소 부족으로 사망했습니다!",
-  "death.attack.bisquitspace.thermal": "%1$s, 열보호 장비를 잊으셨군요.",
-  "hud.bisquitspace.invalid_thermal": "열보호 장비가 유효하지 않습니다!",
-  "hud.bisquitspace.oxygen_invalid": "산소 설정이 유효하지 않습니다!",
-  "hud.bisquitspace.warning": "위험!"
+  "death.attack.foundation.oxygen_suffocation": "%1$s이(가) 산소 부족으로 사망했습니다!",
+  "death.attack.foundation.thermal": "%1$s, 열보호 장비를 잊으셨군요.",
+  "hud.foundation.invalid_thermal": "열보호 장비가 유효하지 않습니다!",
+  "hud.foundation.oxygen_invalid": "산소 설정이 유효하지 않습니다!",
+  "hud.foundation.warning": "위험!"
 }

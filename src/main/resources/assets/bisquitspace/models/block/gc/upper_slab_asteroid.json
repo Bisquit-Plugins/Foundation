@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "bisquitspace:block/screen_side",
-    "top": "bisquitspace:block/screen_side",
-    "side": "bisquitspace:block/screen_side"
-  }
-}

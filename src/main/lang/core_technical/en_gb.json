@@ -1,11 +1,11 @@
 {
-  "block.bisquitspace.air_lock_seal": "Air Lock Seal",
-  "block.bisquitspace.buggy_fueling_pad_full": "Buggy Fueling Pad",
-  "block.bisquitspace.landing_pad_full": "Rocket Launch Pad",
-  "block.bisquitspace.pull_fluid_pipe": "Fluid Pipe",
-  "block.bisquitspace.space_station_base": "Space Station Arrival Block",
-  "block.bisquitspace.unlit_torch": "Torch",
-  "block.bisquitspace.unlit_torch_lit": "Torch",
-  "block.bisquitspace.unlit_wall_torch": "Torch",
-  "block.bisquitspace.unlit_wall_torch_lit": "Torch"
+  "block.foundation.air_lock_seal": "Air Lock Seal",
+  "block.foundation.buggy_fueling_pad_full": "Buggy Fueling Pad",
+  "block.foundation.landing_pad_full": "Rocket Launch Pad",
+  "block.foundation.pull_fluid_pipe": "Fluid Pipe",
+  "block.foundation.space_station_base": "Space Station Arrival Block",
+  "block.foundation.unlit_torch": "Torch",
+  "block.foundation.unlit_torch_lit": "Torch",
+  "block.foundation.unlit_wall_torch": "Torch",
+  "block.foundation.unlit_wall_torch_lit": "Torch"
 }

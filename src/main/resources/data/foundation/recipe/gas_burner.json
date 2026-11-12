@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:gas_burner",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "ZCZ",
+    "VBV"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "X": {
+      "item": "foundation:fluid_tank"
+    },
+    "B": {
+      "item": "foundation:wafer_modern"
+    },
+    "C": {
+      "item": "foundation:basic_machine_frame"
+    },
+    "Z": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "Y": {
+      "item": "foundation:oxygen_vent"
+    }
+  }
+}

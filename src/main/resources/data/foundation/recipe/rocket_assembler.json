@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:rocket_assembler",
+    "count": 1
+  },
+  "pattern": [
+    "VWV",
+    "XYZ",
+    "BNB"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:advanced_wafer"
+    },
+    "W": {
+      "item": "foundation:nasa_workbench"
+    },
+    "X": {
+      "item": "foundation:electric_compressor"
+    },
+    "Y": {
+      "item": "foundation:basic_machine_frame"
+    },
+    "Z": {
+      "item": "foundation:circuit_fabricator"
+    },
+    "B": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "N": {
+      "item": "foundation:assembly_machine"
+    }
+  }
+}

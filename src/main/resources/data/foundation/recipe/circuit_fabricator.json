@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:circuit_fabricator",
+    "count": 1
+  },
+  "pattern": [
+    "WXW",
+    "UYU",
+    "VZV"
+  ],
+  "key": {
+    "U": {
+      "item": "minecraft:stone_button"
+    },
+    "V": {
+      "item": "foundation:aluminum_wire"
+    },
+    "W": {
+      "tag": "c:ingots/aluminum"
+    },
+    "X": {
+      "item": "minecraft:lever"
+    },
+    "Y": {
+      "item": "minecraft:furnace"
+    },
+    "Z": {
+      "item": "minecraft:redstone_torch"
+    }
+  }
+}

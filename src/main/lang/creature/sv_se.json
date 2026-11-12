@@ -1,6 +1,6 @@
 {
-  "entity.bisquitspace.alien_villager": "Utomjordisk bybo",
-  "entity.bisquitspace.slimeling": "Slemvarelse",
+  "entity.foundation.alien_villager": "Utomjordisk bybo",
+  "entity.foundation.slimeling": "Slemvarelse",
   "gui.message.breed.name": "Avla",
   "gui.message.grow.name": "Väx",
   "gui.message.heal.name": "Hela",

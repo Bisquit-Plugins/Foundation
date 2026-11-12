@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:beam_receiver",
+    "count": 1
+  },
+  "pattern": [
+    " X ",
+    "XYX",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:compressed_titanium"
+    },
+    "Y": {
+      "item": "foundation:beam_core"
+    }
+  }
+}

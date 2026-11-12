@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:solar_array_module",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "YZY"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:solar_module_2"
+    },
+    "Y": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "Z": {
+      "tag": "foundation:wafer_advanced"
+    }
+  }
+}

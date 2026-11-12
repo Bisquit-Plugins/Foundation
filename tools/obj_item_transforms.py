@@ -220,7 +220,7 @@ def decompose(m):
 
 
 def main():
-    root = os.path.join(os.path.dirname(__file__), "..", "src/main/resources/assets/bisquitspace/models/item")
+    root = os.path.join(os.path.dirname(__file__), "..", "src/main/resources/assets/foundation/models/item")
     for path in sorted(glob.glob(os.path.join(root, "*.json"))):
         with open(path) as file:
             model = json.load(file)

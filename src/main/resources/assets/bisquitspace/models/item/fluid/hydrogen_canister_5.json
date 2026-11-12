@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:item/fluid/hydrogen_canister_0",
-  "textures": {
-    "layer0": "bisquitspace:item/canisters/hydrogen_canister_5"
-  }
-}

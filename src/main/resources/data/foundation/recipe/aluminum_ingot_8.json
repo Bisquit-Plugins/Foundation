@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "foundation:aluminum_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:barnarda_c_aluminum_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

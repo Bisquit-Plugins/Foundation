@@ -1,7 +1,0 @@
-{
-  "parent": "block/leaves",
-  "textures": {
-    "all": "bisquitspace:block/barnardssystem/barnarda_c/pink_leaves"
-  },
-  "render_type": "minecraft:cutout_mipped"
-}

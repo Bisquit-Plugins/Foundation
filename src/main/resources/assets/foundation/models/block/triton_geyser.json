@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/solarsystem/triton/triton_grunt",
+    "down": "foundation:block/solarsystem/triton/triton_grunt",
+    "up": "foundation:block/solarsystem/triton/triton_geyser",
+    "north": "foundation:block/solarsystem/triton/triton_grunt",
+    "east": "foundation:block/solarsystem/triton/triton_grunt",
+    "south": "foundation:block/solarsystem/triton/triton_grunt",
+    "west": "foundation:block/solarsystem/triton/triton_grunt"
+  }
+}

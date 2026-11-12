@@ -1,0 +1,11 @@
+{
+  "type": "foundation:ceres",
+  "generator": {
+    "type": "foundation:surface_terrain",
+    "terrain": "foundation:ceres",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "foundation:ceres"
+    }
+  }
+}

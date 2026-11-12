@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:radiation_stabiliser",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "ZCZ",
+    "XBX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:dolomite_crystal"
+    },
+    "B": {
+      "item": "foundation:wafer_modern"
+    },
+    "C": {
+      "item": "foundation:basic_machine_frame"
+    },
+    "Z": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "Y": {
+      "tag": "c:storage_blocks/copper"
+    }
+  }
+}

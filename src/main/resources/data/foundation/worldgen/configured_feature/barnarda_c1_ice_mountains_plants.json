@@ -1,0 +1,11 @@
+{
+  "type": "foundation:barnarda_c1_ice_mountains_plants",
+  "config": {
+    "attempts": {
+      "water_lake_chance": 4,
+      "lava_lake_chance": 14,
+      "snow": 60,
+      "dripstone": 20
+    }
+  }
+}

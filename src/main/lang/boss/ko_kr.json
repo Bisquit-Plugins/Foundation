@@ -1,8 +1,8 @@
 {
-  "boss.bisquitspace.room_abandoned": "보스 소멸: 전투중에 보스방을 나가지 마십시오! 보스를 소환하려면 다시 방에 들어가십시오.",
-  "entity.bisquitspace.evolved_creeper_boss": "진화된 크리퍼 보스",
-  "entity.bisquitspace.evolved_skeleton_boss": "진화된 스켈레톤 보스",
-  "entity.bisquitspace.spider_queen": "여왕 거미",
-  "entity.bisquitspace.tnt_projectile": "발사 TNT",
-  "entity.bisquitspace.web_shot": "거미줄 공격"
+  "boss.foundation.room_abandoned": "보스 소멸: 전투중에 보스방을 나가지 마십시오! 보스를 소환하려면 다시 방에 들어가십시오.",
+  "entity.foundation.evolved_creeper_boss": "진화된 크리퍼 보스",
+  "entity.foundation.evolved_skeleton_boss": "진화된 스켈레톤 보스",
+  "entity.foundation.spider_queen": "여왕 거미",
+  "entity.foundation.tnt_projectile": "발사 TNT",
+  "entity.foundation.web_shot": "거미줄 공격"
 }

@@ -1,0 +1,8 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/block/workbench.obj",
+  "flip_v": true,
+  "textures": {
+    "particle": "foundation:block/workbench/side"
+  }
+}

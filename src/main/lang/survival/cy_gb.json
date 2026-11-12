@@ -1,7 +1,7 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": " % 1 $ s rhedeg allan o ocsigen !",
-  "death.attack.bisquitspace.thermal": "%1$s forgot thermal protection ##NEEDS TRANSLATE##",
-  "hud.bisquitspace.invalid_thermal": "Invalid Thermal Protection! ##NEEDS TRANSLATE##",
-  "hud.bisquitspace.oxygen_invalid": "Oxygen Setup is Invalid! ##NEEDS TRANSLATE##",
-  "hud.bisquitspace.warning": " RHYBUDD !"
+  "death.attack.foundation.oxygen_suffocation": " % 1 $ s rhedeg allan o ocsigen !",
+  "death.attack.foundation.thermal": "%1$s forgot thermal protection ##NEEDS TRANSLATE##",
+  "hud.foundation.invalid_thermal": "Invalid Thermal Protection! ##NEEDS TRANSLATE##",
+  "hud.foundation.oxygen_invalid": "Oxygen Setup is Invalid! ##NEEDS TRANSLATE##",
+  "hud.foundation.warning": " RHYBUDD !"
 }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:sensor_glasses",
+    "count": 1
+  },
+  "pattern": [
+    "ZWZ",
+    "Z Z",
+    "XYX"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:gems/diamond"
+    },
+    "X": {
+      "item": "foundation:sensor_lens"
+    },
+    "Y": {
+      "item": "foundation:meteoric_iron_ingot"
+    },
+    "Z": {
+      "tag": "c:strings"
+    }
+  }
+}

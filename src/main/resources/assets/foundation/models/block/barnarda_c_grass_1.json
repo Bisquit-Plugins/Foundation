@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/grass_block",
+  "textures": {
+    "particle": "foundation:block/barnardssystem/barnarda_c/dirt_1",
+    "bottom": "foundation:block/barnardssystem/barnarda_c/dirt_1",
+    "top": "foundation:block/barnardssystem/barnarda_c/grass_top",
+    "side": "foundation:block/barnardssystem/barnarda_c/dirt_1",
+    "overlay": "foundation:block/barnardssystem/barnarda_c/grass_side_overlay"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

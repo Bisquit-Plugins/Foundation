@@ -1,15 +1,15 @@
 {
-  "block.bisquitspace.proxima_b_ash_rock": "Попелястий Гравій Проксими Б",
-  "block.bisquitspace.proxima_b_coal_ore": "Вугільна Руда",
-  "block.bisquitspace.proxima_b_copper_ore": "Мідна Руда",
-  "block.bisquitspace.proxima_b_diamond_ore": "Діамантова Руда",
-  "block.bisquitspace.proxima_b_gold_ore": "Золота Руда",
-  "block.bisquitspace.proxima_b_ice_surface": "Замерзла Поверхня Проксими Б",
-  "block.bisquitspace.proxima_b_log_1": "Згоріле Дерево",
-  "block.bisquitspace.proxima_b_log_2": "Замерзле Дерево",
-  "block.bisquitspace.proxima_b_silicon_ore": "Кремнієва Руда",
-  "block.bisquitspace.proxima_b_stone": "Камінь Проксими Б",
-  "block.bisquitspace.proxima_b_subsurface": "Підповерхність Проксими Б",
-  "block.bisquitspace.proxima_b_surface": "Поверхність Проксими Б",
-  "block.bisquitspace.proxima_b_tin_ore": "Олов'яна Руда"
+  "block.foundation.proxima_b_ash_rock": "Попелястий Гравій Проксими Б",
+  "block.foundation.proxima_b_coal_ore": "Вугільна Руда",
+  "block.foundation.proxima_b_copper_ore": "Мідна Руда",
+  "block.foundation.proxima_b_diamond_ore": "Діамантова Руда",
+  "block.foundation.proxima_b_gold_ore": "Золота Руда",
+  "block.foundation.proxima_b_ice_surface": "Замерзла Поверхня Проксими Б",
+  "block.foundation.proxima_b_log_1": "Згоріле Дерево",
+  "block.foundation.proxima_b_log_2": "Замерзле Дерево",
+  "block.foundation.proxima_b_silicon_ore": "Кремнієва Руда",
+  "block.foundation.proxima_b_stone": "Камінь Проксими Б",
+  "block.foundation.proxima_b_subsurface": "Підповерхність Проксими Б",
+  "block.foundation.proxima_b_surface": "Поверхність Проксими Б",
+  "block.foundation.proxima_b_tin_ore": "Олов'яна Руда"
 }

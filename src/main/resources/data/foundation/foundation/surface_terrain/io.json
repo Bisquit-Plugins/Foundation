@@ -1,0 +1,50 @@
+{
+  "shape": {
+    "type": "galacticraft",
+    "mid_height": 80,
+    "height": 25,
+    "small_features": 60,
+    "mountains": 30,
+    "valleys": 0
+  },
+  "biomes": [
+    {
+      "biome": "foundation:io",
+      "top": "foundation:io_grunt",
+      "filler": "foundation:io_stone",
+      "stone": "foundation:io_stone",
+      "base_height": 1.0,
+      "height_variation": 0.5
+    },
+    {
+      "biome": "foundation:io_low_hills",
+      "top": "foundation:io_ash",
+      "filler": "foundation:io_stone",
+      "stone": "foundation:io_stone",
+      "base_height": 0.45,
+      "height_variation": 0.5
+    },
+    {
+      "biome": "foundation:io_low_plains",
+      "top": "foundation:io_grunt",
+      "filler": "foundation:io_stone",
+      "stone": "foundation:io_stone",
+      "base_height": 0.125,
+      "height_variation": 0.5
+    }
+  ],
+  "sea_level": 80,
+  "craters": {
+    "probability": 500
+  },
+  "caves": [
+    {
+      "carve": [
+        "foundation:io_stone"
+      ],
+      "surface": [
+        "foundation:io_grunt"
+      ]
+    }
+  ]
+}

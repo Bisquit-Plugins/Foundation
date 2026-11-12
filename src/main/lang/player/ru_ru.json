@@ -1,7 +1,7 @@
 {
-  "container.bisquitspace.player_gear": "Космическое снаряжение",
-  "key.bisquitspace.player_gear": "Открыть инвентарь космического снаряжения",
-  "key.categories.bisquitspace": "Bisquit Space",
-  "tab.bisquitspace.inventory": "Инвентарь",
-  "tab.bisquitspace.player_gear": "Космическое снаряжение"
+  "container.foundation.player_gear": "Космическое снаряжение",
+  "key.foundation.player_gear": "Открыть инвентарь космического снаряжения",
+  "key.categories.foundation": "Foundation",
+  "tab.foundation.inventory": "Инвентарь",
+  "tab.foundation.player_gear": "Космическое снаряжение"
 }

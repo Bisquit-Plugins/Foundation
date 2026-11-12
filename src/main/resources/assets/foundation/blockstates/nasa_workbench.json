@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "foundation:block/nasa_workbench"
+    },
+    "facing=east": {
+      "model": "foundation:block/nasa_workbench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "foundation:block/nasa_workbench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "foundation:block/nasa_workbench",
+      "y": 270
+    }
+  }
+}

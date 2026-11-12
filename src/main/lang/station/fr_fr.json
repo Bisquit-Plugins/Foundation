@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "impossible de trouver une station spatiale pour votre nom, vous devez voyager là d'abord !",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "ID# de la station spatiale inconnu - est-ce qu'il existe ? Utilisez: %s",
-  "commands.bisquitspace.ssuninvite.no_player": "Impossible de trouver un joueur du nom %s dans la liste des stations spatiales !",
-  "gui.bisquitspace.station.add_success": "%s a été ajouté à la liste de la station spatiale !",
-  "gui.bisquitspace.station.added": "Vous avez été ajouté aux joueurs acceptés dans la station spatiale de %s !",
-  "gui.bisquitspace.station.allow_all_false": "Votre station spatiale n'est plus accessible à tous les joueurs !",
-  "gui.bisquitspace.station.allow_all_true": "Votre station spatiale est maintenant accessible à tous les joueurs !  (Utiliser /ssinvite -all pour annuler.)",
-  "gui.bisquitspace.station.change_success": "Le propriétaire de la station spatiale est passé de %s à %s.",
-  "gui.bisquitspace.station.remove_success": "%s a été supprimé de la liste des stations spatiales avec succès !"
+  "commands.foundation.ssinvite.not_found": "impossible de trouver une station spatiale pour votre nom, vous devez voyager là d'abord !",
+  "commands.foundation.ssnewowner.wrong_usage": "ID# de la station spatiale inconnu - est-ce qu'il existe ? Utilisez: %s",
+  "commands.foundation.ssuninvite.no_player": "Impossible de trouver un joueur du nom %s dans la liste des stations spatiales !",
+  "gui.foundation.station.add_success": "%s a été ajouté à la liste de la station spatiale !",
+  "gui.foundation.station.added": "Vous avez été ajouté aux joueurs acceptés dans la station spatiale de %s !",
+  "gui.foundation.station.allow_all_false": "Votre station spatiale n'est plus accessible à tous les joueurs !",
+  "gui.foundation.station.allow_all_true": "Votre station spatiale est maintenant accessible à tous les joueurs !  (Utiliser /ssinvite -all pour annuler.)",
+  "gui.foundation.station.change_success": "Le propriétaire de la station spatiale est passé de %s à %s.",
+  "gui.foundation.station.remove_success": "%s a été supprimé de la liste des stations spatiales avec succès !"
 }

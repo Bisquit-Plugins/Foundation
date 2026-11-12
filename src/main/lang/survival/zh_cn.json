@@ -1,8 +1,8 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s耗尽氧气而亡！",
-  "death.attack.bisquitspace.thermal": "%1$s体温失控！",
-  "hud.bisquitspace.invalid_thermal": "热保护无效！",
-  "hud.bisquitspace.oxygen_invalid": "氧气装置失效！",
-  "hud.bisquitspace.warning": "警报！",
-  "message.bisquitspace.shield_broken": "防护罩已经损毁了！"
+  "death.attack.foundation.oxygen_suffocation": "%1$s耗尽氧气而亡！",
+  "death.attack.foundation.thermal": "%1$s体温失控！",
+  "hud.foundation.invalid_thermal": "热保护无效！",
+  "hud.foundation.oxygen_invalid": "氧气装置失效！",
+  "hud.foundation.warning": "警报！",
+  "message.foundation.shield_broken": "防护罩已经损毁了！"
 }

@@ -1,11 +1,11 @@
 {
-  "block.bisquitspace.titan_grunt": "土卫六地表岩石",
-  "block.bisquitspace.titan_subgrunt": "土卫六地底岩石",
-  "block.bisquitspace.titan_stone": "土卫六石头",
-  "block.bisquitspace.titan_sapphire_ore": "土卫六蓝月宝石矿石",
-  "block.bisquitspace.titan_emerald_ore": "土卫六绿宝石矿石",
-  "block.bisquitspace.titan_lapis_ore": "土卫六青金石矿石",
-  "block.bisquitspace.titan_coal_ore": "土卫六煤矿石",
-  "block.bisquitspace.titan_diamond_ore": "土卫六钻石矿石",
-  "block.bisquitspace.titan_redstone_ore": "土卫六红石矿石"
+  "block.foundation.titan_grunt": "土卫六地表岩石",
+  "block.foundation.titan_subgrunt": "土卫六地底岩石",
+  "block.foundation.titan_stone": "土卫六石头",
+  "block.foundation.titan_sapphire_ore": "土卫六蓝月宝石矿石",
+  "block.foundation.titan_emerald_ore": "土卫六绿宝石矿石",
+  "block.foundation.titan_lapis_ore": "土卫六青金石矿石",
+  "block.foundation.titan_coal_ore": "土卫六煤矿石",
+  "block.foundation.titan_diamond_ore": "土卫六钻石矿石",
+  "block.foundation.titan_redstone_ore": "土卫六红石矿石"
 }

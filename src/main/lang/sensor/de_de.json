@@ -1,6 +1,6 @@
 {
-  "gui.bisquitspace.sensor.advanced": "Fortgeschrittener Modus",
-  "gui.bisquitspace.sensor.advanced_off": "AUS",
-  "gui.bisquitspace.sensor.advanced_on": "AN",
-  "key.bisquitspace.sensor_toggle": "Stelle Sensorbrillen-Modus"
+  "gui.foundation.sensor.advanced": "Fortgeschrittener Modus",
+  "gui.foundation.sensor.advanced_off": "AUS",
+  "gui.foundation.sensor.advanced_on": "AN",
+  "key.foundation.sensor_toggle": "Stelle Sensorbrillen-Modus"
 }

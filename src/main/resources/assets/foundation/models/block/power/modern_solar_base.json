@@ -1,0 +1,18 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/modern_solarpanel.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "shade_quads": true,
+  "visibility": {
+    "base": true,
+    "panels": false,
+    "solar_cell_panels": false,
+    "solar_cell.001_panels": false,
+    "solar_cell.002_panels": false,
+    "solar_cell.003_panels": false
+  },
+  "textures": {
+    "particle": "foundation:model/modern_solarpanel"
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.mercury_surface": "水星地表岩石",
-  "block.bisquitspace.mercury_subsurface": "水星地底岩石",
-  "block.bisquitspace.mercury_stone": "水星石頭",
-  "block.bisquitspace.mercury_iron_ore": "鐵礦",
-  "block.bisquitspace.mercury_nickel_ore": "鎳礦",
-  "block.bisquitspace.mercury_magnesium_ore": "鎂礦"
+  "block.foundation.mercury_surface": "水星地表岩石",
+  "block.foundation.mercury_subsurface": "水星地底岩石",
+  "block.foundation.mercury_stone": "水星石頭",
+  "block.foundation.mercury_iron_ore": "鐵礦",
+  "block.foundation.mercury_nickel_ore": "鎳礦",
+  "block.foundation.mercury_magnesium_ore": "鎂礦"
 }

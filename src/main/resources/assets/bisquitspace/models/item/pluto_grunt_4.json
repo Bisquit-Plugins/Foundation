@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:block/pluto_grunt_4",
-  "textures": {
-    "all": "bisquitspace:block/solarsystem/pluto/pluto_grunt_4"
-  }
-}

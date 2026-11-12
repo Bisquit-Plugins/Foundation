@@ -1,0 +1,19 @@
+{
+  "type": "foundation:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/magnesium"
+    },
+    {
+      "item": "foundation:compressed_sdhd120"
+    },
+    {
+      "item": "foundation:tier_3_heavy_duty_plate"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "foundation:heavy_duty_plate_tier_4",
+    "count": 1
+  }
+}

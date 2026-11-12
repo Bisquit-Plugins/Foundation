@@ -1,6 +1,6 @@
 {
-  "gui.bisquitspace.sensor.advanced": "Modo avanzado",
-  "gui.bisquitspace.sensor.advanced_off": "OFF",
-  "gui.bisquitspace.sensor.advanced_on": "ON",
-  "key.bisquitspace.sensor_toggle": "Modo gafas con sensores"
+  "gui.foundation.sensor.advanced": "Modo avanzado",
+  "gui.foundation.sensor.advanced_off": "OFF",
+  "gui.foundation.sensor.advanced_on": "ON",
+  "key.foundation.sensor_toggle": "Modo gafas con sensores"
 }

@@ -1,15 +1,15 @@
 {
-  "tool.bisquitspace.checklist.craft_grapple_hook.key": "สร้างตะขอเกี่ยว",
-  "tool.bisquitspace.checklist.create_grapple.key": "สร้างตะขอเกี่ยว",
-  "tool.bisquitspace.checklist.equip_oxygen_suit.key": "สวมชุดออกซิเจน",
-  "tool.bisquitspace.checklist.equip_parachute.key": "ใส่ร่มชูชีพ",
-  "tool.bisquitspace.checklist.equip_shield_controller.key": "ใส่เครื่องสร้างเกราะพลัง",
-  "tool.bisquitspace.checklist.thermal_padding.key": "ใส่เกราะกันความร้อน",
-  "tool.bisquitspace.checklist.thermal_padding_t2.key": "ใส่เกราะกันความร้อน เทียร์ 2",
-  "tool.bisquitspace.gui.frequency_module.desc.0": "สามารถรับเสียง คลื่น",
-  "tool.bisquitspace.gui.frequency_module.desc.1": "และสัญญาณทางไกลได้",
-  "tool.bisquitspace.gui.infinite_item.desc": "ไม่จำกัด",
-  "tool.bisquitspace.gui.message.low_energy_output.name": "ส่งออกพลังงานต่ำ",
-  "tool.bisquitspace.gui.tracking.message": "การติดตามทำงานแล้ว คลิกขวาที่เทเลเมตรี เพื่อเชื่อมต่อลิงค์",
-  "tool.bisquitspace.item.volcanic_pickaxe.description": "ขุดในระยะ 3x3 ในทิศทางที่หันหน้าไป"
+  "tool.foundation.checklist.craft_grapple_hook.key": "สร้างตะขอเกี่ยว",
+  "tool.foundation.checklist.create_grapple.key": "สร้างตะขอเกี่ยว",
+  "tool.foundation.checklist.equip_oxygen_suit.key": "สวมชุดออกซิเจน",
+  "tool.foundation.checklist.equip_parachute.key": "ใส่ร่มชูชีพ",
+  "tool.foundation.checklist.equip_shield_controller.key": "ใส่เครื่องสร้างเกราะพลัง",
+  "tool.foundation.checklist.thermal_padding.key": "ใส่เกราะกันความร้อน",
+  "tool.foundation.checklist.thermal_padding_t2.key": "ใส่เกราะกันความร้อน เทียร์ 2",
+  "tool.foundation.gui.frequency_module.desc.0": "สามารถรับเสียง คลื่น",
+  "tool.foundation.gui.frequency_module.desc.1": "และสัญญาณทางไกลได้",
+  "tool.foundation.gui.infinite_item.desc": "ไม่จำกัด",
+  "tool.foundation.gui.message.low_energy_output.name": "ส่งออกพลังงานต่ำ",
+  "tool.foundation.gui.tracking.message": "การติดตามทำงานแล้ว คลิกขวาที่เทเลเมตรี เพื่อเชื่อมต่อลิงค์",
+  "tool.foundation.item.volcanic_pickaxe.description": "ขุดในระยะ 3x3 ในทิศทางที่หันหน้าไป"
 }

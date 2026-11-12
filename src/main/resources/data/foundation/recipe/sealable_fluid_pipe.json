@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:sealable_fluid_pipe",
+    "count": 1
+  },
+  "pattern": [
+    "XYX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:tin_decoration_block_2"
+    },
+    "Y": {
+      "item": "foundation:fluid_pipe"
+    }
+  }
+}

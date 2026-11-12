@@ -1,0 +1,25 @@
+{
+  "type": "foundation:compressing_shapeless",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/tin"
+      },
+      {
+        "item": "foundation:tin_ingot"
+      }
+    ],
+    [
+      {
+        "tag": "c:ingots/tin"
+      },
+      {
+        "item": "foundation:tin_ingot"
+      }
+    ]
+  ],
+  "result": {
+    "id": "foundation:compressed_tin",
+    "count": 1
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "entity.bisquitspace.alien_villager": "Alien Villager",
-  "entity.bisquitspace.slimeling": "Slimeling ##NEEDS TRANSLATE##",
+  "entity.foundation.alien_villager": "Alien Villager",
+  "entity.foundation.slimeling": "Slimeling ##NEEDS TRANSLATE##",
   "gui.message.breed.name": "Breed ##NEEDS TRANSLATE##",
   "gui.message.grow.name": "Grow ##NEEDS TRANSLATE##",
   "gui.message.heal.name": "Heal ##NEEDS TRANSLATE##",

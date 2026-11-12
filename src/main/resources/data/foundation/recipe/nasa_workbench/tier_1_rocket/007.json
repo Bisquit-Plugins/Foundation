@@ -1,0 +1,61 @@
+{
+  "type": "foundation:nasa_workbench",
+  "page": "foundation:tier_1_rocket",
+  "ingredients": {
+    "1": {
+      "item": "foundation:nose_cone"
+    },
+    "2": {
+      "item": "foundation:heavy_plating"
+    },
+    "3": {
+      "item": "foundation:heavy_plating"
+    },
+    "4": {
+      "item": "foundation:heavy_plating"
+    },
+    "5": {
+      "item": "foundation:heavy_plating"
+    },
+    "6": {
+      "item": "foundation:heavy_plating"
+    },
+    "7": {
+      "item": "foundation:heavy_plating"
+    },
+    "8": {
+      "item": "foundation:heavy_plating"
+    },
+    "9": {
+      "item": "foundation:heavy_plating"
+    },
+    "10": {
+      "item": "foundation:rocket_fins"
+    },
+    "11": {
+      "item": "foundation:rocket_fins"
+    },
+    "12": {
+      "item": "foundation:tier_1_rocket_engine"
+    },
+    "13": {
+      "item": "foundation:rocket_fins"
+    },
+    "14": {
+      "item": "foundation:rocket_fins"
+    },
+    "15": {
+      "tag": "c:chests/wooden"
+    },
+    "16": {
+      "tag": "c:chests/wooden"
+    },
+    "17": {
+      "tag": "c:chests/wooden"
+    }
+  },
+  "result": {
+    "id": "foundation:tier_1_rocket_54_cargo",
+    "count": 1
+  }
+}

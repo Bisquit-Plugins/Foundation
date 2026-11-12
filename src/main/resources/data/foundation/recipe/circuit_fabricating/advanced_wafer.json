@@ -1,0 +1,24 @@
+{
+  "type": "foundation:circuit_fabricating",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "tag": "foundation:item_silicon"
+    },
+    {
+      "tag": "foundation:item_silicon"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:repeater"
+    }
+  ],
+  "result": {
+    "id": "foundation:advanced_wafer",
+    "count": 1
+  }
+}

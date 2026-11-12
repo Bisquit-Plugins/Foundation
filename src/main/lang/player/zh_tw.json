@@ -1,7 +1,7 @@
 {
-  "container.bisquitspace.player_gear": "太空裝備",
-  "key.bisquitspace.player_gear": "開啟太空裝備欄",
-  "key.categories.bisquitspace": "Bisquit Space",
-  "tab.bisquitspace.inventory": "物品欄",
-  "tab.bisquitspace.player_gear": "太空裝備"
+  "container.foundation.player_gear": "太空裝備",
+  "key.foundation.player_gear": "開啟太空裝備欄",
+  "key.categories.foundation": "Foundation",
+  "tab.foundation.inventory": "物品欄",
+  "tab.foundation.player_gear": "太空裝備"
 }

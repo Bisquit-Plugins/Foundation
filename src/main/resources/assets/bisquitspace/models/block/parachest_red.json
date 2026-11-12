@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:block/gc/parachest",
-  "textures": {
-    "chute": "bisquitspace:model/parachute/red"
-  }
-}

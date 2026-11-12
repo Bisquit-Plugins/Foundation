@@ -1,0 +1,12 @@
+{
+  "type": "foundation:compressing_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:coal_block"
+    }
+  ],
+  "result": {
+    "id": "foundation:compressed_coal",
+    "count": 1
+  }
+}

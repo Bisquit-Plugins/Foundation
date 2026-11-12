@@ -1,4 +1,4 @@
 {
-  "gui.chest.warning.wrongkey": "dungeon.bisquitspace.wrong_key",
-  "container.treasurechest.name": "container.bisquitspace.treasure_chest"
+  "gui.chest.warning.wrongkey": "dungeon.foundation.wrong_key",
+  "container.treasurechest.name": "container.foundation.treasure_chest"
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "bisquitspace:block/gc/fluid_pipe_nesd",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "particle": "bisquitspace:block/pipe_oxygen_yellow",
-    "pipeTex": "bisquitspace:block/pipe_oxygen_yellow"
-  }
-}

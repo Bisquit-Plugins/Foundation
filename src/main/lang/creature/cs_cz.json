@@ -1,6 +1,6 @@
 {
-  "entity.bisquitspace.alien_villager": "Mimozemšťan",
-  "entity.bisquitspace.slimeling": "Slizoun",
+  "entity.foundation.alien_villager": "Mimozemšťan",
+  "entity.foundation.slimeling": "Slizoun",
   "gui.message.breed.name": "Rodit",
   "gui.message.grow.name": "Růst",
   "gui.message.heal.name": "Léčit",

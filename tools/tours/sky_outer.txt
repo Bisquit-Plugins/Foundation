@@ -7,8 +7,8 @@ wait 40
 close
 chat clear
 server weather clear
-server execute in bisquitspace:enceladus run tp @s 8 200 8 0 0
-arrive bisquitspace:enceladus
+server execute in foundation:enceladus run tp @s 8 200 8 0 0
+arrive foundation:enceladus
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -47,8 +47,8 @@ look 0 10
 wait 5
 shot sky_enceladus_high_out
 server weather clear
-server execute in bisquitspace:titan run tp @s 8 200 8 0 0
-arrive bisquitspace:titan
+server execute in foundation:titan run tp @s 8 200 8 0 0
+arrive foundation:titan
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -81,8 +81,8 @@ look 0 10
 wait 5
 shot sky_titan_high_out
 server weather clear
-server execute in bisquitspace:miranda run tp @s 8 200 8 0 0
-arrive bisquitspace:miranda
+server execute in foundation:miranda run tp @s 8 200 8 0 0
+arrive foundation:miranda
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -118,8 +118,8 @@ look 0 10
 wait 5
 shot sky_miranda_high_out
 server weather clear
-server execute in bisquitspace:triton run tp @s 8 200 8 0 0
-arrive bisquitspace:triton
+server execute in foundation:triton run tp @s 8 200 8 0 0
+arrive foundation:triton
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -152,8 +152,8 @@ look 0 10
 wait 5
 shot sky_triton_high_out
 server weather clear
-server execute in bisquitspace:pluto run tp @s 8 200 8 0 0
-arrive bisquitspace:pluto
+server execute in foundation:pluto run tp @s 8 200 8 0 0
+arrive foundation:pluto
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -186,8 +186,8 @@ look 0 10
 wait 5
 shot sky_pluto_high_out
 server weather clear
-server execute in bisquitspace:haumea run tp @s 8 200 8 0 0
-arrive bisquitspace:haumea
+server execute in foundation:haumea run tp @s 8 200 8 0 0
+arrive foundation:haumea
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -220,8 +220,8 @@ look 0 10
 wait 5
 shot sky_haumea_high_out
 server weather clear
-server execute in bisquitspace:kuiper_belt run tp @s 8 200 8 0 0
-arrive bisquitspace:kuiper_belt
+server execute in foundation:kuiper_belt run tp @s 8 200 8 0 0
+arrive foundation:kuiper_belt
 settle 300
 fly
 daytime 0

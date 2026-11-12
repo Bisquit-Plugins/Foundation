@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "foundation:block/gc/landing_pad_model"
+    },
+    "part=1": { "model": "foundation:block/vehicle/buggy_fueling_pad_1" },
+    "part=2": { "model": "foundation:block/vehicle/buggy_fueling_pad_2" },
+    "part=3": { "model": "foundation:block/vehicle/buggy_fueling_pad_3" },
+    "part=4": { "model": "foundation:block/vehicle/buggy_fueling_pad_4" },
+    "part=5": { "model": "foundation:block/vehicle/buggy_fueling_pad_5" },
+    "part=6": { "model": "foundation:block/vehicle/buggy_fueling_pad_6" },
+    "part=7": { "model": "foundation:block/vehicle/buggy_fueling_pad_7" },
+    "part=8": { "model": "foundation:block/vehicle/buggy_fueling_pad_8" },
+    "part=9": { "model": "foundation:block/vehicle/buggy_fueling_pad_9" }
+  }
+}

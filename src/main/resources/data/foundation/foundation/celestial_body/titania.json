@@ -1,0 +1,12 @@
+{
+  "kind": "moon",
+  "parent": "foundation:uranus",
+  "orbit": {
+    "distance": 25.0,
+    "period": 180.0,
+    "phase": 0.7854
+  },
+  "size": 0.0017,
+  "icon": "foundation:textures/gui/celestialbodies/sol/moons/titania.png",
+  "ring_color": "#0066E6"
+}

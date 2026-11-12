@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:modern_machine_frame",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "WVW",
+    "XYX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/magnesium"
+    },
+    "Y": {
+      "item": "foundation:wafer_modern"
+    },
+    "W": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "V": {
+      "item": "foundation:advanced_machine_frame"
+    }
+  }
+}

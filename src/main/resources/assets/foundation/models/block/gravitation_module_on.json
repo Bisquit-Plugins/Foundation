@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/gravitation_module",
+  "textures": {
+    "top": "foundation:block/overworld/gravitation_module_top_on"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "parent": "foundation:item/fluid/liquid_nitrogen_canister_0",
+  "overrides": [
+    {
+      "predicate": {
+        "foundation:fill": 0.001
+      },
+      "model": "foundation:item/fluid/liquid_nitrogen_canister_1"
+    },
+    {
+      "predicate": {
+        "foundation:fill": 0.167
+      },
+      "model": "foundation:item/fluid/liquid_nitrogen_canister_2"
+    },
+    {
+      "predicate": {
+        "foundation:fill": 0.334
+      },
+      "model": "foundation:item/fluid/liquid_nitrogen_canister_3"
+    },
+    {
+      "predicate": {
+        "foundation:fill": 0.501
+      },
+      "model": "foundation:item/fluid/liquid_nitrogen_canister_4"
+    },
+    {
+      "predicate": {
+        "foundation:fill": 0.668
+      },
+      "model": "foundation:item/fluid/liquid_nitrogen_canister_5"
+    },
+    {
+      "predicate": {
+        "foundation:fill": 0.835
+      },
+      "model": "foundation:item/fluid/liquid_nitrogen_canister_6"
+    }
+  ]
+}

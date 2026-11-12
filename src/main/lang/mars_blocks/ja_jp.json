@@ -1,14 +1,14 @@
 {
-  "block.bisquitspace.mars_cavernous_vine": "洞窟のツタ",
-  "block.bisquitspace.mars_creeper_egg": "クリーパーの卵",
-  "block.bisquitspace.tier_2_treasure_chest": "レベル2 宝箱",
-  "block.bisquitspace.red_slimeling_egg": "赤いスライムリングの卵",
-  "block.bisquitspace.blue_slimeling_egg": "青いスライムリングの卵",
-  "block.bisquitspace.yellow_slimeling_egg": "黄色いスライムリングの卵",
-  "block.bisquitspace.terraformer": "テラフォーマー",
-  "block.bisquitspace.cryogenic_chamber": "低温室",
-  "block.bisquitspace.launch_controller": "打ち上げコントローラ",
-  "block.bisquitspace.gas_liquefier": "ガス液化装置",
-  "block.bisquitspace.methane_synthesizer": "メタン合成器",
-  "block.bisquitspace.water_electrolyzer": "水電気分解装置"
+  "block.foundation.mars_cavernous_vine": "洞窟のツタ",
+  "block.foundation.mars_creeper_egg": "クリーパーの卵",
+  "block.foundation.tier_2_treasure_chest": "レベル2 宝箱",
+  "block.foundation.red_slimeling_egg": "赤いスライムリングの卵",
+  "block.foundation.blue_slimeling_egg": "青いスライムリングの卵",
+  "block.foundation.yellow_slimeling_egg": "黄色いスライムリングの卵",
+  "block.foundation.terraformer": "テラフォーマー",
+  "block.foundation.cryogenic_chamber": "低温室",
+  "block.foundation.launch_controller": "打ち上げコントローラ",
+  "block.foundation.gas_liquefier": "ガス液化装置",
+  "block.foundation.methane_synthesizer": "メタン合成器",
+  "block.foundation.water_electrolyzer": "水電気分解装置"
 }

@@ -1,0 +1,35 @@
+{
+  "shape": {
+    "type": "galacticraft",
+    "mid_height": 80,
+    "height": 20,
+    "small_features": 1,
+    "mountains": 0,
+    "valleys": 0
+  },
+  "biomes": [
+    {
+      "biome": "foundation:ceres",
+      "top": "foundation:ceres_grunt",
+      "filler": "foundation:ceres_subgrunt",
+      "stone": "foundation:ceres_subgrunt",
+      "base_height": 1.0,
+      "height_variation": 0.5
+    }
+  ],
+  "sea_level": 80,
+  "craters": {
+    "probability": 300
+  },
+  "caves": [
+    {
+      "carve": [
+        "foundation:ceres_subgrunt"
+      ],
+      "surface": [
+        "foundation:ceres_grunt"
+      ]
+    }
+  ],
+  "ice_layer": "minecraft:packed_ice"
+}

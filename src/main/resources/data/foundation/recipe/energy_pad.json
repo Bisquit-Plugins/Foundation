@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:energy_pad",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "VCV",
+    "ZWZ"
+  ],
+  "key": {
+    "W": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "Z": {
+      "item": "foundation:compressed_desh"
+    },
+    "C": {
+      "item": "foundation:wafer_modern"
+    },
+    "X": {
+      "item": "foundation:futuristic_glass"
+    },
+    "Y": {
+      "item": "foundation:hydraulic_platform"
+    },
+    "V": {
+      "item": "minecraft:redstone"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "foundation:barnarda_c1",
+  "generator": {
+    "type": "foundation:world_engine",
+    "planet": "foundation:barnarda_c1"
+  }
+}

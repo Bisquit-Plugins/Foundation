@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "Ne mogu pronaći svemirsku postaju za svoje korisničko ime, morate putovati prije!",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "Nemogu prepoznati ime svemirske postaje ID# - postoji li? Upotreba: %s",
-  "commands.bisquitspace.ssuninvite.no_player": "Ne mogu pronaći igrača s korisničkim imenom %s na popisu postaja!",
-  "gui.bisquitspace.station.add_success": "Uspješno dodao %s na listu!",
-  "gui.bisquitspace.station.added": "Dodan si u %s Svemirsku stanicu!",
-  "gui.bisquitspace.station.allow_all_false": "Tvoje svemirske stanice više nisu otvorene za sve igrače!",
-  "gui.bisquitspace.station.allow_all_true": "Tvoje svemirske stanice sada su otvorene za sve igrače(Upiši /ssinvite -all da isključiš.)",
-  "gui.bisquitspace.station.change_success": "Vlasnik svemirske stanice promjenjen iz %s na novog vlasnika %s.",
-  "gui.bisquitspace.station.remove_success": "Uspješno obrisan %s iz liste!"
+  "commands.foundation.ssinvite.not_found": "Ne mogu pronaći svemirsku postaju za svoje korisničko ime, morate putovati prije!",
+  "commands.foundation.ssnewowner.wrong_usage": "Nemogu prepoznati ime svemirske postaje ID# - postoji li? Upotreba: %s",
+  "commands.foundation.ssuninvite.no_player": "Ne mogu pronaći igrača s korisničkim imenom %s na popisu postaja!",
+  "gui.foundation.station.add_success": "Uspješno dodao %s na listu!",
+  "gui.foundation.station.added": "Dodan si u %s Svemirsku stanicu!",
+  "gui.foundation.station.allow_all_false": "Tvoje svemirske stanice više nisu otvorene za sve igrače!",
+  "gui.foundation.station.allow_all_true": "Tvoje svemirske stanice sada su otvorene za sve igrače(Upiši /ssinvite -all da isključiš.)",
+  "gui.foundation.station.change_success": "Vlasnik svemirske stanice promjenjen iz %s na novog vlasnika %s.",
+  "gui.foundation.station.remove_success": "Uspješno obrisan %s iz liste!"
 }

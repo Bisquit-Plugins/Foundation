@@ -1,7 +1,7 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s ขาดออกซิเจน!",
-  "death.attack.bisquitspace.thermal": "%1$s ลืมใส่เกราะกันความร้อน",
-  "hud.bisquitspace.invalid_thermal": "ไม่มีเกราะกันความร้อน!",
-  "hud.bisquitspace.oxygen_invalid": "การติดตั้งออกซิเจนผิดพลาด!",
-  "hud.bisquitspace.warning": "คำเตือน!"
+  "death.attack.foundation.oxygen_suffocation": "%1$s ขาดออกซิเจน!",
+  "death.attack.foundation.thermal": "%1$s ลืมใส่เกราะกันความร้อน",
+  "hud.foundation.invalid_thermal": "ไม่มีเกราะกันความร้อน!",
+  "hud.foundation.oxygen_invalid": "การติดตั้งออกซิเจนผิดพลาด!",
+  "hud.foundation.warning": "คำเตือน!"
 }

@@ -1,5 +1,5 @@
 {
-  "config.bisquitspace.client.disableAmbientLightning": "Отключить молнии на Венере",
-  "config.bisquitspace.client.disableVehicleCameraChanges": "Vivecraft: Отключить масштаб и вид от третьего лица",
-  "config.bisquitspace.client.moreStars": "Показывать больше звёзд"
+  "config.foundation.client.disableAmbientLightning": "Отключить молнии на Венере",
+  "config.foundation.client.disableVehicleCameraChanges": "Vivecraft: Отключить масштаб и вид от третьего лица",
+  "config.foundation.client.moreStars": "Показывать больше звёзд"
 }

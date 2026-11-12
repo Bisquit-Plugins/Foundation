@@ -1,0 +1,11 @@
+{
+  "type": "foundation:ganymede",
+  "generator": {
+    "type": "foundation:surface_terrain",
+    "terrain": "foundation:ganymede",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "foundation:ganymede"
+    }
+  }
+}

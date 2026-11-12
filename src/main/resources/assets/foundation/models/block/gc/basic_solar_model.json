@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine",
+    "up": "foundation:block/solar_basic_0",
+    "north": "foundation:block/machine_output",
+    "east": "foundation:block/solar_basic_1",
+    "south": "foundation:block/solar_basic_1",
+    "west": "foundation:block/solar_basic_1"
+  }
+}

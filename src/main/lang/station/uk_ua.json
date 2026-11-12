@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "Не вдалося знайти космічну станцію на ваше ім'я, спочатку ви повинні злітати туди!",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "ID космічної станції не був розпізнаний. Вона взагалі існує? Використання: %s",
-  "commands.bisquitspace.ssuninvite.no_player": "Не вдалося знайти гравця з ім'ям %s в списку вашої космічної станції!",
-  "gui.bisquitspace.station.add_success": "%s успішно доданий в список космічної станції!",
-  "gui.bisquitspace.station.added": "Ви були додані на космічну станцію гравця %s!",
-  "gui.bisquitspace.station.allow_all_false": "Ваші космічні станції більше не відкриті для всіх гравців.",
-  "gui.bisquitspace.station.allow_all_true": "Ваші космічні станції тепер відкриті для всіх гравців. (Використовуйте / ssinvite -all, щоб скасувати це.)",
-  "gui.bisquitspace.station.change_success": "Власник космічної станції був змінений з %s на %s.",
-  "gui.bisquitspace.station.remove_success": "%s успішно прибраний зі списку космічної станції!"
+  "commands.foundation.ssinvite.not_found": "Не вдалося знайти космічну станцію на ваше ім'я, спочатку ви повинні злітати туди!",
+  "commands.foundation.ssnewowner.wrong_usage": "ID космічної станції не був розпізнаний. Вона взагалі існує? Використання: %s",
+  "commands.foundation.ssuninvite.no_player": "Не вдалося знайти гравця з ім'ям %s в списку вашої космічної станції!",
+  "gui.foundation.station.add_success": "%s успішно доданий в список космічної станції!",
+  "gui.foundation.station.added": "Ви були додані на космічну станцію гравця %s!",
+  "gui.foundation.station.allow_all_false": "Ваші космічні станції більше не відкриті для всіх гравців.",
+  "gui.foundation.station.allow_all_true": "Ваші космічні станції тепер відкриті для всіх гравців. (Використовуйте / ssinvite -all, щоб скасувати це.)",
+  "gui.foundation.station.change_success": "Власник космічної станції був змінений з %s на %s.",
+  "gui.foundation.station.remove_success": "%s успішно прибраний зі списку космічної станції!"
 }

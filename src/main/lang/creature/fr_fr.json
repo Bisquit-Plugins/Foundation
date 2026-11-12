@@ -1,7 +1,7 @@
 {
-  "entity.bisquitspace.alien_villager": "Villageois alien",
-  "entity.bisquitspace.astro_wolf": "Astro Loup",
-  "entity.bisquitspace.slimeling": "Vaseux",
+  "entity.foundation.alien_villager": "Villageois alien",
+  "entity.foundation.astro_wolf": "Astro Loup",
+  "entity.foundation.slimeling": "Vaseux",
   "gui.message.breed.name": "Nourir",
   "gui.message.grow.name": "Grandir",
   "gui.message.heal.name": "Soigner",

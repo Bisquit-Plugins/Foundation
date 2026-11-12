@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "foundation:block/gc/ore_sapphire_moon_model"
+    }
+  }
+}

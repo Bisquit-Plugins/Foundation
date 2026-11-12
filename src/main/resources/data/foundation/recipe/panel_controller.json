@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:panel_controller",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "ZCV",
+    "NBN"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/titanium"
+    },
+    "B": {
+      "item": "foundation:dolomite_crystal"
+    },
+    "C": {
+      "item": "foundation:modern_machine_frame"
+    },
+    "N": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "Z": {
+      "item": "foundation:wafer_modern"
+    },
+    "V": {
+      "item": "foundation:display_screen"
+    }
+  }
+}

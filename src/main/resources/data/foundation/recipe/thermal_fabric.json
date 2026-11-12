@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:thermal_fabric",
+    "count": 1
+  },
+  "pattern": [
+    "   ",
+    "XYX",
+    "   "
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:thermal_cloth"
+    },
+    "Y": {
+      "item": "foundation:desh_ingot"
+    }
+  }
+}

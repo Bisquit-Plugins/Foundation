@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:oxygen_compressor",
+    "count": 1
+  },
+  "pattern": [
+    "XWX",
+    "WZW",
+    "XYX"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:plates/aluminum"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "tag": "c:plates/bronze"
+    },
+    "Z": {
+      "item": "foundation:oxygen_concentrator"
+    }
+  }
+}

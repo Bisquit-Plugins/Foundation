@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "foundation:block/gc/moon_dungeon_brick_model"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/gc/air_lock_seal_model",
+  "textures": {
+    "all": "foundation:block/air_lock_seal"
+  }
+}

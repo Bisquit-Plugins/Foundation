@@ -1,6 +1,6 @@
 {
-  "boss.bisquitspace.room_abandoned": "Boss se opet stvorio, nemoj izaći iz sobe inače će nestati! Opet uđi da ga stvoriš.",
-  "entity.bisquitspace.evolved_creeper_boss": "Evoulirani Boss Kripera",
-  "entity.bisquitspace.evolved_skeleton_boss": "Evoulirani Kralj Kostura",
-  "entity.bisquitspace.tnt_projectile": "Projektilni TNT"
+  "boss.foundation.room_abandoned": "Boss se opet stvorio, nemoj izaći iz sobe inače će nestati! Opet uđi da ga stvoriš.",
+  "entity.foundation.evolved_creeper_boss": "Evoulirani Boss Kripera",
+  "entity.foundation.evolved_skeleton_boss": "Evoulirani Kralj Kostura",
+  "entity.foundation.tnt_projectile": "Projektilni TNT"
 }

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "foundation:block/asteroids/asteroid_rock_0_model"
+      },
+      {
+        "model": "foundation:block/asteroids/asteroid_rock_0_model",
+        "y": 90
+      },
+      {
+        "model": "foundation:block/asteroids/asteroid_rock_0_model",
+        "y": 180
+      },
+      {
+        "model": "foundation:block/asteroids/asteroid_rock_0_model",
+        "y": 270
+      }
+    ]
+  }
+}

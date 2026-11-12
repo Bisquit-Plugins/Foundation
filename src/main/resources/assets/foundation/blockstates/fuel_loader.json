@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "foundation:block/fuel_loader"
+    },
+    "facing=east": {
+      "model": "foundation:block/fuel_loader",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "foundation:block/fuel_loader",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "foundation:block/fuel_loader",
+      "y": 180
+    }
+  }
+}

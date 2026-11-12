@@ -1,0 +1,16 @@
+{
+  "type": "foundation:recycling",
+  "ingredient": {
+    "item": "foundation:moon_rock"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "foundation:lunar_sapphire",
+        "count": 1
+      },
+      "chance": 5
+    }
+  ]
+}

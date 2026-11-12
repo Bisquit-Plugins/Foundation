@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:fuel_generator",
+    "count": 1
+  },
+  "pattern": [
+    "WYW",
+    "WZW",
+    "XXX"
+  ],
+  "key": {
+    "W": {
+      "item": "foundation:copper_canister"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "item": "minecraft:glass_pane"
+    },
+    "Z": {
+      "item": "foundation:coal_generator"
+    }
+  }
+}

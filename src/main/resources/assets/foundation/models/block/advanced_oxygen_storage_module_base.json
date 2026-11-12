@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/advanced/machine",
+    "down": "foundation:block/advanced/machine",
+    "up": "foundation:block/advanced/machine",
+    "east": "foundation:block/machine_oxygen_input_planets",
+    "west": "foundation:block/machine_oxygen_output_planets"
+  }
+}

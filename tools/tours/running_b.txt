@@ -5,29 +5,29 @@ server gamemode creative
 server gamerule doDaylightCycle false
 server gamerule doMobSpawning false
 server time set 6000
-server execute in bisquitspace:mars run forceload add 0 0 31 31
+server execute in foundation:mars run forceload add 0 0 31 31
 wait 10
-server execute in bisquitspace:mars run tp @s 8.5 202 0.5 0 15
-arrive bisquitspace:mars
+server execute in foundation:mars run tp @s 8.5 202 0.5 0 15
+arrive foundation:mars
 server fill 0 200 0 31 200 31 minecraft:smooth_stone
 server fill 0 201 0 31 215 31 minecraft:air
 settle
 wait 20
 close
 chat clear
-gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank
+gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:heavy_oxygen_tank
 
-server setblock 14 201 10 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"bisquitspace:oxygen",amount:4000}}
-server setblock 12 201 10 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"bisquitspace:oil",amount:4000}}
-server setblock 10 201 10 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"bisquitspace:oil",amount:8000}}
-server setblock 8 201 10 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"bisquitspace:oil",amount:12000}}
-server setblock 6 201 10 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"bisquitspace:fuel",amount:8000}}
-server setblock 4 201 10 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"minecraft:water",amount:10000}}
-server setblock 2 201 10 bisquitspace:fluid_tank[up=false,down=false]{Fluid:{id:"minecraft:lava",amount:6000}}
-server fill 2 201 6 14 201 6 bisquitspace:fluid_pipe[east=true,west=true]{Buffer:{id:"bisquitspace:fuel",amount:100}}
-server fill 2 201 4 14 201 4 bisquitspace:fluid_pipe[east=true,west=true]{Buffer:{id:"bisquitspace:oxygen",amount:100}}
-server fill 16 201 3 16 201 9 bisquitspace:walkway_pipe[north=true,south=true]{Buffer:{id:"minecraft:water",amount:100}}
-server fill 18 201 3 18 201 9 bisquitspace:fluid_pipe[north=true,south=true]
+server setblock 14 201 10 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"foundation:oxygen",amount:4000}}
+server setblock 12 201 10 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"foundation:oil",amount:4000}}
+server setblock 10 201 10 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"foundation:oil",amount:8000}}
+server setblock 8 201 10 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"foundation:oil",amount:12000}}
+server setblock 6 201 10 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"foundation:fuel",amount:8000}}
+server setblock 4 201 10 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"minecraft:water",amount:10000}}
+server setblock 2 201 10 foundation:fluid_tank[up=false,down=false]{Fluid:{id:"minecraft:lava",amount:6000}}
+server fill 2 201 6 14 201 6 foundation:fluid_pipe[east=true,west=true]{Buffer:{id:"foundation:fuel",amount:100}}
+server fill 2 201 4 14 201 4 foundation:fluid_pipe[east=true,west=true]{Buffer:{id:"foundation:oxygen",amount:100}}
+server fill 16 201 3 16 201 9 foundation:walkway_pipe[north=true,south=true]{Buffer:{id:"minecraft:water",amount:100}}
+server fill 18 201 3 18 201 9 foundation:fluid_pipe[north=true,south=true]
 wait 40
 server tp @s 8.5 203 1.5 0 30
 wait 10
@@ -39,14 +39,14 @@ server tp @s 15.5 203 1.5 30 35
 wait 5
 shot walkway
 server time set 18000
-server setblock 6 201 22 bisquitspace:arc_lamp[facing=down,powered=false]
+server setblock 6 201 22 foundation:arc_lamp[facing=down,powered=false]
 server fill 9 205 21 11 205 23 minecraft:stone
-server setblock 10 204 22 bisquitspace:arc_lamp[facing=up,powered=false]
-server setblock 14 201 22 bisquitspace:square_lighting_panel[facing=up,powered=false]
-server setblock 16 201 22 bisquitspace:spotlight_lighting_panel[facing=up,powered=false]
-server setblock 18 201 22 bisquitspace:linear_lighting_panel[facing=up,powered=false]
-server setblock 20 201 22 bisquitspace:dark_lighting_panel[facing=up,powered=false]
-server setblock 22 201 22 bisquitspace:dark_diagonal_lighting_panel[facing=up,powered=false]
+server setblock 10 204 22 foundation:arc_lamp[facing=up,powered=false]
+server setblock 14 201 22 foundation:square_lighting_panel[facing=up,powered=false]
+server setblock 16 201 22 foundation:spotlight_lighting_panel[facing=up,powered=false]
+server setblock 18 201 22 foundation:linear_lighting_panel[facing=up,powered=false]
+server setblock 20 201 22 foundation:dark_lighting_panel[facing=up,powered=false]
+server setblock 22 201 22 foundation:dark_diagonal_lighting_panel[facing=up,powered=false]
 server tp @s 12.5 203 14.5 0 20
 wait 60
 shot lamps_night

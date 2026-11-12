@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "foundation:block/gc/moon_dirt_moon_model"
+    }
+  }
+}

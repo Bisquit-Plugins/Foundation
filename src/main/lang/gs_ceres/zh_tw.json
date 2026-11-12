@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.ceres_grunt": "穀神星地表岩石",
-  "block.bisquitspace.ceres_subgrunt": "穀神星地底岩石",
-  "block.bisquitspace.ceres_dolomite_ore": "穀神星白雲石礦",
-  "block.bisquitspace.ceres_meteoriciron_ore": "穀神星隕鐵礦",
-  "block.bisquitspace.ceres_dungeon_top": "穀神星地牢天花板",
-  "block.bisquitspace.ceres_dungeon_floor": "穀神星地牢地板",
-  "block.bisquitspace.ceres_bricks": "穀神星地牢磚",
-  "block.bisquitspace.ceres_treasure_chest": "四階寶箱"
+  "block.foundation.ceres_grunt": "穀神星地表岩石",
+  "block.foundation.ceres_subgrunt": "穀神星地底岩石",
+  "block.foundation.ceres_dolomite_ore": "穀神星白雲石礦",
+  "block.foundation.ceres_meteoriciron_ore": "穀神星隕鐵礦",
+  "block.foundation.ceres_dungeon_top": "穀神星地牢天花板",
+  "block.foundation.ceres_dungeon_floor": "穀神星地牢地板",
+  "block.foundation.ceres_bricks": "穀神星地牢磚",
+  "block.foundation.ceres_treasure_chest": "四階寶箱"
 }

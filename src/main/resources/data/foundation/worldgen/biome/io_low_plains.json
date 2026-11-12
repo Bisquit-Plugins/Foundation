@@ -1,0 +1,45 @@
+{
+  "carvers": {},
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 0,
+    "sky_color": 0,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "features": [
+    [],
+    [
+      "foundation:io_lava_lake",
+      "foundation:io_sulfur_lake"
+    ],
+    [
+      "foundation:io_lava_vent",
+      "foundation:io_vapor_pool"
+    ],
+    [],
+    [],
+    [],
+    [
+      "foundation:io_copper_ore",
+      "foundation:io_sulfur_ore"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.5
+}

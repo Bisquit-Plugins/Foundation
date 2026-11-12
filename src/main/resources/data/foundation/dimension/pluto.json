@@ -1,0 +1,17 @@
+{
+  "type": "foundation:pluto",
+  "generator": {
+    "type": "foundation:surface_terrain",
+    "terrain": "foundation:pluto",
+    "biome_source": {
+      "type": "foundation:zoomed_biomes",
+      "biomes": [
+        "foundation:pluto",
+        "foundation:pluto_low_plains",
+        "foundation:pluto_low_hills",
+        "foundation:pluto_mid_plains"
+      ],
+      "zooms": 5
+    }
+  }
+}

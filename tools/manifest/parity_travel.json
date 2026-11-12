@@ -1,6 +1,6 @@
 [
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/LandingPad.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/LandingPad.kt",
     "old": [
       "BlockLandingPad",
       "BlockLandingPadFull",
@@ -13,7 +13,7 @@
     "notes": "Compared 3x3/5x5 assembly, 3/16 collision height, dock eligibility, teardown and fuel forwarding."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketData.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/RocketData.kt",
     "old": [
       "RenderTier1Rocket",
       "RenderTier2Rocket",
@@ -24,7 +24,7 @@
     "notes": "NeoForge model/particle registration and data-driven crash damage replace legacy registries."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketDestination.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/RocketDestination.kt",
     "old": [
       "EntityAutoRocket"
     ],
@@ -32,7 +32,7 @@
     "notes": "Controller frequency, pad position and dimension survive entity saves."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketEntity.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/RocketEntity.kt",
     "old": [
       "EntitySpaceshipBase",
       "EntityAutoRocket",
@@ -48,7 +48,7 @@
     "notes": "Loose cargo drops, 40-tick crewed landing cooldown, powered descent acceleration, missing-pad crash, collision eligibility, removal below the dimension floor, and manual cargo launch validation delay restored."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/RocketFeature.kt",
     "old": [
       "GalacticraftCore",
       "EntitySpaceshipBase",
@@ -58,7 +58,7 @@
     "notes": "NeoForge registrations and mount/damage events replace legacy entity/player hooks; entity remains protected during celestial selection."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketItem.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/RocketItem.kt",
     "old": [
       "ItemTier1Rocket",
       "ItemTier2Rocket",
@@ -71,7 +71,7 @@
     "notes": "Restored 45-degree placement yaw for tiers 3-6, placement refill of creative rockets, tier-6 ion gravity restriction, and pad/controller tooltips. Engine modules are handled outside this package."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketLeftAtmosphereEvent.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/RocketLeftAtmosphereEvent.kt",
     "old": [
       "EntityTieredRocket",
       "EntityCargoRocket"
@@ -80,7 +80,7 @@
     "notes": "Explicit server event connects rocket exit with selection and controlled transfer instead of legacy direct calls."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketMenu.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/RocketMenu.kt",
     "old": [
       "ContainerRocketInventory",
       "GuiCargoRocket"
@@ -89,7 +89,7 @@
     "notes": "Player inventory rows sit four pixels above the screen-height-derived positions; restored manual cargo launch handling."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketNetwork.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/RocketNetwork.kt",
     "old": [
       "PacketSimple",
       "PacketSimpleMars",
@@ -99,7 +99,7 @@
     "notes": "Server accepts ignition, inventory and steering only from a live mounted rider."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/RocketTier.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/RocketTier.kt",
     "old": [
       "EntityTier1Rocket",
       "EntityTier2Rocket",
@@ -113,7 +113,7 @@
     "notes": "Cargo rocket tier is Integer.MAX_VALUE and uses the standard pad. Checked tank capacities, countdowns, burn rates, dimensions and acceleration curves."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/client/RocketClient.kt",
     "old": [
       "KeyHandlerClient",
       "TickHandlerClient",
@@ -123,7 +123,7 @@
     "notes": "Launch/inventory keys, yaw/pitch increments, third-person controls and 15-block camera distance match."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketExhaust.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/client/RocketExhaust.kt",
     "old": [
       "EntityTier1Rocket",
       "EntityTier2Rocket",
@@ -136,7 +136,7 @@
     "notes": "Landing flames are absent because flying only tests LAUNCHED; cargo uses the tier-1 nine-particle pattern rather than four particles. Drawing changes are excluded from this task; fix rocket/client/RocketExhaust.kt."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketHud.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/client/RocketHud.kt",
     "old": [
       "OverlayRocket",
       "OverlayLaunchCountdown"
@@ -145,7 +145,7 @@
     "notes": "Modern GUI renderer replaces immediate-mode overlay drawing; altitude conversion and countdown scaling checked. Visual review is assigned separately."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketParticles.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/client/RocketParticles.kt",
     "old": [
       "ParticleLaunchFlame",
       "ParticleLaunchSmoke",
@@ -156,7 +156,7 @@
     "notes": "Flame/smoke lifetimes use vanilla defaults instead of legacy constructor formulas; fix rocket/client/RocketParticles.kt in the separate visual task."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketRenderer.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/client/RocketRenderer.kt",
     "old": [
       "RenderTier1Rocket",
       "RenderTier2Rocket",
@@ -170,7 +170,7 @@
     "notes": "OBJ baking/rendering pipeline replaces legacy GL calls; rendering edits excluded by task."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketScreen.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/client/RocketScreen.kt",
     "old": [
       "GuiRocketInventory",
       "GuiCargoRocket"
@@ -179,7 +179,7 @@
     "notes": "Restored cargo launch button, validation status text and close-before-ignition behavior. Existing drawing retained."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/rocket/client/RocketSound.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/rocket/client/RocketSound.kt",
     "old": [
       "SoundUpdaterRocket"
     ],
@@ -187,7 +187,7 @@
     "notes": "Landing sound is silent above y=1000 and fades back in during descent; countdown pitch now uses the tier-specific prelaunch wait."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/vehicle/BuggyFuelingPad.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/vehicle/BuggyFuelingPad.kt",
     "old": [
       "TileEntityBuggyFueler",
       "TileEntityBuggyFuelerSingle",
@@ -197,7 +197,7 @@
     "notes": "Breaking any assembled part now removes and drops the other eight pieces; old pad teardown did not leave placed singles."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/vehicle/GroundVehicle.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/vehicle/GroundVehicle.kt",
     "old": [
       "EntityBuggy",
       "EntityMarsRover"
@@ -206,7 +206,7 @@
     "notes": "Matched legacy rover pick/drop item, which is a buggy carrying BuggyFuel. Checked capacities 1000/3000, acceleration .2/.4, forward caps .5/.8, reverse damping, climbing, steering, damage and cargo saves."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/vehicle/VehicleFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/vehicle/VehicleFeature.kt",
     "old": [
       "GalacticraftCore",
       "SolarSystemBodies"
@@ -215,7 +215,7 @@
     "notes": "NeoForge entity, menu and capability registrations replace legacy registration APIs; same entity sizes and fire immunity."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/vehicle/VehicleFuelDock.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/vehicle/VehicleFuelDock.kt",
     "old": [
       "IFuelDock",
       "IDockable"
@@ -224,7 +224,7 @@
     "notes": "Typed adapter exposes the selected live parked vehicle tank instead of legacy tile interfaces."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/vehicle/VehicleItem.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/vehicle/VehicleItem.kt",
     "old": [
       "ItemBuggy",
       "ItemMarsRover"
@@ -233,7 +233,7 @@
     "notes": "Five-block liquid-inclusive ray, snow adjustment, centered placement, obstruction test, fuel restoration and creative consumption compared."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/vehicle/VehicleMenu.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/vehicle/VehicleMenu.kt",
     "old": [
       "ContainerBuggy"
     ],
@@ -241,7 +241,7 @@
     "notes": "0/18/36/54 cargo slots, player row/hotbar positions, eight-block use range and quick move routing match."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/vehicle/VehicleNetwork.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/vehicle/VehicleNetwork.kt",
     "old": [
       "PacketEntityUpdate",
       "PacketSimple"
@@ -250,7 +250,7 @@
     "notes": "Server-authoritative key input replaces legacy client-owned movement packets; mounted-driver validation preserves interaction rules."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/vehicle/client/VehicleClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/vehicle/client/VehicleClient.kt",
     "old": [
       "KeyHandlerClient",
       "EntityBuggy",
@@ -260,7 +260,7 @@
     "notes": "Control hints, inventory key, acceleration/turn keys and rover third-person camera compared."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/vehicle/client/VehicleObjModels.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/vehicle/client/VehicleObjModels.kt",
     "old": [
       "RenderBuggy",
       "RenderMarsRover"
@@ -269,7 +269,7 @@
     "notes": "NeoForge OBJ bake/cache replaces Forge OBJ state models; groups and textures compared."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/vehicle/client/VehicleRenderer.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/vehicle/client/VehicleRenderer.kt",
     "old": [
       "RenderBuggy",
       "RenderMarsRover"
@@ -278,7 +278,7 @@
     "notes": "Compared buggy .41 scale, seat-independent yaw/pitch, wheel/cargo groups, radar rotations and rover transforms; no drawing edits."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/vehicle/client/VehicleScreen.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/vehicle/client/VehicleScreen.kt",
     "old": [
       "GuiBuggy"
     ],
@@ -286,7 +286,7 @@
     "notes": "145+36*variant height, fuel gauge, inventory labels, thresholds and fuel tooltip match."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/logistics/AutomatedFlight.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/logistics/AutomatedFlight.kt",
     "old": [
       "EntityTieredRocket",
       "EntityCargoRocket",
@@ -296,7 +296,7 @@
     "notes": "Crewed interdimension controller routes now require an allowed celestial destination and sufficient rocket tier; cargo remains unrestricted as in legacy."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/logistics/CargoMachine.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/logistics/CargoMachine.kt",
     "old": [
       "TileEntityCargoLoader",
       "TileEntityCargoUnloader",
@@ -306,7 +306,7 @@
     "notes": "Transfers, 14 cargo slots, 15/9-tick timing and 45gJ draw match. Power-input-side item blocking and abandoned-base locked slot clicks need machine/MachineBlockEntity.kt and machine/MachineMenu.kt, which are outside scope. Added saved/synced cargo locks, blocked all menu interaction with locked slots 1-14, cleared locked cargo before break drops, and locked generated base loaders. Cargo automation exposes no slots on the power input side. Game tests cover reload, menu access, drops and sided automation. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/logistics/CargoVehicle.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/logistics/CargoVehicle.kt",
     "old": [
       "ICargoEntity",
       "TileEntityLandingPad",
@@ -316,7 +316,7 @@
     "notes": "Controller attachment now requires a same-height pad perimeter instead of accepting pads above/below; cargo adapters retain six-side discovery."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/logistics/ControllerDirectory.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/logistics/ControllerDirectory.kt",
     "old": [
       "TileEntityLaunchController",
       "EntityAutoRocket"
@@ -325,7 +325,7 @@
     "notes": "Loaded frequency conflicts invalidate both controllers across dimensions; persisted claims survive reload without loading target chunks."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/logistics/LaunchController.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/logistics/LaunchController.kt",
     "old": [
       "TileEntityLaunchController",
       "BlockMachineMars"
@@ -334,7 +334,7 @@
     "notes": "Owner name now persists and is assigned on placement; controller attachment is restricted to pad perimeter. Disabled controllers keep their chunk tickets, as legacy did."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/logistics/LogisticsFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/logistics/LogisticsFeature.kt",
     "old": [
       "ChunkLoadingCallback",
       "TileEntityLaunchController"
@@ -343,7 +343,7 @@
     "notes": "Restored disabled-controller chunk tickets on world reload."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/logistics/LogisticsMachines.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/logistics/LogisticsMachines.kt",
     "old": [
       "ContainerLaunchController",
       "ContainerCargoLoader",
@@ -353,7 +353,7 @@
     "notes": "Compared controller/loader slot positions and all eight automation conditions including 12/200/600/1200 tick delays."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/logistics/LogisticsNetwork.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/logistics/LogisticsNetwork.kt",
     "old": [
       "PacketSimpleMars"
     ],
@@ -361,7 +361,7 @@
     "notes": "Typed menu-bound payload replaces legacy discriminator packet; settings retain their original meaning."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/logistics/client/CargoScreen.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/logistics/client/CargoScreen.kt",
     "old": [
       "GuiCargoLoader"
     ],
@@ -369,7 +369,7 @@
     "notes": "Disable/load/unload labels, status selection, battery and cargo layout compared; no drawing changes."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/logistics/client/LaunchControllerScreen.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/logistics/client/LaunchControllerScreen.kt",
     "old": [
       "GuiLaunchController",
       "GuiLaunchControllerAdvanced"
@@ -378,7 +378,7 @@
     "notes": "Only the owner can edit controller widgets; destination remains visible to its owner while hidden from visitors."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/logistics/client/LogisticsClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/logistics/client/LogisticsClient.kt",
     "old": [
       "ClientProxyCore"
     ],
@@ -386,7 +386,7 @@
     "notes": "NeoForge screen registration replaces the proxy GUI handler."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/refining/FuelLoader.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/refining/FuelLoader.kt",
     "old": [
       "TileEntityFuelLoader"
     ],
@@ -394,7 +394,7 @@
     "notes": "Fuel loader is outside the owned packages. It scans docks every tick instead of every 100 and draws normal power based on current receiver readiness instead of loadedFuelLastTick; change refining/FuelLoader.kt. Confirmed the existing 100-tick cached dock scan and previous-tick loading power rule against TileEntityFuelLoader; added a game test covering initial scan delay and a receiver becoming full. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/AstroMiner.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/AstroMiner.kt",
     "old": [
       "EntityAstroMiner"
     ],
@@ -402,7 +402,7 @@
     "notes": "Restored more-than-ten-spills recall, continued mining after base loss, target queue reuse and Asteroids-only speed/shaft rules. Legacy writeEntityToNBT overwrites saved Items with an empty list, deleting cargo; retained safe persistence pending an explicit data-loss decision."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/AstroMinerItem.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/AstroMinerItem.kt",
     "old": [
       "ItemAstroMiner",
       "EntityAstroMiner"
@@ -411,7 +411,7 @@
     "notes": "Compared station rejection, loaded-base 15-tick wait, owner limit, creative exemption, dock clearance, energy and item consumption."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/MinerBase.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/MinerBase.kt",
     "old": [
       "TileEntityMinerBase"
     ],
@@ -419,7 +419,7 @@
     "notes": "Restricted asteroid target search to the Asteroids dimension; Kuiper uses the underground grid. Compared 72-slot hold, charge draw, linked UUID and target persistence."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/MinerBaseBlock.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/MinerBaseBlock.kt",
     "old": [
       "BlockMinerBase",
       "BlockMinerBaseFull",
@@ -430,7 +430,7 @@
     "notes": "Breaking the assembled base removes every part and drops eight singles, rather than leaving seven placed blocks."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/MinerFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/MinerFeature.kt",
     "old": [
       "AsteroidsModule",
       "ChunkLoadingCallback"
@@ -439,7 +439,7 @@
     "notes": "NeoForge entity, attachment and ticket registration replaces legacy global registration."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/MinerMachines.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/MinerMachines.kt",
     "old": [
       "ContainerAstroMinerDock",
       "TileEntityMinerBase"
@@ -448,7 +448,7 @@
     "notes": "Compared 72-slot 12-by-6 cargo layout, battery coordinates, player inventory and front-face exclusion."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/MinerOwners.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/MinerOwners.kt",
     "old": [
       "GCPlayerStats",
       "AsteroidsTickHandlerServer",
@@ -458,7 +458,7 @@
     "notes": "UUID attachment stores owner deployment records instead of legacy dimension-position lists and player count."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/MinerRules.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/MinerRules.kt",
     "old": [
       "EntityAstroMiner"
     ],
@@ -466,7 +466,7 @@
     "notes": "Compared immune blocks, lava return exception, plant and block-entity protection, silk-style drops and fallen meteor conversion."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/MinerTickets.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/MinerTickets.kt",
     "old": [
       "EntityAstroMiner",
       "ChunkLoadingCallback"
@@ -475,7 +475,7 @@
     "notes": "NeoForge entity tickets replace Forge tickets; tickets release while offline or stuck."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/client/MinerClient.kt",
     "old": [
       "EntityAstroMiner",
       "ClientProxyCore",
@@ -485,7 +485,7 @@
     "notes": "Client event registration and sound lifecycle replace entity-owned client proxy callbacks."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerBaseRenderer.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/client/MinerBaseRenderer.kt",
     "old": [
       "TileEntityMinerBaseRenderer"
     ],
@@ -493,7 +493,7 @@
     "notes": "Compared center translation, .05 scale, facing rotations and eight-block averaged light; drawing left unchanged."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerModels.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/client/MinerModels.kt",
     "old": [
       "RenderAstroMiner",
       "TileEntityMinerBaseRenderer"
@@ -502,7 +502,7 @@
     "notes": "NeoForge OBJ baking replaces legacy OBJState/GL model cache; drawing excluded."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerRenderer.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/client/MinerRenderer.kt",
     "old": [
       "RenderAstroMiner"
     ],
@@ -510,7 +510,7 @@
     "notes": "Compared .0495 scale, pitch quartering, laser geometry, 19-tick afterglow, scan constants and retraction; drawing left unchanged."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerScreen.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/client/MinerScreen.kt",
     "old": [
       "GuiAstroMinerDock",
       "ContainerAstroMinerDock"
@@ -519,7 +519,7 @@
     "notes": "Compared recall eligibility, status selection, coordinates, mined count and 256x221 layout."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/miner/client/MinerSound.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/miner/client/MinerSound.kt",
     "old": [
       "SoundUpdaterMiner"
     ],
@@ -527,7 +527,7 @@
     "notes": "Compared ambient loop, .6/.1 docked volume/pitch and .1/.05 interpolation steps."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/CraftingFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/CraftingFeature.kt",
     "old": [
       "GalacticraftCore",
       "ClientProxyCore",
@@ -537,7 +537,7 @@
     "notes": "NeoForge registries and synced copy-on-death attachments replace schematic registration and player stats."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/CraftingRecipes.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/CraftingRecipes.kt",
     "old": [
       "CircuitFabricatorRecipes",
       "NasaWorkbenchRecipe",
@@ -547,7 +547,7 @@
     "notes": "Restored strict circuit ingredient component matching, including the legacy NoPlacing-only exception. Five ordered inputs, workbench damage/fluid components and exact occupied slot/chest variants compared; recipe codecs replace legacy registries."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/CraftingRecipeIds.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/CraftingRecipeIds.kt",
     "old": [
       "RecipeManagerGC",
       "RecipeManagerMars",
@@ -564,7 +564,7 @@
     "notes": "Recipe inventory includes chest permutations, every rocket component tier, oxygen tanks and both circuit models."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/Fabricators.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/Fabricators.kt",
     "old": [
       "TileEntityCircuitFabricator",
       "TileEntityAdvCircuitFabricator",
@@ -575,7 +575,7 @@
     "notes": "Restored 40gJ hard-mode startup draw, advanced 90+40*speed-20*energy hard-mode draw, receive limits and tiered battery charging. Compared processing time, upgrades, silicon balancing and zero-g yields."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/LegacySchematicPages.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/LegacySchematicPages.kt",
     "old": [
       "SchematicRocketT1",
       "SchematicMoonBuggy",
@@ -595,7 +595,7 @@
     "notes": "Restored configuration-dependent page availability. Nuclear reactor schematic meta 6 exists in ItemSchematics, but no page, container or recipe exists in any supplied source; adding the requested page would require inventing its recipe and layout."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/SchematicPages.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/SchematicPages.kt",
     "old": [
       "SchematicRegistry",
       "SolarSystemBodies"
@@ -604,7 +604,7 @@
     "notes": "Advanced crafting now switches GC tier 2/3 versus GS tier 2 and rocket-component pages dynamically; oxygen-tank page remains enabled."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/UnlockedSchematics.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/UnlockedSchematics.kt",
     "old": [
       "GCPlayerStats",
       "SchematicRegistry"
@@ -613,7 +613,7 @@
     "notes": "Earned pages persist through death and dimension changes; initial rocket/add pages are always available."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/WorkbenchMenu.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/WorkbenchMenu.kt",
     "old": [
       "ContainerSchematicTier1Rocket",
       "ContainerBuggyBench",
@@ -634,7 +634,7 @@
     "notes": "Restored duplicate schematic consumption/team sharing, 64-item schematic slot, dropped ingredients on close, single-item quick move and unrestricted legacy menu distance. GS component containers test empty stacks for null, making legacy ingredient shift-click inoperative; retained functioning transfers rather than recreating that bug."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/Workbenches.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/Workbenches.kt",
     "old": [
       "BlockNasaWorkbench",
       "TileEntityNasaWorkbench",
@@ -644,7 +644,7 @@
     "notes": "Removed extra block/distance checks when flipping an already open schematic page. Compared multiblock offsets, compact form and teardown."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/client/CraftingClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/client/CraftingClient.kt",
     "old": [
       "ClientProxyCore",
       "ClientProxyGS"
@@ -653,7 +653,7 @@
     "notes": "NeoForge screen registration replaces legacy GUI dispatch."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/client/CircuitFabricatorScreen.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/client/CircuitFabricatorScreen.kt",
     "old": [
       "GuiCircuitFabricator",
       "GuiAdvCircuitFabricator"
@@ -662,7 +662,7 @@
     "notes": "Compared processing gauges, battery/upgrade layout, energy status and progress labels; drawing untouched."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/crafting/client/WorkbenchScreen.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/crafting/client/WorkbenchScreen.kt",
     "old": [
       "GuiSchematic",
       "GuiSchematicTier1Rocket",
@@ -679,7 +679,7 @@
     "notes": "Unlock button now accepts already-known valid schematics as legacy did; page drawing retained."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/race/RaceData.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/race/RaceData.kt",
     "old": [
       "SpaceRace",
       "SpaceRaceManager",
@@ -690,7 +690,7 @@
     "notes": "Added persisted first-popup acknowledgement and queued offline schematic sharing. Team timers/arrivals/appearance persist. Legacy S_ADD_RACE_PLAYER deletes the joiner's entire previous team; kept safe member detachment instead of deleting unrelated players' team data."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/race/RaceFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/race/RaceFeature.kt",
     "old": [
       "CommandJoinSpaceRace",
       "EventHandlerGC",
@@ -700,7 +700,7 @@
     "notes": "NeoForge events and Brigadier commands replace legacy handlers; /joinspacerace and /joinrace retained."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/race/RaceNetwork.kt",
     "old": [
       "PacketSimple"
     ],
@@ -708,7 +708,7 @@
     "notes": "Typed bounded packets replace discriminator/object arrays; sender ownership and invitation checks remain server side."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/race/SpaceRaces.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/race/SpaceRaces.kt",
     "old": [
       "SpaceRaceManager",
       "GCPlayerHandler",
@@ -718,7 +718,7 @@
     "notes": "Popup obeys the old false default, first acknowledgement and 25-tick delay. Restored online/offline team schematic sharing, silent per-tick body recording and all-team flag/member synchronization."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/race/client/RaceClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/race/client/RaceClient.kt",
     "old": [
       "ClientProxyCore",
       "EventHandlerClient",
@@ -728,7 +728,7 @@
     "notes": "Flags and same-team lookups now work for players in any synced team, rather than only the local team."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/race/client/RaceScreens.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/race/client/RaceScreens.kt",
     "old": [
       "GuiNewSpaceRace",
       "GuiJoinSpaceRace"
@@ -737,7 +737,7 @@
     "notes": "Compared owner editing, 25-block invite radius, 60-second repeat-invite delay, 25-character names, selection and close/save actions. Modern widgets replace legacy drawing."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/race/client/FlagCanvas.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/race/client/FlagCanvas.kt",
     "old": [
       "GuiNewSpaceRace",
       "FlagData"
@@ -746,7 +746,7 @@
     "notes": "Compared 48x32 flag, circular brush/eraser radii 1..11, white eraser, clipped selection and eyedropper."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/race/client/RaceWidgets.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/race/client/RaceWidgets.kt",
     "old": [
       "GuiElementGradientButton",
       "GuiElementSlider",
@@ -758,7 +758,7 @@
     "notes": "Modern widgets implement legacy input controls; drawing edits excluded."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/space/CelestialBodies.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/space/CelestialBodies.kt",
     "old": [
       "GalaxyRegistry",
       "CelestialBody",
@@ -771,7 +771,7 @@
     "notes": "Synced datapack keys replace global mutable celestial registries; dimension, parent and child lookups preserve the hierarchy."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/space/CelestialBody.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/space/CelestialBody.kt",
     "old": [
       "CelestialBody",
       "AtmosphereInfo",
@@ -789,7 +789,7 @@
     "notes": "Added explicit surface class for Titan and Kuiper. Data model uses multipliers rather than legacy gravity reductions. Confirmed Venus orbit lacks IZeroGDimension and retains zero_gravity=false; Overworld and Mars orbit implement it. Added dungeon availability metadata used by the map info panel."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/space/SpaceFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/space/SpaceFeature.kt",
     "old": [
       "GalaxyRegistry",
       "GalacticraftRegistry",
@@ -799,7 +799,7 @@
     "notes": "NeoForge synced datapack registration replaces startup registration of mutable provider/body classes."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/map/CelestialMap.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/map/CelestialMap.kt",
     "old": [
       "NewGuiCelestialSelection",
       "ACPacketSimple",
@@ -809,7 +809,7 @@
     "notes": "Flight offers now use Asmodeus orbital-distance tiers and fuel/engine checks, rather than static provider tiers; retained legacy station permission/homeworld filtering. Server recomputes the route before accepting it."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/map/MapBodies.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/map/MapBodies.kt",
     "old": [
       "GalaxyRegistry",
       "BodiesRegistry",
@@ -819,7 +819,7 @@
     "notes": "Compared parent/system hierarchy, orbital ordering, moons versus stations, and main-star lookup; datapack references replace mutable legacy objects."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/map/MapFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/map/MapFeature.kt",
     "old": [
       "ClientProxyCore",
       "ClientProxyGS",
@@ -829,7 +829,7 @@
     "notes": "NeoForge registration and login/logout listeners replace legacy GUI/packet registration; browser and travel map remain separate modes."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/map/MapNetwork.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/map/MapNetwork.kt",
     "old": [
       "PacketSimple",
       "ACPacketSimple"
@@ -838,7 +838,7 @@
     "notes": "Typed payloads replace packed lists; travel, station creation and renaming still validate active offers and station access on the server."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/map/MapRoute.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/map/MapRoute.kt",
     "old": [
       "NewGuiCelestialSelection",
       "SpaceData"
@@ -847,7 +847,7 @@
     "notes": "Restored 0.2 planet/0.25 child tier bands, floor/round distance calculations, distance-scaled fuel return, frame-based transit time, engine boosts and configurable sublight requirement/speed."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/map/SpaceStations.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/map/SpaceStations.kt",
     "old": [
       "SpaceStationType",
       "SpaceStationRecipe",
@@ -857,7 +857,7 @@
     "notes": "The map/station interface carries typed station records and counted ingredients instead of dimension-id/name maps; station ids persist."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/map/client/BodyInfo.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/map/client/BodyInfo.kt",
     "old": [
       "NewGuiCelestialSelection",
       "BodiesData",
@@ -868,7 +868,7 @@
     "notes": "Restored legacy gravity percentage and day-length formatting, Titan/Kuiper surface classes, Asteroids type, dungeon availability and solar-wind information. Render helper remains unchanged."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/map/client/CelestialMapScreen.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/map/client/CelestialMapScreen.kt",
     "old": [
       "NewGuiCelestialSelection",
       "GuiCelestialSelection"
@@ -877,7 +877,7 @@
     "notes": "Launch now waits through the Asmodeus frame-based transit with engine/config speed and dynamic distance-tier status; inputs are blocked during transit. Screen drawing is outside this review's edit scope."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/map/client/MapCanvas.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/map/client/MapCanvas.kt",
     "old": [
       "NewGuiCelestialSelection",
       "GuiCelestialSelection"
@@ -886,7 +886,7 @@
     "notes": "Inspected drawing helper calls corresponding to legacy textured rectangles, orbit lines, fans and bands; rendering changes belong to the separate visual review."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/map/client/MapClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/map/client/MapClient.kt",
     "old": [
       "ACClientProxy",
       "PacketSimple",
@@ -896,7 +896,7 @@
     "notes": "Repeated 100-tick travel offers already refresh the existing screen rather than reset it. Browse mode is freely closable; flight mode stays open."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/ArrivalVehicle.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/ArrivalVehicle.kt",
     "old": [
       "EntityAdvancedMotion",
       "EntityLanderBase"
@@ -905,7 +905,7 @@
     "notes": "Restored cactus immunity and remounting an unmounted nearby player during the initial 40-tick hold above y=150. Compared 70-damage break threshold, mob/explosion rejection, cargo and fuel persistence, interaction and dismount rules."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/Arrivals.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/Arrivals.kt",
     "old": [
       "TeleportTypeOverworld",
       "TeleportTypeMoon",
@@ -934,7 +934,7 @@
     "notes": "disableLander removes only the Moon vehicle, placing its chest at 220 within four blocks; Mars and other GS landers retain their vehicle at 250. Barnarda C1 receives balloons. Asteroid arrivals use integer coordinates, clear only legacy asteroid blocks, and use the old fallback-rock distribution."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/Cargo.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/Cargo.kt",
     "old": [
       "EntityTieredRocket",
       "EntityLanderBase",
@@ -946,7 +946,7 @@
     "notes": "Cargo/pad/rocket/canister order, 3/21/39/57 slots, 5000mB tank and menu slot positions match. Placing a parachest now caps transferred fuel at tank capacity, as the old fill() did; arrival vehicles retain the full return payload."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/Journeys.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/Journeys.kt",
     "old": [
       "EntityTieredRocket",
       "WorldUtil",
@@ -956,7 +956,7 @@
     "notes": "Forced dismounts, including destruction, now mark arrival for ground-delayed respawn-point capture. Rocket contents/fuel pass once to the selected arrival. NeoForge dimension changes replace fake-entity transfer bookkeeping."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/Parachest.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/Parachest.kt",
     "old": [
       "EntityParachest",
       "BlockParaChest",
@@ -967,7 +967,7 @@
     "notes": "Restored legacy x/y/z nearby placement search order and underside-solid chest obstruction (including glass), retaining sitting-cat obstruction. Drop motion, replacement checks, size, cargo/fuel/color persistence and spill fallback compared."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/Parachutes.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/Parachutes.kt",
     "old": [
       "GCPlayerHandler",
       "PlayerClient",
@@ -977,7 +977,7 @@
     "notes": "Deployment remains equipment-dependent: -0.5 fall, half horizontal speed, no fall damage, clear on landing or mounting; no new parachute item is granted."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/Respawns.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/Respawns.kt",
     "old": [
       "EventHandlerGC",
       "GCPlayerHandler",
@@ -993,7 +993,7 @@
     "notes": "Restored first-use oxygen warning, station bed cancellation, non-surface sleep rejection, remembered bed versus forced arrival points, valid-bed checks, same-dimension fallback and first actual ground arrival. Moon, Venus and all station dimension types now prevent unintended vanilla bed explosions; other flags match their old providers."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/Travel.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/Travel.kt",
     "old": [
       "GalacticraftCore",
       "GCPlayerStats",
@@ -1004,7 +1004,7 @@
     "notes": "Added persisted per-dimension bed/forced-spawn classification and once-only bed warning, plus a transient just-landed flag. Existing entity/menu dimensions and network registration match the corresponding arrival entities."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/TravelNetwork.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/TravelNetwork.kt",
     "old": [
       "PacketSimple",
       "IPacketReceiver",
@@ -1014,7 +1014,7 @@
     "notes": "Server-authorized typed lander-key masks replace repeated per-key packets; rider checks are retained."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/Vehicles.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/Vehicles.kt",
     "old": [
       "EntityLander",
       "EntityLandingBalloons",
@@ -1025,7 +1025,7 @@
     "notes": "Compared lander control increments/caps and 12-strength impact explosion, fourteen balloon bounces and restrictions, asteroid pod acceleration/bright air, and Venus atmospheric/parachute braking and ground-height thresholds."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/client/TravelClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/client/TravelClient.kt",
     "old": [
       "GuiParaChest",
       "ClientProxyCore",
@@ -1035,7 +1035,7 @@
     "notes": "Compared cargo-screen slot/gauge sizing, title/status data and held lander keys. Drawing remains unchanged under the visual-review boundary."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/client/TravelModels.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/client/TravelModels.kt",
     "old": [
       "ModelLander",
       "ModelBalloonParachute",
@@ -1046,7 +1046,7 @@
     "notes": "Model helpers are the modern geometry counterpart of the old arrival models; inspected without changing drawing owned by the visual agent."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/travel/client/TravelRenderers.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/travel/client/TravelRenderers.kt",
     "old": [
       "RenderLander",
       "RenderLandingBalloons",
@@ -1059,7 +1059,7 @@
     "notes": "Inspected model selection, cargo color, parachute and pod-height inputs. Renderer geometry and sky/model drawing are explicitly assigned to the visual agent."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/station/ServerStations.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/station/ServerStations.kt",
     "old": [
       "WorldUtil",
       "SpaceStationWorldData",
@@ -1072,7 +1072,7 @@
     "notes": "Legacy ownership, invitation, creation cost and destination lookup run against station records within shared orbit dimensions. Grid-relative arrival and parachest offsets preserve the old platform coordinates."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/station/StationBook.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/station/StationBook.kt",
     "old": [
       "SpaceStationWorldData",
       "SpaceStationRecipe",
@@ -1084,7 +1084,7 @@
     "notes": "Changing station owner now removes the previous owner's explicit invitation as well as ownership. Compared station names, all-station invites, open-to-all, case-insensitive removal, atomic material consumption and persistence; UUIDs replace name identity."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/station/StationBounds.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/station/StationBounds.kt",
     "old": [
       "WorldProviderSpaceStation",
       "WorldProviderOverworldOrbit",
@@ -1096,7 +1096,7 @@
     "notes": "Per-player border and station-region access enforce the approved shared-dimension design. Falls below 30 (Overworld/Venus) or 20 (Mars) return entities to the parent body."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/station/StationCommands.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/station/StationCommands.kt",
     "old": [
       "CommandSpaceStationAddOwner",
       "CommandSpaceStationRemoveOwner",
@@ -1106,7 +1106,7 @@
     "notes": "Compared command permission, affected owned stations, invite/uninvite/all behavior, ownership transfer and default station name changes."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/station/StationOrbit.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/station/StationOrbit.kt",
     "old": [
       "SpaceStationType",
       "SpaceStationRecipe",
@@ -1119,7 +1119,7 @@
     "notes": "Compared every station ingredient/count, hull/window and fall height. Mars now accepts tagged desh ingots like the old ore-dictionary recipe, while retaining its own ingot because the shared desh tag is absent."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/station/StationPlatform.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/station/StationPlatform.kt",
     "old": [
       "WorldGenSpaceStation",
       "WorldGenMarsSS"
@@ -1128,7 +1128,7 @@
     "notes": "Compared platform layers, door/opening, windows and arrival base. Shapes translate onto the approved per-station grid rather than one dimension per station."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/station/Stations.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/station/Stations.kt",
     "old": [
       "GalacticraftCore",
       "SolarSystemBodies",
@@ -1139,7 +1139,7 @@
     "notes": "Restored the /ssinvite hint on entering Mars or Venus orbit when permission is required. Modern feature/events wire the shared station services."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/station/client/StationClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/station/client/StationClient.kt",
     "old": [
       "ClientProxyCore",
       "ClientProxyGS"
@@ -1148,7 +1148,7 @@
     "notes": "Dimension-effect registration replaces legacy provider sky handlers; orbit ids, body and solar inputs are retained."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/station/client/StationSky.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/station/client/StationSky.kt",
     "old": [
       "SkyProviderOrbit",
       "SkyProviderMarsSS",
@@ -1158,7 +1158,7 @@
     "notes": "Inspected orbit selection, parent-body and spin inputs; sky drawing is expressly assigned to the visual agent and was not modified."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/physics/Gravity.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/physics/Gravity.kt",
     "old": [
       "TransformerHooks",
       "WorldProviderSpace",
@@ -1170,7 +1170,7 @@
     "notes": "IZeroGDimension no longer erases natural non-player gravity. All orbit items use the old fixed 0.06 reduction/1.75 curve. Chickens retain normal gravity without supplied oxygen, including zero-g rooms; bubbles/permeable oxygen contact and armor overrides are honored. Player server gravity is suppressed while client freefall applies the provider pull."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/physics/Physics.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/physics/Physics.kt",
     "old": [
       "TransformerHooks",
       "EventHandlerGC"
@@ -1179,7 +1179,7 @@
     "notes": "NeoForge gravity attributes/fall events and existing item-gravity mixin replace bytecode injection; no extra physics hooks added."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/zerog/Drift.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/zerog/Drift.kt",
     "old": [
       "SpinManager",
       "FreefallHandler"
@@ -1188,7 +1188,7 @@
     "notes": "Station non-players now retain natural weak gravity when drag is undone; near-surface entities no longer receive gravity twice. Spin/drift also runs in Venus orbit, whose provider does not implement IZeroGDimension."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/zerog/Freefall.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/zerog/Freefall.kt",
     "old": [
       "FreefallHandler",
       "SpinManager"
@@ -1197,7 +1197,7 @@
     "notes": "Restored distinct air rules: bright air does not block player freefall but does stop non-player freefall. Compared support/reach tests, ship-relative bounds, centrifugal collisions and hard-mode thrust/digging compensation."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/zerog/Spin.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/zerog/Spin.kt",
     "old": [
       "SpinManager"
     ],
@@ -1205,7 +1205,7 @@
     "notes": "Compared mass/inertia, thruster torque and imbalance, spin acceleration/target/limit, station bounds/center and motion around the rotation center."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/zerog/SpinThrusterBlock.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/zerog/SpinThrusterBlock.kt",
     "old": [
       "BlockSpinThruster",
       "TileEntityThruster"
@@ -1214,7 +1214,7 @@
     "notes": "Compared side attachment, redstone deactivation, wrench reversal, support loss, collision shape and refresh after changes. Smoke drawing left unchanged."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/zerog/StationSpins.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/zerog/StationSpins.kt",
     "old": [
       "SpinManager",
       "WorldProviderSpaceStation"
@@ -1223,7 +1223,7 @@
     "notes": "One persisted spin record per station region replaces one SpinManager per legacy station dimension; grid translation is the explicit shared-dimension decision."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/zerog/ZeroG.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/zerog/ZeroG.kt",
     "old": [
       "FreefallHandler",
       "SpinManager",
@@ -1233,7 +1233,7 @@
     "notes": "Modern feature/event registration coordinates freefall, spin synchronization, item drift and mining-speed compensation without changing the legacy rules."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/zerog/client/FreefallClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/zerog/client/FreefallClient.kt",
     "old": [
       "FreefallHandler",
       "PlayerClient",
@@ -1243,7 +1243,7 @@
     "notes": "Restored feet snapping within 0.01 above or 0.5 below station surfaces and gravity-armor adjustment to the provider pull. Compared jump charge, hard/normal thrust, velocity caps, station rotation and collision push."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/zerog/client/ZeroGClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/zerog/client/ZeroGClient.kt",
     "old": [
       "ClientProxyCore",
       "FreefallHandler"
@@ -1252,7 +1252,7 @@
     "notes": "Client event registration replaces player injection hooks; input, pre/post motion and render interpolation retain their respective roles."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/admin/ConfigIngredient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/admin/ConfigIngredient.kt",
     "old": [
       "GSConfigCore",
       "GSConfigSchematics",
@@ -1261,6 +1261,6 @@
       "ItemSchematics"
     ],
     "result": "fixed",
-    "notes": "Advanced/default=true and duplicate/default=true now gate their recipes; inactive advanced schematic items are hidden from creative tabs. Disabling advanced crafting must also remove schematic_box from tier-1/2 random dungeon loot choices. Requires a runtime config loot condition in src/main/resources/data/bisquitspace/loot_table/entities/evolved_skeleton_boss.json and evolved_creeper_boss.json; these boss-system files are outside scope. Config manifest remains blocked for that remaining branch. Registered a runtime advanced_rocket_craft loot condition in admin and applied it to schematic_box entries in both hand-written boss tables. Marked the option ported; game test rolls the loaded tables across live option changes. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."
+    "notes": "Advanced/default=true and duplicate/default=true now gate their recipes; inactive advanced schematic items are hidden from creative tabs. Disabling advanced crafting must also remove schematic_box from tier-1/2 random dungeon loot choices. Requires a runtime config loot condition in src/main/resources/data/foundation/loot_table/entities/evolved_skeleton_boss.json and evolved_creeper_boss.json; these boss-system files are outside scope. Config manifest remains blocked for that remaining branch. Registered a runtime advanced_rocket_craft loot condition in admin and applied it to schematic_box entries in both hand-written boss tables. Marked the option ported; game test rolls the loaded tables across live option changes. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."
   }
 ]

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:advanced_oxygen_storage_module",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "WVW",
+    "XZX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:oxygen_storage_module"
+    },
+    "Y": {
+      "item": "foundation:oxygen_concentrator"
+    },
+    "W": {
+      "item": "foundation:fluid_pipe"
+    },
+    "V": {
+      "item": "foundation:advanced_machine_frame"
+    },
+    "Z": {
+      "item": "foundation:wafer_modern"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "entity.bisquitspace.alien_villager": "Paesano alieno",
-  "entity.bisquitspace.slimeling": "Slimeling",
+  "entity.foundation.alien_villager": "Paesano alieno",
+  "entity.foundation.slimeling": "Slimeling",
   "gui.message.breed.name": "Incrocia",
   "gui.message.grow.name": "Cresci",
   "gui.message.heal.name": "Curare",

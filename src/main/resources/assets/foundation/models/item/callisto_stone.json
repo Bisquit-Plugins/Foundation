@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/callisto_stone",
+  "textures": {
+    "all": "foundation:block/solarsystem/callisto/callisto_stone"
+  }
+}

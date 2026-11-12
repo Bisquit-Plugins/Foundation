@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "foundation:block/solarsystem/io/io_ash",
+    "down": "foundation:block/solarsystem/io/io_ash",
+    "up": "foundation:block/solarsystem/io/io_lava_geyser",
+    "north": "foundation:block/solarsystem/io/io_ash",
+    "east": "foundation:block/solarsystem/io/io_ash",
+    "south": "foundation:block/solarsystem/io/io_ash",
+    "west": "foundation:block/solarsystem/io/io_ash"
+  }
+}

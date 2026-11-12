@@ -1,0 +1,7 @@
+{
+  "type": "foundation:kuiper_belt",
+  "generator": {
+    "type": "foundation:asteroid_field",
+    "field": "foundation:kuiper_belt"
+  }
+}

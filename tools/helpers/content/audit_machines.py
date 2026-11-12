@@ -38,7 +38,7 @@ def stack(expr):
     components = converter.components(item, old.meta, result=True)
     if components is not None:
         result['components'] = components
-    if old.count > 1 and (item.startswith('bisquitspace:schematic_') or item.endswith('_schematic')):
+    if old.count > 1 and (item.startswith('foundation:schematic_') or item.endswith('_schematic')):
         result.setdefault('components', {})['minecraft:max_stack_size'] = old.count
     return result
 
@@ -63,7 +63,7 @@ def assembly(body, is_shaped, source):
         inputs = [key.get(c, []) for row in pattern for c in row]
     else:
         inputs = [ingredient(a) for a in args]
-    emit('assembling', source, result['id'].split(':')[1], {'type': 'bisquitspace:assembling', 'ingredients': inputs, 'shaped': is_shaped, 'result': result})
+    emit('assembling', source, result['id'].split(':')[1], {'type': 'foundation:assembling', 'ingredients': inputs, 'shaped': is_shaped, 'result': result})
 
 
 def normalize(value):
@@ -74,16 +74,16 @@ def normalize(value):
             item = next((v['item'] for v in normalized if 'item' in v), '')
             materials = {'copper': 'copper', 'tin': 'tin', 'aluminum': 'aluminum', 'cobalt': 'cobaltum',
                          'magnesium': 'magnesium', 'nickel': 'nickel'}
-            if tag.startswith('c:ingots/') and item == 'bisquitspace:' + materials.get(tag.removeprefix('c:ingots/'), '?') + '_ingot':
+            if tag.startswith('c:ingots/') and item == 'foundation:' + materials.get(tag.removeprefix('c:ingots/'), '?') + '_ingot':
                 return {'tag': tag}
         return normalized[0] if len(normalized) == 1 else normalized
     if isinstance(value, dict):
         result = {k: normalize(v) for k, v in value.items()}
-        if result.get('components') == {'!bisquitspace:energy': {}}:
+        if result.get('components') == {'!foundation:energy': {}}:
             result.pop('components')
         if result.get('shaped') is False:
             result.pop('shaped')
-        if result.get('type') in ('bisquitspace:compressing_shapeless', 'bisquitspace:rocket_assembling') or value.get('shaped') is False:
+        if result.get('type') in ('foundation:compressing_shapeless', 'foundation:rocket_assembling') or value.get('shaped') is False:
             result['ingredients'] = sorted(result['ingredients'], key=lambda v: json.dumps(v, sort_keys=True))
         return result
     return value
@@ -107,7 +107,7 @@ def compare():
                 data = {'pattern': pattern, 'key': key}
             else:
                 data = {'ingredients': [ingredient(arg) for arg in args]}
-            data.update(type='bisquitspace:' + kind, result=result)
+            data.update(type='foundation:' + kind, result=result)
             emit('compressing', f'{path.relative_to(legacy.REFERENCE)}:{text[:match.start()].count(chr(10)) + 1}', result['id'].split(':')[1], data)
     circuit_paths = [legacy.GC / p for p in ('core/recipe/RecipeManagerGC.java', 'planets/venus/recipe/RecipeManagerVenus.java')]
     circuit_paths += [legacy.GS / p for p in ('systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java',
@@ -120,10 +120,10 @@ def compare():
             result = stack(variables.get(output, output))
             inputs = legacy.call_body(inputs, inputs.index('(') + 1)
             ingredients = [ingredient(variables.get(expr, expr)) for expr in legacy.split_args(inputs)]
-            ingredients = [{'tag': 'bisquitspace:item_silicon'} if v == {'item': 'bisquitspace:raw_silicon'} else v for v in ingredients]
+            ingredients = [{'tag': 'foundation:item_silicon'} if v == {'item': 'foundation:raw_silicon'} else v for v in ingredients]
             emit('circuit_fabricating', str(path.relative_to(legacy.REFERENCE)), result['id'].split(':')[1],
-                 {'type': 'bisquitspace:circuit_fabricating', 'ingredients': ingredients, 'result': result})
-    actual = {str(p.relative_to(ROOT)): json.loads(p.read_text()) for p in (ROOT / 'src/main/resources/data/bisquitspace/recipe').rglob('*.json')}
+                 {'type': 'foundation:circuit_fabricating', 'ingredients': ingredients, 'result': result})
+    actual = {str(p.relative_to(ROOT)): json.loads(p.read_text()) for p in (ROOT / 'src/main/resources/data/foundation/recipe').rglob('*.json')}
     unmatched = []
     for entry in expected:
         candidates = [(name, data) for name, data in actual.items() if data.get('type') == entry['expected']['type'] and

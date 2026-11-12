@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:oxygen_gear",
+    "count": 1
+  },
+  "pattern": [
+    " Y ",
+    "YXY",
+    "Y Y"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:oxygen_concentrator"
+    },
+    "Y": {
+      "item": "foundation:fluid_pipe"
+    }
+  }
+}

@@ -1,6 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "bisquitspace:block/solarsystem/ganymede/ganymede_grunt"
-  }
-}

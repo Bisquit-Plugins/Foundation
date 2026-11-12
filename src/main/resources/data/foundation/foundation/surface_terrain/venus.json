@@ -1,0 +1,61 @@
+{
+  "shape": {
+    "type": "density",
+    "depth_scale": 2000.0,
+    "depth_divisor": 4000.0,
+    "variation_scale": 1.0,
+    "blend_limits": false,
+    "floor_noise": 20.0
+  },
+  "biomes": [
+    {
+      "biome": "foundation:venus_flat",
+      "top": "foundation:venus_hard_rock",
+      "filler": "foundation:venus_soft_rock",
+      "stone": "foundation:venus_hard_rock",
+      "base_height": 0.5,
+      "height_variation": 0.4
+    },
+    {
+      "biome": "foundation:venus_mountain",
+      "top": "foundation:venus_hard_rock",
+      "filler": "foundation:venus_soft_rock",
+      "stone": "foundation:venus_hard_rock",
+      "base_height": 2.0,
+      "height_variation": 1.0
+    },
+    {
+      "biome": "foundation:venus_valley",
+      "top": "foundation:venus_soft_rock",
+      "filler": "foundation:venus_soft_rock",
+      "stone": "foundation:venus_hard_rock",
+      "base_height": -0.4,
+      "height_variation": 0.2,
+      "deep": "foundation:venus_pumice"
+    }
+  ],
+  "sea_level": 63,
+  "surface": {
+    "top_min_y": 62,
+    "filler_min_y": 53,
+    "sea_relative_depth": true
+  },
+  "caves": [
+    {
+      "carve": [
+        "foundation:venus_hard_rock"
+      ]
+    },
+    {
+      "rarity": 25,
+      "carve": [
+        "foundation:venus_hard_rock",
+        "foundation:venus_soft_rock"
+      ],
+      "tube": {
+        "fluid": "minecraft:lava",
+        "shell": "foundation:venus_volcanic_rock"
+      }
+    }
+  ]
+}

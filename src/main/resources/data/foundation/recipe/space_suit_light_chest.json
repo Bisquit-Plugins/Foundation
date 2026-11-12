@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:space_suit_light_chest",
+    "count": 1,
+    "components": {
+      "!foundation:energy": {}
+    }
+  },
+  "pattern": [
+    "XVX",
+    "YZY",
+    "XWX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/aluminum"
+    },
+    "Y": {
+      "item": "foundation:canvas"
+    },
+    "Z": {
+      "item": "foundation:cobalt_chest"
+    },
+    "W": {
+      "tag": "c:plates/nickel"
+    },
+    "V": {
+      "type": "neoforge:components",
+      "items": "foundation:advanced_battery",
+      "components": {},
+      "strict": true
+    }
+  }
+}

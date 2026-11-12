@@ -1,4 +1,4 @@
 {
-  "container.bisquitspace.treasure_chest": "Cofre del tesoro",
-  "dungeon.bisquitspace.wrong_key": "Probablemente necesite una llave de mazmorra nivel %s para desbloquear esto"
+  "container.foundation.treasure_chest": "Cofre del tesoro",
+  "dungeon.foundation.wrong_key": "Probablemente necesite una llave de mazmorra nivel %s para desbloquear esto"
 }

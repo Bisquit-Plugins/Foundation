@@ -1,8 +1,8 @@
 {
   "container.slimeling_inventory.name": "黏滑怪物品欄",
-  "entity.bisquitspace.alien_villager": "外星村民",
-  "entity.bisquitspace.astro_wolf": "太空狼",
-  "entity.bisquitspace.slimeling": "黏滑怪",
+  "entity.foundation.alien_villager": "外星村民",
+  "entity.foundation.astro_wolf": "太空狼",
+  "entity.foundation.slimeling": "黏滑怪",
   "gui.message.breed.name": "繁殖",
   "gui.message.grow.name": "生長",
   "gui.message.heal.name": "治療",

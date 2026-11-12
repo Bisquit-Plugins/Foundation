@@ -1,0 +1,115 @@
+{
+  "variants": {
+    "down=false,east=false,north=false,south=false,west=false": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=false,east=false,north=true,south=false,west=false": {
+      "model": "foundation:block/asteroids/walkway_n",
+      "y": 0
+    },
+    "down=false,east=true,north=false,south=false,west=false": {
+      "model": "foundation:block/asteroids/walkway_n",
+      "y": 90
+    },
+    "down=false,east=true,north=true,south=false,west=false": {
+      "model": "foundation:block/asteroids/walkway_ne",
+      "y": 0
+    },
+    "down=false,east=false,north=false,south=true,west=false": {
+      "model": "foundation:block/asteroids/walkway_n",
+      "y": 180
+    },
+    "down=false,east=false,north=true,south=true,west=false": {
+      "model": "foundation:block/asteroids/walkway_ns",
+      "y": 0
+    },
+    "down=false,east=true,north=false,south=true,west=false": {
+      "model": "foundation:block/asteroids/walkway_ne",
+      "y": 90
+    },
+    "down=false,east=true,north=true,south=true,west=false": {
+      "model": "foundation:block/asteroids/walkway_nes",
+      "y": 0
+    },
+    "down=false,east=false,north=false,south=false,west=true": {
+      "model": "foundation:block/asteroids/walkway_n",
+      "y": 270
+    },
+    "down=false,east=false,north=true,south=false,west=true": {
+      "model": "foundation:block/asteroids/walkway_ne",
+      "y": 270
+    },
+    "down=false,east=true,north=false,south=false,west=true": {
+      "model": "foundation:block/asteroids/walkway_ns",
+      "y": 90
+    },
+    "down=false,east=true,north=true,south=false,west=true": {
+      "model": "foundation:block/asteroids/walkway_nes",
+      "y": 270
+    },
+    "down=false,east=false,north=false,south=true,west=true": {
+      "model": "foundation:block/asteroids/walkway_ne",
+      "y": 180
+    },
+    "down=false,east=false,north=true,south=true,west=true": {
+      "model": "foundation:block/asteroids/walkway_nes",
+      "y": 180
+    },
+    "down=false,east=true,north=false,south=true,west=true": {
+      "model": "foundation:block/asteroids/walkway_nes",
+      "y": 90
+    },
+    "down=false,east=true,north=true,south=true,west=true": {
+      "model": "foundation:block/asteroids/walkway_nesw",
+      "y": 0
+    },
+    "down=true,east=false,north=false,south=false,west=false": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=false,north=true,south=false,west=false": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=true,north=false,south=false,west=false": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=true,north=true,south=false,west=false": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=false,north=false,south=true,west=false": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=false,north=true,south=true,west=false": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=true,north=false,south=true,west=false": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=true,north=true,south=true,west=false": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=false,north=false,south=false,west=true": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=false,north=true,south=false,west=true": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=true,north=false,south=false,west=true": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=true,north=true,south=false,west=true": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=false,north=false,south=true,west=true": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=false,north=true,south=true,west=true": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=true,north=false,south=true,west=true": {
+      "model": "foundation:block/asteroids/walkway"
+    },
+    "down=true,east=true,north=true,south=true,west=true": {
+      "model": "foundation:block/asteroids/walkway"
+    }
+  }
+}

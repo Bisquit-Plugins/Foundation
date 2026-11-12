@@ -1,0 +1,36 @@
+{
+  "type": "foundation:compressing_shapeless",
+  "ingredients": [
+    {
+      "item": "foundation:carbon_fragments"
+    },
+    {
+      "item": "foundation:carbon_fragments"
+    },
+    {
+      "item": "foundation:carbon_fragments"
+    },
+    {
+      "item": "foundation:carbon_fragments"
+    },
+    {
+      "item": "foundation:carbon_fragments"
+    },
+    {
+      "item": "foundation:carbon_fragments"
+    },
+    {
+      "item": "foundation:carbon_fragments"
+    },
+    {
+      "item": "foundation:carbon_fragments"
+    },
+    {
+      "item": "foundation:carbon_fragments"
+    }
+  ],
+  "result": {
+    "id": "minecraft:coal",
+    "count": 1
+  }
+}

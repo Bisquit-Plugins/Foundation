@@ -1,0 +1,39 @@
+{
+  "shape": {
+    "type": "galacticraft",
+    "mid_height": 70,
+    "height": 20,
+    "small_features": 10,
+    "mountains": 15,
+    "valleys": 1
+  },
+  "biomes": [
+    {
+      "biome": "foundation:callisto",
+      "top": "foundation:callisto_grunt",
+      "filler": "foundation:dry_ice",
+      "stone": "foundation:callisto_stone",
+      "base_height": 1.0,
+      "height_variation": 0.5
+    }
+  ],
+  "sea_level": 70,
+  "craters": {
+    "probability": 500,
+    "floor": {
+      "block": "foundation:oxygen_ice",
+      "chance": 8
+    }
+  },
+  "caves": [
+    {
+      "carve": [
+        "foundation:callisto_stone"
+      ],
+      "surface": [
+        "foundation:callisto_grunt"
+      ]
+    }
+  ],
+  "ice_layer": "minecraft:packed_ice"
+}

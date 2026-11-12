@@ -1,6 +1,6 @@
 {
-  "gui.bisquitspace.sensor.advanced": "Gelişmiş Mod",
-  "gui.bisquitspace.sensor.advanced_off": "KAPALI",
-  "gui.bisquitspace.sensor.advanced_on": "AÇIK",
-  "key.bisquitspace.sensor_toggle": "Sensörlü Gözlük Modunu Değiştirme Tuşu"
+  "gui.foundation.sensor.advanced": "Gelişmiş Mod",
+  "gui.foundation.sensor.advanced_off": "KAPALI",
+  "gui.foundation.sensor.advanced_on": "AÇIK",
+  "key.foundation.sensor_toggle": "Sensörlü Gözlük Modunu Değiştirme Tuşu"
 }

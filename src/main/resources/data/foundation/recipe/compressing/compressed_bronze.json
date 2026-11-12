@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": "c:ingots/bronze"}}
+  ],
+  "type": "foundation:compressing_shapeless",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/bronze"
+      }
+    ],
+    [
+      {
+        "tag": "c:ingots/bronze"
+      }
+    ]
+  ],
+  "result": {
+    "id": "foundation:compressed_bronze",
+    "count": 1
+  }
+}

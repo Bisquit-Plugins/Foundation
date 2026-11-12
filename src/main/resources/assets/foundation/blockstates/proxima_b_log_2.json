@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "foundation:block/proxima_b_log_2"
+    },
+    "axis=z": {
+      "model": "foundation:block/proxima_b_log_2",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "foundation:block/proxima_b_log_2",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

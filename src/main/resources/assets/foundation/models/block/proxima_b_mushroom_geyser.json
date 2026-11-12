@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "particle": "foundation:block/proximasystem/proxima_b/mushroom_skin",
+    "down": "foundation:block/proximasystem/proxima_b/mushroom_skin",
+    "up": "foundation:block/proximasystem/proxima_b/mushroom_geyser",
+    "north": "foundation:block/proximasystem/proxima_b/mushroom_skin",
+    "east": "foundation:block/proximasystem/proxima_b/mushroom_skin",
+    "south": "foundation:block/proximasystem/proxima_b/mushroom_skin",
+    "west": "foundation:block/proximasystem/proxima_b/mushroom_skin"
+  }
+}

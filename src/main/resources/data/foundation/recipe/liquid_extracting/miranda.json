@@ -1,0 +1,25 @@
+{
+  "type": "foundation:liquid_extracting",
+  "blocks": [
+    "foundation:miranda_grunt",
+    "foundation:miranda_subgrunt",
+    "foundation:miranda_stone",
+    "foundation:miranda_iron_ore",
+    "foundation:miranda_dolomite_ore",
+    "foundation:miranda_diamond_ore",
+    "foundation:miranda_quartz_ore",
+    "foundation:miranda_cobalt_ore",
+    "foundation:miranda_nickel_ore",
+    "foundation:miranda_grunt_2",
+    "foundation:miranda_grunt_3",
+    "foundation:miranda_subgrunt_2",
+    "foundation:miranda_subgrunt_3",
+    "foundation:miranda_stone_2",
+    "foundation:miranda_stone_3",
+    "foundation:miranda_ice"
+  ],
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 100
+  }
+}

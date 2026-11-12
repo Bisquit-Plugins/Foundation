@@ -1,0 +1,16 @@
+{
+  "type": "foundation:miranda",
+  "generator": {
+    "type": "foundation:surface_terrain",
+    "terrain": "foundation:miranda",
+    "biome_source": {
+      "type": "foundation:zoomed_biomes",
+      "biomes": [
+        "foundation:miranda",
+        "foundation:miranda_low_plains",
+        "foundation:miranda_mid_hills"
+      ],
+      "zooms": 5
+    }
+  }
+}

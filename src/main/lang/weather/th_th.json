@@ -1,7 +1,7 @@
 {
-  "commands.bisquitspace.downfall.success": "สลับสถานะฝนแล้ว",
-  "config.bisquitspace.weather.enableWeatherDamage": "ความเสียหายจากสภาพอากาศ",
-  "config.bisquitspace.weather.stormDamageRate": "ตัวคูณความเสียหายจากพายุฝุ่น",
-  "config.bisquitspace.weather.toxicRainDamageRate": "ตัวคูณความเสียหายจากฝนพิษ",
-  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "สภาพอากาศเพิ่มเติมบนดาวเคราะห์"
+  "commands.foundation.downfall.success": "สลับสถานะฝนแล้ว",
+  "config.foundation.weather.enableWeatherDamage": "ความเสียหายจากสภาพอากาศ",
+  "config.foundation.weather.stormDamageRate": "ตัวคูณความเสียหายจากพายุฝุ่น",
+  "config.foundation.weather.toxicRainDamageRate": "ตัวคูณความเสียหายจากฝนพิษ",
+  "config.foundation.weather.enableExtraWeatherOnBodies": "สภาพอากาศเพิ่มเติมบนดาวเคราะห์"
 }

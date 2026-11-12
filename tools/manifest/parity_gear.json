@@ -1,86 +1,86 @@
 [
-  {"new":"src/main/kotlin/host/bisquit/space/suit/Modules.kt","old":["Autofeeding","Nightvision","SensorLens","Speed","Jump","Gravity","Stepassist","WaterBreathing","Energy","Protection","Jetpack","GSClientTickHandler","GSEventHandler"],"result":"same","notes":"Compared module costs, movement, jump decay, step height, tank order and thrust. Passive power billing is corrected in SuitFeature."},
-  {"new":"src/main/kotlin/host/bisquit/space/suit/PoweredGear.kt","old":["ItemElectricArmor","ItemSpaceSuit","ItemSpaceSuitLight","ItemSpaceSuitTier1","ItemJetpack"],"result":"fixed","notes":"Gravity override now accepts any positive charge and is available when queried through any worn suit piece, as in ItemSpaceSuit. Capacities remain 60000/120000 light, 90000/180000 heavy, and 100000 jetpack gJ; transfer remains 200 gJ."},
-  {"new":"src/main/kotlin/host/bisquit/space/suit/PoweredTools.kt","old":["ItemElectricBase","ItemGeologicalScanner","ItemGasExtractor"],"result":"fixed","notes":"Gas extraction already costs 100 gJ and collects 200 mB. Its previously unreachable one-socket Energy installation is enabled by ModificationTable; capacity remains 6000/18000 gJ. Scanner cube, scan depth, costs and display durations compared."},
-  {"new":"src/main/kotlin/host/bisquit/space/suit/PlasmaTools.kt","old":["ItemPlasmaSword","ItemPlasmaAxe","ItemPlasmaPickaxe","ItemSwordGS","ItemAxeGS","ItemPickaxeGS"],"result":"same","notes":"Compared heat increments and limits, cooling, mining slowdown, cell refill threshold and wear per action. Content-owned tier and attribute definitions are audited separately where relevant."},
-  {"new":"src/main/kotlin/host/bisquit/space/suit/SuitFeature.kt","old":["ItemSpaceSuit","GSEventHandler"],"result":"fixed","notes":"Passive modules no longer bill energy with the suit toggle off. Plasma sword rejection uses the original overheat message. Compared armor absorption, protection stacking and corrosion discharge."},
-  {"new":"src/main/kotlin/host/bisquit/space/suit/SuitInput.kt","old":["GSKeyHandlerClient","GSPacketSimple","ItemSpaceSuit"],"result":"by_design","notes":"Held inputs are sent per player instead of the old shared static keyboard state. Four persisted suit toggles retain their meanings; server validates worn items."},
-  {"new":"src/main/kotlin/host/bisquit/space/suit/UtilityItems.kt","old":["ItemBasicGS","AntiRadiation","GSEventHandler"],"result":"fixed","notes":"Tablets require positive radiation and apply ten seconds of treatment without immediately removing radiation sickness. Treatment now respects amplifier-dependent intervals. Compared kit contents, teleport threshold, cage persistence/uses, shield lifetime and fans."},
-  {"new":"src/main/kotlin/host/bisquit/space/suit/WolfThermalProtection.kt","old":["EntityAstroWolf"],"result":"same","notes":"Unsuited wolves take 0.2 thermal damage every 20 ticks at absolute thermal modifier >=1."},
-  {"new":"src/main/kotlin/host/bisquit/space/suit/client/GuideBookScreen.kt","old":["BookRegister","BookUtils"],"result":"by_design","notes":"Legacy guide content is implemented in tool/client/GuideBookScreen and selected by ToolClient's canceled RightClickItem event before this fallback can open. Drawing is excluded from this task."},
-  {"new":"src/main/kotlin/host/bisquit/space/suit/client/SensorLayer.kt","old":["ItemSpaceSuit","OverlaySensorGlasses","GSClientTickHandler"],"result":"by_design","notes":"Client render layer adapter. Activation follows installed sensor, suit toggle and charge; drawing is owned by the visual review."},
-  {"new":"src/main/kotlin/host/bisquit/space/suit/client/SuitClient.kt","old":["GSKeyHandlerClient","GSClientTickHandler","OverlaySpaceSuit","OverlaySensorGlasses"],"result":"by_design","notes":"Modern key mapping and input packets retain F/G/H/J defaults and held jump/forward actions. HUD and sensor drawing are excluded from edits."}
+  {"new":"src/main/kotlin/host/bisquit/foundation/suit/Modules.kt","old":["Autofeeding","Nightvision","SensorLens","Speed","Jump","Gravity","Stepassist","WaterBreathing","Energy","Protection","Jetpack","GSClientTickHandler","GSEventHandler"],"result":"same","notes":"Compared module costs, movement, jump decay, step height, tank order and thrust. Passive power billing is corrected in SuitFeature."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/suit/PoweredGear.kt","old":["ItemElectricArmor","ItemSpaceSuit","ItemSpaceSuitLight","ItemSpaceSuitTier1","ItemJetpack"],"result":"fixed","notes":"Gravity override now accepts any positive charge and is available when queried through any worn suit piece, as in ItemSpaceSuit. Capacities remain 60000/120000 light, 90000/180000 heavy, and 100000 jetpack gJ; transfer remains 200 gJ."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/suit/PoweredTools.kt","old":["ItemElectricBase","ItemGeologicalScanner","ItemGasExtractor"],"result":"fixed","notes":"Gas extraction already costs 100 gJ and collects 200 mB. Its previously unreachable one-socket Energy installation is enabled by ModificationTable; capacity remains 6000/18000 gJ. Scanner cube, scan depth, costs and display durations compared."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/suit/PlasmaTools.kt","old":["ItemPlasmaSword","ItemPlasmaAxe","ItemPlasmaPickaxe","ItemSwordGS","ItemAxeGS","ItemPickaxeGS"],"result":"same","notes":"Compared heat increments and limits, cooling, mining slowdown, cell refill threshold and wear per action. Content-owned tier and attribute definitions are audited separately where relevant."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/suit/SuitFeature.kt","old":["ItemSpaceSuit","GSEventHandler"],"result":"fixed","notes":"Passive modules no longer bill energy with the suit toggle off. Plasma sword rejection uses the original overheat message. Compared armor absorption, protection stacking and corrosion discharge."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/suit/SuitInput.kt","old":["GSKeyHandlerClient","GSPacketSimple","ItemSpaceSuit"],"result":"by_design","notes":"Held inputs are sent per player instead of the old shared static keyboard state. Four persisted suit toggles retain their meanings; server validates worn items."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/suit/UtilityItems.kt","old":["ItemBasicGS","AntiRadiation","GSEventHandler"],"result":"fixed","notes":"Tablets require positive radiation and apply ten seconds of treatment without immediately removing radiation sickness. Treatment now respects amplifier-dependent intervals. Compared kit contents, teleport threshold, cage persistence/uses, shield lifetime and fans."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/suit/WolfThermalProtection.kt","old":["EntityAstroWolf"],"result":"same","notes":"Unsuited wolves take 0.2 thermal damage every 20 ticks at absolute thermal modifier >=1."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/suit/client/GuideBookScreen.kt","old":["BookRegister","BookUtils"],"result":"by_design","notes":"Legacy guide content is implemented in tool/client/GuideBookScreen and selected by ToolClient's canceled RightClickItem event before this fallback can open. Drawing is excluded from this task."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/suit/client/SensorLayer.kt","old":["ItemSpaceSuit","OverlaySensorGlasses","GSClientTickHandler"],"result":"by_design","notes":"Client render layer adapter. Activation follows installed sensor, suit toggle and charge; drawing is owned by the visual review."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/suit/client/SuitClient.kt","old":["GSKeyHandlerClient","GSClientTickHandler","OverlaySpaceSuit","OverlaySensorGlasses"],"result":"by_design","notes":"Modern key mapping and input packets retain F/G/H/J defaults and held jump/forward actions. HUD and sensor drawing are excluded from edits."}
 ,
-  {"new":"src/main/kotlin/host/bisquit/space/player/GearInventory.kt","old":["InventoryExtended"],"result":"same","notes":"Compared all eleven slots, saved stack components, copying and change detection. Slot admission uses registered gear tags; menu stack limit is one."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/GearMenu.kt","old":["ContainerExtendedInventory","SlotArmorGC","SlotExtendedInventory"],"result":"fixed","notes":"Shift-click now leaves matching gear in place when its equipment slots are full, rather than shuffling it between inventory and hotbar. Both oxygen tank slots still fill in order."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/GearNetwork.kt","old":["PacketSimple","GCPlayerHandler"],"result":"by_design","notes":"Gear snapshots and opening requests use modern payloads; the server remains authoritative and tracking players receive equipment updates."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/GearSlot.kt","old":["SlotExtendedInventory","EnumExtendedInventorySlot"],"result":"same","notes":"Compared slot order and acceptance categories, including both tank positions, four padding positions and shield controller."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/PlayerFeature.kt","old":["GCPlayerStats","GCPlayerHandler"],"result":"by_design","notes":"NeoForge attachment and menu registration replace the legacy capability and inventory-tab registration."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/PlayerGear.kt","old":["GCPlayerHandler","EventHandlerGC","InventoryExtended","GSEventHandler","ItemGSOxygenTank"],"result":"fixed","notes":"Restored equipped tanks' installed EPP module recharge every ten ticks in Overworld or sourced oxygen. Compared death drops, keepInventory, clone and synchronization. Remaining: native EPP tanks in survival/OxygenRules.kt recharge in every breathable atmosphere, whereas GSEventHandler allowed Overworld or supplied oxygen only; that file is outside scope. Confirmed native EPP tanks already use Overworld-or-supplied-air in OxygenRules; added a game test distinguishing breathable alien atmosphere, supplied oxygen and Overworld recharge. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/client/ClientGear.kt","old":["GCPlayerStatsClient","PlayerGearData"],"result":"by_design","notes":"Client equipment snapshot adapter; copies isolate rendering data from mutable network stacks."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/client/GearClient.kt","old":["GuiInventoryGC","InventoryTabGalacticraft"],"result":"by_design","notes":"Gear inventory entry point follows the accepted eleven-slot inventory-screen design. Client render registration is outside visual edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/client/GearScreen.kt","old":["GuiInventoryGC"],"result":"by_design","notes":"Compared menu slot coordinates and rotation controls. Drawing is reserved for the visual review."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/client/GearTab.kt","old":["InventoryTabGalacticraft","InventoryTabVanilla"],"result":"by_design","notes":"Inventory/gear tab routing implements the accepted replacement of the extended inventory tab; drawing is outside edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/client/render/GearAppearance.kt","old":["LayerOxygenMask","LayerOxygenTanks","LayerOxygenParachute","LayerThermalPadding","LayerShield","LayerGalaxyOxygenTank"],"result":"by_design","notes":"Appearance-only lookup adapter; equipment activation uses the matching gear slots. No drawing edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/client/render/GearLayers.kt","old":["LayerOxygenMask","LayerOxygenGear","LayerOxygenTanks","LayerOxygenParachute","LayerFrequencyModule","LayerThermalPadding","LayerShield"],"result":"by_design","notes":"Render-only layer adaptation. Parachute activation delegates to the gameplay deployment state. Visual geometry and drawing are reserved for the visual review."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/client/render/GearModels.kt","old":["ModelPlayerGC","ModelPlayerThermal"],"result":"by_design","notes":"Model layer definitions have no independent gameplay behavior. Geometry is excluded from this implementation task."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/client/render/GearObjModels.kt","old":["ItemSpaceSuitModel","LayerFrequencyModule"],"result":"by_design","notes":"OBJ baking/cache adapter has no independent gameplay state. Drawing is excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/client/render/GearRenderers.kt","old":["RenderPlayerGC","GSRenderPlayer"],"result":"by_design","notes":"Modern renderer registration for the legacy gear layers. Drawing is excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/player/client/render/SpaceSuitLayer.kt","old":["ItemSpaceSuitModel","ItemSpaceSuitLight","ItemJetpack"],"result":"by_design","notes":"Armor render adapter has no independent gameplay effects; worn slot and item determine appearance. Drawing is excluded from edits."}
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/GearInventory.kt","old":["InventoryExtended"],"result":"same","notes":"Compared all eleven slots, saved stack components, copying and change detection. Slot admission uses registered gear tags; menu stack limit is one."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/GearMenu.kt","old":["ContainerExtendedInventory","SlotArmorGC","SlotExtendedInventory"],"result":"fixed","notes":"Shift-click now leaves matching gear in place when its equipment slots are full, rather than shuffling it between inventory and hotbar. Both oxygen tank slots still fill in order."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/GearNetwork.kt","old":["PacketSimple","GCPlayerHandler"],"result":"by_design","notes":"Gear snapshots and opening requests use modern payloads; the server remains authoritative and tracking players receive equipment updates."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/GearSlot.kt","old":["SlotExtendedInventory","EnumExtendedInventorySlot"],"result":"same","notes":"Compared slot order and acceptance categories, including both tank positions, four padding positions and shield controller."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/PlayerFeature.kt","old":["GCPlayerStats","GCPlayerHandler"],"result":"by_design","notes":"NeoForge attachment and menu registration replace the legacy capability and inventory-tab registration."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/PlayerGear.kt","old":["GCPlayerHandler","EventHandlerGC","InventoryExtended","GSEventHandler","ItemGSOxygenTank"],"result":"fixed","notes":"Restored equipped tanks' installed EPP module recharge every ten ticks in Overworld or sourced oxygen. Compared death drops, keepInventory, clone and synchronization. Remaining: native EPP tanks in survival/OxygenRules.kt recharge in every breathable atmosphere, whereas GSEventHandler allowed Overworld or supplied oxygen only; that file is outside scope. Confirmed native EPP tanks already use Overworld-or-supplied-air in OxygenRules; added a game test distinguishing breathable alien atmosphere, supplied oxygen and Overworld recharge. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/client/ClientGear.kt","old":["GCPlayerStatsClient","PlayerGearData"],"result":"by_design","notes":"Client equipment snapshot adapter; copies isolate rendering data from mutable network stacks."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/client/GearClient.kt","old":["GuiInventoryGC","InventoryTabGalacticraft"],"result":"by_design","notes":"Gear inventory entry point follows the accepted eleven-slot inventory-screen design. Client render registration is outside visual edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/client/GearScreen.kt","old":["GuiInventoryGC"],"result":"by_design","notes":"Compared menu slot coordinates and rotation controls. Drawing is reserved for the visual review."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/client/GearTab.kt","old":["InventoryTabGalacticraft","InventoryTabVanilla"],"result":"by_design","notes":"Inventory/gear tab routing implements the accepted replacement of the extended inventory tab; drawing is outside edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/client/render/GearAppearance.kt","old":["LayerOxygenMask","LayerOxygenTanks","LayerOxygenParachute","LayerThermalPadding","LayerShield","LayerGalaxyOxygenTank"],"result":"by_design","notes":"Appearance-only lookup adapter; equipment activation uses the matching gear slots. No drawing edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/client/render/GearLayers.kt","old":["LayerOxygenMask","LayerOxygenGear","LayerOxygenTanks","LayerOxygenParachute","LayerFrequencyModule","LayerThermalPadding","LayerShield"],"result":"by_design","notes":"Render-only layer adaptation. Parachute activation delegates to the gameplay deployment state. Visual geometry and drawing are reserved for the visual review."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/client/render/GearModels.kt","old":["ModelPlayerGC","ModelPlayerThermal"],"result":"by_design","notes":"Model layer definitions have no independent gameplay behavior. Geometry is excluded from this implementation task."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/client/render/GearObjModels.kt","old":["ItemSpaceSuitModel","LayerFrequencyModule"],"result":"by_design","notes":"OBJ baking/cache adapter has no independent gameplay state. Drawing is excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/client/render/GearRenderers.kt","old":["RenderPlayerGC","GSRenderPlayer"],"result":"by_design","notes":"Modern renderer registration for the legacy gear layers. Drawing is excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/player/client/render/SpaceSuitLayer.kt","old":["ItemSpaceSuitModel","ItemSpaceSuitLight","ItemJetpack"],"result":"by_design","notes":"Armor render adapter has no independent gameplay effects; worn slot and item determine appearance. Drawing is excluded from edits."}
 ,
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/AreaMachines.kt","old":["TileEntityGravitationModule","TileEntityRadiationStabiliser","TileEntityPlanetShield","ItemSpaceSuit"],"result":"fixed","notes":"Restored protection throughout bubble contraction, upgrade-dependent meteor interception draw and hard-mode costs. Gravity affects space providers only and respects gravity boots, flight and anti-gravity entities. Compared bubble rates/radii, inventory and persistence."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/GsBlocks.kt","old":["BlockGravitationModule","BlockEnergyPad","BlockModernStorageModule","BlockHydroponicFarm"],"result":"same","notes":"Compared quarter-block pads, storage fill state and the three-block hydroponic placement exclusion. Content property registrations are outside this file."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/GsFluidMachines.kt","old":["TileEntityFuelGenerator","TileEntityGasGenerator","TileEntityGasCollector","TileEntityGasBurner","TileEntityLiquidExtractor","TileEntityUpgradeMachine","GSUtils"],"result":"fixed","notes":"Collector now removes gas source blocks rather than creating atmospheric fluid. Extractor scans below only and accepts partial tank fills. Restored countdown/cooling, generator prior-tick production, global burn cadence, delayed fuel multiplier, gas reserve threshold and hard-mode costs."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/GsFluidRecipes.kt","old":["TileEntityFuelGenerator","TileEntityGasGenerator","TileEntityLiquidExtractor","TileEntityLiquidSeparator"],"result":"by_design","notes":"Legacy fuel, renewable block extraction and separator tables are data-driven recipes. Compared fluid quantities and duration/multiplier meanings."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/GsMachineFeature.kt","old":["TileBaseElectricBlock","TileBaseUniversalElectrical","TileEntityUpgradeMachine"],"result":"fixed","notes":"Shared energy/EnergyBuffer.kt fixes maxExtract and maxReceive at construction, unlike legacy machines updating both when upgrades change. Local operating draws are corrected, but dynamic capability receive limits need a change in src/main/kotlin/host/bisquit/space/energy/EnergyBuffer.kt, outside scope. Made maxExtract mutable with the legacy allowance reset and 2.5x receive-rate update. GalaxySpace assembly, recycling, collection, extraction, separation and area machines now refresh limits at their legacy processing points; tests cover capability views and adding/removing upgrades on all nine machines. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/GsMachines.kt","old":["TileEntityAssembler","TileEntityRocketAssembler","TileEntityUniversalRecycler","TileEntityUpgradeMachine","AssemblyRecipes","RocketAssemblyRecipes","RecyclerRecipes","ContainerAssembler","ContainerRocketAssembler","ContainerUniversalRecycler"],"result":"fixed","notes":"Restored assembler two-tool repair with five-percent durability bonus, hard-mode draws, legacy automation grid exposure and secondary recycler output extraction restriction. Compared processing speeds, capacities, output chance coupling, recipe consumption and slot coordinates."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/GsRecipes.kt","old":["AssemblyRecipes","RocketAssemblyRecipes","RecyclerRecipes","ShapedRecipesGC","ShapelessOreRecipeGC"],"result":"by_design","notes":"Recipe serializer/matcher adapter. Assembly preserves mirrored 3x3 matching; rocket components use the legacy shapeless recipe semantics; recycler keeps counts, chance and fluid outputs."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/GsUtility.kt","old":["TileEntityModernStorageModule","TileEntityEnergyPad","BlockEnergyPad","ContainerModernStorageModule"],"result":"fixed","notes":"Energy pad now charges players only and checks its 200 gJ threshold once before charging one armor and one carried item. Storage capacity 5500000 gJ, output 2000 gJ, and empty sided inventory compared."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/Hydroponics.kt","old":["TileEntityHydroponicBase","TileEntityHydroponicFarm","ContainerHydroponicBase","CraftingRecipesOverworld"],"result":"fixed","notes":"Restored all three growth timers triggering harvests of all attached farms, fertilizer ordering, unpowered timer advancement and legacy output admission/growth. Compared all eight crop definitions, 12000-tick growth and one-mB water draw."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/LiquidSeparator.kt","old":["TileEntityLiquidSeparator","ContainerLiquidSeparator"],"result":"fixed","notes":"Restored hard-mode operating power. Compared 50 progress units at 2+speed per tick, reverse mode, tank persistence and side/container mapping."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/ModificationTable.kt","old":["TileEntityModificationTable","ContainerModificationTable","GuiModificationTable","GSPacketSimple","ItemGasExtractor","ItemModule","Energy","Protection","Gravity","Jump","Nightvision","SensorLens","WaterBreathing","EPP","ItemGSOxygenTank","IonEngine","SublightEngine","ItemTier4Rocket","ItemTier5Rocket","ItemTier6Rocket"],"result":"fixed","notes":"Gas extractor accepts one Energy installation. Conflict checks are symmetric for every forbidden pair. Restored EPP installation on tanks 4/5/6, returning an empty EPP tank on removal; restored ion engines on tier 4/5 and sublight on tier 6 with one socket and persisted runtime engine selection. Compared ingredients and suit eligibility."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/client/GsFluidScreens.kt","old":["GuiFuelGenerator","GuiGasGenerator","GuiGasCollector","GuiLiquidExtractor","GuiLiquidSeparator"],"result":"by_design","notes":"Compared machine menu routing, status keys and container controls. Drawing belongs to the visual review; the burner GUI is a modern capability adapter."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/client/GsGasEffects.kt","old":["TileEntityGasCollector","BlockGasBurner","EntityFXOxygen"],"result":"by_design","notes":"Client particles/border adapter. Gameplay activation and radius come from synchronized machine state; drawing is excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/client/GsMachineClient.kt","old":["ClientProxy","GSBlocks"],"result":"by_design","notes":"NeoForge renderer/menu registration adapter for these machines; no independent server behavior."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/client/GsRenderers.kt","old":["TileEntityHydroponicFarmRenderer","TileEntityBubbleProviderRenderer","TileEntityGravitationModule"],"result":"by_design","notes":"Render-only farm, bubble and gravity-border adapters; excluded from visual edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/gsmachine/client/GsScreens.kt","old":["GuiAssembler","GuiRocketAssembler","GuiUniversalRecycler","GuiModernStorageModule","GuiHydroponicBase","GuiGravitationModule","GuiRadiationStabiliser","GuiPlanetShield","GuiModificationTable"],"result":"by_design","notes":"Compared menu and module selection controls, status text and shared GUI registration. Drawing and model work are reserved for the visual review."}
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/AreaMachines.kt","old":["TileEntityGravitationModule","TileEntityRadiationStabiliser","TileEntityPlanetShield","ItemSpaceSuit"],"result":"fixed","notes":"Restored protection throughout bubble contraction, upgrade-dependent meteor interception draw and hard-mode costs. Gravity affects space providers only and respects gravity boots, flight and anti-gravity entities. Compared bubble rates/radii, inventory and persistence."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/GsBlocks.kt","old":["BlockGravitationModule","BlockEnergyPad","BlockModernStorageModule","BlockHydroponicFarm"],"result":"same","notes":"Compared quarter-block pads, storage fill state and the three-block hydroponic placement exclusion. Content property registrations are outside this file."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/GsFluidMachines.kt","old":["TileEntityFuelGenerator","TileEntityGasGenerator","TileEntityGasCollector","TileEntityGasBurner","TileEntityLiquidExtractor","TileEntityUpgradeMachine","GSUtils"],"result":"fixed","notes":"Collector now removes gas source blocks rather than creating atmospheric fluid. Extractor scans below only and accepts partial tank fills. Restored countdown/cooling, generator prior-tick production, global burn cadence, delayed fuel multiplier, gas reserve threshold and hard-mode costs."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/GsFluidRecipes.kt","old":["TileEntityFuelGenerator","TileEntityGasGenerator","TileEntityLiquidExtractor","TileEntityLiquidSeparator"],"result":"by_design","notes":"Legacy fuel, renewable block extraction and separator tables are data-driven recipes. Compared fluid quantities and duration/multiplier meanings."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/GsMachineFeature.kt","old":["TileBaseElectricBlock","TileBaseUniversalElectrical","TileEntityUpgradeMachine"],"result":"fixed","notes":"Shared energy/EnergyBuffer.kt fixes maxExtract and maxReceive at construction, unlike legacy machines updating both when upgrades change. Local operating draws are corrected, but dynamic capability receive limits need a change in src/main/kotlin/host/bisquit/foundation/energy/EnergyBuffer.kt, outside scope. Made maxExtract mutable with the legacy allowance reset and 2.5x receive-rate update. GalaxySpace assembly, recycling, collection, extraction, separation and area machines now refresh limits at their legacy processing points; tests cover capability views and adding/removing upgrades on all nine machines. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/GsMachines.kt","old":["TileEntityAssembler","TileEntityRocketAssembler","TileEntityUniversalRecycler","TileEntityUpgradeMachine","AssemblyRecipes","RocketAssemblyRecipes","RecyclerRecipes","ContainerAssembler","ContainerRocketAssembler","ContainerUniversalRecycler"],"result":"fixed","notes":"Restored assembler two-tool repair with five-percent durability bonus, hard-mode draws, legacy automation grid exposure and secondary recycler output extraction restriction. Compared processing speeds, capacities, output chance coupling, recipe consumption and slot coordinates."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/GsRecipes.kt","old":["AssemblyRecipes","RocketAssemblyRecipes","RecyclerRecipes","ShapedRecipesGC","ShapelessOreRecipeGC"],"result":"by_design","notes":"Recipe serializer/matcher adapter. Assembly preserves mirrored 3x3 matching; rocket components use the legacy shapeless recipe semantics; recycler keeps counts, chance and fluid outputs."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/GsUtility.kt","old":["TileEntityModernStorageModule","TileEntityEnergyPad","BlockEnergyPad","ContainerModernStorageModule"],"result":"fixed","notes":"Energy pad now charges players only and checks its 200 gJ threshold once before charging one armor and one carried item. Storage capacity 5500000 gJ, output 2000 gJ, and empty sided inventory compared."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/Hydroponics.kt","old":["TileEntityHydroponicBase","TileEntityHydroponicFarm","ContainerHydroponicBase","CraftingRecipesOverworld"],"result":"fixed","notes":"Restored all three growth timers triggering harvests of all attached farms, fertilizer ordering, unpowered timer advancement and legacy output admission/growth. Compared all eight crop definitions, 12000-tick growth and one-mB water draw."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/LiquidSeparator.kt","old":["TileEntityLiquidSeparator","ContainerLiquidSeparator"],"result":"fixed","notes":"Restored hard-mode operating power. Compared 50 progress units at 2+speed per tick, reverse mode, tank persistence and side/container mapping."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/ModificationTable.kt","old":["TileEntityModificationTable","ContainerModificationTable","GuiModificationTable","GSPacketSimple","ItemGasExtractor","ItemModule","Energy","Protection","Gravity","Jump","Nightvision","SensorLens","WaterBreathing","EPP","ItemGSOxygenTank","IonEngine","SublightEngine","ItemTier4Rocket","ItemTier5Rocket","ItemTier6Rocket"],"result":"fixed","notes":"Gas extractor accepts one Energy installation. Conflict checks are symmetric for every forbidden pair. Restored EPP installation on tanks 4/5/6, returning an empty EPP tank on removal; restored ion engines on tier 4/5 and sublight on tier 6 with one socket and persisted runtime engine selection. Compared ingredients and suit eligibility."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/client/GsFluidScreens.kt","old":["GuiFuelGenerator","GuiGasGenerator","GuiGasCollector","GuiLiquidExtractor","GuiLiquidSeparator"],"result":"by_design","notes":"Compared machine menu routing, status keys and container controls. Drawing belongs to the visual review; the burner GUI is a modern capability adapter."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/client/GsGasEffects.kt","old":["TileEntityGasCollector","BlockGasBurner","EntityFXOxygen"],"result":"by_design","notes":"Client particles/border adapter. Gameplay activation and radius come from synchronized machine state; drawing is excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/client/GsMachineClient.kt","old":["ClientProxy","GSBlocks"],"result":"by_design","notes":"NeoForge renderer/menu registration adapter for these machines; no independent server behavior."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/client/GsRenderers.kt","old":["TileEntityHydroponicFarmRenderer","TileEntityBubbleProviderRenderer","TileEntityGravitationModule"],"result":"by_design","notes":"Render-only farm, bubble and gravity-border adapters; excluded from visual edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gsmachine/client/GsScreens.kt","old":["GuiAssembler","GuiRocketAssembler","GuiUniversalRecycler","GuiModernStorageModule","GuiHydroponicBase","GuiGravitationModule","GuiRadiationStabiliser","GuiPlanetShield","GuiModificationTable"],"result":"by_design","notes":"Compared menu and module selection controls, status text and shared GUI registration. Drawing and model work are reserved for the visual review."}
 ,
-  {"new":"src/main/kotlin/host/bisquit/space/tool/Ambience.kt","old":["EventHandlerGC","IGalacticraftWorldProvider"],"result":"same","notes":"Compared atmospheric sound attenuation and the frequency-module/breathable-air bypasses."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/AtomicBatteryItem.kt","old":["ItemBatteryAtomic","ItemElectricBase","ItemBatteryInfinite","ItemBattery"],"result":"fixed","notes":"Atomic storage is now inexhaustible from creation and cannot accumulate a finite battery buffer; output remains capped at 7 gJ per request. Confirmed atomic TieredSource=2 and existing infinite TieredSource=3. Core and all four GalaxySpace batteries inherit getTierGC=1 and need no higher-tier marker."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/Checklist.kt","old":["ItemPreLaunchChecklist","GuiPreLaunchChecklist"],"result":"fixed","notes":"Checks now persist on the checklist item under checklistData, not in player-wide state. Separate books retain independent selections."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/DungeonFinderItem.kt","old":["GCPlayerHandler","TextureDungeonFinder"],"result":"fixed","notes":"Restored selected-item update cadence of 10 ticks; carried finders update every 30 ticks. Nearest registered dungeon lookup remains server-side."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/Footprints.kt","old":["GCPlayerHandler","Footprint","TickHandlerServer","WorldUtil"],"result":"same","notes":"Compared movement threshold .001, accumulated squared step threshold .35, alternating .25 offsets, moon-turf restriction, chunk distribution and 3200-tick lifetime."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/FrequencyModuleItem.kt","old":["ItemBasic","TileEntityTelemetry"],"result":"same","notes":"Compared empty-slot equip only without custom tracking data, non-player left-click UUID linkage, telemetry message and both tooltip lines."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/GuidePages.kt","old":["BookRegister","Page_AboutGS","Page_SolarRadiation","Page_AtmospherePressure","Page_TemperatureOnPlanet","Page_Systems","Page_AssemblerCraft"],"result":"by_design","notes":"Original page catalogue expressed as Kotlin data. Magnetic-field-generator page refers to radiation stabiliser, already represented by that item page. Recipe/body drawing is in the separately owned visual layer."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/HandheldTools.kt","old":["ItemSensorGlasses","ItemVolcanicPickaxe","ItemPickaxeMars","BlockSlimelingEgg","ItemSwordAsteroids","ItemAxeAsteroids","ItemUniversalWrench"],"result":"same","notes":"Compared tool hooks, mining plane, sticky-desh conversion preserving components, titanium wear and axe plant speed, and wrench facing order. Tool materials and attributes are content-owned."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/LegacyGuideChangelog.kt","old":["Page_ActualUpdate"],"result":"same","notes":"Original changelog prose retained; historical claims do not override the behavior in the reference implementation."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/ToolFeature.kt","old":["GCItems","EventHandlerGC","GCPlayerHandler"],"result":"by_design","notes":"Feature/event/capability registration adapter. Atomic tier confirmed; ordinary batteries remain tier one."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/ToolNetwork.kt","old":["PacketSimple","GuiPreLaunchChecklist","GCPlayerHandler","TickHandlerServer"],"result":"fixed","notes":"Checklist updates now save to the held book. Compared authoritative allowed keys and dungeon/footprint snapshot payload meanings."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/client/ChecklistScreen.kt","old":["GuiPreLaunchChecklist","GuiElementCheckboxPreLaunch"],"result":"by_design","notes":"Compared section/subsection selection, pagination and update actions. Item persistence fixed on the server; drawing is excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/client/DungeonFinderRenderer.kt","old":["TextureDungeonFinder"],"result":"by_design","notes":"Original 32-frame strip adapted to a modern item renderer; drawing excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/client/FootprintRenderer.kt","old":["FootprintRenderer"],"result":"by_design","notes":"Ephemeral footprint rendering adapter; lifetime is gameplay-owned. Drawing excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/client/GalaxyMainMenu.kt","old":["GSMainMenu","GSConfigCore"],"result":"by_design","notes":"Vanilla menu navigation retained with the optional GalaxySpace menu setting. Drawing excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/client/GuideBookScreen.kt","old":["BookRegister","Page_WithCraftMatrix","Page_Systems","Page_AssemblerCraft"],"result":"by_design","notes":"Guide navigation and current recipe lookup adapter. Rendering is explicitly reserved for the visual review."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/client/SensorLayer.kt","old":["ItemSensorGlasses","OverlaySensorGlasses"],"result":"by_design","notes":"Wearer-gated living-entity overlay; drawing excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/tool/client/ToolClient.kt","old":["TextureDungeonFinder","TickHandlerClient","EventHandlerGC","GSClientTickHandler"],"result":"by_design","notes":"Compared checklist opening, dimension cache clearing, compass damping, sound/music selection and guide dispatch. HUD drawing is reserved for the visual review."}
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/Ambience.kt","old":["EventHandlerGC","IGalacticraftWorldProvider"],"result":"same","notes":"Compared atmospheric sound attenuation and the frequency-module/breathable-air bypasses."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/AtomicBatteryItem.kt","old":["ItemBatteryAtomic","ItemElectricBase","ItemBatteryInfinite","ItemBattery"],"result":"fixed","notes":"Atomic storage is now inexhaustible from creation and cannot accumulate a finite battery buffer; output remains capped at 7 gJ per request. Confirmed atomic TieredSource=2 and existing infinite TieredSource=3. Core and all four GalaxySpace batteries inherit getTierGC=1 and need no higher-tier marker."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/Checklist.kt","old":["ItemPreLaunchChecklist","GuiPreLaunchChecklist"],"result":"fixed","notes":"Checks now persist on the checklist item under checklistData, not in player-wide state. Separate books retain independent selections."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/DungeonFinderItem.kt","old":["GCPlayerHandler","TextureDungeonFinder"],"result":"fixed","notes":"Restored selected-item update cadence of 10 ticks; carried finders update every 30 ticks. Nearest registered dungeon lookup remains server-side."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/Footprints.kt","old":["GCPlayerHandler","Footprint","TickHandlerServer","WorldUtil"],"result":"same","notes":"Compared movement threshold .001, accumulated squared step threshold .35, alternating .25 offsets, moon-turf restriction, chunk distribution and 3200-tick lifetime."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/FrequencyModuleItem.kt","old":["ItemBasic","TileEntityTelemetry"],"result":"same","notes":"Compared empty-slot equip only without custom tracking data, non-player left-click UUID linkage, telemetry message and both tooltip lines."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/GuidePages.kt","old":["BookRegister","Page_AboutGS","Page_SolarRadiation","Page_AtmospherePressure","Page_TemperatureOnPlanet","Page_Systems","Page_AssemblerCraft"],"result":"by_design","notes":"Original page catalogue expressed as Kotlin data. Magnetic-field-generator page refers to radiation stabiliser, already represented by that item page. Recipe/body drawing is in the separately owned visual layer."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/HandheldTools.kt","old":["ItemSensorGlasses","ItemVolcanicPickaxe","ItemPickaxeMars","BlockSlimelingEgg","ItemSwordAsteroids","ItemAxeAsteroids","ItemUniversalWrench"],"result":"same","notes":"Compared tool hooks, mining plane, sticky-desh conversion preserving components, titanium wear and axe plant speed, and wrench facing order. Tool materials and attributes are content-owned."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/LegacyGuideChangelog.kt","old":["Page_ActualUpdate"],"result":"same","notes":"Original changelog prose retained; historical claims do not override the behavior in the reference implementation."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/ToolFeature.kt","old":["GCItems","EventHandlerGC","GCPlayerHandler"],"result":"by_design","notes":"Feature/event/capability registration adapter. Atomic tier confirmed; ordinary batteries remain tier one."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/ToolNetwork.kt","old":["PacketSimple","GuiPreLaunchChecklist","GCPlayerHandler","TickHandlerServer"],"result":"fixed","notes":"Checklist updates now save to the held book. Compared authoritative allowed keys and dungeon/footprint snapshot payload meanings."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/client/ChecklistScreen.kt","old":["GuiPreLaunchChecklist","GuiElementCheckboxPreLaunch"],"result":"by_design","notes":"Compared section/subsection selection, pagination and update actions. Item persistence fixed on the server; drawing is excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/client/DungeonFinderRenderer.kt","old":["TextureDungeonFinder"],"result":"by_design","notes":"Original 32-frame strip adapted to a modern item renderer; drawing excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/client/FootprintRenderer.kt","old":["FootprintRenderer"],"result":"by_design","notes":"Ephemeral footprint rendering adapter; lifetime is gameplay-owned. Drawing excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/client/GalaxyMainMenu.kt","old":["GSMainMenu","GSConfigCore"],"result":"by_design","notes":"Vanilla menu navigation retained with the optional GalaxySpace menu setting. Drawing excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/client/GuideBookScreen.kt","old":["BookRegister","Page_WithCraftMatrix","Page_Systems","Page_AssemblerCraft"],"result":"by_design","notes":"Guide navigation and current recipe lookup adapter. Rendering is explicitly reserved for the visual review."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/client/SensorLayer.kt","old":["ItemSensorGlasses","OverlaySensorGlasses"],"result":"by_design","notes":"Wearer-gated living-entity overlay; drawing excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/tool/client/ToolClient.kt","old":["TextureDungeonFinder","TickHandlerClient","EventHandlerGC","GSClientTickHandler"],"result":"by_design","notes":"Compared checklist opening, dimension cache clearing, compass damping, sound/music selection and guide dispatch. HUD drawing is reserved for the visual review."}
 ,
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/EmbeddedProjectile.kt","old":["EntityMeteorChunk","EntityGrapple"],"result":"by_design","notes":"Shared arrow-style embedding, 1200-ground-tick expiry, shake, collision and pickup mechanics replace duplicated entity code; modern component persistence retains the same gameplay state."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/Flag.kt","old":["EntityFlag","ClientUtil"],"result":"fixed","notes":"Planted flags now refresh their owner's current team design every 20 ticks instead of freezing the planting-time design. Compared damage threshold, creative destruction, three-degree rotation and .02 falling acceleration."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/FlagDesign.kt","old":["FlagData","SpaceRaceManager"],"result":"by_design","notes":"RGB design serialization and team lookup adapter. Dimensions/channel range match the legacy team flags."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/GadgetFeature.kt","old":["GalacticraftCore","AsteroidsModule"],"result":"by_design","notes":"Entity registration/capability adapter. Compared entity sizes, tracking/update intervals and non-persistence of small asteroids."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/GadgetItems.kt","old":["ItemFlag","ItemMeteorChunk","ItemGrappleHook"],"result":"same","notes":"Compared full-second planting, duplicate flag check, 45-second hot-item label and half-unit cooling, grapple string/infinity admission, launch speeds, durability and sounds."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/Grapple.kt","old":["EntityGrapple"],"result":"same","notes":"Compared server/client pull divisors 16/12, stop/pickup thresholds, 40-block flight range, seven-tick shake, roll and string persistence."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/MeteorChunk.kt","old":["EntityMeteorChunk","TransformerHooks"],"result":"fixed","notes":"Successful living hits now increment embedded-arrow count. Compared heat lifetime, ignition, hard-mode damage, rebound, drag and dimension gravity."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/Schematics.kt","old":["ItemSchematic","ItemSchematicTier2","EntityHangingSchematic"],"result":"same","notes":"Compared side-only placement, permission, 32x32 hanging size, eleven-tick surface checks, creative/doEntityDrops behavior and saved item/facing."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/SmallAsteroid.kt","old":["EntitySmallAsteroid","AsteroidsPlayerHandler"],"result":"fixed","notes":"Removed invented impact damage: legacy small asteroids are harmless. Compared spawn chance/radius/velocity, rotation, acceleration, height/age removal and no-save behavior."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/client/FlagRenderer.kt","old":["RenderFlag","ModelFlag"],"result":"by_design","notes":"Flag renderer receives live design updates from Flag; drawing excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/client/GadgetClient.kt","old":["ClientProxyCore","AsteroidsModule","ItemSchematic"],"result":"by_design","notes":"Modern entity/model registration and schematic tooltip adapter; drawing excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/client/GadgetModels.kt","old":["ModelFlag","ModelMeteor"],"result":"by_design","notes":"Model definitions contain no gameplay state; visual geometry excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/client/ProjectileRenderers.kt","old":["RenderMeteorChunk","RenderGrapple","RenderSmallAsteroid"],"result":"by_design","notes":"Projectile render adapters; drawing excluded from edits."},
-  {"new":"src/main/kotlin/host/bisquit/space/gadget/client/SchematicRenderer.kt","old":["RenderSchematic"],"result":"by_design","notes":"Hanging schematic render adapter; drawing excluded from edits."}
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/EmbeddedProjectile.kt","old":["EntityMeteorChunk","EntityGrapple"],"result":"by_design","notes":"Shared arrow-style embedding, 1200-ground-tick expiry, shake, collision and pickup mechanics replace duplicated entity code; modern component persistence retains the same gameplay state."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/Flag.kt","old":["EntityFlag","ClientUtil"],"result":"fixed","notes":"Planted flags now refresh their owner's current team design every 20 ticks instead of freezing the planting-time design. Compared damage threshold, creative destruction, three-degree rotation and .02 falling acceleration."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/FlagDesign.kt","old":["FlagData","SpaceRaceManager"],"result":"by_design","notes":"RGB design serialization and team lookup adapter. Dimensions/channel range match the legacy team flags."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/GadgetFeature.kt","old":["GalacticraftCore","AsteroidsModule"],"result":"by_design","notes":"Entity registration/capability adapter. Compared entity sizes, tracking/update intervals and non-persistence of small asteroids."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/GadgetItems.kt","old":["ItemFlag","ItemMeteorChunk","ItemGrappleHook"],"result":"same","notes":"Compared full-second planting, duplicate flag check, 45-second hot-item label and half-unit cooling, grapple string/infinity admission, launch speeds, durability and sounds."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/Grapple.kt","old":["EntityGrapple"],"result":"same","notes":"Compared server/client pull divisors 16/12, stop/pickup thresholds, 40-block flight range, seven-tick shake, roll and string persistence."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/MeteorChunk.kt","old":["EntityMeteorChunk","TransformerHooks"],"result":"fixed","notes":"Successful living hits now increment embedded-arrow count. Compared heat lifetime, ignition, hard-mode damage, rebound, drag and dimension gravity."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/Schematics.kt","old":["ItemSchematic","ItemSchematicTier2","EntityHangingSchematic"],"result":"same","notes":"Compared side-only placement, permission, 32x32 hanging size, eleven-tick surface checks, creative/doEntityDrops behavior and saved item/facing."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/SmallAsteroid.kt","old":["EntitySmallAsteroid","AsteroidsPlayerHandler"],"result":"fixed","notes":"Removed invented impact damage: legacy small asteroids are harmless. Compared spawn chance/radius/velocity, rotation, acceleration, height/age removal and no-save behavior."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/client/FlagRenderer.kt","old":["RenderFlag","ModelFlag"],"result":"by_design","notes":"Flag renderer receives live design updates from Flag; drawing excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/client/GadgetClient.kt","old":["ClientProxyCore","AsteroidsModule","ItemSchematic"],"result":"by_design","notes":"Modern entity/model registration and schematic tooltip adapter; drawing excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/client/GadgetModels.kt","old":["ModelFlag","ModelMeteor"],"result":"by_design","notes":"Model definitions contain no gameplay state; visual geometry excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/client/ProjectileRenderers.kt","old":["RenderMeteorChunk","RenderGrapple","RenderSmallAsteroid"],"result":"by_design","notes":"Projectile render adapters; drawing excluded from edits."},
+  {"new":"src/main/kotlin/host/bisquit/foundation/gadget/client/SchematicRenderer.kt","old":["RenderSchematic"],"result":"by_design","notes":"Hanging schematic render adapter; drawing excluded from edits."}
 ,
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/BeamBlocks.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/BeamBlocks.kt",
   "old": [
     "BlockBeamReceiver",
     "BlockBeamReflector",
@@ -91,7 +91,7 @@
   "notes": "Restored receiver click and sneak reflector target cycling. Telepad multiblock placement and shapes retained."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/BeamDamage.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/BeamDamage.kt",
   "old": [
     "DamageSourceGC"
   ],
@@ -99,7 +99,7 @@
   "notes": "Laser damage is ordinary armor-reducible damage; registration uses the modern damage registry."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/BeamFeature.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/BeamFeature.kt",
   "old": [
     "AsteroidsModule",
     "VenusModule",
@@ -109,7 +109,7 @@
   "notes": "Capability and multiblock wiring preserve input directions and top-center telepad input."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/BeamMachines.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/BeamMachines.kt",
   "old": [
     "ContainerShortRangeTelepad",
     "ContainerLaserTurret"
@@ -118,7 +118,7 @@
   "notes": "One battery slot and player inventory layouts match."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/BeamNetwork.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/BeamNetwork.kt",
   "old": [
     "PacketSimpleAsteroids",
     "PacketSimpleVenus"
@@ -127,7 +127,7 @@
   "notes": "Address, target lists, priorities, ownership and power-side actions are handled on the server."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/BeamNode.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/BeamNode.kt",
   "old": [
     "TileEntityBeamOutput",
     "TileEntityBeamReceiver",
@@ -138,7 +138,7 @@
   "notes": "Removed line-of-sight restriction, restored endpoint buffers and per-call receive limits, terminal reflector buffering, and signed chunk discovery including vertical connections."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/LaserTurret.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/LaserTurret.kt",
   "old": [
     "TileEntityLaserTurret"
   ],
@@ -146,7 +146,7 @@
   "notes": "Restored owner/pet/team and list rules, meteor targeting through obstructions, twenty-tick target selection, and legacy priority tie breaking. Removed extra scoreboard and creative exemptions."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/Telepad.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/Telepad.kt",
   "old": [
     "TileEntityShortRangeTelepad",
     "TileBaseElectricBlock"
@@ -155,7 +155,7 @@
   "notes": "Restored unaddressed senders, self destinations, teleport position and receiver energy assignment from sender's post-charge energy. Removed invented redstone, obstruction and early destination-energy gates; costs 2500 gJ, delay 150, range 256."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/TelepadAddresses.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/TelepadAddresses.kt",
   "old": [
     "ShortRangeTelepadHandler"
   ],
@@ -163,7 +163,7 @@
   "notes": "Addresses are globally unique across dimensions, persist their dimension, and report wrong-dimension destinations."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/TelepadPart.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/TelepadPart.kt",
   "old": [
     "TileEntityTelepadFake",
     "BlockTelepadFake"
@@ -172,7 +172,7 @@
   "notes": "Part interaction forwards to main block, with energy input only at the top center."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/client/BeamClient.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/client/BeamClient.kt",
   "old": [
     "ClientProxyCore",
     "ClientProxyAsteroids",
@@ -182,7 +182,7 @@
   "notes": "Modern renderer and screen registration. Visual changes are assigned to another agent."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/client/BeamRenderers.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/client/BeamRenderers.kt",
   "old": [
     "TileEntityBeamReflectorRenderer",
     "TileEntityBeamReceiverRenderer",
@@ -193,7 +193,7 @@
   "notes": "Drawing-only code read; renderer parity is explicitly outside this task's edit scope."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/client/BeamScreens.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/client/BeamScreens.kt",
   "old": [
     "GuiShortRangeTelepad",
     "GuiLaserTurret"
@@ -202,7 +202,7 @@
   "notes": "Server action controls, slot coordinates, status and ownership checks compared; drawing left untouched."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/beam/client/TelepadParticle.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/beam/client/TelepadParticle.kt",
   "old": [
     "EntityFXTeleport"
   ],
@@ -211,7 +211,7 @@
 }
 ,
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/ArcLamp.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/ArcLamp.kt",
   "old": [
     "BlockBrightLamp",
     "TileEntityArclamp"
@@ -220,7 +220,7 @@
   "notes": "Matched lower-corner distance comparisons for scared mobs. Light range 14, refresh 100 ticks, redstone disabling, cone geometry, rotation and restored air retained."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/ConcealedRedstone.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/ConcealedRedstone.kt",
   "old": [
     "BlockConcealedRedstone",
     "BlockConcealedRepeater",
@@ -231,7 +231,7 @@
   "notes": "Detector now emits while empty and drops nothing, as the legacy block; 25-tick scan, range 14 and hysteresis 3 retained. Wire attenuation and unsupported repeater behavior compared."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/CryogenicChamber.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/CryogenicChamber.kt",
   "old": [
     "TileEntityCryogenicChamber",
     "EventHandlerMars",
@@ -241,7 +241,7 @@
   "notes": "Five health, 6000-tick cooldown, Nether rejection, sleep hooks, multiblock removal and preservation of respawn point compared."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/EmergencyPost.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/EmergencyPost.kt",
   "old": [
     "BlockEmergencyBox",
     "TileEntityEmergencyBox",
@@ -251,7 +251,7 @@
   "notes": "Restored top/bottom-only sealing and the fallback 14x7 mob escape search. Kit contents, 12-tick cooldown, flap obstruction, eight light positions and saved open state retained."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/HydraulicPlatform.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/HydraulicPlatform.kt",
   "old": [
     "BlockPlatform",
     "TileEntityPlatform",
@@ -261,7 +261,7 @@
   "notes": "Downward travel in zero gravity now lands at y + 0.97. Server-authoritative movement retains 16-block exclusive search, shaft checks and original speed profile."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/MagneticCraftingTable.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/MagneticCraftingTable.kt",
   "old": [
     "BlockCrafting",
     "TileEntityCrafting",
@@ -273,7 +273,7 @@
   "notes": "Restored position-based placement and DOWN/UP/NORTH/EAST/SOUTH/WEST wrench sequence. Shift-click uses remembered slots for a partially exhausted matching recipe; automatic crafting retains legacy remainder behavior."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/Telemetry.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/Telemetry.kt",
   "old": [
     "BlockTelemetry",
     "TileEntityTelemetry",
@@ -283,7 +283,7 @@
   "notes": "Removed invented wrench entity linking. Mob telemetry uses the type name rather than a custom name; unit-presence snapshots distinguish an unlinked unit from no unit for clock display. Frequency modules retain saved UUIDs and two-tick health/pulse samples."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/UtilityBlockEntity.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/UtilityBlockEntity.kt",
   "old": [
     "TileEntityAdvanced",
     "BlockAdvancedTile"
@@ -292,7 +292,7 @@
   "notes": "Shared ticking, block entity updates and inventory cleanup use modern hooks."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/UtilityFeature.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/UtilityFeature.kt",
   "old": [
     "GalacticraftCore",
     "GCPlayerStats",
@@ -302,7 +302,7 @@
   "notes": "Cooldown and panel palette persistence, events, creative filled post, and deconstructor sided automation compared."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/UtilityMachines.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/UtilityMachines.kt",
   "old": [
     "TileEntityDeconstructor",
     "TileEntityPainter",
@@ -314,7 +314,7 @@
   "notes": "Fixed damaged-result recipe matching, deconstructor output manual placement, ignored disable button and invalid sound lookup, and removed invented permanent painted-item color. Remaining shift-click rules need machine/MachineMenu.kt: painter moves exactly one paintable to slot 1 and no dye automatically; deconstructor must not shift-click into outputs. Its final generic menu has no local override hook. Added per-slot shift-click quantity limits to the shared menu. Painter routes one paintable into an empty slot 1 and excludes dyes; deconstructor routes only to battery/input. Game tests exercise the menu transfers and preserve manual output placement. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/UtilityNetwork.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/UtilityNetwork.kt",
   "old": [
     "PacketSimple",
     "TileEntityPainter",
@@ -324,7 +324,7 @@
   "notes": "Paint buttons, palette updates and server-validated platform input compared."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/UtilityRegistries.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/UtilityRegistries.kt",
   "old": [
     "GalacticraftCore",
     "GCBlocks"
@@ -333,7 +333,7 @@
   "notes": "Modern registry wiring replaces legacy tile registration."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/client/PainterColors.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/client/PainterColors.kt",
   "old": [
     "TileEntityPainter",
     "ColorUtil",
@@ -343,7 +343,7 @@
   "notes": "Legacy last glass palette remains on the player after leaving painter range and across reloads; current client palette resets to -1 outside range. Needs utility/client/PainterColors.kt and player palette persistence; drawing/color rendering is explicitly assigned to the visual agent. Added a saved, owner-synced player GlassPalette attachment, copied across respawns. Server ticks adopt the nearest painters palette only while in range; PainterColors reads the attachment without changing drawing. Game test covers range exit, persistence and sync codec. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/client/UtilityClient.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/client/UtilityClient.kt",
   "old": [
     "ClientProxyCore",
     "TileEntityPlatform"
@@ -352,7 +352,7 @@
   "notes": "Menu registration and jump/sneak action routing compared; renderer registration preserved."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/client/UtilityRenderers.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/client/UtilityRenderers.kt",
   "old": [
     "TileEntityArclampRenderer",
     "TileEntityEmergencyBoxRenderer",
@@ -363,7 +363,7 @@
   "notes": "Drawing-only code read; visual parity belongs to the parallel visual task."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/utility/client/UtilityScreens.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/utility/client/UtilityScreens.kt",
   "old": [
     "GuiPainter",
     "GuiDeconstructor",
@@ -374,7 +374,7 @@
 }
 ,
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/DisplayBlock.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/DisplayBlock.kt",
   "old": [
     "BlockScreen"
   ],
@@ -382,7 +382,7 @@
   "notes": "Placement now always follows player horizontal facing; restored sealing on every face. Collision bounds and channel/wrench interactions compared."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/DisplayBlockEntity.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/DisplayBlockEntity.kt",
   "old": [
     "TileEntityScreen",
     "TileEntityTelemetry",
@@ -393,7 +393,7 @@
   "notes": "Telemetry now chooses nearest loaded unit within squared distance 1024 of the bottom-left driver, rather than adjacent units. Full 9x9 joining, thin-strip refusal, split and persistence rules compared."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/DisplayFeature.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/DisplayFeature.kt",
   "old": [
     "GalacticraftCore",
     "GalacticraftRegistry"
@@ -402,7 +402,7 @@
   "notes": "Modern block entity, packet and screen-content registration."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/DisplayMap.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/DisplayMap.kt",
   "old": [
     "MapUtil",
     "MapGen"
@@ -411,7 +411,7 @@
   "notes": "Fixed sea-level rule: heights below 63 receive no height tint. Legacy map generates biome/height snapshots beyond loaded chunks and colors biomes with MapUtil's palette; new code samples only loaded surface-block colors. Full restoration needs world generation support in world/WorldFeature.kt before replacing this sampler; directly generating a 704x704 area in the screen tick is not viable."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/DisplayNetwork.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/DisplayNetwork.kt",
   "old": [
     "PacketSimple",
     "MapUtil"
@@ -420,7 +420,7 @@
   "notes": "Map request/reply validation and RGB transport compared; modern payload replaces cached binary file delivery."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/TelemetryPortrait.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/TelemetryPortrait.kt",
   "old": [
     "TileEntityTelemetry",
     "GameScreenText"
@@ -429,7 +429,7 @@
   "notes": "Preview identity uses registry type and UUID. Visual preview attributes and rendering belong to the visual task."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/TelemetryText.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/TelemetryText.kt",
   "old": [
     "GameScreenText",
     "EntitySpaceshipBase"
@@ -438,7 +438,7 @@
   "notes": "Clock appears only without a telemetry unit, rather than on an unlinked unit. Oxygen text decodes the original packed value. Compared fixed rows, health/pulse, oxygen 9/20 seconds, speed hundredths, countdown and time format."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/client/DisplayClient.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/client/DisplayClient.kt",
   "old": [
     "ClientProxyCore",
     "MapUtil",
@@ -448,7 +448,7 @@
   "notes": "Modern dynamic-texture lifetime and map packet delivery replace old file/texture caches; drawing assigned elsewhere."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/client/DisplayRenderer.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/client/DisplayRenderer.kt",
   "old": [
     "TileEntityScreenRenderer"
   ],
@@ -456,7 +456,7 @@
   "notes": "Drawing-only renderer read and left to the visual task."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/client/DisplayTextures.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/client/DisplayTextures.kt",
   "old": [
     "GameScreenBasic"
   ],
@@ -464,7 +464,7 @@
   "notes": "Logo texture reference; visual assets assigned elsewhere."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/client/ScreenCanvas.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/client/ScreenCanvas.kt",
   "old": [
     "GameScreenText",
     "GameScreenBasic",
@@ -474,7 +474,7 @@
   "notes": "Clipping, text and primitive drawing code read; no drawing edits authorized."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/client/ScreenContents.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/client/ScreenContents.kt",
   "old": [
     "GameScreenBasic",
     "GameScreenCelestial",
@@ -484,7 +484,7 @@
   "notes": "Channel drawing implementations read; visual parity assigned elsewhere."
 },
 {
-  "new": "src/main/kotlin/host/bisquit/space/display/client/TelemetryPreview.kt",
+  "new": "src/main/kotlin/host/bisquit/foundation/display/client/TelemetryPreview.kt",
   "old": [
     "GameScreenText"
   ],
@@ -492,19 +492,19 @@
   "notes": "Entity preview drawing and appearance attributes read and left for the visual task."
 }
 ,
-{"new":"src/main/kotlin/host/bisquit/space/fixture/AdvancedCompressor.kt","old":["TileEntityElectricIngotCompressor","TileBaseElectricBlockWithInventory","BlockMachine2","ContainerElectricIngotCompressor","GuiElectricIngotCompressor"],"result":"fixed","notes":"Fixed hard-mode consumption to 90 gJ, gating on both output types, completion-time output limits and sided slots. Locally restored shaped-cell admission and shapeless repeated-ingredient spreading/random admission, instead of the shared grid's unrestricted ingredient positions."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/Dish.kt","old":["BlockDish","TileEntityDish","TileBaseUniversalElectrical","ContainerDish","GuiDish"],"result":"fixed","notes":"Restored full sealing and the non-rotating wrench interaction. Compared multiblock offsets, one battery slot, no active battery drain, inventory and structure persistence."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/FixtureFeature.kt","old":["GCBlocks","GSBlocks","BlockPanelLighting","BlockEnclosed","BlockWalkway","BlockSpaceGlass","TileEntityElectricIngotCompressor"],"result":"fixed","notes":"Registered compressor-specific sided inventory before the common machine inventory capability. Registration, tile lifetimes, lighting preferences and events compared."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/GratingBlock.kt","old":["BlockGrating","BlockDynamicLiquid"],"result":"fixed","notes":"Removed invented dropped-item collision bypass. Water/lava retain their liquid when the grating breaks. Remaining: arbitrary Forge-fluid variants and exact liquid propagation require content/core/blocks/CoreBlocks.kt and fluid/SpaceFluids.kt integration, outside the allowed files. Extended the fixed, lazily resolved GratingLiquid enum to oil, fuel, bacterial sludge, sulphuric acid, liquid ethane-methane and helium-hydrogen, covering every non-gas mod fluid with a world block as legacy variants did. Incoming fluids retain levels, flow below the mesh and decay when unfed; buckets and emitted light follow the contained fluid. Existing water/lava behavior and the single grating registration/model are retained. The allowLiquidGratings guard applies to all intake and tick propagation. Added oil flow/drain and all-liquid bucket/config game tests; full tools/check.sh passed all 495 required tests."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/LightingPanel.kt","old":["BlockPanelLighting","ItemBlockPanel","TileEntityPanelLight"],"result":"fixed","notes":"Removed invented repainting of existing panels and item-stored base blocks. Placement uses the player's saved preference for each panel type; sneak-use copies an opaque block into that preference."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/NaturalFixtures.kt","old":["BlockFallenMeteor","TileEntityFallenMeteor","BlockIceAsteroids","BlockCreeperEgg","BlockTorchWeb","BlockScorchedRock"],"result":"fixed","notes":"Meteor falls through air, fire and liquids only; mining uses the legacy destroy-speed divisor and titanium's extra power; heating is server-only. Restored dense ice's total 0.025 exhaustion and creeper egg empty-hand harvest eligibility."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/VacuumGlassBlock.kt","old":["BlockSpaceGlass","ItemBlockGlass"],"result":"fixed","notes":"Restored separate selection and collision bounds, 3.6-pixel collision edges, cap-dependent thickness and the narrow unframed-corner collision. Frame/connection state and placement compared; no rendering edits."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/NetworkFixtures.kt","old":["BlockWalkway","BlockEnclosed","BlockTransmitter","BlockFluidPipe"],"result":"by_design","notes":"Compared sealing, collision, support and exposed connections. Transport is delegated to modern shared FE/fluid networks. Foreign-mod BC/IC2/AE2 enclosed variants have no modern integration here."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/OxygenTorches.kt","old":["BlockUnlitTorch","BlockTorchBase"],"result":"same","notes":"Compared ignition/extinguishing, oxygen refresh, placement support, drops, 3/14 light values and normal/reversed torch pairs."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/Geysers.kt","old":["EuropaBlockGeyser","EuropaBlockUWGeyser","IoBlocks","TritonBlocks","Proxima_B_Blocks","EnceladusCrystal","TileEntityBlockCrystallTE","TileEntitySpout"],"result":"same","notes":"Compared steam and underwater lift, five-second fire, 800-tick poison, random activation, crystal timing, spout timing and persistence. Client particle appearance excluded."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/GeyserParticle.kt","old":["ParticleGeyser"],"result":"by_design","notes":"Particle payload and codec replace the legacy client-only constructor. Appearance belongs to the visual task."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/client/CrystalModel.kt","old":["ModelBlockCrystall"],"result":"by_design","notes":"Read model construction; drawing-only file reserved for the visual task."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/client/FixtureClient.kt","old":["BlockPanelLighting","BlockSpaceGlass","BlockGrating","BlockWalkway","ItemBlockPanel"],"result":"by_design","notes":"Read render layers, geometry and tint registration. Visual task owns changes. Glass tint also shares the painter preference persistence issue recorded against utility/client/PainterColors.kt."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/client/FixtureRenderers.kt","old":["TileEntityDishRenderer","TileEntityBlockCrystallRenderer","TileEntityPanelLightRenderer"],"result":"by_design","notes":"Read tile renderers; drawing changes reserved for the visual task."},
-{"new":"src/main/kotlin/host/bisquit/space/fixture/client/GeyserGasParticle.kt","old":["ParticleGeyser","EntityFXGas"],"result":"by_design","notes":"Read particle behavior; client appearance reserved for the visual task."}
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/AdvancedCompressor.kt","old":["TileEntityElectricIngotCompressor","TileBaseElectricBlockWithInventory","BlockMachine2","ContainerElectricIngotCompressor","GuiElectricIngotCompressor"],"result":"fixed","notes":"Fixed hard-mode consumption to 90 gJ, gating on both output types, completion-time output limits and sided slots. Locally restored shaped-cell admission and shapeless repeated-ingredient spreading/random admission, instead of the shared grid's unrestricted ingredient positions."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/Dish.kt","old":["BlockDish","TileEntityDish","TileBaseUniversalElectrical","ContainerDish","GuiDish"],"result":"fixed","notes":"Restored full sealing and the non-rotating wrench interaction. Compared multiblock offsets, one battery slot, no active battery drain, inventory and structure persistence."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/FixtureFeature.kt","old":["GCBlocks","GSBlocks","BlockPanelLighting","BlockEnclosed","BlockWalkway","BlockSpaceGlass","TileEntityElectricIngotCompressor"],"result":"fixed","notes":"Registered compressor-specific sided inventory before the common machine inventory capability. Registration, tile lifetimes, lighting preferences and events compared."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/GratingBlock.kt","old":["BlockGrating","BlockDynamicLiquid"],"result":"fixed","notes":"Removed invented dropped-item collision bypass. Water/lava retain their liquid when the grating breaks. Remaining: arbitrary Forge-fluid variants and exact liquid propagation require content/core/blocks/CoreBlocks.kt and fluid/SpaceFluids.kt integration, outside the allowed files. Extended the fixed, lazily resolved GratingLiquid enum to oil, fuel, bacterial sludge, sulphuric acid, liquid ethane-methane and helium-hydrogen, covering every non-gas mod fluid with a world block as legacy variants did. Incoming fluids retain levels, flow below the mesh and decay when unfed; buckets and emitted light follow the contained fluid. Existing water/lava behavior and the single grating registration/model are retained. The allowLiquidGratings guard applies to all intake and tick propagation. Added oil flow/drain and all-liquid bucket/config game tests; full tools/check.sh passed all 495 required tests."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/LightingPanel.kt","old":["BlockPanelLighting","ItemBlockPanel","TileEntityPanelLight"],"result":"fixed","notes":"Removed invented repainting of existing panels and item-stored base blocks. Placement uses the player's saved preference for each panel type; sneak-use copies an opaque block into that preference."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/NaturalFixtures.kt","old":["BlockFallenMeteor","TileEntityFallenMeteor","BlockIceAsteroids","BlockCreeperEgg","BlockTorchWeb","BlockScorchedRock"],"result":"fixed","notes":"Meteor falls through air, fire and liquids only; mining uses the legacy destroy-speed divisor and titanium's extra power; heating is server-only. Restored dense ice's total 0.025 exhaustion and creeper egg empty-hand harvest eligibility."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/VacuumGlassBlock.kt","old":["BlockSpaceGlass","ItemBlockGlass"],"result":"fixed","notes":"Restored separate selection and collision bounds, 3.6-pixel collision edges, cap-dependent thickness and the narrow unframed-corner collision. Frame/connection state and placement compared; no rendering edits."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/NetworkFixtures.kt","old":["BlockWalkway","BlockEnclosed","BlockTransmitter","BlockFluidPipe"],"result":"by_design","notes":"Compared sealing, collision, support and exposed connections. Transport is delegated to modern shared FE/fluid networks. Foreign-mod BC/IC2/AE2 enclosed variants have no modern integration here."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/OxygenTorches.kt","old":["BlockUnlitTorch","BlockTorchBase"],"result":"same","notes":"Compared ignition/extinguishing, oxygen refresh, placement support, drops, 3/14 light values and normal/reversed torch pairs."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/Geysers.kt","old":["EuropaBlockGeyser","EuropaBlockUWGeyser","IoBlocks","TritonBlocks","Proxima_B_Blocks","EnceladusCrystal","TileEntityBlockCrystallTE","TileEntitySpout"],"result":"same","notes":"Compared steam and underwater lift, five-second fire, 800-tick poison, random activation, crystal timing, spout timing and persistence. Client particle appearance excluded."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/GeyserParticle.kt","old":["ParticleGeyser"],"result":"by_design","notes":"Particle payload and codec replace the legacy client-only constructor. Appearance belongs to the visual task."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/client/CrystalModel.kt","old":["ModelBlockCrystall"],"result":"by_design","notes":"Read model construction; drawing-only file reserved for the visual task."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/client/FixtureClient.kt","old":["BlockPanelLighting","BlockSpaceGlass","BlockGrating","BlockWalkway","ItemBlockPanel"],"result":"by_design","notes":"Read render layers, geometry and tint registration. Visual task owns changes. Glass tint also shares the painter preference persistence issue recorded against utility/client/PainterColors.kt."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/client/FixtureRenderers.kt","old":["TileEntityDishRenderer","TileEntityBlockCrystallRenderer","TileEntityPanelLightRenderer"],"result":"by_design","notes":"Read tile renderers; drawing changes reserved for the visual task."},
+{"new":"src/main/kotlin/host/bisquit/foundation/fixture/client/GeyserGasParticle.kt","old":["ParticleGeyser","EntityFXGas"],"result":"by_design","notes":"Read particle behavior; client appearance reserved for the visual task."}
 ]

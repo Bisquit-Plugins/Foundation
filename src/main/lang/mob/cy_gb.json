@@ -1,7 +1,7 @@
 {
-  "entity.bisquitspace.evolved_creeper": " esblygu Dringwr Bach",
-  "entity.bisquitspace.evolved_skeleton": " esblygu Sgerbwd",
-  "entity.bisquitspace.evolved_spider": " esblygu Spider",
-  "entity.bisquitspace.evolved_zombie": " esblygu Zombie",
-  "entity.bisquitspace.sludgeling": "Sludgeling ##NEEDS TRANSLATE##"
+  "entity.foundation.evolved_creeper": " esblygu Dringwr Bach",
+  "entity.foundation.evolved_skeleton": " esblygu Sgerbwd",
+  "entity.foundation.evolved_spider": " esblygu Spider",
+  "entity.foundation.evolved_zombie": " esblygu Zombie",
+  "entity.foundation.sludgeling": "Sludgeling ##NEEDS TRANSLATE##"
 }

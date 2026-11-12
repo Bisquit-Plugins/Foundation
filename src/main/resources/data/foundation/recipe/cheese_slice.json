@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "foundation:cheese_slice",
+    "count": 6
+  },
+  "ingredients": [
+    {
+      "item": "foundation:cheese_block"
+    }
+  ]
+}

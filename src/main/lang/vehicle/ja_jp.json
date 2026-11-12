@@ -1,15 +1,15 @@
 {
-  "entity.bisquitspace.buggy": "バギー",
-  "entity.bisquitspace.mars_rover": "火星探査車",
-  "key.bisquitspace.vehicle_inventory": "スペースシップのインベントリの開閉",
-  "key.categories.bisquitspace.vehicle": "Galacticraftのアイテム",
-  "vehicle.bisquitspace.accelerate": "加速する",
-  "vehicle.bisquitspace.decelerate": "減速する",
-  "vehicle.bisquitspace.fuel": "燃料",
-  "vehicle.bisquitspace.fuel_tank.0": "燃料タンク。充填する",
-  "vehicle.bisquitspace.fuel_tank.1": "には燃料給油機が必要",
-  "vehicle.bisquitspace.full": "いっぱい",
-  "vehicle.bisquitspace.inventory": "インベントリー / 燃料",
-  "vehicle.bisquitspace.storage_space": "ストレージ容量",
-  "vehicle.bisquitspace.turn": "左折-右折"
+  "entity.foundation.buggy": "バギー",
+  "entity.foundation.mars_rover": "火星探査車",
+  "key.foundation.vehicle_inventory": "スペースシップのインベントリの開閉",
+  "key.categories.foundation.vehicle": "Galacticraftのアイテム",
+  "vehicle.foundation.accelerate": "加速する",
+  "vehicle.foundation.decelerate": "減速する",
+  "vehicle.foundation.fuel": "燃料",
+  "vehicle.foundation.fuel_tank.0": "燃料タンク。充填する",
+  "vehicle.foundation.fuel_tank.1": "には燃料給油機が必要",
+  "vehicle.foundation.full": "いっぱい",
+  "vehicle.foundation.inventory": "インベントリー / 燃料",
+  "vehicle.foundation.storage_space": "ストレージ容量",
+  "vehicle.foundation.turn": "左折-右折"
 }

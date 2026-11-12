@@ -1,15 +1,15 @@
 {
-  "block.bisquitspace.proxima_b_ash_rock": "比邻星B火山灰岩",
-  "block.bisquitspace.proxima_b_coal_ore": "比邻星B煤矿石",
-  "block.bisquitspace.proxima_b_copper_ore": "比邻星B铜矿石",
-  "block.bisquitspace.proxima_b_diamond_ore": "比邻星B钻石矿石",
-  "block.bisquitspace.proxima_b_gold_ore": "比邻星B金矿石",
-  "block.bisquitspace.proxima_b_ice_surface": "比邻星B冰",
-  "block.bisquitspace.proxima_b_log_1": "焦木",
-  "block.bisquitspace.proxima_b_log_2": "冻木",
-  "block.bisquitspace.proxima_b_silicon_ore": "比邻星B硅矿石",
-  "block.bisquitspace.proxima_b_stone": "比邻星B石头",
-  "block.bisquitspace.proxima_b_subsurface": "比邻星B地底岩石",
-  "block.bisquitspace.proxima_b_surface": "比邻星B地表岩石",
-  "block.bisquitspace.proxima_b_tin_ore": "比邻星B锡矿石"
+  "block.foundation.proxima_b_ash_rock": "比邻星B火山灰岩",
+  "block.foundation.proxima_b_coal_ore": "比邻星B煤矿石",
+  "block.foundation.proxima_b_copper_ore": "比邻星B铜矿石",
+  "block.foundation.proxima_b_diamond_ore": "比邻星B钻石矿石",
+  "block.foundation.proxima_b_gold_ore": "比邻星B金矿石",
+  "block.foundation.proxima_b_ice_surface": "比邻星B冰",
+  "block.foundation.proxima_b_log_1": "焦木",
+  "block.foundation.proxima_b_log_2": "冻木",
+  "block.foundation.proxima_b_silicon_ore": "比邻星B硅矿石",
+  "block.foundation.proxima_b_stone": "比邻星B石头",
+  "block.foundation.proxima_b_subsurface": "比邻星B地底岩石",
+  "block.foundation.proxima_b_surface": "比邻星B地表岩石",
+  "block.foundation.proxima_b_tin_ore": "比邻星B锡矿石"
 }

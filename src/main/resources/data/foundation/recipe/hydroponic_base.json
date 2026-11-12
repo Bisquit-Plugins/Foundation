@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:hydroponic_base",
+    "count": 1
+  },
+  "pattern": [
+    "ABC",
+    "DED",
+    "DFD"
+  ],
+  "key": {
+    "A": {
+      "item": "foundation:ambient_thermal_controller"
+    },
+    "B": {
+      "item": "foundation:fluid_tank"
+    },
+    "C": {
+      "item": "foundation:oxygen_concentrator"
+    },
+    "D": {
+      "tag": "c:plates/steel"
+    },
+    "E": {
+      "item": "foundation:basic_machine_frame"
+    },
+    "F": {
+      "item": "foundation:heavy_aluminum_wire"
+    }
+  }
+}

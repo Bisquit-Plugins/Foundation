@@ -1,6 +1,6 @@
 {
-  "gui.bisquitspace.sensor.advanced": "Napredni Način",
-  "gui.bisquitspace.sensor.advanced_off": "Ugasi",
-  "gui.bisquitspace.sensor.advanced_on": "Upali",
-  "key.bisquitspace.sensor_toggle": "Ugasi/Upali Senzor Naočale"
+  "gui.foundation.sensor.advanced": "Napredni Način",
+  "gui.foundation.sensor.advanced_off": "Ugasi",
+  "gui.foundation.sensor.advanced_on": "Upali",
+  "key.foundation.sensor_toggle": "Ugasi/Upali Senzor Naočale"
 }

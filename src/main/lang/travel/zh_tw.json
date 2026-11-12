@@ -1,12 +1,12 @@
 {
-  "entity.bisquitspace.entry_pod": "太空艙",
-  "entity.bisquitspace.lander": "登陸艙",
-  "entity.bisquitspace.landing_balloons": "著陸氣球",
-  "entity.bisquitspace.parachest": "傘降箱",
-  "entity.bisquitspace.venus_entry_pod": "金星太空艙",
-  "gui.bisquitspace.lander.velocity": "登陸速度",
-  "gui.bisquitspace.lander.velocity_unit": "米/秒",
-  "gui.bisquitspace.lander.warning": "警告！",
-  "gui.bisquitspace.lander.warning2": "按下“",
-  "gui.bisquitspace.lander.warning3": "”以減速！"
+  "entity.foundation.entry_pod": "太空艙",
+  "entity.foundation.lander": "登陸艙",
+  "entity.foundation.landing_balloons": "著陸氣球",
+  "entity.foundation.parachest": "傘降箱",
+  "entity.foundation.venus_entry_pod": "金星太空艙",
+  "gui.foundation.lander.velocity": "登陸速度",
+  "gui.foundation.lander.velocity_unit": "米/秒",
+  "gui.foundation.lander.warning": "警告！",
+  "gui.foundation.lander.warning2": "按下“",
+  "gui.foundation.lander.warning3": "”以減速！"
 }

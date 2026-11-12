@@ -1,0 +1,31 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.foundation.galacticraft.oil.title"
+    },
+    "description": {
+      "translate": "advancement.foundation.galacticraft.oil.description"
+    },
+    "icon": {
+      "id": "foundation:oil_bucket"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "in_oil": {
+      "trigger": "minecraft:enter_block",
+      "conditions": {
+        "block": "foundation:oil"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "in_oil"
+    ]
+  ],
+  "parent": "foundation:galacticraft/compressor"
+}

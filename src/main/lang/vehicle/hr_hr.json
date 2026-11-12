@@ -1,15 +1,15 @@
 {
-  "entity.bisquitspace.buggy": "Rover",
-  "entity.bisquitspace.mars_rover": "Marsov rover",
-  "key.bisquitspace.vehicle_inventory": "Otvori Raketski Inventar",
-  "key.categories.bisquitspace.vehicle": "Galacticraft Stvari",
-  "vehicle.bisquitspace.accelerate": "Ubrzanje",
-  "vehicle.bisquitspace.decelerate": "Usporavanje",
-  "vehicle.bisquitspace.fuel": "Gorivo",
-  "vehicle.bisquitspace.fuel_tank.0": "Spremnik Goriva. Treba",
-  "vehicle.bisquitspace.fuel_tank.1": "Utovarivač goriva za punjenje",
-  "vehicle.bisquitspace.full": "puno",
-  "vehicle.bisquitspace.inventory": "Inventar / Gorivo",
-  "vehicle.bisquitspace.storage_space": "Mjesto",
-  "vehicle.bisquitspace.turn": "Skreni lijevo-desno"
+  "entity.foundation.buggy": "Rover",
+  "entity.foundation.mars_rover": "Marsov rover",
+  "key.foundation.vehicle_inventory": "Otvori Raketski Inventar",
+  "key.categories.foundation.vehicle": "Galacticraft Stvari",
+  "vehicle.foundation.accelerate": "Ubrzanje",
+  "vehicle.foundation.decelerate": "Usporavanje",
+  "vehicle.foundation.fuel": "Gorivo",
+  "vehicle.foundation.fuel_tank.0": "Spremnik Goriva. Treba",
+  "vehicle.foundation.fuel_tank.1": "Utovarivač goriva za punjenje",
+  "vehicle.foundation.full": "puno",
+  "vehicle.foundation.inventory": "Inventar / Gorivo",
+  "vehicle.foundation.storage_space": "Mjesto",
+  "vehicle.foundation.turn": "Skreni lijevo-desno"
 }

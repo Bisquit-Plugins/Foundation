@@ -1,0 +1,35 @@
+{
+  "type": "foundation:recycling",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "foundation:oil_canister",
+    "components": {
+      "foundation:canister_contents": {
+        "id": "foundation:oil",
+        "amount": 1000
+      }
+    },
+    "strict": false
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "foundation:raw_plastic",
+        "count": 1
+      },
+      "chance": 100
+    },
+    {
+      "stack": {
+        "id": "foundation:raw_plastic",
+        "count": 1
+      },
+      "chance": 10
+    }
+  ],
+  "fluid": {
+    "id": "foundation:ethane",
+    "amount": 100
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:telemetry_unit",
+    "count": 1
+  },
+  "pattern": [
+    "XFX",
+    "XWX",
+    "YYY"
+  ],
+  "key": {
+    "F": {
+      "item": "foundation:frequency_module"
+    },
+    "W": {
+      "tag": "foundation:wafer_basic"
+    },
+    "X": {
+      "tag": "c:plates/tin"
+    },
+    "Y": {
+      "tag": "c:plates/copper"
+    }
+  }
+}

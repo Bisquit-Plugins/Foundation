@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "foundation:cheese_curd",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:moon_cheese_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

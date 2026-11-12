@@ -1,0 +1,11 @@
+{
+  "type": "foundation:moon",
+  "generator": {
+    "type": "foundation:surface_terrain",
+    "terrain": "foundation:moon",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "foundation:moon"
+    }
+  }
+}

@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "Adınıza ait Uzay İstasyonu bulunamadı, ilk önce seyahat et!",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "Cannot recognise Space Station ID# - does it even exist? Usage: %s ##NEEDS TRANSLATE##",
-  "commands.bisquitspace.ssuninvite.no_player": "%s adlı kişi İstasyon listenizde bulunmuyor!",
-  "gui.bisquitspace.station.add_success": "İstasyon listensine %s adlı kişi başarıyla eklendi.",
-  "gui.bisquitspace.station.added": "İstasyonunuza %s adlı kişiyi eklediniz.",
-  "gui.bisquitspace.station.allow_all_false": "Your Space Stations are no longer open to all players! ##NEEDS TRANSLATE##",
-  "gui.bisquitspace.station.allow_all_true": "Your Space Stations are now open to all players!  (Use /ssinvite -all to undo this.) ##NEEDS TRANSLATE##",
-  "gui.bisquitspace.station.change_success": "Changed Space Station owner from %s to new owner %s. ##NEEDS TRANSLATE##",
-  "gui.bisquitspace.station.remove_success": "İstasyon listesinden %s adlı kişiyi sildiniz."
+  "commands.foundation.ssinvite.not_found": "Adınıza ait Uzay İstasyonu bulunamadı, ilk önce seyahat et!",
+  "commands.foundation.ssnewowner.wrong_usage": "Cannot recognise Space Station ID# - does it even exist? Usage: %s ##NEEDS TRANSLATE##",
+  "commands.foundation.ssuninvite.no_player": "%s adlı kişi İstasyon listenizde bulunmuyor!",
+  "gui.foundation.station.add_success": "İstasyon listensine %s adlı kişi başarıyla eklendi.",
+  "gui.foundation.station.added": "İstasyonunuza %s adlı kişiyi eklediniz.",
+  "gui.foundation.station.allow_all_false": "Your Space Stations are no longer open to all players! ##NEEDS TRANSLATE##",
+  "gui.foundation.station.allow_all_true": "Your Space Stations are now open to all players!  (Use /ssinvite -all to undo this.) ##NEEDS TRANSLATE##",
+  "gui.foundation.station.change_success": "Changed Space Station owner from %s to new owner %s. ##NEEDS TRANSLATE##",
+  "gui.foundation.station.remove_success": "İstasyon listesinden %s adlı kişiyi sildiniz."
 }

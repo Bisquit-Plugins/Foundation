@@ -21,11 +21,11 @@ POWERED = {'battery', 'advanced_battery', 'modern_battery', 'extra_battery', 'ul
 class StateConverter(recipes.Converter):
     def item(self, stack):
         if stack.item == 'galacticraftcore:basic_item' and 15 <= stack.meta <= 18:
-            return 'bisquitspace:dehydrated_' + ('apple', 'carrot', 'melon', 'potato')[stack.meta - 15]
+            return 'foundation:dehydrated_' + ('apple', 'carrot', 'melon', 'potato')[stack.meta - 15]
         if stack.item.startswith('galacticraftcore:space_glass_') and stack.meta == 1:
             return super().item(recipes.Stack(stack.item + '_tin'))
         if stack.item == 'galacticraftcore:emergency_box' and stack.meta == 1:
-            return 'bisquitspace:emergency_post'
+            return 'foundation:emergency_post'
         try:
             return super().item(stack)
         except recipes.MissingId:
@@ -39,22 +39,22 @@ class StateConverter(recipes.Converter):
         path = item.split(':')[1]
         if path in POWERED:
             if result:
-                return {'!bisquitspace:energy': {}}
+                return {'!foundation:energy': {}}
             if meta > 0:
                 return {}
             capacities = {'battery': 15000, 'advanced_battery': 60000, 'modern_battery': 120000,
                           'extra_battery': 180000, 'ultimate_battery': 300000}
-            return {'bisquitspace:energy': int(capacities[path] * 0.625)} if path in capacities else {}
+            return {'foundation:energy': int(capacities[path] * 0.625)} if path in capacities else {}
         if 'oxygen_tank' in path:
             return {'minecraft:damage': meta}
         if 'canister' in path:
             if meta == 1001:
-                return {'!bisquitspace:canister_contents': {}} if result else {}
+                return {'!foundation:canister_contents': {}} if result else {}
             fluid = {'fuel_canister': 'fuel', 'oil_canister': 'oil', 'liquid_nitrogen_canister': 'liquid_nitrogen',
                      'liquid_oxygen_canister': 'liquid_oxygen', 'methane_canister': 'methane',
                      'ethane_canister': 'ethane'}.get(path)
             if fluid:
-                return {'bisquitspace:canister_contents': {'id': 'bisquitspace:' + fluid, 'amount': 1001 - meta}}
+                return {'foundation:canister_contents': {'id': 'foundation:' + fluid, 'amount': 1001 - meta}}
         if path == 'emergency_post' and meta == 1:
             return {'minecraft:block_state': {'kit': 'true'}}
         return None
@@ -74,8 +74,8 @@ class StateConverter(recipes.Converter):
         components = self.components(data['result']['id'], old.result.meta, result=True)
         if components is not None:
             data['result']['components'] = components
-        if data['result']['id'] in ('bisquitspace:aluminum_wire', 'bisquitspace:battery'):
-            data['type'] = 'bisquitspace:quick_crafting'
+        if data['result']['id'] in ('foundation:aluminum_wire', 'foundation:battery'):
+            data['type'] = 'foundation:quick_crafting'
         return data
 
 

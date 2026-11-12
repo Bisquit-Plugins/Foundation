@@ -1,6 +1,6 @@
 {
-  "entity.bisquitspace.alien_villager": "Idegen Falusi",
-  "entity.bisquitspace.slimeling": "Nyálkahernyó",
+  "entity.foundation.alien_villager": "Idegen Falusi",
+  "entity.foundation.slimeling": "Nyálkahernyó",
   "gui.message.breed.name": "Breed ##NEEDS TRANSLATE##",
   "gui.message.grow.name": "Grow ##NEEDS TRANSLATE##",
   "gui.message.heal.name": "Heal ##NEEDS TRANSLATE##",

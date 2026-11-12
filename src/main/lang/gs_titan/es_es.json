@@ -1,11 +1,11 @@
 {
-  "block.bisquitspace.titan_grunt": "Tierra superficial de Titán",
-  "block.bisquitspace.titan_subgrunt": "Tierra supterránea de Titán",
-  "block.bisquitspace.titan_stone": "Piedra de Titán",
-  "block.bisquitspace.titan_sapphire_ore": "Mena de zafiro (Titán)",
-  "block.bisquitspace.titan_emerald_ore": "Mena de esmeralda (Titán)",
-  "block.bisquitspace.titan_diamond_ore": "Mena de diamante (Titán)",
-  "block.bisquitspace.titan_coal_ore": "Mena de carbón (Titán)",
-  "block.bisquitspace.titan_lapis_ore": "Mena de lapislázuli (Titán)",
-  "block.bisquitspace.titan_redstone_ore": "Mena de redstone (Titán)"
+  "block.foundation.titan_grunt": "Tierra superficial de Titán",
+  "block.foundation.titan_subgrunt": "Tierra supterránea de Titán",
+  "block.foundation.titan_stone": "Piedra de Titán",
+  "block.foundation.titan_sapphire_ore": "Mena de zafiro (Titán)",
+  "block.foundation.titan_emerald_ore": "Mena de esmeralda (Titán)",
+  "block.foundation.titan_diamond_ore": "Mena de diamante (Titán)",
+  "block.foundation.titan_coal_ore": "Mena de carbón (Titán)",
+  "block.foundation.titan_lapis_ore": "Mena de lapislázuli (Titán)",
+  "block.foundation.titan_redstone_ore": "Mena de redstone (Titán)"
 }

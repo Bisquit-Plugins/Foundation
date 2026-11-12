@@ -1,7 +1,7 @@
 {
-  "entity.alien_villager.name": "entity.bisquitspace.alien_villager",
-  "entity.slimeling.name": "entity.bisquitspace.slimeling",
-  "entity.astro_wolf.name": "entity.bisquitspace.astro_wolf",
+  "entity.alien_villager.name": "entity.foundation.alien_villager",
+  "entity.slimeling.name": "entity.foundation.slimeling",
+  "entity.astro_wolf.name": "entity.foundation.astro_wolf",
   "container.slimeling_inventory.name": "container.slimeling_inventory.name",
   "gui.message.unnamed.name": "gui.message.unnamed.name",
   "gui.message.grow.name": "gui.message.grow.name",

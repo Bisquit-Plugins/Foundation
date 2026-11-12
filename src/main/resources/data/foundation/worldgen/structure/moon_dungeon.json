@@ -1,0 +1,114 @@
+{
+  "type": "foundation:boss_dungeon",
+  "biomes": "#foundation:has_structure/moon_dungeon",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "configuration": {
+    "palette": {
+      "wall": {
+        "Name": "foundation:moon_dungeon_brick"
+      },
+      "floor": {
+        "Name": "foundation:moon_dungeon_brick"
+      },
+      "ceiling": {
+        "Name": "foundation:moon_dungeon_brick"
+      },
+      "accent": {
+        "Name": "minecraft:lava"
+      },
+      "glass": {
+        "Name": "foundation:futuristic_glass"
+      },
+      "web": {
+        "Name": "foundation:venus_web_string"
+      },
+      "web_tip": {
+        "Name": "foundation:venus_glowing_web_string"
+      },
+      "torch": {
+        "Name": "foundation:unlit_wall_torch"
+      }
+    },
+    "layout": {
+      "y": 25,
+      "length": {
+        "min": 8,
+        "max": 16
+      },
+      "hallway_height": 5,
+      "room_height": 6,
+      "width": 3,
+      "entrance_width": 3,
+      "treasure_width": 3,
+      "treasure_height": 3,
+      "room_size": {
+        "min": 6,
+        "max": 10
+      },
+      "spawner_size": {
+        "min": 6,
+        "max": 10
+      },
+      "chest_size": {
+        "min": 6,
+        "max": 10
+      },
+      "style": "GALACTICRAFT",
+      "entrance": "CRATER",
+      "alternating_spawners": false
+    },
+    "entrance": {
+      "radius": 16,
+      "size": {
+        "min": 6,
+        "max": 10
+      },
+      "height": {
+        "min": 12,
+        "max": 12
+      },
+      "floor_offset": 0,
+      "crater_offset": 11,
+      "crater_scale": 20,
+      "crater_factor": 1,
+      "crater_bottom": 1,
+      "corridor_attempts": 10
+    },
+    "boss": {
+      "size": {
+        "min": 14,
+        "max": 20
+      },
+      "height": {
+        "min": 8,
+        "max": 10
+      },
+      "floor_offset": 0,
+      "style": "LAVA_CAGE",
+      "spawner_half_height": false
+    },
+    "contents": {
+      "spawner": {
+        "Name": "foundation:boss_spawner"
+      },
+      "treasure": {
+        "Name": "foundation:tier_1_treasure_chest"
+      },
+      "loot": "foundation:chests/dungeon_tier_1",
+      "mobs": [
+        "foundation:evolved_spider",
+        "foundation:evolved_creeper",
+        "foundation:evolved_skeleton",
+        "foundation:evolved_zombie"
+      ],
+      "cobweb_chance": 0.05,
+      "corridor_style": "TORCH",
+      "light_interval": 4,
+      "torch_ceiling_offset": 1,
+      "chest_height": 1,
+      "ice_chest": false
+    }
+  }
+}

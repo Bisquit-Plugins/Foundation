@@ -45,8 +45,8 @@ neoForge {
                 programArguments.addAll("--quickPlayMultiplayer", it.toString(), "--username", "Tour", "--width", "1600", "--height", "1000")
             }
             // -Ptour=<script> -PtourOut=<dir> plays a tour script in the client (see devtour/client/TourDriver.kt).
-            findProperty("tour")?.let { systemProperty("bisquitspace.tour", it.toString()) }
-            findProperty("tourOut")?.let { systemProperty("bisquitspace.tour.out", it.toString()) }
+            findProperty("tour")?.let { systemProperty("foundation.tour", it.toString()) }
+            findProperty("tourOut")?.let { systemProperty("foundation.tour.out", it.toString()) }
         }
         create("server") {
             server()

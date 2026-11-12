@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "fruits=false": {
+      "model": "foundation:block/barnarda_c_reeds"
+    },
+    "fruits=true": {
+      "model": "foundation:block/barnarda_c_reeds_fruits"
+    }
+  }
+}

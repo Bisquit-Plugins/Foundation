@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/hydroponic_farm.obj",
+  "flip_v": true,
+  "visibility": {
+    "ferma_1": false
+  },
+  "textures": {
+    "particle": "foundation:block/machine"
+  }
+}

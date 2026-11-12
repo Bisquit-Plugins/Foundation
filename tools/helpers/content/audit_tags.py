@@ -47,7 +47,7 @@ def compare():
         if any(word in name for word in ('ingot', 'compressed', 'wafer')):
             ore = re.sub(r'_([a-z])', lambda m: m[1].upper(), name)
             expected[legacy.ore_tag(ore)].add(converter.item(legacy.Stack('galacticraftcore:basic_item', meta)))
-    expected['bisquitspace:item_silicon'].add('bisquitspace:raw_silicon')
+    expected['foundation:item_silicon'].add('foundation:raw_silicon')
 
     def members(tag, registry, seen=None):
         seen = set() if seen is None else seen
@@ -70,7 +70,7 @@ def compare():
     for path in (ROOT / 'tools/manifest').glob('*.json'):
         data = json.loads(path.read_text())
         if isinstance(data, dict) and isinstance(data.get('blocks'), list):
-            blocks.update('bisquitspace:' + entry['id'] for entry in data['blocks'])
+            blocks.update('foundation:' + entry['id'] for entry in data['blocks'])
     for tag, ids in sorted(expected.items()):
         for registry in ('item', 'block'):
             wanted = ids if registry == 'item' else ids & blocks

@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/io_grunt",
+  "textures": {
+    "all": "foundation:block/solarsystem/io/io_grunt"
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.mars_diamond_ore": "ダイヤモンド鉱石",
-  "block.bisquitspace.mars_gold_ore": "金鉱石",
-  "block.bisquitspace.mars_coal_ore": "石炭鉱石",
-  "block.bisquitspace.mars_redstone_ore": "レッドストーン鉱石",
-  "block.bisquitspace.mars_silicon_ore": "シリコン鉱石",
-  "block.bisquitspace.mars_aluminum_ore": "アルミ鉱石"
+  "block.foundation.mars_diamond_ore": "ダイヤモンド鉱石",
+  "block.foundation.mars_gold_ore": "金鉱石",
+  "block.foundation.mars_coal_ore": "石炭鉱石",
+  "block.foundation.mars_redstone_ore": "レッドストーン鉱石",
+  "block.foundation.mars_silicon_ore": "シリコン鉱石",
+  "block.foundation.mars_aluminum_ore": "アルミ鉱石"
 }

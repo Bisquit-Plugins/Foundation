@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "down": "foundation:block/air_lock_frame",
+    "up": "foundation:block/air_lock_frame",
+    "north": "foundation:block/air_lock_controller",
+    "south": "foundation:block/air_lock_controller",
+    "west": "foundation:block/air_lock_controller",
+    "east": "foundation:block/air_lock_controller",
+    "particle": "foundation:block/air_lock_frame"
+  }
+}

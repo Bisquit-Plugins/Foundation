@@ -1,0 +1,42 @@
+{
+  "type": "foundation:assembling",
+  "ingredients": [
+    {
+      "type": "foundation:config",
+      "option": "advanced_rocket_craft",
+      "value": false,
+      "ingredient": {
+        "item": "foundation:heavy_duty_plate_tier_4"
+      }
+    },
+    {
+      "item": "minecraft:flint_and_steel"
+    },
+    {
+      "item": "foundation:heavy_duty_plate_tier_4"
+    },
+    {
+      "item": "foundation:heavy_duty_plate_tier_4"
+    },
+    {
+      "item": "foundation:module_small_fuelcanister"
+    },
+    {
+      "item": "foundation:heavy_duty_plate_tier_4"
+    },
+    {
+      "item": "foundation:fluid_pipe"
+    },
+    {
+      "item": "foundation:rocket_booster_tier_4"
+    },
+    {
+      "item": "foundation:fluid_pipe"
+    }
+  ],
+  "shaped": true,
+  "result": {
+    "id": "foundation:rocket_engine_tier_4",
+    "count": 1
+  }
+}

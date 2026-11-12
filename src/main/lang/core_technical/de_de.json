@@ -1,11 +1,11 @@
 {
-  "block.bisquitspace.air_lock_seal": "Luftschleusensiegel",
-  "block.bisquitspace.buggy_fueling_pad_full": "Mondrover-Betankungsplatz",
-  "block.bisquitspace.landing_pad_full": "Raketenstartrampe",
-  "block.bisquitspace.pull_fluid_pipe": "Flüssigkeitsleitung",
-  "block.bisquitspace.space_station_base": "Raumstationsbasis",
-  "block.bisquitspace.unlit_torch": "Fackel",
-  "block.bisquitspace.unlit_torch_lit": "Fackel",
-  "block.bisquitspace.unlit_wall_torch": "Fackel",
-  "block.bisquitspace.unlit_wall_torch_lit": "Fackel"
+  "block.foundation.air_lock_seal": "Luftschleusensiegel",
+  "block.foundation.buggy_fueling_pad_full": "Mondrover-Betankungsplatz",
+  "block.foundation.landing_pad_full": "Raketenstartrampe",
+  "block.foundation.pull_fluid_pipe": "Flüssigkeitsleitung",
+  "block.foundation.space_station_base": "Raumstationsbasis",
+  "block.foundation.unlit_torch": "Fackel",
+  "block.foundation.unlit_torch_lit": "Fackel",
+  "block.foundation.unlit_wall_torch": "Fackel",
+  "block.foundation.unlit_wall_torch_lit": "Fackel"
 }

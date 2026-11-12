@@ -1,0 +1,7 @@
+{
+  "type": "foundation:triton",
+  "generator": {
+    "type": "foundation:world_engine",
+    "planet": "foundation:triton"
+  }
+}

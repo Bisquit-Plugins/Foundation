@@ -1,7 +1,0 @@
-{
-  "type": "bisquitspace:tauceti_f",
-  "generator": {
-    "type": "bisquitspace:world_engine",
-    "planet": "bisquitspace:tauceti_f"
-  }
-}

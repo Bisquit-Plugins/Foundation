@@ -1,7 +1,0 @@
-{
-  "type": "bisquitspace:kuiper_belt",
-  "generator": {
-    "type": "bisquitspace:asteroid_field",
-    "field": "bisquitspace:kuiper_belt"
-  }
-}

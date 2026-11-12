@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:moon_rock_slab",
+    "count": 6
+  },
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:moon_rock"
+    }
+  }
+}

@@ -7,14 +7,14 @@ wait 40
 close
 chat clear
 server weather clear
-server execute in bisquitspace:moon run tp @s 8.5 200 8.5 0 0
-arrive bisquitspace:moon
+server execute in foundation:moon run tp @s 8.5 200 8.5 0 0
+arrive foundation:moon
 settle 300
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~ ~ 0 38
 wait 20
 server execute at @s run fill ~-1 ~-1 ~-1 ~1 ~-1 ~4 minecraft:stone
 server execute at @s run fill ~-1 ~ ~-1 ~1 ~4 ~4 minecraft:air
-server execute at @s run setblock ~ ~ ~2 bisquitspace:cryogenic_chamber[facing=north]
+server execute at @s run setblock ~ ~ ~2 foundation:cryogenic_chamber[facing=north]
 wait 20
 time 5000
 wait 40
@@ -46,8 +46,8 @@ log after rejoin: moon daytime, moon day
 server time query daytime
 server time query day
 server gamerule doDaylightCycle false
-server execute in bisquitspace:europa run tp @s 8.5 200 8.5 0 0
-arrive bisquitspace:europa
+server execute in foundation:europa run tp @s 8.5 200 8.5 0 0
+arrive foundation:europa
 settle 300
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~ ~ 0 38
 wait 20

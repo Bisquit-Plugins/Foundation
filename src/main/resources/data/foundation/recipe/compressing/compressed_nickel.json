@@ -1,0 +1,25 @@
+{
+  "type": "foundation:compressing_shapeless",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/nickel"
+      },
+      {
+        "item": "foundation:nickel_ingot"
+      }
+    ],
+    [
+      {
+        "tag": "c:ingots/nickel"
+      },
+      {
+        "item": "foundation:nickel_ingot"
+      }
+    ]
+  ],
+  "result": {
+    "id": "foundation:compressed_nickel",
+    "count": 1
+  }
+}

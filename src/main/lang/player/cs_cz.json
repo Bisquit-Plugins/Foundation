@@ -1,7 +1,7 @@
 {
-  "container.bisquitspace.player_gear": "Kosmická výbava",
-  "key.bisquitspace.player_gear": "Otevřít inventář kosmické výbavy",
-  "key.categories.bisquitspace": "Bisquit Space",
-  "tab.bisquitspace.inventory": "Inventář",
-  "tab.bisquitspace.player_gear": "Kosmická výbava"
+  "container.foundation.player_gear": "Kosmická výbava",
+  "key.foundation.player_gear": "Otevřít inventář kosmické výbavy",
+  "key.categories.foundation": "Foundation",
+  "tab.foundation.inventory": "Inventář",
+  "tab.foundation.player_gear": "Kosmická výbava"
 }

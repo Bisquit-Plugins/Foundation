@@ -1,7 +1,0 @@
-{
-  "type": "bisquitspace:enceladus",
-  "generator": {
-    "type": "bisquitspace:world_engine",
-    "planet": "bisquitspace:enceladus"
-  }
-}

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "foundation:block/io_treasure_chest",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "foundation:block/io_treasure_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "foundation:block/io_treasure_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "foundation:block/io_treasure_chest",
+      "y": 270
+    }
+  }
+}

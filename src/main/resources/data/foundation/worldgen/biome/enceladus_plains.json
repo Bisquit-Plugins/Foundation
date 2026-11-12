@@ -1,0 +1,30 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "sky_color": 0,
+    "fog_color": 0,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "foundation:enceladus_coal_ore"
+    ],
+    [],
+    [],
+    [
+      "foundation:enceladus_plains_crystals"
+    ]
+  ]
+}

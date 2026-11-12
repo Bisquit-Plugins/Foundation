@@ -1,0 +1,37 @@
+{
+  "type": "foundation:assembling",
+  "ingredients": [
+    {
+      "item": "foundation:plastic"
+    },
+    {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    {
+      "item": "foundation:plastic"
+    },
+    {
+      "item": "foundation:heavy_duty_plate_tier_4"
+    },
+    {
+      "item": "foundation:wafer_modern"
+    },
+    {
+      "item": "foundation:heavy_duty_plate_tier_4"
+    },
+    {
+      "item": "foundation:plastic"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "foundation:plastic"
+    }
+  ],
+  "shaped": true,
+  "result": {
+    "id": "foundation:plastic_fan",
+    "count": 1
+  }
+}

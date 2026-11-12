@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/space_station_side",
+    "down": "foundation:block/space_station_side",
+    "up": "foundation:block/space_station_top",
+    "north": "foundation:block/space_station_side",
+    "east": "foundation:block/space_station_side",
+    "south": "foundation:block/space_station_side",
+    "west": "foundation:block/space_station_side"
+  }
+}

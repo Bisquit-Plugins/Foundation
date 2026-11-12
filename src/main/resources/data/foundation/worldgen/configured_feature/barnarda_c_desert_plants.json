@@ -1,0 +1,8 @@
+{
+  "type": "foundation:barnarda_c_desert_plants",
+  "config": {
+    "attempts": {
+      "patches": 1
+    }
+  }
+}

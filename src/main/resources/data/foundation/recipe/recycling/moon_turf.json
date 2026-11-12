@@ -1,0 +1,20 @@
+{
+  "type": "foundation:recycling",
+  "ingredient": {
+    "item": "foundation:moon_turf"
+  },
+  "count": 1,
+  "outputs": [
+    {
+      "stack": {
+        "id": "foundation:moon_dirt",
+        "count": 1
+      },
+      "chance": 100
+    }
+  ],
+  "fluid": {
+    "id": "foundation:helium_3",
+    "amount": 10
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "type": "foundation:nasa_workbench",
+  "page": "foundation:oxygen_tank",
+  "ingredients": {
+    "1": {
+      "item": "minecraft:red_wool"
+    },
+    "2": {
+      "item": "foundation:compressed_titanium"
+    },
+    "3": {
+      "item": "foundation:compressed_titanium"
+    },
+    "4": {
+      "item": "foundation:compressed_titanium"
+    },
+    "5": {
+      "item": "foundation:fluid_pipe"
+    },
+    "6": {
+      "item": "foundation:oxygen_concentrator"
+    },
+    "7": {
+      "type": "neoforge:components",
+      "items": "foundation:light_oxygen_tank",
+      "components": {
+        "minecraft:damage": 900
+      },
+      "strict": false
+    },
+    "8": {
+      "item": "foundation:compressed_titanium"
+    },
+    "9": {
+      "item": "minecraft:red_wool"
+    },
+    "10": {
+      "item": "foundation:compressed_titanium"
+    },
+    "11": {
+      "item": "foundation:compressed_titanium"
+    },
+    "12": {
+      "item": "foundation:compressed_titanium"
+    }
+  },
+  "result": {
+    "id": "foundation:oxygen_tank_epp_1",
+    "count": 1,
+    "components": {
+      "minecraft:damage": 2500
+    }
+  }
+}

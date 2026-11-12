@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "foundation:hot_meteor_chunk",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:meteor_chunk"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

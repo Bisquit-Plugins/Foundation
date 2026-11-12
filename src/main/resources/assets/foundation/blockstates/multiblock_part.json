@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "type=solar": {
+      "model": "foundation:block/gc/block_multi_model"
+    },
+    "type=ss_base": {
+      "model": "foundation:block/gc/block_multi_model"
+    },
+    "type=rocket_pad": {
+      "model": "foundation:block/gc/landing_pad_model"
+    },
+    "type=nasa_workbench": {
+      "model": "foundation:block/gc/block_multi_model"
+    },
+    "type=solar_panel": {
+      "model": "foundation:block/gc/block_multi_model"
+    },
+    "type=buggy_pad": {
+      "model": "foundation:block/gc/buggy_pad_model"
+    },
+    "type=miner_base": {
+      "model": "foundation:block/gc/block_multi_model"
+    },
+    "type=dish_large": {
+      "model": "foundation:block/gc/block_multi_model"
+    },
+    "type=laser_turret": {
+      "model": "foundation:block/gc/block_multi_model"
+    },
+    "type=cryo_chamber": {
+      "model": "foundation:block/gc/cryo_1"
+    }
+  }
+}

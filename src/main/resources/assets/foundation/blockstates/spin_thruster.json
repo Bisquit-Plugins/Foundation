@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "facing=north,reversed=false": {
+      "model": "foundation:block/gc/spin_thruster_model",
+      "y": 180
+    },
+    "facing=east,reversed=false": {
+      "model": "foundation:block/gc/spin_thruster_model",
+      "y": 270
+    },
+    "facing=west,reversed=false": {
+      "model": "foundation:block/gc/spin_thruster_model",
+      "y": 90
+    },
+    "facing=south,reversed=false": {
+      "model": "foundation:block/gc/spin_thruster_model"
+    },
+    "facing=north,reversed=true": {
+      "model": "foundation:block/gc/spin_thruster_model",
+      "x": 180
+    },
+    "facing=east,reversed=true": {
+      "model": "foundation:block/gc/spin_thruster_model",
+      "x": 180,
+      "y": 90
+    },
+    "facing=west,reversed=true": {
+      "model": "foundation:block/gc/spin_thruster_model",
+      "x": 180,
+      "y": 270
+    },
+    "facing=south,reversed=true": {
+      "model": "foundation:block/gc/spin_thruster_model",
+      "x": 180,
+      "y": 180
+    }
+  }
+}

@@ -3,14 +3,14 @@ guiscale 6
 server gamemode creative
 server gamerule doDaylightCycle false
 server gamerule doMobSpawning false
-server execute in bisquitspace:moon run forceload add 0 0 15 15
+server execute in foundation:moon run forceload add 0 0 15 15
 wait 20
-server execute in bisquitspace:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
-server execute in bisquitspace:moon run fill 0 151 0 15 160 15 minecraft:air
-server execute in bisquitspace:moon run tp @s 4.5 151 3.5 0 30
+server execute in foundation:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
+server execute in foundation:moon run fill 0 151 0 15 160 15 minecraft:air
+server execute in foundation:moon run tp @s 4.5 151 3.5 0 30
 settle
 chat clear
-server item replace entity @s weapon.mainhand with bisquitspace:electric_furnace
+server item replace entity @s weapon.mainhand with foundation:electric_furnace
 wait 2
 use 4 150 6 up
 wait 6
@@ -22,7 +22,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:electric_arc_furnace
+server item replace entity @s weapon.mainhand with foundation:electric_arc_furnace
 wait 2
 use 4 150 6 up
 wait 6
@@ -34,7 +34,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:compressor
+server item replace entity @s weapon.mainhand with foundation:compressor
 wait 2
 use 4 150 6 up
 wait 6
@@ -46,7 +46,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:electric_compressor
+server item replace entity @s weapon.mainhand with foundation:electric_compressor
 wait 2
 use 4 150 6 up
 wait 6
@@ -58,7 +58,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:coal_generator
+server item replace entity @s weapon.mainhand with foundation:coal_generator
 wait 2
 use 4 150 6 up
 wait 6
@@ -70,7 +70,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:energy_storage_module
+server item replace entity @s weapon.mainhand with foundation:energy_storage_module
 wait 2
 use 4 150 6 up
 wait 6
@@ -82,7 +82,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:energy_storage_cluster
+server item replace entity @s weapon.mainhand with foundation:energy_storage_cluster
 wait 2
 use 4 150 6 up
 wait 6
@@ -94,7 +94,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:oxygen_collector
+server item replace entity @s weapon.mainhand with foundation:oxygen_collector
 wait 2
 use 4 150 6 up
 wait 6
@@ -106,7 +106,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:oxygen_compressor
+server item replace entity @s weapon.mainhand with foundation:oxygen_compressor
 wait 2
 use 4 150 6 up
 wait 6
@@ -118,7 +118,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:oxygen_decompressor
+server item replace entity @s weapon.mainhand with foundation:oxygen_decompressor
 wait 2
 use 4 150 6 up
 wait 6
@@ -130,7 +130,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:oxygen_storage_module
+server item replace entity @s weapon.mainhand with foundation:oxygen_storage_module
 wait 2
 use 4 150 6 up
 wait 6
@@ -142,7 +142,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:advanced_oxygen_storage_module
+server item replace entity @s weapon.mainhand with foundation:advanced_oxygen_storage_module
 wait 2
 use 4 150 6 up
 wait 6
@@ -154,7 +154,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:oxygen_distributor
+server item replace entity @s weapon.mainhand with foundation:oxygen_distributor
 wait 2
 use 4 150 6 up
 wait 6
@@ -166,7 +166,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:oxygen_sealer
+server item replace entity @s weapon.mainhand with foundation:oxygen_sealer
 wait 2
 use 4 150 6 up
 wait 6
@@ -178,7 +178,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:air_lock_controller
+server item replace entity @s weapon.mainhand with foundation:air_lock_controller
 wait 2
 use 4 150 6 up
 wait 6
@@ -190,7 +190,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:advanced_compressor
+server item replace entity @s weapon.mainhand with foundation:advanced_compressor
 wait 2
 use 4 150 6 up
 wait 6
@@ -202,7 +202,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:modification_table
+server item replace entity @s weapon.mainhand with foundation:modification_table
 wait 2
 use 4 150 6 up
 wait 6
@@ -214,7 +214,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:modern_storage_module
+server item replace entity @s weapon.mainhand with foundation:modern_storage_module
 wait 2
 use 4 150 6 up
 wait 6
@@ -226,7 +226,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:fuel_generator
+server item replace entity @s weapon.mainhand with foundation:fuel_generator
 wait 2
 use 4 150 6 up
 wait 6
@@ -238,7 +238,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:gas_generator
+server item replace entity @s weapon.mainhand with foundation:gas_generator
 wait 2
 use 4 150 6 up
 wait 6
@@ -250,7 +250,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:gas_collector
+server item replace entity @s weapon.mainhand with foundation:gas_collector
 wait 2
 use 4 150 6 up
 wait 6
@@ -262,7 +262,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:gas_burner
+server item replace entity @s weapon.mainhand with foundation:gas_burner
 wait 2
 use 4 150 6 up
 wait 6
@@ -274,7 +274,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:liquid_extractor
+server item replace entity @s weapon.mainhand with foundation:liquid_extractor
 wait 2
 use 4 150 6 up
 wait 6
@@ -286,7 +286,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:liquid_separator
+server item replace entity @s weapon.mainhand with foundation:liquid_separator
 wait 2
 use 4 150 6 up
 wait 6
@@ -298,7 +298,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:assembly_machine
+server item replace entity @s weapon.mainhand with foundation:assembly_machine
 wait 2
 use 4 150 6 up
 wait 6
@@ -310,7 +310,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:rocket_assembler
+server item replace entity @s weapon.mainhand with foundation:rocket_assembler
 wait 2
 use 4 150 6 up
 wait 6
@@ -322,7 +322,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:universal_recycler
+server item replace entity @s weapon.mainhand with foundation:universal_recycler
 wait 2
 use 4 150 6 up
 wait 6
@@ -334,7 +334,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:gravitation_module
+server item replace entity @s weapon.mainhand with foundation:gravitation_module
 wait 2
 use 4 150 6 up
 wait 6
@@ -346,7 +346,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:radiation_stabiliser
+server item replace entity @s weapon.mainhand with foundation:radiation_stabiliser
 wait 2
 use 4 150 6 up
 wait 6
@@ -358,7 +358,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:planet_shield
+server item replace entity @s weapon.mainhand with foundation:planet_shield
 wait 2
 use 4 150 6 up
 wait 6
@@ -370,7 +370,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:hydroponic_base
+server item replace entity @s weapon.mainhand with foundation:hydroponic_base
 wait 2
 use 4 150 6 up
 wait 6
@@ -382,7 +382,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:refinery
+server item replace entity @s weapon.mainhand with foundation:refinery
 wait 2
 use 4 150 6 up
 wait 6
@@ -394,7 +394,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:fuel_loader
+server item replace entity @s weapon.mainhand with foundation:fuel_loader
 wait 2
 use 4 150 6 up
 wait 6
@@ -406,7 +406,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:gas_liquefier
+server item replace entity @s weapon.mainhand with foundation:gas_liquefier
 wait 2
 use 4 150 6 up
 wait 6
@@ -418,7 +418,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:methane_synthesizer
+server item replace entity @s weapon.mainhand with foundation:methane_synthesizer
 wait 2
 use 4 150 6 up
 wait 6
@@ -430,7 +430,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:water_electrolyzer
+server item replace entity @s weapon.mainhand with foundation:water_electrolyzer
 wait 2
 use 4 150 6 up
 wait 6
@@ -442,7 +442,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:terraformer
+server item replace entity @s weapon.mainhand with foundation:terraformer
 wait 2
 use 4 150 6 up
 wait 6
@@ -454,7 +454,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:laser_turret
+server item replace entity @s weapon.mainhand with foundation:laser_turret
 wait 2
 use 4 150 6 up
 wait 6
@@ -466,7 +466,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:nasa_workbench
+server item replace entity @s weapon.mainhand with foundation:nasa_workbench
 wait 2
 use 4 150 6 up
 wait 6
@@ -478,7 +478,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:compact_nasa_workbench
+server item replace entity @s weapon.mainhand with foundation:compact_nasa_workbench
 wait 2
 use 4 150 6 up
 wait 6
@@ -490,7 +490,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:circuit_fabricator
+server item replace entity @s weapon.mainhand with foundation:circuit_fabricator
 wait 2
 use 4 150 6 up
 wait 6
@@ -502,7 +502,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:advanced_circuit_fabricator
+server item replace entity @s weapon.mainhand with foundation:advanced_circuit_fabricator
 wait 2
 use 4 150 6 up
 wait 6
@@ -514,7 +514,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:launch_controller
+server item replace entity @s weapon.mainhand with foundation:launch_controller
 wait 2
 use 4 150 6 up
 wait 6
@@ -526,7 +526,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:cargo_loader
+server item replace entity @s weapon.mainhand with foundation:cargo_loader
 wait 2
 use 4 150 6 up
 wait 6
@@ -538,7 +538,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:cargo_unloader
+server item replace entity @s weapon.mainhand with foundation:cargo_unloader
 wait 2
 use 4 150 6 up
 wait 6
@@ -550,7 +550,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:deconstructor
+server item replace entity @s weapon.mainhand with foundation:deconstructor
 wait 2
 use 4 150 6 up
 wait 6
@@ -562,7 +562,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:chromatic_applicator
+server item replace entity @s weapon.mainhand with foundation:chromatic_applicator
 wait 2
 use 4 150 6 up
 wait 6
@@ -574,7 +574,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:magnetic_crafting_table
+server item replace entity @s weapon.mainhand with foundation:magnetic_crafting_table
 wait 2
 use 4 150 6 up
 wait 6
@@ -586,7 +586,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:geothermal_generator
+server item replace entity @s weapon.mainhand with foundation:geothermal_generator
 wait 2
 use 4 150 6 up
 wait 6
@@ -598,7 +598,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:wind_generator
+server item replace entity @s weapon.mainhand with foundation:wind_generator
 wait 2
 use 4 150 6 up
 wait 6
@@ -610,7 +610,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:advanced_wind_generator
+server item replace entity @s weapon.mainhand with foundation:advanced_wind_generator
 wait 2
 use 4 150 6 up
 wait 6
@@ -622,7 +622,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:basic_solar_panel
+server item replace entity @s weapon.mainhand with foundation:basic_solar_panel
 wait 2
 use 4 150 6 up
 wait 6
@@ -634,7 +634,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:advanced_solar_panel
+server item replace entity @s weapon.mainhand with foundation:advanced_solar_panel
 wait 2
 use 4 150 6 up
 wait 6
@@ -646,7 +646,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:modern_solar_panel
+server item replace entity @s weapon.mainhand with foundation:modern_solar_panel
 wait 2
 use 4 150 6 up
 wait 6
@@ -658,7 +658,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:solar_wind_panel
+server item replace entity @s weapon.mainhand with foundation:solar_wind_panel
 wait 2
 use 4 150 6 up
 wait 6
@@ -670,7 +670,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:panel_controller
+server item replace entity @s weapon.mainhand with foundation:panel_controller
 wait 2
 use 4 150 6 up
 wait 6
@@ -682,7 +682,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:solar_array_controller
+server item replace entity @s weapon.mainhand with foundation:solar_array_controller
 wait 2
 use 4 150 6 up
 wait 6
@@ -694,7 +694,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:short_range_telepad
+server item replace entity @s weapon.mainhand with foundation:short_range_telepad
 wait 2
 use 4 150 6 up
 wait 6

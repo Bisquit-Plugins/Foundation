@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:gas_generator",
+    "count": 1
+  },
+  "pattern": [
+    "WYW",
+    "WZW",
+    "XVX"
+  ],
+  "key": {
+    "W": {
+      "item": "foundation:tin_canister"
+    },
+    "X": {
+      "item": "foundation:compressed_meteoric_iron"
+    },
+    "Y": {
+      "item": "foundation:clear_vacuum_glass"
+    },
+    "Z": {
+      "item": "foundation:fuel_generator"
+    },
+    "V": {
+      "item": "foundation:wafer_modern"
+    }
+  }
+}

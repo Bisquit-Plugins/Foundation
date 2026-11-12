@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "bisquitspace:block/brick",
-    "top": "bisquitspace:block/brick",
-    "side": "bisquitspace:block/brick"
-  }
-}

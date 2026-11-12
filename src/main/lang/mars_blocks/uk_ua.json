@@ -1,14 +1,14 @@
 {
-  "block.bisquitspace.mars_cavernous_vine": "Печерні ліани",
-  "block.bisquitspace.mars_creeper_egg": "Яйце кріпера",
-  "block.bisquitspace.tier_2_treasure_chest": "Скриня зі скарбами 2-го рівня",
-  "block.bisquitspace.red_slimeling_egg": "Червоне яйце Слаймлінга",
-  "block.bisquitspace.blue_slimeling_egg": "Синє яйце Слаймлінга",
-  "block.bisquitspace.yellow_slimeling_egg": "Жовте яйце Слаймлінга",
-  "block.bisquitspace.terraformer": "Терраформер",
-  "block.bisquitspace.cryogenic_chamber": "Криогенна камера",
-  "block.bisquitspace.launch_controller": "Контролер запуску",
-  "block.bisquitspace.gas_liquefier": "Сжіжітель газу",
-  "block.bisquitspace.methane_synthesizer": "Синтезатор метану",
-  "block.bisquitspace.water_electrolyzer": "Електролізер води"
+  "block.foundation.mars_cavernous_vine": "Печерні ліани",
+  "block.foundation.mars_creeper_egg": "Яйце кріпера",
+  "block.foundation.tier_2_treasure_chest": "Скриня зі скарбами 2-го рівня",
+  "block.foundation.red_slimeling_egg": "Червоне яйце Слаймлінга",
+  "block.foundation.blue_slimeling_egg": "Синє яйце Слаймлінга",
+  "block.foundation.yellow_slimeling_egg": "Жовте яйце Слаймлінга",
+  "block.foundation.terraformer": "Терраформер",
+  "block.foundation.cryogenic_chamber": "Криогенна камера",
+  "block.foundation.launch_controller": "Контролер запуску",
+  "block.foundation.gas_liquefier": "Сжіжітель газу",
+  "block.foundation.methane_synthesizer": "Синтезатор метану",
+  "block.foundation.water_electrolyzer": "Електролізер води"
 }

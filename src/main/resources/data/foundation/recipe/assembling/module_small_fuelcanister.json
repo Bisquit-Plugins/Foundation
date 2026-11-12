@@ -1,0 +1,19 @@
+{
+  "type": "foundation:assembling",
+  "ingredients": [
+    {
+      "item": "foundation:compressed_sdhd120"
+    },
+    {
+      "item": "foundation:module_smallcanister"
+    },
+    {
+      "item": "foundation:compressed_sdhd120"
+    }
+  ],
+  "shaped": false,
+  "result": {
+    "id": "foundation:module_small_fuelcanister",
+    "count": 1
+  }
+}

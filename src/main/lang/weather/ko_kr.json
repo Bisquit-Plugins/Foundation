@@ -1,7 +1,7 @@
 {
-  "commands.bisquitspace.downfall.success": "강수 상태를 전환했습니다",
-  "config.bisquitspace.weather.enableWeatherDamage": "날씨 피해",
-  "config.bisquitspace.weather.stormDamageRate": "먼지 폭풍 피해 배율",
-  "config.bisquitspace.weather.toxicRainDamageRate": "독성 비 피해 배율",
-  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "추가 행성 날씨"
+  "commands.foundation.downfall.success": "강수 상태를 전환했습니다",
+  "config.foundation.weather.enableWeatherDamage": "날씨 피해",
+  "config.foundation.weather.stormDamageRate": "먼지 폭풍 피해 배율",
+  "config.foundation.weather.toxicRainDamageRate": "독성 비 피해 배율",
+  "config.foundation.weather.enableExtraWeatherOnBodies": "추가 행성 날씨"
 }

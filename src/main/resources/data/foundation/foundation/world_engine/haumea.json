@@ -1,0 +1,101 @@
+{
+  "stone": {
+    "Name": "foundation:haumea_stone"
+  },
+  "sea_level": 64,
+  "biome_map": {
+    "height": 0,
+    "persistence": 1.4,
+    "octaves": 4,
+    "scale": 1500.0,
+    "amplitude": 1.0
+  },
+  "biomes": [
+    {
+      "biome": "foundation:haumea_plains",
+      "min": 0.0,
+      "max": 0.0,
+      "terrain": {
+        "height": 64,
+        "persistence": 1.8,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.5
+      },
+      "blend_radius": 30,
+      "layers": [
+        {
+          "block": {
+            "Name": "foundation:haumea_ground"
+          },
+          "replace": "foundation:haumea_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "biome": "foundation:haumea_ice_hills",
+      "min": -0.4,
+      "max": 0.4,
+      "terrain": {
+        "height": 100,
+        "persistence": 2.4,
+        "octaves": 4,
+        "scale": 280.0,
+        "amplitude": 1.5
+      },
+      "blend_radius": 10,
+      "layers": [
+        {
+          "block": {
+            "Name": "foundation:dry_ice"
+          },
+          "replace": "foundation:haumea_stone",
+          "top": {
+            "surface": 0
+          },
+          "bottom": {
+            "surface": -2,
+            "jitter": -1
+          }
+        },
+        {
+          "block": {
+            "Name": "minecraft:bedrock"
+          },
+          "top": {
+            "y": 0,
+            "jitter": 2
+          },
+          "bottom": {
+            "y": 0
+          }
+        }
+      ]
+    }
+  ],
+  "caves": {
+    "replace": [
+      "foundation:haumea_stone"
+    ]
+  },
+  "craters": 600
+}

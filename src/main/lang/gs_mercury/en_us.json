@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.mercury_surface": "Mercury Surface Rock",
-  "block.bisquitspace.mercury_subsurface": "Mercury Subsurface Rock",
-  "block.bisquitspace.mercury_stone": "Mercury Stone",
-  "block.bisquitspace.mercury_iron_ore": "Iron Ore",
-  "block.bisquitspace.mercury_nickel_ore": "Nickel Ore",
-  "block.bisquitspace.mercury_magnesium_ore": "Magnesium Ore"
+  "block.foundation.mercury_surface": "Mercury Surface Rock",
+  "block.foundation.mercury_subsurface": "Mercury Subsurface Rock",
+  "block.foundation.mercury_stone": "Mercury Stone",
+  "block.foundation.mercury_iron_ore": "Iron Ore",
+  "block.foundation.mercury_nickel_ore": "Nickel Ore",
+  "block.foundation.mercury_magnesium_ore": "Magnesium Ore"
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/mercury_magnesium_ore",
+  "textures": {
+    "all": "foundation:block/solarsystem/mercury/mercury_magnesium_ore"
+  }
+}

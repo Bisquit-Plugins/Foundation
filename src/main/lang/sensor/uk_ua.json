@@ -1,6 +1,6 @@
 {
-  "gui.bisquitspace.sensor.advanced": "Покращений режим",
-  "gui.bisquitspace.sensor.advanced_off": "ВИКЛ.",
-  "gui.bisquitspace.sensor.advanced_on": "ВКЛ.",
-  "key.bisquitspace.sensor_toggle": "Переключити режим Очок з сенсорами"
+  "gui.foundation.sensor.advanced": "Покращений режим",
+  "gui.foundation.sensor.advanced_off": "ВИКЛ.",
+  "gui.foundation.sensor.advanced_on": "ВКЛ.",
+  "key.foundation.sensor_toggle": "Переключити режим Очок з сенсорами"
 }

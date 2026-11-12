@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "foundation:venus_dungeon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 44,
+    "separation": 0,
+    "salt": 10387309,
+    "spread_type": "linear"
+  }
+}

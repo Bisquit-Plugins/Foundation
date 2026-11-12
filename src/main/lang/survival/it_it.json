@@ -1,7 +1,7 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$ ha esaurito l'ossigeno.",
-  "death.attack.bisquitspace.thermal": "%1$ ha dimenticato la protezione per le alte temperature.",
-  "hud.bisquitspace.invalid_thermal": "Protezione alle alte temperature invalida!",
-  "hud.bisquitspace.oxygen_invalid": "Sistema di ossigeno invalido!",
-  "hud.bisquitspace.warning": "ATTENZIONE!"
+  "death.attack.foundation.oxygen_suffocation": "%1$ ha esaurito l'ossigeno.",
+  "death.attack.foundation.thermal": "%1$ ha dimenticato la protezione per le alte temperature.",
+  "hud.foundation.invalid_thermal": "Protezione alle alte temperature invalida!",
+  "hud.foundation.oxygen_invalid": "Sistema di ossigeno invalido!",
+  "hud.foundation.warning": "ATTENZIONE!"
 }

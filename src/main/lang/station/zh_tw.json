@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "無法於太空站裏找到你的名字，你要先去那裏一趟！",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "無法辨認太空站ID# - 它有存在過嗎？用法：%s",
-  "commands.bisquitspace.ssuninvite.no_player": "無法在你的太空站清單中找到叫做%s的玩家！",
-  "gui.bisquitspace.station.add_success": "成功增加%s到太空站清單！",
-  "gui.bisquitspace.station.added": "你已經加入了%s的太空站授權玩家清單！",
-  "gui.bisquitspace.station.allow_all_false": "你的太空站現在不再開放給所有玩家！",
-  "gui.bisquitspace.station.allow_all_true": "你的太空站現在開放給所有玩家！（用/ssinvite -all以取消動作。）",
-  "gui.bisquitspace.station.change_success": "已從舊擁有者%s改變至新擁有者%s。",
-  "gui.bisquitspace.station.remove_success": "成功從太空站清單移除%s"
+  "commands.foundation.ssinvite.not_found": "無法於太空站裏找到你的名字，你要先去那裏一趟！",
+  "commands.foundation.ssnewowner.wrong_usage": "無法辨認太空站ID# - 它有存在過嗎？用法：%s",
+  "commands.foundation.ssuninvite.no_player": "無法在你的太空站清單中找到叫做%s的玩家！",
+  "gui.foundation.station.add_success": "成功增加%s到太空站清單！",
+  "gui.foundation.station.added": "你已經加入了%s的太空站授權玩家清單！",
+  "gui.foundation.station.allow_all_false": "你的太空站現在不再開放給所有玩家！",
+  "gui.foundation.station.allow_all_true": "你的太空站現在開放給所有玩家！（用/ssinvite -all以取消動作。）",
+  "gui.foundation.station.change_success": "已從舊擁有者%s改變至新擁有者%s。",
+  "gui.foundation.station.remove_success": "成功從太空站清單移除%s"
 }

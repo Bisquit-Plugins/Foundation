@@ -1,0 +1,7 @@
+{
+  "parent": "foundation:block/venus/vine_model",
+  "textures": {
+    "cross": "foundation:block/web_torch_0"
+  },
+  "render_type": "minecraft:cutout"
+}

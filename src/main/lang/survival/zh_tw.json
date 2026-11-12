@@ -1,8 +1,8 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s因氧氣消耗殆盡而死！",
-  "death.attack.bisquitspace.thermal": "%1$s忘記了高溫保護",
-  "hud.bisquitspace.invalid_thermal": "無效熱量保護！",
-  "hud.bisquitspace.oxygen_invalid": "氧氣裝置配置無效！",
-  "hud.bisquitspace.warning": "警告！",
-  "message.bisquitspace.shield_broken": "你的護盾控制器毀損了!"
+  "death.attack.foundation.oxygen_suffocation": "%1$s因氧氣消耗殆盡而死！",
+  "death.attack.foundation.thermal": "%1$s忘記了高溫保護",
+  "hud.foundation.invalid_thermal": "無效熱量保護！",
+  "hud.foundation.oxygen_invalid": "氧氣裝置配置無效！",
+  "hud.foundation.warning": "警告！",
+  "message.foundation.shield_broken": "你的護盾控制器毀損了!"
 }

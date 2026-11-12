@@ -1,7 +1,7 @@
 {
-  "container.bisquitspace.player_gear": "Equipamento espacial",
-  "key.bisquitspace.player_gear": "Abrir inventário de equipamento espacial",
-  "key.categories.bisquitspace": "Bisquit Space",
-  "tab.bisquitspace.inventory": "Inventário",
-  "tab.bisquitspace.player_gear": "Equipamento espacial"
+  "container.foundation.player_gear": "Equipamento espacial",
+  "key.foundation.player_gear": "Abrir inventário de equipamento espacial",
+  "key.categories.foundation": "Foundation",
+  "tab.foundation.inventory": "Inventário",
+  "tab.foundation.player_gear": "Equipamento espacial"
 }

@@ -1,0 +1,14 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/block/telepad_short.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "visibility": {
+    "Bottom": true,
+    "Top": false,
+    "Connector": false
+  },
+  "textures": {
+    "particle": "foundation:block/telepad_short"
+  }
+}

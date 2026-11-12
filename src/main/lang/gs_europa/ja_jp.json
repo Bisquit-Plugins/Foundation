@@ -1,11 +1,11 @@
 {
-  "block.bisquitspace.europa_grunt": "エウロパ表面の氷",
-  "block.bisquitspace.europa_stone": "エウロパの石",
-  "block.bisquitspace.europa_brown_ice": "茶色いエウロパの氷",
-  "block.bisquitspace.europa_emerald_ore": "エメラルド鉱石",
-  "block.bisquitspace.europa_silicon_ore": "シリコン鉱石",
-  "block.bisquitspace.europa_aluminum_ore": "アルミ鉱石",
-  "block.bisquitspace.europa_geyser": "エウロパの間欠泉",
-  "block.bisquitspace.europa_uwgeyser": "エウロパの間欠泉",
-  "block.bisquitspace.europa_surface_ice_2": "エウロパ表面の氷"
+  "block.foundation.europa_grunt": "エウロパ表面の氷",
+  "block.foundation.europa_stone": "エウロパの石",
+  "block.foundation.europa_brown_ice": "茶色いエウロパの氷",
+  "block.foundation.europa_emerald_ore": "エメラルド鉱石",
+  "block.foundation.europa_silicon_ore": "シリコン鉱石",
+  "block.foundation.europa_aluminum_ore": "アルミ鉱石",
+  "block.foundation.europa_geyser": "エウロパの間欠泉",
+  "block.foundation.europa_uwgeyser": "エウロパの間欠泉",
+  "block.foundation.europa_surface_ice_2": "エウロパ表面の氷"
 }

@@ -7,8 +7,8 @@ server gamerule doDaylightCycle false
 wait 40
 close
 chat clear
-server execute in bisquitspace:venus run tp @s 8 200 8 0 0
-arrive bisquitspace:venus
+server execute in foundation:venus run tp @s 8 200 8 0 0
+arrive foundation:venus
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~40 ~

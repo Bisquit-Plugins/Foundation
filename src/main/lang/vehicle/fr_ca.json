@@ -1,15 +1,15 @@
 {
-  "entity.bisquitspace.buggy": "Buggy",
-  "entity.bisquitspace.mars_rover": "Rover martien",
-  "key.bisquitspace.vehicle_inventory": "Open Spaceship Inventory",
-  "key.categories.bisquitspace.vehicle": "Galacticraft Items ##NEEDS TRANSLATE##",
-  "vehicle.bisquitspace.accelerate": "Accelerate",
-  "vehicle.bisquitspace.decelerate": "Decelerate",
-  "vehicle.bisquitspace.fuel": "Fuel",
-  "vehicle.bisquitspace.fuel_tank.0": "Fuel tank. Requires ##NEEDS TRANSLATE##",
-  "vehicle.bisquitspace.fuel_tank.1": "fuel loader to fill ##NEEDS TRANSLATE##",
-  "vehicle.bisquitspace.full": "full",
-  "vehicle.bisquitspace.inventory": "Inventory / Fuel",
-  "vehicle.bisquitspace.storage_space": "Storage Space ##NEEDS TRANSLATE##",
-  "vehicle.bisquitspace.turn": "Turn left-right"
+  "entity.foundation.buggy": "Buggy",
+  "entity.foundation.mars_rover": "Rover martien",
+  "key.foundation.vehicle_inventory": "Open Spaceship Inventory",
+  "key.categories.foundation.vehicle": "Galacticraft Items ##NEEDS TRANSLATE##",
+  "vehicle.foundation.accelerate": "Accelerate",
+  "vehicle.foundation.decelerate": "Decelerate",
+  "vehicle.foundation.fuel": "Fuel",
+  "vehicle.foundation.fuel_tank.0": "Fuel tank. Requires ##NEEDS TRANSLATE##",
+  "vehicle.foundation.fuel_tank.1": "fuel loader to fill ##NEEDS TRANSLATE##",
+  "vehicle.foundation.full": "full",
+  "vehicle.foundation.inventory": "Inventory / Fuel",
+  "vehicle.foundation.storage_space": "Storage Space ##NEEDS TRANSLATE##",
+  "vehicle.foundation.turn": "Turn left-right"
 }

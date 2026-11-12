@@ -1,7 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "bisquitspace:block/overworld/blocks_ice/hydrogen_ice"
-  },
-  "render_type": "minecraft:translucent"
-}

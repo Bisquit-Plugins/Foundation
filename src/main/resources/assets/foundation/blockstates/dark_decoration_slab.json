@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "foundation:block/gc/half_slab_asteroid"
+    },
+    "type=top": {
+      "model": "foundation:block/gc/upper_slab_asteroid"
+    },
+    "type=double": {
+      "model": "foundation:block/gc_planets/asteroid_deco_model"
+    }
+  }
+}

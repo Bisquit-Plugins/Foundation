@@ -1,0 +1,15 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/block/reflector.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "visibility": {
+    "Base": false,
+    "Axle": false,
+    "EnergyBlaster": false,
+    "Ring": true
+  },
+  "textures": {
+    "particle": "foundation:block/beam_reflector"
+  }
+}

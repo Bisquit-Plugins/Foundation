@@ -1,15 +1,15 @@
 {
-  "entity.bisquitspace.buggy": "Buggy",
-  "entity.bisquitspace.mars_rover": "Rover de Marte",
-  "key.bisquitspace.vehicle_inventory": "Abrir Inventário da Nave ",
-  "key.categories.bisquitspace.vehicle": "Galacticraft Itens",
-  "vehicle.bisquitspace.accelerate": "Acelerar",
-  "vehicle.bisquitspace.decelerate": "Desacelerar",
-  "vehicle.bisquitspace.fuel": "Combustível",
-  "vehicle.bisquitspace.fuel_tank.0": "Tanque de combustível. Requer",
-  "vehicle.bisquitspace.fuel_tank.1": "Carregador de Combustível para encher",
-  "vehicle.bisquitspace.full": "cheio",
-  "vehicle.bisquitspace.inventory": "Inventário / Combustível",
-  "vehicle.bisquitspace.storage_space": "Espaço de Armazenagem",
-  "vehicle.bisquitspace.turn": "Mover para os lados"
+  "entity.foundation.buggy": "Buggy",
+  "entity.foundation.mars_rover": "Rover de Marte",
+  "key.foundation.vehicle_inventory": "Abrir Inventário da Nave ",
+  "key.categories.foundation.vehicle": "Galacticraft Itens",
+  "vehicle.foundation.accelerate": "Acelerar",
+  "vehicle.foundation.decelerate": "Desacelerar",
+  "vehicle.foundation.fuel": "Combustível",
+  "vehicle.foundation.fuel_tank.0": "Tanque de combustível. Requer",
+  "vehicle.foundation.fuel_tank.1": "Carregador de Combustível para encher",
+  "vehicle.foundation.full": "cheio",
+  "vehicle.foundation.inventory": "Inventário / Combustível",
+  "vehicle.foundation.storage_space": "Espaço de Armazenagem",
+  "vehicle.foundation.turn": "Mover para os lados"
 }

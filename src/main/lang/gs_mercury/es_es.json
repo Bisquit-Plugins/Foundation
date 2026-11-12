@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.mercury_surface": "Tierra superficial de Mercurio",
-  "block.bisquitspace.mercury_subsurface": "Tierra subterránea de Mercurio",
-  "block.bisquitspace.mercury_stone": "Piedra de Mercurio",
-  "block.bisquitspace.mercury_iron_ore": "Mena de hierro (Mercurio)",
-  "block.bisquitspace.mercury_nickel_ore": "Mena de níquel (Mercurio)",
-  "block.bisquitspace.mercury_magnesium_ore": "Mena de magnesio (Mercurio)"
+  "block.foundation.mercury_surface": "Tierra superficial de Mercurio",
+  "block.foundation.mercury_subsurface": "Tierra subterránea de Mercurio",
+  "block.foundation.mercury_stone": "Piedra de Mercurio",
+  "block.foundation.mercury_iron_ore": "Mena de hierro (Mercurio)",
+  "block.foundation.mercury_nickel_ore": "Mena de níquel (Mercurio)",
+  "block.foundation.mercury_magnesium_ore": "Mena de magnesio (Mercurio)"
 }

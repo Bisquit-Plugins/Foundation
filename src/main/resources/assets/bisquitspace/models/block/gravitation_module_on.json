@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:block/gravitation_module",
-  "textures": {
-    "top": "bisquitspace:block/overworld/gravitation_module_top_on"
-  }
-}

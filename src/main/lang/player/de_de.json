@@ -1,7 +1,7 @@
 {
-  "container.bisquitspace.player_gear": "Weltraumausrüstung",
-  "key.bisquitspace.player_gear": "Weltrauminventar öffnen",
-  "key.categories.bisquitspace": "Bisquit Space",
-  "tab.bisquitspace.inventory": "Inventar",
-  "tab.bisquitspace.player_gear": "Weltraumausrüstung"
+  "container.foundation.player_gear": "Weltraumausrüstung",
+  "key.foundation.player_gear": "Weltrauminventar öffnen",
+  "key.categories.foundation": "Foundation",
+  "tab.foundation.inventory": "Inventar",
+  "tab.foundation.player_gear": "Weltraumausrüstung"
 }

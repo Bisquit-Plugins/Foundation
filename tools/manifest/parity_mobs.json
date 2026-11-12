@@ -1,6 +1,6 @@
 [
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/Breathless.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/Breathless.kt",
     "old": [
       "IEntityBreathable"
     ],
@@ -8,7 +8,7 @@
     "notes": "Breathing marker is consumed by OxygenRules; all evolved mobs breathe without oxygen."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/CeilingNavigation.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/CeilingNavigation.kt",
     "old": [
       "EntityMoveHelperCeiling",
       "PathNavigateCeiling",
@@ -18,7 +18,7 @@
     "notes": "Compared move control, ceiling support checks and ground navigation. Vanilla pathfinding replaces old node implementation."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/CrawlingMobs.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/CrawlingMobs.kt",
     "old": [
       "EntitySludgeling",
       "EntityJuicer"
@@ -27,7 +27,7 @@
     "notes": "Restored juicer approach velocity diff/2 before the 0.2123 cap, shared hanging/falling flag and zero-vertical-distance arrival condition. Stats, targets, light exemption, water breathing and jump persistence compared."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/EvolvedColdBlaze.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/EvolvedColdBlaze.kt",
     "old": [
       "EntityEvolvedColdBlaze"
     ],
@@ -35,7 +35,7 @@
     "notes": "Compared attack steps 60/6/100, melee 20, speed, follow range, wet damage, flight, experience and fall immunity."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/EvolvedMobs.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/EvolvedMobs.kt",
     "old": [
       "EntityEvolvedZombie",
       "EntityEvolvedSkeleton",
@@ -49,7 +49,7 @@
     "notes": "Restored gravity-scaled jumps with per-mob minimum and jump boost. Disabled modern drowned conversion, which removed evolved zombies' oxygen equipment. Compared stats, inherited goals, baby speed/size and spider jockey replacement. Tumbling is visual scope and remains with the visual agent."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/IceSpike.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/IceSpike.kt",
     "old": [
       "EntityIceSpike"
     ],
@@ -57,7 +57,7 @@
     "notes": "Compared 10 mob damage, player-only 120-tick slowness, 0.0003 gravity, persistence through entity hits and removal on block impact."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/LazyMobLootItem.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/LazyMobLootItem.kt",
     "old": [
       "EntityEvolvedSkeleton"
     ],
@@ -65,7 +65,7 @@
     "notes": "Lazy registry lookup supports oxygen pipe drops without cross-package registration order dependence."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/MobData.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/MobData.kt",
     "old": [
       "EntityEvolvedZombie",
       "EntityEvolvedSkeleton",
@@ -77,7 +77,7 @@
     "notes": "Compared undead, arthropod, water breathing, fall immunity and projectile tags."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/MobEggs.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/MobEggs.kt",
     "old": [
       "GalacticraftCore",
       "MarsModule",
@@ -88,7 +88,7 @@
     "notes": "Separate spawn egg ids are an accepted flattening decision."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/MobEntities.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/MobEntities.kt",
     "old": [
       "EntityEvolvedZombie",
       "EntityEvolvedSkeleton",
@@ -104,7 +104,7 @@
     "notes": "Compared dimensions, monster cap class and spawn light/player proximity rules."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/MobFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/MobFeature.kt",
     "old": [
       "GalacticraftCore",
       "MarsModule",
@@ -115,7 +115,7 @@
     "notes": "Modern feature registration combines the legacy registrations."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/MobLoot.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/MobLoot.kt",
     "old": [
       "EntityEvolvedZombie",
       "EntityEvolvedSkeleton",
@@ -128,7 +128,7 @@
     "notes": "Compared entity loot tables, integer count rolls, challenge drop conditions, weighted rare items and oxygen tank damage. No hardMode reads in these old classes."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/client/EvolvedModels.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/client/EvolvedModels.kt",
     "old": [
       "ModelEvolvedZombie",
       "ModelEvolvedSkeleton",
@@ -143,7 +143,7 @@
     "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/client/IceSpikeRenderer.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/client/IceSpikeRenderer.kt",
     "old": [
       "RenderIceSpike"
     ],
@@ -151,7 +151,7 @@
     "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/client/MobClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/client/MobClient.kt",
     "old": [
       "ModelEvolvedZombie",
       "ModelEvolvedSkeleton",
@@ -166,7 +166,7 @@
     "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/client/MobGeometry.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/client/MobGeometry.kt",
     "old": [
       "ModelEvolvedZombie",
       "ModelEvolvedSkeleton",
@@ -181,7 +181,7 @@
     "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/client/MobLayers.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/client/MobLayers.kt",
     "old": [
       "ModelEvolvedZombie",
       "ModelEvolvedSkeleton",
@@ -196,7 +196,7 @@
     "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/mob/client/MobRenderers.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/mob/client/MobRenderers.kt",
     "old": [
       "ModelEvolvedZombie",
       "ModelEvolvedSkeleton",
@@ -211,7 +211,7 @@
     "notes": "Client rendering is assigned to the visual agent and excluded from edits by task instruction; no server behavior implemented here."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/Boss.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/Boss.kt",
     "old": [
       "EntityBossBase",
       "EntityFlyBossBase"
@@ -220,7 +220,7 @@
     "notes": "Restored oxygen exemption, ordinary loot at death start and nearest tier-matched chest fallback. Compared 200-tick death sequence, 320 XP, key, abandonment warning and spawner callbacks. Health multiplier is already applied by admin/AdminRules.kt."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/BossFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/BossFeature.kt",
     "old": [
       "GalacticraftCore",
       "MarsModule",
@@ -231,7 +231,7 @@
     "notes": "Queen now has the full arthropod tag. Compared boss sizes, fire immunity, attributes, minion/projectile types and skeleton dismount prevention. Registered the server tick hook that starts persisted ghast fireballs accelerating after their stationary first tick."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/BossGoals.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/BossGoals.kt",
     "old": [
       "EntityAIArrowAttack"
     ],
@@ -239,7 +239,7 @@
     "notes": "Compared 25-tick attack interval, movement while attacking, range and sight gates."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/BossSpawner.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/BossSpawner.kt",
     "old": [
       "IBoss",
       "TileEntityDungeonSpawner"
@@ -248,7 +248,7 @@
     "notes": "Typed callback replaces direct legacy field writes. Defeat reports after 200 ticks; removal resets without treasure."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/BossEggs.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/BossEggs.kt",
     "old": [
       "ItemMonsterPlacer",
       "GalaxySpace"
@@ -257,7 +257,7 @@
     "notes": "Separate spawn eggs are an accepted registration decision."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/SkeletonBoss.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/SkeletonBoss.kt",
     "old": [
       "EntitySkeletonBoss",
       "EntityBossBase"
@@ -266,7 +266,7 @@
     "notes": "Compared difficulty speed, arrow speed/inaccuracy, throw 40 ticks and 20-tick recovery, 2.4 horizontal throw, 0.4 vertical cap, water immunity, undead traits and bow drops."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/CreeperBoss.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/CreeperBoss.kt",
     "old": [
       "EntityCreeperBoss",
       "MixinEntityCreeperBoss"
@@ -275,7 +275,7 @@
     "notes": "Restored half-distance aim vector before TNT Gaussian spread and zero initial velocity. Compared fireball-only damage, heads at thirds, bow loot, TNT origin and uniform GalaxySpace tier-2 treasure."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/SpiderQueen.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/SpiderQueen.kt",
     "old": [
       "EntitySpiderQueen",
       "EntityBossBase"
@@ -284,7 +284,7 @@
     "notes": "Restored ranged distance check to target's lower third, attribute-based evasion speed, first burrow tick before spawning and natural minion targeting. Compared health thresholds, six-child cap, immunity, poison/web resistance, loot and child UUID persistence."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/BlazeBoss.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/BlazeBoss.kt",
     "old": [
       "EntityBossBlaze",
       "EntityBossBase"
@@ -293,7 +293,7 @@
     "notes": "Summoned cold blazes now acquire their own targets. Death volley includes final death tick as legacy does. Compared 3-damage cap, bare hands, half-health four-minion summon and quarter-health heal, spike cadence and origin."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/GhastBoss.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/GhastBoss.kt",
     "old": [
       "EntityBossGhast",
       "EntityFlyBossBase"
@@ -302,7 +302,7 @@
     "notes": "Restored every-attempt nearest-player acquisition, Gaussian fireball spread and launch from rest. Launch acceleration survives saving before its first tick. Compared 300 health, follow 100, reflected fireball damage 5, fireball power 2, 10/20/-40 timer, 1/6 target reset and flight movement."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/FlyingBoss.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/FlyingBoss.kt",
     "old": [
       "EntityFlyBossBase",
       "EntityFlying"
@@ -311,7 +311,7 @@
     "notes": "Compared no gravity/fall/climb/water movement, peaceful persistence and flight friction."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/Projectiles.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/Projectiles.kt",
     "old": [
       "EntityProjectileTNT",
       "EntityFireball",
@@ -321,7 +321,7 @@
     "notes": "Restored TNT's Gaussian aim spread, stationary launch, fixed-direction acceleration, persisted acceleration and unattributed explosion. Compared direct damage 6/9/12, power 1, reflection, and web lifetime/effect/PvP rules. Added the persisted initial-acceleration hook for vanilla ghast fireballs."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/client/BossClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/client/BossClient.kt",
     "old": [
       "RenderSkeletonBoss",
       "RenderCreeperBoss",
@@ -335,7 +335,7 @@
     "notes": "Client renderer/model registration and animation are assigned to the visual agent; excluded from edits by instruction."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/client/BossGeometry.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/client/BossGeometry.kt",
     "old": [
       "RenderSkeletonBoss",
       "RenderCreeperBoss",
@@ -349,7 +349,7 @@
     "notes": "Client renderer/model registration and animation are assigned to the visual agent; excluded from edits by instruction."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/client/BossModels.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/client/BossModels.kt",
     "old": [
       "RenderSkeletonBoss",
       "RenderCreeperBoss",
@@ -363,7 +363,7 @@
     "notes": "Client renderer/model registration and animation are assigned to the visual agent; excluded from edits by instruction."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/client/BossRenderers.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/client/BossRenderers.kt",
     "old": [
       "RenderSkeletonBoss",
       "RenderCreeperBoss",
@@ -377,7 +377,7 @@
     "notes": "Client renderer/model registration and animation are assigned to the visual agent; excluded from edits by instruction."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/boss/client/ProjectileRenderers.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/boss/client/ProjectileRenderers.kt",
     "old": [
       "RenderSkeletonBoss",
       "RenderCreeperBoss",
@@ -391,7 +391,7 @@
     "notes": "Client renderer/model registration and animation are assigned to the visual agent; excluded from edits by instruction."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonChestBlock.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/dungeon/DungeonChestBlock.kt",
     "old": [
       "BlockTier1TreasureChest",
       "BlockTier2TreasureChest",
@@ -403,7 +403,7 @@
     "notes": "Restored unbreakability after unlocking, not only while locked. Compared shapes, facing, independent chest inventories and key activation."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonChestBlockEntity.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/dungeon/DungeonChestBlockEntity.kt",
     "old": [
       "TileEntityTreasureChest",
       "TileEntityTreasureChestMars",
@@ -415,7 +415,7 @@
     "notes": "Restored nearest loaded same-tier chest search within 1000 blocks and loot generation at defeat with zero luck. Generated chests retain their placement loot seed; the loot table is consumed once, so repeat victories only replace contents with guaranteed treasure. Manually placed chests have no random loot. Compared keys, locks, 27 slots, persistence and automation."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonSpawnerBlockEntity.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/dungeon/DungeonSpawnerBlockEntity.kt",
     "old": [
       "TileEntityDungeonSpawner",
       "TileEntityDungeonSpawnerMars",
@@ -427,7 +427,7 @@
     "notes": "Restored player-entry trigger, spectator exclusion, abandonment notification and chest fallback. Compared disabled mobs by tier, room bounds, 15-minute real-time cooldown and persistent boss/chest/room links."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonSpawnerBlock.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/dungeon/DungeonSpawnerBlock.kt",
     "old": [
       "BlockBossSpawner"
     ],
@@ -435,7 +435,7 @@
     "notes": "Invisible unbreakable ticking spawner block uses modern block entity registration."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonTier.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/dungeon/DungeonTier.kt",
     "old": [
       "TileEntityDungeonSpawner",
       "TileEntityDungeonSpawnerMars",
@@ -447,7 +447,7 @@
     "notes": "Compared boss/chest/key mapping, +/-15 boss search and tier 2-5 music. Audited all six chest loot tables and restored the 30 legacy book enchantment options, including treasure enchantments on tier 1; weights, counts and levels match."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/dungeon/DungeonFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/dungeon/DungeonFeature.kt",
     "old": [
       "GalacticraftCore",
       "MarsModule",
@@ -458,7 +458,7 @@
     "notes": "Modern block entity registration replaces legacy tile registration."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/dungeon/client/DungeonClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/dungeon/client/DungeonClient.kt",
     "old": [
       "TileEntityTreasureChestRenderer",
       "ModelTreasureChest"
@@ -467,7 +467,7 @@
     "notes": "Client rendering belongs to the visual agent and is excluded from edits."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/dungeon/client/TreasureChestModel.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/dungeon/client/TreasureChestModel.kt",
     "old": [
       "TileEntityTreasureChestRenderer",
       "ModelTreasureChest"
@@ -476,7 +476,7 @@
     "notes": "Client rendering belongs to the visual agent and is excluded from edits."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/dungeon/client/TreasureChestRenderer.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/dungeon/client/TreasureChestRenderer.kt",
     "old": [
       "TileEntityTreasureChestRenderer",
       "ModelTreasureChest"
@@ -485,7 +485,7 @@
     "notes": "Client rendering belongs to the visual agent and is excluded from edits."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/AlienVillager.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/AlienVillager.kt",
     "old": [
       "EntityAlienVillager",
       "MixinEntityAlienVillager"
@@ -494,7 +494,7 @@
     "notes": "Restored frequency-module gate and warning cooldown, empty-canister cost, trade reset/XP/regeneration and lightning conversion. Door villages are in creature/Village.kt: wooden doors with one roofed side give the villager its home area, it walks indoors at night and stays in behind the door, with the angry and happy particles. Moon villages have no doors, so this starts only when a player adds some, as in 1.12. Player reputation and aggressor tracking are not ported: they only drove iron golems and villager mating, which alien villagers never had."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/AstroWolf.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/AstroWolf.kt",
     "old": [
       "EntityAstroWolf",
       "EntityWolf"
@@ -503,7 +503,7 @@
     "notes": "Restored thermal damage every 20 ticks without suit, tank depletion every 40 ticks outside breathable air, food nutrition healing once and 20 health on successful taming. Compared 35 tamed/8 wild health, attack, breeding and gear persistence."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/CreatureEggs.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/CreatureEggs.kt",
     "old": [
       "GalacticraftCore",
       "MarsModule",
@@ -513,7 +513,7 @@
     "notes": "Separate spawn eggs are an accepted registration decision."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/CreatureFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/CreatureFeature.kt",
     "old": [
       "EntityAlienVillager",
       "EntitySlimeling",
@@ -526,7 +526,7 @@
     "notes": "Compared sizes, cap categories, movement, health, attack attributes, egg block entities and menus."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/CreatureInventory.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/CreatureInventory.kt",
     "old": [
       "InventorySlimeling",
       "InventoryAstroWolf"
@@ -535,7 +535,7 @@
     "notes": "Compared cargo bag plus 27 usable cargo slots, spill on bag removal, three wolf equipment slots, one-item limits and indexed persistence. Unused legacy slimeling slots have no visible interaction."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/CreatureMenu.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/CreatureMenu.kt",
     "old": [
       "ContainerSlimeling",
       "ContainerAstroWolf"
@@ -544,7 +544,7 @@
     "notes": "Restored refusal to shift-remove an equipped cargo bag. Manual removal still spills cargo. Compared owner/distance checks, slot predicates and transfer ranges."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/CreatureNetwork.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/CreatureNetwork.kt",
     "old": [
       "PacketSimpleMars",
       "GSPacketSimple"
@@ -553,7 +553,7 @@
     "notes": "Compared owner commands, name changes, feeding actions and inventory opening. One consumed favorite food authorizes one feeding choice."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/Slimeling.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/Slimeling.kt",
     "old": [
       "EntitySlimeling",
       "EntityAISitGC",
@@ -563,7 +563,7 @@
     "notes": "Restored gravity-scaled jump, owner-name fallback, old sitting goal, food consumption even in creative, persistent feeding choice, GUI-only sitting/cargo interaction, heal floor, breeding readiness, tamed horse exclusion and direct strength-based attacks. Compared growth, color mixing, owner inheritance, damage reduction and persistence. Restored integer looting bonus for slime-ball drops, replacing rounded uniform scaling."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/SlimelingEggBlock.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/SlimelingEggBlock.kt",
     "old": [
       "BlockSlimelingEgg",
       "TileEntitySlimelingEgg",
@@ -573,7 +573,7 @@
     "notes": "Egg cracks after survival breaking rather than on first left-click, drops an uncracked egg and requires a pickaxe. Compared egg colors, taming owner, 0-29 tick break hatch and 20-69 tick right-click hatch and silk coating; coated-desh pickup already lives in tool/HandheldTools.kt."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/client/SlimelingScreen.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/client/SlimelingScreen.kt",
     "old": [
       "GuiSlimeling",
       "GuiSlimelingFeed"
@@ -582,7 +582,7 @@
     "notes": "Heal button now uses floor(maxHealth), matching the old feeding GUI. Compared grow/breed/strength readiness, name and sit commands."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/client/CreatureInventoryScreen.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/client/CreatureInventoryScreen.kt",
     "old": [
       "GuiSlimelingInventory",
       "GuiAstroWolfInventory"
@@ -591,7 +591,7 @@
     "notes": "Compared inventory navigation, equipment display and cargo availability. No model/renderer edits."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/client/AlienVillagerModel.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/client/AlienVillagerModel.kt",
     "old": [
       "ModelAlienVillager"
     ],
@@ -599,7 +599,7 @@
     "notes": "Rendering is assigned to the visual agent and excluded from edits by instruction."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/client/AstroWolfModel.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/client/AstroWolfModel.kt",
     "old": [
       "ModelAstroWolf"
     ],
@@ -607,7 +607,7 @@
     "notes": "Rendering is assigned to the visual agent and excluded from edits by instruction."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/client/SlimelingModel.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/client/SlimelingModel.kt",
     "old": [
       "ModelSlimeling"
     ],
@@ -615,7 +615,7 @@
     "notes": "Rendering is assigned to the visual agent and excluded from edits by instruction."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/client/CreatureRenderers.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/client/CreatureRenderers.kt",
     "old": [
       "RenderAlienVillager",
       "RenderSlimeling",
@@ -625,7 +625,7 @@
     "notes": "Rendering is assigned to the visual agent and excluded from edits by instruction."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/creature/client/CreatureClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/creature/client/CreatureClient.kt",
     "old": [
       "GalacticraftCore",
       "MarsModuleClient",
@@ -635,7 +635,7 @@
     "notes": "Modern client registration; model and renderer parity belongs to the visual agent."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/structure/Structures.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/structure/Structures.kt",
     "old": [
       "MapGenDungeon",
       "MapGenDungeonMars",
@@ -647,7 +647,7 @@
     "notes": "Modern structure and piece registration replaces chunk-provider hooks as requested."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/BossDungeonStructure.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/structure/dungeon/BossDungeonStructure.kt",
     "old": [
       "MapGenDungeon",
       "MapGenDungeonMars",
@@ -664,7 +664,7 @@
     "notes": "Restored legacy crater scan height limits. Compared chunk +2 origin and structure sets: 44/44/44/43/56 chunks, separation zero. Placement mechanism is an accepted modern change."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/BossRoomPiece.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/structure/dungeon/BossRoomPiece.kt",
     "old": [
       "RoomBoss",
       "RoomBossMars",
@@ -676,7 +676,7 @@
     "notes": "Compared inclusive room bounds, door widths, lava/bars, Mars eggs, Venus dome/webs, Ceres ice, Io lava/glass and spawner room/chest links."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/CorridorPiece.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/structure/dungeon/CorridorPiece.kt",
     "old": [
       "Corridor",
       "CorridorVenus",
@@ -687,7 +687,7 @@
     "notes": "Compared corridor shell, doorway openings, torches, lava light spacing and Io pillars."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/DungeonConfiguration.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/structure/dungeon/DungeonConfiguration.kt",
     "old": [
       "DungeonConfiguration",
       "DungeonConfigurationVenus",
@@ -701,7 +701,7 @@
     "notes": "Compared all five structure JSON configurations against the generators: heights, room sizes, count-dependent boss chances, corridor ranges and widths, palettes, contents and crater profiles."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/DungeonLayout.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/structure/dungeon/DungeonLayout.kt",
     "old": [
       "DungeonStart",
       "DungeonStartVenus",
@@ -718,7 +718,7 @@
     "notes": "Restored final partial layout after ten failed attempts instead of suppressing the structure. Compared directional retries, bounds, boss probabilities, room sampling, treasure corridor and saved links."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/DungeonPiece.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/structure/dungeon/DungeonPiece.kt",
     "old": [
       "Piece",
       "PieceVenus",
@@ -737,7 +737,7 @@
     "notes": "Generated treasure chests now receive their placement loot seed and one-use random loot marker. Compared inclusive shells, absolute coordinates, chest facing, doorways and spawner mob choices."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/DungeonRooms.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/structure/dungeon/DungeonRooms.kt",
     "old": [
       "RoomEmpty",
       "RoomEmptyVenus",
@@ -761,7 +761,7 @@
     "notes": "Restored Venus's two spawner selections overwriting the same corner. Compared 5% webs, other paired spawners, treasure glowstone and Ceres raised ice chest with overhead spawner."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/structure/dungeon/EntrancePiece.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/structure/dungeon/EntrancePiece.kt",
     "old": [
       "EntranceCrater",
       "EntranceCraterVenus",
@@ -773,7 +773,7 @@
     "notes": "Compared crater formula, bottom limits, open Galacticraft entrance, Ceres shaft ceiling/floor and Io lava chamber with directional exits."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/AbandonedBase.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/AbandonedBase.kt",
     "old": [
       "MapGenAbandonedBase",
       "BaseConfiguration",
@@ -784,7 +784,7 @@
     "notes": "Compared 576-block placement regions, asteroid anchoring, three base species, hangar 1/3, room heights/depths, shuffled room distribution, tier/deck layout and piece persistence. Modern structure sets are accepted."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/BaseDeckBlocks.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/BaseDeckBlocks.kt",
     "old": [
       "BaseDeck"
     ],
@@ -792,7 +792,7 @@
     "notes": "Compared all deck boundary/roof/window/floor rules, door positions, air locks, stair metadata, large-room positions and attached plate/linking geometry."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/BaseHangarBlocks.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/BaseHangarBlocks.kt",
     "old": [
       "BaseHangar"
     ],
@@ -800,7 +800,7 @@
     "notes": "Compared 26x15x42 hangar, direction-dependent stairs/lamps, floor struts, concealed wiring and per-step randomized broken extrusions."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/BasePalette.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/BasePalette.kt",
     "old": [
       "BaseDeck",
       "BaseRoom",
@@ -810,7 +810,7 @@
     "notes": "Compared flattened decoration, slab-half, stair, trapdoor, lamp and machinery metadata conversions."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/BasePieces.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/BasePieces.kt",
     "old": [
       "BaseRoom",
       "BasePlate",
@@ -822,7 +822,7 @@
     "notes": "Fixed control-room entrance from dark slab to asteroid decoration. Compared multiblocks, power/fluid/crafting/brewing/cargo/schematic contents and deterministic counts. Legacy store cargo loaders lock slots 1-14 and clear them on breaking; logistics/CargoMachine.kt, machine/MachineMenu.kt and machine/MachineBlock.kt lack this lock. Those files are outside the allowed packages. Added saved/synced cargo locks, blocked all menu interaction with locked slots 1-14, cleared locked cargo before break drops, and locked generated base loaders. Cargo automation exposes no slots on the power input side. Game tests cover reload, menu access, drops and sided automation. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/BaseRoomContents.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/BaseRoomContents.kt",
     "old": [
       "BaseRoom"
     ],
@@ -830,7 +830,7 @@
     "notes": "Compared all eight room types, per-species variants, entrance and boundary checks, deterministic machine/storage placement, cryo positions and directional states."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/CrashedProbe.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/CrashedProbe.kt",
     "old": [
       "BlockCrashedProbe",
       "TileEntityCrashedProbe",
@@ -840,7 +840,7 @@
     "notes": "Restored legacy shift-click routing: batteries enter slot zero, other player items switch inventory/hotbar. Compared six slots, side access denial, core flag/drop, facing, hardness/resistance, particles and loot persistence."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/CrashedProbeFeature.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/CrashedProbeFeature.kt",
     "old": [
       "WorldGenCrashedProbe",
       "ChunkProviderVenus"
@@ -849,7 +849,7 @@
     "notes": "Compared radius 5-8, clearance refusal, spherical crater, 1/5 scorch, Venus block variants, probe position/core/loot and conditional 4/5 then 1/190 placement chance."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/MoonVillage.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/MoonVillage.kt",
     "old": [
       "MapGenVillageMoon",
       "StructureVillageStartMoon",
@@ -861,7 +861,7 @@
     "notes": "Compared 32/8 placement frequency, equal piece weights, limits divided by 1.5, road lengths 21/28/35, depth and 112-block extent, collision retries and torch fallback."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/SettlementPiece.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/SettlementPiece.kt",
     "old": [
       "StructureComponentVillage",
       "StructureComponentMoon",
@@ -872,7 +872,7 @@
     "notes": "Compared ground-height averaging and offsets, transforms, fill operations, chunk clipping, four-villager spawn jitter/count and saved grounded/villager state."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/Settlements.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/Settlements.kt",
     "old": [
       "MapGenVillageMoon",
       "MapGenAbandonedBase",
@@ -882,7 +882,7 @@
     "notes": "Modern structure, feature, piece, probe block entity and menu registration replaces the old hooks."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/VillageHouseBlocks.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/VillageHouseBlocks.kt",
     "old": [
       "StructureComponentVillageHouse"
     ],
@@ -890,7 +890,7 @@
     "notes": "Compared every placement by executing both coordinate descriptions: all 2082 final coordinates and states agree, including four torches and glass roof. Four villagers match."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/VillageWoodHutBlocks.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/VillageWoodHutBlocks.kt",
     "old": [
       "StructureComponentVillageWoodHut"
     ],
@@ -898,7 +898,7 @@
     "notes": "Compared every placement by executing both coordinate descriptions: all 2082 final coordinates and states agree, including the hut's opposite side-torch directions. Four villagers match."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/VillagePieces.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/VillagePieces.kt",
     "old": [
       "StructureComponentVillageWell",
       "StructureComponentVillageRoadPiece",
@@ -911,7 +911,7 @@
     "notes": "Compared well dimensions/materials, path replacement, field height offsets, sapling 1/3 and species, crop 2-7 age and 1/5 carrot/potato choices, log/water channels and torch geometry."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/settlement/client/SettlementClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/settlement/client/SettlementClient.kt",
     "old": [
       "GuiCrashedProbe"
     ],
@@ -919,7 +919,7 @@
     "notes": "Compared probe menu registration, 176x133 screen, six slots and inventory positions. No entity renderer changes."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/spawning/Meteor.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/spawning/Meteor.kt",
     "old": [
       "EntityMeteor",
       "EntityAdvMeteor"
@@ -928,7 +928,7 @@
     "notes": "Restored projectile classification of the direct impact damage rather than explosion damage. Compared 0.04 gravity, collision, 6 normal/12 hard direct damage, size/3+2 natural blast and size/2+2 rain blast, block placement and bounds. Exhaustive hardMode search found only these meteor reads and EntityMeteorChunk's velocity*1.6/3.2, already applied in gadget/MeteorChunk.kt."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/spawning/Spawning.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/spawning/Spawning.kt",
     "old": [
       "GCPlayerHandler",
       "BodiesRegistry",
@@ -976,7 +976,7 @@
     "notes": "Restored Barnarda C jungle ocelots to hostile spawn selection, retaining their creature classification for the cap. Compared every biome spawn weight and group range in spawns.json to its source and modifier, including empty biomes; no numeric differences. Asteroid challenge endermen already added by admin/AdminRules.kt. Natural meteors retain both per-player rolls, nearest-player rule, sizes, rates, altitude, directions and view-distance clamp."
   },
   {
-    "new": "src/main/kotlin/host/bisquit/space/world/spawning/client/MeteorClient.kt",
+    "new": "src/main/kotlin/host/bisquit/foundation/world/spawning/client/MeteorClient.kt",
     "old": [
       "ModelMeteor",
       "RenderMeteor"

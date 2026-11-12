@@ -1,11 +1,11 @@
 {
-  "block.bisquitspace.air_lock_seal": "エアロックシール",
-  "block.bisquitspace.buggy_fueling_pad_full": "バギー燃料パッド",
-  "block.bisquitspace.landing_pad_full": "発射台",
-  "block.bisquitspace.pull_fluid_pipe": "流体パイプ",
-  "block.bisquitspace.space_station_base": "宇宙ステーションの到着ブロック",
-  "block.bisquitspace.unlit_torch": "松明",
-  "block.bisquitspace.unlit_torch_lit": "松明",
-  "block.bisquitspace.unlit_wall_torch": "松明",
-  "block.bisquitspace.unlit_wall_torch_lit": "松明"
+  "block.foundation.air_lock_seal": "エアロックシール",
+  "block.foundation.buggy_fueling_pad_full": "バギー燃料パッド",
+  "block.foundation.landing_pad_full": "発射台",
+  "block.foundation.pull_fluid_pipe": "流体パイプ",
+  "block.foundation.space_station_base": "宇宙ステーションの到着ブロック",
+  "block.foundation.unlit_torch": "松明",
+  "block.foundation.unlit_torch_lit": "松明",
+  "block.foundation.unlit_wall_torch": "松明",
+  "block.foundation.unlit_wall_torch_lit": "松明"
 }

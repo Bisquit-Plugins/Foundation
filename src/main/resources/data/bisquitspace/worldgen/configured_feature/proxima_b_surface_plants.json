@@ -1,9 +1,0 @@
-{
-  "type": "bisquitspace:proxima_b_surface_plants",
-  "config": {
-    "attempts": {
-      "dead_bushes": 3,
-      "oil_chance": 50
-    }
-  }
-}

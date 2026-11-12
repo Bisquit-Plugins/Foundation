@@ -1,7 +1,7 @@
 {
-  "commands.bisquitspace.downfall.success": "Toggled downfall",
-  "config.bisquitspace.weather.enableWeatherDamage": "Weather damage",
-  "config.bisquitspace.weather.stormDamageRate": "Dust storm damage multiplier",
-  "config.bisquitspace.weather.toxicRainDamageRate": "Toxic rain damage multiplier",
-  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "Extra planetary weather"
+  "commands.foundation.downfall.success": "Toggled downfall",
+  "config.foundation.weather.enableWeatherDamage": "Weather damage",
+  "config.foundation.weather.stormDamageRate": "Dust storm damage multiplier",
+  "config.foundation.weather.toxicRainDamageRate": "Toxic rain damage multiplier",
+  "config.foundation.weather.enableExtraWeatherOnBodies": "Extra planetary weather"
 }

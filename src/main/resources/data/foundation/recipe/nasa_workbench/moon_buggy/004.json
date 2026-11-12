@@ -1,0 +1,64 @@
+{
+  "type": "foundation:nasa_workbench",
+  "page": "foundation:moon_buggy",
+  "ingredients": {
+    "1": {
+      "item": "foundation:heavy_plating"
+    },
+    "2": {
+      "item": "foundation:heavy_plating"
+    },
+    "3": {
+      "item": "foundation:heavy_plating"
+    },
+    "4": {
+      "item": "foundation:heavy_plating"
+    },
+    "5": {
+      "item": "foundation:heavy_plating"
+    },
+    "6": {
+      "item": "foundation:buggy_seat"
+    },
+    "7": {
+      "item": "foundation:heavy_plating"
+    },
+    "8": {
+      "item": "foundation:heavy_plating"
+    },
+    "9": {
+      "item": "foundation:heavy_plating"
+    },
+    "10": {
+      "item": "foundation:heavy_plating"
+    },
+    "11": {
+      "item": "foundation:heavy_plating"
+    },
+    "12": {
+      "item": "foundation:heavy_plating"
+    },
+    "13": {
+      "item": "foundation:buggy_wheel"
+    },
+    "14": {
+      "item": "foundation:buggy_wheel"
+    },
+    "15": {
+      "item": "foundation:buggy_wheel"
+    },
+    "16": {
+      "item": "foundation:buggy_wheel"
+    },
+    "17": {
+      "item": "foundation:buggy_storage"
+    },
+    "18": {
+      "item": "foundation:buggy_storage"
+    }
+  },
+  "result": {
+    "id": "foundation:buggy_36_cargo",
+    "count": 1
+  }
+}

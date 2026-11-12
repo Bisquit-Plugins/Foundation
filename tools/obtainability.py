@@ -21,8 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = Path('/Users/yolki/IdeaProjects/BisquitSpace')
-KOTLIN = ROOT / 'src/main/kotlin/host/bisquit/space'
-MOD = 'bisquitspace:'
+KOTLIN = ROOT / 'src/main/kotlin/host/bisquit/foundation'
+MOD = 'foundation:'
 
 
 def ident(value):
@@ -135,7 +135,7 @@ class Audit:
             remove = [v.get('id') if isinstance(v, dict) else v for v in data.get('remove', [])]
             self.tags[name] = [v for v in self.tags[name] if (v.get('id') if isinstance(v, dict) else v) not in remove]
 
-    def entries(self, folder, namespace='bisquitspace'):
+    def entries(self, folder, namespace='foundation'):
         prefix = namespace + '/' + folder + '/'
         for key, (data, source) in sorted(self.data.items()):
             if key.startswith(prefix):
@@ -173,7 +173,7 @@ class Audit:
             return self.tag(registry, value['tag'])
         if value.get('type') == 'neoforge:components':
             return self.group(value['items'], registry)
-        if value.get('type') == 'bisquitspace:config':
+        if value.get('type') == 'foundation:config':
             return self.group(value['ingredient'], registry)
         raise ValueError(f'Unsupported ingredient: {value}')
 
@@ -205,7 +205,7 @@ class Audit:
                 yield from self.states(value)
 
     def world(self):
-        for name, body, source in self.entries('bisquitspace/celestial_body'):
+        for name, body, source in self.entries('foundation/celestial_body'):
             self.all_bodies[name] = body
             if body.get('destination'):
                 self.body_data[body['destination']['dimension']] = (name, body, source)
@@ -218,7 +218,7 @@ class Audit:
             terrain = {}
             for field, folder in [('terrain', 'surface_terrain'), ('planet', 'world_engine'), ('field', 'asteroid_field')]:
                 if field in generator:
-                    terrain, terrain_source = self.get('bisquitspace/' + folder, generator[field])
+                    terrain, terrain_source = self.get('foundation/' + folder, generator[field])
                     for block in self.states(terrain):
                         self.block(block, dimension, terrain_source)
                     for cave in terrain.get('caves', []) if isinstance(terrain.get('caves', []), list) else []:
@@ -303,7 +303,7 @@ class Audit:
             if suffix in plants:
                 outputs[kind] = ('world/exo/ExoWorlds.kt', ['proxima_b_' + p for p in plants[suffix]])
             if suffix in ('ice_plants', 'surface_plants'):
-                self.block(ident('oil'), body, 'src/main/kotlin/host/bisquit/space/world/exo/ExoLakes.kt')
+                self.block(ident('oil'), body, 'src/main/kotlin/host/bisquit/foundation/world/exo/ExoLakes.kt')
         if kind.startswith('tauceti_f_') and kind.endswith('_plants'):
             plants = {'shelf': ['red_algae', 'slime_algae_base', 'slime_algae_top'],
                       'algae': ['algae_base', 'algae', 'algae_top'], 'deep': ['algae_base', 'algae', 'algae_top', 'thick_algae']}
@@ -313,7 +313,7 @@ class Audit:
             for block in blocks:
                 self.block(ident(block), body, str(KOTLIN.relative_to(ROOT) / code))
         if kind == 'venus_crashed_probe':
-            self.block(ident('venus_scorched_rock'), body, 'src/main/kotlin/host/bisquit/space/world/settlement/CrashedProbeFeature.kt')
+            self.block(ident('venus_scorched_rock'), body, 'src/main/kotlin/host/bisquit/foundation/world/settlement/CrashedProbeFeature.kt')
 
     def structures(self):
         # Only structures actually referenced by a structure set generate.
@@ -336,11 +336,11 @@ class Audit:
                  ('venus', 'spider_queen', 'tier_3_dungeon_key'),
                  ('ceres', 'blaze_boss', 'dungeon_key_tier_4'), ('io', 'ghast_boss', 'dungeon_key_tier_5')]
         for tier, (body, boss, key) in enumerate(tiers, 1):
-            source = 'src/main/kotlin/host/bisquit/space/dungeon/DungeonTier.kt'
+            source = 'src/main/kotlin/host/bisquit/foundation/dungeon/DungeonTier.kt'
             self.edge('entity:' + ident(boss), ['body:' + ident(body)], source, 'boss_spawn')
             self.edge(ident(key), ['entity:' + ident(boss)], source, 'boss_key')
         self.edge('entity:' + ident('alien_villager'), ['body:' + ident('moon')],
-                  'src/main/kotlin/host/bisquit/space/world/settlement/VillagePieces.kt', 'village_spawn')
+                  'src/main/kotlin/host/bisquit/foundation/world/settlement/VillagePieces.kt', 'village_spawn')
 
     def loot(self):
         boss_keys = {'evolved_skeleton_boss': 'tier_1_dungeon_key', 'evolved_creeper_boss': 'tier_2_dungeon_key',
@@ -369,7 +369,7 @@ class Audit:
         if not isinstance(data, dict):
             return
         for condition in data.get('conditions', []):
-            if condition.get('condition') == 'bisquitspace:advanced_rocket_craft':
+            if condition.get('condition') == 'foundation:advanced_rocket_craft':
                 if condition.get('enabled', True) is False:
                     return
             if condition.get('condition') == 'minecraft:random_chance' and condition['chance'] <= 0:
@@ -398,7 +398,7 @@ class Audit:
                 continue
             pages[ident(name)] = ident(schematic[1]) if schematic else None
         for page, schematic in pages.items():
-            self.edge('page:' + page, [schematic] if schematic else [], 'src/main/kotlin/host/bisquit/space/crafting/LegacySchematicPages.kt', 'schematic')
+            self.edge('page:' + page, [schematic] if schematic else [], 'src/main/kotlin/host/bisquit/foundation/crafting/LegacySchematicPages.kt', 'schematic')
         for name, recipe, source in self.entries('recipe'):
             if not all(self.condition(condition) for condition in recipe.get('neoforge:conditions', [])):
                 continue
@@ -425,7 +425,7 @@ class Audit:
                     self.errors.append(source + ': unknown items ' + ', '.join(sorted(invalid)))
                 needs.append(values)
                 for entry in walk(ingredient):
-                    fluid = entry.get('components', {}).get('bisquitspace:canister_contents', {})
+                    fluid = entry.get('components', {}).get('foundation:canister_contents', {})
                     if fluid.get('amount', 0) > 0:
                         needs.append('fluid:' + fluid['id'])
             if kind.startswith('compressing_'):
@@ -471,38 +471,38 @@ class Audit:
     def code(self):
         interactions = [
             ('ice_bucket', ['minecraft:bucket', 'minecraft:ice'], 'suit/UtilityItems.kt'),
-            ('radioisotope_core', ['block:bisquitspace:venus_crashed_probe'], 'world/settlement/CrashedProbe.kt'),
-            ('unknow_crystal', ['block:bisquitspace:enceladus_crystal'], 'fixture/Geysers.kt'),
-            ('sticky_desh_pickaxe', ['desh_pickaxe', 'block:bisquitspace:red_slimeling_egg'], 'tool/HandheldTools.kt'),
-            ('barnarda_c_tree_juice', ['minecraft:iron_axe', 'block:bisquitspace:barnarda_c_test_glow_log'], 'content/gs/exo/BarnardsBlocks.kt'),
-            ('barnarda_c_yellow_fruits', ['block:bisquitspace:barnarda_c_reeds'], 'content/gs/exo/BarnardsBlocks.kt'),
-            ('strange_seed', ['body:bisquitspace:asteroids'], 'world/settlement/BasePieces.kt'),
-            ('strange_seed_1', ['body:bisquitspace:asteroids'], 'world/settlement/BasePieces.kt'),
+            ('radioisotope_core', ['block:foundation:venus_crashed_probe'], 'world/settlement/CrashedProbe.kt'),
+            ('unknow_crystal', ['block:foundation:enceladus_crystal'], 'fixture/Geysers.kt'),
+            ('sticky_desh_pickaxe', ['desh_pickaxe', 'block:foundation:red_slimeling_egg'], 'tool/HandheldTools.kt'),
+            ('barnarda_c_tree_juice', ['minecraft:iron_axe', 'block:foundation:barnarda_c_test_glow_log'], 'content/gs/exo/BarnardsBlocks.kt'),
+            ('barnarda_c_yellow_fruits', ['block:foundation:barnarda_c_reeds'], 'content/gs/exo/BarnardsBlocks.kt'),
+            ('strange_seed', ['body:foundation:asteroids'], 'world/settlement/BasePieces.kt'),
+            ('strange_seed_1', ['body:foundation:asteroids'], 'world/settlement/BasePieces.kt'),
         ]
         for output, inputs, code in interactions:
             self.edge(ident(output), [ident(n) if ':' not in n else n for n in inputs], str(KOTLIN.relative_to(ROOT) / code), 'interaction')
         spawns = [
             ('astro_wolf', ['minecraft:bone', 'oxygen_mask', 'body:minecraft:overworld'], 'creature/CreatureFeature.kt'),
-            ('slimeling', ['block:bisquitspace:red_slimeling_egg'], 'creature/SlimelingEggBlock.kt'),
-            ('sludgeling', ['block:bisquitspace:bacterial_sludge'], 'fluid/SpaceLiquidBlock.kt'),
-            ('juicer', ['entity:bisquitspace:spider_queen'], 'boss/SpiderQueen.kt'),
-            ('evolved_witch', ['entity:bisquitspace:alien_villager', 'minecraft:trident'], 'creature/AlienVillager.kt'),
+            ('slimeling', ['block:foundation:red_slimeling_egg'], 'creature/SlimelingEggBlock.kt'),
+            ('sludgeling', ['block:foundation:bacterial_sludge'], 'fluid/SpaceLiquidBlock.kt'),
+            ('juicer', ['entity:foundation:spider_queen'], 'boss/SpiderQueen.kt'),
+            ('evolved_witch', ['entity:foundation:alien_villager', 'minecraft:trident'], 'creature/AlienVillager.kt'),
         ]
         for entity, needs, code in spawns:
             self.edge('entity:' + ident(entity), [ident(n) if ':' not in n else n for n in needs], str(KOTLIN.relative_to(ROOT) / code), 'code_spawn')
         for block in ('mars_desh_ore', 'mars_stone'):
-            self.edge(ident(block), ['block:' + ident(block), 'minecraft:diamond_pickaxe'], 'src/main/kotlin/host/bisquit/space/content/mars/MarsBlockTypes.kt', 'silk_touch')
+            self.edge(ident(block), ['block:' + ident(block), 'minecraft:diamond_pickaxe'], 'src/main/kotlin/host/bisquit/foundation/content/mars/MarsBlockTypes.kt', 'silk_touch')
         for block in ('asteroid_decoration', 'concealed_detector', 'dark_decoration_slab'):
-            self.block(ident(block), ident('asteroids'), 'src/main/kotlin/host/bisquit/space/world/settlement/BasePieces.kt')
+            self.block(ident(block), ident('asteroids'), 'src/main/kotlin/host/bisquit/foundation/world/settlement/BasePieces.kt')
         for block in ('mars_cavernous_vine', 'bacterial_sludge'):
-            self.block(ident(block), ident('mars'), 'src/main/kotlin/host/bisquit/space/world/engine/Carver.kt')
-        self.block(ident('parachest'), ident('moon'), 'src/main/kotlin/host/bisquit/space/world/travel/Journeys.kt')
+            self.block(ident(block), ident('mars'), 'src/main/kotlin/host/bisquit/foundation/world/engine/Carver.kt')
+        self.block(ident('parachest'), ident('moon'), 'src/main/kotlin/host/bisquit/foundation/world/travel/Journeys.kt')
         self.edge('loot:' + ident('chests/crashed_probe'), ['block:' + ident('venus_crashed_probe')],
-                  'src/main/kotlin/host/bisquit/space/world/settlement/CrashedProbeFeature.kt', 'structure_chest')
+                  'src/main/kotlin/host/bisquit/foundation/world/settlement/CrashedProbeFeature.kt', 'structure_chest')
         self.edge('block:' + ident('dry_leaves'), ['body:' + ident('moon'), 'minecraft:oak_leaves'],
-                  'src/main/kotlin/host/bisquit/space/survival/PlantFoodRules.kt', 'plant_decay')
+                  'src/main/kotlin/host/bisquit/foundation/survival/PlantFoodRules.kt', 'plant_decay')
         self.edge(ident('dry_leaves'), ['block:' + ident('dry_leaves'), 'minecraft:diamond_pickaxe'],
-                  'src/main/kotlin/host/bisquit/space/content/gs/blocks/GsBlockTypes.kt', 'silk_touch')
+                  'src/main/kotlin/host/bisquit/foundation/content/gs/blocks/GsBlockTypes.kt', 'silk_touch')
         # Runtime multiblocks and block substitutions are attainable world states,
         # even though most intentionally have no inventory form.
         substitutions = [
@@ -515,15 +515,15 @@ class Audit:
             ('multiblock_part', ['basic_solar_panel'], 'power/PowerMultiblock.kt'),
             ('pull_fluid_pipe', ['fluid_pipe', 'standard_wrench'], 'fluid/pipe/FluidPipeBlock.kt'),
             ('air_lock_seal', ['air_lock_controller', 'air_lock_frame', 'energy'], 'oxygen/AirLock.kt'),
-            ('breathable_air', ['oxygen_sealer', 'fluid:bisquitspace:oxygen', 'energy'], 'oxygen/OxygenSealer.kt'),
-            ('bright_breathable_air', ['oxygen_sealer', 'fluid:bisquitspace:oxygen', 'energy', 'body:bisquitspace:asteroids'], 'oxygen/OxygenSealer.kt'),
-            ('space_station_base', ['body:bisquitspace:overworld_station'], 'world/station/StationPlatform.kt'),
-            ('space_wart', ['body:bisquitspace:asteroids'], 'world/settlement/BaseRoomContents.kt'),
+            ('breathable_air', ['oxygen_sealer', 'fluid:foundation:oxygen', 'energy'], 'oxygen/OxygenSealer.kt'),
+            ('bright_breathable_air', ['oxygen_sealer', 'fluid:foundation:oxygen', 'energy', 'body:foundation:asteroids'], 'oxygen/OxygenSealer.kt'),
+            ('space_station_base', ['body:foundation:overworld_station'], 'world/station/StationPlatform.kt'),
+            ('space_wart', ['body:foundation:asteroids'], 'world/settlement/BaseRoomContents.kt'),
             ('glowstone_wall_torch', ['glowstone_torch'], 'content/core/blocks/CoreTechnical.kt'),
-            ('unlit_torch', ['minecraft:torch', 'body:bisquitspace:moon'], 'oxygen/OxygenTorches.kt'),
-            ('unlit_wall_torch', ['minecraft:torch', 'body:bisquitspace:moon'], 'oxygen/OxygenTorches.kt'),
-            ('unlit_wall_torch_lit', ['minecraft:torch', 'oxygen_distributor', 'fluid:bisquitspace:oxygen', 'body:bisquitspace:moon'], 'oxygen/OxygenTorches.kt'),
-            ('barnarda_c_farmland', ['block:bisquitspace:barnarda_c_grass', 'minecraft:iron_hoe'], 'content/gs/exo/ExoBlocks.kt'),
+            ('unlit_torch', ['minecraft:torch', 'body:foundation:moon'], 'oxygen/OxygenTorches.kt'),
+            ('unlit_wall_torch', ['minecraft:torch', 'body:foundation:moon'], 'oxygen/OxygenTorches.kt'),
+            ('unlit_wall_torch_lit', ['minecraft:torch', 'oxygen_distributor', 'fluid:foundation:oxygen', 'body:foundation:moon'], 'oxygen/OxygenTorches.kt'),
+            ('barnarda_c_farmland', ['block:foundation:barnarda_c_grass', 'minecraft:iron_hoe'], 'content/gs/exo/ExoBlocks.kt'),
         ]
         for output, inputs, code in substitutions:
             self.edge('block:' + ident(output), [ident(n) if ':' not in n and n != 'energy' else n for n in inputs],
@@ -531,7 +531,7 @@ class Audit:
         # SolarDropBlock resolves the dynamic solar_drop entry at runtime.
         for path in sorted((KOTLIN / 'content/gs/solar').glob('*Content.kt')):
             for line in path.read_text().splitlines():
-                match = re.search(r'block\("([^"]+)".*SolarDropBlock\(.*?, "((?:bisquitspace|minecraft):[^"]+)"', line)
+                match = re.search(r'block\("([^"]+)".*SolarDropBlock\(.*?, "((?:foundation|minecraft):[^"]+)"', line)
                 if match:
                     block, drop = match.groups()
                     source = str(path.relative_to(ROOT))
@@ -540,17 +540,17 @@ class Audit:
                         self.edge(drop, ['block:' + ident(block)], source, 'dynamic_loot')
         # Code-only conversions. Keep the implementing file beside each rule.
         conversions = [
-            ('fuel', ['refinery', 'fluid:bisquitspace:oil'], 'refining/Refinery.kt'),
+            ('fuel', ['refinery', 'fluid:foundation:oil'], 'refining/Refinery.kt'),
             ('oxygen', ['water_electrolyzer', 'fluid:minecraft:water'], 'refining/WaterElectrolyzer.kt'),
             ('hydrogen', ['water_electrolyzer', 'fluid:minecraft:water'], 'refining/WaterElectrolyzer.kt'),
-            ('methane', ['methane_synthesizer', 'fluid:bisquitspace:hydrogen', 'carbon_fragments'], 'refining/MethaneSynthesizer.kt'),
+            ('methane', ['methane_synthesizer', 'fluid:foundation:hydrogen', 'carbon_fragments'], 'refining/MethaneSynthesizer.kt'),
             ('oxygen', ['oxygen_collector', 'body:minecraft:overworld', 'minecraft:oak_leaves'], 'oxygen/OxygenMachines.kt'),
         ]
         for output, inputs, source in conversions:
             self.edge('fluid:' + ident(output), [*(ident(i) if ':' not in i else i for i in inputs), 'energy'], str(KOTLIN.relative_to(ROOT) / source), 'code_conversion')
         for tank in ('light_oxygen_tank', 'medium_oxygen_tank', 'heavy_oxygen_tank'):
             self.edge('filled_tank:' + ident(tank), [ident(tank), ident('oxygen_compressor'), 'fluid:' + ident('oxygen'), 'energy'],
-                      'src/main/kotlin/host/bisquit/space/oxygen/OxygenMachines.kt', 'oxygen_compression')
+                      'src/main/kotlin/host/bisquit/foundation/oxygen/OxygenMachines.kt', 'oxygen_compression')
         source = str(KOTLIN.relative_to(ROOT) / 'refining/GasLiquefier.kt')
         for gas, liquid in [('methane', 'fuel'), ('oxygen', 'liquid_oxygen'), ('nitrogen', 'liquid_nitrogen'), ('argon', 'liquid_argon')]:
             self.edge('fluid:' + ident(liquid), [ident('gas_liquefier'), 'energy', 'fluid:' + ident(gas)], source, 'liquefaction')
@@ -564,7 +564,7 @@ class Audit:
                     self.edge('fluid:' + ident(liquid), [ident('gas_liquefier'), ident('atmospheric_valve'), 'energy', 'body:' + body], source, 'atmospheric_liquefaction')
             if 'carbon_dioxide' in gases:
                 self.edge('fluid:' + ident('carbon_dioxide'), [ident('methane_synthesizer'), ident('atmospheric_valve'), 'energy', 'body:' + body],
-                          'src/main/kotlin/host/bisquit/space/refining/MethaneSynthesizer.kt', 'atmospheric_intake')
+                          'src/main/kotlin/host/bisquit/foundation/refining/MethaneSynthesizer.kt', 'atmospheric_intake')
             if dest.get('meteor_frequency', 0) > 0:
                 self.block(ident('fallen_meteor'), body, str(KOTLIN.relative_to(ROOT) / 'world/spawning/Meteor.kt'))
         # Any early generator supplies FE; coal generation needs no prior FE.
@@ -677,9 +677,9 @@ class Audit:
         raise ValueError(f'Unsupported load condition: {condition}')
 
     def advancement_graph(self):
-        custom = {'bisquitspace:launch_rocket': ['body:bisquitspace:moon'],
-                  'bisquitspace:create_space_station': ['body:bisquitspace:overworld_station'],
-                  'bisquitspace:boss_moon': ['entity:bisquitspace:evolved_skeleton_boss']}
+        custom = {'foundation:launch_rocket': ['body:foundation:moon'],
+                  'foundation:create_space_station': ['body:foundation:overworld_station'],
+                  'foundation:boss_moon': ['entity:foundation:evolved_skeleton_boss']}
         trigger_source = REFERENCE / 'mc-sources/net/minecraft/advancements/CriteriaTriggers.java'
         vanilla_triggers = {'minecraft:' + name for name in re.findall(r'register\("([^"]+)"', trigger_source.read_text())}
         for name, data, source in self.entries('advancement'):
@@ -796,11 +796,11 @@ class Audit:
         evidence(['titanium_dust'], 'CompatModuleIC2Asteroids', 'Dust is produced by optional external-mod processing, absent with only GC, GS and AsmodeusCore.', 'titaniumDust')
         evidence(['unlit_torch'], 'BlockUnlitTorch', 'Harvest always returns the lit torch inventory item; extinguished torches exist only in-world.', 'ret.add(new ItemStack(this.litVersion))')
         evidence(['venus_vapor_spout'], 'BlockSpout', 'Tile-entity spout drops soft Venus rock; no Silk Touch inventory path.', 'public Item getItemDropped')
-        evidence(['fluid:bisquitspace:oil_gc', 'fluid:bisquitspace:fuel_gc'], 'GCFluids',
+        evidence(['fluid:foundation:oil_gc', 'fluid:foundation:fuel_gc'], 'GCFluids',
                  'Alternative legacy fluid ids, selected only by the old-fluid-id compatibility option; the default oil/fuel sources use canonical ids.', 'class GCFluids')
-        evidence(['fluid:bisquitspace:liquid_methane'], 'TileEntityGasLiquefier',
+        evidence(['fluid:foundation:liquid_methane'], 'TileEntityGasLiquefier',
                  'Methane liquefies to rocket fuel, not the registered unused liquidmethane fluid.', 'METHANE(0')
-        evidence(['fluid:bisquitspace:argon', 'fluid:bisquitspace:helium'], 'AsteroidsModule',
+        evidence(['fluid:foundation:argon', 'fluid:foundation:helium'], 'AsteroidsModule',
                  'Registered compatibility gases have no standalone survival output in this three-mod set. Atmospheric argon is processed directly into liquid argon.', 'registerFluid("argon"')
 
     def item_uses(self):
@@ -832,7 +832,7 @@ class Audit:
         for source, items in behavior.items():
             for item in items:
                 if ident(item) in uses:
-                    uses[ident(item)].add('behavior: src/main/kotlin/host/bisquit/space/' + source)
+                    uses[ident(item)].add('behavior: src/main/kotlin/host/bisquit/foundation/' + source)
         for item in self.items:
             if item in self.blocks:
                 uses[item].add('placeable block')

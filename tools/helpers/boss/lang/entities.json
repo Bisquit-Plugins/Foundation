@@ -1,11 +1,11 @@
 {
-  "entity.evolved_skeleton_boss.name": "entity.bisquitspace.evolved_skeleton_boss",
-  "entity.creeper_boss.name": "entity.bisquitspace.evolved_creeper_boss",
-  "entity.spider_queen.name": "entity.bisquitspace.spider_queen",
-  "entity.evolved_boss_blaze.name": "entity.bisquitspace.blaze_boss",
-  "entity.evolved_boss_ghast.name": "entity.bisquitspace.ghast_boss",
-  "entity.projectile_tnt.name": "entity.bisquitspace.tnt_projectile",
-  "entity.web_shot.name": "entity.bisquitspace.web_shot",
-  "entity.ice_spike.name": "entity.bisquitspace.ice_spike",
-  "gui.skeleton_boss.message": "boss.bisquitspace.room_abandoned"
+  "entity.evolved_skeleton_boss.name": "entity.foundation.evolved_skeleton_boss",
+  "entity.creeper_boss.name": "entity.foundation.evolved_creeper_boss",
+  "entity.spider_queen.name": "entity.foundation.spider_queen",
+  "entity.evolved_boss_blaze.name": "entity.foundation.blaze_boss",
+  "entity.evolved_boss_ghast.name": "entity.foundation.ghast_boss",
+  "entity.projectile_tnt.name": "entity.foundation.tnt_projectile",
+  "entity.web_shot.name": "entity.foundation.web_shot",
+  "entity.ice_spike.name": "entity.foundation.ice_spike",
+  "gui.skeleton_boss.message": "boss.foundation.room_abandoned"
 }

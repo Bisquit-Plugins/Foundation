@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/thin_block",
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#east",
+          "cullface": "east"
+        }
+      }
+    }
+  ],
+  "textures": {
+    "particle": "foundation:block/buggy_pad",
+    "down": "foundation:block/buggy_pad",
+    "up": "foundation:block/buggy_pad",
+    "north": "foundation:block/buggy_pad",
+    "east": "foundation:block/buggy_pad",
+    "south": "foundation:block/buggy_pad",
+    "west": "foundation:block/buggy_pad"
+  }
+}

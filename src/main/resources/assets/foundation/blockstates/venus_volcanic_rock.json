@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "foundation:block/venus/venus_rock_2_model"
+    }
+  }
+}

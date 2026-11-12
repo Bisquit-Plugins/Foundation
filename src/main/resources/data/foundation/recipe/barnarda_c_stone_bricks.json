@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:barnarda_c_stone_bricks",
+    "count": 1
+  },
+  "pattern": [
+    "XX",
+    "XX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:barnarda_c_stone"
+    }
+  }
+}

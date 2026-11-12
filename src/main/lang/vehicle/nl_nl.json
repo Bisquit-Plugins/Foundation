@@ -1,15 +1,15 @@
 {
-  "entity.bisquitspace.buggy": "Maanwagen",
-  "entity.bisquitspace.mars_rover": "Marsrover",
-  "key.bisquitspace.vehicle_inventory": "Open Raket Inventaris",
-  "key.categories.bisquitspace.vehicle": "Galacticraft Items",
-  "vehicle.bisquitspace.accelerate": "Acceleratie",
-  "vehicle.bisquitspace.decelerate": "Deceleratie",
-  "vehicle.bisquitspace.fuel": "Brandstof",
-  "vehicle.bisquitspace.fuel_tank.0": "Brandstof Lader heeft nodig",
-  "vehicle.bisquitspace.fuel_tank.1": "Brandstof Lader om te vullen",
-  "vehicle.bisquitspace.full": "vol",
-  "vehicle.bisquitspace.inventory": "Inventaris / Brandstof",
-  "vehicle.bisquitspace.storage_space": "Opslag Capaciteit",
-  "vehicle.bisquitspace.turn": "Draai links-rechts"
+  "entity.foundation.buggy": "Maanwagen",
+  "entity.foundation.mars_rover": "Marsrover",
+  "key.foundation.vehicle_inventory": "Open Raket Inventaris",
+  "key.categories.foundation.vehicle": "Galacticraft Items",
+  "vehicle.foundation.accelerate": "Acceleratie",
+  "vehicle.foundation.decelerate": "Deceleratie",
+  "vehicle.foundation.fuel": "Brandstof",
+  "vehicle.foundation.fuel_tank.0": "Brandstof Lader heeft nodig",
+  "vehicle.foundation.fuel_tank.1": "Brandstof Lader om te vullen",
+  "vehicle.foundation.full": "vol",
+  "vehicle.foundation.inventory": "Inventaris / Brandstof",
+  "vehicle.foundation.storage_space": "Opslag Capaciteit",
+  "vehicle.foundation.turn": "Draai links-rechts"
 }

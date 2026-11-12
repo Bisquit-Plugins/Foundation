@@ -7,21 +7,21 @@ server gamerule doDaylightCycle false
 server gamerule doMobSpawning false
 server gamerule doImmediateRespawn false
 server time set 6000
-gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank thermal_helmet=bisquitspace:thermal_padding_helmet thermal_chestplate=bisquitspace:thermal_padding_chestplate thermal_leggings=bisquitspace:thermal_padding_leggings thermal_boots=bisquitspace:thermal_padding_boots
-server execute in bisquitspace:moon run forceload add 0 0 31 31
+gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:heavy_oxygen_tank thermal_helmet=foundation:thermal_padding_helmet thermal_chestplate=foundation:thermal_padding_chestplate thermal_leggings=foundation:thermal_padding_leggings thermal_boots=foundation:thermal_padding_boots
+server execute in foundation:moon run forceload add 0 0 31 31
 wait 20
-server execute in bisquitspace:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone
-server execute in bisquitspace:moon run fill 0 151 0 31 165 31 minecraft:air
-server execute in bisquitspace:moon run tp @s 8.5 151 2.5 0 20
-arrive bisquitspace:moon
+server execute in foundation:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone
+server execute in foundation:moon run fill 0 151 0 31 165 31 minecraft:air
+server execute in foundation:moon run tp @s 8.5 151 2.5 0 20
+arrive foundation:moon
 settle
 wait 20
 chat clear
 server fill 4 151 6 12 156 14 minecraft:glass hollow
-server setblock 8 151 8 bisquitspace:oxygen_sealer[facing=south]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:1,id:"bisquitspace:infinite_oxygen",count:1}]}}
-server setblock 8 151 13 bisquitspace:oxygen_distributor[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:1,id:"bisquitspace:infinite_oxygen",count:1}]}}
+server setblock 8 151 8 foundation:oxygen_sealer[facing=south]{Items:{Items:[{Slot:0,id:"foundation:infinite_battery",count:1},{Slot:1,id:"foundation:infinite_oxygen",count:1}]}}
+server setblock 8 151 13 foundation:oxygen_distributor[facing=north]{Items:{Items:[{Slot:0,id:"foundation:infinite_battery",count:1},{Slot:1,id:"foundation:infinite_oxygen",count:1}]}}
 server setblock 6 152 7 minecraft:torch
-server setblock 10 152 7 bisquitspace:oxygen_detector
+server setblock 10 152 7 foundation:oxygen_detector
 server gamemode survival
 wait 100
 shot room_outside
@@ -46,14 +46,14 @@ server tp @s 8.5 151 2.5 0 20
 wait 100
 state
 shot hud_outside_nomask
-gear mask=bisquitspace:oxygen_mask
+gear mask=foundation:oxygen_mask
 server gamemode creative
-server execute in bisquitspace:mars run forceload add 0 0 31 31
+server execute in foundation:mars run forceload add 0 0 31 31
 wait 10
-server execute in bisquitspace:mars run fill 0 200 0 31 200 31 minecraft:smooth_stone
-server execute in bisquitspace:mars run fill 0 201 0 31 220 31 minecraft:air
-server execute in bisquitspace:mars run tp @s 4.5 201 4.5 45 10
-arrive bisquitspace:mars
+server execute in foundation:mars run fill 0 200 0 31 200 31 minecraft:smooth_stone
+server execute in foundation:mars run fill 0 201 0 31 220 31 minecraft:air
+server execute in foundation:mars run tp @s 4.5 201 4.5 45 10
+arrive foundation:mars
 settle
 wait 40
 shot mars_clear
@@ -61,9 +61,9 @@ storm dust_storm on
 wait 120
 shot mars_storm
 storm dust_storm off
-server summon bisquitspace:buggy 6.5 201 8.5 {fuelTank:{Fluid:{id:"bisquitspace:fuel",amount:1000}}}
+server summon foundation:buggy 6.5 201 8.5 {fuelTank:{Fluid:{id:"foundation:fuel",amount:1000}}}
 wait 20
-useentity bisquitspace:buggy
+useentity foundation:buggy
 wait 10
 state
 camera back
@@ -75,8 +75,8 @@ shot buggy_driven
 camera first
 hold key.sneak 5
 wait 20
-server kill @e[type=bisquitspace:buggy]
-server setblock 16 201 24 bisquitspace:mars_boss_spawner
+server kill @e[type=foundation:buggy]
+server setblock 16 201 24 foundation:mars_boss_spawner
 server tp @s 16.5 201 4.5 0 10
 wait 20
 server gamemode survival
@@ -87,7 +87,7 @@ shot boss_spawned
 wait 60
 shot boss_fight
 server gamemode creative
-server kill @e[type=bisquitspace:evolved_creeper_boss]
+server kill @e[type=foundation:evolved_creeper_boss]
 wait 10
 server gamemode survival
 server kill @s
@@ -100,8 +100,8 @@ wait 40
 state
 shot respawned
 server gamemode creative
-server execute in bisquitspace:moon run tp @s 8.5 151 10.5 180 10
-arrive bisquitspace:moon
+server execute in foundation:moon run tp @s 8.5 151 10.5 180 10
+arrive foundation:moon
 settle
 wait 20
 shot before_rejoin

@@ -1,8 +1,8 @@
-# Bisquit Space
+# Foundation
 
 A NeoForge 1.21.1 mod written in Kotlin that recreates three Forge 1.12.2 mods as one: Galacticraft
 (core and planets), GalaxySpace, and the AsmodeusCore library GalaxySpace depends on. Mod id
-`bisquitspace`, package `host.bisquit.space`.
+`foundation`, package `host.bisquit.foundation`.
 
 The goal is the same content with almost the same looks and behavior, built the way a modern mod is
 built. Do not translate data structures or APIs one to one. Read the old code to learn what a thing
@@ -25,14 +25,14 @@ absolute paths:
 
 In this repository:
 
-- `src/main/kotlin/host/bisquit/space/core` - shared framework. Change it only if your task says so.
-- `src/main/kotlin/host/bisquit/space/content/<group>` - content, one directory per group.
-- `src/main/kotlin/host/bisquit/space/<feature>` - systems (`space`, `energy`, `fluid`, `oxygen`, `player`, `machine`,
+- `src/main/kotlin/host/bisquit/foundation/core` - shared framework. Change it only if your task says so.
+- `src/main/kotlin/host/bisquit/foundation/content/<group>` - content, one directory per group.
+- `src/main/kotlin/host/bisquit/foundation/<feature>` - systems (`space`, `energy`, `fluid`, `oxygen`, `player`, `machine`,
   `survival`,
   `mob`, `boss`, `creature`, `rocket`, `world`), each a `Feature` object listed in `core/Features.kt`. See `core/Feature.kt`.
-- `src/main/java/host/bisquit/space/mixin` - mixins, the only Java in the project. Use one only when no
+- `src/main/java/host/bisquit/foundation/mixin` - mixins, the only Java in the project. Use one only when no
   NeoForge event or vanilla hook does the job; see the package's `package-info.java`.
-- `src/main/resources/assets/bisquitspace` - assets. Textures, sounds and OBJ models from all three
+- `src/main/resources/assets/foundation` - assets. Textures, sounds and OBJ models from all three
   mods are already imported; `tools/asset_map.json` says where each old file went.
 - `src/main/lang/<module>/<locale>.json` - language fragments, merged at build time.
 - `tools/manifest/<group>.json` - old id to new id mapping, written by content agents.
@@ -87,7 +87,7 @@ yours; `content/Modules.kt` already includes every group.
 - Other registries (block entity types, entity types, menus, sounds, armor materials, fluids) come
   from `registry(Registries.X)` inside the module.
 - To refer to content owned by another group, look it up lazily by id, since groups are built in
-  parallel and merged later: `Supplier { BuiltInRegistries.ITEM.get(BisquitSpace.id("raw_tin")) }`.
+  parallel and merged later: `Supplier { BuiltInRegistries.ITEM.get(Foundation.id("raw_tin")) }`.
 
 ## Converting 1.12 content
 
@@ -108,11 +108,11 @@ pane, torch, falling block, sapling, crop); use `core/block/FacingBlock` for thi
 **Looks.** Keep the original appearance. `tools/convert_model.py <old.json> <block/name|item/name>`
 copies a 1.12 model and rewrites its texture and parent references. Forge-format blockstates
 (`"forge_marker": 1`) must be rewritten as vanilla `variants` or `multipart`. For an OBJ model use
-`{"loader": "neoforge:obj", "model": "bisquitspace:models/obj/<file>.obj", "flip_v": true}`.
+`{"loader": "neoforge:obj", "model": "foundation:models/obj/<file>.obj", "flip_v": true}`.
 `assetlib.map_texture` translates one texture reference.
 
 **Names.** `tools/convert_lang.py <module> <map.json>` takes a map from old lang keys to new ones
-(`block.bisquitspace.<id>`, `item.bisquitspace.<id>`) and writes the fragments for every locale.
+(`block.foundation.<id>`, `item.foundation.<id>`) and writes the fragments for every locale.
 
 **Manifest.** Record every id you create in `tools/manifest/<group>.json`. Later work (recipes,
 machines, renderers) is driven from it:

@@ -1,0 +1,4 @@
+newmtl metal
+Kd 1.0 1.0 1.0
+d 1
+map_Kd foundation:misc/underoil

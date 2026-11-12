@@ -1,8 +1,8 @@
 {
-  "block.bisquitspace.mercury_surface": "Roche De Surface Mercurienne",
-  "block.bisquitspace.mercury_subsurface": "Roche Souterraine Mercurienne",
-  "block.bisquitspace.mercury_stone": "Roche Mercurienne",
-  "block.bisquitspace.mercury_iron_ore": "Minerai De Fer (Mercure)",
-  "block.bisquitspace.mercury_nickel_ore": "Minerai De Nickel (Mercure)",
-  "block.bisquitspace.mercury_magnesium_ore": "Minerai De Magnésium (Mercure)"
+  "block.foundation.mercury_surface": "Roche De Surface Mercurienne",
+  "block.foundation.mercury_subsurface": "Roche Souterraine Mercurienne",
+  "block.foundation.mercury_stone": "Roche Mercurienne",
+  "block.foundation.mercury_iron_ore": "Minerai De Fer (Mercure)",
+  "block.foundation.mercury_nickel_ore": "Minerai De Nickel (Mercure)",
+  "block.foundation.mercury_magnesium_ore": "Minerai De Magnésium (Mercure)"
 }

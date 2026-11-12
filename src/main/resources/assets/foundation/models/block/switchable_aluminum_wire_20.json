@@ -1,0 +1,7 @@
+{
+  "parent": "foundation:block/gc/alu_wire_ud",
+  "textures": {
+    "aluminum_wire": "foundation:block/aluminum_wire_switch",
+    "particle": "foundation:block/aluminum_wire_switch"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/enceladus_snow",
+  "textures": {
+    "all": "foundation:block/solarsystem/enceladus/enceladus_snow"
+  }
+}

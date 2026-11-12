@@ -1,7 +1,7 @@
 {
-  "container.bisquitspace.player_gear": "Rymdutrustning",
-  "key.bisquitspace.player_gear": "Öppna rymdutrustningens inventarium",
-  "key.categories.bisquitspace": "Bisquit Space",
-  "tab.bisquitspace.inventory": "Inventarium",
-  "tab.bisquitspace.player_gear": "Rymdutrustning"
+  "container.foundation.player_gear": "Rymdutrustning",
+  "key.foundation.player_gear": "Öppna rymdutrustningens inventarium",
+  "key.categories.foundation": "Foundation",
+  "tab.foundation.inventory": "Inventarium",
+  "tab.foundation.player_gear": "Rymdutrustning"
 }

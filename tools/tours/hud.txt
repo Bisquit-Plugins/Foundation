@@ -5,45 +5,45 @@ server gamemode creative
 server gamerule doDaylightCycle false
 server gamerule doMobSpawning false
 server time set 6000
-server execute in bisquitspace:moon run forceload add 0 0 31 31
+server execute in foundation:moon run forceload add 0 0 31 31
 wait 10
-server execute in bisquitspace:moon run tp @s 8.5 152 2.5 0 15
-arrive bisquitspace:moon
+server execute in foundation:moon run tp @s 8.5 152 2.5 0 15
+arrive foundation:moon
 server fill 0 150 0 31 150 31 minecraft:smooth_stone
 server fill 0 151 0 31 166 31 minecraft:air
 settle
 wait 20
 close
 chat clear
-server setblock 10 151 6 bisquitspace:moon_copper_ore
-server setblock 6 151 9 bisquitspace:moon_tin_ore
-server setblock 12 150 4 bisquitspace:moon_cheese_ore
-server setblock 4 150 2 bisquitspace:moon_copper_ore
-server item replace entity @s armor.head with bisquitspace:sensor_glasses
+server setblock 10 151 6 foundation:moon_copper_ore
+server setblock 6 151 9 foundation:moon_tin_ore
+server setblock 12 150 4 foundation:moon_cheese_ore
+server setblock 4 150 2 foundation:moon_copper_ore
+server item replace entity @s armor.head with foundation:sensor_glasses
 wait 40
 shot sensor_basic
-press key.bisquitspace.sensor_toggle
+press key.foundation.sensor_toggle
 wait 10
 shot sensor_advanced
-press key.bisquitspace.sensor_toggle
+press key.foundation.sensor_toggle
 server item replace entity @s armor.head with minecraft:air
 server fill 0 150 0 31 150 31 minecraft:smooth_stone
 server fill 0 151 0 31 166 31 minecraft:air
-server item replace entity @s weapon.mainhand with bisquitspace:dungeon_finder
+server item replace entity @s weapon.mainhand with foundation:dungeon_finder
 wait 20
 shot dungeon_finder
 server item replace entity @s weapon.mainhand with minecraft:air
-server summon bisquitspace:evolved_zombie 14.5 151 12.5 {UUID:[I;11,22,33,44],NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],CustomName:'"Telemetry Test"'}
-server setblock 13 151 8 bisquitspace:telemetry_unit{Entity:[I;11,22,33,44]}
-server setblock 8 151 8 bisquitspace:display_screen[facing=north]{Channel:4}
-server setblock 9 151 8 bisquitspace:display_screen[facing=north]{Channel:0}
+server summon foundation:evolved_zombie 14.5 151 12.5 {UUID:[I;11,22,33,44],NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],CustomName:'"Telemetry Test"'}
+server setblock 13 151 8 foundation:telemetry_unit{Entity:[I;11,22,33,44]}
+server setblock 8 151 8 foundation:display_screen[facing=north]{Channel:4}
+server setblock 9 151 8 foundation:display_screen[facing=north]{Channel:0}
 server tp @s 8.5 151 5.5 0 5
 wait 60
 shot telemetry_screen
 server fill 0 151 0 31 166 31 minecraft:air
 server kill @e[type=!minecraft:player]
-server summon bisquitspace:lander 8.5 152 9.5 {NoGravity:1b}
-server summon bisquitspace:spider_queen 16 151 12 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f]}
+server summon foundation:lander 8.5 152 9.5 {NoGravity:1b}
+server summon foundation:spider_queen 16 151 12 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f]}
 server tp @s 8.5 151 1.5 0 15
 hud off
 wait 20
@@ -53,14 +53,14 @@ wait 10
 shot queen_close
 hud on
 server kill @e[type=!minecraft:player]
-server item replace entity @s weapon.mainhand with bisquitspace:mars_rover
+server item replace entity @s weapon.mainhand with foundation:mars_rover
 wait 10
 shot hand_rover
 camera front
 wait 3
 shot hand3p_rover
 camera first
-server item replace entity @s weapon.mainhand with bisquitspace:flag
+server item replace entity @s weapon.mainhand with foundation:flag
 wait 10
 shot hand_flag
 camera front
@@ -68,18 +68,18 @@ wait 3
 shot hand3p_flag
 camera first
 server item replace entity @s weapon.mainhand with minecraft:air
-server fill 4 151 8 8 151 8 bisquitspace:vacuum_glass
-server fill 6 152 8 6 154 8 bisquitspace:vacuum_glass
-server fill 10 151 8 12 153 8 bisquitspace:clear_vacuum_glass
-server fill 14 151 8 16 153 8 bisquitspace:tin_strong_vacuum_glass
+server fill 4 151 8 8 151 8 foundation:vacuum_glass
+server fill 6 152 8 6 154 8 foundation:vacuum_glass
+server fill 10 151 8 12 153 8 foundation:clear_vacuum_glass
+server fill 14 151 8 16 153 8 foundation:tin_strong_vacuum_glass
 server setblock 15 152 8 minecraft:air
 server tp @s 10.5 152 2.5 0 10
 wait 20
 shot vacuum_glass
 server fill 0 151 0 31 166 31 minecraft:air
-server summon bisquitspace:lander 8.5 400 8.5
+server summon foundation:lander 8.5 400 8.5
 wait 2
-server ride @s mount @e[type=bisquitspace:lander,limit=1,sort=nearest]
+server ride @s mount @e[type=foundation:lander,limit=1,sort=nearest]
 wait 20
 camera back
 wait 60

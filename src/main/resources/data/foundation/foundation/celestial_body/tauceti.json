@@ -1,0 +1,14 @@
+{
+  "kind": "star",
+  "parent": "foundation:tauceti_system",
+  "size": 0.75,
+  "icon": "foundation:textures/gui/celestialbodies/tauceti/tauceti.png",
+  "star": {
+    "type": "dwarf",
+    "color": "yellow",
+    "habitable_zone": [
+      0.88,
+      1.32
+    ]
+  }
+}

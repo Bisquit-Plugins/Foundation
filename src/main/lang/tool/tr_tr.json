@@ -1,6 +1,6 @@
 {
-  "tool.bisquitspace.gui.frequency_module.desc.0": "Zayıf sesleri alabilirsiniz",
-  "tool.bisquitspace.gui.frequency_module.desc.1": "dalgaları ve uzak sinyalleride",
-  "tool.bisquitspace.gui.infinite_item.desc": "Sonsuz",
-  "tool.bisquitspace.gui.tracking.message": "Bağlantı başladı. Şimdi, bağlantıyı tamamlamak için Telemetri Ünitesine sağ tıklamam lazım."
+  "tool.foundation.gui.frequency_module.desc.0": "Zayıf sesleri alabilirsiniz",
+  "tool.foundation.gui.frequency_module.desc.1": "dalgaları ve uzak sinyalleride",
+  "tool.foundation.gui.infinite_item.desc": "Sonsuz",
+  "tool.foundation.gui.tracking.message": "Bağlantı başladı. Şimdi, bağlantıyı tamamlamak için Telemetri Ünitesine sağ tıklamam lazım."
 }

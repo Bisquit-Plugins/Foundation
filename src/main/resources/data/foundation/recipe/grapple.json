@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:grapple",
+    "count": 1
+  },
+  "pattern": [
+    "  Z",
+    "XZ ",
+    "XX "
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:iron_ingot"
+    },
+    "Z": {
+      "item": "minecraft:string"
+    }
+  }
+}

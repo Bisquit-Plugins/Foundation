@@ -1,0 +1,14 @@
+{
+  "parent": "foundation:block/gc/machine_tiered_lr",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "front": "foundation:block/oxygen_storage_module",
+    "rear": "foundation:block/oxygen_storage_module",
+    "side": "foundation:block/machine_side",
+    "el_in": "foundation:block/machine_oxygen_input",
+    "el_out": "foundation:block/machine_oxygen_output",
+    "top": "foundation:block/machine",
+    "base": "foundation:block/machine",
+    "full": "foundation:block/oxygen_storage_module_full"
+  }
+}

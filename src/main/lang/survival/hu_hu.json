@@ -1,7 +1,7 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$s -t széttépte a vákuum. Hoppá.",
-  "death.attack.bisquitspace.thermal": "%1$s forgot thermal protection ##NEEDS TRANSLATE##",
-  "hud.bisquitspace.invalid_thermal": "Invalid Thermal Protection! ##NEEDS TRANSLATE##",
-  "hud.bisquitspace.oxygen_invalid": "Életfenntartó-Rendszer Hiányos!",
-  "hud.bisquitspace.warning": "VIGYÁZAT!"
+  "death.attack.foundation.oxygen_suffocation": "%1$s -t széttépte a vákuum. Hoppá.",
+  "death.attack.foundation.thermal": "%1$s forgot thermal protection ##NEEDS TRANSLATE##",
+  "hud.foundation.invalid_thermal": "Invalid Thermal Protection! ##NEEDS TRANSLATE##",
+  "hud.foundation.oxygen_invalid": "Életfenntartó-Rendszer Hiányos!",
+  "hud.foundation.warning": "VIGYÁZAT!"
 }

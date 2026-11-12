@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "foundation:item/reinforced_plate_t3"
+  },
+  "display": {}
+}

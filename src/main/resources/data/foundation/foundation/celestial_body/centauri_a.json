@@ -1,0 +1,10 @@
+{
+  "kind": "star",
+  "parent": "foundation:acentauri_system",
+  "size": 1.3,
+  "icon": "foundation:textures/gui/celestialbodies/acentauri/centauri_a.png",
+  "star": {
+    "type": "dwarf",
+    "color": "yellow"
+  }
+}

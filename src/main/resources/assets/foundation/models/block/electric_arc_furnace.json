@@ -1,0 +1,13 @@
+{
+  "parent": "foundation:block/gc/machine_tiered_lr",
+  "textures": {
+    "particle": "foundation:block/advanced/machine",
+    "front": "foundation:block/advanced/electric_furnace",
+    "rear": "foundation:block/advanced/machine_side",
+    "side": "foundation:block/advanced/machine_side",
+    "el_in": "foundation:block/advanced/machine_input",
+    "el_out": "foundation:block/advanced/machine_side",
+    "top": "foundation:block/advanced/machine",
+    "base": "foundation:block/advanced/machine"
+  }
+}

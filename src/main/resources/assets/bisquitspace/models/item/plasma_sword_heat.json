@@ -1,6 +1,0 @@
-{
-  "parent": "bisquitspace:item/plasma_sword",
-  "textures": {
-    "layer0": "bisquitspace:item/tools/plasma_sword_heat"
-  }
-}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:gravitation_module",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "WVW",
+    "CZC"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:compressed_sdhd120"
+    },
+    "Y": {
+      "item": "foundation:unknow_crystal"
+    },
+    "W": {
+      "item": "foundation:heavy_aluminum_wire"
+    },
+    "V": {
+      "item": "foundation:basic_machine_frame"
+    },
+    "Z": {
+      "item": "foundation:modern_machine_frame"
+    },
+    "C": {
+      "item": "foundation:advanced_wafer"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "foundation:block/fixture/glass/joint_s2",
+  "textures": {
+    "edge": "minecraft:block/glass_pane_top",
+    "particle": "minecraft:block/glass",
+    "0": "foundation:block/space_glass_strong",
+    "1": "foundation:block/space_glass_frame_white"
+  }
+}

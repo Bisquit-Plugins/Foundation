@@ -1,0 +1,45 @@
+{
+  "shape": {
+    "type": "hills",
+    "mid_height": 63,
+    "low": {
+      "frequency": 0.012500000186264515,
+      "amplitude": 8
+    },
+    "high": {
+      "frequency": 0.014999999664723873,
+      "amplitude": 24
+    },
+    "mix_frequency": 0.0,
+    "mix_offset": -0.1,
+    "mix_scale": 4
+  },
+  "biomes": [
+    {
+      "biome": "foundation:moon",
+      "top": "foundation:moon_turf",
+      "filler": "foundation:moon_dirt",
+      "stone": "foundation:moon_rock",
+      "base_height": 0.0,
+      "height_variation": 0.0
+    }
+  ],
+  "sea_level": 63,
+  "surface": {
+    "top_min_y": 19,
+    "filler_min_y": 18
+  },
+  "craters": {
+    "probability": 300,
+    "size_bonus": 0
+  },
+  "caves": [
+    {
+      "carve": [
+        "foundation:moon_dirt",
+        "foundation:moon_rock",
+        "foundation:moon_turf"
+      ]
+    }
+  ]
+}

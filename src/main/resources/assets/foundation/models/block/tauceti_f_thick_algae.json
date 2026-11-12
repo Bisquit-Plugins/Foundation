@@ -1,0 +1,7 @@
+{
+  "parent": "block/tinted_cross",
+  "textures": {
+    "cross": "foundation:block/taucetisystem/tauceti_f/watergrass_thick_green"
+  },
+  "render_type": "minecraft:cutout"
+}

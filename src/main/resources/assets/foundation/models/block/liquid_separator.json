@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine_input",
+    "up": "foundation:block/overworld/machine_water_input",
+    "north": "foundation:block/overworld/liquid_separator",
+    "east": "foundation:block/overworld/machine_water_input",
+    "south": "foundation:block/overworld/liquid_separator",
+    "west": "foundation:block/overworld/machine_water_output"
+  }
+}

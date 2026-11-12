@@ -1,0 +1,10 @@
+{
+  "type": "foundation:proxima_b_ice_plants",
+  "config": {
+    "attempts": {
+      "trees": 1,
+      "dead_bushes": 3,
+      "oil_chance": 50
+    }
+  }
+}

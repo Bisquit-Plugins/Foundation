@@ -1,14 +1,14 @@
 {
-  "block.bisquitspace.mars_cavernous_vine": "Kavernöse Weinranken",
-  "block.bisquitspace.mars_creeper_egg": "Creeper-Ei",
-  "block.bisquitspace.tier_2_treasure_chest": "Schatztruhe (Stufe 2)",
-  "block.bisquitspace.red_slimeling_egg": "Rotes Schleimling-Ei",
-  "block.bisquitspace.blue_slimeling_egg": "Blaues Schleimling-Ei",
-  "block.bisquitspace.yellow_slimeling_egg": "Gelbes Schleimling-Ei",
-  "block.bisquitspace.terraformer": "Terraformer",
-  "block.bisquitspace.cryogenic_chamber": "Kryogene Kammer",
-  "block.bisquitspace.launch_controller": "Start-Controller",
-  "block.bisquitspace.gas_liquefier": "Gasverflüssiger",
-  "block.bisquitspace.methane_synthesizer": "Methansynthesegerät",
-  "block.bisquitspace.water_electrolyzer": "Wasser-Elektolysegerät"
+  "block.foundation.mars_cavernous_vine": "Kavernöse Weinranken",
+  "block.foundation.mars_creeper_egg": "Creeper-Ei",
+  "block.foundation.tier_2_treasure_chest": "Schatztruhe (Stufe 2)",
+  "block.foundation.red_slimeling_egg": "Rotes Schleimling-Ei",
+  "block.foundation.blue_slimeling_egg": "Blaues Schleimling-Ei",
+  "block.foundation.yellow_slimeling_egg": "Gelbes Schleimling-Ei",
+  "block.foundation.terraformer": "Terraformer",
+  "block.foundation.cryogenic_chamber": "Kryogene Kammer",
+  "block.foundation.launch_controller": "Start-Controller",
+  "block.foundation.gas_liquefier": "Gasverflüssiger",
+  "block.foundation.methane_synthesizer": "Methansynthesegerät",
+  "block.foundation.water_electrolyzer": "Wasser-Elektolysegerät"
 }

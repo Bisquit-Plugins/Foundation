@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:antiradiation_tablets",
+    "count": 3
+  },
+  "pattern": [
+    "XXX",
+    "CYC",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/iron"
+    },
+    "C": {
+      "item": "foundation:tin_canister"
+    },
+    "Y": {
+      "item": "minecraft:milk_bucket"
+    }
+  }
+}

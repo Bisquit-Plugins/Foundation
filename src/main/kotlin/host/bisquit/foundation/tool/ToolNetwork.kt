@@ -1,0 +1,101 @@
+package host.bisquit.foundation.tool
+
+import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.tool.client.ToolClient
+import net.minecraft.core.BlockPos
+import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.network.codec.StreamCodec
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.phys.Vec3
+import net.neoforged.fml.loading.FMLEnvironment
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
+
+internal data class ChecklistPayload(val state: ChecklistState, val open: Boolean = false) : CustomPacketPayload {
+    override fun type() = TYPE
+    companion object {
+        val TYPE = CustomPacketPayload.Type<ChecklistPayload>(Foundation.id("checklist"))
+        val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, ChecklistPayload> {
+            override fun decode(buffer: RegistryFriendlyByteBuf): ChecklistPayload {
+                val open = buffer.readBoolean()
+                val count = buffer.readVarInt()
+                require(count in 0..256)
+                return ChecklistPayload(ChecklistState(List(count) { buffer.readUtf(128) }.toSet()), open)
+            }
+            override fun encode(buffer: RegistryFriendlyByteBuf, value: ChecklistPayload) {
+                buffer.writeBoolean(value.open)
+                buffer.writeVarInt(value.state.checked.size)
+                value.state.checked.sorted().forEach { buffer.writeUtf(it, 128) }
+            }
+        }
+    }
+}
+
+internal data class DungeonTargetPayload(val dimension: ResourceLocation, val target: BlockPos?) : CustomPacketPayload {
+    override fun type() = TYPE
+    companion object {
+        val TYPE = CustomPacketPayload.Type<DungeonTargetPayload>(Foundation.id("dungeon_target"))
+        val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, DungeonTargetPayload> {
+            override fun decode(buffer: RegistryFriendlyByteBuf) = DungeonTargetPayload(buffer.readResourceLocation(),
+                if (buffer.readBoolean()) buffer.readBlockPos() else null)
+            override fun encode(buffer: RegistryFriendlyByteBuf, value: DungeonTargetPayload) {
+                buffer.writeResourceLocation(value.dimension)
+                buffer.writeBoolean(value.target != null)
+                value.target?.let(buffer::writeBlockPos)
+            }
+        }
+    }
+}
+
+internal data class FootprintsPayload(val dimension: ResourceLocation, val chunk: Long, val prints: List<Footprint>) : CustomPacketPayload {
+    override fun type() = TYPE
+    companion object {
+        val TYPE = CustomPacketPayload.Type<FootprintsPayload>(Foundation.id("footprints"))
+        val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, FootprintsPayload> {
+            override fun decode(buffer: RegistryFriendlyByteBuf): FootprintsPayload {
+                val dimension = buffer.readResourceLocation()
+                val chunk = buffer.readLong()
+                val count = buffer.readVarInt()
+                require(count in 0..65536)
+                return FootprintsPayload(dimension, chunk, List(count) {
+                    Footprint(Vec3(buffer.readDouble(), buffer.readDouble(), buffer.readDouble()), buffer.readFloat(), buffer.readLong(), buffer.readBlockPos())
+                })
+            }
+            override fun encode(buffer: RegistryFriendlyByteBuf, value: FootprintsPayload) {
+                buffer.writeResourceLocation(value.dimension)
+                buffer.writeLong(value.chunk)
+                buffer.writeVarInt(value.prints.size)
+                value.prints.forEach {
+                    buffer.writeDouble(it.position.x)
+                    buffer.writeDouble(it.position.y)
+                    buffer.writeDouble(it.position.z)
+                    buffer.writeFloat(it.rotation)
+                    buffer.writeLong(it.created)
+                    buffer.writeBlockPos(it.ground)
+                }
+            }
+        }
+    }
+}
+
+internal fun registerToolPayloads(event: RegisterPayloadHandlersEvent) {
+    val registrar = event.registrar("1")
+    registrar.playBidirectional(ChecklistPayload.TYPE, ChecklistPayload.CODEC) { payload, context ->
+        val player = context.player()
+        if (player.level().isClientSide) {
+            if (FMLEnvironment.dist.isClient) ToolClient.checklist(payload)
+        } else if (player.isAlive && !player.isSpectator && payload.state.checked.size <= 256 &&
+            payload.state.checked.all { it.length <= 128 } &&
+            (player.mainHandItem.item is PrelaunchChecklistItem || player.offhandItem.item is PrelaunchChecklistItem)) {
+            val keys = checklistSections(player.level()).flatMap { section -> listOf(section.id) + section.entries.map { "${section.id}.$it" } }.toSet()
+            val stack = if (player.mainHandItem.item is PrelaunchChecklistItem) player.mainHandItem else player.offhandItem
+            saveChecklist(stack, ChecklistState(payload.state.checked.intersect(keys)))
+        }
+    }
+    registrar.playToClient(DungeonTargetPayload.TYPE, DungeonTargetPayload.CODEC) { payload, _ ->
+        if (FMLEnvironment.dist.isClient) ToolClient.dungeon(payload)
+    }
+    registrar.playToClient(FootprintsPayload.TYPE, FootprintsPayload.CODEC) { payload, _ ->
+        if (FMLEnvironment.dist.isClient) ToolClient.footprints(payload)
+    }
+}

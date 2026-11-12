@@ -1,15 +1,15 @@
 {
-  "entity.bisquitspace.buggy": "Buggy",
-  "entity.bisquitspace.mars_rover": "Łazik marsjański",
-  "key.bisquitspace.vehicle_inventory": "Otwórz ekwipunek statku kosmicznego",
-  "key.categories.bisquitspace.vehicle": "Galacticraft (Przedmioty)",
-  "vehicle.bisquitspace.accelerate": "Przyspiesz",
-  "vehicle.bisquitspace.decelerate": "Zwolnij",
-  "vehicle.bisquitspace.fuel": "Paliwo",
-  "vehicle.bisquitspace.fuel_tank.0": "Zbiornik paliwa. Wymaga",
-  "vehicle.bisquitspace.fuel_tank.1": "ładownika paliwa do zapełnienia",
-  "vehicle.bisquitspace.full": "pełny",
-  "vehicle.bisquitspace.inventory": "Ekwipunek / Paliwo",
-  "vehicle.bisquitspace.storage_space": "Magazyn",
-  "vehicle.bisquitspace.turn": "Skręć w lewo-prawo"
+  "entity.foundation.buggy": "Buggy",
+  "entity.foundation.mars_rover": "Łazik marsjański",
+  "key.foundation.vehicle_inventory": "Otwórz ekwipunek statku kosmicznego",
+  "key.categories.foundation.vehicle": "Galacticraft (Przedmioty)",
+  "vehicle.foundation.accelerate": "Przyspiesz",
+  "vehicle.foundation.decelerate": "Zwolnij",
+  "vehicle.foundation.fuel": "Paliwo",
+  "vehicle.foundation.fuel_tank.0": "Zbiornik paliwa. Wymaga",
+  "vehicle.foundation.fuel_tank.1": "ładownika paliwa do zapełnienia",
+  "vehicle.foundation.full": "pełny",
+  "vehicle.foundation.inventory": "Ekwipunek / Paliwo",
+  "vehicle.foundation.storage_space": "Magazyn",
+  "vehicle.foundation.turn": "Skręć w lewo-prawo"
 }

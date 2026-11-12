@@ -7,8 +7,8 @@ wait 40
 close
 chat clear
 server weather clear
-server execute in bisquitspace:moon run tp @s 8 200 8 0 0
-arrive bisquitspace:moon
+server execute in foundation:moon run tp @s 8 200 8 0 0
+arrive foundation:moon
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -41,8 +41,8 @@ look 0 10
 wait 5
 shot sky_moon_high_out
 server weather clear
-server execute in bisquitspace:mars run tp @s 8 200 8 0 0
-arrive bisquitspace:mars
+server execute in foundation:mars run tp @s 8 200 8 0 0
+arrive foundation:mars
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -78,8 +78,8 @@ look 0 10
 wait 5
 shot sky_mars_high_out
 server weather clear
-server execute in bisquitspace:venus run tp @s 8 200 8 0 0
-arrive bisquitspace:venus
+server execute in foundation:venus run tp @s 8 200 8 0 0
+arrive foundation:venus
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -100,8 +100,8 @@ look 0 -90
 wait 5
 shot sky_venus_midnight_up
 server weather clear
-server execute in bisquitspace:mercury run tp @s 8 200 8 0 0
-arrive bisquitspace:mercury
+server execute in foundation:mercury run tp @s 8 200 8 0 0
+arrive foundation:mercury
 settle 300
 fly
 server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
@@ -134,8 +134,8 @@ look 0 10
 wait 5
 shot sky_mercury_high_out
 server weather clear
-server execute in bisquitspace:asteroids run tp @s 8 200 8 0 0
-arrive bisquitspace:asteroids
+server execute in foundation:asteroids run tp @s 8 200 8 0 0
+arrive foundation:asteroids
 settle 300
 fly
 daytime 0

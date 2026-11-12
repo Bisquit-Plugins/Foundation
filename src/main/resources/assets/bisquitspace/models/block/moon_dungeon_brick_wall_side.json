@@ -1,8 +1,0 @@
-{
-  "parent": "bisquitspace:block/gc/wall_side",
-  "textures": {
-    "wall": "bisquitspace:block/brick",
-    "wall_bot": "bisquitspace:block/brick",
-    "wall_top": "bisquitspace:block/brick"
-  }
-}

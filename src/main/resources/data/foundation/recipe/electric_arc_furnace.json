@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:electric_arc_furnace",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "XZX",
+    "WYW"
+  ],
+  "key": {
+    "W": {
+      "item": "foundation:meteoric_iron_ingot"
+    },
+    "X": {
+      "item": "foundation:heavy_plating"
+    },
+    "Y": {
+      "tag": "foundation:wafer_advanced"
+    },
+    "Z": {
+      "item": "foundation:electric_furnace"
+    }
+  }
+}

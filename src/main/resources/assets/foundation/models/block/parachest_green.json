@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/gc/parachest",
+  "textures": {
+    "chute": "foundation:model/parachute/darkgreen"
+  }
+}

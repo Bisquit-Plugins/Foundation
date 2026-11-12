@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:modification_table",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "ZCZ",
+    "VBV"
+  ],
+  "key": {
+    "V": {
+      "tag": "c:plates/bronze"
+    },
+    "X": {
+      "item": "foundation:advanced_wafer"
+    },
+    "B": {
+      "item": "foundation:wafer_modern"
+    },
+    "C": {
+      "item": "foundation:basic_machine_frame"
+    },
+    "Z": {
+      "item": "minecraft:redstone"
+    },
+    "Y": {
+      "tag": "c:plates/cobalt"
+    }
+  }
+}

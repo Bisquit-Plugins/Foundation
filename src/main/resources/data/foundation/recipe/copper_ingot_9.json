@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "foundation:copper_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:venus_copper_ore"
+  },
+  "experience": 0.5,
+  "cookingtime": 200
+}

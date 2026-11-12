@@ -1,14 +1,14 @@
 {
-  "block.bisquitspace.mars_cavernous_vine": "Jeskyní réva",
-  "block.bisquitspace.mars_creeper_egg": "Vejce creepra",
-  "block.bisquitspace.tier_2_treasure_chest": "Pokladnice typ 2",
-  "block.bisquitspace.red_slimeling_egg": "Vejce červeného slizouna",
-  "block.bisquitspace.blue_slimeling_egg": "Vejce modrého slizouna",
-  "block.bisquitspace.yellow_slimeling_egg": "Vejce žlutého slizouna",
-  "block.bisquitspace.terraformer": "Terraformer",
-  "block.bisquitspace.cryogenic_chamber": "Stázová komora",
-  "block.bisquitspace.launch_controller": "Odpalovac",
-  "block.bisquitspace.gas_liquefier": "Zkapalnovac",
-  "block.bisquitspace.methane_synthesizer": "Syntetizér metanu",
-  "block.bisquitspace.water_electrolyzer": "Vodní electrolyzér"
+  "block.foundation.mars_cavernous_vine": "Jeskyní réva",
+  "block.foundation.mars_creeper_egg": "Vejce creepra",
+  "block.foundation.tier_2_treasure_chest": "Pokladnice typ 2",
+  "block.foundation.red_slimeling_egg": "Vejce červeného slizouna",
+  "block.foundation.blue_slimeling_egg": "Vejce modrého slizouna",
+  "block.foundation.yellow_slimeling_egg": "Vejce žlutého slizouna",
+  "block.foundation.terraformer": "Terraformer",
+  "block.foundation.cryogenic_chamber": "Stázová komora",
+  "block.foundation.launch_controller": "Odpalovac",
+  "block.foundation.gas_liquefier": "Zkapalnovac",
+  "block.foundation.methane_synthesizer": "Syntetizér metanu",
+  "block.foundation.water_electrolyzer": "Vodní electrolyzér"
 }

@@ -1,0 +1,7 @@
+{
+  "type": "foundation:europa",
+  "generator": {
+    "type": "foundation:world_engine",
+    "planet": "foundation:europa"
+  }
+}

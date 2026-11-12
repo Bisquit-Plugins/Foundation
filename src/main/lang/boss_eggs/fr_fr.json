@@ -1,7 +1,7 @@
 {
-  "item.bisquitspace.blaze_boss_spawn_egg": "Œuf d’apparition de Boss Blaze évolué",
-  "item.bisquitspace.evolved_creeper_boss_spawn_egg": "Œuf d’apparition de Boss Creeper évolué",
-  "item.bisquitspace.evolved_skeleton_boss_spawn_egg": "Œuf d’apparition de Boss squelette évolué",
-  "item.bisquitspace.ghast_boss_spawn_egg": "Œuf d’apparition de Boss Ghast évolué",
-  "item.bisquitspace.spider_queen_spawn_egg": "Œuf d’apparition de Reine Araignée"
+  "item.foundation.blaze_boss_spawn_egg": "Œuf d’apparition de Boss Blaze évolué",
+  "item.foundation.evolved_creeper_boss_spawn_egg": "Œuf d’apparition de Boss Creeper évolué",
+  "item.foundation.evolved_skeleton_boss_spawn_egg": "Œuf d’apparition de Boss squelette évolué",
+  "item.foundation.ghast_boss_spawn_egg": "Œuf d’apparition de Boss Ghast évolué",
+  "item.foundation.spider_queen_spawn_egg": "Œuf d’apparition de Reine Araignée"
 }

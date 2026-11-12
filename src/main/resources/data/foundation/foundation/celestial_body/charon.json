@@ -1,0 +1,12 @@
+{
+  "kind": "moon",
+  "parent": "foundation:pluto",
+  "orbit": {
+    "distance": 15.0,
+    "period": 50.0,
+    "phase": 3.1416
+  },
+  "size": 0.0017,
+  "icon": "foundation:textures/gui/celestialbodies/sol/moons/charon.png",
+  "ring_color": "#0066E6"
+}

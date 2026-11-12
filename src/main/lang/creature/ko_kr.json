@@ -1,7 +1,7 @@
 {
   "container.slimeling_inventory.name": "슬라임링 인벤토리",
-  "entity.bisquitspace.alien_villager": "외계주민",
-  "entity.bisquitspace.slimeling": "슬라임링",
+  "entity.foundation.alien_villager": "외계주민",
+  "entity.foundation.slimeling": "슬라임링",
   "gui.message.breed.name": "교배",
   "gui.message.grow.name": "성장",
   "gui.message.heal.name": "치료",

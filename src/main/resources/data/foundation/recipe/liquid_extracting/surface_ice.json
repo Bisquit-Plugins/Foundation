@@ -1,0 +1,14 @@
+{
+  "type": "foundation:liquid_extracting",
+  "blocks": [
+    "foundation:oxygen_ice",
+    "foundation:nitrogen_ice",
+    "foundation:methane_ice",
+    "foundation:hydrogen_ice",
+    "foundation:dry_ice"
+  ],
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 100
+  }
+}

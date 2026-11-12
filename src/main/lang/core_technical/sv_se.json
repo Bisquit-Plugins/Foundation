@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.air_lock_seal": "Lufttät dörr",
-  "block.bisquitspace.buggy_fueling_pad_full": "Månbilstationplatta",
-  "block.bisquitspace.landing_pad_full": "Raketramp",
-  "block.bisquitspace.space_station_base": "Rymdstationsmall",
-  "block.bisquitspace.unlit_torch": "Fackla",
-  "block.bisquitspace.unlit_torch_lit": "Fackla",
-  "block.bisquitspace.unlit_wall_torch": "Fackla",
-  "block.bisquitspace.unlit_wall_torch_lit": "Fackla"
+  "block.foundation.air_lock_seal": "Lufttät dörr",
+  "block.foundation.buggy_fueling_pad_full": "Månbilstationplatta",
+  "block.foundation.landing_pad_full": "Raketramp",
+  "block.foundation.space_station_base": "Rymdstationsmall",
+  "block.foundation.unlit_torch": "Fackla",
+  "block.foundation.unlit_torch_lit": "Fackla",
+  "block.foundation.unlit_wall_torch": "Fackla",
+  "block.foundation.unlit_wall_torch_lit": "Fackla"
 }

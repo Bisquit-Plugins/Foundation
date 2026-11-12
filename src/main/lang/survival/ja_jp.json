@@ -1,12 +1,12 @@
 {
-  "death.attack.bisquitspace.oxygen_suffocation": "%1$sが酸素不足で死んでしまった",
-  "death.attack.bisquitspace.pressure": "%1$s は大気圧に殺された",
-  "death.attack.bisquitspace.solar": "%1$s は太陽放射に殺された",
-  "death.attack.bisquitspace.thermal": "%1$は熱保護を忘れていた",
-  "hud.bisquitspace.high_pressure": "大気圧が高い!",
-  "hud.bisquitspace.high_radiation": "放射線量が高い!",
-  "hud.bisquitspace.invalid_thermal": "熱保護が無効です！",
-  "hud.bisquitspace.oxygen_invalid": "酸素がない",
-  "hud.bisquitspace.warning": "警告！",
-  "message.bisquitspace.shield_broken": "シールドコントローラが壊れた!"
+  "death.attack.foundation.oxygen_suffocation": "%1$sが酸素不足で死んでしまった",
+  "death.attack.foundation.pressure": "%1$s は大気圧に殺された",
+  "death.attack.foundation.solar": "%1$s は太陽放射に殺された",
+  "death.attack.foundation.thermal": "%1$は熱保護を忘れていた",
+  "hud.foundation.high_pressure": "大気圧が高い!",
+  "hud.foundation.high_radiation": "放射線量が高い!",
+  "hud.foundation.invalid_thermal": "熱保護が無効です！",
+  "hud.foundation.oxygen_invalid": "酸素がない",
+  "hud.foundation.warning": "警告！",
+  "message.foundation.shield_broken": "シールドコントローラが壊れた!"
 }

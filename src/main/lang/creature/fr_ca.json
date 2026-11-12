@@ -1,7 +1,7 @@
 {
-  "entity.bisquitspace.alien_villager": "Alien Villager",
-  "entity.bisquitspace.astro_wolf": "Astro Wolf",
-  "entity.bisquitspace.slimeling": "Vaseux",
+  "entity.foundation.alien_villager": "Alien Villager",
+  "entity.foundation.astro_wolf": "Astro Wolf",
+  "entity.foundation.slimeling": "Vaseux",
   "gui.message.breed.name": "Breed ##NEEDS TRANSLATE##",
   "gui.message.grow.name": "Grow ##NEEDS TRANSLATE##",
   "gui.message.heal.name": "Heal ##NEEDS TRANSLATE##",

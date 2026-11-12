@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:solar_wind_panel",
+    "count": 1
+  },
+  "pattern": [
+    "XYX",
+    "XZX",
+    "VWV"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:aluminum_wire"
+    },
+    "W": {
+      "item": "foundation:basic_machine_frame"
+    },
+    "X": {
+      "tag": "c:plates/steel"
+    },
+    "Y": {
+      "item": "foundation:solarflares"
+    },
+    "Z": {
+      "item": "foundation:steel_pole"
+    }
+  }
+}

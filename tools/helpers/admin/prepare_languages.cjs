@@ -29,17 +29,17 @@ const labels = {
     rocketAssemblyTimeFactor: 'Rocket assembly time factor',
 };
 for (const option of manifest.options.filter(option => option.decision === 'ported')) {
-    const key = `config.bisquitspace.${option.config_path}`;
+    const key = `config.foundation.${option.config_path}`;
     english[key] ??= labels[option.property] ?? option.name.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
     english[`${key}.tooltip`] ??= option.description;
 }
 Object.assign(english, {
-    'commands.bisquitspace.destination_unavailable': 'Celestial body %s has no available destination.',
-    'commands.bisquitspace.invalid_miner_count': 'Invalid Astro Miner count: %s. Use show, reset, set<number> or set <number>.',
-    'commands.bisquitspace.gear_save': '[GCInv] Saving and clearing GC inventory slots of %s',
-    'commands.bisquitspace.gear_restore': '[GCInv] Restored GC inventory slots of %s, or queued restoration for next login.',
-    'commands.bisquitspace.gear_drop': '[GCInv] Dropped GC inventory slots of %s',
-    'commands.bisquitspace.gear_clear': '[GCInv] Cleared GC inventory slots of %s',
-    'commands.bisquitspace.gear_not_saved': '[GCInv] Tried to restore but player %s had no saved GC inventory items.',
+    'commands.foundation.destination_unavailable': 'Celestial body %s has no available destination.',
+    'commands.foundation.invalid_miner_count': 'Invalid Astro Miner count: %s. Use show, reset, set<number> or set <number>.',
+    'commands.foundation.gear_save': '[GCInv] Saving and clearing GC inventory slots of %s',
+    'commands.foundation.gear_restore': '[GCInv] Restored GC inventory slots of %s, or queued restoration for next login.',
+    'commands.foundation.gear_drop': '[GCInv] Dropped GC inventory slots of %s',
+    'commands.foundation.gear_clear': '[GCInv] Cleared GC inventory slots of %s',
+    'commands.foundation.gear_not_saved': '[GCInv] Tried to restore but player %s had no saved GC inventory items.',
 });
 fs.writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(english).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n');

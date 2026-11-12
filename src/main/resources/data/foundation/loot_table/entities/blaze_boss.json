@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:entity",
+  "pools": [{
+    "rolls": 1,
+    "entries": [
+      {"type": "minecraft:item", "name": "foundation:temp_shield_control"},
+      {"type": "minecraft:item", "name": "foundation:emergency_portable_teleport"}
+    ]
+  }]
+}

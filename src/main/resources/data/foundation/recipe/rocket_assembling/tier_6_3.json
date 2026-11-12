@@ -1,0 +1,45 @@
+{
+  "type": "foundation:rocket_assembling",
+  "ingredients": [
+    {
+      "item": "foundation:rocket_cone_tier_6"
+    },
+    {
+      "item": "foundation:rocket_body_tier_6"
+    },
+    {
+      "item": "foundation:rocket_body_tier_6"
+    },
+    {
+      "item": "foundation:rocket_engine_tier_6"
+    },
+    {
+      "item": "foundation:rocket_booster_tier_6"
+    },
+    {
+      "item": "foundation:rocket_booster_tier_6"
+    },
+    {
+      "item": "foundation:rocket_stabiliser_tier_6"
+    },
+    {
+      "item": "foundation:rocket_stabiliser_tier_6"
+    },
+    {
+      "item": "foundation:license_t6"
+    },
+    {
+      "item": "minecraft:chest"
+    },
+    {
+      "item": "minecraft:chest"
+    },
+    {
+      "item": "minecraft:chest"
+    }
+  ],
+  "result": {
+    "id": "foundation:rocket_tier_6_inventory_54",
+    "count": 1
+  }
+}

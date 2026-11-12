@@ -1,0 +1,8 @@
+{
+  "type": "foundation:vapor_pool",
+  "config": {
+    "shell": "foundation:venus_soft_rock",
+    "fluid": "foundation:sulphuric_acid",
+    "vent": "foundation:venus_vapor_spout"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "result": {
+    "id": "foundation:desh_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:mars_desh_ore"
+  },
+  "experience": 0.2,
+  "cookingtime": 100
+}

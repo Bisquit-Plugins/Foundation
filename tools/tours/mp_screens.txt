@@ -5,18 +5,18 @@ guiscale 4
 server gamemode creative
 server gamerule doDaylightCycle false
 server gamerule doMobSpawning false
-server execute in bisquitspace:moon run forceload add 0 0 31 31
+server execute in foundation:moon run forceload add 0 0 31 31
 wait 20
-server execute in bisquitspace:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone
-server execute in bisquitspace:moon run fill 0 151 0 31 160 31 minecraft:air
-server execute in bisquitspace:moon run tp @s 4.5 151 3.5 0 30
-arrive bisquitspace:moon
+server execute in foundation:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone
+server execute in foundation:moon run fill 0 151 0 31 160 31 minecraft:air
+server execute in foundation:moon run tp @s 4.5 151 3.5 0 30
+arrive foundation:moon
 settle
 chat clear
-gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:medium_oxygen_tank parachute=bisquitspace:red_parachute frequency_module=bisquitspace:frequency_module
+gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:medium_oxygen_tank parachute=foundation:red_parachute frequency_module=foundation:frequency_module
 schematics
 select 8
-server item replace entity @s weapon.mainhand with bisquitspace:nasa_workbench
+server item replace entity @s weapon.mainhand with foundation:nasa_workbench
 wait 2
 use 4 150 6 up
 wait 6
@@ -35,7 +35,7 @@ wait 3
 server fill 0 151 5 9 156 12 minecraft:air
 server tp @s 10.5 151 3.5 0 30
 wait 5
-server item replace entity @s weapon.mainhand with bisquitspace:launch_controller
+server item replace entity @s weapon.mainhand with foundation:launch_controller
 wait 2
 use 10 150 6 up
 wait 6
@@ -58,7 +58,7 @@ shot controller_reopened gui
 close
 server tp @s 20.5 151 3.5 0 30
 wait 5
-server item replace entity @s weapon.mainhand with bisquitspace:short_range_telepad
+server item replace entity @s weapon.mainhand with foundation:short_range_telepad
 wait 2
 use 20 150 7 up
 wait 6
@@ -100,7 +100,7 @@ mouse 0 0
 shot telepad_after_rejoin gui
 close
 server tp @s 4.5 151 3.5 0 30
-server setblock 4 151 6 bisquitspace:nasa_workbench
+server setblock 4 151 6 foundation:nasa_workbench
 wait 5
 use 4 151 6 north
 wait 10

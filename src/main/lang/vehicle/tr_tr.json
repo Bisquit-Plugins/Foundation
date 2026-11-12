@@ -1,15 +1,15 @@
 {
-  "entity.bisquitspace.buggy": "Buggy",
-  "entity.bisquitspace.mars_rover": "Mars Gezgini",
-  "key.bisquitspace.vehicle_inventory": "Uzay Gemisinin Envanteri Açma Tuşu",
-  "key.categories.bisquitspace.vehicle": "Galacticraft Itemları",
-  "vehicle.bisquitspace.accelerate": "Hızlandırmak",
-  "vehicle.bisquitspace.decelerate": "Yavaşlatmak",
-  "vehicle.bisquitspace.fuel": "Yakıt",
-  "vehicle.bisquitspace.fuel_tank.0": "Yakıt Tankı. Yakıt",
-  "vehicle.bisquitspace.fuel_tank.1": "yükleyicisi ile",
-  "vehicle.bisquitspace.full": "Dolu",
-  "vehicle.bisquitspace.inventory": "Envanter / Yakıt Durumu",
-  "vehicle.bisquitspace.storage_space": "Depolama Alanı",
-  "vehicle.bisquitspace.turn": "Sol-Sağ"
+  "entity.foundation.buggy": "Buggy",
+  "entity.foundation.mars_rover": "Mars Gezgini",
+  "key.foundation.vehicle_inventory": "Uzay Gemisinin Envanteri Açma Tuşu",
+  "key.categories.foundation.vehicle": "Galacticraft Itemları",
+  "vehicle.foundation.accelerate": "Hızlandırmak",
+  "vehicle.foundation.decelerate": "Yavaşlatmak",
+  "vehicle.foundation.fuel": "Yakıt",
+  "vehicle.foundation.fuel_tank.0": "Yakıt Tankı. Yakıt",
+  "vehicle.foundation.fuel_tank.1": "yükleyicisi ile",
+  "vehicle.foundation.full": "Dolu",
+  "vehicle.foundation.inventory": "Envanter / Yakıt Durumu",
+  "vehicle.foundation.storage_space": "Depolama Alanı",
+  "vehicle.foundation.turn": "Sol-Sağ"
 }

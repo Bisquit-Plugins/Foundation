@@ -1,5 +1,5 @@
 {
-  "config.bisquitspace.client.disableAmbientLightning": "ปิดใช้งานฟ้าแลบบนดาวศุกร์",
-  "config.bisquitspace.client.disableVehicleCameraChanges": "Vivecraft: ปิดใช้งาน Third-Person และการซูม",
-  "config.bisquitspace.client.moreStars": "เปิดใช้งานการแสดงผลดาวบนท้องฟ้า"
+  "config.foundation.client.disableAmbientLightning": "ปิดใช้งานฟ้าแลบบนดาวศุกร์",
+  "config.foundation.client.disableVehicleCameraChanges": "Vivecraft: ปิดใช้งาน Third-Person และการซูม",
+  "config.foundation.client.moreStars": "เปิดใช้งานการแสดงผลดาวบนท้องฟ้า"
 }

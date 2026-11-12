@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:block/mercury_subsurface",
+  "textures": {
+    "all": "foundation:block/solarsystem/mercury/mercury_subsurface"
+  }
+}

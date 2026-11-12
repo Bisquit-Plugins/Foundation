@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:geothermal_generator",
+    "count": 1
+  },
+  "pattern": [
+    "XVX",
+    "WGW",
+    "XYX"
+  ],
+  "key": {
+    "V": {
+      "item": "foundation:atmospheric_valve"
+    },
+    "W": {
+      "item": "foundation:aluminum_wire"
+    },
+    "G": {
+      "item": "foundation:coal_generator"
+    },
+    "X": {
+      "tag": "c:plates/bronze"
+    },
+    "Y": {
+      "item": "foundation:lead_ingot"
+    }
+  }
+}

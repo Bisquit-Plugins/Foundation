@@ -3,7 +3,7 @@
 
 usage: convert_lang.py <module> <map.json>
 
-map.json maps old keys to new keys, for example {"tile.basic_block_core.ore_tin.name": "block.bisquitspace.tin_ore"}.
+map.json maps old keys to new keys, for example {"tile.basic_block_core.ore_tin.name": "block.foundation.tin_ore"}.
 All four source mods are searched. Output: src/main/lang/<module>/<locale>.json, one per locale that has any mapped key."""
 import json
 import sys

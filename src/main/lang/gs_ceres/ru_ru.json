@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.ceres_grunt": "Грунт Цереры",
-  "block.bisquitspace.ceres_subgrunt": "Подповерхность Цереры",
-  "block.bisquitspace.ceres_meteoriciron_ore": "Руда Метеоритного Железа",
-  "block.bisquitspace.ceres_dolomite_ore": "Доломитовая Руда",
-  "block.bisquitspace.ceres_dungeon_top": "Потолок Подземелья Цереры",
-  "block.bisquitspace.ceres_dungeon_floor": "Пол Подземелья Цереры",
-  "block.bisquitspace.ceres_bricks": "Кирпич Сокровищницы Цереры",
-  "block.bisquitspace.ceres_treasure_chest": "Сундук с Сокровищами 4-го уровня"
+  "block.foundation.ceres_grunt": "Грунт Цереры",
+  "block.foundation.ceres_subgrunt": "Подповерхность Цереры",
+  "block.foundation.ceres_meteoriciron_ore": "Руда Метеоритного Железа",
+  "block.foundation.ceres_dolomite_ore": "Доломитовая Руда",
+  "block.foundation.ceres_dungeon_top": "Потолок Подземелья Цереры",
+  "block.foundation.ceres_dungeon_floor": "Пол Подземелья Цереры",
+  "block.foundation.ceres_bricks": "Кирпич Сокровищницы Цереры",
+  "block.foundation.ceres_treasure_chest": "Сундук с Сокровищами 4-го уровня"
 }

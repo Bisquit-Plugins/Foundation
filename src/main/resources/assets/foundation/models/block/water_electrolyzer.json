@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "foundation:block/advanced/machine",
+    "down": "foundation:block/advanced/machine_input",
+    "up": "foundation:block/advanced/machine",
+    "north": "foundation:block/electrolyzer",
+    "east": "foundation:block/machine_water_input_warning",
+    "south": "foundation:block/machine_oxygen_output_warning",
+    "west": "foundation:block/machine_oxygen_output_warning"
+  }
+}

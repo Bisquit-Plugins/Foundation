@@ -1,11 +1,11 @@
 {
-  "commands.bisquitspace.ssinvite.not_found": "Nemohu najít vesmírnou stanici s tvým jménem, musíš se tam nejdříve vypravit!",
-  "commands.bisquitspace.ssnewowner.wrong_usage": "Nemohu najít stanici ID# - existuje vůbec? Požití: %s",
-  "commands.bisquitspace.ssuninvite.no_player": "%s není na seznamu oprávněných uživatelů stanice!",
-  "gui.bisquitspace.station.add_success": "%s úspěšně přidán(a) do seznamu oprávněných uživatelů stanice.",
-  "gui.bisquitspace.station.added": "%s tě označil jako oprávněného uživatele jeho/její vesmírné stanice.",
-  "gui.bisquitspace.station.allow_all_false": "Vaše vesmírná stanice není nyní přístupná každému.",
-  "gui.bisquitspace.station.allow_all_true": "Vaše vesmírná stanice je nyní přístupná každému (pokud si to rozmyslíte použíjte /ssinvite -all).",
-  "gui.bisquitspace.station.change_success": "Vlastník vesmírné stanice změněn z hráče %s na hráče %s.",
-  "gui.bisquitspace.station.remove_success": "%s úspěšně odebrán(a) ze seznamu oprávněných uživatelů stanice."
+  "commands.foundation.ssinvite.not_found": "Nemohu najít vesmírnou stanici s tvým jménem, musíš se tam nejdříve vypravit!",
+  "commands.foundation.ssnewowner.wrong_usage": "Nemohu najít stanici ID# - existuje vůbec? Požití: %s",
+  "commands.foundation.ssuninvite.no_player": "%s není na seznamu oprávněných uživatelů stanice!",
+  "gui.foundation.station.add_success": "%s úspěšně přidán(a) do seznamu oprávněných uživatelů stanice.",
+  "gui.foundation.station.added": "%s tě označil jako oprávněného uživatele jeho/její vesmírné stanice.",
+  "gui.foundation.station.allow_all_false": "Vaše vesmírná stanice není nyní přístupná každému.",
+  "gui.foundation.station.allow_all_true": "Vaše vesmírná stanice je nyní přístupná každému (pokud si to rozmyslíte použíjte /ssinvite -all).",
+  "gui.foundation.station.change_success": "Vlastník vesmírné stanice změněn z hráče %s na hráče %s.",
+  "gui.foundation.station.remove_success": "%s úspěšně odebrán(a) ze seznamu oprávněných uživatelů stanice."
 }

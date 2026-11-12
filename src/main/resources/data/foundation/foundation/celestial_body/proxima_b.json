@@ -1,0 +1,38 @@
+{
+  "kind": "planet",
+  "parent": "foundation:proxima",
+  "orbit": {
+    "distance": 0.4,
+    "period": 8.0,
+    "phase": 9.4248
+  },
+  "size": 1.2,
+  "icon": "foundation:textures/gui/celestialbodies/proxima/proxima_b.png",
+  "ring_color": "#0066E6",
+  "destination": {
+    "dimension": "foundation:proxima_b",
+    "tier": 6,
+    "exit_height": 1000,
+    "fuel_usage": 0.8,
+    "gravity": 0.8,
+    "arrow_gravity": 0.1,
+    "fall_damage": 0.16,
+    "day_length": 175000,
+    "temperature": -0.05,
+    "thermal_swing": 0.5,
+    "solar_energy": 0.8437,
+    "radiation": true,
+    "meteor_frequency": 0.0,
+    "atmosphere": {
+      "gases": [
+        "carbon_dioxide",
+        "oxygen"
+      ],
+      "breathable": false,
+      "pressure": 2,
+      "precipitation": true,
+      "wind": 0.4,
+      "sound_volume": 1.0
+    }
+  }
+}

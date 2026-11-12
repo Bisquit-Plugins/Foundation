@@ -1,7 +1,7 @@
 {
-  "container.bisquitspace.player_gear": "Wyposażenie kosmiczne",
-  "key.bisquitspace.player_gear": "Otwórz ekwipunek kosmiczny",
-  "key.categories.bisquitspace": "Bisquit Space",
-  "tab.bisquitspace.inventory": "Ekwipunek",
-  "tab.bisquitspace.player_gear": "Wyposażenie kosmiczne"
+  "container.foundation.player_gear": "Wyposażenie kosmiczne",
+  "key.foundation.player_gear": "Otwórz ekwipunek kosmiczny",
+  "key.categories.foundation": "Foundation",
+  "tab.foundation.inventory": "Ekwipunek",
+  "tab.foundation.player_gear": "Wyposażenie kosmiczne"
 }

@@ -1,7 +1,7 @@
 {
-  "commands.bisquitspace.downfall.success": "降水を切り替えました",
-  "config.bisquitspace.weather.enableWeatherDamage": "天候によるダメージ",
-  "config.bisquitspace.weather.stormDamageRate": "砂嵐のダメージ倍率",
-  "config.bisquitspace.weather.toxicRainDamageRate": "有毒な雨のダメージ倍率",
-  "config.bisquitspace.weather.enableExtraWeatherOnBodies": "惑星の追加天候"
+  "commands.foundation.downfall.success": "降水を切り替えました",
+  "config.foundation.weather.enableWeatherDamage": "天候によるダメージ",
+  "config.foundation.weather.stormDamageRate": "砂嵐のダメージ倍率",
+  "config.foundation.weather.toxicRainDamageRate": "有毒な雨のダメージ倍率",
+  "config.foundation.weather.enableExtraWeatherOnBodies": "惑星の追加天候"
 }

@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:spin_thruster",
+    "count": 1
+  },
+  "pattern": [
+    "   ",
+    "YWZ",
+    "PXP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "tag": "foundation:wafer_advanced"
+    },
+    "X": {
+      "item": "foundation:meteoric_iron_ingot"
+    },
+    "Y": {
+      "type": "neoforge:components",
+      "items": "foundation:fuel_canister",
+      "components": {
+        "foundation:canister_contents": {
+          "id": "foundation:fuel",
+          "amount": 1000
+        }
+      },
+      "strict": false
+    },
+    "Z": {
+      "item": "foundation:tier_1_rocket_engine"
+    }
+  }
+}

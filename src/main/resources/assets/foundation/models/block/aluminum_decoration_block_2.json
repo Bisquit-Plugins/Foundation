@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "down": "foundation:block/overworld/blocks_decometals/deco_aluminum_block",
+    "up": "foundation:block/overworld/blocks_decometals/deco_aluminum_block",
+    "north": "foundation:block/overworld/blocks_decometals/deco_aluminum_block",
+    "south": "foundation:block/overworld/blocks_decometals/deco_aluminum_block",
+    "west": "foundation:block/overworld/blocks_decometals/deco_aluminum_block",
+    "east": "foundation:block/overworld/blocks_decometals/deco_aluminum_block",
+    "particle": "foundation:block/overworld/blocks_decometals/deco_aluminum_block"
+  }
+}

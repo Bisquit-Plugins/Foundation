@@ -1,10 +1,10 @@
 {
-  "block.bisquitspace.air_lock_seal": "Hava Kilidi Mühürü",
-  "block.bisquitspace.buggy_fueling_pad_full": "Buggy Akaryakıt Pedi",
-  "block.bisquitspace.landing_pad_full": "Roket Fırlatma Pedi",
-  "block.bisquitspace.space_station_base": "Uzay İstasyonu Ana Komuta",
-  "block.bisquitspace.unlit_torch": "Meşale",
-  "block.bisquitspace.unlit_torch_lit": "Meşale",
-  "block.bisquitspace.unlit_wall_torch": "Meşale",
-  "block.bisquitspace.unlit_wall_torch_lit": "Meşale"
+  "block.foundation.air_lock_seal": "Hava Kilidi Mühürü",
+  "block.foundation.buggy_fueling_pad_full": "Buggy Akaryakıt Pedi",
+  "block.foundation.landing_pad_full": "Roket Fırlatma Pedi",
+  "block.foundation.space_station_base": "Uzay İstasyonu Ana Komuta",
+  "block.foundation.unlit_torch": "Meşale",
+  "block.foundation.unlit_torch_lit": "Meşale",
+  "block.foundation.unlit_wall_torch": "Meşale",
+  "block.foundation.unlit_wall_torch_lit": "Meşale"
 }

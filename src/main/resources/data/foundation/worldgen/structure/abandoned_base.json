@@ -1,0 +1,7 @@
+{
+  "type": "foundation:abandoned_base",
+  "biomes": "#foundation:has_structure/abandoned_base",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

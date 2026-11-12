@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine",
+    "up": "foundation:block/machine_sealer",
+    "north": "foundation:block/machine",
+    "east": "foundation:block/machine_input",
+    "south": "foundation:block/machine",
+    "west": "foundation:block/machine_oxygen_input"
+  }
+}

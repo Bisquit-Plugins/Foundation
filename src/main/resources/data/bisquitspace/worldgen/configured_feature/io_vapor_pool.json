@@ -1,8 +1,0 @@
-{
-  "type": "bisquitspace:vapor_pool",
-  "config": {
-    "shell": "bisquitspace:io_grunt",
-    "fluid": "bisquitspace:sulphuric_acid",
-    "vent": "bisquitspace:io_sulfur_geyser"
-  }
-}

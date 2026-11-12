@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:atomic_battery",
+    "count": 1
+  },
+  "pattern": [
+    "XXX",
+    "XYX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:lead_ingot"
+    },
+    "Y": {
+      "item": "foundation:radioisotope_core"
+    }
+  }
+}

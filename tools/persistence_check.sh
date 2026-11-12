@@ -37,13 +37,13 @@ def power_setup(base, end):
     generator, storage, furnace = base + 14, base + end, base + end + 2
     return [
         f'fill {base} {y-1} {z} {base+end+3} {y-1} {z+15} minecraft:stone',
-        f'setblock {generator} {y} {z+4} bisquitspace:coal_generator[facing=north]',
+        f'setblock {generator} {y} {z+4} foundation:coal_generator[facing=north]',
         f'data merge block {generator} {y} {z+4} {{Energy:5000,heat:150f,burnTime:100000,{machine_items(1, item(0, "minecraft:coal", 17))}}}',
-        f'fill {generator+1} {y} {z+4} {storage-1} {y} {z+4} bisquitspace:aluminum_wire',
-        f'setblock {storage} {y} {z+4} bisquitspace:energy_storage_module[facing=north]',
+        f'fill {generator+1} {y} {z+4} {storage-1} {y} {z+4} foundation:aluminum_wire',
+        f'setblock {storage} {y} {z+4} foundation:energy_storage_module[facing=north]',
         f'data merge block {storage} {y} {z+4} {{Energy:5000}}',
-        f'setblock {storage+1} {y} {z+4} bisquitspace:aluminum_wire',
-        f'setblock {furnace} {y} {z+4} bisquitspace:electric_furnace[facing=south]',
+        f'setblock {storage+1} {y} {z+4} foundation:aluminum_wire',
+        f'setblock {furnace} {y} {z+4} foundation:electric_furnace[facing=south]',
         f'data merge block {furnace} {y} {z+4} {{Energy:1000,progress:73,processTime:1000000,processing:1b,{machine_items(3, item(1, "minecraft:iron_ore", 32))}}}',
     ]
 
@@ -58,47 +58,47 @@ def setup():
     commands += power_setup(main, 18) + power_setup(remote, 64)
     for height in range(4):
         commands += [
-            f'setblock {main+14} {y+height} {z+12} bisquitspace:fluid_tank',
+            f'setblock {main+14} {y+height} {z+12} foundation:fluid_tank',
             f'data merge block {main+14} {y+height} {z+12} {{Fluid:{{id:"minecraft:water",amount:15000}}}}',
-            f'setblock {main+18} {y+height} {z+12} bisquitspace:fluid_tank',
+            f'setblock {main+18} {y+height} {z+12} foundation:fluid_tank',
         ]
     commands += [
-        f'setblock {main+15} {y} {z+12} bisquitspace:pull_fluid_pipe',
-        f'fill {main+16} {y} {z+12} {main+17} {y} {z+12} bisquitspace:fluid_pipe',
+        f'setblock {main+15} {y} {z+12} foundation:pull_fluid_pipe',
+        f'fill {main+16} {y} {z+12} {main+17} {y} {z+12} foundation:fluid_pipe',
         f'fill {main+44} {y-1} {z+18} {main+52} {y+4} {z+26} minecraft:glass hollow',
     ]
     for x, name, capacity in [(46, 'oxygen_sealer', 10000), (50, 'oxygen_distributor', 6000)]:
         commands += [
-            f'setblock {main+x} {y} {z+21} bisquitspace:{name}',
-            f'data merge block {main+x} {y} {z+21} {{Energy:20000,Tank:{{Fluid:{{id:"bisquitspace:oxygen",amount:{capacity}}}}},cooldown:1,radius:2.75f,{machine_items(3 if x == 46 else 2, item(0, "bisquitspace:infinite_battery"), item(1, "bisquitspace:infinite_oxygen"))}}}',
+            f'setblock {main+x} {y} {z+21} foundation:{name}',
+            f'data merge block {main+x} {y} {z+21} {{Energy:20000,Tank:{{Fluid:{{id:"foundation:oxygen",amount:{capacity}}}}},cooldown:1,radius:2.75f,{machine_items(3 if x == 46 else 2, item(0, "foundation:infinite_battery"), item(1, "foundation:infinite_oxygen"))}}}',
         ]
     commands += [
-        f'fill {main+55} {y} {z+7} {main+57} {y} {z+9} bisquitspace:landing_pad',
-        f'fill {main+75} {y} {z+7} {main+77} {y} {z+9} bisquitspace:landing_pad',
-        f'summon bisquitspace:rocket {main+56.5} {y+0.35} {z+8.5} {{Tags:["persistence_rocket"],Item:{{id:"bisquitspace:cargo_rocket_18_slots",count:1}},Fuel:{{Fluid:{{id:"bisquitspace:fuel",amount:1371}}}},Items:[{item(2, "minecraft:diamond", 7)},{item(17, "minecraft:gold_ingot", 13)}],Destination:{{Frequency:2002,Dimension:"minecraft:overworld",Pad:{packed(main+76,y,z+8)}L}},RetainPad:1b}}',
-        f'setblock {main+54} {y} {z+8} bisquitspace:cargo_loader',
-        f'data merge block {main+54} {y} {z+8} {{Energy:10000,{machine_items(15, item(0, "bisquitspace:infinite_battery"), item(1, "minecraft:iron_ingot", 64))}}}',
+        f'fill {main+55} {y} {z+7} {main+57} {y} {z+9} foundation:landing_pad',
+        f'fill {main+75} {y} {z+7} {main+77} {y} {z+9} foundation:landing_pad',
+        f'summon foundation:rocket {main+56.5} {y+0.35} {z+8.5} {{Tags:["persistence_rocket"],Item:{{id:"foundation:cargo_rocket_18_slots",count:1}},Fuel:{{Fluid:{{id:"foundation:fuel",amount:1371}}}},Items:[{item(2, "minecraft:diamond", 7)},{item(17, "minecraft:gold_ingot", 13)}],Destination:{{Frequency:2002,Dimension:"minecraft:overworld",Pad:{packed(main+76,y,z+8)}L}},RetainPad:1b}}',
+        f'setblock {main+54} {y} {z+8} foundation:cargo_loader',
+        f'data merge block {main+54} {y} {z+8} {{Energy:10000,{machine_items(15, item(0, "foundation:infinite_battery"), item(1, "minecraft:iron_ingot", 64))}}}',
     ]
     for x, frequency, destination in [(58,2001,2002),(78,2002,2001)]:
         commands += [
-            f'setblock {main+x} {y} {z+8} bisquitspace:launch_controller',
-            f'data merge block {main+x} {y} {z+8} {{Energy:10000,frequency:{frequency},destinationFrequency:{destination},OwnerName:"persistence",schedulingEnabled:0b,padRemovalDisabled:1b,{machine_items(1, item(0, "bisquitspace:infinite_battery"))}}}',
+            f'setblock {main+x} {y} {z+8} foundation:launch_controller',
+            f'data merge block {main+x} {y} {z+8} {{Energy:10000,frequency:{frequency},destinationFrequency:{destination},OwnerName:"persistence",schedulingEnabled:0b,padRemovalDisabled:1b,{machine_items(1, item(0, "foundation:infinite_battery"))}}}',
         ]
     for x, address, destination in [(36, 1001, 1002), (46, 1002, 1001)]:
         commands += [
-            f'setblock {main+x} {y} {z+8} bisquitspace:short_range_telepad',
-            f'data merge block {main+x} {y} {z+8} {{Energy:10000,address:{address},targetAddress:{destination},Owner:[I;123,456,789,731],{machine_items(1, item(0, "bisquitspace:infinite_battery"))}}}',
+            f'setblock {main+x} {y} {z+8} foundation:short_range_telepad',
+            f'data merge block {main+x} {y} {z+8} {{Energy:10000,address:{address},targetAddress:{destination},Owner:[I;123,456,789,731],{machine_items(1, item(0, "foundation:infinite_battery"))}}}',
         ]
     commands += [
-        f'setblock {main+13} {y} {z+33} bisquitspace:energy_storage_module[facing=north]',
+        f'setblock {main+13} {y} {z+33} foundation:energy_storage_module[facing=north]',
         f'data merge block {main+13} {y} {z+33} {{Energy:300000}}',
-        f'setblock {main+23} {y} {z+33} bisquitspace:energy_storage_module[facing=north]',
-        f'setblock {main+14} {y} {z+33} bisquitspace:beam_receiver[facing=west]',
-        f'setblock {main+18} {y} {z+33} bisquitspace:beam_reflector',
-        f'setblock {main+22} {y} {z+33} bisquitspace:beam_receiver[facing=east]',
+        f'setblock {main+23} {y} {z+33} foundation:energy_storage_module[facing=north]',
+        f'setblock {main+14} {y} {z+33} foundation:beam_receiver[facing=west]',
+        f'setblock {main+18} {y} {z+33} foundation:beam_reflector',
+        f'setblock {main+22} {y} {z+33} foundation:beam_receiver[facing=east]',
         f'data merge block {main+14} {y} {z+33} {{Target:{packed(main+18,y,z+33)}L}}',
         f'data merge block {main+18} {y} {z+33} {{Target:{packed(main+22,y,z+33)}L}}',
-        f'setblock {main+70} {y} {z+33} bisquitspace:terraformer',
+        f'setblock {main+70} {y} {z+33} foundation:terraformer',
         f'data merge block {main+70} {y} {z+33} {{treesDisabled:1b,grassDisabled:1b}}',
     ]
     return commands
@@ -140,11 +140,11 @@ def snapshots(phase):
         for field in ['OwnerName','frequency','destinationFrequency','frequencyValid','destinationValid','schedulingEnabled','padRemovalDisabled']:
             commands.append(block_read(f'controller{index}.{field}', main+x, 8, field))
     for path in ['Fuel.Fluid.amount', 'Items', 'Destination', 'Item', 'RetainPad', 'UUID', 'Items[{id:"minecraft:iron_ingot"}].count']:
-        command = f'data get entity @e[type=bisquitspace:rocket,tag=persistence_rocket,limit=1] {path}'
+        command = f'data get entity @e[type=foundation:rocket,tag=persistence_rocket,limit=1] {path}'
         reads[command] = 'rocket.'+path
         commands.append(command)
-    commands += [f'execute if block {main+56} {y} {z+8} bisquitspace:landing_pad_full run say PERSIST_PAD_OK',
-                 f'execute if block {main+49} {y+1} {z+22} bisquitspace:breathable_air run say PERSIST_ROOM_OK']
+    commands += [f'execute if block {main+56} {y} {z+8} foundation:landing_pad_full run say PERSIST_PAD_OK',
+                 f'execute if block {main+49} {y+1} {z+22} foundation:breathable_air run say PERSIST_ROOM_OK']
     return commands
 
 
@@ -283,7 +283,7 @@ if audit_log.exists():
         'suit_enabled': 'enabled flag; BOOL codec',
     }
     declarations = {}
-    for source in (root / 'src/main/kotlin/host/bisquit/space').rglob('*.kt'):
+    for source in (root / 'src/main/kotlin/host/bisquit/foundation').rglob('*.kt'):
         if 'client' in source.parts or 'test' in source.parts:
             continue
         current = None

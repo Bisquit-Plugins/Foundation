@@ -1,0 +1,6 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/pod.obj",
+  "flip_v": true,
+  "automatic_culling": false
+}

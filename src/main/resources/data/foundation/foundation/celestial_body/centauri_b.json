@@ -1,0 +1,16 @@
+{
+  "kind": "star",
+  "parent": "foundation:centauri_a",
+  "orbit": {
+    "distance": 0.3,
+    "period": 1000.0,
+    "phase": 3.1416
+  },
+  "size": 1.5,
+  "icon": "foundation:textures/gui/celestialbodies/acentauri/centauri_b.png",
+  "ring_color": "#000000",
+  "star": {
+    "type": "dwarf",
+    "color": "yellow"
+  }
+}

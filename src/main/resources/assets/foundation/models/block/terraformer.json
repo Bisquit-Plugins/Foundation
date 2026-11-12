@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "foundation:block/machine",
+    "down": "foundation:block/machine",
+    "up": "foundation:block/machine",
+    "north": "foundation:block/terraformer_0",
+    "east": "foundation:block/machine_input",
+    "south": "foundation:block/terraformer_0",
+    "west": "foundation:block/machine"
+  }
+}

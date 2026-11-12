@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:heavy_nose_cone",
+    "count": 1
+  },
+  "pattern": [
+    " Y ",
+    " X ",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:tier_3_heavy_duty_plate"
+    },
+    "Y": {
+      "item": "minecraft:redstone_torch"
+    }
+  }
+}

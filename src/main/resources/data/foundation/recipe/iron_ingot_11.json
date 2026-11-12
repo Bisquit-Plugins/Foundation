@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "minecraft:iron_ingot",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:miranda_iron_ore"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

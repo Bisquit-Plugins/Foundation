@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "result": {
+    "id": "minecraft:water_bucket",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "foundation:ice_bucket"
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

@@ -4,15 +4,15 @@ guiscale 6
 server gamemode creative
 server gamerule doDaylightCycle false
 server gamerule doMobSpawning false
-server execute in bisquitspace:moon run forceload add 0 0 15 15
+server execute in foundation:moon run forceload add 0 0 15 15
 wait 20
-server execute in bisquitspace:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
-server execute in bisquitspace:moon run fill 0 151 0 15 160 15 minecraft:air
-server execute in bisquitspace:moon run tp @s 4.5 151 3.5 0 30
+server execute in foundation:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone
+server execute in foundation:moon run fill 0 151 0 15 160 15 minecraft:air
+server execute in foundation:moon run tp @s 4.5 151 3.5 0 30
 settle
 chat clear
 schematics
-server item replace entity @s weapon.mainhand with bisquitspace:nasa_workbench
+server item replace entity @s weapon.mainhand with foundation:nasa_workbench
 wait 2
 use 4 150 6 up
 wait 6
@@ -70,7 +70,7 @@ wait 8
 close
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with bisquitspace:short_range_telepad
+server item replace entity @s weapon.mainhand with foundation:short_range_telepad
 wait 2
 use 4 150 6 up
 wait 6
@@ -82,7 +82,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server fill 4 151 6 5 152 7 bisquitspace:miner_base
+server fill 4 151 6 5 152 7 foundation:miner_base
 wait 4
 wait 6
 use 4 151 6 north
@@ -93,7 +93,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server setblock 4 151 6 bisquitspace:venus_crashed_probe
+server setblock 4 151 6 foundation:venus_crashed_probe
 wait 6
 use 4 151 6 north
 mouse 0 0
@@ -103,7 +103,7 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server setblock 4 151 6 bisquitspace:parachest
+server setblock 4 151 6 foundation:parachest
 wait 6
 use 4 151 6 north
 mouse 0 0
@@ -114,108 +114,108 @@ wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
 server item replace entity @s weapon.mainhand with minecraft:air
-server summon bisquitspace:rocket 4.5 151 6.5 {Item:{id:"bisquitspace:tier_1_rocket",count:1}}
+server summon foundation:rocket 4.5 151 6.5 {Item:{id:"foundation:tier_1_rocket",count:1}}
 wait 5
-server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+server ride @s mount @e[type=foundation:rocket,limit=1,sort=nearest]
 wait 10
 shot rocket_t1_hud
-press key.bisquitspace.rocket_inventory
+press key.foundation.rocket_inventory
 wait 8
 mouse 0 0
 shot rocket_t1_inventory gui
 close
 wait 2
 server ride @s dismount
-server kill @e[type=bisquitspace:rocket]
+server kill @e[type=foundation:rocket]
 server tp @s 4.5 151 3.5 0 30
 wait 5
-server summon bisquitspace:rocket 4.5 151 6.5 {Item:{id:"bisquitspace:cargo_rocket_18_slots",count:1}}
+server summon foundation:rocket 4.5 151 6.5 {Item:{id:"foundation:cargo_rocket_18_slots",count:1}}
 wait 5
-server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+server ride @s mount @e[type=foundation:rocket,limit=1,sort=nearest]
 wait 10
 shot rocket_cargo_hud
-press key.bisquitspace.rocket_inventory
+press key.foundation.rocket_inventory
 wait 8
 mouse 0 0
 shot rocket_cargo_inventory gui
 close
 wait 2
 server ride @s dismount
-server kill @e[type=bisquitspace:rocket]
+server kill @e[type=foundation:rocket]
 server tp @s 4.5 151 3.5 0 30
 wait 5
-server summon bisquitspace:rocket 4.5 151 6.5 {Item:{id:"bisquitspace:rocket_tier_6",count:1}}
+server summon foundation:rocket 4.5 151 6.5 {Item:{id:"foundation:rocket_tier_6",count:1}}
 wait 5
-server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+server ride @s mount @e[type=foundation:rocket,limit=1,sort=nearest]
 wait 10
 shot rocket_t6_hud
-press key.bisquitspace.rocket_inventory
+press key.foundation.rocket_inventory
 wait 8
 mouse 0 0
 shot rocket_t6_inventory gui
 close
 wait 2
 server ride @s dismount
-server kill @e[type=bisquitspace:rocket]
+server kill @e[type=foundation:rocket]
 server tp @s 4.5 151 3.5 0 30
 wait 5
-server summon bisquitspace:buggy 4.5 151 6.5
+server summon foundation:buggy 4.5 151 6.5
 wait 5
-server ride @s mount @e[type=bisquitspace:buggy,limit=1,sort=nearest]
+server ride @s mount @e[type=foundation:buggy,limit=1,sort=nearest]
 wait 10
 shot buggy_hud
-press key.bisquitspace.vehicle_inventory
+press key.foundation.vehicle_inventory
 wait 8
 mouse 0 0
 shot buggy_inventory gui
 close
 wait 2
 server ride @s dismount
-server kill @e[type=bisquitspace:buggy]
+server kill @e[type=foundation:buggy]
 server tp @s 4.5 151 3.5 0 30
 wait 5
-server summon bisquitspace:mars_rover 4.5 151 6.5
+server summon foundation:mars_rover 4.5 151 6.5
 wait 5
-server ride @s mount @e[type=bisquitspace:mars_rover,limit=1,sort=nearest]
+server ride @s mount @e[type=foundation:mars_rover,limit=1,sort=nearest]
 wait 10
 shot mars_rover_hud
-press key.bisquitspace.vehicle_inventory
+press key.foundation.vehicle_inventory
 wait 8
 mouse 0 0
 shot mars_rover_inventory gui
 close
 wait 2
 server ride @s dismount
-server kill @e[type=bisquitspace:mars_rover]
+server kill @e[type=foundation:mars_rover]
 server tp @s 4.5 151 3.5 0 30
 wait 5
-server summon bisquitspace:slimeling 4.5 151 6.5 {NoAI:1b,PersistenceRequired:1b}
+server summon foundation:slimeling 4.5 151 6.5 {NoAI:1b,PersistenceRequired:1b}
 wait 5
-tame bisquitspace:slimeling
+tame foundation:slimeling
 wait 3
-useentity bisquitspace:slimeling
+useentity foundation:slimeling
 wait 8
 mouse 0 0
 shot slimeling_screen
 close
 wait 2
-server kill @e[type=bisquitspace:slimeling]
-server summon bisquitspace:astro_wolf 4.5 151 6.5 {NoAI:1b,PersistenceRequired:1b}
+server kill @e[type=foundation:slimeling]
+server summon foundation:astro_wolf 4.5 151 6.5 {NoAI:1b,PersistenceRequired:1b}
 wait 5
-tame bisquitspace:astro_wolf
+tame foundation:astro_wolf
 wait 3
 hold key.sneak 20
 wait 3
-useentity bisquitspace:astro_wolf
+useentity foundation:astro_wolf
 wait 8
 mouse 0 0
 shot astro_wolf_inventory gui
 close
 wait 25
-server kill @e[type=bisquitspace:astro_wolf]
-server summon bisquitspace:alien_villager 4.5 151 6.5 {NoAI:1b,PersistenceRequired:1b}
+server kill @e[type=foundation:astro_wolf]
+server summon foundation:alien_villager 4.5 151 6.5 {NoAI:1b,PersistenceRequired:1b}
 wait 5
-useentity bisquitspace:alien_villager
+useentity foundation:alien_villager
 wait 10
 mouse 0 0
 shot alien_trades

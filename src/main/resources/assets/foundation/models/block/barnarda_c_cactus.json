@@ -1,0 +1,10 @@
+{
+  "parent": "block/cactus",
+  "textures": {
+    "particle": "foundation:block/barnardssystem/barnarda_c/cactus_side",
+    "bottom": "foundation:block/barnardssystem/barnarda_c/cactus_bottom",
+    "top": "foundation:block/barnardssystem/barnarda_c/cactus_top",
+    "side": "foundation:block/barnardssystem/barnarda_c/cactus_side"
+  },
+  "render_type": "minecraft:cutout"
+}

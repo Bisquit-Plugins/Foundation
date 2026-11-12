@@ -1,12 +1,12 @@
 {
-  "entity.bisquitspace.entry_pod": "Посадочная капсула",
-  "entity.bisquitspace.lander": "Посадочный модуль",
-  "entity.bisquitspace.landing_balloons": "Посадочные баллоны",
-  "entity.bisquitspace.parachest": "Сундук с парашютом",
-  "entity.bisquitspace.venus_entry_pod": "Венерианская посадочная капсула",
-  "gui.bisquitspace.lander.velocity": "Скорость вхождения",
-  "gui.bisquitspace.lander.velocity_unit": "м/cек",
-  "gui.bisquitspace.lander.warning": "ОПАСНОСТЬ!",
-  "gui.bisquitspace.lander.warning2": "Зажмите \"",
-  "gui.bisquitspace.lander.warning3": "\", чтобы замедлить падение!"
+  "entity.foundation.entry_pod": "Посадочная капсула",
+  "entity.foundation.lander": "Посадочный модуль",
+  "entity.foundation.landing_balloons": "Посадочные баллоны",
+  "entity.foundation.parachest": "Сундук с парашютом",
+  "entity.foundation.venus_entry_pod": "Венерианская посадочная капсула",
+  "gui.foundation.lander.velocity": "Скорость вхождения",
+  "gui.foundation.lander.velocity_unit": "м/cек",
+  "gui.foundation.lander.warning": "ОПАСНОСТЬ!",
+  "gui.foundation.lander.warning2": "Зажмите \"",
+  "gui.foundation.lander.warning3": "\", чтобы замедлить падение!"
 }

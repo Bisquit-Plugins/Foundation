@@ -2,7 +2,7 @@
   {
     "kind": "packet",
     "name": "PainterButtonPayload",
-    "file": "src/main/kotlin/host/bisquit/space/utility/UtilityNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/utility/UtilityNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject dead and spectator senders; require the valid active machine menu."
@@ -11,7 +11,7 @@
   {
     "kind": "packet",
     "name": "PlatformMovePayload",
-    "file": "src/main/kotlin/host/bisquit/space/utility/UtilityNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/utility/UtilityNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders and rate limit platform scans to one per ten ticks."
@@ -20,14 +20,14 @@
   {
     "kind": "packet",
     "name": "PanelColorPayload",
-    "file": "src/main/kotlin/host/bisquit/space/utility/UtilityNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/utility/UtilityNetwork.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "RequestDisplayMap",
-    "file": "src/main/kotlin/host/bisquit/space/display/DisplayNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/display/DisplayNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Require a live sender, a loaded display in interaction range and chunk tracking; limit large map replies to one per second."
@@ -36,14 +36,14 @@
   {
     "kind": "packet",
     "name": "DisplayMapPayload",
-    "file": "src/main/kotlin/host/bisquit/space/display/DisplayNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/display/DisplayNetwork.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "OpenGearPayload",
-    "file": "src/main/kotlin/host/bisquit/space/player/GearNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/player/GearNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Enforce live nonspectator sender state and avoid reopening the active gear menu at the handler boundary."
@@ -52,7 +52,7 @@
   {
     "kind": "packet",
     "name": "GearPayload",
-    "file": "src/main/kotlin/host/bisquit/space/player/GearNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/player/GearNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Strip private custom item data, including telemetry coordinates, from encoded renderer snapshots."
@@ -61,7 +61,7 @@
   {
     "kind": "packet",
     "name": "SlimelingActionPayload",
-    "file": "src/main/kotlin/host/bisquit/space/creature/CreatureNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/creature/CreatureNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders, unloaded creatures and oversized names; avoid repeated opens of the same inventory."
@@ -70,14 +70,14 @@
   {
     "kind": "packet",
     "name": "SlimelingScreenPayload",
-    "file": "src/main/kotlin/host/bisquit/space/creature/CreatureNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/creature/CreatureNetwork.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "IgniteRocketPayload",
-    "file": "src/main/kotlin/host/bisquit/space/rocket/RocketNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/rocket/RocketNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Require a live nonspectator controlling passenger."
@@ -86,7 +86,7 @@
   {
     "kind": "packet",
     "name": "OpenRocketInventoryPayload",
-    "file": "src/main/kotlin/host/bisquit/space/rocket/RocketNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/rocket/RocketNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject spectators and avoid reopening the active rocket menu."
@@ -95,7 +95,7 @@
   {
     "kind": "packet",
     "name": "SteerRocketPayload",
-    "file": "src/main/kotlin/host/bisquit/space/rocket/RocketNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/rocket/RocketNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Require the controlling nonspectator passenger; reject nonfinite angles and pitch outside -90..90."
@@ -104,7 +104,7 @@
   {
     "kind": "packet",
     "name": "LanderKeysPayload",
-    "file": "src/main/kotlin/host/bisquit/space/world/travel/TravelNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/world/travel/TravelNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Require a live nonspectator controlling passenger and live lander; reject invalid key masks."
@@ -113,7 +113,7 @@
   {
     "kind": "packet",
     "name": "RefiningControl",
-    "file": "src/main/kotlin/host/bisquit/space/refining/RefiningControl.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/refining/RefiningControl.kt",
     "result": "fixed",
     "fixed": [
       "Reject dead and spectator senders."
@@ -122,7 +122,7 @@
   {
     "kind": "packet",
     "name": "MachineAction",
-    "file": "src/main/kotlin/host/bisquit/space/gsmachine/ModificationTable.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/gsmachine/ModificationTable.kt",
     "result": "fixed",
     "fixed": [
       "Reject dead and spectator senders, nonfinite values and strength outside 0..2."
@@ -131,7 +131,7 @@
   {
     "kind": "packet",
     "name": "SuitKeys",
-    "file": "src/main/kotlin/host/bisquit/space/suit/SuitInput.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/suit/SuitInput.kt",
     "result": "fixed",
     "fixed": [
       "Reject held-key masks outside 0..3 and toggle masks outside 0..15."
@@ -140,14 +140,14 @@
   {
     "kind": "packet",
     "name": "ScanResult",
-    "file": "src/main/kotlin/host/bisquit/space/suit/PoweredTools.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/suit/PoweredTools.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "VehicleInputPayload",
-    "file": "src/main/kotlin/host/bisquit/space/vehicle/VehicleNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/vehicle/VehicleNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject dead and spectator drivers; avoid repeated opens of the active vehicle menu."
@@ -156,7 +156,7 @@
   {
     "kind": "packet",
     "name": "BeamActionPayload",
-    "file": "src/main/kotlin/host/bisquit/space/beam/BeamNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/beam/BeamNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders and oversized text; require registered entity ids; cap each persistent target list at 256 entries."
@@ -165,7 +165,7 @@
   {
     "kind": "packet",
     "name": "OxygenControl",
-    "file": "src/main/kotlin/host/bisquit/space/oxygen/OxygenControl.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/oxygen/OxygenControl.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders, oversized text, invalid boolean values and out-of-range distance indexes instead of clamping."
@@ -174,7 +174,7 @@
   {
     "kind": "packet",
     "name": "ControllerSettingPayload",
-    "file": "src/main/kotlin/host/bisquit/space/logistics/LogisticsNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/logistics/LogisticsNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders and nonboolean toggle values."
@@ -183,14 +183,14 @@
   {
     "kind": "packet",
     "name": "OpenMapPayload",
-    "file": "src/main/kotlin/host/bisquit/space/map/MapNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/map/MapNetwork.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "ChooseDestinationPayload",
-    "file": "src/main/kotlin/host/bisquit/space/map/MapNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/map/MapNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Bind requests to a live exited rocket matching the offered tier; silently ignore rejected destinations without resending the map."
@@ -199,7 +199,7 @@
   {
     "kind": "packet",
     "name": "CreateStationPayload",
-    "file": "src/main/kotlin/host/bisquit/space/map/MapNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/map/MapNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Bind requests to a live exited rocket matching the offered tier; limit station creation attempts to one per second."
@@ -208,7 +208,7 @@
   {
     "kind": "packet",
     "name": "RenameStationPayload",
-    "file": "src/main/kotlin/host/bisquit/space/map/MapNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/map/MapNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Bind requests to a live exited rocket matching the offered tier; reject invalid station ids and invalid names."
@@ -217,7 +217,7 @@
   {
     "kind": "packet",
     "name": "ChecklistPayload",
-    "file": "src/main/kotlin/host/bisquit/space/tool/ToolNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/tool/ToolNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders and oversized decoded sets or keys; retain held-item and allowed-key checks."
@@ -226,21 +226,21 @@
   {
     "kind": "packet",
     "name": "DungeonTargetPayload",
-    "file": "src/main/kotlin/host/bisquit/space/tool/ToolNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/tool/ToolNetwork.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "FootprintsPayload",
-    "file": "src/main/kotlin/host/bisquit/space/tool/ToolNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/tool/ToolNetwork.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "CreateRacePayload",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders; share a one-second mutation cooldown; silently ignore rejected mutations without resyncing or sending chat."
@@ -249,7 +249,7 @@
   {
     "kind": "packet",
     "name": "EditRacePayload",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders; share a one-second mutation cooldown; silently ignore rejected mutations without resyncing or sending chat."
@@ -258,7 +258,7 @@
   {
     "kind": "packet",
     "name": "InviteRacePayload",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders; share a one-second mutation cooldown; silently ignore rejected mutations without resyncing or sending chat."
@@ -267,7 +267,7 @@
   {
     "kind": "packet",
     "name": "AcceptRacePayload",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders; share a one-second mutation cooldown; silently ignore rejected mutations without resyncing or sending chat."
@@ -276,7 +276,7 @@
   {
     "kind": "packet",
     "name": "RemoveRacePayload",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders; share a one-second mutation cooldown; silently ignore rejected mutations without resyncing or sending chat."
@@ -285,7 +285,7 @@
   {
     "kind": "packet",
     "name": "LeaveRacePayload",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders; share a one-second mutation cooldown; silently ignore rejected mutations without resyncing or sending chat."
@@ -294,7 +294,7 @@
   {
     "kind": "packet",
     "name": "RequestRacePayload",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceNetwork.kt",
     "result": "fixed",
     "fixed": [
       "Reject inactive senders and limit full-team snapshot requests to one per second."
@@ -303,56 +303,56 @@
   {
     "kind": "packet",
     "name": "RaceTeamPayload",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceNetwork.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "RemoveRaceSyncPayload",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceNetwork.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "RaceStatusPayload",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceNetwork.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "FluidContentsPayload",
-    "file": "src/main/kotlin/host/bisquit/space/fluid/pipe/FluidContentsPayload.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/fluid/pipe/FluidContentsPayload.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "MachineTankPayload",
-    "file": "src/main/kotlin/host/bisquit/space/machine/MachineTank.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/machine/MachineTank.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "WeatherPayload",
-    "file": "src/main/kotlin/host/bisquit/space/weather/WeatherNetwork.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/weather/WeatherNetwork.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "SpinPayload",
-    "file": "src/main/kotlin/host/bisquit/space/world/zerog/StationSpins.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/world/zerog/StationSpins.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "menu",
     "name": "MachineMenu",
-    "file": "src/main/kotlin/host/bisquit/space/machine/MachineMenu.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/machine/MachineMenu.kt",
     "result": "fixed",
     "fixed": [
       "Validate shift-click indexes and pickup restrictions; require a live player, same level and loaded block entity; require the active menu for buttons; enforce telepad, turret and air-lock ownership for disable buttons."
@@ -361,7 +361,7 @@
   {
     "kind": "menu",
     "name": "WorkbenchMenu",
-    "file": "src/main/kotlin/host/bisquit/space/crafting/WorkbenchMenu.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/crafting/WorkbenchMenu.kt",
     "result": "fixed",
     "fixed": [
       "Require the live nonspectator player's active menu for buttons; guard unloaded positions and empty page lists; drop partial shift-craft remainders."
@@ -370,14 +370,14 @@
   {
     "kind": "menu",
     "name": "GearMenu",
-    "file": "src/main/kotlin/host/bisquit/space/player/GearMenu.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/player/GearMenu.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "menu",
     "name": "CreatureMenu",
-    "file": "src/main/kotlin/host/bisquit/space/creature/CreatureMenu.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/creature/CreatureMenu.kt",
     "result": "fixed",
     "fixed": [
       "Require a live player, same level and loaded creature; check each destination's mayPlace before shift-click merging."
@@ -386,7 +386,7 @@
   {
     "kind": "menu",
     "name": "RocketMenu",
-    "file": "src/main/kotlin/host/bisquit/space/rocket/RocketMenu.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/rocket/RocketMenu.kt",
     "result": "fixed",
     "fixed": [
       "Require a live player, same level and loaded rocket; preserve nearby sneak-interaction access."
@@ -395,7 +395,7 @@
   {
     "kind": "menu",
     "name": "VehicleMenu",
-    "file": "src/main/kotlin/host/bisquit/space/vehicle/VehicleMenu.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/vehicle/VehicleMenu.kt",
     "result": "fixed",
     "fixed": [
       "Require a live player, same level and loaded vehicle; close cargo when the player is no longer its driver."
@@ -404,7 +404,7 @@
   {
     "kind": "menu",
     "name": "CargoMenu",
-    "file": "src/main/kotlin/host/bisquit/space/world/travel/Cargo.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/world/travel/Cargo.kt",
     "result": "fixed",
     "fixed": [
       "Require a live player; close when the dimension or backing cargo inventory changes."
@@ -413,7 +413,7 @@
   {
     "kind": "menu",
     "name": "CrashedProbeMenu",
-    "file": "src/main/kotlin/host/bisquit/space/world/settlement/CrashedProbe.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/world/settlement/CrashedProbe.kt",
     "result": "fixed",
     "fixed": [
       "Require a live player, same level and loaded probe; validate shift-click indexes and pickup restrictions."
@@ -422,7 +422,7 @@
   {
     "kind": "menu",
     "name": "MagneticCraftingMenu",
-    "file": "src/main/kotlin/host/bisquit/space/utility/MagneticCraftingTable.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/utility/MagneticCraftingTable.kt",
     "result": "fixed",
     "fixed": [
       "Require a live player, same level and loaded table; drop partial shift-craft remainders."
@@ -431,259 +431,259 @@
   {
     "kind": "menu",
     "name": "ChestMenu (DungeonChestBlockEntity)",
-    "file": "src/main/kotlin/host/bisquit/space/dungeon/DungeonChestBlockEntity.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/dungeon/DungeonChestBlockEntity.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "dimensiontp",
-    "file": "src/main/kotlin/host/bisquit/space/admin/AdminCommands.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "gckit",
-    "file": "src/main/kotlin/host/bisquit/space/admin/AdminCommands.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "gcinv",
-    "file": "src/main/kotlin/host/bisquit/space/admin/AdminCommands.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "gchouston",
-    "file": "src/main/kotlin/host/bisquit/space/admin/AdminCommands.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "gcastrominer",
-    "file": "src/main/kotlin/host/bisquit/space/admin/AdminCommands.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "toggleduststorm",
-    "file": "src/main/kotlin/host/bisquit/space/weather/WeatherCommands.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/weather/WeatherCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "togglefrozenstorm",
-    "file": "src/main/kotlin/host/bisquit/space/weather/WeatherCommands.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/weather/WeatherCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "togglemeteoricrain",
-    "file": "src/main/kotlin/host/bisquit/space/weather/WeatherCommands.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/weather/WeatherCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "ssinvite",
-    "file": "src/main/kotlin/host/bisquit/space/world/station/StationCommands.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/world/station/StationCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "ssuninvite",
-    "file": "src/main/kotlin/host/bisquit/space/world/station/StationCommands.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/world/station/StationCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "ssnewowner",
-    "file": "src/main/kotlin/host/bisquit/space/world/station/StationCommands.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/world/station/StationCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "joinspacerace",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceFeature.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceFeature.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
     "name": "joinrace",
-    "file": "src/main/kotlin/host/bisquit/space/race/RaceFeature.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/race/RaceFeature.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "MachineBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/machine/MachineBlockEntity.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/machine/MachineBlockEntity.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "UtilityBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/utility/UtilityBlockEntity.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/utility/UtilityBlockEntity.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "PainterBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/utility/UtilityMachines.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/utility/UtilityMachines.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "LaserTurret.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/beam/LaserTurret.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/beam/LaserTurret.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "Telepad.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/beam/Telepad.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/beam/Telepad.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "BeamNode.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/beam/BeamNode.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/beam/BeamNode.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "DisplayBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/display/DisplayBlockEntity.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/display/DisplayBlockEntity.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "DungeonChestBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/dungeon/DungeonChestBlockEntity.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/dungeon/DungeonChestBlockEntity.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "MinerBase.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/miner/MinerBase.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/miner/MinerBase.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "LightingPanelEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/fixture/LightingPanel.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/fixture/LightingPanel.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "MeteorBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/fixture/NaturalFixtures.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/fixture/NaturalFixtures.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "FluidPipeBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/fluid/pipe/FluidPipeBlockEntity.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/fluid/pipe/FluidPipeBlockEntity.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "FluidTankBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/fluid/tank/FluidTankBlockEntity.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/fluid/tank/FluidTankBlockEntity.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "OxygenDistributor.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/oxygen/OxygenDistributor.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/oxygen/OxygenDistributor.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "AirLockController.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/oxygen/AirLock.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/oxygen/AirLock.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "Terraformer.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/refining/Terraformer.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/refining/Terraformer.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "HydroponicBaseBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/gsmachine/Hydroponics.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/gsmachine/Hydroponics.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "HydroponicFarmBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/gsmachine/Hydroponics.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/gsmachine/Hydroponics.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "GasCollectorBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/gsmachine/GsFluidMachines.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/gsmachine/GsFluidMachines.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "GasBurnerBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/gsmachine/GsFluidMachines.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/gsmachine/GsFluidMachines.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "AreaBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/gsmachine/AreaMachines.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/gsmachine/AreaMachines.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "PowerBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/power/PowerBlockEntity.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/power/PowerBlockEntity.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "packet",
     "name": "PowerPartBlockEntity.getUpdateTag",
-    "file": "src/main/kotlin/host/bisquit/space/power/PowerMultiblock.kt",
+    "file": "src/main/kotlin/host/bisquit/foundation/power/PowerMultiblock.kt",
     "result": "ok",
     "fixed": []
   }

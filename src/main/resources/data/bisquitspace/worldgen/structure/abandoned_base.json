@@ -1,7 +1,0 @@
-{
-  "type": "bisquitspace:abandoned_base",
-  "biomes": "#bisquitspace:has_structure/abandoned_base",
-  "step": "surface_structures",
-  "spawn_overrides": {},
-  "terrain_adaptation": "none"
-}
