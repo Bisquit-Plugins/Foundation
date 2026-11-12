@@ -8,6 +8,7 @@ import host.bisquit.space.core.registry.CreativeTabs
 import host.bisquit.space.core.registry.ModSounds
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.core.test.GapsGameTests
+import host.bisquit.space.core.test.PersistenceGameTests
 import net.minecraft.resources.ResourceLocation
 import net.neoforged.fml.common.Mod
 import net.neoforged.neoforge.event.RegisterGameTestsEvent
@@ -29,6 +30,7 @@ object BisquitSpace {
         MOD_BUS.addListener { event: RegisterGameTestsEvent -> 
             event.register(CoreGameTests::class.java)
             event.register(GapsGameTests::class.java)
+            event.register(PersistenceGameTests::class.java)
             event.register(RecipeCoverageGameTests::class.java)
             Features.all.flatMap { it.gameTests }.forEach(event::register)
         }
