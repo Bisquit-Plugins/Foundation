@@ -96,9 +96,6 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
             bubbleSize = (bubbleSize + step).coerceIn(0f, max)
         }
         if (active || bubbleSize > 0f) AreaEffects.add(this) else AreaEffects.remove(this)
-        if (kind == AreaKind.GRAVITY) {
-            level.getEntitiesOfClass(LivingEntity::class.java, bounds()).forEach(AreaEffects::gravity)
-        }
         if (ticks % 5 == 0L) syncIfChanged()
     }
 
