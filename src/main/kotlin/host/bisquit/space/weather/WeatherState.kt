@@ -37,7 +37,8 @@ fun tickStorm(description: WeatherDescription, state: StormState, random: Random
     if (!cycle && description.kind in listOf(WeatherKind.DUST_STORM, WeatherKind.FROZEN_STORM, WeatherKind.METEORIC_RAIN)) return state
     var next = when {
         !cycle && !description.variableIntensity -> state
-        !state.active && state.untilNext <= description.startBoundary -> state.copy(active = true, remaining = description.duration.sample(random), untilNext = 0)
+        !state.active && state.untilNext <= description.startBoundary -> state.copy(active = true, remaining = description.duration.sample(random),
+            untilNext = 0)
         !state.active -> state.copy(untilNext = state.untilNext - 1)
         state.remaining <= description.stopBoundary -> state.copy(active = false, remaining = 0, untilNext = description.clearDuration.sample(random))
         else -> state.copy(remaining = state.remaining - 1)
