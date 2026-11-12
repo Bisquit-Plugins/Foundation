@@ -15,13 +15,13 @@ import net.minecraft.client.MouseHandler
 import net.minecraft.client.Screenshot
 import net.minecraft.client.gui.screens.ConnectScreen
 import net.minecraft.client.gui.screens.PauseScreen
+import net.minecraft.client.gui.screens.ReceivingLevelScreen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.minecraft.client.multiplayer.resolver.ServerAddress
 import net.minecraft.client.tutorial.TutorialSteps
-import host.bisquit.space.weather.client.AmbientLightning
 import net.minecraft.commands.CommandSource
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
@@ -53,7 +53,6 @@ import java.nio.file.Path
  * - `server <command>` runs a command on the integrated server as the player, with operator rights; failures go to the log.
  *   On a dedicated server the player sends it (op them first); the server's replies go to the log as `tour: chat:`
  * - `gear <slot>=<item>|empty ...`, `storm <kind> on|off`, `tame <type>`, `schematics`: see [TourServer]
- * - `bolt` strikes one of Venus' ambient lightning bolts where the player looks
  * - `rejoin` leaves the dedicated server and joins it again; `respawn` respawns after death
  * - `camera first|back|front`, `look <yaw> <pitch>`, `hud on|off`, `guiscale <n>`, `render <chunks>`, `select <hotbar slot>`
  * - `use [x y z [face]]` right clicks what the crosshair is on, or that block; `useentity <type>` the nearest such entity
@@ -89,7 +88,8 @@ internal object TourDriver {
         NeoForge.EVENT_BUS.addListener(::tick)
         NeoForge.EVENT_BUS.addListener(::frame)
         NeoForge.EVENT_BUS.addListener { event: ClientChatReceivedEvent.System -> if (Minecraft.getInstance().singleplayerServer == null) log.info("tour: chat: {}", event.message.string) }
-        NeoForge.EVENT_BUS.addListener { event: ClientPlayerNetworkEvent.LoggingOut -> log.info("tour: logged out ({})", if (event.connection == null) "no connection" else "connection closed") }
+        NeoForge.EVENT_BUS.addListener { event: ClientPlayerNetworkEvent.LoggingOut -> log.info("tour: logged out ({})",
+            if (event.connection == null) "no connection" else "connection closed") }
     }
 
     private fun tick(event: ClientTickEvent.Pre) {
@@ -109,7 +109,7 @@ internal object TourDriver {
         }
         if (settling > 0) {
             settling--
-            if (minecraft.screen !is net.minecraft.client.gui.screens.ReceivingLevelScreen && minecraft.levelRenderer.hasRenderedAllSections()) settling = 0
+            if (minecraft.screen !is ReceivingLevelScreen && minecraft.levelRenderer.hasRenderedAllSections()) settling = 0
             return
         }
         if (next == 0) {
@@ -237,7 +237,8 @@ internal object TourDriver {
                 check(ModList.get().isLoaded("jei")) { "JEI is not loaded" }
                 when (args[0]) {
                     "list" -> log.info("tour: JEI categories {}", JeiTour.categories())
-                    "each" -> insert(JeiTour.categories().flatMap { listOf("jei $it", "wait 10", "mouse 0 0", "shot jei_${it.replace('/', '_')}", "close", "wait 2") })
+                    "each" -> insert(JeiTour.categories().flatMap { listOf("jei $it", "wait 10", "mouse 0 0", "shot jei_${it.replace('/', '_')}",
+                        "close", "wait 2") })
                     else -> check(JeiTour.show(args[0])) { "no JEI category ${args[0]}" }
                 }
             }
@@ -250,7 +251,8 @@ internal object TourDriver {
             "creative" -> if (args[0] == "each") {
                 insert(BuiltInRegistries.CREATIVE_MODE_TAB.entrySet().filter { it.key.location().namespace == BisquitSpace.ID }.flatMap { (key, tab) ->
                     val pages = (tab.displayItems.size + 44) / 45
-                    log.info("tour: tab {} items {}", key.location(), tab.displayItems.mapIndexed { i, stack -> "$i=${BuiltInRegistries.ITEM.getKey(stack.item).path}" })
+                    log.info("tour: tab {} items {}", key.location(), tab.displayItems.mapIndexed { i,
+                        stack -> "$i=${BuiltInRegistries.ITEM.getKey(stack.item).path}" })
                     listOf("open creative", "wait 5", "creative ${key.location()}", "wait 5", "mouse 0 0") +
                         (0 until pages).flatMap { listOf("shot creative_${key.location().path}_$it", "scroll 0 0 -5", "wait 3") } + listOf("close", "wait 2")
                 })
@@ -262,7 +264,6 @@ internal object TourDriver {
         }
     }
 
-    /** Logs what a failing `server` command says instead of putting it in the chat. */
     private val failures = object : CommandSource {
         override fun sendSystemMessage(message: Component) = log.warn("tour: command failed: {}", message.string)
         override fun acceptsSuccess() = false
