@@ -64,6 +64,43 @@ private class FlameParticle(
     override fun getLightColor(partialTick: Float) = 15728880
 }
 
+/** The lander's engine: a short pale blue-white burst that shrinks and cools to blue without leaving smoke. */
+private class LanderFlameParticle(
+    level: ClientLevel, x: Double, y: Double, z: Double, dx: Double, dy: Double, dz: Double, sprites: SpriteSet,
+) : LaunchParticle(level, x, y, z, sprites) {
+    init {
+        xd = xd * 0.1 + dx
+        yd = dy
+        zd = zd * 0.1 + dz
+        setColor(200f / 255f, 200f / 255f, 200f / 255f + random.nextFloat() / 3)
+        baseSize = quadSize * 8f
+        lifetime = 5
+        hasPhysics = true
+        pickSprite()
+    }
+
+    override fun tick() {
+        xo = x
+        yo = y
+        zo = z
+        if (age++ >= lifetime) return remove()
+        pickSprite()
+        move(xd, yd, zd)
+        gCol -= 0.09f
+        rCol -= 0.09f
+        if (y == yo) {
+            xd *= 1.1
+            zd *= 1.1
+        }
+        baseSize *= 0.96f
+        xd *= 0.96
+        yd *= 0.96
+        zd *= 0.96
+    }
+
+    override fun getLightColor(partialTick: Float) = 15728880
+}
+
 /** Grey smoke left behind by the flame; [size] 1 or 2.5. Idle smoke billows sideways and lasts longer. */
 private class SmokeParticle(
     level: ClientLevel, x: Double, y: Double, z: Double, dx: Double, dy: Double, dz: Double,
@@ -110,6 +147,9 @@ internal object RocketParticles {
         smoke(event, RocketFeature.launchSmokeIdle.get(), 1f, false)
         smoke(event, RocketFeature.launchSmokeLarge.get(), 2.5f, true)
         smoke(event, RocketFeature.launchSmokeLargeIdle.get(), 2.5f, false)
+        event.registerSpriteSet(RocketFeature.landerFlame.get()) { sprites ->
+            ParticleProvider { _, level, x, y, z, dx, dy, dz -> LanderFlameParticle(level, x, y, z, dx, dy, dz, sprites) }
+        }
     }
 
     private fun flame(event: RegisterParticleProvidersEvent, type: SimpleParticleType, launched: Boolean, blue: Boolean) =

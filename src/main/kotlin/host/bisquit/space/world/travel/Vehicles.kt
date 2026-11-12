@@ -78,7 +78,7 @@ class Lander(type: EntityType<Lander>, level: Level) : ArrivalVehicle(type, leve
             it.deltaMovement = Vec3.ZERO
             it.teleportTo(it.x, seatY, it.z)
         }
-        level().explode(this, x, y, z, 12f, true, Level.ExplosionInteraction.TNT)
+        level().explode(this, x, y, z, 12f, false, Level.ExplosionInteraction.TNT)
         discard()
     }
 
@@ -88,7 +88,7 @@ class Lander(type: EntityType<Lander>, level: Level) : ArrivalVehicle(type, leve
         val yaw = Math.toRadians(yRot.toDouble())
         val fall = y - yo
         level().addParticle(
-            RocketFeature.launchFlame.get(), x, y + 1 + fall / 2, z,
+            RocketFeature.landerFlame.get(), x, y + 1 + fall / 2, z,
             4 * cos(yaw) * sin(pitch), -4 * abs(cos(pitch)) + fall / 2, 4 * sin(yaw) * sin(pitch),
         )
     }

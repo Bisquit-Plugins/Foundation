@@ -3,6 +3,7 @@ package host.bisquit.space.content.mars
 import com.mojang.serialization.MapCodec
 import host.bisquit.space.core.block.FacingBlock
 import net.minecraft.core.BlockPos
+import net.minecraft.core.SectionPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
@@ -139,10 +140,16 @@ class CavernousVineBlock : Block(Properties.of().mapColor(MapColor.PLANT).streng
         level.setBlockAndUpdate(pos.below(), defaultBlockState().setValue(SEGMENT, length % 3))
     }
 
+    /**
+     * Dimmer the further down the vine. The light engine asks from its own thread with the whole level: a blocking
+     * chunk lookup there deadlocks the server, so the column is read from the chunk as the light engine sees it.
+     */
     override fun getLightEmission(state: BlockState, level: BlockGetter, pos: BlockPos): Int {
+        val column = if (level is Level) level.chunkSource.getChunkForLighting(SectionPos.blockToSectionCoord(pos.x), SectionPos.blockToSectionCoord(pos.z)) ?: return 15
+        else level
         var length = 0
         var cursor = pos
-        while (length < 5 && level.getBlockState(cursor).`is`(this)) {
+        while (length < 5 && column.getBlockState(cursor).`is`(this)) {
             length++
             cursor = cursor.below()
         }

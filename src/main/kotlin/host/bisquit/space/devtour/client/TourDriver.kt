@@ -21,6 +21,11 @@ import net.minecraft.client.tutorial.TutorialSteps
 import host.bisquit.space.crafting.SchematicPages
 import host.bisquit.space.crafting.UnlockedSchematics
 import host.bisquit.space.player.GearSlot
+import host.bisquit.space.weather.StormState
+import host.bisquit.space.weather.WeatherFeature
+import host.bisquit.space.weather.WeatherKind
+import host.bisquit.space.weather.WeatherState
+import host.bisquit.space.weather.client.AmbientLightning
 import host.bisquit.space.player.PlayerGear
 import net.minecraft.commands.CommandSource
 import net.minecraft.core.BlockPos
@@ -46,11 +51,14 @@ import java.nio.file.Path
 /**
  * Plays a tour script in the client, one command per line ('#' starts a comment), at most one command per tick:
  *
- * - `wait <ticks>`, `settle [max ticks]` (until the chunks around the player are drawn), `log <text>`, `state`, `quit`
+ * - `wait <ticks>`, `settle [max ticks]` (until the chunks around the player are drawn), `arrive <dimension>` (until the
+ *   player is in that dimension, at most a minute: the server may still be generating it after a teleport command), `log <text>`, `state`, `quit`
  * - `server <command>` runs a command on the integrated server as the player, with operator rights; failures go to the log
  * - `gear <slot>=<item>|empty ...` fills the player's gear slots (`mask`, `left_tank`, ... as in [GearSlot])
+ * - `storm <kind> on|off` starts a [WeatherKind] at full strength in the player's dimension, or ends it
+ * - `bolt` strikes one of Venus' ambient lightning bolts where the player looks
  * - `tame <type>` makes the player own the nearest such tamable animal; `schematics` unlocks every NASA workbench page
- * - `camera first|back|front`, `look <yaw> <pitch>`, `hud on|off`, `guiscale <n>`, `select <hotbar slot>`
+ * - `camera first|back|front`, `look <yaw> <pitch>`, `hud on|off`, `guiscale <n>`, `render <chunks>`, `select <hotbar slot>`
  * - `use [x y z [face]]` right clicks what the crosshair is on, or that block; `useentity <type>` the nearest such entity
  * - `press <key mapping>` clicks a key mapping (`key.use`, `key.bisquitspace.celestial_map`), `hold <key mapping> <ticks>`
  * - `open gear|map|inventory|creative|guide|pause|title`, `close`
@@ -70,6 +78,8 @@ internal object TourDriver {
     private var next = 0
     private var waiting = 0
     private var settling = 0
+    private var arriving: ResourceLocation? = null
+    private var arrivingTicks = 0
     private var pendingShot: Pair<String, List<Int>>? = null
     private val held = mutableMapOf<KeyMapping, Int>()
     private val log = BisquitSpace.LOGGER
@@ -92,6 +102,11 @@ internal object TourDriver {
         }
         if (pendingShot != null) return
         if (waiting > 0) return run { waiting-- }
+        arriving?.let { target ->
+            if (minecraft.level?.dimension()?.location() != target && arrivingTicks++ < 1200) return
+            if (arrivingTicks > 1200) log.warn("tour: never arrived in {}", target)
+            arriving = null
+        }
         if (settling > 0) {
             settling--
             if (minecraft.screen !is net.minecraft.client.gui.screens.ReceivingLevelScreen && minecraft.levelRenderer.hasRenderedAllSections()) settling = 0
@@ -118,9 +133,13 @@ internal object TourDriver {
         when (command) {
             "wait" -> waiting = args[0].toInt() - 1
             "settle" -> settling = args.getOrNull(0)?.toInt() ?: 400
+            "arrive" -> {
+                arriving = ResourceLocation.parse(args[0])
+                arrivingTicks = 0
+            }
             "log" -> log.info("tour: {}", rest)
-            "state" -> log.info("tour: at {} yaw {} pitch {} holding {} screen {} hit {}", player.position(), player.yRot, player.xRot,
-                player.mainHandItem, screen?.javaClass?.simpleName, minecraft.hitResult?.location)
+            "state" -> log.info("tour: in {} at {} yaw {} pitch {} holding {} screen {} hit {}", player.level().dimension().location(), player.position(),
+                player.yRot, player.xRot, player.mainHandItem, screen?.javaClass?.simpleName, minecraft.hitResult?.location)
             "quit" -> minecraft.stop()
             "server" -> onServer(minecraft) { server, serverPlayer ->
                 server.commands.performPrefixedCommand(serverPlayer.createCommandSourceStack().withPermission(4).withSource(failures), rest)
@@ -132,6 +151,13 @@ internal object TourDriver {
                         if (item == "empty") ItemStack.EMPTY else ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)))
                 }
             }
+            "storm" -> onServer(minecraft) { _, serverPlayer ->
+                val level = serverPlayer.serverLevel()
+                WeatherState.of(level)[WeatherKind.valueOf(args[0].uppercase())] =
+                    if (args[1] == "on") StormState(active = true, remaining = 100000, intensity = 1f, targetIntensity = 1f) else StormState(untilNext = 100000)
+                WeatherFeature.sync(level)
+            }
+            "bolt" -> AmbientLightning.strike(Math.toRadians(player.yRot + 90.0))
             "tame" -> onServer(minecraft) { _, serverPlayer ->
                 val type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(args[0]))
                 serverPlayer.serverLevel().getEntitiesOfClass(TamableAnimal::class.java, serverPlayer.boundingBox.inflate(16.0)) { it.type == type }
@@ -160,6 +186,7 @@ internal object TourDriver {
                 minecraft.options.guiScale().set(args[0].toInt())
                 minecraft.resizeDisplay()
             }
+            "render" -> minecraft.options.renderDistance().set(args[0].toInt())
             "select" -> player.inventory.selected = args[0].toInt()
             "use" -> if (args.isEmpty()) KeyMapping.click(minecraft.options.keyUse.key) else {
                 val pos = BlockPos(args[0].toInt(), args[1].toInt(), args[2].toInt())

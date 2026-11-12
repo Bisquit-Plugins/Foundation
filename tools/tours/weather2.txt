@@ -1,0 +1,94 @@
+# Follow-up: Venus ambient bolts at render distance 16, Barnarda C1 frozen storm without precipitation, Tau Ceti f rain,
+# Ceres meteors, and a lander burning its engine on the way down to the Moon.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server time set 6000
+wait 40
+close
+chat clear
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank
+render 16
+server execute in bisquitspace:venus run spreadplayers 0 0 0 5 false @s
+arrive bisquitspace:venus
+settle 300
+server execute as @s at @s run tp @s ~ ~30 ~
+server effect give @s minecraft:slow_falling 60 0 true
+wait 40
+look 30 -8
+bolt
+wait 2
+shot venus_bolt
+wait 6
+shot venus_bolt2
+look 120 -8
+bolt
+wait 3
+shot venus_bolt3
+render 10
+server execute in bisquitspace:barnarda_c1 run spreadplayers 0 0 0 5 false @s
+arrive bisquitspace:barnarda_c1
+settle 300
+wait 20
+look 30 -5
+shot c1_clear
+storm frozen_storm on
+wait 60
+shot c1_storm
+look 210 10
+wait 5
+shot c1_storm2
+storm frozen_storm off
+server execute in bisquitspace:tauceti_f run tp @s 0 160 0
+arrive bisquitspace:tauceti_f
+server effect give @s minecraft:slow_falling 60 0 true
+settle 300
+look 30 20
+shot tauceti_f_clear
+storm rain on
+storm lightning_storm on
+wait 100
+shot tauceti_f_storm
+storm rain off
+storm lightning_storm off
+server gamerule doWeatherCycle true
+server execute in bisquitspace:ceres run spreadplayers 0 0 0 5 false @s
+arrive bisquitspace:ceres
+settle 300
+storm meteoric_rain on
+look 30 -40
+wait 300
+shot ceres_meteors
+wait 300
+shot ceres_meteors2
+storm meteoric_rain off
+server gamerule doWeatherCycle false
+server execute in bisquitspace:moon run forceload add -16 -16 15 15
+server execute in bisquitspace:moon run tp @s 0.5 152 0.5
+arrive bisquitspace:moon
+server fill -10 150 -10 10 150 10 minecraft:smooth_stone
+settle
+wait 20
+server summon bisquitspace:lander 0.5 400 0.5
+wait 2
+server ride @s mount @e[type=bisquitspace:lander,limit=1,sort=nearest]
+camera back
+wait 20
+shot lander_hold
+hold key.jump 600
+wait 40
+shot lander_burn
+wait 30
+look 0 60
+shot lander_burn_down
+camera first
+wait 10
+shot lander_hud
+camera back
+look 0 30
+wait 100
+shot lander_low
+wait 200
+shot lander_down
+quit
