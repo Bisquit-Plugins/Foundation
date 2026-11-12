@@ -302,8 +302,8 @@
       "TileEntityCargoUnloader",
       "ContainerCargoLoader"
     ],
-    "result": "open",
-    "notes": "Transfers, 14 cargo slots, 15/9-tick timing and 45gJ draw match. Power-input-side item blocking and abandoned-base locked slot clicks need machine/MachineBlockEntity.kt and machine/MachineMenu.kt, which are outside scope."
+    "result": "fixed",
+    "notes": "Transfers, 14 cargo slots, 15/9-tick timing and 45gJ draw match. Power-input-side item blocking and abandoned-base locked slot clicks need machine/MachineBlockEntity.kt and machine/MachineMenu.kt, which are outside scope. Added saved/synced cargo locks, blocked all menu interaction with locked slots 1-14, cleared locked cargo before break drops, and locked generated base loaders. Cargo automation exposes no slots on the power input side. Game tests cover reload, menu access, drops and sided automation."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/logistics/CargoVehicle.kt",

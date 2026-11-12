@@ -255,6 +255,12 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     protected open fun automationSlots(side: Direction?) = inventory?.rules?.indices?.toList().orEmpty()
 
+    open fun isSlotLocked(slot: Int) = false
+
+    open fun dropInventory(level: net.minecraft.world.level.Level, pos: BlockPos) {
+        inventory?.dropAll(level, pos)
+    }
+
     fun itemsFor(side: Direction?): IItemHandler? =
         inventory?.takeIf { it.rules.any { slot -> slot.insert != null || slot.extract } }?.automation { automationSlots(side) }
 

@@ -5,6 +5,7 @@ import net.minecraft.world.Container
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.inventory.ClickType
 import net.minecraft.world.inventory.DataSlot
 import net.minecraft.world.inventory.MenuType
 import net.minecraft.world.inventory.Slot
@@ -51,6 +52,9 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
     fun slot(index: Int, x: Int, y: Int, taken: ((Player, ItemStack) -> Unit)? = null) {
         machineSlots += slots.size
         addSlot(object : SlotItemHandler(checkNotNull(machine.inventory) { "${machine.javaClass.simpleName} has no inventory" }, index, x, y) {
+            override fun mayPlace(stack: ItemStack) = !machine.isSlotLocked(index) && super.mayPlace(stack)
+            override fun mayPickup(player: Player) = !machine.isSlotLocked(index) && super.mayPickup(player)
+
             override fun onTake(player: Player, stack: ItemStack) {
                 taken?.invoke(player, stack)
                 super.onTake(player, stack)
@@ -113,6 +117,11 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
         if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
         slot.onTake(player, original.copyWithCount(original.count - stack.count))
         return original
+    }
+
+    override fun clicked(slotId: Int, button: Int, clickType: ClickType, player: Player) {
+        if (slotId in machineSlots && machine.isSlotLocked(slots[slotId].slotIndex)) return
+        super.clicked(slotId, button, clickType, player)
     }
 
     override fun stillValid(player: Player) = player.isAlive && machine.level === player.level() &&
