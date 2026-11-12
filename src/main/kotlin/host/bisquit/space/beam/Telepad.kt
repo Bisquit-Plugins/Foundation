@@ -120,7 +120,7 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
                         else it.teleportTo(target.x + 0.5, target.y + 0.08, target.z + 0.5)
                     }
                     energy.stored -= COST
-                    destination.energy.stored = energy.stored - COST
+                    destination.energy.stored -= COST
                     destination.sync()
                 } else if (destination.energy.stored < COST) {
                     occupants.filterIsInstance<Player>().forEach { it.sendSystemMessage(beamText("target_no_energy")) }
