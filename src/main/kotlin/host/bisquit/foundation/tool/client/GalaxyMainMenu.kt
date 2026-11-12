@@ -27,7 +27,7 @@ internal object ToolClientConfig {
  */
 internal class GalaxyMainMenu : TitleScreen() {
     private val panorama = PanoramaRenderer(CubeMap(Foundation.id("textures/gui/backgrounds/panorama/panorama")))
-    private val version = "Ver. " + ModList.get().getModFileById(Foundation.ID).versionString()
+    private val version = "v" + ModList.get().getModFileById(Foundation.ID).versionString()
     private var dock = Dock(0, 0, 0, 0)
 
     /** The dock's frame; [wordmark] is the width taken by the name and version, 0 when they do not fit. */
