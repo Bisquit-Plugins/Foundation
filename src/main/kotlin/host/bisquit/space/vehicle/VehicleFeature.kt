@@ -29,7 +29,7 @@ object VehicleFeature : Feature {
         EntityType.Builder.of(::MarsRover, MobCategory.MISC).sized(1.9f, 1.6f).fireImmune()
             .updateInterval(5).build("bisquitspace:mars_rover")
     }
-    @Suppress("JAVA_TYPE_MISMATCH")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val pad = blockEntities.register("buggy_fueling_pad") { ->
         BlockEntityType.Builder.of(::BuggyFuelingPadEntity, CoreMachines.BUGGY_FUELING_PAD.get()).build(null)
     }
