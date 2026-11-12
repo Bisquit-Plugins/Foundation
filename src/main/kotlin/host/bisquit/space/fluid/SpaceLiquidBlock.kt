@@ -97,7 +97,7 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
     }
 
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
-        if (entry.effect == FluidEffect.CRYOGENIC && level.isEmptyBlock(pos.above())) {
+        if (entry.effect == FluidEffect.CRYOGENIC && level.isEmptyBlock(pos.above()) && AdminConfig.enableMethaneParticle.get()) {
             repeat(2) { level.addParticle(ParticleTypes.SMOKE, pos.x + random.nextDouble(), pos.y + 1.5, pos.z + random.nextDouble(), 0.0, 0.0, 0.0) }
         }
         if (entry.effect !in listOf(FluidEffect.OIL, FluidEffect.SLUDGE, FluidEffect.ACID)) return

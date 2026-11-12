@@ -20,6 +20,7 @@ import kotlin.math.cos
 
 object SkyClient {
     fun register(modBus: IEventBus) {
+        modBus.addListener(StarField::onConfigReload)
         modBus.addListener { event: RegisterDimensionSpecialEffectsEvent ->
             SkyData.profiles.forEach { (id, profile) -> event.register(BisquitSpace.id(id), SpaceEffects(profile)) }
         }

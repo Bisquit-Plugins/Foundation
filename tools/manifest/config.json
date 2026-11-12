@@ -8,16 +8,16 @@
     "The miner count integration was explicitly authorized: admin stores a persistent adjustment; MinerOwnerData.count reads it without modifying miner records."
   ],
   "counts": {
-    "obsolete": 158,
-    "ported": 62,
-    "blocked": 16
+    "obsolete": 164,
+    "ported": 72,
+    "blocked": 0
   },
   "remaining_options_triage": {
     "total": 133,
     "counts": {
-      "ported": 43,
-      "obsolete": 74,
-      "blocked": 16
+      "ported": 53,
+      "obsolete": 80,
+      "blocked": 0
     },
     "mode_effects": {
       "hardMode": {
@@ -500,12 +500,15 @@
       "default_expression": "true",
       "description": "Setting this to false will revert night skies back to default minecraft star count",
       "language_key": "gc.configgui.more_stars",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "stars"
+        "file": "src/main/kotlin/host/bisquit/space/sky/client/StarField.kt",
+        "symbol": "draw / generate / onConfigReload"
       },
-      "reason": "Star mesh count is in the excluded sky renderer.",
+      "reason": "Controls star counts and fixed versus randomized radius. Asmodeus skies use 1000/500, Venus uses 35000/6000, and the rocket Overworld uses 1200 for its reduced lists. Cached geometry is invalidated on value changes and ModConfigEvent.Reloading.",
+      "config_type": "CLIENT",
+      "config_path": "client.moreStars",
+      "property": "moreStars",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/astronomy/sky/SkyProviderBase.java:625:        int star_count = ConfigManagerCore.moreStars ? 1000 : 500;\r",
@@ -536,8 +539,7 @@
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/client/SkyProviderOverworld.java:427:                final double xx = x * (ConfigManagerCore.moreStars ? rand.nextDouble() * 100D + 150D : 100.0D);",
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/client/SkyProviderOverworld.java:428:                final double zz = z * (ConfigManagerCore.moreStars ? rand.nextDouble() * 100D + 150D : 100.0D);",
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/client/SkyProviderOverworld.java:433:                final double yy = y * (ConfigManagerCore.moreStars ? rand.nextDouble() * 100D + 150D : 100.0D);"
-      ],
-      "blocked_system": "visual review: sky"
+      ]
     },
     {
       "source": "ConfigManagerCore",
@@ -573,12 +575,15 @@
       "default_expression": "false",
       "description": "If you're using this mod in virtual reality, or if you don't want the camera changes when entering a Galacticraft vehicle, set this to true.",
       "language_key": "gc.configgui.disable_vehicle_camera_changes",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
         "file": "src/main/kotlin/host/bisquit/space/rocket/client/RocketClient.kt",
-        "symbol": "register"
+        "symbol": "onTick / register"
       },
-      "reason": "Vehicle camera changes overlap the excluded client visual review.",
+      "reason": "Guards automatic perspective changes and detached-camera distances in RocketClient, VehicleClient and TravelClient. The legacy held-item camera layer does not exist in this mod.",
+      "config_type": "CLIENT",
+      "config_path": "client.disableVehicleCameraChanges",
+      "property": "disableVehicleCameraChanges",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/TransformerHooks.java:582:        if (ConfigManagerCore.disableVehicleCameraChanges)",
@@ -586,8 +591,7 @@
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/entities/player/PlayerClient.java:210:            if (!ConfigManagerCore.disableVehicleCameraChanges)",
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/entities/player/PlayerClient.java:217:            if (!ConfigManagerCore.disableVehicleCameraChanges)",
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/client/render/entities/RenderPlayerGC.java:129:        if (itemLayerIndex >= 0 && !ConfigManagerCore.disableVehicleCameraChanges)"
-      ],
-      "blocked_system": "visual review: vehicle camera"
+      ]
     },
     {
       "source": "ConfigManagerCore",
@@ -665,20 +669,19 @@
       "default_expression": "false",
       "description": "If you have FPS problems, setting this to true will disable GC Rocket icons from rotating in GUI's",
       "language_key": "gc.configgui.disable_rocket_icon_rotation",
-      "decision": "blocked",
+      "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/rocket/client/RocketRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/rocket/client/RocketClient.kt",
+        "symbol": "register"
       },
-      "reason": "Rocket icon rendering is excluded from this task.",
+      "reason": "Rocket inventory icons use static baked OBJ item models and fixed JSON display transforms. No time-based GUI icon rotation exists; RocketRenderer rotates world entities, which this option never controlled.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/client/render/item/ItemModelRocketT2.java:57:            if(!ConfigManagerCore.disableRocketIconRotation) {",
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/client/render/item/ItemModelCargoRocket.java:57:            if(!ConfigManagerCore.disableRocketIconRotation) {",
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/client/render/item/ItemModelRocket.java:58:            if(!ConfigManagerCore.disableRocketIconRotation) {",
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/client/render/item/ItemModelRocketT3.java:57:            if(!ConfigManagerCore.disableRocketIconRotation) {"
-      ],
-      "blocked_system": "visual review: rocket items"
+      ]
     },
     {
       "source": "ConfigManagerCore",
@@ -2259,18 +2262,20 @@
       "default_expression": "oldLightning",
       "description": "Disables background thunder and lightning.",
       "language_key": "gc.configgui.disable_ambient_lightning",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/weather/client/AmbientLightning.kt",
+        "symbol": "tick / render"
       },
-      "reason": "Venus ambient lightning belongs to the weather and sky work.",
+      "reason": "Disables the client-only Venus background lightning bolts and their distant thunder.",
+      "config_type": "CLIENT",
+      "config_path": "client.disableAmbientLightning",
+      "property": "disableAmbientLightning",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/venus/client/TickHandlerClientVenus.java:45:        if (player != null && !ConfigManagerVenus.disableAmbientLightning)",
         "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/venus/client/TickHandlerClientVenus.java:99:                if (!ConfigManagerVenus.disableAmbientLightning)"
-      ],
-      "blocked_system": "weather / visual review: sky"
+      ]
     },
     {
       "source": "ConfigManagerVenus",
@@ -2747,17 +2752,19 @@
       "default_expression": "true",
       "description": "Enable/Disable Methane Particles.",
       "language_key": "gc.configgui.enableMethaneParticle",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/fluid/SpaceLiquidBlock.kt",
+        "symbol": "animateTick"
       },
-      "reason": "Methane particle display overlaps the excluded visual review.",
+      "reason": "Guards the two smoke particles above exposed ethane-methane liquid in the client display tick.",
+      "config_type": "CLIENT",
+      "config_path": "client.enableMethaneParticle",
+      "property": "enableMethaneParticle",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/moons/titan/blocks/BlockLiquidEthaneMethane.java:70:    \tif(world.isAirBlock(pos.up()) && GSConfigCore.enableMethaneParticle)"
-      ],
-      "blocked_system": "visual review: fluid particles"
+      ]
     },
     {
       "source": "GSConfigCore",
@@ -4693,17 +4700,19 @@
       "default_expression": "renderBodyPosY",
       "description": "Pos Y for render body on horizon.",
       "language_key": "ac.configgui.renderBodyPosY",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
         "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "render"
+        "symbol": "render / planetBelow"
       },
-      "reason": "Body rendering height belongs to the excluded sky renderer.",
+      "reason": "Replaces the existing 255-block threshold for the body drawn below the camera.",
+      "config_type": "CLIENT",
+      "config_path": "client.renderBodyPosY",
+      "property": "renderBodyPosY",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/astronomy/sky/SkyProviderBase.java:451:        if (mc.player.posY >= AsmodeusConfig.renderBodyPosY && enableRenderPlanet()"
-      ],
-      "blocked_system": "visual review: sky"
+      ]
     },
     {
       "source": "AsmodeusConfig",
@@ -4743,17 +4752,19 @@
       "default_expression": "true",
       "description": "Enable/Disable render body on horizon.",
       "language_key": "ac.configgui.enableRenderBody",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
         "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "render"
+        "symbol": "render / planetBelow"
       },
-      "reason": "Body rendering belongs to the excluded sky renderer.",
+      "reason": "Guards the body drawn below the camera above renderBodyPosY; other celestial images remain visible.",
+      "config_type": "CLIENT",
+      "config_path": "client.enableRenderBody",
+      "property": "enableRenderBody",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/astronomy/sky/SkyProviderBase.java:452:                && AsmodeusConfig.enableRenderBody) {"
-      ],
-      "blocked_system": "visual review: sky"
+      ]
     },
     {
       "source": "AsmodeusConfig",
@@ -4931,17 +4942,16 @@
       "default_expression": "enableSkyOverworld",
       "description": "Enable/Disable Advanced Sky Provider on Overworld (Not support shaders).",
       "language_key": "gc.configgui.enableSkyOverworld",
-      "decision": "blocked",
+      "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/sky/client/RocketOverworldSky.kt",
+        "symbol": "height / Effects.renderSky"
       },
-      "reason": "Overworld sky overrides belong to the excluded sky renderer.",
+      "reason": "The all-altitude Asmodeus SkyProviderOverworld is absent. The only Overworld override is Galacticraft's distinct rocket-ascent sky above y=200, which this option did not select.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/event/AsmodeusClientEvent.java:112:\t\t\tif (world.provider.getDimension() == 0 && AsmodeusConfig.enableSkyOverworld) {"
-      ],
-      "blocked_system": "visual review: sky"
+      ]
     },
     {
       "source": "AsmodeusConfig",
@@ -4976,17 +4986,16 @@
       "default_expression": "enableSkyMoon",
       "description": "Enable/Disable Advanced Sky Provider on Moon (Not support shaders).",
       "language_key": "gc.configgui.enableSkyMoon",
-      "decision": "blocked",
+      "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceEffects.kt",
+        "symbol": "renderSky"
       },
-      "reason": "Moon sky overrides belong to the excluded sky renderer.",
+      "reason": "The Moon has a single port of the Asmodeus sky. The original Galacticraft Moon provider that false retained is absent; returning to vanilla or suppressing the sky would not reproduce the legacy switch.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/event/AsmodeusClientEvent.java:117:\t\t\tif (world.provider instanceof WorldProviderMoon && AsmodeusConfig.enableSkyMoon) {"
-      ],
-      "blocked_system": "visual review: sky"
+      ]
     },
     {
       "source": "AsmodeusConfig",
@@ -5000,17 +5009,16 @@
       "default_expression": "enableSkyAsteroids",
       "description": "Enable/Disable Advanced Sky Provider on Asteroids (Not support shaders).",
       "language_key": "gc.configgui.enableSkyAsteroids",
-      "decision": "blocked",
+      "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceEffects.kt",
+        "symbol": "renderSky"
       },
-      "reason": "Asteroid sky overrides belong to the excluded sky renderer.",
+      "reason": "Asteroids has a single port of the Asmodeus sky. The original Galacticraft Asteroids provider that false retained is absent; returning to vanilla or suppressing the sky would not reproduce the legacy switch.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/event/AsmodeusClientEvent.java:123:\t\t\tif (world.provider instanceof WorldProviderAsteroids && AsmodeusConfig.enableSkyAsteroids) {"
-      ],
-      "blocked_system": "visual review: sky"
+      ]
     },
     {
       "source": "AsmodeusConfig",
@@ -5024,17 +5032,16 @@
       "default_expression": "enableCloudsVenus",
       "description": "Enable/Disable Render Clouds on Venus.",
       "language_key": "gc.configgui.enableCloudsVenus",
-      "decision": "blocked",
+      "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceEffects.kt",
+        "symbol": "renderClouds"
       },
-      "reason": "Venus clouds belong to the excluded sky renderer.",
+      "reason": "The Venus profile has Clouds.NONE. The three-layer Asmodeus CustomCloudRender selected by this option is absent, so there is no Venus cloud draw to guard.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/event/AsmodeusClientEvent.java:128:\t\t\tif(world.provider instanceof WorldProviderVenus && AsmodeusConfig.enableCloudsVenus) {"
-      ],
-      "blocked_system": "visual review: sky"
+      ]
     },
     {
       "source": "AsmodeusConfig",
@@ -5048,18 +5055,17 @@
       "default_expression": "enableBetterMoonOnSky",
       "description": "Enable/Disable Render Clouds on Venus.",
       "language_key": "gc.configgui.enableBetterMoonOnSky",
-      "decision": "blocked",
+      "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/sky/client/RocketOverworldSky.kt",
+        "symbol": "Effects.moon"
       },
-      "reason": "The Moon sky sprite belongs to the excluded sky renderer.",
+      "reason": "The optional 192000-tick Moon orbit existed only in the all-altitude Asmodeus Overworld and orbit sky providers, both absent. The surviving Moon quad belongs to the distinct Galacticraft rocket-ascent sky.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/astronomy/sky/galacticraft/SkyProviderOverworld.java:51:\t\tif(AsmodeusConfig.enableBetterMoonOnSky) {\r",
         "AsmodeusCore-src/asmodeuscore/core/astronomy/sky/galacticraft/SkyProviderOrbit.java:50:\t\tif(AsmodeusConfig.enableBetterMoonOnSky) {"
-      ],
-      "blocked_system": "visual review: sky"
+      ]
     },
     {
       "source": "AsmodeusConfig",
@@ -5123,17 +5129,19 @@
       "default_expression": "true",
       "description": "Enable/Disable render planet atmosphere on sky.",
       "language_key": "ac.configgui.enableRenderAtmosphere",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "render"
+        "file": "src/main/kotlin/host/bisquit/space/sky/client/SkyGeometry.kt",
+        "symbol": "atmosphere"
       },
-      "reason": "Atmosphere rendering belongs to the excluded sky renderer.",
+      "reason": "Guards all planet atmosphere draws, including body images, the planet below and Callisto transit rendering.",
+      "config_type": "CLIENT",
+      "config_path": "client.enableRenderAtmosphere",
+      "property": "enableRenderAtmosphere",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/astronomy/sky/SkyProviderBase.java:680:        if (vec != null && AsmodeusConfig.enableRenderAtmosphere) {"
-      ],
-      "blocked_system": "visual review: sky"
+      ]
     },
     {
       "source": "AsmodeusConfig",
@@ -5168,18 +5176,20 @@
       "default_expression": "false",
       "description": "Enable/Disable render color stars on sky.",
       "language_key": "ac.configgui.enableColorStars",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
         "file": "src/main/kotlin/host/bisquit/space/sky/client/SpaceSkyRenderer.kt",
-        "symbol": "render"
+        "symbol": "stars"
       },
-      "reason": "Star coloring belongs to the excluded sky renderer.",
+      "reason": "For Asmodeus skies, tints white layers to legacy WHITE and adds two orange, one blue and one light-blue layer with the legacy cumulative rotations. Venus and the Galacticraft rocket Overworld sky remain white.",
+      "config_type": "CLIENT",
+      "config_path": "client.enableColorStars",
+      "property": "enableColorStars",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "AsmodeusCore-src/asmodeuscore/core/astronomy/sky/SkyProviderBase.java:318:            if (AsmodeusConfig.enableColorStars) {\r",
         "AsmodeusCore-src/asmodeuscore/core/astronomy/sky/SkyProviderBase.java:604:            if (AsmodeusConfig.enableColorStars)"
-      ],
-      "blocked_system": "visual review: sky"
+      ]
     },
     {
       "source": "AsmodeusConfig",
