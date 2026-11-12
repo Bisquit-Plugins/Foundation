@@ -9,12 +9,14 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.neoforged.fml.loading.FMLEnvironment
 
-internal enum class Edge(val property: net.minecraft.world.level.block.state.properties.BooleanProperty) {
+internal enum class Edge(val property: BooleanProperty) {
     UP(DisplayBlock.UP), DOWN(DisplayBlock.DOWN), LEFT(DisplayBlock.LEFT), RIGHT(DisplayBlock.RIGHT);
 
     val opposite get() = when (this) { UP -> DOWN; DOWN -> UP; LEFT -> RIGHT; RIGHT -> LEFT }
@@ -214,7 +216,7 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
         }
         if (!isCorner) return
         if (channel == 1 && (mapPixels == null || world.gameTime - mapTick >= MAP_INTERVAL) &&
-            world.chunkSource.chunkMap.getPlayers(net.minecraft.world.level.ChunkPos(blockPos), false).isNotEmpty()) {
+            world.chunkSource.chunkMap.getPlayers(ChunkPos(blockPos), false).isNotEmpty()) {
             mapTick = world.gameTime
             mapPixels = DisplayMap.build(DisplayMap.sample(world, blockPos))
             DisplayNetwork.sendMap(this)

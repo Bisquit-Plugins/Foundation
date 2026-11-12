@@ -16,7 +16,8 @@ import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 
 /** RGB is 371,712 bytes, below ClientboundCustomPayloadPacket's 1,048,576-byte limit. */
-internal data class DisplayMapPayload(val dimension: ResourceLocation, val pos: BlockPos, val width: Int, val height: Int, val rgb: ByteArray) : CustomPacketPayload {
+internal data class DisplayMapPayload(val dimension: ResourceLocation, val pos: BlockPos, val width: Int, val height: Int,
+    val rgb: ByteArray) : CustomPacketPayload {
     override fun type() = TYPE
     companion object {
         val TYPE = CustomPacketPayload.Type<DisplayMapPayload>(BisquitSpace.id("display_map"))
@@ -28,7 +29,8 @@ internal data class DisplayMapPayload(val dimension: ResourceLocation, val pos: 
                 buffer.writeVarInt(data.height)
                 buffer.writeByteArray(data.rgb)
             },
-            { buffer -> DisplayMapPayload(buffer.readResourceLocation(), buffer.readBlockPos(), buffer.readVarInt(), buffer.readVarInt(), buffer.readByteArray(DisplayMap.IMAGE_BYTES)) },
+            { buffer -> DisplayMapPayload(buffer.readResourceLocation(), buffer.readBlockPos(), buffer.readVarInt(), buffer.readVarInt(),
+                buffer.readByteArray(DisplayMap.IMAGE_BYTES)) },
         )
     }
 }
