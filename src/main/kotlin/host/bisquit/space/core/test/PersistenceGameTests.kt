@@ -7,6 +7,8 @@ import host.bisquit.space.admin.MinerCounts
 import host.bisquit.space.admin.test.AdminGameTests
 import host.bisquit.space.beam.*
 import host.bisquit.space.boss.Boss
+import host.bisquit.space.boss.BossFeature
+import host.bisquit.space.boss.TntProjectile
 import host.bisquit.space.creature.*
 import host.bisquit.space.crafting.CraftingFeature
 import host.bisquit.space.crafting.UnlockedSchematics
@@ -20,9 +22,12 @@ import host.bisquit.space.fixture.MeteorBlockEntity
 import host.bisquit.space.fluid.CanisterItem
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.fluid.pipe.FluidPipeBlockEntity
+import host.bisquit.space.fluid.pipe.FluidPipeBlock
+import host.bisquit.space.fluid.pipe.PipeColor
 import host.bisquit.space.fluid.tank.FluidTankBlockEntity
 import host.bisquit.space.gadget.*
 import host.bisquit.space.gsmachine.GsModification
+import host.bisquit.space.gsmachine.LiquidSeparatorBlockEntity
 import host.bisquit.space.logistics.AutoLaunch
 import host.bisquit.space.logistics.ControllerDirectory
 import host.bisquit.space.logistics.LaunchController
@@ -224,6 +229,10 @@ object PersistenceGameTests {
                 entity.automation.extractItem(9, 1, false)
             }
             is CrashedProbeBlockEntity -> entity.dropCore = true
+            is LiquidSeparatorBlockEntity -> {
+                entity.firstTank.fill(FluidStack(Fluids.WATER, 731), FluidAction.EXECUTE)
+                entity.secondTank.fill(FluidStack(Fluids.LAVA, 1371), FluidAction.EXECUTE)
+            }
         }
     }
 
@@ -308,7 +317,58 @@ object PersistenceGameTests {
             is Grapple -> { entity.string = ItemStack(Items.STRING, 3); entity.pickup = 1 }
             is SmallAsteroid -> { entity.spinPitch = 1.25f; entity.spinYaw = 2.5f; entity.tickCount = 731 }
             is Meteor -> { entity.meteorSize = 7; entity.blastDivisor = 2; entity.leavesBlock = false }
+            is TntProjectile -> entity.launch(Vec3(1.0, 2.0, 3.0))
         }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun machinesDirtyExternalChangesAndKeepOptionsOnLoad(helper: GameTestHelper) {
+        val pos = BlockPos(7, 2, 7)
+        helper.setBlock(pos, block("terraformer"))
+        val machine = helper.getBlockEntity<Terraformer>(pos)
+        val chunk = helper.level.getChunkAt(machine.blockPos)
+        chunk.isUnsaved = false
+        machine.treesDisabled = true
+        helper.assertTrue(chunk.isUnsaved, "Options must be dirty before the next machine tick")
+        chunk.isUnsaved = false
+        machine.energy.receiveEnergy(731, false)
+        helper.assertTrue(chunk.isUnsaved, "An external energy transfer must be dirty before the next machine tick")
+        machine.grassDisabled = true
+        val tag = machine.saveWithoutMetadata(helper.level.registryAccess())
+        val restored = Terraformer(helper.absolutePos(pos.east(3)), machine.blockState)
+        restored.loadWithComponents(tag, helper.level.registryAccess())
+        restored.setLevel(helper.level)
+        restored.onLoad()
+        helper.assertTrue(restored.treesDisabled && restored.grassDisabled, "onLoad must retain saved user options")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun pipeRebuildsKeepBothFluidsAndReleaseUnloadedMembers(helper: GameTestHelper) {
+        val firstPos = BlockPos(6, 2, 7)
+        val secondPos = firstPos.east()
+        val state = block("fluid_pipe").defaultBlockState()
+        helper.setBlock(firstPos, state.setValue(FluidPipeBlock.COLOR, PipeColor.RED))
+        helper.setBlock(secondPos, state.setValue(FluidPipeBlock.COLOR, PipeColor.BLUE))
+        val first = helper.getBlockEntity<FluidPipeBlockEntity>(firstPos)
+        val second = helper.getBlockEntity<FluidPipeBlockEntity>(secondPos)
+        first.handler.fill(FluidStack(Fluids.WATER, 137), FluidAction.EXECUTE)
+        second.handler.fill(FluidStack(Fluids.LAVA, 173), FluidAction.EXECUTE)
+        helper.setBlock(secondPos, state.setValue(FluidPipeBlock.COLOR, PipeColor.RED))
+        first.topologyChanged()
+        second.topologyChanged()
+        repeat(3) { first.network; second.network }
+        helper.assertTrue(first.buffer.amount == 137 && second.buffer.amount == 173,
+            "Joining loaded pipe sections must not discard the smaller fluid buffer")
+        second.onChunkUnloaded()
+        helper.assertTrue(second.cachedNetwork == null, "An unloaded member must release its network references")
+        second.clearRemoved()
+        second.onLoad()
+        helper.assertTrue(second.network.contents.fluid === Fluids.LAVA && first.network.contents.fluid === Fluids.WATER,
+            "Rebuilt networks must retain each saved fluid")
+        helper.succeed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY)
