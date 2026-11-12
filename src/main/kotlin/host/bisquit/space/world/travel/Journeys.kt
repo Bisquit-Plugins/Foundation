@@ -44,7 +44,7 @@ object Journeys {
 
     internal fun onLeftAtmosphere(event: RocketLeftAtmosphereEvent) {
         val rocket = event.rocket
-        if (rocket.isRemoved) return
+        if (rocket.isRemoved || event.waitingForChunk) return
         val players = event.passengers.filterIsInstance<ServerPlayer>()
         if (players.isEmpty()) rocket.discard() else players.forEach { CelestialMap.open(it, event.tier) }
     }

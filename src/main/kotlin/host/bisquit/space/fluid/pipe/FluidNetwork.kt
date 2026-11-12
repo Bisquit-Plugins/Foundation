@@ -28,6 +28,7 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
     fun invalidate() {
         valid = false
         contentsChanged()
+        pipes.forEach { if (it.cachedNetwork === this) it.cachedNetwork = null }
     }
 
     fun fill(resource: FluidStack, action: FluidAction): Int {
@@ -129,6 +130,8 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
         fun tickEnd(level: Level) {
             pending.remove(level)?.filter { it.valid }?.forEach { it.distribute(level) }
         }
+
+        fun clear(level: Level) { pending.remove(level)?.forEach { it.invalidate() } }
 
         fun find(start: FluidPipeBlockEntity): FluidNetwork {
             start.cachedNetwork?.takeIf { it.valid }?.let { return it }

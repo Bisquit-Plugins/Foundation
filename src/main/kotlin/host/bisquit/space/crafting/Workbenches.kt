@@ -94,6 +94,7 @@ class WorkbenchBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
         val level = level ?: return
         if (compact || assembled) return
         val positions = Workbenches.offsets.map(worldPosition::offset)
+        if (positions.any { !level.hasChunkAt(it) }) return
         if (positions.any { level.isOutsideBuildHeight(it) || !level.getBlockState(it).canBeReplaced() }) {
             level.destroyBlock(worldPosition, true)
             return

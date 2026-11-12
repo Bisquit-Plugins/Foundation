@@ -61,6 +61,7 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
 
     private fun connections(state: BlockState, level: Level, pos: BlockPos): BlockState = Direction.entries.fold(state) { updated, side ->
         val neighborPos = pos.relative(side)
+        if (!level.hasChunkAt(neighborPos)) return@fold updated.setValue(PROPERTY_BY_DIRECTION.getValue(side), false)
         val neighbor = level.getBlockState(neighborPos)
         val connects = if (neighbor.block is FluidPipeBlock) state.getValue(COLOR).connects(neighbor.getValue(COLOR))
         else level.hasChunkAt(neighborPos) && level.getCapability(Capabilities.FluidHandler.BLOCK, neighborPos, side.opposite) != null

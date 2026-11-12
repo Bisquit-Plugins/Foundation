@@ -242,6 +242,10 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     }
 
     private fun atBase() {
+        if (!level().hasChunkAt(posBase) || parts(posBase).any { !level().hasChunkAt(it.pos) }) {
+            deltaMovement = Vec3.ZERO
+            return
+        }
         val dock = base()?.takeIf { it.complete } ?: run { freeze(3); return }
         if (!dock.link(this)) { freeze(8); return }
         aiState = MinerState.ATBASE
@@ -420,6 +424,11 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
 
     private fun tryMineBlock(pos: BlockPos): Boolean {
         val world = serverLevel()
+        if (!world.hasChunkAt(pos)) {
+            tryBlockLimit = 0
+            deltaMovement = Vec3.ZERO
+            return false
+        }
         val state = world.getBlockState(pos)
         if (state.isAir) return false
         if (MinerRules.obstruction(this, pos, state)) { blockingBlock = state.block; return true }

@@ -92,7 +92,9 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
     override fun tick() {
         val world = level as? ServerLevel ?: return
         val pad = adjacentPad(world, blockPos, controller = true)
-        ControllerDirectory.of(world).claim(frequency, blockPos, pad?.blockPos)
+        val directory = ControllerDirectory.of(world)
+        val padPos = pad?.blockPos ?: directory.address(frequency)?.takeIf { it.controller == blockPos }?.pad?.takeUnless(world::hasChunkAt)
+        directory.claim(frequency, blockPos, padPos)
         frequencyValid = ControllerDirectory.valid(world, frequency, blockPos)
         val destination = ControllerDirectory.destination(world, destinationFrequency, blockPos)
         destinationValid = destination != null

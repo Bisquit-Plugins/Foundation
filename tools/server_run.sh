@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 LOG=build/server.log
 PORT=25599
 mkdir -p build run
-rm -rf run/world
+if [ "${SERVER_KEEP_WORLD:-0}" != 1 ]; then rm -rf run/world; fi
 echo "eula=true" >run/eula.txt
 cat >run/server.properties <<PROPS
 enable-rcon=true

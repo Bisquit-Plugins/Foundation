@@ -11,6 +11,8 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.ItemInteractionResult
@@ -50,6 +52,7 @@ object PowerMultiblock {
 
     fun clear(level: Level, main: BlockPos, parts: List<PowerPart>) {
         for (part in parts) {
+            if (!level.hasChunkAt(part.pos)) continue
             val entity = level.getBlockEntity(part.pos) as? PowerPartBlockEntity ?: continue
             if (entity.main != main) continue
             entity.main = null
@@ -60,6 +63,23 @@ object PowerMultiblock {
 
 class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(PowerMachines.PART.get(), pos, state) {
     var main: BlockPos? = null
+
+    override fun onLoad() {
+        super.onLoad()
+        val world = level as? ServerLevel ?: return
+        if (main != null) world.scheduleTick(blockPos, blockState.block, 1)
+    }
+
+    internal fun checkMain() {
+        val world = level ?: return
+        val origin = main ?: return
+        if (!world.hasChunkAt(origin)) {
+            world.scheduleTick(blockPos, blockState.block, 20)
+        } else if (world.getBlockEntity(origin) !is MachineBlockEntity) {
+            main = null
+            world.removeBlock(blockPos, false)
+        }
+    }
 
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.saveAdditional(tag, registries)
@@ -80,6 +100,9 @@ class PowerPartBlock(properties: Properties) : Block(properties), EntityBlock {
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(MultiblockPartBlock.TYPE) }
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = PowerPartBlockEntity(pos, state)
+    override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
+        (level.getBlockEntity(pos) as? PowerPartBlockEntity)?.checkMain()
+    }
     override fun getRenderShape(state: BlockState) = RenderShape.INVISIBLE
     override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
     override fun propagatesSkylightDown(state: BlockState, level: BlockGetter, pos: BlockPos) = true
@@ -117,7 +140,7 @@ class PowerPartBlock(properties: Properties) : Block(properties), EntityBlock {
             val entity = level.getBlockEntity(pos) as? PowerPartBlockEntity
             val main = entity?.main
             entity?.main = null
-            if (main != null) level.destroyBlock(main, true)
+            if (main != null && level.hasChunkAt(main)) level.destroyBlock(main, true)
         }
         super.onRemove(state, level, pos, newState, moving)
     }

@@ -99,7 +99,7 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
     var heat by saved(0f)
     var fuelTicks by saved(0)
     var outputRate by saved(gj(if (gas) 179 else 80))
-    private var fuelMultiplier = 1f
+    private var fuelMultiplier by saved(1f)
     private var extracted = 0
     val generating get() = gj(if (gas) heat else (heat - 1).coerceAtLeast(0f))
 
@@ -166,9 +166,9 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
     var progress by saved(0)
     var active by saved(false)
     var visible by saved(false)
-    private var drainX = -2
-    private var drainY = 0
-    private var drainZ = -2
+    private var drainX by saved(-2)
+    private var drainY by saved(0)
+    private var drainZ by saved(-2)
     private var renderRadius = 2
     val radius get() = if (level?.isClientSide == true) renderRadius else 2 + 2 * (3..6).count { inventory[it].isItem("module_expander") }
     private val speed get() = (3..6).count { inventory[it].isItem("module_speed") }

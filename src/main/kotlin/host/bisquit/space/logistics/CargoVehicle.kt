@@ -43,6 +43,7 @@ internal fun adjacentCargo(level: Level, pos: BlockPos): CargoVehicle? {
         val dock = level.getBlockEntity(center) as? VehicleFuelDock
         if (dock is BuggyFuelingPadEntity && !dock.complete()) null else dock?.dockedVehicle
     } ?: return null
+    if (!vehicle.isAlive) return null
     return object : CargoVehicle { override val cargo get() = vehicle.cargo }
 }
 

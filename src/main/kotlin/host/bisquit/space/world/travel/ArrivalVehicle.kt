@@ -155,11 +155,13 @@ abstract class ArrivalVehicle(type: EntityType<out ArrivalVehicle>, level: Level
 
     override fun readAdditionalSaveData(tag: CompoundTag) {
         hold.load(tag.getCompound("Hold"), registryAccess())
+        tickCount = tag.getInt("ArrivalTicks")
         wasOnGround = onGround()
     }
 
     override fun addAdditionalSaveData(tag: CompoundTag) {
         tag.put("Hold", CompoundTag().also { hold.save(it, registryAccess()) })
+        tag.putInt("ArrivalTicks", tickCount)
     }
 
     companion object {

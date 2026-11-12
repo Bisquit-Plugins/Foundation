@@ -24,8 +24,17 @@ internal object AutomatedFlight {
         if (!rocket.tier.unmanned && target != null && target !== source &&
             (target.dimension() == Level.OVERWORLD && AdminConfig.disableRocketsToOverworld.get() ||
                 target.dimension() != Level.OVERWORLD && target.celestialBody?.value()?.tier?.let { it <= rocket.tier.tier } != true)) return
+        if (target != null && !target.hasChunkAt(destination.pad) &&
+            ControllerDirectory.of(target).address(destination.frequency)?.pad == destination.pad) {
+            event.waitingForChunk = true
+            return
+        }
         val pad = target?.takeIf { it.hasChunkAt(destination.pad) }?.getBlockEntity(destination.pad) as? LandingPadBlockEntity
         val block = pad?.blockState?.block as? LandingPadFullBlock
+        if (target != null && block != null && block.kind.area(destination.pad).any { !target.hasChunkAt(it) }) {
+            event.waitingForChunk = true
+            return
+        }
         if (target == null || pad == null || block == null || !rocket.tier.accepts(block.kind) ||
             ControllerDirectory.of(target).address(destination.frequency)?.pad != destination.pad ||
             block.kind.area(destination.pad).any { !target.hasChunkAt(it) || it != destination.pad && !block.kind.isPart(target.getBlockState(it)) }) {

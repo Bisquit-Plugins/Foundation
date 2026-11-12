@@ -30,9 +30,10 @@ class BuggyFuelingPad(properties: Properties) : Block(properties), EntityBlock {
     override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, movedByPiston: Boolean) {
         if (!level.isClientSide && state.block != newState.block && state.getValue(PART) != 0) {
             val center = center(pos, state.getValue(PART))
-            (level.getBlockEntity(center) as? BuggyFuelingPadEntity)?.undock()
+            if (level.hasChunkAt(center)) (level.getBlockEntity(center) as? BuggyFuelingPadEntity)?.undock()
             for (x in -1..1) for (z in -1..1) {
                 val partPos = center.offset(x, 0, z)
+                if (!level.hasChunkAt(partPos)) continue
                 val part = level.getBlockState(partPos)
                 if (partPos != pos && part.block === this && part.getValue(PART) == index(x, z)) {
                     level.setBlock(partPos, defaultBlockState(), UPDATE_CLIENTS)
@@ -90,6 +91,17 @@ class BuggyFuelingPadEntity(pos: BlockPos, state: BlockState) : BlockEntity(Vehi
 
     fun tick() {
         val world = level ?: return
+        if (blockState.getValue(BuggyFuelingPad.PART) == 5) {
+            val loaded = (-1..1).all { x -> (-1..1).all { z -> world.hasChunkAt(blockPos.offset(x, 0, z)) } }
+            if (!loaded) {
+                if (dockedVehicle != null) undock()
+                return
+            }
+            if (!complete()) {
+                world.destroyBlock(blockPos, true)
+                return
+            }
+        }
         if (blockState.getValue(BuggyFuelingPad.PART) == 0) {
             val positions = (-1..1).flatMap { x -> (-1..1).map { z -> blockPos.offset(x, 0, z) } }
             if (positions.all { pos ->

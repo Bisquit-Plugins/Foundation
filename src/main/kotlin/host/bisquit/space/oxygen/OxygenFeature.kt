@@ -12,6 +12,7 @@ import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.level.BlockEvent
+import net.neoforged.neoforge.event.level.ChunkEvent
 import net.neoforged.neoforge.event.level.LevelEvent
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 
@@ -36,6 +37,8 @@ object OxygenFeature : Feature {
         NeoForge.EVENT_BUS.addListener { event: LevelEvent.Unload ->
             (event.level as? Level)?.let { RoomSealing.clear(it); OxygenBubbles.clear(it) }
         }
+        NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Load -> RoomSealing.chunkChanged(event.level, event.chunk.pos) }
+        NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload -> RoomSealing.chunkChanged(event.level, event.chunk.pos) }
         if (FMLEnvironment.dist.isClient) OxygenClient.register(modBus)
     }
 

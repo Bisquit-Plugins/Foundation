@@ -113,7 +113,9 @@ internal object AdminCommands {
                     source.sendFailure(Component.translatable("commands.bisquitspace.gear_not_saved", player.scoreboardName))
                     return 0
                 }
-            } else if (name.lowercase(Locale.ROOT) in saves.inventories) saves.held.remove(name.lowercase(Locale.ROOT))
+            } else if (name.lowercase(Locale.ROOT) in saves.inventories) {
+                if (saves.held.remove(name.lowercase(Locale.ROOT))) saves.setDirty()
+            }
             else throw unknownPlayer.create(name)
         } else {
             val player = target(source, name)

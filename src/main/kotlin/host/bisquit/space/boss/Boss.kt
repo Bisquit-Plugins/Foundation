@@ -50,7 +50,7 @@ abstract class Boss(
     val bossEvent = ServerBossEvent(displayName ?: name, color, BossEvent.BossBarOverlay.PROGRESS)
     var spawnerPos: BlockPos? = null
         private set
-    val spawner: BossSpawner? get() = spawnerPos?.let { level().getBlockEntity(it) as? BossSpawner }
+    val spawner: BossSpawner? get() = spawnerPos?.takeIf { level().hasChunkAt(it) }?.let { level().getBlockEntity(it) as? BossSpawner }
     private var roomOccupied = false
     private var defeated = false
     private var deathSource: DamageSource? = null
@@ -130,6 +130,7 @@ abstract class Boss(
     }
 
     override fun tickDeath() {
+        if (deathTime >= 199 && spawnerPos?.let { !level().hasChunkAt(it) } == true) return
         deathTime++
         val server = level() as? ServerLevel ?: return
         if (deathTime == deathSoundTick()) broadcastBossSound(ModSounds.ENTITY_BOSSDEATH.get(), deathSoundPitch())

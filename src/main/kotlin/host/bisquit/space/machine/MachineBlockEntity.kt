@@ -99,6 +99,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     private var disableCooldown = 0
     private var lastEnergy = 0
     private var dirty = false
+    private var ticking = false
     private var output: BlockCapabilityCache<IEnergyStorage, *>? = null
     private val fluidReceivers = arrayOfNulls<BlockCapabilityCache<IFluidHandler, *>>(Direction.entries.size)
 
@@ -112,9 +113,24 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     private fun <F : MachineField<*>> field(field: F) = PropertyDelegateProvider<MachineBlockEntity, F> { _, property ->
         field.also {
             it.name = property.name
-            it.changed = { dirty = true }
+            it.changed = ::markDirty
             fields += it
         }
+    }
+
+    private fun markDirty() {
+        if (ticking) dirty = true else setChanged()
+    }
+
+    override fun setLevel(level: Level) {
+        super.setLevel(level)
+        energy?.changed = ::markDirty
+    }
+
+    override fun setRemoved() {
+        output = null
+        fluidReceivers.fill(null)
+        super.setRemoved()
     }
 
     /** The inventory to assign to [inventory]; [inventoryChanged] hears about every change. */
@@ -162,6 +178,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     internal fun updatePacketIfChanged() = renderUpdatePacket()
 
     internal fun serverTick() {
+        ticking = true
         ticks++
         beforeTick()
         if (disableCooldown > 0) disableCooldown--
@@ -173,6 +190,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         if (energyOutput != null) pushEnergy()
         pushFluid()
         energy?.let { if (it.stored != lastEnergy) dirty = true; lastEnergy = it.stored }
+        ticking = false
         if (dirty) {
             dirty = false
             setChanged()
@@ -329,18 +347,21 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.saveAdditional(tag, registries)
+        tag.putLong("Ticks", ticks)
         inventory?.let { tag.put("Items", it.serializeNBT(registries)) }
-        energy?.let { tag.putInt("Energy", it.stored) }
+        energy?.let { tag.putInt("Energy", it.stored); tag.putInt("EnergyTier", it.poweredByTier) }
         fluidPorts.forEachIndexed { index, port -> tag.put(if (index == 0) "Tank" else "Tank$index", port.tank.writeToNBT(registries, CompoundTag())) }
         fields.forEach { it.save(tag) }
     }
 
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
+        ticks = tag.getLong("Ticks")
         inventory?.deserializeNBT(registries, tag.getCompound("Items"))
         fluidPorts.forEachIndexed { index, port -> port.tank.readFromNBT(registries, tag.getCompound(if (index == 0) "Tank" else "Tank$index")) }
         energy?.let {
             it.stored = tag.getInt("Energy")
+            it.poweredByTier = if (tag.contains("EnergyTier")) tag.getInt("EnergyTier").coerceIn(1, 6) else 1
             lastEnergy = it.stored
         }
         fields.forEach { it.load(tag) }

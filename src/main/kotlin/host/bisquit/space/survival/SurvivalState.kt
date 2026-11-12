@@ -32,7 +32,11 @@ data class SurvivalState(
                 Codec.INT.optionalFieldOf("thermal_level", 0).forGetter(SurvivalState::thermalLevel),
                 Codec.INT.optionalFieldOf("radiation", 0).forGetter(SurvivalState::radiation),
                 Codec.LONG.optionalFieldOf("next_suffocation", 0L).forGetter(SurvivalState::nextSuffocation),
-            ).apply(i) { thermal, radiation, next -> SurvivalState(thermalLevel = thermal, radiation = radiation, nextSuffocation = next) }
+                Codec.INT.optionalFieldOf("suffocation_hits", 0).forGetter(SurvivalState::suffocationHits),
+                Codec.BOOL.optionalFieldOf("oxygen_valid", true).forGetter(SurvivalState::oxygenValid),
+            ).apply(i) { thermal, radiation, next, hits, oxygen ->
+                SurvivalState(thermalLevel = thermal, radiation = radiation, nextSuffocation = next, suffocationHits = hits, oxygenValid = oxygen)
+            }
         }
 
         val STREAM_CODEC: StreamCodec<ByteBuf, SurvivalState> = StreamCodec.composite(

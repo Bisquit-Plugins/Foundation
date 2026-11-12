@@ -162,7 +162,7 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
         jumpCooldown = tag.getInt("JumpCooldown")
         hanging = tag.getBoolean("Hanging")
         jumpTarget = if (tag.contains("JumpTarget")) BlockPos.of(tag.getLong("JumpTarget")) else null
-        falling = jumpTarget != null
+        falling = jumpTarget != null || tag.getBoolean("Hanging")
     }
 
     companion object {

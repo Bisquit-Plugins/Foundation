@@ -178,8 +178,9 @@ internal class BrightAir {
     private val positions = mutableSetOf<BlockPos>()
 
     fun replace(level: Level, wanted: Set<BlockPos>) {
-        positions.filter { it !in wanted }.forEach { darken(level, it) }
-        positions.retainAll(wanted)
+        val unwanted = positions.filter { it !in wanted && level.hasChunkAt(it) }
+        unwanted.forEach { darken(level, it) }
+        positions.removeAll(unwanted.toSet())
         for (pos in wanted) {
             if (!level.hasChunkAt(pos) || level.isOutsideBuildHeight(pos)) continue
             val state = level.getBlockState(pos)

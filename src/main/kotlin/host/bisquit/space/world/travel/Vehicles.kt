@@ -194,6 +194,16 @@ class EntryPod(type: EntityType<EntryPod>, level: Level) : ArrivalVehicle(type, 
         if (!venus && level().getBlockState(light).isAir) level().setBlockAndUpdate(light, BuiltInRegistries.BLOCK.get(BRIGHT_AIR).defaultBlockState())
     }
 
+    override fun addAdditionalSaveData(tag: CompoundTag) {
+        super.addAdditionalSaveData(tag)
+        groundY?.let { tag.putInt("GroundY", it) }
+    }
+
+    override fun readAdditionalSaveData(tag: CompoundTag) {
+        super.readAdditionalSaveData(tag)
+        entityData.set(GROUND_Y, if (tag.contains("GroundY")) tag.getInt("GroundY") else Int.MIN_VALUE)
+    }
+
     companion object {
         private val BRIGHT_AIR = BisquitSpace.id("bright_air")
         private val GROUND_Y: EntityDataAccessor<Int> = SynchedEntityData.defineId(EntryPod::class.java, EntityDataSerializers.INT)

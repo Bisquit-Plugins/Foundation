@@ -11,6 +11,7 @@ import host.bisquit.space.machine.holdsEnergy
 import host.bisquit.space.race.SpaceRaces
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
@@ -52,6 +53,7 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         private set
     var targetId by saved(-1)
         private set
+    private var targetUuid: UUID? = null
     var shotTicks by saved(0)
         private set
     var shotX by saved(0f)
@@ -137,9 +139,11 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         if (powered) chargeLevel = minOf(60, chargeLevel + 1) else {
             chargeLevel = 0
             targetId = -1
+            targetUuid = null
         }
-        if (powered && ticks % 20 == 0L) targetId = selectTarget()?.id ?: -1
-        val target = level.getEntity(targetId)
+        if (powered && ticks % 20 == 0L) targetUuid = selectTarget()?.uuid
+        val target = targetUuid?.let { (level as? ServerLevel)?.getEntity(it) }
+        targetId = target?.id ?: -1
         if (chargeLevel == 22) level.playSound(null as Player?, worldPosition.above(), ModSounds.LASER_CHARGE.get(), SoundSource.BLOCKS, 1f, 1f)
         if (powered && chargeLevel >= 60 && target != null && targetId != -1) {
             if (target is LivingEntity) target.hurt(level.damageSources().source(BeamDamage.LASER), 1.5f)
@@ -165,6 +169,7 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         super.saveAdditional(tag, registries)
         owner?.let { tag.putUUID("Owner", it) }
         tag.putString("OwnerName", ownerName)
+        targetUuid?.let { tag.putUUID("TargetUuid", it) }
         tag.put("Players", ListTag().also { list -> players.forEach { list.add(StringTag.valueOf(it)) } })
         tag.put("Entities", ListTag().also { list -> entities.forEach { list.add(StringTag.valueOf(it.toString())) } })
     }
@@ -173,6 +178,7 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         super.loadAdditional(tag, registries)
         owner = if (tag.hasUUID("Owner")) tag.getUUID("Owner") else null
         ownerName = tag.getString("OwnerName")
+        targetUuid = if (tag.hasUUID("TargetUuid")) tag.getUUID("TargetUuid") else null
         players.clear()
         tag.getList("Players", Tag.TAG_STRING.toInt()).forEach { players += it.asString }
         entities.clear()

@@ -104,6 +104,7 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
 
     override fun setRemoved() {
         cachedNetwork?.invalidate()
+        neighbors.fill(null)
         super.setRemoved()
     }
 

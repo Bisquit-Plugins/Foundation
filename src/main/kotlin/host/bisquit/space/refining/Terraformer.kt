@@ -8,6 +8,7 @@ import host.bisquit.space.machine.inputSlot
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.item.BlockItem
@@ -51,12 +52,18 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         controlCooldown = 10
     }
 
-    override fun onLoad() {
-        super.onLoad()
-        if (level?.isClientSide == false) {
-            treesDisabled = false
-            grassDisabled = false
-        }
+    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.saveAdditional(tag, registries)
+        tag.putLongArray("GrownTrees", grownTrees.map(BlockPos::asLong))
+    }
+
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.loadAdditional(tag, registries)
+        grownTrees.clear()
+        grownTrees.addAll(tag.getLongArray("GrownTrees").map(BlockPos::of))
+        terrain.clear()
+        grass.clear()
+        lastActive = false
     }
 
     private fun first(slots: IntRange) = slots.firstOrNull { !inventory[it].isEmpty }
