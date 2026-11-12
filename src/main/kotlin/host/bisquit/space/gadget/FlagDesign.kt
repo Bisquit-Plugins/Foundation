@@ -31,6 +31,5 @@ data class FlagDesign(val width: Int, val height: Int, val colors: List<Int>) {
 }
 
 object FlagDesigns {
-    @Suppress("UNUSED_PARAMETER")
     fun designFor(player: Player): FlagDesign = SpaceRaces.flagFor(player) ?: FlagDesign.DEFAULT
 }
