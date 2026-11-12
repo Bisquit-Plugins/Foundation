@@ -4,6 +4,7 @@ import host.bisquit.space.BisquitSpace
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
@@ -46,9 +47,10 @@ internal object OxygenTorches {
     }
 
     fun bubble(distributor: OxygenDistributor) {
-        val level = distributor.level ?: return
+        val level = distributor.level as? ServerLevel ?: return
         val radius = floor(distributor.radius).toInt() + 4
-        BlockPos.betweenClosed(distributor.blockPos.offset(-radius, -radius, -radius), distributor.blockPos.offset(radius, radius, radius))
-            .forEach { pos -> if (!level.isOutsideBuildHeight(pos)) update(level, pos) }
+        forEachLoadedBlock(level, distributor.blockPos.offset(-radius, -radius, -radius), distributor.blockPos.offset(radius, radius, radius), ::isTorch) {
+            update(level, it)
+        }
     }
 }

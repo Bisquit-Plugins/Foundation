@@ -46,6 +46,22 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object OxygenMachineGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun collectorRescansChangedSectionPalette(helper: GameTestHelper) {
+        val pos = BlockPos(7, 7, 7)
+        helper.setBlock(pos, CoreMachines.OXYGEN_COLLECTOR.get())
+        val collector = helper.getBlockEntity<OxygenCollector>(pos)
+        helper.assertTrue(collector.plantOxygen() == 0, "An empty section must have no plant oxygen")
+        helper.setBlock(pos.east(), Blocks.OAK_LEAVES)
+        helper.setBlock(pos.west(), Blocks.OAK_LEAVES)
+        helper.assertTrue(collector.plantOxygen() == 1, "New leaves must enter the next scan")
+        helper.setBlock(pos.east(), Blocks.STONE)
+        helper.setBlock(pos.west(), Blocks.STONE)
+        helper.assertTrue(collector.plantOxygen() == 0, "Removed plants must leave the next scan")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun airLockRejectsForgedValuesAndSpectators(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
         helper.setBlock(pos, CoreMachines.AIR_LOCK_CONTROLLER.get())

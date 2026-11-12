@@ -122,12 +122,12 @@ class OxygenCollector(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMa
     }
 
     internal fun plantOxygen(): Int {
-        val world = level ?: return 0
-        return BlockPos.betweenClosed(worldPosition.offset(-5, -5, -5), worldPosition.offset(5, 5, 5)).count { pos ->
-            !world.isOutsideBuildHeight(pos) && world.hasChunkAt(pos) && world.getBlockState(pos).let {
-                it.`is`(BlockTags.LEAVES) || it.`is`(BlockTags.CROPS) || it.block is CropBlock
-            }
-        }.let { (it * .75f).toInt() }
+        val world = level as? net.minecraft.server.level.ServerLevel ?: return 0
+        var plants = 0
+        forEachLoadedBlock(world, worldPosition.offset(-5, -5, -5), worldPosition.offset(5, 5, 5), {
+            it.`is`(BlockTags.LEAVES) || it.`is`(BlockTags.CROPS) || it.block is CropBlock
+        }) { plants++ }
+        return (plants * .75f).toInt()
     }
 
     fun oxygenStatus() = status(gui("status.active"), if (collected == 0f) gui("oxygen.missing_leaves") else null)
