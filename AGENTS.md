@@ -48,6 +48,18 @@ Several agents share this machine, so always build through the wrapper, never `.
   prints `OK` for your modules.
 - Do not run `runClient` or `runServer`. Do not start long-lived processes.
 
+Checks beyond the game tests, for whoever coordinates the work (they open the game on the owner's screen or
+bind fixed ports, so only one agent at a time runs them, and only when its task says so):
+
+- `tools/server_run.sh "<command>" ...` - a development dedicated server with RCON commands; game tests do not
+  generate chunks, so run it after any world generation change.
+- `tools/persistence_check.sh` - three restarts of one world, checking that machines, networks and rockets resume.
+- `tools/prod_server.sh` - a production NeoForge server with the built jar and no development classpath.
+- `tools/client_tour.sh [--server] <tour>` - the development client driven by a script from `tools/tours/`
+  (`devtour/`), taking its own screenshots; `--server` joins the production server.
+- `tools/prism_client.sh` - the same tours in a production client, through a Prism Launcher instance.
+- `tools/gradle.sh jar` generates data before packaging; `src/generated` is never committed.
+
 ## How content is declared
 
 A module is a Kotlin `object` extending `ContentModule` (see `core/registry/ContentModule.kt` and
