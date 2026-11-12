@@ -69,7 +69,7 @@ class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
         main = if (tag.contains("Main")) BlockPos.of(tag.getLong("Main")) else null
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { main?.let { putLong("Main", it.asLong()) } }
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
 }
 

@@ -182,6 +182,13 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
     }
 
     override fun broken() = reset()
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        putBoolean("Moving", moving)
+        putFloat("MovingY", movingY)
+        putBoolean("Lit", lit)
+        putInt("Error", errorTicks)
+    }
+
     override fun setRemoved() {
         if (level?.isClientSide == false) stop()
         super.setRemoved()

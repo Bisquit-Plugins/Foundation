@@ -178,8 +178,11 @@ class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(
         level?.let { loaded.getOrPut(it) { mutableSetOf() }.add(this) }
     }
     override fun setRemoved() { level?.let { loaded[it]?.remove(this) }; super.setRemoved() }
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply {
+        putInt("glass", glass)
+        putInt("clearGlass", clearGlass)
+        putInt("strongGlass", strongGlass)
+    }
 
     companion object {
         const val RANGE = 96

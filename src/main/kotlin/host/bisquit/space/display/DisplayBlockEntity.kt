@@ -1,6 +1,7 @@
 package host.bisquit.space.display
 
 import host.bisquit.space.display.client.DisplayClient
+import host.bisquit.space.machine.renderUpdatePacket
 import host.bisquit.space.utility.TelemetryBlockEntity
 import host.bisquit.space.utility.TelemetryData
 import net.minecraft.core.BlockPos
@@ -269,8 +270,15 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
         portrait = TelemetryPortrait.load(tag.getCompound("Portrait"))
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        putInt("Channel", channel)
+        putIntArray("Connections", distances)
+        if (channel == 4) {
+            put("Telemetry", telemetry.save())
+            portrait?.let { put("Portrait", it.save()) }
+        }
+    }
+    override fun getUpdatePacket() = renderUpdatePacket()
     override fun setRemoved() {
         if (FMLEnvironment.dist.isClient && level?.isClientSide == true) DisplayClient.release(this)
         super.setRemoved()

@@ -109,7 +109,7 @@ class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureE
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.saveAdditional(tag, registries); tag.putInt("Heat", heat) }
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.loadAdditional(tag,
         registries); heat = tag.getInt("Heat").coerceIn(0, MAX_HEAT) }
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putInt("Heat", heat) }
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
     companion object { const val MAX_HEAT = 5000 }
 }

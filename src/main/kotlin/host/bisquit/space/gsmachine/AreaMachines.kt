@@ -134,7 +134,14 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
         super.onChunkUnloaded()
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        putFloat("bubbleSize", bubbleSize)
+        putBoolean("visible", visible)
+        if (kind == AreaKind.GRAVITY) {
+            putBoolean("active", active)
+            putInt("radius", radius)
+        }
+    }
     override fun getUpdatePacket() = updatePacketIfChanged()
 }
 

@@ -169,7 +169,8 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
     private var drainX = -2
     private var drainY = 0
     private var drainZ = -2
-    val radius get() = 2 + 2 * (3..6).count { inventory[it].isItem("module_expander") }
+    private var renderRadius = 2
+    val radius get() = if (level?.isClientSide == true) renderRadius else 2 + 2 * (3..6).count { inventory[it].isItem("module_expander") }
     private val speed get() = (3..6).count { inventory[it].isItem("module_speed") }
     override val energyUsage get(): Int {
         val efficiency = (3..6).count { inventory[it].isItem("module_energy") }
@@ -211,8 +212,18 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
 
     fun toggleVisible() { visible = !visible; syncBlock() }
     private fun syncBlock() = level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        putBoolean("active", active)
+        putBoolean("visible", visible)
+        putInt("RenderRadius", radius)
+    }
+    override fun handleUpdateTag(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.handleUpdateTag(tag, registries)
+        if (tag.contains("RenderRadius")) renderRadius = tag.getInt("RenderRadius")
+    }
+    override fun inventoryChanged(slot: Int) {
+        if (slot in 3..6) syncBlock()
+    }
 }
 
 class GasBurnerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(GsFluidMachines.BURNER.get(), pos, state) {
@@ -245,8 +256,7 @@ class GasBurnerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
         fluidTank.drain(100, EXECUTE)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putBoolean("active", active) }
 }
 
 class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(GsFluidMachines.EXTRACTOR.get(), pos, state) {

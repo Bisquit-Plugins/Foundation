@@ -11,16 +11,19 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.Connection
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.MenuProvider
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
@@ -97,7 +100,6 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     private var lastEnergy = 0
     private var dirty = false
     private var output: BlockCapabilityCache<IEnergyStorage, *>? = null
-    private var lastUpdateTag: CompoundTag? = null
     private val fluidReceivers = arrayOfNulls<BlockCapabilityCache<IFluidHandler, *>>(Direction.entries.size)
 
     val facing: Direction get() = blockState.getValue(FacingBlock.FACING)
@@ -149,22 +151,15 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected open fun tick() {}
     protected open fun beforeTick() {}
 
-    /** Queues the periodic update; payload equality is checked later, at the actual broadcast. */
+    /** Retains the original visual update interval and only queues chunks with viewers. */
     internal fun syncIfChanged(): Boolean {
         val world = level as? ServerLevel ?: return false
-        if (world.players().isEmpty()) return false
+        if (world.chunkSource.chunkMap.getPlayers(ChunkPos(worldPosition), false).isEmpty()) return false
         world.sendBlockUpdated(worldPosition, blockState, blockState, 2)
         return true
     }
 
-    /** Networks may change energy after the machine tick, so compare the final state when vanilla requests its packet. */
-    internal fun updatePacketIfChanged(): ClientboundBlockEntityDataPacket? {
-        val world = level ?: return null
-        val next = getUpdateTag(world.registryAccess())
-        if (next == lastUpdateTag) return null
-        lastUpdateTag = next
-        return ClientboundBlockEntityDataPacket.create(this) { _, _ -> next }
-    }
+    internal fun updatePacketIfChanged() = renderUpdatePacket()
 
     internal fun serverTick() {
         ticks++
@@ -309,11 +304,28 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     override fun getDisplayName(): Component = blockState.block.name
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket(): ClientboundBlockEntityDataPacket? = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag()
+    override fun getUpdatePacket(): ClientboundBlockEntityDataPacket? = updatePacketIfChanged()
 
-    override fun createMenu(id: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu? =
-        menuType?.open(id, playerInventory, this)
+    /** World and menu configuration packets are partial; preserve slots already synchronized by an open menu. */
+    override fun handleUpdateTag(tag: CompoundTag, registries: HolderLookup.Provider) {
+        loadWithComponents(saveWithoutMetadata(registries).merge(tag), registries)
+    }
+
+    override fun onDataPacket(connection: Connection, packet: ClientboundBlockEntityDataPacket, registries: HolderLookup.Provider) =
+        handleUpdateTag(packet.tag, registries)
+
+    override fun createMenu(id: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu? {
+        val type = menuType ?: return null
+        if (player is ServerPlayer) {
+            val tag = menuConfigurationTag().apply {
+                fields.forEach { it.save(this) }
+                energy?.let { putInt("Energy", it.stored) }
+            }
+            player.connection.send(ClientboundBlockEntityDataPacket.create(this) { _, _ -> tag })
+        }
+        return type.open(id, playerInventory, this)
+    }
 
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.saveAdditional(tag, registries)
@@ -340,3 +352,14 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 }
 
 fun gui(key: String, vararg args: Any): MutableComponent = Component.translatable("gui.${BisquitSpace.ID}.$key", *args)
+
+private val lastRenderTags = java.util.WeakHashMap<BlockEntity, CompoundTag>()
+
+/** Compare at broadcast time, after networks and other block entities have finished their tick. */
+internal fun BlockEntity.renderUpdatePacket(): ClientboundBlockEntityDataPacket? {
+    val world = level ?: return null
+    val tag = getUpdateTag(world.registryAccess())
+    if (tag.isEmpty || lastRenderTags[this] == tag) return null
+    lastRenderTags[this] = tag.copy()
+    return ClientboundBlockEntityDataPacket.create(this) { _, _ -> tag }
+}

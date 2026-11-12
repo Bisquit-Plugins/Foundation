@@ -2,6 +2,8 @@ package host.bisquit.space.utility
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
+import net.minecraft.nbt.CompoundTag
+import host.bisquit.space.machine.renderUpdatePacket
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
@@ -21,8 +23,8 @@ abstract class UtilityBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag()
+    override fun getUpdatePacket() = renderUpdatePacket()
 }
 
 open class UtilityBlock(properties: Properties, private val type: Supplier<out BlockEntityType<out UtilityBlockEntity>>) :
