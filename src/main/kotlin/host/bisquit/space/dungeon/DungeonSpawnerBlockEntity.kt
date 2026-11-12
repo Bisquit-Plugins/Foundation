@@ -8,16 +8,16 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundSource
-import net.minecraft.world.entity.player.Player
-import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.entity.MobSpawnType
+import net.minecraft.world.entity.monster.Monster
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
-import java.util.UUID
 import net.neoforged.neoforge.event.EventHooks
+import java.util.UUID
 
 class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(DungeonFeature.SPAWNER.get(), pos, state), BossSpawner {
     val tier = (state.block as DungeonSpawnerBlock).tier

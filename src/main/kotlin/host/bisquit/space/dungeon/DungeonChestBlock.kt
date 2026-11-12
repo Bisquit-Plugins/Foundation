@@ -3,8 +3,8 @@ package host.bisquit.space.dungeon
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.BlockPlaceContext
@@ -32,7 +32,8 @@ class DungeonChestBlock(val tier: DungeonTier) : ChestBlock(
 
     override fun getDestroyProgress(state: BlockState, player: Player, level: BlockGetter, pos: BlockPos) = 0f
 
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         val chest = level.getBlockEntity(pos) as? DungeonChestBlockEntity ?: return ItemInteractionResult.FAIL
         if (!level.isClientSide && chest.tryUnlock(player, stack)) super.useWithoutItem(state, level, pos, player, hit)
         return ItemInteractionResult.sidedSuccess(level.isClientSide)
