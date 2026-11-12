@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredRegister
 
 object DisplayFeature : Feature {
     private val entities = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, BisquitSpace.ID)
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val SCREEN = entities.register("display_screen") { ->
         BlockEntityType.Builder.of(::DisplayBlockEntity, BuiltInRegistries.BLOCK.get(BisquitSpace.id("display_screen"))).build(null)
     }

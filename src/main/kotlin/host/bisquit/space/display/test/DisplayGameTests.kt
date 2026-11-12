@@ -75,7 +75,8 @@ object DisplayGameTests {
         val right = screen(helper, START.east(2))
         val middle = screen(helper, START.east().below())
         helper.assertTrue(left.width == 1 && left.height == 1 && right.width == 1 && right.height == 2,
-            "legacy split should be top-left single and right column, got left ${left.width}x${left.height}, right ${right.width}x${right.height}, middle ${middle.width}x${middle.height}")
+            "legacy split should be top-left single and right column, got left ${left.width}x${left.height}, " +
+                "right ${right.width}x${right.height}, middle ${middle.width}x${middle.height}")
         helper.assertTrue(middle.width == 2 && middle.height == 1 && screen(helper, START.below()).corner == middle.corner,
             "the bottom-left two screens should become a horizontal pair")
         helper.succeed()
