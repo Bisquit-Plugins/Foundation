@@ -1,9 +1,13 @@
 package host.bisquit.foundation.tool.client
 
 import host.bisquit.foundation.Foundation
-import com.mojang.blaze3d.systems.RenderSystem
+import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.components.AbstractButton
 import net.minecraft.client.gui.components.AbstractWidget
+import net.minecraft.client.gui.components.Button
+import net.minecraft.client.gui.components.PlainTextButton
+import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.renderer.CubeMap
 import net.minecraft.client.renderer.PanoramaRenderer
@@ -17,44 +21,99 @@ internal object ToolClientConfig {
     val SPEC: ModConfigSpec = builder.build()
 }
 
-/** The GalaxySpace panorama and right-hand menu, retaining vanilla's navigation and multiplayer restrictions. */
+/**
+ * The space panorama with the menu buttons in a dock above a footer bar holding the version lines and the copyright,
+ * retaining vanilla's buttons, their actions and multiplayer restrictions.
+ */
 internal class GalaxyMainMenu : TitleScreen() {
     private val panorama = PanoramaRenderer(CubeMap(Foundation.id("textures/gui/backgrounds/panorama/panorama")))
-    private val texture = Foundation.id("textures/gui/guimenu.png")
-    private val version = ModList.get().getModFileById(Foundation.ID).versionString()
+    private val version = "Ver. " + ModList.get().getModFileById(Foundation.ID).versionString()
+    private var dock = Dock(0, 0, 0, 0)
+
+    /** The dock's frame; [wordmark] is the width taken by the name and version, 0 when they do not fit. */
+    private data class Dock(val x: Int, val y: Int, val width: Int, val wordmark: Int)
 
     override fun init() {
         super.init()
-        val rows = mapOf("menu.singleplayer" to -44, "menu.multiplayer" to -21, "fml.menu.mods" to 2, "menu.options" to 25, "menu.quit" to 49)
+        val buttons = mutableMapOf<String, Button>()
         for (widget in children().filterIsInstance<AbstractWidget>()) {
-            if (widget.height != 20) continue
-            val row = rows[(widget.message.contents as? TranslatableContents)?.key]
-            if (row == null) widget.visible = false
-            else {
-                widget.setPosition(width - 150, height / 2 + row)
-                widget.width = 100
+            val key = (widget.message.contents as? TranslatableContents)?.key
+            when {
+                widget is PlainTextButton -> widget.y = height - (FOOTER + 8) / 2 - 1
+                widget.height != 20 -> {}
+                widget is Button && key != null && key in ORDER -> buttons[key] = widget
+                else -> widget.visible = false
             }
+        }
+        buttons.values.forEach(::removeWidget)
+        val ordered = ORDER.mapNotNull(buttons::get)
+        val wordmark = maxOf(font.width(NAME), font.width(version)) + 13
+        fun widthOf(padding: Int, mark: Int) =
+            16 + mark + ordered.sumOf { font.width(it.message) + 2 * padding } + GAP * (ordered.size - 1)
+        val (padding, mark) = listOf(10 to wordmark, 10 to 0, 4 to 0).firstOrNull { (padding, mark) -> widthOf(padding, mark) <= width - 8 }
+            ?: (4 to 0)
+        val dockWidth = widthOf(padding, mark)
+        dock = Dock((width - dockWidth) / 2, height - FOOTER - 14 - DOCK_HEIGHT, dockWidth, mark)
+        var x = dock.x + 8 + mark
+        ordered.forEachIndexed { index, button ->
+            val buttonWidth = font.width(button.message) + 2 * padding
+            addRenderableWidget(DockButton(button, x, dock.y + 7, buttonWidth, primary = index == 0))
+            x += buttonWidth + GAP
         }
     }
 
     override fun renderPanorama(graphics: GuiGraphics, partialTick: Float) {
         panorama.render(graphics, width, height, 1f, partialTick)
-        fun piece(x: Int, y: Int, width: Int, height: Int, u: Int, v: Int, sourceWidth: Int, sourceHeight: Int) =
-            graphics.blit(texture, x, y, width, height, u.toFloat(), v.toFloat(), sourceWidth, sourceHeight, 512, 512)
-        RenderSystem.enableBlend()
-        graphics.setColor(0f, 0.6f, 1f, 0.8f)
-        piece(width - 181, height / 2 - 110, 189, 224, 299, 60, 222, 374)
-        piece(width - 220, height - 55, 194, 82, 299, 60, 222, 137)
-        piece(width - 34, height - 73, 35, 82, 359, 60, 60, 137)
-        graphics.setColor(0f, 0f, 0f, 1f)
-        piece(width - 59, height / 2 - 87, 290, 50, 440, 5, 290, 50)
-        piece(width - 188, height / 2 - 87, 180, 50, 250, 5, 180, 50)
-        graphics.setColor(1f, 1f, 1f, 1f)
-        piece(width - 191, height / 2 - 90, 180, 50, 250, 5, 180, 50)
-        graphics.setColor(0f, 0.6f, 1f, 1f)
-        piece(width - 61, height / 2 - 90, 290, 50, 440, 5, 290, 50)
-        graphics.setColor(1f, 1f, 1f, 1f)
-        RenderSystem.disableBlend()
-        graphics.drawString(font, "Ver. $version", width - font.width(version) - 35, height / 2 - 53, -1)
+        with(dock) {
+            graphics.fill(x, y, x + width, y + DOCK_HEIGHT, 0xDB06101E.toInt())
+            graphics.renderOutline(x, y, width, DOCK_HEIGHT, 0xB21FA8FF.toInt())
+            if (wordmark > 0) {
+                graphics.drawString(font, NAME, x + 8, y + 9, 0x6FD0FF, false)
+                graphics.drawString(font, version, x + 8, y + 20, 0x9FBCD3, false)
+                graphics.fill(x + 8 + wordmark - 7, y + 7, x + 8 + wordmark - 6, y + DOCK_HEIGHT - 7, 0x4D6FD0FF)
+            }
+        }
+        graphics.fill(0, height - FOOTER, width, height, 0xE6040A14.toInt())
+    }
+
+    /** Draws a vanilla title screen [target] as a flat dock button and presses it. */
+    private class DockButton(private val target: Button, x: Int, y: Int, width: Int, private val primary: Boolean) :
+        AbstractButton(x, y, width, 24, target.message) {
+        init {
+            active = target.active
+            tooltip = target.tooltip
+        }
+
+        override fun onPress() = target.onPress()
+
+        override fun renderWidget(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+            val lit = active && isHoveredOrFocused
+            val fill = when {
+                primary -> if (lit) 0xFF35A4F0 else 0xFF1F8FDB
+                lit -> 0x33FFFFFF
+                else -> 0x0FFFFFFF
+            }
+            val border = when {
+                lit -> 0xFFB5E6FF
+                primary -> 0xFF7FD4FF
+                else -> 0x806FD0FF
+            }
+            graphics.fill(x, y, x + width, y + height, faded(fill))
+            graphics.renderOutline(x, y, width, height, faded(border))
+            val text = if (active) 0xFFFFFFFF else 0xFFA0A0A0
+            graphics.drawCenteredString(Minecraft.getInstance().font, message, x + width / 2, y + (height - 8) / 2, faded(text))
+        }
+
+        private fun faded(color: Long) = ((color ushr 24) * alpha).toInt().coerceAtLeast(4) shl 24 or (color and 0xFFFFFF).toInt()
+
+        override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
+    }
+
+    private companion object {
+        const val NAME = "FOUNDATION"
+        const val DOCK_HEIGHT = 38
+        const val FOOTER = 24
+        const val GAP = 5
+        val ORDER = listOf("menu.singleplayer", "menu.multiplayer", "fml.menu.mods", "menu.options", "menu.quit")
     }
 }
