@@ -42,6 +42,10 @@ abstract class ArrivalVehicle(type: EntityType<out ArrivalVehicle>, level: Level
     val hold = CargoHold()
     private var damage = 0f
     private var wasOnGround = false
+    private var lerpSteps = 0
+    private var lerpTarget = Vec3.ZERO
+    private var lerpYRot = 0f
+    private var lerpXRot = 0f
 
     /** Client-side rocking after a hit, in ticks. */
     var hitTime = 0
@@ -71,12 +75,29 @@ abstract class ArrivalVehicle(type: EntityType<out ArrivalVehicle>, level: Level
 
     override fun defineSynchedData(builder: SynchedEntityData.Builder) {}
 
+    /** Clients glide to each position the server sends instead of jumping to it, as boats do. */
+    override fun lerpTo(x: Double, y: Double, z: Double, yRot: Float, xRot: Float, steps: Int) {
+        lerpTarget = Vec3(x, y, z)
+        lerpYRot = yRot
+        lerpXRot = xRot
+        lerpSteps = steps
+    }
+
+    override fun lerpTargetX() = if (lerpSteps > 0) lerpTarget.x else x
+    override fun lerpTargetY() = if (lerpSteps > 0) lerpTarget.y else y
+    override fun lerpTargetZ() = if (lerpSteps > 0) lerpTarget.z else z
+    override fun lerpTargetXRot() = if (lerpSteps > 0) lerpXRot else xRot
+    override fun lerpTargetYRot() = if (lerpSteps > 0) lerpYRot else yRot
+
     override fun tick() {
         super.tick()
         passengers.forEach { it.resetFallDistance() }
         if (damage > 0) damage--
         if (hitTime > 0) hitTime--
-        if (level().isClientSide) return
+        if (level().isClientSide) {
+            if (lerpSteps > 0) lerpPositionAndRotationStep(lerpSteps--, lerpTarget.x, lerpTarget.y, lerpTarget.z, lerpYRot.toDouble(), lerpXRot.toDouble())
+            return
+        }
         steer()
         val speed = deltaMovement.y
         deltaMovement = motion()

@@ -54,6 +54,7 @@ object RocketFeature : Feature {
     val launchSmokeIdle = particle("launch_smoke_idle")
     val launchSmokeLarge = particle("launch_smoke_large")
     val launchSmokeLargeIdle = particle("launch_smoke_large_idle")
+    val landerFlame = particle("lander_flame")
 
     private fun particle(name: String) = particles.register(name) { -> SimpleParticleType(true) }
 

@@ -208,7 +208,7 @@ object SkyData {
     private fun barnarda(moon: Boolean) = profile(if (moon) "Barnarda_C1" else "Barnarda_C",
         Sun(4f, texture("gui/celestialbodies/barnards/barnarda_a.png"), rgb(255, 121, 0), smooth = false,
             daylight = if (moon) 1f else 1.2f, minimum = if (moon) .2f else 0f, weatherDimming = moon),
-        sky = if (moon) ColorCurve(rgb(161, 146, 175), .5f, rainyColor = rgb(47, 47, 47)) else ColorCurve(rgb(100, 220, 250), .6f),
+        sky = if (moon) ColorCurve(rgb(161, 146, 175), .5f) else ColorCurve(rgb(100, 220, 250), .6f),
         fog = ColorCurve(if (moon) rgb(160, 167, 190) else rgb(86, 180, 240)), stars = Stars(.5f, 0f),
         images = listOf(
             body(if (moon) "barnarda_c" else "barnarda_c1", if (moon) 15.5f else 5.5f,
@@ -219,7 +219,8 @@ object SkyData {
                 atmosphere = Atmosphere(if (moon) 15.2f else 5.2f, if (moon) rgb(61, 86, 175, .9f) else rgb(120, 160, 180, .9f)))),
         atmosphere = Atmosphere(801f, rgb(100, 220, 250), ImageLight.STARS, .6f),
         clouds = if (moon) Clouds.NONE else Clouds.BASE, cloudHeight = if (moon) Float.NaN else 180f,
-        sunrise = true, skyColored = true, weather = Weather.VANILLA, density = if (moon) FogDensity.BARNARDA_C1 else FogDensity.NONE)
+        sunrise = true, skyColored = true, weather = if (moon) Weather.NONE else Weather.VANILLA,
+        density = if (moon) FogDensity.BARNARDA_C1 else FogDensity.NONE)
 
     private fun profile(
         name: String, sun: Sun, sky: ColorCurve = ColorCurve(), fog: ColorCurve = ColorCurve(), stars: Stars = Stars(),

@@ -1,0 +1,97 @@
+# Running states, part 2 on an overworld platform at y 200 (wind grows with height): wind generators with fans,
+# hydroponic farms at three growth stages, a short range telepad in use, the astro miner docked and leaving, and an
+# arrival by parachute.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server gamerule doWeatherCycle false
+server weather clear
+server time set 6000
+server forceload add 0 0 31 31
+wait 20
+server fill 0 200 0 31 200 31 minecraft:smooth_stone
+server fill 0 201 0 31 214 31 minecraft:air
+server fill 0 215 0 31 228 31 minecraft:air
+server tp @s 8.5 201 1.5 0 0
+settle
+wait 20
+close
+chat clear
+server setblock 4 201 10 bisquitspace:wind_generator[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:1,id:"bisquitspace:iron_fan",count:1}]}}
+server setblock 12 201 10 bisquitspace:advanced_wind_generator[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:1,id:"bisquitspace:carbon_fan",count:1}]}}
+wait 60
+server tp @s 8.5 203 0.5 0 0
+wait 10
+shot wind
+wait 3
+shot wind_later
+server setblock 18 201 10 bisquitspace:hydroponic_base[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:2,id:"minecraft:wheat_seeds",count:64}]},Tank:{Fluid:{id:"minecraft:water",amount:16000}},progress0:1500}
+server setblock 18 202 10 bisquitspace:hydroponic_farm
+server setblock 21 201 10 bisquitspace:hydroponic_base[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:2,id:"minecraft:wheat_seeds",count:64}]},Tank:{Fluid:{id:"minecraft:water",amount:16000}},progress0:6000}
+server setblock 21 202 10 bisquitspace:hydroponic_farm
+server setblock 24 201 10 bisquitspace:hydroponic_base[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:2,id:"minecraft:wheat_seeds",count:64}]},Tank:{Fluid:{id:"minecraft:water",amount:16000}},progress0:11500}
+server setblock 24 202 10 bisquitspace:hydroponic_farm
+wait 40
+server tp @s 21.5 203 5.5 0 25
+wait 10
+shot hydroponics
+server fill 0 201 0 31 228 31 minecraft:air
+server kill @e[type=!minecraft:player]
+server setblock 6 201 20 bisquitspace:short_range_telepad{address:1,targetAddress:2,teleportTime:100,Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1}]}}
+server setblock 16 201 20 bisquitspace:short_range_telepad{address:2,targetAddress:1,Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1}]}}
+wait 20
+server tp @s 6.5 202 20.5 180 30
+camera back
+wait 10
+shot telepad_using
+wait 15
+shot telepad_using2
+camera first
+server tp @s 11.5 203 12.5 0 20
+wait 30
+shot telepads
+server fill 0 201 0 31 228 31 minecraft:air
+server kill @e[type=!minecraft:player]
+server fill 4 201 4 5 202 5 bisquitspace:miner_base
+wait 5
+server data merge block 4 201 4 {Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1}]}}
+wait 20
+server item replace entity @s weapon.mainhand with bisquitspace:astro_miner
+server tp @s 4.5 203 -2.5 0 30
+wait 5
+use 4 202 4 up
+wait 20
+server item replace entity @s weapon.mainhand with minecraft:air
+shot miner_docked
+server data merge entity @e[type=bisquitspace:astro_miner,limit=1] {Energy:7500}
+wait 40
+shot miner_leaving
+wait 60
+look 0 10
+shot miner_flying
+server tp @s 4.5 205 -6.5 180 20
+wait 5
+shot miner_flying_back
+server kill @e[type=bisquitspace:astro_miner]
+gear parachute=bisquitspace:red_parachute mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank
+server dimensiontp bisquitspace:moon
+arrive bisquitspace:moon
+settle 200
+server dimensiontp bisquitspace:overworld
+arrive minecraft:overworld
+wait 20
+camera back
+wait 20
+shot parachute_back
+camera front
+wait 3
+shot parachute_front
+camera first
+look 0 70
+wait 3
+shot parachute_first
+camera back
+wait 200
+shot parachute_low
+quit

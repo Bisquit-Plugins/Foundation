@@ -51,6 +51,9 @@ while kill -0 "$client" 2>/dev/null; do
     fi
 done
 wait 2>/dev/null
+# The game runs under the Gradle daemon, so it can outlive the wrapper when it hangs on the way out.
+for _ in 1 2 3 4 5 6 7 8 9 10; do pgrep -f "$(pwd)/build/moddev/clientRun" >/dev/null || break; sleep 2; done
+pkill -9 -f "$(pwd)/build/moddev/clientRun" 2>/dev/null && echo "killed a client that did not quit"
 
 echo "== crash reports"
 ls run/crash-reports 2>/dev/null | head -5

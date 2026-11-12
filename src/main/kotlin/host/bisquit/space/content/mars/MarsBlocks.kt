@@ -25,5 +25,5 @@ object MarsBlocks : MarsBlockModule("mars_blocks") {
     val GAS_LIQUEFIER = marsBlock("gas_liquefier", Tab.MACHINES) { host.bisquit.space.refining.ProcessingBlock(machine(), host.bisquit.space.refining.RefiningMachines.LIQUEFIER, refinery = false) }
     val METHANE_SYNTHESIZER = marsBlock("methane_synthesizer", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.refining.RefiningMachines.SYNTHESIZER) }
     val ELECTROLYZER = marsBlock("water_electrolyzer", Tab.MACHINES) { host.bisquit.space.machine.MachineBlock(machine(), host.bisquit.space.refining.RefiningMachines.ELECTROLYZER) }
-    val BOSS_SPAWNER = marsBlock("mars_boss_spawner") { host.bisquit.space.dungeon.DungeonSpawnerBlock(host.bisquit.space.dungeon.DungeonTier.MARS) }.dropsNothing()
+    val BOSS_SPAWNER = block("mars_boss_spawner", tab = null) { host.bisquit.space.dungeon.DungeonSpawnerBlock(host.bisquit.space.dungeon.DungeonTier.MARS) }.dropsNothing()
 }

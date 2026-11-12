@@ -1,0 +1,178 @@
+# Weather on every body that has it, Venus ambient lightning, and a lander descent on the Moon with its engine flame.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server time set 6000
+wait 40
+close
+chat clear
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank
+server execute in bisquitspace:mars run spreadplayers 0 0 0 5 false @s
+arrive bisquitspace:mars
+settle 300
+wait 40
+look 30 -5
+shot mars_clear
+storm dust_storm on
+wait 120
+shot mars_storm
+look 210 -5
+wait 5
+shot mars_storm2
+camera back
+wait 5
+shot mars_storm_back
+camera first
+storm dust_storm off
+server execute in bisquitspace:titan run spreadplayers 0 0 0 5 false @s
+arrive bisquitspace:titan
+settle 300
+wait 40
+look 30 -5
+shot titan_clear
+storm acid_rain on
+storm lightning_storm on
+wait 120
+shot titan_storm
+look 210 -5
+wait 5
+shot titan_storm2
+camera back
+wait 5
+shot titan_storm_back
+camera first
+storm acid_rain off
+storm lightning_storm off
+server execute in bisquitspace:venus run spreadplayers 0 0 0 5 false @s
+arrive bisquitspace:venus
+settle 300
+wait 160
+look 30 -5
+shot venus_rain
+bolt
+wait 3
+shot venus_bolt
+wait 6
+shot venus_bolt2
+look 30 -25
+bolt
+wait 4
+shot venus_bolt_up
+look 210 -5
+storm acid_rain off
+wait 200
+shot venus_dry
+server execute in bisquitspace:proxima_b run spreadplayers 0 0 0 5 false @s
+arrive bisquitspace:proxima_b
+settle 300
+wait 40
+look 30 -5
+shot proxima_b_clear
+storm rain on
+storm lightning_storm on
+wait 120
+shot proxima_b_storm
+look 210 -5
+wait 5
+shot proxima_b_storm2
+camera back
+wait 5
+shot proxima_b_storm_back
+camera first
+storm rain off
+storm lightning_storm off
+server execute in bisquitspace:barnarda_c1 run spreadplayers 0 0 0 5 false @s
+arrive bisquitspace:barnarda_c1
+settle 300
+wait 40
+look 30 -5
+shot barnarda_c1_clear
+storm frozen_storm on
+wait 120
+shot barnarda_c1_storm
+look 210 -5
+wait 5
+shot barnarda_c1_storm2
+camera back
+wait 5
+shot barnarda_c1_storm_back
+camera first
+storm frozen_storm off
+server execute in bisquitspace:barnarda_c run spreadplayers 0 0 0 5 false @s
+arrive bisquitspace:barnarda_c
+settle 300
+wait 40
+look 30 -5
+shot barnarda_c_clear
+storm rain on
+storm lightning_storm on
+wait 120
+shot barnarda_c_storm
+look 210 -5
+wait 5
+shot barnarda_c_storm2
+camera back
+wait 5
+shot barnarda_c_storm_back
+camera first
+storm rain off
+storm lightning_storm off
+server execute in bisquitspace:tauceti_f run spreadplayers 0 0 0 5 false @s
+arrive bisquitspace:tauceti_f
+settle 300
+wait 40
+look 30 -5
+shot tauceti_f_clear
+storm rain on
+storm lightning_storm on
+wait 120
+shot tauceti_f_storm
+look 210 -5
+wait 5
+shot tauceti_f_storm2
+camera back
+wait 5
+shot tauceti_f_storm_back
+camera first
+storm rain off
+storm lightning_storm off
+server gamerule doWeatherCycle true
+server execute in bisquitspace:ceres run spreadplayers 0 0 0 5 false @s
+arrive bisquitspace:ceres
+settle 300
+wait 20
+storm meteoric_rain on
+look 30 -30
+wait 200
+shot ceres_meteors
+wait 200
+shot ceres_meteors2
+storm meteoric_rain off
+server gamerule doWeatherCycle false
+server execute in bisquitspace:moon run forceload add -16 -16 15 15
+server execute in bisquitspace:moon run fill -10 150 -10 10 150 10 minecraft:smooth_stone
+server execute in bisquitspace:moon run tp @s 0.5 151 0.5
+arrive bisquitspace:moon
+settle
+wait 20
+server summon bisquitspace:lander 0.5 230 0.5
+wait 2
+server ride @s mount @e[type=bisquitspace:lander,limit=1,sort=nearest]
+camera back
+wait 30
+shot lander_hold
+hold key.jump 400
+wait 40
+shot lander_burn
+wait 30
+shot lander_burn2
+camera first
+wait 10
+shot lander_hud
+camera back
+wait 60
+shot lander_low
+wait 80
+shot lander_down
+quit

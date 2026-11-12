@@ -12,6 +12,7 @@ object ClientWeather {
     private val states = WeakHashMap<Level, WeatherPayload>()
 
     fun register() {
+        AmbientLightning.register()
         NeoForge.EVENT_BUS.addListener { event: LevelTickEvent.Post ->
             if (event.level.isClientSide) states[event.level]?.let { driveWeather(event.level, it.storms) }
         }
