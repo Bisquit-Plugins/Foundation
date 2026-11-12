@@ -65,12 +65,16 @@ fun toggleStorm(state: StormState) = if (state.active) state.copy(remaining = 1)
 
 class WeatherState : SavedData() {
     private val storms = mutableMapOf<WeatherKind, StormState>()
-    val snapshot: Map<WeatherKind, StormState> get() = storms.toMap()
+    private var cachedSnapshot: Map<WeatherKind, StormState>? = null
+    val snapshot: Map<WeatherKind, StormState> get() = cachedSnapshot ?: storms.toMap().also { cachedSnapshot = it }
 
     operator fun get(kind: WeatherKind) = storms[kind]
 
     operator fun set(kind: WeatherKind, state: StormState) {
-        if (storms.put(kind, state) != state) setDirty()
+        if (storms.put(kind, state) != state) {
+            cachedSnapshot = null
+            setDirty()
+        }
     }
 
     fun initialise(description: WeatherDescription, random: RandomSource): StormState = storms[description.kind]
