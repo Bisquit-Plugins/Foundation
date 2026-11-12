@@ -9,7 +9,6 @@ import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
-import net.neoforged.neoforge.client.event.EntityRenderersEvent
 
 object SettlementClient {
     fun register(bus: IEventBus) {

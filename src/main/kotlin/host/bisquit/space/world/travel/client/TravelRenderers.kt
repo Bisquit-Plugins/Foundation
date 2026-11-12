@@ -27,10 +27,12 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /** Draws one of the standalone OBJ models of [TravelModels], tinted by [shade]. */
+@Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
 private fun drawObj(id: ResourceLocation, pose: PoseStack, buffer: VertexConsumer, light: Int, shade: Float = 1f) {
     val minecraft = Minecraft.getInstance()
     val model = minecraft.modelManager.getModel(ModelResourceLocation.standalone(id))
-    minecraft.blockRenderer.modelRenderer.renderModel(pose.last(), buffer, null, model, shade, shade, shade, light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null)
+    minecraft.blockRenderer.modelRenderer.renderModel(pose.last(), buffer, null, model, shade, shade, shade, light, OverlayTexture.NO_OVERLAY,
+        ModelData.EMPTY, null)
 }
 
 /** 1.12's sway of a vehicle that was just hit. */
@@ -152,6 +154,7 @@ internal class ParachestRenderer(context: EntityRendererProvider.Context) : Enti
         shadowRadius = 1f
     }
 
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(chest: Parachest, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
         pose.pushPose()
         pose.translate(-0.5, 0.0, 0.0)

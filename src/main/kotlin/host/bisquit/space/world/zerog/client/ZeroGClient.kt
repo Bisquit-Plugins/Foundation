@@ -65,7 +65,8 @@ internal object ZeroGClient {
      */
     @JvmStatic
     fun pose(model: HumanoidModel<*>, entity: LivingEntity, swing: Float, amount: Float) {
-        if (entity !is Player || entity.onGround() || entity.isPassenger || entity.level().let { it.dimension() == Level.OVERWORLD || it.celestialBody == null }) return
+        if (entity !is Player || entity.onGround() || entity.isPassenger || entity.level().let { it.dimension() == Level.OVERWORLD
+            || it.celestialBody == null }) return
         val stroke = cos(swing * 0.1162f)
         val rightArmWalk = if (model.rightArmPose == HumanoidModel.ArmPose.ITEM) 1f else 2f
         model.rightArm.xRot -= cos(swing * 0.6662f + PI.toFloat()) * rightArmWalk * amount * 0.5f + stroke * 2f * amount
