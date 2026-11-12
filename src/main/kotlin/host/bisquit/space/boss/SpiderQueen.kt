@@ -14,7 +14,6 @@ import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
-import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.attributes.Attributes
@@ -28,6 +27,7 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.Vec3
@@ -45,7 +45,8 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
         private set
     private var rangedCooldown = 0
     private val children = mutableListOf<UUID>()
-    private val loadedChildren = mutableMapOf<UUID, Entity>()
+    private val childPositions = mutableMapOf<UUID, BlockPos>()
+    private val defeatedChildren = mutableSetOf<UUID>()
 
     init { noCulling = true }
 
@@ -99,17 +100,26 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
                         if (child is QueenMinion) child.hanging = true
                         if (server.addFreshEntity(child)) {
                             children += child.uuid
-                            loadedChildren[child.uuid] = child
+                            childPositions[child.uuid] = child.blockPosition()
                         }
                     }
                 }
                 burrowedCount = (burrowedCount + 1).coerceAtMost(20)
             }
         }
-        children.forEach { id -> server.getEntity(id)?.let { loadedChildren[id] = it } }
-        if (children.isNotEmpty() && children.all { loadedChildren[it]?.isAlive == false }) {
+        children.forEach { id ->
+            val child = server.getEntity(id)
+            if (child != null) {
+                childPositions[id] = child.blockPosition()
+                if (!child.isAlive) defeatedChildren.add(id)
+            } else if (childPositions[id]?.let { server.hasChunkAt(it) && server.areEntitiesLoaded(ChunkPos.asLong(it)) } == true) {
+                defeatedChildren.add(id)
+            }
+        }
+        if (children.isNotEmpty() && children.all { it in defeatedChildren }) {
             children.clear()
-            loadedChildren.clear()
+            childPositions.clear()
+            defeatedChildren.clear()
             shouldEvade = false
             burrowedCount = -1
         }
@@ -161,6 +171,9 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
         tag.putBoolean("ShouldEvade", shouldEvade)
         tag.putInt("Burrowed", burrowedCount)
         tag.put("Children", ListTag().also { list -> children.forEach { list.add(NbtUtils.createUUID(it)) } })
+        tag.put("ChildPositions", CompoundTag().apply { childPositions.forEach { (id, pos) -> putLong(id.toString(), pos.asLong()) } })
+        tag.put("DefeatedChildren", ListTag().also { list -> defeatedChildren.forEach { list.add(NbtUtils.createUUID(it)) } })
+        tag.putInt("RangedCooldown", rangedCooldown)
     }
 
     override fun readAdditionalSaveData(tag: CompoundTag) {
@@ -168,8 +181,13 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
         shouldEvade = tag.getBoolean("ShouldEvade")
         burrowedCount = if (tag.contains("Burrowed")) tag.getInt("Burrowed") else -1
         children.clear()
-        loadedChildren.clear()
+        childPositions.clear()
+        defeatedChildren.clear()
         tag.getList("Children", 11).forEach { children += NbtUtils.loadUUID(it) }
+        val positions = tag.getCompound("ChildPositions")
+        children.forEach { id -> if (positions.contains(id.toString())) childPositions[id] = BlockPos.of(positions.getLong(id.toString())) }
+        tag.getList("DefeatedChildren", 11).forEach { defeatedChildren += NbtUtils.loadUUID(it) }
+        rangedCooldown = tag.getInt("RangedCooldown")
     }
 
     companion object {

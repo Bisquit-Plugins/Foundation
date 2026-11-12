@@ -5,6 +5,9 @@ import host.bisquit.space.player.PlayerFeature
 import host.bisquit.space.player.PlayerGear
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.ListTag
+import net.minecraft.nbt.StringTag
+import net.minecraft.nbt.Tag
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.saveddata.SavedData
@@ -36,11 +39,15 @@ internal class GearSaves : SavedData() {
 
     override fun save(tag: CompoundTag, provider: HolderLookup.Provider) = tag.apply {
         inventories.forEach { (name, inventory) -> put(name, inventory) }
+        put("Held", ListTag().apply { held.sorted().forEach { add(StringTag.valueOf(it)) } })
     }
 
     companion object {
-        private val factory = Factory(::GearSaves, { tag, _ ->
-            GearSaves().apply { tag.allKeys.forEach { inventories[it] = tag.getCompound(it) } }
+        internal val factory = Factory(::GearSaves, { tag, _ ->
+            GearSaves().apply {
+                tag.allKeys.filter { tag.contains(it, Tag.TAG_COMPOUND.toInt()) }.forEach { inventories[it] = tag.getCompound(it) }
+                tag.getList("Held", Tag.TAG_STRING.toInt()).forEach { held.add(it.asString) }
+            }
         })
 
         fun of(server: MinecraftServer): GearSaves = server.overworld().dataStorage.computeIfAbsent(factory, "bisquitspace_gear_saves")
