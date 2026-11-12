@@ -156,7 +156,7 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
                 }
             }
             return FluidNetwork(found.toList()).also { network ->
-                if (!fluid.isEmpty) network.store(fluid.copyWithAmount(found.sumOf { it.buffer.amount }))
+                if (!fluid.isEmpty) network.store(fluid.copyWithAmount(minOf(found.sumOf { it.buffer.amount }, network.capacity)))
                 found.forEach { it.cachedNetwork = network }
             }
         }
