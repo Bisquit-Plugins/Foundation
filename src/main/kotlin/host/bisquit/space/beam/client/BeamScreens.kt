@@ -124,8 +124,10 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
         }
         when (page) {
             Page.MAIN -> {
-                addRenderableWidget(GcCheckbox(leftPos + 7, topPos + 26, beamText("blacklist_mode"), 0x4B4B4B, { machine.blacklistMode }) { send(BeamAction.LIST_MODE) })
-                addRenderableWidget(GcCheckbox(leftPos + 7, topPos + 40, beamText("target_meteors"), 0x4B4B4B, { machine.targetMeteors }) { send(BeamAction.METEORS) })
+                addRenderableWidget(GcCheckbox(leftPos + 7, topPos + 26, beamText("blacklist_mode"), 0x4B4B4B,
+                    { machine.blacklistMode }) { send(BeamAction.LIST_MODE) })
+                addRenderableWidget(GcCheckbox(leftPos + 7, topPos + 40, beamText("target_meteors"), 0x4B4B4B,
+                    { machine.targetMeteors }) { send(BeamAction.METEORS) })
                 button(47, 55, 82, { beamText(if (machine.blacklistMode) "edit_blacklist" else "edit_whitelist") }) { show(Page.PLAYERS) }
                 button(47, 78, 82, { beamText("edit_priority") }) { show(Page.PRIORITIES) }
             }
@@ -151,7 +153,8 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
         }
         if (page != Page.MAIN) {
             button(-100, 28, 96, { beamText("ignore_team").copy().append(if (machine.ignoreTeam) " [x]" else " [ ]") }) { send(BeamAction.TEAM) }
-            button(-100, 50, 96, { beamText("power_side").copy().append(": ").append(beamText("side.${machine.energyInput.name.lowercase()}")) }) { send(BeamAction.POWER_SIDE) }
+            button(-100, 50, 96,
+                { beamText("power_side").copy().append(": ").append(beamText("side.${machine.energyInput.name.lowercase()}")) }) { send(BeamAction.POWER_SIDE) }
         }
     }
 
