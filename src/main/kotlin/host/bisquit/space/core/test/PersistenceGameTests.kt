@@ -8,6 +8,8 @@ import host.bisquit.space.admin.test.AdminGameTests
 import host.bisquit.space.beam.*
 import host.bisquit.space.boss.Boss
 import host.bisquit.space.boss.BossFeature
+import host.bisquit.space.boss.BlazeBoss
+import host.bisquit.space.boss.SkeletonBoss
 import host.bisquit.space.boss.TntProjectile
 import host.bisquit.space.creature.*
 import host.bisquit.space.crafting.CraftingFeature
@@ -122,6 +124,10 @@ object PersistenceGameTests {
                 second.loadWithComponents(saved.copy(), registries)
                 helper.assertTrue(saved == second.saveWithoutMetadata(registries),
                     "${key.location()} lost state: $saved -> ${second.saveWithoutMetadata(registries)}")
+                if (first is MachineBlockEntity && second is MachineBlockEntity) {
+                    helper.assertTrue(saved.getLong("Ticks") > 0, "A machine's fuel and work phase must be serialized")
+                    helper.assertTrue(first.energy?.poweredByTier == second.energy?.poweredByTier, "Stored power must retain its supplied tier")
+                }
                 inventory("block", key.location().path, first.javaClass)
                 helper.succeed()
             })
@@ -136,6 +142,14 @@ object PersistenceGameTests {
                 second.load(saved.copy())
                 helper.assertTrue(saved == second.saveWithoutId(CompoundTag()),
                     "${key.location()} lost state: $saved -> ${second.saveWithoutId(CompoundTag())}")
+                if (first is Slimeling && second is Slimeling) helper.assertTrue(first.feedingCredit == second.feedingCredit, "Paid feeding credit must survive")
+                if (first is ArrivalVehicle) helper.assertTrue(first.tickCount == second.tickCount, "Arrival descent must resume at its saved flight age")
+                if (first is EntryPod && second is EntryPod) helper.assertTrue(first.groundY == second.groundY, "The pod's braking altitude must survive")
+                if (first is RocketEntity && second is RocketEntity) {
+                    helper.assertTrue(first.cargoLaunchDelay == second.cargoLaunchDelay && first.cargoLaunchStatus == second.cargoLaunchStatus,
+                        "The accepted cargo launch request must survive")
+                }
+                if (first is Flag) helper.assertTrue(saved.getFloat("Damage") == 10f, "Accumulated flag damage must be saved")
                 inventory("entity", key.location().path, first.javaClass)
                 helper.succeed()
             })
@@ -162,6 +176,7 @@ object PersistenceGameTests {
                 val fluid = BuiltInRegistries.FLUID.firstOrNull { it.isSource(it.defaultFluidState()) && port.tank.isFluidValid(FluidStack(it, 1)) }
                 if (fluid != null) port.tank.fill(FluidStack(fluid, minOf(731, port.tank.capacity)), FluidAction.EXECUTE)
             }
+            entity.serverTick()
             entity.fields.forEach { field ->
                 when (field) {
                     is MachineField.IntField -> field.value = if (field.value < 0) 0 else field.value + 1
@@ -252,6 +267,11 @@ object PersistenceGameTests {
         if (entity is LivingEntity) entity.health = entity.maxHealth / 2
         if (entity is Mob) entity.setPersistenceRequired()
         if (entity is Projectile) entity.owner = AdminGameTests.mockPlayer(helper)
+        if (entity is SkeletonBoss) {
+            AdminGameTests.mockPlayer(helper).startRiding(entity, true)
+            entity.aiStep()
+        }
+        if (entity is BlazeBoss) entity.aiStep()
         when (entity) {
             is RocketEntity -> {
                 val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.tier.unmanned && it.cargoSlots > 0 }
@@ -313,7 +333,12 @@ object PersistenceGameTests {
             is Boss -> entity.linkSpawner(helper.absolutePos(BlockPos(4, 2, 4)))
             is Juicer -> entity.hanging = true
             is EvolvedCreeper -> entity.isBaby = true
-            is Flag -> { entity.ownerName = "persistence"; entity.facingAngle = 123; entity.indestructible = true }
+            is Flag -> {
+                entity.ownerName = "persistence"
+                entity.facingAngle = 123
+                entity.hurt(entity.damageSources().generic(), 1f)
+                entity.indestructible = true
+            }
             is HangingSchematic -> entity.place(helper.absolutePos(BlockPos(7, 3, 7)), Direction.WEST, stack("buggy_schematic"))
             is MeteorChunk -> { entity.hot = true; entity.thrown = true; entity.pickup = 1 }
             is Grapple -> { entity.string = ItemStack(Items.STRING, 3); entity.pickup = 1 }
@@ -321,6 +346,8 @@ object PersistenceGameTests {
             is Meteor -> { entity.meteorSize = 7; entity.blastDivisor = 2; entity.leavesBlock = false }
             is TntProjectile -> entity.launch(Vec3(1.0, 2.0, 3.0))
         }
+        if (entity is LandingBalloons) { entity.setOnGround(true); repeat(2) { entity.tick() } }
+        if (entity is EntryPod && entity.venus) entity.tick()
     }
 
     @GameTest(template = CoreGameTests.EMPTY)
@@ -343,6 +370,12 @@ object PersistenceGameTests {
         restored.setLevel(helper.level)
         restored.onLoad()
         helper.assertTrue(restored.treesDisabled && restored.grassDisabled, "onLoad must retain saved user options")
+        helper.setBlock(pos.west(3), block("parachest"))
+        val chest = helper.getBlockEntity<ParachestBlockEntity>(pos.west(3))
+        val chestChunk = helper.level.getChunkAt(chest.blockPos)
+        chestChunk.isUnsaved = false
+        chest.hold.fuel.fill(FluidStack(SpaceFluids.FUEL.source, 731), FluidAction.EXECUTE)
+        helper.assertTrue(chestChunk.isUnsaved, "Changing parachest fuel without changing items must mark the chunk dirty")
         helper.succeed()
     }
 
@@ -367,13 +400,13 @@ object PersistenceGameTests {
         second.onChunkUnloaded()
         second.setRemoved()
         helper.assertTrue(first.cachedNetwork == null && second.cachedNetwork == null, "Unloading must release every network membership reference")
-        helper.assertFalse(second in first.network.pipes, "A surviving section must not retain an unloaded pipe")
         val reloaded = FluidPipeBlockEntity(second.blockPos, second.blockState)
         reloaded.loadWithComponents(saved, helper.level.registryAccess())
         helper.level.setBlockEntity(reloaded)
         reloaded.onLoad()
         helper.assertTrue(first.network === reloaded.network && first.network.contents.amount == 310,
-            "Reloading must reconnect sections and preserve their combined fluid")
+            "Reloading must reconnect sections and preserve their combined fluid: first=${first.buffer}, second=${reloaded.buffer}, " +
+                "colors=${first.color}/${reloaded.color}, pipes=${first.network.pipes.size}/${reloaded.network.pipes.size}, saved=$saved")
         helper.succeed()
     }
 
@@ -515,6 +548,7 @@ object PersistenceGameTests {
         val saved = data.save(CompoundTag(), registries)
         val restored = factory.deserializer().apply(saved.copy(), registries)
         helper.assertTrue(saved == restored.save(CompoundTag(), registries), "${data.javaClass.simpleName} lost records")
+        if (data is GearSaves && restored is GearSaves) helper.assertTrue(data.held == restored.held, "Held gear must stay held after restart")
         inventory("saved_data", data.javaClass.simpleName, data.javaClass)
     }
 

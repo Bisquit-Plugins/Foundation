@@ -107,6 +107,16 @@ class TntProjectile(type: EntityType<out TntProjectile>, level: Level) : Firebal
 class WebShot(type: EntityType<out WebShot>, level: Level) : Projectile(type, level) {
     override fun defineSynchedData(builder: SynchedEntityData.Builder) {}
 
+    override fun addAdditionalSaveData(tag: CompoundTag) {
+        super.addAdditionalSaveData(tag)
+        tag.putInt("Age", tickCount)
+    }
+
+    override fun readAdditionalSaveData(tag: CompoundTag) {
+        super.readAdditionalSaveData(tag)
+        tickCount = tag.getInt("Age")
+    }
+
     override fun tick() {
         super.tick()
         val result = ProjectileUtil.getHitResultOnMoveVector(this, ::canHitEntity)

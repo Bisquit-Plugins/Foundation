@@ -6,6 +6,7 @@ import host.bisquit.space.fluid.tank.TankSpills
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.level.block.entity.BlockEntityType
+import net.minecraft.world.level.Level
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
@@ -33,7 +34,7 @@ object FluidPipes {
         TankSpills.register()
         NeoForge.EVENT_BUS.addListener { event: LevelTickEvent.Post -> if (!event.level.isClientSide) FluidNetwork.tickEnd(event.level) }
         NeoForge.EVENT_BUS.addListener { event: LevelEvent.Unload ->
-            (event.level as? net.minecraft.world.level.Level)?.let(FluidNetwork::clear)
+            (event.level as? Level)?.let(FluidNetwork::clear)
         }
     }
 

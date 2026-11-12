@@ -123,6 +123,7 @@ abstract class EmbeddedProjectile(type: EntityType<out EmbeddedProjectile>, leve
         hitState?.let { tag.put("HitState", NbtUtils.writeBlockState(it)) }
         tag.putBoolean("Stuck", stuck)
         tag.putInt("GroundTicks", groundTicks)
+        tag.putInt("AirTicks", airTicks)
         tag.putInt("Pickup", pickup)
         tag.putInt("Shake", shake)
     }
@@ -134,6 +135,7 @@ abstract class EmbeddedProjectile(type: EntityType<out EmbeddedProjectile>, leve
             tag.getCompound("HitState")) else null
         entityData.set(STUCK, tag.getBoolean("Stuck"))
         groundTicks = tag.getInt("GroundTicks")
+        airTicks = tag.getInt("AirTicks")
         pickup = tag.getInt("Pickup")
         shake = tag.getInt("Shake")
     }
