@@ -2,7 +2,6 @@ package host.bisquit.space.crafting.client
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.crafting.SchematicPages
-import host.bisquit.space.crafting.UnlockedSchematics
 import host.bisquit.space.crafting.WorkbenchMenu
 import host.bisquit.space.machine.client.guiTexture
 import host.bisquit.space.machine.gui
