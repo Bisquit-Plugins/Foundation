@@ -11,6 +11,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 
 object OxygenClient {
     fun register(bus: IEventBus) {
+        LeakTrace.register()
         bus.addListener { event: RegisterMenuScreensEvent ->
             event.register(OxygenMachines.COLLECTOR_MENU.get(), ::CollectorScreen)
             event.register(OxygenMachines.PROCESSOR_MENU.get(), ::ProcessorScreen)

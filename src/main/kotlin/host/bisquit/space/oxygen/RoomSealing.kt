@@ -14,6 +14,7 @@ import java.util.WeakHashMap
 internal class SealedRoom {
     val members = linkedSetOf<OxygenSealer>()
     var cells = setOf<BlockPos>()
+    var sealedCells = setOf<BlockPos>()
     var observed = setOf<BlockPos>()
     var sealed = false
     var retired = false
@@ -94,6 +95,7 @@ object RoomSealing {
 
     fun tick(level: ServerLevel) {
         val state = levels[level] ?: return
+        if (level.gameTime % 20L == 0L) OxygenNetwork.sendTraces(level, state.sealers)
         for (edge in state.edges) {
             val affected = state.index[edge].orEmpty()
             state.dirty.addAll(affected)
@@ -158,13 +160,15 @@ object RoomSealing {
         try { level.setBlock(pos, next, 2) } finally { state.changing = false }
     }
 
-    private class Scan(val level: ServerLevel, val state: Rooms, val room: SealedRoom, head: OxygenSealer) : SealWork {
+    private class Scan(val level: ServerLevel, val state: Rooms, val room: SealedRoom, val head: OxygenSealer) : SealWork {
         override var cancelled = false
         private val members = linkedSetOf(head)
         private val visited = linkedSetOf<BlockPos>()
         private val checked = hashSetOf<BlockPos>()
         private val observed = linkedMapOf<BlockPos, BlockState>()
         private val queue = ArrayDeque<BlockPos>()
+        private val parents = mutableMapOf<BlockPos, BlockPos>()
+        private var leak: BlockPos? = null
         private var remaining = OxygenSealer.BLOCK_BUDGET
         private var current: BlockPos? = null
         private var side = 0
@@ -173,6 +177,7 @@ object RoomSealing {
 
         init {
             val vent = head.blockPos.above()
+            parents[vent] = head.blockPos
             visited.add(vent)
             checked.add(vent)
             observed[vent] = level.getBlockState(vent)
@@ -205,6 +210,8 @@ object RoomSealing {
             if (next in checked) return false
             if (level.isOutsideBuildHeight(next) || next.x !in -30000000 until 30000000 || next.z !in -30000000 until 30000000) {
                 failed = true
+                parents[next] = pos
+                leak = next
                 return false
             }
             if (!level.hasChunkAt(next)) {
@@ -216,7 +223,11 @@ object RoomSealing {
             val sealer = level.getBlockEntity(next) as? OxygenSealer
             val pass = !SealableBlocks.seals(level, next, direction.opposite)
             if (remaining <= 0) {
-                if (pass) failed = true else checked.add(next)
+                if (pass) {
+                    failed = true
+                    parents[next] = pos
+                    leak = next
+                } else checked.add(next)
                 return false
             }
             remaining--
@@ -234,6 +245,7 @@ object RoomSealing {
             }
             checked.add(next)
             visited.add(next)
+            parents[next] = pos
             queue.add(next)
             return false
         }
@@ -258,6 +270,10 @@ object RoomSealing {
             room.members.forEach { it.room = room }
             index(state, room)
             val sealed = !failed && room.members.any { it.available }
+            room.members.forEach { sealer ->
+                sealer.leakTrace = if (sealed) emptyList() else leak?.let { routeTo(it, sealer) } ?: emptyList()
+            }
+            if (sealed) room.sealedCells = room.cells
             val changes = previousCells + room.cells
             val replacement = Replace(level, state, room, changes, sealed, members.any { it.available && it.thermal })
             room.job = replacement
@@ -270,6 +286,19 @@ object RoomSealing {
                 state.rooms.add(separate)
                 state.dirty.add(separate)
             }
+        }
+
+        private fun routeTo(end: BlockPos, sealer: OxygenSealer): List<BlockPos> {
+            val spine = generateSequence(end) { parents[it] }.toList().asReversed()
+            val route = if (sealer === head) spine else {
+                val toHead = generateSequence(sealer.blockPos.above()) { parents[it] }.toList()
+                val junction = toHead.indexOfFirst { it in spine }
+                if (junction < 0) return emptyList()
+                listOf(sealer.blockPos) + toHead.take(junction) + spine.drop(spine.indexOf(toHead[junction]))
+            }
+            val opening = route.indexOfFirst { it != sealer.blockPos && it !in room.sealedCells }
+            val visible = if (room.sealedCells.isNotEmpty() && opening >= 0) route.take(opening + 1) else route
+            return visible.take(OxygenNetwork.MAX_ROUTE)
         }
     }
 
@@ -311,6 +340,7 @@ object RoomSealing {
             room.job = null
             room.members.forEach {
                 it.sealed = sealed
+                if (sealed) it.leakTrace = emptyList()
                 it.checking = false
                 it.roomSize = room.cells.size
                 it.cooldown = 75 + state.sealers.size

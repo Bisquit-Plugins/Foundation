@@ -23,6 +23,7 @@ object OxygenFeature : Feature {
         SealableBlocks.registerTags()
         modBus.addListener { event: RegisterCapabilitiesEvent -> OxygenMachines.registerCapabilities(event) }
         modBus.addListener(OxygenControl::register)
+        modBus.addListener(OxygenNetwork::register)
         Breathability.register { level, pos -> if (OxygenBubbles.contains(level, pos)) Air.BREATHABLE else Air.NONE }
         Breathability.register(RoomSealing::airAt)
         NeoForge.EVENT_BUS.addListener { event: LevelTickEvent.Post ->

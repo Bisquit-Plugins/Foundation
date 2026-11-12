@@ -1,6 +1,7 @@
 package host.bisquit.space.fixture
 
 import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.fluid.SpaceFluids
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.sounds.SoundEvent
@@ -8,10 +9,8 @@ import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.RandomSource
 import net.minecraft.util.StringRepresentable
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.*
 import net.minecraft.world.level.block.*
@@ -21,18 +20,28 @@ import net.minecraft.world.level.block.state.properties.EnumProperty
 import net.minecraft.world.level.block.state.properties.IntegerProperty
 import net.minecraft.world.level.material.*
 import net.minecraft.world.phys.shapes.CollisionContext
-import net.minecraft.world.phys.shapes.EntityCollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import java.util.Optional
 
 enum class GratingLiquid : StringRepresentable {
-    EMPTY, WATER, LAVA;
+    EMPTY, WATER, LAVA, OIL, FUEL, BACTERIAL_SLUDGE, SULPHURIC_ACID, LIQUID_ETHANE_METHANE, HELIUM_HYDROGEN;
     override fun getSerializedName() = name.lowercase()
-    val fluid: FlowingFluid get() = if (this == LAVA) Fluids.LAVA else Fluids.WATER
+    private val entry get() = SpaceFluids.all.firstOrNull { it.id == serializedName }
+    val fluid: FlowingFluid get() = when (this) {
+        EMPTY, WATER -> Fluids.WATER
+        LAVA -> Fluids.LAVA
+        else -> requireNotNull(entry).source.get()
+    }
+    val light get() = if (this == LAVA) 15 else entry?.blockLight ?: 0
+    fun dropOff(level: Level) = if (this == LAVA && !level.dimensionType().ultraWarm()) 2 else entry?.dropOff ?: 1
+
+    companion object {
+        fun of(fluid: Fluid) = entries.firstOrNull { it != EMPTY && it.fluid.isSame(fluid) } ?: EMPTY
+    }
 }
 
 /** A porous floor whose contained fluid retains its flowing level. */
-class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pushReaction(PushReaction.BLOCK).lightLevel { if (it.getValue(LIQUID) == GratingLiquid.LAVA) 15 else 0 }), LiquidBlockContainer, BucketPickup {
+class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pushReaction(PushReaction.BLOCK).lightLevel { it.getValue(LIQUID).light }), LiquidBlockContainer, BucketPickup {
     init { registerDefaultState(stateDefinition.any().setValue(LIQUID, GratingLiquid.EMPTY).setValue(LEVEL, 0)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(LIQUID, LEVEL) }
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(0.0, 14.0, 0.0, 16.0, 16.0, 16.0)
@@ -48,7 +57,7 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
     }
 
     private fun contained(state: BlockState, fluid: FluidState): BlockState {
-        val liquid = when { fluid.type.isSame(Fluids.WATER) -> GratingLiquid.WATER; fluid.type.isSame(Fluids.LAVA) -> GratingLiquid.LAVA; else -> GratingLiquid.EMPTY }
+        val liquid = GratingLiquid.of(fluid.type)
         return state.setValue(LIQUID, liquid).setValue(LEVEL, if (liquid == GratingLiquid.EMPTY || fluid.isSource) 0 else if (fluid.getValue(FlowingFluid.FALLING)) 8 else 8 - fluid.amount)
     }
 
@@ -60,7 +69,7 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
     }
 
     override fun canPlaceLiquid(player: Player?, level: BlockGetter, pos: BlockPos, state: BlockState, fluid: Fluid) =
-        AdminConfig.allowLiquidGratings.get() && (fluid.isSame(Fluids.WATER) || fluid.isSame(Fluids.LAVA)) && (state.getValue(LIQUID) == GratingLiquid.EMPTY || !state.fluidState.isSource && state.fluidState.type.isSame(fluid))
+        AdminConfig.allowLiquidGratings.get() && GratingLiquid.of(fluid) != GratingLiquid.EMPTY && (state.getValue(LIQUID) == GratingLiquid.EMPTY || !state.fluidState.isSource && state.fluidState.type.isSame(fluid))
 
     override fun placeLiquid(level: LevelAccessor, pos: BlockPos, state: BlockState, fluid: FluidState): Boolean {
         if (!canPlaceLiquid(null, level, pos, state, fluid.type)) return false
@@ -73,8 +82,10 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
 
     override fun pickupBlock(player: Player?, level: LevelAccessor, pos: BlockPos, state: BlockState): ItemStack {
         if (state.getValue(LIQUID) == GratingLiquid.EMPTY || !state.fluidState.isSource) return ItemStack.EMPTY
+        val bucket = state.getValue(LIQUID).fluid.bucket
+        if (bucket == net.minecraft.world.item.Items.AIR) return ItemStack.EMPTY
         level.setBlock(pos, defaultBlockState(), UPDATE_ALL)
-        return ItemStack(if (state.getValue(LIQUID) == GratingLiquid.LAVA) Items.LAVA_BUCKET else Items.WATER_BUCKET)
+        return ItemStack(bucket)
     }
     override fun getPickupSound(): Optional<SoundEvent> = Optional.of(SoundEvents.BUCKET_FILL)
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) { schedule(state, level, pos) }
@@ -88,12 +99,14 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
     }
 
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
+        if (!AdminConfig.allowLiquidGratings.get()) return
         if (state.getValue(LIQUID) == GratingLiquid.EMPTY) {
             val above = level.getFluidState(pos.above())
             val neighbors = Direction.Plane.HORIZONTAL.map { level.getFluidState(pos.relative(it)) }
-            val incoming = (listOf(above) + neighbors).firstOrNull { !it.isEmpty && (it.type.isSame(Fluids.WATER) || it.type.isSame(Fluids.LAVA)) } ?: return
-            val fluid = if (incoming.type.isSame(Fluids.LAVA)) Fluids.LAVA else Fluids.WATER
-            val drop = if (fluid == Fluids.LAVA && !level.dimensionType().ultraWarm()) 2 else 1
+            val incoming = (listOf(above) + neighbors).firstOrNull { !it.isEmpty && GratingLiquid.of(it.type) != GratingLiquid.EMPTY } ?: return
+            val liquid = GratingLiquid.of(incoming.type)
+            val fluid = liquid.fluid
+            val drop = liquid.dropOff(level)
             val amount = (neighbors.filter { it.type.isSame(fluid) }.maxOfOrNull { it.amount } ?: 0) - drop
             if (above.type.isSame(fluid)) placeLiquid(level, pos, state, fluid.getFlowing(8, true))
             else if (amount > 0) placeLiquid(level, pos, state, fluid.getFlowing(amount, false))
@@ -101,7 +114,7 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
         }
         var current = state
         val fluid = state.getValue(LIQUID).fluid
-        val drop = if (fluid == Fluids.LAVA && !level.dimensionType().ultraWarm()) 2 else 1
+        val drop = state.getValue(LIQUID).dropOff(level)
         if (!state.fluidState.isSource) {
             val above = level.getFluidState(pos.above())
             val neighbors = Direction.Plane.HORIZONTAL.map { level.getFluidState(pos.relative(it)) }.filter { it.type.isSame(fluid) }
