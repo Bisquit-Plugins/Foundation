@@ -46,8 +46,17 @@ class SmallAsteroid(type: EntityType<out SmallAsteroid>, level: Level) : Entity(
         move(MoverType.SELF, deltaMovement)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {}
-    override fun addAdditionalSaveData(tag: CompoundTag) {}
+    override fun readAdditionalSaveData(tag: CompoundTag) {
+        spinPitch = tag.getFloat("SpinPitch")
+        spinYaw = tag.getFloat("SpinYaw")
+        tickCount = tag.getInt("Age")
+    }
+
+    override fun addAdditionalSaveData(tag: CompoundTag) {
+        tag.putFloat("SpinPitch", spinPitch)
+        tag.putFloat("SpinYaw", spinYaw)
+        tag.putInt("Age", tickCount)
+    }
     override fun broadcastToPlayer(player: ServerPlayer) =
         super.broadcastToPlayer(player) && player.position().subtract(position()).horizontalDistanceSqr() <= 150.0 * 150
 

@@ -66,8 +66,8 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
     private var jumpCooldown = random.nextInt(200) + 50
 
     override var hanging: Boolean
-        get() = entityData.get(FALLING)
-        set(value) { entityData.set(FALLING, value) }
+        get() = entityData.get(HANGING)
+        set(value) { entityData.set(HANGING, value) }
     var falling: Boolean
         get() = entityData.get(FALLING)
         private set(value) { entityData.set(FALLING, value) }

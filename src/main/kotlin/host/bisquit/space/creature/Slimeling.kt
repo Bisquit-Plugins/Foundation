@@ -239,6 +239,7 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
         tag.putString("FavoriteFood", BuiltInRegistries.ITEM.getKey(favoriteFood).toString())
         tag.putString("OwnerName", ownerName)
         tag.put("Cargo", cargo.save(registryAccess()))
+        tag.putInt("FeedingCredit", feedingCredit)
     }
 
     override fun readAdditionalSaveData(tag: CompoundTag) {
@@ -253,6 +254,7 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
         }
         ownerName = tag.getString("OwnerName")
         cargo.load(tag.getList("Cargo", 10), registryAccess())
+        feedingCredit = tag.getInt("FeedingCredit")
         updateAttributes()
     }
 

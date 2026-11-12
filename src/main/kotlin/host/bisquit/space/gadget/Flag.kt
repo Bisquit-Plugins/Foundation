@@ -82,6 +82,7 @@ class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
         tag.putInt("Angle", facingAngle)
         tag.putBoolean("Indestructible", indestructible)
         tag.put("Design", entityData.get(DESIGN))
+        tag.putFloat("Damage", entityData.get(DAMAGE))
     }
 
     override fun readAdditionalSaveData(tag: CompoundTag) {
@@ -89,6 +90,7 @@ class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
         facingAngle = tag.getInt("Angle")
         indestructible = tag.getBoolean("Indestructible")
         design = FlagDesign.load(tag.getCompound("Design"))
+        entityData.set(DAMAGE, tag.getFloat("Damage"))
     }
 
     companion object {
