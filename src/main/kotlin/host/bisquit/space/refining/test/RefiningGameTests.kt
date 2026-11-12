@@ -36,6 +36,34 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object RefiningGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun loaderWaitsForScanAndChargesForPreviousLoad(helper: GameTestHelper) {
+        val center = BlockPos(7, 2, 7)
+        PadKind.STANDARD.area(center).forEach { helper.setBlock(it, PadKind.STANDARD.single) }
+        val rocket = requireNotNull(RocketFeature.rocket.get().create(helper.level))
+        val absolute = helper.absolutePos(center)
+        rocket.setPos(absolute.x + .5, absolute.y + .2, absolute.z + .5)
+        helper.level.addFreshEntity(rocket)
+        helper.setBlock(center.east(2), CoreMachines.FUEL_LOADER.get())
+        val loader = helper.getBlockEntity<FuelLoader>(center.east(2))
+        loader.energy.stored = loader.energy.capacity
+        loader.fluidTank.fill(FluidStack(SpaceFluids.FUEL.source, 1000), FluidAction.EXECUTE)
+        repeat(99) { loader.serverTick() }
+        helper.assertTrue(rocket.fuelTank.isEmpty, "A newly placed loader must wait for its hundredth tick scan")
+        loader.serverTick()
+        helper.assertTrue(rocket.fuelTank.fluidAmount == 2 && loader.loadedFuel, "The scan must attach and load the receiver")
+        rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, rocket.fuelTank.capacity), FluidAction.EXECUTE)
+        val before = loader.energy.stored
+        loader.serverTick()
+        helper.assertTrue(before - loader.energy.stored == loader.energyUsage && !loader.loadedFuel,
+            "A now-full receiver must still charge for the previous successful load")
+        val stopped = loader.energy.stored
+        loader.serverTick()
+        helper.assertTrue(loader.energy.stored == stopped, "An unsuccessful previous load must not draw normal power")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun refineryCombinesOilAliases(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
         helper.setBlock(pos, CoreMachines.REFINERY.get())
