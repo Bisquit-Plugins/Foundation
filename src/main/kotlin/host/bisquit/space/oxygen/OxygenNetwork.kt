@@ -6,10 +6,14 @@ import net.minecraft.core.BlockPos
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.entity.EquipmentSlot
 import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
+import java.util.WeakHashMap
 
 data class LeakTracePayload(val sealer: BlockPos, val route: List<BlockPos>) : CustomPacketPayload {
     override fun type() = TYPE
@@ -38,6 +42,7 @@ object OxygenNetwork {
     const val TRACE_RANGE = 96.0
     const val MAX_ROUTE = 90
     var receiveTrace: (LeakTracePayload) -> Unit = {}
+    private val emptyTraces = WeakHashMap<ServerPlayer, Pair<ResourceLocation, LeakTracePayload>>()
 
     fun register(event: RegisterPayloadHandlersEvent) {
         event.registrar("1").playToClient(LeakTracePayload.TYPE, LeakTracePayload.CODEC) { payload, _ -> receiveTrace(payload) }
@@ -48,7 +53,14 @@ object OxygenNetwork {
             if (player.getItemBySlot(EquipmentSlot.HEAD).item !is SensorGlassesItem) continue
             val nearest = sealers.asSequence().filter { !it.isRemoved && it.blockPos.distToCenterSqr(player.position()) < TRACE_RANGE * TRACE_RANGE }
                 .minByOrNull { it.blockPos.distToCenterSqr(player.position()) } ?: continue
-            PacketDistributor.sendToPlayer(player, LeakTracePayload(nearest.blockPos, if (nearest.sealed) emptyList() else nearest.leakTrace.take(MAX_ROUTE)))
+            if (player !in level.chunkSource.chunkMap.getPlayers(ChunkPos(nearest.blockPos), false)) continue
+            val payload = LeakTracePayload(nearest.blockPos, if (nearest.sealed) emptyList() else nearest.leakTrace.take(MAX_ROUTE))
+            if (payload.route.isEmpty()) {
+                val snapshot = level.dimension().location() to payload
+                if (emptyTraces[player] == snapshot) continue
+                emptyTraces[player] = snapshot
+            } else emptyTraces.remove(player)
+            PacketDistributor.sendToPlayer(player, payload)
         }
     }
 }

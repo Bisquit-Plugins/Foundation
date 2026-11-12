@@ -26,7 +26,7 @@ internal class TelepadParticle(level: ClientLevel, position: Vec3, motion: Vec3,
         val progress = minOf(1f, pad.teleportTime.toFloat() / Telepad.DELAY)
         when {
             sending && pad.targetStatus != TelepadStatus.VALID.ordinal || !sending && !pad.addressValid -> setColor(f, f * 0.3f, f * 0.3f)
-            pad.energy.stored < Telepad.COST -> setColor(f, f * 0.6f, f * 0.3f)
+            !pad.hasTeleportEnergy -> setColor(f, f * 0.6f, f * 0.3f)
             else -> setColor(f * 0.3f, f * (0.3f + progress * 0.7f), f * (1f - progress * 0.7f))
         }
         super.tick()

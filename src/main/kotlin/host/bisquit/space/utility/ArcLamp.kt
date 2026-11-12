@@ -158,6 +158,8 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
         setChanged()
     }
 
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putInt("Rotation", rotation) }
+
     override fun broken() { level?.let(lights::clear) }
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.saveAdditional(tag, registries)

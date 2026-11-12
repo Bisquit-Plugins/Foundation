@@ -207,8 +207,6 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
         tag.getLongArray("Seals").forEach { seals.add(BlockPos.of(it)) }
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
 
     companion object {
         val DISTANCES = listOf(1.0, 2.0, 5.0, 10.0)

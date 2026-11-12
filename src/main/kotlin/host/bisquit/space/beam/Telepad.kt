@@ -49,6 +49,8 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
         private set
     var owner: UUID? = null
     private var registeredAddress = -1
+    var hasTeleportEnergy = false
+        private set
 
     fun canConfigure(player: Player) = owner == null || owner == player.uuid
 
@@ -153,7 +155,16 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
         owner = if (tag.hasUUID("Owner")) tag.getUUID("Owner") else null
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        putBoolean("addressValid", addressValid)
+        putInt("targetStatus", targetStatus)
+        putInt("teleportTime", teleportTime)
+        putBoolean("HasTeleportEnergy", energy.stored >= COST)
+    }
+    override fun handleUpdateTag(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.handleUpdateTag(tag, registries)
+        if (tag.contains("HasTeleportEnergy")) hasTeleportEnergy = tag.getBoolean("HasTeleportEnergy")
+    }
     override fun getUpdatePacket() = updatePacketIfChanged()
 
     companion object {

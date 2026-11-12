@@ -1,6 +1,7 @@
 package host.bisquit.space.display
 
 import host.bisquit.space.display.client.DisplayClient
+import host.bisquit.space.machine.renderUpdatePacket
 import host.bisquit.space.utility.TelemetryBlockEntity
 import host.bisquit.space.utility.TelemetryData
 import net.minecraft.core.BlockPos
@@ -218,8 +219,10 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
         if (channel == 1 && (mapPixels == null || world.gameTime - mapTick >= MAP_INTERVAL) &&
             world.chunkSource.chunkMap.getPlayers(ChunkPos(blockPos), false).isNotEmpty()) {
             mapTick = world.gameTime
-            mapPixels = DisplayMap.build(DisplayMap.sample(world, blockPos))
-            DisplayNetwork.sendMap(this)
+            val pixels = DisplayMap.build(DisplayMap.sample(world, blockPos))
+            val changed = mapPixels?.contentEquals(pixels) != true
+            mapPixels = pixels
+            if (changed) DisplayNetwork.sendMap(this)
         }
         if (channel == 4 && world.gameTime % 2L == 0L) {
             val origin = corner.below(height - 1)
@@ -269,8 +272,15 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
         portrait = TelemetryPortrait.load(tag.getCompound("Portrait"))
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        putInt("Channel", channel)
+        putIntArray("Connections", distances)
+        if (channel == 4) {
+            put("Telemetry", telemetry.save())
+            portrait?.let { put("Portrait", it.save()) }
+        }
+    }
+    override fun getUpdatePacket() = renderUpdatePacket()
     override fun setRemoved() {
         if (FMLEnvironment.dist.isClient && level?.isClientSide == true) DisplayClient.release(this)
         super.setRemoved()

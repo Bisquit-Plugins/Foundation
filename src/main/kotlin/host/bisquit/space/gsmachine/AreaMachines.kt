@@ -96,9 +96,6 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
             bubbleSize = (bubbleSize + step).coerceIn(0f, max)
         }
         if (active || bubbleSize > 0f) AreaEffects.add(this) else AreaEffects.remove(this)
-        if (kind == AreaKind.GRAVITY) {
-            level.getEntitiesOfClass(LivingEntity::class.java, bounds()).forEach(AreaEffects::gravity)
-        }
         if (ticks % 5 == 0L) syncIfChanged()
     }
 
@@ -134,7 +131,14 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
         super.onChunkUnloaded()
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        putFloat("bubbleSize", bubbleSize)
+        putBoolean("visible", visible)
+        if (kind == AreaKind.GRAVITY) {
+            putBoolean("active", active)
+            putInt("radius", radius)
+        }
+    }
     override fun getUpdatePacket() = updatePacketIfChanged()
 }
 

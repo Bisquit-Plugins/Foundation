@@ -16,6 +16,7 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.network.PacketDistributor
 import java.util.UUID
+import java.util.WeakHashMap
 import kotlin.jvm.optionals.getOrNull
 
 /**
@@ -27,6 +28,7 @@ object CelestialMap {
     var stations: SpaceStations = SpaceStations.None
 
     internal val offers = HashMap<UUID, TravelOffer>()
+    private val sent = WeakHashMap<ServerPlayer, Pair<UUID?, OpenMapPayload>>()
 
     /** Opens the map for [player] in travel mode, offering every body a rocket of [tier] can reach. */
     fun open(player: ServerPlayer, tier: Int, canCreateStations: Boolean = true) {
@@ -75,7 +77,7 @@ object CelestialMap {
         }
         if (!valid) return false
         if (rocket != null && route != null) rocket.fuelTank.drain((rocket.fuel - route.fuel).coerceAtLeast(0), IFluidHandler.FluidAction.EXECUTE)
-        offers.remove(player.uuid)
+        forget(player.uuid)
         NeoForge.EVENT_BUS.post(DestinationChosenEvent(player, holder, station))
         return true
     }
@@ -97,7 +99,10 @@ object CelestialMap {
 
     internal fun forget(player: UUID) {
         offers.remove(player)
+        sent.keys.removeIf { it.uuid == player }
     }
+
+    internal fun screenClosed(player: ServerPlayer) { sent.remove(player) }
 
     private fun send(player: ServerPlayer, offer: TravelOffer) {
         val registry = player.registryAccess().celestialBodies
@@ -105,7 +110,15 @@ object CelestialMap {
         val visible = hosts.associateWith { stations.visible(player, it) }.filterValues { it.isNotEmpty() }
         val costs = hosts.filter { offer.canCreateStations && it in offer.bodies }
             .mapNotNull { planet -> stations.cost(player, planet)?.let { planet to it } }.toMap()
-        PacketDistributor.sendToPlayer(player, OpenMapPayload(offer.tier, offer.bodies.toList(), offer.canCreateStations, visible, costs))
+        deliver(player, OpenMapPayload(offer.tier, offer.bodies.toList(), offer.canCreateStations, visible, costs))
+    }
+
+    internal fun deliver(player: ServerPlayer, payload: OpenMapPayload): Boolean {
+        val next = player.vehicle?.uuid to payload
+        if (sent[player] == next) return false
+        PacketDistributor.sendToPlayer(player, payload)
+        sent[player] = next
+        return true
     }
 
     private fun CelestialBody.reachableWith(tier: Int) = this.tier?.let { it <= tier } == true

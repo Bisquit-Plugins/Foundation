@@ -136,6 +136,8 @@ class EmergencyPostBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockE
         sync()
     }
 
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putInt("Open", open) }
+
     override fun broken() { level?.let(lights::clear) }
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.saveAdditional(tag, registries)

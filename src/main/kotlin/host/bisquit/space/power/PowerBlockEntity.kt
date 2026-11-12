@@ -219,7 +219,16 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         setChanged()
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply {
+        if (kind.animated) {
+            putFloat("currentAngle", currentAngle)
+            putFloat("targetAngle", targetAngle)
+            putFloat("bladeAngle", bladeAngle)
+            putFloat("windBoost", windBoost)
+            putInt("fan", fan)
+            putBoolean("raining", raining)
+        }
+    }
 
     override fun onLoad() {
         super.onLoad()

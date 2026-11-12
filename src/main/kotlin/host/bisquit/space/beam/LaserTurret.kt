@@ -179,8 +179,15 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         tag.getList("Entities", Tag.TAG_STRING.toInt()).forEach { entry -> ResourceLocation.tryParse(entry.asString)?.let(entities::add) }
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        putInt("targetId", targetId)
+        putInt("chargeLevel", chargeLevel)
+        putInt("shotTicks", shotTicks)
+        putFloat("shotX", shotX)
+        putFloat("shotY", shotY)
+        putFloat("shotZ", shotZ)
+    }
+    override fun getUpdatePacket() = updatePacketIfChanged()
 
     companion object { val SHOT_COST = gj(1000) }
 }

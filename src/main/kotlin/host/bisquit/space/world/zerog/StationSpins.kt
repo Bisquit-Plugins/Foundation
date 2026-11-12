@@ -25,6 +25,7 @@ import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 import java.util.Optional
 import java.util.UUID
+import java.util.WeakHashMap
 import kotlin.math.abs
 
 /** Every station's spin by station id, kept with the Overworld's saved data beside the station records. */
@@ -155,6 +156,7 @@ object SpinSync {
     var client: SpinView? = null
 
     private val sent = HashMap<UUID, Pair<StationOrbit, Int?>?>()
+    private val sentViews = WeakHashMap<ServerPlayer, SpinPayload>()
 
     fun register(event: RegisterPayloadHandlersEvent) {
         event.registrar("1").playToClient(SpinPayload.TYPE, SpinPayload.CODEC) { payload, _ -> client = payload.spin }
@@ -165,16 +167,23 @@ object SpinSync {
         val square = StationOrbit.forDimension(player.level().dimension())?.let { it to StationGrid.indexAt(player.x, player.z) }
         if (sent.containsKey(player.uuid) && sent[player.uuid] == square) return
         sent[player.uuid] = square
-        PacketDistributor.sendToPlayer(player, SpinPayload(ServerSpin.spinAt(player.serverLevel(), player.x, player.z)?.view))
+        send(player, SpinPayload(ServerSpin.spinAt(player.serverLevel(), player.x, player.z)?.view))
     }
 
     /** The client forgets its spin on changing dimension or respawning, so it is sent again. */
     internal fun forget(event: PlayerEvent) {
         sent.remove(event.entity.uuid)
+        sentViews.remove(event.entity)
     }
 
     internal fun broadcast(level: ServerLevel, station: StationRecord, spin: SpinView) {
         val payload = SpinPayload(spin)
-        level.players().filter { StationGrid.indexAt(it.x, it.z) == station.index }.forEach { PacketDistributor.sendToPlayer(it, payload) }
+        level.players().filter { StationGrid.indexAt(it.x, it.z) == station.index }.forEach { send(it, payload) }
+    }
+
+    private fun send(player: ServerPlayer, payload: SpinPayload) {
+        if (sentViews[player] == payload) return
+        PacketDistributor.sendToPlayer(player, payload)
+        sentViews[player] = payload
     }
 }

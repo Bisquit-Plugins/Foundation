@@ -140,8 +140,6 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
         inventory.extractItem(2 + index * 2, 1, false)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
 
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
@@ -164,6 +162,10 @@ class HydroponicFarmBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
         level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        putInt("crop", crop)
+        val maxAge = (hydroponicCrops.getOrNull(crop)?.block as? CropBlock)?.maxAge ?: 0
+        val age = progress * maxAge / HydroponicBaseBlockEntity.PROCESS_TIME
+        putInt("progress", if (maxAge == 0) 0 else (age * HydroponicBaseBlockEntity.PROCESS_TIME + maxAge - 1) / maxAge)
+    }
 }

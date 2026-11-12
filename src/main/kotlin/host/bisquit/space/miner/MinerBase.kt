@@ -148,6 +148,4 @@ class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMach
         targetPoints.addAll(tag.getLongArray("TargetPoints").map(BlockPos::of))
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
 }

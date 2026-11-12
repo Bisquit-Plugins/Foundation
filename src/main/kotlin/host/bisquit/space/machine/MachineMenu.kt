@@ -1,6 +1,10 @@
 package host.bisquit.space.machine
 
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.ListTag
+import net.minecraft.nbt.StringTag
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.Container
 import net.minecraft.world.entity.player.Inventory
@@ -46,6 +50,7 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
     private val machineSlots = mutableListOf<Int>()
     private var playerSlots = IntRange.EMPTY
     private val lastFluids = mutableMapOf<Int, FluidStack>()
+    private var lastConfiguration: CompoundTag? = null
 
     init {
         type.layout(this)
@@ -139,6 +144,11 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
     override fun broadcastChanges() {
         super.broadcastChanges()
         val player = playerInventory.player as? ServerPlayer ?: return
+        val configuration = machine.menuConfigurationTag()
+        if (configuration != lastConfiguration) {
+            lastConfiguration = configuration
+            if (!configuration.isEmpty) player.connection.send(ClientboundBlockEntityDataPacket.create(machine) { _, _ -> configuration })
+        }
         machine.fluidPorts.forEachIndexed { index, port ->
             val fluid = port.tank.fluid
             if (lastFluids[index]?.let { FluidStack.matches(it, fluid) } != true) {
@@ -163,5 +173,23 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
 
     companion object {
         const val DISABLE_BUTTON = 0
+    }
+}
+
+/** Non-numeric configuration is only needed by the player viewing this machine's menu. */
+internal fun MachineBlockEntity.menuConfigurationTag() = CompoundTag().apply {
+    when (val machine = this@menuConfigurationTag) {
+        is Telepad -> if (machine.owner != null) putUUID("Owner", requireNotNull(machine.owner)) else putIntArray("Owner", intArrayOf())
+        is LaserTurret -> {
+            if (machine.owner != null) putUUID("Owner", requireNotNull(machine.owner)) else putIntArray("Owner", intArrayOf())
+            putString("OwnerName", machine.ownerName)
+            put("Players", ListTag().apply { machine.players.forEach { add(StringTag.valueOf(it)) } })
+            put("Entities", ListTag().apply { machine.entities.forEach { add(StringTag.valueOf(it.toString())) } })
+        }
+        is LaunchController -> putString("OwnerName", machine.ownerName)
+        is AirLockController -> {
+            putString("Owner", machine.owner)
+            putString("Player", machine.playerToOpenFor)
+        }
     }
 }

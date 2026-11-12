@@ -22,6 +22,10 @@ data class SurvivalState(
     val nextSuffocation: Long = 0,
     val suffocationHits: Int = 0,
 ) {
+    internal var lastSyncedHud: SurvivalState? = null
+
+    internal fun hudState() = copy(nextSuffocation = 0, suffocationHits = 0)
+
     companion object {
         val CODEC: Codec<SurvivalState> = RecordCodecBuilder.create { i ->
             i.group(

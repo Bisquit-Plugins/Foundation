@@ -20,6 +20,12 @@ import kotlin.jvm.optionals.getOrNull
 
 private val KEY = ResourceKey.streamCodec(CelestialBodies.REGISTRY)
 
+internal data object MapScreenClosed : CustomPacketPayload {
+    override fun type() = TYPE
+    val TYPE = CustomPacketPayload.Type<MapScreenClosed>(BisquitSpace.id("map_screen_closed"))
+    val CODEC: StreamCodec<RegistryFriendlyByteBuf, MapScreenClosed> = StreamCodec.unit(this)
+}
+
 /**
  * Opens (or updates) the travel map. [stations] and [costs] are keyed by the planet a station orbits: the stations
  * the player can go to, and what building one costs where they may build.
@@ -85,6 +91,9 @@ internal data class RenameStationPayload(val station: Int, val name: String) : C
 internal object MapNetwork {
     fun register(event: RegisterPayloadHandlersEvent) {
         val registrar = event.registrar("1")
+        registrar.playToServer(MapScreenClosed.TYPE, MapScreenClosed.CODEC) { _, context ->
+            context.serverPlayer(CelestialMap::screenClosed)
+        }
         registrar.playToClient(OpenMapPayload.TYPE, OpenMapPayload.CODEC) { payload, _ ->
             if (FMLEnvironment.dist.isClient) MapClient.openTravel(payload)
         }

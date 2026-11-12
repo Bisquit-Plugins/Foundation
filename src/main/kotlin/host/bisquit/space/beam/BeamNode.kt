@@ -185,8 +185,16 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         target = if (tag.contains("Target")) BlockPos.of(tag.getLong("Target")) else null
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        target?.let { putLong("Target", it.asLong()) }
+        putBoolean("active", active)
+        putInt("mode", mode)
+    }
+    override fun handleUpdateTag(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.handleUpdateTag(tag, registries)
+        target = if (tag.contains("Target")) BlockPos.of(tag.getLong("Target")) else null
+    }
+    override fun getUpdatePacket() = updatePacketIfChanged()
 
     companion object {
         fun inRange(from: BlockPos, to: BlockPos): Boolean {

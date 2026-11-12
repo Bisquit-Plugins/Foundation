@@ -159,7 +159,10 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         else -> null
     })
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply {
+        putFloat("radius", radius)
+        putBoolean("bubbleVisible", bubbleVisible)
+    }
     override fun getUpdatePacket() = updatePacketIfChanged()
 
     companion object {

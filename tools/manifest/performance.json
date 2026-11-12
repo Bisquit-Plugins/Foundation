@@ -1,5 +1,26 @@
 [
   {
+    "where": "all block entities:getUpdateTag/getUpdatePacket; machine/MachineMenu.kt:configuration sync",
+    "cost": "Chunk tracking exposed machine inventories, energy, tanks and private configuration by serializing the complete save payload. Hidden changes also invalidated periodic world packets.",
+    "fix": "Replaced save-derived update tags for 78 registered block entity types, including inherited machine and utility types. Compare outgoing visual tags before broadcasting; ordinary machines send no BE payload. Keep menu slots, fields and tanks on menu synchronization. Send a private initial field/configuration snapshot before opening a menu so hydroponic slot layouts and owner controls retain their original behavior.",
+    "measured": null,
+    "note": "Families: ordinary machines, miner base, airlock, hydroponic base, detector, crafting table, telemetry unit and cryogenic chamber carry no world tag. Oxygen distributor/terraformer carry radius and visibility; area machines bubble/border state; power machines angles, fan, wind and rain; beam nodes target/mode/active; turret target/charge/shot; telepad address validity, target status, teleport progress and energy threshold; hydroponic farms crop/rendered growth stage; gas collector active/visible/radius and burner active; painter three glass colors; arc lamp rotation; emergency post open flaps; hydraulic platform motion/light/error; displays channel, dimensions and active telemetry/portrait; tank rendered fluid; lighting panel base/color; meteor heat; multiblock part main position for hit routing. Existing fluid-pipe render-fluid/fraction and treasure-chest lock tags were already minimal. No persistence serializer or save format changed. Family game tests cover absent inventories and retained rendered fields, packet equality and preserving menu-synchronized slots while applying partial tags. Necessary client edits are beam/client/TelepadParticle.kt and map/client/CelestialMapScreen.kt."
+  },
+  {
+    "where": "tool/DungeonFinderItem.kt:player/dimension target cache",
+    "cost": "The previous cache expired on every chunk crossing and resent the same target on each selected/carried update.",
+    "fix": "Cache each dimension's target for each player until its structure placement region changes, using the live structure set's spacing. A single server-time budget across all held copies and dimensions permits at most one search per 20 ticks. Target packets change only with target/dimension; first snapshots remain unconditional.",
+    "measured": null,
+    "note": "GCPlayerHandler uses 10 ticks selected and 30 ticks carried. Its MapGenDungeon computes four candidate cells offset by one dungeon spacing; Moon/Mars/Venus spacing is 704 blocks. The current vanilla locator's radius 100 and valid unexplored targets are retained. ChunkGenerator's random-spread search visits identical ring candidates and returns the same first valid result throughout a spacing cell, so caching that cell preserves its result. A 44-chunk cell is 704 blocks; Ceres uses 43 and Io 56 chunks. Multiple or unfamiliar placements conservatively fall back to chunk cells. No independent legacy structure-search TTL exists: the legacy interval refreshes the heading, which the current client derives from the target. Negative region boundaries have a game test."
+  },
+  {
+    "where": "network:periodic client-bound packet audit",
+    "cost": "Audited all 25 non-client/non-test PacketDistributor send call sites in the starting revision. Fourteen are reachable from ticking or periodic paths; six of those needed changes. Also traced BE updates, attachments and vanilla entity-data delivery.",
+    "fix": "Changed six periodic distributor sites: dungeon target equality, display-map image equality, celestial-map payload/screen-state equality, empty leak-trace equality/tracking scope, and both station-spin delivery paths. Separately reduced BE visual payloads and HUD attachment updates. A celestial-map close notification preserves the existing 100-tick reopening schedule without resending identical data while the map is open. Survival's suffocation countdown remains saved and simulated on the server; unchanged displayed HUD state writes no attachment payload.",
+    "measured": null,
+    "note": "Periodic site list: PlayerGear.sync tracking/self and wearer-only sends (2, already change-gated); Footprints.sync (1, additions/removals only, chunk trackers); DungeonFinderItem.inventoryTick (1, changed); OxygenNetwork.sendTraces (1, changed recipients, retains 20-tick lease refresh because LeakTrace expires after 40 ticks and animates continuously); SpaceRaces.syncTeam and welcome status (2, first arrival/team or one-time welcome changes); WeatherFeature.sync dimension broadcast (1, already compares visible storms); MachineMenu.broadcastChanges tank send (1, changed fluids to open-menu owner); FluidPipeBlockEntity.sync (1, changed fluid/fraction to chunk trackers); DisplayNetwork.sendMap periodic broadcast (1, changed, request snapshots still allowed); CelestialMap.send/deliver from Journeys' 100-tick retry (1, changed, closing the screen invalidates delivery); SpinSync.onPlayerTick and broadcast (2, changed, shared per-player view equality, only the player's station). The other eleven distributor sites are initial snapshots, unwatch clears, explicit actions or screen opens. Telemetry is server-only until copied to a changed channel-4 display tag. GlassPalette and parachute attachments already change-gate; zero-gravity motion has no redundant custom client-bound packet. Rocket fuel/countdown/phase and astro-miner state/energy/aim/lasers use SynchedEntityData.set, which compares equality, and ServerEntity sends dirty data only to entity trackers. Mining laser sequence changes represent distinct beam events. Retained movement, launch countdown, rotation, turret charge and mining animation rates. Added HUD and map-reopen game tests."
+  },
+  {
     "where": "tools/perf/scenarios.py:measurement protocol",
     "cost": "Dedicated-server workloads, not an estimate of production MSPT. Kotlin paths below are relative to src/main/kotlin/host/bisquit/space/.",
     "fix": "Added repeatable RCON workloads using server_run.sh's lifecycle with isolated ports, fixed seed 20261111, three TPS samples six seconds apart, and JFR during machine workloads. Final measurements use after-final; all ten rooms were asserted sealed and all 250 entities survived. Its server stopped and neither benchmark port remained listening.",
@@ -16,9 +37,9 @@
   {
     "where": "machine/MachineBlockEntity.kt:syncIfChanged; oxygen/OxygenDistributor.kt:tick; refining/Terraformer.kt:tick; gsmachine/AreaMachines.kt:tick; beam/Telepad.kt:tick; power/PowerBlockEntity.kt:tick",
     "cost": "Full block-entity update packets every 3, 5 or 20 ticks, including inventory and tanks, even when the complete synced state was unchanged.",
-    "fix": "Keep the original enqueue interval and compare full update tags when vanilla actually requests the outgoing BE packet. Return no BE payload for an identical final state. Skip periodic client updates in dimensions without players. Menu sync remains independent.",
+    "fix": "Keep original visual intervals and compare minimal render-only tags when vanilla requests the outgoing BE packet. Return no BE payload for empty or identical visual state. Only queue periodic updates for chunks with watchers. Menu sync remains independent.",
     "measured": null,
-    "note": "All serialized fields participate, including in-place stack edits and energy changed by networks after the machine tick. New chunk watchers still receive the normal full update tag. Added periodicUpdatesDetectInventoryAndEnergyChanges and periodicUpdatesObserveEnergyChangedAfterMachineTick. Vanilla only requests the filtered packet with chunk watchers, so distant machines do not incur eager NBT serialization. Block-state notifications remain on the original interval. Payload reduction was not measured without real clients."
+    "note": "Only world-rendered values participate, including thresholded telepad power and quantized hydroponic growth. Inventory/energy-only changes do not send world packets; open menus retain their exact field, fluid and slot synchronization. New chunk watchers receive the current minimal tag. Equality is checked after late network changes. Replaced the former full-state sync tests with inventory exclusion, rendered-state, equality and partial-update/menu-slot coverage."
   },
   {
     "where": "energy/wire/WireGrid.kt:tickEnd/build/drop/chunkChanged",
@@ -198,9 +219,9 @@
   {
     "where": "gsmachine/AreaMachines.kt:AreaBlockEntity.tick/AreaEffects.gravity/at/entityTick; gsmachine/GsUtility.kt:EnergyPadBlockEntity.tick",
     "cost": "Each gravity module queries nearby living entities every tick, and each living-entity pre-tick scans the level's registered area machines for overlapping effects. Gravity is removed and reapplied so independent celestial modifiers compose. Shield post-ticks test meteor identity. Energy pads query players in one block and inspect carried gear when charging.",
-    "fix": "Suppress unchanged periodic area-machine packets. Celestial body lookups and unchanged natural gravity modifiers are optimized separately.",
+    "fix": "Removed the duplicate living-entity query and gravity application from each gravity module's tick. Apply the composed effect once in the existing entity pre-tick. World packets now contain only rendered bubble/border state.",
     "measured": null,
-    "note": "The module tick and entity pre-tick both apply gravity/fall-distance effects. Removing one pass or batching all modules at another phase would change effects within a tick. A live spatial index needs invalidation for active state, radius, bubble changes and NBT/configuration edits; deferred without a real-player crowded-area profile. No throttling was applied."
+    "note": "Legacy GalaxySpace TileEntityGravitationModule.update/smeltItem applies one effect per powered tick after initialization, in x/z +/- radius and y -4..+16; processTimeRequired is 1. The entity pre-tick keeps per-tick acceleration and fall-distance handling, observes current position/power and combines overlaps. The former machine pass repeated fall-distance subtraction after entity movement and needlessly queried even inactive modules."
   },
   {
     "where": "beam/BeamNode.kt:attachedEnergy/updateMode/tick/route/cycleTarget",
@@ -247,9 +268,9 @@
   {
     "where": "miner/AstroMiner.kt:serverTick/prepareMove/tryMineBlock; miner/MinerTickets.kt:update; miner/MinerOwners.kt:remember",
     "cost": "Active miner validates its seven base parts, remembers its owner record, advances AI/movement, checks up to twelve head offsets per mining step and runs drops/claims for mined blocks. Desired tickets cover current and forward chunks; ticket changes are differences. SynchedEntityData compares values before marking dirty.",
-    "fix": "Repeated base link packets and target sampler construction fixed in MinerBase.",
+    "fix": "Retained synchronous forward-block access after checking the legacy miner. Repeated base link packets and target sampler construction fixed in MinerBase; inventory is no longer sent to chunk viewers.",
     "measured": null,
-    "note": "Mining reads can intentionally reach a newly needed forward chunk before the following ticket update. Skipping such a block can skip ore; treating it as an obstruction changes the return route. Delaying movement until tickets are ready is a behavior decision, so did not silently change it. Ownership attachment allocation is bounded per active miner and does not dirty SavedData every tick."
+    "note": "Legacy EntityAstroMiner.prepareMove/tryMineBlock directly calls world.getBlockState for its twelve head offsets on each mining step, with the same three-tick head-change countdown. No unloaded-chunk retry interval or asynchronous wait exists. Retained the required chunk wait, mining order and movement timing. Ownership attachment allocation is bounded per active miner."
   },
   {
     "where": "space/CelestialBodies.kt:Level.celestialBody/forDimension",
@@ -282,9 +303,9 @@
   {
     "where": "survival/PlantFoodRules.kt:tickPlants/decayPlant",
     "cost": "For EACH player tick in an eligible atmosphere, walks ALL tracked block-ticking chunks in that level, chooses a random column per chunk, and performs up to roughly its height in reads/random draws. Cost scales O(players * ticking chunks * column height), including chunks far from that player.",
-    "fix": null,
+    "fix": "Retained after confirming the exact legacy per-player scan, rather than changing decay frequency or area.",
     "measured": null,
-    "note": "This is the largest unmeasured per-player risk. Moving it to once per level, limiting it to nearby chunks, skipping air runs, or using random ticks changes decay frequency and the shared RNG sequence. Needs an explicit behavior decision. No-player RCON scenarios cannot exercise it. The chunk list tracks load/unload and shouldTickBlocksAt rejects nonticking chunks."
+    "note": "GalaxySpace GSEventHandler.onTickBlock runs on every EntityPlayerMP LivingUpdateEvent in oxygen-free atmospheres. It iterates the world's persistent/player ticking chunk iterator, chooses one random column per chunk, and uses the same height-bounded downward loop and 1-in-8 air descent. There is no per-second interval or player-distance radius to restore. No-player RCON scenarios cannot measure this cost."
   },
   {
     "where": "player/PlayerGear.kt:onTick/rechargeModules; player/GearInventory.kt:detectChanges; player/GlassPalette.kt:update",
@@ -331,9 +352,9 @@
   {
     "where": "tool/DungeonFinderItem.kt:inventoryTick",
     "cost": "Selected compass updates every ten ticks, carried compass every 30; nearest-structure search of radius 100 is cached per player chunk and dimension. A target packet is sent on each update interval.",
-    "fix": null,
+    "fix": "Cache targets per player and dimension across a whole random-spread structure placement region, using the actual configured spacing; cap searches at once per 20 server ticks per player. Send only changed target/dimension payloads.",
     "measured": null,
-    "note": "Structure location may generate structure-start chunks by vanilla design. Suppressing that search changes which destinations the finder can locate. Needs a choice between locating unexplored dungeons and strictly avoiding generation. Existing chunk/dimension cache is retained."
+    "note": "Legacy GCPlayerHandler refreshes the selected finder each 10 ticks and carried finders each 30. MapGenDungeon.directionToNearestDungeon examines four placement cells around the player, offset by one body dungeon spacing, without a vanilla radius-100 locate. Retained the current locator's radius 100 and valid unexplored destinations: all its ring candidates and its first valid result remain identical within one random-spread placement region. Heading evaluation stays on the old 10/30 boundaries; movement/yaw interpolation remains client-side. Only boundary crossings require another structure search; entering a new dimension is covered by the same global per-player 20-tick cap."
   },
   {
     "where": "race/SpaceRaces.kt:tick/sync; race/RaceData.kt:tick/teamOf",

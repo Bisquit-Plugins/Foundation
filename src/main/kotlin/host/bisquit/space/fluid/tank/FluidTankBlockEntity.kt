@@ -1,6 +1,7 @@
 package host.bisquit.space.fluid.tank
 
 import host.bisquit.space.fluid.SpaceFluidType
+import host.bisquit.space.machine.renderUpdatePacket
 import host.bisquit.space.fluid.pipe.FluidPipes
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
@@ -115,8 +116,8 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         contents = FluidStack.parseOptional(registries, tag.getCompound("Fluid"))
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { put("Fluid", contents.saveOptional(registries)) }
+    override fun getUpdatePacket() = renderUpdatePacket()
 
     companion object {
         const val CAPACITY = 16000

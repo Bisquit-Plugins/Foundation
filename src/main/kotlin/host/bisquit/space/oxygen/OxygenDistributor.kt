@@ -72,6 +72,9 @@ class OxygenDistributor(pos: BlockPos, state: BlockState) : OxygenMachine(Oxygen
         super.onChunkUnloaded()
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply {
+        putFloat("radius", radius)
+        putBoolean("bubbleVisible", bubbleVisible)
+    }
     override fun getUpdatePacket() = updatePacketIfChanged()
 }
