@@ -17,6 +17,28 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object RecipeGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun oxygenMaskMakesAstroWolfGearUsableInSurvival(helper: GameTestHelper) {
+        val player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL)
+        val wolf = helper.spawn(net.minecraft.world.entity.EntityType.WOLF, 2, 2, 2)
+        wolf.tame(player)
+        wolf.health = 6f
+        wolf.isOrderedToSit = true
+        val mask = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("oxygen_mask")), 2)
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, mask)
+        val event = net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract(player, net.minecraft.world.InteractionHand.MAIN_HAND, wolf)
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event)
+        val pet = helper.getEntities(host.bisquit.space.creature.CreatureFeature.astroWolf.get(), net.minecraft.core.BlockPos(2, 2, 2), 2.0).single()
+        helper.assertTrue(event.isCanceled && wolf.isRemoved, "The mask must replace the tamed wolf")
+        helper.assertTrue(pet.ownerUUID == player.uuid && pet.isTame && pet.isOrderedToSit && pet.health == 6f && pet.maxHealth == 30f,
+            "Conversion must preserve the owner, sitting state and health, with the legacy conversion maximum")
+        helper.assertTrue(mask.count == 2, "The legacy conversion does not consume the mask")
+        helper.assertTrue(pet.gear.canPlaceItem(1, ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("wolf_thermal_suit")))),
+            "The converted wolf must accept the survival-crafted suit")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun everyLoadedRecipeHasResolvableIngredients(helper: GameTestHelper) {
         val broken = helper.level.recipeManager.recipes.filter { holder ->
             holder.id().namespace == BisquitSpace.ID && holder.value().ingredients.any { ingredient ->

@@ -7,6 +7,8 @@ import host.bisquit.space.core.Feature
 import host.bisquit.space.creature.client.CreatureClient
 import host.bisquit.space.creature.test.CreatureGameTests
 import net.minecraft.core.registries.Registries
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.entity.ai.attributes.Attributes
@@ -18,6 +20,8 @@ import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent
 import net.neoforged.neoforge.registries.DeferredRegister
+import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 
 /** Friendly and tameable creatures: alien villagers, slimelings, the astro wolf. */
 object CreatureFeature : Feature {
@@ -64,8 +68,28 @@ object CreatureFeature : Feature {
                 .add(Attributes.ATTACK_DAMAGE, 4.0).add(Attributes.MOVEMENT_SPEED, 0.3).build())
         }
         modBus.addListener(CreatureNetwork::register)
+        NeoForge.EVENT_BUS.addListener(::convertWolf)
         if (FMLEnvironment.dist.isClient) CreatureClient.register(modBus)
     }
 
     override val gameTests = listOf(CreatureGameTests::class.java)
+
+    private fun convertWolf(event: PlayerInteractEvent.EntityInteract) {
+        val wolf = event.target as? Wolf ?: return
+        if (wolf is AstroWolf || !wolf.isTame || event.level.isClientSide ||
+            !event.itemStack.`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("oxygen_mask")))) return
+        val pet = astroWolf.get().create(event.level) ?: return
+        pet.ownerUUID = wolf.ownerUUID
+        pet.setTame(true, false)
+        pet.remainingPersistentAngerTime = wolf.remainingPersistentAngerTime
+        pet.persistentAngerTarget = wolf.persistentAngerTarget
+        pet.getAttribute(Attributes.MAX_HEALTH)?.baseValue = 30.0
+        pet.health = wolf.health
+        pet.isOrderedToSit = wolf.isOrderedToSit
+        pet.moveTo(wolf.x, wolf.y, wolf.z, wolf.yRot, wolf.xRot)
+        if (!event.level.addFreshEntity(pet)) return
+        wolf.discard()
+        event.isCanceled = true
+        event.cancellationResult = InteractionResult.SUCCESS
+    }
 }
