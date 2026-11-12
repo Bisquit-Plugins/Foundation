@@ -12,6 +12,9 @@ sealed interface Exhaust {
     /** Tier 1: one flame of nine particles. */
     data object Single : Exhaust
 
+    /** Cargo rocket: nine flames packed half as tight as tier 1's, from below the hull. */
+    data object Cargo : Exhaust
+
     /** Tier 2: a flame with a larger one behind it and four blue side jets. */
     data object Double : Exhaust
 
@@ -50,7 +53,7 @@ enum class RocketTier(
     val preLaunchTicks: Int = 400,
 ) {
     CARGO(Int.MAX_VALUE, 2000, 0.98f, 2f, setOf(PadKind.STANDARD), 0.0, -0.05, 5.0, 1.0, 1.0, 1, 3,
-        Exhaust.Single, 2.0, RocketModel("cargo_rocket", 0.4f, -0.1f), unmanned = true, preLaunchTicks = 20),
+        Exhaust.Cargo, 2.0, RocketModel("cargo_rocket", 0.4f, -0.1f), unmanned = true, preLaunchTicks = 20),
     TIER_1(1, 1000, 1.2f, 3.5f, setOf(PadKind.STANDARD), 0.3, 0.0, 1.0, 1.0, 1.6, 1, 3,
         Exhaust.Single, 2.0, RocketModel("rocket_t1", 0.62f, -0.2f)),
     TIER_2(2, 1500, 1.2f, 4.5f, setOf(PadKind.STANDARD), 1.6, -0.2, 2.0, 1.2, 1.8, 1, 2,
