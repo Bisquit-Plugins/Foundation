@@ -1,6 +1,5 @@
 package host.bisquit.space.beam
 
-import host.bisquit.space.beam.client.TelepadParticle
 import host.bisquit.space.content.core.blocks.MultiblockType
 import host.bisquit.space.machine.MachineBlock
 import host.bisquit.space.power.PowerMultiblock
@@ -31,6 +30,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.neoforged.fml.loading.FMLEnvironment
+import host.bisquit.space.beam.client.TelepadParticle
 
 class BeamNodeBlock(properties: Properties, private val receiver: Boolean) : Block(properties), EntityBlock {
     init { registerDefaultState(stateDefinition.any().setValue(ATTACHED, Direction.DOWN)) }
@@ -91,7 +91,7 @@ class BeamNodeBlock(properties: Properties, private val receiver: Boolean) : Blo
 class BeamMachineBlock(properties: Properties, private val telepad: Boolean) :
     MachineBlock(properties, if (telepad) BeamMachines.TELEPAD else BeamMachines.TURRET) {
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
-        if (telepad && FMLEnvironment.dist.isClient && level is ClientLevel) TelepadParticle.spawn(level, pos, random)
+        if (telepad && level.isClientSide && FMLEnvironment.dist.isClient) TelepadParticle.spawn(level, pos, random)
     }
 
     fun parts(pos: BlockPos): List<PowerPart> = if (telepad) buildList {

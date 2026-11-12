@@ -1,0 +1,20 @@
+# Dedicated server (tools/client_tour.sh --server): join, gear, schematics, inventory screens.
+settle
+wait 40
+state
+shot joined
+server gamemode creative
+server time set 6000
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank
+schematics
+wait 10
+open gear
+wait 10
+mouse 0 0
+shot gear gui
+close
+camera front
+wait 10
+shot gear_worn
+camera first
+quit

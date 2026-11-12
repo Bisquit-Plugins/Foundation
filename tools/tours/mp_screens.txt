@@ -1,0 +1,113 @@
+# Dedicated server: the NASA workbench pages, a launch controller and a short range telepad placed from the hand with
+# their text fields typed into, closed and reopened; then leaving and joining again, and checking that gear, the
+# typed values and the unlocked schematics are all still there.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server execute in bisquitspace:moon run forceload add 0 0 31 31
+wait 20
+server execute in bisquitspace:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone
+server execute in bisquitspace:moon run fill 0 151 0 31 160 31 minecraft:air
+server execute in bisquitspace:moon run tp @s 4.5 151 3.5 0 30
+arrive bisquitspace:moon
+settle
+chat clear
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:medium_oxygen_tank parachute=bisquitspace:red_parachute frequency_module=bisquitspace:frequency_module
+schematics
+select 8
+server item replace entity @s weapon.mainhand with bisquitspace:nasa_workbench
+wait 2
+use 4 150 6 up
+wait 6
+use 4 151 6 north
+mouse 0 0
+wait 8
+shot nasa_00 gui
+button 1
+wait 8
+shot nasa_01 gui
+button 1
+wait 8
+shot nasa_02 gui
+close
+wait 3
+server fill 0 151 5 9 156 12 minecraft:air
+server tp @s 10.5 151 3.5 0 30
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:launch_controller
+wait 2
+use 10 150 6 up
+wait 6
+use 10 151 6 north
+wait 10
+mouse 0 0
+shot controller_empty gui
+rclick 90 26
+type 123
+rclick 69 48
+type 456
+wait 10
+shot controller_typed gui
+close
+wait 10
+use 10 151 6 north
+wait 10
+mouse 0 0
+shot controller_reopened gui
+close
+server tp @s 20.5 151 3.5 0 30
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:short_range_telepad
+wait 2
+use 20 150 7 up
+wait 6
+use 20 151 7 north
+wait 10
+mouse 0 0
+shot telepad_empty gui
+rclick 90 26
+type 7
+rclick 146 48
+type 8
+wait 10
+shot telepad_typed gui
+close
+wait 10
+rejoin
+wait 20
+settle
+wait 40
+state
+shot after_rejoin
+open gear
+wait 10
+mouse 0 0
+shot gear_after_rejoin gui
+close
+server tp @s 10.5 151 3.5 0 30
+wait 10
+use 10 151 6 north
+wait 10
+mouse 0 0
+shot controller_after_rejoin gui
+close
+server tp @s 20.5 151 3.5 0 30
+wait 10
+use 20 151 7 north
+wait 10
+mouse 0 0
+shot telepad_after_rejoin gui
+close
+server tp @s 4.5 151 3.5 0 30
+server setblock 4 151 6 bisquitspace:nasa_workbench
+wait 5
+use 4 151 6 north
+wait 10
+mouse 0 0
+shot nasa_after_rejoin gui
+button 1
+wait 8
+shot nasa_after_rejoin_1 gui
+close
+quit

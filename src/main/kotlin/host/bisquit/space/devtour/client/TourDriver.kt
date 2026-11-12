@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants
 import com.mojang.blaze3d.platform.NativeImage
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.compat.jei.JeiTour
+import host.bisquit.space.devtour.TourServer
 import host.bisquit.space.map.client.CelestialMapScreen
 import host.bisquit.space.player.client.GearClient
 import host.bisquit.space.tool.client.GuideBookScreen
@@ -12,36 +13,32 @@ import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
 import net.minecraft.client.MouseHandler
 import net.minecraft.client.Screenshot
+import net.minecraft.client.gui.screens.ConnectScreen
 import net.minecraft.client.gui.screens.PauseScreen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
+import net.minecraft.client.multiplayer.resolver.ServerAddress
 import net.minecraft.client.tutorial.TutorialSteps
-import host.bisquit.space.crafting.SchematicPages
-import host.bisquit.space.crafting.UnlockedSchematics
-import host.bisquit.space.player.GearSlot
-import host.bisquit.space.weather.StormState
-import host.bisquit.space.weather.WeatherFeature
-import host.bisquit.space.weather.WeatherKind
-import host.bisquit.space.weather.WeatherState
 import host.bisquit.space.weather.client.AmbientLightning
-import host.bisquit.space.player.PlayerGear
 import net.minecraft.commands.CommandSource
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.CreativeModeTab
-import net.minecraft.world.item.ItemStack
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.entity.TamableAnimal
+import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.inventory.ClickType
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.fml.ModList
+import net.neoforged.neoforge.client.event.ClientChatReceivedEvent
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.RenderFrameEvent
 import net.neoforged.neoforge.common.NeoForge
@@ -53,16 +50,17 @@ import java.nio.file.Path
  *
  * - `wait <ticks>`, `settle [max ticks]` (until the chunks around the player are drawn), `arrive <dimension>` (until the
  *   player is in that dimension, at most a minute: the server may still be generating it after a teleport command), `log <text>`, `state`, `quit`
- * - `server <command>` runs a command on the integrated server as the player, with operator rights; failures go to the log
- * - `gear <slot>=<item>|empty ...` fills the player's gear slots (`mask`, `left_tank`, ... as in [GearSlot])
- * - `storm <kind> on|off` starts a [WeatherKind] at full strength in the player's dimension, or ends it
+ * - `server <command>` runs a command on the integrated server as the player, with operator rights; failures go to the log.
+ *   On a dedicated server the player sends it (op them first); the server's replies go to the log as `tour: chat:`
+ * - `gear <slot>=<item>|empty ...`, `storm <kind> on|off`, `tame <type>`, `schematics`: see [TourServer]
  * - `bolt` strikes one of Venus' ambient lightning bolts where the player looks
- * - `tame <type>` makes the player own the nearest such tamable animal; `schematics` unlocks every NASA workbench page
+ * - `rejoin` leaves the dedicated server and joins it again; `respawn` respawns after death
  * - `camera first|back|front`, `look <yaw> <pitch>`, `hud on|off`, `guiscale <n>`, `render <chunks>`, `select <hotbar slot>`
  * - `use [x y z [face]]` right clicks what the crosshair is on, or that block; `useentity <type>` the nearest such entity
  * - `press <key mapping>` clicks a key mapping (`key.use`, `key.bisquitspace.celestial_map`), `hold <key mapping> <ticks>`
  * - `open gear|map|inventory|creative|guide|pause|title`, `close`
- * - `button <id>` presses a menu button of the open container (as `handleInventoryButtonClick`)
+ * - `button <id>` presses a menu button of the open container (as `handleInventoryButtonClick`); `quick <item>`
+ *   shift-clicks the first stack of that item in the player's inventory into the open container
  * - `click <x> <y> [button]`, `mouse <x> <y>`, `scroll <x> <y> <amount>` in GUI coordinates; `rclick` and `rmouse`
  *   take coordinates relative to the open container screen's top-left corner; `key <name>` (`e`, `escape`, `left`)
  *   and `type <text>` go to the open screen
@@ -90,6 +88,8 @@ internal object TourDriver {
         Files.createDirectories(out)
         NeoForge.EVENT_BUS.addListener(::tick)
         NeoForge.EVENT_BUS.addListener(::frame)
+        NeoForge.EVENT_BUS.addListener { event: ClientChatReceivedEvent.System -> if (Minecraft.getInstance().singleplayerServer == null) log.info("tour: chat: {}", event.message.string) }
+        NeoForge.EVENT_BUS.addListener { event: ClientPlayerNetworkEvent.LoggingOut -> log.info("tour: logged out ({})", if (event.connection == null) "no connection" else "connection closed") }
     }
 
     private fun tick(event: ClientTickEvent.Pre) {
@@ -141,32 +141,31 @@ internal object TourDriver {
             "state" -> log.info("tour: in {} at {} yaw {} pitch {} holding {} screen {} hit {}", player.level().dimension().location(), player.position(),
                 player.yRot, player.xRot, player.mainHandItem, screen?.javaClass?.simpleName, minecraft.hitResult?.location)
             "quit" -> minecraft.stop()
-            "server" -> onServer(minecraft) { server, serverPlayer ->
+            "server" -> onServer(minecraft, rest) { server, serverPlayer ->
                 server.commands.performPrefixedCommand(serverPlayer.createCommandSourceStack().withPermission(4).withSource(failures), rest)
             }
-            "gear" -> onServer(minecraft) { _, serverPlayer ->
-                val gear = PlayerGear.inventory(serverPlayer)
-                for ((slot, item) in args.map { it.split('=') }) {
-                    gear[GearSlot.valueOf(slot.uppercase())] =
-                        if (item == "empty") ItemStack.EMPTY else ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)))
+            in TourServer.commands -> onServer(minecraft, line) { _, serverPlayer -> TourServer.run(serverPlayer, line) }
+            "rejoin" -> {
+                val server = checkNotNull(minecraft.currentServer) { "not connected to a server" }
+                minecraft.execute {
+                    minecraft.level?.disconnect()
+                    minecraft.disconnect()
+                    ConnectScreen.startConnecting(TitleScreen(), minecraft, ServerAddress.parseString(server.ip), server, false, null)
                 }
             }
-            "storm" -> onServer(minecraft) { _, serverPlayer ->
-                val level = serverPlayer.serverLevel()
-                WeatherState.of(level)[WeatherKind.valueOf(args[0].uppercase())] =
-                    if (args[1] == "on") StormState(active = true, remaining = 100000, intensity = 1f, targetIntensity = 1f) else StormState(untilNext = 100000)
-                WeatherFeature.sync(level)
+            "respawn" -> {
+                player.respawn()
+                minecraft.setScreen(null)
             }
-            "bolt" -> AmbientLightning.strike(Math.toRadians(player.yRot + 90.0))
-            "tame" -> onServer(minecraft) { _, serverPlayer ->
-                val type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(args[0]))
-                serverPlayer.serverLevel().getEntitiesOfClass(TamableAnimal::class.java, serverPlayer.boundingBox.inflate(16.0)) { it.type == type }
-                    .minByOrNull { it.distanceToSqr(serverPlayer) }?.tame(serverPlayer) ?: log.warn("tour: no {} to tame", args[0])
-            }
-            "schematics" -> onServer(minecraft) { _, serverPlayer -> SchematicPages.enabled.forEach { UnlockedSchematics.unlock(serverPlayer, it) } }
             "button" -> {
                 val container = checkNotNull(screen as? AbstractContainerScreen<*>) { "no container screen open" }
                 checkNotNull(minecraft.gameMode).handleInventoryButtonClick(container.menu.containerId, args[0].toInt())
+            }
+            "quick" -> {
+                val container = checkNotNull(screen as? AbstractContainerScreen<*>) { "no container screen open" }
+                val item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(args[0]))
+                val slot = checkNotNull(container.menu.slots.find { it.container is Inventory && it.item.`is`(item) }) { "no ${args[0]} in the inventory" }
+                checkNotNull(minecraft.gameMode).handleInventoryMouseClick(container.menu.containerId, slot.index, 0, ClickType.QUICK_MOVE, player)
             }
             "camera" -> minecraft.options.cameraType = when (args[0]) {
                 "back" -> CameraType.THIRD_PERSON_BACK
@@ -271,10 +270,16 @@ internal object TourDriver {
         override fun shouldInformAdmins() = false
     }
 
-    private fun onServer(minecraft: Minecraft, action: (MinecraftServer, ServerPlayer) -> Unit) {
-        val server = checkNotNull(minecraft.singleplayerServer)
-        val uuid = checkNotNull(minecraft.player).uuid
-        server.execute { action(server, checkNotNull(server.playerList.getPlayer(uuid))) }
+    /**
+     * Runs [action] on the integrated server, or on a dedicated server sends [command] as the player: `server` lines
+     * as they are, [TourServer] lines as `/tour <line>` (the server needs `-Dbisquitspace.tourCommands=true`).
+     */
+    private fun onServer(minecraft: Minecraft, command: String, action: (MinecraftServer, ServerPlayer) -> Unit) {
+        val player = checkNotNull(minecraft.player)
+        val server = minecraft.singleplayerServer ?: return player.connection.sendCommand(
+            if (command.substringBefore(' ') in TourServer.commands) "tour $command" else command.removePrefix("/"),
+        )
+        server.execute { action(server, checkNotNull(server.playerList.getPlayer(player.uuid))) }
     }
 
     private fun position(relative: Boolean, args: List<String>): Pair<Double, Double> {

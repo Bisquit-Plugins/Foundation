@@ -25,9 +25,11 @@ object PlayerGear {
         }, Component.translatable("container.bisquitspace.player_gear")))
     }
 
-    internal fun sync(player: Player) {
+    /** Sends the gear to its wearer and, when [trackers], to everyone who sees them. */
+    internal fun sync(player: Player, trackers: Boolean = true) {
         if (player is ServerPlayer && player.connection != null) {
-            PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, GearPayload.of(player))
+            if (trackers) PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, GearPayload.of(player))
+            else PacketDistributor.sendToPlayer(player, GearPayload.of(player))
         }
     }
 

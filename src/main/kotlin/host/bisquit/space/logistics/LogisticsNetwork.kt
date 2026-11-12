@@ -33,7 +33,7 @@ internal object LogisticsNetwork {
             if (!context.player().isAlive || context.player().isSpectator) return@playToServer
             val menu = context.player().containerMenu as? MachineMenu<*> ?: return@playToServer
             val controller = menu.machine as? LaunchController ?: return@playToServer
-            if (menu.containerId != payload.menu || !menu.stillValid(context.player())) return@playToServer
+            if (menu.containerId != payload.menu || !menu.stillValid(context.player()) || !controller.canConfigure(context.player())) return@playToServer
             if (payload.setting in setOf(ControllerSetting.SCHEDULING, ControllerSetting.REMOVE_PAD, ControllerSetting.HIDE_DESTINATION) &&
                 payload.value !in 0..1) return@playToServer
             when (payload.setting) {

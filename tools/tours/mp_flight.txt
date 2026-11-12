@@ -1,0 +1,92 @@
+# Dedicated server: a tier 1 rocket from an Overworld pad to the Moon with the real countdown, the travel map, the lander,
+# walking on the Moon with the survival HUD, then a rocket back to the Overworld.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server time set 5000
+server forceload add -16 -16 15 15
+wait 20
+server fill -6 120 -6 6 120 6 minecraft:smooth_stone
+server fill -6 121 -6 6 140 6 minecraft:air
+server fill -1 121 -1 1 121 1 bisquitspace:landing_pad
+server tp @s 3.5 121 -4.5 30 10
+settle
+wait 40
+chat clear
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank parachute=bisquitspace:red_parachute thermal_helmet=bisquitspace:thermal_padding_helmet thermal_chestplate=bisquitspace:thermal_padding_chestplate thermal_leggings=bisquitspace:thermal_padding_leggings thermal_boots=bisquitspace:thermal_padding_boots
+server summon bisquitspace:rocket 0.5 121.2 0.5 {Item:{id:"bisquitspace:tier_1_rocket",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}}}
+wait 20
+shot pad
+server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+wait 10
+state
+shot seated
+hold key.jump 4
+wait 60
+shot countdown
+camera back
+wait 340
+shot launch_back
+camera first
+wait 60
+shot climb_hud
+wait 400
+state
+shot high_hud
+wait 900
+state
+shot map_travel
+wait 40
+click 43 98
+wait 10
+click 43 116
+wait 20
+mouse 0 0
+shot map_moon
+click 744 20
+arrive bisquitspace:moon
+settle 300
+state
+shot arrive
+camera back
+wait 5
+shot lander_back
+camera first
+wait 600
+state
+shot lander_landed
+press key.sneak
+hold key.sneak 10
+wait 40
+server gamemode survival
+wait 20
+state
+shot moon_dismounted
+look 0 10
+hold key.forward 40
+wait 50
+state
+shot moon_walked
+server gamemode creative
+server execute at @s run fill ~-2 ~-1 ~-2 ~2 ~-1 ~2 minecraft:smooth_stone
+server execute at @s run summon bisquitspace:rocket ~ ~1080 ~ {Item:{id:"bisquitspace:tier_1_rocket",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}},Phase:2}
+wait 5
+server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+wait 300
+state
+mouse 0 0
+shot map_return
+click 43 98
+wait 20
+mouse 0 0
+shot map_overworld
+click 744 20
+arrive minecraft:overworld
+settle 300
+state
+shot back_home
+wait 400
+state
+shot back_landed
+quit

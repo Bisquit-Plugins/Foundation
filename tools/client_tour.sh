@@ -4,9 +4,13 @@
 # window may stay behind others. End the script with `quit`; after TOUR_TIMEOUT seconds (default 900) the client is
 # killed. Reports client crashes and errors at the end.
 #
-# usage: [TOUR_UNCONFIRMED=1] tools/client_tour.sh <tour file> [output directory]
+# usage: [TOUR_UNCONFIRMED=1] tools/client_tour.sh [--server] <tour file> [output directory]
 # TOUR_UNCONFIRMED leaves the save without the pre-confirmed experimental settings flag.
+# --server plays the tour on the production dedicated server of tools/prod_server.sh instead (a fresh world, the
+# player Tour an operator; PROD_NO_BUILD and PROD_KEEP_WORLD pass through), and reports its errors too.
 cd "$(dirname "$0")/.."
+SERVER=""
+[ "$1" = "--server" ] && { SERVER=localhost:25596; shift; }
 TOUR="$1"
 OUT="${2:-build/tour}"
 LOG=build/client.log
@@ -16,13 +20,20 @@ mkdir -p "$OUT" build
 # The client crashes at startup without the generated fluid resource pack.
 [ -d src/generated/resources/resourcepacks ] || tools/gradle.sh runData >/dev/null 2>&1
 
-# A fresh world: let a dedicated server create one, then move it into the client's saves.
-if [ ! -d run/world ]; then tools/server_run.sh "seed" >/dev/null 2>&1; fi
-rm -rf "$SAVE" run/crash-reports
-mkdir -p run/saves
-cp -R run/world "$SAVE"
-rm -f "$SAVE/session.lock"
-[ -n "$TOUR_UNCONFIRMED" ] || python3 tools/confirm_experimental.py "$SAVE"
+rm -rf run/crash-reports
+if [ -n "$SERVER" ]; then
+    PROD_OPS=Tour PROD_JVM_ARGS=-Dbisquitspace.tourCommands=true tools/prod_server.sh --start || exit 1
+    PLAY="-PquickPlayMultiplayer=$SERVER"
+else
+    # A fresh world: let a dedicated server create one, then move it into the client's saves.
+    if [ ! -d run/world ]; then tools/server_run.sh "seed" >/dev/null 2>&1; fi
+    rm -rf "$SAVE"
+    mkdir -p run/saves
+    cp -R run/world "$SAVE"
+    rm -f "$SAVE/session.lock"
+    [ -n "$TOUR_UNCONFIRMED" ] || python3 tools/confirm_experimental.py "$SAVE"
+    PLAY="-PquickPlay=tour"
+fi
 
 # Skip the first-run screens and keep ticking when the window loses focus.
 cat >run/options.txt <<OPTIONS
@@ -38,7 +49,7 @@ renderDistance:10
 guiScale:${TOUR_GUI_SCALE:-4}
 OPTIONS
 
-tools/gradle.sh runClient -PquickPlay=tour -Ptour="$(pwd)/$TOUR" -PtourOut="$(cd "$OUT" && pwd)" >"$LOG" 2>&1 &
+tools/gradle.sh runClient "$PLAY" -Ptour="$(pwd)/$TOUR" -PtourOut="$(cd "$OUT" && pwd)" >"$LOG" 2>&1 &
 client=$!
 waited=0
 while kill -0 "$client" 2>/dev/null; do
@@ -61,7 +72,8 @@ for report in run/crash-reports/*.txt; do [ -f "$report" ] && sed -n '1,40p' "$r
 echo "== client errors"
 grep -E "\[.*/(ERROR|FATAL)\]" "$LOG" | cut -c1-260 | sort | uniq -c | sort -rn | head -${TOUR_LOG_LINES:-25}
 echo "== command failures"
-grep -iE "Unknown or incomplete command|Incorrect argument|Failed to execute|tour: .* failed|tour: command failed" "$LOG" | cut -c1-200 | head -10
+grep -iE "Unknown or incomplete command|Incorrect argument|Failed to execute|tour: .* failed|tour: command failed|tour: chat: .*(Could not|Unknown|Incorrect|not loaded|No (entity|player)|Invalid|Expected)|Lost connection|Disconnected|kicked" "$LOG" | cut -c1-200 | head -10
+[ -n "$SERVER" ] && tools/prod_server.sh --stop
 echo "== screenshots"
 ls "$OUT" 2>/dev/null | tr '\n' ' '
 echo

@@ -1,0 +1,52 @@
+# Dedicated server: a space station created from the travel map around the Overworld, the trip to it, the arrival, the
+# station's map entry and rename field; then the celestial map from the key and the NASA workbench.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server time set 5000
+server forceload add -16 -16 15 15
+wait 20
+server fill -2 120 -2 2 120 2 minecraft:smooth_stone
+server tp @s 0.5 121 0.5
+settle
+wait 20
+chat clear
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank parachute=bisquitspace:red_parachute
+schematics
+server summon bisquitspace:rocket 0.5 1150 0.5 {Item:{id:"bisquitspace:tier_1_rocket",count:1},Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}},Phase:2}
+wait 5
+server ride @s mount @e[type=bisquitspace:rocket,limit=1,sort=nearest]
+wait 200
+state
+click 43 98
+wait 20
+mouse 0 0
+shot map_station_offer
+click 730 92
+wait 40
+mouse 0 0
+shot map_station_created
+click 402 277
+wait 20
+mouse 0 0
+shot map_station_selected
+click 744 20
+arrive bisquitspace:overworld_station
+settle 300
+wait 40
+state
+shot station_arrived
+look 90 20
+wait 5
+shot station_look
+server gamemode survival
+wait 60
+shot station_hud
+server gamemode creative
+open map
+wait 20
+mouse 0 0
+shot map_key
+close
+quit

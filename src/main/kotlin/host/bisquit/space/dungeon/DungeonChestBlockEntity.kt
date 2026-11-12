@@ -125,7 +125,8 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
     }
 
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
-    override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
+    /** Clients only draw the lock: the treasure and loot seed stay on the server. */
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putBoolean("DungeonLocked", locked) }
 
     companion object {
         private val loadedChests = Collections.newSetFromMap(WeakHashMap<DungeonChestBlockEntity, Boolean>())

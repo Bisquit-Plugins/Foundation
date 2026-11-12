@@ -18,6 +18,7 @@ import net.neoforged.neoforge.registries.DeferredHolder
 import kotlin.reflect.KMutableProperty0
 import host.bisquit.space.beam.LaserTurret
 import host.bisquit.space.beam.Telepad
+import host.bisquit.space.logistics.LaunchController
 import host.bisquit.space.oxygen.AirLockController
 
 /** A menu type for machines of class [T], with the slot [layout] its screen shows. Made by [MachineFamily.menu]. */
@@ -153,6 +154,7 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
         when (machine) {
             is Telepad -> if (!machine.canConfigure(player)) return false
             is LaserTurret -> if (!machine.canConfigure(player)) return false
+            is LaunchController -> if (!machine.canConfigure(player)) return false
             is AirLockController -> if (machine.owner.isNotEmpty() && machine.owner != player.gameProfile.name) return false
         }
         machine.toggleDisabled()
