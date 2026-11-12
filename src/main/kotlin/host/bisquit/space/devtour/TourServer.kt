@@ -32,7 +32,8 @@ object TourServer {
             "gear" -> {
                 val gear = PlayerGear.inventory(player)
                 for ((slot, item) in args.drop(1).map { it.split('=') }) {
-                    gear[GearSlot.valueOf(slot.uppercase())] = if (item == "empty") ItemStack.EMPTY else ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)))
+                    gear[GearSlot.valueOf(slot.uppercase())] =
+                        if (item == "empty") ItemStack.EMPTY else ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)))
                 }
             }
             "storm" -> {

@@ -87,7 +87,9 @@ internal object TourDriver {
         Files.createDirectories(out)
         NeoForge.EVENT_BUS.addListener(::tick)
         NeoForge.EVENT_BUS.addListener(::frame)
-        NeoForge.EVENT_BUS.addListener { event: ClientChatReceivedEvent.System -> if (Minecraft.getInstance().singleplayerServer == null) log.info("tour: chat: {}", event.message.string) }
+        NeoForge.EVENT_BUS.addListener { event: ClientChatReceivedEvent.System ->
+            if (Minecraft.getInstance().singleplayerServer == null) log.info("tour: chat: {}", event.message.string)
+        }
         NeoForge.EVENT_BUS.addListener { event: ClientPlayerNetworkEvent.LoggingOut -> log.info("tour: logged out ({})",
             if (event.connection == null) "no connection" else "connection closed") }
     }
