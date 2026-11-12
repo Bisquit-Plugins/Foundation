@@ -1,0 +1,118 @@
+guiscale 4
+hud off
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doWeatherCycle false
+wait 40
+close
+chat clear
+server weather clear
+station overworld
+arrive bisquitspace:overworld_station
+settle 300
+fly
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_overworld_station_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_overworld_station_dusk_sun
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_overworld_station_midnight_up
+aim moon
+wait 5
+shot sky_overworld_station_midnight_moon
+server weather clear
+station mars
+arrive bisquitspace:mars_station
+settle 300
+fly
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_mars_station_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_mars_station_dusk_sun
+seek 0 night
+wait 5
+shot sky_mars_station_image0
+seek 1 night
+wait 5
+shot sky_mars_station_image1
+seek 2 night
+wait 5
+shot sky_mars_station_image2
+seek 3
+wait 5
+shot sky_mars_station_image3
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_mars_station_midnight_up
+server weather clear
+station venus
+arrive bisquitspace:venus_station
+settle 300
+fly
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_venus_station_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_venus_station_dusk_sun
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_venus_station_midnight_up
+server weather clear
+server execute in minecraft:overworld run tp @s 8 200 8 0 0
+arrive minecraft:overworld
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_overworld_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_overworld_dusk_sun
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_overworld_midnight_up
+aim moon
+wait 5
+shot sky_overworld_midnight_moon
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_overworld_high_down
+look 0 10
+wait 5
+shot sky_overworld_high_out
+quit

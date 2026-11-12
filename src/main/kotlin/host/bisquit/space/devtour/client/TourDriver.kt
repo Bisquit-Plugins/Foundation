@@ -3,6 +3,7 @@ package host.bisquit.space.devtour.client
 import com.mojang.blaze3d.platform.InputConstants
 import com.mojang.blaze3d.platform.NativeImage
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.compat.jei.JeiTour
 import host.bisquit.space.devtour.TourServer
 import host.bisquit.space.map.client.CelestialMapScreen
@@ -25,6 +26,7 @@ import net.minecraft.client.tutorial.TutorialSteps
 import net.minecraft.commands.CommandSource
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
+import net.minecraft.network.protocol.game.ServerboundPlayerAbilitiesPacket
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.CreativeModeTab
@@ -41,6 +43,7 @@ import net.neoforged.neoforge.client.event.ClientChatReceivedEvent
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.RenderFrameEvent
+import net.neoforged.neoforge.common.ModConfigSpec
 import net.neoforged.neoforge.common.NeoForge
 import java.nio.file.Files
 import java.nio.file.Path
@@ -55,6 +58,10 @@ import java.nio.file.Path
  * - `gear <slot>=<item>|empty ...`, `storm <kind> on|off`, `tame <type>`, `schematics`: see [TourServer]
  * - `rejoin` leaves the dedicated server and joins it again; `respawn` respawns after death
  * - `camera first|back|front`, `look <yaw> <pitch>`, `hud on|off`, `guiscale <n>`, `render <chunks>`, `select <hotbar slot>`
+ * - `aim sun|<image index>` looks at the sun or a sky profile image, `daytime <fraction>` sets the time to that fraction
+ *   of this body's day past noon (0 noon, .25 sunset, .5 midnight, .75 sunrise), `seek <target> [day|night]` sets the
+ *   time when that target stands highest and looks at it, `fly` starts creative flight,
+ *   `config <client option path> <value>` sets a boolean or integer client option (`client.moreStars false`)
  * - `use [x y z [face]]` right clicks what the crosshair is on, or that block; `useentity <type>` the nearest such entity
  * - `press <key mapping>` clicks a key mapping (`key.use`, `key.bisquitspace.celestial_map`), `hold <key mapping> <ticks>`
  * - `open gear|map|inventory|creative|guide|pause|title`, `close`
@@ -77,6 +84,8 @@ internal object TourDriver {
     private var settling = 0
     private var arriving: ResourceLocation? = null
     private var arrivingTicks = 0
+    private var timing: Long? = null
+    private var timingTicks = 0
     private var pendingShot: Pair<String, List<Int>>? = null
     private val held = mutableMapOf<KeyMapping, Int>()
     private val log = BisquitSpace.LOGGER
@@ -108,6 +117,11 @@ internal object TourDriver {
             if (minecraft.level?.dimension()?.location() != target && arrivingTicks++ < 1200) return
             if (arrivingTicks > 1200) log.warn("tour: never arrived in {}", target)
             arriving = null
+        }
+        timing?.let { target ->
+            if (minecraft.level?.dayTime != target && timingTicks++ < 400) return
+            if (timingTicks > 400) log.warn("tour: the client never reached day time {}", target)
+            timing = null
         }
         if (settling > 0) {
             settling--
@@ -181,6 +195,27 @@ internal object TourDriver {
                 player.xRotO = player.xRot
                 player.yHeadRot = player.yRot
                 player.yBodyRot = player.yRot
+            }
+            "aim" -> {
+                val (yaw, pitch) = SkyAim.look(checkNotNull(minecraft.level), player.getEyePosition(1f), args[0])
+                insert(listOf("look $yaw $pitch"))
+            }
+            "daytime" -> setTime(SkyAim.time(checkNotNull(minecraft.level), args[0].toDouble()))
+            "seek" -> {
+                val (from, to) = when (args.getOrNull(1)) { "night" -> .3 to .7; "day" -> -.2 to .2; else -> 0.0 to 1.0 }
+                val time = SkyAim.seek(checkNotNull(minecraft.level), player.getEyePosition(1f), args[0], from, to)
+                setTime(time)
+                insert(listOf("aim ${args[0]}"))
+            }
+            "fly" -> {
+                player.abilities.flying = true
+                player.onUpdateAbilities()
+                player.connection.send(ServerboundPlayerAbilitiesPacket(player.abilities))
+            }
+            "config" -> when (val option = AdminConfig.CLIENT_SPEC.values.get<ModConfigSpec.ConfigValue<*>>(args[0])) {
+                is ModConfigSpec.BooleanValue -> option.set(args[1].toBooleanStrict())
+                is ModConfigSpec.IntValue -> option.set(args[1].toInt())
+                else -> error("no boolean or integer client option ${args[0]}")
             }
             "hud" -> minecraft.options.hideGui = args[0] == "off"
             "guiscale" -> {
@@ -290,6 +325,13 @@ internal object TourDriver {
         val left = if (relative) checkNotNull(container) { "no container screen open" }.guiLeft else 0
         val top = if (relative) container?.guiTop ?: 0 else 0
         return args[0].toDouble() + left to args[1].toDouble() + top
+    }
+
+    /** Sets the day time and holds the script until the client has it. */
+    private fun setTime(time: Long) {
+        run(Minecraft.getInstance(), "server time set $time")
+        timing = time
+        timingTicks = 0
     }
 
     /** Plays [commands] next, before the rest of the script. */

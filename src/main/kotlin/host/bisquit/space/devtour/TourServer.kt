@@ -10,6 +10,9 @@ import host.bisquit.space.weather.StormState
 import host.bisquit.space.weather.WeatherFeature
 import host.bisquit.space.weather.WeatherKind
 import host.bisquit.space.weather.WeatherState
+import host.bisquit.space.world.station.ServerStations
+import host.bisquit.space.world.station.StationOrbit
+import host.bisquit.space.world.station.StationPlatform
 import net.minecraft.commands.Commands
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
@@ -19,12 +22,12 @@ import net.minecraft.world.item.ItemStack
 import net.neoforged.neoforge.event.RegisterCommandsEvent
 
 /**
- * The tour commands that change server state: `gear <slot>=<item>|empty ...`, `storm <kind> on|off`, `tame <type>`
- * and `schematics` (see the client's `TourDriver`). In single player the driver calls [run] directly; on a dedicated
+ * The tour commands that change server state: `gear <slot>=<item>|empty ...`, `storm <kind> on|off`, `tame <type>`,
+ * `schematics` and `station overworld|mars|venus` (opens a station in that orbit and puts the player 30 blocks above it; see the client's `TourDriver`). In single player the driver calls [run] directly; on a dedicated
  * server started with `-Dbisquitspace.tourCommands=true` it sends them as `/tour <line>`.
  */
 object TourServer {
-    val commands = setOf("gear", "storm", "tame", "schematics")
+    val commands = setOf("gear", "storm", "tame", "schematics", "station")
 
     fun run(player: ServerPlayer, line: String) {
         val args = line.split(' ').filter(String::isNotEmpty)
@@ -48,6 +51,13 @@ object TourServer {
                     .minByOrNull { it.distanceToSqr(player) }?.tame(player) ?: BisquitSpace.LOGGER.warn("tour: no {} to tame", args[1])
             }
             "schematics" -> SchematicPages.enabled.forEach { UnlockedSchematics.unlock(player, it) }
+            "station" -> {
+                val orbit = StationOrbit.valueOf(args[1].uppercase())
+                val level = checkNotNull(player.server.getLevel(orbit.dimension))
+                val station = ServerStations.book(player.server).open(orbit, player.gameProfile)
+                StationPlatform.place(level, station.center, orbit)
+                player.teleportTo(level, station.center.x + .5, station.center.y + 30.0, station.center.z + .5, 0f, 0f)
+            }
             else -> error("unknown tour server command ${args[0]}")
         }
     }

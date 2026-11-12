@@ -15,7 +15,8 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-internal class SkyState(val level: ClientLevel, val profile: SkyProfile, val partialTick: Float, val camera: Vec3) {
+internal class SkyState(val level: ClientLevel, val profile: SkyProfile, val partialTick: Float, val camera: Vec3,
+    private val dayTime: Long = level.dayTime) {
     private val environment = level.celestialBody?.value()?.environment
     val dayLength = environment?.dayLength ?: 24000L
     val angle = profile.fixedAngle ?: celestialAngle(dayLength)
@@ -96,7 +97,7 @@ internal class SkyState(val level: ClientLevel, val profile: SkyProfile, val par
 
     private fun celestialAngle(period: Long): Float {
         val length = if (period == 0L) Long.MAX_VALUE else period
-        var value = ((level.dayTime % length).toFloat() + partialTick) / length - .25f
+        var value = ((dayTime % length).toFloat() + partialTick) / length - .25f
         if (value < 0f) value++
         if (value > 1f) value--
         val original = value

@@ -1,0 +1,187 @@
+guiscale 4
+hud off
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doWeatherCycle false
+wait 40
+close
+chat clear
+server weather clear
+server execute in bisquitspace:mars run tp @s 8 200 8 0 0
+arrive bisquitspace:mars
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_mars_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_mars_dusk_sun
+seek 0
+wait 5
+shot sky_mars_image0
+seek 1
+wait 5
+shot sky_mars_image1
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_mars_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_mars_high_down
+look 0 10
+wait 5
+shot sky_mars_high_out
+server weather clear
+server execute in bisquitspace:venus run tp @s 8 200 8 0 0
+arrive bisquitspace:venus
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_venus_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_venus_dusk_sun
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_venus_midnight_up
+server weather clear
+server execute in bisquitspace:titan run tp @s 8 200 8 0 0
+arrive bisquitspace:titan
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_titan_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_titan_dusk_sun
+seek 0
+wait 5
+shot sky_titan_image0
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_titan_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_titan_high_down
+look 0 10
+wait 5
+shot sky_titan_high_out
+server weather clear
+server execute in bisquitspace:tauceti_f run tp @s 8 200 8 0 0
+arrive bisquitspace:tauceti_f
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_tauceti_f_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_tauceti_f_dusk_sun
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_tauceti_f_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_tauceti_f_high_down
+look 0 10
+wait 5
+shot sky_tauceti_f_high_out
+server weather clear
+station venus
+arrive bisquitspace:venus_station
+settle 300
+fly
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_venus_station_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_venus_station_dusk_sun
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_venus_station_midnight_up
+server weather clear
+server execute in minecraft:overworld run tp @s 8 200 8 0 0
+arrive minecraft:overworld
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_overworld_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_overworld_dusk_sun
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_overworld_midnight_up
+aim moon
+wait 5
+shot sky_overworld_midnight_moon
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_overworld_high_down
+look 0 10
+wait 5
+shot sky_overworld_high_out
+quit

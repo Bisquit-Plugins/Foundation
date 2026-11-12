@@ -1,0 +1,242 @@
+guiscale 4
+hud off
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doWeatherCycle false
+wait 40
+close
+chat clear
+server weather clear
+server execute in bisquitspace:enceladus run tp @s 8 200 8 0 0
+arrive bisquitspace:enceladus
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_enceladus_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_enceladus_dusk_sun
+seek 0
+wait 5
+shot sky_enceladus_image0
+seek 1
+wait 5
+shot sky_enceladus_image1
+seek 2
+wait 5
+shot sky_enceladus_image2
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_enceladus_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_enceladus_high_down
+look 0 10
+wait 5
+shot sky_enceladus_high_out
+server weather clear
+server execute in bisquitspace:titan run tp @s 8 200 8 0 0
+arrive bisquitspace:titan
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_titan_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_titan_dusk_sun
+seek 0
+wait 5
+shot sky_titan_image0
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_titan_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_titan_high_down
+look 0 10
+wait 5
+shot sky_titan_high_out
+server weather clear
+server execute in bisquitspace:miranda run tp @s 8 200 8 0 0
+arrive bisquitspace:miranda
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_miranda_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_miranda_dusk_sun
+seek 0
+wait 5
+shot sky_miranda_image0
+seek 1
+wait 5
+shot sky_miranda_image1
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_miranda_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_miranda_high_down
+look 0 10
+wait 5
+shot sky_miranda_high_out
+server weather clear
+server execute in bisquitspace:triton run tp @s 8 200 8 0 0
+arrive bisquitspace:triton
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_triton_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_triton_dusk_sun
+seek 0
+wait 5
+shot sky_triton_image0
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_triton_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_triton_high_down
+look 0 10
+wait 5
+shot sky_triton_high_out
+server weather clear
+server execute in bisquitspace:pluto run tp @s 8 200 8 0 0
+arrive bisquitspace:pluto
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_pluto_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_pluto_dusk_sun
+seek 0
+wait 5
+shot sky_pluto_image0
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_pluto_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_pluto_high_down
+look 0 10
+wait 5
+shot sky_pluto_high_out
+server weather clear
+server execute in bisquitspace:haumea run tp @s 8 200 8 0 0
+arrive bisquitspace:haumea
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_haumea_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_haumea_dusk_sun
+seek 0 night
+wait 5
+shot sky_haumea_image0
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_haumea_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_haumea_high_down
+look 0 10
+wait 5
+shot sky_haumea_high_out
+server weather clear
+server execute in bisquitspace:kuiper_belt run tp @s 8 200 8 0 0
+arrive bisquitspace:kuiper_belt
+settle 300
+fly
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_kuiper_belt_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_kuiper_belt_dusk_sun
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_kuiper_belt_midnight_up
+quit
