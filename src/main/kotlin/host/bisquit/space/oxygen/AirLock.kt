@@ -68,7 +68,7 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
     override fun tick() {
         val world = level ?: return
         if (ticks % 5 != 0L) return
-        if (seals.any { !world.hasChunkAt(it) }) return
+        if (seals.any { pos -> !world.hasChunkAt(pos) || Direction.entries.any { !world.hasChunkAt(pos.relative(it)) } }) return
         var condition = redstoneActivation && world.hasNeighborSignal(blockPos)
         if ((condition || !redstoneActivation) && playerDistanceActivation) {
             val distance = DISTANCES[playerDistanceSelection.coerceIn(DISTANCES.indices)]
