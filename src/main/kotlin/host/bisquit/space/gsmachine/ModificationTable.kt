@@ -7,6 +7,7 @@ import host.bisquit.space.rocket.RocketEngine
 import host.bisquit.space.rocket.RocketFeature
 import host.bisquit.space.rocket.RocketItem
 import host.bisquit.space.rocket.RocketTier
+import host.bisquit.space.suit.GasExtractorItem
 import net.minecraft.core.BlockPos
 import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.component.DataComponents
@@ -21,7 +22,6 @@ import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ArmorItem
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.Items
 import net.minecraft.world.item.alchemy.PotionContents
 import net.minecraft.world.item.alchemy.Potions
 import net.minecraft.world.level.block.state.BlockState
@@ -41,7 +41,7 @@ object GsModification : MachineFamily() {
     }
 }
 
-/** The component lists installed module names; the suit type determines its original one or two sockets. */
+/** The component lists installed module names; the suit type determines its one or two sockets. */
 fun installedModules(stack: ItemStack): List<String> = stack.getOrDefault(GsModification.MODULES.get(), emptyList())
 
 enum class SuitModule(val key: String, private val ingredient: String, private val count: Int, private val slot: EquipmentSlot?,
@@ -82,7 +82,7 @@ enum class SuitModule(val key: String, private val ingredient: String, private v
         (this != NIGHTVISION || stack.get(DataComponents.POTION_CONTENTS)?.potion()?.orElse(null) == Potions.LONG_NIGHT_VISION)
 
     fun available(suit: ItemStack): Boolean {
-        if (suit.item is host.bisquit.space.suit.GasExtractorItem) return this == ENERGY
+        if (suit.item is GasExtractorItem) return this == ENERGY
         val path = BuiltInRegistries.ITEM.getKey(suit.item)
         if (path.namespace == BisquitSpace.ID && path.path in setOf("oxygen_tank_4", "oxygen_tank_5", "oxygen_tank_6")) return this == EPP
         val rocket = suit.item as? RocketItem

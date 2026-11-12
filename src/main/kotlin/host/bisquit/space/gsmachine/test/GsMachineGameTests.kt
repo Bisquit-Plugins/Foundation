@@ -1,28 +1,34 @@
 package host.bisquit.space.gsmachine.test
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.test.AdminGameTests
 import host.bisquit.space.content.gs.blocks.GsMachines
 import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.energy.gj
 import host.bisquit.space.gsmachine.*
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlockEntity
-import host.bisquit.space.fluid.SpaceFluids
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE
-import net.minecraft.world.level.material.Fluids
+import host.bisquit.space.machine.test.MachineGameTests
+import host.bisquit.space.rocket.RocketEngine
+import host.bisquit.space.rocket.RocketFeature
 import net.minecraft.core.BlockPos
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EquipmentSlot
-import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
+import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.item.FallingBlockEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
+import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import kotlin.math.abs
@@ -71,7 +77,7 @@ object GsMachineGameTests {
                 if (module == null && base == 0) base = rate
                 else if (module == null) helper.assertTrue(rate == base, "Removing upgrades must restore the original transfer limits")
             }
-            helper.setBlock(POS, net.minecraft.world.level.block.Blocks.AIR)
+            helper.setBlock(POS, Blocks.AIR)
         }
         helper.succeed()
     }
@@ -81,17 +87,17 @@ object GsMachineGameTests {
     fun spectatorCannotRefundSuitModules(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.MODIFICATION_TABLE.get())
         val table = helper.getBlockEntity<ModificationTableBlockEntity>(POS)
-        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val player = AdminGameTests.mockPlayer(helper)
         table.inventory[0] = ItemStack(item("space_suit_feet")).apply { set(GsModification.MODULES.get(), listOf(SuitModule.STEPASSIST.key)) }
         player.containerMenu = GsModification.MENU.open(1, player.inventory, table)
         player.setGameMode(GameType.SPECTATOR)
-        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, MachineAction(table.blockPos, SuitModule.STEPASSIST.ordinal))
+        MachineGameTests.deliverPacket(player, MachineAction(table.blockPos, SuitModule.STEPASSIST.ordinal))
         helper.assertTrue(SuitModule.STEPASSIST.key in installedModules(table.inventory[0]) && player.inventory.countItem(Items.SLIME_BALL) == 0,
             "Spectator packets must neither remove modules nor refund materials")
         player.setGameMode(GameType.SURVIVAL)
-        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, MachineAction(table.blockPos, Int.MAX_VALUE))
+        MachineGameTests.deliverPacket(player, MachineAction(table.blockPos, Int.MAX_VALUE))
         helper.assertTrue(SuitModule.STEPASSIST.key in installedModules(table.inventory[0]), "Invalid module indexes must be ignored")
-        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, MachineAction(table.blockPos, SuitModule.STEPASSIST.ordinal))
+        MachineGameTests.deliverPacket(player, MachineAction(table.blockPos, SuitModule.STEPASSIST.ordinal))
         helper.assertTrue(installedModules(table.inventory[0]).isEmpty() && player.inventory.countItem(Items.SLIME_BALL) == 4,
             "A valid removal must still refund exactly its materials")
         helper.succeed()
@@ -108,7 +114,8 @@ object GsMachineGameTests {
         machine.inventory[7] = ItemStack(Items.IRON_PICKAXE).apply { damageValue = 150 }
         repeat(200) { machine.energy.stored = machine.energy.capacity; machine.serverTick() }
         val output = machine.inventory[1]
-        helper.assertTrue(output.`is`(Items.IRON_PICKAXE) && output.damageValue == 88, "Repair must combine remaining durability with the original five percent bonus")
+        helper.assertTrue(output.`is`(Items.IRON_PICKAXE) && output.damageValue == 88,
+            "Repair must combine remaining durability with the original five percent bonus")
         helper.assertTrue(machine.inventory[6].isEmpty && machine.inventory[7].isEmpty, "Repair must consume both tools")
         helper.succeed()
     }
@@ -231,7 +238,8 @@ object GsMachineGameTests {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         player.setItemSlot(EquipmentSlot.CHEST, ItemStack(item("battery")))
         helper.assertTrue(machine.chargeStanding(player), "A player's equipment must charge from the pad")
-        helper.assertTrue(checkNotNull(player.getItemBySlot(EquipmentSlot.CHEST).getCapability(Capabilities.EnergyStorage.ITEM)).energyStored > 0, "The player's worn battery must gain charge")
+        helper.assertTrue(checkNotNull(player.getItemBySlot(EquipmentSlot.CHEST).getCapability(Capabilities.EnergyStorage.ITEM)).energyStored > 0,
+            "The player's worn battery must gain charge")
         helper.assertTrue(machine.energy.stored < machine.energy.capacity, "Charging must draw from the pad")
         helper.succeed()
     }
@@ -249,7 +257,8 @@ object GsMachineGameTests {
         helper.assertTrue(player.inventory.countItem(Items.SLIME_BALL) == 0, "Installing must consume the four required slime balls")
         helper.assertFalse(table.toggleModule(player, SuitModule.SENSOR), "A head module cannot install on boots")
         helper.assertTrue(table.toggleModule(player, SuitModule.STEPASSIST), "An installed module must be removable")
-        helper.assertTrue(installedModules(table.inventory[0]).isEmpty() && player.inventory.countItem(Items.SLIME_BALL) == 4, "Removal must restore materials and free the socket")
+        helper.assertTrue(installedModules(table.inventory[0]).isEmpty() && player.inventory.countItem(Items.SLIME_BALL) == 4,
+            "Removal must restore materials and free the socket")
         helper.succeed()
     }
 
@@ -365,10 +374,11 @@ object GsMachineGameTests {
         table.inventory[0] = ItemStack(item("gas_extractor"))
         helper.assertTrue(table.toggleModule(player, SuitModule.ENERGY), "The extractor must accept its energy module")
         val storage = checkNotNull(table.inventory[0].getCapability(Capabilities.EnergyStorage.ITEM))
-        helper.assertTrue(storage.maxEnergyStored == host.bisquit.space.energy.gj(18000), "Installed energy must expand extractor capacity")
+        helper.assertTrue(storage.maxEnergyStored == gj(18000), "Installed energy must expand extractor capacity")
         helper.assertFalse(table.toggleModule(player, SuitModule.SENSOR), "The extractor only accepts energy")
         helper.assertTrue(table.toggleModule(player, SuitModule.ENERGY), "The extractor upgrade must be removable")
-        helper.assertTrue(checkNotNull(table.inventory[0].getCapability(Capabilities.EnergyStorage.ITEM)).maxEnergyStored == host.bisquit.space.energy.gj(6000), "Removing energy must restore extractor capacity")
+        helper.assertTrue(checkNotNull(table.inventory[0].getCapability(Capabilities.EnergyStorage.ITEM)).maxEnergyStored == gj(6000),
+            "Removing energy must restore extractor capacity")
         helper.succeed()
     }
 
@@ -386,16 +396,16 @@ object GsMachineGameTests {
         val returned = player.inventory.items.first { it.`is`(item("oxygen_tank_epp_1")) }
         helper.assertTrue(returned.damageValue == returned.maxDamage, "Removing EPP must return an empty tank")
         for ((id, module, engine) in listOf(
-            Triple("rocket_tier_4", SuitModule.ION_ENGINE, host.bisquit.space.rocket.RocketEngine.ION_ENGINE),
-            Triple("rocket_tier_5", SuitModule.ION_ENGINE, host.bisquit.space.rocket.RocketEngine.ION_ENGINE),
-            Triple("rocket_tier_6", SuitModule.SUBLIGHT_ENGINE, host.bisquit.space.rocket.RocketEngine.SUBLIGHT_ENGINE))) {
+            Triple("rocket_tier_4", SuitModule.ION_ENGINE, RocketEngine.ION_ENGINE),
+            Triple("rocket_tier_5", SuitModule.ION_ENGINE, RocketEngine.ION_ENGINE),
+            Triple("rocket_tier_6", SuitModule.SUBLIGHT_ENGINE, RocketEngine.SUBLIGHT_ENGINE))) {
             table.inventory[0] = ItemStack(item(id))
             player.inventory.add(module.material())
             helper.assertTrue(table.toggleModule(player, module), "The correct engine must install on $id")
-            helper.assertTrue(table.inventory[0].get(host.bisquit.space.rocket.RocketFeature.engine.get()) == engine, "Installed engines must be used by the rocket")
+            helper.assertTrue(table.inventory[0].get(RocketFeature.engine.get()) == engine, "Installed engines must be used by the rocket")
             helper.assertFalse(table.toggleModule(player, SuitModule.ENERGY), "Rockets must reject suit modules")
             helper.assertTrue(table.toggleModule(player, module), "Engine removal must succeed")
-            helper.assertTrue(table.inventory[0].get(host.bisquit.space.rocket.RocketFeature.engine.get()) == host.bisquit.space.rocket.RocketEngine.FUEL_ENGINE, "Engine removal must restore the fuel engine")
+            helper.assertTrue(table.inventory[0].get(RocketFeature.engine.get()) == RocketEngine.FUEL_ENGINE, "Engine removal must restore the fuel engine")
         }
         helper.succeed()
     }
@@ -409,7 +419,7 @@ object GsMachineGameTests {
         shield.serverTick()
         shield.bubbleSize = 10f
         val meteor = FallingBlockEntity.fall(helper.level, helper.absolutePos(POS.above(7)),
-            net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(BisquitSpace.id("fallen_meteor")).defaultBlockState())
+            BuiltInRegistries.BLOCK.get(BisquitSpace.id("fallen_meteor")).defaultBlockState())
         helper.succeedWhen { helper.assertTrue(meteor.isRemoved, "A powered planet shield must intercept a falling meteor before impact") }
     }
 }

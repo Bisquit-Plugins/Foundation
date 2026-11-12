@@ -3,6 +3,7 @@ package host.bisquit.space.gsmachine
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import host.bisquit.space.machine.MachineFamily
 import host.bisquit.space.machine.MachineRecipe
 import net.minecraft.core.NonNullList
 import net.minecraft.core.registries.BuiltInRegistries
@@ -112,7 +113,7 @@ class RecyclingRecipe(val input: Ingredient, val count: Int, val outputs: List<R
     }
 }
 
-object GsRecipes : host.bisquit.space.machine.MachineFamily() {
+object GsRecipes : MachineFamily() {
     val ASSEMBLING = recipeType<AssemblyRecipe>("assembling")
     val ROCKET_ASSEMBLING = recipeType<AssemblyRecipe>("rocket_assembling")
     val RECYCLING = recipeType<RecyclingRecipe>("recycling")

@@ -1,7 +1,7 @@
 package host.bisquit.space.gsmachine
 
-import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.*
@@ -10,12 +10,13 @@ import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
-import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.crafting.RecipeManager
 import net.minecraft.world.inventory.Slot
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.RecipeManager
 import net.minecraft.world.level.block.state.BlockState
-import net.neoforged.neoforge.items.IItemHandler
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.items.IItemHandler
 
 internal fun item(id: String) = BuiltInRegistries.ITEM.get(BisquitSpace.id(id))
 internal fun ItemStack.isItem(id: String) = !isEmpty && BuiltInRegistries.ITEM.getKey(item) == BisquitSpace.id(id)
@@ -24,7 +25,7 @@ internal fun machinePower(normal: Int, hard: Int) = gj(if (AdminConfig.hardMode.
 internal fun upgradeSlot() = MachineSlot({ stack -> UPGRADES.any(stack::isItem) }, insert = null, limit = 1)
 private val UPGRADES = listOf("module_expander", "module_stabiliser", "module_speed", "module_energy")
 
-/** Two legacy GUIs put the hotbar 57 pixels below the main inventory rather than the kit's usual 58. */
+/** Two menus put the hotbar 57 pixels below the main inventory rather than the kit's usual 58. */
 internal fun MachineMenu<*>.hotbarAt(y: Int) {
     for (index in slots.size - 9 until slots.size) {
         val old = slots[index]
@@ -32,7 +33,7 @@ internal fun MachineMenu<*>.hotbarAt(y: Int) {
     }
 }
 
-/** Hides slots a legacy sided inventory did not expose, without changing the menu's slot numbers. */
+/** Hides slots excluded from automation, without changing the menu's slot numbers. */
 internal fun MachineInventory.onSide(allowed: Set<Int>): IItemHandler = object : IItemHandler by automation {
     override fun isItemValid(slot: Int, stack: ItemStack) = slot in allowed && automation.isItemValid(slot, stack)
     override fun insertItem(slot: Int, stack: ItemStack, simulate: Boolean) =
@@ -146,7 +147,7 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
                 (3..7).any { stack.isItem("rocket_${part}_tier_$it") }
             }
             8 -> listOf("module_lander_3", "license_t4", "license_t5", "license_t6").any(stack::isItem)
-            else -> stack.`is`(net.minecraft.world.item.Items.CHEST)
+            else -> stack.`is`(Items.CHEST)
         }
     }, limit = 1)
 }
