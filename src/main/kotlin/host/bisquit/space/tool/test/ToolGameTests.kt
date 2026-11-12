@@ -13,6 +13,7 @@ import host.bisquit.space.tool.Footprints
 import host.bisquit.space.tool.VolcanicPickaxeItem
 import host.bisquit.space.tool.checklistState
 import host.bisquit.space.tool.dungeonDirection
+import host.bisquit.space.tool.finderRegion
 import host.bisquit.space.tool.saveChecklist
 import host.bisquit.space.tool.soundVolume
 import net.minecraft.core.BlockPos
@@ -45,6 +46,21 @@ import kotlin.math.abs
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object ToolGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun finderCacheFollowsStructureSpacing(helper: GameTestHelper) {
+        val spacing = 44
+        helper.assertTrue(finderRegion(BlockPos(0, 0, 0), spacing) == finderRegion(BlockPos(703, 200, 703), spacing),
+            "Crossing chunks inside a placement region must retain the same search candidates")
+        helper.assertTrue(finderRegion(BlockPos(703, 0, 0), spacing) != finderRegion(BlockPos(704, 0, 0), spacing),
+            "Crossing the structure spacing must invalidate the target")
+        helper.assertTrue(finderRegion(BlockPos(-704, 0, -704), spacing) == finderRegion(BlockPos(-1, 0, -1), spacing),
+            "Negative coordinates must use the placement's floor division")
+        helper.assertTrue(finderRegion(BlockPos(-705, 0, 0), spacing) != finderRegion(BlockPos(-704, 0, 0), spacing),
+            "Negative placement boundaries must invalidate the target")
+        helper.succeed()
+    }
+
     private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id)))
     private fun player(helper: GameTestHelper) = FakePlayerFactory.get(helper.level, GameProfile(UUID.randomUUID(), "tool-test")).apply {
         setGameMode(GameType.SURVIVAL)
