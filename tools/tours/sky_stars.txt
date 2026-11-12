@@ -1,0 +1,151 @@
+guiscale 4
+hud off
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doWeatherCycle false
+wait 40
+close
+chat clear
+server weather clear
+server execute in bisquitspace:proxima_b run tp @s 8 200 8 0 0
+arrive bisquitspace:proxima_b
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_proxima_b_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_proxima_b_dusk_sun
+seek 0
+wait 5
+shot sky_proxima_b_image0
+seek 1
+wait 5
+shot sky_proxima_b_image1
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_proxima_b_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_proxima_b_high_down
+look 0 10
+wait 5
+shot sky_proxima_b_high_out
+server weather clear
+server execute in bisquitspace:barnarda_c run tp @s 8 200 8 0 0
+arrive bisquitspace:barnarda_c
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_barnarda_c_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_barnarda_c_dusk_sun
+seek 0
+wait 5
+shot sky_barnarda_c_image0
+seek 1
+wait 5
+shot sky_barnarda_c_image1
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_barnarda_c_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_barnarda_c_high_down
+look 0 10
+wait 5
+shot sky_barnarda_c_high_out
+server weather clear
+server execute in bisquitspace:barnarda_c1 run tp @s 8 200 8 0 0
+arrive bisquitspace:barnarda_c1
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_barnarda_c1_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_barnarda_c1_dusk_sun
+seek 0
+wait 5
+shot sky_barnarda_c1_image0
+seek 1
+wait 5
+shot sky_barnarda_c1_image1
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_barnarda_c1_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_barnarda_c1_high_down
+look 0 10
+wait 5
+shot sky_barnarda_c1_high_out
+server weather clear
+server execute in bisquitspace:tauceti_f run tp @s 8 200 8 0 0
+arrive bisquitspace:tauceti_f
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_tauceti_f_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_tauceti_f_dusk_sun
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_tauceti_f_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_tauceti_f_high_down
+look 0 10
+wait 5
+shot sky_tauceti_f_high_out
+quit

@@ -1,5 +1,6 @@
 package host.bisquit.space.sky.client
 
+import com.mojang.blaze3d.platform.GlStateManager
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
@@ -7,11 +8,16 @@ import host.bisquit.space.sky.ImageLight
 import host.bisquit.space.sky.SkyColor
 import host.bisquit.space.sky.SpecialDrawing
 import host.bisquit.space.sky.rgb
+import net.minecraft.resources.ResourceLocation
 import kotlin.math.abs
 import kotlin.math.sin
 
 /** Stateful draw order and moving masks used by the legacy moon sky providers. */
 internal class BodySkyDrawing {
+    private companion object {
+        val MOON: ResourceLocation = ResourceLocation.withDefaultNamespace("textures/environment/moon_phases.png")
+    }
+
     private var behind = false
     private var wait = 5
     private val black = SkyColor(0f, 0f, 0f)
@@ -74,8 +80,24 @@ internal class BodySkyDrawing {
                 pose.popPose()
                 images.forEach { renderer.image(pose, state, it) }
             }
+            SpecialDrawing.OVERWORLD -> moon(pose, state)
             else -> images.forEach { renderer.image(pose, state, it) }
         }
+    }
+
+    /** The vanilla moon in its phase, additive like the sun, at AsmodeusCore's size. */
+    private fun moon(pose: PoseStack, state: SkyState) {
+        pose.pushPose()
+        pose.mulPose(Axis.YP.rotationDegrees(-90f))
+        pose.mulPose(Axis.XP.rotationDegrees(state.angle * 360f))
+        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE,
+            GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO)
+        val phase = state.level.moonPhase
+        val u = phase % 4 / 4f
+        val v = phase / 4 % 2 / 2f
+        SkyGeometry.image(pose.last().pose(), MOON, 20f, 1f - state.rain, minU = u + .25f, maxU = u, minV = v, maxV = v + .5f)
+        RenderSystem.defaultBlendFunc()
+        pose.popPose()
     }
 
     private fun companionAura(pose: PoseStack, state: SkyState) {

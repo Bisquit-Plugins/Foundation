@@ -14,15 +14,15 @@ import org.joml.Matrix4f
 
 internal object SkyGeometry {
     fun image(matrix: Matrix4f, texture: ResourceLocation, size: Float, alpha: Float = 1f, tint: Float = 1f,
-        height: Float = -100f, minX: Float = -size, maxX: Float = size, minU: Float = 0f, maxU: Float = 1f) {
+        height: Float = -100f, minX: Float = -size, maxX: Float = size, minU: Float = 0f, maxU: Float = 1f, minV: Float = 0f, maxV: Float = 1f) {
         RenderSystem.setShader(GameRenderer::getPositionTexShader)
         RenderSystem.setShaderTexture(0, texture)
         RenderSystem.setShaderColor(tint, tint, tint, alpha.coerceIn(0f, 1f))
         val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX)
-        buffer.addVertex(matrix, minX, height, size).setUv(minU, 1f)
-        buffer.addVertex(matrix, maxX, height, size).setUv(maxU, 1f)
-        buffer.addVertex(matrix, maxX, height, -size).setUv(maxU, 0f)
-        buffer.addVertex(matrix, minX, height, -size).setUv(minU, 0f)
+        buffer.addVertex(matrix, minX, height, size).setUv(minU, maxV)
+        buffer.addVertex(matrix, maxX, height, size).setUv(maxU, maxV)
+        buffer.addVertex(matrix, maxX, height, -size).setUv(maxU, minV)
+        buffer.addVertex(matrix, minX, height, -size).setUv(minU, minV)
         BufferUploader.drawWithShader(buffer.buildOrThrow())
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
     }
@@ -39,15 +39,20 @@ internal object SkyGeometry {
         BufferUploader.drawWithShader(buffer.buildOrThrow())
     }
 
-    /** The vanilla-sized sky plane at [height], fogged as 1.12 drew it so the sky fades into the fog at the horizon. */
+    /**
+     * The sky plane at [height], fogged as 1.12 drew it so the sky fades into the fog at the horizon. Fog is worked out
+     * per vertex, so the plane is 1.12's grid of 64-block squares: one large quad would take the fog of its far corners.
+     */
     fun skyPlane(matrix: Matrix4f, height: Float, color: SkyColor) {
         RenderSystem.setShader(GameRenderer::getPositionShader)
         RenderSystem.setShaderColor(color.red, color.green, color.blue, 1f)
         val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION)
-        buffer.addVertex(matrix, -384f, height, 448f)
-        buffer.addVertex(matrix, 448f, height, 448f)
-        buffer.addVertex(matrix, 448f, height, -384f)
-        buffer.addVertex(matrix, -384f, height, -384f)
+        for (x in -384..384 step 64) for (z in -384..384 step 64) {
+            buffer.addVertex(matrix, x.toFloat(), height, z.toFloat())
+            buffer.addVertex(matrix, x + 64f, height, z.toFloat())
+            buffer.addVertex(matrix, x + 64f, height, z + 64f)
+            buffer.addVertex(matrix, x.toFloat(), height, z + 64f)
+        }
         BufferUploader.drawWithShader(buffer.buildOrThrow())
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
     }

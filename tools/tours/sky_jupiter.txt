@@ -1,0 +1,261 @@
+guiscale 4
+hud off
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doWeatherCycle false
+wait 40
+close
+chat clear
+server weather clear
+server execute in bisquitspace:phobos run tp @s 8 200 8 0 0
+arrive bisquitspace:phobos
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_phobos_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_phobos_dusk_sun
+seek 0 night
+wait 5
+shot sky_phobos_image0
+seek 1 night
+wait 5
+shot sky_phobos_image1
+seek 2
+wait 5
+shot sky_phobos_image2
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_phobos_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_phobos_high_down
+look 0 10
+wait 5
+shot sky_phobos_high_out
+server weather clear
+server execute in bisquitspace:ceres run tp @s 8 200 8 0 0
+arrive bisquitspace:ceres
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_ceres_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_ceres_dusk_sun
+seek 1
+wait 5
+shot sky_ceres_image1
+seek 2
+wait 5
+shot sky_ceres_image2
+seek 3
+wait 5
+shot sky_ceres_image3
+seek 4
+wait 5
+shot sky_ceres_image4
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_ceres_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_ceres_high_down
+look 0 10
+wait 5
+shot sky_ceres_high_out
+server weather clear
+server execute in bisquitspace:io run tp @s 8 200 8 0 0
+arrive bisquitspace:io
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_io_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_io_dusk_sun
+seek 0
+wait 5
+shot sky_io_image0
+seek 1
+wait 5
+shot sky_io_image1
+seek 2
+wait 5
+shot sky_io_image2
+seek 3
+wait 5
+shot sky_io_image3
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_io_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_io_high_down
+look 0 10
+wait 5
+shot sky_io_high_out
+server weather clear
+server execute in bisquitspace:europa run tp @s 8 200 8 0 0
+arrive bisquitspace:europa
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_europa_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_europa_dusk_sun
+seek 0
+wait 5
+shot sky_europa_image0
+seek 1
+wait 5
+shot sky_europa_image1
+seek 2
+wait 5
+shot sky_europa_image2
+seek 3
+wait 5
+shot sky_europa_image3
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_europa_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_europa_high_down
+look 0 10
+wait 5
+shot sky_europa_high_out
+server weather clear
+server execute in bisquitspace:ganymede run tp @s 8 200 8 0 0
+arrive bisquitspace:ganymede
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_ganymede_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_ganymede_dusk_sun
+seek 0
+wait 5
+shot sky_ganymede_image0
+seek 1
+wait 5
+shot sky_ganymede_image1
+seek 2
+wait 5
+shot sky_ganymede_image2
+seek 3
+wait 5
+shot sky_ganymede_image3
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_ganymede_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_ganymede_high_down
+look 0 10
+wait 5
+shot sky_ganymede_high_out
+server weather clear
+server execute in bisquitspace:callisto run tp @s 8 200 8 0 0
+arrive bisquitspace:callisto
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_callisto_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_callisto_dusk_sun
+seek 0 night
+wait 5
+shot sky_callisto_image0
+seek 1 night
+wait 5
+shot sky_callisto_image1
+seek 2 night
+wait 5
+shot sky_callisto_image2
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_callisto_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_callisto_high_down
+look 0 10
+wait 5
+shot sky_callisto_high_out
+quit

@@ -1,0 +1,159 @@
+guiscale 4
+hud off
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doWeatherCycle false
+wait 40
+close
+chat clear
+server weather clear
+server execute in bisquitspace:moon run tp @s 8 200 8 0 0
+arrive bisquitspace:moon
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_moon_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_moon_dusk_sun
+seek 0
+wait 5
+shot sky_moon_image0
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_moon_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_moon_high_down
+look 0 10
+wait 5
+shot sky_moon_high_out
+server weather clear
+server execute in bisquitspace:mars run tp @s 8 200 8 0 0
+arrive bisquitspace:mars
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_mars_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_mars_dusk_sun
+seek 0
+wait 5
+shot sky_mars_image0
+seek 1
+wait 5
+shot sky_mars_image1
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_mars_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_mars_high_down
+look 0 10
+wait 5
+shot sky_mars_high_out
+server weather clear
+server execute in bisquitspace:venus run tp @s 8 200 8 0 0
+arrive bisquitspace:venus
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_venus_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_venus_dusk_sun
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_venus_midnight_up
+server weather clear
+server execute in bisquitspace:mercury run tp @s 8 200 8 0 0
+arrive bisquitspace:mercury
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~4 ~
+wait 20
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_mercury_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_mercury_dusk_sun
+seek 0
+wait 5
+shot sky_mercury_image0
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_mercury_midnight_up
+server execute as @s at @s run tp @s ~ 400 ~
+daytime 0
+wait 20
+look 0 90
+wait 5
+shot sky_mercury_high_down
+look 0 10
+wait 5
+shot sky_mercury_high_out
+server weather clear
+server execute in bisquitspace:asteroids run tp @s 8 200 8 0 0
+arrive bisquitspace:asteroids
+settle 300
+fly
+daytime 0
+wait 10
+aim sun
+wait 5
+shot sky_asteroids_noon_sun
+daytime .23
+wait 10
+aim sun
+wait 5
+shot sky_asteroids_dusk_sun
+seek 0
+wait 5
+shot sky_asteroids_image0
+daytime .5
+wait 10
+look 0 -90
+wait 5
+shot sky_asteroids_midnight_up
+quit
