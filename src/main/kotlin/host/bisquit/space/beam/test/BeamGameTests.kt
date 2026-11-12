@@ -28,6 +28,22 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object BeamGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun receiverCapabilityFollowsNeighborReplacement(helper: GameTestHelper) {
+        val pos = BlockPos(7, 2, 7)
+        helper.setBlock(pos.west(), block("energy_storage_module"))
+        helper.setBlock(pos, block("beam_receiver").defaultBlockState().setValue(BeamNodeBlock.ATTACHED, Direction.WEST))
+        val receiver = helper.getBlockEntity<BeamNode>(pos)
+        val old = requireNotNull(receiver.attachedEnergy())
+        helper.setBlock(pos.west(), Blocks.STONE)
+        helper.assertTrue(receiver.attachedEnergy() == null, "Removing the neighbor must invalidate the capability")
+        helper.setBlock(pos.west(), block("energy_storage_module"))
+        val replacement = requireNotNull(receiver.attachedEnergy())
+        helper.assertTrue(replacement !== old, "The endpoint must attach to the replacement storage")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun nonOwnersCannotDisableTurrets(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
         helper.setBlock(pos, block("laser_turret"))
