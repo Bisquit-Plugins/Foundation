@@ -13,6 +13,8 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.minecraft.network.chat.Component
 import net.minecraft.world.item.ItemStack
 import net.neoforged.neoforge.network.PacketDistributor
+import kotlin.math.floor
+import java.util.Locale
 
 internal class SlimelingScreen(private val pet: Slimeling, private val feeding: Boolean = false) : Screen(pet.displayName) {
     private var left = 0
@@ -34,7 +36,7 @@ internal class SlimelingScreen(private val pet: Slimeling, private val feeding: 
                     SlimelingAction.GROW -> pet.growth < Slimeling.MAX_GROWTH
                     SlimelingAction.BREED -> !pet.isBaby && !pet.isInLove
                     SlimelingAction.STRENGTHEN -> pet.strength < 1f
-                    SlimelingAction.HEAL -> pet.health < kotlin.math.floor(pet.maxHealth)
+                    SlimelingAction.HEAL -> pet.health < floor(pet.maxHealth)
                     else -> false
                 }
             }
@@ -51,7 +53,9 @@ internal class SlimelingScreen(private val pet: Slimeling, private val feeding: 
         })
     }
 
-    private fun sittingLabel() = Component.translatable(if (pet.isOrderedToSit || pet.isInSittingPose) "gui.slimeling.button.follow" else "gui.slimeling.button.sit")
+    private fun sittingLabel() = Component.translatable(
+        if (pet.isOrderedToSit || pet.isInSittingPose) "gui.slimeling.button.follow" else "gui.slimeling.button.sit",
+    )
     private fun send(action: SlimelingAction, name: String = "") = PacketDistributor.sendToServer(SlimelingActionPayload(pet.id, action, name))
     override fun isPauseScreen() = false
 
@@ -90,7 +94,7 @@ internal class SlimelingScreen(private val pet: Slimeling, private val feeding: 
             text("gui.slimeling.owner", pet.ownerName, 72)
             text("gui.slimeling.kills", pet.kills.toString(), 85)
             text("gui.slimeling.scale", "${pet.growth / 1000f}%", 98)
-            text("gui.slimeling.damage", String.format(java.util.Locale.ROOT, "%.2f", (if (pet.isTame) 5 else 2) * pet.strength), 111)
+            text("gui.slimeling.damage", String.format(Locale.ROOT, "%.2f", (if (pet.isTame) 5 else 2) * pet.strength), 111)
             val status = Component.translatable(if (pet.isOrderedToSit || pet.isInSittingPose) "gui.slimeling.sitting" else "gui.slimeling.following")
             graphics.drawString(font, status, left + 145 - font.width(status) / 2, top + 112, 0x404040, false)
             val food = Component.translatable("gui.slimeling.food").append(": ")
@@ -104,7 +108,7 @@ internal class SlimelingScreen(private val pet: Slimeling, private val feeding: 
         for (index in 0..2) {
             val shift = 16 - index * 8
             val value = (pet.color shr shift and 255) * 100f / 255f
-            val text = String.format(java.util.Locale.ROOT, "%.1f%% ", value)
+            val text = String.format(Locale.ROOT, "%.1f%% ", value)
             graphics.blit(texture, x + 161, y + 9 + index * 13, 176 + index * 9, 0, 9, 9)
             graphics.drawString(font, text, x + 161 - font.width(text), y + 10 + index * 13,
                 -0x1000000 or (255 shl shift), false)
