@@ -2,9 +2,9 @@
   {
     "where": "tools/perf/scenarios.py:measurement protocol",
     "cost": "Dedicated-server workloads, not an estimate of production MSPT. Kotlin paths below are relative to src/main/kotlin/host/bisquit/space/.",
-    "fix": "Added repeatable RCON workloads using server_run.sh's lifecycle with isolated ports, fixed seed 20261111, three TPS samples six seconds apart, and JFR during machine workloads.",
+    "fix": "Added repeatable RCON workloads using server_run.sh's lifecycle with isolated ports, fixed seed 20261111, three TPS samples six seconds apart, and JFR during machine workloads. Final measurements use after-final; all ten rooms were asserted sealed and all 250 entities survived. Its server stopped and neither benchmark port remained listening.",
     "measured": null,
-    "note": "Baseline source cd4c954. Baseline Kotlin output was Gradle cache artifact 87fdf45f83a037b77862e91805570156. Corrected baselines reused those original binaries with compilation disabled. Never compile while the benchmark server is starting. No real players were present. Measurements include the whole dimension, not isolated function costs. Machine fields contain 256 machines, 256 hot coal generators, and 5120 connected heavy wires. Replacing machines drops their inventories, so the harness clears dropped items after replacement and warmup, then waits six seconds to clear the TPS window. Initial item-contaminated field, unsealed-room and shrinking-entity runs were discarded. Valid baseline labels are before-machines, before-distributors, before-oxygen and before-entities, with all ten rooms sealed and all 250 entities present. Results and console logs are in build/perf/."
+    "note": "Baseline source cd4c954. Baseline Kotlin output was Gradle cache artifact 87fdf45f83a037b77862e91805570156. Corrected baselines reused those original binaries with compilation disabled. Never compile while the benchmark server is starting. No real players were present. Measurements include the whole dimension, not isolated function costs. Machine fields contain 256 machines, 256 hot coal generators, and 5120 connected heavy wires. Replacing machines drops their inventories, so the harness clears dropped items after replacement and warmup, then waits six seconds to clear the TPS window. Initial item-contaminated field, unsealed-room, shrinking-entity and floor-embedded-entity runs were discarded. Valid baseline labels are before-machines, before-distributors, before-oxygen and before-entities-standing, with all ten rooms sealed and all 250 entities present. Final source passed tools/check.sh: all 519 required game tests, asset validation and data generation; build/perf-check-final.log ends in OK. Results and console logs are in build/perf/."
   },
   {
     "where": "machine/MachineBlockEntity.kt:serverTick/useEnergy/pushEnergy/pushFluid",
@@ -500,7 +500,7 @@
     "where": "content/mars/MarsBlockTypes.kt:CavernousVineBlock.getLightEmission",
     "cost": "Lighting examined up to five vine blocks through Level.getBlockState. On the lighting worker this requests a full chunk while the server thread is waiting for that same chunk's lighting, causing a deadlock.",
     "fix": "Read the already available light-generation chunk through getChunkForLighting, which exposes the required terrain without waiting for full chunk completion.",
-    "measured": {"before": "256-chunk Mars forceload deadlocked; watchdog terminated a tick longer than 60 seconds", "after": null},
+    "measured": {"before": "256-chunk Mars forceload deadlocked; watchdog terminated a tick longer than 60 seconds", "after": "256 chunks completed in 2.274 seconds in after-final"},
     "note": "Captured server and light-worker stacks in build/perf/before/threads.txt and watchdog log in mars-deadlock.log. Added vineLightFollowsLengthInLightingChunk covering extension/removal and matching level/chunk reads. No vine light formula, segment or growth behavior changed."
   },
   {
@@ -591,91 +591,91 @@
     "where": "tools/perf/scenarios.py:machines/terraformer",
     "cost": "256 active terraformers, 256 hot wired coal generators, fixed loaded field, 20-second warmup.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [4.587, 4.319, 4.274], "mean_ms_per_tick": 4.393333}, "after": null},
+    "measured": {"before": {"ms_per_tick": [4.587, 4.319, 4.274], "mean_ms_per_tick": 4.393333}, "after": {"ms_per_tick": [2.522, 2.564, 2.521], "mean_ms_per_tick": 2.535667}},
     "note": "Original input/energy/radius state was verified by data get block. Workload is an active scan of empty sky, not terrain mutation."
   },
   {
     "where": "tools/perf/scenarios.py:machines/panel_controller",
     "cost": "256 panel controllers plus the same wired field and coal generators.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [1.498, 1.256, 1.299], "mean_ms_per_tick": 1.351}, "after": null},
+    "measured": {"before": {"ms_per_tick": [1.498, 1.256, 1.299], "mean_ms_per_tick": 1.351}, "after": {"ms_per_tick": [0.766, 0.746, 0.756], "mean_ms_per_tick": 0.756}},
     "note": "No remote panel rows are installed; this measures the repeated discovery and network overhead."
   },
   {
     "where": "tools/perf/scenarios.py:machines/advanced_solar_panel",
     "cost": "256 active advanced solar panels plus the same wired field and coal generators, fixed clear daytime.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [0.938, 1.009, 0.936], "mean_ms_per_tick": 0.961}, "after": null},
+    "measured": {"before": {"ms_per_tick": [0.938, 1.009, 0.936], "mean_ms_per_tick": 0.961}, "after": {"ms_per_tick": [0.407, 0.538, 0.698], "mean_ms_per_tick": 0.547667}},
     "note": "Verified nine clear solar samples and nonzero generation."
   },
   {
     "where": "tools/perf/scenarios.py:machines/electric_furnace",
     "cost": "256 powered electric furnaces smelting raw iron, plus the wired field and generators.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [1.557, 1.501, 1.630], "mean_ms_per_tick": 1.562667}, "after": null},
+    "measured": {"before": {"ms_per_tick": [1.557, 1.501, 1.630], "mean_ms_per_tick": 1.562667}, "after": {"ms_per_tick": [0.751, 0.796, 0.871], "mean_ms_per_tick": 0.806}},
     "note": "Verified nonzero progress and iron output after sampling."
   },
   {
     "where": "tools/perf/scenarios.py:machines/electric_compressor",
     "cost": "256 powered electric compressors processing paired iron ingots, plus the wired field and generators.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [1.457, 1.557, 1.522], "mean_ms_per_tick": 1.512}, "after": null},
+    "measured": {"before": {"ms_per_tick": [1.457, 1.557, 1.522], "mean_ms_per_tick": 1.512}, "after": {"ms_per_tick": [0.860, 0.828, 0.831], "mean_ms_per_tick": 0.839667}},
     "note": "Verified compressed iron in both output slots and ongoing progress."
   },
   {
     "where": "tools/perf/scenarios.py:machines/gravitation_module",
     "cost": "256 powered active gravity modules, plus the wired field and generators.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [1.472, 1.464, 1.324], "mean_ms_per_tick": 1.420}, "after": null},
+    "measured": {"before": {"ms_per_tick": [1.472, 1.464, 1.324], "mean_ms_per_tick": 1.420}, "after": {"ms_per_tick": [0.413, 0.439, 0.482], "mean_ms_per_tick": 0.444667}},
     "note": "Verified active state and nonempty energy. No live players were available for module-overlap profiling."
   },
   {
     "where": "tools/perf/scenarios.py:machines/oxygen_distributor",
     "cost": "256 powered oxygen distributors at full radius with infinite oxygen supply, plus the wired field and generators.",
     "fix": "Section palette scans, unchanged periodic update suppression and combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [6.972, 6.966, 7.005], "mean_ms_per_tick": 6.981}, "after": null},
+    "measured": {"before": {"ms_per_tick": [6.972, 6.966, 7.005], "mean_ms_per_tick": 6.981}, "after": {"ms_per_tick": [0.479, 0.437, 0.578], "mean_ms_per_tick": 0.498}},
     "note": "Separate clean original-binary before-distributors run. No torches or dropped items are present; this measures the old unconditional bubble cube scan."
   },
   {
     "where": "tools/perf/scenarios.py:oxygen/ten_rooms",
     "cost": "Ten enclosed 9-cubed rooms, each with sealer, distributor, collector, persistent leaves, a pipe, infinite battery and oxygen supply. Warmup 65 seconds.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [0.606, 0.596, 0.600], "mean_ms_per_tick": 0.600667}, "after": null},
+    "measured": {"before": {"ms_per_tick": [0.606, 0.596, 0.600], "mean_ms_per_tick": 0.600667}, "after": {"ms_per_tick": [0.248, 0.188, 0.209], "mean_ms_per_tick": 0.215}},
     "note": "Before numbers are from corrected before-oxygen run using original binaries. All ten sealers were individually asserted sealed. Earlier 13-wide rooms exceeded the search budget and were discarded."
   },
   {
     "where": "tools/perf/scenarios.py:entities/200_mobs_50_creatures",
     "cost": "Moon: 100 evolved zombies, 100 evolved spiders, 25 slimelings and 25 astro wolves, live AI, persistent and invulnerable, inside a bounded barrier enclosure.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [2.639, 2.528, 2.621], "mean_ms_per_tick": 2.596}, "after": null},
-    "note": "Before numbers are from corrected before-entities run using original binaries. Final entity count was exactly 250. Initial environment-vulnerable run fell to 143 and its numbers were discarded."
+    "measured": {"before": {"ms_per_tick": [2.224, 2.383, 2.279], "mean_ms_per_tick": 2.295333}, "after": {"ms_per_tick": [1.548, 1.943, 2.093], "mean_ms_per_tick": 1.861333}},
+    "note": "Before numbers are from before-entities-standing using original binaries, spawning at y197 on the y196 floor. Final entity count was exactly 250. Initial environment-vulnerable and floor-embedded runs were discarded."
   },
   {
     "where": "tools/perf/scenarios.py:generation/mars",
     "cost": "Fresh seed, force-load 256 chunks from block coordinates 4096..4351 in both horizontal axes, then check all chunks loaded.",
     "fix": "Vine lighting deadlock removed; generation heightmaps optimized.",
-    "measured": {"before": {"status": "watchdog terminated a tick exceeding 60 seconds", "seconds": null}, "after": null},
+    "measured": {"before": {"status": "watchdog terminated a tick exceeding 60 seconds", "seconds": null}, "after": {"seconds": 2.274, "chunks": 256}},
     "note": "The baseline cannot have a finite completion time because it deadlocks. Recorded the failure rather than inventing a duration."
   },
   {
     "where": "tools/perf/scenarios.py:generation/venus",
     "cost": "Fresh 16 by 16 force-loaded chunk square at 4096..4351.",
     "fix": "Prime heightmaps after terrain fill and cache repeated base-column generation.",
-    "measured": {"before": {"seconds": 1.708, "chunks": 256}, "after": null},
+    "measured": {"before": {"seconds": 1.708, "chunks": 256}, "after": {"seconds": 1.489, "chunks": 256}},
     "note": "Wall time includes the force-load response and loaded-condition confirmation; excludes server startup and unloading. Generation timings are single runs on a shared machine."
   },
   {
     "where": "tools/perf/scenarios.py:generation/barnarda_c",
     "cost": "Fresh 16 by 16 force-loaded chunk square at 4096..4351.",
     "fix": "Prime heightmaps after terrain fill.",
-    "measured": {"before": {"seconds": 4.418, "chunks": 256}, "after": null},
+    "measured": {"before": {"seconds": 4.418, "chunks": 256}, "after": {"seconds": 4.094, "chunks": 256}},
     "note": "Same seed, coordinates and completion criterion as baseline. No vegetation or noise behavior changed."
   },
   {
     "where": "tools/perf/scenarios.py:generation/asteroids",
     "cost": "Fresh 16 by 16 force-loaded chunk square at 4096..4351.",
     "fix": "Prime heightmaps after terrain fill and cache repeated base-column generation.",
-    "measured": {"before": {"seconds": 1.348, "chunks": 256}, "after": null},
+    "measured": {"before": {"seconds": 1.348, "chunks": 256}, "after": {"seconds": 1.235, "chunks": 256}},
     "note": "No asteroid palette, density, hollow decoration or random stream change."
   }
 ]
