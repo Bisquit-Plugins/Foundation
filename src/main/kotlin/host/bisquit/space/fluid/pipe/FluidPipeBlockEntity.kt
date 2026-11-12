@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
@@ -24,6 +25,7 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
     var renderFraction = 0f
     private var sentFluid: FluidStack = FluidStack.EMPTY
     private var sentFraction = -1f
+    private val neighbors = arrayOfNulls<BlockCapabilityCache<IFluidHandler, *>>(Direction.entries.size)
     val color get() = blockState.getValue(FluidPipeBlock.COLOR)
     val pull get() = (blockState.block as FluidPipeBlock).pull
     val network get() = FluidNetwork.find(this)
@@ -50,7 +52,17 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
     internal fun store(fluid: FluidStack) {
         if (FluidStack.matches(buffer, fluid)) return
         buffer = fluid
+        cachedNetwork?.contentsChanged()
         setChanged()
+    }
+
+    internal fun neighborFluid(side: Direction): IFluidHandler? {
+        val world = level as? ServerLevel ?: return null
+        val pos = blockPos.relative(side)
+        if (!world.hasChunkAt(pos) || world.getBlockEntity(pos) is FluidPipeBlockEntity) return null
+        val cache = neighbors[side.ordinal] ?: BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, world, pos, side.opposite)
+            .also { neighbors[side.ordinal] = it }
+        return cache.capability
     }
 
     fun tick() {

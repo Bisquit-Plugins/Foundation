@@ -3,7 +3,6 @@ package host.bisquit.space.fluid.pipe
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.level.Level
-import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
@@ -15,15 +14,20 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
         private set
     private var lastTick = Long.MIN_VALUE
     private var outputOffset = 0
+    private var cachedContents: FluidStack? = null
     val capacity get() = pipes.size * PIPE_CAPACITY
     val contents: FluidStack
         get() {
-            val fluid = pipes.firstOrNull { !it.buffer.isEmpty }?.buffer ?: return FluidStack.EMPTY
-            return fluid.copyWithAmount(pipes.sumOf { it.buffer.amount })
+            val fluid = cachedContents ?: (pipes.firstOrNull { !it.buffer.isEmpty }?.buffer
+                ?.copyWithAmount(pipes.sumOf { it.buffer.amount }) ?: FluidStack.EMPTY).also { cachedContents = it }
+            return fluid.copy()
         }
+
+    internal fun contentsChanged() { cachedContents = null }
 
     fun invalidate() {
         valid = false
+        contentsChanged()
     }
 
     fun fill(resource: FluidStack, action: FluidAction): Int {
@@ -39,6 +43,7 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
         val each = fluid.amount / pipes.size
         val remainder = fluid.amount % pipes.size
         pipes.forEachIndexed { index, pipe -> pipe.store(fluid.copyWithAmount(each + if (index < remainder) 1 else 0)) }
+        cachedContents = fluid.copy()
     }
 
     fun remove(pipe: FluidPipeBlockEntity) {
@@ -58,9 +63,7 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
         for (pipe in pipes) {
             if (!pipe.pull) continue
             for (side in Direction.entries) {
-                val pos = pipe.blockPos.relative(side)
-                if (!level.hasChunkAt(pos) || level.getBlockEntity(pos) is FluidPipeBlockEntity) continue
-                val source = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side.opposite) ?: continue
+                val source = pipe.neighborFluid(side) ?: continue
                 val offered = source.drain(PULL_RATE, FluidAction.SIMULATE)
                 val accepted = fill(offered, FluidAction.SIMULATE)
                 if (accepted > 0) fill(source.drain(offered.copyWithAmount(accepted), FluidAction.EXECUTE), FluidAction.EXECUTE)
@@ -77,11 +80,9 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
             pipes.filterNot { it.pull }.forEach { pipe ->
                 Direction.entries.forEach { side ->
                     val pos = pipe.blockPos.relative(side)
-                    if (level.hasChunkAt(pos) && level.getBlockEntity(pos) !is FluidPipeBlockEntity) {
-                        val handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side.opposite)
-                        if (handler != null && handler.fill(fluid, FluidAction.SIMULATE) > 0) {
-                            destinations.getOrPut(pos, ::mutableListOf).add(handler)
-                        }
+                    val handler = pipe.neighborFluid(side)
+                    if (handler != null && handler.fill(fluid, FluidAction.SIMULATE) > 0) {
+                        destinations.getOrPut(pos, ::mutableListOf).add(handler)
                     }
                 }
             }
