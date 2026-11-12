@@ -2,12 +2,50 @@ package host.bisquit.space.world.terrain
 
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.tags.BiomeTags
+import net.minecraft.world.level.biome.Biomes
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.FallingBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
+
+/** Sealed underground crude-oil pockets, with two independent biome-dependent generation rolls. */
+object OilDepositFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
+    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
+        val level = context.level()
+        val random = context.random()
+        val biome = level.getBiome(context.origin().offset(8, 0, 8))
+        val chance = 0.09 * when {
+            biome.`is`(BiomeTags.IS_MOUNTAIN) -> 0.5
+            biome.`is`(BiomeTags.IS_OCEAN) || biome.`is`(Biomes.DESERT) -> 1.8
+            else -> 1.0
+        }
+        val first = random.nextDouble() <= chance
+        val second = random.nextDouble() <= chance
+        if (!first && !second) return false
+        val y = 17 + random.nextInt(10) + random.nextInt(5)
+        val center = BlockPos(context.origin().x + 8 - random.nextInt(16), y, context.origin().z + 8 - random.nextInt(16))
+        val radius = 3 + random.nextInt(5)
+        val oil = host.bisquit.space.fluid.SpaceFluids.OIL.block?.get()?.defaultBlockState() ?: return false
+        var placed = false
+        for (x in -radius..radius) for (dy in -radius + 2..radius - 2) for (z in -radius..radius) {
+            if (x * x + dy * dy * 3 + z * z > radius * radius) continue
+            val pos = center.offset(x, dy, z)
+            val open = Direction.entries.filter { it != Direction.UP }.any { direction ->
+                val adjacent = level.getBlockState(pos.relative(direction))
+                adjacent.isAir || !adjacent.fluidState.isEmpty && adjacent.block != oil.block
+            }
+            if (open || level.getBlockState(pos.above()).block is FallingBlock) continue
+            placed = level.setBlock(pos, oil, 2) || placed
+        }
+        return placed
+    }
+}
 
 /**
  * Venus's and Io's vapor pools (`bisquitspace:vapor_pool`): a buried sphere of [fluid] under air, lined with [shell],

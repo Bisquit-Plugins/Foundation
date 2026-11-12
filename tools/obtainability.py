@@ -11,6 +11,7 @@ are separate nodes: a generated ore does not automatically grant its item.
 
 import argparse
 import json
+import math
 import re
 import sys
 import zipfile
@@ -189,7 +190,10 @@ class Audit:
                 yield data['Name']
             for key, value in data.items():
                 if key not in ('target', 'replace', 'carve', 'ground', 'allowed_placement', 'caves', 'caverns'):
-                    yield from self.states(value)
+                    if isinstance(value, str) and key in ('block', 'state', 'shell', 'fluid', 'vent', 'sea_fluid', 'ice_layer', 'deep'):
+                        yield value
+                    else:
+                        yield from self.states(value)
         elif isinstance(data, list):
             for value in data:
                 yield from self.states(value)
@@ -210,6 +214,9 @@ class Audit:
                     terrain, terrain_source = self.get('bisquitspace/' + folder, generator[field])
                     for block in self.states(terrain):
                         self.block(block, dimension, terrain_source)
+                    for cave in terrain.get('caves', []) if isinstance(terrain.get('caves', []), list) else []:
+                        for block in self.states(cave.get('tube', {})):
+                            self.block(block, dimension, terrain_source)
                     biomes.update(v['biome'] for v in walk(terrain) if isinstance(v.get('biome'), str))
                     # SurfaceTerrain stores palettes as registry strings.
                     for palette in terrain.get('biomes', []):
@@ -254,14 +261,44 @@ class Audit:
             self.block(block, body, source)
         # Code-generated decorations, from the named source files.
         outputs = {
-            'mars_eggs': ('world/engine/PlanetDecorations.kt', ['red_slimeling_egg', 'blue_slimeling_egg', 'yellow_slimeling_egg']),
+            'mars_egg': ('world/engine/PlanetDecorations.kt', ['red_slimeling_egg', 'blue_slimeling_egg', 'yellow_slimeling_egg']),
             'enceladus_crystal': ('world/engine/PlanetDecorations.kt', ['enceladus_crystal']),
             'enceladus_crystal_cluster': ('world/engine/PlanetDecorations.kt', ['enceladus_crystal']),
-            'triton_geyser_2': ('world/engine/PlanetDecorations.kt', ['triton_geyser_2']),
+            'triton_striped_geyser': ('world/engine/PlanetDecorations.kt', ['triton_geyser_2']),
             'venus_crashed_probe': ('world/settlement/CrashedProbeFeature.kt', ['venus_crashed_probe']),
             'nickel_deposit': ('world/terrain/NickelDepositFeature.kt', ['asteroid_rock', 'nickel_ore', 'copper_ore']),
+            'oil_deposit': ('world/terrain/SurfaceFeatures.kt', ['oil']),
         }
         kind = config.get('type', '').removeprefix(MOD)
+        if kind == 'barnarda_c1_icy_dripstone':
+            outputs[kind] = ('world/exo/IcyDripstoneFeature.kt', ['barnarda_c1_dripstone_' + s for s in ('base', 'large', 'medium', 'small', 'thin')])
+        if kind.startswith('barnarda_c_'):
+            if kind.endswith('_tree') or '_tree_' in kind or kind.endswith('_bush'):
+                outputs[kind] = ('world/exo/ExoTrees.kt', ['barnarda_c_test_log', 'barnarda_c_leaves'])
+            elif kind.endswith('_plants'):
+                plants = {
+                    'plains': ['tall_grass', 'test_log', 'leaves'],
+                    'forest': ['tall_grass', 'hopper_flower', 'test_log', 'leaves', 'leaves_balls', 'light_balls'],
+                    'swamp': ['test_log', 'leaves', 'water_grass', 'reeds', 'light_balls'],
+                    'jungle': ['test_log', 'leaves', 'test_glow_log', 'leaves_balls', 'tall_grass', *('glow_plant_' + str(i) for i in range(1, 5))],
+                    'mountain': ['tall_grass', 'test_log', 'leaves'],
+                    'desert': ['cactus', 'desert_flower'], 'ocean': [], 'river': ['sand'],
+                }
+                outputs[kind] = ('world/exo/BarnardaPlantsFeature.kt', ['barnarda_c_' + p for p in plants[kind.removeprefix('barnarda_c_').removesuffix('_plants')]])
+        if kind.startswith('proxima_b_'):
+            plants = {'rocky_plants': ['surface', 'tallgrass', 'mushroom_skin', 'mushroom_log', 'mushroom_geyser'],
+                      'burnt_plants': ['log_1', 'tallgrass_2'], 'ice_plants': ['log_2'], 'surface_plants': [],
+                      'burnt_tree': ['log_1'], 'burnt_tree_2': ['log_1'], 'ice_tree': ['log_2'], 'frozen_tree': ['log_2'],
+                      'mushroom': ['mushroom_log', 'mushroom_skin', 'mushroom_geyser']}
+            suffix = kind.removeprefix('proxima_b_')
+            if suffix in plants:
+                outputs[kind] = ('world/exo/ExoWorlds.kt', ['proxima_b_' + p for p in plants[suffix]])
+            if suffix in ('ice_plants', 'surface_plants'):
+                self.block(ident('oil'), body, 'src/main/kotlin/host/bisquit/space/world/exo/ExoLakes.kt')
+        if kind.startswith('tauceti_f_') and kind.endswith('_plants'):
+            plants = {'shelf': ['red_algae', 'slime_algae_base', 'slime_algae_top'],
+                      'algae': ['algae_base', 'algae', 'algae_top'], 'deep': ['algae_base', 'algae', 'algae_top', 'thick_algae']}
+            outputs[kind] = ('world/exo/TauCetiPlantsFeature.kt', ['tauceti_f_' + p for p in plants[kind.removeprefix('tauceti_f_').removesuffix('_plants')]])
         if kind in outputs:
             code, blocks = outputs[kind]
             for block in blocks:
@@ -335,6 +372,8 @@ class Audit:
         for page, schematic in pages.items():
             self.edge('page:' + page, [schematic] if schematic else [], 'src/main/kotlin/host/bisquit/space/crafting/LegacySchematicPages.kt', 'schematic')
         for name, recipe, source in self.entries('recipe'):
+            if not all(self.condition(condition) for condition in recipe.get('neoforge:conditions', [])):
+                continue
             self.recipes[name] = recipe
             kind = recipe['type'].split(':')[1]
             needs = []
@@ -398,6 +437,33 @@ class Audit:
                 self.edge(recipe['result']['id'], needs, source, 'recipe')
 
     def code(self):
+        interactions = [
+            ('ice_bucket', ['minecraft:bucket', 'minecraft:ice'], 'suit/UtilityItems.kt'),
+            ('radioisotope_core', ['block:bisquitspace:venus_crashed_probe'], 'world/settlement/CrashedProbe.kt'),
+            ('unknow_crystal', ['block:bisquitspace:enceladus_crystal'], 'fixture/Geysers.kt'),
+            ('sticky_desh_pickaxe', ['desh_pickaxe', 'block:bisquitspace:red_slimeling_egg'], 'tool/HandheldTools.kt'),
+            ('barnarda_c_tree_juice', ['minecraft:iron_axe', 'block:bisquitspace:barnarda_c_test_glow_log'], 'content/gs/exo/BarnardsBlocks.kt'),
+            ('barnarda_c_yellow_fruits', ['block:bisquitspace:barnarda_c_reeds'], 'content/gs/exo/BarnardsBlocks.kt'),
+            ('strange_seed', ['body:bisquitspace:asteroids'], 'world/settlement/BasePieces.kt'),
+            ('strange_seed_1', ['body:bisquitspace:asteroids'], 'world/settlement/BasePieces.kt'),
+        ]
+        for output, inputs, code in interactions:
+            self.edge(ident(output), [ident(n) if ':' not in n else n for n in inputs], str(KOTLIN.relative_to(ROOT) / code), 'interaction')
+        for block in ('asteroid_decoration', 'concealed_detector', 'dark_decoration_slab'):
+            self.block(ident(block), ident('asteroids'), 'src/main/kotlin/host/bisquit/space/world/settlement/BasePieces.kt')
+        for block in ('mars_cavernous_vine', 'bacterial_sludge'):
+            self.block(ident(block), ident('mars'), 'src/main/kotlin/host/bisquit/space/world/engine/Carver.kt')
+        self.block(ident('parachest'), ident('moon'), 'src/main/kotlin/host/bisquit/space/world/travel/Journeys.kt')
+        # SolarDropBlock resolves the dynamic solar_drop entry at runtime.
+        for path in sorted((KOTLIN / 'content/gs/solar').glob('*Content.kt')):
+            for line in path.read_text().splitlines():
+                match = re.search(r'block\("([^"]+)".*SolarDropBlock\(.*?, "((?:bisquitspace|minecraft):[^"]+)"', line)
+                if match:
+                    block, drop = match.groups()
+                    source = str(path.relative_to(ROOT))
+                    self.edge(ident(block), ['block:' + ident(block), 'minecraft:diamond_pickaxe'], source, 'silk_touch')
+                    if drop != 'minecraft:air':
+                        self.edge(drop, ['block:' + ident(block)], source, 'dynamic_loot')
         # Code-only conversions. Keep the implementing file beside each rule.
         conversions = [
             ('fuel', ['refinery', 'fluid:bisquitspace:oil'], 'refining/Refinery.kt'),
@@ -464,7 +530,7 @@ class Audit:
                 needs.extend([ident('oxygen_mask'), ident('oxygen_gear'), {ident('light_oxygen_tank'), ident('medium_oxygen_tank'), ident('heavy_oxygen_tank')},
                               ident('oxygen_compressor'), 'fluid:' + ident('oxygen')])
             # ThermalRules.kt: strength must outpace the worst daily modifier.
-            temperature = abs(dest.get('temperature', 0)) * (1 + abs(dest.get('thermal_swing', 0)))
+            temperature = abs(dest.get('temperature', 0))
             if temperature:
                 viable = set()
                 for strength in range(1, 5):
@@ -472,6 +538,8 @@ class Audit:
                     step = max(1, int(base * 5 / (temperature / max(1, strength / 2))))
                     normal = max(1, int(int(150 / strength) / temperature * max(1, temperature / strength) / 1.5))
                     if step > normal:
+                        viable.add(strength)
+                    elif dest.get('thermal_swing') and self.thermal_safe(dest, strength):
                         viable.add(strength)
                 for part in ('helmet', 'chestplate', 'leggings', 'boots'):
                     pieces = {item for item, strength in thermal.items() if strength in viable and (part in item or part == 'helmet' and 'helm_' in item)}
@@ -482,6 +550,40 @@ class Audit:
                 if 'overworld' not in dimension:
                     needs.extend([ident('heavy_duty_plate_tier_4'), ident('hematite')])
             self.edge('body:' + dimension, needs, source, 'travel')
+
+    def condition(self, condition):
+        kind = condition['type']
+        if kind == 'neoforge:not':
+            return not self.condition(condition['value'])
+        if kind == 'neoforge:tag_empty':
+            return not self.tag('item', condition['tag'])
+        raise ValueError(f'Unsupported load condition: {condition}')
+
+    @staticmethod
+    def thermal_safe(dest, strength):
+        # ThermalRules.kt: a cold part of the day can be offset by warming later.
+        level = 0
+        day = dest['day_length']
+        for tick in range(day * 2):
+            angle = (tick % day) / day - .25
+            if angle < 0:
+                angle += 1
+            angle += (.5 - math.cos(angle * math.pi) / 2 - angle) / 3
+            modifier = max(dest['temperature'] + abs(dest['temperature']) * math.cos(angle * math.tau) * dest['thermal_swing'], -9.102)
+            base = abs(math.floor(200 / modifier))
+            normal = max(1, math.floor(math.floor(150 / strength) / abs(modifier) * max(1, abs(modifier) / strength) / 1.5))
+            if tick % normal == 0:
+                level = level + 1 if level < 0 else max(0, level - 1)
+            modifier /= max(1, strength / 2)
+            cooldown = max(base, 1) + base * 4
+            step = max(1, math.floor(cooldown / abs(modifier)))
+            if tick % step == 0:
+                level = max(-22, min(22, level + (1 if modifier > 0 else -1)))
+            if step > normal:
+                level = min(0, level + 2) if level < 0 else max(0, level - 2)
+            elif tick % cooldown == 0 and abs(level) >= 22:
+                return False
+        return True
 
     def solve(self):
         step = 1

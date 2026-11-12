@@ -31,6 +31,7 @@ object SurfaceWorlds : Feature {
         features.register("vein_ore") { -> OreVeinFeature() }
         features.register("overworld_ore") { -> OreVeinFeature(inclusive = true) }
         features.register("nickel_deposit") { -> NickelDepositFeature }
+        features.register("oil_deposit") { -> OilDepositFeature }
         features.register("surface_lake") { -> SurfaceLakeFeature() }
         features.register("io_surface_lake") { -> SurfaceLakeFeature(maxY = 90) }
         listOf(generators, biomeSources, features).forEach { it.register(modBus) }
