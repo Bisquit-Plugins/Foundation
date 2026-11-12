@@ -1,10 +1,10 @@
 package host.bisquit.space.crafting
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.TieredEnergy
 import host.bisquit.space.energy.TieredSource
-import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlockEntity
@@ -24,9 +24,9 @@ import net.minecraft.world.Containers
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.RecipeManager
 import net.minecraft.world.level.block.state.BlockState
-import net.neoforged.neoforge.items.IItemHandler
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.energy.IEnergyStorage
+import net.neoforged.neoforge.items.IItemHandler
 
 object Fabricators : MachineFamily() {
     val RECIPES = recipeType<CircuitFabricatingRecipe>("circuit_fabricating")

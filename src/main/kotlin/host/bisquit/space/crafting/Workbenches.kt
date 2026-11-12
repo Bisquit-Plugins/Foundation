@@ -1,15 +1,13 @@
 package host.bisquit.space.crafting
 
-import host.bisquit.space.power.PowerMultiblock
-import host.bisquit.space.power.PowerPart
-import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.core.blocks.MultiblockPartBlock
 import host.bisquit.space.content.core.blocks.MultiblockType
 import host.bisquit.space.machine.MachineBlock
 import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.MachineFamily
+import host.bisquit.space.power.PowerMultiblock
+import host.bisquit.space.power.PowerPart
 import net.minecraft.core.BlockPos
-import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.LivingEntity
@@ -24,6 +22,7 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
+import kotlin.math.abs
 
 object Workbenches : MachineFamily() {
     val RECIPES = recipeType<NasaWorkbenchRecipe>("nasa_workbench")
@@ -54,7 +53,7 @@ object Workbenches : MachineFamily() {
 
     internal val offsets = buildList {
         for (y in 1..2) for (x in -1..1) for (z in -1..1) {
-            if (kotlin.math.abs(x) != 1 || kotlin.math.abs(z) != 1) add(BlockPos(x, y, z))
+            if (abs(x) != 1 || abs(z) != 1) add(BlockPos(x, y, z))
         }
         add(BlockPos(0, 3, 0))
     }
