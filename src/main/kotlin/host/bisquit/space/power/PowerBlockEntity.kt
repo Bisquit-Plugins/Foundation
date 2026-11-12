@@ -143,7 +143,10 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         val radians = Math.toRadians(currentAngle - 77.5)
         var samples = 0
         for (x in -1..1) for (z in -1..1) {
-            val clear = if (kind == PowerKind.BASIC_SOLAR) level.canSeeSky(worldPosition.offset(x, 2, z))
+            val clear = if (kind == PowerKind.BASIC_SOLAR) {
+                val pos = worldPosition.offset(x, 2, z)
+                level.hasChunkAt(pos) && level.canSeeSky(pos)
+            }
             else (0 until 100).all { distance ->
                 val pos = worldPosition.offset(x + (distance * -sin(radians)).toInt(), 3 + (distance * abs(cos(radians))).toInt(), z)
                 !level.hasChunkAt(pos) || !level.getBlockState(pos).isSolidRender(level, pos)

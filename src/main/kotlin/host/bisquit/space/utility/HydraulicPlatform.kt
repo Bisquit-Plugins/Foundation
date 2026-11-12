@@ -96,6 +96,7 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
         val level = level ?: return
         stop()
         corners(origin()).forEach { (pos, _) ->
+            if (!level.hasChunkAt(pos)) return@forEach
             val state = level.getBlockState(pos)
             if (state.block is HydraulicPlatformBlock) level.setBlockAndUpdate(pos, state.setValue(HydraulicPlatformBlock.CORNER, PlatformCorner.NONE))
         }
@@ -206,7 +207,8 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
         fun under(player: Player): PlatformBlockEntity? {
             val p = player.blockPosition()
             return BlockPos.betweenClosed(p.offset(-1, -1, -1), p.offset(0, 0, 0)).firstNotNullOfOrNull { pos ->
-                (player.level().getBlockEntity(pos) as? PlatformBlockEntity)?.takeIf { it.corner == PlatformCorner.NW && it.inCenter(player) }
+                player.level().takeIf { it.hasChunkAt(pos) }?.let { it.getBlockEntity(pos) as? PlatformBlockEntity }
+                    ?.takeIf { it.corner == PlatformCorner.NW && it.inCenter(player) }
             }
         }
     }
