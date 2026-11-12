@@ -339,8 +339,8 @@
     "ColorUtil",
     "BlockSpaceGlass"
   ],
-  "result": "open",
-  "notes": "Legacy last glass palette remains on the player after leaving painter range and across reloads; current client palette resets to -1 outside range. Needs utility/client/PainterColors.kt and player palette persistence; drawing/color rendering is explicitly assigned to the visual agent."
+  "result": "fixed",
+  "notes": "Legacy last glass palette remains on the player after leaving painter range and across reloads; current client palette resets to -1 outside range. Needs utility/client/PainterColors.kt and player palette persistence; drawing/color rendering is explicitly assigned to the visual agent. Added a saved, owner-synced player GlassPalette attachment, copied across respawns. Server ticks adopt the nearest painters palette only while in range; PainterColors reads the attachment without changing drawing. Game test covers range exit, persistence and sync codec."
 },
 {
   "new": "src/main/kotlin/host/bisquit/space/utility/client/UtilityClient.kt",

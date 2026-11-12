@@ -23,6 +23,10 @@ object PlayerFeature : Feature {
         AttachmentType.builder { holder -> GearInventory(holder as? Player) }
             .serialize(GearInventory.Serializer).build()
     }
+    internal val glassPalette = attachments.register("glass_palette") { ->
+        AttachmentType.builder { -> GlassPalette() }.serialize(GlassPalette.CODEC).copyOnDeath()
+            .sync({ holder, player -> holder === player }, GlassPalette.STREAM_CODEC).build()
+    }
     internal val menu = menus.register("player_gear") { ->
         MenuType({ id, inventory -> GearMenu(id, inventory, GearInventory()) }, FeatureFlags.VANILLA_SET)
     }

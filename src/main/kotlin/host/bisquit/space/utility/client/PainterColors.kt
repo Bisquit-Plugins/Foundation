@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.core.blocks.SpaceGlassBlock
 import host.bisquit.space.utility.PainterBlockEntity
+import host.bisquit.space.player.PlayerFeature
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.block.model.BakedQuad
@@ -49,10 +50,8 @@ internal object PainterColors {
     private fun paintableBlocks() = BuiltInRegistries.BLOCK.filter { it is SpaceGlassBlock || PainterBlockEntity.isLightingPanel(it) }
 
     fun tick(client: Minecraft) {
-        val level = client.level ?: return
         val player = client.player ?: return
-        val painter = PainterBlockEntity.nearest(level, player.blockPosition())
-        val next = (0..2).map { painter?.glassColor(it) ?: -1 }
+        val next = player.getData(PlayerFeature.glassPalette).colors
         if (next == colors) return
         colors = next
         client.levelRenderer.allChanged()

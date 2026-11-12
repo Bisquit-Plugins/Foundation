@@ -7,6 +7,11 @@ import host.bisquit.space.player.GearInventorySlot
 import host.bisquit.space.player.GearMenu
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerFeature
+import host.bisquit.space.player.GlassPalette
+import host.bisquit.space.content.core.blocks.CoreMachines
+import host.bisquit.space.utility.PainterBlockEntity
+import net.minecraft.core.BlockPos
+import net.minecraft.world.phys.Vec3
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
@@ -28,6 +33,38 @@ import java.util.UUID
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object GearGameTests {
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun glassPaletteStaysWithPlayerOutsidePainterRangeAndAcrossReloads(helper: GameTestHelper) {
+        val pos = BlockPos(7, 2, 7)
+        helper.setBlock(pos, CoreMachines.CHROMATIC_APPLICATOR.get())
+        val painter = helper.getBlockEntity<PainterBlockEntity>(pos)
+        painter.onLoad()
+        painter.glass = 0x123456
+        painter.clearGlass = 0xABCDEF
+        painter.strongGlass = 0x987654
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.moveTo(helper.absoluteVec(Vec3(7.5, 2.0, 7.5)))
+        GlassPalette.update(player)
+        val expected = GlassPalette(painter.glass, painter.clearGlass, painter.strongGlass)
+        helper.assertTrue(player.getData(PlayerFeature.glassPalette) == expected, "The nearest painter must replace the player's palette")
+        player.moveTo(helper.absoluteVec(Vec3(7.5, 130.0, 7.5)))
+        GlassPalette.update(player)
+        helper.assertTrue(player.getData(PlayerFeature.glassPalette) == expected, "Leaving painter range must preserve the last palette")
+        val saved = player.saveWithoutId(CompoundTag())
+        val restored = helper.makeMockPlayer(GameType.SURVIVAL)
+        restored.load(saved)
+        helper.assertTrue(restored.getData(PlayerFeature.glassPalette) == expected, "The player's glass palette must survive a save and reload")
+        val buffer = net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), helper.level.registryAccess())
+        try {
+            GlassPalette.STREAM_CODEC.encode(buffer, restored.getData(PlayerFeature.glassPalette))
+            helper.assertTrue(GlassPalette.STREAM_CODEC.decode(buffer) == expected, "Attachment synchronization must preserve all three glass colors")
+        } finally {
+            buffer.release()
+        }
+        helper.succeed()
+    }
+
     @GameTest(template = "empty")
     @JvmStatic
     fun gearSnapshotsDoNotExposeTelemetryLinks(helper: GameTestHelper) {
