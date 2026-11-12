@@ -12,7 +12,6 @@ import java.util.concurrent.CompletableFuture
 /** Rocket models for the entity renderer, launch particle definitions and the crash damage type. */
 object RocketData {
     val tier3Light = BisquitSpace.id("rocket/tier3_light")
-    /** The standalone model the renderer draws for [model]. */
     fun modelId(model: RocketModel) = BisquitSpace.id("rocket/${model.obj}")
 
     fun gather(event: GatherDataEvent) {

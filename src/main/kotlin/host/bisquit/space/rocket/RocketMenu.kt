@@ -5,11 +5,11 @@ import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
-import net.minecraft.world.inventory.Slot
 import net.minecraft.world.inventory.DataSlot
+import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 
-/** The rocket's cargo bay and the player's inventory, laid out as 1.12's rocket screens. */
+/** The rocket's cargo bay and the player's inventory. */
 class RocketMenu(id: Int, inventory: Inventory, val rocket: RocketEntity) : AbstractContainerMenu(RocketFeature.menu.get(), id) {
     private val cargoSlots = rocket.cargo.containerSize
     val height = if (cargoSlots == 0) 132 else 149 + cargoSlots * 2

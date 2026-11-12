@@ -1,7 +1,7 @@
 package host.bisquit.space.rocket
 
-import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.logistics.AutoLaunch
 import host.bisquit.space.logistics.CargoVehicle
@@ -75,7 +75,6 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     var timeSinceLaunch = 0
         private set
 
-    /** Client-side shake of the model, as 1.12's `rollAmplitude`. */
     var rollAmplitude = 0
         private set
 
@@ -201,7 +200,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
 
     private val inVacuum get() = level().celestialBody?.value()?.environment?.atmosphere?.gases?.isEmpty() == true
 
-    /** 1.12's flight loop: thrust ramps up along the pitch, a pitched rocket drifts sideways, an empty tank falls. */
+    /** Thrust ramps up along the pitch, a pitched rocket drifts sideways, an empty tank falls. */
     internal fun flightMotion(): Vec3 {
         val yaw = Math.toRadians(yRot.toDouble())
         val drift = 50 * sin(Math.toRadians(xRot * 0.01))
@@ -331,7 +330,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         }
     }
 
-    /** Starts the legacy powered descent; the atmosphere handler has already placed this rocket above its pad. */
+    /** Starts powered descent; the atmosphere handler has already placed this rocket above its pad. */
     fun beginLanding(target: RocketDestination, carriedPad: ItemStack = ItemStack.EMPTY) {
         destination = target
         launchPad = carriedPad.copy()
@@ -430,6 +429,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
 
     override fun canAddPassenger(passenger: Entity) = !tier.unmanned && passengers.isEmpty() && !launched
 
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun couldAcceptPassenger() = !tier.unmanned && super.couldAcceptPassenger()
 
     override fun shouldRiderSit() = false
