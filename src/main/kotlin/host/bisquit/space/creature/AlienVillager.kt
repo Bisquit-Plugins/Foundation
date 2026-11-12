@@ -9,6 +9,7 @@ import host.bisquit.space.mob.MobEntities
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerFeature
 import net.minecraft.core.component.DataComponents
+import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
@@ -23,6 +24,7 @@ import net.minecraft.world.entity.AgeableMob
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.ExperienceOrb
 import net.minecraft.world.entity.LightningBolt
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.MobSpawnType
 import net.minecraft.world.entity.ai.goal.*
@@ -38,7 +40,6 @@ import net.minecraft.world.item.SpawnEggItem
 import net.minecraft.world.item.trading.ItemCost
 import net.minecraft.world.item.trading.MerchantOffer
 import net.minecraft.world.level.Level
-import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.SimpleFluidContent
 import java.util.Optional
@@ -48,6 +49,9 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
     override val canBreatheWithoutOxygen = true
     private var restockDelay = 0
     private val warningTimes = mutableMapOf<UUID, Long>()
+    private var villageCheck = 0
+    internal var village: Village? = null
+        private set
 
     init { setCanPickUpLoot(true) }
 
@@ -57,16 +61,8 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         goalSelector.addGoal(1, AvoidEntityGoal(this, Zombie::class.java, 8f, 0.6, 0.6))
         goalSelector.addGoal(1, TradeWithPlayerGoal(this))
         goalSelector.addGoal(1, LookAtTradingPlayerGoal(this))
-        goalSelector.addGoal(2, object : FleeSunGoal(this, 0.6) {
-            override fun canUse() = !level().isDay && level().canSeeSky(blockPosition()) && setWantedPos()
-            override fun getHidePos(): Vec3? {
-                repeat(10) {
-                    val pos = blockPosition().offset(random.nextInt(20) - 10, random.nextInt(6) - 3, random.nextInt(20) - 10)
-                    if (!level().canSeeSky(pos) && level().getBlockState(pos.below()).isSolid) return Vec3.atBottomCenterOf(pos)
-                }
-                return null
-            }
-        })
+        goalSelector.addGoal(2, MoveIndoorsGoal(this))
+        goalSelector.addGoal(3, RestrictOpenDoorGoal(this))
         goalSelector.addGoal(4, OpenDoorGoal(this, true))
         goalSelector.addGoal(5, MoveTowardsRestrictionGoal(this, 0.6))
         goalSelector.addGoal(9, InteractGoal(this, Player::class.java, 3f, 1f))
@@ -144,6 +140,26 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         if (offer.shouldRewardExp()) level().addFreshEntity(ExperienceOrb(level(), x, y + 0.5, z, experience))
     }
 
+    override fun customServerAiStep() {
+        if (--villageCheck <= 0) {
+            villageCheck = 70 + random.nextInt(50)
+            village = Village.around(level(), blockPosition(), village)
+            village?.let { restrictTo(it.center, it.radius) } ?: clearRestriction()
+        }
+        super.customServerAiStep()
+    }
+
+    override fun setLastHurtByMob(attacker: LivingEntity?) {
+        super.setLastHurtByMob(attacker)
+        if (village != null && attacker is Player && isAlive) level().broadcastEntityEvent(this, 13)
+    }
+
+    override fun handleEntityEvent(id: Byte) = when (id.toInt()) {
+        13 -> addParticlesAroundSelf(ParticleTypes.ANGRY_VILLAGER)
+        14 -> addParticlesAroundSelf(ParticleTypes.HAPPY_VILLAGER)
+        else -> super.handleEntityEvent(id)
+    }
+
     override fun aiStep() {
         super.aiStep()
         if (!level().isClientSide && !isTrading && restockDelay > 0 && --restockDelay == 0) {
@@ -154,6 +170,7 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
                     offer.uses, offer.maxUses + random.nextInt(6) + random.nextInt(6) + 2, offer.xp, offer.priceMultiplier)
             }
             updateTrades()
+            if (village != null) level().broadcastEntityEvent(this, 14)
             addEffect(MobEffectInstance(MobEffects.REGENERATION, 200))
         }
     }

@@ -12,6 +12,7 @@ import host.bisquit.space.player.PlayerFeature
 import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.celestialBodies
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
@@ -23,6 +24,8 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.DoorBlock
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import kotlin.math.abs
@@ -98,6 +101,22 @@ object CreatureGameTests {
                 "Restocking must append the legacy trade list and grant regeneration")
             villager.discard()
             helper.succeed()
+        }
+    }
+
+    @GameTest(template = "empty", skyAccess = true, timeoutTicks = 300)
+    @JvmStatic
+    fun roofedWoodenDoorBecomesTheVillagersHome(helper: GameTestHelper) {
+        for (x in 0..15) for (z in 0..15) helper.setBlock(x, 1, z, Blocks.STONE)
+        val door = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.NORTH)
+        helper.setBlock(8, 2, 8, door)
+        helper.setBlock(8, 3, 8, door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER))
+        for (z in 9..13) helper.setBlock(8, 4, z, Blocks.STONE)
+        val villager = helper.spawn(CreatureFeature.alienVillager.get(), 8, 2, 5)
+        val home = VillageDoor(helper.absolutePos(BlockPos(8, 2, 8)), Direction.SOUTH)
+        helper.succeedWhen {
+            helper.assertTrue(villager.village?.doors == listOf(home), "The door's roofed south side must be its inside: ${villager.village?.doors}")
+            helper.assertTrue(villager.hasRestriction() && villager.restrictCenter == home.pos, "The villager must keep to its village")
         }
     }
 

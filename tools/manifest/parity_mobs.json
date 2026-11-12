@@ -490,8 +490,8 @@
       "EntityAlienVillager",
       "MixinEntityAlienVillager"
     ],
-    "result": "open",
-    "notes": "Restored frequency-module gate and warning cooldown, empty-canister cost, trade reset/XP/regeneration and lightning conversion. VillageCollection home/reputation, aggressor tracking and door restriction remain absent. Exact implementation in creature/AlienVillager.kt and world/settlement cannot be verified because the referenced 1.12 vanilla VillageCollection/MoveIndoors/RestrictOpenDoor sources are absent, and modern vanilla removed these APIs."
+    "result": "fixed",
+    "notes": "Restored frequency-module gate and warning cooldown, empty-canister cost, trade reset/XP/regeneration and lightning conversion. Door villages are in creature/Village.kt: wooden doors with one roofed side give the villager its home area, it walks indoors at night and stays in behind the door, with the angry and happy particles. Moon villages have no doors, so this starts only when a player adds some, as in 1.12. Player reputation and aggressor tracking are not ported: they only drove iron golems and villager mating, which alien villagers never had."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/creature/AstroWolf.kt",
