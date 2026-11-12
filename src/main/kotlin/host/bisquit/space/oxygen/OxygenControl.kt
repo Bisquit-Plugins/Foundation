@@ -22,7 +22,8 @@ data class OxygenControl(val menu: Int, val option: OxygenOption, val value: Int
                 buffer.writeUtf(value.text, 16)
             }
 
-            override fun decode(buffer: RegistryFriendlyByteBuf) = OxygenControl(buffer.readVarInt(), buffer.readEnum(OxygenOption::class.java), buffer.readVarInt(), buffer.readUtf(16))
+            override fun decode(buffer: RegistryFriendlyByteBuf) = OxygenControl(buffer.readVarInt(), buffer.readEnum(OxygenOption::class.java),
+                buffer.readVarInt(), buffer.readUtf(16))
         }
 
         fun register(event: RegisterPayloadHandlersEvent) {

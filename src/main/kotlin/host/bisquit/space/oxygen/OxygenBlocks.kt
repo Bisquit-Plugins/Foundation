@@ -1,6 +1,7 @@
 package host.bisquit.space.oxygen
 
 import com.mojang.serialization.MapCodec
+import host.bisquit.space.content.gs.blocks.StorageModuleBlock
 import host.bisquit.space.machine.MachineBlock
 import host.bisquit.space.machine.MachineBlockEntity
 import net.minecraft.core.BlockPos
@@ -17,8 +18,8 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.level.block.state.properties.IntegerProperty
-import java.util.function.Supplier
 import net.minecraft.world.phys.AABB
+import java.util.function.Supplier
 
 class OxygenStorageBlock(properties: Properties, entity: Supplier<out BlockEntityType<out MachineBlockEntity>>) : MachineBlock(properties, entity) {
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
@@ -27,7 +28,7 @@ class OxygenStorageBlock(properties: Properties, entity: Supplier<out BlockEntit
     }
 
     companion object {
-        val FILL: IntegerProperty = host.bisquit.space.content.gs.blocks.StorageModuleBlock.FILL
+        val FILL: IntegerProperty = StorageModuleBlock.FILL
     }
 }
 

@@ -72,14 +72,15 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
         if ((condition || !redstoneActivation) && playerDistanceActivation) {
             val distance = DISTANCES[playerDistanceSelection.coerceIn(DISTANCES.indices)]
             val center = blockPos.center
-            val players = world.getEntitiesOfClass(Player::class.java, AABB(center.add(-distance, -distance, -distance), center.add(distance, distance, distance)))
+            val players = world.getEntitiesOfClass(Player::class.java, AABB(center.add(-distance, -distance, -distance), center.add(distance, distance,
+                distance)))
             condition = players.any { !playerNameMatches || it.gameProfile.name.equals(playerToOpenFor, ignoreCase = true) }
         }
         val close = if (invertSelection) condition else !condition
         val opening = findOpening()
         val shouldClose = close && opening != null
         if (!shouldClose || lastOpening != opening) clearOpening()
-        if (shouldClose && opening != null) fillOpening(opening)
+        if (shouldClose) fillOpening(opening)
         if (active != close) {
             active = close
             sync()
@@ -170,7 +171,8 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
     fun clearOpening() {
         val world = level ?: return
         var changed = false
-        val sealedSide = seals.any { pos -> Direction.entries.any { world.hasChunkAt(pos.relative(it)) && world.getBlockState(pos.relative(it)).block is OxygenAirBlock } }
+        val sealedSide = seals.any { pos -> Direction.entries.any { world.hasChunkAt(pos.relative(it)) && world.getBlockState(pos.relative(it))
+            .block is OxygenAirBlock } }
         for (pos in seals) {
             if (world.hasChunkAt(pos) && world.getBlockState(pos).block is AirLockSealBlock) {
                 world.setBlockAndUpdate(pos, (if (sealedSide) oxygenBlock("breathable_air") else Blocks.AIR).defaultBlockState())
