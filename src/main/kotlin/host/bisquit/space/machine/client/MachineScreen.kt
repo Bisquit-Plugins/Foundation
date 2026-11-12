@@ -59,12 +59,14 @@ class InfoRegion(private val x: Int, private val y: Int, private val width: Int,
 }
 
 /**
- * Base for machine screens. Draws [texture] at the size of the 1.12 GUI and the elements added in the subclass's
- * `init` block, at the 1.12 pixel positions. Text goes in [renderLabels] with [text] and [centered]; the title and
- * the inventory label are placed with `titleLabelX`, `titleLabelY` and `inventoryLabelY`.
+ * Base for machine screens. Draws [texture] at the size of the 1.12 GUI, [textureY] pixels down as some 1.12 GUIs
+ * did, and the elements added in the subclass's `init` block, at the 1.12 pixel positions. Text goes in
+ * [renderLabels] with [text] and [centered]; the title and the inventory label are placed with `titleLabelX`,
+ * `titleLabelY` and `inventoryLabelY`.
  */
 abstract class MachineScreen<T : MachineBlockEntity>(
     menu: MachineMenu<T>, inventory: Inventory, title: Component, private val texture: ResourceLocation, height: Int = 166,
+    private val textureY: Int = 0,
 ) : AbstractContainerScreen<MachineMenu<T>>(menu, inventory, title) {
     protected val machine: T get() = menu.machine
     private val elements = mutableListOf<ScreenElement>()
@@ -148,13 +150,13 @@ abstract class MachineScreen<T : MachineBlockEntity>(
     }
 
     override fun renderBg(graphics: GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {
-        graphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight)
+        graphics.blit(texture, leftPos, topPos + textureY, 0, 0, imageWidth, imageHeight)
         elements.forEach { it.draw(graphics, texture, leftPos, topPos) }
     }
 
-    protected fun GuiGraphics.text(text: Component, x: Int, y: Int) = drawString(font, text, x, y, TEXT_COLOR, false)
+    protected fun GuiGraphics.text(text: Component, x: Int, y: Int, color: Int = TEXT_COLOR) = drawString(font, text, x, y, color, false)
 
-    protected fun GuiGraphics.centered(text: Component, x: Int, y: Int) = text(text, x - font.width(text) / 2, y)
+    protected fun GuiGraphics.centered(text: Component, x: Int, y: Int, color: Int = TEXT_COLOR) = text(text, x - font.width(text) / 2, y, color)
 
     private class DisableButton(val x: Int, val y: Int, val width: Int, val height: Int, val label: () -> Component) {
         var button: Button? = null

@@ -1,5 +1,7 @@
 package host.bisquit.space.world.travel.client
 
+import host.bisquit.space.boss.client.gcAngles
+
 import host.bisquit.space.BisquitSpace
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.minecraft.client.model.geom.PartPose
@@ -43,9 +45,10 @@ internal object TravelModels {
     private fun lander(): LayerDefinition {
         val mesh = MeshDefinition()
         LANDER_PARTS.forEachIndexed { index, part ->
+            val angles = gcAngles(part.pitch, part.yaw, part.roll)
             mesh.root.addOrReplaceChild("part_$index", CubeListBuilder.create().texOffs(part.u, part.v).mirror(part.mirror)
                 .addBox(part.x, part.y, part.z, part.width, part.height, part.depth),
-                PartPose.offsetAndRotation(part.pivotX, part.pivotY, part.pivotZ, part.pitch, part.yaw, part.roll))
+                PartPose.offsetAndRotation(part.pivotX, part.pivotY, part.pivotZ, angles.x, angles.y, angles.z))
         }
         return LayerDefinition.create(mesh, 512, 512)
     }
@@ -72,7 +75,7 @@ internal object TravelModels {
         val pivotX: Float, val pivotY: Float, val pivotZ: Float, val pitch: Float, val yaw: Float, val roll: Float, val mirror: Boolean = true,
     )
 
-    /** `ModelLander`'s boxes: texture offset, box, pivot and rotation in radians. */
+    /** `ModelLander`'s boxes: texture offset, box, pivot and rotation in radians, in ModelRendererGC's Y, Z, X order. */
     private val LANDER_PARTS = listOf(
         Part(125, 128, -24f, 0f, -24f, 48f, 12f, 48f, 0f, 0f, 0f, 0f, -0.392699f, 0f),
         Part(125, 128, -24f, -0.1f, -24f, 48f, 12f, 48f, 0f, 0f, 0f, 0f, 0.392699f, 0f),

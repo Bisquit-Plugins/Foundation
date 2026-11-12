@@ -6,8 +6,12 @@ import host.bisquit.space.beam.LaserTurret
 import host.bisquit.space.beam.Telepad
 import host.bisquit.space.beam.beamText
 import host.bisquit.space.machine.MachineMenu
+import host.bisquit.space.machine.client.GcCheckbox
 import host.bisquit.space.machine.client.MachineScreen
+import host.bisquit.space.machine.gui
 import host.bisquit.space.machine.client.guiTexture
+import net.minecraft.ChatFormatting
+import host.bisquit.space.beam.TelepadStatus
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.EditBox
@@ -48,11 +52,25 @@ internal class TelepadScreen(menu: MachineMenu<Telepad>, inventory: Inventory, t
     }
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
-        graphics.text(beamText("address"), 7, 22)
-        graphics.text(beamText("dest_address"), 7, 44)
-        graphics.text(machine.status(false), 7, 66)
-        graphics.text(machine.status(true), 7, 88)
+        graphics.centered(title, imageWidth / 2, 5)
+        graphics.text(playerInventoryTitle, 8, inventoryLabelY)
+        graphics.text(beamText("address").copy().append(":"), 7, 22)
+        graphics.text(beamText("dest_address").copy().append(":"), 7, 44)
+        val receiving = coloured(false)
+        val sending = coloured(true)
+        graphics.text(receiving, 7, 66)
+        if (receiving != sending) graphics.text(sending, 7, 88)
+    }
+
+    private fun coloured(sending: Boolean): Component {
+        val status = TelepadStatus.entries[if (sending) machine.targetStatus else machine.receivingStatus]
+        val color = when (status) {
+            TelepadStatus.VALID -> ChatFormatting.GREEN
+            TelepadStatus.DISABLED, TelepadStatus.TARGET_DISABLED -> ChatFormatting.GOLD
+            else -> ChatFormatting.RED
+        }
+        val text = if (sending && status == TelepadStatus.INVALID_ADDRESS) beamText("invalid_target_address") else machine.status(sending)
+        return text.copy().withStyle(color)
     }
 
     override fun keyPressed(key: Int, scan: Int, modifiers: Int): Boolean {
@@ -74,9 +92,13 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
     private val labels = mutableListOf<Pair<Button, () -> Component>>()
 
     init {
+        sprite(101, 106, 176, 51, 67, 9) { true }
+        sprite(81, 102, 176, 33, 18, 18) { true }
+        sprite(100, 107, 230, 0, 11, 8) { machine.energy.stored > 0 }
         gauge(113, 107, 176, 0, 54, 7) { machine.energy.stored.toFloat() / machine.energy.capacity }
         info(112, 106, 56, 9) { energyTooltip(machine.energy) }
-        batteryInfo(82, 93)
+        batteryInfo(82, 103)
+        titleLabelY = 7
     }
 
     private fun send(action: BeamAction, value: String = "") = PacketDistributor.sendToServer(BeamActionPayload(machine.blockPos, action, value))
@@ -96,16 +118,16 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
         labels.clear()
         entry = null
         super.init()
+        titleLabelX = (imageWidth - font.width(title)) / 2
         button(7, 100, 72, { beamText(if (machine.disabled) "enable" else "disable") }) {
             minecraft?.gameMode?.handleInventoryButtonClick(menu.containerId, MachineMenu.DISABLE_BUTTON)
         }
         when (page) {
             Page.MAIN -> {
-                button(7, 28, 162, { beamText("blacklist_mode").copy().append(if (machine.blacklistMode) " [x]" else " [ ]") }) { send(BeamAction.LIST_MODE) }
-                button(7, 50, 79, { beamText("players") }) { show(Page.PLAYERS) }
-                button(90, 50, 79, { beamText("entities") }) { show(Page.ENTITIES) }
-                button(7, 72, 162, { beamText("edit_priority") }) { show(Page.PRIORITIES) }
-                button(7, 113, 162, { beamText("target_meteors").copy().append(if (machine.targetMeteors) " [x]" else " [ ]") }) { send(BeamAction.METEORS) }
+                addRenderableWidget(GcCheckbox(leftPos + 7, topPos + 26, beamText("blacklist_mode"), 0x4B4B4B, { machine.blacklistMode }) { send(BeamAction.LIST_MODE) })
+                addRenderableWidget(GcCheckbox(leftPos + 7, topPos + 40, beamText("target_meteors"), 0x4B4B4B, { machine.targetMeteors }) { send(BeamAction.METEORS) })
+                button(47, 55, 82, { beamText(if (machine.blacklistMode) "edit_blacklist" else "edit_whitelist") }) { show(Page.PLAYERS) }
+                button(47, 78, 82, { beamText("edit_priority") }) { show(Page.PRIORITIES) }
             }
             Page.PLAYERS, Page.ENTITIES -> {
                 entry = addRenderableWidget(EditBox(font, leftPos + 7, topPos + 29, 162, 18, beamText("add"))).apply { setMaxLength(256) }
@@ -117,6 +139,8 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
                     selected = (selected + 1) % maxOf(entries().size, 1)
                 }
                 button(100, 113, 69, { beamText("back") }) { show(Page.MAIN) }
+                if (page == Page.PLAYERS) button(7, 113, 90, { beamText("entities") }) { show(Page.ENTITIES) }
+                else button(7, 113, 90, { beamText("players") }) { show(Page.PLAYERS) }
             }
             Page.PRIORITIES -> {
                 button(7, 28, 162, { beamText("priority_closest").copy().append(" ${machine.priorityClosest}") }) { send(BeamAction.CLOSEST) }
@@ -149,11 +173,11 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         super.renderLabels(graphics, mouseX, mouseY)
-        graphics.centered(beamText(when {
+        graphics.centered(gui("status").append(": ").append(beamText(when {
             machine.disabled -> "disabled"
             machine.energy.stored <= LaserTurret.SHOT_COST -> "no_energy"
             machine.targetId >= 0 -> "active"
             else -> "idle"
-        }), 88, 18)
+        })), 88, 18)
     }
 }

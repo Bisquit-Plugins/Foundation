@@ -5,6 +5,8 @@ import host.bisquit.space.boss.SkeletonBoss
 import host.bisquit.space.boss.SpiderQueen
 import net.minecraft.client.model.HierarchicalModel
 import net.minecraft.client.model.geom.ModelPart
+import org.joml.Quaternionf
+import org.joml.Vector3f
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -99,7 +101,23 @@ class SpiderQueenModel(private val root: ModelPart) : HierarchicalModel<SpiderQu
                 }
             }
         }
+        legs.flatten().forEach(::gcRotation)
     }
 }
 
 private const val RAD = (PI / 180).toFloat()
+
+/**
+ * Galacticraft's ModelRendererGC turned a part by Y, then Z, then X; vanilla parts turn by Z, Y, X. Rewrites [part]'s
+ * angles, given in the old order, as the vanilla angles of the same rotation.
+ */
+internal fun gcRotation(part: ModelPart) {
+    val angles = gcAngles(part.xRot, part.yRot, part.zRot)
+    part.xRot = angles.x
+    part.yRot = angles.y
+    part.zRot = angles.z
+}
+
+/** The vanilla (Z, Y, X order) angles of ModelRendererGC's rotation by [yaw], then [roll], then [pitch]. */
+internal fun gcAngles(pitch: Float, yaw: Float, roll: Float): Vector3f =
+    Quaternionf().rotateY(yaw).rotateZ(roll).rotateX(pitch).getEulerAnglesZYX(Vector3f())

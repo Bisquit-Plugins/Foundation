@@ -2,6 +2,7 @@ package host.bisquit.space.compat.jei
 
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.oxygen.OxygenProcessor
+import mezz.jei.api.neoforge.NeoForgeTypes
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection
 import mezz.jei.api.helpers.IGuiHelper
 import mezz.jei.api.recipe.RecipeIngredientRole.INPUT
@@ -17,7 +18,6 @@ internal class OxygenCategories(gui: IGuiHelper) {
     val decompressing = compression(gui, true)
 
     private fun compression(gui: IGuiHelper, reverse: Boolean): SpaceCategory<OxygenCompression> {
-        val machine = OxygenProcessor(BlockPos.ZERO, block("oxygen_compressor"), false)
         val name = if (reverse) "oxygen_decompressor" else "oxygen_compressor"
         val bar = gui.animation("compressor", 197, 7, 54, 7, direction = StartDirection.RIGHT, inverted = !reverse)
         val label = gui.region("compressor", 187, 0, 10, 10)
@@ -26,8 +26,8 @@ internal class OxygenCategories(gui: IGuiHelper) {
             gui.region(if (reverse) "decompressor" else "compressor", 3, 4, 168, 80), gui.createDrawableItemLike(item(name)),
             layout = { builder, recipe ->
                 builder.addInputSlot(14, 62).setStandardSlotBackground().addItemStack(if (reverse) recipe.full else recipe.empty)
-                builder.fluid(if (reverse) OUTPUT else INPUT, 48, 30,
-                    FluidStack(SpaceFluids.OXYGEN.source, recipe.full.maxDamage), machine.fluidTank.capacity)
+                builder.addInvisibleIngredients(if (reverse) OUTPUT else INPUT)
+                    .addIngredient(NeoForgeTypes.FLUID_STACK, FluidStack(SpaceFluids.OXYGEN.source, recipe.full.maxDamage))
                 builder.addOutputSlot(130, 62).addItemStack(if (reverse) recipe.empty else recipe.full)
             }, extras = { graphics, _ -> label.draw(graphics, 97, 15); bar.draw(graphics, 110, 16) },
         )

@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Liquefying",
   "gui.bisquitspace.refining.liquid_output": "liquefied gas tank",
   "gui.bisquitspace.refining.load_fuel": "Load Fuel",
+  "gui.bisquitspace.refining.low_energy": "Low energy",
   "gui.bisquitspace.refining.methane_output": "methane tank",
   "gui.bisquitspace.refining.needs_carbon": "Needs carbon",
   "gui.bisquitspace.refining.no_bonemeal": "Not Enough Bonemeal",

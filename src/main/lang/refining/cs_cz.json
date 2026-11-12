@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Zkapalnuje",
   "gui.bisquitspace.refining.liquid_output": "nádoba se zkapalneným plynem",
   "gui.bisquitspace.refining.load_fuel": "Natankovat",
+  "gui.bisquitspace.refining.low_energy": "Málo energie",
   "gui.bisquitspace.refining.methane_output": "nádoba na metan",
   "gui.bisquitspace.refining.needs_carbon": "Potrebuje uhlík",
   "gui.bisquitspace.refining.no_bonemeal": "Nedostatek kostní drene",

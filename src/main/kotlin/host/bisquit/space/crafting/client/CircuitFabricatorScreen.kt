@@ -65,13 +65,13 @@ class CircuitFabricatorScreen(menu: MachineMenu<CircuitFabricatorBlockEntity>, i
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         val color = if (machine.advanced) 0xFFFFFF else TEXT_COLOR
-        graphics.drawString(font, title, if (machine.advanced) 88 - font.width(title) / 2 else titleLabelX, 6, color, false)
-        graphics.drawString(font, playerInventoryTitle, 8, inventoryLabelY, color, false)
+        graphics.drawString(font, title, if (machine.advanced) 88 - font.width(title) / 2 else titleLabelX, if (machine.advanced) 5 else 6, color, false)
+        graphics.drawString(font, playerInventoryTitle, if (machine.advanced) 15 else 8, if (machine.advanced) 110 else inventoryLabelY, color, false)
         val active = if (machine.advanced && machine.energy.stored < machine.powerUsage) gui("status.missing_power_short").withStyle(ChatFormatting.GOLD)
         else gui(if (machine.progress > 0) "status.running" else "status.idle")
             .withStyle(if (machine.progress > 0) ChatFormatting.GREEN else ChatFormatting.GOLD)
         val y = if (machine.advanced) 90 else 80
-        graphics.centered(gui("status").append(":"), 115, y)
+        graphics.centered(gui("status").append(":"), 115, y, color)
         graphics.centered(machine.status(active, short = true), 115, y + 10)
     }
 }

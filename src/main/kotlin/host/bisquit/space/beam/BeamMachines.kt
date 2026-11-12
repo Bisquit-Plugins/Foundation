@@ -13,7 +13,7 @@ object BeamMachines : MachineFamily() {
         playerInventory(127)
     }
     val TURRET_MENU = menu<LaserTurret>("laser_turret") {
-        slot(0, 82, 93)
+        slot(0, 82, 103)
         playerInventory(137)
     }
 }

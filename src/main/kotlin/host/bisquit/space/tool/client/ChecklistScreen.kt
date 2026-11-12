@@ -25,22 +25,22 @@ internal class ChecklistScreen(initial: ChecklistState) : Screen(Component.trans
                 section.entries.map { Row("${section.id}.$it", toolText("checklist.$it.key"), indent = 5) }
         }
         val pages = mutableListOf<MutableList<Row>>(mutableListOf())
-        var y = 25
+        var pageY = 25
         for (row in rows) {
             val height = font.split(row.text, 100).size * font.lineHeight + font.lineHeight / 2
-            if (y + height > 152 && pages.last().isNotEmpty()) {
+            if (pageY + height > 152 && pages.last().isNotEmpty()) {
                 pages += mutableListOf<Row>()
-                y = 25
+                pageY = 25
             }
             pages.last() += row
-            y += height
+            pageY += height
         }
         page = page.coerceIn(pages.indices)
         val left = (width - 192) / 2
-        y = 25
+        var rowY = 25
         pages[page].forEach { row ->
             val height = font.split(row.text, 100).size * font.lineHeight
-            addRenderableWidget(object : AbstractButton(left + 34 + row.indent, y, 112, height, row.text) {
+            addRenderableWidget(object : AbstractButton(left + 34 + row.indent, rowY, 112, height, row.text) {
                 override fun onPress() {
                     val selected = row.key !in checked
                     (listOf(row.key) + row.children).forEach { if (selected) checked.add(it) else checked.remove(it) }
@@ -53,7 +53,7 @@ internal class ChecklistScreen(initial: ChecklistState) : Screen(Component.trans
                 }
                 override fun updateWidgetNarration(output: NarrationElementOutput) { defaultButtonNarrationText(output) }
             })
-            y += height + font.lineHeight / 2
+            rowY += height + font.lineHeight / 2
         }
         if (page > 0) addRenderableWidget(PageArrow(left + 38, false) { page--; rebuildWidgets() })
         if (page < pages.lastIndex) addRenderableWidget(PageArrow(left + 120, true) { page++; rebuildWidgets() })

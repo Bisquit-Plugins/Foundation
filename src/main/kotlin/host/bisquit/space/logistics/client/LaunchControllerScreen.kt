@@ -7,11 +7,11 @@ import host.bisquit.space.logistics.ControllerSettingPayload
 import host.bisquit.space.logistics.LaunchController
 import host.bisquit.space.logistics.logisticsGui
 import host.bisquit.space.machine.MachineMenu
+import host.bisquit.space.machine.client.GcCheckbox
 import host.bisquit.space.machine.client.MachineScreen
 import host.bisquit.space.machine.gui
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
-import net.minecraft.client.gui.components.Checkbox
 import net.minecraft.client.gui.components.CycleButton
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.network.chat.Component
@@ -48,8 +48,8 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
         if (advanced) {
             addRenderableWidget(Button.builder(Component.literal("<")) { advanced = false; rebuildWidgets() }
                 .bounds(leftPos + 5, topPos + 5, 20, 20).build())
-            checkbox("remove_pad", 27, 20, !machine.padRemovalDisabled, ControllerSetting.REMOVE_PAD)
-            checkbox("launch_when", 27, 38, machine.schedulingEnabled, ControllerSetting.SCHEDULING)
+            checkbox("remove_pad", 27, 20, { !machine.padRemovalDisabled }, ControllerSetting.REMOVE_PAD)
+            checkbox("launch_when", 27, 38, { machine.schedulingEnabled }, ControllerSetting.SCHEDULING)
             addRenderableWidget(CycleButton.builder<AutoLaunch> { logisticsGui(it.key) }.withValues(AutoLaunch.entries)
                 .withInitialValue(AutoLaunch.entries.getOrElse(machine.launchSelection) { AutoLaunch.CARGO_IS_UNLOADED }).displayOnlyValue()
                 .create(leftPos + 52, topPos + 52, 99, 20, logisticsGui("launch_when")) { _, condition -> send(ControllerSetting.CONDITION, condition.ordinal) }).active = owner
@@ -68,9 +68,8 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
         initializedFields = false
     }
 
-    private fun checkbox(key: String, x: Int, y: Int, selected: Boolean, setting: ControllerSetting) {
-        addRenderableWidget(Checkbox.builder(logisticsGui(key), font).pos(leftPos + x, topPos + y).selected(selected)
-            .onValueChange { _, value -> send(setting, if (value) 1 else 0) }.build()).active = owner
+    private fun checkbox(key: String, x: Int, y: Int, selected: () -> Boolean, setting: ControllerSetting) {
+        addRenderableWidget(GcCheckbox(leftPos + x, topPos + y, logisticsGui(key), selected = selected) { send(setting, if (selected()) 0 else 1) }).active = owner
     }
 
     private fun frequencyField(x: Int, y: Int, setting: ControllerSetting, initial: Int) =

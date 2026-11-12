@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "ทำให้เป็นของเหลว",
   "gui.bisquitspace.refining.liquid_output": "ถังก๊าซเหลว",
   "gui.bisquitspace.refining.load_fuel": "โหลดเชื้อเพลิง",
+  "gui.bisquitspace.refining.low_energy": "พลังงานต่ำ",
   "gui.bisquitspace.refining.methane_output": "ถังมีเทน",
   "gui.bisquitspace.refining.needs_carbon": "ต้องการคาร์บอน",
   "gui.bisquitspace.refining.no_bonemeal": "ผงกระดูกไม่พอ",

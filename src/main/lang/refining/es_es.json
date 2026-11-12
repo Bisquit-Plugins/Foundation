@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Licuando",
   "gui.bisquitspace.refining.liquid_output": "bote de gas licuado",
   "gui.bisquitspace.refining.load_fuel": "Cargar combustible",
+  "gui.bisquitspace.refining.low_energy": "Energía baja",
   "gui.bisquitspace.refining.methane_output": "bote de metano",
   "gui.bisquitspace.refining.needs_carbon": "Necesita carbón",
   "gui.bisquitspace.refining.no_bonemeal": "Polvo de hueso insuficiente",

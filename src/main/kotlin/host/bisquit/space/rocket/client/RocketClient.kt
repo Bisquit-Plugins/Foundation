@@ -40,6 +40,7 @@ internal object RocketClient {
 
     fun register(bus: IEventBus) {
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers -> event.registerEntityRenderer(RocketFeature.rocket.get(), ::RocketRenderer) }
+        bus.addListener { event: EntityRenderersEvent.RegisterLayerDefinitions -> event.registerLayerDefinition(Tier1RocketModel.LAYER, Tier1RocketModel::create) }
         bus.addListener { event: ModelEvent.RegisterAdditional ->
             event.register(ModelResourceLocation.standalone(RocketData.tier3Light))
             RocketTier.entries.map { it.model }.distinct().forEach { event.register(ModelResourceLocation.standalone(RocketData.modelId(it))) }

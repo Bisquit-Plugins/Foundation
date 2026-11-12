@@ -1,0 +1,93 @@
+# Machines running: powered by infinite batteries placed in their battery slots, with inputs; bubbles, fans, tanks.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server time set 6000
+server execute in bisquitspace:moon run forceload add 0 0 31 31
+wait 20
+server execute in bisquitspace:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone
+server execute in bisquitspace:moon run fill 0 151 0 31 170 31 minecraft:air
+server execute in bisquitspace:moon run tp @s 8.5 151 2.5 0 15
+settle
+wait 30
+close
+chat clear
+server setblock 2 151 8 bisquitspace:electric_furnace[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:1,id:"minecraft:iron_ore",count:64}]}}
+server setblock 4 151 8 bisquitspace:oxygen_distributor[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1}]},Tank:{Fluid:{id:"bisquitspace:oxygen",amount:6000}}}
+server setblock 14 151 8 bisquitspace:terraformer[facing=north]{Items:{Items:[{Slot:1,id:"bisquitspace:infinite_battery",count:1}]}}
+server setblock 7 151 9 bisquitspace:arc_lamp[facing=down]
+server setblock 8 151 9 bisquitspace:fluid_tank
+server setblock 9 151 9 bisquitspace:fluid_tank
+wait 40
+shot running_world
+use 2 151 8 north
+wait 10
+mouse 0 0
+shot furnace_running gui
+close
+use 4 151 8 north
+wait 10
+mouse 0 0
+shot distributor_running gui
+close
+use 14 151 8 north
+wait 10
+mouse 0 0
+shot terraformer_running gui
+close
+wait 5
+server tp @s 8.5 156 -6 0 25
+wait 20
+shot bubbles
+server fill 0 151 8 20 160 12 minecraft:air
+server kill @e[type=!minecraft:player]
+wait 5
+server tp @s 8.5 151 1.5 0 0
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:wind_generator
+use 4 150 9 up
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:advanced_wind_generator
+use 9 150 9 up
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:basic_solar_panel
+use 14 150 9 up
+wait 5
+server item replace entity @s weapon.mainhand with minecraft:air
+server data merge block 4 151 9 {Items:{Items:[{Slot:1,id:"bisquitspace:iron_fan",count:1}]}}
+server data merge block 9 151 9 {Items:{Items:[{Slot:1,id:"bisquitspace:carbon_fan",count:1}]}}
+server tp @s 9.5 153 -1 0 15
+wait 40
+shot wind_solar
+server time set 1000
+wait 40
+shot solar_morning
+server time set 6000
+server fill 0 151 8 20 170 12 minecraft:air
+server kill @e[type=!minecraft:player]
+wait 5
+server tp @s 8.5 151 1.5 0 15
+wait 5
+server summon bisquitspace:lander 8.5 152 9.5 {NoGravity:1b}
+server summon bisquitspace:spider_queen 16 151 12 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+wait 20
+shot lander_queen
+server tp @s 12 153 4 30 25
+wait 10
+shot lander_queen2
+server kill @e[type=!minecraft:player]
+wait 5
+server summon bisquitspace:buggy 8.5 151 6.5 {Rotation:[180f,0f]}
+wait 5
+server ride @s mount @e[type=bisquitspace:buggy,limit=1,sort=nearest]
+wait 10
+camera back
+hold key.forward 60
+wait 30
+shot buggy_driving
+wait 40
+shot buggy_driving2
+camera first
+shot buggy_first
+quit

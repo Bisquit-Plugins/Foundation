@@ -1,5 +1,6 @@
 package host.bisquit.space.core
 
+import host.bisquit.space.devtour.DevTourFeature
 import host.bisquit.space.fixture.FixtureFeature
 import host.bisquit.space.tool.ToolFeature
 import host.bisquit.space.weather.WeatherFeature
@@ -43,6 +44,6 @@ object Features {
         CraftingFeature, PowerFeature, GsMachineFeature, RefiningFeature, LogisticsFeature,
         GadgetFeature, MinerFeature, UtilityFeature, BeamFeature,
         RaceFeature, DisplayFeature, AdminFeature, SuitFeature,
-        FixtureFeature, ToolFeature, WeatherFeature,
+        FixtureFeature, ToolFeature, WeatherFeature, DevTourFeature,
     )
 }

@@ -1,0 +1,27 @@
+package host.bisquit.space.machine.client
+
+import host.bisquit.space.BisquitSpace
+import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.components.AbstractButton
+import net.minecraft.client.gui.narration.NarrationElementOutput
+import net.minecraft.network.chat.Component
+
+/** Galacticraft's checkbox: a red or green 13 pixel box with its label to the right in [color]; only the box is clickable. */
+class GcCheckbox(
+    x: Int, y: Int, text: Component, private val color: Int = MachineScreen.TEXT_COLOR,
+    private val selected: () -> Boolean, private val press: () -> Unit,
+) : AbstractButton(x, y, 13, 13, text) {
+    override fun onPress() = press()
+
+    override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
+
+    override fun renderWidget(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+        graphics.blit(TEXTURE, x, y, if (selected()) 33 else 20, if (isHovered && active) 37 else 24, 13, 13)
+        graphics.drawString(Minecraft.getInstance().font, message, x + 16, y + 3, color, false)
+    }
+
+    companion object {
+        private val TEXTURE = BisquitSpace.id("textures/gui/gui.png")
+    }
+}

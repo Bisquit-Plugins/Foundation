@@ -20,11 +20,6 @@ abstract class GsFluidScreen<T : MachineBlockEntity>(menu: MachineMenu<T>, inven
         fluidGauge(x + 1, y + 1, 16, 38, tank)
         sprite(x, y, 200, 67, 20, 42) { true }
     }
-
-    protected fun status(graphics: GuiGraphics, running: Boolean, x: Int, y: Int) {
-        val text = machine.status(fluidText(if (running) "gui.status.running.name" else "gui.status.idle.name"))
-        graphics.drawString(font, text, x, y, 0xFFFFFF, false)
-    }
 }
 
 class FluidGeneratorScreen(menu: MachineMenu<FluidGeneratorBlockEntity>, inventory: Inventory, title: Component) :
@@ -59,7 +54,7 @@ class GasCollectorScreen(menu: MachineMenu<GasCollectorBlockEntity>, inventory: 
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         super.renderLabels(graphics, mouseX, mouseY)
-        status(graphics, machine.active, 100, 104)
+        graphics.status(running(machine.active), 128, 104)
     }
 }
 
@@ -74,7 +69,7 @@ class LiquidExtractorScreen(menu: MachineMenu<LiquidExtractorBlockEntity>, inven
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         super.renderLabels(graphics, mouseX, mouseY)
-        status(graphics, machine.progress > 0, 100, 84)
+        graphics.status(running(machine.progress > 0), 135, 84)
     }
 }
 
@@ -106,7 +101,7 @@ class LiquidSeparatorScreen(menu: MachineMenu<LiquidSeparatorBlockEntity>, inven
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         super.renderLabels(graphics, mouseX, mouseY)
         reverseButton?.message = Component.literal(if (machine.reverse) "R-" else "R+")
-        status(graphics, machine.progress > 0, 102, 95)
+        graphics.status(running(machine.progress > 0), 128, 95)
     }
 }
 
@@ -117,6 +112,6 @@ class GasBurnerScreen(menu: MachineMenu<GasBurnerBlockEntity>, inventory: Invent
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         super.renderLabels(graphics, mouseX, mouseY)
-        status(graphics, machine.active, 102, 95)
+        graphics.status(running(machine.active), 128, 95)
     }
 }

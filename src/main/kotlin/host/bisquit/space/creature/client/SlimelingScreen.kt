@@ -68,8 +68,9 @@ internal class SlimelingScreen(private val pet: Slimeling, private val feeding: 
         return super.mouseClicked(x, y, button)
     }
 
-    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        renderBackground(graphics, mouseX, mouseY, partialTick)
+    /** The panel is part of the background, so the 1.21 screen blur goes under it rather than over it. */
+    override fun renderBackground(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+        super.renderBackground(graphics, mouseX, mouseY, partialTick)
         if (feeding) {
             graphics.blit(BisquitSpace.id("textures/gui/slimeling_panel1.png"), (width - 138) / 2, (height - 51) / 2 - 20, 0, 0, 138, 51)
         } else {
@@ -96,7 +97,6 @@ internal class SlimelingScreen(private val pet: Slimeling, private val feeding: 
             graphics.drawString(font, food, left + 10, top + 124, 0x404040, false)
             graphics.renderItem(ItemStack(pet.favoriteFood), left + 10 + font.width(food), top + 120)
         }
-        super.render(graphics, mouseX, mouseY, partialTick)
     }
 
     private fun renderColors(graphics: GuiGraphics, pet: Slimeling, x: Int, y: Int) {

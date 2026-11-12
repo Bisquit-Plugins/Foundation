@@ -1,0 +1,28 @@
+# Driver check: a machine screen, the gear screen, the map, third person.
+server gamemode creative
+server gamerule doDaylightCycle false
+server time set 6000
+server execute in bisquitspace:moon run forceload add 0 0 15 15
+wait 20
+server execute in bisquitspace:moon run tp @s 4.5 151 2.5 0 30
+settle
+server fill 0 150 0 15 150 15 minecraft:smooth_stone
+server setblock 4 151 5 bisquitspace:electric_furnace[facing=north]
+wait 10
+use 4 151 5 north
+wait 10
+shot furnace
+close
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank
+open gear
+wait 10
+shot gear
+close
+open map
+wait 20
+shot map
+close
+camera front
+wait 10
+shot front
+quit

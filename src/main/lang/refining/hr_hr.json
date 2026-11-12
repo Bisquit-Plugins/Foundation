@@ -15,6 +15,7 @@
   "gui.bisquitspace.refining.liquefying": "Punim",
   "gui.bisquitspace.refining.liquid_output": "Spremnik Ukapljenog Plina",
   "gui.bisquitspace.refining.load_fuel": "Puni Gorivo",
+  "gui.bisquitspace.refining.low_energy": "Malo energije",
   "gui.bisquitspace.refining.methane_output": "Spremnik Metana",
   "gui.bisquitspace.refining.needs_carbon": "Treba Carbona",
   "gui.bisquitspace.refining.no_bonemeal": "Nema dovoljno usitnjenih kosti",

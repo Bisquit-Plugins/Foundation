@@ -2,6 +2,7 @@ package host.bisquit.space.creature.client
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.creature.CreatureMenu
+import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
@@ -34,19 +35,22 @@ internal class CreatureInventoryScreen(menu: CreatureMenu, inventory: Inventory,
             }
         } else {
             val wolf = menu.wolf ?: return
-            graphics.blit(BisquitSpace.id("textures/gui/wolf_inventory.png"), leftPos, topPos, 0, 0, imageWidth, imageHeight)
+            val texture = BisquitSpace.id("textures/gui/wolf_inventory.png")
+            graphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight)
             InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, leftPos + 25, topPos + 10, leftPos + 77, topPos + 74,
                 30, 0f, mouseX.toFloat(), mouseY.toFloat(), wolf)
-            graphics.drawCenteredString(font, title, leftPos + imageWidth / 2, topPos + 3, 0xffffff)
-            graphics.drawString(font, "${kotlin.math.round(wolf.health).toInt()}/${kotlin.math.round(wolf.maxHealth).toInt()}", leftPos + 35, topPos + 20, 0xffffff, false)
-            for ((index, label) in listOf("item.bisquitspace.oxygen_mask", "gui.message.thermal_status.name").withIndex()) {
-                val value = Component.translatable(if (menu.slots[index].hasItem()) "gui.message.yes" else "gui.message.no")
-                graphics.drawString(font, Component.translatable(label).append(": ").append(value), leftPos + 80, topPos + 20 + index * 10, 0xffffff, false)
-            }
+            for (slot in menu.slots.take(menu.slots.size - 36)) graphics.blit(texture, leftPos + slot.x - 1, topPos + slot.y - 1, 176, 0, 18, 18)
+            graphics.drawString(font, title, leftPos + imageWidth / 2 - "entity.astro_wolf.name".length - 5, topPos + 3, 0xffffff)
+            graphics.drawString(font, "${kotlin.math.round(wolf.health).toInt()}/${kotlin.math.round(wolf.maxHealth).toInt()}", leftPos + 35, topPos + 20, 0xffffff)
+            fun yesNo(yes: Boolean): Component = Component.translatable(if (yes) "gui.message.yes" else "gui.message.no")
+                .withStyle(if (yes) ChatFormatting.GREEN else ChatFormatting.RED)
+            val thermal = Component.translatable("gui.message.thermal_status.name").string.take(7)
+            graphics.drawString(font, Component.translatable("item.bisquitspace.oxygen_mask").append(": ").append(yesNo(menu.slots[0].hasItem())), leftPos + 80, topPos + 20, 0xffffff)
+            graphics.drawString(font, Component.literal("$thermal: ").append(yesNo(menu.slots[1].hasItem())), leftPos + 80, topPos + 30, 0xffffff)
             val tank = menu.slots[2].item
-            val oxygen = if (tank.isEmpty) Component.translatable("gui.message.no")
-                else Component.literal(if (tank.isDamageableItem) (tank.maxDamage - tank.damageValue).toString() else "∞")
-            graphics.drawString(font, Component.translatable("gui.oxygen_storage.desc.1").append(": ").append(oxygen), leftPos + 80, topPos + 40, 0xffffff, false)
+            val oxygen = if (tank.isEmpty) Component.translatable("gui.message.no").withStyle(ChatFormatting.DARK_RED)
+                else Component.literal(if (tank.isDamageableItem) (tank.maxDamage - tank.damageValue).toString() else "∞").withStyle(ChatFormatting.GREEN)
+            graphics.drawString(font, Component.translatable("gui.oxygen_storage.desc.1").append(": ").append(oxygen), leftPos + 80, topPos + 40, 0xffffff)
         }
     }
 

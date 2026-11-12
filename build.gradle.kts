@@ -40,6 +40,9 @@ neoForge {
             client()
             // -PquickPlay=<save> joins that singleplayer world on launch; tools/client_tour.sh uses it.
             findProperty("quickPlay")?.let { programArguments.addAll("--quickPlaySingleplayer", it.toString(), "--width", "1600", "--height", "1000") }
+            // -Ptour=<script> -PtourOut=<dir> plays a tour script in the client (see devtour/client/TourDriver.kt).
+            findProperty("tour")?.let { systemProperty("bisquitspace.tour", it.toString()) }
+            findProperty("tourOut")?.let { systemProperty("bisquitspace.tour.out", it.toString()) }
         }
         create("server") {
             server()
