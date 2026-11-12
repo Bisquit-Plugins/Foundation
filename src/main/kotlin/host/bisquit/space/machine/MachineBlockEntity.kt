@@ -110,7 +110,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     private fun <F : MachineField<*>> field(field: F) = PropertyDelegateProvider<MachineBlockEntity, F> { _, property ->
         field.also {
             it.name = property.name
-            it.changed = { dirty = true }
+            it.changed = ::setChanged
             fields += it
         }
     }

@@ -31,7 +31,7 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
     var mode by saved(ReceiverMode.UNDEFINED.ordinal)
         private set
     private var lastFlow = Long.MIN_VALUE
-    private var buffered = 0
+    private var buffered by saved(0)
     private var attached: BlockCapabilityCache<IEnergyStorage, *>? = null
 
     val attachment: Direction get() = blockState.getValue(BeamNodeBlock.ATTACHED)
@@ -154,7 +154,8 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
     }
 
     private fun receiveBeam(amount: Int, simulate: Boolean): Int {
-        val attached = if (receiver) level?.getBlockEntity(worldPosition.relative(attachment)) as? MachineBlockEntity else null
+        val pos = worldPosition.relative(attachment)
+        val attached = if (receiver && level?.hasChunkAt(pos) == true) level?.getBlockEntity(pos) as? MachineBlockEntity else null
         val capacity = if (receiver) attached?.energy?.space ?: gj(15000) else gj(10)
         val rate = if (receiver) attached?.energy?.maxReceive ?: gj(1500 * 2.5f) else gj(2.5f)
         val accepted = minOf(amount, capacity - buffered, rate).coerceAtLeast(0)

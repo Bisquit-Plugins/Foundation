@@ -495,6 +495,9 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         autoLaunchCountdown = tag.getInt("AutoLaunchCountdown")
         launchController = if (tag.contains("LaunchController")) BlockPos.of(tag.getLong("LaunchController")) else null
         retainPad = tag.getBoolean("RetainPad")
+        cargoLaunchStatus = tag.getInt("CargoLaunchStatus")
+        cargoLaunchDelay = tag.getInt("CargoLaunchDelay")
+        launchCooldown = tag.getInt("LaunchCooldown")
     }
 
     override fun addAdditionalSaveData(tag: CompoundTag) {
@@ -511,6 +514,9 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         tag.putInt("AutoLaunchCountdown", autoLaunchCountdown)
         launchController?.let { tag.putLong("LaunchController", it.asLong()) }
         tag.putBoolean("RetainPad", retainPad)
+        tag.putInt("CargoLaunchStatus", cargoLaunchStatus)
+        tag.putInt("CargoLaunchDelay", cargoLaunchDelay)
+        tag.putInt("LaunchCooldown", launchCooldown)
     }
 
     private fun syncFuel() {
