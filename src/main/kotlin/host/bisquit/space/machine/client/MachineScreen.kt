@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.player.Inventory
 import host.bisquit.space.machine.MachineTank
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.texture.TextureAtlas
+import net.minecraft.world.inventory.InventoryMenu
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions
 
 fun guiTexture(name: String): ResourceLocation = BisquitSpace.id("textures/gui/$name.png")
@@ -100,13 +100,15 @@ abstract class MachineScreen<T : MachineBlockEntity>(
 
     /** A fluid-textured gauge growing in [fill]'s direction; reads the menu's full, synced fluid stack. */
     protected fun fluidGauge(x: Int, y: Int, width: Int, height: Int, tank: MachineTank = checkNotNull(machine.fluidTank), fill: Fill = Fill.UP) {
+        val gaugeX = x
+        val gaugeY = y
         add(object : ScreenElement {
             override fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
                 val fluid = tank.fluid
                 if (fluid.isEmpty) return
                 val extension = IClientFluidTypeExtensions.of(fluid.fluid)
                 val still = extension.getStillTexture(fluid) ?: return
-                val sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(still)
+                val sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(still)
                 val tint = extension.getTintColor(fluid)
                 val fraction = (fluid.amount.toFloat() / tank.capacity).coerceIn(0f, 1f)
                 val filledWidth = if (fill == Fill.RIGHT) (width * fraction).toInt() else width
@@ -117,8 +119,8 @@ abstract class MachineScreen<T : MachineBlockEntity>(
                 graphics.setColor(1f, 1f, 1f, 1f)
             }
 
-            override fun tooltip(mouseX: Int, mouseY: Int): List<Component>? =
-                if (mouseX - x in 0 until width && mouseY - y in 0 until height) listOf(
+            override fun tooltip(x: Int, y: Int): List<Component>? =
+                if (x - gaugeX in 0 until width && y - gaugeY in 0 until height) listOf(
                     tank.fluid.hoverName, Component.literal("${tank.fluidAmount} / ${tank.capacity} mB"),
                 ) else null
         })
