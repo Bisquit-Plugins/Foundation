@@ -25,7 +25,8 @@ internal object DisplayClient {
         }
         NeoForge.EVENT_BUS.addListener { _: ClientTickEvent.Post ->
             val world = Minecraft.getInstance().level
-            maps.keys.toList().filter { it.level !== world || it.isRemoved || !it.isCorner || maps[it]?.width != it.width || maps[it]?.height != it.height }.forEach(::release)
+            maps.keys.toList().filter { it.level !== world || it.isRemoved || !it.isCorner || maps[it]?.width != it.width
+                || maps[it]?.height != it.height }.forEach(::release)
             TelemetryPreview.removeUnloaded(world)
         }
         TelemetryPreview.register()
