@@ -31,6 +31,8 @@ class OxygenSealer(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMachi
     val thermal get() = !inventory[2].isEmpty && !disabled
     val available get() = !isRemoved && !disabled && hasEnoughEnergyToRun && oxygen >= oxygenUse && !ventBlocked
     internal var room: SealedRoom? = null
+    var leakTrace = emptyList<BlockPos>()
+        internal set
 
     override fun shouldUseEnergy() = !disabled && oxygen > oxygenUse
 

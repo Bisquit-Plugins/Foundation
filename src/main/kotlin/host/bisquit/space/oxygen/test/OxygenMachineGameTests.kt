@@ -218,14 +218,21 @@ object OxygenMachineGameTests {
         helper.setBlock(inside.above(), CoreTechnical.BRIGHT_AIR.get())
         helper.startSequence().thenWaitUntil {
             helper.assertTrue(sealer.sealed && helper.getBlockState(inside).block is OxygenAirBlock, "Closed room must fill with breathable air")
+            helper.assertTrue(sealer.leakTrace.isEmpty(), "A sealed room must not have a leak route")
             helper.assertTrue(Breathability.isBreathable(helper.level, helper.absolutePos(inside).center, testEnvironment()), "Room pressure must provide breathable air in vacuum")
             helper.assertTrue(helper.getBlockState(inside.above()).`is`(CoreTechnical.BRIGHT_BREATHABLE_AIR.get()), "Sealing must preserve bright air")
         }.thenExecute { helper.setBlock(wall, Blocks.AIR) }.thenWaitUntil {
             helper.assertFalse(sealer.sealed, "A missing wall must unseal the room")
+            val route = sealer.leakTrace
+            helper.assertTrue(route.firstOrNull() == sealer.blockPos, "Leak route must begin at the sealer")
+            helper.assertTrue(route.lastOrNull() == helper.absolutePos(wall), "Leak route must end at the opening in the wall")
+            helper.assertTrue(route.size <= host.bisquit.space.oxygen.OxygenNetwork.MAX_ROUTE, "Leak routes must fit the packet bound")
+            helper.assertTrue(route.zipWithNext().all { (from, to) -> from.distManhattan(to) == 1 }, "Leak route must follow adjacent traversable cells")
             helper.assertTrue(helper.getBlockState(inside).`is`(Blocks.AIR), "Unsealing must remove breathable air")
             helper.assertTrue(helper.getBlockState(inside.above()).`is`(CoreTechnical.BRIGHT_AIR.get()), "Unsealing must preserve bright air")
         }.thenExecute { helper.setBlock(wall, Blocks.STONE) }.thenWaitUntil {
             helper.assertTrue(sealer.sealed && helper.getBlockState(inside).block is OxygenAirBlock, "Repairing the wall must reseal the room")
+            helper.assertTrue(sealer.leakTrace.isEmpty(), "Resealing must clear the old route")
         }.thenExecute { sealer.disabled = true }.thenWaitUntil {
             helper.assertFalse(sealer.sealed, "Disabled sealers must stop sealing")
             helper.assertTrue(helper.getBlockState(inside).`is`(Blocks.AIR), "Stopping the sealer must clear the room")
