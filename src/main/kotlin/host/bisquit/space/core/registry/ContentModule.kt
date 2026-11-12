@@ -76,7 +76,6 @@ abstract class ContentModule(val name: String) {
         otherRegisters.forEach { it.register(bus) }
     }
 
-    // Data generation hooks, called once per module by core.datagen. Loot and tags come from the entries.
 
     open fun recipes(output: RecipeOutput) {}
 
