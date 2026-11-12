@@ -130,6 +130,27 @@ object EnergyGameTests {
             .thenSucceed()
     }
 
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun replacingReceiverRefreshesNetworkDemand(helper: GameTestHelper) {
+        val old = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get())
+        var replacement: EnergyStorageBlockEntity? = null
+        var oldCharge = 0
+        helper.startSequence()
+            .thenExecuteAfter(3) {
+                helper.assertTrue(old.stored > 0, "The original receiver must receive power")
+                oldCharge = old.stored
+                helper.setBlock(BlockPos(2, 1, 0), Blocks.AIR)
+                helper.place(BlockPos(2, 1, 0), CoreMachines.ENERGY_STORAGE_MODULE.get())
+                replacement = helper.getBlockEntity(BlockPos(2, 1, 0))
+            }
+            .thenExecuteAfter(3) {
+                helper.assertTrue((replacement?.energy?.stored ?: 0) > 0, "Demand must follow the replacement receiver")
+                helper.assertTrue(old.stored == oldCharge, "The removed receiver must stop receiving power")
+            }
+            .thenSucceed()
+    }
+
     /** One producer shares its output between two equal storage modules. */
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
