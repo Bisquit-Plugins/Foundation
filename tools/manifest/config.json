@@ -4944,7 +4944,7 @@
       "language_key": "gc.configgui.enableSkyOverworld",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/RocketOverworldSky.kt",
+        "file": "src/main/kotlin/host/bisquit/space/sky/client/OverworldSky.kt",
         "symbol": "height / Effects.renderSky"
       },
       "reason": "The all-altitude Asmodeus SkyProviderOverworld is absent. The only Overworld override is Galacticraft's distinct rocket-ascent sky above y=200, which this option did not select.",
@@ -5057,7 +5057,7 @@
       "language_key": "gc.configgui.enableBetterMoonOnSky",
       "decision": "obsolete",
       "target": {
-        "file": "src/main/kotlin/host/bisquit/space/sky/client/RocketOverworldSky.kt",
+        "file": "src/main/kotlin/host/bisquit/space/sky/client/OverworldSky.kt",
         "symbol": "Effects.moon"
       },
       "reason": "The optional 192000-tick Moon orbit existed only in the all-altitude Asmodeus Overworld and orbit sky providers, both absent. The surviving Moon quad belongs to the distinct Galacticraft rocket-ascent sky.",
