@@ -4,10 +4,10 @@ import net.neoforged.neoforge.energy.IEnergyStorage
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/** FE per Galacticraft joule: 1.12 converted 1.6 gJ into 1 RF. Every figure taken from 1.12 goes through [gj]. */
+/** FE per Galacticraft joule: 1.6 gJ equals 1 FE. Energy figures in gJ go through [gj]. */
 const val FE_PER_GJ = 0.625f
 
-/** A 1.12 energy figure in gJ, in FE. */
+/** An energy figure in gJ, in FE. */
 fun gj(value: Number): Int = (value.toFloat() * FE_PER_GJ).roundToInt()
 
 fun formatEnergy(fe: Int): String = String.format(Locale.ROOT, "%,d FE", fe)
