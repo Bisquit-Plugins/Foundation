@@ -77,7 +77,7 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
             if (terraformable(world, pos)) {
                 val water = world.random.nextInt(40) == 0 && Direction.Plane.HORIZONTAL.all { side ->
                     val neighbor = pos.relative(side)
-                    world.getBlockState(neighbor).isCollisionShapeFullBlock(world, neighbor)
+                    world.hasChunkAt(neighbor) && world.getBlockState(neighbor).isCollisionShapeFullBlock(world, neighbor)
                 }
                 world.setBlockAndUpdate(pos, if (water) Blocks.WATER.defaultBlockState() else Blocks.GRASS_BLOCK.defaultBlockState())
                 if (water) fluidTank.drain(50, FluidAction.EXECUTE)
@@ -98,9 +98,10 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
     }
 
     private fun terraformable(world: ServerLevel, pos: BlockPos): Boolean {
+        if (!world.hasChunkAt(pos)) return false
         val id = BuiltInRegistries.BLOCK.getKey(world.getBlockState(pos).block)
         val above = world.getBlockState(pos.above())
-        return if (id == BisquitSpace.id("mars_fine_regolith")) !above.isSolidRender(world, pos.above())
+        return if (id == MARS_REGOLITH) !above.isSolidRender(world, pos.above())
         else id in AIR_EXPOSED_TERRAIN && above.isAir
     }
 
@@ -108,8 +109,9 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         val extent = MAX_RADIUS.toInt()
         val doGrass = !grassDisabled && first(10..13) != null
         val doTrees = !treesDisabled && first(6..9) != null
+        val center = worldPosition.center
         for (pos in BlockPos.betweenClosed(worldPosition.offset(-extent, -extent, -extent), worldPosition.offset(extent - 1, extent - 1, extent - 1))) {
-            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || worldPosition.center.distanceToSqr(pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble()) >= radius * radius) continue
+            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || center.distanceToSqr(pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble()) >= radius * radius) continue
             if (doGrass && terraformable(world, pos)) terrain += pos.immutable()
             else if (doTrees && world.getBlockState(pos).`is`(Blocks.GRASS_BLOCK) && world.getBlockState(pos.above()).isAir) grass += pos.immutable()
         }
@@ -117,6 +119,7 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
 
     private fun plant(world: ServerLevel) {
         val pos = grass.removeAt(world.random.nextInt(grass.size)).above()
+        if (!world.hasChunkAt(pos)) return
         val available = (6..9).filter { !inventory[it].isEmpty }
         if (available.isEmpty() || grownTrees.any { it.distSqr(pos) < 9 } || !world.getBlockState(pos).isAir || !world.getBlockState(pos.below()).`is`(Blocks.GRASS_BLOCK)) return
         val slot = available[world.random.nextInt(available.size)]
@@ -159,6 +162,7 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
 
     companion object {
         const val MAX_RADIUS = 15f
+        private val MARS_REGOLITH = BisquitSpace.id("mars_fine_regolith")
         private val AIR_EXPOSED_TERRAIN = setOf("moon_turf", "venus_soft_rock", "venus_hard_rock").mapTo(mutableSetOf(), BisquitSpace::id)
     }
 }

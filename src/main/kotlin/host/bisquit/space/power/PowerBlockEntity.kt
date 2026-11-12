@@ -189,10 +189,13 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         for (across in -2..2) {
             for (distance in 1..20) {
                 val pos = worldPosition.relative(facing, distance).relative(facing.clockWise, across)
+                if (!level.hasChunkAt(pos)) continue
                 val panel = (level.getBlockState(pos).block as? PowerBlock)?.kind
                 if (panel != PowerKind.SINGLE_SOLAR && panel != PowerKind.MODERN_SINGLE_SOLAR) continue
                 if (distance > (if (facing == Direction.WEST) 2 else 1)) {
-                    val previous = (level.getBlockState(pos.relative(facing.opposite)).block as? PowerBlock)?.kind
+                    val previousPos = pos.relative(facing.opposite)
+                    if (!level.hasChunkAt(previousPos)) break
+                    val previous = (level.getBlockState(previousPos).block as? PowerBlock)?.kind
                     if (previous != PowerKind.SINGLE_SOLAR && previous != PowerKind.MODERN_SINGLE_SOLAR) break
                 }
                 if (!level.canSeeSky(pos.above())) continue
