@@ -34,7 +34,7 @@ abstract class OxygenScreen<T : OxygenMachine>(menu: MachineMenu<T>, inventory: 
         energyGauge(113, 33, 197, 0, 99, 32, 176, 0)
     }
 
-    /** The 1.12 screens drew their texture 5 pixels down; these positions are already moved up to match the port's texture. */
+    /** Status positions account for the texture's 5-pixel vertical offset. */
     protected fun status(graphics: GuiGraphics, value: Component, y: Int = 45) = graphics.centered(value, imageWidth / 2, y)
 
     /** The "In:" or "Out:" labels left of the oxygen and energy bars. */
@@ -76,7 +76,8 @@ class ProcessorScreen(menu: MachineMenu<OxygenProcessor>, inventory: Inventory, 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         super.renderLabels(graphics, mouseX, mouseY)
         status(graphics, gui("status").append(": ").append(machine.oxygenStatus()))
-        status(graphics, gui(if (machine.decompress) "oxygen.max_output" else "oxygen.use").append(": ${if (machine.decompress) 2000 else 40}").append(gui("oxygen.per_second")), 55)
+        status(graphics, gui(if (machine.decompress) "oxygen.max_output" else "oxygen.use").append(": ${if (machine.decompress) 2000 else 40}")
+            .append(gui("oxygen.per_second")), 55)
     }
 }
 
@@ -110,7 +111,8 @@ class DistributorScreen(menu: MachineMenu<OxygenDistributor>, inventory: Invento
     }
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         super.renderLabels(graphics, mouseX, mouseY)
-        status(graphics, gui("status").append(": ").append(machine.status(gui("status.active"), if (machine.oxygen < 8) gui("oxygen.missing_oxygen") else null)))
+        status(graphics, gui("status").append(": ").append(machine.status(gui("status.active"),
+            if (machine.oxygen < 8) gui("oxygen.missing_oxygen") else null)))
         status(graphics, gui("oxygen.use").append(": 160").append(gui("oxygen.per_second")), 55)
     }
 }
