@@ -75,7 +75,7 @@ object GsProcessing : MachineFamily() {
 
 class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean) :
     MachineBlockEntity(if (rocket) GsProcessing.ROCKET.get() else GsProcessing.ASSEMBLER.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(16000), gj(75))
+    override val energy = EnergyBuffer(gj(16000), machinePower(75, 90))
     override val energyInput = Face.LEFT
     override val batterySlot = 0
     private val upgradeStart = if (rocket) 3 else 2
@@ -119,6 +119,7 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
             return
         }
         if (!hasEnoughEnergyToRun) return
+        energy.maxExtract = energyUsage
         processTime = if (rocket) (3600 * AdminConfig.rocketAssemblyTimeFactor.get()).toInt() else 400 / (1 + energy.poweredByTier)
         progress += (if (rocket) 5 else 1) * (1 + speed)
         if (progress < processTime) return
@@ -151,7 +152,7 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
 }
 
 class RecyclerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(GsProcessing.RECYCLER.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(20000), gj(75))
+    override val energy = EnergyBuffer(gj(20000), machinePower(75, 90))
     override val energyInput = Face.LEFT
     override val batterySlot = 0
     override val inventory = slots(batterySlot(), inputSlot(), containerSlot(), outputSlot(), MachineSlot({ false }, insert = null),
@@ -180,6 +181,7 @@ class RecyclerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity
             return
         }
         if (!hasEnoughEnergyToRun) return
+        energy.maxExtract = energyUsage
         progress += 1 + speed
         if (progress < processTime) return
         val recipe = recipe() ?: return

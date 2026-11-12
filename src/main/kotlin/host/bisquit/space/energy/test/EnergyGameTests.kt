@@ -26,6 +26,25 @@ import kotlin.math.abs
 object EnergyGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun transferLimitsCanChangeThroughExistingViews(helper: GameTestHelper) {
+        val buffer = host.bisquit.space.energy.EnergyBuffer(10000, 100)
+        val input = buffer.input
+        val output = buffer.output
+        buffer.stored = 1000
+        output.extractEnergy(100, false)
+        buffer.maxExtract = 200
+        helper.assertTrue(output.extractEnergy(1000, true) == 200 && input.receiveEnergy(1000, true) == 500,
+            "Changing draw must refresh output allowance and the existing input's 2.5x limit")
+        buffer.maxExtract = 40
+        helper.assertTrue(output.extractEnergy(1000, true) == 40 && input.receiveEnergy(1000, true) == 100,
+            "Lower limits must affect existing capability views immediately")
+        buffer.maxReceive = 25
+        helper.assertTrue(input.receiveEnergy(1000, true) == 25, "Explicit receive overrides must remain available")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun infiniteBatteryNeverDrains(helper: GameTestHelper) {
         val stack = ItemStack(host.bisquit.space.content.core.items.CoreItems.INFINITE_BATTERY.get())
         val storage = requireNotNull(stack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.ITEM))
