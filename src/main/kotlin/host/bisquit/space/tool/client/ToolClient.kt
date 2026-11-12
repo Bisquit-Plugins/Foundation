@@ -8,7 +8,6 @@ import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.client.gearOf
 import host.bisquit.space.space.celestialBody
 import host.bisquit.space.tool.ChecklistPayload
-import host.bisquit.space.tool.DungeonFinderItem
 import host.bisquit.space.tool.DungeonTargetPayload
 import host.bisquit.space.tool.Footprint
 import host.bisquit.space.tool.FootprintsPayload
@@ -58,7 +57,7 @@ internal object ToolClient {
     private val indicator = BisquitSpace.id("textures/gui/indicator.png")
 
     fun register(modBus: IEventBus) {
-        modBus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(BisquitSpace.id("handheld_tools")) { graphics, _ -> renderHud(graphics) } }
+        modBus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(BisquitSpace.id("handheld_tools")) { graphics, delta -> renderHud(graphics, delta.getGameTimeDeltaPartialTick(false)) } }
         modBus.addListener(::sensorLayers)
         modBus.addListener { event: net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent -> event.register(sensorKey) }
         modBus.addListener(::finderModel)
@@ -155,32 +154,33 @@ internal object ToolClient {
         compassAngle += compassVelocity
     }
 
-    private fun renderHud(graphics: GuiGraphics) {
+    private fun renderHud(graphics: GuiGraphics, partialTick: Float) {
         val minecraft = Minecraft.getInstance()
         val player = minecraft.player ?: return
         if (minecraft.options.hideGui) return
         val width = graphics.guiWidth()
         val height = graphics.guiHeight()
         if (player.getItemBySlot(EquipmentSlot.HEAD).item is SensorGlassesItem) {
-            graphics.blit(hud, width / 2 - height, 0, height * 2, height, 0f, 0f, 256, 256, 256, 256)
-            val mode = Component.translatable(if (advancedSensor) "gui.bisquitspace.sensor.advanced_on" else "gui.bisquitspace.sensor.advanced_off")
-            graphics.drawString(minecraft.font, Component.translatable("gui.bisquitspace.sensor.advanced").append(": ").append(mode), width / 2 - 50, 4, 0x03b88f, false)
+            // The visor slowly swells and shrinks; 1.12 stepped it once per frame, taken here as 60 frames a second.
+            val swell = sin((player.tickCount + partialTick) * 3f / 80f) * 0.1f + 0.1f
+            graphics.blit(hud, (width / 2 - height - swell * 80).toInt(), (-swell * 40).toInt(), (height * 2 + swell * 160).toInt(),
+                (height + swell * 80).toInt(), 0f, 0f, 256, 256, 256, 256)
+            if (ores.isNotEmpty()) {
+                val mode = Component.translatable(if (advancedSensor) "gui.bisquitspace.sensor.advanced_on" else "gui.bisquitspace.sensor.advanced_off")
+                graphics.drawString(minecraft.font, Component.translatable("gui.bisquitspace.sensor.advanced").append(": ").append(mode), width / 2 - 50, 4, 0x03b88f, false)
+            }
             for (pos in ores) {
                 val delta = pos.center.subtract(player.position())
                 val distance = delta.length() * 0.5
                 if (distance >= 4.0) continue
                 val bearing = dungeonDirection(player.position(), pos, player.yRot)
-                val radius = sqrt(delta.x * delta.x + delta.z * delta.z) * 8
+                val radius = if (advancedSensor) distance * 16 else sqrt(delta.x * delta.x + delta.z * delta.z) * 8
                 val x = width / 2 + sin(bearing) * radius
                 val y = height / 2 - cos(bearing) * radius
                 graphics.setColor(0f, 1f, 198f / 255f, ((distance - 1) * 0.1).coerceIn(0.2, 1.0).toFloat())
                 graphics.blit(indicator, x.toInt() - 4, y.toInt() - 4, 8, 8, 0f, 0f, 8, 8, 8, 8)
             }
             graphics.setColor(1f, 1f, 1f, 1f)
-        }
-        if (player.mainHandItem.item is DungeonFinderItem || player.offhandItem.item is DungeonFinderItem) {
-            val frame = finderFrame
-            graphics.blit(BisquitSpace.id("textures/item/dungeonfinder.png"), width / 2 - 16, height - 80, 32, 32, 0f, (frame * 16).toFloat(), 16, 16, 16, 512)
         }
     }
 }

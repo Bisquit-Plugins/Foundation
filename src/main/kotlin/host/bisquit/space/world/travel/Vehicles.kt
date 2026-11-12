@@ -86,7 +86,7 @@ class Lander(type: EntityType<Lander>, level: Level) : ArrivalVehicle(type, leve
     private fun exhaust() {
         val pitch = Math.toRadians(xRot.toDouble())
         val yaw = Math.toRadians(yRot.toDouble())
-        val fall = y - yo
+        val fall = deltaMovement.y
         level().addParticle(
             RocketFeature.landerFlame.get(), x, y + 1 + fall / 2, z,
             4 * cos(yaw) * sin(pitch), -4 * abs(cos(pitch)) + fall / 2, 4 * sin(yaw) * sin(pitch),

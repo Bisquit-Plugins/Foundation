@@ -118,7 +118,7 @@ internal object LanderHud {
         val font = client.font
         val width = graphics.guiWidth()
         val height = graphics.guiHeight()
-        val speed = lander.y - lander.yo
+        val speed = lander.deltaMovement.y
         if (speed < -2.0) {
             graphics.pose().pushPose()
             graphics.pose().scale(2f, 2f, 1f)
