@@ -1,6 +1,5 @@
 package host.bisquit.space.content.core.blocks
 
-import host.bisquit.space.core.registry.ContentModule
 import host.bisquit.space.core.registry.Drops
 import host.bisquit.space.core.registry.ToolLevel
 import net.minecraft.util.valueproviders.UniformInt
@@ -15,7 +14,6 @@ import net.minecraft.world.level.material.PushReaction
 
 private fun moonSoil(): Properties = Properties.of().mapColor(MapColor.STONE).strength(0.5f)
 
-/** The Moon's surface, ores and dungeon blocks. */
 object MoonBlocks : GalacticraftBlocks("moon_blocks") {
     val MOON_COPPER_ORE = spaceBlock("moon_copper_ore", rock(5f, 3f)).pickaxe(ToolLevel.STONE)
     val MOON_TIN_ORE = spaceBlock("moon_tin_ore", rock(5f, 3f)).pickaxe(ToolLevel.STONE)

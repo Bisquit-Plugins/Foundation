@@ -18,8 +18,8 @@ import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.LevelReader
-import net.minecraft.world.level.block.BonemealableBlock
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.BonemealableBlock
 import net.minecraft.world.level.block.BushBlock
 import net.minecraft.world.level.block.DoublePlantBlock
 import net.minecraft.world.level.block.FarmBlock
@@ -48,7 +48,7 @@ import java.util.function.Supplier
 internal fun groundProperties(hardness: Float, sound: SoundType = SoundType.GRAVEL): Properties =
     Properties.of().mapColor(MapColor.DIRT).strength(hardness, 0f).sound(sound).requiresCorrectToolForDrops()
 
-/** Stone-like blocks; resistance stays zero wherever the 1.12 block never set one. */
+/** Stone-like blocks with zero resistance unless specified. */
 internal fun rockProperties(hardness: Float, resistance: Float = 0f): Properties =
     Properties.of().mapColor(MapColor.STONE).strength(hardness, resistance).sound(SoundType.STONE).requiresCorrectToolForDrops()
 
@@ -59,12 +59,11 @@ internal fun plantProperties(): Properties =
 
 internal fun <T : Block> BlockEntry<T>.log(level: ToolLevel) = axe(level).tag(BlockTags.LOGS).itemTag(ItemTags.LOGS)
 
-/** What a plant may stand on. */
 typealias Soil = (BlockState) -> Boolean
 
 fun soilOf(vararg blocks: Supplier<out Block>): Soil = { state -> blocks.any { state.`is`(it.get()) } }
 
-/** The outline every GalaxySpace plant shares, a slightly shrunk tall grass box. */
+/** The shared plant outline, a slightly shrunk tall grass box. */
 private val PLANT_SHAPE: VoxelShape = Block.box(1.6, 0.0, 1.6, 14.4, 12.8, 14.4)
 
 /** A small plant standing on [soil], or hanging under any block when [hanging]. */
@@ -95,7 +94,8 @@ class WaterPlantBlock(soil: Soil, properties: Properties) : ExoPlantBlock(soil, 
     override fun getFluidState(state: BlockState): FluidState =
         if (state.getValue(WATERLOGGED)) Fluids.WATER.getSource(false) else super.getFluidState(state)
 
-    override fun updateShape(state: BlockState, direction: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos): BlockState {
+    override fun updateShape(state: BlockState, direction: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos,
+        neighborPos: BlockPos): BlockState {
         if (state.getValue(WATERLOGGED)) level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level))
         return super.updateShape(state, direction, neighbor, level, pos, neighborPos)
     }
@@ -161,7 +161,8 @@ class ExoGrassBlock(
             var target = pos.above()
             repeat(attempt / 16) {
                 target = target.offset(random.nextInt(3) - 1, (random.nextInt(3) - 1) * random.nextInt(3) / 2, random.nextInt(3) - 1)
-                if (!level.getBlockState(target.below()).`is`(this@ExoGrassBlock) || level.getBlockState(target).isCollisionShapeFullBlock(level, target)) return@attempt
+                if (!level.getBlockState(target.below()).`is`(this@ExoGrassBlock) || level.getBlockState(target).isCollisionShapeFullBlock(level,
+                    target)) return@attempt
             }
             if (level.isEmptyBlock(target) && plantState.canSurvive(level, target)) level.setBlock(target, plantState, UPDATE_ALL)
         }

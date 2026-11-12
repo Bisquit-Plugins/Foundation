@@ -4,8 +4,25 @@ import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.OxygenTankItem
 import host.bisquit.space.content.description
 import host.bisquit.space.core.registry.ContentModule
+import host.bisquit.space.core.registry.SpaceRarity
 import host.bisquit.space.core.registry.Tab
 import host.bisquit.space.energy.BatteryItem
+import host.bisquit.space.energy.InfiniteBatteryItem
+import host.bisquit.space.fluid.CanisterItem
+import host.bisquit.space.fluid.SpaceFluids
+import host.bisquit.space.gadget.FlagItem
+import host.bisquit.space.gadget.MeteorChunkItem
+import host.bisquit.space.rocket.RocketItem
+import host.bisquit.space.rocket.RocketTier
+import host.bisquit.space.tool.DungeonFinderItem
+import host.bisquit.space.tool.FrequencyModuleItem
+import host.bisquit.space.tool.PrelaunchChecklistItem
+import host.bisquit.space.tool.SensorGlassesItem
+import host.bisquit.space.tool.StandardWrenchItem
+import host.bisquit.space.utility.EmergencyKitItem
+import host.bisquit.space.vehicle.VehicleItem
+import host.bisquit.space.vehicle.VehicleKind
+import net.minecraft.ChatFormatting
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.Registries
 import net.minecraft.sounds.SoundEvents
@@ -14,12 +31,13 @@ import net.minecraft.world.food.FoodProperties
 import net.minecraft.world.item.ArmorItem
 import net.minecraft.world.item.ArmorMaterial
 import net.minecraft.world.item.AxeItem
+import net.minecraft.world.item.BucketItem
 import net.minecraft.world.item.DiggerItem
 import net.minecraft.world.item.HoeItem
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.PickaxeItem
-import host.bisquit.space.core.registry.SpaceRarity
 import net.minecraft.world.item.ShovelItem
 import net.minecraft.world.item.SwordItem
 import net.minecraft.world.item.crafting.Ingredient
@@ -64,7 +82,7 @@ object CoreItems : ContentModule("core_items") {
     val SOLAR_WAFER = item("solar_wafer", properties())
     val BASIC_WAFER = item("basic_wafer", properties())
     val ADVANCED_WAFER = item("advanced_wafer", properties())
-    val FREQUENCY_MODULE = item("frequency_module", Tab.GEAR) { host.bisquit.space.tool.FrequencyModuleItem(properties()) }
+    val FREQUENCY_MODULE = item("frequency_module", Tab.GEAR) { FrequencyModuleItem(properties()) }
     val AMBIENT_THERMAL_CONTROLLER = item("ambient_thermal_controller", properties())
     val METEORIC_IRON_INGOT = item("meteoric_iron_ingot", properties())
     val COMPRESSED_METEORIC_IRON = item("compressed_meteoric_iron", properties())
@@ -127,7 +145,7 @@ object CoreItems : ContentModule("core_items") {
         CoreArmorItem(steelArmor, ArmorItem.Type.BOOTS, properties().durability(390), "steel_2")
     }
     val SENSOR_GLASSES = item("sensor_glasses", Tab.GEAR) {
-        host.bisquit.space.tool.SensorGlassesItem(sensorArmor, properties().durability(2200))
+        SensorGlassesItem(sensorArmor, properties().durability(2200))
     }
 
     val OXYGEN_MASK = item("oxygen_mask", properties(), Tab.GEAR)
@@ -137,39 +155,39 @@ object CoreItems : ContentModule("core_items") {
     val HEAVY_OXYGEN_TANK = item("heavy_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().durability(2700)) }
     val INFINITE_OXYGEN = item("infinite_oxygen", Tab.GEAR) {
         object : Item(properties().durability(1001).setNoRepair()
-            .description("infinite", color = net.minecraft.ChatFormatting.DARK_GREEN)
+            .description("infinite", color = ChatFormatting.DARK_GREEN)
             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)) {
-            override fun isEnchantable(stack: net.minecraft.world.item.ItemStack) = false
-            override fun hasCraftingRemainingItem(stack: net.minecraft.world.item.ItemStack) = true
-            override fun getCraftingRemainingItem(stack: net.minecraft.world.item.ItemStack) = net.minecraft.world.item.ItemStack(OIL_CANISTER.get())
+            override fun isEnchantable(stack: ItemStack) = false
+            override fun hasCraftingRemainingItem(stack: ItemStack) = true
+            override fun getCraftingRemainingItem(stack: ItemStack) = ItemStack(OIL_CANISTER.get())
         }
     }
-    val STANDARD_WRENCH = item("standard_wrench", Tab.GEAR) { host.bisquit.space.tool.StandardWrenchItem(properties().durability(256)) }
-    val OIL_CANISTER = item("oil_canister") { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.OIL, properties()) }
-    val FUEL_CANISTER = item("fuel_canister") { host.bisquit.space.fluid.CanisterItem(host.bisquit.space.fluid.SpaceFluids.FUEL, properties()) }
-    val OIL_BUCKET = item("oil_bucket") { net.minecraft.world.item.BucketItem(host.bisquit.space.fluid.SpaceFluids.OIL.source.get(), properties().stacksTo(1).craftRemainder(Items.BUCKET)) }
-    val FUEL_BUCKET = item("fuel_bucket") { net.minecraft.world.item.BucketItem(host.bisquit.space.fluid.SpaceFluids.FUEL.source.get(), properties().stacksTo(1).craftRemainder(Items.BUCKET)) }
+    val STANDARD_WRENCH = item("standard_wrench", Tab.GEAR) { StandardWrenchItem(properties().durability(256)) }
+    val OIL_CANISTER = item("oil_canister") { CanisterItem(SpaceFluids.OIL, properties()) }
+    val FUEL_CANISTER = item("fuel_canister") { CanisterItem(SpaceFluids.FUEL, properties()) }
+    val OIL_BUCKET = item("oil_bucket") { BucketItem(SpaceFluids.OIL.source.get(), properties().stacksTo(1).craftRemainder(Items.BUCKET)) }
+    val FUEL_BUCKET = item("fuel_bucket") { BucketItem(SpaceFluids.FUEL.source.get(), properties().stacksTo(1).craftRemainder(Items.BUCKET)) }
     val BATTERY = item("battery") { BatteryItem(properties().stacksTo(4)) }
-    val INFINITE_BATTERY = item("infinite_battery") { host.bisquit.space.energy.InfiniteBatteryItem(properties()
+    val INFINITE_BATTERY = item("infinite_battery") { InfiniteBatteryItem(properties()
         .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)) }
-    val METEOR_CHUNK = item("meteor_chunk") { host.bisquit.space.gadget.MeteorChunkItem(properties().stacksTo(16), false) }
-    val HOT_METEOR_CHUNK = item("hot_meteor_chunk") { host.bisquit.space.gadget.MeteorChunkItem(properties().stacksTo(16), true) }
+    val METEOR_CHUNK = item("meteor_chunk") { MeteorChunkItem(properties().stacksTo(16), false) }
+    val HOT_METEOR_CHUNK = item("hot_meteor_chunk") { MeteorChunkItem(properties().stacksTo(16), true) }
     val TIER_1_DUNGEON_KEY = item("tier_1_dungeon_key", properties().stacksTo(1))
     val BUGGY_SCHEMATIC = item("buggy_schematic", properties().description("buggy_schematic").stacksTo(1))
     val TIER_2_ROCKET_SCHEMATIC = item("tier_2_rocket_schematic", properties().description("tier_2_rocket_schematic").stacksTo(1))
-    val PRELAUNCH_CHECKLIST = item("prelaunch_checklist") { host.bisquit.space.tool.PrelaunchChecklistItem(properties().stacksTo(1)) }
-    val DUNGEON_FINDER = item("dungeon_finder") { host.bisquit.space.tool.DungeonFinderItem(properties()) }
-    val EMERGENCY_KIT = item("emergency_kit") { host.bisquit.space.utility.EmergencyKitItem(properties().stacksTo(1)) }
-    val FLAG = item("flag", Tab.GEAR) { host.bisquit.space.gadget.FlagItem(properties().stacksTo(1)) }
-    val TIER_1_ROCKET = item("tier_1_rocket", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, properties = properties()) }
-    val TIER_1_ROCKET_18_CARGO = item("tier_1_rocket_18_cargo", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, 18, properties = properties()) }
-    val TIER_1_ROCKET_36_CARGO = item("tier_1_rocket_36_cargo", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, 36, properties = properties()) }
-    val TIER_1_ROCKET_54_CARGO = item("tier_1_rocket_54_cargo", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, 54, properties = properties()) }
-    val PREFUELED_TIER_1_ROCKET = item("prefueled_tier_1_rocket", Tab.GEAR) { host.bisquit.space.rocket.RocketItem(host.bisquit.space.rocket.RocketTier.TIER_1, prefueled = true, properties = properties()) }
-    val BUGGY = item("buggy", Tab.GEAR) { host.bisquit.space.vehicle.VehicleItem(properties().stacksTo(1), host.bisquit.space.vehicle.VehicleKind.BUGGY, 0) }
-    val BUGGY_18_CARGO = item("buggy_18_cargo", Tab.GEAR) { host.bisquit.space.vehicle.VehicleItem(properties().stacksTo(1), host.bisquit.space.vehicle.VehicleKind.BUGGY, 1) }
-    val BUGGY_36_CARGO = item("buggy_36_cargo", Tab.GEAR) { host.bisquit.space.vehicle.VehicleItem(properties().stacksTo(1), host.bisquit.space.vehicle.VehicleKind.BUGGY, 2) }
-    val BUGGY_54_CARGO = item("buggy_54_cargo", Tab.GEAR) { host.bisquit.space.vehicle.VehicleItem(properties().stacksTo(1), host.bisquit.space.vehicle.VehicleKind.BUGGY, 3) }
+    val PRELAUNCH_CHECKLIST = item("prelaunch_checklist") { PrelaunchChecklistItem(properties().stacksTo(1)) }
+    val DUNGEON_FINDER = item("dungeon_finder") { DungeonFinderItem(properties()) }
+    val EMERGENCY_KIT = item("emergency_kit") { EmergencyKitItem(properties().stacksTo(1)) }
+    val FLAG = item("flag", Tab.GEAR) { FlagItem(properties().stacksTo(1)) }
+    val TIER_1_ROCKET = item("tier_1_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_1, properties = properties()) }
+    val TIER_1_ROCKET_18_CARGO = item("tier_1_rocket_18_cargo", Tab.GEAR) { RocketItem(RocketTier.TIER_1, 18, properties = properties()) }
+    val TIER_1_ROCKET_36_CARGO = item("tier_1_rocket_36_cargo", Tab.GEAR) { RocketItem(RocketTier.TIER_1, 36, properties = properties()) }
+    val TIER_1_ROCKET_54_CARGO = item("tier_1_rocket_54_cargo", Tab.GEAR) { RocketItem(RocketTier.TIER_1, 54, properties = properties()) }
+    val PREFUELED_TIER_1_ROCKET = item("prefueled_tier_1_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_1, prefueled = true, properties = properties()) }
+    val BUGGY = item("buggy", Tab.GEAR) { VehicleItem(properties().stacksTo(1), VehicleKind.BUGGY, 0) }
+    val BUGGY_18_CARGO = item("buggy_18_cargo", Tab.GEAR) { VehicleItem(properties().stacksTo(1), VehicleKind.BUGGY, 1) }
+    val BUGGY_36_CARGO = item("buggy_36_cargo", Tab.GEAR) { VehicleItem(properties().stacksTo(1), VehicleKind.BUGGY, 2) }
+    val BUGGY_54_CARGO = item("buggy_54_cargo", Tab.GEAR) { VehicleItem(properties().stacksTo(1), VehicleKind.BUGGY, 3) }
     val PARACHUTE = item("parachute", properties().stacksTo(1), Tab.GEAR)
     val BLACK_PARACHUTE = item("black_parachute", properties().stacksTo(1), Tab.GEAR)
     val LIGHT_BLUE_PARACHUTE = item("light_blue_parachute", properties().stacksTo(1), Tab.GEAR)
@@ -193,7 +211,7 @@ object CoreItems : ContentModule("core_items") {
         val food = FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation)
         if (canned) food.usingConvertsTo(TIN_CANISTER)
         Item(properties().food(food.build()).apply {
-            if (id.startsWith("dehydrated_") || id == "cheeseburger") description(id, color = net.minecraft.ChatFormatting.GREEN)
+            if (id.startsWith("dehydrated_") || id == "cheeseburger") description(id, color = ChatFormatting.GREEN)
         })
     }
 }

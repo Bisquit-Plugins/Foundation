@@ -32,7 +32,8 @@ object ExoGameTests {
         helper.setBlock(GROUND, Barnards.GLOWING_LOG.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X))
         val axe = ItemStack(Items.IRON_AXE)
         helper.getBlockState(GROUND).useItemOn(axe, helper.level, helper.makeMockPlayer(GameType.SURVIVAL), InteractionHand.MAIN_HAND, helper.hit(GROUND))
-        helper.assertBlockState(GROUND, { it.`is`(Barnards.VIOLET_LOG.get()) && it.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.X }) { "glowing log was not cut" }
+        helper.assertBlockState(GROUND,
+            { it.`is`(Barnards.VIOLET_LOG.get()) && it.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.X }) { "glowing log was not cut" }
         helper.assertItemEntityPresent(Barnards.TREE_JUICE.get(), GROUND, 2.0)
         helper.succeed()
     }

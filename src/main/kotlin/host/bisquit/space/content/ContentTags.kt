@@ -5,7 +5,7 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.TagKey
 
-/** Material memberships from the legacy ore dictionary, including tags not used by recipes. */
+/** Material memberships, including tags not used by recipes. */
 object ContentTags {
     fun register() {
         ExtraTags.block(

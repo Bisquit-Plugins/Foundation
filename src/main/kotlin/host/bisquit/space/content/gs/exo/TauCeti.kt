@@ -1,7 +1,7 @@
 package host.bisquit.space.content.gs.exo
 
-import host.bisquit.space.core.registry.ContentModule
 import host.bisquit.space.core.registry.BlockEntry
+import host.bisquit.space.core.registry.ContentModule
 import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.block.state.BlockState

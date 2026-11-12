@@ -1,6 +1,7 @@
 package host.bisquit.space.content.gs.exo
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.core.blocks.ContentLoot
 import host.bisquit.space.core.registry.Drops
 import net.minecraft.advancements.critereon.StatePropertiesPredicate
 import net.minecraft.core.registries.BuiltInRegistries
@@ -16,7 +17,6 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition
 import java.util.function.Supplier
 
-/** Galacticraft's raw silicon, owned by the core group. */
 val RAW_SILICON = Supplier { BuiltInRegistries.ITEM.get(BisquitSpace.id("raw_silicon")) }
 
 private fun table(condition: LootItemCondition.Builder, item: ItemLike) =
@@ -27,7 +27,7 @@ fun chanceDrop(item: ItemLike, chance: Float) = Drops.Custom { table(LootItemRan
 
 /** Leaves preserve shears, silk touch and the sapling Fortune chances. */
 fun leafDrops(sapling: ItemLike) = Drops.WithLookup { leaves, lookup ->
-    host.bisquit.space.content.core.blocks.ContentLoot(lookup).leaves(leaves, sapling)
+    ContentLoot(lookup).leaves(leaves, sapling)
 }
 
 /** A door drops itself from its lower half only. */

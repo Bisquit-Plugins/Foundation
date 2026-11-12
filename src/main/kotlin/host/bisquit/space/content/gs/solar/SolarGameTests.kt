@@ -1,6 +1,7 @@
 package host.bisquit.space.content.gs.solar
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.core.items.CoreItems
 import net.minecraft.core.registries.Registries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
@@ -31,15 +32,17 @@ object SolarGameTests {
 
         helper.assertTrue(drops(MarsContent.MARS_REDSTONE_ORE.get()).single().count == 5, "Mars redstone must drop five dust")
         for (block in listOf(MarsContent.MARS_SILICON_ORE.get(), EuropaContent.EUROPA_SILICON_ORE.get())) {
-            helper.assertTrue(drops(block).single().`is`(host.bisquit.space.content.core.items.CoreItems.RAW_SILICON.get()), "Silicon ores must drop the registered raw silicon item")
+            helper.assertTrue(drops(block).single().`is`(CoreItems.RAW_SILICON.get()), "Silicon ores must drop the registered raw silicon item")
         }
         repeat(32) {
             helper.assertTrue(drops(EnceladusContent.ENCELADUS_COAL_ORE.get()).single().count in 5..6, "Enceladus coal must drop five or six")
         }
         tool.enchant(enchantments.getHolderOrThrow(Enchantments.FORTUNE), 3)
         repeat(32) {
-            helper.assertTrue(drops(MarsContent.MARS_REDSTONE_ORE.get()).single().count in 5..8, "Fortune must multiply the base drop before adding the fixed bonus")
-            helper.assertTrue(drops(TitanContent.TITAN_LAPIS_ORE.get()).single().count in setOf(11, 20, 29, 38), "Titan lapis Fortune must retain its fixed bonus")
+            helper.assertTrue(drops(MarsContent.MARS_REDSTONE_ORE.get()).single().count in 5..8,
+                "Fortune must multiply the base drop before adding the fixed bonus")
+            helper.assertTrue(drops(TitanContent.TITAN_LAPIS_ORE.get()).single().count in setOf(11, 20, 29, 38),
+                "Titan lapis Fortune must retain its fixed bonus")
             helper.assertTrue(drops(EnceladusContent.ENCELADUS_COAL_ORE.get()).single().count in 5..6, "Fortune must not multiply Enceladus coal")
         }
         val silkTool = ItemStack(Items.DIAMOND_PICKAXE)

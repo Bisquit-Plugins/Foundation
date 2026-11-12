@@ -7,10 +7,17 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 
 object PhobosContent : ContentModule("gs_phobos") {
-    val PHOBOS_REGOLITE = block("phobos_regolite", Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).shovel(ToolLevel.STONE)
-    val PHOBOS_STONE = block("phobos_stone", Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
-    val PHOBOS_IRON_ORE = block("phobos_iron_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "bisquitspace:iron_shard", fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.IRON)
-    val PHOBOS_METEORICIRON_ORE = block("phobos_meteoriciron_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "bisquitspace:raw_meteoric_iron", fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.DIAMOND)
-    val PHOBOS_NICKEL_ORE = block("phobos_nickel_ore", Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
-    val PHOBOS_DESH_ORE = block("phobos_desh_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(2f, 2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "bisquitspace:raw_desh", fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.DIAMOND)
+    val PHOBOS_REGOLITE = block("phobos_regolite", Properties.of().mapColor(MapColor.STONE).strength(2f,
+        2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).shovel(ToolLevel.STONE)
+    val PHOBOS_STONE = block("phobos_stone", Properties.of().mapColor(MapColor.STONE).strength(2f,
+        2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+    val PHOBOS_IRON_ORE = block("phobos_iron_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(2f,
+        2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "bisquitspace:iron_shard", fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.IRON)
+    val PHOBOS_METEORICIRON_ORE = block("phobos_meteoriciron_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(2f,
+        2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "bisquitspace:raw_meteoric_iron",
+        fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.DIAMOND)
+    val PHOBOS_NICKEL_ORE = block("phobos_nickel_ore", Properties.of().mapColor(MapColor.STONE).strength(2f,
+        2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+    val PHOBOS_DESH_ORE = block("phobos_desh_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(2f,
+        2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "bisquitspace:raw_desh", fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.DIAMOND)
 }
