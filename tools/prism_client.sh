@@ -10,7 +10,8 @@
 # --server joins the production dedicated server of tools/prod_server.sh (started and stopped here, the player Tour
 # an operator) instead of a fresh singleplayer world made by that server. --no-jei leaves JEI out. --no-tour starts
 # the game without the tour property (a player's setup): the game stays open until PRISM_TIMEOUT and is then closed.
-# PRISM_NO_BUILD=1 reuses the jar in build/libs; PROD_NO_BUILD, PROD_KEEP_WORLD pass through to tools/prod_server.sh.
+# PRISM_NO_BUILD=1 reuses the jar in build/libs; PROD_NO_BUILD, PROD_KEEP_WORLD pass through to tools/prod_server.sh;
+# PRISM_SERVER_JVM_ARGS replaces the server's -Dbisquitspace.tourCommands=true (set it empty to start the server without /tour).
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
 PRISM="/Applications/Prism Launcher.app/Contents/MacOS/prismlauncher"
@@ -57,8 +58,8 @@ rm -rf "$INST"
 mkdir -p "$GAME/mods" "$GAME/saves"
 mkdir -p "$OUT"
 OUT=$(cd "$OUT" && pwd)
-ARGS="-Dbisquitspace.tour.out=$OUT"
-[ -n "$TOUR_ON" ] && ARGS="-Dbisquitspace.tour=$ROOT/$TOUR $ARGS"
+ARGS=""
+[ -n "$TOUR_ON" ] && ARGS="-Dbisquitspace.tour=$ROOT/$TOUR -Dbisquitspace.tour.out=$OUT"
 cat >"$INST/instance.cfg" <<CFG
 [General]
 ConfigVersion=1.3
@@ -115,7 +116,7 @@ guiScale:${TOUR_GUI_SCALE:-4}
 OPTIONS
 
 if [ -n "$SERVER" ]; then
-    PROD_OPS=Tour PROD_JVM_ARGS=-Dbisquitspace.tourCommands=true tools/prod_server.sh --start || exit 1
+    PROD_OPS=Tour PROD_JVM_ARGS="${PRISM_SERVER_JVM_ARGS--Dbisquitspace.tourCommands=true}" tools/prod_server.sh --start || exit 1
     PLAY="--server $SERVER"
 else
     cp -R "$TEMPLATE" "$GAME/saves/tour"
