@@ -188,7 +188,8 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
             }
             Phase.EXITED -> if (!exitPosted) {
                 exitPosted = true
-                NeoForge.EVENT_BUS.post(RocketLeftAtmosphereEvent(this))
+                val event = NeoForge.EVENT_BUS.post(RocketLeftAtmosphereEvent(this))
+                if (event.waitingForChunk) exitPosted = false
             }
             Phase.LANDING -> tickLanding()
         }

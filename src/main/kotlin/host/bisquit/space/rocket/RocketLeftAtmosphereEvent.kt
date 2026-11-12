@@ -11,6 +11,7 @@ import net.neoforged.bus.api.Event
  * [RocketItem.create] on arrival. If the world reloads while it waits, the event is posted again.
  */
 class RocketLeftAtmosphereEvent(val rocket: RocketEntity) : Event() {
+    internal var waitingForChunk = false
     val tier: Int get() = rocket.tier.tier
     val passengers: List<Entity> get() = rocket.passengers
 

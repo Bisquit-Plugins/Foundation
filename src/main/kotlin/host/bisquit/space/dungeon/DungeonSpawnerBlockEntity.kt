@@ -29,6 +29,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         private set
     private var bossPos: BlockPos? = null
     private var lastOccupied = false
+    private var pendingTreasure: ItemStack? = null
     var cooldownUntil = 0L
         private set
 
@@ -45,6 +46,14 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
 
     fun serverTick() {
         val server = level as? ServerLevel ?: return
+        pendingTreasure?.let { treasure ->
+            val chest = chestPos?.takeIf(server::hasChunkAt)?.let { server.getBlockEntity(it) as? DungeonChestBlockEntity }
+            if (chest?.tier == tier) {
+                chest.receiveTreasure(treasure)
+                pendingTreasure = null
+                setChanged()
+            } else return
+        }
         suppressMobs(server)
         val occupied = server.getEntitiesOfClass(Player::class.java, roomBounds).isNotEmpty()
         val entered = occupied && !lastOccupied
@@ -99,10 +108,13 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
 
     override fun bossDefeated(boss: Boss, treasure: ItemStack) {
         if (boss.uuid != bossId) return
-        val chest = chestPos?.let { level?.getBlockEntity(it) as? DungeonChestBlockEntity }
+        val world = level
+        val waiting = chestPos?.let { world?.hasChunkAt(it) == false } == true
+        val chest = chestPos?.takeIf { world?.hasChunkAt(it) == true }?.let { world?.getBlockEntity(it) as? DungeonChestBlockEntity }
             ?.takeIf { it.tier == tier }
-            ?: DungeonChestBlockEntity.findClosest(boss, tier.number)
-        chest?.receiveTreasure(treasure)
+            ?: if (waiting) null else DungeonChestBlockEntity.findClosest(boss, tier.number)
+        if (chest != null) chest.receiveTreasure(treasure)
+        else if (waiting) pendingTreasure = treasure.copy()
         bossId = null
         bossPos = null
         cooldownUntil = System.currentTimeMillis() + COOLDOWN_MILLIS
@@ -129,6 +141,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         bossPos?.let { tag.putLong("BossPos", it.asLong()) }
         tag.putLong("CooldownUntil", cooldownUntil)
         tag.putBoolean("LastOccupied", lastOccupied)
+        pendingTreasure?.let { tag.put("PendingTreasure", it.saveOptional(registries)) }
     }
 
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
@@ -140,6 +153,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         bossPos = if (tag.contains("BossPos")) BlockPos.of(tag.getLong("BossPos")) else null
         cooldownUntil = tag.getLong("CooldownUntil")
         lastOccupied = tag.getBoolean("LastOccupied")
+        pendingTreasure = if (tag.contains("PendingTreasure")) ItemStack.parseOptional(registries, tag.getCompound("PendingTreasure")) else null
     }
 
     companion object {

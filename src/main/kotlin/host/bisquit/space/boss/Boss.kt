@@ -130,6 +130,7 @@ abstract class Boss(
     }
 
     override fun tickDeath() {
+        if (deathTime >= 199 && spawnerPos?.let { !level().hasChunkAt(it) } == true) return
         deathTime++
         val server = level() as? ServerLevel ?: return
         if (deathTime == deathSoundTick()) broadcastBossSound(ModSounds.ENTITY_BOSSDEATH.get(), deathSoundPitch())
