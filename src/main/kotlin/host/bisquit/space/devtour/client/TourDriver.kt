@@ -9,6 +9,7 @@ import host.bisquit.space.devtour.TourServer
 import host.bisquit.space.map.client.CelestialMapScreen
 import host.bisquit.space.player.client.GearClient
 import host.bisquit.space.tool.client.GuideBookScreen
+import host.bisquit.space.weather.client.AmbientLightning
 import net.minecraft.client.CameraType
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
@@ -55,13 +56,15 @@ import java.nio.file.Path
  *   player is in that dimension, at most a minute: the server may still be generating it after a teleport command), `log <text>`, `state`, `quit`
  * - `server <command>` runs a command on the integrated server as the player, with operator rights; failures go to the log.
  *   On a dedicated server the player sends it (op them first); the server's replies go to the log as `tour: chat:`
- * - `gear <slot>=<item>|empty ...`, `storm <kind> on|off`, `tame <type>`, `schematics`: see [TourServer]
+ * - `gear <slot>=<item>|empty ...`, `storm <kind> on|off`, `tame <type>`, `schematics`, `station <orbit>`: see [TourServer]
  * - `rejoin` leaves the dedicated server and joins it again; `respawn` respawns after death
  * - `camera first|back|front`, `look <yaw> <pitch>`, `hud on|off`, `guiscale <n>`, `render <chunks>`, `select <hotbar slot>`
- * - `aim sun|<image index>` looks at the sun or a sky profile image, `daytime <fraction>` sets the time to that fraction
+ * - `aim sun|moon|<image index>` looks at the sun, opposite it or at a sky profile image, `time <ticks>` sets the day
+ *   time and waits until the client has it, `daytime <fraction>` does so with that fraction
  *   of this body's day past noon (0 noon, .25 sunset, .5 midnight, .75 sunrise), `seek <target> [day|night]` sets the
  *   time when that target stands highest and looks at it, `fly` starts creative flight,
- *   `config <client option path> <value>` sets a boolean or integer client option (`client.moreStars false`)
+ *   `config <client option path> <value>` sets a boolean or integer client option (`client.moreStars false`),
+ *   `bolt <degrees>` strikes a Venus background bolt in that direction (0 is +x, 90 is +z)
  * - `use [x y z [face]]` right clicks what the crosshair is on, or that block; `useentity <type>` the nearest such entity
  * - `press <key mapping>` clicks a key mapping (`key.use`, `key.bisquitspace.celestial_map`), `hold <key mapping> <ticks>`
  * - `open gear|map|inventory|creative|guide|pause|title`, `close`
@@ -200,6 +203,7 @@ internal object TourDriver {
                 val (yaw, pitch) = SkyAim.look(checkNotNull(minecraft.level), player.getEyePosition(1f), args[0])
                 insert(listOf("look $yaw $pitch"))
             }
+            "time" -> setTime(args[0].toLong())
             "daytime" -> setTime(SkyAim.time(checkNotNull(minecraft.level), args[0].toDouble()))
             "seek" -> {
                 val (from, to) = when (args.getOrNull(1)) { "night" -> .3 to .7; "day" -> -.2 to .2; else -> 0.0 to 1.0 }
@@ -207,6 +211,7 @@ internal object TourDriver {
                 setTime(time)
                 insert(listOf("aim ${args[0]}"))
             }
+            "bolt" -> AmbientLightning.strike(Math.toRadians(args[0].toDouble()))
             "fly" -> {
                 player.abilities.flying = true
                 player.onUpdateAbilities()

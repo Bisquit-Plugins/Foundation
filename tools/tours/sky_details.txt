@@ -1,0 +1,96 @@
+# Sky details that depend on time or weather: Triton's Neptune shadow, the station planets below and their night
+# sides, the Mars dust storm hiding the sun.
+guiscale 4
+hud off
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doWeatherCycle false
+wait 40
+close
+chat clear
+server weather clear
+server execute in bisquitspace:triton run tp @s 8 200 8 0 0
+arrive bisquitspace:triton
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~60 ~
+wait 20
+time 5000
+wait 10
+aim 0
+wait 5
+shot det_triton_neptune_shadow_full
+time 40000
+wait 10
+aim 0
+wait 5
+shot det_triton_neptune_shadow_part
+time 100000
+wait 10
+aim 0
+wait 5
+shot det_triton_neptune_lit
+station overworld
+arrive bisquitspace:overworld_station
+settle 300
+fly
+daytime 0
+look 0 90
+wait 10
+shot det_orbit_earth_below
+look 0 0
+wait 5
+shot det_orbit_horizon
+station mars
+arrive bisquitspace:mars_station
+settle 300
+fly
+look 0 90
+time 1000
+wait 10
+shot det_mars_station_below_t1000
+time 6000
+wait 10
+shot det_mars_station_below_t6000
+time 12500
+wait 10
+shot det_mars_station_below_t12500
+time 18000
+wait 10
+shot det_mars_station_below_t18000
+station venus
+arrive bisquitspace:venus_station
+settle 300
+fly
+look 0 90
+time 1000
+wait 10
+shot det_venus_station_below_t1000
+time 6000
+wait 10
+shot det_venus_station_below_t6000
+time 18000
+wait 10
+shot det_venus_station_below_t18000
+server execute in bisquitspace:mars run tp @s 8 200 8 0 0
+arrive bisquitspace:mars
+settle 300
+fly
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~10 ~
+wait 20
+daytime 0
+aim sun
+wait 5
+shot det_mars_clear_sun
+storm dust_storm on
+wait 200
+aim sun
+wait 5
+shot det_mars_storm_sun
+storm dust_storm off
+daytime .5
+wait 100
+look 0 -90
+wait 5
+shot det_mars_after_storm_night
+quit
