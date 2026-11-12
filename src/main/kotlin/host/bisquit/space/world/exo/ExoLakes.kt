@@ -5,12 +5,14 @@ import net.minecraft.util.RandomSource
 import net.minecraft.world.level.WorldGenLevel
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.levelgen.Heightmap
 
 /** WE_LakesGen, including its ellipsoid order, per-column freezing, and partially written failed lakes. */
-internal fun lake(level: WorldGenLevel, random: RandomSource, origin: BlockPos, fluid: BlockState, rarity: Int, maxY: Int = 255, underground: Boolean = false): Boolean {
+internal fun lake(level: WorldGenLevel, random: RandomSource, origin: BlockPos, fluid: BlockState, rarity: Int, maxY: Int = 255,
+    underground: Boolean = false): Boolean {
     if (random.nextInt(rarity) != 0) return false
     val center = origin.offset(8, 0, 8)
-    var y = if (underground) random.nextInt(maxY + 1) else level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, center.x, center.z)
+    var y = if (underground) random.nextInt(maxY + 1) else level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, center.x, center.z)
     if (y !in 0..maxY) return false
     while (y > 5 && level.isEmptyBlock(BlockPos(origin.x, y, origin.z))) y--
     if (y <= 4) return false
@@ -53,7 +55,7 @@ internal fun lake(level: WorldGenLevel, random: RandomSource, origin: BlockPos, 
     return true
 }
 
-/** WorldGenPool's spherical, stone-lined oil reservoir. */
+/** A spherical, stone-lined oil reservoir. */
 internal fun oilPool(level: WorldGenLevel, random: RandomSource, origin: BlockPos): Boolean {
     if (origin.y <= 4) return false
     val radius = 5 + random.nextInt(4)
@@ -68,7 +70,7 @@ internal fun oilPool(level: WorldGenLevel, random: RandomSource, origin: BlockPo
     return true
 }
 
-/** WorldGenCircleBlock's five-block-thick replacement disc. */
+/** A five-block-thick replacement disc. */
 internal fun circle(level: WorldGenLevel, random: RandomSource, origin: BlockPos, block: BlockState, replace: BlockState, radius: Int) {
     val r = random.nextInt(radius - 2) + 2
     for (x in -r..r) for (z in -r..r) if (x * x + z * z <= r * r) for (y in -2..2) {

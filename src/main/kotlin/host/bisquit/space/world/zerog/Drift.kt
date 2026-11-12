@@ -24,7 +24,7 @@ import kotlin.math.sin
 /** The environment of [level] if it is weightless. */
 val Level.weightless: Environment? get() = celestialBody?.value()?.environment?.takeIf { it.zeroGravity }
 
-/** The things 1.12 let float and spin: items, mobs, primed TNT and falling blocks. Players move themselves. */
+/** Things that float and spin: items, mobs, primed TNT and falling blocks. Players move themselves. */
 fun drifts(entity: Entity) = entity is ItemEntity || entity is LivingEntity && entity !is Player || entity is PrimedTnt || entity is FallingBlockEntity
 
 /** Reads blocks without loading chunks; unloaded ones are vacuum. */

@@ -32,7 +32,7 @@ internal object ServerStations : SpaceStations, StationArrivals {
 
     override fun rename(player: ServerPlayer, station: Int, name: String) = book(player.server).rename(player.uuid, station, name)
 
-    /** 1.12's `TeleportTypeOrbit`: standing on the arrival block, no parachute, the rocket's cargo in a parachest nearby. */
+    /** Standing on the arrival block, no parachute, with rocket cargo in a parachest nearby. */
     override fun landing(player: ServerPlayer, body: Holder.Reference<CelestialBody>, station: Int): Landing? {
         val record = book(player.server)[station]?.takeIf { it.orbit.body == body.key() && it.admits(player) } ?: return null
         val level = player.server.getLevel(record.orbit.dimension) ?: return null

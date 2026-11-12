@@ -7,11 +7,12 @@ import java.util.Random
 import kotlin.math.abs
 
 /**
- * Generates one body's chunks for one world seed, in the order the 1.12 providers did: shape, sea, craters, surface
+ * Generates one body's chunks for one world seed, in this order: shape, sea, craters, surface
  * and bedrock, caves, then surface layers. Pure: the same terrain, seed and biomes always give the same blocks.
  * [biomeAt] gives the biome at a quart (4 by 4 column) position.
  */
-class TerrainGenerator(private val terrain: Terrain, private val seed: Long, private val blockBiomeAt: ((Int, Int) -> Holder<Biome>)? = null, private val biomeAt: (Int, Int) -> Holder<Biome>) {
+class TerrainGenerator(private val terrain: Terrain, private val seed: Long, private val blockBiomeAt: ((Int, Int) -> Holder<Biome>)? = null,
+    private val biomeAt: (Int, Int) -> Holder<Biome>) {
     private val shape = terrain.shape.filler(seed)
     private val caves = terrain.caves.map { CaveCarver(it, seed) }
     private val depthNoise: GradientNoise
@@ -82,7 +83,8 @@ class TerrainGenerator(private val terrain: Terrain, private val seed: Long, pri
                         run = depth
                         primer[x, y, z] = when {
                             y >= surface.topMinY -> biome.top.also { filler = biome.filler }
-                            y >= (if (surface.seaRelativeDepth) terrain.seaLevel - 7 - depth else surface.fillerMinY) -> biome.filler.also { filler = biome.filler }
+                            y >= (if (surface.seaRelativeDepth) terrain.seaLevel - 7 - depth else surface.fillerMinY) -> biome.filler.also { filler =
+                                biome.filler }
                             else -> (biome.deep ?: biome.stone).also { filler = biome.stone }
                         }
                     }

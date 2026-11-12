@@ -9,7 +9,6 @@ internal fun lakesGradientRandom(seed: Long) = Random(seed).apply {
     LegacyDensityNoise.skip(this, 52)
 }
 
-/** The float Gradient API used by AsmodeusCore's surface providers. */
 internal class FloatGradientNoise(seed: Long, private val octaves: Int) {
     private val noise = FieldNoise(seed)
 

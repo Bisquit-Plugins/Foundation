@@ -108,7 +108,7 @@ object Journeys {
         return DyeColor.byName(BuiltInRegistries.ITEM.getKey(stack.item).path.removeSuffix("_parachute"), DyeColor.WHITE) ?: DyeColor.WHITE
     }
 
-    /** The launch advancement while riding a launched rocket, and the map kept open while it waits in space, as 1.12 resent it. */
+    /** The launch advancement while riding a launched rocket, and the map kept open while it waits in space. */
     internal fun onPlayerTick(event: PlayerTickEvent.Post) {
         val player = event.entity as? ServerPlayer ?: return
         val rocket = player.vehicle as? RocketEntity ?: return

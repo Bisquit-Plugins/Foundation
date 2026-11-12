@@ -7,35 +7,9 @@ import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.state.BlockState
 
 /**
- * Differences between the five legacy generators, stored in the structure JSON rather than subclasses:
- *
- * - palette: wall, floor, ceiling, accent, glass, hanging web and web tip, corridor torch.
- *   Moon/Mars use one brick; Venus uses bricks 1/2; Ceres uses ceres_bricks/top/floor;
- *   Io uses io_dungeon_bricks/top/floor and io_bricks pillars. Glass is futuristic_glass.
- * - layout: Y = 25/30/30/30/30; corridor length = [8,16)/[8,16)/[8,16)/[8,16)/[30,35);
- *   corridor height = 5/7/7/7/7, room height = 6/7/7/7/7; width = 3/3/5/3/8,
- *   entrance width = 3/3/5/3/12, treasure corridor width = 3/3/5/3/6 and height = 3/3/3/3/6.
- *   Room sides = [6,10) except Io [10,14); Ceres separately samples [8,12) spawner/chest rooms.
- *   Galacticraft uses cyclic direction retries and boss chance max(20/(count-10),1), forced after 25;
- *   Asmodeus uses independently biased directions and max(1/(count/55)^2,5), without a forced boss.
- *   Venus/Io alternate spawner rooms; the others sample three room kinds uniformly.
- * - entrance: crater plus 12-high open room for Moon/Mars/Venus; radius-4 shaft with [5,7)
- *   room height for Ceres; radius-18 lava chamber, [15,17) high, starting five blocks lower for Io.
- *   Explicit entrance fields are radius, size, height, floorOffset, craterOffset, craterScale,
- *   craterFactor, craterBottom and corridorAttempts. Crater profiles use scale 20/20/20/10/20,
- *   factor 1/1/1/1/2 and stop at local Y 2/2/2/2/6.
- * - boss: sides [14,20)/24/[20,26)/24/24; height [8,10)/11/[10,12)/11/[12,14);
- *   floor offset 0/0/-2/0/0; decoration lava cage/eggs/dome and webs/ice/glass over lava.
- *   Spawner is at center, Y=1 except Io at half room height. Treasure sides are always [6,10).
- * - contents: cobweb chance .05 except Io 0; torch offset below ceiling 1/1/none/3/none;
- *   lava lights every 4 blocks for Venus, every 8 for Io. Ceres chest Y=2 with ice and a spawner;
- *   other chests Y=1. Each tier supplies its boss spawner, locked chest and chests/dungeon_tier_N loot.
- *   All five sample evolved_spider/creeper/skeleton/zombie with equal probability.
- *
- * Shared rules: ten layout attempts, ten corridor attempts (Io entrance twenty), 200-block extent,
- * boss then short corridor then treasure. Sizes are coordinate differences, so inclusive shells add one block.
- * Placement data is in structure sets: spacing 704/704/704/700/900 blocks, truncated to 44/44/44/43/56
- * chunks with separation zero, matching the old unrestricted random offset within each region.
+ * Dungeon rules are stored in structure JSON. Sizes are coordinate differences, so inclusive shells add one block.
+ * Layouts end with a boss room, short corridor and treasure room. Structure sets use unrestricted random offsets
+ * within each region, with separation zero.
  */
 data class DungeonConfiguration(
     val palette: DungeonPalette,

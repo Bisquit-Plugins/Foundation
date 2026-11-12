@@ -10,11 +10,10 @@ import net.minecraft.world.level.biome.Climate
 import net.neoforged.neoforge.server.ServerLifecycleHooks
 
 /**
- * The multi-biome bodies' 1.12 biome layout: a random biome per cell, then [zooms] fuzzy zooms that each halve the
+ * The multi-biome bodies' layout: a random biome per cell, then [zooms] fuzzy zooms that each halve the
  * cell size, at quart (4 block) resolution. Four zooms make patches about 64 blocks across, five about 128.
  *
- * Biome sources get no seed in 1.21, so this one reads the running server's world seed, the seed every dimension uses,
- * as the original biome providers did.
+ * Biome sources get no seed in 1.21, so this one reads the running server's world seed, the seed every dimension uses.
  */
 class ZoomedBiomeSource(val biomes: List<Holder<Biome>>, val zooms: Int) : BiomeSource() {
     @Volatile
@@ -48,14 +47,14 @@ class ZoomedBiomeSource(val biomes: List<Holder<Biome>>, val zooms: Int) : Biome
     }
 }
 
-/** 1.12 GenLayer arithmetic: a random index per cell (seeded as GenLayerVenusBiomes was), then GenLayerZoom [zooms] times. */
+/** GenLayer arithmetic: a random index per cell (seeded as GenLayerVenusBiomes was), then GenLayerZoom [zooms] times. */
 class BiomeLayers(val seed: Long, private val count: Int, private val zooms: Int) {
     private val baseSeed = worldGenSeed(seed, seed)
     private val zoomSeeds = List(zooms) { worldGenSeed(1000L + it, seed) }
 
     fun at(x: Int, z: Int) = region(zooms, x, z, 1, 1)[0]
 
-    /** The final 1.12 Voronoi zoom chooses the nearest jittered quart-cell corner. */
+    /** The final Voronoi zoom chooses the nearest jittered quart-cell corner. */
     fun blockAt(x: Int, z: Int): Int {
         val px = x - 2
         val pz = z - 2

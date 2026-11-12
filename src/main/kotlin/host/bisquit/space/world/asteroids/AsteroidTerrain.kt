@@ -1,10 +1,10 @@
 package host.bisquit.space.world.asteroids
 
 import net.minecraft.core.BlockPos
-import host.bisquit.space.BisquitSpace
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
+import host.bisquit.space.BisquitSpace
 import java.util.Random
 
 data class AsteroidCenter(val position: BlockPos, val radius: Int, val core: BlockState, val hollow: Boolean)
@@ -101,13 +101,16 @@ class AsteroidTerrain(val field: AsteroidField, val seed: Long) {
         )
         val frequency = 1f / radius
         val sizeX = FloatArray(volume.height * volume.depth) { index ->
-            radius + skewX.gradient(index.div(volume.depth) + offsets[1], volume.minZ + index.rem(volume.depth) + offsets[2], .005f, frequency, g.skew.toFloat())
+            radius + skewX.gradient(index.div(volume.depth) + offsets[1], volume.minZ + index.rem(volume.depth) + offsets[2], .005f, frequency,
+                g.skew.toFloat())
         }
         val sizeZ = FloatArray(volume.width * volume.height) { index ->
-            radius + skewZ.gradient(volume.minX + index.div(volume.height) + offsets[0], index.rem(volume.height) + offsets[1], frequency, frequency, g.skew.toFloat())
+            radius + skewZ.gradient(volume.minX + index.div(volume.height) + offsets[0], index.rem(volume.height) + offsets[1], frequency, frequency,
+                g.skew.toFloat())
         }
         val yModifiers = FloatArray(volume.width * volume.depth) { index ->
-            skewY.gradient(volume.minX + index.div(volume.depth) + offsets[0], volume.minZ + index.rem(volume.depth) + offsets[2], frequency, .005f, g.skew.toFloat())
+            skewY.gradient(volume.minX + index.div(volume.depth) + offsets[0], volume.minZ + index.rem(volume.depth) + offsets[2], frequency, .005f,
+                g.skew.toFloat())
         }
         fun floor(x: Int, z: Int) = (p.y - radius / 4 + yModifiers[(x - volume.minX) * volume.depth + z - volume.minZ] * 1.5f).toInt()
         for (x in volume.maxX - 1 downTo volume.minX) for (z in volume.minZ until volume.maxZ) {

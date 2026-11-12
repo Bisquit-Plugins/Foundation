@@ -4,7 +4,7 @@ import net.minecraft.util.Mth
 import java.util.Random
 
 /**
- * The 1.12 MapGenCaves the space mods used: winding tunnels and rooms started in chunks up to [RANGE] away, carving
+ * Winding tunnels and rooms started in chunks up to [RANGE] away, carving
  * only the blocks [Caves] names. Tube systems are Venus's lava tubes: thin, without rooms, filled with fluid.
  */
 class CaveCarver(private val caves: Caves, private val worldSeed: Long) {

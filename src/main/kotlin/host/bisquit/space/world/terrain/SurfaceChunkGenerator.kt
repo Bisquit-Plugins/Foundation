@@ -22,8 +22,8 @@ import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.structure.StructureSet
-import java.util.concurrent.CompletableFuture
 import java.util.EnumSet
+import java.util.concurrent.CompletableFuture
 
 /**
  * The chunk generator of the Galacticraft-style bodies (`bisquitspace:surface_terrain`): the whole [Terrain] is built
@@ -61,7 +61,8 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
 
     override fun codec() = CODEC
 
-    override fun fillFromNoise(blender: Blender, randomState: RandomState, structureManager: StructureManager, chunk: ChunkAccess): CompletableFuture<ChunkAccess> {
+    override fun fillFromNoise(blender: Blender, randomState: RandomState, structureManager: StructureManager,
+        chunk: ChunkAccess): CompletableFuture<ChunkAccess> {
         val primer = generator(randomState).generate(chunk.pos.x, chunk.pos.z)
         val minY = chunk.minBuildHeight.coerceAtLeast(0)
         val maxY = chunk.maxBuildHeight.coerceAtMost(Primer.HEIGHT)
@@ -77,7 +78,8 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
         return CompletableFuture.completedFuture(chunk)
     }
 
-    override fun applyCarvers(region: WorldGenRegion, seed: Long, randomState: RandomState, biomeManager: BiomeManager, structureManager: StructureManager, chunk: ChunkAccess, step: GenerationStep.Carving) {}
+    override fun applyCarvers(region: WorldGenRegion, seed: Long, randomState: RandomState, biomeManager: BiomeManager, structureManager: StructureManager,
+        chunk: ChunkAccess, step: GenerationStep.Carving) {}
 
     override fun buildSurface(region: WorldGenRegion, structureManager: StructureManager, randomState: RandomState, chunk: ChunkAccess) {}
 

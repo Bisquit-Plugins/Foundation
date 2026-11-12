@@ -3,7 +3,6 @@ package host.bisquit.space.world.settlement
 import net.minecraft.core.Direction
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.level.block.state.properties.BlockStateProperties
 
 internal fun BaseDeck.buildDeck(p: Placement) {
     val blockWall = configuration.wall
@@ -25,7 +24,8 @@ internal fun BaseDeck.buildDeck(p: Placement) {
             for (y in 0..endY) {
                 if (((((x == startX || x == endX) || y == 0) || y == endY) || z == startZ) || z == endZ) {
                     var skipCap = false
-                    if ((configuration.hangar && deckTier == 1) && (((direction == Direction.NORTH && z == endZ || direction == Direction.SOUTH && z == startZ) || direction == Direction.WEST && x == endX) || direction == Direction.EAST && x == startX)) {
+                    if ((configuration.hangar && deckTier == 1) && (((direction == Direction.NORTH && z == endZ || direction == Direction.SOUTH &&
+                        z == startZ) || direction == Direction.WEST && x == endX) || direction == Direction.EAST && x == startX)) {
                         var blockLintel = state("air_lock_frame")
                         var blockAirlock = state("air_lock_controller")
                         if ((!directionNS && (z == startZ + 1 || z == endZ - 1) || directionNS && (x == startX + 1 || x == endX - 1)) && y < sizeY - 1) {
@@ -42,10 +42,15 @@ internal fun BaseDeck.buildDeck(p: Placement) {
                         } else {
                             p.put(blockAir, x, y, z)
                         }
-                    } else if (!((y == 0 && deckTier and 1 == 1 || y == endY && deckTier and 1 == 2) && (directionNS && (z == startZ || z == endZ) || !directionNS && (x == startX || x == endX)))) {
-                        if (((y == 0 && deckTier and 1 == 1) && configuration.baseType == BaseType.HUMANOID) && (directionNS && (x == (startX + 2) + (if (configuration.hangar) 1 else 0) || x == (startX + 4) + (if (configuration.hangar) 1 else 0)) || !directionNS && (z == (startZ + 2) + (if (configuration.hangar) 1 else 0) || z == (startZ + 4) + (if (configuration.hangar) 1 else 0)))) {
+                    } else if (!((y == 0 && deckTier and 1 == 1 || y == endY && deckTier and 1 == 2) && (directionNS && (z == startZ || z == endZ) ||
+                        !directionNS && (x == startX || x == endX)))) {
+                        if (((y == 0 && deckTier and 1 == 1) && configuration.baseType == BaseType.HUMANOID) && (directionNS &&
+                            (x == (startX + 2) + (if (configuration.hangar) 1 else 0) || x == (startX + 4) + (if (configuration.hangar) 1 else 0)) ||
+                            !directionNS && (z == (startZ + 2) + (if (configuration.hangar) 1 else 0) ||
+                            z == (startZ + 4) + (if (configuration.hangar) 1 else 0)))) {
                             p.put(blockGrid, x, y, z)
-                        } else if (!configuration.hangar && (((direction == Direction.SOUTH && z == endZ || direction == Direction.NORTH && z == startZ) || direction == Direction.EAST && x == endX) || direction == Direction.WEST && x == startX)) {
+                        } else if (!configuration.hangar && (((direction == Direction.SOUTH && z == endZ || direction == Direction.NORTH && z == startZ) ||
+                            direction == Direction.EAST && x == endX) || direction == Direction.WEST && x == startX)) {
                             var windowOrWall = blockWall
                             var blockGlass: BlockState
                             when (configuration.baseType) {
@@ -87,7 +92,9 @@ internal fun BaseDeck.buildDeck(p: Placement) {
                         }
                     }
                     val hangarOffset = (if (configuration.hangar) 1 else 0)
-                    if (((y == 0 && deckTier and 1 == 1) && configuration.baseType == BaseType.HUMANOID) && (directionNS && (x >= (startX + 2) + hangarOffset && x <= (startX + 4) + hangarOffset) || !directionNS && (z >= (startZ + 2) + hangarOffset && z <= (startZ + 4) + hangarOffset))) {
+                    if (((y == 0 && deckTier and 1 == 1) && configuration.baseType == BaseType.HUMANOID) && (directionNS &&
+                        (x >= (startX + 2) + hangarOffset && x <= (startX + 4) + hangarOffset) || !directionNS && (z >= (startZ + 2) + hangarOffset &&
+                        z <= (startZ + 4) + hangarOffset))) {
                         if (directionNS && (z == startZ || z == endZ) || !directionNS && (x == startX || x == endX)) {
                             if (!skipCap) {
                                 p.put(blockWall, x, y, z)
@@ -303,8 +310,6 @@ private fun BaseDeck.makeDoorway(p: Placement, initialX: Int, initialZ: Int, dir
             }
             p.put(stairs(stairId, 0 + meta), x, 2, z)
             p.put(stairs(stairId, 4 + meta), x, 3, z)
-        }
-        else -> {
         }
     }
 }

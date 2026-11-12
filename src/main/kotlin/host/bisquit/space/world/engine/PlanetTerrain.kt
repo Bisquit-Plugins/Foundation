@@ -125,7 +125,7 @@ class PlanetTerrain(val planet: Planet, private val seed: Long) {
         else -> 0
     }
 
-    /** The disc of sample offsets for one blend radius, as World Engine walks it: every degree, every block outward. */
+    /** The disc of sample offsets for one blend radius: every degree, every block outward. */
     private class Kernel(radius: Int) {
         val total = 361 * (radius + 1)
         val dx: IntArray

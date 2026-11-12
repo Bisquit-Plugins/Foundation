@@ -14,9 +14,11 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
 import net.minecraft.util.RandomSource
+import net.minecraft.world.Container
 import net.minecraft.world.ContainerHelper
 import net.minecraft.world.Containers
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.SimpleContainer
 import net.minecraft.world.WorldlyContainer
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
@@ -80,7 +82,7 @@ class CrashedProbeBlockEntity(pos: BlockPos, state: BlockState) : RandomizableCo
     companion object { val LOOT = ResourceKey.create(Registries.LOOT_TABLE, BisquitSpace.id("chests/crashed_probe")) }
 }
 
-class CrashedProbeMenu(id: Int, inventory: Inventory, private val container: net.minecraft.world.Container = net.minecraft.world.SimpleContainer(6)) :
+class CrashedProbeMenu(id: Int, inventory: Inventory, private val container: Container = SimpleContainer(6)) :
     AbstractContainerMenu(Settlements.PROBE_MENU.get(), id) {
     init {
         checkContainerSize(container, 6)

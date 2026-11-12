@@ -9,7 +9,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 import kotlin.math.abs
 
-/** WorldGenIcyDripstone's independent ceiling and floor scans and five-piece taper. */
+/** Independent ceiling and floor scans with a five-piece dripstone taper. */
 internal class IcyDripstoneFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean =
         generate(context.level(), context.random(), context.origin())

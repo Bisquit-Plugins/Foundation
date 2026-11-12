@@ -10,6 +10,7 @@ import host.bisquit.space.world.terrain.Primer
 import host.bisquit.space.world.terrain.SurfaceChunkGenerator
 import host.bisquit.space.world.terrain.TerrainGenerator
 import host.bisquit.space.world.terrain.ZoomedBiomeSource
+import net.minecraft.core.registries.Registries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.RegistryOps
@@ -32,7 +33,7 @@ object SurfaceTerrainTests {
         val generator = helper.generator("venus")
         val randomState = helper.level.chunkSource.randomState()
         for (seed in listOf(SEED, SEED + 1, SEED)) {
-            generator.createState(helper.level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE_SET), randomState, seed)
+            generator.createState(helper.level.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET), randomState, seed)
             val expected = generator.terrain(seed).generate(0, 0, withCaves = false)
             for (x in 0..1) {
                 val column = generator.getBaseColumn(x, 0, helper.level, randomState)
@@ -45,7 +46,7 @@ object SurfaceTerrainTests {
 
     private const val SEED = 1234567L
 
-    /** Each body's surface height range over the sample chunks, from the old generators' parameters. */
+    /** Each body's surface height range over the sample chunks. */
     private val heights = mapOf(
         "moon" to 30..100,
         "venus" to 40..200,
@@ -60,7 +61,6 @@ object SurfaceTerrainTests {
         "miranda" to 10..150,
     )
 
-    /** Sample chunks near spawn and far out. */
     private val sample = (-2..1).flatMap { x -> (-2..1).map { z -> x to z } } + listOf(400 to -300, 401 to -300, -1250 to 870)
 
     private fun GameTestHelper.generator(body: String): SurfaceChunkGenerator {
@@ -199,7 +199,8 @@ object SurfaceTerrainTests {
     @JvmStatic
     fun lavaTubesFillWithLavaInsideTheirShell(helper: GameTestHelper) {
         val stone = Blocks.STONE.defaultBlockState()
-        val tubes = CaveCarver(Caves(1, setOf(Blocks.STONE), setOf(), null, Caves.Tube(Blocks.LAVA.defaultBlockState(), Blocks.MAGMA_BLOCK.defaultBlockState())), SEED)
+        val tubes = CaveCarver(Caves(1, setOf(Blocks.STONE), setOf(), null, Caves.Tube(Blocks.LAVA.defaultBlockState(),
+            Blocks.MAGMA_BLOCK.defaultBlockState())), SEED)
         var lava = 0
         var shell = 0
         for (chunkX in 0..3) for (chunkZ in 0..3) {

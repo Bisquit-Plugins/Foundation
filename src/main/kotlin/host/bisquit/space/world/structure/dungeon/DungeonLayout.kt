@@ -113,8 +113,10 @@ object DungeonLayout {
 
     private fun initialBounds(configuration: DungeonConfiguration, initial: DungeonRoom, x: Int, z: Int) = when (configuration.layout.entrance) {
         EntranceStyle.CRATER -> initial.bounds()
-        EntranceStyle.SHAFT -> configuration.entrance.radius.let { radius -> BoundingBox(x - radius, configuration.layout.y, z - radius, x + radius, 150, z + radius) }
-        EntranceStyle.LAVA -> configuration.entrance.radius.let { radius -> BoundingBox(x - radius, configuration.layout.y + configuration.entrance.floorOffset, z - radius, x + radius - 1, 150, z + radius) }
+        EntranceStyle.SHAFT -> configuration.entrance.radius.let { radius -> BoundingBox(x - radius, configuration.layout.y, z - radius, x + radius, 150,
+            z + radius) }
+        EntranceStyle.LAVA -> configuration.entrance.radius.let { radius -> BoundingBox(x - radius,
+            configuration.layout.y + configuration.entrance.floorOffset, z - radius, x + radius - 1, 150, z + radius) }
     }
 
     private fun intersects(configuration: DungeonConfiguration, rooms: List<DungeonRoom>, candidate: BoundingBox, x: Int, z: Int): Boolean =

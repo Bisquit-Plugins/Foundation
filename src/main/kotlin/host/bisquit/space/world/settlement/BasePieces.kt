@@ -1,14 +1,15 @@
 package host.bisquit.space.world.settlement
 
-import host.bisquit.space.gadget.GadgetFeature
-import host.bisquit.space.gadget.HangingSchematic
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.core.blocks.MultiblockPartBlock
 import host.bisquit.space.content.core.blocks.MultiblockType
+import host.bisquit.space.fluid.CanisterItem
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.fluid.tank.FluidTankBlockEntity
-import host.bisquit.space.machine.storage.EnergyStorageBlockEntity
+import host.bisquit.space.gadget.GadgetFeature
+import host.bisquit.space.gadget.HangingSchematic
 import host.bisquit.space.logistics.CargoMachine
+import host.bisquit.space.machine.storage.EnergyStorageBlockEntity
 import host.bisquit.space.utility.MagneticCraftingBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -20,7 +21,6 @@ import net.minecraft.world.item.alchemy.PotionContents
 import net.minecraft.world.item.alchemy.Potions
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.entity.BrewingStandBlockEntity
-import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
@@ -108,7 +108,8 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
             if (x == 0 || x == maxX || y == 0 || y == sizeY || z == maxZ) {
                 if (entrance != null && y == 0 && z == 0 && opening && configuration.baseType != BaseType.TUNNELER) {
                     p.put(entrance, x, y, z); p.put(configuration.wall, x, y - 1, z)
-                } else if (!((z == maxZ || near || far) && (y == 0 && (deckTier and 1) == 1 || y == sizeY && (deckTier and 2) == 2 || z == maxZ && (near || far))) || z == 0 && y == 0) {
+                } else if (!((z == maxZ || near || far) && (y == 0 && (deckTier and 1) == 1 || y == sizeY && (deckTier and 2) == 2 || z == maxZ && (near ||
+                    far))) || z == 0 && y == 0) {
                     p.put(configuration.wall, x, y, z)
                 } else if (y == sizeY && (deckTier and 2) == 2 && configuration.hangar && z < 3 && (x == 0 || x == maxX)) p.put(configuration.wall, x, y, z)
             } else if ((x > 1 && x < maxX - 1 && z > 0 && z < maxZ - 1) || y > 1 && y < sizeY - 1 || roomType == RoomType.CRYO) {
@@ -120,7 +121,8 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
                 }
             } else if (configuration.baseType == BaseType.TUNNELER && (y == 1 || y == sizeY - 1)) {
                 var meta = when { x == 1 -> 3; x == maxX - 1 -> 2; z == 0 -> 0; else -> 1 }
-                meta = when (direction) { Direction.NORTH -> meta xor 3 xor (meta / 2); Direction.SOUTH -> meta xor (2 + meta / 2); Direction.EAST -> meta xor 1; else -> meta }
+                meta = when (direction) { Direction.NORTH -> meta xor 3 xor (meta / 2); Direction.SOUTH -> meta xor (2 + meta / 2); Direction.EAST ->
+                    meta xor 1; else -> meta }
                 p.put(stairs(stairId, meta + if (y == 1) 0 else 4), x, y, z)
             } else p.put(if (y == 1 && floor != null && !(z == 0 && entrance != null && opening)) floor else Blocks.AIR.defaultBlockState(), x, y, z)
         }
@@ -171,7 +173,7 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
                 cargo("steel_pole", semi % 31 + 2)
                 cargo("slimeling_cargo", semi % 2 + 1)
                 cargo("thermal_cloth", semi % 23 + 41)
-                repeat(5) { entity.addCargo(host.bisquit.space.fluid.CanisterItem.emptyCanister()) }
+                repeat(5) { entity.addCargo(CanisterItem.emptyCanister()) }
                 when (configuration.baseType) {
                     BaseType.HUMANOID -> entity.addCargo(ItemStack(Items.GHAST_TEAR, 3))
                     BaseType.AVIAN -> cargo("strange_seed_1")

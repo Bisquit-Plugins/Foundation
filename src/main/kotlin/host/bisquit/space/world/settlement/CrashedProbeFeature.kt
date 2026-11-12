@@ -7,8 +7,8 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
-import net.minecraft.world.level.levelgen.placement.PlacementFilter
 import net.minecraft.world.level.levelgen.placement.PlacementContext
+import net.minecraft.world.level.levelgen.placement.PlacementFilter
 import kotlin.math.min
 
 class CrashedProbeFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {

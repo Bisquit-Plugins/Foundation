@@ -11,6 +11,7 @@ import host.bisquit.space.world.structure.dungeon.BossRoomPiece
 import host.bisquit.space.world.structure.dungeon.BossStyle
 import host.bisquit.space.world.structure.dungeon.DungeonConfiguration
 import host.bisquit.space.world.structure.dungeon.DungeonLayout
+import host.bisquit.space.world.structure.dungeon.DungeonPiece
 import host.bisquit.space.world.structure.dungeon.DungeonPieceKind
 import host.bisquit.space.world.structure.dungeon.DungeonRoom
 import host.bisquit.space.world.structure.dungeon.DungeonStructures
@@ -70,7 +71,7 @@ object DungeonStructureGameTests {
         for (room in layout) {
             val piece = DungeonStructures.piece(configuration, room)
             val loaded = piece.type.load(context, piece.createTag(context))
-            helper.assertTrue(loaded is host.bisquit.space.world.structure.dungeon.DungeonPiece && loaded.room == room && loaded.configuration == configuration,
+            helper.assertTrue(loaded is DungeonPiece && loaded.room == room && loaded.configuration == configuration,
                 "$tier pieces must retain configuration, geometry and chest link through saving")
         }
 
@@ -96,7 +97,8 @@ object DungeonStructureGameTests {
         helper.assertTrue(spawner?.chestPos == chest?.blockPos, "Placed treasure must match the saved boss link")
         val restoredSpawner = DungeonSpawnerBlockEntity(bossPiece.spawnerPosition, configuration.contents.spawner)
         restoredSpawner.loadWithComponents(requireNotNull(spawner).saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
-        helper.assertTrue(restoredSpawner.roomBounds == spawner.roomBounds && restoredSpawner.chestPos == treasure.center(1), "Bounds and chest link must survive a block entity reload")
+        helper.assertTrue(restoredSpawner.roomBounds == spawner.roomBounds && restoredSpawner.chestPos == treasure.center(1),
+            "Bounds and chest link must survive a block entity reload")
 
         helper.level.setBlock(bossPiece.spawnerPosition, Blocks.AIR.defaultBlockState(), 2)
         DungeonStructures.piece(configuration, treasure).generate(helper.level, RandomSource.create(seed), clip)

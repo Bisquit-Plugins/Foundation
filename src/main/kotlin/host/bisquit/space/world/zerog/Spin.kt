@@ -34,7 +34,7 @@ enum class Thrust { FORWARD, REVERSE }
 data class SpinPart(val mass: Double, val thrust: Thrust? = null)
 
 /**
- * A station's shape as 1.12's `SpinManager.refresh` measured it: the blocks joined to [start], their centre of mass
+ * A station's shape measured from its blocks: the blocks joined to [start], their centre of mass
  * (the spin axis), the moment of inertia about it, the [bounds] of the blocks and the running thrusters.
  */
 data class SpinStructure(
@@ -55,7 +55,7 @@ data class SpinStructure(
     fun without(thruster: BlockPos) = copy(forward = forward - thruster, reverse = reverse - thruster)
 
     /**
-     * The spin rate the thrusters aim for and how fast they change it, as 1.12's `updateSpinSpeed`: balanced thrusters
+     * The spin rate the thrusters aim for and how fast they change it: balanced thrusters
      * stop the station; otherwise it heads for the rate that gives one g at its rim, capped by the thruster count, and
      * gets there faster the more torque the thrusters have against the moment. Null leaves the drive as it was.
      */
@@ -93,8 +93,8 @@ class SpinScan(val structure: SpinStructure, val visited: Set<BlockPos>)
 
 /**
  * Walks every block joined face to face with [start] (which itself weighs as a thruster, 0.1) and measures the
- * structure. Coordinates are taken relative to [origin], the station's centre, so the numbers match 1.12 where every
- * station sat at the dimension's origin. [part] is null for air and anything else that is not part of a station.
+ * structure. Coordinates are taken relative to [origin], the station's centre. [part] is null for air and anything else
+ * that is not part of a station.
  */
 fun scanStructure(start: BlockPos, origin: BlockPos, part: (BlockPos) -> SpinPart?): SpinScan {
     val visited = hashSetOf(start)
@@ -150,7 +150,7 @@ data class StationSpin(
     fun drivenBy(structure: SpinStructure) =
         structure.drive()?.let { copy(structure = structure, target = it.target, accel = it.accel) } ?: copy(structure = structure)
 
-    /** One tick of 1.12's `updateSpin`: the rate moves toward the target with the thrusters firing, or null if nothing changed. */
+    /** One tick: the rate moves toward the target with the thrusters firing, or null if nothing changed. */
     fun tick(): StationSpin? = when {
         target < omega -> copy(omega = max(omega - accel, target), firing = true)
         target > omega -> copy(omega = min(omega + accel, target), firing = true)
@@ -178,7 +178,7 @@ data class SpinView(val omega: Double, val firing: Boolean, val centreX: Double,
     /** The rate in degrees per tick, by which the sky and spinning players turn. */
     val degrees get() = Math.toDegrees(omega)
 
-    /** The artificial gravity at [x], [z] (1.12's `applyCentrifugalForce`). */
+    /** The artificial gravity at [x], [z]. */
     fun pull(x: Double, z: Double) = centrifugal(x - centreX, z - centreZ, omega)
 
     /** How far a weightless thing at [x], [z] is carried this tick. */
@@ -216,7 +216,7 @@ fun centrifugal(dx: Double, dz: Double, omega: Double): Vec3 {
     }
 }
 
-/** How far something at [dx], [dz] from the axis is carried round it in a tick of [delta] radians, as 1.12 moved it. */
+/** How far something at [dx], [dz] from the axis is carried round it in a tick of [delta] radians. */
 fun spinOffset(dx: Double, dz: Double, delta: Double): Vec3 {
     val angle = atan2(dz, dx) + delta / 3
     val arc = sqrt(dx * dx + dz * dz) * delta

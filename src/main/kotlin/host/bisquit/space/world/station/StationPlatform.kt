@@ -7,7 +7,7 @@ import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.block.Block
 
 /**
- * The starting platform of 1.12's `WorldGenSpaceStation`: an open deck leading into a short hall, with the arrival
+ * The starting platform: an open deck leading into a short hall, with the arrival
  * block at [place]'s `base` and travellers set down on top of it.
  */
 object StationPlatform {

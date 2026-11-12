@@ -33,8 +33,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.EnumProperty
-import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
@@ -131,7 +131,8 @@ class ParachestBlock(properties: Properties) : FacingBlock(properties), EntityBl
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = ParachestBlockEntity(pos, state)
 
     override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =
-        if (level.isClientSide || type != Travel.parachestBlock.get()) null else BlockEntityTicker { _, _, _, chest -> (chest as ParachestBlockEntity).hold.fillCanister() }
+        if (level.isClientSide || type != Travel.parachestBlock.get()) null else BlockEntityTicker { _, _, _,
+            chest -> (chest as ParachestBlockEntity).hold.fillCanister() }
 
     companion object {
         val ID = BisquitSpace.id("parachest")

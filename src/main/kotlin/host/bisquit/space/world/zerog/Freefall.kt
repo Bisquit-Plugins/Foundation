@@ -1,11 +1,11 @@
 package host.bisquit.space.world.zerog
 
-import host.bisquit.space.oxygen.OxygenAirBlock
 import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.oxygen.OxygenAirBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.util.Mth
-import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
@@ -46,7 +46,7 @@ data class Body(
 data class Step(val motion: Vec3, val move: Vec3 = Vec3.ZERO, val fly: Boolean = false)
 
 /**
- * One player's weightless movement, 1.12's `FreefallHandler`, kept between ticks by that player's own client. [before]
+ * One player's weightless movement, kept between ticks by that player's own client. [before]
  * runs ahead of vanilla movement each tick and [after] behind it.
  *
  * Away from anything to hold on to the player is in freefall: they keep their velocity exactly, steer only with small
@@ -80,7 +80,7 @@ class Freefall {
         groundLast = onGround
     }
 
-    /** 1.12's `testFreefall`: not while standing, charging or starting a jump, nor with a surface in [reach]. */
+    /** Not while standing, charging or starting a jump, nor with a surface in [reach]. */
     fun freefall(controls: Controls, reach: () -> Boolean) =
         !standing && jumpTicks == 0 && !(groundLast && controls.jump) && !reach()
 
@@ -114,7 +114,7 @@ class Freefall {
 
     private fun undrag(motion: Vec3) = Vec3(motion.x / 0.91, motion.y / 0.98, motion.z / 0.91)
 
-    /** 1.12's `freefallMotion`: undoes what vanilla changed, applies thrust, and moves the difference. */
+    /** Undoes what vanilla changed, applies thrust, and moves the difference. */
     private fun drift(motion: Vec3, controls: Controls, body: Body): Step {
         val change = motion.subtract(prevMotion)
         var y = motion.y
@@ -194,8 +194,8 @@ fun standsOn(box: AABB, block: (BlockPos) -> BlockState, shapeTop: (BlockPos, Bl
 }
 
 /**
- * Whether anything but vacuum is within arm's reach of [box]: the box itself, stretched 0.2 along the sides 1.12 checked
- * for [yaw]. On a station whose extent [station] is known, nothing outside it counts, as 1.12 did not look there.
+ * Whether anything but vacuum is within arm's reach of [box]: the box itself, stretched 0.2 along the sides selected
+ * by [yaw]. On a station whose extent [station] is known, nothing outside it counts.
  */
 fun reachesSurface(box: AABB, yaw: Float, station: AABB?, block: (BlockPos) -> BlockState): Boolean {
     val heading = (yaw % 360 + 360) % 360
@@ -215,7 +215,7 @@ fun reachesSurface(box: AABB, yaw: Float, station: AABB?, block: (BlockPos) -> B
 }
 
 /**
- * 1.12's `testEntityFreefall` for things other than players: only ordinary air within 0.2 of their sides or 0.1
+ * Freefall for things other than players: only ordinary air within 0.2 of their sides or 0.1
  * above and below. Bright air, like breathable air, stops their freefall.
  */
 fun entityFloats(box: AABB, block: (BlockPos) -> BlockState): Boolean =

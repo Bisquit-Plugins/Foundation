@@ -3,7 +3,7 @@ package host.bisquit.space.world.terrain
 import net.minecraft.util.Mth
 import java.util.Random
 
-/** Bulk octave noise, including the Y-cell gradient reuse that shapes the original density fields. */
+/** Bulk octave noise, including the Y-cell gradient reuse that shapes the density fields. */
 internal class LegacyDensityNoise(random: Random, octaves: Int) {
     private val noises = List(octaves) { Lattice(random) }
 

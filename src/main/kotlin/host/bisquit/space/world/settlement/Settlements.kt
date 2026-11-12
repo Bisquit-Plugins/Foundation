@@ -1,18 +1,16 @@
 package host.bisquit.space.world.settlement
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.Feature
 import host.bisquit.space.world.settlement.client.SettlementClient
 import host.bisquit.space.world.settlement.test.SettlementTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.flag.FeatureFlags
-import net.minecraft.world.entity.EntityType
-import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.inventory.MenuType
 import net.minecraft.world.level.block.entity.BlockEntityType
+import net.minecraft.world.level.levelgen.placement.PlacementModifierType
 import net.minecraft.world.level.levelgen.structure.StructureType
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.registries.DeferredRegister
@@ -30,6 +28,7 @@ object Settlements : Feature {
     internal val MOON_VILLAGE = structures.register("moon_village") { -> StructureType { MoonVillage.CODEC } }
     internal val ABANDONED_BASE = structures.register("abandoned_base") { -> StructureType { AbandonedBase.CODEC } }
     val PROBE_FEATURE = features.register("venus_crashed_probe", ::CrashedProbeFeature)
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val PROBE = blockEntities.register("crashed_probe") { ->
         BlockEntityType.Builder.of(::CrashedProbeBlockEntity, settlementBlock("venus_crashed_probe")).build(null)
     }

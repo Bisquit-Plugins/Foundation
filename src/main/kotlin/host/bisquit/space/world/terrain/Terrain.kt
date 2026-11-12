@@ -52,7 +52,7 @@ data class Terrain(
 }
 
 /**
- * The blocks of one biome. [baseHeight] and [heightVariation] are the 1.12 biome's values, which the shapes blend
+ * The blocks of one biome. [baseHeight] and [heightVariation] are biome values, which the shapes blend
  * into the terrain height. [deep] replaces the first block of a surface lying below [Surface.fillerMinY].
  */
 data class TerrainBiome(
@@ -101,7 +101,7 @@ data class Surface(val depth: Double = 3.0, val topMinY: Int = 0, val fillerMinY
 
 /**
  * Galacticraft's bowl craters, below y 128. A column starts one with a chance of about noise / [probability]; the
- * radius comes from the old size table plus [sizeBonus]. [floor] scatters a block on the crater floor, one carved
+ * radius comes from the size table plus [sizeBonus]. [floor] scatters a block on the crater floor, one carved
  * column in [CraterFloor.chance].
  */
 data class Craters(val probability: Int, val sizeBonus: Int, val floor: CraterFloor?) {
@@ -128,7 +128,7 @@ data class CraterFloor(val state: BlockState, val chance: Int) {
 }
 
 /**
- * One 1.12 cave system. A chunk starts caves with a one in [rarity] chance. Tunnels remove [carve] blocks, and
+ * One cave system. A chunk starts caves with a one in [rarity] chance. Tunnels remove [carve] blocks, and
  * [surface] blocks only one time in 25 so the ground is not riddled with holes. Below [lavaBelow] they fill with
  * its block instead of air. A [tube] system makes thin tunnels of fluid lined with a shell where they meet air.
  */

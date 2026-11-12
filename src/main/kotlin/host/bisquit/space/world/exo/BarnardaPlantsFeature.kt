@@ -163,7 +163,8 @@ internal class BarnardaPlantsFeature(private val kind: BarnardaPlants) : Feature
         val attempts = context.config()
         repeat(attempts["trees"]) {
             val pos = surface(level, random, origin, offset = 0)
-            if (!level.isEmptyBlock(pos.below()) && pos.y >= 64) ExoWorlds.jungleTree.place(NoneFeatureConfiguration.INSTANCE, level, context.chunkGenerator(), random, pos)
+            if (!level.isEmptyBlock(pos.below()) && pos.y >= 64) ExoWorlds.jungleTree.place(NoneFeatureConfiguration.INSTANCE, level,
+                context.chunkGenerator(), random, pos)
         }
         repeat(attempts["bushes"]) {
             val pos = surface(level, random, origin)
@@ -221,7 +222,8 @@ private fun hangingPlants(level: WorldGenLevel, random: RandomSource, origin: Bl
             val x = origin.x + random.nextInt(16) + 8
             val z = origin.z + random.nextInt(16) + 8
             val pos = BlockPos(x, y, z)
-            if (level.isEmptyBlock(pos.below()) && level.getBlockState(pos.above()) == exoState("barnarda_c_leaves")) level.setBlock(pos, exoState("barnarda_c_leaves_balls"), 3)
+            if (level.isEmptyBlock(pos.below()) && level.getBlockState(pos.above()) == exoState("barnarda_c_leaves")) level.setBlock(pos,
+                exoState("barnarda_c_leaves_balls"), 3)
         }
     }
 }

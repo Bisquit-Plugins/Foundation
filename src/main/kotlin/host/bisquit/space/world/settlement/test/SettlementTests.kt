@@ -1,8 +1,10 @@
 package host.bisquit.space.world.settlement.test
 
-import host.bisquit.space.gadget.GadgetFeature
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.gadget.GadgetFeature
+import host.bisquit.space.logistics.CargoMachine
+import host.bisquit.space.utility.MagneticCraftingBlockEntity
 import host.bisquit.space.world.settlement.*
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -10,7 +12,12 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.util.RandomSource
+import net.minecraft.world.SimpleContainer
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.entity.BrewingStandBlockEntity
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 import net.minecraft.world.level.levelgen.structure.BoundingBox
@@ -31,22 +38,24 @@ object SettlementTests {
         data.details.putInt("Room", RoomType.CONTROL.ordinal)
         val room = BaseRoom(data)
         room.build(placement(helper, room))
-        helper.assertTrue(helper.level.getBlockState(origin.offset(4, 0, 0)).`is`(settlementBlock("asteroid_decoration")), "Control room entrance must use asteroid decoration")
+        helper.assertTrue(helper.level.getBlockState(origin.offset(4, 0, 0)).`is`(settlementBlock("asteroid_decoration")),
+            "Control room entrance must use asteroid decoration")
         helper.succeed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun probeShiftClickRoutesBatteriesAndPlayerInventory(helper: GameTestHelper) {
-        val player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL)
-        val probe = net.minecraft.world.SimpleContainer(6)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        val probe = SimpleContainer(6)
         val menu = CrashedProbeMenu(1, player.inventory, probe)
-        player.inventory.setItem(9, net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIRT, 4))
+        player.inventory.setItem(9, ItemStack(Items.DIRT, 4))
         menu.quickMoveStack(player, 6)
         helper.assertTrue(probe.isEmpty && player.inventory.getItem(0).count == 4, "Ordinary shift-clicked items must move between player inventory and hotbar")
-        player.inventory.setItem(10, net.minecraft.world.item.ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("battery"))))
+        player.inventory.setItem(10, ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("battery"))))
         menu.quickMoveStack(player, 7)
-        helper.assertTrue(probe.getItem(0).`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("battery"))), "Shift-clicked batteries must enter the first probe slot")
+        helper.assertTrue(probe.getItem(0).`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("battery"))),
+            "Shift-clicked batteries must enter the first probe slot")
         helper.succeed()
     }
 
@@ -61,15 +70,16 @@ object SettlementTests {
         room.build(placement(helper, room))
         for (x in 4..6) {
             val pos = origin.offset(x, 1, 3)
-            val table = helper.level.getBlockEntity(pos) as host.bisquit.space.utility.MagneticCraftingBlockEntity
+            val table = helper.level.getBlockEntity(pos) as MagneticCraftingBlockEntity
             val semi = (((pos.y * 379 + pos.x) * 373 + pos.z) * 7) and 15
             val expected = when (semi % 4) {
-                1 -> mapOf(1 to net.minecraft.world.item.Items.IRON_INGOT, 3 to net.minecraft.world.item.Items.IRON_INGOT)
-                2 -> mapOf(semi % 9 to if (semi % 13 < 6) net.minecraft.world.item.Items.CREEPER_HEAD else net.minecraft.world.item.Items.ZOMBIE_HEAD)
-                3 -> mapOf(0 to net.minecraft.world.item.Items.IRON_INGOT, 1 to net.minecraft.world.item.Items.IRON_INGOT, 3 to net.minecraft.world.item.Items.IRON_INGOT, 4 to net.minecraft.world.item.Items.STICK, 7 to net.minecraft.world.item.Items.STICK)
+                1 -> mapOf(1 to Items.IRON_INGOT, 3 to Items.IRON_INGOT)
+                2 -> mapOf(semi % 9 to if (semi % 13 < 6) Items.CREEPER_HEAD else Items.ZOMBIE_HEAD)
+                3 -> mapOf(0 to Items.IRON_INGOT, 1 to Items.IRON_INGOT, 3 to Items.IRON_INGOT, 4 to Items.STICK, 7 to Items.STICK)
                 else -> emptyMap()
             }
-            helper.assertTrue((0..8).all { slot -> expected[slot]?.let { table.grid.getItem(slot).`is`(it) } ?: table.grid.getItem(slot).isEmpty }, "Medical room's crafting matrix differs from legacy")
+            helper.assertTrue((0..8).all { slot -> expected[slot]?.let { table.grid.getItem(slot).`is`(it) } ?: table.grid.getItem(slot).isEmpty },
+                "Medical room's crafting matrix differs from legacy")
         }
         helper.succeed()
     }
@@ -84,14 +94,15 @@ object SettlementTests {
         val room = BaseRoom(data)
         room.build(placement(helper, room))
         val pos = origin.offset(2, 1, 2)
-        val loader = helper.level.getBlockEntity(pos) as host.bisquit.space.logistics.CargoMachine
+        val loader = helper.level.getBlockEntity(pos) as CargoMachine
         helper.assertTrue(loader.locked && (1..14).all(loader::isSlotLocked), "Generated store loaders must lock every cargo slot")
         val semi = (((pos.y * 379 + pos.x) * 373 + pos.z) * 7) and 15
         val counts = (1..14).map { loader.inventory[it] }.groupBy { BuiltInRegistries.ITEM.getKey(it.item).path }
             .mapValues { (_, stacks) -> stacks.sumOf { it.count } }
         helper.assertTrue(counts == mapOf("poisonous_potato" to 256, "rotten_flesh" to 64, "steel_pole" to semi % 31 + 2,
-            "slimeling_cargo" to semi % 2 + 1, "thermal_cloth" to semi % 23 + 41, "oil_canister" to 5, "ghast_tear" to 3), "Store cargo differs from legacy: $counts")
-        val unloader = helper.level.getBlockEntity(origin.offset(2, 1, 4)) as host.bisquit.space.logistics.CargoMachine
+            "slimeling_cargo" to semi % 2 + 1, "thermal_cloth" to semi % 23 + 41, "oil_canister" to 5, "ghast_tear" to 3),
+                "Store cargo differs from legacy: $counts")
+        val unloader = helper.level.getBlockEntity(origin.offset(2, 1, 4)) as CargoMachine
         helper.assertTrue((1..14).all { unloader.inventory[it].isEmpty }, "The old generator only stocked loaders")
         helper.succeed()
     }
@@ -134,7 +145,8 @@ object SettlementTests {
             }
             for ((index, piece) in base.pieces.withIndex()) for (other in base.pieces.drop(index + 1)) {
                 val a = piece.boundingBox; val b = other.boundingBox
-                val overlaps = a.minX() < b.maxX() && a.maxX() > b.minX() && a.minY() < b.maxY() && a.maxY() > b.minY() && a.minZ() < b.maxZ() && a.maxZ() > b.minZ()
+                val overlaps = a.minX() < b.maxX() && a.maxX() > b.minX() && a.minY() < b.maxY() && a.maxY() > b.minY() && a.minZ() < b.maxZ() &&
+                    a.maxZ() > b.minZ()
                 helper.assertTrue(!overlaps, "Base interiors overlap at seed $seed: ${piece.kind}, ${other.kind}")
             }
         }
@@ -151,7 +163,8 @@ object SettlementTests {
         helper.assertBlockPresent(settlementBlock("tin_decoration_block_1"), 8, 9, 8)
         helper.assertBlockPresent(Blocks.GLASS, 8, 18, 8)
         helper.assertTrue(house.villagersSpawned == 4, "House did not spawn four villagers")
-        helper.assertTrue(helper.getEntities(BuiltInRegistries.ENTITY_TYPE.get(BisquitSpace.id("alien_villager"))).size == 4, "Villagers escaped the house test")
+        helper.assertTrue(helper.getEntities(BuiltInRegistries.ENTITY_TYPE.get(BisquitSpace.id("alien_villager"))).size == 4,
+            "Villagers escaped the house test")
         helper.succeed()
     }
 
@@ -166,7 +179,7 @@ object SettlementTests {
         val room = BaseRoom(data)
         room.build(placement(helper, room))
         helper.assertBlockPresent(settlementBlock("tin_decoration_block_2"), 2, 2, 2)
-        val stand = helper.level.getBlockEntity(origin.offset(2, 2, 1)) as? net.minecraft.world.level.block.entity.BrewingStandBlockEntity
+        val stand = helper.level.getBlockEntity(origin.offset(2, 2, 1)) as? BrewingStandBlockEntity
         helper.assertTrue(stand != null && (0..2).all { !stand.getItem(it).isEmpty }, "Base brewing stand lost its potions")
         helper.succeed()
     }
@@ -193,7 +206,8 @@ object SettlementTests {
         for (type in BaseType.entries) for (hangar in listOf(false, true)) for (direction in Direction.Plane.HORIZONTAL) for (roomType in RoomType.entries) {
             for (x in 1..13) for (y in 1..11) for (z in 1..13) helper.level.setBlock(helper.absolutePos(BlockPos(x, y, z)), Blocks.AIR.defaultBlockState(), 2)
             val config = BaseConfiguration.random(148, RandomSource.create(1)).copy(baseType = type, hangar = hangar)
-            val data = baseData(config, BoundingBox(origin.x, origin.y, origin.z, origin.x + 8, origin.y + config.roomHeight + 1, origin.z + 8), direction, 8, config.roomHeight + 1, 8)
+            val data = baseData(config, BoundingBox(origin.x, origin.y, origin.z, origin.x + 8, origin.y + config.roomHeight + 1, origin.z + 8), direction,
+                8, config.roomHeight + 1, 8)
             data.details.putInt("Room", roomType.ordinal)
             val room = BaseRoom(data)
             room.build(placement(helper, room))
@@ -222,9 +236,11 @@ object SettlementTests {
         helper.succeed()
     }
 
-    private fun signature(pieces: List<SettlementPiece>) = pieces.map { listOf(it.kind, it.boundingBox.toString(), it.direction.toString(), it.data.details.toString()) }
+    private fun signature(pieces: List<SettlementPiece>) = pieces.map { listOf(it.kind, it.boundingBox.toString(), it.direction.toString(),
+        it.data.details.toString()) }
     private fun placement(helper: GameTestHelper, piece: SettlementPiece): Placement {
         val min = helper.absolutePos(BlockPos.ZERO)
-        return Placement(helper.level, RandomSource.create(1234), BoundingBox(min.x, helper.level.minBuildHeight, min.z, min.x + 15, helper.level.maxBuildHeight - 1, min.z + 15), piece)
+        return Placement(helper.level, RandomSource.create(1234), BoundingBox(min.x, helper.level.minBuildHeight, min.z, min.x + 15,
+            helper.level.maxBuildHeight - 1, min.z + 15), piece)
     }
 }

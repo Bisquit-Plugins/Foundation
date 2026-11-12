@@ -1,13 +1,12 @@
 package host.bisquit.space.world.terrain
 
-import net.minecraft.core.BlockPos
 import net.minecraft.tags.FluidTags
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.LakeFeature
 
-/** The old 16 by 8 lake volume, with a half-height fluid fill and a lava-only lining. */
+/** A 16 by 8 lake volume, with a half-height fluid fill and a lava-only lining. */
 class SurfaceLakeFeature(private val maxY: Int = 255) : Feature<LakeFeature.Configuration>(LakeFeature.Configuration.CODEC) {
     override fun place(context: FeaturePlaceContext<LakeFeature.Configuration>): Boolean {
         val level = context.level()

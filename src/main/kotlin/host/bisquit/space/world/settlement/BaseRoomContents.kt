@@ -238,8 +238,6 @@ internal fun BaseRoom.contentState(x: Int, y: Int, z: Int, maxX: Int, maxZ: Int,
                 state = state("asteroid_decoration")
             }
         }
-        else -> {
-        }
     }
     return state
 }

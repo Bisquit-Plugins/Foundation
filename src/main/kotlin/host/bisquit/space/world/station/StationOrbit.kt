@@ -15,13 +15,12 @@ import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
-import net.neoforged.neoforge.common.crafting.SizedIngredient
 import net.neoforged.neoforge.common.crafting.CompoundIngredient
+import net.neoforged.neoforge.common.crafting.SizedIngredient
 
 /**
  * The orbits stations can be built in, one shared dimension each. [fallHeight] is the Y below which anything drops to
- * [planet]; [hull] and [window] are what the starting platform is built from; [cost] is the 1.12 station recipe
- * (GalacticraftCore's for the Overworld, GalaxySpace's for Mars and Venus).
+ * [planet]; [hull] and [window] are what the starting platform is built from; [cost] is the station recipe.
  */
 enum class StationOrbit(
     val planet: ResourceKey<CelestialBody>,
@@ -58,7 +57,6 @@ enum class StationOrbit(
         val CODEC: Codec<StationOrbit> = StringRepresentable.fromEnum(::values)
 
         fun around(planet: ResourceKey<CelestialBody>) = entries.find { it.planet == planet }
-        fun forBody(body: ResourceKey<CelestialBody>) = entries.find { it.body == body }
         fun forDimension(dimension: ResourceKey<Level>) = entries.find { it.dimension == dimension }
 
         private fun ingots(metal: String) = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/$metal"))

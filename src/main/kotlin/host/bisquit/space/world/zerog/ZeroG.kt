@@ -1,7 +1,7 @@
 package host.bisquit.space.world.zerog
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.core.Feature
 import host.bisquit.space.world.zerog.client.ZeroGClient
 import host.bisquit.space.world.zerog.test.ZeroGGameTests
 import net.minecraft.server.level.ServerLevel
@@ -27,10 +27,11 @@ object ZeroG : Feature {
         if (FMLEnvironment.dist.isClient) ZeroGClient.register()
     }
 
-    /** Off the ground in zero gravity, slow digging is sped back up to the speed it has on the ground, as in 1.12. */
+    /** Off the ground in zero gravity, slow digging is sped back up to the speed it has on the ground. */
     private fun breakSpeed(event: PlayerEvent.BreakSpeed) {
         val player = event.entity
-        if (!AdminConfig.hardMode.get() && !player.onGround() && player.level().weightless != null && event.originalSpeed < 5f) event.newSpeed = event.originalSpeed * 5f
+        if (!AdminConfig.hardMode.get() && !player.onGround() && player.level()
+            .weightless != null && event.originalSpeed < 5f) event.newSpeed = event.originalSpeed * 5f
     }
 
     override val gameTests = listOf(ZeroGGameTests::class.java)

@@ -71,7 +71,8 @@ class BossRoomPiece(configuration: DungeonConfiguration, room: DungeonRoom) : Du
                     side -> palette.wall
                     y == sy -> if (edge && random.nextInt(4) == 0) Blocks.GLOWSTONE.defaultBlockState() else palette.ceiling
                     (x == 2 || x == 4 || x == sx - 2 || x == sx - 4) &&
-                        (z == 2 || z == 4 && x != 4 && x != sx - 4 || z == sz - 2 || z == sz - 4 && x != 4 && x != sx - 4) -> Blocks.PACKED_ICE.defaultBlockState()
+                        (z == 2 || z == 4 && x != 4 && x != sx - 4 || z == sz - 2 || z == sz - 4 && x != 4 &&
+                            x != sx - 4) -> Blocks.PACKED_ICE.defaultBlockState()
                     else -> air
                 }
                 style == BossStyle.LAVA_GLASS -> when {

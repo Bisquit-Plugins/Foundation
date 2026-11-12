@@ -9,8 +9,13 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.util.random.WeightedRandomList
+import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.MobCategory
+import net.minecraft.world.level.biome.MobSpawnSettings
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.common.world.BiomeModifiers
+import net.neoforged.neoforge.event.level.LevelEvent
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import net.neoforged.neoforge.registries.NeoForgeRegistries
@@ -21,15 +26,15 @@ object SpawningGameTests {
     @GameTest(template = "empty")
     @JvmStatic
     fun jungleOcelotsCompeteWithHostileSpawns(helper: GameTestHelper) {
-        val entry = net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(net.minecraft.world.entity.EntityType.OCELOT, 2, 1, 1)
-        val creatures = net.neoforged.neoforge.event.level.LevelEvent.PotentialSpawns(helper.level,
-            net.minecraft.world.entity.MobCategory.CREATURE, helper.absolutePos(BlockPos(4, 2, 4)), net.minecraft.util.random.WeightedRandomList.create(entry))
+        val entry = MobSpawnSettings.SpawnerData(EntityType.OCELOT, 2, 1, 1)
+        val creatures = LevelEvent.PotentialSpawns(helper.level,
+            MobCategory.CREATURE, helper.absolutePos(BlockPos(4, 2, 4)), WeightedRandomList.create(entry))
         Spawning.jungleSpawns(creatures)
         helper.assertTrue(creatures.spawnerDataList.isEmpty(), "Jungle ocelots must not participate in passive spawn selection")
-        val monsters = net.neoforged.neoforge.event.level.LevelEvent.PotentialSpawns(helper.level,
-            net.minecraft.world.entity.MobCategory.MONSTER, helper.absolutePos(BlockPos(4, 2, 4)), net.minecraft.util.random.WeightedRandomList.create())
+        val monsters = LevelEvent.PotentialSpawns(helper.level,
+            MobCategory.MONSTER, helper.absolutePos(BlockPos(4, 2, 4)), WeightedRandomList.create())
         Spawning.jungleSpawns(monsters)
-        helper.assertTrue(monsters.spawnerDataList.single().type == net.minecraft.world.entity.EntityType.OCELOT, "Jungle ocelots must participate in hostile spawn selection")
+        helper.assertTrue(monsters.spawnerDataList.single().type == EntityType.OCELOT, "Jungle ocelots must participate in hostile spawn selection")
         helper.succeed()
     }
 

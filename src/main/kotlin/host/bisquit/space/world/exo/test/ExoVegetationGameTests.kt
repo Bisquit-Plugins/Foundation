@@ -57,7 +57,8 @@ object ExoVegetationGameTests {
             expected.leaves?.let { leaves ->
                 helper.assertTrue(box.any { level.getBlockState(it).`is`(exoState(leaves).block) }, "$name has no leaves or cap")
                 if (exoState(leaves).hasProperty(LeavesBlock.DISTANCE)) {
-                    helper.assertTrue(box.any { level.getBlockState(it).let { state -> state.`is`(exoState(leaves).block) && state.getValue(LeavesBlock.DISTANCE) < LeavesBlock.DECAY_DISTANCE } }, "$name leaves have no connection to their trunk")
+                    helper.assertTrue(box.any { level.getBlockState(it).let { state -> state.`is`(exoState(leaves)
+                        .block) && state.getValue(LeavesBlock.DISTANCE) < LeavesBlock.DECAY_DISTANCE } }, "$name leaves have no connection to their trunk")
                 }
             }
         }

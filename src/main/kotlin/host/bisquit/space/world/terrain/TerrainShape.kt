@@ -28,7 +28,7 @@ fun interface ShapeFiller {
     fun fill(chunk: ChunkContext, primer: Primer)
 }
 
-/** The height or density function of a body: the part of the 1.12 chunk providers that decides where ground is. */
+/** The height or density function of a body: which decides where ground is. */
 sealed interface TerrainShape {
     val type: Type
 
@@ -145,7 +145,7 @@ data class Galacticraft(val midHeight: Int, val height: Double, val smallFeature
 }
 
 /**
- * The 1.12 vanilla density terrain that Venus and Titan used: 3D octave noise on a 4 by 8 by 4 grid minus a falloff
+ * The density terrain used on Venus and Titan: 3D octave noise on a 4 by 8 by 4 grid minus a falloff
  * around a height blended from the biomes' base height and variation. [depthScale] and [depthDivisor] shape the 2D
  * depth noise, [variationScale] multiplies the variation. With [blendLimits] the two limit noises are blended by the
  * main noise as vanilla did; without it only one limit noise is used, as on Venus. Ground is where the density exceeds
@@ -196,7 +196,8 @@ data class Density(
         }
     }
 
-    private fun densityGrid(chunk: ChunkContext, minLimit: LegacyDensityNoise, maxLimit: LegacyDensityNoise, main: LegacyDensityNoise, depth: LegacyDensityNoise): DoubleArray {
+    private fun densityGrid(chunk: ChunkContext, minLimit: LegacyDensityNoise, maxLimit: LegacyDensityNoise, main: LegacyDensityNoise,
+        depth: LegacyDensityNoise): DoubleArray {
         val grid = DoubleArray(5 * 5 * 33)
         val depthValues = depth.grid(chunk.x * 4, chunk.z * 4, 5, 1, 5, depthScale, 1.0, depthScale)
         val minimum = minLimit.grid(chunk.x * 4, chunk.z * 4, 5, 33, 5, LIMIT, LIMIT, LIMIT)
@@ -254,7 +255,8 @@ data class Density(
         val fz = (z and 3) / 4.0
         val fy = (y and 7) / 8.0
         fun corner(dx: Int, dy: Int, dz: Int) = this[((cx + dx) * 5 + cz + dz) * 33 + cy + dy]
-        return Mth.lerp3(fx, fy, fz, corner(0, 0, 0), corner(1, 0, 0), corner(0, 1, 0), corner(1, 1, 0), corner(0, 0, 1), corner(1, 0, 1), corner(0, 1, 1), corner(1, 1, 1))
+        return Mth.lerp3(fx, fy, fz, corner(0, 0, 0), corner(1, 0, 0), corner(0, 1, 0), corner(1, 1, 0), corner(0, 0, 1), corner(1, 0, 1), corner(0, 1, 1),
+            corner(1, 1, 1))
     }
 
     companion object {
@@ -275,7 +277,7 @@ data class Density(
     }
 }
 
-/** The old generators' lerp: [a] below t = 0, [b] above t = 1. */
+/** Clamped lerp: [a] below t = 0, [b] above t = 1. */
 private fun lerp(a: Double, b: Double, t: Double) = when {
     t < 0 -> a
     t > 1 -> b

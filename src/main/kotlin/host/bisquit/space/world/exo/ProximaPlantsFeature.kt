@@ -45,7 +45,8 @@ internal class ProximaPlantsFeature(private val kind: ProximaPlants) : Feature<V
                 }
                 if (random.nextInt(attempts["mushroom_chance"]) == 0) {
                     val pos = surface(level, random, origin)
-                    if (level.onSoil(pos, setOf("proxima_b_rocky_surface"))) ExoWorlds.mushroom.place(NoneFeatureConfiguration.INSTANCE, level, context.chunkGenerator(), random, pos)
+                    if (level.onSoil(pos, setOf("proxima_b_rocky_surface"))) ExoWorlds.mushroom.place(NoneFeatureConfiguration.INSTANCE, level,
+                        context.chunkGenerator(), random, pos)
                 }
             }
             ProximaPlants.BURNT -> {
@@ -89,7 +90,8 @@ internal class ProximaPlantsFeature(private val kind: ProximaPlants) : Feature<V
                 val first = surface(level, random, origin)
                 if (kind == ProximaPlants.ICE) repeat(attempts["trees"]) { attempt ->
                     val pos = if (attempt == 0) first else surface(level, random, origin)
-                    if (flatGround(level, pos) && level.onSoil(pos, setOf("proxima_b_ice_surface"))) ExoWorlds.iceTree.grow(level, random, pos, random.nextInt(3))
+                    if (flatGround(level, pos) && level.onSoil(pos, setOf("proxima_b_ice_surface"))) ExoWorlds.iceTree.grow(level, random, pos,
+                        random.nextInt(3))
                 }
                 repeat(attempts["dead_bushes"]) {
                     val pos = surface(level, random, origin)

@@ -22,7 +22,8 @@ class CorridorPiece(configuration: DungeonConfiguration, room: DungeonRoom) : Du
             val wall = cross == 0 || cross == width || lava && (cross == 1 || cross == width - 1)
             var state = when {
                 y == 0 -> palette.floor
-                y == sy -> if (configuration.layout.style == LayoutStyle.GALACTICRAFT || y == configuration.layout.hallwayHeight) palette.ceiling else palette.wall
+                y == sy -> if (configuration.layout.style == LayoutStyle.GALACTICRAFT ||
+                    y == configuration.layout.hallwayHeight) palette.ceiling else palette.wall
                 wall -> palette.wall
                 else -> air
             }

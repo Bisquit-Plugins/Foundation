@@ -1,11 +1,10 @@
 package host.bisquit.space.world.settlement
 
-import host.bisquit.space.world.settlement.BaseHangar.Companion.HANGARWIDTH
 import host.bisquit.space.world.settlement.BaseHangar.Companion.HANGARLENGTH
+import host.bisquit.space.world.settlement.BaseHangar.Companion.HANGARWIDTH
 import net.minecraft.core.Direction
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.level.block.state.properties.BlockStateProperties
 
 internal fun BaseHangar.buildHangar(p: Placement) {
     val stairId = "tin_decoration_stairs_2"
