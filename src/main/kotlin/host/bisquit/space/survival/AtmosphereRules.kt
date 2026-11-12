@@ -1,11 +1,11 @@
 package host.bisquit.space.survival
 
 import host.bisquit.space.admin.AdminConfig
-import host.bisquit.space.space.CelestialBodies
-import host.bisquit.space.space.celestialBody
 import host.bisquit.space.gsmachine.isRadiationShielded
 import host.bisquit.space.player.GearSlot
+import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.Environment
+import host.bisquit.space.space.celestialBody
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
 import net.minecraft.world.effect.MobEffectInstance
@@ -20,7 +20,8 @@ internal object PressureRules {
 
     /** GalaxySpace cancels non-android exposure. Matter Overdrive compatibility is absent, so exposure defaults to cancelled. */
     fun tick(player: Player, environment: Environment?, cancelled: Boolean = true) {
-        if (cancelled || !AdminConfig.pressureEnabled.get() || environment == null || player.tickCount % INTERVAL != 0 || exempt(player) || protectedFromPressure(player)) return
+        if (cancelled || !AdminConfig.pressureEnabled.get() || environment == null || player.tickCount % INTERVAL != 0 || exempt(player) ||
+            protectedFromPressure(player)) return
         val pressure = environment.atmosphere.pressure
         if (pressure > 10) player.addEffect(MobEffectInstance(MobEffects.CONFUSION, 200))
         if (pressure > 35) player.addEffect(MobEffectInstance(MobEffects.BLINDNESS, 200))
@@ -36,7 +37,7 @@ internal object RadiationRules {
     const val WARNING = 45
     private const val DECAY_INTERVAL = 600
 
-    /** Cancelled exposure still permits the legacy decay outside radiating bodies; full protective armor cures sickness. */
+    /** Cancelled exposure still permits decay outside radiating bodies; full protective armor cures sickness. */
     fun tick(player: Player, environment: Environment?, state: SurvivalState, cancelled: Boolean = true): SurvivalState {
         if (environment == null || exempt(player)) return state
         val radiation = state.radiation
@@ -47,7 +48,8 @@ internal object RadiationRules {
             player.removeEffect(SurvivalFeature.radiation)
             return state
         }
-        if (cancelled || !AdminConfig.radiationEnabled.get() || Protection.lifeSupported(player) || isRadiationShielded(player.level(), player.blockPosition())) return state
+        if (cancelled || !AdminConfig.radiationEnabled.get() || Protection.lifeSupported(player) || isRadiationShielded(player.level(),
+            player.blockPosition())) return state
         if (player.tickCount % INTERVAL != 0) return state
         val level = player.level()
         val next = when {

@@ -102,7 +102,8 @@ internal object PlantFoodRules {
 
 internal fun headBounds(player: Player): AABB {
     val radius = minOf(player.bbWidth, player.bbHeight) / 2.0
-    val padding = if (BuiltInRegistries.BLOCK.getKey(player.level().getBlockState(player.blockPosition()).block) == BisquitSpace.id("air_lock_seal")) .75 else 0.0
+    val padding = if (BuiltInRegistries.BLOCK.getKey(player.level().getBlockState(player.blockPosition()).block) == BisquitSpace.id("air_lock_seal"))
+        .75 else 0.0
     val eye = player.eyePosition
     return AABB(eye.x - radius - padding, eye.y - radius, eye.z - radius - padding,
         eye.x + radius + padding, eye.y + radius, eye.z + radius + padding)
