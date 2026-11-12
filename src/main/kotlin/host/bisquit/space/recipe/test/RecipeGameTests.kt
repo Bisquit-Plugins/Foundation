@@ -17,6 +17,18 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object RecipeGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun everyLoadedRecipeHasResolvableIngredients(helper: GameTestHelper) {
+        val broken = helper.level.recipeManager.recipes.filter { holder ->
+            holder.id().namespace == BisquitSpace.ID && holder.value().ingredients.any { ingredient ->
+                !ingredient.isEmpty && ingredient.hasNoItems()
+            }
+        }.map { it.id() }
+        helper.assertTrue(broken.isEmpty(), "Recipes with unresolved item ingredients or empty tags: $broken")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun liquidOxygenRefillRetainsTheLegacyRemainder(helper: GameTestHelper) {
         val recipe = helper.level.recipeManager.byKey(BisquitSpace.id("oxygen_refill")).orElseThrow().value() as host.bisquit.space.recipe.OxygenRefillRecipe
         fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id)))
