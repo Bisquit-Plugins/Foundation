@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Minimal RCON client: sends each argument as a console command to a local server and prints the reply.
 usage: rcon.py <port> <password> <command> [command ...]
-A command of the form "sleep <seconds>" waits instead of being sent."""
+A command of the form "sleep <seconds>" waits instead of being sent; "@<file>" sends the file's lines ('#' starts a comment)."""
 import socket
 import struct
 import sys
@@ -32,5 +32,14 @@ def main(port, password, commands):
             print(f"> {command}\n{read(sock)[2]}")
 
 
+def expand(arguments):
+    for argument in arguments:
+        if argument.startswith("@"):
+            with open(argument[1:]) as file:
+                yield from (line.split("#")[0].strip() for line in file if line.split("#")[0].strip())
+        else:
+            yield argument
+
+
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3:])
+    main(sys.argv[1], sys.argv[2], list(expand(sys.argv[3:])))
