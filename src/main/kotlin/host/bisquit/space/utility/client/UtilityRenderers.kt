@@ -24,11 +24,11 @@ import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.block.model.BakedQuad
 import net.minecraft.client.renderer.block.model.ItemOverrides
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
-import net.minecraft.client.renderer.texture.TextureAtlas
 import net.minecraft.client.resources.model.BlockModelRotation
 import net.minecraft.client.resources.model.ModelResourceLocation
 import net.minecraft.core.Direction
 import net.minecraft.util.RandomSource
+import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.phys.AABB
 import net.neoforged.neoforge.client.model.data.ModelData
 import net.neoforged.neoforge.client.model.geometry.StandaloneGeometryBakingContext
@@ -45,7 +45,7 @@ internal object UtilityObj {
         for (quad in models.getOrPut(name) { bake(name) }) consumer.putBulkData(pose.last(), quad, 1f, 1f, 1f, 1f, light, overlay)
     }
 
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     private fun bake(name: String): List<BakedQuad> {
         val location = BisquitSpace.id("models/obj/$name.obj")
         val model = ObjLoader.INSTANCE.loadModel(ObjModel.ModelSettings(location, false, true, true, false, null))
@@ -174,16 +174,19 @@ internal class PlatformRenderer : BlockEntityRenderer<PlatformBlockEntity> {
 
 /** The upper two legacy model sections are drawn by the main block; their collision parts stay invisible. */
 internal class CryogenicRenderer : BlockEntityRenderer<CryogenicBlockEntity> {
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(entity: CryogenicBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
         val client = Minecraft.getInstance()
         pose.pushPose()
         pose.translate(0.5, 0.0, 0.5)
-        pose.mulPose(Axis.YP.rotationDegrees(when (entity.blockState.getValue(FacingBlock.FACING)) { Direction.NORTH -> 180f; Direction.EAST -> 90f; Direction.WEST -> 270f; else -> 0f }))
+        pose.mulPose(Axis.YP.rotationDegrees(when (entity.blockState.getValue(FacingBlock.FACING)) {
+            Direction.NORTH -> 180f; Direction.EAST -> 90f; Direction.WEST -> 270f; else -> 0f
+        }))
         pose.translate(-0.5, 0.0, -0.5)
         for (model in models) {
             pose.translate(0.0, 1.0, 0.0)
-            client.blockRenderer.modelRenderer.renderModel(pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS)),
-                null, client.modelManager.getModel(model), 1f, 1f, 1f, light, overlay)
+            client.blockRenderer.modelRenderer.renderModel(pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS)),
+                null, client.modelManager.getModel(model), 1f, 1f, 1f, light, overlay, ModelData.EMPTY, null)
         }
         pose.popPose()
     }

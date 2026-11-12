@@ -29,7 +29,8 @@ class DeconstructorScreen(menu: MachineMenu<DeconstructorBlockEntity>, inventory
     }
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         super.renderLabels(graphics, mouseX, mouseY)
-        val status = gui(if (machine.progress > 0) "status.running" else "status.idle").withStyle(if (machine.progress > 0) ChatFormatting.GREEN else ChatFormatting.GOLD)
+        val status = gui(if (machine.progress > 0) "status.running" else "status.idle")
+            .withStyle(if (machine.progress > 0) ChatFormatting.GREEN else ChatFormatting.GOLD)
         graphics.centered(gui("status").append(": ").append(status), 120, 75)
     }
 }
