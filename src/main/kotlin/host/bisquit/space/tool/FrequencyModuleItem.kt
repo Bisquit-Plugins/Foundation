@@ -3,6 +3,7 @@ package host.bisquit.space.tool
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerFeature
 import net.minecraft.core.component.DataComponents
+import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResultHolder
@@ -13,7 +14,6 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.level.Level
-import net.minecraft.network.chat.Component
 
 class FrequencyModuleItem(properties: Properties) : Item(properties) {
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {

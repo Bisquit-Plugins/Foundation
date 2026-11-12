@@ -8,23 +8,23 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.event.level.ChunkWatchEvent
 import net.neoforged.neoforge.event.level.BlockEvent
+import net.neoforged.neoforge.event.level.ChunkWatchEvent
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import net.neoforged.neoforge.network.PacketDistributor
 import java.util.WeakHashMap
-import kotlin.math.cos
-import kotlin.math.sin
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.floor
+import kotlin.math.sin
 
 data class Footprint(val position: Vec3, val rotation: Float, val created: Long, val ground: BlockPos) {
     fun expired(time: Long) = time - created >= MAX_AGE
     companion object { const val MAX_AGE = 3200L }
 }
 
-/** Ephemeral prints grouped by dimension and chunk, as in the original server footprint list. */
+/** Ephemeral prints grouped by dimension and chunk, grouped on the server. */
 internal object Footprints {
     private data class Steps(var position: Vec3, var distance: Double = 0.0, var right: Boolean = false)
     private val steps = WeakHashMap<ServerPlayer, Steps>()

@@ -1,8 +1,8 @@
 package host.bisquit.space.tool
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.Modules
+import host.bisquit.space.core.Feature
 import host.bisquit.space.core.datagen.ExtraTags
 import host.bisquit.space.tool.client.ToolClient
 import host.bisquit.space.tool.client.ToolClientConfig
@@ -21,7 +21,6 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 
-/** Handheld items with their own behavior, and client ambience: space music, sound in thin air, footprints, sensor glasses. */
 object ToolFeature : Feature {
     private val attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, BisquitSpace.ID)
     val checklist = attachments.register("prelaunch_checklist") { ->
@@ -37,7 +36,8 @@ object ToolFeature : Feature {
                 event.registerItem(Capabilities.EnergyStorage.ITEM, { stack, _ -> battery.storage(stack) }, battery)
             }
         }
-        ExtraTags.block(sensorDetectable, "minecraft:coal_ore", "minecraft:diamond_ore", "minecraft:gold_ore", "minecraft:iron_ore", "minecraft:lapis_ore", "minecraft:redstone_ore")
+        ExtraTags.block(sensorDetectable, "minecraft:coal_ore", "minecraft:diamond_ore", "minecraft:gold_ore", "minecraft:iron_ore", "minecraft:lapis_ore",
+            "minecraft:redstone_ore")
         ExtraTags.block(sensorDetectable, *Modules.all.flatMap { it.blocks }.map { it.id.path }.filter { it.endsWith("_ore") }.toTypedArray())
         NeoForge.EVENT_BUS.addListener(::coatDeshPickaxe)
         NeoForge.EVENT_BUS.addListener(Footprints::onPlayerTick)
