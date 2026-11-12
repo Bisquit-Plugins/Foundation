@@ -1,6 +1,7 @@
 package host.bisquit.space.player
 
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.component.DataComponents
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
 import net.minecraft.nbt.Tag
@@ -41,12 +42,16 @@ class GearInventory internal constructor(private val owner: Player? = null) : Si
         val events = owner?.let { player ->
             changes.map { GearSlotChangedEvent(player, it, previous[it.ordinal].copy(), this[it].copy()) }
         }.orEmpty()
+        val wearOnly = changes.all { worn(previous[it.ordinal]) == worn(this[it]) }
         previous = GearSlot.entries.map { this[it].copy() }
         if (owner != null && !owner.level().isClientSide) {
             events.forEach { NeoForge.EVENT_BUS.post(it) }
-            PlayerGear.sync(owner)
+            PlayerGear.sync(owner, trackers = !wearOnly)
         }
     }
+
+    /** The stack as other players see it: oxygen use and recharging change only its damage. */
+    private fun worn(stack: ItemStack) = stack.copy().apply { remove(DataComponents.DAMAGE) }.let { it.item to it.componentsPatch }
 
     private fun load(tag: CompoundTag, provider: HolderLookup.Provider) {
         loading = true

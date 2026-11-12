@@ -32,6 +32,8 @@ import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.InteractionHand
+import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.inventory.ClickType
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.fml.ModList
@@ -57,7 +59,8 @@ import java.nio.file.Path
  * - `use [x y z [face]]` right clicks what the crosshair is on, or that block; `useentity <type>` the nearest such entity
  * - `press <key mapping>` clicks a key mapping (`key.use`, `key.bisquitspace.celestial_map`), `hold <key mapping> <ticks>`
  * - `open gear|map|inventory|creative|guide|pause|title`, `close`
- * - `button <id>` presses a menu button of the open container (as `handleInventoryButtonClick`)
+ * - `button <id>` presses a menu button of the open container (as `handleInventoryButtonClick`); `quick <item>`
+ *   shift-clicks the first stack of that item in the player's inventory into the open container
  * - `click <x> <y> [button]`, `mouse <x> <y>`, `scroll <x> <y> <amount>` in GUI coordinates; `rclick` and `rmouse`
  *   take coordinates relative to the open container screen's top-left corner; `key <name>` (`e`, `escape`, `left`)
  *   and `type <text>` go to the open screen
@@ -157,6 +160,12 @@ internal object TourDriver {
             "button" -> {
                 val container = checkNotNull(screen as? AbstractContainerScreen<*>) { "no container screen open" }
                 checkNotNull(minecraft.gameMode).handleInventoryButtonClick(container.menu.containerId, args[0].toInt())
+            }
+            "quick" -> {
+                val container = checkNotNull(screen as? AbstractContainerScreen<*>) { "no container screen open" }
+                val item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(args[0]))
+                val slot = checkNotNull(container.menu.slots.find { it.container is Inventory && it.item.`is`(item) }) { "no ${args[0]} in the inventory" }
+                checkNotNull(minecraft.gameMode).handleInventoryMouseClick(container.menu.containerId, slot.index, 0, ClickType.QUICK_MOVE, player)
             }
             "camera" -> minecraft.options.cameraType = when (args[0]) {
                 "back" -> CameraType.THIRD_PERSON_BACK

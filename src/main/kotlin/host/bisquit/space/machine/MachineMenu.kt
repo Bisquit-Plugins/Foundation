@@ -150,6 +150,7 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
         when (machine) {
             is host.bisquit.space.beam.Telepad -> if (!machine.canConfigure(player)) return false
             is host.bisquit.space.beam.LaserTurret -> if (!machine.canConfigure(player)) return false
+            is host.bisquit.space.logistics.LaunchController -> if (!machine.canConfigure(player)) return false
             is host.bisquit.space.oxygen.AirLockController -> if (machine.owner.isNotEmpty() && machine.owner != player.gameProfile.name) return false
         }
         machine.toggleDisabled()

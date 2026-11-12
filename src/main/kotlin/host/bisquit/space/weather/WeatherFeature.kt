@@ -66,7 +66,7 @@ object WeatherFeature : Feature {
         }
         val storms = effectiveStorms(profile, data.snapshot)
         driveWeather(level, storms)
-        if (before != data.snapshot) sync(level)
+        if (seen(before) != seen(data.snapshot)) sync(level)
         if (level.players().isEmpty()) return
         for (player in level.players()) {
             val nearest = level.getNearestPlayer(player, 100.0)
@@ -126,6 +126,9 @@ object WeatherFeature : Feature {
         PacketDistributor.sendToPlayersInDimension(level, WeatherPayload(level.dimension().location(), effectiveStorms(profile, WeatherState.of(level).snapshot)))
     }
 }
+
+/** What clients see of the storms: their countdowns change every tick and are not worth a packet. */
+private fun seen(storms: Map<WeatherKind, StormState>) = storms.mapValues { (_, state) -> state.active to state.intensity }
 
 fun weatherProfile(level: Level) = level.celestialBody?.key?.location()?.let(WeatherTable.bodies::get)
 

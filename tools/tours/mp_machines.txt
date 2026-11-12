@@ -1,0 +1,262 @@
+# Dedicated server: ten machine types placed from the hand, items shift-clicked in through their menus, energy and
+# progress bars moving; a coal generator feeding an electric furnace through aluminium wire; fluid tanks and pipes.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server time set 6000
+server forceload add 0 0 47 31
+wait 20
+server fill 0 200 0 47 200 31 minecraft:smooth_stone
+server fill 0 201 0 47 215 31 minecraft:air
+server tp @s 2.5 201 4.5 0 20
+settle
+wait 20
+chat clear
+select 8
+wait 10
+server tp @s 2.5 201 4.5 0 20
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:coal_generator
+wait 3
+use 2 200 7 up
+wait 5
+server give @s minecraft:coal 16
+wait 3
+use 2 201 7 north
+wait 10
+quick minecraft:coal
+mouse 0 0
+wait 40
+shot coal_generator_a gui
+wait 100
+shot coal_generator_b gui
+close
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+server tp @s 6.5 201 4.5 0 20
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:electric_furnace
+wait 3
+use 6 200 7 up
+wait 5
+server give @s minecraft:raw_iron 16
+server give @s bisquitspace:infinite_battery 2
+wait 3
+use 6 201 7 north
+wait 10
+quick bisquitspace:infinite_battery
+quick minecraft:raw_iron
+mouse 0 0
+wait 40
+shot electric_furnace_a gui
+wait 100
+shot electric_furnace_b gui
+close
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+server tp @s 10.5 201 4.5 0 20
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:electric_arc_furnace
+wait 3
+use 10 200 7 up
+wait 5
+server give @s minecraft:raw_iron 16
+server give @s bisquitspace:infinite_battery 2
+wait 3
+use 10 201 7 north
+wait 10
+quick bisquitspace:infinite_battery
+quick minecraft:raw_iron
+mouse 0 0
+wait 40
+shot electric_arc_furnace_a gui
+wait 100
+shot electric_arc_furnace_b gui
+close
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+server tp @s 14.5 201 4.5 0 20
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:compressor
+wait 3
+use 14 200 7 up
+wait 5
+server give @s minecraft:coal 16
+server give @s minecraft:iron_ingot 16
+wait 3
+use 14 201 7 north
+wait 10
+quick minecraft:coal
+quick minecraft:iron_ingot
+mouse 0 0
+wait 40
+shot compressor_a gui
+wait 100
+shot compressor_b gui
+close
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+server tp @s 18.5 201 4.5 0 20
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:electric_compressor
+wait 3
+use 18 200 7 up
+wait 5
+server give @s minecraft:iron_ingot 16
+server give @s bisquitspace:infinite_battery 2
+wait 3
+use 18 201 7 north
+wait 10
+quick bisquitspace:infinite_battery
+quick minecraft:iron_ingot
+mouse 0 0
+wait 40
+shot electric_compressor_a gui
+wait 100
+shot electric_compressor_b gui
+close
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+server tp @s 22.5 201 4.5 0 20
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:refinery
+wait 3
+use 22 200 7 up
+wait 5
+server give @s bisquitspace:infinite_battery 2
+server give @s bisquitspace:oil_bucket 2
+wait 3
+use 22 201 7 north
+wait 10
+quick bisquitspace:infinite_battery
+quick bisquitspace:oil_bucket
+mouse 0 0
+wait 40
+shot refinery_a gui
+wait 100
+shot refinery_b gui
+close
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+server tp @s 26.5 201 4.5 0 20
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:oxygen_collector
+wait 3
+use 26 200 7 up
+wait 5
+server give @s bisquitspace:infinite_battery 2
+wait 3
+use 26 201 7 north
+wait 10
+quick bisquitspace:infinite_battery
+mouse 0 0
+wait 40
+shot oxygen_collector_a gui
+wait 100
+shot oxygen_collector_b gui
+close
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+server tp @s 30.5 201 4.5 0 20
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:energy_storage_module
+wait 3
+use 30 200 7 up
+wait 5
+server give @s bisquitspace:infinite_battery 2
+wait 3
+use 30 201 7 north
+wait 10
+quick bisquitspace:infinite_battery
+mouse 0 0
+wait 40
+shot energy_storage_module_a gui
+wait 100
+shot energy_storage_module_b gui
+close
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+server tp @s 34.5 201 4.5 0 20
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:circuit_fabricator
+wait 3
+use 34 200 7 up
+wait 5
+server give @s minecraft:diamond 16
+server give @s bisquitspace:infinite_battery 2
+wait 3
+use 34 201 7 north
+wait 10
+quick bisquitspace:infinite_battery
+quick minecraft:diamond
+mouse 0 0
+wait 40
+shot circuit_fabricator_a gui
+wait 100
+shot circuit_fabricator_b gui
+close
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+server tp @s 38.5 201 4.5 0 20
+wait 5
+server item replace entity @s weapon.mainhand with bisquitspace:oxygen_compressor
+wait 3
+use 38 200 7 up
+wait 5
+server give @s bisquitspace:infinite_battery 2
+server give @s bisquitspace:light_oxygen_tank 2
+wait 3
+use 38 201 7 north
+wait 10
+quick bisquitspace:infinite_battery
+quick bisquitspace:light_oxygen_tank
+mouse 0 0
+wait 40
+shot oxygen_compressor_a gui
+wait 100
+shot oxygen_compressor_b gui
+close
+wait 3
+server item replace entity @s weapon.mainhand with minecraft:air
+# Coal generator to electric furnace through aluminium wire.
+server setblock 2 201 16 bisquitspace:coal_generator[facing=north]
+server fill 3 201 16 6 201 16 bisquitspace:aluminum_wire
+server setblock 7 201 16 bisquitspace:electric_furnace[facing=north]
+server tp @s 2.5 201 13.5 0 20
+wait 5
+server give @s minecraft:coal 16
+wait 3
+use 2 201 16 north
+wait 10
+quick minecraft:coal
+close
+wait 100
+server tp @s 5.5 203 12.5 0 30
+wait 5
+shot wired
+server tp @s 7.5 201 13.5 0 20
+wait 5
+server give @s minecraft:raw_iron 16
+wait 3
+use 7 201 16 north
+wait 10
+quick minecraft:raw_iron
+mouse 0 0
+wait 60
+shot wired_furnace_a gui
+wait 100
+shot wired_furnace_b gui
+close
+# Tanks and pipes.
+server setblock 2 201 24 bisquitspace:fluid_tank{Fluid:{id:"bisquitspace:fuel",amount:16000}}
+server setblock 3 201 24 bisquitspace:pull_fluid_pipe
+server fill 4 201 24 8 201 24 bisquitspace:fluid_pipe
+server setblock 9 201 24 bisquitspace:fluid_tank
+server tp @s 5.5 203 20.5 0 30
+wait 40
+shot pipes_a
+wait 200
+shot pipes_b
+quit
+

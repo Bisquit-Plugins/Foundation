@@ -39,7 +39,8 @@ object SpaceRaces {
         val data = data(player.serverLevel())
         data.personal(player.uuid, player.gameProfile.name)
         data.renameMember(player.uuid, player.gameProfile.name)
-        sync(player.server)
+        sync(player.server, only = player)
+        data.teamOf(player.uuid)?.let { syncTeam(it) }
         applySchematics(player)
         arrival(player)
     }
@@ -58,7 +59,7 @@ object SpaceRaces {
     private fun recordArrival(player: ServerPlayer, body: net.minecraft.resources.ResourceLocation) {
         val data = data(player.serverLevel())
         if (!data.arrive(player.uuid, body)) return
-        sync(player.server)
+        data.teamOf(player.uuid)?.let { syncTeam(it) }
     }
 
     internal fun tick(event: ServerTickEvent.Post) {
@@ -126,6 +127,9 @@ object SpaceRaces {
             status(player)
         }
     }
+
+    /** Sends one team to every player, after a change that touched only that team. */
+    private fun syncTeam(team: RaceTeam) = PacketDistributor.sendToAllPlayers(RaceTeamPayload(team.save()))
 
     internal fun status(player: ServerPlayer, open: Int = RaceStatusPayload.NONE) {
         val data = data(player.serverLevel())
