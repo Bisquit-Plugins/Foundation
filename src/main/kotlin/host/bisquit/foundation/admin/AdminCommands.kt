@@ -39,7 +39,7 @@ internal object AdminCommands {
         val dispatcher = event.dispatcher
         dispatcher.register(literal("dimensiontp").requires { it.hasPermission(2) }
             .then(argument("body", ResourceLocationArgument.id())
-                .suggests { context, builder -> SharedSuggestionProvider.suggestResource(context.source.registryAccess().celestialBodies.keySet(), builder) }
+                .suggests { context, builder -> SharedSuggestionProvider.suggest(reachableBodies(context.source, ':' in builder.remaining), builder) }
                 .executes { teleport(it.source, ResourceLocationArgument.getId(it, "body"), it.source.playerOrException) }
                 .then(playerArgument().executes { teleport(it.source, ResourceLocationArgument.getId(it, "body"), target(it.source,
                     StringArgumentType.getString(it, "player"))) })))
@@ -85,6 +85,11 @@ internal object AdminCommands {
     private fun target(source: CommandSourceStack, name: String): ServerPlayer =
         source.player?.takeIf { it.scoreboardName.equals(name, ignoreCase = true) }
             ?: source.server.playerList.getPlayerByName(name) ?: throw unknownPlayer.create(name)
+
+    /** Ids of bodies with a loaded destination dimension, without the `foundation:` prefix unless [full]. */
+    private fun reachableBodies(source: CommandSourceStack, full: Boolean) = source.registryAccess().celestialBodies.entrySet()
+        .filter { (_, body) -> body.destination?.let { source.server.getLevel(it.dimension) } != null }
+        .map { (key, _) -> key.location().let { if (!full && it.namespace == Foundation.ID) it.path else it.toString() } }
 
     private fun teleport(source: CommandSourceStack, id: ResourceLocation, player: ServerPlayer): Int {
         val bodies = source.registryAccess().celestialBodies
