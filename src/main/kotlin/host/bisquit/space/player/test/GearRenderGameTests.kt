@@ -58,10 +58,13 @@ object GearRenderGameTests {
     @JvmStatic
     fun thermalPaddingTiers(helper: GameTestHelper) {
         val tiers = mapOf(
-            "textures/misc/thermal_padding_1.png" to listOf("thermal_padding_helmet", "thermal_padding_chestplate", "thermal_padding_leggings", "thermal_padding_boots"),
+            "textures/misc/thermal_padding_1.png" to listOf("thermal_padding_helmet", "thermal_padding_chestplate", "thermal_padding_leggings",
+                "thermal_padding_boots"),
             "textures/misc/thermal_padding_t2_1.png" to listOf("isothermal_helmet", "isothermal_chestplate", "isothermal_leggings", "isothermal_boots"),
-            "textures/model/armor/thermal_padding_t3_1.png" to listOf("thermal_helm_tier_3", "thermal_chestplate_tier_3", "thermal_leggings_tier_3", "thermal_boots_tier_3"),
-            "textures/model/armor/thermal_padding_t4_1.png" to listOf("thermal_helm_tier_4", "thermal_chestplate_tier_4", "thermal_leggings_tier_4", "thermal_boots_tier_4"),
+            "textures/model/armor/thermal_padding_t3_1.png" to listOf("thermal_helm_tier_3", "thermal_chestplate_tier_3", "thermal_leggings_tier_3",
+                "thermal_boots_tier_3"),
+            "textures/model/armor/thermal_padding_t4_1.png" to listOf("thermal_helm_tier_4", "thermal_chestplate_tier_4", "thermal_leggings_tier_4",
+                "thermal_boots_tier_4"),
         )
         for ((texture, items) in tiers) for (id in items) {
             helper.assertTrue(thermalTexture(stack(id)) == BisquitSpace.id(texture), "$id must use $texture")
