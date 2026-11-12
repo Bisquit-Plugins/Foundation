@@ -7,7 +7,6 @@ import host.bisquit.space.miner.AstroMiner
 import host.bisquit.space.miner.MinerBase
 import host.bisquit.space.miner.MinerBaseSingleBlock
 import host.bisquit.space.miner.MinerFeature
-import host.bisquit.space.miner.MinerMachines
 import host.bisquit.space.miner.MinerOwnerData
 import host.bisquit.space.miner.MinerOwners
 import host.bisquit.space.miner.MinerRules
@@ -22,7 +21,6 @@ import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtUtils
-import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.item.ItemStack
@@ -30,14 +28,13 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.ForcedChunksSavedData
 import net.minecraft.world.level.GameType
-import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.common.util.FakePlayerFactory
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
-import net.neoforged.neoforge.common.util.FakePlayerFactory
 import java.util.UUID
 
 @GameTestHolder(BisquitSpace.ID)
@@ -71,7 +68,8 @@ object MinerGameTests {
         val side = main.offset(1, 0, 1)
         helper.assertTrue(helper.level.getCapability(Capabilities.EnergyStorage.BLOCK, side, Direction.SOUTH) != null, "parts should accept power on the back")
         helper.assertTrue(helper.level.getCapability(Capabilities.EnergyStorage.BLOCK, main, Direction.NORTH) == null, "the front is not a power input")
-        helper.assertTrue(helper.level.getCapability(Capabilities.ItemHandler.BLOCK, side, Direction.NORTH) == null, "the docking face should be closed to cargo pipes")
+        helper.assertTrue(helper.level.getCapability(Capabilities.ItemHandler.BLOCK, side, Direction.NORTH) == null,
+            "the docking face should be closed to cargo pipes")
         val output = helper.level.getCapability(Capabilities.ItemHandler.BLOCK, side, Direction.UP)
         helper.assertTrue(output != null, "a part should expose the shared cargo output")
         helper.assertTrue(output?.insertItem(1, ItemStack(Items.STONE), false)?.count == 1, "automation must not insert cargo")
@@ -136,7 +134,8 @@ object MinerGameTests {
         miner.waypointBase?.let(miner.wayPoints::addLast)
         miner.serverTick(null)
         helper.assertTrue(miner.aiState == MinerState.OFFLINE && miner.deltaMovement == Vec3.ZERO, "an offline owner must pause the miner")
-        helper.assertTrue(MinerTickets.chunks(helper.level, miner.uuid).isEmpty() && miner.minePoints.isNotEmpty(), "offline miners must release tickets and retain their route")
+        helper.assertTrue(MinerTickets.chunks(helper.level, miner.uuid).isEmpty() && miner.minePoints.isNotEmpty(),
+            "offline miners must release tickets and retain their route")
         miner.serverTick(player)
         helper.assertTrue(miner.aiState == MinerState.MINING, "the owner's return must resume mining")
         miner.aiState = MinerState.STUCK
@@ -158,10 +157,12 @@ object MinerGameTests {
         val energy = miner.energyLevel
         helper.succeedWhen {
             helper.assertTrue(helper.getBlockState(BlockPos(8, 3, 6)).isAir, "the mining head must cut into the wall three blocks away")
-            helper.assertTrue(miner.mineCount > 0 && miner.inventory.rules.indices.any { miner.inventory[it].`is`(Items.STONE) }, "the miner must collect stone blocks")
+            helper.assertTrue(miner.mineCount > 0 && miner.inventory.rules.indices.any { miner.inventory[it].`is`(Items.STONE) },
+                "the miner must collect stone blocks")
             helper.assertTrue(miner.energyLevel < energy, "mining must consume power")
             helper.assertTrue(miner.z < base.blockPos.z, "the miner must fly into its tunnel")
-            helper.assertTrue(miner.aiState == MinerState.MINING && miner.minePoints.size == 14, "reaching the target must begin the fourteen-point mining pattern")
+            helper.assertTrue(miner.aiState == MinerState.MINING && miner.minePoints.size == 14,
+                "reaching the target must begin the fourteen-point mining pattern")
             miner.discard()
         }
     }
@@ -176,7 +177,8 @@ object MinerGameTests {
         helper.assertTrue(helper.getBlockState(immune).`is`(MinerRules.IMMUNE), "the old blacklist must be populated through the immune tag")
         helper.pointNorth(miner)
         helper.succeedWhen {
-            helper.assertTrue(miner.aiState == MinerState.RETURNING || miner.aiState == MinerState.DOCKING || miner.aiState == MinerState.ATBASE, "an obstructed miner must return")
+            helper.assertTrue(miner.aiState == MinerState.RETURNING || miner.aiState == MinerState.DOCKING || miner.aiState == MinerState.ATBASE,
+                "an obstructed miner must return")
             helper.assertBlockPresent(Blocks.MOSSY_COBBLESTONE, immune)
             helper.assertBlockPresent(Blocks.CHEST, BlockPos(7, 3, 6))
             helper.assertTrue(miner.mineCount == 0, "protected blocks must not produce cargo")
@@ -267,16 +269,19 @@ object MinerGameTests {
         val loadedBase = MinerBase(base.blockPos, base.blockState)
         loadedBase.loadWithComponents(baseTag, helper.level.registryAccess())
         helper.assertTrue(loadedBase.linkedMinerId == miner.uuid && loadedBase.inventory[5].count == 17, "the base link and inventory must persist")
-        helper.assertTrue(loadedBase.energy.stored == base.energy.stored && loadedBase.targetPoints == base.targetPoints, "base power and target queue must persist")
+        helper.assertTrue(loadedBase.energy.stored == base.energy.stored && loadedBase.targetPoints == base.targetPoints,
+            "base power and target queue must persist")
         val tag = CompoundTag()
         miner.save(tag)
         val loaded = AstroMiner(MinerFeature.MINER.get(), helper.level)
         loaded.load(tag)
         helper.assertTrue(loaded.inventory[226].count == 63 && loaded.energyLevel == miner.energyLevel, "the last cargo slot and power must persist")
-        helper.assertTrue(loaded.ownerId == miner.ownerId && loaded.posBase == miner.posBase && loaded.aiState == MinerState.MINING, "ownership, base, and AI state must persist")
+        helper.assertTrue(loaded.ownerId == miner.ownerId && loaded.posBase == miner.posBase && loaded.aiState == MinerState.MINING,
+            "ownership, base, and AI state must persist")
         helper.assertTrue(loaded.wayPoints == miner.wayPoints && loaded.minePoints == miner.minePoints && loaded.minePointCurrent == miner.minePointCurrent,
             "all waypoint queues must persist")
-        helper.assertTrue(loaded.serverIndex == 12 && loaded.pathBlockedCount == 1 && loaded.givenFailMessage == 64 && loaded.spawnedInCreative == miner.spawnedInCreative,
+        helper.assertTrue(loaded.serverIndex == 12 && loaded.pathBlockedCount == 1 && loaded.givenFailMessage == 64 &&
+            loaded.spawnedInCreative == miner.spawnedInCreative,
             "the remaining old saved fields must persist")
         val owners = MinerOwnerData()
         repeat(MinerOwners.LIMIT) { owners.miners[UUID.randomUUID()] = OwnedMiner(helper.level.dimension().location(), miner.chunkPosition().toLong(), false) }
@@ -333,7 +338,8 @@ object MinerGameTests {
         helper.assertTrue(MinerRules.obstruction(miner, p, Blocks.CACTUS.defaultBlockState()), "planted cactus must be protected")
         helper.assertFalse(MinerRules.obstruction(miner, p, Blocks.DANDELION.defaultBlockState()), "wild flowers may be cleared")
         helper.assertTrue(MinerRules.drops(miner, p, Blocks.DANDELION.defaultBlockState()).isEmpty(), "flowers should be cleared without cargo")
-        helper.assertTrue(MinerRules.drops(miner, p, Blocks.DIAMOND_ORE.defaultBlockState()).single().`is`(Items.DIAMOND_ORE), "ores must be collected as blocks")
+        helper.assertTrue(MinerRules.drops(miner, p, Blocks.DIAMOND_ORE.defaultBlockState()).single().`is`(Items.DIAMOND_ORE),
+            "ores must be collected as blocks")
         val glass = block("tin_clear_vacuum_glass")
         val glassDrops = MinerRules.drops(miner, p, glass.defaultBlockState())
         helper.assertTrue(glassDrops.single().`is`(glass.asItem()), "vacuum glass loot must preserve its glass type and frame")

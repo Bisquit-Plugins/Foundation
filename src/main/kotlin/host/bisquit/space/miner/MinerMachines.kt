@@ -14,6 +14,7 @@ import net.neoforged.neoforge.registries.DeferredRegister
 
 object MinerMachines : MachineFamily() {
     val types = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, BisquitSpace.ID)
+    @Suppress("JAVA_TYPE_MISMATCH")
     val BASE = types.register("miner_base") { ->
         BlockEntityType.Builder.of(::MinerBase, BuiltInRegistries.BLOCK.get(BisquitSpace.id("miner_base_full"))).build(null)
     }

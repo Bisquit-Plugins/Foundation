@@ -1,14 +1,14 @@
 package host.bisquit.space.miner
 
+import host.bisquit.space.BisquitSpace
 import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.admin.MinerCounts
-import host.bisquit.space.BisquitSpace
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.registries.Registries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
-import net.minecraft.core.registries.Registries
 import net.minecraft.server.level.ServerPlayer
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.attachment.AttachmentType

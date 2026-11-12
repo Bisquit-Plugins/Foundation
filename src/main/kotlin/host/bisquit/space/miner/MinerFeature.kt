@@ -14,7 +14,6 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 
-/** The astro miner and its base. */
 object MinerFeature : Feature {
     private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, BisquitSpace.ID)
     val MINER = entities.register("astro_miner") { ->
