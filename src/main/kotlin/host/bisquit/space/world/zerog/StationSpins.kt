@@ -77,7 +77,9 @@ internal object ServerSpin {
         val spins = StationSpins.of(level.server)
         val spin = spins[station.id] ?: StationSpin()
         val part = parts(level, station)
-        val start = spin.structure?.start?.takeUnless { level.getBlockState(it).isAir } ?: pos
+        val savedStart = spin.structure?.start
+        if (savedStart != null && !level.hasChunkAt(savedStart)) return
+        val start = savedStart?.takeUnless { level.getBlockState(it).isAir } ?: pos
         var scan = scanStructure(start, station.center, part)
         if (pos !in scan.visited) {
             if (scan.structure.thrusters > 0) return

@@ -48,6 +48,7 @@ object PowerMultiblock {
 
     fun clear(level: Level, main: BlockPos, parts: List<PowerPart>) {
         for (part in parts) {
+            if (!level.hasChunkAt(part.pos)) continue
             val entity = level.getBlockEntity(part.pos) as? PowerPartBlockEntity ?: continue
             if (entity.main != main) continue
             entity.main = null
@@ -58,6 +59,15 @@ object PowerMultiblock {
 
 class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(PowerMachines.PART.get(), pos, state) {
     var main: BlockPos? = null
+
+    override fun tick() {
+        val world = level ?: return
+        val origin = main ?: return
+        if (world.hasChunkAt(origin) && world.getBlockEntity(origin) !is MachineBlockEntity) {
+            main = null
+            world.removeBlock(blockPos, false)
+        }
+    }
 
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.saveAdditional(tag, registries)
@@ -115,7 +125,7 @@ class PowerPartBlock(properties: Properties) : Block(properties), EntityBlock {
             val entity = level.getBlockEntity(pos) as? PowerPartBlockEntity
             val main = entity?.main
             entity?.main = null
-            if (main != null) level.destroyBlock(main, true)
+            if (main != null && level.hasChunkAt(main)) level.destroyBlock(main, true)
         }
         super.onRemove(state, level, pos, newState, moving)
     }

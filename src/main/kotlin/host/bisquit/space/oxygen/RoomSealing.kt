@@ -4,6 +4,8 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.LevelAccessor
+import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.level.block.state.BlockState
@@ -125,6 +127,16 @@ object RoomSealing {
     }
 
     fun clear(level: Level) { if (!level.isClientSide) levels.remove(level) }
+
+    fun chunkChanged(level: LevelAccessor, chunk: ChunkPos) {
+        if (level !is ServerLevel) return
+        val state = levels[level] ?: return
+        state.rooms.filter { room -> room.observed.any { ChunkPos.asLong(it) == chunk.toLong() } }.forEach { room ->
+            room.job?.cancelled = true
+            room.job = null
+            state.dirty.add(room)
+        }
+    }
 
     fun airAt(level: Level, pos: Vec3): Air {
         val queue = ArrayDeque<Pair<BlockPos, Int>>()
@@ -266,7 +278,7 @@ object RoomSealing {
             room.members.clear()
             room.members.addAll(members.filter { !it.isRemoved })
             room.cells = visited.toSet()
-            room.observed = observed.keys.toSet()
+            room.observed = (observed.keys + checked).toSet()
             room.members.forEach { it.room = room }
             index(state, room)
             val sealed = !failed && room.members.any { it.available }

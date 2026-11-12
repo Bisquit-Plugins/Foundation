@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.BaseEntityBlock
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.RenderShape
@@ -61,7 +62,9 @@ enum class PadKind(val radius: Int, private val singleId: String, private val fu
     }
 
     /** The full pad that [pos] (a full pad or one of its parts) belongs to. */
-    fun centerOf(level: BlockGetter, pos: BlockPos): BlockPos? = area(pos).firstOrNull { level.getBlockState(it).`is`(full) }
+    fun centerOf(level: BlockGetter, pos: BlockPos): BlockPos? = area(pos).firstOrNull {
+        (level !is LevelReader || level.hasChunkAt(it)) && level.getBlockState(it).`is`(full)
+    }
 
     private fun block(id: String) = BuiltInRegistries.BLOCK.get(BisquitSpace.id(id))
 
@@ -91,7 +94,7 @@ class LandingPadBlock(val kind: PadKind, properties: Properties) : Block(propert
 
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, old: BlockState, movedByPiston: Boolean) {
         if (level.isClientSide || old.`is`(this)) return
-        val center = kind.area(pos).firstOrNull { center -> kind.area(center).all { level.getBlockState(it).`is`(this) } } ?: return
+        val center = kind.area(pos).firstOrNull { center -> kind.area(center).all { level.hasChunkAt(it) && level.getBlockState(it).`is`(this) } } ?: return
         kind.area(center).filter { it != center }.forEach { level.setBlock(it, kind.partState(it.x - center.x, it.z - center.z), UPDATE_ALL) }
         level.setBlock(center, kind.full.defaultBlockState(), UPDATE_ALL)
     }
@@ -116,7 +119,7 @@ class LandingPadFullBlock(val kind: PadKind, properties: Properties) : BaseEntit
     override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, movedByPiston: Boolean) {
         if (!state.`is`(newState.block)) {
             dockedRocket(level, pos)?.onPadDestroyed()
-            kind.area(pos).filter { kind.isPart(level.getBlockState(it)) }.forEach { level.removeBlock(it, false) }
+            kind.area(pos).filter { level.hasChunkAt(it) && kind.isPart(level.getBlockState(it)) }.forEach { level.removeBlock(it, false) }
         }
         super.onRemove(state, level, pos, newState, movedByPiston)
     }
@@ -146,7 +149,7 @@ class LandingPadBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Rock
     private val advancedFuel = object : IFluidHandler {
         private fun tank(): IFluidHandler? {
             val world = level ?: return null
-            if (isRemoved || block.kind.area(blockPos).any { it != blockPos && !block.kind.isPart(world.getBlockState(it)) }) return null
+            if (isRemoved || block.kind.area(blockPos).any { !world.hasChunkAt(it) || it != blockPos && !block.kind.isPart(world.getBlockState(it)) }) return null
             return dockedRocket?.fuelTank ?: fuelTank
         }
 

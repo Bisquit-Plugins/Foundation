@@ -68,6 +68,7 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
     override fun tick() {
         val world = level ?: return
         if (ticks % 5 != 0L) return
+        if (seals.any { !world.hasChunkAt(it) }) return
         var condition = redstoneActivation && world.hasNeighborSignal(blockPos)
         if ((condition || !redstoneActivation) && playerDistanceActivation) {
             val distance = DISTANCES[playerDistanceSelection.coerceIn(DISTANCES.indices)]
@@ -180,7 +181,8 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
                 changed = true
             }
         }
-        seals.clear()
+        val loaded = seals.filter(world::hasChunkAt).toSet()
+        if (seals.removeAll(loaded)) setChanged()
         if (changed) {
             world.playSound(null, blockPos, CLOSE_SOUND, SoundSource.BLOCKS, 1f, 1f)
             setChanged()
