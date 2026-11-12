@@ -2,6 +2,8 @@ package host.bisquit.space.recipe.test
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.test.CoreGameTests
+import host.bisquit.space.fluid.CanisterItem
+import host.bisquit.space.recipe.OxygenRefillRecipe
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
@@ -9,6 +11,8 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.item.crafting.RecipeType
+import net.neoforged.neoforge.fluids.SimpleFluidContent
+import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
@@ -18,22 +22,24 @@ object RecipeGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun liquidOxygenRefillRetainsTheLegacyRemainder(helper: GameTestHelper) {
-        val recipe = helper.level.recipeManager.byKey(BisquitSpace.id("oxygen_refill")).orElseThrow().value() as host.bisquit.space.recipe.OxygenRefillRecipe
+        val recipe = helper.level.recipeManager.byKey(BisquitSpace.id("oxygen_refill")).orElseThrow().value() as OxygenRefillRecipe
         fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id)))
         fun check(amount: Int, damage: Int, resultDamage: Int, remainder: Int) {
-            val handler = host.bisquit.space.fluid.CanisterItem.Handler(stack("liquid_oxygen_canister"))
-            handler.drain(1000 - amount, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)
+            val handler = CanisterItem.Handler(stack("liquid_oxygen_canister"))
+            handler.drain(1000 - amount, IFluidHandler.FluidAction.EXECUTE)
             val supply = handler.container
             val tank = stack("heavy_oxygen_tank").apply { damageValue = damage }
             val input = CraftingInput.of(2, 1, listOf(supply, tank))
             helper.assertTrue(recipe.matches(input, helper.level), "LOX and a depleted tank must match")
             val result = recipe.assemble(input, helper.level.registryAccess())
-            helper.assertTrue(result.`is`(tank.item) && result.damageValue == resultDamage && tank.damageValue == damage, "Refill must copy and fill the tank with legacy rounding")
+            helper.assertTrue(result.`is`(tank.item) && result.damageValue == resultDamage && tank.damageValue == damage,
+                "Refill must copy and fill the tank with legacy rounding")
             val left = recipe.getRemainingItems(input)[0]
-            helper.assertTrue(left.getOrDefault(host.bisquit.space.fluid.CanisterItem.CONTENTS, net.neoforged.neoforge.fluids.SimpleFluidContent.EMPTY).amount == remainder,
+            helper.assertTrue(left.getOrDefault(CanisterItem.CONTENTS, SimpleFluidContent.EMPTY).amount == remainder,
                 "Refill must return $remainder mB of LOX")
-            if (remainder == 0) helper.assertTrue(left.`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("oil_canister"))), "Exhausted LOX must return an empty canister")
-            helper.assertTrue(supply.getOrDefault(host.bisquit.space.fluid.CanisterItem.CONTENTS, net.neoforged.neoforge.fluids.SimpleFluidContent.EMPTY).amount == amount, "Recipe preview must not consume LOX")
+            if (remainder == 0) helper.assertTrue(left.`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("oil_canister"))),
+                "Exhausted LOX must return an empty canister")
+            helper.assertTrue(supply.getOrDefault(CanisterItem.CONTENTS, SimpleFluidContent.EMPTY).amount == amount, "Recipe preview must not consume LOX")
         }
         check(1000, 2700, 0, 750)
         check(250, 2700, 0, 0)

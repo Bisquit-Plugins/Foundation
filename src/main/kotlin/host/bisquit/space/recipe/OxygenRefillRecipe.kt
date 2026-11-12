@@ -11,6 +11,7 @@ import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.item.crafting.CustomRecipe
 import net.minecraft.world.level.Level
 import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.fluids.SimpleFluidContent
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
 /** One LOX canister fills one oxygen tank at 5 mB per 54 oxygen, retaining the unused liquid. */
@@ -32,7 +33,7 @@ class OxygenRefillRecipe(category: CraftingBookCategory) : CustomRecipe(category
     }
 
     private fun available(supply: ItemStack) = if (supply.`is`(Protection.INFINITE_OXYGEN)) supply.maxDamage - supply.damageValue
-        else supply.getOrDefault(CanisterItem.CONTENTS, net.neoforged.neoforge.fluids.SimpleFluidContent.EMPTY).amount
+        else supply.getOrDefault(CanisterItem.CONTENTS, SimpleFluidContent.EMPTY).amount
 
     override fun matches(input: CraftingInput, level: Level) = contents(input) != null
 
