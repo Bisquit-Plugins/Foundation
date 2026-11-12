@@ -40,12 +40,14 @@ class PowerBlock(properties: Properties, val kind: PowerKind) : MachineBlock(pro
             PowerKind.BASIC_SOLAR, PowerKind.ADVANCED_SOLAR, PowerKind.SOLAR_WIND, PowerKind.MODERN_SOLAR -> {
                 val pole = if (kind == PowerKind.MODERN_SOLAR) 2 else 1
                 add(PowerPart(pos.above(pole), MultiblockType.SOLAR))
-                for (x in -1..1) for (z in -1..1) add(PowerPart(pos.offset(x, pole + 1, z), if (kind == PowerKind.BASIC_SOLAR) MultiblockType.SOLAR_PANEL else MultiblockType.SOLAR))
+                for (x in -1..1) for (z in -1..1) add(PowerPart(pos.offset(x, pole + 1, z),
+                    if (kind == PowerKind.BASIC_SOLAR) MultiblockType.SOLAR_PANEL else MultiblockType.SOLAR))
             }
             PowerKind.WIND -> {
                 for (y in 1..3) add(PowerPart(pos.above(y), MultiblockType.DISH_LARGE))
                 val side = state.getValue(FACING).clockWise
-                for (y in 2..4) for (across in -1..1) add(PowerPart(pos.above(y).relative(side).relative(state.getValue(FACING), across), MultiblockType.DISH_LARGE))
+                for (y in 2..4) for (across in -1..1) add(PowerPart(pos.above(y).relative(side).relative(state.getValue(FACING), across),
+                    MultiblockType.DISH_LARGE))
             }
             PowerKind.ADVANCED_WIND -> {
                 for (y in 1..2) add(PowerPart(pos.above(y), MultiblockType.DISH_LARGE))
@@ -65,7 +67,8 @@ class PowerBlock(properties: Properties, val kind: PowerKind) : MachineBlock(pro
         if (PowerMultiblock.canPlace(level, pos, parts)) PowerMultiblock.place(level, pos, parts)
     }
 
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         if (isWrench(stack) && !PowerMultiblock.canPlace(level, pos, parts(pos, state.rotate(Rotation.CLOCKWISE_90)))) return ItemInteractionResult.FAIL
         return super.useItemOn(stack, state, level, pos, player, hand, hit)
     }

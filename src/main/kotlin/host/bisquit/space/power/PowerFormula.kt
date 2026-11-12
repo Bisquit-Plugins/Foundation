@@ -7,7 +7,7 @@ import kotlin.math.floor
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-/** Legacy generator outputs in gJ, before the single conversion to FE at the energy buffer. */
+/** Generator outputs in gJ, before the single conversion to FE at the energy buffer. */
 object PowerFormula {
     fun sunFraction(time: Long, dayLength: Long = 24000): Float {
         val phase = Math.floorMod(time, dayLength.coerceAtLeast(1)).toDouble() / dayLength.coerceAtLeast(1) - 0.25
@@ -23,7 +23,8 @@ object PowerFormula {
 
     fun solarWindBoost(distance: Float): Float = if (distance > 0) (1f / distance).let { it * it } else 0f
 
-    fun solar(samples: Int, sun: Float, panel: Float, multiplier: Float, daytime: Boolean, rain: Boolean, modern: Boolean = false, solarWind: Boolean = false): Int {
+    fun solar(samples: Int, sun: Float, panel: Float, multiplier: Float, daytime: Boolean, rain: Boolean, modern: Boolean = false,
+        solarWind: Boolean = false): Int {
         if (samples == 0 || multiplier <= 0) return 0
         val difference = (180 - abs((panel + if (modern || solarWind) 0f else 12.5f) % 180 - sun)) / 180
         val coefficient = (if (modern) 4 else if (solarWind) 2 else 1) *

@@ -18,9 +18,9 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
-import net.neoforged.neoforge.capabilities.Capabilities
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
@@ -42,12 +42,15 @@ object PowerGameTests {
         val advanced = PowerFormula.solar(9, 30f, 17.5f, 1f, true, false)
         helper.assertTrue(advanced > basic, "tracking must outperform a fixed panel at a low sun angle")
         helper.assertTrue(PowerFormula.array(3, 1f, true, false) == 18, "three lit modules must give 18 gJ/t")
-        helper.assertTrue(PowerFormula.array(3, 0f, true, false) == 0 && PowerFormula.array(0, 1f, false, false) == 0, "arrays must respect the body and cached sun samples")
+        helper.assertTrue(PowerFormula.array(3, 0f, true, false) == 0 && PowerFormula.array(0, 1f, false, false) == 0,
+            "arrays must respect the body and cached sun samples")
         helper.assertTrue(PowerFormula.controller(1, 0, 1f, true, false) == 5, "one single panel must produce floor(6.75) minus the 1 gJ threshold")
         helper.assertTrue(PowerFormula.controller(20, 20, 1f, true, false) == 314, "modern collectors must use the legacy modern-panel bonus")
-        helper.assertTrue(PowerFormula.controller(20, 20, 0f, true, false) == 0 && PowerFormula.controller(20, 20, 1f, false, false) == 0, "panel controllers must respect the body and night")
+        helper.assertTrue(PowerFormula.controller(20, 20, 0f, true, false) == 0 && PowerFormula.controller(20, 20, 1f, false, false) == 0,
+            "panel controllers must respect the body and night")
         helper.assertTrue(PowerFormula.sunFraction(6000) == 0f && PowerFormula.sunFraction(12000, 48000) == 0f, "noon must follow the body's day length")
-        helper.assertTrue(PowerFormula.solarWindBoost(0.5f) == 4f && PowerFormula.solarWindBoost(2f) == 0.25f, "solar wind must follow AsmodeusCore's inverse-square distance")
+        helper.assertTrue(PowerFormula.solarWindBoost(0.5f) == 4f && PowerFormula.solarWindBoost(2f) == 0.25f,
+            "solar wind must follow AsmodeusCore's inverse-square distance")
         helper.succeed()
     }
 
@@ -105,7 +108,8 @@ object PowerGameTests {
         val generator = helper.getBlockEntity<PowerBlockEntity>(valid)
         val cold = helper.getBlockEntity<PowerBlockEntity>(invalid)
         helper.succeedWhen {
-            helper.assertTrue(generator.validSpout && generator.generateWatts > 0 && (generator.energy?.stored ?: 0) > 0, "a Venus spout over acid must power geothermal")
+            helper.assertTrue(generator.validSpout && generator.generateWatts > 0 && (generator.energy?.stored ?: 0) > 0,
+                "a Venus spout over acid must power geothermal")
             helper.assertTrue(helper.getBlockState(valid).getValue(PowerBlock.ACTIVE), "geothermal must show its active texture")
             helper.assertTrue(!cold.validSpout && cold.generateWatts == 0 && cold.energy?.stored == 0, "stone must not power geothermal")
         }
@@ -150,7 +154,8 @@ object PowerGameTests {
         val iron = ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id("iron_fan")))
         val inventory = requireNotNull(machine.inventory)
         helper.assertTrue(inventory.isItemValid(1, iron) && !inventory.isItemValid(1, ItemStack(Blocks.STONE)), "only fan items belong in the turbine slot")
-        helper.assertTrue(inventory.automation.insertItem(1, iron, true).count == 1 && inventory.automation.extractItem(1, 1, true).isEmpty, "Turbine fans must not be accessible to automation")
+        helper.assertTrue(inventory.automation.insertItem(1, iron, true).count == 1 && inventory.automation.extractItem(1, 1, true).isEmpty,
+            "Turbine fans must not be accessible to automation")
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val menu = PowerMachines.menus.getValue(PowerKind.WIND).open(0, player.inventory, machine)
         helper.assertTrue(menu.slots.size == 38, "wind menus need a battery, a fan, and the player inventory")
@@ -158,7 +163,8 @@ object PowerGameTests {
         inventory[0] = battery
         requireNotNull(machine.energy).stored = gj(200)
         helper.succeedWhen {
-            helper.assertTrue((battery.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored ?: 0) > 0, "a generator must charge the battery in its output slot")
+            helper.assertTrue((battery.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored ?: 0) > 0,
+                "a generator must charge the battery in its output slot")
             helper.assertTrue(helper.level.canSeeSky(helper.absolutePos(pos.above())), "a turbine's own parts must not block its sky sample")
         }
     }

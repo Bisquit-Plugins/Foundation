@@ -1,7 +1,5 @@
 package host.bisquit.space.power
 
-import host.bisquit.space.weather.GeneratorKind
-import host.bisquit.space.weather.stormFactor
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.energy.EnergyBuffer
@@ -12,15 +10,16 @@ import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.holdsEnergy
 import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.CelestialBody
-import host.bisquit.space.space.celestialBody
 import host.bisquit.space.space.celestialBodies
+import host.bisquit.space.space.celestialBody
 import host.bisquit.space.space.parentOf
+import host.bisquit.space.weather.GeneratorKind
+import host.bisquit.space.weather.stormFactor
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.level.Level
@@ -39,7 +38,8 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
     override val tier = if (kind == PowerKind.ADVANCED_SOLAR) 2 else 1
     override val redstoneControl = false
     override val disableDelay = 20
-    override val inventory = if (kind.collector) null else if (kind == PowerKind.PANEL_CONTROLLER) slots(MachineSlot({ false }, insert = null)) else if (kind.wind) slots(
+    override val inventory = if (kind.collector) null else if (kind == PowerKind.PANEL_CONTROLLER) slots(MachineSlot({ false },
+        insert = null)) else if (kind.wind) slots(
         MachineSlot(::holdsEnergy, extract = true, limit = 1),
         MachineSlot({ fanType(it) >= 0 }, insert = null, limit = 1),
     ) else slots(MachineSlot(::holdsEnergy, extract = true, limit = 1))
@@ -87,7 +87,8 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
                 if (!disabled && ticks % 20 == 0L) solarStrength = sampleSun(level)
                 movePanel(PowerFormula.sunAngle(fraction, if (modern || station) 0f else 12.5f, venus && !modern, tracking = true), modern)
                 if (kind == PowerKind.SOLAR_WIND && boost > 0) boost = solarWindBoost(level)
-                generateWatts = if (disabled) 0 else PowerFormula.solar(solarStrength, sun, currentAngle, boost, daytime, raining, kind == PowerKind.MODERN_SOLAR, kind == PowerKind.SOLAR_WIND)
+                generateWatts = if (disabled) 0 else PowerFormula.solar(solarStrength, sun, currentAngle, boost, daytime, raining,
+                    kind == PowerKind.MODERN_SOLAR, kind == PowerKind.SOLAR_WIND)
             }
             PowerKind.ARRAY_CONTROLLER -> {
                 if (!disabled && ticks % 20 == 0L) scanArray(level)
@@ -110,7 +111,8 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
                 val clear = level.canSeeSky(worldPosition.above())
                 windBoost = if (clear) PowerFormula.windBoost(wind, worldPosition.y, surface, level.isThundering) else 0f
                 val storm = stormFactor(level, worldPosition, if (kind == PowerKind.WIND) GeneratorKind.WIND else GeneratorKind.ADVANCED_WIND)
-                generateWatts = if (disabled) 0 else (storm * PowerFormula.wind(wind, worldPosition.y, clear, fan, kind == PowerKind.ADVANCED_WIND, surface, level.isThundering)).toInt()
+                generateWatts = if (disabled) 0 else (storm * PowerFormula.wind(wind, worldPosition.y, clear, fan, kind == PowerKind.ADVANCED_WIND,
+                    surface, level.isThundering)).toInt()
                 bladeAngle = (bladeAngle + minOf(worldPosition.y / 500f * windBoost * 10, 15f)) % 360
                 if (generateWatts > 0 && ticks % 20 == 0L) wearFan()
             }
