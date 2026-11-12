@@ -12,23 +12,25 @@ import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
 import net.minecraft.client.renderer.texture.OverlayTexture
-import net.minecraft.client.renderer.texture.TextureAtlas
 import net.minecraft.client.resources.model.ModelResourceLocation
 import net.minecraft.util.RandomSource
 import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.phys.AABB
 import java.util.WeakHashMap
+import net.neoforged.neoforge.client.model.data.ModelData
 
 /** The imported farm OBJ is baked by its block model; this draws its current plant at the original scale. */
 class HydroponicRenderer(context: BlockEntityRendererProvider.Context) : BlockEntityRenderer<HydroponicFarmBlockEntity> {
     private val blocks = context.blockRenderDispatcher
 
+    @Suppress("JAVA_TYPE_MISMATCH")
     override fun render(farm: HydroponicFarmBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
         val plant = farm.plantState ?: return
         pose.pushPose()
         pose.translate(0.195, 0.3575, 0.195)
         pose.scale(0.65f, 0.65f, 0.65f)
-        blocks.renderSingleBlock(plant, pose, buffers, light, overlay)
+        blocks.renderSingleBlock(plant, pose, buffers, light, overlay, ModelData.EMPTY, null)
         pose.popPose()
     }
 }
@@ -37,7 +39,7 @@ class AreaRenderer : BlockEntityRenderer<AreaBlockEntity> {
     override fun render(machine: AreaBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
         if (!machine.visible || machine.bubbleSize <= 0f) return
         val model = Minecraft.getInstance().modelManager.getModel(MODEL)
-        val consumer = buffers.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS))
+        val consumer = buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS))
         val random = RandomSource.create(42)
         pose.pushPose()
         pose.translate(0.5, 1.0, 0.5)

@@ -105,7 +105,6 @@ class LiquidSeparatorScreen(menu: MachineMenu<LiquidSeparatorBlockEntity>, inven
     }
 }
 
-/** The old burner had no GUI; its battery and tank use the shared GalaxySpace machine atlas. */
 class GasBurnerScreen(menu: MachineMenu<GasBurnerBlockEntity>, inventory: Inventory, title: Component) :
     GsFluidScreen<GasBurnerBlockEntity>(menu, inventory, title, 205) {
     init { fluid(68, 38); power(6, 95); batteryInfo(79, 91) }
