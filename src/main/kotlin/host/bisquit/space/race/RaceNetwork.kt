@@ -112,7 +112,8 @@ internal data class RemoveRaceSyncPayload(val team: Int) : CustomPacketPayload {
     override fun type() = TYPE
     companion object {
         val TYPE = CustomPacketPayload.Type<RemoveRaceSyncPayload>(BisquitSpace.id("race_deleted"))
-        val CODEC: StreamCodec<RegistryFriendlyByteBuf, RemoveRaceSyncPayload> = ByteBufCodecs.VAR_INT.map(::RemoveRaceSyncPayload, RemoveRaceSyncPayload::team).cast()
+        val CODEC: StreamCodec<RegistryFriendlyByteBuf, RemoveRaceSyncPayload> = ByteBufCodecs.VAR_INT.map(::RemoveRaceSyncPayload,
+            RemoveRaceSyncPayload::team).cast()
     }
 }
 
@@ -136,7 +137,8 @@ internal object RaceNetwork {
         registrar.playToServer(CreateRacePayload.TYPE, CreateRacePayload.CODEC) { payload, context ->
             (context.player() as? ServerPlayer)?.let { player -> mutate(player) {
                 val appearance = payload.appearance
-                appearance.flag()?.let { data -> SpaceRaces.data(player.serverLevel()).create(player.uuid, player.gameProfile.name, appearance.name, appearance.color, data) } != null
+                appearance.flag()?.let { data -> SpaceRaces.data(player.serverLevel()).create(player.uuid, player.gameProfile.name, appearance.name,
+                    appearance.color, data) } != null
             } }
         }
         registrar.playToServer(EditRacePayload.TYPE, EditRacePayload.CODEC) { payload, context ->

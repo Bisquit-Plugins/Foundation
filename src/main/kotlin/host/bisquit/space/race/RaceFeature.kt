@@ -10,7 +10,6 @@ import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.RegisterCommandsEvent
 
-/** The space race: teams, flag designs and the team screens. */
 object RaceFeature : Feature {
     override fun register(modBus: IEventBus) {
         modBus.addListener(RaceNetwork::register)

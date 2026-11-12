@@ -2,9 +2,12 @@ package host.bisquit.space.race.test
 
 import com.mojang.authlib.GameProfile
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.test.AdminGameTests
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.gadget.FlagDesign
 import host.bisquit.space.gadget.FlagDesigns
+import host.bisquit.space.machine.test.MachineGameTests
+import host.bisquit.space.race.LeaveRacePayload
 import host.bisquit.space.race.RaceAppearance
 import host.bisquit.space.race.RaceColor
 import host.bisquit.space.race.RaceData
@@ -27,13 +30,13 @@ object RaceGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun repeatedRaceMutationsAreIgnored(helper: GameTestHelper) {
-        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val player = AdminGameTests.mockPlayer(helper)
         val data = SpaceRaces.data(helper.level)
         val first = data.personal(player.uuid, player.gameProfile.name)
-        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, host.bisquit.space.race.LeaveRacePayload)
+        MachineGameTests.deliverPacket(player, LeaveRacePayload)
         val after = requireNotNull(data.teamOf(player.uuid))
         helper.assertTrue(after.id != first.id, "One valid leave must still create the personal team")
-        repeat(20) { host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player, host.bisquit.space.race.LeaveRacePayload) }
+        repeat(20) { MachineGameTests.deliverPacket(player, LeaveRacePayload) }
         helper.assertTrue(data.teamOf(player.uuid) == after, "Repeated leaves must not allocate teams or trigger broadcasts")
         helper.succeed()
     }
@@ -53,7 +56,8 @@ object RaceGameTests {
         val restored = RaceData.load(data.save(CompoundTag(), helper.level.registryAccess()), helper.level.registryAccess())
         helper.assertTrue(restored.hasSeenWelcome(member) && !restored.hasSeenWelcome(owner), "The welcome popup is remembered per player")
         helper.assertTrue(restored.takeSchematics(member) == setOf(page), "An offline teammate receives the saved schematic")
-        helper.assertTrue(restored.takeSchematics(member).isEmpty() && restored.takeSchematics(owner).isEmpty(), "Shared pages are delivered once and not queued for their discoverer")
+        helper.assertTrue(restored.takeSchematics(member).isEmpty() && restored.takeSchematics(owner).isEmpty(),
+            "Shared pages are delivered once and not queued for their discoverer")
         helper.succeed()
     }
 
@@ -107,7 +111,8 @@ object RaceGameTests {
         helper.assertFalse(data.remove(owner, team.id, owner), "Removing cannot evict the owner")
         helper.assertTrue(data.edit(owner, team.id, "Explorers", color, flag), "Owners can edit")
         helper.assertTrue(data.remove(owner, team.id, member), "Owners can remove members")
-        helper.assertTrue(data.teamOf(member)?.name == RaceTeam.DEFAULT_NAME && data.teamOf(member)?.owner == member, "A removed player receives a default personal team")
+        helper.assertTrue(data.teamOf(member)?.name == RaceTeam.DEFAULT_NAME && data.teamOf(member)?.owner == member,
+            "A removed player receives a default personal team")
         helper.succeed()
     }
 
@@ -121,7 +126,8 @@ object RaceGameTests {
         data.invite(owner, team.id, member)
         data.accept(member, "Member", team.id)
         helper.assertTrue(data.leave(owner), "An owner can leave")
-        helper.assertTrue(data.team(team.id)?.owner == member && data.teamOf(owner)?.id != team.id, "Leaving transfers ownership without deleting other members")
+        helper.assertTrue(data.team(team.id)?.owner == member && data.teamOf(owner)?.id != team.id,
+            "Leaving transfers ownership without deleting other members")
         helper.assertTrue(data.teamOf(owner)?.members?.keys == setOf(owner), "Leaving creates a solo team")
         helper.succeed()
     }
@@ -167,7 +173,8 @@ object RaceGameTests {
         val fresh = restored.personal(UUID.randomUUID(), "Next")
         helper.assertTrue(fresh.id > team.id, "Team ids are not reused after loading")
         val public = requireNotNull(RaceTeam.load(team.save(false)))
-        helper.assertTrue(public.flag == flag && public.members.isEmpty() && public.reached.isEmpty(), "Public sync includes the flag without private membership or progression")
+        helper.assertTrue(public.flag == flag && public.members.isEmpty() && public.reached.isEmpty(),
+            "Public sync includes the flag without private membership or progression")
         helper.assertTrue(public.ownerName == "Owner" && public.memberCount == 1, "Join previews retain owner and member count")
         helper.succeed()
     }
@@ -203,7 +210,8 @@ object RaceGameTests {
         helper.assertTrue(first != null, "A dimension arrival must record the body")
         data.tick(setOf(player.uuid))
         SpaceRaces.changedDimension(PlayerEvent.PlayerChangedDimensionEvent(player, helper.level.dimension(), dimension))
-        helper.assertTrue(data.team(team.id)?.reached?.get(CelestialBodies.MOON.location()) == first, "A second arrival must preserve the original elapsed time")
+        helper.assertTrue(data.team(team.id)?.reached?.get(CelestialBodies.MOON.location()) == first,
+            "A second arrival must preserve the original elapsed time")
         helper.succeed()
     }
 
