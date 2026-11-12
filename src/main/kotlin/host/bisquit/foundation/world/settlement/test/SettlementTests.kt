@@ -238,6 +238,24 @@ object SettlementTests {
 
     private fun signature(pieces: List<SettlementPiece>) = pieces.map { listOf(it.kind, it.boundingBox.toString(), it.direction.toString(),
         it.data.details.toString()) }
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun villageLampTorchesHangOnTheLampInEveryDirection(helper: GameTestHelper) {
+        val torch = settlementBlock("glowstone_wall_torch")
+        listOf(Direction.NORTH to BlockPos(4, 2, 4), Direction.EAST to BlockPos(11, 2, 4), Direction.SOUTH to BlockPos(4, 2, 11),
+            Direction.WEST to BlockPos(11, 2, 11)).forEach { (direction, at) ->
+            val origin = helper.absolutePos(at)
+            val lamp = VillageTorch(PieceData(BoundingBox.orientBox(origin.x, origin.y, origin.z, 0, 0, 0, 3, 4, 2, direction), direction))
+            lamp.grounded = true
+            lamp.build(placement(helper, lamp))
+        }
+        val torches = BlockPos.betweenClosed(helper.absolutePos(BlockPos(0, 2, 0)), helper.absolutePos(BlockPos(15, 6, 15)))
+            .filter { helper.level.getBlockState(it).`is`(torch) }.map { it.immutable() }
+        helper.assertTrue(torches.size == 16, "Every lamp must have four torches, found ${torches.size}")
+        torches.forEach { helper.assertTrue(helper.level.getBlockState(it).canSurvive(helper.level, it), "The torch at $it must hang on its lamp") }
+        helper.succeed()
+    }
+
     private fun placement(helper: GameTestHelper, piece: SettlementPiece): Placement {
         val min = helper.absolutePos(BlockPos.ZERO)
         return Placement(helper.level, RandomSource.create(1234), BoundingBox(min.x, helper.level.minBuildHeight, min.z, min.x + 15,

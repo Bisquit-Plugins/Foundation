@@ -301,4 +301,46 @@ object FluidGameTests {
             pool.forEach { helper.assertBlockNotPresent(oil, it) }
         }.thenSucceed()
     }
+
+    @GameTest(template = "empty", timeoutTicks = 1200)
+    @JvmStatic
+    fun burningOilStreamBurnsUpItsCoveredSourceButNotTheOilBelow(helper: GameTestHelper) {
+        val oil = requireNotNull(SpaceFluids.OIL.block).get()
+        for (x in 3..13) for (z in 6..8) {
+            helper.setBlock(x, 1, z, Blocks.STONE)
+            if (z != 7) helper.setBlock(x, 2, z, Blocks.STONE)
+        }
+        val source = BlockPos(4, 2, 7)
+        val below = source.below()
+        helper.setBlock(3, 2, 7, Blocks.STONE)
+        helper.setBlock(source.above(), Blocks.STONE)
+        helper.setBlock(below.below(), Blocks.STONE)
+        helper.setBlock(below, oil)
+        helper.setBlock(source, oil)
+        val stream = BlockPos(7, 2, 7)
+        helper.startSequence().thenWaitUntil {
+            helper.assertBlockPresent(oil, stream)
+        }.thenExecute {
+            helper.setBlock(stream.above(), Blocks.FIRE)
+        }.thenWaitUntil {
+            helper.assertBlockNotPresent(oil, source)
+            helper.assertBlockNotPresent(oil, stream)
+            helper.assertBlockPresent(oil, below)
+        }.thenSucceed()
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    @JvmStatic
+    fun oilStreamFlowsOnThroughFireAndItsOwnFlames(helper: GameTestHelper) {
+        val oil = requireNotNull(SpaceFluids.OIL.block).get()
+        for (x in 3..13) for (z in 6..8) {
+            helper.setBlock(x, 1, z, Blocks.STONE)
+            if (z != 7) helper.setBlock(x, 2, z, Blocks.STONE)
+        }
+        helper.setBlock(3, 2, 7, Blocks.STONE)
+        helper.setBlock(4, 3, 7, Blocks.STONE)
+        helper.setBlock(6, 2, 7, Blocks.FIRE)
+        helper.setBlock(4, 2, 7, oil)
+        helper.succeedWhen { helper.assertBlockPresent(oil, BlockPos(10, 2, 7)) }
+    }
 }

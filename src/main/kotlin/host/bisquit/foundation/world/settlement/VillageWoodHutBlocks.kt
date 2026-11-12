@@ -1,5 +1,6 @@
 package host.bisquit.foundation.world.settlement
 
+import net.minecraft.core.Direction
 import net.minecraft.world.level.block.Blocks
 
 internal fun Placement.buildWoodHut() {
@@ -102,10 +103,10 @@ internal fun Placement.buildWoodHut() {
     points(state("tin_decoration_block_2"), 9, 4, 15, 10, 4, 15, 11, 4, 15, 12, 4, 14, 13, 4, 13, 14, 4, 12, 15, 4, 11, 15, 4, 10, 15, 4, 9, 15, 4, 8, 15,
         4, 7, 15, 4, 6, 15, 4, 5, 14, 4, 4, 13, 4, 3, 12, 4, 2, 11, 4, 1, 10, 4, 1, 9, 4, 1, 8, 4, 1)
     points(state("tin_decoration_block_2"), 7, 4, 1, 6, 4, 1, 5, 4, 1)
-    points(glowstoneTorch(direction), 8, 4, 2)
-    points(glowstoneTorch(direction.counterClockWise), 14, 4, 8)
-    points(glowstoneTorch(direction.opposite), 8, 4, 14)
-    points(glowstoneTorch(direction.clockWise), 2, 4, 8)
+    points(glowstoneTorch(Direction.SOUTH), 8, 4, 2)
+    points(glowstoneTorch(Direction.WEST), 14, 4, 8)
+    points(glowstoneTorch(Direction.NORTH), 8, 4, 14)
+    points(glowstoneTorch(Direction.EAST), 2, 4, 8)
     points(state("tin_decoration_block_2"), 5, 5, 2, 4, 5, 2, 3, 5, 3, 2, 5, 4, 2, 5, 5, 1, 5, 6, 1, 5, 7, 1, 5, 8, 1, 5, 9, 1, 5, 10, 2, 5, 11, 2, 5, 12,
         3, 5, 13, 4, 5, 14, 5, 5, 14, 6, 5, 15, 7, 5, 15, 8, 5, 15, 9, 5, 15, 10, 5, 15)
     points(state("tin_decoration_block_2"), 11, 5, 14, 12, 5, 14, 13, 5, 13, 14, 5, 12, 14, 5, 11, 15, 5, 10, 15, 5, 9, 15, 5, 8, 15, 5, 7, 15, 5, 6, 14,

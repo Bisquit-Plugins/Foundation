@@ -125,29 +125,57 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
         }
     }
 
-    /** Sets unburnt oil alight: it spreads through the oil it touches within [SPREAD_TICKS] and burns away 30 seconds later. */
+    /**
+     * Sets unburnt oil open to the air on its top or a side alight: the fire spreads over the open oil it touches within
+     * [SPREAD_TICKS], and 30 seconds later the burning oil's source is gone, while oil enclosed by oil and blocks is left.
+     */
     private fun ignite(level: Level, pos: BlockPos, state: BlockState) {
         if (level.isClientSide || entry.effect != FluidEffect.OIL || state.getValue(BURN) != 0) return
+        if (EXPOSED.none { level.getBlockState(pos.relative(it)).let { side -> side.isAir || side.block is BaseFireBlock } }) return
         level.setBlock(pos, state.setValue(BURN, 1), 2)
         level.scheduleTick(pos, this, SPREAD_TICKS)
     }
 
-    /** Each [BURN] stage but the last spreads the fire to the oil around and keeps a fire on top; the last leaves nothing behind. */
+    /**
+     * Each [BURN] stage but the last spreads the fire to the oil around and keeps fire on its open top and sides. The last removes the source of
+     * the burning oil: the block itself, or the source upstream when it is flowing oil, so that a stream burns up a source it
+     * leaves covered; oil that still flows here then burns on toward the next source.
+     */
     private fun burn(state: BlockState, level: ServerLevel, pos: BlockPos) {
         val stage = state.getValue(BURN)
         if (stage == 0) return
         if (stage == BURN.possibleValues.max()) {
-            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3)
+            level.setBlock(upstreamSource(level, pos) ?: pos, Blocks.AIR.defaultBlockState(), 3)
+            val remaining = level.getBlockState(pos)
+            if (remaining.block == this) {
+                level.setBlock(pos, remaining.setValue(BURN, 1), 2)
+                level.scheduleTick(pos, this, SPREAD_TICKS)
+            }
             return
         }
         for (direction in Direction.entries) {
             val next = pos.relative(direction)
             ignite(level, next, level.getBlockState(next).takeIf { it.block == this } ?: continue)
         }
-        val above = pos.above()
-        if (level.isEmptyBlock(above)) level.setBlock(above, BaseFireBlock.getState(level, above), 11)
+        for (direction in EXPOSED) {
+            val open = pos.relative(direction)
+            if (level.isEmptyBlock(open)) level.setBlock(open, BaseFireBlock.getState(level, open), 11)
+        }
         level.setBlock(pos, state.setValue(BURN, stage + 1), 2)
         level.scheduleTick(pos, this, STAGE_TICKS)
+    }
+
+    /** The source feeding the oil at [pos], followed up falling oil and toward fuller neighbors, or null if none is in reach. */
+    private fun upstreamSource(level: Level, pos: BlockPos): BlockPos? {
+        var current = pos
+        repeat(64) {
+            val fluid = level.getFluidState(current)
+            if (fluid.isSource) return current
+            current = if (level.getBlockState(current.above()).block == this) current.above()
+            else Direction.Plane.HORIZONTAL.map(current::relative).filter { level.getBlockState(it).block == this }
+                .maxByOrNull { level.getFluidState(it).amount }?.takeIf { level.getFluidState(it).amount > fluid.amount } ?: return null
+        }
+        return null
     }
 
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
@@ -167,6 +195,9 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
         /** How far burning oil is through its 30 seconds: 0 unburnt, then one stage per [STAGE_TICKS] after the first [SPREAD_TICKS]. */
         val BURN: IntegerProperty = IntegerProperty.create("burn", 0, 6)
         const val SPREAD_TICKS = 5
+
+        /** The faces of burning oil that carry fire: all but the bottom. */
+        val EXPOSED = Direction.entries - Direction.DOWN
         const val STAGE_TICKS = (600 - SPREAD_TICKS) / 5
     }
 }

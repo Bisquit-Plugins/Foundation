@@ -71,12 +71,12 @@ internal class VillageTorch(data: PieceData) : SettlementPiece("moon_torch", dat
             air(0, 0, 0, 2, 3, 1)
             fill(1, 0, 0, 1, 2, 0, Blocks.DARK_OAK_FENCE.defaultBlockState())
             put(Blocks.BLACK_WOOL.defaultBlockState(), 1, 3, 0)
-            val flag = direction == Direction.EAST || direction == Direction.NORTH
-            put(glowstoneTorch(direction.clockWise), if (flag) 2 else 0, 3, 0)
-            put(glowstoneTorch(direction), 1, 3, 1)
-            put(glowstoneTorch(direction.counterClockWise), if (flag) 0 else 2, 3, 0)
-            put(glowstoneTorch(direction.opposite), 1, 3, -1)
+            put(glowstoneTorch(Direction.EAST), 2, 3, 0)
+            put(glowstoneTorch(Direction.SOUTH), 1, 3, 1)
+            put(glowstoneTorch(Direction.WEST), 0, 3, 0)
+            put(glowstoneTorch(Direction.NORTH), 1, 3, -1)
         }
     }
 }
+/** A torch facing [direction] in a piece's own layout, which placing turns with the piece, as it does every block state. */
 internal fun glowstoneTorch(direction: Direction) = state("glowstone_wall_torch").setValue(BlockStateProperties.HORIZONTAL_FACING, direction)
