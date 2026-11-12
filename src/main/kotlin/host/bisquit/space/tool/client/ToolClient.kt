@@ -15,29 +15,37 @@ import host.bisquit.space.tool.SensorGlassesItem
 import host.bisquit.space.tool.ToolFeature
 import host.bisquit.space.tool.dungeonDirection
 import host.bisquit.space.tool.soundVolume
+import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.resources.sounds.SoundInstance
 import net.minecraft.client.resources.sounds.TickableSoundInstance
 import net.minecraft.core.BlockPos
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.sounds.Music
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.EquipmentSlot
+import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.client.event.SelectMusicEvent
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent
+import net.neoforged.neoforge.client.settings.KeyConflictContext
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
+import com.mojang.blaze3d.platform.InputConstants
+import org.lwjgl.glfw.GLFW
 
 internal object ToolClient {
     private val ores = mutableListOf<BlockPos>()
@@ -47,19 +55,20 @@ internal object ToolClient {
     internal val finderFrame get() = ((compassAngle / (Math.PI * 2) + 1.5) * 32).toInt().mod(32)
     private var tick = 0
     internal val prints = mutableMapOf<Long, List<Footprint>>()
-    private var dimension: net.minecraft.resources.ResourceLocation? = null
-    private val sensorKey = net.minecraft.client.KeyMapping(
-        "key.bisquitspace.sensor_toggle", net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME,
-        com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_K, "key.categories.bisquitspace",
+    private var dimension: ResourceLocation? = null
+    private val sensorKey = KeyMapping(
+        "key.bisquitspace.sensor_toggle", KeyConflictContext.IN_GAME,
+        InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.bisquitspace",
     )
     private var advancedSensor = false
     private val hud = BisquitSpace.id("textures/gui/hud.png")
     private val indicator = BisquitSpace.id("textures/gui/indicator.png")
 
     fun register(modBus: IEventBus) {
-        modBus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(BisquitSpace.id("handheld_tools")) { graphics, delta -> renderHud(graphics, delta.getGameTimeDeltaPartialTick(false)) } }
+        modBus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(BisquitSpace.id("handheld_tools")) { graphics,
+            delta -> renderHud(graphics, delta.getGameTimeDeltaPartialTick(false)) } }
         modBus.addListener(::sensorLayers)
-        modBus.addListener { event: net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent -> event.register(sensorKey) }
+        modBus.addListener { event: RegisterKeyMappingsEvent -> event.register(sensorKey) }
         modBus.addListener(::finderModel)
         modBus.addListener(::finderRenderer)
         NeoForge.EVENT_BUS.addListener(::selectMusic)
@@ -71,7 +80,7 @@ internal object ToolClient {
             if (ToolClientConfig.newMenu.get() && event.newScreen is TitleScreen && event.newScreen !is GalaxyMainMenu) event.newScreen = GalaxyMainMenu()
         }
         NeoForge.EVENT_BUS.addListener { event: PlayerInteractEvent.RightClickItem ->
-            if (event.level.isClientSide && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(event.itemStack.item) == BisquitSpace.id("guide_book")) {
+            if (event.level.isClientSide && BuiltInRegistries.ITEM.getKey(event.itemStack.item) == BisquitSpace.id("guide_book")) {
                 Minecraft.getInstance().setScreen(GuideBookScreen())
                 event.cancellationResult = InteractionResult.SUCCESS
                 event.isCanceled = true
@@ -118,7 +127,7 @@ internal object ToolClient {
         val positional = sound.attenuation != SoundInstance.Attenuation.NONE && !sound.isRelative && sound.source != SoundSource.MUSIC
         if (!positional) return
         val module = !gearOf(player)[GearSlot.FREQUENCY_MODULE].isEmpty
-        val bothInAir = Breathability.isBreathable(level, player.eyePosition) && Breathability.isBreathable(level, net.minecraft.world.phys.Vec3(sound.x, sound.y, sound.z))
+        val bothInAir = Breathability.isBreathable(level, player.eyePosition) && Breathability.isBreathable(level, Vec3(sound.x, sound.y, sound.z))
         val factor = soundVolume(1f, atmosphere.soundVolume, module, positional, bothInAir)
         if (factor == 1f) return
         event.sound = if (sound is TickableSoundInstance) ReducedTickableSound(sound, factor) else ReducedSound(sound, factor)
@@ -154,6 +163,7 @@ internal object ToolClient {
         compassAngle += compassVelocity
     }
 
+    /** The visor swells at the original per-frame rate, taken as 60 frames a second. */
     private fun renderHud(graphics: GuiGraphics, partialTick: Float) {
         val minecraft = Minecraft.getInstance()
         val player = minecraft.player ?: return
@@ -161,13 +171,13 @@ internal object ToolClient {
         val width = graphics.guiWidth()
         val height = graphics.guiHeight()
         if (player.getItemBySlot(EquipmentSlot.HEAD).item is SensorGlassesItem) {
-            // The visor slowly swells and shrinks; 1.12 stepped it once per frame, taken here as 60 frames a second.
             val swell = sin((player.tickCount + partialTick) * 3f / 80f) * 0.1f + 0.1f
             graphics.blit(hud, (width / 2 - height - swell * 80).toInt(), (-swell * 40).toInt(), (height * 2 + swell * 160).toInt(),
                 (height + swell * 80).toInt(), 0f, 0f, 256, 256, 256, 256)
             if (ores.isNotEmpty()) {
                 val mode = Component.translatable(if (advancedSensor) "gui.bisquitspace.sensor.advanced_on" else "gui.bisquitspace.sensor.advanced_off")
-                graphics.drawString(minecraft.font, Component.translatable("gui.bisquitspace.sensor.advanced").append(": ").append(mode), width / 2 - 50, 4, 0x03b88f, false)
+                graphics.drawString(minecraft.font, Component.translatable("gui.bisquitspace.sensor.advanced").append(": ").append(mode),
+                    width / 2 - 50, 4, 0x03b88f, false)
             }
             for (pos in ores) {
                 val delta = pos.center.subtract(player.position())

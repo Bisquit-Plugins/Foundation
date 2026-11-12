@@ -48,7 +48,8 @@ internal class ChecklistScreen(initial: ChecklistState) : Screen(Component.trans
                 }
                 override fun renderWidget(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
                     val selected = row.key in checked
-                    graphics.blit(texture, x, y - if (selected) 7 else 0, (194 + if (isHoveredOrFocused) 12 else 0).toFloat(), if (selected) 9f else 0f, if (selected) 12 else 9, if (selected) 16 else 9, 256, 256)
+                    graphics.blit(texture, x, y - if (selected) 7 else 0, (194 + if (isHoveredOrFocused) 12 else 0).toFloat(),
+                        if (selected) 9f else 0f, if (selected) 12 else 9, if (selected) 16 else 9, 256, 256)
                     graphics.drawWordWrap(font, message, x + 12, y, 100, 0x050505)
                 }
                 override fun updateWidgetNarration(output: NarrationElementOutput) { defaultButtonNarrationText(output) }
@@ -63,7 +64,8 @@ internal class ChecklistScreen(initial: ChecklistState) : Screen(Component.trans
         graphics.blit(texture, (width - 192) / 2, 2, 0f, 0f, 192, 192, 256, 256)
     }
 
-    private inner class PageArrow(x: Int, private val forward: Boolean, private val action: () -> Unit) : AbstractButton(x, 156, 23, 13, Component.literal(if (forward) ">" else "<")) {
+    private inner class PageArrow(x: Int, private val forward: Boolean, private val action: () -> Unit) : AbstractButton(x, 156, 23, 13,
+        Component.literal(if (forward) ">" else "<")) {
         override fun onPress() = action()
         override fun renderWidget(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
             graphics.blit(texture, x, y, if (isHoveredOrFocused) 23f else 0f, if (forward) 192f else 205f, 23, 13, 256, 256)

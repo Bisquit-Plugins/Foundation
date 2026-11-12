@@ -1,6 +1,7 @@
 package host.bisquit.space.tool.client
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.CelestialBody
 import host.bisquit.space.space.celestialBodies
 import host.bisquit.space.space.childrenOf
@@ -32,7 +33,7 @@ internal class GuideBookScreen : Screen(Component.translatable("item.bisquitspac
 
     private fun title(page: GuidePage): Component = when {
         page.item != null -> BuiltInRegistries.ITEM.get(BisquitSpace.id(page.item)).description
-        page.system != null -> ResourceKey.create(host.bisquit.space.space.CelestialBodies.REGISTRY, BisquitSpace.id(page.system)).displayName
+        page.system != null -> ResourceKey.create(CelestialBodies.REGISTRY, BisquitSpace.id(page.system)).displayName
         else -> Component.translatableWithFallback("tool.bisquitspace.${page.title}", page.id.replace('_', ' '))
     }
 
@@ -72,7 +73,7 @@ internal class GuideBookScreen : Screen(Component.translatable("item.bisquitspac
         } else if (page.system != null) {
             val level = minecraft?.level ?: return
             val registry = level.registryAccess().celestialBodies
-            val systemKey = ResourceKey.create(host.bisquit.space.space.CelestialBodies.REGISTRY, BisquitSpace.id(page.system))
+            val systemKey = ResourceKey.create(CelestialBodies.REGISTRY, BisquitSpace.id(page.system))
             val root = body ?: systemKey
             val children = registry.childrenOf(root).flatMap { if (it.value().kind == CelestialBody.Kind.STAR) registry.childrenOf(it.key()) else listOf(it) }
             maxScroll = max(0, children.size - 7)
@@ -131,7 +132,8 @@ internal class GuideBookScreen : Screen(Component.translatable("item.bisquitspac
         val visible = (220 - textY) / (font.lineHeight + 2)
         maxScroll = max(0, lines.size - visible)
         scroll = scroll.coerceIn(0, maxScroll)
-        lines.drop(scroll).take(visible).forEachIndexed { index, line -> graphics.drawString(font, line, textX, textY + index * (font.lineHeight + 2), -1, false) }
+        lines.drop(scroll).take(visible).forEachIndexed { index, line -> graphics.drawString(font, line, textX, textY + index * (font.lineHeight + 2),
+            -1, false) }
         val level = minecraft?.level ?: return
         val itemId = page.item ?: return
         val item = BuiltInRegistries.ITEM.get(BisquitSpace.id(itemId))
@@ -153,7 +155,8 @@ internal class GuideBookScreen : Screen(Component.translatable("item.bisquitspac
 
     private fun renderBody(graphics: GuiGraphics, page: GuidePage) {
         val registry = minecraft?.level?.registryAccess()?.celestialBodies ?: return
-        val selected = body ?: registry.childrenOf(ResourceKey.create(host.bisquit.space.space.CelestialBodies.REGISTRY, BisquitSpace.id(page.system ?: return))).firstOrNull()?.key() ?: return
+        val selected = body ?: registry.childrenOf(ResourceKey.create(CelestialBodies.REGISTRY, BisquitSpace.id(page.system
+            ?: return))).firstOrNull()?.key() ?: return
         val value = registry.get(selected) ?: return
         value.icon?.let { graphics.blit(it, 250, 50, 70, 70, 0f, 0f, 16, 16, 16, 16) }
         graphics.drawCenteredString(font, selected.displayName, 290, 126, -1)
@@ -162,7 +165,8 @@ internal class GuideBookScreen : Screen(Component.translatable("item.bisquitspac
         val description = legacyText(if (value.kind == CelestialBody.Kind.STAR) "book.page.star.$oldId.desc" else "book.page.solarsystem.$prefix.$oldId")
         graphics.drawWordWrap(font, Component.literal(description), 215, 145, 180, -1)
         val resources = guideResources[oldId].orEmpty()
-        resources.forEachIndexed { index, id -> graphics.renderItem(ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id))), 215 + index % 9 * 20, 190 + index / 9 * 20) }
+        resources.forEachIndexed { index, id -> graphics.renderItem(ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id))), 215 + index % 9 * 20,
+            190 + index / 9 * 20) }
     }
 
     override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int) = super.mouseClicked((mouseX - left) / scale, (mouseY - top) / scale, button)
@@ -176,15 +180,18 @@ internal class GuideBookScreen : Screen(Component.translatable("item.bisquitspac
     private fun legacyText(key: String): String {
         val translated = "tool.bisquitspace.$key"
         if (!I18n.exists(translated)) return ""
-        return I18n.get(translated).replace("!n", "\n").replace("!c_o", "§6").replace("!c_w", "§f").replace("!c_r", "§c").replace("!c_y", "§e").replace("!c_g", "§a")
+        return I18n.get(translated).replace("!n", "\n").replace("!c_o", "§6").replace("!c_w", "§f").replace("!c_r", "§c").replace("!c_y",
+            "§e").replace("!c_g", "§a")
     }
 }
 
 private val guideResources = mapOf(
     "mercury" to listOf("mercury_nickel_ore", "mercury_iron_ore", "mercury_magnesium_ore"),
-    "venus" to listOf("venus_aluminum_ore", "venus_copper_ore", "venus_galena_ore", "venus_quartz_ore", "venus_silicon_ore", "venus_tin_ore", "venus_solar_ore"),
+    "venus" to listOf("venus_aluminum_ore", "venus_copper_ore", "venus_galena_ore", "venus_quartz_ore", "venus_silicon_ore", "venus_tin_ore",
+        "venus_solar_ore"),
     "moon" to listOf("moon_copper_ore", "moon_tin_ore", "moon_cheese_ore", "moon_sapphire_ore"),
-    "mars" to listOf("mars_copper_ore", "mars_tin_ore", "mars_desh_ore", "mars_iron_ore", "mars_diamond_ore", "mars_gold_ore", "mars_coal_ore", "mars_redstone_ore", "mars_silicon_ore", "mars_aluminum_ore"),
+    "mars" to listOf("mars_copper_ore", "mars_tin_ore", "mars_desh_ore", "mars_iron_ore", "mars_diamond_ore", "mars_gold_ore", "mars_coal_ore",
+        "mars_redstone_ore", "mars_silicon_ore", "mars_aluminum_ore"),
     "ceres" to listOf("ceres_dolomite_ore", "ceres_meteoriciron_ore"),
     "asteroids" to listOf("asteroid_aluminum_ore", "asteroid_ilmenite_ore", "asteroid_iron_ore", "silicon_ore", "meteoric_iron_block"),
     "io" to listOf("io_copper_ore", "io_sulfur_ore", "io_volcanic_ore"),
@@ -194,5 +201,6 @@ private val guideResources = mapOf(
     "titan" to listOf("methane_canister"),
     "miranda" to listOf("miranda_iron_ore", "miranda_dolomite_ore"),
     "kuiper_belt" to listOf("cobalt_ore", "nickel_ore", "uranium_ore"),
-    "proxima_b" to listOf("proxima_b_gold_ore", "proxima_b_tin_ore", "proxima_b_copper_ore", "proxima_b_coal_ore", "proxima_b_silicon_ore", "proxima_b_diamond_ore"),
+    "proxima_b" to listOf("proxima_b_gold_ore", "proxima_b_tin_ore", "proxima_b_copper_ore", "proxima_b_coal_ore", "proxima_b_silicon_ore",
+        "proxima_b_diamond_ore"),
 )
