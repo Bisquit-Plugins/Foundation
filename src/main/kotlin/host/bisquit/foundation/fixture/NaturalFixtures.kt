@@ -115,9 +115,15 @@ class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureE
     companion object { const val MAX_HEAT = 5000 }
 }
 
+/**
+ * Asteroid ice, melting in light like vanilla ice, but not within two blocks of bright air, as far as its light is bright
+ * enough to melt ice: the asteroid fields lay bright air against every west-facing asteroid surface.
+ */
 class DenseIceBlock(properties: Properties) : HalfTransparentBlock(properties.randomTicks()) {
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
-        if (level.getBrightness(LightLayer.BLOCK, pos) > 13 - state.getLightBlock(level, pos)) melt(level, pos)
+        if (level.getBrightness(LightLayer.BLOCK, pos) <= 13 - state.getLightBlock(level, pos)) return
+        val brightAir = BuiltInRegistries.BLOCK.get(Foundation.id("bright_air"))
+        if (BlockPos.withinManhattan(pos, 2, 2, 2).none { level.getBlockState(it).`is`(brightAir) }) melt(level, pos)
     }
 
     override fun playerDestroy(level: Level, player: Player, pos: BlockPos, state: BlockState, entity: BlockEntity?, tool: ItemStack) {

@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Explosion
 import net.minecraft.world.level.GameType
+import net.minecraft.world.level.LightLayer
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.AABB
@@ -350,6 +351,22 @@ object FixtureGameTests {
             state.randomTick(helper.level, helper.absolutePos(pos), helper.level.random)
             helper.assertTrue(helper.getBlockState(pos).`is`(Blocks.WATER),
                 "Lit dense ice in the Overworld must melt into water, rather than evaporating as it does in space")
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun denseIceKeepsInTheLightOfAsteroidBrightAir(helper: GameTestHelper) {
+        val pos = BlockPos(5, 3, 5)
+        helper.setBlock(pos, block("dense_ice"))
+        helper.setBlock(pos.east(), block("dense_ice"))
+        helper.setBlock(pos.west(), block("bright_air"))
+        helper.succeedWhen {
+            helper.assertTrue(helper.level.getBrightness(LightLayer.BLOCK, helper.absolutePos(pos.east())) >= 13, "The far ice must be lit enough to melt")
+            listOf(pos, pos.east()).forEach {
+                helper.getBlockState(it).randomTick(helper.level, helper.absolutePos(it), helper.level.random)
+                helper.assertBlockPresent(block("dense_ice"), it)
+            }
         }
     }
 
