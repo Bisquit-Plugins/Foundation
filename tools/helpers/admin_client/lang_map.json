@@ -1,0 +1,18 @@
+{
+  "gc.configgui.more_stars": "config.bisquitspace.client.moreStars",
+  "gc.configgui.more_stars.tooltip": "config.bisquitspace.client.moreStars.tooltip",
+  "gc.configgui.disable_vehicle_camera_changes": "config.bisquitspace.client.disableVehicleCameraChanges",
+  "gc.configgui.disable_vehicle_camera_changes.tooltip": "config.bisquitspace.client.disableVehicleCameraChanges.tooltip",
+  "gc.configgui.disable_ambient_lightning": "config.bisquitspace.client.disableAmbientLightning",
+  "gc.configgui.disable_ambient_lightning.tooltip": "config.bisquitspace.client.disableAmbientLightning.tooltip",
+  "gc.configgui.enableMethaneParticle": "config.bisquitspace.client.enableMethaneParticle",
+  "gc.configgui.enableMethaneParticle.tooltip": "config.bisquitspace.client.enableMethaneParticle.tooltip",
+  "ac.configgui.renderBodyPosY": "config.bisquitspace.client.renderBodyPosY",
+  "ac.configgui.renderBodyPosY.tooltip": "config.bisquitspace.client.renderBodyPosY.tooltip",
+  "ac.configgui.enableRenderBody": "config.bisquitspace.client.enableRenderBody",
+  "ac.configgui.enableRenderBody.tooltip": "config.bisquitspace.client.enableRenderBody.tooltip",
+  "ac.configgui.enableRenderAtmosphere": "config.bisquitspace.client.enableRenderAtmosphere",
+  "ac.configgui.enableRenderAtmosphere.tooltip": "config.bisquitspace.client.enableRenderAtmosphere.tooltip",
+  "ac.configgui.enableColorStars": "config.bisquitspace.client.enableColorStars",
+  "ac.configgui.enableColorStars.tooltip": "config.bisquitspace.client.enableColorStars.tooltip"
+}

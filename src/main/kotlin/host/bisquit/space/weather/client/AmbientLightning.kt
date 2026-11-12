@@ -1,5 +1,6 @@
 package host.bisquit.space.weather.client
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.weather.weatherProfile
 import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
@@ -29,7 +30,8 @@ internal object AmbientLightning {
         val minecraft = Minecraft.getInstance()
         val level = minecraft.level
         val player = minecraft.player
-        if (level == null || player == null || minecraft.isPaused || weatherProfile(level)?.ambientLightning != true) return bolts.clear()
+        if (level == null || player == null || minecraft.isPaused || weatherProfile(level)?.ambientLightning != true ||
+            AdminConfig.disableAmbientLightning.get()) return bolts.clear()
         bolts.entries.removeIf { it.setValue(it.value - 1) <= 1 }
         if (player.random.nextInt(300 + (800f * level.getRainLevel(1f)).toInt()) == 0) strike(player.random.nextDouble() * Math.PI * 2)
     }
@@ -46,6 +48,7 @@ internal object AmbientLightning {
     }
 
     private fun render(event: RenderLevelStageEvent) {
+        if (AdminConfig.disableAmbientLightning.get()) return
         if (event.stage != RenderLevelStageEvent.Stage.AFTER_WEATHER || bolts.isEmpty()) return
         val minecraft = Minecraft.getInstance()
         val bolt = LightningBolt(EntityType.LIGHTNING_BOLT, minecraft.level ?: return)

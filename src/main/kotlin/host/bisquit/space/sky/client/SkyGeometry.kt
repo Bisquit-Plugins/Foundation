@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.Tesselator
 import com.mojang.blaze3d.vertex.VertexFormat
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.sky.SkyColor
 import net.minecraft.client.renderer.GameRenderer
 import net.minecraft.resources.ResourceLocation
@@ -52,6 +53,7 @@ internal object SkyGeometry {
     }
 
     fun atmosphere(pose: PoseStack, size: Float, color: SkyColor) {
+        if (!AdminConfig.enableRenderAtmosphere.get()) return
         RenderSystem.enableBlend()
         RenderSystem.defaultBlendFunc()
         for (layer in 0..7) rectangle(pose.last().pose(), -size, -size, size, size, -75f - layer * 3.5f, color, .09f)

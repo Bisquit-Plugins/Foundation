@@ -2,6 +2,7 @@ package host.bisquit.space.rocket.client
 
 import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.rocket.IgniteRocketPayload
 import host.bisquit.space.rocket.OpenRocketInventoryPayload
 import host.bisquit.space.rocket.RocketData
@@ -52,7 +53,7 @@ internal object RocketClient {
         bus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(BisquitSpace.id("rocket"), RocketHud::render) }
         NeoForge.EVENT_BUS.addListener(::onTick)
         NeoForge.EVENT_BUS.addListener { event: CalculateDetachedCameraDistanceEvent ->
-            if (Minecraft.getInstance().player?.vehicle is RocketEntity) event.distance = 15f
+            if (!AdminConfig.disableVehicleCameraChanges.get() && Minecraft.getInstance().player?.vehicle is RocketEntity) event.distance = 15f
         }
     }
 
@@ -71,10 +72,12 @@ internal object RocketClient {
         val rocket = player.vehicle as? RocketEntity
         if (rocket != riding) {
             if (rocket != null) {
-                cameraBefore = client.options.cameraType
-                client.options.cameraType = CameraType.THIRD_PERSON_BACK
+                if (!AdminConfig.disableVehicleCameraChanges.get()) {
+                    cameraBefore = client.options.cameraType
+                    client.options.cameraType = CameraType.THIRD_PERSON_BACK
+                }
                 showControls()
-            } else client.options.cameraType = cameraBefore
+            } else if (!AdminConfig.disableVehicleCameraChanges.get()) client.options.cameraType = cameraBefore
             riding = rocket
         }
         val jumping = client.options.keyJump.isDown

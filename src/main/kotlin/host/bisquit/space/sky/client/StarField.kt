@@ -4,7 +4,10 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.Tesselator
 import com.mojang.blaze3d.vertex.VertexBuffer
 import com.mojang.blaze3d.vertex.VertexFormat
+import host.bisquit.space.admin.AdminConfig
+import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.GameRenderer
+import net.neoforged.fml.event.config.ModConfigEvent
 import org.joml.Matrix4f
 import java.util.Random
 import kotlin.math.PI
@@ -13,11 +16,26 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-/** Immutable star geometry shared by all effects; no world or texture state is retained. */
+/** Cached star geometry shared by all effects, rebuilt when client configuration changes. */
 internal object StarField {
     private val buffers = mutableMapOf<Int, VertexBuffer>()
+    private var moreStars = true
+
+    fun onConfigReload(event: ModConfigEvent.Reloading) {
+        if (event.config.spec === AdminConfig.CLIENT_SPEC) Minecraft.getInstance().execute(::clear)
+    }
+
+    private fun clear() {
+        buffers.values.forEach(VertexBuffer::close)
+        buffers.clear()
+    }
 
     fun draw(count: Int, matrix: Matrix4f, projection: Matrix4f) {
+        val configured = AdminConfig.moreStars.get()
+        if (moreStars != configured) {
+            clear()
+            moreStars = configured
+        }
         val shader = GameRenderer.getPositionShader() ?: return
         val buffer = buffers.getOrPut(count) { generate(count) }
         buffer.bind()
@@ -28,7 +46,12 @@ internal object StarField {
     private fun generate(count: Int): VertexBuffer {
         val random = Random(10842L)
         val vertices = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION)
-        repeat(count) {
+        val starCount = if (moreStars) count else when (count) {
+            1000 -> 500
+            35000 -> 6000
+            else -> 1200
+        }
+        repeat(starCount) {
             var x = (random.nextFloat() * 2f - 1f).toDouble()
             var y = (random.nextFloat() * 2f - 1f).toDouble()
             var z = (random.nextFloat() * 2f - 1f).toDouble()
@@ -39,9 +62,9 @@ internal object StarField {
                 x *= reciprocal
                 y *= reciprocal
                 z *= reciprocal
-                val centerX = x * (random.nextDouble() * 150.0 + 130.0)
-                val centerY = y * (random.nextDouble() * 150.0 + 130.0)
-                val centerZ = z * (random.nextDouble() * 150.0 + 130.0)
+                val centerX = x * (if (moreStars) random.nextDouble() * 150.0 + 130.0 else 100.0)
+                val centerY = y * (if (moreStars) random.nextDouble() * 150.0 + 130.0 else 100.0)
+                val centerZ = z * (if (moreStars) random.nextDouble() * 150.0 + 130.0 else 100.0)
                 val yaw = atan2(x, z)
                 val pitch = atan2(sqrt(x * x + z * z), y)
                 val roll = random.nextDouble() * PI * 2.0

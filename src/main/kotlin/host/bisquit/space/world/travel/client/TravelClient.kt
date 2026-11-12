@@ -1,6 +1,7 @@
 package host.bisquit.space.world.travel.client
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.core.registry.ModSounds
 import host.bisquit.space.world.travel.ArrivalVehicle
 import host.bisquit.space.world.travel.CargoHold
@@ -57,7 +58,7 @@ internal object TravelClient {
         bus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(BisquitSpace.id("lander"), LanderHud::render) }
         NeoForge.EVENT_BUS.addListener(::onTick)
         NeoForge.EVENT_BUS.addListener { event: CalculateDetachedCameraDistanceEvent ->
-            if (Minecraft.getInstance().player?.vehicle is ArrivalVehicle) event.distance = 15f
+            if (!AdminConfig.disableVehicleCameraChanges.get() && Minecraft.getInstance().player?.vehicle is ArrivalVehicle) event.distance = 15f
         }
     }
 
@@ -66,11 +67,13 @@ internal object TravelClient {
         val player = client.player ?: return
         val vehicle = player.vehicle as? ArrivalVehicle
         if (vehicle != riding) {
-            if (vehicle != null && riding == null && client.options.cameraType != CameraType.THIRD_PERSON_BACK) cameraBefore = client.options.cameraType
-            if (vehicle == null) client.options.cameraType = cameraBefore
+            if (!AdminConfig.disableVehicleCameraChanges.get()) {
+                if (vehicle != null && riding == null && client.options.cameraType != CameraType.THIRD_PERSON_BACK) cameraBefore = client.options.cameraType
+                if (vehicle == null) client.options.cameraType = cameraBefore
+            }
             riding = vehicle
         }
-        if (vehicle != null) client.options.cameraType = CameraType.THIRD_PERSON_BACK
+        if (vehicle != null && !AdminConfig.disableVehicleCameraChanges.get()) client.options.cameraType = CameraType.THIRD_PERSON_BACK
 
         val options = client.options
         val held = mapOf(

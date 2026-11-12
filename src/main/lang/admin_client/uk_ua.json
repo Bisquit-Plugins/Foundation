@@ -1,0 +1,5 @@
+{
+  "config.bisquitspace.client.disableAmbientLightning": "Відключити блискавки на Венері",
+  "config.bisquitspace.client.disableVehicleCameraChanges": "Відключити масштаб і вид від третьої особи в транспорті",
+  "config.bisquitspace.client.moreStars": "Показувати більше зірок"
+}

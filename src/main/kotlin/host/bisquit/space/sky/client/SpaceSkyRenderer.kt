@@ -8,6 +8,7 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.Tesselator
 import com.mojang.blaze3d.vertex.VertexFormat
 import com.mojang.math.Axis
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.sky.ImageLight
 import host.bisquit.space.sky.SkyColor
 import host.bisquit.space.sky.SkyData
@@ -64,7 +65,7 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
             sun(pose, state)
             if (profile.backgrounds) backgrounds(pose, state)
             special.draw(this, pose, state)
-            if (profile.planetBelow && camera.position.y >= 255.0) planetBelow(pose, state)
+            if (profile.planetBelow && camera.position.y >= AdminConfig.renderBodyPosY.get() && AdminConfig.enableRenderBody.get()) planetBelow(pose, state)
         } finally {
             RenderSystem.polygonMode(GL11.GL_FRONT_AND_BACK, GL11.GL_FILL)
             RenderSystem.lineWidth(1f)
@@ -88,12 +89,25 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
         if (venus) pose.mulPose(Axis.YP.rotationDegrees(-19f))
         RenderSystem.setShaderColor(if (venus) brightness else 1f, if (venus) brightness else 1f,
             if (venus) brightness else 1f, brightness.coerceIn(0f, 1f))
+        val colored = !venus && AdminConfig.enableColorStars.get()
+        if (colored) RenderSystem.setShaderColor(150f / 255f, 150f / 255f, 150f / 255f, brightness.coerceIn(0f, 1f))
         repeat(profile.stars.layers) { layer ->
             if (!venus) {
                 pose.mulPose(Axis.XP.rotationDegrees(-37f))
                 pose.mulPose(Axis.YP.rotationDegrees(-15f * layer))
             }
             StarField.draw(profile.stars.count, pose.last().pose(), projection)
+        }
+        if (colored) {
+            for ((color, count) in listOf(SkyColor(1f, 121f / 255f, 0f) to 2,
+                SkyColor(11f / 255f, 42f / 255f, 241f / 255f) to 1, SkyColor(54f / 255f, 199f / 255f, 254f / 255f) to 1)) {
+                repeat(count) { layer ->
+                    RenderSystem.setShaderColor(color.red, color.green, color.blue, brightness.coerceIn(0f, 1f))
+                    pose.mulPose(Axis.XP.rotationDegrees(-37f))
+                    pose.mulPose(Axis.YP.rotationDegrees(-15f * layer))
+                    StarField.draw(profile.stars.count, pose.last().pose(), projection)
+                }
+            }
         }
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
         pose.popPose()

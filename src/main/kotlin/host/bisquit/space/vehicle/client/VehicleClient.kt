@@ -1,5 +1,6 @@
 package host.bisquit.space.vehicle.client
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.vehicle.GroundVehicle
 import host.bisquit.space.vehicle.MarsRover
 import host.bisquit.space.vehicle.VehicleFeature
@@ -42,7 +43,7 @@ internal object VehicleClient {
         }
         NeoForge.EVENT_BUS.addListener(::tick)
         NeoForge.EVENT_BUS.addListener { event: CalculateDetachedCameraDistanceEvent ->
-            if (event.camera.entity.vehicle is MarsRover) event.distance = 15f
+            if (!AdminConfig.disableVehicleCameraChanges.get() && event.camera.entity.vehicle is MarsRover) event.distance = 15f
         }
     }
 
@@ -63,11 +64,11 @@ internal object VehicleClient {
         }
         previousVehicle = vehicle
         val rover = vehicle is MarsRover
-        if (rover && !ridingRover) {
+        if (rover && !ridingRover && !AdminConfig.disableVehicleCameraChanges.get()) {
             previousCamera = client.options.cameraType
             client.options.cameraType = CameraType.THIRD_PERSON_BACK
         } else if (!rover && ridingRover) {
-            previousCamera?.let { client.options.cameraType = it }
+            if (!AdminConfig.disableVehicleCameraChanges.get()) previousCamera?.let { client.options.cameraType = it }
             previousCamera = null
         }
         ridingRover = rover
