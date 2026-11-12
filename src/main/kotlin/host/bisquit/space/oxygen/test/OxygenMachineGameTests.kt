@@ -46,6 +46,33 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object OxygenMachineGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun fluidOutputFollowsReplacedStorage(helper: GameTestHelper) {
+        val pos = BlockPos(7, 2, 7)
+        helper.setBlock(pos, CoreMachines.OXYGEN_STORAGE_MODULE.get())
+        helper.setBlock(pos.west(), CoreMachines.OXYGEN_STORAGE_MODULE.get())
+        val source = helper.getBlockEntity<OxygenStorage>(pos)
+        val old = helper.getBlockEntity<OxygenStorage>(pos.west())
+        source.fluidTank.fill(oxygen(5000), FluidAction.EXECUTE)
+        var oldAmount = 0
+        var replacement: OxygenStorage? = null
+        helper.startSequence()
+            .thenExecuteAfter(3) {
+                helper.assertTrue(old.oxygen > 0, "The original receiver must receive oxygen")
+                oldAmount = old.oxygen
+                helper.setBlock(pos.west(), Blocks.AIR)
+                helper.setBlock(pos.west(), CoreMachines.OXYGEN_STORAGE_MODULE.get())
+                replacement = helper.getBlockEntity(pos.west())
+                source.fluidTank.fill(oxygen(5000), FluidAction.EXECUTE)
+            }
+            .thenExecuteAfter(3) {
+                helper.assertTrue((replacement?.oxygen ?: 0) > 0, "Fluid output must find the replacement capability")
+                helper.assertTrue(old.oxygen == oldAmount, "The old tank must stop receiving fluid")
+            }
+            .thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun collectorRescansChangedSectionPalette(helper: GameTestHelper) {
         val pos = BlockPos(7, 7, 7)
         helper.setBlock(pos, CoreMachines.OXYGEN_COLLECTOR.get())
