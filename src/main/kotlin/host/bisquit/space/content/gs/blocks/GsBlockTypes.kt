@@ -3,9 +3,14 @@ package host.bisquit.space.content.gs.blocks
 import host.bisquit.space.core.block.FacingBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.registries.Registries
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.util.ParticleUtils
 import net.minecraft.util.RandomSource
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.enchantment.Enchantments
+import net.minecraft.world.level.storage.loot.LootParams
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
@@ -71,6 +76,12 @@ class LandingPadPartBlock(properties: Properties) : SlabShapedBlock(properties, 
 
 /** Leaves that never decay and drip water in the rain. */
 class DryLeavesBlock(properties: Properties) : Block(properties) {
+    override fun getDrops(state: BlockState, params: LootParams.Builder): MutableList<ItemStack> {
+        val silk = params.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH)
+        val tool = params.getOptionalParameter(LootContextParams.TOOL) ?: ItemStack.EMPTY
+        return if (tool.getEnchantmentLevel(silk) > 0) mutableListOf(ItemStack(this)) else super.getDrops(state, params)
+    }
+
     override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 1
 
     override fun skipRendering(state: BlockState, adjacent: BlockState, direction: Direction) = adjacent.`is`(this)

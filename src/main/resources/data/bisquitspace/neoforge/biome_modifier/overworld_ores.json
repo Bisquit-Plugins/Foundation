@@ -8,7 +8,8 @@
     "bisquitspace:overworld_silicon",
     "bisquitspace:overworld_cobalt",
     "bisquitspace:overworld_natural_gas",
-    "bisquitspace:overworld_nickel"
+    "bisquitspace:overworld_nickel",
+    "bisquitspace:overworld_oil"
   ],
   "step": "underground_ores"
 }
