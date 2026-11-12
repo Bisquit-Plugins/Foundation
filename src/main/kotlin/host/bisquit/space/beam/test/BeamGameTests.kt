@@ -1,6 +1,10 @@
 package host.bisquit.space.beam.test
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.admin.test.AdminGameTests
+import host.bisquit.space.beam.BeamAction
+import host.bisquit.space.beam.BeamActionPayload
+import host.bisquit.space.beam.BeamMachines
 import host.bisquit.space.beam.BeamNode
 import host.bisquit.space.beam.BeamNodeBlock
 import host.bisquit.space.beam.LaserTurret
@@ -9,19 +13,22 @@ import host.bisquit.space.beam.Telepad
 import host.bisquit.space.beam.TelepadAddresses
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.machine.storage.EnergyStorageBlockEntity
+import host.bisquit.space.machine.test.MachineGameTests
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.GameType
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
-import net.minecraft.nbt.CompoundTag
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import java.util.UUID
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
@@ -48,9 +55,9 @@ object BeamGameTests {
         val pos = BlockPos(7, 1, 7)
         helper.setBlock(pos, block("laser_turret"))
         val turret = helper.getBlockEntity<LaserTurret>(pos)
-        turret.owner = java.util.UUID.randomUUID()
-        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
-        val menu = host.bisquit.space.beam.BeamMachines.TURRET_MENU.open(1, player.inventory, turret)
+        turret.owner = UUID.randomUUID()
+        val player = AdminGameTests.mockPlayer(helper)
+        val menu = BeamMachines.TURRET_MENU.open(1, player.inventory, turret)
         player.containerMenu = menu
         helper.assertFalse(menu.clickMenuButton(player, 0), "An intruder must not disable an owned turret")
         helper.assertFalse(turret.disabled, "The turret must remain enabled")
@@ -65,21 +72,21 @@ object BeamGameTests {
         val pos = BlockPos(7, 1, 7)
         helper.setBlock(pos, block("laser_turret"))
         val turret = helper.getBlockEntity<LaserTurret>(pos)
-        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        val player = AdminGameTests.mockPlayer(helper)
         turret.owner = player.uuid
-        val menu = host.bisquit.space.beam.BeamMachines.TURRET_MENU.open(1, player.inventory, turret)
+        val menu = BeamMachines.TURRET_MENU.open(1, player.inventory, turret)
         player.containerMenu = menu
-        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
-            host.bisquit.space.beam.BeamActionPayload(turret.blockPos, host.bisquit.space.beam.BeamAction.ENTITY, "bisquitspace:nonexistent_attacker_entity"))
+        MachineGameTests.deliverPacket(player,
+            BeamActionPayload(turret.blockPos, BeamAction.ENTITY, "bisquitspace:nonexistent_attacker_entity"))
         helper.assertTrue(turret.entities.isEmpty(), "Unknown entity ids must not enter saved target lists")
         repeat(256) { turret.players.add("Target$it") }
-        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
-            host.bisquit.space.beam.BeamActionPayload(turret.blockPos, host.bisquit.space.beam.BeamAction.PLAYER, "OneMoreTarget"))
+        MachineGameTests.deliverPacket(player,
+            BeamActionPayload(turret.blockPos, BeamAction.PLAYER, "OneMoreTarget"))
         helper.assertTrue(turret.players.size == 256 && "OneMoreTarget" !in turret.players, "Packets must not grow target lists beyond their bound")
         helper.setBlock(pos, Blocks.AIR)
         val before = turret.targetMeteors
-        host.bisquit.space.machine.test.MachineGameTests.deliverPacket(player,
-            host.bisquit.space.beam.BeamActionPayload(turret.blockPos, host.bisquit.space.beam.BeamAction.METEORS, ""))
+        MachineGameTests.deliverPacket(player,
+            BeamActionPayload(turret.blockPos, BeamAction.METEORS, ""))
         helper.assertTrue(turret.targetMeteors == before, "A stale menu must not mutate its removed turret")
         helper.succeed()
     }
@@ -98,7 +105,8 @@ object BeamGameTests {
         val reflector = helper.getBlockEntity<BeamNode>(BlockPos(7, 2, 3))
         val receiving = helper.getBlockEntity<BeamNode>(BlockPos(11, 2, 3))
         helper.assertTrue(sending.aimAt(reflector.blockPos) && reflector.aimAt(receiving.blockPos), "the three beam nodes must form a chain")
-        helper.assertTrue(sending.mode == ReceiverMode.EXTRACT.ordinal && receiving.mode == ReceiverMode.RECEIVE.ordinal, "receiver modes must follow machine sides")
+        helper.assertTrue(sending.mode == ReceiverMode.EXTRACT.ordinal && receiving.mode == ReceiverMode.RECEIVE.ordinal,
+            "receiver modes must follow machine sides")
         return helper.getBlockEntity(BlockPos(12, 2, 3))
     }
 
@@ -127,7 +135,8 @@ object BeamGameTests {
         helper.setBlock(BlockPos(5, 18, 5), block("beam_reflector"))
         val lower = helper.getBlockEntity<BeamNode>(BlockPos(5, 2, 5))
         val upper = helper.getBlockEntity<BeamNode>(BlockPos(5, 18, 5))
-        helper.assertTrue(lower.aimAt(upper.blockPos) && upper.aimAt(lower.blockPos), "Signed legacy discovery must connect vertically separated nodes in the scanned chunks")
+        helper.assertTrue(lower.aimAt(upper.blockPos) && upper.aimAt(lower.blockPos),
+            "Signed legacy discovery must connect vertically separated nodes in the scanned chunks")
         helper.assertFalse(BeamNode.inRange(BlockPos.ZERO, BlockPos(64, 0, 0)), "Nodes outside the scanned chunks must remain out of range")
         helper.succeed()
     }
@@ -185,7 +194,8 @@ object BeamGameTests {
         source.selectDestination(freeAddress(helper, 31999))
         val player = player(helper, BlockPos(4, 2, 4))
         helper.runAfterDelay(180) {
-            helper.assertTrue(player.position().distanceToSqr(Vec3.atBottomCenterOf(source.blockPos)) < 1.0, "a missing destination must leave the player on the pad")
+            helper.assertTrue(player.position().distanceToSqr(Vec3.atBottomCenterOf(source.blockPos)) < 1.0,
+                "a missing destination must leave the player on the pad")
             helper.assertTrue(source.teleportTime == 0, "a missing destination must not charge a teleport")
             player.discard()
             helper.succeed()
@@ -214,8 +224,8 @@ object BeamGameTests {
     fun telepadAddressCannotBeClaimedByAnotherDimension(helper: GameTestHelper) {
         val book = TelepadAddresses()
         val pos = BlockPos(4, 2, 4)
-        val first = net.minecraft.world.level.Level.OVERWORLD.location()
-        val second = net.minecraft.world.level.Level.NETHER.location()
+        val first = Level.OVERWORLD.location()
+        val second = Level.NETHER.location()
         helper.assertTrue(book.claim(42, pos, true, first), "The first dimension must claim the address")
         helper.assertFalse(book.claim(42, pos, true, second), "The same coordinates in another dimension must not reuse an address")
         book.remove(42, pos, second)
@@ -251,13 +261,13 @@ object BeamGameTests {
     fun turretTreatsOwnedPetsSeparatelyFromEntityLists(helper: GameTestHelper) {
         helper.setBlock(BlockPos(4, 2, 4), block("laser_turret"))
         val turret = helper.getBlockEntity<LaserTurret>(BlockPos(4, 2, 4))
-        val owner = java.util.UUID.randomUUID()
+        val owner = UUID.randomUUID()
         turret.owner = owner
         val wolf = helper.spawn(EntityType.WOLF, BlockPos(8, 2, 4))
         wolf.setTame(true, false)
         wolf.ownerUUID = owner
         helper.assertFalse(turret.shouldTarget(wolf), "The owner's pet must always be protected")
-        wolf.ownerUUID = java.util.UUID.randomUUID()
+        wolf.ownerUUID = UUID.randomUUID()
         turret.entities += BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.WOLF)
         helper.assertTrue(turret.shouldTarget(wolf), "A stranger's pet must bypass the entity allow list")
         turret.blacklistMode = true

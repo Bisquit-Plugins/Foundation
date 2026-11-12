@@ -8,6 +8,7 @@ import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.holdsEnergy
+import host.bisquit.space.race.SpaceRaces
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
@@ -73,13 +74,13 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         val level = level ?: return false
         val listed = when (entity) {
             is Player -> {
-                if (ignoreTeam && (entity.uuid == owner || owner?.let { host.bisquit.space.race.SpaceRaces.sameTeam(it, entity.uuid, level) } == true)) return false
+                if (ignoreTeam && (entity.uuid == owner || owner?.let { SpaceRaces.sameTeam(it, entity.uuid, level) } == true)) return false
                 players.any { it.equals(entity.gameProfile.name, ignoreCase = true) }
             }
             is TamableAnimal -> {
                 val petOwner = entity.ownerUUID
                 if (petOwner != null) {
-                    if (petOwner == owner || ignoreTeam && owner?.let { host.bisquit.space.race.SpaceRaces.sameTeam(it, petOwner, level) } == true) return false
+                    if (petOwner == owner || ignoreTeam && owner?.let { SpaceRaces.sameTeam(it, petOwner, level) } == true) return false
                     false
                 } else BuiltInRegistries.ENTITY_TYPE.getKey(entity.type) in entities
             }
@@ -100,7 +101,8 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         val start = muzzle.add(delta.normalize())
         val level = level ?: return false
         if (!loadedBetween(level, BlockPos.containing(start), entity.blockPosition())) return false
-        return level.clip(ClipContext(start, entity.eyePosition, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty())).type == HitResult.Type.MISS
+        return level.clip(ClipContext(start, entity.eyePosition, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE,
+            CollisionContext.empty())).type == HitResult.Type.MISS
     }
 
     private fun selectTarget(): Entity? {

@@ -13,12 +13,12 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache
+import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.energy.IEnergyStorage
 import kotlin.math.atan2
-import kotlin.math.sin
 import kotlin.math.cos
+import kotlin.math.sin
 
 enum class ReceiverMode { UNDEFINED, RECEIVE, EXTRACT }
 

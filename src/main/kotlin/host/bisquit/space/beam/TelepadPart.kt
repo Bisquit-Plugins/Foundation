@@ -46,13 +46,15 @@ class TelepadPartBlock(properties: Properties) : Block(properties), EntityBlock 
         return pad.blockState.useWithoutItem(level, player, hit.withPosition(pad.blockPos))
     }
 
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         val pad = (level.getBlockEntity(pos) as? TelepadPart)?.pad() ?: return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         return pad.blockState.useItemOn(stack, level, player, hand, hit.withPosition(pad.blockPos))
     }
 
     override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!state.`is`(newState.block) && !level.isClientSide) (level.getBlockEntity(pos) as? TelepadPart)?.pad()?.let { level.destroyBlock(it.blockPos, true) }
+        if (!state.`is`(newState.block) && !level.isClientSide) (level.getBlockEntity(pos) as? TelepadPart)?.pad()?.let { level.destroyBlock(it.blockPos,
+            true) }
         super.onRemove(state, level, pos, newState, moving)
     }
 

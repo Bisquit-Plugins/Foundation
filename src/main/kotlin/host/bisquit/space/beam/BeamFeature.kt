@@ -1,9 +1,9 @@
 package host.bisquit.space.beam
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.beam.client.BeamClient
 import host.bisquit.space.beam.test.BeamGameTests
+import host.bisquit.space.core.Feature
 import host.bisquit.space.power.PowerPartBlockEntity
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -12,7 +12,6 @@ import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 
-/** Asteroids and Venus technology: energy beam reflectors and receivers, the short range telepad, the laser turret. */
 object BeamFeature : Feature {
     override fun register(modBus: IEventBus) {
         BeamMachines.register(modBus)

@@ -1,18 +1,18 @@
 package host.bisquit.space.beam
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.holdsEnergy
-import host.bisquit.space.power.PowerPartBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.block.Block
@@ -29,7 +29,7 @@ enum class TelepadStatus(val key: String) {
 }
 
 class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachines.TELEPAD.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(16000), gj(if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 115 else 50))
+    override val energy = EnergyBuffer(gj(16000), gj(if (AdminConfig.hardMode.get()) 115 else 50))
     override val energyInput = Face.FRONT
     override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0
@@ -75,17 +75,6 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
 
     override fun shouldUseEnergy() = !disabled
 
-    fun unobstructed(): Boolean {
-        val level = level ?: return false
-        for (x in -1..1) for (z in -1..1) for (y in 1..2) {
-            val pos = worldPosition.offset(x, y, z)
-            if (!level.hasChunkAt(pos)) return false
-            if ((level.getBlockEntity(pos) as? PowerPartBlockEntity)?.main == worldPosition) continue
-            if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty) return false
-        }
-        return true
-    }
-
     private fun receiveStatus() = when {
         !addressValid -> TelepadStatus.INVALID_ADDRESS
         energy.stored == 0 -> TelepadStatus.NO_ENERGY
@@ -127,7 +116,7 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
                 val target = destination.blockPos
                 if (destination.addressValid && destination.energy.stored >= COST) {
                     occupants.forEach {
-                        if (it is net.minecraft.server.level.ServerPlayer) it.teleportTo(target.x.toDouble(), target.y.toDouble(), target.z.toDouble())
+                        if (it is ServerPlayer) it.teleportTo(target.x.toDouble(), target.y.toDouble(), target.z.toDouble())
                         else it.teleportTo(target.x + 0.5, target.y + 0.08, target.z + 0.5)
                     }
                     energy.stored -= COST
