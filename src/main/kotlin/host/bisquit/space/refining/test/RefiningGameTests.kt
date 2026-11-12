@@ -279,7 +279,7 @@ object RefiningGameTests {
         machine.loadWithComponents(saved, helper.level.registryAccess())
         helper.assertTrue(machine.waterTank.fluidAmount == 1000 && machine.oxygenTank.fluidAmount == 2000 && machine.hydrogenTank.fluidAmount == 4000,
             "All three tanks must retain independent contents after reload")
-        @Suppress("JAVA_TYPE_MISMATCH")
+        @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
         val handler = requireNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), null))
         helper.assertTrue(handler.tanks == 3, "Unsided capability must enumerate all tanks")
         helper.assertTrue(handler.drain(FluidStack(SpaceFluids.HYDROGEN.source, 100), FluidAction.SIMULATE).amount == 100,
