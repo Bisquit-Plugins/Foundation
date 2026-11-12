@@ -46,7 +46,9 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
 
     override fun tick() {
         super.tick()
-        if (!level().isClientSide) tickSpaceGear(level().environment, Breathability.isBreathable(level(), eyePosition))
+        if (!level().isClientSide && tickCount % 20 == 0) {
+            tickSpaceGear(level().environment, tickCount % 40 != 0 || Breathability.isBreathable(level(), eyePosition))
+        }
     }
 
     internal fun tickSpaceGear(environment: Environment?, breathable: Boolean) {
