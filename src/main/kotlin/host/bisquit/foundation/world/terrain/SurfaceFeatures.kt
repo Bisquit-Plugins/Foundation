@@ -94,8 +94,8 @@ object VaporPoolFeature : Feature<VaporPoolConfig>(VaporPoolConfig.CODEC) {
 }
 
 /**
- * Io's lava geysers (`foundation:lava_vent`), placed on the surface. On [ground] the block below turns to [fluid]
- * with a [vent] above half the time and fluid spilling over it; on a pool of [fluid] a vent forms in its surface.
+ * Io's lava geysers (`foundation:lava_vent`), placed on the surface. On [ground], half the time, a [vent] stands on
+ * [fluid] that feeds it, with fluid spilling over it; on a pool of [fluid] a vent forms in its surface.
  */
 data class LavaVentConfig(val ground: Block, val vent: BlockState, val fluid: BlockState) : FeatureConfiguration {
     companion object {
@@ -117,9 +117,11 @@ object LavaVentFeature : Feature<LavaVentConfig>(LavaVentConfig.CODEC) {
         val below = level.getBlockState(pos.below())
         when {
             below.`is`(config.ground) -> {
+                if (context.random().nextInt(2) != 0) return false
                 level.setBlock(pos.below(), config.fluid, 2)
-                if (context.random().nextInt(2) == 0) level.setBlock(pos, config.vent, 3)
+                level.setBlock(pos, config.vent, 3)
                 level.setBlock(pos.above(), config.fluid, 2)
+                level.scheduleTick(pos.above(), config.fluid.fluidState.type, 0)
             }
             below.fluidState.type.isSame(config.fluid.fluidState.type) -> {
                 level.setBlock(pos.below(), config.vent, 3)
