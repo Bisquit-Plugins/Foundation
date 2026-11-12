@@ -256,6 +256,32 @@ for stage in [1,2,3]:
 
 audit_log = root / 'build/check.log'
 if audit_log.exists():
+    attachment_state = {
+        'astro_miners': 'miners: UUID -> dimension, chunk, creative; copy on death',
+        'miner_count_adjustment': 'integer count correction; copy on death',
+        'cryogenic_cooldown': 'remaining cooldown ticks; copy on death',
+        'glass_palette': 'glass, clearGlass, strongGlass colors; copy on death',
+        'just_landed': 'one-tick arrival flag; deliberately not serialized or copied',
+        'lighting_panel_bases': 'panel id -> exact BlockState; copy on death',
+        'lighting_panel_color': 'RGB color; copy on death',
+        'parachute': 'active flag; serialized, reset on death',
+        'player_gear': 'ordered GearSlot item stacks and components; keepInventory/death-drop handlers',
+        'prelaunch_checklist': 'checked entry ids; copy on death',
+        'space_bed_spawns': 'set of dimension keys with bed spawns; copy on death',
+        'space_bed_warning': 'warning-seen flag; copy on death',
+        'space_spawn_points': 'dimension -> absolute BlockPos; copy on death',
+        'survival': 'thermalLevel, radiation, nextSuffocation, suffocationHits, oxygenValid; reset on death; air and thermalNormalising are derived',
+        'unlocked_schematics': 'earned page ids; copy on death',
+    }
+    component_state = {
+        'canister_contents': 'fluid registry id, amount and fluid components; SimpleFluidContent.CODEC',
+        'energy': 'stored FE; NON_NEGATIVE_INT codec',
+        'rocket_engine': 'RocketEngine enum; RocketEngine.CODEC',
+        'rocket_fuel': 'fuel amount; INT codec',
+        'shield_time': 'remaining corrosion-shield seconds; INT codec',
+        'space_suit_modules': 'ordered module-name list; STRING.listOf codec',
+        'suit_enabled': 'enabled flag; BOOL codec',
+    }
     declarations = {}
     for source in (root / 'src/main/kotlin/host/bisquit/space').rglob('*.kt'):
         if 'client' in source.parts or 'test' in source.parts:
@@ -278,12 +304,18 @@ if audit_log.exists():
              'Machine inventories, energy, fluid ports and saved(...) fields use the shared machine serializer. Entity base state uses vanilla serializers.',
              'Capability and topology caches, packet comparison state, viewers, input keys, interpolation and AI navigation are transient.',
              'Player environmental state resets on death; gear follows keepInventory and drop handlers; just_landed is intentionally transient.', '']
+    lines += ['Small asteroids explicitly opt out of world saves; footprints are documented as ephemeral.',
+              'Legacy incompatible-fluid merges intentionally discard the smaller buffer. That gameplay rule is unchanged.', '']
     entries = sorted(set(re.findall(r'PERSISTENCE INVENTORY (.+)', audit_log.read_text())))
     counts = {}
     for entry in entries:
         kind, identifier, *_ = entry.split()
         counts[kind] = counts.get(kind, 0) + 1
         lines += [f'## {kind} {identifier}', '']
+        if kind == 'attachment':
+            lines += [attachment_state[identifier], '']
+        elif kind == 'component':
+            lines += [component_state[identifier], '']
         hierarchy = re.search(r'hierarchy=\[([^]]*)\]', entry)
         if hierarchy:
             for name in hierarchy[1].split(', '):
