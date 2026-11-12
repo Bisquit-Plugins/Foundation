@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.HitResult
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import host.bisquit.space.fluid.SpaceFluids
 
 class VehicleItem(properties: Properties, val kind: VehicleKind, val variant: Int = 0) : Item(properties) {
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
@@ -31,7 +32,7 @@ class VehicleItem(properties: Properties, val kind: VehicleKind, val variant: In
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide)
     }
 
-    /** The ray and block-use paths share the legacy block-centered spawn and collision rules. */
+    /** The ray and block-use paths share block-centered spawn and collision rules. */
     fun place(level: Level, player: Player, stack: ItemStack, hitPos: BlockPos): Boolean {
         val pos = if (level.getBlockState(hitPos).`is`(Blocks.SNOW)) hitPos.below() else hitPos
         val vehicle = when (kind) {
@@ -42,7 +43,7 @@ class VehicleItem(properties: Properties, val kind: VehicleKind, val variant: In
         vehicle.setPos(pos.x + 0.5, pos.y + 1.0, pos.z + 0.5)
         if (!level.noCollision(vehicle, vehicle.boundingBox.deflate(0.1))) return false
         val fuel = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel")
-        vehicle.fuelTank.fill(FluidStack(host.bisquit.space.fluid.SpaceFluids.FUEL.source.get(), fuel.coerceIn(0, kind.tankCapacity)), FluidAction.EXECUTE)
+        vehicle.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), fuel.coerceIn(0, kind.tankCapacity)), FluidAction.EXECUTE)
         if (!level.isClientSide) {
             if (!level.addFreshEntity(vehicle)) return false
             stack.consume(1, player)
@@ -53,6 +54,7 @@ class VehicleItem(properties: Properties, val kind: VehicleKind, val variant: In
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
         if (variant != 0) tooltip += Component.translatable("vehicle.bisquitspace.storage_space").append(": ${variant * 18}")
         val data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag()
-        if (data.contains("BuggyFuel")) tooltip += Component.translatable("vehicle.bisquitspace.fuel").append(": ${data.getInt("BuggyFuel")} / ${kind.tankCapacity}")
+        if (data.contains("BuggyFuel")) tooltip += Component.translatable("vehicle.bisquitspace.fuel")
+            .append(": ${data.getInt("BuggyFuel")} / ${kind.tankCapacity}")
     }
 }

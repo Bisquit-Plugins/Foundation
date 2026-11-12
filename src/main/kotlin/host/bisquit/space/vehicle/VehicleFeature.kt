@@ -17,7 +17,6 @@ import net.neoforged.neoforge.common.extensions.IMenuTypeExtension
 import net.neoforged.neoforge.items.wrapper.InvWrapper
 import net.neoforged.neoforge.registries.DeferredRegister
 
-/** Ground vehicles: the buggy and the Mars rover, with their fueling pads. */
 object VehicleFeature : Feature {
     private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, BisquitSpace.ID)
     private val blockEntities = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, BisquitSpace.ID)
@@ -30,6 +29,7 @@ object VehicleFeature : Feature {
         EntityType.Builder.of(::MarsRover, MobCategory.MISC).sized(1.9f, 1.6f).fireImmune()
             .updateInterval(5).build("bisquitspace:mars_rover")
     }
+    @Suppress("JAVA_TYPE_MISMATCH")
     val pad = blockEntities.register("buggy_fueling_pad") { ->
         BlockEntityType.Builder.of(::BuggyFuelingPadEntity, CoreMachines.BUGGY_FUELING_PAD.get()).build(null)
     }

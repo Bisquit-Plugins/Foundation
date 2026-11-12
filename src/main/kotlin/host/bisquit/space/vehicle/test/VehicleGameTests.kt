@@ -56,7 +56,8 @@ object VehicleGameTests {
             helper.assertTrue(center.complete(), "Nine single pads must form a complete pad")
             for (x in 0..2) for (z in 0..2) {
                 val state = helper.level.getBlockState(helper.absolutePos(BlockPos(x, 0, z)))
-                helper.assertTrue(state.getValue(BuggyFuelingPad.PART) == BuggyFuelingPad.index(x - 1, z - 1), "Merged pad must contain nine correctly positioned parts")
+                helper.assertTrue(state.getValue(BuggyFuelingPad.PART) == BuggyFuelingPad.index(x - 1, z - 1),
+                    "Merged pad must contain nine correctly positioned parts")
             }
             helper.setBlock(BlockPos(brokenX, 0, brokenZ), Blocks.AIR)
             helper.assertTrue(center.dockedVehicle == null, "Breaking a pad must release its vehicle")
@@ -138,12 +139,15 @@ object VehicleGameTests {
         helper.assertTrue(center.dockedVehicle === buggy, "Full pad must select the parked buggy")
         val edge = helper.absolutePos(BlockPos.ZERO)
         val handler = requireNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, edge, Direction.NORTH))
-        helper.assertTrue(handler.fill(fuel(1500), FluidAction.SIMULATE) == 1000 && buggy.fuelAmount == 0, "Simulation must respect tank capacity without filling")
+        helper.assertTrue(handler.fill(fuel(1500), FluidAction.SIMULATE) == 1000 && buggy.fuelAmount == 0,
+            "Simulation must respect tank capacity without filling")
         helper.assertTrue(handler.fill(FluidStack(SpaceFluids.OIL.source.get(), 1000), FluidAction.EXECUTE) == 0, "Pad must reject oil")
-        helper.assertTrue(handler.fill(fuel(1500), FluidAction.EXECUTE) == 1000 && buggy.fuelAmount == 1000, "Fuel entering any pad part must fill the vehicle tank")
+        helper.assertTrue(handler.fill(fuel(1500), FluidAction.EXECUTE) == 1000 && buggy.fuelAmount == 1000,
+            "Fuel entering any pad part must fill the vehicle tank")
         handler.drain(1, FluidAction.EXECUTE)
         helper.setBlock(BlockPos(2, 0, 2), Blocks.AIR)
-        helper.assertTrue(handler.fill(fuel(1), FluidAction.EXECUTE) == 0 && buggy.fuelAmount == 999, "A cached capability must stop filling after pad destruction")
+        helper.assertTrue(handler.fill(fuel(1), FluidAction.EXECUTE) == 0 && buggy.fuelAmount == 999,
+            "A cached capability must stop filling after pad destruction")
         buggy.discard()
         helper.succeed()
     }
@@ -204,22 +208,28 @@ object VehicleGameTests {
             original.discard()
             val buggy = helper.spawn(VehicleFeature.buggy.get(), BlockPos(1, 1, 1))
             buggy.load(saved)
-            helper.assertTrue(buggy.variant == variant && buggy.cargo.containerSize == variant * 18 && buggy.fuelAmount == 543, "Reload must keep variant, cargo capacity and fuel")
-            if (variant != 0) helper.assertTrue(buggy.cargo.getItem(variant * 18 - 1).count == 7 && buggy.cargo.getItem(0).isEmpty, "Reload must preserve cargo slot positions")
+            helper.assertTrue(buggy.variant == variant && buggy.cargo.containerSize == variant * 18 && buggy.fuelAmount == 543,
+                "Reload must keep variant, cargo capacity and fuel")
+            if (variant != 0) helper.assertTrue(buggy.cargo.getItem(variant * 18 - 1).count == 7 && buggy.cargo.getItem(0).isEmpty,
+                "Reload must preserve cargo slot positions")
             val bounds = buggy.boundingBox.inflate(2.0)
             buggy.hurt(helper.level.damageSources().playerAttack(player), 1f)
             val drops = helper.level.getEntitiesOfClass(ItemEntity::class.java, bounds) { it.isAlive }
             val item = drops.single { it.item.item === BuiltInRegistries.ITEM.get(BisquitSpace.id(VehicleKind.BUGGY.itemId(variant))) }.item
-            helper.assertTrue(buggy.isRemoved && item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 543, "Broken buggy item must keep its cargo variant and fuel")
-            helper.assertTrue(drops.filter { it.item.`is`(Items.DIAMOND) }.sumOf { it.item.count } == if (variant == 0) 0 else 7, "Cargo must drop separately, once")
+            helper.assertTrue(buggy.isRemoved && item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 543,
+                "Broken buggy item must keep its cargo variant and fuel")
+            helper.assertTrue(drops.filter { it.item.`is`(Items.DIAMOND) }.sumOf { it.item.count } == if (variant == 0) 0 else 7,
+                "Cargo must drop separately, once")
             drops.forEach { it.discard() }
         }
         val rover = helper.spawn(VehicleFeature.rover.get(), BlockPos(1, 1, 1))
         rover.fuelTank.fill(fuel(2345), FluidAction.EXECUTE)
         val bounds = rover.boundingBox.inflate(2.0)
         rover.hurt(helper.level.damageSources().playerAttack(player), 1f)
-        val roverItem = helper.level.getEntitiesOfClass(ItemEntity::class.java, bounds) { it.item.`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("buggy"))) }.single().item
-        helper.assertTrue(roverItem.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 2345, "The legacy rover drops a buggy item carrying its remaining fuel")
+        val roverItem = helper.level.getEntitiesOfClass(ItemEntity::class.java,
+            bounds) { it.item.`is`(BuiltInRegistries.ITEM.get(BisquitSpace.id("buggy"))) }.single().item
+        helper.assertTrue(roverItem.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 2345,
+            "The legacy rover drops a buggy item carrying its remaining fuel")
         helper.succeed()
     }
 
@@ -232,11 +242,13 @@ object VehicleGameTests {
             player.startRiding(vehicle)
             vehicle.setInput(VehicleInput(forward = true))
             vehicle.tick()
-            helper.assertTrue(abs(vehicle.speed - vehicle.kind.acceleration / 20.0 * 0.98) < 0.000001, "Forward input must apply this vehicle's legacy acceleration and drag")
+            helper.assertTrue(abs(vehicle.speed - vehicle.kind.acceleration / 20.0 * 0.98) < 0.000001,
+                "Forward input must apply this vehicle's legacy acceleration and drag")
             helper.assertTrue(vehicle.maxUpStep() == if (vehicle is MarsRover) 2f else 0f, "Only the rover uses the two-block step height")
             vehicle.setInput(VehicleInput(back = true, left = true))
             vehicle.tick()
-            helper.assertTrue(vehicle.speed < 0 && abs(vehicle.yRot + 1.5f) < 0.000001, "Reverse input must brake through zero and left input must turn 1.5 degrees")
+            helper.assertTrue(vehicle.speed < 0 && abs(vehicle.yRot + 1.5f) < 0.000001,
+                "Reverse input must brake through zero and left input must turn 1.5 degrees")
             vehicle.positionRider(player)
             val height = if (vehicle is MarsRover) 1.4 else 0.4
             helper.assertTrue(abs(player.y - vehicle.y - height) < 0.000001, "Rider must sit at this vehicle's own seat height")
