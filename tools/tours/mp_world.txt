@@ -61,7 +61,7 @@ storm dust_storm on
 wait 120
 shot mars_storm
 storm dust_storm off
-server summon bisquitspace:buggy 6.5 201 8.5 {Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}}}
+server summon bisquitspace:buggy 6.5 201 8.5 {fuelTank:{Fluid:{id:"bisquitspace:fuel",amount:1000}}}
 wait 20
 useentity bisquitspace:buggy
 wait 10
