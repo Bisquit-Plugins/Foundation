@@ -1,17 +1,17 @@
 package host.bisquit.space.boss
 
+import host.bisquit.space.BisquitSpace
 import host.bisquit.space.mob.IceSpike
 import host.bisquit.space.mob.MobEntities
-import host.bisquit.space.BisquitSpace
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.EntityType
-import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.goal.Goal
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal
@@ -47,6 +47,7 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
     }
 
     override fun isInWater() = false
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun isPushedByFluid() = false
     override fun getAmbientSound() = SoundEvents.BLAZE_AMBIENT
     override fun getHurtSound(source: DamageSource) = SoundEvents.BLAZE_HURT
@@ -69,7 +70,7 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
                 }
             }
             heal(maxHealth / 4)
-            (level() as? net.minecraft.server.level.ServerLevel)?.sendParticles(ParticleTypes.BUBBLE,
+            (level() as? ServerLevel)?.sendParticles(ParticleTypes.BUBBLE,
                 x, y + 1, z, 50, 0.2, 0.3, 0.2, 0.1)
         }
     }

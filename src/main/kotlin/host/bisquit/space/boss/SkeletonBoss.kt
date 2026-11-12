@@ -1,10 +1,12 @@
 package host.bisquit.space.boss
 
 import host.bisquit.space.core.registry.ModSounds
+import host.bisquit.space.progress.ProgressTriggers
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
@@ -59,9 +61,10 @@ class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
     }
 
     override fun isInWater() = false
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun isPushedByFluid() = false
     override fun getDeathSound() = null
-    override fun getHurtSound(source: DamageSource): net.minecraft.sounds.SoundEvent? {
+    override fun getHurtSound(source: DamageSource): SoundEvent? {
         playSound(ModSounds.ENTITY_OOH.get(), soundVolume, voicePitch + 1f)
         return null
     }
@@ -69,7 +72,7 @@ class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
     override fun aiStep() {
         super.aiStep()
         (level() as? ServerLevel)?.players()?.filter { !it.isSpectator && it.distanceToSqr(this) < 400.0 }
-            ?.forEach(host.bisquit.space.progress.ProgressTriggers::moonBossFound)
+            ?.forEach(ProgressTriggers::moonBossFound)
         if (level().isClientSide || !isAlive || isNoAi) return
         if (throwTimer > 0) throwTimer--
         if (postThrowDelay > 0) postThrowDelay--

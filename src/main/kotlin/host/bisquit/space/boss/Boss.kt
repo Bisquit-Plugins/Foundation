@@ -2,8 +2,8 @@ package host.bisquit.space.boss
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.registry.ModSounds
-import host.bisquit.space.mob.Breathless
 import host.bisquit.space.dungeon.DungeonChestBlockEntity
+import host.bisquit.space.mob.Breathless
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
@@ -13,29 +13,31 @@ import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerBossEvent
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundEvent
+import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
+import net.minecraft.tags.EnchantmentTags
 import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.ExperienceOrb
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.entity.ai.attributes.Attributes
-import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.item.ItemEntity
+import net.minecraft.world.entity.monster.Monster
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.enchantment.EnchantmentHelper
 import net.minecraft.world.item.enchantment.Enchantments
-import net.minecraft.tags.EnchantmentTags
 import net.minecraft.world.level.GameRules
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
+import net.minecraft.world.phys.Vec3
+import java.util.Optional
 
 abstract class Boss(
     type: EntityType<out Boss>,
@@ -98,7 +100,7 @@ abstract class Boss(
     override fun knockback(strength: Double, x: Double, z: Double) {}
 
     override fun spawnAtLocation(stack: ItemStack, offset: Float): ItemEntity? =
-        super.spawnAtLocation(stack, offset)?.also { it.deltaMovement = net.minecraft.world.phys.Vec3(0.0, -2.0, 0.0) }
+        super.spawnAtLocation(stack, offset)?.also { it.deltaMovement = Vec3(0.0, -2.0, 0.0) }
 
     protected fun broadcastBossSound(sound: SoundEvent, pitch: Float) {
         val server = level() as? ServerLevel ?: return
@@ -172,7 +174,7 @@ abstract class Boss(
         if (random.nextInt(200) - lootLevel >= 5) return
         val bow = ItemStack(Items.BOW)
         val drop = if (lootLevel > 0) EnchantmentHelper.enchantItem(random, bow, 5, level.registryAccess(),
-            java.util.Optional.of(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+            Optional.of(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
                 .getOrThrow(EnchantmentTags.IN_ENCHANTING_TABLE))) else bow
         spawnAtLocation(drop)
     }

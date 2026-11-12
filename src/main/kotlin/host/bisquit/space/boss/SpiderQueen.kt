@@ -14,17 +14,18 @@ import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
-import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.Mob
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal
+import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
@@ -84,7 +85,7 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
         val dx = room.center.x - x
         val dz = room.center.z - z
         val dy = room.maxY - y
-        val speed = getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)
+        val speed = getAttributeValue(Attributes.MOVEMENT_SPEED)
         deltaMovement = Vec3((dx / 2).coerceIn(-speed, speed), deltaMovement.y, (dz / 2).coerceIn(-speed, speed))
         navigation.moveTo(room.center.x, y, room.center.z, speed)
         if (abs(dx) < 0.1 && abs(dz) < 0.1) {
@@ -136,6 +137,7 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
     }
 
     override fun isInvulnerableTo(source: DamageSource) = burrowedCount >= 0 || super.isInvulnerableTo(source)
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun canBeAffected(effect: MobEffectInstance) = effect.effect != MobEffects.POISON && super.canBeAffected(effect)
     override fun makeStuckInBlock(state: BlockState, motion: Vec3) {
         if (!state.`is`(Blocks.COBWEB)) super.makeStuckInBlock(state, motion)
@@ -150,7 +152,7 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
 
     override fun dropExtraLoot(level: ServerLevel, source: DamageSource) {
         val count = random.nextInt(3) + random.nextInt(lootLevel + 1)
-        if (count > 0) spawnAtLocation(net.minecraft.world.item.ItemStack(Items.STRING, count))
+        if (count > 0) spawnAtLocation(ItemStack(Items.STRING, count))
         if (killedByPlayer && (random.nextInt(3) == 0 || random.nextInt(lootLevel + 1) > 0)) spawnAtLocation(Items.SPIDER_EYE)
     }
 
