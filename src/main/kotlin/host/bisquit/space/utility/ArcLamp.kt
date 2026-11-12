@@ -61,7 +61,8 @@ class ArcLampBlock(properties: Properties) : UtilityBlock(properties, UtilityReg
     }
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(3.2, 3.2, 3.2, 12.8, 12.8, 12.8)
 
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         if (!level.isClientSide) (level.getBlockEntity(pos) as? ArcLampBlockEntity)?.rotateBeam()
         return ItemInteractionResult.sidedSuccess(level.isClientSide)
@@ -218,7 +219,8 @@ internal class BrightAir {
     }
 }
 
-internal fun scareMobs(level: Level, area: AABB, pos: BlockPos, horizontal: Int, vertical: Int, speed: Double, fallback: Pair<Int, Int>? = null, accepts: (PathfinderMob) -> Boolean = { true }) {
+internal fun scareMobs(level: Level, area: AABB, pos: BlockPos, horizontal: Int, vertical: Int, speed: Double, fallback: Pair<Int, Int>? = null,
+    accepts: (PathfinderMob) -> Boolean = { true }) {
     val center = Vec3.atCenterOf(pos)
     val corner = Vec3.atLowerCornerOf(pos)
     for (mob in level.getEntitiesOfClass(PathfinderMob::class.java, area) { it is Enemy && accepts(it) }) {

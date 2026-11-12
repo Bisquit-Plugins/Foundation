@@ -21,6 +21,7 @@ object UtilityRegistries {
     val TELEMETRY = entity("telemetry_unit", ::TelemetryBlockEntity)
     val CRAFTING_MENU = menus.register("magnetic_crafting_table") { -> IMenuTypeExtension.create(MagneticCraftingMenu::fromNetwork) }
 
+    @Suppress("JAVA_TYPE_MISMATCH")
     private fun <T : UtilityBlockEntity> entity(id: String, factory: (BlockPos, BlockState) -> T) = entities.register(id) { ->
         BlockEntityType.Builder.of(factory, BuiltInRegistries.BLOCK.get(BisquitSpace.id(id))).build(null)
     }

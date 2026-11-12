@@ -10,6 +10,7 @@ import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
+import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionResult
@@ -34,7 +35,8 @@ class CryogenicBlock(properties: Properties) : UtilityBlock(properties, UtilityR
     init { registerDefaultState(stateDefinition.any().setValue(FacingBlock.FACING, Direction.NORTH)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(FacingBlock.FACING) }
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState? =
-        if (PowerMultiblock.canPlace(context.level, context.clickedPos, parts(context.clickedPos))) defaultBlockState().setValue(FacingBlock.FACING, context.horizontalDirection.opposite) else null
+        if (PowerMultiblock.canPlace(context.level, context.clickedPos, parts(context.clickedPos))) defaultBlockState().setValue(FacingBlock.FACING,
+            context.horizontalDirection.opposite) else null
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, old: BlockState, moving: Boolean) {
         if (!level.isClientSide && !old.`is`(this) && PowerMultiblock.canPlace(level, pos, parts(pos))) PowerMultiblock.place(level, pos, parts(pos))
     }
@@ -43,6 +45,7 @@ class CryogenicBlock(properties: Properties) : UtilityBlock(properties, UtilityR
         if (!level.isClientSide) (level.getBlockEntity(pos) as? CryogenicBlockEntity)?.sleep(player)
         return InteractionResult.sidedSuccess(level.isClientSide)
     }
+    @Suppress("WRONG_TYPE_FOR_JAVA_OVERRIDE")
     override fun isBed(state: BlockState, level: BlockGetter, pos: BlockPos, sleeper: LivingEntity?) = true
     override fun getBedDirection(state: BlockState, level: LevelReader, pos: BlockPos) = state.getValue(FacingBlock.FACING)
     override fun setBedOccupied(state: BlockState, level: Level, pos: BlockPos, sleeper: LivingEntity, occupied: Boolean) {
@@ -93,10 +96,12 @@ class CryogenicBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
         level.players().filter { it.sleepingPos.orElse(null) == worldPosition }.forEach { it.stopSleepInBed(true, true) }
         PowerMultiblock.clear(level, worldPosition, CryogenicBlock.parts(worldPosition))
     }
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.saveAdditional(tag, registries); tag.putBoolean("Occupied", occupied) }
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.loadAdditional(tag, registries); occupied = tag.getBoolean("Occupied") }
+    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.saveAdditional(tag, registries); tag.putBoolean("Occupied",
+        occupied) }
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.loadAdditional(tag,
+        registries); occupied = tag.getBoolean("Occupied") }
 
-    private data class Respawn(val dimension: net.minecraft.resources.ResourceKey<Level>, val pos: BlockPos?, val angle: Float, val forced: Boolean)
+    private data class Respawn(val dimension: ResourceKey<Level>, val pos: BlockPos?, val angle: Float, val forced: Boolean)
 }
 
 internal object CryogenicSleep {

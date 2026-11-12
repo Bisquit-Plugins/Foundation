@@ -2,6 +2,7 @@ package host.bisquit.space.utility
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.mob.Breathless
+import host.bisquit.space.oxygen.PartialSealableBlock
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerGear
 import net.minecraft.core.BlockPos
@@ -23,6 +24,7 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.item.alchemy.PotionContents
 import net.minecraft.world.item.alchemy.Potions
 import net.minecraft.world.item.component.BlockItemStateProperties
+import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.Block
@@ -34,20 +36,22 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
 import net.neoforged.neoforge.items.ItemHandlerHelper
 
-class EmergencyPostBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.EMERGENCY_POST), host.bisquit.space.oxygen.PartialSealableBlock {
+class EmergencyPostBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.EMERGENCY_POST), PartialSealableBlock {
     init { registerDefaultState(stateDefinition.any().setValue(KIT, false)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(KIT) }
-    override fun isSealed(level: net.minecraft.world.level.BlockGetter, pos: BlockPos, state: BlockState, face: Direction) = face.axis.isVertical
+    override fun isSealed(level: BlockGetter, pos: BlockPos, state: BlockState, face: Direction) = face.axis.isVertical
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? EmergencyPostBlockEntity)?.click(player, hit.direction, InteractionHand.MAIN_HAND)
         return InteractionResult.sidedSuccess(level.isClientSide)
     }
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? EmergencyPostBlockEntity)?.click(player, hit.direction, hand)
         return ItemInteractionResult.sidedSuccess(level.isClientSide)
     }
 
     private fun stack(state: BlockState) = if (state.getValue(KIT)) filledStack() else ItemStack(this)
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState) = stack(state)
     override fun getDrops(state: BlockState, params: LootParams.Builder) = listOf(stack(state))
 

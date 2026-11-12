@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.phys.BlockHitResult
 import net.neoforged.neoforge.items.IItemHandler
+import kotlin.math.abs
 
 class MagneticCraftingBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.CRAFTING_TABLE) {
     init { registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP)) }
@@ -38,7 +39,7 @@ class MagneticCraftingBlock(properties: Properties) : UtilityBlock(properties, U
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState {
         val player = context.player ?: return defaultBlockState()
         val pos = context.clickedPos
-        val facing = if (kotlin.math.abs(player.x - pos.x) < 3 && kotlin.math.abs(player.z - pos.z) < 3) {
+        val facing = if (abs(player.x - pos.x) < 3 && abs(player.z - pos.z) < 3) {
             when {
                 player.eyeY - pos.y > 2 -> Direction.UP
                 pos.y - player.eyeY > 1 -> Direction.DOWN
@@ -52,7 +53,8 @@ class MagneticCraftingBlock(properties: Properties) : UtilityBlock(properties, U
         if (!level.isClientSide) (level.getBlockEntity(pos) as? MagneticCraftingBlockEntity)?.let { player.openMenu(it, pos) }
         return InteractionResult.sidedSuccess(level.isClientSide)
     }
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         if (!level.isClientSide) {
             val facing = state.getValue(FACING)
@@ -91,11 +93,13 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
     fun rememberedResult(): ItemStack {
         val level = level ?: return ItemStack.EMPTY
         val input = input(memory).input()
-        return level.recipeManager.getRecipeFor(RecipeType.CRAFTING, input, level).map { it.value().assemble(input, level.registryAccess()) }.orElse(ItemStack.EMPTY)
+        return level.recipeManager.getRecipeFor(RecipeType.CRAFTING, input, level).map { it.value().assemble(input,
+            level.registryAccess()) }.orElse(ItemStack.EMPTY)
     }
 
     private fun matchesMemory() = memory.any { !it.isEmpty } && memory.indices.all { ItemStack.isSameItemSameComponents(memory[it], grid.getItem(it)) }
-    private fun overridden() = !result().isEmpty && memory.indices.any { !grid.getItem(it).isEmpty && !ItemStack.isSameItemSameComponents(memory[it], grid.getItem(it)) }
+    private fun overridden() = !result().isEmpty && memory.indices.any { !grid.getItem(it).isEmpty && !ItemStack.isSameItemSameComponents(memory[it],
+        grid.getItem(it)) }
 
     fun transferTargets(stack: ItemStack) = if (overridden() && (0 until 9).any { ItemStack.isSameItemSameComponents(grid.getItem(it), stack) })
         (0 until 9).map(grid::getItem) else memory
@@ -179,7 +183,8 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
     override fun createMenu(id: Int, inventory: Inventory, player: Player) = MagneticCraftingMenu(id, inventory, this)
     override fun broken() {
         val level = level ?: return
-        for (i in 0 until 9) Containers.dropItemStack(level, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(), grid.removeItemNoUpdate(i))
+        for (i in 0 until 9) Containers.dropItemStack(level, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(),
+            grid.removeItemNoUpdate(i))
         Containers.dropItemStack(level, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(), buffer)
         buffer = ItemStack.EMPTY
     }
@@ -200,7 +205,8 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
     }
 }
 
-class MagneticCraftingMenu(id: Int, val inventory: Inventory, val table: MagneticCraftingBlockEntity) : AbstractContainerMenu(UtilityRegistries.CRAFTING_MENU.get(), id) {
+class MagneticCraftingMenu(id: Int, val inventory: Inventory,
+    val table: MagneticCraftingBlockEntity) : AbstractContainerMenu(UtilityRegistries.CRAFTING_MENU.get(), id) {
     private val result = SimpleContainer(1)
     init {
         addSlot(object : Slot(result, 0, 124, 33) {
@@ -232,7 +238,8 @@ class MagneticCraftingMenu(id: Int, val inventory: Inventory, val table: Magneti
         } else {
             val targets = table.transferTargets(stack)
             while (!stack.isEmpty) {
-                val target = targets.indices.filter { ItemStack.isSameItemSameComponents(targets[it], stack) && table.grid.getItem(it).count < stack.maxStackSize }
+                val target = targets.indices.filter { ItemStack.isSameItemSameComponents(targets[it],
+                    stack) && table.grid.getItem(it).count < stack.maxStackSize }
                     .minByOrNull { table.grid.getItem(it).count } ?: break
                 if (!moveItemStackTo(stack.copyWithCount(1), target + 1, target + 2, false)) break
                 stack.shrink(1)

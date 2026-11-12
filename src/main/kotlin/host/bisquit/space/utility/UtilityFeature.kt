@@ -1,7 +1,7 @@
 package host.bisquit.space.utility
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.Feature
 import host.bisquit.space.utility.client.UtilityClient
 import host.bisquit.space.utility.test.UtilityGameTests
 import com.mojang.serialization.Codec
@@ -19,7 +19,6 @@ import net.neoforged.neoforge.items.IItemHandler
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 
-/** Utility blocks from Galacticraft core: arc lamp, emergency post, hydraulic platform, deconstructor, painter, magnetic crafting table, player detector, concealed redstone blocks, cryogenic chamber. */
 object UtilityFeature : Feature {
     private val attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, BisquitSpace.ID)
     val cryoCooldown = attachments.register("cryogenic_cooldown") { -> AttachmentType.builder { -> 0 }.serialize(Codec.INT).copyOnDeath().build() }
@@ -65,5 +64,6 @@ private class DeconstructorItems(private val machine: DeconstructorBlockEntity, 
     override fun getSlotLimit(slot: Int) = items.getSlotLimit(index(slot))
     override fun isItemValid(slot: Int, stack: ItemStack) = !output && items.isItemValid(index(slot), stack)
     override fun insertItem(slot: Int, stack: ItemStack, simulate: Boolean) = if (output) stack else items.insertItem(index(slot), stack, simulate)
-    override fun extractItem(slot: Int, amount: Int, simulate: Boolean): ItemStack = if (output) items.extractItem(index(slot), amount, simulate) else ItemStack.EMPTY
+    override fun extractItem(slot: Int, amount: Int, simulate: Boolean): ItemStack = if (output) items.extractItem(index(slot), amount,
+        simulate) else ItemStack.EMPTY
 }

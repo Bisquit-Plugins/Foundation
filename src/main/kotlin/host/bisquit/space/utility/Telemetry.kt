@@ -8,12 +8,15 @@ import host.bisquit.space.player.GearSlotChangedEvent
 import host.bisquit.space.player.PlayerGear
 import host.bisquit.space.rocket.RocketEntity
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
@@ -36,10 +39,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import java.util.UUID
 
 class TelemetryBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.TELEMETRY) {
-    init { registerDefaultState(stateDefinition.any().setValue(FacingBlock.FACING, net.minecraft.core.Direction.NORTH)) }
+    init { registerDefaultState(stateDefinition.any().setValue(FacingBlock.FACING, Direction.NORTH)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(FacingBlock.FACING) }
     override fun getStateForPlacement(context: BlockPlaceContext) = defaultBlockState().setValue(FacingBlock.FACING, context.horizontalDirection.opposite)
-    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult): ItemInteractionResult {
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
+        hit: BlockHitResult): ItemInteractionResult {
         if (MachineBlock.isWrench(stack)) {
             if (!level.isClientSide) {
                 level.setBlockAndUpdate(pos, state.setValue(FacingBlock.FACING, Rotation.CLOCKWISE_90.rotate(state.getValue(FacingBlock.FACING))))
@@ -63,7 +67,8 @@ class TelemetryBlock(properties: Properties) : UtilityBlock(properties, UtilityR
         if (player is ServerPlayer) {
             val wearing = PlayerGear.inventory(player)[GearSlot.FREQUENCY_MODULE]
             val data = wearing.get(DataComponents.CUSTOM_DATA)?.copyTag()
-            if (data?.contains("TelemetryDimension") != true) player.sendSystemMessage(telemetryMessage(if (wearing.isEmpty) "fail_no_frequency_module" else "fail_wearing_it"))
+            if (data?.contains("TelemetryDimension") != true) player.sendSystemMessage(telemetryMessage(if (
+                wearing.isEmpty) "fail_no_frequency_module" else "fail_wearing_it"))
         }
         return InteractionResult.sidedSuccess(level.isClientSide)
     }
@@ -121,7 +126,8 @@ class TelemetryBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
         val player = entity as? ServerPlayer
         val tanks = player?.let { p -> listOf(GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK).map { PlayerGear.inventory(p)[it] } }
         val rocket = entity as? RocketEntity
-        data = TelemetryData((if (player != null) entity.name else entity.type.description).string, entity.position(), motion.length(), health, maxHealth, hurt, if (health >= 0) pulse / 10 else -1,
+        data = TelemetryData((if (player != null) entity.name else entity.type.description).string, entity.position(), motion.length(), health, maxHealth,
+            hurt, if (health >= 0) pulse / 10 else -1,
             player?.foodData?.foodLevel?.times(5) ?: -1,
             tanks?.get(0)?.let { if (it.isEmpty) 0 else it.maxDamage - it.damageValue } ?: -1,
             tanks?.get(1)?.let { if (it.isEmpty) 0 else it.maxDamage - it.damageValue } ?: -1,
@@ -144,7 +150,8 @@ class TelemetryBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
 
 data class TelemetryData(
     val name: String = "", val position: Vec3 = Vec3.ZERO, val speed: Double = 0.0, val health: Float = -1f, val maxHealth: Float = -1f,
-    val hurtTime: Int = -1, val pulse: Int = -1, val food: Int = -1, val oxygenLeft: Int = -1, val oxygenRight: Int = -1, val fuel: Int = -1, val countdown: Int = -1,
+    val hurtTime: Int = -1, val pulse: Int = -1, val food: Int = -1, val oxygenLeft: Int = -1, val oxygenRight: Int = -1, val fuel: Int = -1,
+        val countdown: Int = -1,
     val unitPresent: Boolean = false,
 ) {
     val healthPercent get() = if (maxHealth > 0) (health * 100 / maxHealth).toInt() else -1
@@ -157,8 +164,10 @@ data class TelemetryData(
         putBoolean("UnitPresent", unitPresent)
     }
     companion object {
-        fun load(tag: CompoundTag) = if (!tag.contains("Name")) TelemetryData() else TelemetryData(tag.getString("Name"), Vec3(tag.getDouble("X"), tag.getDouble("Y"), tag.getDouble("Z")),
-            tag.getDouble("Speed"), tag.getFloat("Health"), tag.getFloat("MaxHealth"), tag.getInt("Hurt"), tag.getInt("Pulse"), tag.getInt("Food"), tag.getInt("OxygenLeft"), tag.getInt("OxygenRight"), tag.getInt("Fuel"), tag.getInt("Countdown"), tag.getBoolean("UnitPresent"))
+        fun load(tag: CompoundTag) = if (!tag.contains("Name")) TelemetryData() else TelemetryData(tag.getString("Name"), Vec3(tag.getDouble("X"),
+            tag.getDouble("Y"), tag.getDouble("Z")),
+            tag.getDouble("Speed"), tag.getFloat("Health"), tag.getFloat("MaxHealth"), tag.getInt("Hurt"), tag.getInt("Pulse"), tag.getInt("Food"),
+                tag.getInt("OxygenLeft"), tag.getInt("OxygenRight"), tag.getInt("Fuel"), tag.getInt("Countdown"), tag.getBoolean("UnitPresent"))
     }
 }
 
@@ -184,8 +193,8 @@ internal object TelemetryLinks {
     private fun linked(stack: ItemStack, player: ServerPlayer): TelemetryBlockEntity? {
         val data = stack.get(DataComponents.CUSTOM_DATA)?.copyTag() ?: return null
         if (!data.contains("TelemetryDimension")) return null
-        val dimension = net.minecraft.resources.ResourceLocation.tryParse(data.getString("TelemetryDimension")) ?: return null
-        val level = player.server.getLevel(ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, dimension)) ?: return null
+        val dimension = ResourceLocation.tryParse(data.getString("TelemetryDimension")) ?: return null
+        val level = player.server.getLevel(ResourceKey.create(Registries.DIMENSION, dimension)) ?: return null
         val pos = BlockPos.of(data.getLong("TelemetryPosition"))
         return if (level.hasChunkAt(pos)) level.getBlockEntity(pos) as? TelemetryBlockEntity else null
     }
