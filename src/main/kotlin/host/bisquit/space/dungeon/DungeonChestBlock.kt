@@ -25,7 +25,6 @@ class DungeonChestBlock(val tier: DungeonTier) : ChestBlock(
 ) {
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = DungeonChestBlockEntity(pos, state)
 
-    // Each dungeon chest has its own lock, reward and 27-slot inventory.
     override fun getStateForPlacement(context: BlockPlaceContext) = super.getStateForPlacement(context)?.setValue(TYPE, ChestType.SINGLE)
     override fun updateShape(state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos) =
         super.updateShape(state, side, neighbor, level, pos, neighborPos).setValue(TYPE, ChestType.SINGLE)
