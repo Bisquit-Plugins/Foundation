@@ -55,6 +55,16 @@ class AsteroidFieldGenerator(val field: Holder<AsteroidField>) : ChunkGenerator(
     @Volatile
     private var terrain = AsteroidTerrain(field.value(), 0)
 
+    private data class ColumnChunk(val terrain: AsteroidTerrain, val x: Int, val z: Int, val volume: FieldVolume)
+    @Volatile
+    private var columnChunk: ColumnChunk? = null
+
+    private fun volume(x: Int, z: Int): FieldVolume {
+        val terrain = terrain
+        return (columnChunk?.takeIf { it.terrain === terrain && it.x == x && it.z == z }
+            ?: ColumnChunk(terrain, x, z, terrain.generate(x, z)).also { columnChunk = it }).volume
+    }
+
     override fun codec() = CODEC
 
     override fun createState(structureSets: HolderLookup<StructureSet>, randomState: RandomState, seed: Long): ChunkGeneratorStructureState {
@@ -81,12 +91,12 @@ class AsteroidFieldGenerator(val field: Holder<AsteroidField>) : ChunkGenerator(
     }
 
     override fun getBaseColumn(x: Int, z: Int, level: LevelHeightAccessor, randomState: RandomState): NoiseColumn {
-        val volume = terrain.generate(x shr 4, z shr 4)
+        val volume = volume(x shr 4, z shr 4)
         return NoiseColumn(level.minBuildHeight, Array(level.height) { volume[x, level.minBuildHeight + it, z] })
     }
 
     override fun getBaseHeight(x: Int, z: Int, type: Heightmap.Types, level: LevelHeightAccessor, randomState: RandomState): Int {
-        val volume = terrain.generate(x shr 4, z shr 4)
+        val volume = volume(x shr 4, z shr 4)
         return (minOf(level.maxBuildHeight, 256) - 1 downTo maxOf(level.minBuildHeight, 0))
             .firstOrNull { type.isOpaque().test(volume[x, it, z]) }?.plus(1) ?: level.minBuildHeight
     }

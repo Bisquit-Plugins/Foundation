@@ -35,6 +35,10 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
     @Volatile
     private var worldSeed = 0L
 
+    private data class ColumnChunk(val generator: TerrainGenerator, val x: Int, val z: Int, val primer: Primer)
+    @Volatile
+    private var columnChunk: ColumnChunk? = null
+
     override fun createState(structureSets: HolderLookup<StructureSet>, randomState: RandomState, seed: Long): ChunkGeneratorStructureState {
         worldSeed = seed
         cached = null
@@ -91,8 +95,14 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
 
     override fun getBaseColumn(x: Int, z: Int, level: LevelHeightAccessor, randomState: RandomState) = NoiseColumn(0, column(x, z, randomState))
 
-    private fun column(x: Int, z: Int, randomState: RandomState) =
-        generator(randomState).generate(x shr 4, z shr 4, withCaves = false).let { primer -> Array(Primer.HEIGHT) { primer[x and 15, it, z and 15] } }
+    private fun column(x: Int, z: Int, randomState: RandomState): Array<net.minecraft.world.level.block.state.BlockState> {
+        val generator = generator(randomState)
+        val cx = x shr 4
+        val cz = z shr 4
+        val cached = columnChunk?.takeIf { it.generator === generator && it.x == cx && it.z == cz }
+            ?: ColumnChunk(generator, cx, cz, generator.generate(cx, cz, withCaves = false)).also { columnChunk = it }
+        return Array(Primer.HEIGHT) { cached.primer[x and 15, it, z and 15] }
+    }
 
     override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos) {}
 
