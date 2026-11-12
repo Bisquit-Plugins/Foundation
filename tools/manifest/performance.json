@@ -4,7 +4,7 @@
     "cost": "Dedicated-server workloads, not an estimate of production MSPT. Kotlin paths below are relative to src/main/kotlin/host/bisquit/space/.",
     "fix": "Added repeatable RCON workloads using server_run.sh's lifecycle with isolated ports, fixed seed 20261111, three TPS samples six seconds apart, and JFR during machine workloads.",
     "measured": null,
-    "note": "Baseline source cd4c954. Baseline Kotlin output was Gradle cache artifact 87fdf45f83a037b77862e91805570156. Corrected room and entity baselines reused those original binaries with compilation disabled. Never compile while the benchmark server is starting. No real players were present. Measurements include the whole dimension, not isolated function costs. Machine fields contain 256 machines, 256 hot coal generators, and 5120 connected heavy wires. Initial unsealed-room and shrinking-entity runs were discarded. Valid replacements are before-oxygen and before-entities, with all ten rooms sealed and all 250 entities present. Results and console logs are in build/perf/."
+    "note": "Baseline source cd4c954. Baseline Kotlin output was Gradle cache artifact 87fdf45f83a037b77862e91805570156. Corrected baselines reused those original binaries with compilation disabled. Never compile while the benchmark server is starting. No real players were present. Measurements include the whole dimension, not isolated function costs. Machine fields contain 256 machines, 256 hot coal generators, and 5120 connected heavy wires. Replacing machines drops their inventories, so the harness clears dropped items after replacement and warmup, then waits six seconds to clear the TPS window. Initial item-contaminated field, unsealed-room and shrinking-entity runs were discarded. Valid baseline labels are before-machines, before-distributors, before-oxygen and before-entities, with all ten rooms sealed and all 250 entities present. Results and console logs are in build/perf/."
   },
   {
     "where": "machine/MachineBlockEntity.kt:serverTick/useEnergy/pushEnergy/pushFluid",
@@ -16,9 +16,9 @@
   {
     "where": "machine/MachineBlockEntity.kt:syncIfChanged; oxygen/OxygenDistributor.kt:tick; refining/Terraformer.kt:tick; gsmachine/AreaMachines.kt:tick; beam/Telepad.kt:tick; power/PowerBlockEntity.kt:tick",
     "cost": "Full block-entity update packets every 3, 5 or 20 ticks, including inventory and tanks, even when the complete synced state was unchanged.",
-    "fix": "Compare the full update tag on the existing send interval and suppress identical updates. Skip periodic client updates in dimensions without players. Menu sync remains independent.",
+    "fix": "Keep the original enqueue interval and compare full update tags when vanilla actually requests the outgoing BE packet. Return no BE payload for an identical final state. Skip periodic client updates in dimensions without players. Menu sync remains independent.",
     "measured": null,
-    "note": "All serialized fields participate, including in-place stack edits. New chunk watchers still receive the normal full update tag. Added periodicUpdatesDetectInventoryAndEnergyChanges. With players, snapshot serialization still costs work; payload reduction was not measured without real clients."
+    "note": "All serialized fields participate, including in-place stack edits and energy changed by networks after the machine tick. New chunk watchers still receive the normal full update tag. Added periodicUpdatesDetectInventoryAndEnergyChanges and periodicUpdatesObserveEnergyChangedAfterMachineTick. Vanilla only requests the filtered packet with chunk watchers, so distant machines do not incur eager NBT serialization. Block-state notifications remain on the original interval. Payload reduction was not measured without real clients."
   },
   {
     "where": "energy/wire/WireGrid.kt:tickEnd/build/drop/chunkChanged",
@@ -32,7 +32,7 @@
     "cost": "Each producer's simulation and execution filtered and summed all acceptors, O(P*A) per tick. Receiver demand is sampled at tick start and resampled at level end; proportional distribution is O(A).",
     "fix": "Aggregate initial demand by position once per tick and subtract each producer's demand when it becomes a producer. Each offer now uses O(1) demand accounting.",
     "measured": null,
-    "note": "Preserved producer exclusion, pending energy, tier selection, receiver deduplication, end-of-tick resampling and rounding. Baseline machine JFR contained 78 samples whose first mod frame was receive and 55 in findAcceptors, the largest sampled mod costs. Added replacingReceiverRefreshesNetworkDemand. No caching of changing receiver energy demand across ticks."
+    "note": "Preserved producer exclusion, pending energy, tier selection, receiver deduplication, end-of-tick resampling and rounding. Clean baseline machine JFR contained 607 server execution samples, with first mod frames receive in 96, findAcceptors in 50, Terraformer.scan in 60 and terraformable in 40. Added replacingReceiverRefreshesNetworkDemand. No caching of changing receiver energy demand across ticks."
   },
   {
     "where": "fluid/pipe/FluidNetwork.kt:contents/fill/store/tick/distribute/find",
@@ -591,56 +591,63 @@
     "where": "tools/perf/scenarios.py:machines/terraformer",
     "cost": "256 active terraformers, 256 hot wired coal generators, fixed loaded field, 20-second warmup.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [3.826, 3.728, 3.784]}, "after": null},
+    "measured": {"before": {"ms_per_tick": [4.587, 4.319, 4.274], "mean_ms_per_tick": 4.393333}, "after": null},
     "note": "Original input/energy/radius state was verified by data get block. Workload is an active scan of empty sky, not terrain mutation."
   },
   {
     "where": "tools/perf/scenarios.py:machines/panel_controller",
     "cost": "256 panel controllers plus the same wired field and coal generators.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [5.757, 5.729, 5.718]}, "after": null},
+    "measured": {"before": {"ms_per_tick": [1.498, 1.256, 1.299], "mean_ms_per_tick": 1.351}, "after": null},
     "note": "No remote panel rows are installed; this measures the repeated discovery and network overhead."
   },
   {
     "where": "tools/perf/scenarios.py:machines/advanced_solar_panel",
     "cost": "256 active advanced solar panels plus the same wired field and coal generators, fixed clear daytime.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [5.502, 5.468, 5.443]}, "after": null},
+    "measured": {"before": {"ms_per_tick": [0.938, 1.009, 0.936], "mean_ms_per_tick": 0.961}, "after": null},
     "note": "Verified nine clear solar samples and nonzero generation."
   },
   {
     "where": "tools/perf/scenarios.py:machines/electric_furnace",
     "cost": "256 powered electric furnaces smelting raw iron, plus the wired field and generators.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [5.744, 5.789, 5.714]}, "after": null},
+    "measured": {"before": {"ms_per_tick": [1.557, 1.501, 1.630], "mean_ms_per_tick": 1.562667}, "after": null},
     "note": "Verified nonzero progress and iron output after sampling."
   },
   {
     "where": "tools/perf/scenarios.py:machines/electric_compressor",
     "cost": "256 powered electric compressors processing paired iron ingots, plus the wired field and generators.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [9.556, 9.660, 9.466]}, "after": null},
+    "measured": {"before": {"ms_per_tick": [1.457, 1.557, 1.522], "mean_ms_per_tick": 1.512}, "after": null},
     "note": "Verified compressed iron in both output slots and ongoing progress."
   },
   {
     "where": "tools/perf/scenarios.py:machines/gravitation_module",
     "cost": "256 powered active gravity modules, plus the wired field and generators.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [14.479, 14.473, 14.432]}, "after": null},
+    "measured": {"before": {"ms_per_tick": [1.472, 1.464, 1.324], "mean_ms_per_tick": 1.420}, "after": null},
     "note": "Verified active state and nonempty energy. No live players were available for module-overlap profiling."
+  },
+  {
+    "where": "tools/perf/scenarios.py:machines/oxygen_distributor",
+    "cost": "256 powered oxygen distributors at full radius with infinite oxygen supply, plus the wired field and generators.",
+    "fix": "Section palette scans, unchanged periodic update suppression and combined server performance changes.",
+    "measured": {"before": {"ms_per_tick": [6.972, 6.966, 7.005], "mean_ms_per_tick": 6.981}, "after": null},
+    "note": "Separate clean original-binary before-distributors run. No torches or dropped items are present; this measures the old unconditional bubble cube scan."
   },
   {
     "where": "tools/perf/scenarios.py:oxygen/ten_rooms",
     "cost": "Ten enclosed 9-cubed rooms, each with sealer, distributor, collector, persistent leaves, a pipe, infinite battery and oxygen supply. Warmup 65 seconds.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [0.606, 0.596, 0.600]}, "after": null},
+    "measured": {"before": {"ms_per_tick": [0.606, 0.596, 0.600], "mean_ms_per_tick": 0.600667}, "after": null},
     "note": "Before numbers are from corrected before-oxygen run using original binaries. All ten sealers were individually asserted sealed. Earlier 13-wide rooms exceeded the search budget and were discarded."
   },
   {
     "where": "tools/perf/scenarios.py:entities/200_mobs_50_creatures",
     "cost": "Moon: 100 evolved zombies, 100 evolved spiders, 25 slimelings and 25 astro wolves, live AI, persistent and invulnerable, inside a bounded barrier enclosure.",
     "fix": "Combined server performance changes.",
-    "measured": {"before": {"ms_per_tick": [2.639, 2.528, 2.621]}, "after": null},
+    "measured": {"before": {"ms_per_tick": [2.639, 2.528, 2.621], "mean_ms_per_tick": 2.596}, "after": null},
     "note": "Before numbers are from corrected before-entities run using original binaries. Final entity count was exactly 250. Initial environment-vulnerable run fell to 143 and its numbers were discarded."
   },
   {

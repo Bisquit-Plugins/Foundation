@@ -22,7 +22,11 @@ from rcon import packet, read
 def main(label):
     workload = os.environ.get("PERF_ONLY")
     entities_only = workload == "entities"
-    small_run = workload is not None
+    machines_only = workload == "machines"
+    small_run = workload in ("entities", "oxygen")
+    machine_kinds = ((os.environ["PERF_MACHINE"],) if os.environ.get("PERF_MACHINE") else
+                     ("terraformer", "panel_controller", "advanced_solar_panel", "electric_furnace",
+                      "electric_compressor", "gravitation_module", "oxygen_distributor"))
     destination = ROOT / "build" / "perf" / label
     destination.mkdir(parents=True, exist_ok=True)
     results = {}
@@ -77,6 +81,10 @@ def main(label):
 
     def samples(name, key, warmup=20):
         time.sleep(warmup)
+        dimension(name, "kill @e[type=minecraft:item]")
+        time.sleep(6)
+        if "Test passed" in dimension(name, "execute if entity @e[type=minecraft:item]"):
+            raise RuntimeError(f"Dropped items contaminated {key}")
         replies = []
         for _ in range(3):
             replies.append(command(f"neoforge tps {name}"))
@@ -103,6 +111,8 @@ def main(label):
             return "Energy:20000," + inventory(12, [battery, item(3, "minecraft:iron_ingot", 64), item(4, "minecraft:iron_ingot", 64)])
         if kind == "gravitation_module":
             return "Energy:20000," + inventory(5, [battery])
+        if kind == "oxygen_distributor":
+            return 'Energy:20000,radius:10.0f,Tank:{Fluid:{id:"bisquitspace:oxygen",amount:6000}},' + inventory(2, [battery, item(1, "bisquitspace:infinite_oxygen")])
         return "Energy:20000"
 
     try:
@@ -129,7 +139,7 @@ def main(label):
         command("gamerule doDaylightCycle false")
         command("time set 1000")
         command("weather clear")
-        for name in (() if small_run else ("mars", "venus", "barnarda_c", "asteroids")):
+        for name in (() if small_run or machines_only else ("mars", "venus", "barnarda_c", "asteroids")):
             if name == "mars" and os.environ.get("PERF_SKIP_MARS"):
                 results["generation/mars"] = {"seconds": None, "note": "Watchdog terminated a tick exceeding 60 seconds in CavernousVineBlock.getLightEmission; see threads.txt and mars-deadlock.log"}
                 continue
@@ -142,8 +152,9 @@ def main(label):
         if not small_run:
             loaded("minecraft:overworld", 0, 63)
             command("jfr start")
-        for kind in (() if small_run else ("terraformer", "panel_controller", "advanced_solar_panel", "electric_furnace", "electric_compressor", "gravitation_module")):
+        for kind in (() if small_run else machine_kinds):
             command("fill 0 197 0 63 205 63 air")
+            command("kill @e[type=minecraft:item]")
             command("fill 0 200 0 63 200 63 bisquitspace:heavy_aluminum_wire")
             for x in range(0, 64, 4):
                 command(f"fill {x + 1} 201 0 {x + 1} 201 63 bisquitspace:heavy_aluminum_wire")
@@ -155,7 +166,10 @@ def main(label):
         if not small_run:
             command("jfr stop")
             command("fill 0 197 0 63 205 63 air")
+            command("kill @e[type=minecraft:item]")
             command("forceload remove all")
+        if machines_only:
+            return
 
         moon = "bisquitspace:moon"
         loaded(moon, 0, 127)
@@ -189,7 +203,7 @@ def main(label):
         for index in range(250):
             kind = "evolved_zombie" if index < 100 else "evolved_spider" if index < 200 else "slimeling" if index < 225 else "astro_wolf"
             x, z = 2 + index % 16 * 4, 2 + index // 16 * 4
-            dimension(moon, f'summon bisquitspace:{kind} {x} 196 {z} {{PersistenceRequired:1b,Invulnerable:1b,Tags:["perf"]}}')
+            dimension(moon, f'summon bisquitspace:{kind} {x} 197 {z} {{PersistenceRequired:1b,Invulnerable:1b,Tags:["perf"]}}')
         samples(moon, "entities/200_mobs_50_creatures")
         dimension(moon, 'execute if entity @e[tag=perf]')
         dimension(moon, "forceload remove all")
