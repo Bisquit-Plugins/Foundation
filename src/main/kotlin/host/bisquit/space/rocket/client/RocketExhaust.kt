@@ -114,7 +114,8 @@ internal object RocketExhaust {
         for ((sx, sz) in listOf(1.0 to 1.0, -1.0 to 1.0, -1.0 to -1.0, 1.0 to -1.0)) {
             add(rocket, type, at.x + sx * (spread - random.nextDouble() / 10), at.y, at.z + sz * (spread - random.nextDouble() / 10), motion)
         }
-        for ((sx, sz) in listOf(0.0 to 0.0, 1.0 to 0.0, -1.0 to 0.0, 0.0 to 1.0, 0.0 to -1.0)) add(rocket, type, at.x + sx * spread, at.y, at.z + sz * spread, motion)
+        for ((sx, sz) in listOf(0.0 to 0.0, 1.0 to 0.0, -1.0 to 0.0, 0.0 to 1.0, 0.0 to -1.0)) add(rocket, type, at.x + sx * spread, at.y,
+            at.z + sz * spread, motion)
     }
 
     /** Tier 1 on the pad: four small flames spilling sideways. */
@@ -132,7 +133,8 @@ internal object RocketExhaust {
         val type = RocketFeature.launchSmokeIdle.get()
         listOf(Vec3(0.4, 0.0, 0.0) to Vec3(0.11, -0.5, -0.03), Vec3(-0.8, 0.0, 0.0) to Vec3(-0.2, -0.5, -0.03),
             Vec3(-0.2, 0.0, 0.4) to Vec3(0.0, -0.5, 0.16), Vec3(-0.2, 0.0, -0.4) to Vec3(0.0, -0.5, -0.16)).forEach { (offset, motion) ->
-            add(rocket, type, rocket.x + offset.x + random.nextDouble(), rocket.y - 0.4 + random.nextDouble(), rocket.z + offset.z + random.nextDouble(), motion)
+            add(rocket, type, rocket.x + offset.x + random.nextDouble(), rocket.y - 0.4 + random.nextDouble(),
+                rocket.z + offset.z + random.nextDouble(), motion)
         }
     }
 

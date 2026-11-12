@@ -33,7 +33,8 @@ private class SensorLayer<T : LivingEntity, M : EntityModel<T>>(parent: RenderLa
         pose.pushPose()
         pose.translate(0f, 0.045f, 0f)
         pose.scale(1.07f, 1.035f, 1.07f)
-        parentModel.renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(BisquitSpace.id("textures/block/sensor_mobs.png"))), 15728880, OverlayTexture.NO_OVERLAY, -1)
+        parentModel.renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(BisquitSpace.id("textures/block/sensor_mobs.png"))), 15728880,
+            OverlayTexture.NO_OVERLAY, -1)
         pose.popPose()
     }
 }

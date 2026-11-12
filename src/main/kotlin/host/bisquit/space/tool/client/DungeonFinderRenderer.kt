@@ -35,7 +35,8 @@ internal fun finderRenderer(event: RegisterClientExtensionsEvent) {
 }
 
 /** Selects a compass frame from the original strip without replacing the item's model or display transforms. */
-private class DungeonFinderRenderer : BlockEntityWithoutLevelRenderer(Minecraft.getInstance().blockEntityRenderDispatcher, Minecraft.getInstance().entityModels) {
+private class DungeonFinderRenderer : BlockEntityWithoutLevelRenderer(Minecraft.getInstance().blockEntityRenderDispatcher,
+    Minecraft.getInstance().entityModels) {
     override fun renderByItem(stack: ItemStack, context: ItemDisplayContext, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
         val buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(BisquitSpace.id("textures/item/dungeonfinder.png")))
         val v = ToolClient.finderFrame / 32f

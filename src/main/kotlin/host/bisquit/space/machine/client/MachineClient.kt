@@ -12,7 +12,6 @@ import host.bisquit.space.machine.storage.client.EnergyStorageScreen
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 
-/** Screens for every machine menu. A new family adds its lines here. */
 internal object MachineClient {
     fun register(modBus: IEventBus) {
         modBus.addListener { event: RegisterMenuScreensEvent ->

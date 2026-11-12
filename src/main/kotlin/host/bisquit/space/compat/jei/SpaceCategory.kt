@@ -69,10 +69,7 @@ internal fun IRecipeLayoutBuilder.fluid(role: RecipeIngredientRole, x: Int, y: I
 internal fun IRecipeLayoutBuilder.fluid(role: RecipeIngredientRole, x: Int, y: Int, stack: FluidStack,
     capacity: Int, width: Int = 16, height: Int = 38) = fluid(role, x, y, listOf(stack), capacity, width, height)
 
-/**
- * A GalaxySpace tank, drawn full: one operation's few millibuckets would not show against the machine's capacity, and
- * these categories have no 1.12 layout to follow.
- */
+/** A GalaxySpace tank is drawn full because one operation's few millibuckets would not show against its capacity. */
 internal fun IRecipeLayoutBuilder.modernFluid(gui: IGuiHelper, role: RecipeIngredientRole, x: Int, y: Int, stacks: List<FluidStack>) =
     fluid(role, x, y, stacks, stacks.maxOfOrNull { it.amount }?.coerceAtLeast(1) ?: 1)
     .setBackground(gui.region("modern_gui", 180, 67, 20, 42), -1, -1)

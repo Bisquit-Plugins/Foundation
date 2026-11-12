@@ -11,7 +11,6 @@ import host.bisquit.space.machine.client.ScreenElement
 import host.bisquit.space.machine.client.guiTexture
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphics
-import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
@@ -209,7 +208,8 @@ class HydroponicScreen(menu: MachineMenu<HydroponicBaseBlockEntity>, inventory: 
     init {
         power(5, 122)
         batteryInfo(78, 120)
-        repeat(machine.moduleLevel) { index -> progress(65, 76 - 22 * index, 25) { machine.progress(index).toFloat() / HydroponicBaseBlockEntity.PROCESS_TIME } }
+        repeat(machine.moduleLevel) { index -> progress(65, 76 - 22 * index,
+            25) { machine.progress(index).toFloat() / HydroponicBaseBlockEntity.PROCESS_TIME } }
         sprite(5, 43, 180, 67, 20, 42) { true }
         fluidGauge(6, 44, 16, 38)
         sprite(5, 43, 200, 67, 20, 42) { true }
@@ -232,7 +232,9 @@ class AreaScreen(menu: MachineMenu<AreaBlockEntity>, inventory: Inventory, title
         if (machine.kind == AreaKind.GRAVITY) {
             addRenderableWidget(EditBox(font, leftPos + 110, topPos + 40, 38, 18, gsText("gui.gravity.strength.name")).apply {
                 value = machine.strength.toString()
-                setResponder { text -> text.toFloatOrNull()?.takeIf(Float::isFinite)?.let { PacketDistributor.sendToServer(MachineAction(machine.blockPos, 1, it)) } }
+                setResponder { text ->
+                    text.toFloatOrNull()?.takeIf(Float::isFinite)?.let { PacketDistributor.sendToServer(MachineAction(machine.blockPos, 1, it)) }
+                }
             })
         }
     }
@@ -276,7 +278,8 @@ class ModificationScreen(menu: MachineMenu<ModificationTableBlockEntity>, invent
             graphics.blit(texture, x, y, if (module.key in installedModules(machine.inventory[0])) 213 else 192, 196, 20, 20)
             graphics.renderItem(module.material().copyWithCount(1), x + 2, y + 2)
             if (mouseX in x until x + 20 && mouseY in y until y + 20) {
-                graphics.renderComponentTooltip(font, listOf(gsText("gui.module.${module.key}"), gsText("gui.module.${module.key}.desc"), module.material().hoverName), mouseX, mouseY)
+                graphics.renderComponentTooltip(font, listOf(gsText("gui.module.${module.key}"), gsText("gui.module.${module.key}.desc"),
+                    module.material().hoverName), mouseX, mouseY)
             }
         }
     }
@@ -298,6 +301,7 @@ class ModificationScreen(menu: MachineMenu<ModificationTableBlockEntity>, invent
         graphics.drawString(font, playerInventoryTitle, 15, 116, 0xFFFFFF, false)
         val suit = machine.inventory[0]
         if (suit.isEmpty) graphics.drawWordWrap(font, gsText("gui.module.empty_slot"), 58, 60, 80, 0xFFFFFF)
-        else graphics.drawString(font, gsText("gui.module.available_modules").append(" ${SuitModule.sockets(suit) - installedModules(suit).size}"), 58, 105, 0xFFFFFF, false)
+        else graphics.drawString(font, gsText("gui.module.available_modules").append(" ${SuitModule.sockets(suit) - installedModules(suit).size}"),
+            58, 105, 0xFFFFFF, false)
     }
 }

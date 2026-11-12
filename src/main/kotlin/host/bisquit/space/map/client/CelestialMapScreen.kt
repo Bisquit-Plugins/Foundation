@@ -176,8 +176,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         imageOffset.set((imageOffset.x + imageX).coerceIn(-150f, 20f), (imageOffset.y + imageY).coerceIn(-80f, 20f))
     }
 
-    // Time and camera
-
+    /** Animation clocks use [SPEED] units per second; the original advanced once per frame by the partial tick. */
     private fun advanceTime() {
         val now = Util.getMillis()
         frameTime = min((now - lastFrame) / 1000f * SPEED, 5f)
@@ -295,8 +294,6 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         return 1f
     }
 
-    // The map
-
     private fun drawBackdrop() {
         canvas.graphics.fill(0, 0, width, height, BLACK)
         if (!AdminConfig.enableImgOnGalaxyMap.get()) return
@@ -328,6 +325,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         }
     }
 
+    /** Ring colors in [BANDS] mark a belt drawn as a band instead of an orbit line. */
     private fun drawOrbits() {
         var count = 0
         for (body in drawOrder) {
@@ -482,8 +480,6 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         g.fill(width - border - edge, border, width - border, height - border, GREY1)
         g.fill(border + edge, height - border - edge, width - border, height - border, GREY1)
     }
-
-    // Panels
 
     private fun drawPanels(mouseX: Int, mouseY: Int) {
         val rhs = width - lhs
@@ -651,7 +647,8 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         val station = selectedStation
         canvas.sprite(MAIN1, rhs - 95, top, 95, 53, if (station == null) 95 else 0, 186, 95, 53, BLUE)
         canvas.sprite(MAIN1, rhs - 85, top + 45, 61, 4, 0, 239, 61, 4, if (stationListOffset <= 0) GREY_TINT else BLUE)
-        canvas.sprite(MAIN1, rhs - 85, top + 49 + shown * 14, 61, 4, 0, 239, 61, 4, if (shown + stationListOffset >= stations.size) GREY_TINT else BLUE, flipY = true)
+        canvas.sprite(MAIN1, rhs - 85, top + 49 + shown * 14, 61, 4, 0, 239, 61, 4,
+            if (shown + stationListOffset >= stations.size) GREY_TINT else BLUE, flipY = true)
         if (station == null) split(mapText("select_station"), rhs - 47, top + 20, 91, WHITE) else {
             text(mapText("station_owner"), rhs - 85, top + 18, WHITE)
             centered(Component.literal(station.ownerName), rhs - 47, top + 30, WHITE)
@@ -732,8 +729,6 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         val caret = if ((total / 10f).toInt() % 2 == 0) "_" else ""
         text(Component.literal(name + caret), cx - font.width(name) / 2, cy - 17, WHITE)
     }
-
-    // Input
 
     override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
         if (transit != null) return true
@@ -1042,8 +1037,6 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         return true
     }
 
-    // Travel
-
     private fun canReach(body: MapBody) = body.body.reachable && (browsing || travel?.bodies?.contains(body.key) == true)
 
     private fun canLaunch(body: MapBody) = !browsing && body.role != MapRole.STAR && canReach(body) && (!body.isStation || selectedStation != null)
@@ -1054,7 +1047,8 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         val payload = ChooseDestinationPayload(sel.key, selectedStation?.id?.takeIf { sel.isStation })
         val rocket = mc.player?.vehicle as? RocketEntity
         val source = current ?: bodies[CelestialBodies.OVERWORLD]
-        val route = if (rocket != null && source != null) MapRoute.between(bodies, source, sel, rocket.tier.tier, rocket.engine, rocket.fuel, creative) else null
+        val route = if (rocket != null && source != null) MapRoute.between(bodies, source, sel, rocket.tier.tier, rocket.engine, rocket.fuel,
+            creative) else null
         if (route != null && (!route.allowed || rocket != null && route.tier > rocket.tier.tier)) return
         if (creative || route == null) {
             PacketDistributor.sendToServer(payload)
@@ -1074,8 +1068,6 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         val inventory = mc.player?.inventory ?: return 0
         return (0 until inventory.containerSize).sumOf { slot -> inventory.getItem(slot).takeIf(ingredient.ingredient()::test)?.count ?: 0 }
     }
-
-    // Text
 
     private fun parentName(): Component {
         val sel = selected
@@ -1110,7 +1102,8 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     private fun lineWidth() = 2f / mc.window.guiScale.toFloat()
 
     /** A ring texture drawn over a planet's icon, sized from the icon width. */
-    private class Rings(name: String, val x: Float, val y: Float, val w: Float, val h: Float, val divisor: Float = 6f, val v: Float = 1f, val rotation: Float = 0f) {
+    private class Rings(name: String, val x: Float, val y: Float, val w: Float, val h: Float, val divisor: Float = 6f, val v: Float = 1f,
+        val rotation: Float = 0f) {
         val texture = BisquitSpace.id("textures/gui/celestialbodies/$name.png")
     }
 
@@ -1124,7 +1117,6 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     }
 
     private companion object {
-        /** Animation time units per second; the original advanced its clocks once per frame by the partial tick. */
         const val SPEED = 30f
         const val SYSTEM_SPACING = 500f
         const val RING_POINTS = 90
@@ -1160,7 +1152,6 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         val BLUE = rgba(0f, 0.6f, 1f)
         const val ZONE_GREEN = 0x00B300
 
-        /** Ring colors that mark a belt, drawn as a band in the given color instead of an orbit line. */
         val BANDS = mapOf(0xFF0000 to 0xB30000, 0x00FF00 to 0x00B300, 0x0000FF to 0x0000B3)
 
         val STAR_COLORS = mapOf(

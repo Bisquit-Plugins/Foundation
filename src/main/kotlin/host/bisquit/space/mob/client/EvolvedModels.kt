@@ -5,6 +5,7 @@ import net.minecraft.client.model.*
 import net.minecraft.client.model.geom.ModelPart
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.Mob
+import kotlin.math.abs
 
 private val humanoidGear = listOf("leftOxygenTank", "rightOxygenTank") +
     (1..7).flatMap { listOf("tubeRight$it", "tubeLeft$it") }
@@ -106,7 +107,7 @@ internal class EvolvedSpiderModel(private val root: ModelPart) : HierarchicalMod
             val left = legs[pair * 2]
             val right = legs[pair * 2 + 1]
             val y = -Mth.cos(swing * 0.6662f * 2f + phases[pair]) * 0.4f * amount
-            val z = kotlin.math.abs(Mth.sin(swing * 0.6662f + phases[pair]) * 0.4f) * amount
+            val z = abs(Mth.sin(swing * 0.6662f + phases[pair]) * 0.4f) * amount
             left.yRot = baseYaw[pair] + y
             right.yRot = -baseYaw[pair] - y
             val tilt = Mth.PI / 4f * if (pair == 0 || pair == 3) 1f else 0.74f

@@ -40,17 +40,19 @@ internal object TelemetryPreview {
         val client = Minecraft.getInstance()
         val world = client.level ?: return false
         val cached = entities[screen]
-        val entity = if (cached != null && cached.source.type == source.type && cached.source.id == source.id && cached.source.baby == source.baby) cached.entity
+        val entity = if (cached != null && cached.source.type == source.type && cached.source.id == source.id
+            && cached.source.baby == source.baby) cached.entity
         else {
-            val type = BuiltInRegistries.ENTITY_TYPE.get(source.type) ?: return false
-            val created = if (type === EntityType.PLAYER) RemotePlayer(world, GameProfile(source.id, screen.telemetry.name)) else type.create(world) ?: return false
-            (created as? Mob)?.setBaby(source.baby)
+            val type = BuiltInRegistries.ENTITY_TYPE.get(source.type)
+            val created = if (type === EntityType.PLAYER) RemotePlayer(world, GameProfile(source.id, screen.telemetry.name)) else type.create(world)
+                ?: return false
+            if (created is Mob) created.setBaby(source.baby)
             entities[screen] = Cached(source, created)
             created
         }
         entity.xRot = source.pitch
         entity.xRotO = source.pitch
-        (entity as? LivingEntity)?.let { it.hurtTime = screen.telemetry.hurtTime.coerceAtLeast(0) }
+        if (entity is LivingEntity) entity.hurtTime = screen.telemetry.hurtTime.coerceAtLeast(0)
         val scaleText = min((canvas.width - ScreenCanvas.BORDER * 2 - 0.05f * min(canvas.width, canvas.height)) / 155,
             (canvas.height - ScreenCanvas.BORDER * 2 - 0.05f * min(canvas.width, canvas.height)) / 60)
         val scale = 38f * scaleText / max(entity.bbHeight, entity.bbWidth).pow(0.65f)

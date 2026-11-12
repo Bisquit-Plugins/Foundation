@@ -18,11 +18,11 @@ import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.entity.layers.RenderLayer
 import net.minecraft.client.renderer.entity.player.PlayerRenderer
 import net.minecraft.client.renderer.texture.OverlayTexture
-import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.FastColor
 import net.minecraft.world.entity.player.Player
 import kotlin.math.cos
 import kotlin.math.sin
+import org.joml.Quaternionf
 
 fun isParachuteDeployed(player: Player) = Parachutes.deployed(player)
 
@@ -89,7 +89,7 @@ internal abstract class TankLayer(renderer: PlayerRenderer, models: EntityModelS
             if (galaxy) {
                 pose.scale(1.01f, 1.03f, 1.01f)
                 if (parentModel.crouching) {
-                    pose.mulPose(org.joml.Quaternionf().rotationX(radians(29f)))
+                    pose.mulPose(Quaternionf().rotationX(radians(29f)))
                     pose.translate(0.0, 0.031, -0.076)
                 }
             }
@@ -115,16 +115,16 @@ internal class LayerFrequencyModule(renderer: PlayerRenderer) : GearLayer(render
         if (gearTexture(GearSlot.FREQUENCY_MODULE, gear[GearSlot.FREQUENCY_MODULE]) == null) return
         val mask = gearTexture(GearSlot.MASK, gear[GearSlot.MASK]) != null
         pose.pushPose()
-        pose.mulPose(org.joml.Quaternionf().rotationX(Math.PI.toFloat()))
-        pose.mulPose(org.joml.Quaternionf().rotationY(-parentModel.head.yRot))
-        pose.mulPose(org.joml.Quaternionf().rotationX(parentModel.head.xRot))
+        pose.mulPose(Quaternionf().rotationX(Math.PI.toFloat()))
+        pose.mulPose(Quaternionf().rotationY(-parentModel.head.yRot))
+        pose.mulPose(Quaternionf().rotationX(parentModel.head.xRot))
         pose.scale(0.3f, 0.3f, 0.3f)
         pose.translate(if (mask) -1.1 else -0.9,
             if (parentModel.crouching) { if (mask) 0.35 else 0.1 } else { if (mask) 1.2 else 0.9 }, 0.0)
         GearObjModels.draw("frequency_module", "Main", pose, buffers, light)
         pose.translate(0.0, 1.3, 0.0)
-        pose.mulPose(org.joml.Quaternionf().rotationX(radians((sin(player.tickCount * 0.05) * 50).toFloat())))
-        pose.mulPose(org.joml.Quaternionf().rotationY(radians((cos(player.tickCount * 0.1) * 50).toFloat())))
+        pose.mulPose(Quaternionf().rotationX(radians((sin(player.tickCount * 0.05) * 50).toFloat())))
+        pose.mulPose(Quaternionf().rotationY(radians((cos(player.tickCount * 0.1) * 50).toFloat())))
         GearObjModels.draw("frequency_module", "Radar", pose, buffers, light)
         pose.popPose()
     }
@@ -166,6 +166,7 @@ internal val thermalSlots = listOf(GearSlot.THERMAL_HELMET, GearSlot.THERMAL_CHE
 internal class LayerShield(renderer: PlayerRenderer, models: EntityModelSet) : GearLayer(renderer) {
     private val shield = HumanoidModel<AbstractClientPlayer>(models.bakeLayer(GearModels.SHIELD))
 
+    @Suppress("INFERRED_INVISIBLE_RETURN_TYPE_WARNING")
     override fun draw(pose: PoseStack, buffers: MultiBufferSource, light: Int, player: AbstractClientPlayer, partialTick: Float) {
         val texture = gearTexture(GearSlot.SHIELD_CONTROLLER, gearOf(player)[GearSlot.SHIELD_CONTROLLER]) ?: return
         parentModel.copyPropertiesTo(shield)

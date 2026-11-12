@@ -3,6 +3,7 @@ package host.bisquit.space.sky.client
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
+import host.bisquit.space.sky.ImageLight
 import host.bisquit.space.sky.SkyColor
 import host.bisquit.space.sky.SpecialDrawing
 import host.bisquit.space.sky.rgb
@@ -78,7 +79,7 @@ internal class BodySkyDrawing {
     }
 
     private fun companionAura(pose: PoseStack, state: SkyState) {
-        val brightness = state.light(host.bisquit.space.sky.ImageLight.SUN).coerceAtMost(1f)
+        val brightness = state.light(ImageLight.SUN).coerceAtMost(1f)
         if (!state.raining) SkyGeometry.aura(pose, .1f, rgb(254, 230, 8), brightness, if (brightness > 0f) 1f / brightness - state.rain else 0f)
         SkyGeometry.aura(pose, 5.1f, rgb(254, 230, 8), brightness, .5f * brightness)
     }

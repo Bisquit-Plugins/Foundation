@@ -3,6 +3,7 @@ package host.bisquit.space.map.client
 import host.bisquit.space.map.MapBodies
 import host.bisquit.space.map.MapBody
 import host.bisquit.space.map.MapRole
+import host.bisquit.space.space.CelestialBodies
 import host.bisquit.space.space.CelestialBody.Kind
 import host.bisquit.space.space.Environment
 import host.bisquit.space.space.Star
@@ -30,10 +31,12 @@ internal object BodyInfo {
         )
         val environment = body.body.environment
         if (environment != null) {
-            lines += InfoLine(Component.empty().append(Component.translatableWithFallback("gui.message.hasdungeons", "Dungeons:")).append(" ").append(yesNo(body.body.hasDungeons)), 29, 0, 30)
-            lines += environmentLines(environment, body.key == host.bisquit.space.space.CelestialBodies.OVERWORLD)
+            lines += InfoLine(Component.empty().append(Component.translatableWithFallback("gui.message.hasdungeons",
+                "Dungeons:")).append(" ").append(yesNo(body.body.hasDungeons)), 29, 0, 30)
+            lines += environmentLines(environment, body.key == CelestialBodies.OVERWORLD)
             val wind = solarWind(body, bodies)?.let { Component.literal("${(it * 1000).roundToInt() / 1000f}") } ?: mapText("unknown")
-            lines += InfoLine(Component.empty().append(Component.translatableWithFallback("gui.message.windenergy", "Solar wind energy:")).append(" ").append(wind), 112, 1, 30)
+            lines += InfoLine(Component.empty().append(Component.translatableWithFallback("gui.message.windenergy",
+                "Solar wind energy:")).append(" ").append(wind), 112, 1, 30)
         }
         when {
             body.role == MapRole.STAR -> lines += InfoLine(labelled("planets", "${bodies.childrenOf(body).size}"), 38, null, 39)
@@ -82,7 +85,7 @@ internal object BodyInfo {
         )
     }
 
-    fun typeOf(body: MapBody): Component = if (body.key == host.bisquit.space.space.CelestialBodies.ASTEROIDS)
+    fun typeOf(body: MapBody): Component = if (body.key == CelestialBodies.ASTEROIDS)
         Component.translatableWithFallback("gui.info.asteroid.name", "Asteroid") else mapText("body_type." + when {
         body.body.star?.type == Star.Type.BLACK_HOLE -> "black_hole"
         body.body.star != null -> "star"

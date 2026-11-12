@@ -6,7 +6,6 @@ import host.bisquit.space.player.PlayerFeature
 import host.bisquit.space.player.client.render.GearRenderers
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
@@ -48,7 +47,7 @@ internal object GearClient {
     private fun onInit(event: ScreenEvent.Init.Post) {
         val screen = event.screen
         if (screen is InventoryScreen || screen is GearScreen) {
-            val inventory = screen as AbstractContainerScreen<*>
+            val inventory = screen
             event.addListener(GearTab(inventory, false))
             event.addListener(GearTab(inventory, true))
         }

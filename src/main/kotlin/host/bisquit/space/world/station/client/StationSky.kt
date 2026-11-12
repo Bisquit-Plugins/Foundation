@@ -42,7 +42,6 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-/** The sky of one station dimension. */
 internal sealed interface StationSky {
     fun draw(level: ClientLevel, partialTick: Float, pose: PoseStack, camera: Camera, projection: Matrix4f, setupFog: Runnable)
 

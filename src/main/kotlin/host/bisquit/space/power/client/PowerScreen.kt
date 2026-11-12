@@ -42,7 +42,8 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
                 sprite(if (modern) 51 else 48, 21, if (modern) 203 else 176, if (modern) 201 else 10, 16, 16) { machine.solarStrength > 0 }
                 info(47, 20, 22, 22) {
                     val total = if (kind == PowerKind.ARRAY_CONTROLLER) machine.connected else if (kind.collector) 1 else 9
-                    listOf(if (machine.solarStrength == 0) text("status.blockedfully") else text("status.sun_visible").append(": ${if (total == 0) 0f else (machine.solarStrength * 1000f / total).roundToInt() / 10f}%"))
+                    listOf(if (machine.solarStrength == 0) text("status.blockedfully") else text("status.sun_visible")
+                        .append(": ${if (total == 0) 0f else (machine.solarStrength * 1000f / total).roundToInt() / 10f}%"))
                 }
             }
         }

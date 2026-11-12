@@ -4,16 +4,18 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.power.PowerBlockEntity
+import host.bisquit.space.power.PowerFormula
 import host.bisquit.space.power.PowerKind
 import host.bisquit.space.space.celestialBody
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
-import net.minecraft.client.renderer.texture.TextureAtlas
+import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.phys.AABB
 import java.util.WeakHashMap
 import kotlin.math.pow
+import net.neoforged.neoforge.client.model.data.ModelData
 
 internal class PowerRenderer : BlockEntityRenderer<PowerBlockEntity> {
     private val solar = PowerModels.solar()
@@ -56,7 +58,7 @@ internal class PowerRenderer : BlockEntityRenderer<PowerBlockEntity> {
                 obj("modern_solar_base", pose, buffers, light, overlay)
                 val retrograde = machine.level?.celestialBody?.value()?.environment?.retrograde == true
                 val sky = if (retrograde) {
-                    val fraction = host.bisquit.space.power.PowerFormula.sunFraction(machine.level?.dayTime ?: 0, machine.level?.celestialBody?.value()?.environment?.dayLength ?: 24000)
+                    val fraction = PowerFormula.sunFraction(machine.level?.dayTime ?: 0, machine.level?.celestialBody?.value()?.environment?.dayLength ?: 24000)
                     (2 * fraction - 0.784690560f) * 360
                 } else -0.784690560f * 360
                 pose.mulPose(Axis.XP.rotationDegrees(movement.panel - if (machine.raining) 80f else sky))
@@ -90,16 +92,18 @@ internal class PowerRenderer : BlockEntityRenderer<PowerBlockEntity> {
         pose.popPose()
     }
 
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     private fun obj(name: String, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int, fan: Int = -1) {
         val minecraft = Minecraft.getInstance()
         val model = minecraft.modelManager.getModel(PowerClient.objModels.getValue(name))
         val color = fanColor(fan)
-        val type = RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS)
+        val type = RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS)
         minecraft.blockRenderer.modelRenderer.renderModel(pose.last(), buffers.getBuffer(type), null, model,
-            (color shr 16 and 255) / 255f, (color shr 8 and 255) / 255f, (color and 255) / 255f, light, overlay)
+            (color shr 16 and 255) / 255f, (color shr 8 and 255) / 255f, (color and 255) / 255f, light, overlay, ModelData.EMPTY, null)
     }
 
-    override fun getRenderBoundingBox(machine: PowerBlockEntity) = AABB(machine.blockPos).inflate(1.0, 0.0, 1.0).expandTowards(0.0, if (machine.kind.wind) 5.0 else 3.0, 0.0)
+    override fun getRenderBoundingBox(machine: PowerBlockEntity) = AABB(machine.blockPos).inflate(1.0, 0.0, 1.0).expandTowards(0.0,
+        if (machine.kind.wind) 5.0 else 3.0, 0.0)
     override fun shouldRenderOffScreen(machine: PowerBlockEntity) = true
 
     private fun fanColor(fan: Int) = when (fan) {

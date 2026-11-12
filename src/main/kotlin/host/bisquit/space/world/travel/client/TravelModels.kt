@@ -15,7 +15,6 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent
 internal object TravelModels {
     val LANDER = ModelLayerLocation(BisquitSpace.id("lander"), "main")
 
-    /** The gray canopy over landing balloons and Venus pods, on 1.12's 512 by 256 texture layout. */
     val BALLOON_CANOPY = ModelLayerLocation(BisquitSpace.id("landing_balloons"), "canopy")
     val PARACHEST_CANOPY = ModelLayerLocation(BisquitSpace.id("parachest"), "canopy")
 
@@ -53,7 +52,7 @@ internal object TravelModels {
         return LayerDefinition.create(mesh, 512, 512)
     }
 
-    /** 1.12's `ModelParaChest` and `ModelBalloonParachute` canopy, in the pose their `renderAll` leaves it. */
+    /** Canopies keep their renderAll pose; landing balloons and Venus pods use the 512 by 256 texture layout. */
     private fun canopy(textureWidth: Int): LayerDefinition {
         val mesh = MeshDefinition()
         fun panel(name: String, v: Int, width: Float, x: Float, y: Float, roll: Float) = mesh.root.addOrReplaceChild(name,
@@ -70,12 +69,12 @@ internal object TravelModels {
 
     private fun radians(degrees: Float) = Math.toRadians(degrees.toDouble()).toFloat()
 
+    /** ModelLander's boxes use texture offsets, pivots and rotations in radians, in ModelRendererGC's Y, Z, X order. */
     private class Part(
         val u: Int, val v: Int, val x: Float, val y: Float, val z: Float, val width: Float, val height: Float, val depth: Float,
         val pivotX: Float, val pivotY: Float, val pivotZ: Float, val pitch: Float, val yaw: Float, val roll: Float, val mirror: Boolean = true,
     )
 
-    /** `ModelLander`'s boxes: texture offset, box, pivot and rotation in radians, in ModelRendererGC's Y, Z, X order. */
     private val LANDER_PARTS = listOf(
         Part(125, 128, -24f, 0f, -24f, 48f, 12f, 48f, 0f, 0f, 0f, 0f, -0.392699f, 0f),
         Part(125, 128, -24f, -0.1f, -24f, 48f, 12f, 48f, 0f, 0f, 0f, 0f, 0.392699f, 0f),

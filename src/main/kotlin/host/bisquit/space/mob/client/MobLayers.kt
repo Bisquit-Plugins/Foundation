@@ -12,12 +12,16 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.TieredItem
+import net.neoforged.neoforge.client.model.data.ModelData
 
 internal class EvolvedCarriedBlockLayer(
     parent: RenderLayerParent<EvolvedEnderman, EvolvedEndermanModel>,
     private val blocks: BlockRenderDispatcher,
 ) : RenderLayer<EvolvedEnderman, EvolvedEndermanModel>(parent) {
-    override fun render(pose: PoseStack, buffers: MultiBufferSource, light: Int, entity: EvolvedEnderman, swing: Float, amount: Float, partialTick: Float, age: Float, yaw: Float, pitch: Float) {
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    override fun render(pose: PoseStack, buffers: MultiBufferSource, light: Int, entity: EvolvedEnderman, swing: Float, amount: Float,
+        partialTick: Float, age: Float, yaw: Float, pitch: Float) {
         val state = entity.carriedBlock ?: return
         pose.pushPose()
         pose.translate(0f, 0.6875f, -0.75f)
@@ -25,7 +29,7 @@ internal class EvolvedCarriedBlockLayer(
         pose.mulPose(Axis.YP.rotationDegrees(45f))
         pose.translate(0.25f, 0.1875f, 0.25f)
         pose.scale(-0.5f, -0.5f, 0.5f)
-        blocks.renderSingleBlock(state, pose, buffers, light, OverlayTexture.NO_OVERLAY)
+        blocks.renderSingleBlock(state, pose, buffers, light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null)
         pose.popPose()
     }
 }
@@ -34,7 +38,8 @@ internal class EvolvedWitchItemLayer(
     parent: RenderLayerParent<EvolvedWitch, EvolvedWitchModel>,
     private val items: ItemInHandRenderer,
 ) : RenderLayer<EvolvedWitch, EvolvedWitchModel>(parent) {
-    override fun render(pose: PoseStack, buffers: MultiBufferSource, light: Int, entity: EvolvedWitch, swing: Float, amount: Float, partialTick: Float, age: Float, yaw: Float, pitch: Float) {
+    override fun render(pose: PoseStack, buffers: MultiBufferSource, light: Int, entity: EvolvedWitch, swing: Float, amount: Float,
+        partialTick: Float, age: Float, yaw: Float, pitch: Float) {
         val stack = entity.mainHandItem
         if (stack.isEmpty) return
         pose.pushPose()
@@ -48,7 +53,7 @@ internal class EvolvedWitchItemLayer(
                 pose.mulPose(Axis.XP.rotationDegrees(-100f))
                 pose.mulPose(Axis.YP.rotationDegrees(-20f))
             }
-            stack.item is net.minecraft.world.item.TieredItem -> {
+            stack.item is TieredItem -> {
                 pose.translate(0.0625f, 0.0625f, 0f)
                 pose.scale(0.625f, -0.625f, 0.625f)
             }

@@ -15,16 +15,17 @@ import net.minecraft.client.renderer.culling.Frustum
 import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.texture.OverlayTexture
-import net.minecraft.client.renderer.texture.TextureAtlas
 import net.minecraft.client.resources.model.BlockModelRotation
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.util.Mth
 import net.minecraft.util.RandomSource
+import net.minecraft.world.inventory.InventoryMenu
 import net.neoforged.neoforge.client.model.data.ModelData
 import net.neoforged.neoforge.client.model.geometry.StandaloneGeometryBakingContext
 import net.neoforged.neoforge.client.model.obj.ObjLoader
 import net.neoforged.neoforge.client.model.obj.ObjModel
 import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite
+import org.joml.Vector3f
 
 internal class MeteorChunkRenderer(context: EntityRendererProvider.Context) : EntityRenderer<MeteorChunk>(context) {
     private val model = context.bakeLayer(GadgetClient.METEOR)
@@ -44,7 +45,8 @@ internal class MeteorChunkRenderer(context: EntityRendererProvider.Context) : En
 }
 
 internal class SmallAsteroidRenderer(context: EntityRendererProvider.Context) : EntityRenderer<SmallAsteroid>(context) {
-    override fun getTextureLocation(entity: SmallAsteroid) = TextureAtlas.LOCATION_BLOCKS
+    override fun getTextureLocation(entity: SmallAsteroid) = InventoryMenu.BLOCK_ATLAS
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(entity: SmallAsteroid, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
         pose.pushPose()
         pose.translate(0.0, 0.5, 0.0)
@@ -52,7 +54,8 @@ internal class SmallAsteroidRenderer(context: EntityRendererProvider.Context) : 
         pose.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, entity.yRotO, entity.yRot)))
         pose.translate(-0.5, -0.5, -0.5)
         val block = BuiltInRegistries.BLOCK.get(BisquitSpace.id("asteroid_rock"))
-        Minecraft.getInstance().blockRenderer.renderSingleBlock(block.defaultBlockState(), pose, buffers, light, OverlayTexture.NO_OVERLAY)
+        Minecraft.getInstance().blockRenderer.renderSingleBlock(block.defaultBlockState(), pose, buffers, light, OverlayTexture.NO_OVERLAY,
+            ModelData.EMPTY, null)
         pose.popPose()
         super.render(entity, yaw, partialTick, pose, buffers, light)
     }
@@ -73,7 +76,7 @@ internal class GrappleRenderer(context: EntityRendererProvider.Context) : Entity
                 val x = delta.x.toFloat() * fraction
                 val y = delta.y.toFloat() * (fraction * fraction + fraction) * 0.5f + 0.25f
                 val z = delta.z.toFloat() * fraction
-                val normal = org.joml.Vector3f(delta.x.toFloat() / 16, delta.y.toFloat() * (next * next + next) * 0.5f + 0.25f - y,
+                val normal = Vector3f(delta.x.toFloat() / 16, delta.y.toFloat() * (next * next + next) * 0.5f + 0.25f - y,
                     delta.z.toFloat() / 16).normalize()
                 consumer.addVertex(transform, x, y, z).setColor(203, 203, 192, 255)
                     .setNormal(transform, normal.x, normal.y, normal.z)
@@ -98,7 +101,7 @@ internal object GrappleGeometry {
     fun quads(): List<BakedQuad> = cached ?: bake().also { cached = it }
 
     /** OBJ baking uses its geometry and materials directly and never reads the ModelBaker. */
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     private fun bake(): List<BakedQuad> {
         val location = BisquitSpace.id("models/obj/grapple.obj")
         val model = ObjLoader.INSTANCE.loadModel(ObjModel.ModelSettings(location, false, true, true, false, null))

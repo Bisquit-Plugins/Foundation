@@ -1,7 +1,6 @@
 package host.bisquit.space.utility.client
 
 import com.mojang.blaze3d.vertex.PoseStack
-import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.core.blocks.SpaceGlassBlock
 import host.bisquit.space.utility.PainterBlockEntity
 import host.bisquit.space.player.PlayerFeature
@@ -23,7 +22,7 @@ import net.neoforged.neoforge.client.model.BakedModelWrapper
 import net.neoforged.neoforge.client.model.data.ModelData
 import java.util.concurrent.ConcurrentHashMap
 
-/** Glass keeps the content models. Tinting is attached at bake time so content registrations need no changes. */
+/** Glass keeps the content models, with tinting attached at bake time. */
 internal object PainterColors {
     private var colors = listOf(-1, -1, -1)
     private var panelColor = 0xF0F0E0
@@ -40,10 +39,13 @@ internal object PainterColors {
             event.models.replaceAll { id, model -> if (id.id() in glassIds) PaintedGlassModel(model) else model }
         }
         bus.addListener { event: RegisterColorHandlersEvent.Block ->
-            event.register({ state, _, _, _ -> if (PainterBlockEntity.isLightingPanel(state.block)) panelColor else PainterBlockEntity.glassType(state.block)?.let(colors::get) ?: -1 }, *paintableBlocks().toTypedArray())
+            event.register({ state, _, _,
+                _ -> if (PainterBlockEntity.isLightingPanel(state.block)) panelColor else PainterBlockEntity.glassType(state.block)?.let(colors::get)
+                ?: -1 }, *paintableBlocks().toTypedArray())
         }
         bus.addListener { event: RegisterColorHandlersEvent.Item ->
-            event.register({ stack, _ -> stack.get(DataComponents.DYED_COLOR)?.rgb() ?: PainterBlockEntity.glassType(stack)?.let(colors::get) ?: panelColor }, *paintableBlocks().toTypedArray())
+            event.register({ stack, _ -> stack.get(DataComponents.DYED_COLOR)?.rgb() ?: PainterBlockEntity.glassType(stack)?.let(colors::get)
+                ?: panelColor }, *paintableBlocks().toTypedArray())
         }
     }
 
@@ -66,7 +68,8 @@ private class PaintedGlassModel(original: BakedModel) : BakedModelWrapper<BakedM
         } else quad
     }
     override fun getQuads(state: BlockState?, side: Direction?, random: RandomSource) = tinted(originalModel.getQuads(state, side, random))
-    override fun getQuads(state: BlockState?, side: Direction?, random: RandomSource, data: ModelData, renderType: RenderType?) = tinted(originalModel.getQuads(state, side, random, data, renderType))
+    override fun getQuads(state: BlockState?, side: Direction?, random: RandomSource, data: ModelData,
+        renderType: RenderType?) = tinted(originalModel.getQuads(state, side, random, data, renderType))
     override fun getRenderPasses(stack: ItemStack, fabulous: Boolean) = listOf(this)
     override fun applyTransform(context: ItemDisplayContext, pose: PoseStack, leftHand: Boolean): BakedModel {
         originalModel.applyTransform(context, pose, leftHand)

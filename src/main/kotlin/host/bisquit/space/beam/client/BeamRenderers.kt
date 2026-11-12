@@ -11,8 +11,8 @@ import net.minecraft.client.renderer.LightTexture
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
-import net.minecraft.client.renderer.texture.TextureAtlas
 import net.minecraft.core.Direction
+import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.minecraft.util.RandomSource
@@ -20,6 +20,7 @@ import org.joml.Quaternionf
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.pow
+import kotlin.math.sign
 import java.util.WeakHashMap
 
 private fun obj(name: String, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int, red: Float = 1f, green: Float = 1f, blue: Float = 1f) {
@@ -32,12 +33,13 @@ private fun obj(name: String, pose: PoseStack, buffers: MultiBufferSource, light
             val data = quad.vertices
             val stride = data.size / 4
             repeat(4) { index ->
-                vertices.addVertex(pose.last(), Float.fromBits(data[index * stride]), Float.fromBits(data[index * stride + 1]), Float.fromBits(data[index * stride + 2]))
+                vertices.addVertex(pose.last(), Float.fromBits(data[index * stride]), Float.fromBits(data[index * stride + 1]),
+                    Float.fromBits(data[index * stride + 2]))
                     .setColor(red, green, blue, 1f)
             }
         }
     } else {
-        val vertices = buffers.getBuffer(RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS))
+        val vertices = buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS))
         quads.forEach { quad -> vertices.putBulkData(pose.last(), quad, red, green, blue, 1f, light, overlay) }
     }
 }
@@ -173,7 +175,7 @@ internal class TurretRenderer : BlockEntityRenderer<LaserTurret> {
         obj("laser_base", pose, buffers, light, overlay)
         pose.popPose()
         pose.mulPose(Axis.YP.rotationDegrees(yaw))
-        val partial = kotlin.math.sign(pitch) * pitch * pitch / 120
+        val partial = sign(pitch) * pitch * pitch / 120
         pose.mulPose(Axis.ZP.rotationDegrees(-partial))
         pose.pushPose()
         pose.scale(1.1f, 1f, 1f)

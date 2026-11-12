@@ -79,6 +79,7 @@ internal object RocketOverworldSky {
             return true
         }
 
+        /** Further star lists inherit the bright stars' color, or white when those stars are below the threshold. */
         private fun draw(level: ClientLevel, partialTick: Float, pose: PoseStack, projection: Matrix4f, height: Float, y: Float) {
             val rain = 1f - level.getRainLevel(partialTick)
             pose.pushPose()
@@ -87,7 +88,6 @@ internal object RocketOverworldSky {
             val fog = RenderSystem.getShaderFogColor()
             val threshold = maxOf(.1f, sqrt(fog[0] * fog[0] + fog[1] * fog[1] + fog[2] * fog[2]) - .1f)
             val brightness = minOf(.9f, height * 3f)
-            // The old renderer left the GL color at the bright stars' value, or white, for its three further star lists.
             val starColor = if (brightness > threshold) brightness else 1f
             if (brightness > threshold) {
                 RenderSystem.setShaderColor(brightness, brightness, brightness, 1f)

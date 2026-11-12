@@ -190,9 +190,11 @@ internal object SurvivalHud {
         graphics.quad(DETECTORS, x + 53, y + 6, x + 65, y + 21, 81f, 0f, 93f, 14f)
         val font = minecraft.font
         if (comfortable) {
-            graphics.drawString(font, "20.0${if (AdminConfig.enableRenderDegreeSymbol.get()) "°" else ""}C", x.toInt() + 10, y.toInt() + 10, 0xFF00FF00.toInt(), false)
+            graphics.drawString(font, "20.0${if (AdminConfig.enableRenderDegreeSymbol.get()) "°" else ""}C", x.toInt() + 10, y.toInt() + 10,
+                0xFF00FF00.toInt(), false)
         } else {
-            graphics.drawString(font, ("%.1f${if (AdminConfig.enableRenderDegreeSymbol.get()) "°" else ""}C").format(displayedTemperature(modifier)), x.toInt() + 5, y.toInt() + 10, WHITE, false)
+            graphics.drawString(font, ("%.1f${if (AdminConfig.enableRenderDegreeSymbol.get()) "°" else ""}C").format(displayedTemperature(modifier)),
+                x.toInt() + 5, y.toInt() + 10, WHITE, false)
         }
     }
 

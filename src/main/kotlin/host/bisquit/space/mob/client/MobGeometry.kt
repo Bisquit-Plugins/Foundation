@@ -596,7 +596,8 @@ internal object MobGeometry {
         val hat3 = hat2.addOrReplaceChild("hat3",
             CubeListBuilder.create().texOffs(0, 87).addBox(0f, 0f, 0f, 4f, 4f, 4f), PartPose.offsetAndRotation(1.75f, -4f, 2f, -0.10471976f, 0f, 0.05235988f))
         hat3.addOrReplaceChild("hat4",
-            CubeListBuilder.create().texOffs(0, 95).addBox(0f, 0f, 0f, 1f, 2f, 1f, CubeDeformation(0.25f)), PartPose.offsetAndRotation(1.75f, -2f, 2f, -0.20943952f, 0f, 0.10471976f))
+            CubeListBuilder.create().texOffs(0, 95).addBox(0f, 0f, 0f, 1f, 2f, 1f, CubeDeformation(0.25f)), PartPose.offsetAndRotation(1.75f, -2f, 2f,
+                -0.20943952f, 0f, 0.10471976f))
         head.getChild("nose").addOrReplaceChild("mole",
             CubeListBuilder.create().texOffs(0, 0).addBox(0f, 3f, -6.75f, 1f, 1f, 1f, CubeDeformation(-0.25f)), PartPose.offset(0f, -2f, 0f))
         return mesh

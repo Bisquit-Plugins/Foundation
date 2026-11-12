@@ -8,6 +8,8 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
+import kotlin.math.round
+import java.util.Locale
 
 internal class CreatureInventoryScreen(menu: CreatureMenu, inventory: Inventory, title: Component) :
     AbstractContainerScreen<CreatureMenu>(menu, inventory, title) {
@@ -23,7 +25,7 @@ internal class CreatureInventoryScreen(menu: CreatureMenu, inventory: Inventory,
             graphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight)
             for (index in 0..2) {
                 val shift = 16 - index * 8
-                val text = String.format(java.util.Locale.ROOT, "%.1f%% ", (pet.color shr shift and 255) * 100f / 255f)
+                val text = String.format(Locale.ROOT, "%.1f%% ", (pet.color shr shift and 255) * 100f / 255f)
                 graphics.blit(texture, leftPos + 161, topPos + 9 + index * 13, 176 + index * 9, 0, 9, 9)
                 graphics.drawString(font, text, leftPos + 161 - font.width(text), topPos + 10 + index * 13, -0x1000000 or (255 shl shift), false)
             }
@@ -41,11 +43,13 @@ internal class CreatureInventoryScreen(menu: CreatureMenu, inventory: Inventory,
                 30, 0f, mouseX.toFloat(), mouseY.toFloat(), wolf)
             for (slot in menu.slots.take(menu.slots.size - 36)) graphics.blit(texture, leftPos + slot.x - 1, topPos + slot.y - 1, 176, 0, 18, 18)
             graphics.drawString(font, title, leftPos + imageWidth / 2 - "entity.astro_wolf.name".length - 5, topPos + 3, 0xffffff)
-            graphics.drawString(font, "${kotlin.math.round(wolf.health).toInt()}/${kotlin.math.round(wolf.maxHealth).toInt()}", leftPos + 35, topPos + 20, 0xffffff)
+            graphics.drawString(font, "${round(wolf.health).toInt()}/${round(wolf.maxHealth).toInt()}", leftPos + 35,
+                topPos + 20, 0xffffff)
             fun yesNo(yes: Boolean): Component = Component.translatable(if (yes) "gui.message.yes" else "gui.message.no")
                 .withStyle(if (yes) ChatFormatting.GREEN else ChatFormatting.RED)
             val thermal = Component.translatable("gui.message.thermal_status.name").string.take(7)
-            graphics.drawString(font, Component.translatable("item.bisquitspace.oxygen_mask").append(": ").append(yesNo(menu.slots[0].hasItem())), leftPos + 80, topPos + 20, 0xffffff)
+            graphics.drawString(font, Component.translatable("item.bisquitspace.oxygen_mask").append(": ").append(yesNo(menu.slots[0].hasItem())),
+                leftPos + 80, topPos + 20, 0xffffff)
             graphics.drawString(font, Component.literal("$thermal: ").append(yesNo(menu.slots[1].hasItem())), leftPos + 80, topPos + 30, 0xffffff)
             val tank = menu.slots[2].item
             val oxygen = if (tank.isEmpty) Component.translatable("gui.message.no").withStyle(ChatFormatting.DARK_RED)

@@ -25,6 +25,7 @@ internal object MinerModels {
     private val effects = mutableMapOf<ResourceLocation, RenderType>()
     fun clear() { parts.clear(); effects.clear() }
 
+    @Suppress("INFERRED_INVISIBLE_RETURN_TYPE_WARNING")
     fun effect(texture: ResourceLocation): RenderType = effects.getOrPut(texture) {
         RenderType.create("astro_miner_effect", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, RenderType.TRANSIENT_BUFFER_SIZE, false, true,
             RenderType.CompositeState.builder()
@@ -48,7 +49,7 @@ internal object MinerModels {
             consumer.putBulkData(pose.last(), quad, brightness, brightness, brightness, alpha, light, OverlayTexture.NO_OVERLAY)
     }
 
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     private fun bake(name: String, group: String): List<BakedQuad> {
         val location = BisquitSpace.id("models/obj/$name.obj")
         val model = ObjLoader.INSTANCE.loadModel(ObjModel.ModelSettings(location, false, false, true, false, null))

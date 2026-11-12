@@ -15,10 +15,12 @@ import net.minecraft.world.phys.AABB
 import org.joml.Vector2f
 import org.joml.Vector3f
 import kotlin.math.sin
+import net.neoforged.neoforge.client.model.data.ModelData
 
 internal class PanelRenderer : BlockEntityRenderer<LightingPanelEntity> {
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(entity: LightingPanelEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
-        Minecraft.getInstance().blockRenderer.renderSingleBlock(entity.base, pose, buffers, light, overlay)
+        Minecraft.getInstance().blockRenderer.renderSingleBlock(entity.base, pose, buffers, light, overlay, ModelData.EMPTY, null)
         val state = entity.blockState
         val facing = state.getValue(LightingPanelBlock.FACING)
         val id = BuiltInRegistries.BLOCK.getKey(state.block).path
@@ -73,7 +75,8 @@ internal class CrystalRenderer : BlockEntityRenderer<CrystalBlockEntity> {
         if (world != null && world.getBlockState(entity.blockPos.above()).isSolidRender(world, entity.blockPos.above())) pose.translate(0.0, -2.15, 0.0)
         else pose.mulPose(Axis.ZP.rotationDegrees(180f))
         pose.mulPose(Axis.YP.rotationDegrees(90f * entity.blockState.getValue(FacingBlock.FACING).get2DDataValue()))
-        model.render(pose, buffers.getBuffer(RenderType.entityTranslucent(BisquitSpace.id("textures/model/enceladus_crystal.png"))), 220, overlay, 0xCCFFFFFF.toInt())
+        model.render(pose, buffers.getBuffer(RenderType.entityTranslucent(BisquitSpace.id("textures/model/enceladus_crystal.png"))), 220, overlay,
+            0xCCFFFFFF.toInt())
         pose.popPose()
     }
 }
@@ -112,7 +115,8 @@ internal object DishMeshes {
         val consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(BisquitSpace.id("textures/model/$name.png")))
         for (vertex in meshes.getOrPut(name) { load(name) }) {
             consumer.addVertex(pose.last().pose(), vertex.position.x, vertex.position.y, vertex.position.z).setColor(-1)
-                .setUv(vertex.uv.x, 1f - vertex.uv.y).setOverlay(overlay).setLight(light).setNormal(pose.last(), vertex.normal.x, vertex.normal.y, vertex.normal.z)
+                .setUv(vertex.uv.x, 1f - vertex.uv.y).setOverlay(overlay).setLight(light).setNormal(pose.last(), vertex.normal.x, vertex.normal.y,
+                    vertex.normal.z)
         }
     }
 
@@ -131,7 +135,8 @@ internal object DishMeshes {
                     "f" -> {
                         val face = words.drop(1).map { token ->
                             val indices = token.split('/')
-                            Vertex(positions[indices[0].toInt() - 1], indices.getOrNull(1)?.toIntOrNull()?.let { uvs[it - 1] } ?: Vector2f(), indices.getOrNull(2)?.toIntOrNull()?.let { normals[it - 1] } ?: Vector3f(0f, 1f, 0f))
+                            Vertex(positions[indices[0].toInt() - 1], indices.getOrNull(1)?.toIntOrNull()?.let { uvs[it - 1] } ?: Vector2f(),
+                                indices.getOrNull(2)?.toIntOrNull()?.let { normals[it - 1] } ?: Vector3f(0f, 1f, 0f))
                         }
                         if (face.size == 4) vertices += face
                         else for (i in 1 until face.lastIndex) vertices += listOf(face[0], face[i], face[i + 1], face[i + 1])

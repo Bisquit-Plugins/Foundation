@@ -52,8 +52,10 @@ internal object Tier1RocketModel {
             addOrReplaceChild("rocketBase3", CubeListBuilder.create().texOffs(0, 28).addBox(-5f, -4f, -5f, 10f, 2f, 10f), PartPose.offset(0f, 24f, 0f))
             addOrReplaceChild("insideRight", CubeListBuilder.create().texOffs(103, 42).addBox(-8.9f, -46f, -8.9f, 5f, 41f, 1f), PartPose.offset(0f, 24f, 0f))
             addOrReplaceChild("insideSideLeft", CubeListBuilder.create().texOffs(119, 57).addBox(8.1f, -46f, -7.9f, 1f, 41f, 17f), PartPose.offset(0f, 24f, 0f))
-            addOrReplaceChild("insideSideRight", CubeListBuilder.create().texOffs(120, 0).addBox(-8.9f, -46f, -7.9f, 1f, 41f, 16f), PartPose.offset(0f, 24f, 0f))
-            addOrReplaceChild("insideSideBack", CubeListBuilder.create().texOffs(120, 114).addBox(-8.9f, -46f, 8.1f, 17f, 41f, 1f), PartPose.offset(0f, 24f, 0f))
+            addOrReplaceChild("insideSideRight", CubeListBuilder.create().texOffs(120, 0).addBox(-8.9f, -46f, -7.9f, 1f, 41f, 16f),
+                PartPose.offset(0f, 24f, 0f))
+            addOrReplaceChild("insideSideBack", CubeListBuilder.create().texOffs(120, 114).addBox(-8.9f, -46f, 8.1f, 17f, 41f, 1f),
+                PartPose.offset(0f, 24f, 0f))
             addOrReplaceChild("insideFloor", CubeListBuilder.create().texOffs(0, 40).addBox(-9f, -4f, -9f, 18f, 1f, 18f), PartPose.offset(0f, 23f, 0f))        }
         return LayerDefinition.create(mesh, 256, 256)
     }

@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.GameRenderer
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.FastColor
 import org.joml.Vector2f
+import kotlin.math.sqrt
 
 /** ARGB from float channels, the way the original tinted its textures with `glColor4f`. */
 internal fun rgba(r: Float, g: Float, b: Float, a: Float = 1f) =
@@ -39,7 +40,8 @@ internal class MapCanvas(val graphics: GuiGraphics) {
         BufferUploader.drawWithShader(buffer.buildOrThrow())
     }
 
-    fun sprite(texture: ResourceLocation, x: Int, y: Int, w: Int, h: Int, u: Int, v: Int, uw: Int, vh: Int, color: Int = WHITE, flipX: Boolean = false, flipY: Boolean = false) =
+    fun sprite(texture: ResourceLocation, x: Int, y: Int, w: Int, h: Int, u: Int, v: Int, uw: Int, vh: Int, color: Int = WHITE,
+        flipX: Boolean = false, flipY: Boolean = false) =
         sprite(texture, x.toFloat(), y.toFloat(), w.toFloat(), h.toFloat(), u.toFloat(), v.toFloat(), uw.toFloat(), vh.toFloat(), color, flipX, flipY)
 
     /** The whole of [texture] stretched over the rectangle. */
@@ -54,7 +56,7 @@ internal class MapCanvas(val graphics: GuiGraphics) {
                 val b = points[(i + 1) % points.size]
                 val dx = b.x - a.x
                 val dy = b.y - a.y
-                val length = kotlin.math.sqrt(dx * dx + dy * dy).takeIf { it > 0f } ?: return@forEachIndexed
+                val length = sqrt(dx * dx + dy * dy).takeIf { it > 0f } ?: return@forEachIndexed
                 val nx = -dy / length * width / 2
                 val ny = dx / length * width / 2
                 add(a.x + nx, a.y + ny, color)
