@@ -18,15 +18,16 @@ import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.level.storage.loot.LootParams
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import org.joml.Vector3f
 
 enum class GeyserKind { IO_LAVA, IO_SULFUR, EUROPA, EUROPA_UNDERWATER, TRITON, TRITON_JET, MUSHROOM }
 
 class GeyserBlock(properties: Properties, val kind: GeyserKind) : Block(properties) {
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
-        if (!level.isClientSide && kind !in listOf(GeyserKind.EUROPA, GeyserKind.EUROPA_UNDERWATER)) level.scheduleTick(pos, this, 10 + level.random.nextInt(10))
+        if (!level.isClientSide && kind !in listOf(GeyserKind.EUROPA, GeyserKind.EUROPA_UNDERWATER)) level.scheduleTick(pos, this,
+            10 + level.random.nextInt(10))
     }
 
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
@@ -34,17 +35,22 @@ class GeyserBlock(properties: Properties, val kind: GeyserKind) : Block(properti
             when (kind) {
                 GeyserKind.IO_LAVA -> if (random.nextInt(2) == 0) {
                     repeat(3) { particle(level, pos, GeyserParticle(if (it == 2) 6 else 4, 200 + random.nextInt(40), false, Vector3f(0.1f), 1f), 0.01) }
-                    if (random.nextInt(2) == 0) repeat(4) { particle(level, pos, GeyserParticle(48, 100 + random.nextInt(40), true, Vector3f(1f), if (it == 0) 1f else 2f), if (it == 3) 1.2 + random.nextDouble() else 0.8, 5) }
+                    if (random.nextInt(2) == 0) repeat(4) { particle(level, pos, GeyserParticle(48, 100 + random.nextInt(40), true, Vector3f(1f),
+                        if (it == 0) 1f else 2f), if (it == 3) 1.2 + random.nextDouble() else 0.8, 5) }
                 }
-                GeyserKind.IO_SULFUR -> if (random.nextInt(10) == 0) repeat(3) { particle(level, pos, GeyserParticle(4 + it, if (it == 0) 20 else 10, false, Vector3f(0.6f, 0.8f, 0.2f), 1f), if (it == 0) 0.25 else 0.15) }
+                GeyserKind.IO_SULFUR -> if (random.nextInt(10) == 0) repeat(3) { particle(level, pos, GeyserParticle(4 + it, if (it == 0) 20 else 10,
+                    false, Vector3f(0.6f, 0.8f, 0.2f), 1f), if (it == 0) 0.25 else 0.15) }
                 GeyserKind.TRITON, GeyserKind.TRITON_JET -> repeat(3) {
                     val jet = kind == GeyserKind.TRITON_JET
                     val lifetime = if (level.dimension() == Level.OVERWORLD) { if (jet) -60 else -250 } else 1
                     val color = when (it) { 0 -> Vector3f(0.3f, 0.35f, 0.3f); 1 -> Vector3f(0.4f); else -> Vector3f(0.1f) }
-                    val options = GeyserParticle(7, if (jet) 40 + random.nextInt(14) + lifetime else 200 + random.nextInt(100) + lifetime, jet, color, if (jet) 1f else 1.9f, if (jet) 1f else 5f)
-                    particle(level, pos, options, if (jet) 1.0 + random.nextFloat() else 0.0001, if (it == 0) { if (jet) 5 else 10 } else 20, if (jet && it == 0) 5 else 20)
+                    val options = GeyserParticle(7, if (jet) 40 + random.nextInt(14) + lifetime else 200 + random.nextInt(100) + lifetime, jet, color,
+                        if (jet) 1f else 1.9f, if (jet) 1f else 5f)
+                    particle(level, pos, options, if (jet) 1.0 + random.nextFloat() else 0.0001, if (it == 0) { if (jet) 5 else 10 } else 20,
+                        if (jet && it == 0) 5 else 20)
                 }
-                GeyserKind.MUSHROOM -> if (random.nextInt(20) == 0) particle(level, pos, GeyserParticle(7, 26 + random.nextInt(5), false, Vector3f(0.6f, 0.6f, 0.2f), 0.9f, 0.4f), 0.01, 10, 20)
+                GeyserKind.MUSHROOM -> if (random.nextInt(20) == 0) particle(level, pos, GeyserParticle(7, 26 + random.nextInt(5), false, Vector3f(0.6f,
+                    0.6f, 0.2f), 0.9f, 0.4f), 0.01, 10, 20)
                 else -> {}
             }
         }
@@ -56,7 +62,7 @@ class GeyserBlock(properties: Properties, val kind: GeyserKind) : Block(properti
         val below = level.getBlockState(pos.below())
         val above = level.getBlockState(pos.above())
         return when (kind) {
-            GeyserKind.IO_LAVA -> below.fluidState.type.isSame(net.minecraft.world.level.material.Fluids.LAVA) && !above.isSolidRender(level, pos.above())
+            GeyserKind.IO_LAVA -> below.fluidState.type.isSame(Fluids.LAVA) && !above.isSolidRender(level, pos.above())
             GeyserKind.IO_SULFUR -> above.isAir && (0 until 15).any { acid(level.getBlockState(pos.below(it))) }
             GeyserKind.EUROPA, GeyserKind.EUROPA_UNDERWATER -> below.`is`(Blocks.WATER) && (above.isAir || above.`is`(Blocks.SNOW) || above.`is`(Blocks.WATER))
             GeyserKind.TRITON, GeyserKind.TRITON_JET -> above.isAir && (below.`is`(Blocks.WATER) || below.block is IceBlock)
@@ -80,18 +86,21 @@ class GeyserBlock(properties: Properties, val kind: GeyserKind) : Block(properti
         val underwater = level.getBlockState(pos.above()).`is`(Blocks.WATER)
         val speed = if (underwater) 0.3 else (if (kind == GeyserKind.EUROPA_UNDERWATER) 0.6 else 0.3) * if (level.dimension() == Level.OVERWORLD) 0.05 else 1.0
         repeat(3) {
-            level.addParticle(GeyserParticle(if (underwater) 32 else 5, 50, false, Vector3f(1f), 1f), pos.x + random.nextDouble(), pos.y + 1.0 + random.nextDouble(), pos.z + random.nextDouble(), 0.0, speed, 0.0)
+            level.addParticle(GeyserParticle(if (underwater) 32 else 5, 50, false, Vector3f(1f), 1f), pos.x + random.nextDouble(),
+                pos.y + 1.0 + random.nextDouble(), pos.z + random.nextDouble(), 0.0, speed, 0.0)
         }
         if (!underwater) {
             val offsets = listOf(0.03 to 0.03, 0.0 to 0.0, -0.03 to -0.03, 0.03 to -0.03, -0.03 to 0.03, 0.03 to 0.03, 0.0 to 0.0, -0.03 to -0.03)
-            for ((dx, dz) in offsets) level.addParticle(GeyserParticle(17, 160, true, Vector3f(1f), 1f), pos.x + random.nextDouble(), pos.y + 1.0 + random.nextDouble(), pos.z + random.nextDouble(), dx, speed, dz)
+            for ((dx, dz) in offsets) level.addParticle(GeyserParticle(17, 160, true, Vector3f(1f), 1f), pos.x + random.nextDouble(),
+                pos.y + 1.0 + random.nextDouble(), pos.z + random.nextDouble(), dx, speed, dz)
         }
     }
 
     private fun particle(level: ServerLevel, pos: BlockPos, options: GeyserParticle, speed: Double, spreadX: Int = 10, spreadZ: Int = spreadX) {
         val random = level.random
         level.sendParticles(options, pos.x + random.nextDouble(), pos.y + 1.0 + random.nextDouble(), pos.z + random.nextDouble(), 0,
-            random.nextFloat().toDouble() / spreadX * if (random.nextBoolean()) -1 else 1, speed, random.nextFloat().toDouble() / spreadZ * if (random.nextBoolean()) -1 else 1, 1.0)
+            random.nextFloat().toDouble() / spreadX * if (random.nextBoolean()) -1 else 1, speed,
+                random.nextFloat().toDouble() / spreadZ * if (random.nextBoolean()) -1 else 1, 1.0)
     }
     private fun acid(state: BlockState) = BuiltInRegistries.BLOCK.getKey(state.block) == BisquitSpace.id("sulphuric_acid")
 }
@@ -110,7 +119,8 @@ class VaporSpoutEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureEn
         val x = blockPos.x + 0.45 + random.nextDouble() * 0.1
         val z = blockPos.z + 0.45 + random.nextDouble() * 0.1
         repeat(4 + random.nextInt(4)) {
-            world.addParticle(GeyserParticle(7, 0, false, Vector3f(1f), 2.5f, acid = true), x, blockPos.y + 1.0, z, random.nextDouble() * 0.5 - 0.25, random.nextDouble() * 0.5 + 0.5, random.nextDouble() * 0.5 - 0.25)
+            world.addParticle(GeyserParticle(7, 0, false, Vector3f(1f), 2.5f, acid = true), x, blockPos.y + 1.0, z, random.nextDouble() * 0.5 - 0.25,
+                random.nextDouble() * 0.5 + 0.5, random.nextDouble() * 0.5 - 0.25)
         }
     }
 }

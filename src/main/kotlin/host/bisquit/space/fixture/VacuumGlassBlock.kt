@@ -5,13 +5,14 @@ import net.minecraft.core.Direction
 import net.minecraft.util.StringRepresentable
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
-import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.EnumProperty
 import net.minecraft.world.phys.shapes.CollisionContext
+import net.minecraft.world.phys.shapes.VoxelShape
 
 enum class GlassModel : StringRepresentable {
     STANDARD, CORNER, JOINT, JOINX, STANDARDS1, STANDARDS1B, STANDARDS1BB, STANDARDS2, STANDARDS2A, STANDARDS2B, STANDARDS3, STANDARDS4,
@@ -20,7 +21,8 @@ enum class GlassModel : StringRepresentable {
 }
 
 enum class GlassRotation(private val id: String) : StringRepresentable {
-    N("0"), E("y"), S("yy"), W("yyy"), UN("u"), UE("uyyy"), US("uyy"), UW("uy"), UUN("uuyy"), UUE("uuyyy"), UUS("uu"), UUW("uuy"), DN("d"), DE("dy"), DS("dyy"), DW("dyyy");
+    N("0"), E("y"), S("yy"), W("yyy"), UN("u"), UE("uyyy"), US("uyy"), UW("uy"), UUN("uuyy"), UUE("uuyyy"), UUS("uu"), UUW("uuy"), DN("d"), DE("dy"),
+        DS("dyy"), DW("dyyy");
     override fun getSerializedName() = id
 }
 
@@ -33,7 +35,8 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
         val next = connected(level, pos)
         if (next != state) level.setBlockAndUpdate(pos, next)
     }
-    override fun updateShape(state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos) = connected(level, pos)
+    override fun updateShape(state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos,
+        neighborPos: BlockPos) = connected(level, pos)
     override fun propagatesSkylightDown(state: BlockState, level: BlockGetter, pos: BlockPos) = true
     override fun getShadeBrightness(state: BlockState, level: BlockGetter, pos: BlockPos) = 1f
 
@@ -43,7 +46,8 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
 
     private fun preferredEW(level: BlockGetter, pos: BlockPos): Boolean {
         // Another kind of vacuum glass beside this one would ask this block's shape back: glass is never a solid side.
-        fun solid(side: Direction) = pos.relative(side).let { level.getBlockState(it).run { block !is VacuumGlassBlock && isFaceSturdy(level, it, side.opposite) } }
+        fun solid(side: Direction) = pos.relative(side).let { level.getBlockState(it).run { block !is VacuumGlassBlock && isFaceSturdy(level, it,
+            side.opposite) } }
         return listOf(Direction.WEST, Direction.EAST).count(::solid) > listOf(Direction.NORTH, Direction.SOUTH).count(::solid)
     }
 
@@ -53,7 +57,8 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
             val mask = mask(level, next)
             if (mask != 0) return when { mask and 12 == 0 -> 3; mask and 3 == 0 -> 12; else -> null }
             val following = next.relative(side)
-            if (!level.getBlockState(following).`is`(this)) return if (side == Direction.DOWN && preferredEW(level, next)) 3 else if (side == Direction.DOWN) 12 else null
+            if (!level.getBlockState(following).`is`(this)) return if (side == Direction.DOWN && preferredEW(level,
+                next)) 3 else if (side == Direction.DOWN) 12 else null
             next = following
         }
         return null
@@ -161,20 +166,21 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
         return defaultBlockState().setValue(MODEL, model).setValue(ROTATION, GlassRotation.entries[y + 4 * x])
     }
 
-    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): net.minecraft.world.phys.shapes.VoxelShape {
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape {
         return bounds(level, pos, false)
     }
 
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = bounds(level, pos, true)
 
-    private fun bounds(level: BlockGetter, pos: BlockPos, collision: Boolean): net.minecraft.world.phys.shapes.VoxelShape {
+    private fun bounds(level: BlockGetter, pos: BlockPos, collision: Boolean): VoxelShape {
         val sides = connections(level, pos)
         val plates = Direction.entries.filterTo(mutableSetOf()) { !level.getBlockState(pos.relative(it)).`is`(this) }
         if (sides.any { it.axis == Direction.Axis.X }) plates.removeAll(listOf(Direction.NORTH, Direction.SOUTH))
         if (sides.any { it.axis == Direction.Axis.Z }) plates.removeAll(listOf(Direction.WEST, Direction.EAST))
         if (sides.isEmpty()) {
             val adjacent = listOf(pos.below(), pos.above()).firstOrNull { level.getBlockState(it).`is`(this) }
-            val ew = preferredEW(level, pos) || adjacent?.let { connections(level, it).any { side -> side.axis == Direction.Axis.X } || preferredEW(level, it) } == true
+            val ew = preferredEW(level, pos) || adjacent?.let { connections(level, it).any { side -> side.axis == Direction.Axis.X } || preferredEW(level,
+                it) } == true
             plates.removeAll(if (ew) listOf(Direction.NORTH, Direction.SOUTH) else listOf(Direction.WEST, Direction.EAST))
         }
         val up = Direction.UP in plates

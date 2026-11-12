@@ -6,21 +6,30 @@ import host.bisquit.space.energy.gj
 import host.bisquit.space.machine.MachineBlock
 import host.bisquit.space.machine.MachineBlockEntity
 import host.bisquit.space.machine.batterySlot
+import host.bisquit.space.oxygen.PartialSealableBlock
 import host.bisquit.space.power.PowerMultiblock
 import host.bisquit.space.power.PowerPart
 import net.minecraft.core.BlockPos
-import net.minecraft.world.item.context.BlockPlaceContext
+import net.minecraft.core.Direction
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.ItemInteractionResult
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
-import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.entity.BlockEntity
-import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.entity.BlockEntityTicker
+import net.minecraft.world.level.block.entity.BlockEntityType
+import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.phys.BlockHitResult
+import kotlin.math.abs
 
-class DishBlock(properties: Properties) : MachineBlock(properties, FixtureMachines.DISH), host.bisquit.space.oxygen.PartialSealableBlock {
-    override fun isSealed(level: net.minecraft.world.level.BlockGetter, pos: BlockPos, state: BlockState, face: net.minecraft.core.Direction) = true
-    override fun useItemOn(stack: net.minecraft.world.item.ItemStack, state: BlockState, level: Level, pos: BlockPos, player: net.minecraft.world.entity.player.Player, hand: net.minecraft.world.InteractionHand, hit: net.minecraft.world.phys.BlockHitResult) =
-        if (MachineBlock.isWrench(stack)) net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide) else super.useItemOn(stack, state, level, pos, player, hand, hit)
+class DishBlock(properties: Properties) : MachineBlock(properties, FixtureMachines.DISH), PartialSealableBlock {
+    override fun isSealed(level: BlockGetter, pos: BlockPos, state: BlockState, face: Direction) = true
+    override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult) =
+        if (MachineBlock.isWrench(stack)) ItemInteractionResult.sidedSuccess(level.isClientSide) else super.useItemOn(stack, state, level, pos, player,
+            hand, hit)
     override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =
         if (!level.isClientSide) super.getTicker(level, state, type)
         else if (type == FixtureMachines.DISH.get()) BlockEntityTicker { _, _, _, entity -> (entity as? DishBlockEntity)?.clientTick() } else null
@@ -28,7 +37,8 @@ class DishBlock(properties: Properties) : MachineBlock(properties, FixtureMachin
 
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
         super.onPlace(state, level, pos, oldState, moving)
-        if (!level.isClientSide && !oldState.`is`(this) && PowerMultiblock.canPlace(level, pos, dishParts(pos))) PowerMultiblock.place(level, pos, dishParts(pos))
+        if (!level.isClientSide && !oldState.`is`(this) && PowerMultiblock.canPlace(level, pos, dishParts(pos))) PowerMultiblock.place(level, pos,
+            dishParts(pos))
     }
 
     override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
@@ -41,13 +51,13 @@ fun dishParts(pos: BlockPos) = buildList {
     for (y in 1..8) {
         val radius = when (y) { 1, 2, 3 -> 0; 4, 5 -> 1; 6, 7 -> 3; else -> 2 }
         for (x in -radius..radius) for (z in -radius..radius) {
-            if (radius >= 2 && kotlin.math.abs(x) + kotlin.math.abs(z) == radius * 2) continue
+            if (radius >= 2 && abs(x) + abs(z) == radius * 2) continue
             add(PowerPart(pos.offset(x, y, z), MultiblockType.DISH_LARGE))
         }
     }
 }
 
-/** The original dish accepts a battery but has no wired input and consumes no power while tracking. */
+/** The dish accepts a battery but has no wired input and consumes no power while tracking. */
 class DishBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(FixtureMachines.DISH.get(), pos, state) {
     override val energy = EnergyBuffer(gj(16000), gj(100))
     override val inventory = slots(batterySlot())

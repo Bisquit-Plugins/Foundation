@@ -1,8 +1,9 @@
 package host.bisquit.space.fixture
 
+import host.bisquit.space.admin.AdminConfig
+import host.bisquit.space.core.registry.ModSounds
 import host.bisquit.space.energy.EnergyBuffer
 import host.bisquit.space.energy.gj
-import host.bisquit.space.core.registry.ModSounds
 import host.bisquit.space.machine.*
 import host.bisquit.space.machine.compressor.CompressingGrid
 import host.bisquit.space.machine.compressor.Compressors
@@ -10,11 +11,11 @@ import host.bisquit.space.machine.compressor.ShapedCompressingRecipe
 import host.bisquit.space.machine.compressor.ShapelessCompressingRecipe
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.Containers
 import net.minecraft.world.item.ItemStack
-import net.neoforged.neoforge.items.IItemHandler
-import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.block.state.BlockState
+import net.neoforged.neoforge.items.IItemHandler
 
 object FixtureMachines : MachineFamily() {
     val COMPRESSOR = blockEntity("advanced_compressor", ::AdvancedCompressor)
@@ -31,7 +32,7 @@ object FixtureMachines : MachineFamily() {
 /** The advanced compressor uses the same twelve slots and power as the electric tier, with a 120-tick base cycle. */
 class AdvancedCompressor(pos: BlockPos, state: BlockState) : MachineBlockEntity(FixtureMachines.COMPRESSOR.get(), pos, state) {
     private val grid = CompressingGrid(this, 3)
-    override val energy = EnergyBuffer(gj(16000), gj(if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 75))
+    override val energy = EnergyBuffer(gj(16000), gj(if (AdminConfig.hardMode.get()) 90 else 75))
     override val energyInput = Face.LEFT
     override val energyUsage get() = energy.maxExtract
     override val batterySlot = 0
@@ -58,7 +59,8 @@ class AdvancedCompressor(pos: BlockPos, state: BlockState) : MachineBlockEntity(
             val output = grid.result()
             if (!canCompress()) continue
             val remaining = inventory.output(listOf(slot), output)
-            if (!remaining.isEmpty) level?.let { Containers.dropItemStack(it, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(), remaining) }
+            if (!remaining.isEmpty) level?.let { Containers.dropItemStack(it, worldPosition.x.toDouble(), worldPosition.y.toDouble(),
+                worldPosition.z.toDouble(), remaining) }
             grid.consume()
         }
     }
@@ -104,7 +106,8 @@ class AdvancedCompressor(pos: BlockPos, state: BlockState) : MachineBlockEntity(
             override fun getStackInSlot(slot: Int): ItemStack = items.getStackInSlot(index(slot))
             override fun getSlotLimit(slot: Int) = items.getSlotLimit(index(slot))
             override fun isItemValid(slot: Int, stack: ItemStack) = !output && items.isItemValid(index(slot), stack) &&
-                (slot == 0 || (3..11).none { it != index(slot) && ItemStack.isSameItem(inventory[it], inventory[index(slot)]) && inventory[it].count < inventory[index(slot)].count })
+                (slot == 0 || (3..11).none { it != index(slot) && ItemStack.isSameItem(inventory[it],
+                    inventory[index(slot)]) && inventory[it].count < inventory[index(slot)].count })
             override fun insertItem(slot: Int, stack: ItemStack, simulate: Boolean) =
                 if (isItemValid(slot, stack)) items.insertItem(index(slot), stack, simulate) else stack
             override fun extractItem(slot: Int, amount: Int, simulate: Boolean): ItemStack =

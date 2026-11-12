@@ -39,12 +39,14 @@ object FixtureTorches {
     }
 }
 
-class OxygenTorchBlock(private val lit: Boolean, properties: Properties) : TorchBlock(if (lit) ParticleTypes.FLAME else ParticleTypes.SMOKE, properties.randomTicks()) {
+class OxygenTorchBlock(private val lit: Boolean, properties: Properties) : TorchBlock(if (lit) ParticleTypes.FLAME else ParticleTypes.SMOKE,
+    properties.randomTicks()) {
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
         if (lit) super.animateTick(state, level, pos, random)
         else level.addParticle(ParticleTypes.SMOKE, pos.x + 0.5, pos.y + 0.7, pos.z + 0.5, 0.0, 0.0, 0.0)
     }
-    override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) { if (!level.isClientSide) level.scheduleTick(pos, this, 1) }
+    override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState,
+        moving: Boolean) { if (!level.isClientSide) level.scheduleTick(pos, this, 1) }
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) = FixtureTorches.update(level, pos)
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) = FixtureTorches.update(level, pos)
     override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos, moving: Boolean) {
@@ -52,7 +54,8 @@ class OxygenTorchBlock(private val lit: Boolean, properties: Properties) : Torch
     }
 }
 
-class OxygenWallTorchBlock(private val lit: Boolean, properties: Properties) : WallTorchBlock(if (lit) ParticleTypes.FLAME else ParticleTypes.SMOKE, properties.randomTicks()) {
+class OxygenWallTorchBlock(private val lit: Boolean, properties: Properties) : WallTorchBlock(if (lit) ParticleTypes.FLAME else ParticleTypes.SMOKE,
+    properties.randomTicks()) {
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
         if (lit) super.animateTick(state, level, pos, random)
         else {
@@ -60,7 +63,8 @@ class OxygenWallTorchBlock(private val lit: Boolean, properties: Properties) : W
             level.addParticle(ParticleTypes.SMOKE, pos.x + 0.5 + 0.27 * side.stepX, pos.y + 0.7 + 0.22, pos.z + 0.5 + 0.27 * side.stepZ, 0.0, 0.0, 0.0)
         }
     }
-    override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) { if (!level.isClientSide) level.scheduleTick(pos, this, 1) }
+    override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState,
+        moving: Boolean) { if (!level.isClientSide) level.scheduleTick(pos, this, 1) }
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) = FixtureTorches.update(level, pos)
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) = FixtureTorches.update(level, pos)
     override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos, moving: Boolean) {

@@ -13,7 +13,8 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.registries.DeferredRegister
 import org.joml.Vector3f
 
-data class GeyserParticle(val texture: Int, val age: Int, val gravity: Boolean, val color: Vector3f, val scale: Float, val speed: Float = 1f, val acid: Boolean = false) : ParticleOptions {
+data class GeyserParticle(val texture: Int, val age: Int, val gravity: Boolean, val color: Vector3f, val scale: Float, val speed: Float = 1f,
+    val acid: Boolean = false) : ParticleOptions {
     override fun getType() = FixtureParticles.GAS.get()
     companion object {
         val CODEC = RecordCodecBuilder.mapCodec { instance ->
@@ -28,7 +29,8 @@ data class GeyserParticle(val texture: Int, val age: Int, val gravity: Boolean, 
             ).apply(instance, ::GeyserParticle)
         }
         val STREAM_CODEC = object : StreamCodec<RegistryFriendlyByteBuf, GeyserParticle> {
-            override fun decode(buffer: RegistryFriendlyByteBuf) = GeyserParticle(buffer.readVarInt(), buffer.readVarInt(), buffer.readBoolean(), Vector3f(buffer.readFloat(), buffer.readFloat(), buffer.readFloat()), buffer.readFloat(), buffer.readFloat(), buffer.readBoolean())
+            override fun decode(buffer: RegistryFriendlyByteBuf) = GeyserParticle(buffer.readVarInt(), buffer.readVarInt(), buffer.readBoolean(),
+                Vector3f(buffer.readFloat(), buffer.readFloat(), buffer.readFloat()), buffer.readFloat(), buffer.readFloat(), buffer.readBoolean())
             override fun encode(buffer: RegistryFriendlyByteBuf, value: GeyserParticle) {
                 buffer.writeVarInt(value.texture)
                 buffer.writeVarInt(value.age)
