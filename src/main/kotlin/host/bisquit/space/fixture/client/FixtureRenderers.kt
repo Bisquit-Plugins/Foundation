@@ -18,7 +18,7 @@ import kotlin.math.sin
 import net.neoforged.neoforge.client.model.data.ModelData
 
 internal class PanelRenderer : BlockEntityRenderer<LightingPanelEntity> {
-    @Suppress("JAVA_TYPE_MISMATCH")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(entity: LightingPanelEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
         Minecraft.getInstance().blockRenderer.renderSingleBlock(entity.base, pose, buffers, light, overlay, ModelData.EMPTY, null)
         val state = entity.blockState
