@@ -45,7 +45,7 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
     private fun bit(side: Direction) = when (side) { Direction.NORTH -> 8; Direction.SOUTH -> 4; Direction.WEST -> 2; Direction.EAST -> 1; else -> 0 }
 
     private fun preferredEW(level: BlockGetter, pos: BlockPos): Boolean {
-        // Another kind of vacuum glass beside this one would ask this block's shape back: glass is never a solid side.
+        // Glass is never a solid side, avoiding recursive shape queries between glass variants.
         fun solid(side: Direction) = pos.relative(side).let { level.getBlockState(it).run { block !is VacuumGlassBlock && isFaceSturdy(level, it,
             side.opposite) } }
         return listOf(Direction.WEST, Direction.EAST).count(::solid) > listOf(Direction.NORTH, Direction.SOUTH).count(::solid)

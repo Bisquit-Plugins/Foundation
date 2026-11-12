@@ -43,14 +43,14 @@ object FixtureFeature : Feature {
 
 object FixtureEntities {
     private val types = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, BisquitSpace.ID)
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val METEOR = types.register("fallen_meteor") { -> BlockEntityType.Builder.of(::MeteorBlockEntity, block("fallen_meteor")).build(null) }
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val PANEL = types.register("lighting_panel") { -> BlockEntityType.Builder.of(::LightingPanelEntity, *listOf("square_lighting_panel",
         "spotlight_lighting_panel", "linear_lighting_panel", "dark_lighting_panel", "dark_diagonal_lighting_panel").map(::block).toTypedArray()).build(null) }
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val SPOUT = types.register("venus_vapor_spout") { -> BlockEntityType.Builder.of(::VaporSpoutEntity, block("venus_vapor_spout")).build(null) }
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val CRYSTAL = types.register("enceladus_crystal") { -> BlockEntityType.Builder.of(::CrystalBlockEntity, block("enceladus_crystal")).build(null) }
     private fun block(id: String) = BuiltInRegistries.BLOCK.get(BisquitSpace.id(id))
     fun register(bus: IEventBus) = types.register(bus)
