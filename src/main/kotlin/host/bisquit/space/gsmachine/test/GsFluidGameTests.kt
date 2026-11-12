@@ -29,6 +29,36 @@ object GsFluidGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun generatorsUsePreviousHeatAndTileTickFuelPhase(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.FUEL_GENERATOR.get())
+        val machine = helper.getBlockEntity<FluidGeneratorBlockEntity>(POS)
+        repeat(3) { machine.serverTick() }
+        machine.fluidTank.fill(FluidStack(Fluids.LAVA, 20), EXECUTE)
+        machine.heat = 10f
+        machine.serverTick()
+        helper.assertTrue(machine.energy.stored == host.bisquit.space.energy.gj(9),
+            "Generation must use heat from before this tick's warmup")
+        helper.assertTrue(machine.fluidTank.fluidAmount == 20, "Fuel must wait for the tile's fifth tick")
+        machine.serverTick()
+        helper.assertTrue(machine.fluidTank.fluidAmount == 19, "Adding fuel must not restart the tile's burn phase")
+
+        val gasPos = POS.east(2)
+        helper.setBlock(gasPos, GsMachines.GAS_GENERATOR.get())
+        val gas = helper.getBlockEntity<FluidGeneratorBlockEntity>(gasPos)
+        gas.fluidTank.fill(FluidStack(SpaceFluids.METHANE.source, 3), EXECUTE)
+        repeat(8) { gas.serverTick() }
+        helper.assertTrue(gas.fluidTank.fluidAmount == 3 && gas.heat == 0f && gas.energy.stored == 0,
+            "Exactly one gas batch must remain unburned")
+        gas.fluidTank.fill(FluidStack(SpaceFluids.METHANE.source, 1), EXECUTE)
+        gas.serverTick()
+        helper.assertTrue(gas.energy.stored == 0 && gas.heat > 0f, "Fresh gas must warm up before generating")
+        gas.serverTick()
+        helper.assertTrue(gas.energy.stored > 0, "The next tick must generate from the previous heat")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun everyLegacyFluidRecipeLoads(helper: GameTestHelper) {
         for (id in fluidRecipeIds) {
             val recipe = helper.level.recipeManager.byKey(BisquitSpace.id(id)).orElseThrow().value()
