@@ -37,8 +37,6 @@ internal class SpaceCloudRenderer(private val profile: SkyProfile) {
             else profile.cloudLayers.speed.toDouble()
         cloudTicks += elapsed * speed
         lastTicks = ticks
-        val pose = PoseStack()
-        pose.mulPose(modelView)
         RenderSystem.disableCull()
         RenderSystem.enableBlend()
         RenderSystem.defaultBlendFunc()
@@ -46,8 +44,8 @@ internal class SpaceCloudRenderer(private val profile: SkyProfile) {
         RenderSystem.setShaderTexture(0, SkyData.cloudTexture)
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
         try {
-            if (profile.clouds == Clouds.BASE) base(pose, partialTick, camX, camY, camZ, speed)
-            else for (index in layers.indices) layered(pose, partialTick, camX, camY, camZ, index, mode == CloudStatus.FANCY, options.effectiveRenderDistance)
+            if (profile.clouds == Clouds.BASE) base(PoseStack(), partialTick, camX, camY, camZ, speed)
+            else for (index in layers.indices) layered(PoseStack().apply { mulPose(modelView) }, partialTick, camX, camY, camZ, index, mode == CloudStatus.FANCY, options.effectiveRenderDistance)
         } finally {
             RenderSystem.colorMask(true, true, true, true)
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
@@ -57,6 +55,7 @@ internal class SpaceCloudRenderer(private val profile: SkyProfile) {
         }
     }
 
+    /** Drawn through the model-view matrix vanilla has already applied for the cloud pass, so [pose] holds no camera rotation. */
     private fun base(pose: PoseStack, partialTick: Float, camX: Double, camY: Double, camZ: Double, speed: Double) {
         var viewX = (camX + (cloudTicks - speed + partialTick * speed) * .029999999329447746) / 12.0
         var viewZ = (camZ + 3.0 * .029999999329447746) / 12.0
