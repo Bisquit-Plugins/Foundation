@@ -36,7 +36,6 @@ internal fun drain(stack: ItemStack, joules: Number) {
     stack.set(EnergyFeature.ENERGY, (energy(stack) - gj(joules)).coerceAtLeast(0))
 }
 
-/** Module eligibility is checked again at runtime, including components imported from commands or old saves. */
 fun modules(stack: ItemStack): List<SuitModule> = buildList {
     val installed = installedModules(stack)
     for (module in SuitModule.entries) {

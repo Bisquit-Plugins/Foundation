@@ -5,14 +5,15 @@ import host.bisquit.space.beam.Telepad
 import host.bisquit.space.beam.TelepadPart
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerFeature
-import host.bisquit.space.survival.SurvivalFeature
 import host.bisquit.space.suit.client.GuideBookScreen
-import net.neoforged.fml.loading.FMLEnvironment
+import host.bisquit.space.survival.SurvivalFeature
+import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
@@ -34,6 +35,7 @@ import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.HitResult
+import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import kotlin.math.roundToInt
 
@@ -49,7 +51,7 @@ private fun wearColor(remaining: Float) = Mth.hsvToRgb(remaining.coerceIn(0f, 1f
 
 class GuideBookItem : Item(Properties().stacksTo(1)) {
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
-        if (level.isClientSide && FMLEnvironment.dist.isClient) net.minecraft.client.Minecraft.getInstance().setScreen(GuideBookScreen())
+        if (level.isClientSide && FMLEnvironment.dist.isClient) Minecraft.getInstance().setScreen(GuideBookScreen())
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide)
     }
 }
@@ -183,7 +185,8 @@ class AnimalCageItem : Item(Properties().stacksTo(1)) {
         val tag = data(stack)
         if (!tag.contains("entityData")) return InteractionResult.PASS
         val player = context.player ?: return InteractionResult.PASS
-        if (!level.mayInteract(player, context.clickedPos) || !player.mayUseItemAt(context.clickedPos, context.clickedFace, stack)) return InteractionResult.FAIL
+        if (!level.mayInteract(player, context.clickedPos) || !player.mayUseItemAt(context.clickedPos, context.clickedFace,
+            stack)) return InteractionResult.FAIL
         if (!level.isClientSide) {
             val animal = EntityType.loadEntityRecursive(tag.getCompound("entityData"), level) { it } as? Animal ?: return InteractionResult.FAIL
             val pos = context.clickedPos.above()
@@ -200,13 +203,13 @@ class AnimalCageItem : Item(Properties().stacksTo(1)) {
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
         tooltip += suitText("animal_cage.desc")
         if (data(stack).contains("entityData")) {
-            val id = net.minecraft.resources.ResourceLocation.tryParse(data(stack).getCompound("entityData").getString("id"))
+            val id = ResourceLocation.tryParse(data(stack).getCompound("entityData").getString("id"))
             if (id != null) tooltip += suitText("animal_cage_stored.desc").append(" ").append(BuiltInRegistries.ENTITY_TYPE.get(id).description)
         }
     }
 }
 
-/** Ice buckets are filled by an ordinary bucket; their old right-click placement code was disabled. */
+/** Ice buckets are filled by an ordinary bucket. */
 internal fun fillIceBucket(event: PlayerInteractEvent.RightClickBlock) {
     if (!event.itemStack.`is`(Items.BUCKET) || !event.level.getBlockState(event.pos).`is`(Blocks.ICE)) return
     val player = event.entity
@@ -220,7 +223,7 @@ internal fun fillIceBucket(event: PlayerInteractEvent.RightClickBlock) {
     event.cancellationResult = InteractionResult.sidedSuccess(event.level.isClientSide)
 }
 
-/** Turbine wear is maintained by the generator in the same custom-data field used by the old item. */
+/** Turbine wear is maintained by the generator in custom data. */
 class FanItem(private val life: Int) : Item(Properties().stacksTo(1)) {
     override fun isBarVisible(stack: ItemStack) = data(stack).contains("destroyedLvl")
     override fun getBarWidth(stack: ItemStack) = (13f * (life - data(stack).getInt("destroyedLvl")) / life).roundToInt().coerceIn(0, 13)

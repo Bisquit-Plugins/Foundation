@@ -83,7 +83,8 @@ class GeologicalScannerItem : PoweredToolItem(60000, "geological_scanner.desc") 
                 val scan = BlockPos(pos.x + x, y, pos.z + z)
                 if (!level.hasChunkAt(scan)) continue
                 val block = level.getBlockState(scan)
-                if (block.`is`(Blocks.LAVA) || block.`is`(requireNotNull(SpaceFluids.OIL.block).get()) || block.`is`(requireNotNull(SpaceFluids.NATURAL_GAS.block).get())) {
+                if (block.`is`(Blocks.LAVA) || block.`is`(requireNotNull(SpaceFluids.OIL.block)
+                    .get()) || block.`is`(requireNotNull(SpaceFluids.NATURAL_GAS.block).get())) {
                     found = block to y
                     break@search
                 }
@@ -104,8 +105,10 @@ class GasExtractorItem : PoweredToolItem(6000, "gas_extractor.desc") {
         val stack = player.getItemInHand(hand)
         if (energy(stack) < gj(100)) return InteractionResultHolder.pass(stack)
         val eye = player.eyePosition
-        val hit = level.clip(ClipContext(eye, eye.add(player.getViewVector(1f).scale(player.blockInteractionRange() + 10)), ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, player))
-        if (hit.type != HitResult.Type.BLOCK || !level.mayInteract(player, hit.blockPos) || !player.mayUseItemAt(hit.blockPos, hit.direction, stack)) return InteractionResultHolder.pass(stack)
+        val hit = level.clip(ClipContext(eye, eye.add(player.getViewVector(1f).scale(player.blockInteractionRange() + 10)), ClipContext.Block.OUTLINE,
+            ClipContext.Fluid.ANY, player))
+        if (hit.type != HitResult.Type.BLOCK || !level.mayInteract(player, hit.blockPos) || !player.mayUseItemAt(hit.blockPos, hit.direction,
+            stack)) return InteractionResultHolder.pass(stack)
         if (!level.getBlockState(hit.blockPos).`is`(requireNotNull(SpaceFluids.NATURAL_GAS.block).get())) return InteractionResultHolder.pass(stack)
         if (!level.isClientSide && !extract(player, stack, hit.blockPos)) return InteractionResultHolder.pass(stack)
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide)
