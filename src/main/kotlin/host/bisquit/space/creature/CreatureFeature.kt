@@ -35,7 +35,7 @@ object CreatureFeature : Feature {
         EntityType.Builder.of(::AstroWolf, MobCategory.CREATURE).sized(0.6f, 0.85f)
             .clientTrackingRange(10).build("bisquitspace:astro_wolf")
     }
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val egg = blockEntities.register("slimeling_egg") { ->
         BlockEntityType.Builder.of(::SlimelingEggEntity, MarsBlocks.RED_SLIMELING_EGG.get(),
             MarsBlocks.BLUE_SLIMELING_EGG.get(), MarsBlocks.YELLOW_SLIMELING_EGG.get()).build(null)

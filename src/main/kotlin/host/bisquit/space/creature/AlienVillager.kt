@@ -74,7 +74,7 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         goalSelector.addGoal(10, LookAtPlayerGoal(this, Mob::class.java, 8f))
     }
 
-    @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun mobInteract(player: Player, hand: InteractionHand): InteractionResult {
         if (!isAlive || isTrading || isBaby || player.isShiftKeyDown || player.getItemInHand(hand).item is SpawnEggItem) {
             return super.mobInteract(player, hand)
@@ -101,7 +101,7 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         fun price(min: Int, max: Int) = min + random.nextInt(max - min + 1)
         fun sell(id: String, min: Int, max: Int, damage: Int = 0) {
             val result = ItemStack(item(id)).apply {
-                // 1.12 stored fill and charge as damage: a canister is empty at 1001, a battery at 100.
+                // A canister is empty at damage 1001, a battery at damage 100.
                 when (val item = this.item) {
                     is CanisterItem -> set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(item.fluid.source.get(), 1001 - damage)))
                     is BatteryItem -> set(EnergyFeature.ENERGY, item.capacity * (100 - damage) / 100)
