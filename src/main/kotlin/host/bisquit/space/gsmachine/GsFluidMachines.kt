@@ -142,7 +142,7 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
             heat = 0f
             fuelTicks = 0
         } else if (energy.space > 0) {
-            fuelTicks = (fuelTicks + 1) % recipe.duration
+            fuelTicks = (ticks % recipe.duration).toInt()
             if (fuelTicks == 0) {
                 fluidTank.drain(recipe.fuel.amount, EXECUTE)
                 fuelMultiplier = recipe.multiplier

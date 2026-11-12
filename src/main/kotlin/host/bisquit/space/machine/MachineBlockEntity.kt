@@ -128,7 +128,6 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     override fun setRemoved() {
         output = null
         fluidReceivers.fill(null)
-        lastUpdateTag = null
         super.setRemoved()
     }
 
@@ -336,6 +335,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.saveAdditional(tag, registries)
+        tag.putLong("Ticks", ticks)
         inventory?.let { tag.put("Items", it.serializeNBT(registries)) }
         energy?.let { tag.putInt("Energy", it.stored); tag.putInt("EnergyTier", it.poweredByTier) }
         fluidPorts.forEachIndexed { index, port -> tag.put(if (index == 0) "Tank" else "Tank$index", port.tank.writeToNBT(registries, CompoundTag())) }
@@ -344,6 +344,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
+        ticks = tag.getLong("Ticks")
         inventory?.deserializeNBT(registries, tag.getCompound("Items"))
         fluidPorts.forEachIndexed { index, port -> port.tank.readFromNBT(registries, tag.getCompound(if (index == 0) "Tank" else "Tank$index")) }
         energy?.let {
