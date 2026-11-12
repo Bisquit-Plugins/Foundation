@@ -5,6 +5,11 @@ import host.bisquit.space.content.gs.blocks.GsMachines
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.gsmachine.*
 import host.bisquit.space.machine.Face
+import host.bisquit.space.machine.MachineBlockEntity
+import host.bisquit.space.fluid.SpaceFluids
+import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE
+import net.minecraft.world.level.material.Fluids
 import net.minecraft.core.BlockPos
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
@@ -25,6 +30,52 @@ import kotlin.math.abs
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object GsMachineGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun processingUpgradeChangesRefreshTransferLimits(helper: GameTestHelper) {
+        val machines = listOf(
+            GsMachines.ASSEMBLY_MACHINE.get() to 2,
+            GsMachines.ROCKET_ASSEMBLER.get() to 3,
+            GsMachines.UNIVERSAL_RECYCLER.get() to 5,
+            GsMachines.GAS_COLLECTOR.get() to 3,
+            GsMachines.LIQUID_EXTRACTOR.get() to 3,
+            GsMachines.LIQUID_SEPARATOR.get() to 4,
+            GsMachines.GRAVITATION_MODULE.get() to 1,
+            GsMachines.RADIATION_STABILISER.get() to 1,
+            GsMachines.PLANET_SHIELD.get() to 1,
+        )
+        for ((block, upgrade) in machines) {
+            helper.setBlock(POS, block)
+            val machine = helper.getBlockEntity<MachineBlockEntity>(POS)
+            val inventory = requireNotNull(machine.inventory)
+            val energy = requireNotNull(machine.energy)
+            when (machine) {
+                is AssemblyBlockEntity -> {
+                    val id = if (machine.rocket) "rocket_assembling/tier_4_0" else "assembling/module_smallcanister"
+                    val recipe = helper.level.recipeManager.byKey(BisquitSpace.id(id)).orElseThrow().value() as AssemblyRecipe
+                    recipe.inputs.forEachIndexed { index, ingredient -> inventory[machine.inputSlots.first + index] = ingredient.items.first().copy() }
+                }
+                is RecyclerBlockEntity -> inventory[1] = ItemStack(Items.PACKED_ICE)
+                is GasCollectorBlockEntity -> inventory[2] = ItemStack(item("atmospheric_valve"))
+                is LiquidSeparatorBlockEntity -> machine.fluidTank.fill(FluidStack(Fluids.WATER, 1000), EXECUTE)
+            }
+            val input = requireNotNull(machine.energyFor(requireNotNull(machine.powerInputFace).of(machine.facing)))
+            var base = 0
+            for (module in listOf(null, "module_speed", "module_energy", null)) {
+                inventory[upgrade] = module?.let { ItemStack(item(it)) } ?: ItemStack.EMPTY
+                energy.stored = energy.capacity / 2
+                machine.serverTick()
+                val rate = machine.energyUsage
+                helper.assertTrue(energy.maxExtract == rate && input.receiveEnergy(Int.MAX_VALUE, true) == rate * 5 / 2,
+                    "${block.descriptionId}: transfer limits must follow $module while processing")
+                if (module == null && base == 0) base = rate
+                else if (module == null) helper.assertTrue(rate == base, "Removing upgrades must restore the original transfer limits")
+            }
+            helper.setBlock(POS, net.minecraft.world.level.block.Blocks.AIR)
+        }
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun spectatorCannotRefundSuitModules(helper: GameTestHelper) {

@@ -154,7 +154,7 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
 }
 
 class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(GsFluidMachines.COLLECTOR.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(20000), gj(75 + 55 * 4))
+    override val energy = EnergyBuffer(gj(20000), machinePower(45, 60))
     override val energyInput = Face.BOTTOM
     override val batterySlot = 0
     override val inventory = slots(batterySlot(), containerSlot(), inputSlot(), *Array(4) { upgradeSlot() })
@@ -202,6 +202,7 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
         val running = canCollect() && (hasEnoughEnergyToRun || energyUsage == 0 && energy.stored > 0) && !redstoneOff
         if (active != running) { active = running; syncBlock() }
         if (!running) { progress = 0; return }
+        energy.maxExtract = energyUsage
         progress += 1 + speed
         if (progress >= 30) { collect(); progress = 0 }
     }
@@ -247,7 +248,7 @@ class GasBurnerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
 }
 
 class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(GsFluidMachines.EXTRACTOR.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(16000), gj(45))
+    override val energy = EnergyBuffer(gj(16000), machinePower(45, 60))
     override val energyInput = Face.LEFT
     override val energyUsage get(): Int {
         val efficiency = (3..6).count { inventory[it].isItem("module_energy") }
@@ -266,6 +267,7 @@ class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
     override fun tick() {
         inventory.transferContainer(1, fluidTank, false)
         if (disabled || fluidTank.space <= 0) { progress = 0; return }
+        energy.maxExtract = energyUsage
         if (redstoneOff || !hasEnoughEnergyToRun && !(energyUsage == 0 && energy.stored > 0)) {
             if (progress in 1 until 30 && level?.random?.nextInt(4) == 0) progress++
             return

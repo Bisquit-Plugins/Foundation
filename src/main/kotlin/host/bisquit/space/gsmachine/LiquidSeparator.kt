@@ -30,7 +30,7 @@ class ExtraTankSync(private val tank: MachineTank) {
 }
 
 class LiquidSeparatorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(GsFluidMachines.SEPARATOR.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(16000), gj(75 + 35 * 4))
+    override val energy = EnergyBuffer(gj(16000), machinePower(45, 60))
     override val energyInput = Face.BOTTOM
     override val batterySlot = 0
     override val inventory = slots(batterySlot(), containerSlot(), containerSlot(), containerSlot(), *Array(4) { upgradeSlot() })
@@ -77,6 +77,7 @@ class LiquidSeparatorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
         inventory.transferContainer(1, secondTank, reverse)
         val recipe = recipe()
         if (disabled || recipe == null || !hasEnoughEnergyToRun) { progress = 0; return }
+        energy.maxExtract = energyUsage
         progress += 2 + speed
         if (progress < 50) return
         progress = 0

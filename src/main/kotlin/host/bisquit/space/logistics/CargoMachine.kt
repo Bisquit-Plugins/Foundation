@@ -8,6 +8,8 @@ import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.gui
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.world.level.Level
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.items.ItemHandlerHelper
@@ -21,6 +23,20 @@ class CargoMachine(pos: BlockPos, state: BlockState, val unloading: Boolean) :
     override val energyInput = Face.LEFT
     override val batterySlot = 0
     override val menuType = if (unloading) LogisticsMachines.UNLOADER_MENU else LogisticsMachines.LOADER_MENU
+    var locked by saved(false)
+
+    override fun automationSlots(side: Direction?) = when {
+        side != null && side == powerInputFace?.of(facing) -> emptyList()
+        unloading -> (1..14).toList()
+        else -> (0..14).toList()
+    }
+
+    override fun isSlotLocked(slot: Int) = locked && slot in 1..14
+
+    override fun dropInventory(level: Level, pos: BlockPos) {
+        if (locked) for (slot in 1..14) inventory[slot] = ItemStack.EMPTY
+        super.dropInventory(level, pos)
+    }
 
     var cargoState by saved(CargoState.NO_TARGET.ordinal)
         private set

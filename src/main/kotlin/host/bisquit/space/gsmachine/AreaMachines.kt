@@ -59,7 +59,8 @@ enum class AreaKind { GRAVITY, RADIATION, SHIELD }
 class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : MachineBlockEntity(
     when (kind) { AreaKind.GRAVITY -> GsAreas.GRAVITY; AreaKind.RADIATION -> GsAreas.RADIATION; AreaKind.SHIELD -> GsAreas.SHIELD }.get(), pos, state,
 ) {
-    override val energy = EnergyBuffer(gj(if (kind == AreaKind.SHIELD) 20000 else if (kind == AreaKind.GRAVITY) 15000 else 16000), gj(if (kind == AreaKind.SHIELD) 205 else 45))
+    override val energy = EnergyBuffer(gj(if (kind == AreaKind.SHIELD) 20000 else if (kind == AreaKind.GRAVITY) 15000 else 16000),
+        if (kind == AreaKind.SHIELD) machinePower(205, 250) else if (kind == AreaKind.GRAVITY) machinePower(45, 60) else machinePower(45, 90))
     override val energyInput = when (kind) { AreaKind.GRAVITY -> Face.BOTTOM; AreaKind.RADIATION -> Face.FRONT; AreaKind.SHIELD -> Face.TOP }
     override val batterySlot = 0
     override val inventory = slots(batterySlot(1), *Array(4) { upgradeSlot() },
@@ -82,6 +83,7 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
     override fun tick() {
         val level = level ?: return
         active = (if (energyUsage == 0) !redstoneOff else hasEnoughEnergyToRun) && !disabled && energy.stored > 0
+        if (kind != AreaKind.GRAVITY || active) energy.maxExtract = energyUsage
         if (kind == AreaKind.GRAVITY) {
             radius = 8 + 2 * expanders
             if (blockState.getValue(ActivePadBlock.ACTIVE) != active) {

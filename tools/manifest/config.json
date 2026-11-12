@@ -2512,13 +2512,13 @@
       "default_expression": "true",
       "description": "Enable/Disable advanced craft for rocket tier 2-6.",
       "language_key": "gc.configgui.enableAdvancedRocketCraft",
-      "decision": "blocked",
+      "decision": "ported",
       "target": {
         "file": "src/main/kotlin/host/bisquit/space/admin/AdminConfig.kt",
         "symbol": "enableAdvancedRocketCraft",
         "path": "crafting.enableAdvancedRocketCraft"
       },
-      "reason": "The true-default option, both crafting modes, conditional schematic pages, assembly recipes and creative schematic visibility are ported. Turning it off must also remove schematic_box from the random tier-1/2 dungeon loot choices. The relevant data/bisquitspace/loot_table/entities/evolved_skeleton_boss.json and evolved_creeper_boss.json belong to the unowned boss system and need a runtime config loot condition; those tables cannot be edited in this task.",
+      "reason": "Both crafting modes, schematic pages, recipes and creative visibility are ported; the advanced_rocket_craft loot condition now excludes schematic boxes from tier-1/2 boss choices at roll time when disabled.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/SolarSystemBodies.java:442:\t\tif(GSConfigCore.enableAdvancedRocketCraft) {",

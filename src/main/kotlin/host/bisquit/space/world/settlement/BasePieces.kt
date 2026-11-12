@@ -164,6 +164,7 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
         val semi = (((pos.y * 379 + pos.x) * 373 + pos.z) * 7) and 15
         when (val entity = p.level.getBlockEntity(pos)) {
             is CargoMachine -> if (!entity.unloading) {
+                entity.locked = true
                 repeat(4) { entity.addCargo(ItemStack(Items.POISONOUS_POTATO, 64)) }
                 entity.addCargo(ItemStack(Items.ROTTEN_FLESH, 64))
                 fun cargo(id: String, count: Int = 1) = entity.addCargo(ItemStack(BuiltInRegistries.ITEM.get(BisquitSpace.id(id)), count))

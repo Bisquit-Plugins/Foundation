@@ -302,8 +302,8 @@
       "TileEntityCargoUnloader",
       "ContainerCargoLoader"
     ],
-    "result": "open",
-    "notes": "Transfers, 14 cargo slots, 15/9-tick timing and 45gJ draw match. Power-input-side item blocking and abandoned-base locked slot clicks need machine/MachineBlockEntity.kt and machine/MachineMenu.kt, which are outside scope."
+    "result": "fixed",
+    "notes": "Transfers, 14 cargo slots, 15/9-tick timing and 45gJ draw match. Power-input-side item blocking and abandoned-base locked slot clicks need machine/MachineBlockEntity.kt and machine/MachineMenu.kt, which are outside scope. Added saved/synced cargo locks, blocked all menu interaction with locked slots 1-14, cleared locked cargo before break drops, and locked generated base loaders. Cargo automation exposes no slots on the power input side. Game tests cover reload, menu access, drops and sided automation. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/logistics/CargoVehicle.kt",
@@ -390,8 +390,8 @@
     "old": [
       "TileEntityFuelLoader"
     ],
-    "result": "open",
-    "notes": "Fuel loader is outside the owned packages. It scans docks every tick instead of every 100 and draws normal power based on current receiver readiness instead of loadedFuelLastTick; change refining/FuelLoader.kt."
+    "result": "fixed",
+    "notes": "Fuel loader is outside the owned packages. It scans docks every tick instead of every 100 and draws normal power based on current receiver readiness instead of loadedFuelLastTick; change refining/FuelLoader.kt. Confirmed the existing 100-tick cached dock scan and previous-tick loading power rule against TileEntityFuelLoader; added a game test covering initial scan delay and a receiver becoming full. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."
   },
   {
     "new": "src/main/kotlin/host/bisquit/space/miner/AstroMiner.kt",
@@ -1260,7 +1260,7 @@
       "SolarSystemBodies",
       "ItemSchematics"
     ],
-    "result": "open",
-    "notes": "Advanced/default=true and duplicate/default=true now gate their recipes; inactive advanced schematic items are hidden from creative tabs. Disabling advanced crafting must also remove schematic_box from tier-1/2 random dungeon loot choices. Requires a runtime config loot condition in src/main/resources/data/bisquitspace/loot_table/entities/evolved_skeleton_boss.json and evolved_creeper_boss.json; these boss-system files are outside scope. Config manifest remains blocked for that remaining branch."
+    "result": "fixed",
+    "notes": "Advanced/default=true and duplicate/default=true now gate their recipes; inactive advanced schematic items are hidden from creative tabs. Disabling advanced crafting must also remove schematic_box from tier-1/2 random dungeon loot choices. Requires a runtime config loot condition in src/main/resources/data/bisquitspace/loot_table/entities/evolved_skeleton_boss.json and evolved_creeper_boss.json; these boss-system files are outside scope. Config manifest remains blocked for that remaining branch. Registered a runtime advanced_rocket_craft loot condition in admin and applied it to schematic_box entries in both hand-written boss tables. Marked the option ported; game test rolls the loaded tables across live option changes. Verified with full tools/check.sh: data generation and asset validation passed, all 500 required game tests passed, OK."
   }
 ]

@@ -19,6 +19,8 @@ import net.minecraft.world.MenuProvider
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
@@ -254,6 +256,14 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     }
 
     protected open fun automationSlots(side: Direction?) = inventory?.rules?.indices?.toList().orEmpty()
+
+    open fun isSlotLocked(slot: Int) = false
+
+    open fun insertionLimit(slot: Int, stack: ItemStack) = stack.count
+
+    open fun dropInventory(level: Level, pos: BlockPos) {
+        inventory?.dropAll(level, pos)
+    }
 
     fun itemsFor(side: Direction?): IItemHandler? =
         inventory?.takeIf { it.rules.any { slot -> slot.insert != null || slot.extract } }?.automation { automationSlots(side) }

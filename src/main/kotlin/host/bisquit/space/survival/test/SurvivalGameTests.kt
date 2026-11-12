@@ -1,5 +1,6 @@
 package host.bisquit.space.survival.test
 
+import com.mojang.authlib.GameProfile
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.oxygen.Air
@@ -19,14 +20,39 @@ import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
+import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import net.neoforged.neoforge.common.util.FakePlayer
+import java.util.UUID
 import kotlin.math.abs
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object SurvivalGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun nativeEppTanksRechargeOnlyInOverworldOrSuppliedOxygen(helper: GameTestHelper) {
+        val alien = FakePlayer(requireNotNull(helper.level.server.getLevel(Level.NETHER)), GameProfile(UUID.randomUUID(), "epp-test"))
+        alien.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+        alien.tickCount = 10
+        val tank = stack("oxygen_tank_epp_1").apply { damageValue = 100 }
+        gear(alien)[GearSlot.LEFT_TANK] = tank
+        OxygenRules.tick(alien, testEnvironment(breathable = true), Air.NONE, host.bisquit.space.survival.SurvivalState())
+        helper.assertTrue(tank.damageValue == 100, "A breathable alien atmosphere must not recharge native EPP tanks")
+        for (air in listOf(Air.BREATHABLE, Air.CONDITIONED)) {
+            OxygenRules.tick(alien, testEnvironment(breathable = true), air, host.bisquit.space.survival.SurvivalState())
+        }
+        helper.assertTrue(tank.damageValue < 100, "Supplied oxygen must recharge native EPP tanks away from Overworld")
+        val overworld = player(helper).apply { tickCount = 10 }
+        val homeTank = stack("oxygen_tank_epp_1").apply { damageValue = 100 }
+        gear(overworld)[GearSlot.LEFT_TANK] = homeTank
+        OxygenRules.tick(overworld, testEnvironment(breathable = true), Air.NONE, host.bisquit.space.survival.SurvivalState())
+        helper.assertTrue(homeTank.damageValue < 100, "Overworld must recharge native EPP tanks without supplied oxygen")
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun vacuumFoodRequiresAirExceptForSpaceFood(helper: GameTestHelper) {

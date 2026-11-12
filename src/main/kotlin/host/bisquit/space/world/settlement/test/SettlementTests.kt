@@ -85,6 +85,7 @@ object SettlementTests {
         room.build(placement(helper, room))
         val pos = origin.offset(2, 1, 2)
         val loader = helper.level.getBlockEntity(pos) as host.bisquit.space.logistics.CargoMachine
+        helper.assertTrue(loader.locked && (1..14).all(loader::isSlotLocked), "Generated store loaders must lock every cargo slot")
         val semi = (((pos.y * 379 + pos.x) * 373 + pos.z) * 7) and 15
         val counts = (1..14).map { loader.inventory[it] }.groupBy { BuiltInRegistries.ITEM.getKey(it.item).path }
             .mapValues { (_, stacks) -> stacks.sumOf { it.count } }

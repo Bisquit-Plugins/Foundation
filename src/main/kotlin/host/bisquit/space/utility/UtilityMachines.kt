@@ -12,6 +12,7 @@ import host.bisquit.space.machine.MachineSlot
 import host.bisquit.space.machine.batterySlot
 import host.bisquit.space.machine.inputSlot
 import host.bisquit.space.machine.outputSlot
+import host.bisquit.space.machine.holdsEnergy
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.component.DataComponents
@@ -60,6 +61,7 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
     override val tier = 2
     override val inventory = slots(batterySlot(), inputSlot(), *Array(9) { MachineSlot(insert = null, extract = true) })
     override val menuType = UtilityMachines.DECONSTRUCTOR_MENU
+    override fun insertionOrder(stack: ItemStack) = listOf(if (holdsEnergy(stack)) 0 else 1)
     var progress by saved(0)
 
     override fun shouldUseEnergy() = progress > 0
@@ -122,6 +124,9 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
 class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(UtilityMachines.PAINTER.get(), pos, state) {
     override val inventory = slots(MachineSlot(insert = null), MachineSlot(insert = null))
     override val menuType = UtilityMachines.PAINTER_MENU
+    override fun insertionOrder(stack: ItemStack) = if (glassType(stack) != null ||
+        (stack.item as? BlockItem)?.block?.let(::isLightingPanel) == true) listOf(1) else emptyList()
+    override fun insertionLimit(slot: Int, stack: ItemStack) = if (inventory[slot].isEmpty) 1 else 0
     var color by saved(0xFFFFFF)
     var glass by saved(-1)
     var clearGlass by saved(-1)

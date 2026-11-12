@@ -30,6 +30,8 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.network.CommonListenerCookie
 import net.minecraft.server.network.ServerGamePacketListenerImpl
 import net.minecraft.world.InteractionHand
+import net.minecraft.world.inventory.ClickType
+import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.UseOnContext
@@ -55,6 +57,49 @@ object LogisticsTests {
 
     private fun item(id: String) = BuiltInRegistries.ITEM.get(BisquitSpace.id(id))
     private fun block(id: String) = BuiltInRegistries.BLOCK.get(BisquitSpace.id(id))
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun cargoLocksSurviveReloadAndDiscardContentsOnBreak(helper: GameTestHelper) {
+        helper.setBlock(SOURCE, block("cargo_loader"))
+        val loader = helper.getBlockEntity<CargoMachine>(SOURCE)
+        loader.inventory[0] = ItemStack(item("battery"))
+        loader.inventory[1] = ItemStack(Items.DIAMOND, 4)
+        loader.locked = true
+        val saved = loader.saveWithoutMetadata(helper.level.registryAccess())
+        loader.locked = false
+        loader.loadWithComponents(saved, helper.level.registryAccess())
+        val player = helper.makeMockPlayer(GameType.CREATIVE)
+        val menu = requireNotNull(loader.createMenu(0, player.inventory, player))
+        helper.assertTrue(loader.locked && !menu.getSlot(1).mayPickup(player) && !menu.getSlot(1).mayPlace(ItemStack(Items.DIAMOND)),
+            "Saved cargo locks must prevent taking and placing cargo")
+        menu.clicked(1, 0, ClickType.CLONE, player)
+        menu.quickMoveStack(player, 1)
+        helper.assertTrue(menu.carried.isEmpty && loader.inventory[1].count == 4, "Locked cargo cannot be cloned or shift-clicked")
+        helper.assertTrue(menu.getSlot(0).mayPickup(player), "The battery slot must stay accessible")
+        helper.level.removeBlock(loader.blockPos, false)
+        val drops = helper.level.getEntitiesOfClass(ItemEntity::class.java, AABB(loader.blockPos).inflate(1.0))
+        helper.assertTrue(drops.none { it.item.`is`(Items.DIAMOND) } && drops.any { it.item.`is`(item("battery")) },
+            "Breaking a locked loader must discard cargo and drop its battery")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun cargoAutomationAvoidsPowerSide(helper: GameTestHelper) {
+        for ((index, id) in listOf("cargo_loader", "cargo_unloader").withIndex()) {
+            val pos = SOURCE.east(index * 3)
+            helper.setBlock(pos, block(id))
+            val machine = helper.getBlockEntity<CargoMachine>(pos)
+            val power = requireNotNull(machine.itemsFor(requireNotNull(machine.powerInputFace).of(machine.facing)))
+            helper.assertTrue(power.slots == 0, "Cargo automation must expose no slots on the power input")
+            val other = requireNotNull(machine.itemsFor(machine.facing))
+            helper.assertTrue(other.slots == if (machine.unloading) 14 else 15, "Other faces must expose legacy cargo slots")
+            if (!machine.unloading) helper.assertTrue(other.insertItem(1, ItemStack(Items.DIAMOND), false).isEmpty,
+                "Cargo insertion must still work on other faces")
+        }
+        helper.succeed()
+    }
 
     private fun pad(helper: GameTestHelper, center: BlockPos, kind: PadKind = PadKind.STANDARD): BlockPos {
         kind.area(center).forEach { helper.setBlock(it, kind.single) }
@@ -139,7 +184,7 @@ object LogisticsTests {
         helper.succeedWhen {
             helper.assertTrue(rocket.cargo.isEmpty && unloader.state == CargoState.TARGET_EMPTY, "The unloader empties cargo and reports it")
             val output = requireNotNull(helper.level.getCapability(Capabilities.ItemHandler.BLOCK, unloader.blockPos, Direction.NORTH))
-            helper.assertTrue(output.extractItem(1, 64, true).count == 2, "Pipes can extract the unloaded items")
+            helper.assertTrue(output.extractItem(0, 64, true).count == 2, "Pipes can extract the unloaded items")
         }
     }
 

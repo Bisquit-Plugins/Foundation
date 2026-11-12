@@ -60,7 +60,7 @@ open class MachineBlock(properties: Properties, private val entity: Supplier<out
     }
 
     override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!state.`is`(newState.block)) (level.getBlockEntity(pos) as? MachineBlockEntity)?.inventory?.dropAll(level, pos)
+        if (!state.`is`(newState.block)) (level.getBlockEntity(pos) as? MachineBlockEntity)?.dropInventory(level, pos)
         super.onRemove(state, level, pos, newState, moving)
     }
 
