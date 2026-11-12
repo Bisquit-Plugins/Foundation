@@ -22,11 +22,16 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.BlockGetter
+import net.minecraft.world.level.Explosion
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.BaseFireBlock
+import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.block.state.StateDefinition
+import net.minecraft.world.level.block.state.properties.IntegerProperty
 import net.minecraft.world.level.material.FlowingFluid
 import net.minecraft.world.phys.AABB
 
@@ -67,33 +72,82 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
         level.addFreshEntity(sludgeling)
     }
 
+    /** Fire stays on oil without consuming it, since burning oil runs its own course; fuel is consumed, and explodes. */
+    override fun isFlammable(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) =
+        entry.effect == FluidEffect.OIL || entry.effect == FluidEffect.FUEL
+
     override fun getFlammability(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) =
-        if (entry.effect == FluidEffect.OIL || entry.effect == FluidEffect.FUEL) 100 else 0
+        if (entry.effect == FluidEffect.FUEL) 100 else 0
 
     override fun getFireSpreadSpeed(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) =
         if (entry.effect == FluidEffect.OIL || entry.effect == FluidEffect.FUEL) 30 else 0
+
+    /** Fuel gives way to blasts, so one set off inside a pool of it reaches the blocks around instead of dying in the fuel. */
+    override fun getExplosionResistance(state: BlockState, level: BlockGetter, pos: BlockPos, explosion: Explosion) =
+        if (entry.effect == FluidEffect.FUEL) 0f else super.getExplosionResistance(state, level, pos, explosion)
 
     override fun onCaughtFire(state: BlockState, level: Level, pos: BlockPos, direction: Direction?, igniter: LivingEntity?) {
         if (!level.isClientSide && entry.effect == FluidEffect.FUEL) explode(level, pos, 6f)
     }
 
     private fun explode(level: Level, pos: BlockPos, radius: Float) {
-        level.removeBlock(pos, false)
-        level.explode(null, pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble(), radius, true, Level.ExplosionInteraction.BLOCK)
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3)
+        level.explode(null, pos.x + .5, pos.y + .5, pos.z + .5, radius, true, Level.ExplosionInteraction.BLOCK)
+    }
+
+    override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
+        super.createBlockStateDefinition(builder)
+        builder.add(BURN)
     }
 
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, movedByPiston: Boolean) {
         super.onPlace(state, level, pos, oldState, movedByPiston)
         if (entry.effect == FluidEffect.NATURAL_GAS) level.scheduleTick(pos, this, 5)
+        if (Direction.entries.any { level.getBlockState(pos.relative(it)).block is BaseFireBlock }) ignite(level, pos, state)
+    }
+
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos, isMoving: Boolean) {
+        super.neighborChanged(state, level, pos, block, fromPos, isMoving)
+        if (level.getBlockState(fromPos).block is BaseFireBlock) ignite(level, pos, state)
     }
 
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
-        if (entry.effect != FluidEffect.NATURAL_GAS) return
-        val ignition = BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1)).any {
-            val block = level.getBlockState(it).block
-            block == Blocks.FIRE || block == Blocks.TORCH || block == Blocks.MAGMA_BLOCK
+        when (entry.effect) {
+            FluidEffect.OIL -> burn(state, level, pos)
+            FluidEffect.NATURAL_GAS -> {
+                val ignition = BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1)).any {
+                    val block = level.getBlockState(it).block
+                    block == Blocks.FIRE || block == Blocks.TORCH || block == Blocks.MAGMA_BLOCK
+                }
+                if (ignition && AdminConfig.enableGasExplosion.get()) explode(level, pos, 5f) else level.scheduleTick(pos, this, 5)
+            }
+            else -> Unit
         }
-        if (ignition && AdminConfig.enableGasExplosion.get()) explode(level, pos, 5f) else level.scheduleTick(pos, this, 5)
+    }
+
+    /** Sets unburnt oil alight: it spreads through the oil it touches within [SPREAD_TICKS] and burns away 30 seconds later. */
+    private fun ignite(level: Level, pos: BlockPos, state: BlockState) {
+        if (level.isClientSide || entry.effect != FluidEffect.OIL || state.getValue(BURN) != 0) return
+        level.setBlock(pos, state.setValue(BURN, 1), 2)
+        level.scheduleTick(pos, this, SPREAD_TICKS)
+    }
+
+    /** Each [BURN] stage but the last spreads the fire to the oil around and keeps a fire on top; the last leaves nothing behind. */
+    private fun burn(state: BlockState, level: ServerLevel, pos: BlockPos) {
+        val stage = state.getValue(BURN)
+        if (stage == 0) return
+        if (stage == BURN.possibleValues.max()) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3)
+            return
+        }
+        for (direction in Direction.entries) {
+            val next = pos.relative(direction)
+            ignite(level, next, level.getBlockState(next).takeIf { it.block == this } ?: continue)
+        }
+        val above = pos.above()
+        if (level.isEmptyBlock(above)) level.setBlock(above, BaseFireBlock.getState(level, above), 11)
+        level.setBlock(pos, state.setValue(BURN, stage + 1), 2)
+        level.scheduleTick(pos, this, STAGE_TICKS)
     }
 
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
@@ -109,5 +163,10 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
 
     companion object {
         val ACID_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, Foundation.id("sulphuric_acid"))
+
+        /** How far burning oil is through its 30 seconds: 0 unburnt, then one stage per [STAGE_TICKS] after the first [SPREAD_TICKS]. */
+        val BURN: IntegerProperty = IntegerProperty.create("burn", 0, 6)
+        const val SPREAD_TICKS = 5
+        const val STAGE_TICKS = (600 - SPREAD_TICKS) / 5
     }
 }

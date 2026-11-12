@@ -20,6 +20,7 @@ import net.minecraft.world.item.BucketItem
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
+import net.minecraft.world.level.block.BaseFireBlock
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
@@ -266,5 +267,38 @@ object FluidGameTests {
         val handler = requireNotNull(stack.getCapability(Capabilities.FluidHandler.ITEM))
         helper.assertTrue(handler.getFluidInTank(0).amount == 750, "Each freeze must consume 125 mB")
         helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun fuelBlastBreaksBlocksThroughTheFuelAroundIt(helper: GameTestHelper) {
+        for (x in 5..9) for (y in 7..9) for (z in 6..8) helper.setBlock(x, y, z, Blocks.OBSIDIAN)
+        val fuel = requireNotNull(SpaceFluids.FUEL.block).get().defaultBlockState()
+        for (x in 6..8) helper.setBlock(x, 8, 7, fuel)
+        helper.setBlock(9, 8, 7, Blocks.STONE)
+        val ignited = helper.absolutePos(BlockPos(7, 8, 7))
+        helper.level.getBlockState(ignited).onCaughtFire(helper.level, ignited, null, null)
+        helper.assertBlockNotPresent(Blocks.STONE, BlockPos(9, 8, 7))
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 900)
+    @JvmStatic
+    fun oilFireSpreadsOverThePoolAndBurnsItAway(helper: GameTestHelper) {
+        val oil = requireNotNull(SpaceFluids.OIL.block).get()
+        for (x in 5..9) for (z in 5..9) {
+            helper.setBlock(x, 1, z, Blocks.STONE)
+            helper.setBlock(x, 2, z, if (x in 6..8 && z in 6..8) oil.defaultBlockState() else Blocks.STONE.defaultBlockState())
+        }
+        val pool = BlockPos.betweenClosed(BlockPos(6, 2, 6), BlockPos(8, 2, 8)).map { it.immutable() }
+        helper.setBlock(6, 3, 6, Blocks.FIRE)
+        helper.startSequence().thenWaitUntil {
+            pool.forEach {
+                helper.assertBlockPresent(oil, it)
+                helper.assertTrue(helper.getBlockState(it.above()).block is BaseFireBlock, "Fire must spread over the whole pool before it burns away")
+            }
+        }.thenWaitUntil {
+            pool.forEach { helper.assertBlockNotPresent(oil, it) }
+        }.thenSucceed()
     }
 }
