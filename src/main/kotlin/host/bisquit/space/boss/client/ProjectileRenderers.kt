@@ -16,7 +16,7 @@ class BlockProjectileRenderer<T : Projectile>(context: EntityRendererProvider.Co
     private val blocks = context.blockRenderDispatcher
     init { shadowRadius = 0.5f }
     override fun getTextureLocation(entity: T) = InventoryMenu.BLOCK_ATLAS
-    @Suppress("JAVA_TYPE_MISMATCH")
+    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(entity: T, yaw: Float, partial: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
         pose.pushPose()
         pose.translate(0f, 0.5f, 0f)
