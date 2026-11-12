@@ -1,0 +1,30 @@
+# Dedicated server: the space race team the server sends on joining, opened from the pause screen, before and after
+# leaving and joining again.
+guiscale 4
+settle
+wait 60
+chat clear
+open pause
+wait 10
+mouse 0 0
+shot pause
+click 750 465
+wait 20
+mouse 0 0
+state
+shot race_editor
+close
+wait 5
+rejoin
+wait 20
+settle
+wait 40
+open pause
+wait 10
+click 750 465
+wait 20
+mouse 0 0
+state
+shot race_editor_rejoined
+close
+quit

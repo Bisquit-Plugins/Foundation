@@ -1,0 +1,48 @@
+# Same steps in single player and on the dedicated server: a dust storm on Mars, driving the buggy, dying on Mars
+# and respawning.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server gamerule doImmediateRespawn false
+server time set 6000
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank
+server execute in bisquitspace:mars run forceload add 0 0 31 31
+wait 10
+server execute in bisquitspace:mars run fill 0 200 0 31 200 31 minecraft:smooth_stone
+server execute in bisquitspace:mars run fill 0 201 0 31 220 31 minecraft:air
+server execute in bisquitspace:mars run tp @s 4.5 201 4.5 45 10
+arrive bisquitspace:mars
+settle
+wait 40
+storm dust_storm on
+wait 120
+shot mars_storm
+storm dust_storm off
+wait 60
+shot mars_after_storm
+server summon bisquitspace:buggy 6.5 201 8.5 {Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}}}
+wait 20
+useentity bisquitspace:buggy
+wait 10
+state
+camera back
+shot buggy_seated
+hold key.forward 60
+wait 70
+state
+shot buggy_driven
+camera first
+hold key.sneak 5
+wait 20
+server gamemode survival
+server kill @s
+wait 40
+shot died
+respawn
+wait 20
+settle
+wait 40
+state
+shot respawned
+quit

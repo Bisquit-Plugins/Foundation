@@ -1,0 +1,119 @@
+# Dedicated server: an oxygen sealer and distributor sealing a glass room on the Moon with the survival HUD inside and
+# outside; on Mars a dust storm, the buggy, the boss spawner starting the creeper boss fight, dying and respawning;
+# then leaving and joining again.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server gamerule doImmediateRespawn false
+server time set 6000
+gear mask=bisquitspace:oxygen_mask gear=bisquitspace:oxygen_gear left_tank=bisquitspace:heavy_oxygen_tank right_tank=bisquitspace:heavy_oxygen_tank thermal_helmet=bisquitspace:thermal_padding_helmet thermal_chestplate=bisquitspace:thermal_padding_chestplate thermal_leggings=bisquitspace:thermal_padding_leggings thermal_boots=bisquitspace:thermal_padding_boots
+server execute in bisquitspace:moon run forceload add 0 0 31 31
+wait 20
+server execute in bisquitspace:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone
+server execute in bisquitspace:moon run fill 0 151 0 31 165 31 minecraft:air
+server execute in bisquitspace:moon run tp @s 8.5 151 2.5 0 20
+arrive bisquitspace:moon
+settle
+wait 20
+chat clear
+server fill 4 151 6 12 156 14 minecraft:glass hollow
+server setblock 8 151 8 bisquitspace:oxygen_sealer[facing=south]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:1,id:"bisquitspace:infinite_oxygen",count:1}]}}
+server setblock 8 151 13 bisquitspace:oxygen_distributor[facing=north]{Items:{Items:[{Slot:0,id:"bisquitspace:infinite_battery",count:1},{Slot:1,id:"bisquitspace:infinite_oxygen",count:1}]}}
+server setblock 6 152 7 minecraft:torch
+server setblock 10 152 7 bisquitspace:oxygen_detector
+server gamemode survival
+wait 100
+shot room_outside
+server tp @s 8.5 151 10.5 180 10
+wait 60
+shot hud_inside_masked
+gear mask=empty
+wait 100
+state
+shot hud_inside_nomask
+use 8 151 8 south
+wait 10
+mouse 0 0
+shot sealer_gui gui
+close
+use 8 151 13 north
+wait 10
+mouse 0 0
+shot distributor_gui gui
+close
+server tp @s 8.5 151 2.5 0 20
+wait 100
+state
+shot hud_outside_nomask
+gear mask=bisquitspace:oxygen_mask
+server gamemode creative
+server execute in bisquitspace:mars run forceload add 0 0 31 31
+wait 10
+server execute in bisquitspace:mars run fill 0 200 0 31 200 31 minecraft:smooth_stone
+server execute in bisquitspace:mars run fill 0 201 0 31 220 31 minecraft:air
+server execute in bisquitspace:mars run tp @s 4.5 201 4.5 45 10
+arrive bisquitspace:mars
+settle
+wait 40
+shot mars_clear
+storm dust_storm on
+wait 120
+shot mars_storm
+storm dust_storm off
+server summon bisquitspace:buggy 6.5 201 8.5 {Fuel:{Fluid:{id:"bisquitspace:fuel",amount:1000}}}
+wait 20
+useentity bisquitspace:buggy
+wait 10
+state
+camera back
+shot buggy_seated
+hold key.forward 40
+wait 50
+state
+shot buggy_driven
+camera first
+hold key.sneak 5
+wait 20
+server kill @e[type=bisquitspace:buggy]
+server setblock 16 201 24 bisquitspace:mars_boss_spawner
+server tp @s 16.5 201 4.5 0 10
+wait 20
+server gamemode survival
+server tp @s 16.5 201 18.5 0 10
+wait 60
+state
+shot boss_spawned
+wait 60
+shot boss_fight
+server gamemode creative
+server kill @e[type=bisquitspace:evolved_creeper_boss]
+wait 10
+server gamemode survival
+server kill @s
+wait 40
+shot died
+respawn
+wait 20
+settle
+wait 40
+state
+shot respawned
+server gamemode creative
+server execute in bisquitspace:moon run tp @s 8.5 151 10.5 180 10
+arrive bisquitspace:moon
+settle
+wait 20
+shot before_rejoin
+rejoin
+wait 20
+settle
+wait 60
+state
+shot after_rejoin
+open gear
+wait 10
+mouse 0 0
+shot gear_after_rejoin gui
+close
+quit
