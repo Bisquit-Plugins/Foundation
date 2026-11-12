@@ -62,9 +62,9 @@ class MinerBaseBlock(properties: Properties) : MachineBlock(properties, MinerMac
         super.onRemove(state, level, pos, newState, moving)
     }
 
-    override fun onPlace(state: BlockState, level: Level, pos: BlockPos, old: BlockState, moving: Boolean) {
-        super.onPlace(state, level, pos, old, moving)
-        if (old.`is`(this) && old.getValue(FACING) != state.getValue(FACING)) cube(pos).forEach(level::invalidateCapabilities)
+    override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
+        super.onPlace(state, level, pos, oldState, moving)
+        if (oldState.`is`(this) && oldState.getValue(FACING) != state.getValue(FACING)) cube(pos).forEach(level::invalidateCapabilities)
     }
 }
 
