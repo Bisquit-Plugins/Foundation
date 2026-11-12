@@ -106,6 +106,7 @@ object WeatherFeature : Feature {
         val dust = storms[WeatherKind.DUST_STORM]?.active == true
         val titanRain = level.celestialBody?.key?.location()?.path == "titan" && level.isRaining && entity is Player
         if (!dust && !titanRain) return
+        if (!WeatherConfig.damage.get() || level.gameTime % (if (dust) 20L else 15L) != 0L || dust && entity.isInvertedHealAndHarm) return
         val kind = if (dust) WeatherKind.DUST_STORM else WeatherKind.ACID_RAIN
         val multiplier = if (dust) WeatherConfig.stormDamageRate else WeatherConfig.toxicRainDamageRate
         applyWeatherEffects(entity, kind, true, level.gameTime, weatherExposed(entity), WeatherConfig.damage.get(), multiplier.get().toFloat())

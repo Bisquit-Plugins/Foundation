@@ -97,6 +97,8 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     private var lastEnergy = 0
     private var dirty = false
     private var output: BlockCapabilityCache<IEnergyStorage, *>? = null
+    private var lastUpdateTag: CompoundTag? = null
+    private val fluidReceivers = arrayOfNulls<BlockCapabilityCache<IFluidHandler, *>>(Direction.entries.size)
 
     val facing: Direction get() = blockState.getValue(FacingBlock.FACING)
     val redstoneOff get() = redstoneControl && level?.hasNeighborSignal(worldPosition) == true
@@ -147,6 +149,23 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected open fun tick() {}
     protected open fun beforeTick() {}
 
+    /** Queues the original periodic update; payload equality is checked later, at the actual broadcast. */
+    internal fun syncIfChanged(): Boolean {
+        val world = level as? ServerLevel ?: return false
+        if (world.players().isEmpty()) return false
+        world.sendBlockUpdated(worldPosition, blockState, blockState, 2)
+        return true
+    }
+
+    /** Networks may change energy after the machine tick, so compare the final state when vanilla requests its packet. */
+    internal fun updatePacketIfChanged(): ClientboundBlockEntityDataPacket? {
+        val world = level ?: return null
+        val next = getUpdateTag(world.registryAccess())
+        if (next == lastUpdateTag) return null
+        lastUpdateTag = next
+        return ClientboundBlockEntityDataPacket.create(this) { _, _ -> next }
+    }
+
     internal fun serverTick() {
         ticks++
         beforeTick()
@@ -193,7 +212,9 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
                 val side = face.of(facing)
                 val pos = worldPosition.relative(side)
                 if (!world.hasChunkAt(pos)) continue
-                val receiver = world.getCapability(Capabilities.FluidHandler.BLOCK, pos, side.opposite) ?: continue
+                val cache = fluidReceivers[side.ordinal] ?: BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, world, pos, side.opposite)
+                    .also { fluidReceivers[side.ordinal] = it }
+                val receiver = cache.capability ?: continue
                 val offer = tank.drain(port.outputRate, FluidAction.SIMULATE)
                 val accepted = receiver.fill(offer, FluidAction.EXECUTE)
                 tank.drain(accepted, FluidAction.EXECUTE)
@@ -288,7 +309,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     override fun getDisplayName(): Component = blockState.block.name
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdatePacket(): ClientboundBlockEntityDataPacket? = ClientboundBlockEntityDataPacket.create(this)
 
     override fun createMenu(id: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu? =
         menuType?.open(id, playerInventory, this)

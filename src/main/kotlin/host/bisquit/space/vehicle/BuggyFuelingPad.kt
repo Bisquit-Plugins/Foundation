@@ -61,6 +61,7 @@ class BuggyFuelingPadEntity(pos: BlockPos, state: BlockState) : BlockEntity(Vehi
         val world = level ?: return null
         if (isRemoved || blockState.getValue(BuggyFuelingPad.PART) == 0) return null
         val centerPos = BuggyFuelingPad.center(blockPos, blockState.getValue(BuggyFuelingPad.PART))
+        if (!world.hasChunkAt(centerPos)) return null
         return (world.getBlockEntity(centerPos) as? BuggyFuelingPadEntity)?.takeIf { it.complete() }
     }
 
@@ -68,7 +69,9 @@ class BuggyFuelingPadEntity(pos: BlockPos, state: BlockState) : BlockEntity(Vehi
         val world = level ?: return false
         if (isRemoved || blockState.getValue(BuggyFuelingPad.PART) != 5) return false
         return (-1..1).all { x -> (-1..1).all { z ->
-            val state = world.getBlockState(blockPos.offset(x, 0, z))
+            val pos = blockPos.offset(x, 0, z)
+            if (!world.hasChunkAt(pos)) return false
+            val state = world.getBlockState(pos)
             state.block === blockState.block && state.getValue(BuggyFuelingPad.PART) == BuggyFuelingPad.index(x, z)
         } }
     }
@@ -90,8 +93,9 @@ class BuggyFuelingPadEntity(pos: BlockPos, state: BlockState) : BlockEntity(Vehi
         if (blockState.getValue(BuggyFuelingPad.PART) == 0) {
             val positions = (-1..1).flatMap { x -> (-1..1).map { z -> blockPos.offset(x, 0, z) } }
             if (positions.all { pos ->
-                val state = world.getBlockState(pos)
-                state.block === blockState.block && state.getValue(BuggyFuelingPad.PART) == 0
+                world.hasChunkAt(pos) && world.getBlockState(pos).let {
+                    it.block === blockState.block && it.getValue(BuggyFuelingPad.PART) == 0
+                }
             }) {
                 for (x in -1..1) for (z in -1..1) {
                     val pos = blockPos.offset(x, 0, z)

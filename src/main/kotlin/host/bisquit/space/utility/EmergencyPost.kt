@@ -92,6 +92,7 @@ class EmergencyPostBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockE
         for ((index, side) in SIDES.withIndex()) {
             if (open and (1 shl index) == 0) continue
             val at = worldPosition.relative(side)
+            if (!level.hasChunkAt(at)) continue
             val shape = level.getBlockState(at).getCollisionShape(level, at)
             val flap = when (side) {
                 Direction.NORTH -> AABB(0.125, 0.125, 11 / 16.0, 0.875, 0.875, 1.0)

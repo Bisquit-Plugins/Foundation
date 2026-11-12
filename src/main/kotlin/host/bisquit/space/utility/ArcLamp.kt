@@ -111,7 +111,7 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
     fun updateLight() {
         val level = level ?: return
         if (level.isClientSide) return
-        if (!enabled) { lights.clear(level); setChanged(); return }
+        if (!enabled) { if (lights.clear(level)) setChanged(); return }
         val origin = worldPosition
         val front = origin.relative(beam)
         var layer = mutableSetOf(origin)
@@ -190,10 +190,12 @@ internal class BrightAir {
         }
     }
 
-    fun clear(level: Level) {
+    fun clear(level: Level): Boolean {
+        if (positions.isEmpty()) return false
         val loaded = positions.filter(level::hasChunkAt)
         loaded.forEach { darken(level, it) }
         positions.removeAll(loaded.toSet())
+        return loaded.isNotEmpty()
     }
 
     private fun darken(level: Level, pos: BlockPos) {

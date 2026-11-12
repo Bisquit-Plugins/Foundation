@@ -8,6 +8,7 @@ import host.bisquit.space.space.CelestialBody.Kind
 import host.bisquit.space.space.celestialBodies
 import host.bisquit.space.space.celestialBody
 import host.bisquit.space.space.parentOf
+import host.bisquit.space.space.forDimension
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.ResourceLocation
@@ -17,6 +18,18 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object SpaceGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun bodyLookupStaysScopedToEachServerLevel(helper: GameTestHelper) {
+        repeat(2) {
+            for (level in helper.level.server.allLevels) {
+                helper.assertTrue(level.celestialBody === level.registryAccess().celestialBodies.forDimension(level.dimension()),
+                    "Changing levels must use that level's body, including dimensions without a body")
+            }
+        }
+        helper.succeed()
+    }
+
     private const val DIRECTORY = "bisquitspace/celestial_body"
 
     private val allowedParents = mapOf(

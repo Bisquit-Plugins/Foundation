@@ -26,7 +26,7 @@ object OxygenBubbles {
     }
 
     fun contains(level: Level, pos: Vec3) = !level.isClientSide && levels[level]?.any {
-        !it.isRemoved && it.radius > 0 && it.blockPos.center.distanceToSqr(pos) < it.radius * it.radius
+        !it.isRemoved && it.radius > 0 && it.blockPos.distToCenterSqr(pos) < it.radius * it.radius
     } == true
 
     fun clear(level: Level) { if (!level.isClientSide) levels.remove(level) }
@@ -54,7 +54,7 @@ class OxygenDistributor(pos: BlockPos, state: BlockState) : OxygenMachine(Oxygen
         active = running && radius >= 1f
         val world = level ?: return
         if (radius > 0) OxygenBubbles.add(this) else OxygenBubbles.remove(this)
-        if (ticks % 3 == 0L) world.sendBlockUpdated(blockPos, blockState, blockState, 2)
+        if (ticks % 3 == 0L) syncIfChanged()
         if (ticks % (if (active) 20 else 4) == 0L) OxygenTorches.bubble(this)
     }
 
@@ -75,5 +75,5 @@ class OxygenDistributor(pos: BlockPos, state: BlockState) : OxygenMachine(Oxygen
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = saveWithoutMetadata(registries)
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdatePacket() = updatePacketIfChanged()
 }

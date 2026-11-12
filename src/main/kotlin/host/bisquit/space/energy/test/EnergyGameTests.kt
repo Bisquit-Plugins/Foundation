@@ -130,6 +130,58 @@ object EnergyGameTests {
             .thenSucceed()
     }
 
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun replacingReceiverRefreshesNetworkDemand(helper: GameTestHelper) {
+        val old = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get())
+        var replacement: EnergyStorageBlockEntity? = null
+        var oldCharge = 0
+        helper.startSequence()
+            .thenExecuteAfter(3) {
+                helper.assertTrue(old.stored > 0, "The original receiver must receive power")
+                oldCharge = old.stored
+                helper.setBlock(BlockPos(2, 1, 0), Blocks.AIR)
+                helper.place(BlockPos(2, 1, 0), CoreMachines.ENERGY_STORAGE_MODULE.get())
+                replacement = helper.getBlockEntity(BlockPos(2, 1, 0))
+            }
+            .thenExecuteAfter(3) {
+                helper.assertTrue((replacement?.energy?.stored ?: 0) > 0, "Demand must follow the replacement receiver")
+                helper.assertTrue(old.stored == oldCharge, "The removed receiver must stop receiving power")
+            }
+            .thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun bothReceiversKeepPowerAfterNetworksJoinAndSplit(helper: GameTestHelper) {
+        val a = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get(), length = 3)
+        val b = helper.clusterLine(2, CoreMachines.ALUMINUM_WIRE.get(), length = 3)
+        val grid = WireGrid.of(helper.level)
+        val first = helper.absolutePos(BlockPos(2, 1, 0))
+        val second = helper.absolutePos(BlockPos(2, 1, 2))
+        var aBefore = 0
+        var bBefore = 0
+        helper.startSequence()
+            .thenExecuteAfter(3) {
+                helper.assertTrue(a.stored > 0 && b.stored > 0, "Both separate networks must dispatch")
+                helper.place(BlockPos(2, 1, 1), CoreMachines.ALUMINUM_WIRE.get())
+                helper.assertTrue(grid.networkAt(first) === grid.networkAt(second), "The bridge must merge both networks")
+                aBefore = a.stored
+                bBefore = b.stored
+            }
+            .thenExecuteAfter(3) {
+                helper.assertTrue(a.stored > aBefore && b.stored > bBefore, "Both receivers must remain in the merged dispatch")
+                helper.setBlock(BlockPos(2, 1, 1), Blocks.AIR)
+                helper.assertTrue(grid.networkAt(first) !== grid.networkAt(second), "Removing the bridge must split dispatch again")
+                aBefore = a.stored
+                bBefore = b.stored
+            }
+            .thenExecuteAfter(3) {
+                helper.assertTrue(a.stored > aBefore && b.stored > bBefore, "Neither split network may disappear from dispatch")
+            }
+            .thenSucceed()
+    }
+
     /** One producer shares its output between two equal storage modules. */
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic

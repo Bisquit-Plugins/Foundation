@@ -29,6 +29,21 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object WeatherGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun weatherSnapshotRefreshesAfterStormChanges(helper: GameTestHelper) {
+        val data = WeatherState()
+        val initial = StormState(active = true, remaining = 20)
+        data[WeatherKind.DUST_STORM] = initial
+        val before = data.snapshot
+        helper.assertTrue(data.snapshot === before, "Unchanged weather must reuse its snapshot")
+        val next = initial.copy(remaining = 19)
+        data[WeatherKind.DUST_STORM] = next
+        helper.assertTrue(data.snapshot[WeatherKind.DUST_STORM] == next, "A timer change must invalidate the snapshot")
+        helper.assertTrue(before[WeatherKind.DUST_STORM] == initial, "Previous snapshots must stay immutable")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun timersStartStopAndRepeatWithinTheirBounds(helper: GameTestHelper) {
         val random = RandomSource.create(78L)
         for (description in listOf(WeatherTable.dust, WeatherTable.frozen, WeatherTable.meteoric)) {

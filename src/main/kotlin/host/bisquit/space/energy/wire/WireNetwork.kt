@@ -27,19 +27,20 @@ class WireNetwork(
     private var pending = 0
     private var producerTier = 1
     private val producers = HashSet<BlockPos>()
-    private var acceptors = emptyList<Acceptor>()
+    private var demandByPos = emptyMap<BlockPos, Int>()
+    private var demand = 0L
     private var busy = false
 
     /** Offers [amount] FE from a producer at [producer] (skipped as a receiver); returns what the network took. */
     fun receive(amount: Int, simulate: Boolean, producerTier: Int, producer: BlockPos?): Int {
         if (busy || amount <= 0) return 0
         startTick()
-        val targets = acceptors.filter { it.pos != producer && it.pos !in producers && it.remaining > 0 }
-        val accepted = minOf(amount.toLong(), (targets.sumOf { it.remaining.toLong() } - pending).coerceAtLeast(0)).toInt()
+        val ownDemand = if (producer in producers) 0 else demandByPos[producer] ?: 0
+        val accepted = minOf(amount.toLong(), (demand - ownDemand - pending).coerceAtLeast(0)).toInt()
         if (simulate || accepted <= 0) return accepted
         pending += accepted
         this.producerTier = maxOf(this.producerTier, producerTier)
-        if (producer != null) producers += producer
+        if (producer != null && producers.add(producer)) demand -= ownDemand
         return accepted
     }
 
@@ -60,7 +61,8 @@ class WireNetwork(
         tick = level.gameTime
         producerTier = 1
         producers.clear()
-        acceptors = findAcceptors()
+        demandByPos = findAcceptors().associate { it.pos to it.remaining }
+        demand = demandByPos.values.sumOf { it.toLong() }
     }
 
     private fun findAcceptors(): List<Acceptor> {

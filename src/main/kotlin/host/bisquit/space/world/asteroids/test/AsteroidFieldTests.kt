@@ -31,6 +31,27 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object AsteroidFieldTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun baseColumnsRefreshAfterReseeding(helper: GameTestHelper) {
+        val holder = field(helper, "asteroids")
+        val generator = AsteroidFieldGenerator(holder)
+        val randomState = helper.level.chunkSource.randomState()
+        val chunk = ChunkPos(requireNotNull(nearestAsteroid(SEED, holder.value(), BlockPos(0, 128, 0), 1024)).position)
+        for (seed in listOf(SEED, SEED + 1, SEED)) {
+            generator.createState(helper.level.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET), randomState, seed)
+            val expected = AsteroidTerrain(holder.value(), seed).generate(chunk.x, chunk.z)
+            for (dx in 0..1) {
+                val x = chunk.minBlockX + dx
+                val z = chunk.minBlockZ
+                val column = generator.getBaseColumn(x, z, helper.level, randomState)
+                helper.assertTrue((0 until 256).all { column.getBlock(it) == expected[x, it, z] },
+                    "Reseeding must invalidate every cached asteroid column")
+            }
+        }
+        helper.succeed()
+    }
+
     private const val SEED = 8_675_309L
     private val dimensions = listOf("asteroids", "kuiper_belt")
 

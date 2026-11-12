@@ -111,6 +111,7 @@ class WorkbenchBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
 
     override fun tick() {
         if (compact) return
+        if (Workbenches.offsets.any { level?.hasChunkAt(worldPosition.offset(it)) != true }) return
         if (!assembled) createParts()
         else if (Workbenches.offsets.any { !Workbenches.isPart(level?.getBlockState(worldPosition.offset(it)) ?: return) }) {
             level?.destroyBlock(worldPosition, true)

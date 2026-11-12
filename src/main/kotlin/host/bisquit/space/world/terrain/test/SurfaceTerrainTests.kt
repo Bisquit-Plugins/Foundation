@@ -26,6 +26,23 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object SurfaceTerrainTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun baseColumnsRefreshWhenWorldSeedChanges(helper: GameTestHelper) {
+        val generator = helper.generator("venus")
+        val randomState = helper.level.chunkSource.randomState()
+        for (seed in listOf(SEED, SEED + 1, SEED)) {
+            generator.createState(helper.level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE_SET), randomState, seed)
+            val expected = generator.terrain(seed).generate(0, 0, withCaves = false)
+            for (x in 0..1) {
+                val column = generator.getBaseColumn(x, 0, helper.level, randomState)
+                helper.assertTrue((0 until Primer.HEIGHT).all { column.getBlock(it) == expected[x, it, 0] },
+                    "A cached neighboring column must use the current world seed")
+            }
+        }
+        helper.succeed()
+    }
+
     private const val SEED = 1234567L
 
     /** Each body's surface height range over the sample chunks, from the old generators' parameters. */

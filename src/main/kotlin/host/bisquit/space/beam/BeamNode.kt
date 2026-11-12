@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache
+import net.neoforged.neoforge.energy.IEnergyStorage
 import kotlin.math.atan2
 import kotlin.math.sin
 import kotlin.math.cos
@@ -30,6 +32,7 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         private set
     private var lastFlow = Long.MIN_VALUE
     private var buffered = 0
+    private var attached: BlockCapabilityCache<IEnergyStorage, *>? = null
 
     val attachment: Direction get() = blockState.getValue(BeamNodeBlock.ATTACHED)
     val point: Vec3 get() = Vec3.atCenterOf(worldPosition).add(
@@ -45,8 +48,15 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         return point.add(-sin(yaw) * 0.15, 0.0, -cos(yaw) * 0.15)
     }
 
-    fun attachedEnergy() = level?.takeIf { it.hasChunkAt(worldPosition.relative(attachment)) }
-        ?.getCapability(Capabilities.EnergyStorage.BLOCK, worldPosition.relative(attachment), attachment.opposite)
+    fun attachedEnergy(): IEnergyStorage? {
+        val world = level ?: return null
+        val pos = worldPosition.relative(attachment)
+        if (world !is ServerLevel) return world.takeIf { it.hasChunkAt(pos) }
+            ?.getCapability(Capabilities.EnergyStorage.BLOCK, pos, attachment.opposite)
+        val cache = attached?.takeIf { it.pos() == pos }
+            ?: BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, world, pos, attachment.opposite).also { attached = it }
+        return cache.capability
+    }
 
     fun updateMode() {
         if (!receiver) return

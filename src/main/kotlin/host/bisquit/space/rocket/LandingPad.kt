@@ -162,6 +162,7 @@ class LandingPadBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Rock
     companion object {
         fun tick(level: Level, pos: BlockPos, state: BlockState, pad: LandingPadBlockEntity) {
             val kind = pad.block.kind
+            if (kind.area(pos).any { !level.hasChunkAt(it) }) return
             if (kind.area(pos).any { it != pos && !kind.isPart(level.getBlockState(it)) }) level.destroyBlock(pos, true)
         }
     }

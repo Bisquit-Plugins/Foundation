@@ -16,6 +16,25 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object MarsGameTests {
     @GameTest(template = "empty")
     @JvmStatic
+    fun vineLightFollowsLengthInLightingChunk(helper: GameTestHelper) {
+        val vine = MarsBlocks.CAVERNOUS_VINE.get()
+        val pos = BlockPos(8, 8, 8)
+        helper.setBlock(pos.above(), net.minecraft.world.level.block.Blocks.STONE)
+        helper.setBlock(pos, vine)
+        val absolute = helper.absolutePos(pos)
+        val chunk = requireNotNull(helper.level.chunkSource.getChunkForLighting(absolute.x shr 4, absolute.z shr 4))
+        fun emission() = vine.defaultBlockState().getLightEmission(helper.level, absolute)
+        helper.assertTrue(emission() == 15, "A one-block vine must emit 15")
+        helper.setBlock(pos.below(), vine)
+        helper.assertTrue(emission() == 11, "Extending a vine must change its light immediately")
+        helper.assertTrue(emission() == vine.defaultBlockState().getLightEmission(chunk, absolute), "Lighting and level reads must agree")
+        helper.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.AIR)
+        helper.assertTrue(emission() == 15, "Removing the bottom must restore the light")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
     fun silkTouchAndDeshFortune(helper: GameTestHelper) {
         val enchantments = helper.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
         val pick = ItemStack(MarsItems.DESH_PICKAXE.get())

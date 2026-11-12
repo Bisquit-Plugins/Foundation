@@ -22,6 +22,7 @@ import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.structure.StructureSet
 import java.util.concurrent.CompletableFuture
+import java.util.EnumSet
 
 /**
  * The `bisquitspace:world_engine` chunk generator: a [Planet]'s height-field terrain, decorated afterwards by
@@ -41,8 +42,6 @@ class WorldEngineGenerator private constructor(val planet: Holder<Planet>, priva
 
     override fun fillFromNoise(blender: Blender, randomState: RandomState, structures: StructureManager, chunk: ChunkAccess): CompletableFuture<ChunkAccess> {
         val primer = terrain.generate(chunk.pos.x, chunk.pos.z)
-        val oceanFloor = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG)
-        val surface = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG)
         val minY = maxOf(chunk.minBuildHeight, 0)
         val maxY = minOf(chunk.maxBuildHeight, Primer.HEIGHT)
         for (y in minY until maxY) {
@@ -52,11 +51,10 @@ class WorldEngineGenerator private constructor(val planet: Holder<Planet>, priva
                 val state = primer[x, y, z]
                 if (state.isAir) continue
                 section.setBlockState(x, y and 15, z, state, false)
-                oceanFloor.update(x, y, z, state)
-                surface.update(x, y, z, state)
             }
             section.release()
         }
+        Heightmap.primeHeightmaps(chunk, EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG))
         return CompletableFuture.completedFuture(chunk)
     }
 

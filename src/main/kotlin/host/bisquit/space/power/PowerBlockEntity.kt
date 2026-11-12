@@ -118,7 +118,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
                 solarStrength = if (level.canSeeSky(worldPosition.above())) 1 else 0
             }
         }
-        if (kind.animated && ticks % 20 == 0L) level.sendBlockUpdated(worldPosition, blockState, blockState, 2)
+        if (kind.animated && ticks % 20 == 0L) syncIfChanged()
     }
 
     private fun movePanel(sun: Float, modern: Boolean) {
@@ -143,7 +143,10 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         val radians = Math.toRadians(currentAngle - 77.5)
         var samples = 0
         for (x in -1..1) for (z in -1..1) {
-            val clear = if (kind == PowerKind.BASIC_SOLAR) level.canSeeSky(worldPosition.offset(x, 2, z))
+            val clear = if (kind == PowerKind.BASIC_SOLAR) {
+                val pos = worldPosition.offset(x, 2, z)
+                level.hasChunkAt(pos) && level.canSeeSky(pos)
+            }
             else (0 until 100).all { distance ->
                 val pos = worldPosition.offset(x + (distance * -sin(radians)).toInt(), 3 + (distance * abs(cos(radians))).toInt(), z)
                 !level.hasChunkAt(pos) || !level.getBlockState(pos).isSolidRender(level, pos)
@@ -189,10 +192,13 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         for (across in -2..2) {
             for (distance in 1..20) {
                 val pos = worldPosition.relative(facing, distance).relative(facing.clockWise, across)
+                if (!level.hasChunkAt(pos)) continue
                 val panel = (level.getBlockState(pos).block as? PowerBlock)?.kind
                 if (panel != PowerKind.SINGLE_SOLAR && panel != PowerKind.MODERN_SINGLE_SOLAR) continue
                 if (distance > (if (facing == Direction.WEST) 2 else 1)) {
-                    val previous = (level.getBlockState(pos.relative(facing.opposite)).block as? PowerBlock)?.kind
+                    val previousPos = pos.relative(facing.opposite)
+                    if (!level.hasChunkAt(previousPos)) break
+                    val previous = (level.getBlockState(previousPos).block as? PowerBlock)?.kind
                     if (previous != PowerKind.SINGLE_SOLAR && previous != PowerKind.MODERN_SINGLE_SOLAR) break
                 }
                 if (!level.canSeeSky(pos.above())) continue
@@ -222,7 +228,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
             validSpout = false
         }
     }
-    override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)
+    override fun getUpdatePacket() = updatePacketIfChanged()
 
     companion object {
         private val FANS = listOf("iron_fan", "steel_fan", "plastic_fan", "carbon_fan").map(BisquitSpace::id)

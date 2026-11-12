@@ -20,6 +20,45 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object MachineGameTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun periodicUpdatesDetectInventoryAndEnergyChanges(helper: GameTestHelper) {
+        helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
+        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        helper.assertTrue(furnace.updatePacketIfChanged() != null, "The first update must include the machine state")
+        helper.assertTrue(furnace.updatePacketIfChanged() == null, "An unchanged machine must not resend its state")
+        furnace.inventory[1] = ItemStack(Items.RAW_IRON, 2)
+        helper.assertTrue(furnace.updatePacketIfChanged() != null, "Replacing recipe input must invalidate the update snapshot")
+        furnace.inventory[1].shrink(1)
+        helper.assertTrue(furnace.updatePacketIfChanged() != null, "In-place inventory edits must also invalidate the snapshot")
+        furnace.energy.stored = 100
+        helper.assertTrue(furnace.updatePacketIfChanged()?.tag?.getInt("Energy") == 100, "Energy is part of the synced state")
+        helper.assertTrue(furnace.updatePacketIfChanged() == null, "The new state must only be sent once")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun periodicUpdatesObserveEnergyChangedAfterMachineTick(helper: GameTestHelper) {
+        helper.setBlock(ORIGIN, CoreMachines.OXYGEN_DISTRIBUTOR.get())
+        val machine = helper.getBlockEntity<host.bisquit.space.oxygen.OxygenDistributor>(ORIGIN)
+        val player = host.bisquit.space.admin.test.AdminGameTests.mockPlayer(helper)
+        helper.level.addNewPlayer(player)
+        try {
+            for (energy in listOf(100, 200)) {
+                machine.energy.stored = 0
+                helper.assertTrue(machine.syncIfChanged(), "Each original interval must queue an update until final network state is known")
+                machine.energy.stored = energy
+                helper.assertTrue(machine.getUpdatePacket()?.tag?.getInt("Energy") == energy,
+                    "Late network changes must be compared against the last broadcast, not the last machine tick")
+                helper.assertTrue(machine.getUpdatePacket() == null, "Only the changed final payload must be sent")
+            }
+        } finally {
+            helper.level.removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED)
+        }
+        helper.succeed()
+    }
+
     internal fun deliverPacket(player: net.minecraft.server.level.ServerPlayer, payload: net.minecraft.network.protocol.common.custom.CustomPacketPayload) {
         val id = payload.type().id()
         net.neoforged.neoforge.network.registration.ChannelAttributes.setPayloadSetup(player.connection.connection,

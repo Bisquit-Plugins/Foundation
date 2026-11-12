@@ -31,6 +31,34 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
 object FluidPipeGameTests {
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun pipeCachesFollowFillsAndReplacedEndpoints(helper: GameTestHelper) {
+        place(helper, 1, "fluid_pipe")
+        place(helper, 2, "fluid_tank")
+        val pipe = pipe(helper, 1)
+        val old = tank(helper, 2)
+        helper.assertTrue(pipe.network.contents.isEmpty, "The initial aggregate must be empty")
+        pipe.handler.fill(fuel(100), FluidAction.EXECUTE)
+        helper.assertTrue(pipe.network.contents.amount == 100, "Filling must refresh the aggregate")
+        pipe.network.contents.shrink(100)
+        helper.assertTrue(pipe.network.contents.amount == 100, "Readers must not mutate the cached aggregate")
+        var replacement: FluidTankBlockEntity? = null
+        helper.startSequence()
+            .thenExecuteAfter(3) {
+                helper.assertTrue(old.contents.amount == 100 && pipe.network.contents.isEmpty, "Distribution must update the aggregate")
+                helper.setBlock(BlockPos(2, 0, 0), Blocks.AIR)
+                place(helper, 2, "fluid_tank")
+                replacement = tank(helper, 2)
+                pipe.handler.fill(fuel(100), FluidAction.EXECUTE)
+            }
+            .thenExecuteAfter(3) {
+                helper.assertTrue(replacement?.contents?.amount == 100, "The replacement endpoint must receive the next fill")
+                helper.assertTrue(old.contents.amount == 100, "The removed endpoint must stop receiving fluid")
+            }
+            .thenSucceed()
+    }
+
     private fun place(helper: GameTestHelper, x: Int, id: String, y: Int = 0) {
         helper.setBlock(BlockPos(x, y, 0), BuiltInRegistries.BLOCK.get(BisquitSpace.id(id)))
     }
