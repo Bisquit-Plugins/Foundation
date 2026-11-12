@@ -2,8 +2,8 @@ package host.bisquit.space.refining.test
 
 import host.bisquit.space.BisquitSpace
 import host.bisquit.space.content.core.blocks.CoreMachines
-import host.bisquit.space.content.mars.MarsTerrain
 import host.bisquit.space.content.mars.MarsBlocks
+import host.bisquit.space.content.mars.MarsTerrain
 import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.fluid.CanisterItem
 import host.bisquit.space.fluid.SpaceFluids
@@ -18,6 +18,7 @@ import host.bisquit.space.rocket.LandingPadBlockEntity
 import host.bisquit.space.rocket.PadKind
 import host.bisquit.space.rocket.RocketFeature
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
@@ -165,10 +166,12 @@ object RefiningGameTests {
         machine.inventory[1] = item("atmospheric_valve")
         helper.succeedWhen {
             helper.assertTrue(machine.liquidTank.fluidAmount > 0, "Atmospheric valve must collect and condense air")
-            helper.assertTrue(machine.liquidTank.fluid.fluid.isSame(SpaceFluids.LIQUID_NITROGEN.source.get()), "The first atmospheric constituent must claim the single liquid tank")
+            helper.assertTrue(machine.liquidTank.fluid.fluid.isSame(SpaceFluids.LIQUID_NITROGEN.source.get()),
+                "The first atmospheric constituent must claim the single liquid tank")
             val output = requireNotNull(machine.fluidsFor(Face.RIGHT.of(machine.facing)))
             helper.assertTrue(output.tanks == 1, "The output side must expose exactly one tank")
-            helper.assertTrue(output.drain(FluidStack(SpaceFluids.LIQUID_OXYGEN.source, 1), FluidAction.SIMULATE).isEmpty, "A second constituent must not mix with the stored product")
+            helper.assertTrue(output.drain(FluidStack(SpaceFluids.LIQUID_OXYGEN.source, 1), FluidAction.SIMULATE).isEmpty,
+                "A second constituent must not mix with the stored product")
         }
     }
 
@@ -178,7 +181,7 @@ object RefiningGameTests {
         val pos = BlockPos(4, 2, 4)
         helper.setBlock(pos, MarsBlocks.GAS_LIQUEFIER.get())
         val machine = helper.getBlockEntity<GasLiquefier>(pos)
-        val top = requireNotNull(machine.itemsFor(net.minecraft.core.Direction.UP))
+        val top = requireNotNull(machine.itemsFor(Direction.UP))
         helper.assertTrue(top.slots == 1 && !top.insertItem(0, CanisterItem.emptyCanister(), false).isEmpty,
             "Top automation must not access fluid-container slots")
         helper.assertTrue(machine.insertionOrder(CanisterItem.emptyCanister()) == listOf(2),
@@ -198,7 +201,8 @@ object RefiningGameTests {
         machine.inventory[2] = CanisterItem.emptyCanister()
         helper.succeedWhen {
             val contents = requireNotNull(machine.inventory[2].getCapability(Capabilities.FluidHandler.ITEM)).getFluidInTank(0)
-            helper.assertTrue(machine.liquidTank.isEmpty && contents.amount == 1000, "Liquid methane must fill the legacy fuel-canister output without losing fluid")
+            helper.assertTrue(machine.liquidTank.isEmpty && contents.amount == 1000,
+                "Liquid methane must fill the legacy fuel-canister output without losing fluid")
             helper.assertTrue(contents.fluid.isSame(SpaceFluids.FUEL.source.get()), "Methane condensate in a legacy canister must be usable as rocket fuel")
         }
     }
@@ -214,7 +218,8 @@ object RefiningGameTests {
         machine.inventory[3] = item("carbon_fragments")
         helper.succeedWhen {
             helper.assertTrue(machine.methaneTank.fluidAmount > 0 && machine.inventory[3].isEmpty, "Synthesizer must consume carbon and produce methane")
-            helper.assertTrue(machine.hydrogenTank.fluidAmount + machine.methaneTank.fluidAmount * 8 == 160, "Synthesis must consume eight hydrogen per methane")
+            helper.assertTrue(machine.hydrogenTank.fluidAmount + machine.methaneTank.fluidAmount * 8 == 160,
+                "Synthesis must consume eight hydrogen per methane")
             helper.assertTrue(machine.carbonPartial > 0, "A carbon fragment must support multiple processing cycles")
         }
     }
@@ -255,7 +260,8 @@ object RefiningGameTests {
         helper.succeedWhen {
             helper.assertTrue(helper.getBlockState(surface).`is`(Blocks.GRASS_BLOCK), "Terraformer must turn exposed Mars surface into grass inside its bubble")
             helper.assertTrue(machine.radius == Terraformer.MAX_RADIUS, "Terraforming must wait for the full bubble")
-            helper.assertTrue(machine.fluidTank.fluidAmount < 2000 && machine.energy.stored < machine.energy.capacity, "Terraforming must consume water and power")
+            helper.assertTrue(machine.fluidTank.fluidAmount < 2000 && machine.energy.stored < machine.energy.capacity,
+                "Terraforming must consume water and power")
         }
     }
 
@@ -271,10 +277,13 @@ object RefiningGameTests {
         val saved = machine.saveWithoutMetadata(helper.level.registryAccess())
         machine.fluidPorts.forEach { it.tank.fluid = FluidStack.EMPTY }
         machine.loadWithComponents(saved, helper.level.registryAccess())
-        helper.assertTrue(machine.waterTank.fluidAmount == 1000 && machine.oxygenTank.fluidAmount == 2000 && machine.hydrogenTank.fluidAmount == 4000, "All three tanks must retain independent contents after reload")
+        helper.assertTrue(machine.waterTank.fluidAmount == 1000 && machine.oxygenTank.fluidAmount == 2000 && machine.hydrogenTank.fluidAmount == 4000,
+            "All three tanks must retain independent contents after reload")
+        @Suppress("JAVA_TYPE_MISMATCH")
         val handler = requireNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), null))
         helper.assertTrue(handler.tanks == 3, "Unsided capability must enumerate all tanks")
-        helper.assertTrue(handler.drain(FluidStack(SpaceFluids.HYDROGEN.source, 100), FluidAction.SIMULATE).amount == 100, "Fluid-specific simulation must find the correct tank")
+        helper.assertTrue(handler.drain(FluidStack(SpaceFluids.HYDROGEN.source, 100), FluidAction.SIMULATE).amount == 100,
+            "Fluid-specific simulation must find the correct tank")
         helper.assertTrue(machine.hydrogenTank.fluidAmount == 4000, "Simulation must preserve fluid")
         helper.assertTrue(machine.fluidsFor(Face.TOP.of(machine.facing)) == null, "Unconnected sides must not expose fluid")
         helper.succeed()

@@ -1,5 +1,6 @@
 package host.bisquit.space.refining
 
+import host.bisquit.space.admin.AdminConfig
 import host.bisquit.space.fluid.SpaceFluids
 import host.bisquit.space.machine.Face
 import host.bisquit.space.machine.MachineFluidPort
@@ -11,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
-class Refinery(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.REFINERY.get(), pos, state, if (host.bisquit.space.admin.AdminConfig.hardMode.get()) 90 else 60) {
+class Refinery(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.REFINERY.get(), pos, state, if (AdminConfig.hardMode.get()) 90 else 60) {
     override val energyInput = Face.TOP
     override val fluidTank: MachineTank = object : MachineTank(24000, ::isOil, ::setChanged) {
         override fun fill(resource: FluidStack, action: FluidAction) =

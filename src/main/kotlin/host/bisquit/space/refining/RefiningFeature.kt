@@ -7,7 +7,6 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 
-/** Galacticraft fluid processing and terraforming. */
 object RefiningFeature : Feature {
     override fun register(modBus: IEventBus) {
         RefiningMachines.register(modBus)
