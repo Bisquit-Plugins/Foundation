@@ -53,7 +53,7 @@ class EnergyStorageBlockEntity(pos: BlockPos, state: BlockState, private val clu
     override val inventory = slots(MachineSlot(::holdsEnergy, insert = null, limit = 1), MachineSlot(::holdsEnergy, insert = null, limit = 1))
     override val menuType = EnergyStorageMachines.MENU
 
-    private var lastEnergy = 0
+    private var lastEnergy by saved(0)
 
     override fun insertionOrder(stack: ItemStack) =
         if ((stack.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored ?: 0) > 0) listOf(1, 0) else listOf(0, 1)
