@@ -1,5 +1,5 @@
 #!/bin/sh
-# Full verification: compile, generate data, validate assets, then boot a headless server and run the game tests.
+# Full verification: compile, generate data, scan common code for client classes, validate assets, then boot a headless server and run the game tests.
 # usage: tools/check.sh [module ...]   (modules limit the asset validation only)
 set -e
 cd "$(dirname "$0")/.."
@@ -12,6 +12,10 @@ echo "== runData"
 rm -rf src/generated
 tools/gradle.sh runData >"$LOG" 2>&1 || { grep -E "^e: |ERROR|Exception|Caused by|What went wrong" -A3 "$LOG" | head -60; exit 1; }
 if grep -E "\[.*/ERROR\]" "$LOG" | head -20 | grep .; then echo "runData logged errors"; exit 1; fi
+
+echo "== dist scan"
+python3 tools/dist_scan.py >build/dist_scan.log || { grep -v "^ok " build/dist_scan.log; exit 1; }
+tail -1 build/dist_scan.log
 
 echo "== validate assets"
 python3 tools/validate_assets.py "$@"

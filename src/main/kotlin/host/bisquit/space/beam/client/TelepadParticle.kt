@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.texture.TextureAtlas
 import net.minecraft.core.BlockPos
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.RandomSource
+import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
 
 /** Portal particles take their changing color from the telepad's sending or receiving status. */
@@ -32,7 +33,8 @@ internal class TelepadParticle(level: ClientLevel, position: Vec3, motion: Vec3,
     }
 
     companion object {
-        fun spawn(level: ClientLevel, pos: BlockPos, random: RandomSource) {
+        fun spawn(level: Level, pos: BlockPos, random: RandomSource) {
+            if (level !is ClientLevel) return
             val pad = level.getBlockEntity(pos) as? Telepad ?: return
             val engine = Minecraft.getInstance().particleEngine
             fun particle(x: Double, y: Double, z: Double, velocity: Double, sending: Boolean) {

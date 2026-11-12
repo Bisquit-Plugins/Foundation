@@ -1,6 +1,8 @@
-package host.bisquit.space.content.gs.exo
+package host.bisquit.space.content.gs.exo.client
 
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.content.gs.exo.Barnards
+import host.bisquit.space.content.gs.exo.TauCeti
 import net.minecraft.client.renderer.BiomeColors
 import net.minecraft.world.level.GrassColor
 import net.neoforged.api.distmarker.Dist

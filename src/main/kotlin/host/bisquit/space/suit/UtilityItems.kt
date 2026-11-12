@@ -6,8 +6,6 @@ import host.bisquit.space.beam.TelepadPart
 import host.bisquit.space.player.GearSlot
 import host.bisquit.space.player.PlayerFeature
 import host.bisquit.space.survival.SurvivalFeature
-import host.bisquit.space.suit.client.GuideBookScreen
-import net.neoforged.fml.loading.FMLEnvironment
 import net.minecraft.core.BlockPos
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
@@ -47,11 +45,10 @@ internal fun give(player: Player, stack: ItemStack) {
 
 private fun wearColor(remaining: Float) = Mth.hsvToRgb(remaining.coerceIn(0f, 1f) / 3f, 1f, 1f)
 
+/** The client opens the book's screen when it is used (see `ToolClient`). */
 class GuideBookItem : Item(Properties().stacksTo(1)) {
-    override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
-        if (level.isClientSide && FMLEnvironment.dist.isClient) net.minecraft.client.Minecraft.getInstance().setScreen(GuideBookScreen())
-        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide)
-    }
+    override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> =
+        InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide)
 }
 
 class TabletsItem : Item(Properties()) {
