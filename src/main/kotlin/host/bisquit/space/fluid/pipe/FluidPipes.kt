@@ -11,6 +11,7 @@ import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.tick.LevelTickEvent
+import net.neoforged.neoforge.event.level.LevelEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 
 object FluidPipes {
@@ -31,6 +32,9 @@ object FluidPipes {
         bus.addListener(FluidContentsPayload::register)
         TankSpills.register()
         NeoForge.EVENT_BUS.addListener { event: LevelTickEvent.Post -> if (!event.level.isClientSide) FluidNetwork.tickEnd(event.level) }
+        NeoForge.EVENT_BUS.addListener { event: LevelEvent.Unload ->
+            (event.level as? net.minecraft.world.level.Level)?.let(FluidNetwork::clear)
+        }
     }
 
     private fun capabilities(event: RegisterCapabilitiesEvent) {

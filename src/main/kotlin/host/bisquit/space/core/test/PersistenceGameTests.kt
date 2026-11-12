@@ -363,13 +363,16 @@ object PersistenceGameTests {
         second.topologyChanged()
         repeat(3) { first.network; second.network }
         helper.assertTrue(first.buffer.amount + second.buffer.amount == 310, "Joining pipe sections must conserve their buffers")
+        val saved = second.saveWithoutMetadata(helper.level.registryAccess())
         second.onChunkUnloaded()
         second.setRemoved()
         helper.assertTrue(first.cachedNetwork == null && second.cachedNetwork == null, "Unloading must release every network membership reference")
         helper.assertFalse(second in first.network.pipes, "A surviving section must not retain an unloaded pipe")
-        second.clearRemoved()
-        second.onLoad()
-        helper.assertTrue(first.network === second.network && first.network.contents.amount == 310,
+        val reloaded = FluidPipeBlockEntity(second.blockPos, second.blockState)
+        reloaded.loadWithComponents(saved, helper.level.registryAccess())
+        helper.level.setBlockEntity(reloaded)
+        reloaded.onLoad()
+        helper.assertTrue(first.network === reloaded.network && first.network.contents.amount == 310,
             "Reloading must reconnect sections and preserve their combined fluid")
         helper.succeed()
     }

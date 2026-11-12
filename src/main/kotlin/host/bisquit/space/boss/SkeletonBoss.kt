@@ -29,6 +29,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
 import kotlin.math.cos
 import kotlin.math.sin
+import java.util.UUID
 
 class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
     Boss(type, level, 1, "tier_1_dungeon_key", BossEvent.BossBarColor.GREEN), RangedAttackMob {
@@ -38,7 +39,7 @@ class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
     var postThrowDelay: Int
         get() = entityData.get(THROW_DELAY)
         private set(value) { entityData.set(THROW_DELAY, value) }
-    private var thrown: Entity? = null
+    private var thrownId: UUID? = null
 
     init {
         getAttribute(Attributes.MOVEMENT_SPEED)?.baseValue = 0.25 + 0.075 * (level.difficulty.id - 1).coerceAtLeast(0)
@@ -77,12 +78,12 @@ class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
         if (throwTimer > 0) throwTimer--
         if (postThrowDelay > 0) postThrowDelay--
         if (throwTimer == 0 && isVehicle) {
-            thrown = firstPassenger
+            thrownId = firstPassenger?.uuid
             ejectPassengers()
             postThrowDelay = 20
         }
         if (postThrowDelay == 18) {
-            thrown?.let { passenger ->
+            thrownId?.let { (level() as? ServerLevel)?.getEntity(it) }?.let { passenger ->
                 var away = passenger.position().subtract(position()).multiply(1.0, 0.0, 1.0)
                 if (away.lengthSqr() < 0.0001) away = Vec3(random.nextDouble() - 0.5, 0.0, random.nextDouble() - 0.5)
                 val motion = passenger.deltaMovement.scale(0.5).add(away.normalize().scale(2.4)).add(0.0, 0.48, 0.0)
@@ -90,7 +91,7 @@ class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
                 passenger.hurtMarked = true
                 broadcastBossSound(SoundEvents.ARROW_SHOOT, 0.2f)
             }
-            thrown = null
+            thrownId = null
         }
         if (throwTimer == 0 && postThrowDelay == 0 && !isVehicle) {
             val player = target as? Player ?: return
@@ -125,12 +126,14 @@ class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
         super.addAdditionalSaveData(tag)
         tag.putInt("ThrowTimer", throwTimer)
         tag.putInt("ThrowDelay", postThrowDelay)
+        thrownId?.let { tag.putUUID("Thrown", it) }
     }
 
     override fun readAdditionalSaveData(tag: CompoundTag) {
         super.readAdditionalSaveData(tag)
         throwTimer = tag.getInt("ThrowTimer")
         postThrowDelay = tag.getInt("ThrowDelay")
+        thrownId = if (tag.hasUUID("Thrown")) tag.getUUID("Thrown") else null
     }
 
     companion object {

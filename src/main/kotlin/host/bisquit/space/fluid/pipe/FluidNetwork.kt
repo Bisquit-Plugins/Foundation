@@ -131,6 +131,8 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>) {
             pending.remove(level)?.filter { it.valid }?.forEach { it.distribute(level) }
         }
 
+        fun clear(level: Level) { pending.remove(level)?.forEach { it.invalidate() } }
+
         fun find(start: FluidPipeBlockEntity): FluidNetwork {
             start.cachedNetwork?.takeIf { it.valid }?.let { return it }
             val level = requireNotNull(start.level)
