@@ -67,7 +67,10 @@ ALLOW = {
     "host/bisquit/space/race/SpaceRaces": ("reads the client team cache for a client level behind dist.isClient", {"RaceClient"}),
     "host/bisquit/space/rocket/RocketEntity": ("client-side tick effects behind dist.isClient", {"RocketClient"}),
     "host/bisquit/space/player/test/GearRenderGameTests": ("game tests; NeoForge registers none in production", {"GearAppearanceKt", "SuitAppearance", "TankAppearance"}),
-    "host/bisquit/space/mixin/HumanoidModelFreefallMixin": (CLIENT_MIXIN, {"HumanoidModel", "ZeroGClient"}),
+    "host/bisquit/space/mixin/CameraCryogenicMixin": (CLIENT_MIXIN, {"Camera", "CryogenicView", "CryogenicView$Shot"}),
+    "host/bisquit/space/mixin/HumanoidModelFreefallMixin": (CLIENT_MIXIN, {"HumanoidModel", "ZeroGClient", "CryogenicView"}),
+    "host/bisquit/space/mixin/LivingEntityRendererCryogenicMixin": (CLIENT_MIXIN,
+        {"LivingEntityRenderer", "CryogenicView", "PoseStack", "MultiBufferSource"}),
     "host/bisquit/space/mixin/WorldOpenFlowsMixin": (CLIENT_MIXIN, {"WorldOpenFlows"}),
 }
 

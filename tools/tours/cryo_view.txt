@@ -1,0 +1,36 @@
+guiscale 4
+server gamemode creative
+server difficulty peaceful
+server gamerule doDaylightCycle false
+wait 40
+close
+chat clear
+server execute in bisquitspace:moon run tp @s 8.5 200 8.5 0 0
+arrive bisquitspace:moon
+settle 300
+server execute as @s at @s positioned over motion_blocking run tp @s ~ ~ ~ 0 38
+wait 20
+server execute at @s run fill ~-6 ~-1 ~-6 ~6 ~-1 ~8 minecraft:stone
+server execute at @s run fill ~-6 ~ ~-6 ~6 ~5 ~8 minecraft:air
+server execute at @s run setblock ~ ~ ~2 bisquitspace:cryogenic_chamber[facing=north]
+wait 20
+time 5000
+wait 40
+shot chamber_before
+hud off
+look 0 38
+wait 10
+use
+wait 12
+shot chamber_asleep_start
+wait 38
+shot chamber_asleep_middle
+wait 40
+shot chamber_asleep_end
+hud on
+wait 5
+shot chamber_asleep_overlay
+wait 120
+shot chamber_awake
+state
+quit

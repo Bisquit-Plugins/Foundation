@@ -35,6 +35,7 @@ object UtilityClient {
         bus.addListener { event: RegisterClientReloadListenersEvent -> event.registerReloadListener(ResourceManagerReloadListener { UtilityObj.clear() }) }
         PainterColors.register(bus)
         NeoForge.EVENT_BUS.addListener(::onTick)
+        NeoForge.EVENT_BUS.addListener(CryogenicView::onRenderPlayer)
     }
 
     private fun onTick(event: ClientTickEvent.Post) {
