@@ -1,0 +1,85 @@
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server time set 6000
+wait 40
+close
+chat clear
+server execute in bisquitspace:moon run tp @s 8 200 8 45 -35
+wait 10
+settle 300
+server execute as @s at @s run tp @s ~ ~ ~ 45 -35
+wait 60
+shot sky_moon_day
+server execute as @s at @s run tp @s ~ ~ ~ 225 -60
+server time set 18000
+wait 60
+shot sky_moon_night
+server time set 6000
+server execute in bisquitspace:mars run tp @s 8 200 8 45 -35
+wait 10
+settle 300
+server execute as @s at @s run tp @s ~ ~ ~ 45 -35
+wait 60
+shot sky_mars_day
+server execute as @s at @s run tp @s ~ ~ ~ 225 -60
+server time set 18000
+wait 60
+shot sky_mars_night
+server time set 6000
+server execute in bisquitspace:venus run tp @s 8 200 8 45 -35
+wait 10
+settle 300
+server execute as @s at @s run tp @s ~ ~ ~ 45 -35
+wait 60
+shot sky_venus_day
+server execute as @s at @s run tp @s ~ ~ ~ 225 -60
+server time set 18000
+wait 60
+shot sky_venus_night
+server time set 6000
+server execute in bisquitspace:asteroids run tp @s 8 200 8 45 -35
+wait 10
+settle 300
+server execute as @s at @s run tp @s ~ ~ ~ 45 -35
+wait 60
+shot sky_asteroids_day
+server execute as @s at @s run tp @s ~ ~ ~ 225 -60
+server time set 18000
+wait 60
+shot sky_asteroids_night
+server time set 6000
+server execute in bisquitspace:europa run tp @s 8 200 8 45 -35
+wait 10
+settle 300
+server execute as @s at @s run tp @s ~ ~ ~ 45 -35
+wait 60
+shot sky_europa_day
+server execute as @s at @s run tp @s ~ ~ ~ 225 -60
+server time set 18000
+wait 60
+shot sky_europa_night
+server time set 6000
+server execute in bisquitspace:titan run tp @s 8 200 8 45 -35
+wait 10
+settle 300
+server execute as @s at @s run tp @s ~ ~ ~ 45 -35
+wait 60
+shot sky_titan_day
+server execute as @s at @s run tp @s ~ ~ ~ 225 -60
+server time set 18000
+wait 60
+shot sky_titan_night
+server time set 6000
+server execute in bisquitspace:overworld_station run tp @s 8 200 8 45 -35
+wait 10
+settle 300
+server execute as @s at @s run tp @s ~ ~ ~ 45 -35
+wait 60
+shot sky_overworld_station_day
+server execute as @s at @s run tp @s ~ ~ ~ 225 -60
+server time set 18000
+wait 60
+shot sky_overworld_station_night
+server time set 6000
+quit

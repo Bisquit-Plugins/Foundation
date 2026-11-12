@@ -117,6 +117,7 @@ internal class BodySkyDrawing {
         }
     }
 
+    /** The sun through Venus's haze: two auras only. 1.12's black quad under them was blended additively, so it drew nothing. */
     fun venus(pose: PoseStack, state: SkyState) {
         pose.pushPose()
         pose.mulPose(Axis.YP.rotationDegrees(-90f))
@@ -125,8 +126,6 @@ internal class BodySkyDrawing {
         SkyGeometry.aura(pose, 20f, rgb(255, 194, 180), brightness, .6f / brightness, blueEdgeDivisor = 20f)
         SkyGeometry.aura(pose, 20f, rgb(255, 194, 180), brightness, .3f * brightness)
         RenderSystem.defaultBlendFunc()
-        val size = state.profile.sun.size / 3.5f
-        SkyGeometry.rectangle(pose.last().pose(), -size, -size, size, size, 99.9f, black)
         pose.popPose()
     }
 }
