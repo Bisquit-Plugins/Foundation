@@ -1,12 +1,12 @@
 package host.bisquit.space.gadget
 
-import host.bisquit.space.core.Feature
 import host.bisquit.space.BisquitSpace
+import host.bisquit.space.core.Feature
 import host.bisquit.space.core.datagen.ExtraTags
 import host.bisquit.space.gadget.client.GadgetClient
 import host.bisquit.space.gadget.test.GadgetGameTests
-import net.minecraft.core.registries.Registries
 import net.minecraft.core.dispenser.ProjectileDispenseBehavior
+import net.minecraft.core.registries.Registries
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.level.block.DispenserBlock
@@ -16,7 +16,6 @@ import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.registries.DeferredRegister
 
-/** Small entities and the items that use them: flags, hanging schematics, the grapple, meteor chunks, small asteroids. */
 object GadgetFeature : Feature {
     private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, BisquitSpace.ID)
     val flag = entities.register("flag") { ->

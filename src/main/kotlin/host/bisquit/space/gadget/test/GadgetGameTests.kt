@@ -5,6 +5,8 @@ import host.bisquit.space.core.test.CoreGameTests
 import host.bisquit.space.gadget.FlagDesign
 import host.bisquit.space.gadget.GadgetFeature
 import host.bisquit.space.gadget.gadgetItem
+import host.bisquit.space.race.RaceColor
+import host.bisquit.space.race.SpaceRaces
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
@@ -25,6 +27,7 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import java.util.UUID
 
 @GameTestHolder(BisquitSpace.ID)
 @PrefixGameTestTemplate(false)
@@ -32,10 +35,10 @@ object GadgetGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun plantedFlagFollowsItsOwnersUpdatedTeamDesign(helper: GameTestHelper) {
-        val owner = java.util.UUID.randomUUID()
+        val owner = UUID.randomUUID()
         val name = "flag-${owner.toString().take(8)}"
-        val races = host.bisquit.space.race.SpaceRaces.data(helper.level)
-        val color = host.bisquit.space.race.RaceColor.WHITE
+        val races = SpaceRaces.data(helper.level)
+        val color = RaceColor.WHITE
         val team = checkNotNull(races.create(owner, name, "Flag test", color, FlagDesign.DEFAULT))
         val flag = helper.spawn(GadgetFeature.flag.get(), BlockPos(6, 2, 6))
         flag.ownerName = name
@@ -173,7 +176,8 @@ object GadgetGameTests {
         hot.item.inventoryTick(hot, helper.level, player, 40, false)
         val cooled = player.offhandItem
         helper.assertTrue(cooled.`is`(gadgetItem("meteor_chunk")) && cooled.count == 2 &&
-            cooled.get(DataComponents.CUSTOM_NAME) == hot.get(DataComponents.CUSTOM_NAME), "Cooling must replace the hot variant without losing count or components")
+            cooled.get(DataComponents.CUSTOM_NAME) == hot.get(DataComponents.CUSTOM_NAME),
+                "Cooling must replace the hot variant without losing count or components")
         helper.setBlock(8, 3, 5, Blocks.STONE)
         val meteor = helper.spawn(GadgetFeature.meteorChunk.get(), Vec3(5.5, 3.5, 5.5))
         meteor.pickup = 1

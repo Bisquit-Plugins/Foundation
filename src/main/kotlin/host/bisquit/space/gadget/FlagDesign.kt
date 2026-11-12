@@ -2,8 +2,9 @@ package host.bisquit.space.gadget
 
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.entity.player.Player
+import host.bisquit.space.race.SpaceRaces
 
-/** Row-major RGB pixels, with the legacy flag's channel range of 0..255 rendered over 256. */
+/** Row-major RGB pixels, with a channel range of 0..255 rendered over 256. */
 data class FlagDesign(val width: Int, val height: Int, val colors: List<Int>) {
     init {
         require(width > 0 && height > 0 && colors.size == width * height)
@@ -31,5 +32,5 @@ data class FlagDesign(val width: Int, val height: Int, val colors: List<Int>) {
 
 object FlagDesigns {
     @Suppress("UNUSED_PARAMETER")
-    fun designFor(player: Player): FlagDesign = host.bisquit.space.race.SpaceRaces.flagFor(player) ?: FlagDesign.DEFAULT
+    fun designFor(player: Player): FlagDesign = SpaceRaces.flagFor(player) ?: FlagDesign.DEFAULT
 }

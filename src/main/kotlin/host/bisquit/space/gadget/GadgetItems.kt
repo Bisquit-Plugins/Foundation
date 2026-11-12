@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResultHolder
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
@@ -20,7 +21,6 @@ import net.minecraft.world.item.ProjectileItem
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.UseAnim
 import net.minecraft.world.item.component.CustomData
-import net.minecraft.world.item.enchantment.EnchantmentHelper
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
@@ -111,7 +111,7 @@ class MeteorChunkItem(properties: Properties, private val hot: Boolean) : Item(p
             CustomData.update(DataComponents.CUSTOM_DATA, cooled) { it.remove(BURN_TIME) }
             if (entity is Player) entity.inventory.setItem(slot, cooled)
             else {
-                for (equipment in net.minecraft.world.entity.EquipmentSlot.entries) {
+                for (equipment in EquipmentSlot.entries) {
                     if (entity is LivingEntity && entity.getItemBySlot(equipment) === stack) entity.setItemSlot(equipment, cooled)
                 }
             }
@@ -143,8 +143,8 @@ class GrappleItem(properties: Properties) : Item(properties) {
     override fun releaseUsing(stack: ItemStack, level: Level, entity: LivingEntity, remaining: Int) {
         val player = entity as? Player ?: return
         if (level.isClientSide) return
-        val infinity = EnchantmentHelper.getItemEnchantmentLevel(
-            level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.INFINITY), stack) > 0
+        val infinity = stack.getEnchantmentLevel(
+            level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.INFINITY)) > 0
         val string = if (player.abilities.instabuild || infinity) ItemStack.EMPTY
             else player.inventory.items.firstOrNull { it.`is`(Tags.Items.STRINGS) } ?: ItemStack.EMPTY
         if (string.isEmpty && !player.abilities.instabuild && !infinity) {

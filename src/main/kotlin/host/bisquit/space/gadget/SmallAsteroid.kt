@@ -7,14 +7,10 @@ import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.util.Mth
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
-import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.MoverType
-import net.minecraft.world.entity.projectile.ProjectileUtil
 import net.minecraft.world.level.Level
-import net.minecraft.world.phys.EntityHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 import kotlin.math.abs
@@ -28,9 +24,6 @@ class SmallAsteroid(type: EntityType<out SmallAsteroid>, level: Level) : Entity(
     var spinYaw: Float
         get() = entityData.get(SPIN_YAW)
         set(value) { entityData.set(SPIN_YAW, value) }
-    var asteroidType: Int
-        get() = entityData.get(TYPE)
-        set(value) { entityData.set(TYPE, value) }
     private var previousPosition: Vec3? = null
 
     override fun defineSynchedData(builder: SynchedEntityData.Builder) {
