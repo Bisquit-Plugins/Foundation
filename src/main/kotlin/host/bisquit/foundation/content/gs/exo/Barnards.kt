@@ -42,13 +42,15 @@ import net.neoforged.neoforge.client.model.generators.ModelFile
 import net.neoforged.neoforge.common.Tags
 import java.util.Optional
 
+val yellowFruitFood: FoodProperties = FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build()
+
 /** Barnard's Star system: the planet Barnarda C and its moon Barnarda C1 (Barnarda C2 has no blocks of its own). */
 object Barnards : ContentModule("gs_exo_barnards") {
     private fun rock() = rockProperties(1f)
 
     val TREE_JUICE = item("barnarda_c_tree_juice").tag(Tags.Items.SLIME_BALLS)
     val ONYX = item("barnarda_c1_onyx")
-    val YELLOW_FRUITS = item("barnarda_c_yellow_fruits", Item.Properties().food(FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build()))
+    val YELLOW_FRUITS = item("barnarda_c_yellow_fruits", Item.Properties().food(yellowFruitFood))
 
     val DIRT: BlockEntry<TillableBlock> = block("barnarda_c_dirt") { TillableBlock(FARMLAND, groundProperties(0.5f)) }.shovel()
     val GRASS = block("barnarda_c_grass") { ExoGrassBlock(DIRT, TALL_GRASS, FARMLAND, grass()) }.shovel().drops(host.bisquit.foundation.content.core.blocks.mineralDrop(DIRT))

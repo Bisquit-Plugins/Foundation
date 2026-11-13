@@ -1,7 +1,7 @@
 {
   "textures": {
     "particle": "foundation:block/cheese_2",
-    "bottom": "foundation:block/cheese_1",
+    "bottom": "foundation:block/cheese_bottom",
     "top": "foundation:block/cheese_1",
     "side": "foundation:block/cheese_2",
     "inside": "foundation:block/cheese_3"

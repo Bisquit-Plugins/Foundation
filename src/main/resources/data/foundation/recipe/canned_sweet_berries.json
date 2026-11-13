@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "foundation:canned_sweet_berries",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "foundation:tin_canister"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ]
+}

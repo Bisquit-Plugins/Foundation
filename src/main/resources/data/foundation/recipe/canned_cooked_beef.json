@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "foundation:canned_cooked_beef",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "foundation:tin_canister"
+    },
+    {
+      "item": "minecraft:cooked_beef"
+    },
+    {
+      "item": "minecraft:cooked_beef"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "textures": {
     "particle": "foundation:block/machine",
     "down": "foundation:block/machine",
-    "up": "foundation:block/machine",
+    "up": "foundation:block/oxygen_detector_top",
     "north": "foundation:block/detector_side",
     "east": "foundation:block/detector_side",
     "south": "foundation:block/detector_side",

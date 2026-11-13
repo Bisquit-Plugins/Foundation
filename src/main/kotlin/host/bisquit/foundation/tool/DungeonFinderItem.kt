@@ -2,14 +2,17 @@ package host.bisquit.foundation.tool
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.space.celestialBody
+import net.minecraft.ChatFormatting
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderSet
 import net.minecraft.core.registries.Registries
+import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.levelgen.structure.Structure
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement
@@ -30,6 +33,10 @@ class DungeonFinderItem(properties: Properties) : Item(properties) {
         var sent: DungeonTargetPayload? = null
     }
     private val locations = WeakHashMap<ServerPlayer, PlayerLocations>()
+
+    override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
+        tooltip += Component.translatable("gui.foundation.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC)
+    }
 
     override fun inventoryTick(stack: ItemStack, level: Level, entity: Entity, slot: Int, selected: Boolean) {
         val player = entity as? ServerPlayer ?: return

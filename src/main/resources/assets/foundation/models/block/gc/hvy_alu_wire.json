@@ -1,8 +1,8 @@
 {
   "__comment": "Designed by - with BDcraft Cubik PRO 0.93 Beta - http://bdcraft.net",
   "textures": {
-    "aluminum_wire": "foundation:block/aluminum_wire",
-    "particle": "foundation:block/aluminum_wire"
+    "aluminum_wire": "foundation:gc5/block/heavy_aluminum_wire",
+    "particle": "foundation:gc5/block/heavy_aluminum_wire"
   },
   "elements": [
     {
@@ -20,55 +20,55 @@
       "faces": {
         "down": {
           "uv": [
-            12.11,
-            4.11,
-            15.89,
-            7.89
+            0,
+            6,
+            4,
+            10
           ],
           "texture": "#aluminum_wire"
         },
         "up": {
           "uv": [
-            12.11,
-            4.11,
-            15.89,
-            7.89
+            0,
+            6,
+            4,
+            10
           ],
           "texture": "#aluminum_wire"
         },
         "north": {
           "uv": [
-            12.11,
-            4.11,
-            15.89,
-            7.89
+            0,
+            6,
+            4,
+            10
           ],
           "texture": "#aluminum_wire"
         },
         "south": {
           "uv": [
-            12.11,
-            4.11,
-            15.89,
-            7.89
+            0,
+            6,
+            4,
+            10
           ],
           "texture": "#aluminum_wire"
         },
         "west": {
           "uv": [
-            12.11,
-            4.11,
-            15.89,
-            7.89
+            0,
+            6,
+            4,
+            10
           ],
           "texture": "#aluminum_wire"
         },
         "east": {
           "uv": [
-            12.11,
-            4.11,
-            15.89,
-            7.89
+            0,
+            6,
+            4,
+            10
           ],
           "texture": "#aluminum_wire"
         }

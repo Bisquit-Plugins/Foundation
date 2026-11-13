@@ -1,0 +1,6 @@
+{
+  "parent": "foundation:gc5/item/template_pipe",
+  "textures": {
+    "layer0": "foundation:gc5/block/aluminum_wire"
+  }
+}

@@ -343,6 +343,44 @@ object UtilityGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun chamberUpperPartsSurviveReloadAndActivateTheChamber(helper: GameTestHelper) {
+        helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
+        for (height in 1..2) helper.getBlockEntity<PowerPartBlockEntity>(POS.above(height)).onLoad()
+        helper.runAfterDelay(3) {
+            val player = helper.makeMockPlayer(GameType.SURVIVAL)
+            val main = helper.absolutePos(POS)
+            for (height in 1..2) {
+                val pos = POS.above(height)
+                helper.assertTrue(helper.getBlockEntity<PowerPartBlockEntity>(pos).main == main,
+                    "reloaded upper chamber parts should retain their main block")
+                val absolute = helper.absolutePos(pos)
+                helper.getBlockState(pos).useWithoutItem(helper.level, player,
+                    BlockHitResult(Vec3.atCenterOf(absolute), Direction.NORTH, absolute, false))
+                helper.assertTrue(player.isSleeping && player.sleepingPos.orElse(null) == main,
+                    "using either upper part should activate the chamber")
+                player.stopSleepInBed(true, true)
+            }
+            helper.succeed()
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun chamberReloadRestoresMissingUpperParts(helper: GameTestHelper) {
+        helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
+        for (height in 1..2) {
+            helper.getBlockEntity<PowerPartBlockEntity>(POS.above(height)).main = null
+            helper.setBlock(POS.above(height), Blocks.AIR)
+        }
+        helper.getBlockEntity<CryogenicBlockEntity>(POS).onLoad()
+        val main = helper.absolutePos(POS)
+        for (height in 1..2) helper.assertTrue(helper.getBlockEntity<PowerPartBlockEntity>(POS.above(height)).main == main,
+            "loading a chamber should restore missing upper parts")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun chamberHealsAndEnforcesCooldown(helper: GameTestHelper) {
         helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
         val chamber = helper.getBlockEntity<CryogenicBlockEntity>(POS)
@@ -353,6 +391,24 @@ object UtilityGameTests {
         helper.assertTrue(player.health == 15f && player.getData(UtilityFeature.cryoCooldown) > 0,
             "completed cryogenic sleep should heal five health and start a cooldown")
         helper.assertTrue(!chamber.sleep(player), "the chamber should reject reuse during cooldown")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun chamberIgnoresCooldownInCreativeMode(helper: GameTestHelper) {
+        helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
+        val chamber = helper.getBlockEntity<CryogenicBlockEntity>(POS)
+        val player = helper.makeMockPlayer(GameType.CREATIVE)
+        player.setData(UtilityFeature.cryoCooldown, 6000)
+        helper.assertTrue(chamber.sleep(player) && player.isSleeping, "creative players should ignore an existing cooldown")
+        player.stopSleepInBed(false, false)
+        helper.assertTrue(chamber.sleep(player) && player.isSleeping, "creative players should be able to use the chamber again immediately")
+        player.stopSleepInBed(true, true)
+        player.setData(UtilityFeature.cryoCooldown, 0)
+        helper.assertTrue(chamber.sleep(player), "creative players without a cooldown should be able to use the chamber")
+        player.stopSleepInBed(false, false)
+        helper.assertTrue(player.getData(UtilityFeature.cryoCooldown) == 0, "creative use should not start a cooldown")
         helper.succeed()
     }
 

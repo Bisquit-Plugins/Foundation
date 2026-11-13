@@ -22,6 +22,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
@@ -103,6 +104,20 @@ object SurvivalGameTests {
         withSource(BreathableSource { _, _ -> Air.BREATHABLE }) {
             helper.assertFalse(PlantFoodRules.foodBlocked(player, apple, testEnvironment()), "Sourced air must permit ordinary food")
         }
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun cannedFoodDoublesItsFoodKeepsEffectsAndReturnsTheCanister(helper: GameTestHelper) {
+        val player = player(helper)
+        player.foodData.foodLevel = 0
+        val canned = stack("canned_golden_apple")
+        helper.assertFalse(PlantFoodRules.foodBlocked(player, canned, testEnvironment()), "Canned food must remain usable in vacuum")
+        val left = canned.finishUsingItem(helper.level, player)
+        helper.assertTrue(player.foodData.foodLevel == 8, "A canned golden apple must feed twice a golden apple")
+        helper.assertTrue(player.hasEffect(MobEffects.ABSORPTION), "Canned food must keep the effects of its food")
+        helper.assertTrue(left.`is`(BuiltInRegistries.ITEM.get(Foundation.id("tin_canister"))), "Eating canned food must return the tin canister")
         helper.succeed()
     }
 

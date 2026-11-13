@@ -3,7 +3,7 @@
   "textures": {
     "particle": "foundation:block/walkway",
     "texture": "foundation:block/walkway",
-    "pipe_oxygen_white": "foundation:block/pipe_oxygen_white"
+    "pipe_oxygen_white": "foundation:gc5/block/glass_fluid_pipe"
   },
   "elements": [
     {

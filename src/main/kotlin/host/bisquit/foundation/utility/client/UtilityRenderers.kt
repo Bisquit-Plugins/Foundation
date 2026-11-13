@@ -180,20 +180,21 @@ internal class CryogenicRenderer : BlockEntityRenderer<CryogenicBlockEntity> {
         pose.pushPose()
         pose.translate(0.5, 0.0, 0.5)
         pose.mulPose(Axis.YP.rotationDegrees(when (entity.blockState.getValue(FacingBlock.FACING)) {
-            Direction.NORTH -> 180f; Direction.EAST -> 90f; Direction.WEST -> 270f; else -> 0f
+            Direction.NORTH -> 180f; Direction.EAST -> 270f; Direction.WEST -> 90f; else -> 0f
         }))
         pose.translate(-0.5, 0.0, -0.5)
         for (model in models) {
-            pose.translate(0.0, 1.0, 0.0)
-            client.blockRenderer.modelRenderer.renderModel(pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS)),
+            client.blockRenderer.modelRenderer.renderModel(pose.last(), buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS)),
                 null, client.modelManager.getModel(model), 1f, 1f, 1f, light, overlay, ModelData.EMPTY, null)
+            pose.translate(0.0, 1.0, 0.0)
         }
         pose.popPose()
     }
     override fun getRenderBoundingBox(entity: CryogenicBlockEntity) = AABB(entity.blockPos).expandTowards(0.0, 2.0, 0.0)
     override fun shouldRenderOffScreen(entity: CryogenicBlockEntity) = true
     companion object {
-        val models = listOf("block/gc/cryo_1", "block/utility/cryogenic_top").map { ModelResourceLocation.standalone(Foundation.id(it)) }
+        val models = listOf("block/cryogenic_chamber", "block/gc/cryo_1", "block/utility/cryogenic_top")
+            .map { ModelResourceLocation.standalone(Foundation.id(it)) }
     }
 }
 

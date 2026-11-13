@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "particle": "foundation:block/machine",
-    "down": "foundation:block/machine",
-    "up": "foundation:block/machine",
-    "north": "foundation:block/compressor",
-    "east": "foundation:block/machine_side",
-    "south": "foundation:block/machine_side",
-    "west": "foundation:block/machine_side"
+    "particle": "foundation:gc5/block/machine",
+    "down": "foundation:gc5/block/machine",
+    "up": "foundation:gc5/block/machine",
+    "north": "foundation:gc5/block/compressor",
+    "east": "foundation:gc5/block/machine_side",
+    "south": "foundation:gc5/block/machine_side",
+    "west": "foundation:gc5/block/machine_side"
   }
 }

@@ -20,6 +20,7 @@ import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.RenderShape
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.phys.BlockHitResult
@@ -30,6 +31,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 
 class CryogenicBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.CRYOGENIC_CHAMBER) {
+    override fun getRenderShape(state: BlockState) = RenderShape.INVISIBLE
     init { registerDefaultState(stateDefinition.any().setValue(FacingBlock.FACING, Direction.NORTH)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(FacingBlock.FACING) }
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState? =
@@ -59,6 +61,13 @@ class CryogenicBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
     var occupied = false
         private set
 
+    override fun onLoad() {
+        super.onLoad()
+        val world = level as? ServerLevel ?: return
+        val parts = CryogenicBlock.parts(worldPosition)
+        if (PowerMultiblock.canPlace(world, worldPosition, parts)) PowerMultiblock.place(world, worldPosition, parts)
+    }
+
     fun setOccupied(value: Boolean) { occupied = value; sync() }
 
     fun sleep(player: Player): Boolean {
@@ -69,7 +78,7 @@ class CryogenicBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
             return false
         }
         val cooldown = player.getData(UtilityFeature.cryoCooldown)
-        if (cooldown > 0) {
+        if (cooldown > 0 && !player.isCreative) {
             player.sendSystemMessage(Component.translatable("gui.foundation.cryogenic.cant_use", cooldown / 20))
             return false
         }
@@ -109,7 +118,7 @@ internal object CryogenicSleep {
         event.problem = when {
             player.isSleeping || !player.isAlive -> Player.BedSleepingProblem.OTHER_PROBLEM
             player.level().dimension() == Level.NETHER -> Player.BedSleepingProblem.NOT_POSSIBLE_HERE
-            player.getData(UtilityFeature.cryoCooldown) > 0 -> Player.BedSleepingProblem.NOT_POSSIBLE_NOW
+            !player.isCreative && player.getData(UtilityFeature.cryoCooldown) > 0 -> Player.BedSleepingProblem.NOT_POSSIBLE_NOW
             else -> null
         }
     }
@@ -134,7 +143,7 @@ internal object CryogenicSleep {
         if (level.isClientSide || level.getBlockEntity(pos) !is CryogenicBlockEntity) return
         if (!event.wakeImmediately() && !event.updateLevel()) {
             player.heal(5f)
-            player.setData(UtilityFeature.cryoCooldown, 6000)
+            if (!player.isCreative) player.setData(UtilityFeature.cryoCooldown, 6000)
         }
     }
 }

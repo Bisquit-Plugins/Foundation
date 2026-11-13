@@ -1,13 +1,87 @@
 {
-  "parent": "foundation:block/gc/machine_tiered_lr",
+  "parent": "minecraft:block/block",
   "textures": {
-    "particle": "foundation:block/advanced/machine",
-    "front": "foundation:block/advanced/electric_furnace",
-    "rear": "foundation:block/advanced/machine_side",
+    "particle": "foundation:gc5/block/electric_arc_furnace",
+    "front": "foundation:gc5/block/electric_arc_furnace",
     "side": "foundation:block/advanced/machine_side",
-    "el_in": "foundation:block/advanced/machine_input",
-    "el_out": "foundation:block/advanced/machine_side",
-    "top": "foundation:block/advanced/machine",
-    "base": "foundation:block/advanced/machine"
-  }
+    "base": "foundation:block/advanced/machine",
+    "input": "foundation:block/advanced/machine_input"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "north",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#input",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#base",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#base",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
 }

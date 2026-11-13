@@ -75,7 +75,7 @@ class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
         val origin = main ?: return
         if (!world.hasChunkAt(origin)) {
             world.scheduleTick(blockPos, blockState.block, 20)
-        } else if (world.getBlockEntity(origin) !is MachineBlockEntity) {
+        } else if (world.getBlockEntity(origin) == null) {
             main = null
             world.removeBlock(blockPos, false)
         }

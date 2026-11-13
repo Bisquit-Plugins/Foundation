@@ -1,3 +1,17 @@
 {
-  "parent": "foundation:block/gc/fuel_loader_model"
+  "parent": "foundation:block/fuel_loader",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
 }

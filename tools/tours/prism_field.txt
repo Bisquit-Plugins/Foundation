@@ -148,7 +148,7 @@ server setblock 23 200 15 foundation:concealed_repeater
 server setblock 25 200 15 foundation:copper_block
 server setblock 27 200 15 foundation:copper_decoration_block_1
 server setblock 29 200 15 foundation:copper_decoration_block_2
-server setblock 31 200 15 foundation:copper_ore
+server setblock 31 200 15 minecraft:copper_ore
 log row 7 ends with copper_ore
 server setblock 1 200 17 foundation:cryogenic_chamber
 server setblock 3 200 17 foundation:cyan_futuristic_glass

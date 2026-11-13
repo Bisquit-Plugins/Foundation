@@ -122,8 +122,6 @@ internal val convertedRecipeIds = listOf(
     "copper_ingot_16",
     "copper_ingot_17",
     "copper_ingot_18",
-    "copper_ingot_2",
-    "copper_ingot_3",
     "copper_ingot_4",
     "copper_ingot_5",
     "copper_ingot_6",

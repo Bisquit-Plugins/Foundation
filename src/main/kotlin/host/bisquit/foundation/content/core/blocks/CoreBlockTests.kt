@@ -4,12 +4,16 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.test.CoreGameTests
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.NbtUtils
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.PipeBlock
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
@@ -20,6 +24,21 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(Foundation.ID)
 @PrefixGameTestTemplate(false)
 object CoreBlockTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun oldCopperOreLoadsAsVanillaCopper(helper: GameTestHelper) {
+        val oldId = Foundation.id("copper_ore")
+        helper.assertTrue(oldId !in BuiltInRegistries.BLOCK.keySet(), "Duplicate copper block must not remain registered")
+        helper.assertTrue(oldId !in BuiltInRegistries.ITEM.keySet(), "Duplicate copper item must not remain registered")
+        val blockTag = CompoundTag().also { it.putString("Name", oldId.toString()) }
+        val state = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), blockTag)
+        helper.assertTrue(state.`is`(Blocks.COPPER_ORE), "Saved copper blocks must load as vanilla copper")
+        val itemTag = CompoundTag().also { it.putString("id", oldId.toString()); it.putInt("count", 3) }
+        val stack = ItemStack.parseOptional(helper.level.registryAccess(), itemTag)
+        helper.assertTrue(stack.`is`(Items.COPPER_ORE) && stack.count == 3, "Saved copper stacks must retain their count")
+        helper.succeed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun oreCountsRespectTheirIndividualFortuneRules(helper: GameTestHelper) {

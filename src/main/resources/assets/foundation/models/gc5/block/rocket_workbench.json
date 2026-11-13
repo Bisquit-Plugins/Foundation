@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "foundation:gc5/block/rocket_workbench_bottom",
+    "side": "foundation:gc5/block/rocket_workbench_side",
+    "top": "foundation:gc5/block/rocket_workbench_top"
+  }
+}

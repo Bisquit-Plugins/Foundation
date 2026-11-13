@@ -1,7 +1,7 @@
 {
   "entity.foundation.flag": "Flag",
   "entity.foundation.grapple": "Grapple Hook",
-  "entity.foundation.hanging_schematic": "NASA Workbench Schematic",
+  "entity.foundation.hanging_schematic": "Rocket Assembler Schematic",
   "entity.foundation.meteor_chunk": "Meteor Chunk",
   "entity.foundation.small_asteroid": "Small Asteroid",
   "message.foundation.flag_already_placed": "Flag already placed here!",

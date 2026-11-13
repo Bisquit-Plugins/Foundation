@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "particle": "foundation:block/machine",
-    "down": "foundation:block/machine",
-    "up": "foundation:block/solar_advanced_0",
-    "north": "foundation:block/machine_output",
-    "east": "foundation:block/solar_advanced_1",
-    "south": "foundation:block/solar_advanced_1",
-    "west": "foundation:block/solar_advanced_1"
+    "particle": "foundation:gc5/block/machine",
+    "down": "foundation:gc5/block/machine",
+    "up": "foundation:gc5/block/machine",
+    "north": "foundation:gc5/block/machine_energy_output",
+    "east": "foundation:gc5/block/advanced_solar_panel",
+    "south": "foundation:gc5/block/advanced_solar_panel",
+    "west": "foundation:gc5/block/advanced_solar_panel"
   }
 }

@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.ResourceKey
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration
@@ -19,6 +20,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 @GameTestHolder(Foundation.ID)
 @PrefixGameTestTemplate(false)
 object WorldgenParityTests {
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun overworldCopperUsesOnlyVanillaGeneration(helper: GameTestHelper) {
+        val access = helper.level.registryAccess()
+        val oldId = Foundation.id("overworld_copper")
+        helper.assertTrue(!access.registryOrThrow(Registries.CONFIGURED_FEATURE).containsKey(oldId), "Extra copper configuration must be removed")
+        helper.assertTrue(!access.registryOrThrow(Registries.PLACED_FEATURE).containsKey(oldId), "Extra copper placement must be removed")
+        val plains = access.registryOrThrow(Registries.BIOME).get(ResourceLocation.withDefaultNamespace("plains"))
+        val features = plains?.generationSettings?.features()?.flatMap { it.toList() }?.map { it.registeredName }.orEmpty()
+        helper.assertTrue("minecraft:ore_copper" in features, "Vanilla copper generation must remain")
+        helper.succeed()
+    }
+
     private val ores = mapOf(
         "moon" to "copper tin cheese sapphire",
         "mercury" to "iron nickel magnesium",

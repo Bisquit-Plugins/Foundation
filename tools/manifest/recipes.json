@@ -1830,9 +1830,9 @@
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:99 (RecipeManagerGC.addUniversalRecipes)",
     "kind": "smelting",
     "result": "galacticraftcore:basic_item:3",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/copper_ingot_2.json",
-    "blasting_file": "src/main/resources/data/foundation/recipe/copper_ingot_3.json"
+    "status": "reused_vanilla",
+    "file": "minecraft:copper_ingot_from_smelting_copper_ore",
+    "blasting_file": "minecraft:copper_ingot_from_blasting_copper_ore"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:100 (RecipeManagerGC.addUniversalRecipes)",
