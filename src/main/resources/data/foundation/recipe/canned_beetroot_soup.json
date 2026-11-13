@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "foundation:canned_beetroot_soup",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "foundation:tin_canister"
+    },
+    {
+      "item": "minecraft:beetroot_soup"
+    },
+    {
+      "item": "minecraft:beetroot_soup"
+    }
+  ]
+}

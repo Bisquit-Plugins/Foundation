@@ -3,7 +3,9 @@ package host.bisquit.foundation.content.core.items
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.OxygenTankItem
 import host.bisquit.foundation.content.description
+import host.bisquit.foundation.content.gs.exo.yellowFruitFood
 import host.bisquit.foundation.core.registry.ContentModule
+import host.bisquit.foundation.core.registry.ItemEntry
 import host.bisquit.foundation.core.registry.SpaceRarity
 import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.energy.BatteryItem
@@ -28,6 +30,7 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.BlockTags
 import net.minecraft.world.food.FoodProperties
+import net.minecraft.world.food.Foods
 import net.minecraft.world.item.ArmorItem
 import net.minecraft.world.item.ArmorMaterial
 import net.minecraft.world.item.AxeItem
@@ -41,7 +44,9 @@ import net.minecraft.world.item.PickaxeItem
 import net.minecraft.world.item.ShovelItem
 import net.minecraft.world.item.SwordItem
 import net.minecraft.world.item.crafting.Ingredient
+import net.neoforged.neoforge.client.model.generators.ItemModelProvider
 import net.neoforged.neoforge.common.SimpleTier
+import java.util.Optional
 
 val coreItemModules: List<ContentModule> = listOf(CoreItems)
 
@@ -116,6 +121,28 @@ object CoreItems : ContentModule("core_items") {
     val CHEESEBURGER = food("cheeseburger", 14, 1f)
     val CANNED_BEEF = food("canned_beef", 8, 0.6f, canned = true)
     val CHEESE_CURD = food("cheese_curd", 1, 0.1f)
+
+    val CANNED_FOODS = listOf(
+        "mushroom_stew" to { Foods.MUSHROOM_STEW }, "bread" to { Foods.BREAD },
+        "porkchop" to { Foods.PORKCHOP }, "cooked_porkchop" to { Foods.COOKED_PORKCHOP },
+        "golden_apple" to { Foods.GOLDEN_APPLE }, "enchanted_golden_apple" to { Foods.ENCHANTED_GOLDEN_APPLE },
+        "cod" to { Foods.COD }, "cooked_cod" to { Foods.COOKED_COD },
+        "salmon" to { Foods.SALMON }, "cooked_salmon" to { Foods.COOKED_SALMON },
+        "tropical_fish" to { Foods.TROPICAL_FISH }, "pufferfish" to { Foods.PUFFERFISH },
+        "cookie" to { Foods.COOKIE }, "dried_kelp" to { Foods.DRIED_KELP }, "cooked_beef" to { Foods.COOKED_BEEF },
+        "chicken" to { Foods.CHICKEN }, "cooked_chicken" to { Foods.COOKED_CHICKEN },
+        "rotten_flesh" to { Foods.ROTTEN_FLESH }, "spider_eye" to { Foods.SPIDER_EYE },
+        "baked_potato" to { Foods.BAKED_POTATO }, "poisonous_potato" to { Foods.POISONOUS_POTATO },
+        "golden_carrot" to { Foods.GOLDEN_CARROT }, "pumpkin_pie" to { Foods.PUMPKIN_PIE },
+        "rabbit" to { Foods.RABBIT }, "cooked_rabbit" to { Foods.COOKED_RABBIT }, "rabbit_stew" to { Foods.RABBIT_STEW },
+        "mutton" to { Foods.MUTTON }, "cooked_mutton" to { Foods.COOKED_MUTTON },
+        "beetroot" to { Foods.BEETROOT }, "beetroot_soup" to { Foods.BEETROOT_SOUP },
+        "sweet_berries" to { Foods.SWEET_BERRIES }, "glow_berries" to { Foods.GLOW_BERRIES },
+        "honey_bottle" to { Foods.HONEY_BOTTLE },
+        "cheese_slice" to { CHEESE_SLICE.food() }, "cheese_curd" to { CHEESE_CURD.food() },
+        "burger_bun" to { BURGER_BUN.food() }, "cooked_beef_patty" to { COOKED_BEEF_PATTY.food() },
+        "cheeseburger" to { CHEESEBURGER.food() }, "barnarda_c_yellow_fruits" to { yellowFruitFood },
+    ).map { (food, base) -> canned("canned_$food", glint = food == "enchanted_golden_apple", base) }
 
     val STEEL_PICKAXE = item("steel_pickaxe", Tab.GEAR) {
         PickaxeItem(steelTier, properties().attributes(DiggerItem.createAttributes(steelTier, 1f, -2.8f)))
@@ -206,6 +233,19 @@ object CoreItems : ContentModule("core_items") {
     val YELLOW_PARACHUTE = item("yellow_parachute", properties().stacksTo(1), Tab.GEAR)
 
     private fun properties() = Item.Properties().rarity(SpaceRarity.SPACE)
+
+    private fun ItemEntry<Item>.food() = requireNotNull(get().components().get(DataComponents.FOOD))
+
+    private fun canned(id: String, glint: Boolean, base: () -> FoodProperties) = item(id) {
+        val food = base()
+        val properties = properties().food(FoodProperties(food.nutrition * 2, food.saturation * 2, food.canAlwaysEat,
+            food.eatSeconds, Optional.of(ItemStack(TIN_CANISTER)), food.effects))
+        Item(if (glint) properties.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true) else properties)
+    }
+
+    override fun itemModels(provider: ItemModelProvider) {
+        CANNED_FOODS.forEach { provider.basicItem(it.get()) }
+    }
 
     private fun food(id: String, nutrition: Int, saturation: Float, canned: Boolean = false) = item(id) {
         val food = FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation)

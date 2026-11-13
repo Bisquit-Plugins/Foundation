@@ -1,3 +1,12 @@
 {
-  "parent": "foundation:block/gc/energy_storage_16"
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:gc5/block/energy_storage_module_8",
+    "north": "foundation:gc5/block/energy_storage_module_8",
+    "south": "foundation:gc5/block/energy_storage_module_8",
+    "up": "foundation:gc5/block/machine",
+    "down": "foundation:gc5/block/machine",
+    "east": "foundation:gc5/block/machine_energy_input",
+    "west": "foundation:gc5/block/machine_energy_output"
+  }
 }

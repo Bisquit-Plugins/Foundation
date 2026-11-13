@@ -68,6 +68,8 @@ ALLOW = {
     "host/bisquit/foundation/rocket/RocketEntity": ("client-side tick effects behind dist.isClient", {"RocketClient"}),
     "host/bisquit/foundation/player/test/GearRenderGameTests": ("game tests; NeoForge registers none in production", {"GearAppearanceKt", "SuitAppearance", "TankAppearance"}),
     "host/bisquit/foundation/mixin/CameraCryogenicMixin": (CLIENT_MIXIN, {"Camera", "CryogenicView", "CryogenicView$Shot"}),
+    "host/bisquit/foundation/mixin/CapeLayerCryogenicMixin": (CLIENT_MIXIN,
+        {"CapeLayer", "AbstractClientPlayer", "CryogenicView", "PoseStack", "MultiBufferSource"}),
     "host/bisquit/foundation/mixin/HumanoidModelFreefallMixin": (CLIENT_MIXIN, {"HumanoidModel", "ZeroGClient", "CryogenicView"}),
     "host/bisquit/foundation/mixin/LivingEntityRendererCryogenicMixin": (CLIENT_MIXIN,
         {"LivingEntityRenderer", "CryogenicView", "PoseStack", "MultiBufferSource"}),

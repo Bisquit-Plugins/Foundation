@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "foundation:canned_cheese_slice",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "foundation:tin_canister"
+    },
+    {
+      "item": "foundation:cheese_slice"
+    },
+    {
+      "item": "foundation:cheese_slice"
+    }
+  ]
+}
