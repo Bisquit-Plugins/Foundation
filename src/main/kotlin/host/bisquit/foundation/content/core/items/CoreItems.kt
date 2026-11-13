@@ -27,6 +27,7 @@ import host.bisquit.foundation.vehicle.VehicleKind
 import net.minecraft.ChatFormatting
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.Registries
+import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.BlockTags
 import net.minecraft.world.food.FoodProperties
@@ -43,6 +44,7 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.item.PickaxeItem
 import net.minecraft.world.item.ShovelItem
 import net.minecraft.world.item.SwordItem
+import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.crafting.Ingredient
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider
 import net.neoforged.neoforge.common.SimpleTier
@@ -187,6 +189,9 @@ object CoreItems : ContentModule("core_items") {
             override fun isEnchantable(stack: ItemStack) = false
             override fun hasCraftingRemainingItem(stack: ItemStack) = true
             override fun getCraftingRemainingItem(stack: ItemStack) = ItemStack(OIL_CANISTER.get())
+            override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
+                tooltip += Component.translatable("gui.foundation.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC)
+            }
         }
     }
     val STANDARD_WRENCH = item("standard_wrench", Tab.GEAR) { StandardWrenchItem(properties().durability(256)) }
