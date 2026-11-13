@@ -3,7 +3,7 @@
   "textures": {
     "particle": "foundation:block/walkway",
     "texture": "foundation:block/walkway",
-    "pipe_oxygen_white": "foundation:block/pipe_oxygen_white"
+    "pipe_oxygen_white": "foundation:gc5/block/glass_fluid_pipe"
   },
   "elements": [
     {
@@ -780,36 +780,38 @@
       "faces": {
         "down": {
           "uv": [
-            10,
-            6,
-            6,
-            0
+            0,
+            0,
+            4,
+            6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 90
         },
         "up": {
           "uv": [
-            6,
             0,
-            10,
+            0,
+            4,
             6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 90
         },
         "north": {
           "uv": [
+            0,
             6,
-            6,
-            10,
+            4,
             10
           ],
           "texture": "#pipe_oxygen_white"
         },
         "south": {
           "uv": [
+            0,
             6,
-            6,
-            10,
+            4,
             10
           ],
           "texture": "#pipe_oxygen_white"
@@ -817,20 +819,22 @@
         "west": {
           "uv": [
             0,
-            6,
-            6,
-            10
+            0,
+            4,
+            6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 90
         },
         "east": {
           "uv": [
-            10,
-            6,
-            16,
-            10
+            0,
+            0,
+            4,
+            6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 90
         }
       }
     },
@@ -849,57 +853,61 @@
       "faces": {
         "down": {
           "uv": [
-            10,
-            16,
-            6,
-            10
+            0,
+            0,
+            4,
+            6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 90
         },
         "up": {
           "uv": [
-            6,
-            10,
-            10,
-            16
+            0,
+            0,
+            4,
+            6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 90
         },
         "north": {
           "uv": [
+            0,
             6,
-            6,
-            10,
+            4,
             10
           ],
           "texture": "#pipe_oxygen_white"
         },
         "south": {
           "uv": [
+            0,
             6,
-            6,
-            10,
+            4,
             10
           ],
           "texture": "#pipe_oxygen_white"
         },
         "west": {
           "uv": [
-            10,
-            6,
-            16,
-            10
+            0,
+            0,
+            4,
+            6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 90
         },
         "east": {
           "uv": [
             0,
-            6,
-            6,
-            10
+            0,
+            4,
+            6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 90
         }
       }
     },
@@ -918,57 +926,61 @@
       "faces": {
         "down": {
           "uv": [
-            10,
-            10,
+            0,
             6,
-            6
+            4,
+            10
           ],
           "texture": "#pipe_oxygen_white"
         },
         "up": {
           "uv": [
+            0,
             6,
-            6,
-            10,
+            4,
             10
           ],
           "texture": "#pipe_oxygen_white"
         },
         "north": {
           "uv": [
-            6,
-            10,
-            10,
-            16
+            0,
+            0,
+            4,
+            6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 0
         },
         "south": {
           "uv": [
-            6,
-            10,
-            10,
-            16
+            0,
+            0,
+            4,
+            6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 0
         },
         "west": {
           "uv": [
-            6,
-            10,
-            10,
-            16
+            0,
+            0,
+            4,
+            6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 0
         },
         "east": {
           "uv": [
-            6,
-            10,
-            10,
-            16
+            0,
+            0,
+            4,
+            6
           ],
-          "texture": "#pipe_oxygen_white"
+          "texture": "#pipe_oxygen_white",
+          "rotation": 0
         }
       }
     }

@@ -1,7 +1,3 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "foundation:block/rocket_workbench",
-    "particle": "foundation:block/rocket_workbench"
-  }
+  "parent": "foundation:gc5/block/rocket_workbench"
 }

@@ -3,7 +3,7 @@
   "textures": {
     "particle": "foundation:block/walkway",
     "texture": "foundation:block/walkway",
-    "aluminum_wire": "foundation:block/aluminum_wire"
+    "aluminum_wire": "foundation:gc5/block/aluminum_wire"
   },
   "elements": [
     {

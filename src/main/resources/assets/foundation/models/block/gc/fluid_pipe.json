@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "foundation:block/pipe_oxygen_white",
-    "pipeTex": "foundation:block/pipe_oxygen_white"
+    "particle": "foundation:gc5/block/glass_fluid_pipe",
+    "pipeTex": "foundation:gc5/block/glass_fluid_pipe"
   },
   "elements": [
     {
@@ -20,54 +20,54 @@
       "faces": {
         "down": {
           "uv": [
+            0,
             6,
-            6,
-            10,
+            4,
             10
           ],
           "texture": "#pipeTex"
         },
         "up": {
           "uv": [
+            0,
             6,
-            6,
-            10,
+            4,
             10
           ],
           "texture": "#pipeTex"
         },
         "north": {
           "uv": [
+            0,
             6,
-            6,
-            10,
+            4,
             10
           ],
           "texture": "#pipeTex"
         },
         "south": {
           "uv": [
+            0,
             6,
-            6,
-            10,
+            4,
             10
           ],
           "texture": "#pipeTex"
         },
         "west": {
           "uv": [
+            0,
             6,
-            6,
-            10,
+            4,
             10
           ],
           "texture": "#pipeTex"
         },
         "east": {
           "uv": [
+            0,
             6,
-            6,
-            10,
+            4,
             10
           ],
           "texture": "#pipeTex"

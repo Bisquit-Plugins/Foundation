@@ -1,19 +1,76 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "foundation:block/nasa_workbench"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "foundation:gc5/block/rocket_workbench",
+        "y": 0
+      }
     },
-    "facing=east": {
-      "model": "foundation:block/nasa_workbench",
-      "y": 90
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "foundation:block/gc5_workbench_tools",
+        "y": 0
+      }
     },
-    "facing=south": {
-      "model": "foundation:block/nasa_workbench",
-      "y": 180
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "foundation:gc5/block/rocket_workbench",
+        "y": 90
+      }
     },
-    "facing=west": {
-      "model": "foundation:block/nasa_workbench",
-      "y": 270
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "foundation:block/gc5_workbench_tools",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "foundation:gc5/block/rocket_workbench",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "foundation:block/gc5_workbench_tools",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "foundation:gc5/block/rocket_workbench",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "foundation:block/gc5_workbench_tools",
+        "y": 270
+      }
     }
-  }
+  ]
 }

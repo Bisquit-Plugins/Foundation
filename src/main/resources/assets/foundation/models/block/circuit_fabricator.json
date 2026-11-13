@@ -1,13 +1,13 @@
 {
   "parent": "foundation:block/gc/machine_tiered_lr",
   "textures": {
-    "particle": "foundation:block/machine",
-    "front": "foundation:block/circuit_fabricator",
-    "rear": "foundation:block/machine_side",
-    "side": "foundation:block/machine_side",
-    "el_in": "foundation:block/machine_input",
-    "el_out": "foundation:block/machine_side",
-    "top": "foundation:block/machine",
-    "base": "foundation:block/machine"
+    "particle": "foundation:gc5/block/machine",
+    "front": "foundation:gc5/block/circuit_fabricator",
+    "rear": "foundation:gc5/block/machine_side",
+    "side": "foundation:gc5/block/machine_side",
+    "el_in": "foundation:gc5/block/machine_energy_input",
+    "el_out": "foundation:gc5/block/machine_side",
+    "top": "foundation:gc5/block/machine",
+    "base": "foundation:gc5/block/machine"
   }
 }
