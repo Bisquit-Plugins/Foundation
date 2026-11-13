@@ -396,6 +396,24 @@ object UtilityGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun chamberIgnoresCooldownInCreativeMode(helper: GameTestHelper) {
+        helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
+        val chamber = helper.getBlockEntity<CryogenicBlockEntity>(POS)
+        val player = helper.makeMockPlayer(GameType.CREATIVE)
+        player.setData(UtilityFeature.cryoCooldown, 6000)
+        helper.assertTrue(chamber.sleep(player) && player.isSleeping, "creative players should ignore an existing cooldown")
+        player.stopSleepInBed(false, false)
+        helper.assertTrue(chamber.sleep(player) && player.isSleeping, "creative players should be able to use the chamber again immediately")
+        player.stopSleepInBed(true, true)
+        player.setData(UtilityFeature.cryoCooldown, 0)
+        helper.assertTrue(chamber.sleep(player), "creative players without a cooldown should be able to use the chamber")
+        player.stopSleepInBed(false, false)
+        helper.assertTrue(player.getData(UtilityFeature.cryoCooldown) == 0, "creative use should not start a cooldown")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun telemetryLinksAndPersistsHealth(helper: GameTestHelper) {
         helper.setBlock(POS, CoreMachines.TELEMETRY_UNIT.get())
         val telemetry = helper.getBlockEntity<TelemetryBlockEntity>(POS)

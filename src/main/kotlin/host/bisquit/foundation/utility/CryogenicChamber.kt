@@ -78,7 +78,7 @@ class CryogenicBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
             return false
         }
         val cooldown = player.getData(UtilityFeature.cryoCooldown)
-        if (cooldown > 0) {
+        if (cooldown > 0 && !player.isCreative) {
             player.sendSystemMessage(Component.translatable("gui.foundation.cryogenic.cant_use", cooldown / 20))
             return false
         }
@@ -118,7 +118,7 @@ internal object CryogenicSleep {
         event.problem = when {
             player.isSleeping || !player.isAlive -> Player.BedSleepingProblem.OTHER_PROBLEM
             player.level().dimension() == Level.NETHER -> Player.BedSleepingProblem.NOT_POSSIBLE_HERE
-            player.getData(UtilityFeature.cryoCooldown) > 0 -> Player.BedSleepingProblem.NOT_POSSIBLE_NOW
+            !player.isCreative && player.getData(UtilityFeature.cryoCooldown) > 0 -> Player.BedSleepingProblem.NOT_POSSIBLE_NOW
             else -> null
         }
     }
@@ -143,7 +143,7 @@ internal object CryogenicSleep {
         if (level.isClientSide || level.getBlockEntity(pos) !is CryogenicBlockEntity) return
         if (!event.wakeImmediately() && !event.updateLevel()) {
             player.heal(5f)
-            player.setData(UtilityFeature.cryoCooldown, 6000)
+            if (!player.isCreative) player.setData(UtilityFeature.cryoCooldown, 6000)
         }
     }
 }

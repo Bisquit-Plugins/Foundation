@@ -10,19 +10,16 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.client.event.RenderPlayerEvent
 import kotlin.math.atan2
-import kotlin.math.min
-import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * How 1.12 showed a player asleep in a cryogenic chamber: standing upright in the tube with the head dropped, and to
- * the sleeper themselves from a camera outside that swings around the chamber's front while they fall asleep.
+ * Shows a motionless upright sleeper inside the tube, with a camera that swings around the chamber's front.
  */
 object CryogenicView {
     class Shot(@JvmField val position: Vec3, @JvmField val yaw: Float, @JvmField val pitch: Float)
 
     private const val DISTANCE = 4.1
-    private const val FLOOR = 0.125
+    private const val FLOOR = 3.0 / 16.0
 
     private fun front(entity: Entity): Direction? {
         val pos = (entity as? Player)?.sleepingPos?.orElse(null) ?: return null
@@ -49,10 +46,12 @@ object CryogenicView {
 
     /** Called at the end of [HumanoidModel.setupAnim]. */
     @JvmStatic
+    @Suppress("UNUSED_PARAMETER")
     fun pose(model: HumanoidModel<*>, entity: Entity, age: Float) {
         if (!upright(entity)) return
-        model.head.xRot = 20f - Mth.TWO_PI * 3 - sin(age / 10f) / 7f
-        model.hat.copyFrom(model.head)
+        model.crouching = false
+        listOf(model.head, model.hat, model.body, model.leftArm, model.rightArm, model.leftLeg, model.rightLeg)
+            .forEach { it.resetPose() }
     }
 
     fun onRenderPlayer(event: RenderPlayerEvent.Pre) {
@@ -63,7 +62,9 @@ object CryogenicView {
         player.yBodyRotO = yaw
         player.yHeadRot = yaw
         player.yHeadRotO = yaw
-        val floor = player.sleepingPos.orElseThrow().y + FLOOR
-        event.poseStack.translate(0.0, floor - Mth.lerp(event.partialTick.toDouble(), player.yo, player.y), 0.0)
+        val origin = Vec3.atBottomCenterOf(player.sleepingPos.orElseThrow()).relative(front, 0.125).add(0.0, FLOOR, 0.0)
+        val partialTick = event.partialTick.toDouble()
+        event.poseStack.translate(origin.x - Mth.lerp(partialTick, player.xOld, player.x),
+            origin.y - Mth.lerp(partialTick, player.yOld, player.y), origin.z - Mth.lerp(partialTick, player.zOld, player.z))
     }
 }
