@@ -343,6 +343,44 @@ object UtilityGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun chamberUpperPartsSurviveReloadAndActivateTheChamber(helper: GameTestHelper) {
+        helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
+        for (height in 1..2) helper.getBlockEntity<PowerPartBlockEntity>(POS.above(height)).onLoad()
+        helper.runAfterDelay(3) {
+            val player = helper.makeMockPlayer(GameType.SURVIVAL)
+            val main = helper.absolutePos(POS)
+            for (height in 1..2) {
+                val pos = POS.above(height)
+                helper.assertTrue(helper.getBlockEntity<PowerPartBlockEntity>(pos).main == main,
+                    "reloaded upper chamber parts should retain their main block")
+                val absolute = helper.absolutePos(pos)
+                helper.getBlockState(pos).useWithoutItem(helper.level, player,
+                    BlockHitResult(Vec3.atCenterOf(absolute), Direction.NORTH, absolute, false))
+                helper.assertTrue(player.isSleeping && player.sleepingPos.orElse(null) == main,
+                    "using either upper part should activate the chamber")
+                player.stopSleepInBed(true, true)
+            }
+            helper.succeed()
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun chamberReloadRestoresMissingUpperParts(helper: GameTestHelper) {
+        helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
+        for (height in 1..2) {
+            helper.getBlockEntity<PowerPartBlockEntity>(POS.above(height)).main = null
+            helper.setBlock(POS.above(height), Blocks.AIR)
+        }
+        helper.getBlockEntity<CryogenicBlockEntity>(POS).onLoad()
+        val main = helper.absolutePos(POS)
+        for (height in 1..2) helper.assertTrue(helper.getBlockEntity<PowerPartBlockEntity>(POS.above(height)).main == main,
+            "loading a chamber should restore missing upper parts")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun chamberHealsAndEnforcesCooldown(helper: GameTestHelper) {
         helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
         val chamber = helper.getBlockEntity<CryogenicBlockEntity>(POS)

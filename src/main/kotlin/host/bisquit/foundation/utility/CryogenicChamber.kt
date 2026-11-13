@@ -20,6 +20,7 @@ import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.RenderShape
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.phys.BlockHitResult
@@ -30,6 +31,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 
 class CryogenicBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.CRYOGENIC_CHAMBER) {
+    override fun getRenderShape(state: BlockState) = RenderShape.INVISIBLE
     init { registerDefaultState(stateDefinition.any().setValue(FacingBlock.FACING, Direction.NORTH)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(FacingBlock.FACING) }
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState? =
@@ -58,6 +60,13 @@ class CryogenicBlock(properties: Properties) : UtilityBlock(properties, UtilityR
 class CryogenicBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(UtilityRegistries.CRYOGENIC_CHAMBER.get(), pos, state) {
     var occupied = false
         private set
+
+    override fun onLoad() {
+        super.onLoad()
+        val world = level as? ServerLevel ?: return
+        val parts = CryogenicBlock.parts(worldPosition)
+        if (PowerMultiblock.canPlace(world, worldPosition, parts)) PowerMultiblock.place(world, worldPosition, parts)
+    }
 
     fun setOccupied(value: Boolean) { occupied = value; sync() }
 
