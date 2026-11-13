@@ -1,0 +1,78 @@
+# The Mars rover from all sides by day and night, driving and steering from the riding camera, and its item looks.
+guiscale 4
+server gamemode creative
+server gamerule doDaylightCycle false
+server gamerule doMobSpawning false
+server time set 6000
+server execute in foundation:mars run forceload add 0 0 63 63
+wait 20
+server execute in foundation:mars run fill 0 150 0 63 150 63 minecraft:smooth_red_sandstone
+server execute in foundation:mars run fill 0 151 0 63 175 63 minecraft:air
+server execute in foundation:mars run tp @s 24 152 10 0 20
+settle
+wait 30
+close
+chat clear
+hud off
+server summon foundation:mars_rover 24.5 151 24.5 {Rotation:[0f,0f],fuelTank:{Fluid:{id:"foundation:fuel",amount:3000}}}
+wait 20
+server tp @s 31 155 34 facing 24.5 152.5 24.5
+wait 20
+shot front_right
+server tp @s 17 155 33 facing 24.5 152.5 24.5
+wait 10
+shot front_left
+server tp @s 34 154 24.5 facing 24.5 152.5 24.5
+wait 10
+shot side
+server tp @s 18 155 16 facing 24.5 152.5 24.5
+wait 10
+shot rear_left
+server tp @s 24.5 158 11 facing 24.5 152.5 24.5
+wait 10
+shot rear_high
+server tp @s 27 153.5 29.5 facing 24.5 153.5 23
+wait 10
+shot cab_close
+server time set 18000
+server tp @s 31 155 34 facing 24.5 152.5 24.5
+wait 20
+shot night_front
+server tp @s 18 155 16 facing 24.5 152.5 24.5
+wait 10
+shot night_rear
+server time set 6000
+server ride @s mount @e[type=foundation:mars_rover,limit=1,sort=nearest]
+wait 20
+camera back
+wait 20
+shot ride_idle
+hold key.forward 60
+wait 30
+hold key.left 30
+wait 20
+shot ride_turn
+wait 40
+camera front
+wait 10
+shot ride_front
+camera back
+server ride @s dismount
+wait 10
+server kill @e[type=foundation:mars_rover]
+server tp @s 24.5 151 20.5 0 30
+server item replace entity @s hotbar.0 with foundation:mars_rover
+server summon item 24.5 151.2 23.5 {Item:{id:"foundation:mars_rover",count:1},PickupDelay:32767,Age:-32768}
+hud on
+select 0
+wait 20
+shot hand
+hud off
+wait 5
+shot dropped
+open inventory
+wait 10
+mouse 0 0
+shot inventory gui 40
+close
+quit

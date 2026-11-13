@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes the display transforms of OBJ item models from the 1.12 ModelTransformWrapper matrices (ItemModelRocket*,
-ItemModelMarsRover, ItemModelBuggy, ItemModelFlag, ItemModelAstroMiner, ItemModelBeamReceiver, ItemModelBeamReflector,
+ItemModelBuggy, ItemModelFlag, ItemModelAstroMiner, ItemModelBeamReceiver, ItemModelBeamReflector,
 ItemModelGrapple, ItemModelTelepad, ItemRendererJetpack).
 
 Each 1.12 wrapper built one matrix per perspective as a product of rotations, scales and translations and applied it to
@@ -110,14 +110,6 @@ TRANSFORMS = {
         "firstperson": first_tall(0.45, (0.5, 3.2, -3.6)),
         "thirdperson": third_tall((75, 15, 0), 0.6, (1.0, -3.5, 1.05)),
         "ground": GROUND_TALL, "fixed": FIXED_TALL,
-    },
-    "mars_rover.obj": {
-        "gui": product(xyz_degrees(30, 225, 0), scale(0.1285), translate(-0.8, -3.0, 0), rot("y", -0.3)),
-        "firstperson": product(scale(0.15), translate(0, -0.4, -0.3)),
-        "thirdperson": product(xyz_degrees(105, 15, -5), scale(0.45), rot("y", HALF_PI), rot("x", 0.2 - math.pi), rot("z", 0.5),
-                               rot("z", -0.65), translate(-1.0, -2.0, 1.5)),
-        "ground": product(scale(0.075), translate(0.5, 0, 0.5)),
-        "fixed": product(scale(0.1), rot("y", 1.5), translate(1.5, -1.5, -0.15)),
     },
     "buggy_inv.obj": {
         "gui": product(xyz_degrees(30, 225, 0), scale(0.1085), translate(0.2, -0.8, 0), rot("y", -0.3)),

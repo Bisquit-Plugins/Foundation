@@ -30,8 +30,8 @@ internal object VehicleClient {
 
     fun register(bus: IEventBus) {
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
-            event.registerEntityRenderer(VehicleFeature.buggy.get()) { VehicleRenderer(it) }
-            event.registerEntityRenderer(VehicleFeature.rover.get()) { VehicleRenderer(it) }
+            event.registerEntityRenderer(VehicleFeature.buggy.get()) { VehicleRenderer(it, 1f) }
+            event.registerEntityRenderer(VehicleFeature.rover.get()) { VehicleRenderer(it, 2.2f) }
         }
         bus.addListener { event: RegisterMenuScreensEvent ->
             event.register(VehicleFeature.buggyMenu.get(), ::VehicleScreen)

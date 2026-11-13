@@ -20,14 +20,14 @@ internal object VehicleObjModels {
     private val parts = mutableMapOf<Pair<String, String>, List<BakedQuad>>()
     fun clear() = parts.clear()
 
-    fun draw(model: String, group: String, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
-        val texture = when {
+    fun draw(model: String, group: String, pose: PoseStack, buffers: MultiBufferSource, light: Int, translucent: Boolean = false) {
+        val texture = Foundation.id("textures/model/${when {
             model == "mars_rover" -> "mars_rover"
             group.startsWith("Wheel_") -> "buggy_wheels"
             group.startsWith("Cargo") -> "buggy_storage"
             else -> "buggy_main"
-        }
-        val consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/model/$texture.png")))
+        }}.png")
+        val consumer = buffers.getBuffer(if (translucent) RenderType.entityTranslucent(texture) else RenderType.entityCutoutNoCull(texture))
         for (quad in parts.getOrPut(model to group) { bake(model, group) }) {
             consumer.putBulkData(pose.last(), quad, floatArrayOf(1f, 1f, 1f, 1f), 1f, 1f, 1f, 1f,
                 intArrayOf(light, light, light, light), OverlayTexture.NO_OVERLAY, true)

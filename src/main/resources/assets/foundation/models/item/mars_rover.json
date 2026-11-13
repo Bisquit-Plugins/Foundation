@@ -7,99 +7,130 @@
   "textures": {
     "particle": "foundation:model/mars_rover"
   },
+  "visibility": {
+    "wheel": false,
+    "fork": false,
+    "dish": false
+  },
   "display": {
     "gui": {
       "rotation": [
-        -150.0,
-        -27.8113,
-        -180.0
+        30,
+        225,
+        0
       ],
       "translation": [
-        1.163,
-        -4.7601,
-        -4.0912
+        -1.295,
+        -3.822,
+        -2.16
       ],
       "scale": [
-        0.1285,
-        0.1285,
-        0.1285
+        0.118,
+        0.118,
+        0.118
       ]
     },
     "ground": {
       "rotation": [
-        0.0,
-        0.0,
-        0.0
+        0,
+        0,
+        0
       ],
       "translation": [
-        0.6,
-        0.0,
-        0.6
+        0.48,
+        -0.232,
+        0.451
       ],
       "scale": [
-        0.075,
-        0.075,
-        0.075
+        0.06,
+        0.06,
+        0.06
       ]
     },
     "fixed": {
       "rotation": [
-        0.0,
-        85.9437,
-        0.0
+        0,
+        90,
+        0
       ],
       "translation": [
-        -0.0696,
-        -2.4,
-        -2.411
+        0.827,
+        -4.092,
+        -0.88
       ],
       "scale": [
-        0.1,
-        0.1,
-        0.1
+        0.11,
+        0.11,
+        0.11
       ]
     },
     "firstperson_righthand": {
       "rotation": [
-        0.0,
-        0.0,
-        0.0
+        0,
+        45,
+        0
       ],
       "translation": [
-        0.0,
-        -0.96,
-        -0.72
+        0.439,
+        0.512,
+        -0.014
       ],
       "scale": [
-        0.15,
-        0.15,
-        0.15
+        0.04,
+        0.04,
+        0.04
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0.439,
+        0.512,
+        -0.014
+      ],
+      "scale": [
+        0.04,
+        0.04,
+        0.04
       ]
     },
     "thirdperson_righthand": {
       "rotation": [
-        56.22,
-        -67.8719,
-        124.8073
+        75,
+        45,
+        0
       ],
       "translation": [
-        -4.0028,
-        -14.3661,
-        12.3868
+        0.658,
+        1.942,
+        -2.161
       ],
       "scale": [
-        0.45,
-        0.45,
-        0.45
+        0.06,
+        0.06,
+        0.06
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0.658,
+        1.942,
+        -2.161
+      ],
+      "scale": [
+        0.06,
+        0.06,
+        0.06
       ]
     }
-  },
-  "visibility": {
-    "ant": false,
-    "solarBaseR": false,
-    "solarR": false,
-    "solarBaseL": false,
-    "solarL": false,
-    "antBase": false
   }
 }

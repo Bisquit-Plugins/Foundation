@@ -36,9 +36,9 @@ import kotlin.math.floor
 import kotlin.math.pow
 import kotlin.math.sin
 
-enum class VehicleKind(val tankCapacity: Int, val maxSpeed: Float, val acceleration: Float) {
-    BUGGY(1000, 0.5f, 0.2f),
-    MARS_ROVER(3000, 0.8f, 0.4f);
+enum class VehicleKind(val tankCapacity: Int, val maxSpeed: Float, val acceleration: Float, val wheelDegreesPerBlock: Float) {
+    BUGGY(1000, 0.5f, 0.2f, 150f),
+    MARS_ROVER(3000, 0.8f, 0.4f, 71.6f);
 
     fun itemId(variant: Int) = when (this) {
         BUGGY -> if (variant == 0) "buggy" else "buggy_${variant * 18}_cargo"
@@ -67,8 +67,8 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
     val fuelAmount get() = if (level().isClientSide) entityData.get(FUEL) else fuelTank.fluidAmount
     var speed = 0.0
         private set
-    var wheelRotation = 0f
-        private set
+    private var wheelRotation = 0f
+    private var wheelRotationO = 0f
     val steering get() = entityData.get(STEERING)
     private var input = VehicleInput()
     private var timeClimbing = 0
@@ -100,6 +100,8 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
 
     fun setInput(value: VehicleInput) { input = value }
 
+    fun wheelRotation(partialTick: Float) = Mth.rotLerp(partialTick, wheelRotationO, wheelRotation)
+
     override fun tick() {
         super.tick()
         if (level().isClientSide) {
@@ -112,7 +114,8 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
             }
             val travelled = position().subtract(before)
             val facing = Vec3(-sin(Math.toRadians(yRot.toDouble())), 0.0, cos(Math.toRadians(yRot.toDouble())))
-            wheelRotation = (wheelRotation + (travelled.horizontalDistance() * 150.0 * if (travelled.dot(facing) < 0) 1 else -1).toFloat()) % 360f
+            wheelRotationO = wheelRotation
+            wheelRotation = (wheelRotation + (travelled.horizontalDistance() * kind.wheelDegreesPerBlock * if (travelled.dot(facing) < 0) 1 else -1).toFloat()) % 360f
             return
         }
 
@@ -179,9 +182,13 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
 
     override fun positionRider(passenger: Entity, move: MoveFunction) {
         if (!hasPassenger(passenger)) return
+        if (kind == VehicleKind.MARS_ROVER) {
+            val yaw = Math.toRadians(yRot.toDouble())
+            move.accept(passenger, x - sin(yaw) * 1.55, y + 1.4, z + cos(yaw) * 1.55)
+            return
+        }
         val yaw = Math.toRadians(yRot.toDouble()) + 114.8
-        val height = 0.4f + if (kind == VehicleKind.MARS_ROVER) 1.0 else 0.0
-        move.accept(passenger, x + cos(yaw) * -0.5, y + height, z + sin(yaw) * -0.5)
+        move.accept(passenger, x + cos(yaw) * -0.5, y + 0.4, z + sin(yaw) * -0.5)
     }
 
     override fun interact(player: Player, hand: InteractionHand): InteractionResult {
