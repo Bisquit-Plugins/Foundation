@@ -2,7 +2,7 @@
   "parent": "foundation:block/gc/fluid_pipe_neswd",
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "foundation:block/pipe_oxygen_silver",
-    "pipeTex": "foundation:block/pipe_oxygen_silver"
+    "particle": "foundation:gc5/block/light_gray_glass_fluid_pipe",
+    "pipeTex": "foundation:gc5/block/light_gray_glass_fluid_pipe"
   }
 }
