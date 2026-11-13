@@ -273,7 +273,7 @@ class Audit:
             'enceladus_crystal_cluster': ('world/engine/PlanetDecorations.kt', ['enceladus_crystal']),
             'triton_striped_geyser': ('world/engine/PlanetDecorations.kt', ['triton_geyser_2']),
             'venus_crashed_probe': ('world/settlement/CrashedProbeFeature.kt', ['venus_crashed_probe']),
-            'nickel_deposit': ('world/terrain/NickelDepositFeature.kt', ['asteroid_rock', 'nickel_ore', 'copper_ore']),
+            'nickel_deposit': ('world/terrain/NickelDepositFeature.kt', ['asteroid_rock', 'nickel_ore', 'minecraft:copper_ore']),
             'oil_deposit': ('world/terrain/SurfaceFeatures.kt', ['oil']),
         }
         kind = config.get('type', '').removeprefix(MOD)

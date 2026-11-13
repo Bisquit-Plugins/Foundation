@@ -15,13 +15,6 @@
       "todo": []
     },
     {
-      "id": "copper_ore",
-      "source": "galacticraftcore:basic_block_core",
-      "meta": 5,
-      "class": "BlockBasic",
-      "todo": []
-    },
-    {
       "id": "tin_ore",
       "source": "galacticraftcore:basic_block_core",
       "meta": 6,

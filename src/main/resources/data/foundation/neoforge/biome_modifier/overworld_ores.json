@@ -2,7 +2,6 @@
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_overworld",
   "features": [
-    "foundation:overworld_copper",
     "foundation:overworld_tin",
     "foundation:overworld_aluminum",
     "foundation:overworld_silicon",

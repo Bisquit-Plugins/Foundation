@@ -1,6 +1,7 @@
 package host.bisquit.foundation.world.terrain
 
 import host.bisquit.foundation.Foundation
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
@@ -19,7 +20,7 @@ object NickelDepositFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfi
         if (random.nextInt(100) >= 85) return false
         val rock = BuiltInRegistries.BLOCK.get(Foundation.id("asteroid_rock")).defaultBlockState()
         val nickel = BuiltInRegistries.BLOCK.get(Foundation.id("nickel_ore")).defaultBlockState()
-        val copper = BuiltInRegistries.BLOCK.get(Foundation.id("copper_ore")).defaultBlockState()
+        val copper = Blocks.COPPER_ORE.defaultBlockState()
         val level = context.level()
         for (y in matrix.indices) for (x in 0..3) for (z in 0..3) {
             val cell = when (random.nextInt(4)) {
