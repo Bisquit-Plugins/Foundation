@@ -11,7 +11,7 @@
   "item.foundation.buggy_18_cargo": "Buggy",
   "item.foundation.buggy_36_cargo": "Buggy",
   "item.foundation.buggy_54_cargo": "Buggy",
-  "item.foundation.buggy_schematic": "NASA Workbench Schematic",
+  "item.foundation.buggy_schematic": "Rocket Assembler Schematic",
   "item.foundation.buggy_seat": "Buggy Seat",
   "item.foundation.buggy_storage": "Buggy Storage Box",
   "item.foundation.buggy_wheel": "Buggy Wheel",
@@ -94,7 +94,7 @@
   "item.foundation.tier_1_rocket_36_cargo": "Tier 1 Rocket",
   "item.foundation.tier_1_rocket_54_cargo": "Tier 1 Rocket",
   "item.foundation.tier_1_rocket_engine": "Tier 1 Rocket Engine",
-  "item.foundation.tier_2_rocket_schematic": "NASA Workbench Schematic",
+  "item.foundation.tier_2_rocket_schematic": "Rocket Assembler Schematic",
   "item.foundation.tin_canister": "Tin Canister",
   "item.foundation.tin_ingot": "Tin Ingot",
   "item.foundation.yellow_parachute": "Yellow Parachute"
