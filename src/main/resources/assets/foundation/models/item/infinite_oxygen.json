@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "foundation:item/oxygen_tank_heavy_full"
+    "layer0": "foundation:item/infinite_oxygen_tank"
   }
 }

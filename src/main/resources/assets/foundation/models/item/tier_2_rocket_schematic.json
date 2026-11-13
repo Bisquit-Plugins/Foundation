@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "foundation:item/schematic_rocket_t2"
+    "layer0": "foundation:item/tier_2_rocket_schematic"
   }
 }

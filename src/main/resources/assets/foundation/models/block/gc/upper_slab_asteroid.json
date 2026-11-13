@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/slab_top",
   "textures": {
-    "bottom": "foundation:block/screen_side",
-    "top": "foundation:block/screen_side",
-    "side": "foundation:block/screen_side"
+    "bottom": "foundation:block/dark_decoration",
+    "top": "foundation:block/dark_decoration",
+    "side": "foundation:block/dark_decoration"
   }
 }

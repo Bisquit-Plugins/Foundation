@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "foundation:item/schematic_rocket_cargo"
+    "layer0": "foundation:item/cargo_rocket_schematic"
   }
 }

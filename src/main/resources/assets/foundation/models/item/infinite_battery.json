@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "foundation:item/battery"
+    "layer0": "foundation:item/infinite_battery"
   }
 }

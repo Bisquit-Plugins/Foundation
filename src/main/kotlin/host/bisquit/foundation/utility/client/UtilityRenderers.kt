@@ -185,7 +185,7 @@ internal class CryogenicRenderer : BlockEntityRenderer<CryogenicBlockEntity> {
         pose.translate(-0.5, 0.0, -0.5)
         for (model in models) {
             pose.translate(0.0, 1.0, 0.0)
-            client.blockRenderer.modelRenderer.renderModel(pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS)),
+            client.blockRenderer.modelRenderer.renderModel(pose.last(), buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS)),
                 null, client.modelManager.getModel(model), 1f, 1f, 1f, light, overlay, ModelData.EMPTY, null)
         }
         pose.popPose()
