@@ -32,8 +32,10 @@ internal object TravelModels {
         DyeColor.GREEN to "darkgreen", DyeColor.LIGHT_GRAY to "gray", DyeColor.CYAN to "teal",
     )
 
+    private val chuteTextures = DyeColor.entries.associateWith { Foundation.id("textures/model/parachute/${chuteNames[it] ?: it.serializedName}.png") }
+
     /** The parachute texture of [color], named as 1.12 named them. */
-    fun chuteTexture(color: DyeColor) = Foundation.id("textures/model/parachute/${chuteNames[color] ?: color.serializedName}.png")
+    fun chuteTexture(color: DyeColor) = chuteTextures.getValue(color)
 
     fun register(event: EntityRenderersEvent.RegisterLayerDefinitions) {
         event.registerLayerDefinition(LANDER, ::lander)

@@ -47,12 +47,18 @@ class ZoomedBiomeSource(val biomes: List<Holder<Biome>>, val zooms: Int) : Biome
     }
 }
 
-/** GenLayer arithmetic: a random index per cell (seeded as GenLayerVenusBiomes was), then GenLayerZoom [zooms] times. */
+/**
+ * GenLayer arithmetic: a random index per cell (seeded as GenLayerVenusBiomes was), then GenLayerZoom [zooms] times.
+ * Quart cells are generated a [TILE] by [TILE] tile at a time and kept in a bounded cache, since every chunk asks
+ * for the same few cells many times.
+ */
 class BiomeLayers(val seed: Long, private val count: Int, private val zooms: Int) {
     private val baseSeed = worldGenSeed(seed, seed)
-    private val zoomSeeds = List(zooms) { worldGenSeed(1000L + it, seed) }
+    private val zoomSeeds = LongArray(zooms) { worldGenSeed(1000L + it, seed) }
+    private val voronoiSeed = worldGenSeed(10L, seed)
+    private val tiles = GridCache(10) { tx, tz -> region(zooms, tx * TILE, tz * TILE, TILE, TILE) }
 
-    fun at(x: Int, z: Int) = region(zooms, x, z, 1, 1)[0]
+    fun at(x: Int, z: Int) = tiles[x shr TILE_BITS, z shr TILE_BITS][(z and TILE - 1) * TILE + (x and TILE - 1)]
 
     /** The final Voronoi zoom chooses the nearest jittered quart-cell corner. */
     fun blockAt(x: Int, z: Int): Int {
@@ -60,20 +66,25 @@ class BiomeLayers(val seed: Long, private val count: Int, private val zooms: Int
         val pz = z - 2
         val qx = px shr 2
         val qz = pz shr 2
-        val parent = region(zooms, qx, qz, 2, 2)
-        val voronoiSeed = worldGenSeed(10L, seed)
-        val distances = DoubleArray(4) { i ->
-            val dx = i and 1
-            val dz = i shr 1
-            val random = LayerRandom(voronoiSeed, ((qx + dx) shl 2).toLong(), ((qz + dz) shl 2).toLong())
-            val jx = (random.nextInt(1024) / 1024.0 - 0.5) * 3.6 + dx * 4.0
-            val jz = (random.nextInt(1024) / 1024.0 - 0.5) * 3.6 + dz * 4.0
-            val ax = (px and 3) - jx
-            val az = (pz and 3) - jz
-            az * az + ax * ax
+        val d0 = distance(qx, qz, px, pz, 0, 0)
+        val d1 = distance(qx, qz, px, pz, 1, 0)
+        val d2 = distance(qx, qz, px, pz, 0, 1)
+        val d3 = distance(qx, qz, px, pz, 1, 1)
+        return when {
+            d0 < d1 && d0 < d2 && d0 < d3 -> at(qx, qz)
+            d1 < d0 && d1 < d2 && d1 < d3 -> at(qx + 1, qz)
+            d2 < d0 && d2 < d1 && d2 < d3 -> at(qx, qz + 1)
+            else -> at(qx + 1, qz + 1)
         }
-        val winner = (0..2).firstOrNull { i -> distances.indices.all { it == i || distances[i] < distances[it] } } ?: 3
-        return parent[winner]
+    }
+
+    private fun distance(qx: Int, qz: Int, px: Int, pz: Int, dx: Int, dz: Int): Double {
+        val random = LayerRandom(voronoiSeed, ((qx + dx) shl 2).toLong(), ((qz + dz) shl 2).toLong())
+        val jx = (random.nextInt(1024) / 1024.0 - 0.5) * 3.6 + dx * 4.0
+        val jz = (random.nextInt(1024) / 1024.0 - 0.5) * 3.6 + dz * 4.0
+        val ax = (px and 3) - jx
+        val az = (pz and 3) - jz
+        return az * az + ax * ax
     }
 
     private fun region(level: Int, x: Int, z: Int, width: Int, height: Int): IntArray =
@@ -114,7 +125,10 @@ class BiomeLayers(val seed: Long, private val count: Int, private val zooms: Int
         private var state = worldGenSeed
 
         init {
-            for (value in longArrayOf(x, z, x, z)) state = mix(state) + value
+            state = mix(state) + x
+            state = mix(state) + z
+            state = mix(state) + x
+            state = mix(state) + z
         }
 
         fun nextInt(bound: Int): Int {
@@ -123,7 +137,14 @@ class BiomeLayers(val seed: Long, private val count: Int, private val zooms: Int
             return value
         }
 
-        fun pick(vararg choices: Int) = choices[nextInt(choices.size)]
+        fun pick(a: Int, b: Int) = if (nextInt(2) == 0) a else b
+
+        fun pick(a: Int, b: Int, c: Int, d: Int) = when (nextInt(4)) {
+            0 -> a
+            1 -> b
+            2 -> c
+            else -> d
+        }
 
         fun modeOrPick(a: Int, b: Int, c: Int, d: Int) = when {
             b == c && c == d -> b
@@ -141,6 +162,9 @@ class BiomeLayers(val seed: Long, private val count: Int, private val zooms: Int
     }
 
     private companion object {
+        const val TILE_BITS = 4
+        const val TILE = 1 shl TILE_BITS
+
         fun mix(value: Long) = value * (value * 6364136223846793005L + 1442695040888963407L)
 
         fun worldGenSeed(layerSeed: Long, worldSeed: Long): Long {

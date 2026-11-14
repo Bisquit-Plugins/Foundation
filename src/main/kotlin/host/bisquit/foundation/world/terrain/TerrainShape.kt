@@ -70,12 +70,17 @@ data class Hills(val midHeight: Int, val low: Wave, val high: Wave, val mixFrequ
         val lowNoise = GradientNoise(random.nextLong(), 4)
         val highNoise = GradientNoise(random.nextLong(), 4)
         val mixNoise = GradientNoise(random.nextLong(), 1)
+        val fixedMix = if (mixFrequency == 0.0) (mixNoise.sample(0.0, 0.0, 0.0) + mixOffset) * mixScale else null
         return ShapeFiller { chunk, primer ->
             for (x in 0..15) for (z in 0..15) {
                 val bx = chunk.blockX(x)
                 val bz = chunk.blockZ(z)
-                val mix = (mixNoise.sample(bx, bz, mixFrequency) + mixOffset) * mixScale
-                val height = lerp(lowNoise.sample(bx, bz, low.frequency) * low.amplitude, highNoise.sample(bx, bz, high.frequency) * high.amplitude, mix)
+                val mix = fixedMix ?: ((mixNoise.sample(bx, bz, mixFrequency) + mixOffset) * mixScale)
+                val height = when {
+                    mix < 0 -> lowNoise.sample(bx, bz, low.frequency) * low.amplitude
+                    mix > 1 -> highNoise.sample(bx, bz, high.frequency) * high.amplitude
+                    else -> lerp(lowNoise.sample(bx, bz, low.frequency) * low.amplitude, highNoise.sample(bx, bz, high.frequency) * high.amplitude, mix)
+                }
                 primer.fill(x, z, midHeight + height, chunk.column(x, z).stone)
             }
         }
@@ -200,9 +205,9 @@ data class Density(
         depth: LegacyDensityNoise): DoubleArray {
         val grid = DoubleArray(5 * 5 * 33)
         val depthValues = depth.grid(chunk.x * 4, chunk.z * 4, 5, 1, 5, depthScale, 1.0, depthScale)
-        val minimum = minLimit.grid(chunk.x * 4, chunk.z * 4, 5, 33, 5, LIMIT, LIMIT, LIMIT)
+        val minimum = if (blendLimits) minLimit.grid(chunk.x * 4, chunk.z * 4, 5, 33, 5, LIMIT, LIMIT, LIMIT) else null
         val maximum = maxLimit.grid(chunk.x * 4, chunk.z * 4, 5, 33, 5, LIMIT, LIMIT, LIMIT)
-        val mainValues = main.grid(chunk.x * 4, chunk.z * 4, 5, 33, 5, MAIN_XZ, MAIN_Y, MAIN_XZ)
+        val mainValues = if (blendLimits) main.grid(chunk.x * 4, chunk.z * 4, 5, 33, 5, MAIN_XZ, MAIN_Y, MAIN_XZ) else null
         for (ax in 0..4) for (az in 0..4) {
             val gx = chunk.x * 4 + ax
             val gz = chunk.z * 4 + az
@@ -228,12 +233,12 @@ data class Density(
             for (ay in 0..32) {
                 var falloff = (ay - center8) * 12 * 128 / 256 / (variation * variationScale)
                 if (falloff < 0) falloff *= 4
-                val limit = if (blendLimits) {
-                    val index = (ax * 5 + az) * 33 + ay
+                val index = (ax * 5 + az) * 33 + ay
+                val limit = if (minimum != null && mainValues != null) {
                     val mainValue = (mainValues[index] / 10 + 1) / 2
                     Mth.clampedLerp(minimum[index] / 512, maximum[index] / 512, mainValue)
                 } else {
-                    maximum[(ax * 5 + az) * 33 + ay] / 1024
+                    maximum[index] / 1024
                 }
                 var value = limit - falloff
                 if (ay > 29) {

@@ -15,10 +15,12 @@ object SettlementClient {
         bus.addListener { event: RegisterMenuScreensEvent -> event.register(Settlements.PROBE_MENU.get(), ::ProbeScreen) }
     }
 }
+private val TEXTURE = Foundation.id("textures/gui/crashed_probe.png")
+
 private class ProbeScreen(menu: CrashedProbeMenu, inventory: Inventory, title: Component) : AbstractContainerScreen<CrashedProbeMenu>(menu, inventory, title) {
     init { imageWidth = 176; imageHeight = 133; inventoryLabelY = 39 }
     override fun renderBg(graphics: GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {
-        graphics.blit(Foundation.id("textures/gui/crashed_probe.png"), leftPos, topPos, 0, 0, imageWidth, imageHeight)
+        graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight)
     }
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         graphics.drawString(font, title, imageWidth / 2 - font.width(title) / 2, 7, 4210752, false)

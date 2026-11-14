@@ -55,11 +55,16 @@ object MeteorClient {
     private class MeteorRenderer(context: EntityRendererProvider.Context) : EntityRenderer<Meteor>(context) {
         private val model = context.bakeLayer(layer)
 
+        private companion object {
+            val TEXTURE = Foundation.id("textures/model/meteor.png")
+            val RENDER_TYPE: RenderType = RenderType.entityCutout(TEXTURE)
+        }
+
         init {
             shadowRadius = 1f
         }
 
-        override fun getTextureLocation(entity: Meteor) = Foundation.id("textures/model/meteor.png")
+        override fun getTextureLocation(entity: Meteor) = TEXTURE
 
         override fun render(entity: Meteor, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
             pose.pushPose()
@@ -67,7 +72,7 @@ object MeteorClient {
             pose.mulPose(Axis.XP.rotationDegrees(yaw))
             val scale = entity.meteorSize * 0.8f
             pose.scale(scale, scale, scale)
-            model.render(pose, buffers.getBuffer(RenderType.entityCutout(getTextureLocation(entity))), light, OverlayTexture.NO_OVERLAY)
+            model.render(pose, buffers.getBuffer(RENDER_TYPE), light, OverlayTexture.NO_OVERLAY)
             pose.popPose()
             super.render(entity, yaw, partialTick, pose, buffers, light)
         }

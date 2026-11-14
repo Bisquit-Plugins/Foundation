@@ -88,7 +88,9 @@ abstract class DungeonPiece(val configuration: DungeonConfiguration, val room: D
 
     protected fun shell(level: WorldGenLevel, clip: BoundingBox, treasure: Boolean = false) {
         val rules = configuration.layout
-        for (x in 0..sx) for (y in 0..sy) for (z in 0..sz) {
+        for (x in maxOf(0, clip.minX() - room.x)..minOf(sx, clip.maxX() - room.x))
+            for (y in maxOf(0, clip.minY() - room.y)..minOf(sy, clip.maxY() - room.y))
+            for (z in maxOf(0, clip.minZ() - room.z)..minOf(sz, clip.maxZ() - room.z)) {
             val boundary = x == 0 || x == sx || y == 0 || y == sy || z == 0 || z == sz
             val block = when {
                 doorway(x, y, z, if (treasure) 3 else rules.hallwayHeight) -> air

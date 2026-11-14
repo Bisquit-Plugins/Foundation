@@ -66,7 +66,12 @@ class AsteroidTerrain(val field: AsteroidField, val seed: Long) {
         val reach = g.maxRadius + g.skew + 2
         for (cx in ((minX - reach) shr 4)..((minX + width - 1 + reach) shr 4)) {
             for (cz in ((minZ - reach) shr 4)..((minZ + depth - 1 + reach) shr 4)) {
-                for (center in centers(cx, cz)) result.overlay(shape(center))
+                for (center in centers(cx, cz)) {
+                    val p = center.position
+                    val shapeReach = center.radius + g.skew + 2
+                    if (p.x - shapeReach < minX + width && p.x + shapeReach > minX && p.z - shapeReach < minZ + depth && p.z + shapeReach > minZ)
+                        result.overlay(shape(center))
+                }
             }
         }
         for (cx in ((minX - 19) shr 4)..((minX + width - 5) shr 4)) {
@@ -87,8 +92,12 @@ class AsteroidTerrain(val field: AsteroidField, val seed: Long) {
         return Description(AsteroidCenter(BlockPos(x, y, z), radius, core.block, hollow), core, shell, hollowSize, random)
     }
 
-    @Synchronized
-    private fun shape(center: AsteroidCenter): FieldVolume = shapes.getOrPut(center.position) {
+    /** The whole asteroid, built outside the cache lock so worldgen threads build different asteroids at once. */
+    private fun shape(center: AsteroidCenter): FieldVolume =
+        synchronized(shapes) { shapes[center.position] }
+            ?: build(center).let { built -> synchronized(shapes) { shapes.getOrPut(center.position) { built } } }
+
+    private fun build(center: AsteroidCenter): FieldVolume {
         val description = describe(center.position.x, center.position.z)
         val radius = center.radius
         val reach = radius + g.skew + 2
@@ -160,7 +169,7 @@ class AsteroidTerrain(val field: AsteroidField, val seed: Long) {
                 if (!volume[x, y, z].isAir && volume[x - 1, y, z].isAir) volume[x - 1, y, z] = field.litAir
             }
         }
-        volume
+        return volume
     }
 
     private fun populationRandom(cx: Int, cz: Int) = Random((cx * populationX + cz * populationZ) xor seed)

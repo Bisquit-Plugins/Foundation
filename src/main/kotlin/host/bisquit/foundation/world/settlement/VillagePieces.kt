@@ -33,7 +33,8 @@ internal open class VillageRoad(data: PieceData, kind: String = "moon_road") : S
 }
 internal class VillagePath(data: PieceData) : VillageRoad(data, "moon_path") {
     override fun build(p: Placement) {
-        for (x in boundingBox.minX()..boundingBox.maxX()) for (z in boundingBox.minZ()..boundingBox.maxZ()) {
+        for (x in maxOf(boundingBox.minX(), p.bounds.minX())..minOf(boundingBox.maxX(), p.bounds.maxX()))
+            for (z in maxOf(boundingBox.minZ(), p.bounds.minZ())..minOf(boundingBox.maxZ(), p.bounds.maxZ())) {
             val pos = BlockPos(x, p.level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1, z)
             val floor = p.level.getBlockState(pos)
             if (p.bounds.isInside(pos) && (floor.`is`(settlementBlock("moon_turf")) || floor.isAir))

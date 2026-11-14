@@ -42,6 +42,7 @@ internal fun BaseHangar.buildHangar(p: Placement) {
     val midPoint = HANGARLENGTH - 22
     for (zz in HANGARLENGTH downTo 0) {
         for (xx in 0..maxX) {
+            if (!p.columnInside(xx, zz)) continue
             for (y in 0..maxY) {
                 if (y <= 1 && (xx == 0 || xx == maxX)) {
                     continue

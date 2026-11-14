@@ -69,16 +69,12 @@ class Meteor(type: EntityType<out Meteor>, level: Level) : Entity(type, level) {
     }
 
     private fun smoke() {
-        val offsets = listOf(
-            doubleArrayOf(0.0, 1 + random.nextDouble(), 0.0),
-            doubleArrayOf(random.nextDouble() / 2, 1 + random.nextDouble() / 2, 0.0),
-            doubleArrayOf(0.0, 1 + random.nextDouble(), random.nextDouble()),
-            doubleArrayOf(-random.nextDouble() / 2, 1 + random.nextDouble() / 2, 0.0),
-            doubleArrayOf(0.0, 1 + random.nextDouble(), -random.nextDouble()),
-        )
-        for (offset in offsets) {
-            level().addParticle(ParticleTypes.LARGE_SMOKE, true, x + offset[0], y + offset[1], z + offset[2], 0.0, 0.0, 0.0)
-        }
+        fun puff(dx: Double, dy: Double, dz: Double) = level().addParticle(ParticleTypes.LARGE_SMOKE, true, x + dx, y + dy, z + dz, 0.0, 0.0, 0.0)
+        puff(0.0, 1 + random.nextDouble(), 0.0)
+        puff(random.nextDouble() / 2, 1 + random.nextDouble() / 2, 0.0)
+        puff(0.0, 1 + random.nextDouble(), random.nextDouble())
+        puff(-random.nextDouble() / 2, 1 + random.nextDouble() / 2, 0.0)
+        puff(0.0, 1 + random.nextDouble(), -random.nextDouble())
     }
 
     private fun impact(hit: HitResult) {

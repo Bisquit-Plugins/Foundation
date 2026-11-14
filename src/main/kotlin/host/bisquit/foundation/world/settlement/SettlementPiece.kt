@@ -19,8 +19,13 @@ import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.minecraft.world.level.levelgen.structure.StructurePiece
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext
+import java.util.concurrent.ConcurrentHashMap
 
-internal fun settlementBlock(id: String): Block = BuiltInRegistries.BLOCK.get(Foundation.id(id))
+private val settlementBlocks = ConcurrentHashMap<String, Block>()
+
+/** A block of this mod by id, remembered once registered; pieces look the same few up for every block they place. */
+internal fun settlementBlock(id: String): Block = settlementBlocks[id]
+    ?: BuiltInRegistries.BLOCK.get(Foundation.id(id)).also { if (it !== Blocks.AIR) settlementBlocks[id] = it }
 internal fun state(id: String) = settlementBlock(id).defaultBlockState()
 
 internal data class PieceData(
@@ -57,6 +62,12 @@ internal abstract class SettlementPiece(val kind: String, val data: PieceData) :
     abstract fun build(p: Placement)
 
     fun position(x: Int, y: Int, z: Int): BlockPos = getWorldPos(x, y, z).immutable()
+
+    /** Whether the column at piece coordinates [x], [z] lies inside [bounds] horizontally. */
+    fun columnInside(x: Int, z: Int, bounds: BoundingBox) = getWorldX(x, z) in bounds.minX()..bounds.maxX() && getWorldZ(x, z) in bounds.minZ()..bounds.maxZ()
+
+    /** The world box of a piece-coordinate box; pieces only translate, turn and mirror, so its corners bound it. */
+    fun worldBox(x1: Int, y1: Int, z1: Int, x2: Int, y2: Int, z2: Int): BoundingBox = BoundingBox.fromCorners(getWorldPos(x1, y1, z1), getWorldPos(x2, y2, z2))
     fun put(level: WorldGenLevel, state: BlockState, x: Int, y: Int, z: Int, bounds: BoundingBox) =
         placeBlock(level, state, x, y, z, bounds)
 
@@ -81,10 +92,12 @@ internal abstract class SettlementPiece(val kind: String, val data: PieceData) :
 internal class Placement(val level: WorldGenLevel, val random: RandomSource, val bounds: BoundingBox, val piece: SettlementPiece) {
     val direction get() = piece.direction
     fun put(state: BlockState, x: Int, y: Int, z: Int) = piece.put(level, state, x, y, z, bounds)
+    fun columnInside(x: Int, z: Int) = piece.columnInside(x, z, bounds)
     fun points(state: BlockState, vararg coordinates: Int) {
         for (i in coordinates.indices step 3) put(state, coordinates[i], coordinates[i + 1], coordinates[i + 2])
     }
     fun fill(x1: Int, y1: Int, z1: Int, x2: Int, y2: Int, z2: Int, outside: BlockState, inside: BlockState = outside) {
+        if (x1 > x2 || y1 > y2 || z1 > z2 || !piece.worldBox(x1, y1, z1, x2, y2, z2).intersects(bounds)) return
         for (y in y1..y2) for (x in x1..x2) for (z in z1..z2)
             put(if (x == x1 || x == x2 || y == y1 || y == y2 || z == z1 || z == z2) outside else inside, x, y, z)
     }

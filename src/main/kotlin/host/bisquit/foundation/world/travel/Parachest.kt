@@ -66,10 +66,8 @@ class Parachest(type: EntityType<Parachest>, level: Level) : Entity(type, level)
 
     private fun land() {
         val base = blockPosition()
-        val spots = (0 until 100).map { base.above(it) } + (1..4).flatMap { size ->
-            buildList {
-                for (x in -size..size) for (y in -size..size) for (z in -size..size) add(base.offset(x, y, z))
-            }
+        val spots = (0 until 100).asSequence().map { base.above(it) } + (1..4).asSequence().flatMap { size ->
+            sequence { for (x in -size..size) for (y in -size..size) for (z in -size..size) yield(base.offset(x, y, z)) }
         }
         if (spots.none(::placeAt)) hold.items.removeAllItems().forEach { spawnAtLocation(it) }
         discard()

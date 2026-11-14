@@ -97,16 +97,26 @@ class TerrainGenerator(private val terrain: Terrain, private val seed: Long, pri
         }
     }
 
-    private fun carveCraters(craters: Craters, chunkX: Int, chunkZ: Int, primer: Primer, random: Random) {
-        for (cx in chunkX - 2..chunkX + 2) for (cz in chunkZ - 2..chunkZ + 2) for (x in 0..15) for (z in 0..15) {
+    /** The craters centred in one chunk, as x, z, radius triples in column order. */
+    private val craterCenters = GridCache(10) { cx, cz ->
+        val craters = terrain.craters ?: return@GridCache IntArray(0)
+        val found = mutableListOf<Int>()
+        for (x in 0..15) for (z in 0..15) {
             val bx = cx * 16 + x
             val bz = cz * 16 + z
             if (abs(randomAt(bx, bz * 1000)) < craterNoise(bx, bz) / craters.probability) {
                 val sizes = Random((bx + bz * 5000).toLong())
                 val range = CRATER_SIZES[sizes.nextInt(CRATER_SIZES.size)]
-                val radius = sizes.nextInt(range.last - range.first) + range.first + craters.sizeBonus
-                carveCrater(bx, bz, chunkX * 16, chunkZ * 16, radius, primer, craters.floor, random)
+                found += listOf(bx, bz, sizes.nextInt(range.last - range.first) + range.first + craters.sizeBonus)
             }
+        }
+        found.toIntArray()
+    }
+
+    private fun carveCraters(craters: Craters, chunkX: Int, chunkZ: Int, primer: Primer, random: Random) {
+        for (cx in chunkX - 2..chunkX + 2) for (cz in chunkZ - 2..chunkZ + 2) {
+            val centers = craterCenters[cx, cz]
+            for (i in centers.indices step 3) carveCrater(centers[i], centers[i + 1], chunkX * 16, chunkZ * 16, centers[i + 2], primer, craters.floor, random)
         }
     }
 

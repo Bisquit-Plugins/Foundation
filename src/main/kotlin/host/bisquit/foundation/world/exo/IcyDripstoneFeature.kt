@@ -18,19 +18,26 @@ internal class IcyDripstoneFeature : Feature<NoneFeatureConfiguration>(NoneFeatu
         val x = chunkPos.x + random.nextInt(16) + 8
         val z = chunkPos.z + random.nextInt(16) + 8
         var placed = false
+        val pos = BlockPos.MutableBlockPos()
         for (y in 100 downTo 46) {
-            val pos = BlockPos(x, y, z)
-            if (!level.canSeeSky(pos) && validSurface(level, pos) && level.isEmptyBlock(pos.below())) placed = spike(level, random, pos, false) || placed
+            pos.set(x, y, z)
+            if (validSurface(level, pos) && !level.canSeeSky(pos) && level.isEmptyBlock(pos.below())) placed = spike(level, random, pos.immutable(), false) || placed
         }
         for (y in 20 until 60) {
-            val pos = BlockPos(x, y, z)
-            if (validSurface(level, pos) && level.isEmptyBlock(pos.above())) placed = spike(level, random, pos, true) || placed
+            pos.set(x, y, z)
+            if (validSurface(level, pos) && level.isEmptyBlock(pos.above())) placed = spike(level, random, pos.immutable(), true) || placed
         }
         return placed
     }
 
-    private fun validSurface(level: WorldGenLevel, pos: BlockPos) =
-        listOf("barnarda_c1_snowy_subsurface", "barnarda_c1_icy_subsurface", "barnarda_c1_stone").any { level.getBlockState(pos) == exoState(it) }
+    private fun validSurface(level: WorldGenLevel, pos: BlockPos): Boolean {
+        val state = level.getBlockState(pos)
+        return SURFACES.any { state == exoState(it) }
+    }
+
+    private companion object {
+        val SURFACES = listOf("barnarda_c1_snowy_subsurface", "barnarda_c1_icy_subsurface", "barnarda_c1_stone")
+    }
 
     private fun spike(level: WorldGenLevel, random: RandomSource, pos: BlockPos, up: Boolean): Boolean {
         var gap = 0

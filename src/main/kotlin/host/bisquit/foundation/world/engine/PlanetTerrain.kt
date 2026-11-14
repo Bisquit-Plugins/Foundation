@@ -1,5 +1,6 @@
 package host.bisquit.foundation.world.engine
 
+import host.bisquit.foundation.world.terrain.GridCache
 import net.minecraft.util.Mth
 import net.minecraft.world.level.ChunkPos
 import java.util.Random
@@ -11,36 +12,42 @@ import java.util.Random
 class PlanetTerrain(val planet: Planet, private val seed: Long) {
     private val noise = EngineNoise(seed)
     private val craterNoise = CraterNoise(Random(seed).nextLong())
-    private val margin = planet.biomes.maxOf { it.blendRadius }
     private val kernels = planet.biomes.map { it.blendRadius }.distinct().associateWith(::Kernel)
+
+    /** Biome indices by 16 by 16 column tile, x major. */
+    private val tiles = GridCache(11) { tx, tz -> IntArray(256) { biomeIndexUncached(tx * 16 + it / 16, tz * 16 + it % 16) } }
 
     fun biomeAt(x: Int, z: Int): PlanetBiome = planet.biomes[biomeIndex(x, z)]
 
     /** Height of the bare terrain at a column, before carving: stone fills up to and including it. */
-    fun heightAt(x: Int, z: Int): Int = Mth.floor(blendedHeight(x, z, biomeIndex(x, z)) { dx, dz -> biomeIndex(x + dx, z + dz) })
+    fun heightAt(x: Int, z: Int): Int =
+        Mth.floor(blendedHeight(x, z, biomeIndex(x, z), IntArray(planet.biomes.size)) { dx, dz -> biomeIndex(x + dx, z + dz) })
 
     /** Samples bare heights while sharing the biome grid between nearby columns. */
     internal fun heightsInRegion(minX: Int, minZ: Int, width: Int, depth: Int, step: Int): IntArray {
+        val margin = planet.biomes.maxOf { it.blendRadius }
         val gridDepth = depth + 2 * margin
-        val grid = IntArray((width + 2 * margin) * gridDepth) {
-            biomeIndex(minX - margin + it / gridDepth, minZ - margin + it % gridDepth)
-        }
+        val grid = biomeGrid(minX - margin, minZ - margin, width + 2 * margin, gridDepth)
+        val weights = IntArray(planet.biomes.size)
         val zs = (depth + step - 1) / step
         return IntArray((width + step - 1) / step * zs) {
             val x = it / zs * step
             val z = it % zs * step
             val gx = x + margin
             val gz = z + margin
-            Mth.floor(blendedHeight(minX + x, minZ + z, grid[gx * gridDepth + gz]) { dx, dz -> grid[(gx + dx) * gridDepth + gz + dz] })
+            Mth.floor(blendedHeight(minX + x, minZ + z, grid[gx * gridDepth + gz], weights) { dx, dz -> grid[(gx + dx) * gridDepth + gz + dz] })
         }
     }
 
     fun generate(chunkX: Int, chunkZ: Int): Primer {
         val minX = chunkX * 16
         val minZ = chunkZ * 16
+        val centers = biomeGrid(minX, minZ, 16, 16)
+        val margin = centers.maxOf { planet.biomes[it].blendRadius }
         val size = 16 + 2 * margin
-        val grid = IntArray(size * size) { biomeIndex(minX - margin + it / size, minZ - margin + it % size) }
+        val grid = biomeGrid(minX - margin, minZ - margin, size, size)
         val uniform = grid.all { it == grid[0] }
+        val weights = IntArray(planet.biomes.size)
         val primer = Primer()
         val random = Random(seed xor ChunkPos.asLong(chunkX, chunkZ) * 341873128712L)
 
@@ -50,7 +57,7 @@ class PlanetTerrain(val planet: Planet, private val seed: Long) {
             val center = grid[gx * size + gz]
             val height = Mth.floor(
                 if (uniform) noise.sample(planet.biomes[center].terrain, (minX + x).toDouble(), (minZ + z).toDouble())
-                else blendedHeight(minX + x, minZ + z, center) { dx, dz -> grid[(gx + dx) * size + gz + dz] },
+                else blendedHeight(minX + x, minZ + z, center, weights) { dx, dz -> grid[(gx + dx) * size + gz + dz] },
             )
             for (y in 0 until Primer.HEIGHT) {
                 primer[x, y, z] = when {
@@ -67,13 +74,29 @@ class PlanetTerrain(val planet: Planet, private val seed: Long) {
         planet.ravines?.let(carver::ravines)
         planet.craters?.let { carver.craters(it, craterNoise) }
         for (x in 0 until 16) for (z in 0 until 16) {
-            layer(primer, x, z, planet.biomes[grid[(x + margin) * size + z + margin]].layers, random)
+            layer(primer, x, z, planet.biomes[centers[x * 16 + z]].layers, random)
         }
         planet.caverns?.let(carver::caverns)
         return primer
     }
 
-    private fun biomeIndex(x: Int, z: Int): Int {
+    /** Biome indices of a [width] by [depth] block area, x major, copied out of the cached tiles. */
+    private fun biomeGrid(minX: Int, minZ: Int, width: Int, depth: Int): IntArray {
+        val grid = IntArray(width * depth)
+        for (tx in (minX shr 4)..((minX + width - 1) shr 4)) for (tz in (minZ shr 4)..((minZ + depth - 1) shr 4)) {
+            val tile = tiles[tx, tz]
+            val fromZ = maxOf(minZ, tz * 16)
+            val toZ = minOf(minZ + depth, tz * 16 + 16)
+            for (x in maxOf(minX, tx * 16) until minOf(minX + width, tx * 16 + 16)) {
+                tile.copyInto(grid, (x - minX) * depth + fromZ - minZ, (x and 15) * 16 + (fromZ and 15), (x and 15) * 16 + (fromZ and 15) + toZ - fromZ)
+            }
+        }
+        return grid
+    }
+
+    private fun biomeIndex(x: Int, z: Int) = tiles[x shr 4, z shr 4][(x and 15) * 16 + (z and 15)]
+
+    private fun biomeIndexUncached(x: Int, z: Int): Int {
         val value = noise.sample(planet.biomeMap, x.toDouble(), z.toDouble())
         var best = -1
         planet.biomes.forEachIndexed { i, biome ->
@@ -85,10 +108,11 @@ class PlanetTerrain(val planet: Planet, private val seed: Long) {
     /**
      * Samples the terrain noise once with every parameter averaged over a disc around the column, its
      * radius set by the [center] biome. Inside a single biome this is just that biome's own noise.
+     * [weights] is scratch space with one entry per biome.
      */
-    private inline fun blendedHeight(x: Int, z: Int, center: Int, biomeAt: (dx: Int, dz: Int) -> Int): Double {
+    private inline fun blendedHeight(x: Int, z: Int, center: Int, weights: IntArray, biomeAt: (dx: Int, dz: Int) -> Int): Double {
         val kernel = kernels.getValue(planet.biomes[center].blendRadius)
-        val weights = IntArray(planet.biomes.size)
+        weights.fill(0)
         for (i in kernel.dx.indices) weights[biomeAt(kernel.dx[i], kernel.dz[i])] += kernel.weight[i]
         val only = weights.indexOfFirst { it == kernel.total }
         val terrain = if (only >= 0) planet.biomes[only].terrain else blend(weights, kernel.total)
