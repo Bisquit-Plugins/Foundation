@@ -1,5 +1,6 @@
 package host.bisquit.foundation.dungeon.test
 
+import com.mojang.authlib.GameProfile
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.boss.Boss
 import host.bisquit.foundation.core.test.CoreGameTests
@@ -16,8 +17,10 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.entity.HopperBlockEntity
 import net.minecraft.world.phys.AABB
+import net.neoforged.neoforge.common.util.FakePlayerFactory
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import java.util.UUID
 
 @GameTestHolder(Foundation.ID)
 @PrefixGameTestTemplate(false)
@@ -195,6 +198,27 @@ object DungeonGameTests {
         helper.succeed()
     }
 
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun loadedSpawnerAdoptsItsBossOnce(helper: GameTestHelper) {
+        val spawner = placeSpawner(helper, DungeonTier.MOON)
+        val boss = DungeonTier.MOON.bossType.create(helper.level) as Boss
+        boss.setPos(spawner.blockPos.x + 0.5, spawner.blockPos.y + 1.0, spawner.blockPos.z + 0.5)
+        boss.isNoAi = true
+        helper.level.addFreshEntity(boss)
+        spawner.serverTick()
+        helper.assertTrue(spawner.bossId == boss.uuid && boss.spawnerPos == spawner.blockPos, "A loaded spawner must adopt the boss already in its room")
+        boss.discard()
+        val stray = DungeonTier.MOON.bossType.create(helper.level) as Boss
+        stray.setPos(spawner.blockPos.x + 0.5, spawner.blockPos.y + 1.0, spawner.blockPos.z + 0.5)
+        stray.isNoAi = true
+        helper.level.addFreshEntity(stray)
+        spawner.serverTick()
+        helper.assertTrue(spawner.bossId == null, "A removed boss must not make the spawner search for another")
+        stray.discard()
+        helper.succeed()
+    }
+
     private fun placeSpawner(helper: GameTestHelper, tier: DungeonTier): DungeonSpawnerBlockEntity {
         val relative = BlockPos(0, 20, 0)
         helper.setBlock(relative, tier.spawnerBlock)
@@ -210,8 +234,9 @@ object DungeonGameTests {
         return (helper.level.getBlockEntity(helper.absolutePos(relative)) as DungeonChestBlockEntity).also { it.prepareLoot(1L) }
     }
 
+    /** A server player, since dungeon rooms watch the level's player list. */
     private fun player(helper: GameTestHelper, type: GameType = GameType.SURVIVAL): Player {
-        val player = helper.makeMockPlayer(type)
+        val player = FakePlayerFactory.get(helper.level, GameProfile(UUID.randomUUID(), "dungeon-test")).apply { setGameMode(type) }
         val pos = helper.absolutePos(BlockPos(0, 21, 0))
         player.setPos(pos.x + 0.5, pos.y.toDouble(), pos.z + 0.5)
         player.isInvulnerable = true

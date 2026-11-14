@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.entity.MobSpawnType
 import net.minecraft.world.entity.monster.Monster
-import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.entity.BlockEntity
@@ -29,6 +28,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         private set
     private var bossPos: BlockPos? = null
     private var lastOccupied = false
+    private var recoverBoss = true
     private var pendingTreasure: ItemStack? = null
     var cooldownUntil = 0L
         private set
@@ -54,8 +54,8 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
                 setChanged()
             } else return
         }
-        suppressMobs(server)
-        val occupied = server.getEntitiesOfClass(Player::class.java, roomBounds).isNotEmpty()
+        if (server.gameTime % SUPPRESS_INTERVAL == 0L) suppressMobs(server)
+        val occupied = server.players().any { !it.isSpectator && it.boundingBox.intersects(roomBounds) }
         val entered = occupied && !lastOccupied
         if (lastOccupied != occupied) {
             lastOccupied = occupied
@@ -74,14 +74,10 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         if (bossId != null) {
             bossId = null
             bossPos = null
+            recoverBoss = true
             setChanged()
         }
-        val existing = server.getEntitiesOfClass(Boss::class.java, tier.defaultRoom(worldPosition))
-            .firstOrNull { !it.isRemoved && it.type == tier.bossType && (it.spawnerPos == null || it.spawnerPos == worldPosition) }
-        if (existing != null) {
-            track(existing)
-            return
-        }
+        if (recoverBoss && recoverBoss(server)) return
         if (!entered || System.currentTimeMillis() < cooldownUntil) return
         val boss = tier.bossType.create(server) as? Boss ?: return
         boss.setPos(worldPosition.x + 0.5, worldPosition.y + 1.0, worldPosition.z + 0.5)
@@ -90,6 +86,22 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         if (!server.addFreshEntity(boss)) return
         track(boss)
         tier.spawnSound?.let { server.playSound(null, boss.x, boss.y, boss.z, it, SoundSource.AMBIENT, 9f, 1.4f) }
+    }
+
+    /**
+     * Adopts a boss already standing in the search bounds, once after loading or losing track of it, as soon as the
+     * entities around the spawner are loaded. Returns whether one was found.
+     */
+    private fun recoverBoss(server: ServerLevel): Boolean {
+        val bounds = tier.defaultRoom(worldPosition)
+        for (x in (bounds.minX.toInt() shr 4)..(bounds.maxX.toInt() shr 4)) for (z in (bounds.minZ.toInt() shr 4)..(bounds.maxZ.toInt() shr 4)) {
+            if (!server.areEntitiesLoaded(ChunkPos.asLong(x, z))) return false
+        }
+        recoverBoss = false
+        val existing = server.getEntitiesOfClass(Boss::class.java, bounds)
+            .firstOrNull { !it.isRemoved && it.type == tier.bossType && (it.spawnerPos == null || it.spawnerPos == worldPosition) } ?: return false
+        track(existing)
+        return true
     }
 
     private fun track(boss: Boss) {
@@ -102,7 +114,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
     private fun suppressMobs(server: ServerLevel) {
         server.getEntitiesOfClass(Monster::class.java, roomBounds.inflate(3.0)).forEach {
             val id = BuiltInRegistries.ENTITY_TYPE.getKey(it.type).path
-            if (id in listOf("evolved_skeleton", "evolved_zombie", "evolved_spider") || tier == DungeonTier.MOON && id == "evolved_creeper") it.discard()
+            if (id in SUPPRESSED || tier == DungeonTier.MOON && id == "evolved_creeper") it.discard()
         }
     }
 
@@ -158,5 +170,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
 
     companion object {
         const val COOLDOWN_MILLIS = 900000L
+        private const val SUPPRESS_INTERVAL = 10L
+        private val SUPPRESSED = setOf("evolved_skeleton", "evolved_zombie", "evolved_spider")
     }
 }
