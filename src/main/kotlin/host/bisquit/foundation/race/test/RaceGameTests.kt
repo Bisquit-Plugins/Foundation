@@ -170,6 +170,7 @@ object RaceGameTests {
         val restored = RaceData.load(saved, helper.level.registryAccess())
         helper.assertTrue(restored.all == data.all, "All appearance, ownership, members, elapsed time and arrivals must survive NBT")
         helper.assertTrue(restored.invitation(invited) == team.id, "Outstanding invites survive NBT")
+        helper.assertTrue(restored.teamOf(member)?.id == team.id && restored.teamOf(invited) == null, "Loaded teams are found by member")
         val fresh = restored.personal(UUID.randomUUID(), "Next")
         helper.assertTrue(fresh.id > team.id, "Team ids are not reused after loading")
         val public = requireNotNull(RaceTeam.load(team.save(false)))
@@ -226,8 +227,10 @@ object RaceGameTests {
         data.accept(member, "Member", team.id)
         data.tick(emptySet())
         helper.assertTrue(data.team(team.id)?.ticks == 0L, "Offline teams do not spend race time")
+        val offline = data.personal(UUID.randomUUID(), "Offline")
         data.tick(setOf(owner, member))
         helper.assertTrue(data.team(team.id)?.ticks == 1L, "Two online members advance the team only once per tick")
+        helper.assertTrue(data.team(offline.id)?.ticks == 0L, "Teams without an online member keep their time")
         helper.succeed()
     }
 

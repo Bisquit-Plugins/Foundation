@@ -8,6 +8,7 @@ import net.minecraft.world.item.ItemStack
 
 internal val playerGearTexture = Foundation.id("textures/model/player.png")
 internal val thermalGlowTexture = Foundation.id("textures/misc/thermal_padding_0.png")
+internal val shieldTexture = Foundation.id("textures/misc/shield.png")
 
 internal data class TankAppearance(val texture: ResourceLocation, val textureU: Int, val galaxySpace: Boolean = false)
 
@@ -61,10 +62,25 @@ internal fun gearTexture(slot: GearSlot, stack: ItemStack): ResourceLocation? = 
     GearSlot.GEAR -> if (itemId(stack) == "oxygen_gear") playerGearTexture else null
     GearSlot.FREQUENCY_MODULE -> if (itemId(stack) == "frequency_module") Foundation.id("textures/model/frequency_module.png") else null
     GearSlot.SHIELD_CONTROLLER -> if (itemId(stack) in listOf("shield_controller", "temp_shield_control"))
-        Foundation.id("textures/misc/shield.png") else null
+        shieldTexture else null
     GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK -> tankAppearance(stack)?.texture
     GearSlot.PARACHUTE -> parachuteTexture(stack)
     else -> thermalTexture(stack)
+}
+
+internal data class ThermalPiece(val slot: GearSlot, val texture: ResourceLocation, val galaxySpace: Boolean)
+
+/** What the gear layers draw for one equipment snapshot, worked out once when the snapshot arrives. */
+internal class GearLook(private val stacks: List<ItemStack>) {
+    private fun texture(slot: GearSlot) = gearTexture(slot, stacks[slot.ordinal])
+    val mask = texture(GearSlot.MASK)
+    val gear = texture(GearSlot.GEAR)
+    val frequencyModule = texture(GearSlot.FREQUENCY_MODULE) != null
+    val shield = texture(GearSlot.SHIELD_CONTROLLER) != null
+    val parachute = parachuteTexture(stacks[GearSlot.PARACHUTE.ordinal])
+    val tanks = listOf(GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK).map { tankAppearance(stacks[it.ordinal]) }
+    val thermal = listOf(GearSlot.THERMAL_HELMET, GearSlot.THERMAL_CHESTPLATE, GearSlot.THERMAL_LEGGINGS, GearSlot.THERMAL_BOOTS)
+        .mapNotNull { slot -> thermalTexture(stacks[slot.ordinal])?.let { ThermalPiece(slot, it, it.path.startsWith("textures/model/armor/")) } }
 }
 
 internal enum class SuitAppearance { SPACE_SUIT, LIGHT_SUIT, JETPACK }

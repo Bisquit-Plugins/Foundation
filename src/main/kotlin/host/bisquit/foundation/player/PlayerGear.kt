@@ -61,7 +61,7 @@ object PlayerGear {
     internal fun onTick(event: PlayerTickEvent.Post) {
         val player = event.entity as? ServerPlayer ?: return
         rechargeModules(player)
-        GlassPalette.update(player)
+        if (player.tickCount % 10 == 0) GlassPalette.update(player)
         player.getData(PlayerFeature.gear).detectChanges()
     }
 
