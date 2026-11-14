@@ -30,8 +30,12 @@ import org.joml.Vector3f
 internal class MeteorChunkRenderer(context: EntityRendererProvider.Context) : EntityRenderer<MeteorChunk>(context) {
     private val model = context.bakeLayer(GadgetClient.METEOR)
     init { shadowRadius = 0.1f }
-    override fun getTextureLocation(entity: MeteorChunk) =
-        Foundation.id("textures/block/meteor_chunk${if (entity.hot) "_hot" else ""}.png")
+    override fun getTextureLocation(entity: MeteorChunk) = if (entity.hot) HOT_TEXTURE else TEXTURE
+
+    private companion object {
+        val TEXTURE = Foundation.id("textures/block/meteor_chunk.png")
+        val HOT_TEXTURE = Foundation.id("textures/block/meteor_chunk_hot.png")
+    }
 
     override fun render(entity: MeteorChunk, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
         pose.pushPose()
@@ -45,6 +49,7 @@ internal class MeteorChunkRenderer(context: EntityRendererProvider.Context) : En
 }
 
 internal class SmallAsteroidRenderer(context: EntityRendererProvider.Context) : EntityRenderer<SmallAsteroid>(context) {
+    private val rock by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("asteroid_rock")).defaultBlockState() }
     override fun getTextureLocation(entity: SmallAsteroid) = InventoryMenu.BLOCK_ATLAS
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(entity: SmallAsteroid, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
@@ -53,8 +58,7 @@ internal class SmallAsteroidRenderer(context: EntityRendererProvider.Context) : 
         pose.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTick, entity.xRotO, entity.xRot)))
         pose.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, entity.yRotO, entity.yRot)))
         pose.translate(-0.5, -0.5, -0.5)
-        val block = BuiltInRegistries.BLOCK.get(Foundation.id("asteroid_rock"))
-        Minecraft.getInstance().blockRenderer.renderSingleBlock(block.defaultBlockState(), pose, buffers, light, OverlayTexture.NO_OVERLAY,
+        Minecraft.getInstance().blockRenderer.renderSingleBlock(rock, pose, buffers, light, OverlayTexture.NO_OVERLAY,
             ModelData.EMPTY, null)
         pose.popPose()
         super.render(entity, yaw, partialTick, pose, buffers, light)
@@ -62,7 +66,11 @@ internal class SmallAsteroidRenderer(context: EntityRendererProvider.Context) : 
 }
 
 internal class GrappleRenderer(context: EntityRendererProvider.Context) : EntityRenderer<Grapple>(context) {
-    override fun getTextureLocation(entity: Grapple) = Foundation.id("textures/block/grapple.png")
+    override fun getTextureLocation(entity: Grapple) = TEXTURE
+
+    private companion object {
+        val TEXTURE = Foundation.id("textures/block/grapple.png")
+    }
     override fun shouldRender(entity: Grapple, camera: Frustum, x: Double, y: Double, z: Double) = entity.shouldRender(x, y, z)
 
     override fun render(entity: Grapple, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {

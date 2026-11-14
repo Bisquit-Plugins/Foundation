@@ -39,8 +39,11 @@ import java.util.UUID
 
 class SensorGlassesItem(material: Holder<ArmorMaterial>, properties: Properties) : ArmorItem(material, Type.HELMET, properties) {
     override fun isEnchantable(stack: ItemStack) = false
-    override fun getArmorTexture(stack: ItemStack, entity: Entity, slot: EquipmentSlot, layer: ArmorMaterial.Layer, innerModel: Boolean) =
-        Foundation.id("textures/model/armor/sensor_1.png")
+    override fun getArmorTexture(stack: ItemStack, entity: Entity, slot: EquipmentSlot, layer: ArmorMaterial.Layer, innerModel: Boolean) = TEXTURE
+
+    private companion object {
+        val TEXTURE = Foundation.id("textures/model/armor/sensor_1.png")
+    }
 }
 
 class VolcanicPickaxeItem(tier: Tier, properties: Properties) : PickaxeItem(tier, properties) {

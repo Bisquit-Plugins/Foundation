@@ -33,6 +33,7 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+import net.neoforged.neoforge.client.event.RecipesUpdatedEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.client.event.SelectMusicEvent
@@ -76,6 +77,7 @@ internal object ToolClient {
         NeoForge.EVENT_BUS.addListener(::onTick)
         NeoForge.EVENT_BUS.addListener(::renderFootprints)
         NeoForge.EVENT_BUS.addListener { _: ClientPlayerNetworkEvent.LoggingOut -> clear() }
+        NeoForge.EVENT_BUS.addListener { _: RecipesUpdatedEvent -> (Minecraft.getInstance().screen as? GuideBookScreen)?.invalidate() }
         NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload -> if (event.level.isClientSide) prints.remove(event.chunk.pos.toLong()) }
         NeoForge.EVENT_BUS.addListener { event: ScreenEvent.Opening ->
             if (ToolClientConfig.newMenu.get() && event.newScreen is TitleScreen && event.newScreen !is GalaxyMainMenu) event.newScreen = GalaxyMainMenu()
