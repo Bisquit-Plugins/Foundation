@@ -42,6 +42,9 @@ internal object SuitClient {
     private var scanIcons = emptyList<ItemStack>()
     private var scanTicks = 0
     private var ores = emptyList<BlockPos>()
+    /** Whether the local player's sensor helmet is working, updated each client tick for the HUD and the mob overlay. */
+    var sensorActive = false
+        private set
 
     fun register(modBus: IEventBus) {
         modBus.addListener(ItemLooks::setup)
@@ -67,6 +70,7 @@ internal object SuitClient {
             previousPlayer = null
             scanTicks = 0
             ores = emptyList()
+            sensorActive = false
             return
         }
         var toggles = 0
@@ -80,7 +84,8 @@ internal object SuitClient {
         }
         if (scanTicks > 0) scanTicks--
         val helmet = player.getItemBySlot(EquipmentSlot.HEAD)
-        if (SuitModule.SENSOR !in modules(helmet) || !enabled(helmet) || energy(helmet) < gj(2)) {
+        sensorActive = SuitModule.SENSOR in modules(helmet) && enabled(helmet) && energy(helmet) >= gj(2)
+        if (!sensorActive) {
             ores = emptyList()
         } else if (player.tickCount % 20 == 0) {
             ores = BlockPos.betweenClosed(player.blockPosition().offset(-4, -4, -4), player.blockPosition().offset(4, 4, 4))
@@ -125,8 +130,7 @@ internal object SuitClient {
                 graphics.drawString(client.font, line, 35, top + index * 24 + 6, -1)
             }
         }
-        val helmet = player.getItemBySlot(EquipmentSlot.HEAD)
-        if (SuitModule.SENSOR in modules(helmet) && enabled(helmet) && energy(helmet) >= gj(2)) sensor(graphics)
+        if (sensorActive) sensor(graphics)
         RenderSystem.disableBlend()
     }
 

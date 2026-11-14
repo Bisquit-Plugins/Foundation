@@ -13,12 +13,9 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.resources.ResourceKey
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.ai.attributes.AttributeModifier
-import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.item.FallingBlockEntity
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
@@ -26,7 +23,6 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.level.LevelEvent
 import net.neoforged.neoforge.event.tick.EntityTickEvent
@@ -99,11 +95,15 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
         if (ticks % 5 == 0L) syncIfChanged()
     }
 
-    fun contains(point: Vec3): Boolean = if (kind == AreaKind.GRAVITY) active && bounds().contains(point)
-        else Vec3.atCenterOf(worldPosition).distanceToSqr(point) < bubbleSize * bubbleSize
+    /** The gravity area is the box from [radius] around the block, 4 below to 16 above; the others are their bubble. */
+    fun contains(point: Vec3): Boolean = if (kind == AreaKind.GRAVITY) active &&
+        point.x >= worldPosition.x - radius && point.x < worldPosition.x + radius &&
+        point.y >= worldPosition.y - 4.0 && point.y < worldPosition.y + 16.0 &&
+        point.z >= worldPosition.z - radius && point.z < worldPosition.z + radius
+    else Vec3.atCenterOf(worldPosition).distanceToSqr(point) < bubbleSize * bubbleSize
 
-    private fun bounds() = AABB(worldPosition.x - radius.toDouble(), worldPosition.y - 4.0, worldPosition.z - radius.toDouble(),
-        worldPosition.x + radius.toDouble(), worldPosition.y + 16.0, worldPosition.z + radius.toDouble())
+    internal fun working(level: Level) = !isRemoved && level.hasChunkAt(blockPos) &&
+        if (kind == AreaKind.GRAVITY) active && !disabled && !redstoneOff && energy.stored > 0 else bubbleSize > 0f
 
     fun intercept(meteor: Entity): Boolean {
         if (kind != AreaKind.SHIELD || !contains(meteor.position()) || meteor.y < worldPosition.y) return false
@@ -143,69 +143,56 @@ class AreaBlockEntity(pos: BlockPos, state: BlockState, val kind: AreaKind) : Ma
 }
 
 /** Protection follows the bubble's radius, including its contraction after power is lost. */
-fun isRadiationShielded(level: Level, pos: BlockPos): Boolean = AreaEffects.at(level).any {
-    it.kind == AreaKind.RADIATION && it.contains(Vec3.atCenterOf(pos))
+fun isRadiationShielded(level: Level, pos: BlockPos): Boolean = AreaEffects.any(level, AreaKind.RADIATION, Vec3.atCenterOf(pos))
+
+/** Extra acceleration from the active gravity modules around a living entity in a space dimension, softening its fall; null outside any. */
+internal fun areaGravity(entity: LivingEntity): Double? {
+    val level = entity.level()
+    if (!AreaEffects.has(level, AreaKind.GRAVITY) || level.celestialBody == null || level.dimension() == Level.OVERWORLD) return null
+    if (entity is AntiGravity || entity is Player && (entity.abilities.flying ||
+            (entity.getItemBySlot(EquipmentSlot.FEET).item as? GravityArmor)?.gravityOverrideIfLow(entity)?.let { it > 0 } == true)) return null
+    val position = entity.position()
+    val scale = gravityScale(level)
+    var gravity = 0.0
+    var inside = false
+    AreaEffects.forEach(level, AreaKind.GRAVITY, position) {
+        inside = true
+        gravity += (it.strength - 0.08 * (1 - scale)) / 0.08
+    }
+    if (!inside) return null
+    entity.fallDistance = (entity.fallDistance - gravity.toFloat() * 10).coerceAtLeast(0f)
+    return gravity / (if (entity is Player) 300 else 200)
 }
 
 internal object AreaEffects {
-    private data class SuspendedGravity(val dimension: ResourceKey<Level>, val modifier: AttributeModifier)
     private val machines = WeakHashMap<Level, MutableSet<AreaBlockEntity>>()
-    private val suspendedGravity = WeakHashMap<LivingEntity, SuspendedGravity>()
-    private val gravityId = Foundation.id("gravitation_module")
-    private val celestialId = Foundation.id("celestial_gravity")
-    fun at(level: Level) = machines[level].orEmpty().filter {
-        !it.isRemoved && level.hasChunkAt(it.blockPos) && if (it.kind == AreaKind.GRAVITY)
-            it.active && !it.disabled && !it.redstoneOff && it.energy.stored > 0 else it.bubbleSize > 0f
-    }
-    fun add(machine: AreaBlockEntity) { machine.level?.let { machines.getOrPut(it) { mutableSetOf() }.add(machine) } }
-    fun remove(machine: AreaBlockEntity) { machines[machine.level]?.remove(machine) }
-    fun unload(event: LevelEvent.Unload) {
-        machines.remove(event.level)
-        suspendedGravity.keys.removeIf { it.level() === event.level }
+    private val meteor by lazy { BuiltInRegistries.ENTITY_TYPE.get(Foundation.id("meteor")) }
+    private val fallenMeteor by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("fallen_meteor")) }
+
+    fun has(level: Level, kind: AreaKind) = machines[level]?.any { it.kind == kind } == true
+
+    /** Runs [action] for each working machine of [kind] whose area holds [point]; the cheap bounds test comes first. */
+    inline fun forEach(level: Level, kind: AreaKind, point: Vec3, action: (AreaBlockEntity) -> Unit) {
+        for (machine in machinesIn(level)) {
+            if (machine.kind == kind && machine.contains(point) && machine.working(level)) action(machine)
+        }
     }
 
-    fun beforeEntityTick(event: EntityTickEvent.Pre) {
-        val entity = event.entity as? LivingEntity ?: return
-        if (!entity.level().isClientSide) gravity(entity)
+    fun any(level: Level, kind: AreaKind, point: Vec3): Boolean {
+        forEach(level, kind, point) { return true }
+        return false
     }
+
+    fun machinesIn(level: Level): Collection<AreaBlockEntity> = machines[level].orEmpty()
+    fun add(machine: AreaBlockEntity) { machine.level?.let { machines.getOrPut(it) { mutableSetOf() }.add(machine) } }
+    fun remove(machine: AreaBlockEntity) { machines[machine.level]?.remove(machine) }
+    fun unload(event: LevelEvent.Unload) { machines.remove(event.level) }
 
     fun entityTick(event: EntityTickEvent.Post) {
         val entity = event.entity
-        if (entity.level().isClientSide) return
-        val meteor = BuiltInRegistries.ENTITY_TYPE.getKey(entity.type) == Foundation.id("meteor") ||
-            entity is FallingBlockEntity && BuiltInRegistries.BLOCK.getKey(entity.blockState.block) == Foundation.id("fallen_meteor")
-        if (meteor) at(entity.level()).firstOrNull { it.kind == AreaKind.SHIELD && it.intercept(entity) }
-    }
-
-    /** A zero celestial multiplier is suspended and restored so this independent modifier can add acceleration. */
-    fun gravity(entity: LivingEntity) {
-        val attribute = entity.getAttribute(Attributes.GRAVITY) ?: return
-        attribute.removeModifier(gravityId)
-        suspendedGravity.remove(entity)?.let { suspended ->
-            if (suspended.dimension == entity.level().dimension()) attribute.addOrUpdateTransientModifier(suspended.modifier)
-        }
-        if (entity.level().celestialBody == null || entity.level().dimension() == Level.OVERWORLD) return
-        if (entity is AntiGravity || entity is Player && (entity.abilities.flying ||
-                (entity.getItemBySlot(EquipmentSlot.FEET).item as? GravityArmor)?.gravityOverrideIfLow(entity)?.let { it > 0 } == true)) return
-        val modules = at(entity.level()).filter { it.kind == AreaKind.GRAVITY && it.contains(entity.position()) }
-        if (modules.isEmpty()) return
-        val scale = gravityScale(entity.level())
-        val gravity = modules.sumOf { (it.strength - 0.08 * (1 - scale)) / 0.08 }
-        val acceleration = gravity / (if (entity is Player) 300 else 200)
-        val target = attribute.value + acceleration
-        attribute.getModifier(celestialId)?.takeIf {
-            it.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL && it.amount() == -1.0
-        }?.let { modifier ->
-            suspendedGravity[entity] = SuspendedGravity(entity.level().dimension(), modifier)
-            attribute.removeModifier(celestialId)
-        }
-        val modifiers = attribute.modifiers
-        val total = modifiers.filter { it.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL }.fold(1.0) { n, m -> n * (1 + m.amount()) }
-        val base = 1 + modifiers.filter { it.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_BASE }.sumOf { it.amount() }
-        if (total * base != 0.0) {
-            attribute.addOrUpdateTransientModifier(AttributeModifier(gravityId, (target - attribute.value) / (total * base),
-                AttributeModifier.Operation.ADD_VALUE))
-        }
-        entity.fallDistance = (entity.fallDistance - gravity.toFloat() * 10).coerceAtLeast(0f)
+        val level = entity.level()
+        if (level.isClientSide || !has(level, AreaKind.SHIELD)) return
+        if (entity.type != meteor && !(entity is FallingBlockEntity && entity.blockState.block == fallenMeteor)) return
+        forEach(level, AreaKind.SHIELD, entity.position()) { if (it.intercept(entity)) return }
     }
 }

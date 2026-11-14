@@ -158,7 +158,10 @@ data class StationSpin(
         else -> null
     }
 
-    val view get() = SpinView(omega, firing, structure?.centreX ?: 0.0, structure?.centreZ ?: 0.0, structure?.box)
+    /** Whether [tick] would change nothing. */
+    val settled get() = target == omega && !firing
+
+    val view by lazy(LazyThreadSafetyMode.NONE) { SpinView(omega, firing, structure?.centreX ?: 0.0, structure?.centreZ ?: 0.0, structure?.box) }
 
     companion object {
         val CODEC: Codec<StationSpin> = RecordCodecBuilder.create { i ->

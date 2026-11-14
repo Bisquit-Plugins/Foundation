@@ -69,8 +69,8 @@ class EnergyPadBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
     override fun tick() {
         val level = level ?: return
         var active = false
-        for (entity in level.getEntitiesOfClass(Player::class.java, AABB(worldPosition))) {
-            if (!disabled && !redstoneOff && energy.stored > 0) active = true
+        if (!disabled && energy.stored > 0 && !redstoneOff) for (entity in level.getEntitiesOfClass(Player::class.java, AABB(worldPosition))) {
+            active = true
             chargeStanding(entity)
         }
         if (active != blockState.getValue(ActivePadBlock.ACTIVE)) {

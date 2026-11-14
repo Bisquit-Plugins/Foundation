@@ -266,6 +266,7 @@ class AreaScreen(menu: MachineMenu<AreaBlockEntity>, inventory: Inventory, title
 
 class ModificationScreen(menu: MachineMenu<ModificationTableBlockEntity>, inventory: Inventory, title: Component) :
     MachineScreen<ModificationTableBlockEntity>(menu, inventory, title, guiTexture("modification_table"), 204) {
+    private val icons = SuitModule.entries.associateWith { it.material().copyWithCount(1) }
     init { inventoryLabelY = 116 }
 
     override fun renderBg(graphics: GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {
@@ -276,10 +277,10 @@ class ModificationScreen(menu: MachineMenu<ModificationTableBlockEntity>, invent
             val x = leftPos + 40 + 22 * (index / 4)
             val y = topPos + 20 + 22 * (index % 4)
             graphics.blit(texture, x, y, if (module.key in installedModules(machine.inventory[0])) 213 else 192, 196, 20, 20)
-            graphics.renderItem(module.material().copyWithCount(1), x + 2, y + 2)
+            graphics.renderItem(icons.getValue(module), x + 2, y + 2)
             if (mouseX in x until x + 20 && mouseY in y until y + 20) {
                 graphics.renderComponentTooltip(font, listOf(gsText("gui.module.${module.key}"), gsText("gui.module.${module.key}.desc"),
-                    module.material().hoverName), mouseX, mouseY)
+                    icons.getValue(module).hoverName), mouseX, mouseY)
             }
         }
     }

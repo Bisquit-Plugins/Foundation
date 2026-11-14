@@ -341,6 +341,24 @@ object GsMachineGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun recipeLookupsAreRememberedUntilAnInputChanges(helper: GameTestHelper) {
+        val memo = RecipeMemo<AssemblyRecipe>()
+        var lookups = 0
+        fun lookup(stack: ItemStack) = memo.get(helper.level, listOf(stack)) { lookups++; null }
+        val stack = ItemStack(Items.IRON_INGOT, 2)
+        lookup(stack)
+        lookup(stack)
+        helper.assertTrue(lookups == 1, "An unchanged input must reuse the remembered miss")
+        stack.grow(1)
+        lookup(stack)
+        helper.assertTrue(lookups == 2, "Resizing an input in place must look again")
+        lookup(stack.copy())
+        helper.assertTrue(lookups == 3, "Replacing an input must look again")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun radiationProtectionContractsWithItsBubbleAfterPowerStops(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.RADIATION_STABILISER.get())
         val machine = helper.getBlockEntity<AreaBlockEntity>(POS)

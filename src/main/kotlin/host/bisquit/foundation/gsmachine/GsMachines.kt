@@ -11,15 +11,21 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.inventory.Slot
+import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.RecipeManager
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import net.neoforged.neoforge.items.IItemHandler
+import java.util.concurrent.ConcurrentHashMap
 
-internal fun item(id: String) = BuiltInRegistries.ITEM.get(Foundation.id(id))
-internal fun ItemStack.isItem(id: String) = !isEmpty && BuiltInRegistries.ITEM.getKey(item) == Foundation.id(id)
+private val items = ConcurrentHashMap<String, Item>()
+
+/** The mod's item [id], remembered once registered since upgrade and slot checks ask every tick. */
+internal fun item(id: String): Item = items[id] ?: BuiltInRegistries.ITEM.get(Foundation.id(id)).also { if (it !== Items.AIR) items[id] = it }
+internal fun ItemStack.isItem(id: String) = !isEmpty && item === item(id)
 internal fun machinePower(normal: Int, hard: Int) = gj(if (AdminConfig.hardMode.get()) hard else normal)
 
 internal fun upgradeSlot() = MachineSlot({ stack -> UPGRADES.any(stack::isItem) }, insert = null, limit = 1)
@@ -100,8 +106,15 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
     private val efficiency get() = (upgradeStart until upgradeStart + 4).count { inventory[it].isItem("module_energy") }
     override val energyUsage get() = machinePower(75 + 35 * speed - 15 * efficiency, 90 + 40 * speed - 20 * efficiency)
 
+    private val memo = RecipeMemo<AssemblyRecipe>()
+
     fun recipe(): AssemblyRecipe? {
+        val level = level ?: return null
         val inputs = inputSlots.map { inventory[it] }
+        return memo.get(level, inputs) { match(level, inputs) }
+    }
+
+    private fun match(level: Level, inputs: List<ItemStack>): AssemblyRecipe? {
         val pair = inputs.filterNot(ItemStack::isEmpty)
         if (!rocket && pair.size == 2 && pair.all { it.count == 1 && it.isRepairable } && ItemStack.isSameItem(pair[0], pair[1])) {
             val first = pair[0]
@@ -109,7 +122,7 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
             val repaired = ItemStack(first.item).apply { damageValue = (maxDamage - remaining).coerceAtLeast(0) }
             return AssemblyRecipe(emptyList(), false, repaired, false)
         }
-        return level?.let { recipes.getRecipeFor(MachineInput(inputs), it).orElse(null)?.value() }
+        return recipes.getRecipeFor(MachineInput(inputs), level).orElse(null)?.value()
     }
     private fun canProcess() = !disabled && recipe()?.let { inventory.fits(listOf(1), it.result) } == true
     override fun shouldUseEnergy() = progress > 0 && canProcess()
@@ -168,7 +181,13 @@ class RecyclerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity
     override val energyUsage get() = machinePower(75 + 55 * speed - 15 * efficiency, 90 + 60 * speed - 20 * efficiency)
     private val recipes = RecipeManager.createCheck(GsRecipes.RECYCLING.get())
 
-    fun recipe() = level?.let { recipes.getRecipeFor(MachineInput(listOf(inventory[1])), it).orElse(null)?.value() }
+    private val memo = RecipeMemo<RecyclingRecipe>()
+
+    fun recipe(): RecyclingRecipe? {
+        val level = level ?: return null
+        val inputs = listOf(inventory[1])
+        return memo.get(level, inputs) { recipes.getRecipeFor(MachineInput(inputs), level).orElse(null)?.value() }
+    }
     private fun canProcess() = !disabled && recipe()?.let { recipe ->
         recipe.outputs.withIndex().all { (i, output) -> inventory.fits(listOf(3 + i), output.stack) } &&
             (recipe.fluid.amount <= 0 || fluidTank.fill(recipe.fluid.stack(), FluidAction.SIMULATE) == recipe.fluid.amount)

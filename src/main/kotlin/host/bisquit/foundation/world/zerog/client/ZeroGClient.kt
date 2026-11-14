@@ -5,12 +5,8 @@ import com.mojang.math.Axis
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.zerog.SpinSync
-import host.bisquit.foundation.world.zerog.drift
-import host.bisquit.foundation.world.zerog.drifts
-import host.bisquit.foundation.world.zerog.weightless
 import net.minecraft.client.Minecraft
 import net.minecraft.client.model.HumanoidModel
-import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
@@ -18,7 +14,6 @@ import net.minecraft.world.level.Level
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.event.tick.LevelTickEvent
 import kotlin.math.PI
 import kotlin.math.cos
 
@@ -31,7 +26,6 @@ internal object ZeroGClient {
         NeoForge.EVENT_BUS.addListener(FreefallClient::onInput)
         NeoForge.EVENT_BUS.addListener(FreefallClient::onTick)
         NeoForge.EVENT_BUS.addListener(::onClientTick)
-        NeoForge.EVENT_BUS.addListener(::onLevelTick)
         NeoForge.EVENT_BUS.addListener { _: ClientPlayerNetworkEvent.LoggingOut -> SpinSync.client = null }
     }
 
@@ -49,14 +43,6 @@ internal object ZeroGClient {
             skyAngle += 360f
             skyAnglePrev += 360f
         }
-    }
-
-    /** Items, TNT and falling blocks move on the client too, so they drift there as on the server. Mobs follow the server. */
-    private fun onLevelTick(event: LevelTickEvent.Post) {
-        val level = event.level as? ClientLevel ?: return
-        val environment = level.weightless ?: return
-        val spin = SpinSync.client?.takeIf { StationOrbit.forDimension(level.dimension()) != null }
-        level.entitiesForRendering().filter { drifts(it) && it !is LivingEntity }.forEach { drift(it, environment, spin) }
     }
 
     /**

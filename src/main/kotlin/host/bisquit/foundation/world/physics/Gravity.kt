@@ -3,6 +3,7 @@
 package host.bisquit.foundation.world.physics
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.gsmachine.areaGravity
 import host.bisquit.foundation.oxygen.OxygenAirBlock
 import host.bisquit.foundation.oxygen.OxygenBubbles
 import host.bisquit.foundation.oxygen.SealableBlocks
@@ -13,6 +14,8 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.entity.ai.attributes.AttributeInstance
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.animal.Chicken
@@ -27,6 +30,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent
 
 internal const val LIVING_GRAVITY = 0.08
 internal val GRAVITY_MODIFIER = Foundation.id("celestial_gravity")
+internal val AREA_GRAVITY_MODIFIER = Foundation.id("gravitation_module")
 
 /** Entities with their own propulsion ignore gravity outside celestial dimensions. */
 interface AntiGravity
@@ -79,8 +83,13 @@ internal fun livingGravityMultiplier(
     else -> 1.0 + (gravityMultiplier(environment, GravityKind.LIVING) - 1.0) * (100 - armorOverride.coerceIn(0, 100)) / 100
 }
 
-/** Vanilla player travel already preserves vertical motion during flight; the attribute also leaves no-gravity entities alone. */
-internal fun applyGravity(entity: LivingEntity, environment: Environment?, chickenHasAir: Boolean = false) {
+/**
+ * Sets the body's gravity multiplier and, when [area] is given, a gravity module's extra acceleration on top of it. A zero body
+ * multiplier is left off inside a module so the added acceleration is not multiplied away. Modifiers are written only on change,
+ * since every write resyncs the attribute to trackers. Vanilla player travel already preserves vertical motion during flight;
+ * the attribute also leaves no-gravity entities alone.
+ */
+internal fun applyGravity(entity: LivingEntity, environment: Environment?, chickenHasAir: Boolean = false, area: Double? = null) {
     val attribute = entity.getAttribute(Attributes.GRAVITY) ?: return
     val armorOverride = if (entity is Player && environment != null) entity.armorSlots.sumOf { stack ->
         val armor = stack.item as? GravityArmor ?: return@sumOf 0
@@ -92,14 +101,23 @@ internal fun applyGravity(entity: LivingEntity, environment: Environment?, chick
         chickenWithoutAir = entity is Chicken && !chickenHasAir,
         armorOverride = armorOverride,
     )
-    if (scale == 1.0) {
-        attribute.removeModifier(GRAVITY_MODIFIER)
-    } else if (attribute.getModifier(GRAVITY_MODIFIER)?.let {
-        it.amount() == scale - 1.0 && it.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-    } != true) {
-        attribute.addOrUpdateTransientModifier(
-            AttributeModifier(GRAVITY_MODIFIER, scale - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
-        )
+    val kept = if (area != null && scale == 0.0) 1.0 else scale
+    attribute.setModifier(GRAVITY_MODIFIER, if (kept == 1.0) null else kept - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+    attribute.setModifier(AREA_GRAVITY_MODIFIER, area?.let { acceleration ->
+        val others = attribute.modifiers.filter { it.id() != GRAVITY_MODIFIER && it.id() != AREA_GRAVITY_MODIFIER }
+        val added = attribute.baseValue + others.filter { it.operation() == AttributeModifier.Operation.ADD_VALUE }.sumOf { it.amount() }
+        val base = 1 + others.filter { it.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_BASE }.sumOf { it.amount() }
+        val total = others.filter { it.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL }.fold(1.0) { n, m -> n * (1 + m.amount()) }
+        val factor = base * total * kept
+        val sanitize = attribute.attribute.value()::sanitizeValue
+        if (factor == 0.0) null else (sanitize(added * base * total * scale) + acceleration - sanitize(added * factor)) / factor
+    }, AttributeModifier.Operation.ADD_VALUE)
+}
+
+private fun AttributeInstance.setModifier(id: ResourceLocation, amount: Double?, operation: AttributeModifier.Operation) {
+    if (amount == null) removeModifier(id)
+    else if (getModifier(id)?.let { it.amount() == amount && it.operation() == operation } != true) {
+        addOrUpdateTransientModifier(AttributeModifier(id, amount, operation))
     }
 }
 
@@ -119,7 +137,7 @@ internal object GravityEvents {
         if (entity.level().isClientSide) return
         val environment = entity.level().celestialBody?.value()?.environment
         val chickenHasAir = entity is Chicken && environment != null && chickenHasAir(entity)
-        applyGravity(entity, environment, chickenHasAir)
+        applyGravity(entity, environment, chickenHasAir, areaGravity(entity))
     }
 
     fun onFall(event: LivingFallEvent) {

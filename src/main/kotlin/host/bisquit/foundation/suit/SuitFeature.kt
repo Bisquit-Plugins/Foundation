@@ -70,12 +70,16 @@ object SuitFeature : Feature {
 
     fun tick(player: Player) {
         val state = runtime(player)
-        player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT)?.removeModifier(FLIGHT_PERMISSION)
-        if (player.abilities.flying && !player.mayFly()) {
-            player.abilities.flying = false
-            player.onUpdateAbilities()
+        val flight = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT)
+        if (player.abilities.flying) {
+            flight?.removeModifier(FLIGHT_PERMISSION.id())
+            if (!player.mayFly()) {
+                player.abilities.flying = false
+                player.onUpdateAbilities()
+            }
         }
-        player.getAttribute(Attributes.STEP_HEIGHT)?.removeModifier(Stepassist.MODIFIER)
+        state.stepAssist = false
+        state.flight = false
         var vision = false
         var jump = false
         for (slot in suitSlots) {
@@ -98,7 +102,9 @@ object SuitFeature : Feature {
         if (!vision && state.nightvision) Nightvision.tick(ModuleTick(player, ItemStack.EMPTY, state.input, state), false)
         if (!jump) state.jumpCharge = 0f
         val chest = player.getItemBySlot(EquipmentSlot.CHEST)
-        if (chest.item is JetpackItem) tickFlight(player, chest, state.input.jump)
+        if (chest.item is JetpackItem && tickFlight(player, chest, state.input.jump)) state.flight = true
+        flight?.toggle(FLIGHT_PERMISSION, state.flight)
+        player.getAttribute(Attributes.STEP_HEIGHT)?.toggle(Stepassist.MODIFIER, state.stepAssist)
         tickEmergencyTeleport(player)
     }
 

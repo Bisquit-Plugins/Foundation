@@ -34,12 +34,18 @@ class StationSpins private constructor(spins: Map<Int, StationSpin>) : SavedData
 
     private val spins = HashMap(spins)
 
+    /** Stations whose spin still changes each tick; settled ones are left alone until something drives them again. */
+    private val changing = spins.filterValues { !it.settled }.keys.toHashSet()
+
     operator fun get(station: Int) = spins[station]
 
     operator fun set(station: Int, spin: StationSpin) {
         spins[station] = spin
+        if (spin.settled) changing.remove(station) else changing.add(station)
         setDirty()
     }
+
+    fun changing(): List<Int> = if (changing.isEmpty()) emptyList() else changing.toList()
 
     override fun save(tag: CompoundTag, registries: HolderLookup.Provider): CompoundTag {
         tag.put("spins", CODEC.encodeStart(NbtOps.INSTANCE, spins.mapKeys { it.key.toString() }).getOrThrow())
@@ -68,13 +74,25 @@ internal fun stationAt(level: ServerLevel, x: Double, z: Double): StationRecord?
 
 /** Spinning stations up and down on the server, independently per station. */
 internal object ServerSpin {
-    /**
-     * After a thruster at [pos] is placed, turned or sees a neighbour change, measures
-     * the station again from where it was last measured. A thruster not joined to that structure counts only when the
-     * structure has no thrusters of its own; then the thruster's own structure becomes the station.
-     */
+    private val pending = WeakHashMap<ServerLevel, LinkedHashSet<BlockPos>>()
+
+    /** After a thruster at [pos] is placed, turned or sees a neighbour change; stations are measured once at the end of the tick. */
     fun refresh(level: ServerLevel, pos: BlockPos) {
-        val station = stationAt(level, pos.x + 0.5, pos.z + 0.5) ?: return
+        pending.getOrPut(level, ::LinkedHashSet).add(pos)
+    }
+
+    fun refreshPending(level: ServerLevel) {
+        val changed = pending.remove(level) ?: return
+        changed.groupBy { stationAt(level, it.x + 0.5, it.z + 0.5) }.forEach { (station, positions) ->
+            if (station != null) measure(level, station, positions)
+        }
+    }
+
+    /**
+     * Measures the station again from where it was last measured. A changed thruster not joined to that structure counts
+     * only when the structure has no thrusters of its own; then the thruster's own structure becomes the station.
+     */
+    private fun measure(level: ServerLevel, station: StationRecord, changed: List<BlockPos>) {
         val spins = StationSpins.of(level.server)
         val spin = spins[station.id] ?: StationSpin()
         val bounds = spin.structure?.bounds
@@ -84,13 +102,19 @@ internal object ServerSpin {
         val part = parts(level, station)
         val savedStart = spin.structure?.start
         if (savedStart != null && !level.hasChunkAt(savedStart)) return
-        val start = savedStart?.takeUnless { level.getBlockState(it).isAir } ?: pos
+        val start = savedStart?.takeUnless { level.getBlockState(it).isAir } ?: changed.first()
         var scan = scanStructure(start, station.center, part)
-        if (pos !in scan.visited) {
-            if (scan.structure.thrusters > 0) return
+        var moved = false
+        for (pos in changed) {
+            if (pos in scan.visited) {
+                moved = true
+                continue
+            }
+            if (scan.structure.thrusters > 0) continue
             scan = scanStructure(pos, station.center, part)
+            moved = true
         }
-        update(level, station, spin.drivenBy(scan.structure))
+        if (moved) update(level, station, spin.drivenBy(scan.structure))
     }
 
     /** The structure is not measured again. */
@@ -101,12 +125,16 @@ internal object ServerSpin {
         update(level, station, spin.drivenBy(structure.without(pos)))
     }
 
+    /** Steps the spin of every station in [level] that is still changing, before its entities move. */
     fun tick(level: ServerLevel) {
         val orbit = StationOrbit.forDimension(level.dimension()) ?: return
         val spins = StationSpins.of(level.server)
-        for (station in ServerStations.book(level.server).all) {
-            if (station.orbit != orbit) continue
-            spins[station.id]?.tick()?.let { update(level, station, it) }
+        val changing = spins.changing()
+        if (changing.isEmpty()) return
+        val book = ServerStations.book(level.server)
+        for (id in changing) {
+            val station = book[id]?.takeIf { it.orbit == orbit } ?: continue
+            spins[id]?.tick()?.let { update(level, station, it) }
         }
     }
 
@@ -184,7 +212,7 @@ object SpinSync {
 
     internal fun broadcast(level: ServerLevel, station: StationRecord, spin: SpinView) {
         val payload = SpinPayload(spin)
-        level.players().filter { StationGrid.indexAt(it.x, it.z) == station.index }.forEach { send(it, payload) }
+        for (player in level.players()) if (StationGrid.indexAt(player.x, player.z) == station.index) send(player, payload)
     }
 
     private fun send(player: ServerPlayer, payload: SpinPayload) {

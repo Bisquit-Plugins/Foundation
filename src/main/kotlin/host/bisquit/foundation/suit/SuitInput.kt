@@ -15,6 +15,8 @@ internal class SuitRuntime {
     var input = SuitInput()
     var jumpCharge = 0f
     var nightvision = false
+    var stepAssist = false
+    var flight = false
 }
 
 internal val suitSlots = listOf(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)

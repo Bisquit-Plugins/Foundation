@@ -43,10 +43,14 @@ class GsGasEffects<T : MachineBlockEntity> : BlockEntityRenderer<T> {
         if (!machine.visible) return
         val min = -machine.radius
         val max = machine.radius + 1
-        for (x in min..max) for (z in min..max) for (y in 0..max) {
-            if ((y == 0 || y == max) && (x == min || x == max || z == min || z == max) ||
-                (x == min || x == max) && (z == min || z == max)) {
-                world.addParticle(DustParticleOptions.REDSTONE, (pos.x + x).toDouble(), (pos.y + y).toDouble(), (pos.z + z).toDouble(), 0.0, 0.0, 0.0)
+        fun dust(x: Int, y: Int, z: Int) =
+            world.addParticle(DustParticleOptions.REDSTONE, (pos.x + x).toDouble(), (pos.y + y).toDouble(), (pos.z + z).toDouble(), 0.0, 0.0, 0.0)
+        for (y in 0..max) {
+            if (y == 0 || y == max) {
+                for (x in min..max) { dust(x, y, min); dust(x, y, max) }
+                for (z in min + 1 until max) { dust(min, y, z); dust(max, y, z) }
+            } else {
+                dust(min, y, min); dust(min, y, max); dust(max, y, min); dust(max, y, max)
             }
         }
     }

@@ -211,6 +211,9 @@ object ZeroGGameTests {
         val loaded = StationSpins.load(spins.save(CompoundTag(), registries), registries)
         helper.assertTrue(loaded[7] == spin, "Spin state must come back unchanged, got ${loaded[7]}")
         helper.assertTrue(loaded[8] == null, "Other stations must have no spin")
+        helper.assertTrue(loaded.changing() == listOf(7), "A loaded spin still heading for its target must keep ticking")
+        loaded[7] = spin.copy(omega = spin.target, firing = false)
+        helper.assertTrue(loaded.changing().isEmpty(), "A settled spin must stop ticking")
         helper.succeed()
     }
 

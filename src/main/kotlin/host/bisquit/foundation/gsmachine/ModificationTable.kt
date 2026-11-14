@@ -21,12 +21,14 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ArmorItem
+import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.alchemy.PotionContents
 import net.minecraft.world.item.alchemy.Potions
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 import net.neoforged.neoforge.registries.DeferredRegister
+import java.util.concurrent.ConcurrentHashMap
 
 object GsModification : MachineFamily() {
     val TABLE = blockEntity("modification_table", ::ModificationTableBlockEntity)
@@ -98,7 +100,10 @@ enum class SuitModule(val key: String, private val ingredient: String, private v
     }
 
     companion object {
-        fun forSuit(stack: ItemStack) = entries.filter { it.available(stack) }.sortedBy { it.key }
+        private val bySuit = ConcurrentHashMap<Item, List<SuitModule>>()
+
+        /** The modules an item accepts, by key; availability depends on the item alone. */
+        fun forSuit(stack: ItemStack): List<SuitModule> = bySuit.computeIfAbsent(stack.item) { entries.filter { it.available(stack) }.sortedBy { it.key } }
         fun sockets(stack: ItemStack) = if (stack.item !is ArmorItem ||
             BuiltInRegistries.ITEM.getKey(stack.item).path.startsWith("space_suit_light_")) 1 else 2
     }

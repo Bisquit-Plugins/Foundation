@@ -5,14 +5,13 @@ import host.bisquit.foundation.world.travel.Arrivals
 import host.bisquit.foundation.world.travel.Journeys
 import host.bisquit.foundation.world.travel.RocketCargo
 import net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket
-import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.border.WorldBorder
 import net.minecraft.world.level.portal.DimensionTransition
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
-import net.neoforged.neoforge.event.tick.LevelTickEvent
+import net.neoforged.neoforge.event.tick.EntityTickEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import java.util.UUID
 
@@ -39,11 +38,11 @@ internal object StationBounds {
     }
 
     /** Things other than players that fall below the station drop to the planet, checked once a second. */
-    fun onLevelTick(event: LevelTickEvent.Post) {
-        val level = event.level as? ServerLevel ?: return
-        val orbit = StationOrbit.forDimension(level.dimension()) ?: return
-        if (level.gameTime % 20 != 0L) return
-        level.allEntities.filter { it !is Player && !it.isPassenger && it.y < orbit.fallHeight }.forEach { dropToPlanet(it, orbit) }
+    fun onEntityTick(event: EntityTickEvent.Post) {
+        val entity = event.entity
+        if (entity.tickCount % 20 != 0 || entity is Player || entity.isRemoved || entity.level().isClientSide) return
+        val orbit = StationOrbit.forDimension(entity.level().dimension()) ?: return
+        if (entity.y < orbit.fallHeight) dropToPlanet(entity, orbit)
     }
 
     /** Vanilla resends the level's own border on these, so the station border must go out again. */

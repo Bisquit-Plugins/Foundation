@@ -32,7 +32,6 @@ object GsMachineFeature : Feature {
             families.forEach { it.registerCapabilities(event) }
         }
         modBus.addListener(MachineAction::register)
-        NeoForge.EVENT_BUS.addListener(AreaEffects::beforeEntityTick)
         NeoForge.EVENT_BUS.addListener(AreaEffects::entityTick)
         NeoForge.EVENT_BUS.addListener(AreaEffects::unload)
         if (FMLEnvironment.dist.isClient) GsMachineClient.register(modBus)
