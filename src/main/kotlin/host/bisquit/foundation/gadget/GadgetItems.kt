@@ -1,5 +1,6 @@
 package host.bisquit.foundation.gadget
 
+import com.mojang.serialization.Codec
 import host.bisquit.foundation.Foundation
 import net.minecraft.core.Direction
 import net.minecraft.core.Position
@@ -19,6 +20,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.ProjectileItem
 import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.item.UseAnim
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.ClipContext
@@ -27,6 +29,7 @@ import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.HitResult
 import net.neoforged.neoforge.common.Tags
+import kotlin.jvm.optionals.getOrNull
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -101,14 +104,14 @@ class MeteorChunkItem(properties: Properties, private val hot: Boolean) : Item(p
     /** A hot chunk cools [COOLING_TICKS] after it first ticks in an inventory, without touching the stack in between. */
     override fun inventoryTick(stack: ItemStack, level: Level, entity: Entity, slot: Int, selected: Boolean) {
         if (!hot || level.isClientSide) return
-        val coolsAt = stack.get(GadgetFeature.meteorCoolsAt)
+        val coolsAt = coolsAt(stack)
         if (coolsAt == null) {
-            stack.set(GadgetFeature.meteorCoolsAt, level.gameTime + COOLING_TICKS)
+            CustomData.update(DataComponents.CUSTOM_DATA, stack) { it.putLong(COOLS_AT, level.gameTime + COOLING_TICKS) }
             return
         }
         if (level.gameTime < coolsAt) return
         val cooled = stack.transmuteCopy(gadgetItem("meteor_chunk"))
-        cooled.remove(GadgetFeature.meteorCoolsAt)
+        CustomData.update(DataComponents.CUSTOM_DATA, cooled) { it.remove(COOLS_AT) }
         if (entity is Player) entity.inventory.setItem(slot, cooled)
         else {
             for (equipment in EquipmentSlot.entries) {
@@ -120,7 +123,7 @@ class MeteorChunkItem(properties: Properties, private val hot: Boolean) : Item(p
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
         if (!hot) return
         val now = context.level()?.gameTime
-        val remaining = stack.get(GadgetFeature.meteorCoolsAt)?.takeIf { now != null }?.let { (it - (now ?: 0)).coerceAtLeast(0) } ?: COOLING_TICKS
+        val remaining = coolsAt(stack)?.takeIf { now != null }?.let { (it - (now ?: 0)).coerceAtLeast(0) } ?: COOLING_TICKS
         val time = (remaining / 20f).roundToInt() / 2f
         tooltip += Component.translatable("tooltip.foundation.meteor_hot").append(" $time")
             .append(Component.translatable("tooltip.foundation.seconds"))
@@ -129,6 +132,11 @@ class MeteorChunkItem(properties: Properties, private val hot: Boolean) : Item(p
     companion object {
         /** The legacy 900-point burn timer lost half a point per inventory tick. */
         const val COOLING_TICKS = 1800L
+        private const val COOLS_AT = "MeteorCoolsAt"
+        private val COOLS_AT_CODEC = Codec.LONG.fieldOf(COOLS_AT)
+
+        /** The game time at which a hot chunk in an inventory turns cold, read without copying its custom data. */
+        fun coolsAt(stack: ItemStack): Long? = stack.get(DataComponents.CUSTOM_DATA)?.read(COOLS_AT_CODEC)?.result()?.getOrNull()
     }
 }
 
