@@ -1,6 +1,7 @@
 package host.bisquit.foundation.gadget
 
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
@@ -24,8 +25,9 @@ class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
     var facingAngle: Int
         get() = entityData.get(ANGLE)
         set(value) { entityData.set(ANGLE, value) }
+    private var decoded: FlagDesign? = null
     var design: FlagDesign
-        get() = FlagDesign.load(entityData.get(DESIGN))
+        get() = decoded ?: FlagDesign.load(entityData.get(DESIGN)).also { decoded = it }
         set(value) { entityData.set(DESIGN, value.save()) }
     var indestructible = false
 
@@ -34,6 +36,11 @@ class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
         builder.define(ANGLE, -1)
         builder.define(DAMAGE, 0f)
         builder.define(DESIGN, FlagDesign.DEFAULT.save())
+    }
+
+    override fun onSyncedDataUpdated(key: EntityDataAccessor<*>) {
+        super.onSyncedDataUpdated(key)
+        if (key == DESIGN) decoded = null
     }
 
     override fun tick() {

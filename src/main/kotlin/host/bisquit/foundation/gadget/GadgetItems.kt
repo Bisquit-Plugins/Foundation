@@ -20,7 +20,6 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.ProjectileItem
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.UseAnim
-import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
@@ -99,35 +98,37 @@ class MeteorChunkItem(properties: Properties, private val hot: Boolean) : Item(p
     override fun createDispenseConfig(): ProjectileItem.DispenseConfig =
         ProjectileItem.DispenseConfig.builder().power(1f).build()
 
+    /** A hot chunk cools [COOLING_TICKS] after it first ticks in an inventory, without touching the stack in between. */
     override fun inventoryTick(stack: ItemStack, level: Level, entity: Entity, slot: Int, selected: Boolean) {
         if (!hot || level.isClientSide) return
-        val data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag()
-        if (!data.contains(BURN_TIME)) {
-            CustomData.update(DataComponents.CUSTOM_DATA, stack) { it.putFloat(BURN_TIME, 45f * 20) }
-        } else if (data.getFloat(BURN_TIME) >= 0.5f) {
-            CustomData.update(DataComponents.CUSTOM_DATA, stack) { it.putFloat(BURN_TIME, data.getFloat(BURN_TIME) - 0.5f) }
-        } else {
-            val cooled = stack.transmuteCopy(gadgetItem("meteor_chunk"))
-            CustomData.update(DataComponents.CUSTOM_DATA, cooled) { it.remove(BURN_TIME) }
-            if (entity is Player) entity.inventory.setItem(slot, cooled)
-            else {
-                for (equipment in EquipmentSlot.entries) {
-                    if (entity is LivingEntity && entity.getItemBySlot(equipment) === stack) entity.setItemSlot(equipment, cooled)
-                }
+        val coolsAt = stack.get(GadgetFeature.meteorCoolsAt)
+        if (coolsAt == null) {
+            stack.set(GadgetFeature.meteorCoolsAt, level.gameTime + COOLING_TICKS)
+            return
+        }
+        if (level.gameTime < coolsAt) return
+        val cooled = stack.transmuteCopy(gadgetItem("meteor_chunk"))
+        cooled.remove(GadgetFeature.meteorCoolsAt)
+        if (entity is Player) entity.inventory.setItem(slot, cooled)
+        else {
+            for (equipment in EquipmentSlot.entries) {
+                if (entity is LivingEntity && entity.getItemBySlot(equipment) === stack) entity.setItemSlot(equipment, cooled)
             }
         }
     }
 
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
         if (!hot) return
-        val data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag()
-        val time = if (data.contains(BURN_TIME)) (data.getFloat(BURN_TIME) / 10f).roundToInt() / 2f else 45f
+        val now = context.level()?.gameTime
+        val remaining = stack.get(GadgetFeature.meteorCoolsAt)?.takeIf { now != null }?.let { (it - (now ?: 0)).coerceAtLeast(0) } ?: COOLING_TICKS
+        val time = (remaining / 20f).roundToInt() / 2f
         tooltip += Component.translatable("tooltip.foundation.meteor_hot").append(" $time")
             .append(Component.translatable("tooltip.foundation.seconds"))
     }
 
     companion object {
-        private const val BURN_TIME = "MeteorBurnTimeF"
+        /** The legacy 900-point burn timer lost half a point per inventory tick. */
+        const val COOLING_TICKS = 1800L
     }
 }
 

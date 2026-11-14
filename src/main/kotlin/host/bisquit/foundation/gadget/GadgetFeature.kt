@@ -6,7 +6,9 @@ import host.bisquit.foundation.core.datagen.ExtraTags
 import host.bisquit.foundation.gadget.client.GadgetClient
 import host.bisquit.foundation.gadget.test.GadgetGameTests
 import net.minecraft.core.dispenser.ProjectileDispenseBehavior
+import com.mojang.serialization.Codec
 import net.minecraft.core.registries.Registries
+import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.level.block.DispenserBlock
@@ -40,8 +42,16 @@ object GadgetFeature : Feature {
             .clientTrackingRange((150 + 15) / 16).updateInterval(3).build("foundation:small_asteroid")
     }
 
+    private val components = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Foundation.ID)
+
+    /** The game time at which a hot meteor chunk in an inventory turns cold. */
+    val meteorCoolsAt = components.registerComponentType<Long>("meteor_cools_at") {
+        it.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG)
+    }
+
     override fun register(modBus: IEventBus) {
         entities.register(modBus)
+        components.register(modBus)
         ExtraTags.item(Schematics.HANGABLE, *Schematics.items.keys.toTypedArray())
         NeoForge.EVENT_BUS.addListener(Schematics::onUse)
         NeoForge.EVENT_BUS.addListener(AsteroidSpawning::onTick)
