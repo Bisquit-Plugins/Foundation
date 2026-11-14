@@ -50,6 +50,10 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
         private set
     internal var mapPixels: IntArray? = null
     private var mapTick = Long.MIN_VALUE
+    private var mapSamples: MapSamples? = null
+    private var mapRow = DisplayMap.SIZE
+    private var telemetryUnit: TelemetryBlockEntity? = null
+    private var telemetrySearch = -TELEMETRY_SEARCH
     private var validateOnTick = true
     private var breaking = false
 
@@ -176,8 +180,7 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
             tile.distances[Edge.LEFT.ordinal] = x + left
             tile.distances[Edge.RIGHT.ordinal] = right - x
             tile.channel = channel
-            tile.mapPixels = null
-            tile.mapTick = Long.MIN_VALUE
+            tile.resetMap()
             tile.refreshConnections(false)
             tile.sync()
         }
@@ -186,9 +189,15 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
     private fun reset() {
         distances.fill(0)
         connected.fill(false)
+        resetMap()
+        sync()
+    }
+
+    private fun resetMap() {
         mapPixels = null
         mapTick = Long.MIN_VALUE
-        sync()
+        mapSamples = null
+        mapRow = DisplayMap.SIZE
     }
 
     fun breakScreen() {
@@ -216,28 +225,59 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
             }
         }
         if (!isCorner) return
-        if (channel == 1 && (mapPixels == null || world.gameTime - mapTick >= MAP_INTERVAL) &&
-            world.chunkSource.chunkMap.getPlayers(ChunkPos(blockPos), false).isNotEmpty()) {
+        if (channel == 1 && world.chunkSource.chunkMap.getPlayers(ChunkPos(blockPos), false).isNotEmpty()) tickMap(world)
+        if (channel == 4 && world.gameTime % 2L == 0L) tickTelemetry(world)
+    }
+
+    /**
+     * Resamples the map every [MAP_INTERVAL] ticks a few rows per tick (the first image faster), then sends the
+     * rectangle that changed.
+     */
+    private fun tickMap(world: ServerLevel) {
+        if (mapRow >= DisplayMap.SIZE) {
+            if (mapPixels != null && world.gameTime - mapTick < MAP_INTERVAL) return
             mapTick = world.gameTime
-            val pixels = DisplayMap.build(DisplayMap.sample(world, blockPos))
-            val changed = mapPixels?.contentEquals(pixels) != true
-            mapPixels = pixels
-            if (changed) DisplayNetwork.sendMap(this)
+            mapRow = 0
         }
-        if (channel == 4 && world.gameTime % 2L == 0L) {
-            val origin = corner.below(height - 1)
-            val unit = buildList {
-                for (x in ((origin.x - 32) shr 4)..((origin.x + 32) shr 4)) {
-                    for (z in ((origin.z - 32) shr 4)..((origin.z + 32) shr 4)) {
-                        world.chunkSource.getChunkNow(x, z)?.blockEntities?.values?.filterIsInstance<TelemetryBlockEntity>()?.let(::addAll)
-                    }
-                }
-            }.filter { it.blockPos.distSqr(origin) < 1025 }.minByOrNull { it.blockPos.distSqr(origin) }
-            val data = unit?.data ?: TelemetryData()
-            val image = unit?.linkedId?.takeIf { data.name.isNotEmpty() }
-                ?.let { id -> world.server.allLevels.firstNotNullOfOrNull { it.getEntity(id) } }?.let(TelemetryPortrait::of)
-            if (telemetry != data || portrait != image) { telemetry = data; portrait = image; sync() }
+        val samples = mapSamples ?: MapSamples(DisplayMap.SIZE, DisplayMap.SIZE).also { mapSamples = it }
+        val end = minOf(DisplayMap.SIZE, mapRow + if (mapPixels == null) FIRST_MAP_ROWS else MAP_ROWS)
+        DisplayMap.sampleRows(world, DisplayMap.origin(blockPos), samples, DisplayMap.SCALE, mapRow, end)
+        mapRow = end
+        if (mapRow < DisplayMap.SIZE) return
+        val pixels = DisplayMap.build(samples)
+        val previous = mapPixels
+        mapPixels = pixels
+        val region = if (previous == null) DisplayMap.FULL else DisplayMap.changed(previous, pixels) ?: return
+        DisplayNetwork.sendMap(this, region = region)
+    }
+
+    /** Follows the nearest telemetry unit within 32 blocks, looking for a nearer or replacement unit once every [TELEMETRY_SEARCH] ticks. */
+    private fun tickTelemetry(world: ServerLevel) {
+        val origin = corner.below(height - 1)
+        val previous = telemetryUnit
+        val cached = previous?.takeIf { !it.isRemoved && it.level === world && it.blockPos.distSqr(origin) < 1025 }
+        if (cached == null && previous != null || world.gameTime - telemetrySearch >= TELEMETRY_SEARCH) {
+            telemetrySearch = world.gameTime
+            telemetryUnit = nearestTelemetry(world, origin)
         }
+        val unit = telemetryUnit
+        val data = unit?.data ?: TelemetryData()
+        val image = unit?.linkedId?.takeIf { data.name.isNotEmpty() }
+            ?.let { id -> world.server.allLevels.firstNotNullOfOrNull { it.getEntity(id) } }?.let(TelemetryPortrait::of)
+        if (telemetry != data || portrait != image) { telemetry = data; portrait = image; sync() }
+    }
+
+    private fun nearestTelemetry(world: ServerLevel, origin: BlockPos): TelemetryBlockEntity? {
+        var nearest: TelemetryBlockEntity? = null
+        var distance = 1025.0
+        for (x in ((origin.x - 32) shr 4)..((origin.x + 32) shr 4)) for (z in ((origin.z - 32) shr 4)..((origin.z + 32) shr 4)) {
+            for (entity in world.chunkSource.getChunkNow(x, z)?.blockEntities?.values ?: continue) {
+                if (entity !is TelemetryBlockEntity) continue
+                val next = entity.blockPos.distSqr(origin)
+                if (next < distance) { nearest = entity; distance = next }
+            }
+        }
+        return nearest
     }
 
     private fun members() = buildList { for (x in 0 until width) for (y in 0 until height) add(corner.relative(Edge.RIGHT.direction(facing), x).below(y)) }
@@ -294,5 +334,8 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
         const val MAX_SIZE = 9
         const val CHANNELS = 5
         const val MAP_INTERVAL = 99L
+        private const val MAP_ROWS = 4
+        private const val FIRST_MAP_ROWS = 32
+        private const val TELEMETRY_SEARCH = 40L
     }
 }

@@ -7,8 +7,8 @@ import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.display.DisplayBlock
 import host.bisquit.foundation.display.DisplayBlockEntity
 import host.bisquit.foundation.display.DisplayMap
-import host.bisquit.foundation.display.MapSample
-import host.bisquit.foundation.display.MapSnapshot
+import host.bisquit.foundation.display.MapRegion
+import host.bisquit.foundation.display.MapSamples
 import host.bisquit.foundation.display.TelemetryText
 import host.bisquit.foundation.utility.TelemetryBlockEntity
 import host.bisquit.foundation.utility.TelemetryData
@@ -152,19 +152,29 @@ object DisplayGameTests {
         helper.setBlock(origin.east(), Blocks.BLUE_CONCRETE)
         helper.setBlock(origin.south(), Blocks.SNOW_BLOCK)
         helper.setBlock(origin.south().east().above(2), Blocks.GRASS_BLOCK)
-        val snapshot = DisplayMap.sampleArea(helper.level, helper.absolutePos(origin), 2, 2, 1)
+        val samples = MapSamples(2, 2)
+        DisplayMap.sampleRows(helper.level, helper.absolutePos(origin), samples, 1, 0, 2)
         val blocks = listOf(Blocks.RED_CONCRETE, Blocks.BLUE_CONCRETE, Blocks.SNOW_BLOCK, Blocks.GRASS_BLOCK)
         val positions = listOf(origin, origin.east(), origin.south(), origin.south().east().above(2))
-        snapshot.samples.forEachIndexed { index, sample ->
-            val pos = helper.absolutePos(positions[index])
-            helper.assertTrue(sample.color == blocks[index].defaultBlockState().getMapColor(helper.level, pos).col && sample.height == pos.y,
+        positions.forEachIndexed { index, position ->
+            val pos = helper.absolutePos(position)
+            helper.assertTrue(samples.colors[index] == blocks[index].defaultBlockState().getMapColor(helper.level, pos).col && samples.heights[index] == pos.y,
                 "map pixels must use the top block's color and height")
         }
-        val colors = DisplayMap.build(MapSnapshot(2, 2, listOf(MapSample(0x804020, 68), MapSample(0x804020, 162), MapSample(0x804020, 21), MapSample(0, 68))))
+        val tinted = MapSamples(2, 2)
+        intArrayOf(0x804020, 0x804020, 0x804020, 0).copyInto(tinted.colors)
+        intArrayOf(68, 162, 21, 68).copyInto(tinted.heights)
+        val colors = DisplayMap.build(tinted)
         helper.assertTrue(colors.contentEquals(intArrayOf(0xFF804020.toInt(), 0xFFFF8040.toInt(), 0xFF804020.toInt(), 0xFF000000.toInt())),
             "Height tint must use the legacy multiplier only above sea level")
         val pixels = IntArray(DisplayMap.SIZE * DisplayMap.SIZE) { colors[it % 4] }
-        helper.assertTrue(DisplayMap.decode(DisplayMap.encode(pixels)).contentEquals(pixels), "map RGB transport must preserve every color")
+        val changed = pixels.copyOf().also { it[5 + 7 * DisplayMap.SIZE] = 0xFF123456.toInt(); it[9 + 3 * DisplayMap.SIZE] = 0xFF654321.toInt() }
+        val region = DisplayMap.changed(pixels, changed)
+        helper.assertTrue(region == MapRegion(5, 3, 5, 5) && DisplayMap.changed(pixels, pixels.copyOf()) == null,
+            "A map update must cover exactly the changed pixels")
+        val received = pixels.copyOf()
+        DisplayMap.decode(DisplayMap.encode(changed, requireNotNull(region)), region) { x, y, color -> received[x + y * DisplayMap.SIZE] = color }
+        helper.assertTrue(received.contentEquals(changed), "Applying a map update must reproduce the new image")
         helper.succeed()
     }
 
