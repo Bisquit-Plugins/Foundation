@@ -25,7 +25,6 @@ internal class AstroWolfGearModel(private val root: ModelPart) : HierarchicalMod
         helmet.xRot = pitch * Mth.DEG_TO_RAD
         helmet.yRot = yaw * Mth.DEG_TO_RAD
         helmet.zRot = entity.getHeadRollAngle(0f) + entity.getBodyRollAngle(0f, 0f)
-        for (name in TUBES) root.getChild(name).visible = !entity.mask.isEmpty
         val tank = root.getChild("tank")
         tank.visible = !entity.tank.isEmpty
         tank.xRot = if (entity.isInSittingPose) 14.95f else 0f
@@ -35,9 +34,9 @@ internal class AstroWolfGearModel(private val root: ModelPart) : HierarchicalMod
         tank.z = if (entity.isInSittingPose) 4f else 6.4f
         TUBES.forEachIndexed { index, name ->
             val tube = root.getChild(name)
+            tube.visible = !entity.mask.isEmpty
             val base = when (index) { 0 -> 9f; 1 -> 9.3f; 2 -> 10.1f; else -> 9f }
-            val offsets = listOf(0f, 2.88f, 3.52f, 0.8f, 1.28f, 1.6f, 2.08f, 2.4f)
-            tube.y = base + if (entity.isInSittingPose) offsets[index] else 0f
+            tube.y = base + if (entity.isInSittingPose) SITTING_TUBE_OFFSETS[index] else 0f
             tube.z = when (index) { 0 -> -6f; 1 -> if (entity.isInSittingPose) -0.02f else -0.5f; 2 -> 0.5f; else -> index - 8f }
         }
         root.y = if (entity.isBaby) 12f else 0f
@@ -48,6 +47,7 @@ internal class AstroWolfGearModel(private val root: ModelPart) : HierarchicalMod
 
     companion object {
         private val TUBES = listOf("tube1", "tube2", "tube3", "tube1_1", "tube1_2", "tube1_3", "tube1_4", "tube1_5")
+        private val SITTING_TUBE_OFFSETS = floatArrayOf(0f, 2.88f, 3.52f, 0.8f, 1.28f, 1.6f, 2.08f, 2.4f)
         fun layer(): LayerDefinition {
             val mesh = MeshDefinition()
             mesh.root.addOrReplaceChild("helmet", CubeListBuilder.create().texOffs(51, 0)

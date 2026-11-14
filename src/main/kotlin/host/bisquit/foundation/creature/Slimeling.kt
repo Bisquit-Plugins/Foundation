@@ -41,7 +41,6 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
         set(value) {
             entityData.set(GROWTH, value.coerceIn(0, MAX_GROWTH))
             updateAttributes()
-            refreshDimensions()
         }
     var color: Int
         get() = entityData.get(COLOR)
@@ -117,7 +116,9 @@ class Slimeling(type: EntityType<out Slimeling>, level: Level) : TamableAnimal(t
     }
 
     override fun applyTamingSideEffects() = updateAttributes()
-    override fun getOwner(): LivingEntity? = super.getOwner() ?: level().players().firstOrNull { it.name.string == ownerName }
+    override fun getOwner(): LivingEntity? = super.getOwner() ?: ownerName.takeIf { it.isNotEmpty() }?.let { name ->
+        level().players().firstOrNull { it.name.string == name }
+    }
     override fun isOwnedBy(entity: LivingEntity) = ownerUUID == entity.uuid || owner === entity
     override fun canDrownInFluidType(type: FluidType) = false
     override fun isFood(stack: ItemStack) = false

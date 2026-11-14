@@ -2,12 +2,14 @@ package host.bisquit.foundation.player.client
 
 import host.bisquit.foundation.player.GearPayload
 import host.bisquit.foundation.player.GearSlot
+import host.bisquit.foundation.player.client.render.GearLook
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import java.util.UUID
 
 /** An equipment snapshot for renderers. Returned stacks can be changed without modifying the cache. */
 class EquippedGear internal constructor(private val stacks: List<ItemStack>) {
+    internal val look = GearLook(stacks)
     operator fun get(slot: GearSlot): ItemStack = stacks[slot.ordinal].copy()
 }
 

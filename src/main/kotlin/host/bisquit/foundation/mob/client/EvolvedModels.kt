@@ -13,10 +13,11 @@ private val endermanGear = listOf("tank1", "tank2") + (1..14).map { "tube$it" }
 
 internal open class OxygenHumanoidModel<T : Mob>(root: ModelPart, extra: List<String>) : HumanoidModel<T>(root) {
     private val mask = root.getChild("oxygenMask")
-    private val gear = extra.map(root::getChild)
+    private val headParts = listOf(head, mask)
+    private val bodyParts = super.bodyParts() + extra.map(root::getChild)
 
-    override fun headParts() = listOf(head, mask)
-    override fun bodyParts() = super.bodyParts() + gear
+    override fun headParts() = headParts
+    override fun bodyParts() = bodyParts
 
     override fun setupAnim(entity: T, swing: Float, amount: Float, age: Float, yaw: Float, pitch: Float) {
         super.setupAnim(entity, swing, amount, age, yaw, pitch)
@@ -76,7 +77,8 @@ internal class EvolvedCreeperModel(root: ModelPart) : AgeableListModel<EvolvedCr
     private val mask = root.getChild("oxygenMask")
     private val legs = (1..4).map { root.getChild("leg$it") }
     private val body = listOf(root.getChild("body")) + legs + (humanoidGear + "tubeLeft8").map(root::getChild)
-    override fun headParts() = listOf(head, mask)
+    private val headParts = listOf(head, mask)
+    override fun headParts() = headParts
     override fun bodyParts() = body
 
     override fun setupAnim(entity: EvolvedCreeper, swing: Float, amount: Float, age: Float, yaw: Float, pitch: Float) {
@@ -94,6 +96,8 @@ internal class EvolvedSpiderModel(private val root: ModelPart) : HierarchicalMod
     private val head = root.getChild("head")
     private val mask = root.getChild("oxygenMask")
     private val legs = (1..8).map { root.getChild("leg$it") }
+    private val baseYaw = floatArrayOf(Mth.PI / 4, Mth.PI / 8, -Mth.PI / 8, -Mth.PI / 4)
+    private val phases = floatArrayOf(0f, Mth.PI, Mth.HALF_PI, 3f * Mth.HALF_PI)
     override fun root() = root
 
     override fun setupAnim(entity: EvolvedSpider, swing: Float, amount: Float, age: Float, yaw: Float, pitch: Float) {
@@ -101,8 +105,6 @@ internal class EvolvedSpiderModel(private val root: ModelPart) : HierarchicalMod
         head.xRot = pitch * Mth.DEG_TO_RAD
         mask.xRot = head.xRot
         mask.yRot = head.yRot
-        val baseYaw = floatArrayOf(Mth.PI / 4, Mth.PI / 8, -Mth.PI / 8, -Mth.PI / 4)
-        val phases = floatArrayOf(0f, Mth.PI, Mth.HALF_PI, 3f * Mth.HALF_PI)
         for (pair in 0..3) {
             val left = legs[pair * 2]
             val right = legs[pair * 2 + 1]
@@ -137,17 +139,18 @@ internal class JuicerModel(private val root: ModelPart) : HierarchicalModel<Juic
     private val tail0 = root.getChild("tail0")
     private val tail1 = tail0.getChild("tail1")
     private val stinger = tail1.getChild("stinger")
+    private val legTips = (left + right).zip(leftTips + rightTips)
+    private val offsets = floatArrayOf(0.5f, 0.05f, -0.1f, -0.5f)
     override fun root() = root
 
     override fun setupAnim(entity: Juicer, swing: Float, amount: Float, age: Float, yaw: Float, pitch: Float) {
-        val offsets = floatArrayOf(0.5f, 0.05f, -0.1f, -0.5f)
         left.forEachIndexed { index, part ->
             part.yRot = Mth.cos(swing - index) * 0.2f + offsets[index]
             part.zRot = -Mth.PI / 3f
             leftTips[index].yRot = Mth.cos(swing - index) * 0.5f + offsets[index]
             leftTips[index].zRot = 2f * Mth.PI / 3f
         }
-        (left + right).zip(leftTips + rightTips).forEach { (parent, child) ->
+        legTips.forEach { (parent, child) ->
             child.x = 3f * (if (parent.x < 0f) -1f else 1f) * (Mth.sin(parent.xRot) + Mth.cos(parent.yRot))
             child.y = 0f
             child.z = 0f

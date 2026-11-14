@@ -104,13 +104,14 @@ data class RaceTeam(
 /** Overworld-owned teams. Mutations replace immutable snapshots so packets and callers cannot change saved state. */
 class RaceData : SavedData() {
     private val teams = linkedMapOf<Int, RaceTeam>()
+    private val memberTeams = hashMapOf<UUID, Int>()
     private val invitations = mutableMapOf<UUID, Int>()
     private var nextId = 1
     private val welcomed = mutableSetOf<UUID>()
     val all get() = teams.values.toList()
 
     fun team(id: Int) = teams[id]
-    fun teamOf(player: UUID) = teams.values.firstOrNull { player in it.members }
+    fun teamOf(player: UUID) = memberTeams[player]?.let(teams::get)
     fun invitation(player: UUID) = invitations[player]?.takeIf { it in teams }
 
     fun hasSeenWelcome(player: UUID) = player in welcomed
@@ -134,7 +135,7 @@ class RaceData : SavedData() {
     fun create(owner: UUID, playerName: String, name: String, color: RaceColor, flag: FlagDesign): RaceTeam? {
         if (teamOf(owner) != null || !RaceTeam.validName(name) || !color.valid || !RaceTeam.validDesign(flag)) return null
         val team = RaceTeam(nextId++, name, color, flag.copy(colors = flag.colors.toList()), owner, mapOf(owner to playerName))
-        teams[team.id] = team
+        store(team)
         setDirty()
         return team
     }
@@ -170,7 +171,7 @@ class RaceData : SavedData() {
         val team = teams[id] ?: return false
         if (invitation(player) != id || player in team.members) return false
         detach(player)
-        teams[id] = team.copy(members = team.members + (player to name))
+        store(team.copy(members = team.members + (player to name)))
         invitations.remove(player)
         setDirty()
         return true
@@ -196,6 +197,7 @@ class RaceData : SavedData() {
     private fun detach(player: UUID) {
         val team = teamOf(player) ?: return
         val members = team.members - player
+        memberTeams.remove(player)
         if (members.isEmpty()) {
             teams.remove(team.id)
             invitations.entries.removeIf { it.value == team.id }
@@ -206,9 +208,16 @@ class RaceData : SavedData() {
         setDirty()
     }
 
-    fun tick(online: Set<UUID>) {
-        for (team in all) if (team.members.keys.any { it in online }) {
-            teams[team.id] = team.copy(ticks = team.ticks + 1)
+    /** Puts a team whose membership may have grown; members only leave through [detach]. */
+    private fun store(team: RaceTeam) {
+        teams[team.id] = team
+        team.members.keys.forEach { memberTeams[it] = team.id }
+    }
+
+    /** Advances every team with an online member by one tick. */
+    fun tick(online: Collection<UUID>) {
+        online.mapNotNullTo(hashSetOf()) { memberTeams[it] }.forEach { id ->
+            teams[id]?.let { teams[id] = it.copy(ticks = it.ticks + 1) }
             setDirty()
         }
     }
@@ -240,7 +249,7 @@ class RaceData : SavedData() {
             for (index in 0 until list.size) {
                 val team = RaceTeam.load(list.getCompound(index)) ?: continue
                 if (team.members.isEmpty() || team.members.keys.any { teamOf(it) != null }) continue
-                teams[team.id] = team
+                store(team)
             }
             nextId = maxOf(tag.getInt("NextId"), (teams.keys.maxOrNull() ?: 0) + 1)
             val invites = tag.getList("Invitations", Tag.TAG_COMPOUND.toInt())

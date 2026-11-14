@@ -34,10 +34,10 @@ class Sludgeling(type: EntityType<out Sludgeling>, level: Level) : Monster(type,
     override fun registerGoals() {
         goalSelector.addGoal(1, MeleeAttackGoal(this, 0.25, true))
         goalSelector.addGoal(4, MeleeAttackGoal(this, 1.0, false))
-        targetSelector.addGoal(1, NearestAttackableTargetGoal(this, Player::class.java, 0, false, true, null))
-        listOf(EvolvedZombie::class.java, EvolvedSkeleton::class.java, EvolvedSpider::class.java, EvolvedCreeper::class.java).forEach {
-            targetSelector.addGoal(2, NearestAttackableTargetGoal(this, it, 0, false, true, null))
-        }
+        targetSelector.addGoal(1, NearestAttackableTargetGoal(this, Player::class.java, 10, false, true, null))
+        targetSelector.addGoal(2, NearestAttackableTargetGoal(this, LivingEntity::class.java, 10, false, true) {
+            it is EvolvedZombie || it is EvolvedSkeleton || it is EvolvedSpider || it is EvolvedCreeper
+        })
         targetSelector.addGoal(3, NearestAttackableTargetGoal(this, LivingEntity::class.java, 200, false, true) {
             BuiltInRegistries.ENTITY_TYPE.getKey(it.type) == Foundation.id("slimeling")
         })
@@ -106,7 +106,7 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
         if (hanging) setOnGround(true)
         super.aiStep()
         if (!level().isClientSide && jumpTarget == null) {
-            if (jumpCooldown > 0) jumpCooldown-- else findJumpTarget()
+            if (jumpCooldown > 0) jumpCooldown-- else if (!findJumpTarget()) jumpCooldown = 20
         }
         if (hanging) deltaMovement = deltaMovement.multiply(1.0, 0.0, 1.0)
     }
@@ -121,15 +121,15 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
         return id == Foundation.id("venus_dungeon_bricks_1") || id == Foundation.id("venus_dungeon_bricks_2")
     }
 
-    private fun findJumpTarget() {
+    private fun findJumpTarget(): Boolean {
         val support = BlockPos.containing(x, y + if (hanging) 1.0 else -0.5, z)
-        if (!isDungeonBrick(support)) return
+        if (!isDungeonBrick(support)) return false
         val hit = level().clip(ClipContext(position(), position().add(0.0, if (hanging) -10.0 else 10.0, 0.0), ClipContext.Block.COLLIDER,
             ClipContext.Fluid.NONE, this))
-        if (hit.type == HitResult.Type.BLOCK && isDungeonBrick(hit.blockPos)) {
-            jumpTarget = if (hanging) hit.blockPos else hit.blockPos.below()
-            falling = true
-        }
+        if (hit.type != HitResult.Type.BLOCK || !isDungeonBrick(hit.blockPos)) return false
+        jumpTarget = if (hanging) hit.blockPos else hit.blockPos.below()
+        falling = true
+        return true
     }
 
     override fun tick() {

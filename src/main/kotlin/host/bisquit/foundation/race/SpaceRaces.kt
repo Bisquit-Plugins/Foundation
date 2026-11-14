@@ -40,7 +40,7 @@ object SpaceRaces {
         val data = data(player.serverLevel())
         data.personal(player.uuid, player.gameProfile.name)
         data.renameMember(player.uuid, player.gameProfile.name)
-        sync(player.server, only = player)
+        sync(player)
         data.teamOf(player.uuid)?.let { syncTeam(it) }
         applySchematics(player)
         arrival(player)
@@ -50,6 +50,10 @@ object SpaceRaces {
         val player = event.entity as? ServerPlayer ?: return
         val body = player.registryAccess().celestialBodies.forDimension(event.to) ?: return
         recordArrival(player, body.key().location())
+    }
+
+    internal fun respawned(event: PlayerEvent.PlayerRespawnEvent) {
+        (event.entity as? ServerPlayer)?.let(::arrival)
     }
 
     internal fun arrival(player: ServerPlayer) {
@@ -66,8 +70,7 @@ object SpaceRaces {
     internal fun tick(event: ServerTickEvent.Post) {
         val data = data(event.server.overworld())
         val players = event.server.playerList.players
-        players.forEach(::arrival)
-        data.tick(players.map { it.uuid }.toSet())
+        data.tick(players.map { it.uuid })
         if (AdminConfig.enableSpaceRaceManagerPopup.get()) for (player in players) {
             if (player.tickCount >= 25 && !data.hasSeenWelcome(player.uuid)) {
                 if (data.teamOf(player.uuid)?.name == RaceTeam.DEFAULT_NAME) status(player, RaceStatusPayload.EDITOR)
@@ -119,23 +122,39 @@ object SpaceRaces {
         team?.members?.keys?.mapNotNull(server.playerList::getPlayer)?.forEach { it.sendSystemMessage(Component.translatable(key, name)) }
     }
 
-    internal fun sync(server: MinecraftServer, previous: List<RaceTeam> = emptyList(), only: ServerPlayer? = null) {
-        val data = data(server.overworld())
-        val teams = data.all
-        for (player in only?.let(::listOf) ?: server.playerList.players) {
-            for (old in previous) if (data.team(old.id) == null) PacketDistributor.sendToPlayer(player, RemoveRaceSyncPayload(old.id))
-            for (team in teams) PacketDistributor.sendToPlayer(player, RaceTeamPayload(team.save()))
-            status(player)
+    /** Sends every team and the player's status, for a client that may hold none or stale teams. */
+    internal fun sync(player: ServerPlayer) {
+        data(player.serverLevel()).all.forEach { PacketDistributor.sendToPlayer(player, RaceTeamPayload(it.save())) }
+        status(player)
+    }
+
+    /** Sends the player's own team, whose timer advances without broadcasts, and their status. */
+    internal fun refresh(player: ServerPlayer) {
+        data(player.serverLevel()).teamOf(player.uuid)?.let { PacketDistributor.sendToPlayer(player, RaceTeamPayload(it.save())) }
+        status(player)
+    }
+
+    /** Snapshot taken before a mutation; [publish] then broadcasts only the teams it changed and the statuses of the players it moved. */
+    internal class Change(private val server: MinecraftServer) {
+        private val data = data(server.overworld())
+        private val teams = data.all.associateBy { it.id }
+        private val statuses = server.playerList.players.associate { it.uuid to statusOf(it) }
+
+        fun publish() {
+            teams.keys.filter { data.team(it) == null }.forEach { PacketDistributor.sendToAllPlayers(RemoveRaceSyncPayload(it)) }
+            data.all.filter { teams[it.id] !== it }.forEach(::syncTeam)
+            server.playerList.players.forEach { if (statuses[it.uuid] != statusOf(it)) status(it) }
         }
     }
 
     /** Sends one team to every player, after a change that touched only that team. */
     private fun syncTeam(team: RaceTeam) = PacketDistributor.sendToAllPlayers(RaceTeamPayload(team.save()))
 
-    internal fun status(player: ServerPlayer, open: Int = RaceStatusPayload.NONE) {
-        val data = data(player.serverLevel())
-        PacketDistributor.sendToPlayer(player, RaceStatusPayload(data.teamOf(player.uuid)?.id ?: 0, data.invitation(player.uuid) ?: 0, open))
+    private fun statusOf(player: ServerPlayer, open: Int = RaceStatusPayload.NONE) = data(player.serverLevel()).let {
+        RaceStatusPayload(it.teamOf(player.uuid)?.id ?: 0, it.invitation(player.uuid) ?: 0, open)
     }
+
+    internal fun status(player: ServerPlayer, open: Int = RaceStatusPayload.NONE) = PacketDistributor.sendToPlayer(player, statusOf(player, open))
 
     internal fun teamTitle(team: RaceTeam): Component =
         if (team.name == RaceTeam.DEFAULT_NAME) Component.translatable(team.name) else Component.literal(team.name)

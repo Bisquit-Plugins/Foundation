@@ -174,14 +174,21 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
     /** Draws [image] blended as 1.12 did; it leaves the default blend function set. */
     fun image(pose: PoseStack, state: SkyState, image: SkyImage, alpha: Float = image.alpha * state.light(image.light)) {
         if (image.clearWeatherOnly && state.raining) return
-        pose.pushPose()
-        transform(pose, state, image)
         val titan = image.light == ImageLight.TITAN
         val drawn = if (titan) image.alpha else alpha
-        if (image.blend == Blend.ADDITIVE) RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA,
-            GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO)
-        if (image.blend != Blend.OPAQUE || drawn >= .1f) SkyGeometry.image(pose.last().pose(), image.texture, image.size,
-            if (image.blend == Blend.OPAQUE) 1f else drawn, if (titan) state.light(image.light) else image.tint)
+        val visible = image.size != 0f && if (image.blend == Blend.OPAQUE) drawn >= .1f else drawn > 0f
+        if (!visible && image.shadow <= 0f && image.atmosphere == null) {
+            RenderSystem.defaultBlendFunc()
+            return
+        }
+        pose.pushPose()
+        transform(pose, state, image)
+        if (visible) {
+            if (image.blend == Blend.ADDITIVE) RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA,
+                GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO)
+            SkyGeometry.image(pose.last().pose(), image.texture, image.size,
+                if (image.blend == Blend.OPAQUE) 1f else drawn, if (titan) state.light(image.light) else image.tint)
+        }
         RenderSystem.defaultBlendFunc()
         if (image.shadow > 0f) {
             SkyGeometry.rectangle(pose.last().pose(), -image.size, -image.size, image.size, image.size, -100f, SkyColor(0f, 0f, 0f), image.shadow)

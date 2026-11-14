@@ -41,7 +41,7 @@ internal class LayerOxygenMask(renderer: PlayerRenderer, models: EntityModelSet)
     private val mask = models.bakeLayer(GearModels.MASK).getChild("mask")
 
     override fun draw(pose: PoseStack, buffers: MultiBufferSource, light: Int, player: AbstractClientPlayer, partialTick: Float) {
-        val texture = gearTexture(GearSlot.MASK, gearOf(player)[GearSlot.MASK]) ?: return
+        val texture = gearOf(player).look.mask ?: return
         pose.pushPose()
         parentModel.head.translateAndRotate(pose)
         pose.scale(0.525f, 0.525f, 0.525f)
@@ -54,7 +54,7 @@ internal class LayerOxygenGear(renderer: PlayerRenderer, models: EntityModelSet)
     private val tubes = models.bakeLayer(GearModels.TUBES)
 
     override fun draw(pose: PoseStack, buffers: MultiBufferSource, light: Int, player: AbstractClientPlayer, partialTick: Float) {
-        val texture = gearTexture(GearSlot.GEAR, gearOf(player)[GearSlot.GEAR]) ?: return
+        val texture = gearOf(player).look.gear ?: return
         if (parentModel.crouching) return
         val buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture))
         for (side in 0..1) for (i in 0..6) {
@@ -76,10 +76,8 @@ internal abstract class TankLayer(renderer: PlayerRenderer, models: EntityModelS
     private val tanks = models.bakeLayer(if (galaxy) GearModels.GALAXY_TANKS else GearModels.TANKS)
 
     override fun draw(pose: PoseStack, buffers: MultiBufferSource, light: Int, player: AbstractClientPlayer, partialTick: Float) {
-        val gear = gearOf(player)
-        for ((side, slot) in listOf(GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK).withIndex()) {
-            val appearance = tankAppearance(gear[slot]) ?: continue
-            if (appearance.galaxySpace != galaxy) continue
+        gearOf(player).look.tanks.forEachIndexed { side, appearance ->
+            if (appearance == null || appearance.galaxySpace != galaxy) return@forEachIndexed
             val tank = tanks.getChild("tank_${side}_${appearance.textureU}")
             tank.copyFrom(parentModel.body)
             tank.y = if (parentModel.crouching) 2f else 0.5f
@@ -104,16 +102,16 @@ internal class LayerOxygenParachute(renderer: PlayerRenderer, models: EntityMode
 
     override fun draw(pose: PoseStack, buffers: MultiBufferSource, light: Int, player: AbstractClientPlayer, partialTick: Float) {
         if (!isParachuteDeployed(player)) return
-        val texture = parachuteTexture(gearOf(player)[GearSlot.PARACHUTE]) ?: return
+        val texture = gearOf(player).look.parachute ?: return
         parachute.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), light, OverlayTexture.NO_OVERLAY)
     }
 }
 
 internal class LayerFrequencyModule(renderer: PlayerRenderer) : GearLayer(renderer) {
     override fun draw(pose: PoseStack, buffers: MultiBufferSource, light: Int, player: AbstractClientPlayer, partialTick: Float) {
-        val gear = gearOf(player)
-        if (gearTexture(GearSlot.FREQUENCY_MODULE, gear[GearSlot.FREQUENCY_MODULE]) == null) return
-        val mask = gearTexture(GearSlot.MASK, gear[GearSlot.MASK]) != null
+        val look = gearOf(player).look
+        if (!look.frequencyModule) return
+        val mask = look.mask != null
         pose.pushPose()
         pose.mulPose(Quaternionf().rotationX(Math.PI.toFloat()))
         pose.mulPose(Quaternionf().rotationY(-parentModel.head.yRot))
@@ -135,10 +133,8 @@ internal class LayerThermalPadding(renderer: PlayerRenderer, models: EntityModel
     private val helmet = HumanoidModel<AbstractClientPlayer>(models.bakeLayer(GearModels.PADDING_HEAD))
 
     override fun draw(pose: PoseStack, buffers: MultiBufferSource, light: Int, player: AbstractClientPlayer, partialTick: Float) {
-        val gear = gearOf(player)
-        for (slot in thermalSlots) {
-            val texture = thermalTexture(gear[slot]) ?: continue
-            if (texture.path.startsWith("textures/model/armor/") != galaxy) continue
+        for ((slot, texture, galaxySpace) in gearOf(player).look.thermal) {
+            if (galaxySpace != galaxy) continue
             val model = if (slot == GearSlot.THERMAL_HELMET) helmet else padding
             parentModel.copyPropertiesTo(model)
             model.setAllVisible(false)
@@ -161,27 +157,35 @@ internal class LayerThermalPadding(renderer: PlayerRenderer, models: EntityModel
     }
 }
 
-internal val thermalSlots = listOf(GearSlot.THERMAL_HELMET, GearSlot.THERMAL_CHESTPLATE, GearSlot.THERMAL_LEGGINGS, GearSlot.THERMAL_BOOTS)
-
 internal class LayerShield(renderer: PlayerRenderer, models: EntityModelSet) : GearLayer(renderer) {
     private val shield = HumanoidModel<AbstractClientPlayer>(models.bakeLayer(GearModels.SHIELD))
 
-    @Suppress("INFERRED_INVISIBLE_RETURN_TYPE_WARNING")
     override fun draw(pose: PoseStack, buffers: MultiBufferSource, light: Int, player: AbstractClientPlayer, partialTick: Float) {
-        val texture = gearTexture(GearSlot.SHIELD_CONTROLLER, gearOf(player)[GearSlot.SHIELD_CONTROLLER]) ?: return
+        if (!gearOf(player).look.shield) return
         parentModel.copyPropertiesTo(shield)
         shield.setAllVisible(true)
         val time = player.tickCount + partialTick
         val pulse = (1f - sin(time / 10f)) * 0.1f
-        val type: RenderType = RenderType.create("foundation_shield", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, false, false,
-            RenderType.CompositeState.builder()
-                .setShaderState(RenderStateShard.RENDERTYPE_EYES_SHADER)
-                .setTextureState(RenderStateShard.TextureStateShard(texture, false, false))
-                .setTransparencyState(RenderStateShard.ADDITIVE_TRANSPARENCY)
-                .setWriteMaskState(RenderStateShard.COLOR_WRITE)
-                .setTexturingState(RenderStateShard.OffsetTexturingStateShard(0f, sin(time / 20f) * 0.05f))
-                .createCompositeState(false))
+        val step = Math.round(sin(time / 20f) * 0.05f * OFFSET_STEPS)
+        val type = types.getOrPut(step) { renderType(step / OFFSET_STEPS) }
         shield.renderToBuffer(pose, buffers.getBuffer(type), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
             FastColor.ARGB32.colorFromFloat(0.2f, 0.9f * pulse, 0.2f * pulse, 0.9f * pulse))
+    }
+
+    /** The shield's scrolling texture offset is rounded to [OFFSET_STEPS] per UV unit, so a hundred or so render types cover it. */
+    private companion object {
+        const val OFFSET_STEPS = 1024f
+        val types = HashMap<Int, RenderType>()
+
+        @Suppress("INFERRED_INVISIBLE_RETURN_TYPE_WARNING")
+        fun renderType(offset: Float): RenderType = RenderType.create("foundation_shield", DefaultVertexFormat.NEW_ENTITY,
+            VertexFormat.Mode.QUADS, 1536, false, false,
+            RenderType.CompositeState.builder()
+                .setShaderState(RenderStateShard.RENDERTYPE_EYES_SHADER)
+                .setTextureState(RenderStateShard.TextureStateShard(shieldTexture, false, false))
+                .setTransparencyState(RenderStateShard.ADDITIVE_TRANSPARENCY)
+                .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                .setTexturingState(RenderStateShard.OffsetTexturingStateShard(0f, offset))
+                .createCompositeState(false))
     }
 }

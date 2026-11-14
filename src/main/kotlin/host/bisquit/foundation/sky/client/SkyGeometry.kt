@@ -1,10 +1,12 @@
 package host.bisquit.foundation.sky.client
 
 import com.mojang.blaze3d.systems.RenderSystem
+import com.mojang.blaze3d.vertex.BufferBuilder
 import com.mojang.blaze3d.vertex.BufferUploader
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.Tesselator
+import com.mojang.blaze3d.vertex.VertexBuffer
 import com.mojang.blaze3d.vertex.VertexFormat
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.sky.SkyColor
@@ -32,36 +34,64 @@ internal object SkyGeometry {
         RenderSystem.setShader(GameRenderer::getPositionColorShader)
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
         val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR)
-        buffer.addVertex(matrix, x0, height, z1).setColor(color.red, color.green, color.blue, alpha.coerceIn(0f, 1f))
-        buffer.addVertex(matrix, x1, height, z1).setColor(color.red, color.green, color.blue, alpha.coerceIn(0f, 1f))
-        buffer.addVertex(matrix, x1, height, z0).setColor(color.red, color.green, color.blue, alpha.coerceIn(0f, 1f))
-        buffer.addVertex(matrix, x0, height, z0).setColor(color.red, color.green, color.blue, alpha.coerceIn(0f, 1f))
+        buffer.quad(matrix, x0, z0, x1, z1, height, color, alpha.coerceIn(0f, 1f))
         BufferUploader.drawWithShader(buffer.buildOrThrow())
     }
+
+    private fun BufferBuilder.quad(matrix: Matrix4f, x0: Float, z0: Float, x1: Float, z1: Float, height: Float, color: SkyColor, alpha: Float) {
+        addVertex(matrix, x0, height, z1).setColor(color.red, color.green, color.blue, alpha)
+        addVertex(matrix, x1, height, z1).setColor(color.red, color.green, color.blue, alpha)
+        addVertex(matrix, x1, height, z0).setColor(color.red, color.green, color.blue, alpha)
+        addVertex(matrix, x0, height, z0).setColor(color.red, color.green, color.blue, alpha)
+    }
+
+    private var plane: VertexBuffer? = null
 
     /**
      * The sky plane at [height], fogged as 1.12 drew it so the sky fades into the fog at the horizon. Fog is worked out
      * per vertex, so the plane is 1.12's grid of 64-block squares: one large quad would take the fog of its far corners.
      */
     fun skyPlane(matrix: Matrix4f, height: Float, color: SkyColor) {
-        RenderSystem.setShader(GameRenderer::getPositionShader)
+        val shader = GameRenderer.getPositionShader() ?: return
+        val buffer = plane ?: buildPlane().also { plane = it }
         RenderSystem.setShaderColor(color.red, color.green, color.blue, 1f)
+        buffer.bind()
+        buffer.drawWithShader(Matrix4f(RenderSystem.getModelViewMatrix()).mul(matrix).translate(0f, height, 0f),
+            RenderSystem.getProjectionMatrix(), shader)
+        VertexBuffer.unbind()
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
+    }
+
+    private fun buildPlane(): VertexBuffer {
         val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION)
         for (x in -384..384 step 64) for (z in -384..384 step 64) {
-            buffer.addVertex(matrix, x.toFloat(), height, z.toFloat())
-            buffer.addVertex(matrix, x + 64f, height, z.toFloat())
-            buffer.addVertex(matrix, x + 64f, height, z + 64f)
-            buffer.addVertex(matrix, x.toFloat(), height, z + 64f)
+            buffer.addVertex(x.toFloat(), 0f, z.toFloat())
+            buffer.addVertex(x + 64f, 0f, z.toFloat())
+            buffer.addVertex(x + 64f, 0f, z + 64f)
+            buffer.addVertex(x.toFloat(), 0f, z + 64f)
         }
-        BufferUploader.drawWithShader(buffer.buildOrThrow())
-        RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
+        return VertexBuffer(VertexBuffer.Usage.STATIC).also {
+            it.bind()
+            it.upload(buffer.buildOrThrow())
+            VertexBuffer.unbind()
+        }
+    }
+
+    /** Frees the sky plane's buffer; the next frame builds it again. */
+    fun release() {
+        plane?.close()
+        plane = null
     }
 
     fun atmosphere(pose: PoseStack, size: Float, color: SkyColor) {
         if (!AdminConfig.enableRenderAtmosphere.get()) return
         RenderSystem.enableBlend()
         RenderSystem.defaultBlendFunc()
-        for (layer in 0..7) rectangle(pose.last().pose(), -size, -size, size, size, -75f - layer * 3.5f, color, .09f)
+        RenderSystem.setShader(GameRenderer::getPositionColorShader)
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
+        val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR)
+        for (layer in 0..7) buffer.quad(pose.last().pose(), -size, -size, size, size, -75f - layer * 3.5f, color, .09f)
+        BufferUploader.drawWithShader(buffer.buildOrThrow())
     }
 
     fun aura(pose: PoseStack, size: Float, color: SkyColor, brightness: Float, alpha: Float,

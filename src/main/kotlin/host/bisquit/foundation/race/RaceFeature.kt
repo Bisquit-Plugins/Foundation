@@ -15,6 +15,7 @@ object RaceFeature : Feature {
         modBus.addListener(RaceNetwork::register)
         NeoForge.EVENT_BUS.addListener(SpaceRaces::login)
         NeoForge.EVENT_BUS.addListener(SpaceRaces::changedDimension)
+        NeoForge.EVENT_BUS.addListener(SpaceRaces::respawned)
         NeoForge.EVENT_BUS.addListener(SpaceRaces::tick)
         NeoForge.EVENT_BUS.addListener(::commands)
         if (FMLEnvironment.dist.isClient) RaceClient.register()
@@ -27,7 +28,7 @@ object RaceFeature : Feature {
                 context.source.sendFailure(Component.translatable("race.chat.no_invite"))
                 0
             } else {
-                SpaceRaces.sync(player.server, only = player)
+                SpaceRaces.sync(player)
                 SpaceRaces.status(player, RaceStatusPayload.JOIN)
                 1
             }

@@ -2,7 +2,6 @@ package host.bisquit.foundation.sky.client
 
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.BufferBuilder
-import com.mojang.blaze3d.vertex.BufferUploader
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.Tesselator
@@ -16,6 +15,8 @@ import net.minecraft.client.CloudStatus
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.renderer.GameRenderer
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
+import net.neoforged.neoforge.common.NeoForge
 import org.joml.Matrix4f
 import java.util.Random
 import kotlin.math.ceil
@@ -24,7 +25,12 @@ import kotlin.math.floor
 internal class SpaceCloudRenderer(private val profile: SkyProfile) {
     private val levels = listOf(0f) + profile.cloudLayers.levels
     private val offsets = levels.indices.map { if (it == 0) 0f to 0f else (Random().nextInt(1000) + 100f) to (Random().nextInt(1000) + 100f) }
-    private val layers = levels.map { Layer() }
+    private val layers = levels.map { Layer<Settings>() }
+    private val baseLayer = Layer<BaseSettings>()
+
+    init {
+        NeoForge.EVENT_BUS.addListener { _: ClientPlayerNetworkEvent.LoggingOut -> (layers + baseLayer).forEach(Layer<*>::release) }
+    }
     private var cloudTicks = 0.0
     private var lastTicks: Int? = null
 
@@ -44,7 +50,7 @@ internal class SpaceCloudRenderer(private val profile: SkyProfile) {
         RenderSystem.setShaderTexture(0, SkyData.cloudTexture)
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
         try {
-            if (profile.clouds == Clouds.BASE) base(PoseStack(), partialTick, camX, camY, camZ, speed)
+            if (profile.clouds == Clouds.BASE) base(partialTick, camX, camY, camZ, speed)
             else for (index in layers.indices) layered(PoseStack().apply { mulPose(modelView) }, partialTick, camX, camY, camZ, index, mode == CloudStatus.FANCY, options.effectiveRenderDistance)
         } finally {
             RenderSystem.colorMask(true, true, true, true)
@@ -56,38 +62,44 @@ internal class SpaceCloudRenderer(private val profile: SkyProfile) {
     }
 
     /** Drawn through the model-view matrix vanilla has already applied for the cloud pass, so [pose] holds no camera rotation. */
-    private fun base(pose: PoseStack, partialTick: Float, camX: Double, camY: Double, camZ: Double, speed: Double) {
+    private fun base(partialTick: Float, camX: Double, camY: Double, camZ: Double, speed: Double) {
+        val shader = GameRenderer.getRendertypeCloudsShader() ?: return
         var viewX = (camX + (cloudTicks - speed + partialTick * speed) * .029999999329447746) / 12.0
         var viewZ = (camZ + 3.0 * .029999999329447746) / 12.0
         viewX -= floor(viewX / 2048.0) * 2048.0
         viewZ -= floor(viewZ / 2048.0) * 2048.0
         val height = profile.cloudHeight - camY.toFloat() + .33f
-        val uOffset = floor(viewX).toFloat() / 256f
-        val vOffset = floor(viewZ).toFloat() / 256f
         val xOffset = (viewX - floor(viewX - 6.0)).toFloat()
         val zOffset = (viewZ - floor(viewZ - 6.0)).toFloat()
         val alpha = (1f - camY.toFloat() / 700f).coerceIn(0f, 1f)
-        pose.scale(12f, 1f, 12f)
+        val buffer = baseLayer.buffer(BaseSettings(floor(viewX).toInt(), floor(viewZ).toInt(), height > -5f, height <= 5f), ::buildBase)
+        val matrix = Matrix4f(RenderSystem.getModelViewMatrix()).scale(12f, 1f, 12f).translate(-xOffset, height, -zOffset)
+        RenderSystem.setShaderColor(1f, 1f, 1f, alpha)
+        buffer.bind()
         repeat(2) { pass ->
             RenderSystem.colorMask(pass != 0, pass != 0, pass != 0, pass != 0)
-            val vertices = CloudVertices(Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR_NORMAL),
-                pose.last().pose(), uOffset, vOffset, 1f / 256f, alpha, GRAY)
-            for (x in -1..2) for (z in -1..2) {
-                val u = x * 8f
-                val v = z * 8f
-                val x0 = u - xOffset
-                val z0 = v - zOffset
-                if (height > -5f) vertices.horizontal(x0, z0, x0 + 8f, z0 + 8f, height, u, v, u + 8f, v + 8f, gray(1f))
-                if (height <= 5f) vertices.horizontal(x0, z0, x0 + 8f, z0 + 8f, height + 4f - .0009765625f, u, v, u + 8f, v + 8f, gray(1f))
-                for (slice in 0..7) {
-                    if (x > -1) vertices.xFace(x0 + slice, z0, z0 + 8f, height, height + 4f, u + slice + .5f, v, v + 8f, gray(1f))
-                    if (x <= 1) vertices.xFace(x0 + slice + 1f - .0009765625f, z0, z0 + 8f, height, height + 4f, u + slice + .5f, v, v + 8f, gray(1f))
-                    if (z > -1) vertices.zFace(z0 + slice, x0, x0 + 8f, height, height + 4f, v + slice + .5f, u, u + 8f, gray(1f))
-                    if (z <= 1) vertices.zFace(z0 + slice + 1f - .0009765625f, x0, x0 + 8f, height, height + 4f, v + slice + .5f, u, u + 8f, gray(1f))
-                }
-            }
-            BufferUploader.drawWithShader(vertices.buffer.buildOrThrow())
+            buffer.drawWithShader(matrix, RenderSystem.getProjectionMatrix(), shader)
         }
+        VertexBuffer.unbind()
+    }
+
+    /** The base clouds around the origin; [base] moves them by the camera's offset within a cloud cell and the cloud height. */
+    private fun buildBase(settings: BaseSettings): VertexBuffer {
+        val vertices = CloudVertices(Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR_NORMAL),
+            Matrix4f(), settings.u / 256f, settings.v / 256f, 1f / 256f, 1f, GRAY)
+        for (x in -1..2) for (z in -1..2) {
+            val u = x * 8f
+            val v = z * 8f
+            if (settings.bottom) vertices.horizontal(u, v, u + 8f, v + 8f, 0f, u, v, u + 8f, v + 8f, gray(1f))
+            if (settings.top) vertices.horizontal(u, v, u + 8f, v + 8f, 4f - .0009765625f, u, v, u + 8f, v + 8f, gray(1f))
+            for (slice in 0..7) {
+                if (x > -1) vertices.xFace(u + slice, v, v + 8f, 0f, 4f, u + slice + .5f, v, v + 8f, gray(1f))
+                if (x <= 1) vertices.xFace(u + slice + 1f - .0009765625f, v, v + 8f, 0f, 4f, u + slice + .5f, v, v + 8f, gray(1f))
+                if (z > -1) vertices.zFace(v + slice, u, u + 8f, 0f, 4f, v + slice + .5f, u, u + 8f, gray(1f))
+                if (z <= 1) vertices.zFace(v + slice + 1f - .0009765625f, u, u + 8f, 0f, 4f, v + slice + .5f, u, u + 8f, gray(1f))
+            }
+        }
+        return upload(vertices)
     }
 
     private fun layered(pose: PoseStack, partialTick: Float, camX: Double, camY: Double, camZ: Double, index: Int, fancy: Boolean, distance: Int) {
@@ -97,16 +109,9 @@ internal class SpaceCloudRenderer(private val profile: SkyProfile) {
         val z = camZ + offsets[index].second + if (fancy) .33 * scale else 0.0
         val u = x.toInt() / scale - if (x < 0) 1 else 0
         val v = z.toInt() / scale - if (z < 0) 1 else 0
-        val layer = layers[index]
-        val settings = Settings(fancy, distance, u % 256, v % 256)
-        if (layer.settings != settings) {
-            layer.buffer?.close()
-            layer.buffer = buildLayer(settings)
-            layer.settings = settings
-        }
+        val buffer = layers[index].buffer(Settings(fancy, distance, u % 256, v % 256), ::buildLayer)
         pose.pushPose()
         pose.translate(u * scale - x, profile.cloudHeight - camY + .33 + levels[index] * if (fancy) 5.0 else 1.0, v * scale - z)
-        val buffer = checkNotNull(layer.buffer)
         buffer.bind()
         repeat(2) { pass ->
             RenderSystem.colorMask(pass != 0, pass != 0, pass != 0, pass != 0)
@@ -152,11 +157,13 @@ internal class SpaceCloudRenderer(private val profile: SkyProfile) {
             }
             x0 = x1
         }
-        return VertexBuffer(VertexBuffer.Usage.STATIC).also {
-            it.bind()
-            it.upload(vertices.buffer.buildOrThrow())
-            VertexBuffer.unbind()
-        }
+        return upload(vertices)
+    }
+
+    private fun upload(vertices: CloudVertices) = VertexBuffer(VertexBuffer.Usage.STATIC).also {
+        it.bind()
+        it.upload(vertices.buffer.buildOrThrow())
+        VertexBuffer.unbind()
     }
 
     private companion object {
@@ -165,7 +172,26 @@ internal class SpaceCloudRenderer(private val profile: SkyProfile) {
     }
 
     private data class Settings(val fancy: Boolean, val distance: Int, val u: Int, val v: Int)
-    private class Layer(var buffer: VertexBuffer? = null, var settings: Settings? = null)
+    private data class BaseSettings(val u: Int, val v: Int, val bottom: Boolean, val top: Boolean)
+
+    /** A cloud buffer rebuilt whenever the settings it was built from change. */
+    private class Layer<S : Any> {
+        private var buffer: VertexBuffer? = null
+        private var settings: S? = null
+
+        fun buffer(next: S, build: (S) -> VertexBuffer): VertexBuffer {
+            val current = buffer
+            if (current != null && settings == next) return current
+            current?.close()
+            return build(next).also { buffer = it; settings = next }
+        }
+
+        fun release() {
+            buffer?.close()
+            buffer = null
+            settings = null
+        }
+    }
 
     /** Cloud quads colored [tint] times each face's shade, as 1.12 multiplied the vertex colors by the cloud color. */
     private class CloudVertices(val buffer: BufferBuilder, val matrix: Matrix4f, val uOffset: Float, val vOffset: Float,

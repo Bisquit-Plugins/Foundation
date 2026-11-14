@@ -15,10 +15,11 @@ import kotlin.math.sqrt
 class SkeletonBossModel(private val root: ModelPart) : HierarchicalModel<SkeletonBoss>() {
     val rightArm = root.getChild("rightArm")
     val leftArm = root.getChild("leftArm")
+    private val parts = root.allParts.toList()
     override fun root() = root
 
     override fun setupAnim(entity: SkeletonBoss, swing: Float, amount: Float, age: Float, yaw: Float, pitch: Float) {
-        root.allParts.forEach(ModelPart::resetPose)
+        parts.forEach(ModelPart::resetPose)
         val head = root.getChild("upperHead")
         head.yRot = yaw * RAD
         head.xRot = pitch * RAD
@@ -59,9 +60,10 @@ class SkeletonBossModel(private val root: ModelPart) : HierarchicalModel<Skeleto
 }
 
 class CreeperBossModel(private val root: ModelPart) : HierarchicalModel<CreeperBoss>() {
+    private val parts = root.allParts.toList()
     override fun root() = root
     override fun setupAnim(entity: CreeperBoss, swing: Float, amount: Float, age: Float, yaw: Float, pitch: Float) {
-        root.allParts.forEach(ModelPart::resetPose)
+        parts.forEach(ModelPart::resetPose)
         for (part in listOf("headMain", "oxygenTank")) {
             root.getChild(part).apply { visible = entity.headsRemaining > 0; yRot = yaw * RAD; xRot = pitch * RAD }
         }
@@ -76,10 +78,12 @@ class CreeperBossModel(private val root: ModelPart) : HierarchicalModel<CreeperB
 
 class SpiderQueenModel(private val root: ModelPart) : HierarchicalModel<SpiderQueen>() {
     private val legs = List(8) { leg -> List(3) { segment -> root.getChild("leg${leg + 1}_$segment") } }
+    private val legParts = legs.flatten()
+    private val parts = root.allParts.toList()
+    private val offsets = floatArrayOf(-0.4903446f, -0.1936386f, 0.3648668f, 0.6615727f)
     override fun root() = root
     override fun setupAnim(entity: SpiderQueen, swing: Float, amount: Float, age: Float, yaw: Float, pitch: Float) {
-        root.allParts.forEach(ModelPart::resetPose)
-        val offsets = listOf(-0.4903446f, -0.1936386f, 0.3648668f, 0.6615727f)
+        parts.forEach(ModelPart::resetPose)
         for (pair in 0..3) {
             val movement = swing - pair
             val right = legs[pair * 2 + 1]
@@ -88,7 +92,7 @@ class SpiderQueenModel(private val root: ModelPart) : HierarchicalModel<SpiderQu
             right[0].zRot = -0.7330383f + if (-sin(movement) * 0.2f > 0) sin(movement) * 0.5f else 0f
             left[0].yRot = PI.toFloat() - right[0].yRot
             left[0].zRot = right[0].zRot
-            for (leg in listOf(left, right)) {
+            for (leg in arrayOf(left, right)) {
                 for (segment in 1..2) {
                     leg[segment].yRot = leg[0].yRot
                     leg[segment].xRot = leg[0].xRot
@@ -101,7 +105,7 @@ class SpiderQueenModel(private val root: ModelPart) : HierarchicalModel<SpiderQu
                 }
             }
         }
-        legs.flatten().forEach(::gcRotation)
+        legParts.forEach(::gcRotation)
     }
 }
 

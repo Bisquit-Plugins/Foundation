@@ -36,7 +36,7 @@ class CreeperBoss(type: EntityType<out CreeperBoss>, level: Level) :
         goalSelector.addGoal(3, LookAtPlayerGoal(this, Player::class.java, 8f))
         goalSelector.addGoal(3, RandomLookAroundGoal(this))
         targetSelector.addGoal(1, HurtByTargetGoal(this))
-        targetSelector.addGoal(2, NearestAttackableTargetGoal(this, Player::class.java, 0, true, false, null))
+        targetSelector.addGoal(2, NearestAttackableTargetGoal(this, Player::class.java, 10, true, false, null))
     }
 
     private fun isFireball(source: DamageSource) = source.`is`(DamageTypes.FIREBALL) || source.`is`(DamageTypes.UNATTRIBUTED_FIREBALL)
