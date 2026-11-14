@@ -27,6 +27,7 @@ object MinerTickets {
             setOf(current.toLong(), next.toLong())
         } else emptySet()
         val previous = chunks(level, miner.uuid)
+        if (desired == previous) return
         for (chunk in previous - desired) force(level, miner.uuid, chunk, false)
         for (chunk in desired - previous) force(level, miner.uuid, chunk, true)
     }

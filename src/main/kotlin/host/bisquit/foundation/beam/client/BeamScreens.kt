@@ -135,10 +135,10 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
                 entry = addRenderableWidget(EditBox(font, leftPos + 7, topPos + 29, 162, 18, beamText("add"))).apply { setMaxLength(256) }
                 button(7, 51, 79, { beamText("add") }) { entry?.value?.let { send(if (page == Page.PLAYERS) BeamAction.PLAYER else BeamAction.ENTITY, it) } }
                 button(90, 51, 79, { beamText("remove") }) {
-                    entries().getOrNull(selected)?.let { send(if (page == Page.PLAYERS) BeamAction.PLAYER else BeamAction.ENTITY, it) }
+                    listed(selected)?.let { send(if (page == Page.PLAYERS) BeamAction.PLAYER else BeamAction.ENTITY, it) }
                 }
-                button(7, 72, 162, { Component.literal(entries().getOrNull(selected) ?: "...") }) {
-                    selected = (selected + 1) % maxOf(entries().size, 1)
+                button(7, 72, 162, { Component.literal(listed(selected) ?: "...") }) {
+                    selected = (selected + 1) % maxOf(if (page == Page.PLAYERS) machine.players.size else machine.entities.size, 1)
                 }
                 button(100, 113, 69, { beamText("back") }) { show(Page.MAIN) }
                 if (page == Page.PLAYERS) button(7, 113, 90, { beamText("entities") }) { show(Page.ENTITIES) }
@@ -158,7 +158,7 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
         }
     }
 
-    private fun entries() = if (page == Page.PLAYERS) machine.players.toList() else machine.entities.map { it.toString() }
+    private fun listed(index: Int) = if (page == Page.PLAYERS) machine.players.elementAtOrNull(index) else machine.entities.elementAtOrNull(index)?.toString()
 
     override fun keyPressed(key: Int, scan: Int, modifiers: Int): Boolean {
         val field = focused as? EditBox

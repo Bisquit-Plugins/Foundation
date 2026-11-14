@@ -109,10 +109,9 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
         receivingStatus = receiveStatus().ordinal
         val (result, destination) = destination(level)
         targetStatus = if (!addressValid) TelepadStatus.INVALID_ADDRESS.ordinal else if (result == TelepadStatus.VALID) receivingStatus else result.ordinal
-        val occupants = level.getEntitiesOfClass(LivingEntity::class.java, AABB(worldPosition).expandTowards(0.0, 1.0, 0.0)) {
-            it.isAlive && !it.isSpectator
-        }
-        if (!disabled && energy.stored >= COST && result == TelepadStatus.VALID && destination != null && occupants.isNotEmpty()) {
+        val occupants = if (disabled || energy.stored < COST || result != TelepadStatus.VALID || destination == null) emptyList()
+        else level.getEntitiesOfClass(LivingEntity::class.java, AABB(worldPosition).expandTowards(0.0, 1.0, 0.0)) { it.isAlive && !it.isSpectator }
+        if (destination != null && occupants.isNotEmpty()) {
             teleportTime++
             if (teleportTime >= DELAY) {
                 val target = destination.blockPos

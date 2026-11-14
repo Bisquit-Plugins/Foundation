@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.block.model.BakedQuad
 import net.minecraft.client.renderer.block.model.ItemOverrides
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.client.resources.model.BlockModelRotation
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.RandomSource
 import net.neoforged.neoforge.client.model.data.ModelData
 import net.neoforged.neoforge.client.model.geometry.StandaloneGeometryBakingContext
@@ -17,21 +18,24 @@ import net.neoforged.neoforge.client.model.obj.ObjModel
 import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite
 
 internal object VehicleObjModels {
-    private val parts = mutableMapOf<Pair<String, String>, List<BakedQuad>>()
+    private class Part(val quads: List<BakedQuad>, val texture: ResourceLocation)
+    private val parts = mutableMapOf<String, MutableMap<String, Part>>()
+    private val white = floatArrayOf(1f, 1f, 1f, 1f)
+
     fun clear() = parts.clear()
 
     fun draw(model: String, group: String, pose: PoseStack, buffers: MultiBufferSource, light: Int, translucent: Boolean = false) {
-        val texture = Foundation.id("textures/model/${when {
-            model == "mars_rover" -> "mars_rover"
-            group.startsWith("Wheel_") -> "buggy_wheels"
-            group.startsWith("Cargo") -> "buggy_storage"
-            else -> "buggy_main"
-        }}.png")
-        val consumer = buffers.getBuffer(if (translucent) RenderType.entityTranslucent(texture) else RenderType.entityCutoutNoCull(texture))
-        for (quad in parts.getOrPut(model to group) { bake(model, group) }) {
-            consumer.putBulkData(pose.last(), quad, floatArrayOf(1f, 1f, 1f, 1f), 1f, 1f, 1f, 1f,
-                intArrayOf(light, light, light, light), OverlayTexture.NO_OVERLAY, true)
+        val part = parts.getOrPut(model, ::mutableMapOf).getOrPut(group) {
+            Part(bake(model, group), Foundation.id("textures/model/${when {
+                model == "mars_rover" -> "mars_rover"
+                group.startsWith("Wheel_") -> "buggy_wheels"
+                group.startsWith("Cargo") -> "buggy_storage"
+                else -> "buggy_main"
+            }}.png"))
         }
+        val consumer = buffers.getBuffer(if (translucent) RenderType.entityTranslucent(part.texture) else RenderType.entityCutoutNoCull(part.texture))
+        val lights = intArrayOf(light, light, light, light)
+        for (quad in part.quads) consumer.putBulkData(pose.last(), quad, white, 1f, 1f, 1f, 1f, lights, OverlayTexture.NO_OVERLAY, true)
     }
 
     /** OBJ groups have no parent models and do not use the ModelBaker parameter. */

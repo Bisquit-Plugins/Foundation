@@ -1,6 +1,5 @@
 package host.bisquit.foundation.beam
 
-import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.registry.ModSounds
 import host.bisquit.foundation.energy.EnergyBuffer
 import host.bisquit.foundation.energy.gj
@@ -9,6 +8,7 @@ import host.bisquit.foundation.machine.MachineBlockEntity
 import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.holdsEnergy
 import host.bisquit.foundation.race.SpaceRaces
+import host.bisquit.foundation.world.spawning.Meteor
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.server.level.ServerLevel
@@ -62,6 +62,7 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         private set
     var shotZ by saved(0f)
         private set
+    private var syncedVisual: Visual? = null
     var owner: UUID? = null
     var ownerName = ""
     val players = mutableSetOf<String>()
@@ -91,13 +92,11 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         return if (blacklistMode) listed else !listed
     }
 
-    private fun meteor(entity: Entity) = BuiltInRegistries.ENTITY_TYPE.getKey(entity.type) == Foundation.id("meteor")
-
     private fun canHit(entity: Entity): Boolean {
         if (!shouldTarget(entity)) return false
         val delta = entity.eyePosition.subtract(muzzle)
         if (delta.lengthSqr() == 0.0 || asin(delta.normalize().y) <= -Math.PI / 3) return false
-        if (meteor(entity)) {
+        if (entity is Meteor) {
             return targetMeteors && delta.x * delta.x + delta.z * delta.z < 90 * 90
         } else if (entity !is LivingEntity || delta.lengthSqr() >= 15 * 15) return false
         val start = muzzle.add(delta.normalize())
@@ -109,17 +108,16 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
 
     private fun selectTarget(): Entity? {
         val level = level ?: return null
-        val candidates = level.getEntities(null, AABB(worldPosition).inflate(90.0, level.height.toDouble(), 90.0)) {
-            (it is LivingEntity || meteor(it)) && canHit(it)
-        }
-        candidates.firstOrNull(::meteor)?.let { return it }
+        if (targetMeteors) level.getEntitiesOfClass(Meteor::class.java, AABB(worldPosition).inflate(90.0, level.height.toDouble(), 90.0), ::canHit)
+            .firstOrNull()?.let { return it }
+        val candidates = level.getEntitiesOfClass(LivingEntity::class.java, AABB.ofSize(muzzle, 32.0, 32.0, 32.0), ::canHit)
         val order = when {
             priorityClosest < priorityLowestHealth && priorityClosest < priorityHighestHealth ->
                 listOf(0, if (priorityLowestHealth < priorityHighestHealth) 1 else 2)
             priorityLowestHealth < priorityHighestHealth && priorityLowestHealth < priorityClosest -> listOf(1, 0)
             else -> listOf(2, 0)
         }
-        return candidates.filterIsInstance<LivingEntity>().minWithOrNull { first, second ->
+        return candidates.minWithOrNull { first, second ->
             var result = 0
             for (key in order) {
                 result = when (key) {
@@ -147,7 +145,7 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         if (chargeLevel == 22) level.playSound(null as Player?, worldPosition.above(), ModSounds.LASER_CHARGE.get(), SoundSource.BLOCKS, 1f, 1f)
         if (powered && chargeLevel >= 60 && target != null && targetId != -1) {
             if (target is LivingEntity) target.hurt(level.damageSources().source(BeamDamage.LASER), 1.5f)
-            else if (meteor(target)) target.discard()
+            else if (target is Meteor) target.discard()
             shotX = target.eyePosition.x.toFloat()
             shotY = target.eyePosition.y.toFloat()
             shotZ = target.eyePosition.z.toFloat()
@@ -157,8 +155,16 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
             chargeLevel = 0
             sync()
         }
-        if (ticks % 3 == 0L) sync()
+        if (ticks % 3 == 0L) {
+            val visual = Visual(targetId, chargeLevel, shotTicks, shotX, shotY, shotZ)
+            if (visual != syncedVisual) {
+                syncedVisual = visual
+                sync()
+            }
+        }
     }
+
+    private data class Visual(val targetId: Int, val chargeLevel: Int, val shotTicks: Int, val shotX: Float, val shotY: Float, val shotZ: Float)
 
     fun sync() {
         setChanged()

@@ -314,9 +314,9 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     }
 
     private fun tickAutomation() {
+        val condition = autoLaunch ?: return
         if (level().dimension().location().toString() in AdminConfig.disableRocketLaunchDimensions.get() ||
             destination?.dimension == Level.OVERWORLD && AdminConfig.disableRocketsToOverworld.get()) return
-        val condition = autoLaunch ?: return
         if (!tier.unmanned && passengers.isEmpty() && condition != AutoLaunch.REDSTONE_SIGNAL) return
         val ready = when (condition) {
             AutoLaunch.CARGO_IS_UNLOADED -> cargo.isEmpty

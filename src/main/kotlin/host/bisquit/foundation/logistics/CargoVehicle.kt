@@ -17,11 +17,14 @@ interface CargoVehicle {
     val cargo: Container
 }
 
+/** Any pad touching [pos] has its center or one of its parts on a side of [pos], so only those kinds are searched. */
 internal fun adjacentPad(level: Level, pos: BlockPos, controller: Boolean = false): LandingPadBlockEntity? =
     Direction.entries.firstNotNullOfOrNull { side ->
         val next = pos.relative(side)
-        if (!level.hasChunkAt(next)) null
+        val state = if (level.hasChunkAt(next)) level.getBlockState(next) else null
+        if (state == null) null
         else PadKind.entries.firstNotNullOfOrNull { kind ->
+            if (!state.`is`(kind.full) && !kind.isPart(state)) return@firstNotNullOfOrNull null
             kind.area(next).firstOrNull { center -> level.hasChunkAt(center) && level.getBlockState(center).`is`(kind.full) &&
                 (!controller || center.y == pos.y &&
                     (abs(center.x - pos.x) == kind.radius + 1 && abs(center.z - pos.z) <= kind.radius ||
@@ -30,8 +33,15 @@ internal fun adjacentPad(level: Level, pos: BlockPos, controller: Boolean = fals
         }
     }
 
-internal fun adjacentCargo(level: Level, pos: BlockPos): CargoVehicle? {
-    val pad = adjacentPad(level, pos)
+/** A machine's [adjacentPad], kept until that pad's block entity is removed (broken or unloaded). */
+internal class AdjacentPad(private val controller: Boolean = false) {
+    private var pad: LandingPadBlockEntity? = null
+
+    fun find(level: Level, pos: BlockPos) = pad?.takeUnless { it.isRemoved } ?: adjacentPad(level, pos, controller).also { pad = it }
+}
+
+internal fun adjacentCargo(level: Level, pos: BlockPos, pads: AdjacentPad): CargoVehicle? {
+    val pad = pads.find(level, pos)
     pad?.dockedRocket?.let { return it }
     val vehicle = pad?.dockedVehicle ?: Direction.entries.firstNotNullOfOrNull { side ->
         val next = pos.relative(side)

@@ -12,10 +12,13 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent
 import java.util.UUID
 
 internal object MinerClient {
     private val sounds = mutableMapOf<UUID, MinerSound>()
+    private val miners = mutableSetOf<AstroMiner>()
 
     fun register(bus: IEventBus) {
         bus.addListener { event: RegisterMenuScreensEvent -> event.register(MinerMachines.MENU.get(), ::MinerScreen) }
@@ -27,19 +30,25 @@ internal object MinerClient {
             event.registerReloadListener(ResourceManagerReloadListener { MinerModels.clear() })
         }
         NeoForge.EVENT_BUS.addListener(::tick)
+        NeoForge.EVENT_BUS.addListener { event: EntityJoinLevelEvent ->
+            val miner = event.entity
+            if (miner is AstroMiner && event.level.isClientSide) miners += miner
+        }
+        NeoForge.EVENT_BUS.addListener { event: EntityLeaveLevelEvent -> if (event.level.isClientSide) miners.remove(event.entity) }
     }
 
     private fun tick(event: ClientTickEvent.Post) {
         val client = Minecraft.getInstance()
         sounds.entries.removeIf { it.value.isStopped }
         val level = client.level
+        miners.removeIf { it.isRemoved || it.level() !== level }
         if (level == null) {
             sounds.values.forEach(MinerSound::finish)
             sounds.clear()
             return
         }
-        for (entity in level.entitiesForRendering()) {
-            if (entity !is AstroMiner || entity.displayState.id < MinerState.ATBASE.id || entity.isRemoved) continue
+        for (entity in miners) {
+            if (entity.displayState.id < MinerState.ATBASE.id) continue
             if (entity.uuid !in sounds) {
                 val sound = MinerSound(entity)
                 sounds[entity.uuid] = sound

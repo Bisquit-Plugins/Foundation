@@ -40,21 +40,22 @@ enum class PadKind(val radius: Int, private val singleId: String, private val fu
     ADVANCED(2, "advanced_landing_pad", "advanced_landing_pad_full");
 
     val size get() = radius * 2 + 1
-    val single: Block get() = block(singleId)
-    val full: Block get() = block(fullId)
+    val single: Block by lazy { block(singleId) }
+    val full: Block by lazy { block(fullId) }
+    private val part: Block by lazy { block(if (this == STANDARD) "multiblock_part" else "advanced_landing_pad_part") }
 
     /** The pads to give back when a launching rocket takes this pad along. */
     val padItems: ItemStack get() = ItemStack(single, size * size)
 
     fun partState(dx: Int, dz: Int): BlockState = when (this) {
-        STANDARD -> block("multiblock_part").defaultBlockState().setValue(MultiblockPartBlock.TYPE, MultiblockType.ROCKET_PAD)
-        ADVANCED -> block("advanced_landing_pad_part").defaultBlockState()
+        STANDARD -> part.defaultBlockState().setValue(MultiblockPartBlock.TYPE, MultiblockType.ROCKET_PAD)
+        ADVANCED -> part.defaultBlockState()
             .setValue(LandingPadPartBlock.EDGE, abs(dx) == radius || abs(dz) == radius)
     }
 
     fun isPart(state: BlockState) = when (this) {
-        STANDARD -> state.block === block("multiblock_part") && state.getValue(MultiblockPartBlock.TYPE) == MultiblockType.ROCKET_PAD
-        ADVANCED -> state.block === block("advanced_landing_pad_part")
+        STANDARD -> state.block === part && state.getValue(MultiblockPartBlock.TYPE) == MultiblockType.ROCKET_PAD
+        ADVANCED -> state.block === part
     }
 
     fun area(center: BlockPos): Sequence<BlockPos> = sequence {
@@ -131,17 +132,39 @@ class LandingPadFullBlock(val kind: PadKind, properties: Properties) : BaseEntit
 
 class LandingPadBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(RocketFeature.landingPad.get(), pos, state), VehicleFuelDock {
     private val block get() = blockState.block as LandingPadFullBlock
+    private val rocketBounds = AABB(pos).expandTowards(0.0, 1.0, 0.0)
+    private val vehicleBounds = AABB(pos.x - 0.5, pos.y.toDouble(), pos.z - 0.5, pos.x + 0.5, pos.y + 1.0, pos.z + 0.5)
+    private var rocket: RocketEntity? = null
+    private var vehicle: GroundVehicle? = null
 
-    val dockedRocket: RocketEntity? get() = level?.let { block.dockedRocket(it, blockPos) }
+    private enum class Footprint { UNLOADED, BROKEN, INTACT }
+
+    /** The docked rocket is looked up again only once the last one leaves, launches or is removed. */
+    val dockedRocket: RocketEntity? get() {
+        val world = level ?: return null
+        rocket?.takeIf { it.isAlive && !it.launched && it.level() === world && it.boundingBox.intersects(rocketBounds) }?.let { return it }
+        return block.dockedRocket(world, blockPos).also { rocket = it }
+    }
 
     override fun accepts(vehicle: GroundVehicle) = block.kind == PadKind.ADVANCED && vehicle.kind == VehicleKind.MARS_ROVER
 
     override val dockedVehicle: GroundVehicle?
-        get() = level?.takeIf { !isRemoved && block.kind == PadKind.ADVANCED }?.let { world ->
-            world.getEntitiesOfClass(GroundVehicle::class.java,
-                AABB(blockPos.x - 0.5, blockPos.y.toDouble(), blockPos.z - 0.5,
-                    blockPos.x + 0.5, blockPos.y + 1.0, blockPos.z + 0.5)) { it.isAlive && accepts(it) }.lastOrNull()
+        get() {
+            val world = level?.takeIf { !isRemoved && block.kind == PadKind.ADVANCED } ?: return null
+            vehicle?.takeIf { it.isAlive && it.level() === world && it.boundingBox.intersects(vehicleBounds) }?.let { return it }
+            return world.getEntitiesOfClass(GroundVehicle::class.java, vehicleBounds) { it.isAlive && accepts(it) }.lastOrNull().also { vehicle = it }
         }
+
+    /** Whether every part around the center is loaded and in place, in one walk. */
+    private fun footprint(world: Level): Footprint {
+        val kind = block.kind
+        var footprint = Footprint.INTACT
+        for (pos in kind.area(blockPos)) {
+            if (!world.hasChunkAt(pos)) return Footprint.UNLOADED
+            if (pos != blockPos && !kind.isPart(world.getBlockState(pos))) footprint = Footprint.BROKEN
+        }
+        return footprint
+    }
 
     /** Fuel loaders fill the rocket first, or the rover parked on an advanced pad. */
     val fuel: IFluidHandler? get() = if (block.kind == PadKind.ADVANCED) advancedFuel else dockedRocket?.fuelTank
@@ -149,7 +172,7 @@ class LandingPadBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Rock
     private val advancedFuel = object : IFluidHandler {
         private fun tank(): IFluidHandler? {
             val world = level ?: return null
-            if (isRemoved || block.kind.area(blockPos).any { !world.hasChunkAt(it) || it != blockPos && !block.kind.isPart(world.getBlockState(it)) }) return null
+            if (isRemoved || footprint(world) != Footprint.INTACT) return null
             return dockedRocket?.fuelTank ?: fuelTank
         }
 
@@ -164,9 +187,9 @@ class LandingPadBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Rock
 
     companion object {
         fun tick(level: Level, pos: BlockPos, state: BlockState, pad: LandingPadBlockEntity) {
-            val kind = pad.block.kind
-            if (kind.area(pos).any { !level.hasChunkAt(it) }) return
-            if (kind.area(pos).any { it != pos && !kind.isPart(level.getBlockState(it)) }) level.destroyBlock(pos, true)
+            if (pad.rocket?.isAlive == false) pad.rocket = null
+            if (pad.vehicle?.isAlive == false) pad.vehicle = null
+            if (pad.footprint(level) == Footprint.BROKEN) level.destroyBlock(pos, true)
         }
     }
 }

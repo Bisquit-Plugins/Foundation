@@ -208,6 +208,22 @@ object MinerGameTests {
         }
     }
 
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun fullDockResumesUnloadingOnceEmptied(helper: GameTestHelper) {
+        val (base, miner) = helper.miner()
+        for (slot in miner.inventory.rules.indices) miner.inventory[slot] = ItemStack(Items.STONE, 64)
+        for (slot in 1..72) base.inventory[slot] = ItemStack(Items.COBBLESTONE, 64)
+        helper.runAfterDelay(20) {
+            helper.assertTrue(miner.inventory.rules.indices.all { miner.inventory[it].count == 64 }, "a full dock must not take cargo")
+            base.inventory.automation.extractItem(1, 64, false)
+        }
+        helper.succeedWhen {
+            helper.assertTrue(base.inventory[1].`is`(Items.STONE), "emptying a dock slot must resume unloading")
+            miner.discard()
+        }
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun fullHoldWaitsForElevenSpilledBlocksBeforeReturning(helper: GameTestHelper) {

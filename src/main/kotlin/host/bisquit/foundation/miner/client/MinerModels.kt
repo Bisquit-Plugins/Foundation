@@ -21,7 +21,8 @@ import net.neoforged.neoforge.client.model.obj.ObjModel
 import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite
 
 internal object MinerModels {
-    private val parts = mutableMapOf<Pair<String, String>, List<BakedQuad>>()
+    private class Part(val quads: List<BakedQuad>, val type: RenderType)
+    private val parts = mutableMapOf<String, MutableMap<String, Part>>()
     private val effects = mutableMapOf<ResourceLocation, RenderType>()
     fun clear() { parts.clear(); effects.clear() }
 
@@ -38,15 +39,17 @@ internal object MinerModels {
     }
 
     fun draw(model: String, group: String, pose: PoseStack, buffers: MultiBufferSource, light: Int, brightness: Float = 1f, alpha: Float = 1f) {
-        val texture = Foundation.id("textures/block/${when {
-            model == "minerbase0" -> "minerbase"
-            group == "Glow" -> "astro_miner_fx"
-            model.endsWith("_off") -> "astro_miner_off"
-            else -> "astro_miner"
-        }}.png")
-        val consumer = buffers.getBuffer(if (group == "Glow") effect(texture) else RenderType.entityCutoutNoCull(texture))
-        for (quad in parts.getOrPut(model to group) { bake(model, group) })
-            consumer.putBulkData(pose.last(), quad, brightness, brightness, brightness, alpha, light, OverlayTexture.NO_OVERLAY)
+        val part = parts.getOrPut(model, ::mutableMapOf).getOrPut(group) {
+            val texture = Foundation.id("textures/block/${when {
+                model == "minerbase0" -> "minerbase"
+                group == "Glow" -> "astro_miner_fx"
+                model.endsWith("_off") -> "astro_miner_off"
+                else -> "astro_miner"
+            }}.png")
+            Part(bake(model, group), if (group == "Glow") effect(texture) else RenderType.entityCutoutNoCull(texture))
+        }
+        val consumer = buffers.getBuffer(part.type)
+        for (quad in part.quads) consumer.putBulkData(pose.last(), quad, brightness, brightness, brightness, alpha, light, OverlayTexture.NO_OVERLAY)
     }
 
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")

@@ -26,7 +26,6 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.network.PacketDistributor
 import org.lwjgl.glfw.GLFW
-import java.util.WeakHashMap
 
 /**
  * Rocket controls as in 1.12: jump launches, strafe keys turn, forward and back pitch once in flight, and the
@@ -34,7 +33,7 @@ import java.util.WeakHashMap
  */
 internal object RocketClient {
     private val inventoryKey = KeyMapping("key.foundation.rocket_inventory", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F, "key.categories.foundation")
-    private val sounds = WeakHashMap<RocketEntity, RocketSound>()
+    private val sounds = HashMap<RocketEntity, RocketSound>()
     private var riding: RocketEntity? = null
     private var cameraBefore = CameraType.FIRST_PERSON
     private var jumpWasDown = false
@@ -68,6 +67,10 @@ internal object RocketClient {
 
     private fun onTick(event: ClientTickEvent.Post) {
         val client = Minecraft.getInstance()
+        val level = client.level
+        sounds.entries.removeIf { (rocket, sound) ->
+            (rocket.isRemoved || rocket.level() !== level).also { gone -> if (gone) client.soundManager.stop(sound) }
+        }
         val player = client.player ?: return
         val rocket = player.vehicle as? RocketEntity
         if (rocket != riding) {
