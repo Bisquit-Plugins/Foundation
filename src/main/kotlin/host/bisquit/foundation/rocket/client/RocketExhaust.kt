@@ -5,6 +5,8 @@ import host.bisquit.foundation.rocket.Exhaust
 import host.bisquit.foundation.rocket.RocketEngine
 import host.bisquit.foundation.rocket.RocketEntity
 import host.bisquit.foundation.rocket.RocketFeature
+import net.minecraft.client.Minecraft
+import net.minecraft.client.ParticleStatus
 import net.minecraft.core.particles.ParticleOptions
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.phys.Vec3
@@ -15,9 +17,16 @@ import kotlin.math.sin
 
 /** The launch and landing flames of each tier, placed as in the 1.12 rockets' `spawnParticles`. */
 internal object RocketExhaust {
+    /** Others' rockets follow the particle setting and stop emitting beyond [FAR] blocks; the ridden one always emits. */
     fun tick(rocket: RocketEntity) {
         if (AdminConfig.disableRocketParticles.get() || rocket.fuel <= 0) return
         val random = rocket.random
+        val client = Minecraft.getInstance()
+        if (client.player?.vehicle !== rocket) {
+            val particles = client.options.particles().get()
+            if (particles == ParticleStatus.MINIMAL || particles == ParticleStatus.DECREASED && random.nextInt(3) == 0) return
+            if (client.gameRenderer.mainCamera.position.distanceToSqr(rocket.position()) > FAR * FAR) return
+        }
         val flying = rocket.phase == RocketEntity.Phase.LAUNCHED || rocket.phase == RocketEntity.Phase.LANDING
         val ignited = rocket.phase == RocketEntity.Phase.IGNITED
         if (flying || ignited && random.nextInt(max(1, rocket.countdown / 100)) == 0) spawn(rocket, flying)
@@ -48,19 +57,13 @@ internal object RocketExhaust {
                 cross(rocket, type, at, flame)
                 val behind = at.add(flame.scale(0.5))
                 val random = rocket.random
-                val ring = listOf(
-                    Vec3(0.2, 0.4, 0.2), Vec3(-0.2, 0.4, 0.2), Vec3(-0.2, 0.4, -0.2), Vec3(0.2, 0.4, -0.2),
-                    Vec3(0.2, -0.4, 0.2), Vec3(-0.2, -0.4, 0.2), Vec3(-0.2, -0.4, -0.2), Vec3(0.2, -0.4, -0.2),
-                    Vec3(0.7, 0.0, 0.7), Vec3(-0.7, 0.0, 0.7), Vec3(-0.7, 0.0, -0.7), Vec3(0.7, 0.0, -0.7),
-                    Vec3(0.7, 0.0, 0.0), Vec3(-0.7, 0.0, 0.0), Vec3(0.0, 0.0, 0.7), Vec3(0.0, 0.0, -0.7),
-                )
-                for (offset in ring) {
+                for (offset in RING) {
                     val jitter = if (offset.y == 0.0) 8.0 else 6.0
                     add(rocket, type, behind.x + offset.x - random.nextDouble() / jitter * Math.signum(offset.x), behind.y + offset.y,
                         behind.z + offset.z - random.nextDouble() / jitter * Math.signum(offset.z),
                         Vec3(flame.x + 0.125 - random.nextDouble() / 4, flame.y, flame.z + 0.125 - random.nextDouble() / 4))
                 }
-                for (side in listOf(Vec3(-0.8, 0.0, 0.0), Vec3(0.8, 0.0, 0.0), Vec3(0.0, 0.0, -0.8), Vec3(0.0, 0.0, 0.8))) {
+                for (side in BLUE_SIDES) {
                     add(rocket, RocketFeature.blueFlame.get(), at.x + side.x, at.y, at.z + side.z, flame)
                 }
             }
@@ -99,11 +102,11 @@ internal object RocketExhaust {
         val random = rocket.random
         val top = at.add(0.0, 1.6, 0.0)
         val type = RocketFeature.launchFlameIdle.get()
-        for ((sx, sz) in listOf(1.0 to 1.0, -1.0 to 1.0, -1.0 to -1.0, 1.0 to -1.0)) {
+        for ((sx, sz) in DIAGONALS) {
             add(rocket, type, top.x + sx * (0.4 - random.nextDouble() / 10), top.y, top.z + sz * (0.4 - random.nextDouble() / 10),
                 Vec3(motion.x + sx * (0.1 + random.nextDouble() / 10), motion.y - 0.3, motion.z + sz * (0.1 + random.nextDouble() / 10)))
         }
-        for ((sx, sz) in listOf(1.0 to 0.0, -1.0 to 0.0, 0.0 to 1.0, 0.0 to -1.0)) {
+        for ((sx, sz) in SIDES) {
             add(rocket, type, top.x + sx * 0.4, top.y, top.z + sz * 0.4, Vec3(motion.x + sx * 0.3, motion.y - 0.3, motion.z + sz * 0.3))
         }
     }
@@ -111,17 +114,17 @@ internal object RocketExhaust {
     /** Nine flames in a plus and a square [spread] blocks around [at], all moving along [motion]. */
     private fun cross(rocket: RocketEntity, type: ParticleOptions, at: Vec3, motion: Vec3, spread: Double = 0.4) {
         val random = rocket.random
-        for ((sx, sz) in listOf(1.0 to 1.0, -1.0 to 1.0, -1.0 to -1.0, 1.0 to -1.0)) {
+        for ((sx, sz) in DIAGONALS) {
             add(rocket, type, at.x + sx * (spread - random.nextDouble() / 10), at.y, at.z + sz * (spread - random.nextDouble() / 10), motion)
         }
-        for ((sx, sz) in listOf(0.0 to 0.0, 1.0 to 0.0, -1.0 to 0.0, 0.0 to 1.0, 0.0 to -1.0)) add(rocket, type, at.x + sx * spread, at.y,
+        for ((sx, sz) in PLUS) add(rocket, type, at.x + sx * spread, at.y,
             at.z + sz * spread, motion)
     }
 
     /** Tier 1 on the pad: four small flames spilling sideways. */
     private fun corners(rocket: RocketEntity, at: Vec3) {
         val random = rocket.random
-        for ((sx, sz) in listOf(1.0 to 1.0, -1.0 to 1.0, -1.0 to -1.0, 1.0 to -1.0)) {
+        for ((sx, sz) in DIAGONALS) {
             add(rocket, RocketFeature.launchFlameIdle.get(), at.x + sx * (0.4 - random.nextDouble() / 10), at.y, at.z + sz * (0.4 - random.nextDouble() / 10),
                 Vec3(random.nextDouble() / 2 - 0.25, 0.0, random.nextDouble() / 2 - 0.25))
         }
@@ -131,8 +134,7 @@ internal object RocketExhaust {
     private fun steam(rocket: RocketEntity) {
         val random = rocket.random
         val type = RocketFeature.launchSmokeIdle.get()
-        listOf(Vec3(0.4, 0.0, 0.0) to Vec3(0.11, -0.5, -0.03), Vec3(-0.8, 0.0, 0.0) to Vec3(-0.2, -0.5, -0.03),
-            Vec3(-0.2, 0.0, 0.4) to Vec3(0.0, -0.5, 0.16), Vec3(-0.2, 0.0, -0.4) to Vec3(0.0, -0.5, -0.16)).forEach { (offset, motion) ->
+        STEAM.forEach { (offset, motion) ->
             add(rocket, type, rocket.x + offset.x + random.nextDouble(), rocket.y - 0.4 + random.nextDouble(),
                 rocket.z + offset.z + random.nextDouble(), motion)
         }
@@ -140,4 +142,18 @@ internal object RocketExhaust {
 
     private fun add(rocket: RocketEntity, type: ParticleOptions, x: Double, y: Double, z: Double, motion: Vec3) =
         rocket.level().addParticle(type, true, x, y, z, motion.x, motion.y, motion.z)
+
+    private const val FAR = 160.0
+    private val DIAGONALS = listOf(1.0 to 1.0, -1.0 to 1.0, -1.0 to -1.0, 1.0 to -1.0)
+    private val SIDES = listOf(1.0 to 0.0, -1.0 to 0.0, 0.0 to 1.0, 0.0 to -1.0)
+    private val PLUS = listOf(0.0 to 0.0) + SIDES
+    private val BLUE_SIDES = listOf(Vec3(-0.8, 0.0, 0.0), Vec3(0.8, 0.0, 0.0), Vec3(0.0, 0.0, -0.8), Vec3(0.0, 0.0, 0.8))
+    private val RING = listOf(
+        Vec3(0.2, 0.4, 0.2), Vec3(-0.2, 0.4, 0.2), Vec3(-0.2, 0.4, -0.2), Vec3(0.2, 0.4, -0.2),
+        Vec3(0.2, -0.4, 0.2), Vec3(-0.2, -0.4, 0.2), Vec3(-0.2, -0.4, -0.2), Vec3(0.2, -0.4, -0.2),
+        Vec3(0.7, 0.0, 0.7), Vec3(-0.7, 0.0, 0.7), Vec3(-0.7, 0.0, -0.7), Vec3(0.7, 0.0, -0.7),
+        Vec3(0.7, 0.0, 0.0), Vec3(-0.7, 0.0, 0.0), Vec3(0.0, 0.0, 0.7), Vec3(0.0, 0.0, -0.7),
+    )
+    private val STEAM = listOf(Vec3(0.4, 0.0, 0.0) to Vec3(0.11, -0.5, -0.03), Vec3(-0.8, 0.0, 0.0) to Vec3(-0.2, -0.5, -0.03),
+        Vec3(-0.2, 0.0, 0.4) to Vec3(0.0, -0.5, 0.16), Vec3(-0.2, 0.0, -0.4) to Vec3(0.0, -0.5, -0.16))
 }

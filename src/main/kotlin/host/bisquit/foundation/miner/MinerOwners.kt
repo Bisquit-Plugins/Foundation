@@ -53,7 +53,9 @@ object MinerOwners {
     fun register(bus: IEventBus) = attachments.register(bus)
 
     fun remember(player: ServerPlayer, miner: AstroMiner) {
-        player.getData(DATA).miners[miner.uuid] = OwnedMiner(miner.level().dimension().location(), miner.chunkPosition().toLong(), miner.spawnedInCreative)
+        val miners = player.getData(DATA).miners
+        val record = OwnedMiner(miner.level().dimension().location(), miner.chunkPosition().toLong(), miner.spawnedInCreative)
+        if (miners[miner.uuid] != record) miners[miner.uuid] = record
     }
 
     fun login(event: PlayerEvent.PlayerLoggedInEvent) {

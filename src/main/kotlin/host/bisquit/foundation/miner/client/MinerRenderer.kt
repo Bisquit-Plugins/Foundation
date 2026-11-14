@@ -9,7 +9,6 @@ import host.bisquit.foundation.miner.MinerState
 import host.bisquit.foundation.world.asteroids.FieldNoise
 import net.minecraft.client.renderer.LightTexture
 import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.culling.Frustum
 import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.texture.OverlayTexture
@@ -130,28 +129,18 @@ internal class MinerRenderer(context: EntityRendererProvider.Context) : EntityRe
     }
 
     private fun glow(consumer: VertexConsumer, pose: PoseStack, alpha: Float) {
-        val a = -0.01
-        val b = 1.01
-        for (axis in Direction.Axis.entries) for (side in listOf(a, b)) {
-            val vertices = listOf(a to a, b to a, b to b, a to b).map { (u, v) -> when (axis) {
-                Direction.Axis.X -> Vec3(side, u, v)
-                Direction.Axis.Y -> Vec3(u, side, v)
-                Direction.Axis.Z -> Vec3(u, v, side)
-            } }
-            quad(consumer, pose, vertices, 1f, 0.7f, 0.7f, alpha)
-        }
+        for (vertices in GLOW) quad(consumer, pose, vertices, 1f, 0.7f, 0.7f, alpha)
     }
 
     private fun beam(consumer: VertexConsumer, pose: PoseStack, start: Vec3, end: Vec3, axis: Direction.Axis) {
-        val corners = listOf(-1.0 to -1.0, 1.0 to -1.0, 1.0 to 1.0, -1.0 to 1.0)
         fun vertex(center: Vec3, corner: Pair<Double, Double>, size: Double) = center.add(when (axis) {
             Direction.Axis.X -> Vec3(0.0, corner.first * size, corner.second * size)
             Direction.Axis.Y -> Vec3(corner.first * size, 0.0, corner.second * size)
             Direction.Axis.Z -> Vec3(corner.first * size, corner.second * size, 0.0)
         })
-        for (index in corners.indices) {
-            val first = corners[index]
-            val next = corners[(index + 1) % corners.size]
+        for (index in CORNERS.indices) {
+            val first = CORNERS[index]
+            val next = CORNERS[(index + 1) % CORNERS.size]
             quad(consumer, pose, listOf(vertex(start, first, 0.01), vertex(end, first, 0.12), vertex(end, next, 0.12), vertex(start, next, 0.01)),
                 1f, 0.79f, 0.79f, 0.17f)
         }
@@ -167,9 +156,19 @@ internal class MinerRenderer(context: EntityRendererProvider.Context) : EntityRe
 
     override fun getTextureLocation(miner: AstroMiner): ResourceLocation = Foundation.id("textures/block/astro_miner.png")
 
-    override fun shouldRender(miner: AstroMiner, frustum: Frustum, x: Double, y: Double, z: Double) = miner.shouldRender(x, y, z)
-
     companion object {
         private val SCAN = Foundation.id("textures/misc/gradient.png")
+        private val CORNERS = listOf(-1.0 to -1.0, 1.0 to -1.0, 1.0 to 1.0, -1.0 to 1.0)
+
+        /** The six faces of the glow cube drawn around each freshly mined block. */
+        private val GLOW = Direction.Axis.entries.flatMap { axis ->
+            listOf(-0.01, 1.01).map { side ->
+                listOf(-0.01 to -0.01, 1.01 to -0.01, 1.01 to 1.01, -0.01 to 1.01).map { (u, v) -> when (axis) {
+                    Direction.Axis.X -> Vec3(side, u, v)
+                    Direction.Axis.Y -> Vec3(u, side, v)
+                    Direction.Axis.Z -> Vec3(u, v, side)
+                } }
+            }
+        }
     }
 }

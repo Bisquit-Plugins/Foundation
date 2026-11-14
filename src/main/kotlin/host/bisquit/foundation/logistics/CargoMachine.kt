@@ -27,8 +27,8 @@ class CargoMachine(pos: BlockPos, state: BlockState, val unloading: Boolean) :
 
     override fun automationSlots(side: Direction?) = when {
         side != null && side == powerInputFace?.of(facing) -> emptyList()
-        unloading -> (1..14).toList()
-        else -> (0..14).toList()
+        unloading -> CARGO_SLOTS
+        else -> ALL_SLOTS
     }
 
     override fun isSlotLocked(slot: Int) = locked && slot in 1..14
@@ -44,8 +44,12 @@ class CargoMachine(pos: BlockPos, state: BlockState, val unloading: Boolean) :
 
     override fun shouldUseEnergy() = !disabled
 
+    private val pads = AdjacentPad()
+
+    /** Target and status are only checked on transfer ticks; the status holds in between. */
     override fun tick() {
-        val target = level?.let { adjacentCargo(it, blockPos) }
+        if (ticks % (if (energy.poweredByTier > 1) 9 else 15) != 0L) return
+        val target = level?.let { adjacentCargo(it, blockPos, pads) }
         cargoState = when {
             target == null -> CargoState.NO_TARGET
             target.cargo.containerSize == 0 -> CargoState.NO_INVENTORY
@@ -54,14 +58,15 @@ class CargoMachine(pos: BlockPos, state: BlockState, val unloading: Boolean) :
         }.ordinal
     }
 
-    private val transferNow get() = !disabled && hasEnoughEnergyToRun && ticks % (if (energy.poweredByTier > 1) 9 else 15) == 0L
+    private val transferNow get() = !disabled && hasEnoughEnergyToRun
 
     private fun load(target: CargoVehicle): CargoState {
         val slot = (1..14).firstOrNull { !inventory[it].isEmpty } ?: return if (target.cargoFull) CargoState.TARGET_FULL else CargoState.NO_ITEMS
         val offer = inventory[slot].copyWithCount(1)
-        if (!ItemHandlerHelper.insertItemStacked(target.handler, offer, true).isEmpty) return CargoState.TARGET_FULL
+        val handler = target.handler
+        if (!ItemHandlerHelper.insertItemStacked(handler, offer, true).isEmpty) return CargoState.TARGET_FULL
         if (transferNow) {
-            ItemHandlerHelper.insertItemStacked(target.handler, inventory.extractItem(slot, 1, false), false)
+            ItemHandlerHelper.insertItemStacked(handler, inventory.extractItem(slot, 1, false), false)
         }
         return if (target.cargoFull) CargoState.TARGET_FULL else CargoState.ACTIVE
     }
@@ -83,6 +88,9 @@ class CargoMachine(pos: BlockPos, state: BlockState, val unloading: Boolean) :
         else -> logisticsGui(state.key)
     })
 }
+
+private val CARGO_SLOTS = (1..14).toList()
+private val ALL_SLOTS = (0..14).toList()
 
 enum class CargoState(val key: String) {
     ACTIVE("active"), NO_TARGET("notargetload"), NO_INVENTORY("noinvtarget"), NO_ITEMS("noitems"),

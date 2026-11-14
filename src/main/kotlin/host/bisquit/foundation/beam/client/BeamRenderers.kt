@@ -10,7 +10,9 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.LightTexture
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.block.model.BakedQuad
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
+import net.minecraft.client.resources.model.BakedModel
 import net.minecraft.core.Direction
 import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.phys.AABB
@@ -23,10 +25,14 @@ import kotlin.math.pow
 import kotlin.math.sign
 import java.util.WeakHashMap
 
+/** Quads of each named model, refetched when a resource reload replaces the model. */
+private val quadCache = HashMap<String, Pair<BakedModel, List<BakedQuad>>>()
+private val random = RandomSource.create()
+
 private fun obj(name: String, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int, red: Float = 1f, green: Float = 1f, blue: Float = 1f) {
-    val minecraft = Minecraft.getInstance()
-    val model = minecraft.modelManager.getModel(BeamClient.models.getValue(name))
-    val quads = model.getQuads(null, null, RandomSource.create())
+    val model = Minecraft.getInstance().modelManager.getModel(BeamClient.models.getValue(name))
+    val quads = quadCache[name]?.takeIf { it.first === model }?.second
+        ?: model.getQuads(null, null, random).also { quadCache[name] = model to it }
     if (name == "receiver_face") {
         val vertices = buffers.getBuffer(RenderType.debugQuads())
         quads.forEach { quad ->
@@ -84,12 +90,11 @@ internal class BeamNodeRenderer : BlockEntityRenderer<BeamNode> {
                 Direction.NORTH -> { pose.translate(0.0, -0.15, -0.7); pose.mulPose(Axis.YP.rotationDegrees(270f)) }
             }
             obj("receiver_main", pose, buffers, light, overlay)
-            val color = when (node.mode) {
-                ReceiverMode.RECEIVE.ordinal -> floatArrayOf(0f, 0.8f, 0f)
-                ReceiverMode.EXTRACT.ordinal -> floatArrayOf(0f, 0f, 0.6f)
-                else -> floatArrayOf(25f / 255, 25f / 255, 25f / 255)
+            when (node.mode) {
+                ReceiverMode.RECEIVE.ordinal -> obj("receiver_face", pose, buffers, light, overlay, 0f, 0.8f, 0f)
+                ReceiverMode.EXTRACT.ordinal -> obj("receiver_face", pose, buffers, light, overlay, 0f, 0f, 0.6f)
+                else -> obj("receiver_face", pose, buffers, light, overlay, 25f / 255, 25f / 255, 25f / 255)
             }
-            obj("receiver_face", pose, buffers, light, overlay, color[0], color[1], color[2])
             pose.translate(0.34772, 0.75097, 0.0)
             if (node.mode != ReceiverMode.UNDEFINED.ordinal) pose.mulPose(Axis.XP.rotationDegrees(-time * 50))
             pose.translate(-0.34772, -0.75097, 0.0)
@@ -190,14 +195,9 @@ internal class TurretRenderer : BlockEntityRenderer<LaserTurret> {
             pose.mulPose(Axis.ZP.rotationDegrees(-pitch))
             pose.translate(-0.6, 0.28, 0.0)
             val lines = buffers.getBuffer(RenderType.lines())
-            val points = listOf(Vec3(0.09, 0.0, 0.275), Vec3.ZERO, Vec3(0.09, 0.0, -0.275))
-            points.indices.forEach { index ->
-                val first = points[index]
-                val second = points[(index + 1) % points.size]
-                val normal = second.subtract(first).normalize()
-                for (point in listOf(first, second)) lines.addVertex(pose.last(), point.x.toFloat(), point.y.toFloat(), point.z.toFloat())
+            for ((first, second, normal) in CHARGE_LINES) for (point in arrayOf(first, second))
+                lines.addVertex(pose.last(), point.x.toFloat(), point.y.toFloat(), point.z.toFloat())
                     .setColor(0f, 1f, 0f, 1f).setNormal(pose.last(), normal.x.toFloat(), normal.y.toFloat(), normal.z.toFloat())
-            }
             val scale = 0.01f + charge / 600f
             pose.scale(scale, scale, scale)
             val rotation = (charge / 5 + 1).pow(2.5f)
@@ -217,6 +217,17 @@ internal class TurretRenderer : BlockEntityRenderer<LaserTurret> {
 
     override fun getRenderBoundingBox(turret: LaserTurret) = AABB(turret.blockPos).inflate(15.0)
     override fun shouldRenderOffScreen(turret: LaserTurret) = true
+
+    private companion object {
+        /** The charge triangle's edges as (start, end, normal). */
+        val CHARGE_LINES = listOf(Vec3(0.09, 0.0, 0.275), Vec3.ZERO, Vec3(0.09, 0.0, -0.275)).let { points ->
+            points.indices.map { index ->
+                val first = points[index]
+                val second = points[(index + 1) % points.size]
+                Triple(first, second, second.subtract(first).normalize())
+            }
+        }
+    }
 }
 
 private fun shot(from: Vec3, to: Vec3, pose: PoseStack, buffers: MultiBufferSource, ticks: Float) {

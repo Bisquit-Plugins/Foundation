@@ -71,9 +71,9 @@ class BuggyFuelingPadEntity(pos: BlockPos, state: BlockState) : BlockEntity(Vehi
         if (isRemoved || blockState.getValue(BuggyFuelingPad.PART) != 5) return false
         return (-1..1).all { x -> (-1..1).all { z ->
             val pos = blockPos.offset(x, 0, z)
-            if (!world.hasChunkAt(pos)) return false
-            val state = world.getBlockState(pos)
-            state.block === blockState.block && state.getValue(BuggyFuelingPad.PART) == BuggyFuelingPad.index(x, z)
+            world.hasChunkAt(pos) && world.getBlockState(pos).let {
+                it.block === blockState.block && it.getValue(BuggyFuelingPad.PART) == BuggyFuelingPad.index(x, z)
+            }
         } }
     }
 
@@ -91,32 +91,34 @@ class BuggyFuelingPadEntity(pos: BlockPos, state: BlockState) : BlockEntity(Vehi
 
     fun tick() {
         val world = level ?: return
-        if (blockState.getValue(BuggyFuelingPad.PART) == 5) {
-            val loaded = (-1..1).all { x -> (-1..1).all { z -> world.hasChunkAt(blockPos.offset(x, 0, z)) } }
-            if (!loaded) {
-                if (dockedVehicle != null) undock()
-                return
-            }
-            if (!complete()) {
-                world.destroyBlock(blockPos, true)
-                return
-            }
-        }
-        if (blockState.getValue(BuggyFuelingPad.PART) == 0) {
-            val positions = (-1..1).flatMap { x -> (-1..1).map { z -> blockPos.offset(x, 0, z) } }
-            if (positions.all { pos ->
-                world.hasChunkAt(pos) && world.getBlockState(pos).let {
-                    it.block === blockState.block && it.getValue(BuggyFuelingPad.PART) == 0
+        when (blockState.getValue(BuggyFuelingPad.PART)) {
+            5 -> {
+                val loaded = (-1..1).all { x -> (-1..1).all { z -> world.hasChunkAt(blockPos.offset(x, 0, z)) } }
+                if (!loaded) {
+                    if (dockedVehicle != null) undock()
+                    return
                 }
-            }) {
+                if (!complete()) {
+                    world.destroyBlock(blockPos, true)
+                    return
+                }
+            }
+            0 -> {
+                val assembles = (-1..1).all { x -> (-1..1).all { z ->
+                    val pos = blockPos.offset(x, 0, z)
+                    world.hasChunkAt(pos) && world.getBlockState(pos).let {
+                        it.block === blockState.block && it.getValue(BuggyFuelingPad.PART) == 0
+                    }
+                } }
+                if (!assembles) return
                 for (x in -1..1) for (z in -1..1) {
                     val pos = blockPos.offset(x, 0, z)
                     world.setBlock(pos, blockState.block.defaultBlockState().setValue(BuggyFuelingPad.PART, BuggyFuelingPad.index(x, z)), Block.UPDATE_CLIENTS)
                     world.invalidateCapabilities(pos)
                 }
             }
+            else -> return
         }
-        if (!complete()) return
         val bounds = AABB(blockPos.x - 1.5, blockPos.y - 2.0, blockPos.z - 1.5, blockPos.x + 1.5, blockPos.y + 4.0, blockPos.z + 1.5)
         val vehicle = world.getEntitiesOfClass(GroundVehicle::class.java, bounds) { it.isAlive && accepts(it) }.lastOrNull()
         if (vehicle !== dockedVehicle) {

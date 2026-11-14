@@ -33,6 +33,8 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
     private var lastFlow = Long.MIN_VALUE
     private var buffered by saved(0)
     private var attached: BlockCapabilityCache<IEnergyStorage, *>? = null
+    private var searchDelay = SEARCH_DELAY
+    private var nextSearch = 0L
 
     val attachment: Direction get() = blockState.getValue(BeamNodeBlock.ATTACHED)
     val point: Vec3 get() = Vec3.atCenterOf(worldPosition).add(
@@ -68,6 +70,8 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         }.ordinal
         if (mode != next) {
             mode = next
+            nextSearch = 0
+            searchDelay = SEARCH_DELAY
             sync()
         }
     }
@@ -102,22 +106,22 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
                 }
             }
         }.sortedWith(compareBy<BeamNode> { worldPosition.distSqr(it.blockPos) }.thenBy { it.blockPos.asLong() })
-        val next = nodes.getOrNull((nodes.indexOfFirst { it.blockPos == target } + 1) % maxOf(nodes.size, 1))
-        target = next?.blockPos?.immutable()
+        val next = nodes.getOrNull((nodes.indexOfFirst { it.blockPos == target } + 1) % maxOf(nodes.size, 1))?.blockPos?.immutable()
+        if (next == target) return
+        target = next
         sync()
     }
 
-    private fun route(): List<BeamNode>? {
+    private fun route(): Set<BeamNode>? {
         val level = level ?: return null
-        val path = mutableListOf(this)
+        val path = linkedSetOf(this)
         var node = this
         while (true) {
             val pos = node.target ?: return path.takeIf { !node.receiver }
             if (!level.hasChunkAt(pos) || !inRange(node.blockPos, pos)) return null
             val next = level.getBlockEntity(pos) as? BeamNode ?: return null
             next.updateMode()
-            if (next in path || !node.compatible(next)) return null
-            path += next
+            if (!node.compatible(next) || !path.add(next)) return null
             if (next.receiver) return path.takeIf { next.mode == ReceiverMode.RECEIVE.ordinal }
             node = next
         }
@@ -129,15 +133,18 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         if (receiver && mode == ReceiverMode.RECEIVE.ordinal && buffered > 0) {
             buffered -= attachedEnergy()?.receiveEnergy(minOf(buffered, gj(1500 * 5)), false) ?: 0
         }
-        if (target == null && (ticks == 1L || ticks % 20 == 0L)) cycleTarget()
-        if (receiver && mode == ReceiverMode.EXTRACT.ordinal) {
-            val source = attachedEnergy()
-            val path = route()
-            val destination = path?.last()
-            if (source != null && destination != null) {
-                val sourceMachine = level.getBlockEntity(worldPosition.relative(attachment)) as? MachineBlockEntity
-                val rate = sourceMachine?.energy?.maxExtract ?: gj(1500)
-                val offer = source.extractEnergy(rate, true)
+        if (target == null && ticks >= nextSearch) {
+            cycleTarget()
+            nextSearch = ticks + searchDelay
+            searchDelay = if (target == null) minOf(searchDelay * 2, MAX_SEARCH_DELAY) else SEARCH_DELAY
+        }
+        val source = if (receiver && mode == ReceiverMode.EXTRACT.ordinal) attachedEnergy() else null
+        if (source != null) {
+            val sourceMachine = level.getBlockEntity(worldPosition.relative(attachment)) as? MachineBlockEntity
+            val offer = source.extractEnergy(sourceMachine?.energy?.maxExtract ?: gj(1500), true)
+            val path = if (offer > 0) route() else null
+            if (path != null) {
+                val destination = path.last()
                 val wanted = destination.receiveBeam(offer, true)
                 if (wanted > 0) {
                     val sent = destination.receiveBeam(source.extractEnergy(wanted, false), false)
@@ -198,6 +205,9 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
     override fun getUpdatePacket() = updatePacketIfChanged()
 
     companion object {
+        private const val SEARCH_DELAY = 20
+        private const val MAX_SEARCH_DELAY = 100
+
         fun inRange(from: BlockPos, to: BlockPos): Boolean {
             fun discovers(origin: BlockPos, target: BlockPos) =
                 (target.x shr 4) in ((origin.x - 15) shr 4)..((origin.x + 15) shr 4) &&

@@ -91,6 +91,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     private var shipDamage = 0f
     private var blockingBlock: Block? = null
     private val minedThisTick = mutableListOf<BlockPos>()
+    private var failedUnload: Long? = null
     val laserBlocks = ArrayDeque<Pair<BlockPos, Int>>()
     var retraction = 1f
         private set
@@ -242,7 +243,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     }
 
     private fun atBase() {
-        if (!level().hasChunkAt(posBase) || parts(posBase).any { !level().hasChunkAt(it.pos) }) {
+        if (!level().hasChunksAt(posBase, posBase.offset(1, 1, 1))) {
             deltaMovement = Vec3.ZERO
             return
         }
@@ -268,14 +269,23 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         }
     }
 
+    /** Moves one stack into the dock; a failed attempt is not repeated until either inventory's contents change. */
     private fun emptyInventory(dock: MinerBase): Boolean {
+        val contents = inventory.fingerprint(inventory.rules.indices) * 31 + dock.inventory.fingerprint(1..72)
+        if (contents == failedUnload) return false
         for (slot in inventory.rules.indices) {
             val stack = inventory[slot]
             if (stack.isEmpty) continue
             val left = dock.inventory.output(1..72, stack)
-            if (left.count != stack.count) { inventory[slot] = left; return true }
+            if (left.count != stack.count) { inventory[slot] = left; failedUnload = null; return true }
         }
+        failedUnload = contents
         return false
+    }
+
+    private fun MachineInventory.fingerprint(slots: IntRange) = slots.fold(0L) { hash, slot ->
+        val stack = this[slot]
+        hash * 31 + stack.count * 7919L + System.identityHashCode(stack.item)
     }
 
     private fun hasHoldSpace() = inventory.rules.indices.any { inventory[it].isEmpty }
@@ -462,9 +472,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
 
     private fun moveToPos(pos: BlockPos, reverse: Boolean): Boolean {
         noSpeedup = false
-        val axes = if (reverse != (baseFacing.axis == Direction.Axis.Z)) listOf(Direction.Axis.Z, Direction.Axis.Y, Direction.Axis.X)
-            else listOf(Direction.Axis.X, Direction.Axis.Y, Direction.Axis.Z)
-        for (axis in axes) {
+        for (axis in if (reverse != (baseFacing.axis == Direction.Axis.Z)) Z_FIRST else X_FIRST) {
             val target = when (axis) { Direction.Axis.X -> pos.x.toDouble(); Direction.Axis.Y -> pos.y - 1.0; Direction.Axis.Z -> pos.z.toDouble() }
             val here = when (axis) { Direction.Axis.X -> x; Direction.Axis.Y -> y; Direction.Axis.Z -> z }
             if (abs(here - target) <= 0.0001) continue
@@ -521,6 +529,9 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     override fun isPushable() = false
     override fun canBeCollidedWith() = !isRemoved
     override fun canCollideWith(other: Entity) = false
+
+    /** Covers the hull plus the scan fans and the lasers to blocks the head just mined. */
+    override fun getBoundingBoxForCulling(): AABB = boundingBox.inflate(5.0)
 
     override fun shouldRenderAtSqrDistance(distance: Double): Boolean {
         val edge = boundingBox.size.takeUnless(Double::isNaN) ?: 1.0
@@ -650,22 +661,29 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
             updateBoundingBox()
         }
 
-        private fun headOffsets(direction: Direction): List<BlockPos> = when (direction.axis) {
-            Direction.Axis.Y -> listOf(
-                BlockPos(0, 0, 0), BlockPos(1, 0, 0), BlockPos(1, 0, -1), BlockPos(0, 0, -1),
-                BlockPos(0, 0, -2), BlockPos(-1, 0, -2), BlockPos(-1, 0, -1), BlockPos(-2, 0, -1),
-                BlockPos(-2, 0, 0), BlockPos(-1, 0, 0), BlockPos(-1, 0, 1), BlockPos(0, 0, 1),
-            )
-            Direction.Axis.Z -> listOf(
-                BlockPos(0, -2, 0), BlockPos(-1, -2, 0), BlockPos(0, -1, 0), BlockPos(-1, -1, 0),
-                BlockPos(1, -1, 0), BlockPos(-2, -1, 0), BlockPos(1, 0, 0), BlockPos(-2, 0, 0),
-                BlockPos(0, 0, 0), BlockPos(-1, 0, 0), BlockPos(0, 1, 0), BlockPos(-1, 1, 0),
-            )
-            Direction.Axis.X -> listOf(
-                BlockPos(0, -2, -1), BlockPos(0, -1, 0), BlockPos(0, -1, -1), BlockPos(0, -1, 1),
-                BlockPos(0, -1, -2), BlockPos(0, 0, 1), BlockPos(0, 0, -2), BlockPos(0, 0, -1),
-                BlockPos(0, -2, 0), BlockPos(0, 1, -1), BlockPos(0, 0, 0), BlockPos(0, 1, 0),
-            )
+        private val X_FIRST = listOf(Direction.Axis.X, Direction.Axis.Y, Direction.Axis.Z)
+        private val Z_FIRST = listOf(Direction.Axis.Z, Direction.Axis.Y, Direction.Axis.X)
+
+        private fun headOffsets(direction: Direction) = when (direction.axis) {
+            Direction.Axis.Y -> HEAD_Y
+            Direction.Axis.Z -> HEAD_Z
+            Direction.Axis.X -> HEAD_X
         }
+
+        private val HEAD_Y = listOf(
+            BlockPos(0, 0, 0), BlockPos(1, 0, 0), BlockPos(1, 0, -1), BlockPos(0, 0, -1),
+            BlockPos(0, 0, -2), BlockPos(-1, 0, -2), BlockPos(-1, 0, -1), BlockPos(-2, 0, -1),
+            BlockPos(-2, 0, 0), BlockPos(-1, 0, 0), BlockPos(-1, 0, 1), BlockPos(0, 0, 1),
+        )
+        private val HEAD_Z = listOf(
+            BlockPos(0, -2, 0), BlockPos(-1, -2, 0), BlockPos(0, -1, 0), BlockPos(-1, -1, 0),
+            BlockPos(1, -1, 0), BlockPos(-2, -1, 0), BlockPos(1, 0, 0), BlockPos(-2, 0, 0),
+            BlockPos(0, 0, 0), BlockPos(-1, 0, 0), BlockPos(0, 1, 0), BlockPos(-1, 1, 0),
+        )
+        private val HEAD_X = listOf(
+            BlockPos(0, -2, -1), BlockPos(0, -1, 0), BlockPos(0, -1, -1), BlockPos(0, -1, 1),
+            BlockPos(0, -1, -2), BlockPos(0, 0, 1), BlockPos(0, 0, -2), BlockPos(0, 0, -1),
+            BlockPos(0, -2, 0), BlockPos(0, 1, -1), BlockPos(0, 0, 0), BlockPos(0, 1, 0),
+        )
     }
 }

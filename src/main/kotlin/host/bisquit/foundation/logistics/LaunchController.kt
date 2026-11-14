@@ -59,6 +59,8 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
         private set
 
     private var forced = emptySet<ChunkPos>()
+    private var ticketsFor: Pair<Boolean, BlockPos?>? = null
+    private val pads = AdjacentPad(controller = true)
     var ownerName = ""
 
     fun canConfigure(player: Player) = player.gameProfile.name == ownerName
@@ -75,6 +77,7 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
 
     internal fun restoreTickets(chunks: Iterable<Long>) {
         forced = chunks.map(::ChunkPos).toSet()
+        ticketsFor = null
     }
 
     fun setFrequency(value: Int): Boolean {
@@ -82,7 +85,7 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
         val directory = ControllerDirectory.of(world)
         if (value != frequency) directory.remove(blockPos)
         frequency = value
-        directory.claim(value, blockPos, adjacentPad(world, blockPos, controller = true)?.blockPos)
+        directory.claim(value, blockPos, pads.find(world, blockPos)?.blockPos)
         frequencyValid = ControllerDirectory.valid(world, value, blockPos)
         return frequencyValid
     }
@@ -91,7 +94,7 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
 
     override fun tick() {
         val world = level as? ServerLevel ?: return
-        val pad = adjacentPad(world, blockPos, controller = true)
+        val pad = pads.find(world, blockPos)
         val directory = ControllerDirectory.of(world)
         val padPos = pad?.blockPos ?: directory.address(frequency)?.takeIf { it.controller == blockPos }?.pad?.takeUnless(world::hasChunkAt)
         directory.claim(frequency, blockPos, padPos)
@@ -102,14 +105,16 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
         controlEnabled = ready && schedulingEnabled
         pad?.dockedRocket?.configureAutomation(if (ready) destination else null,
             if (controlEnabled) AutoLaunch.entries.getOrNull(launchSelection) else null, blockPos, padRemovalDisabled)
-        val chunks = if (!AdminConfig.launchControllerChunkLoad.get()) emptySet() else buildSet {
+        val tickets = AdminConfig.launchControllerChunkLoad.get() to pad?.blockPos
+        if (tickets == ticketsFor) return
+        ticketsFor = tickets
+        updateTickets(world, if (!tickets.first) emptySet() else buildSet {
             add(ChunkPos(blockPos))
             pad?.let { dock ->
                 val kind = (dock.blockState.block as LandingPadFullBlock).kind
                 kind.area(dock.blockPos).forEach { add(ChunkPos(it)) }
             }
-        }
-        updateTickets(world, chunks)
+        })
     }
 
     private fun updateTickets(world: ServerLevel, chunks: Set<ChunkPos>) {

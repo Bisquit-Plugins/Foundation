@@ -12,15 +12,30 @@ class ControllerDirectory : SavedData() {
     data class Address(val controller: BlockPos, val pad: BlockPos?)
     private val frequencies = mutableMapOf<Int, Address>()
     private val claims = mutableMapOf<BlockPos, Int>()
+    private val claimants = mutableMapOf<Int, MutableSet<BlockPos>>()
+
+    private fun putClaim(controller: BlockPos, frequency: Int): Boolean {
+        val previous = claims.put(controller, frequency)
+        if (previous == frequency) return false
+        previous?.let { dropClaimant(controller, it) }
+        claimants.getOrPut(frequency, ::mutableSetOf) += controller
+        return true
+    }
+
+    private fun dropClaimant(controller: BlockPos, frequency: Int) {
+        val set = claimants[frequency] ?: return
+        set -= controller
+        if (set.isEmpty()) claimants -= frequency
+    }
 
     fun claim(frequency: Int, controller: BlockPos, pad: BlockPos?): Boolean {
         val address = Address(controller.immutable(), pad?.immutable())
-        if (claims.put(controller.immutable(), frequency) != frequency) setDirty()
+        if (putClaim(address.controller, frequency)) setDirty()
         val previous = frequencies[frequency]
         if (frequency < 0 || previous != null && previous.controller != controller) return false
         if (previous != address) {
             remove(controller)
-            claims[controller.immutable()] = frequency
+            putClaim(address.controller, frequency)
             frequencies[frequency] = address
             setDirty()
         }
@@ -28,7 +43,7 @@ class ControllerDirectory : SavedData() {
     }
 
     fun remove(controller: BlockPos) {
-        if (claims.remove(controller) != null) setDirty()
+        claims.remove(controller)?.let { dropClaimant(controller, it); setDirty() }
         if (frequencies.entries.removeIf { it.value.controller == controller }) setDirty()
     }
 
@@ -53,19 +68,17 @@ class ControllerDirectory : SavedData() {
                     val address = tag.getCompound(key)
                     frequencies[frequency] = Address(BlockPos.of(address.getLong("Controller")),
                         if (address.contains("Pad")) BlockPos.of(address.getLong("Pad")) else null)
-                    claims[BlockPos.of(address.getLong("Controller"))] = frequency
+                    putClaim(BlockPos.of(address.getLong("Controller")), frequency)
                 }
                 val savedClaims = tag.getCompound("Claims")
-                savedClaims.allKeys.forEach { key -> key.toLongOrNull()?.let { claims[BlockPos.of(it)] = savedClaims.getInt(key) } }
+                savedClaims.allKeys.forEach { key -> key.toLongOrNull()?.let { putClaim(BlockPos.of(it), savedClaims.getInt(key)) } }
             }
         })
 
         fun of(level: ServerLevel): ControllerDirectory = level.dataStorage.computeIfAbsent(FACTORY, "foundation_launch_controllers")
 
         fun valid(level: ServerLevel, frequency: Int, source: BlockPos): Boolean = frequency >= 0 &&
-            level.server.allLevels.none { world -> of(world).claims.any { (pos, claimed) ->
-                claimed == frequency && (world !== level || pos != source)
-            } }
+            level.server.allLevels.none { world -> of(world).claimants[frequency]?.any { world !== level || it != source } == true }
 
         /** Prefer an address in this dimension; an interplanetary frequency must identify one other dimension. */
         fun destination(level: ServerLevel, frequency: Int, source: BlockPos): RocketDestination? {

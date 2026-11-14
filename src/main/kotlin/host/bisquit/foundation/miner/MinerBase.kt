@@ -39,10 +39,19 @@ class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMach
     var minerCount by saved(0)
     val readyToLink get() = ticks >= 15
 
+    private val partPositions by lazy { parts(worldPosition).map { it.pos } }
+    private var ownedParts = emptyList<PowerPartBlockEntity>()
+
+    /** The last complete set of parts stays valid until one of them is removed, replaced, unloaded or released. */
     val complete: Boolean get() {
+        if (isRemoved) return false
+        if (ownedParts.isNotEmpty() && ownedParts.all { !it.isRemoved && it.main == worldPosition }) return true
         val world = level ?: return false
-        return !isRemoved && parts(worldPosition).all { world.hasChunkAt(it.pos) && (world.getBlockEntity(it.pos) as? PowerPartBlockEntity)
-            ?.main == worldPosition }
+        val found = partPositions.mapNotNull { pos ->
+            (if (world.hasChunkAt(pos)) world.getBlockEntity(pos) as? PowerPartBlockEntity else null)?.takeIf { it.main == worldPosition }
+        }
+        ownedParts = if (found.size == partPositions.size) found else emptyList()
+        return ownedParts.isNotEmpty()
     }
 
     fun linkedMiner() = linkedMinerId?.let { (level as? ServerLevel)?.getEntity(it) as? AstroMiner }

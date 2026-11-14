@@ -27,6 +27,8 @@ internal object VehicleClient {
     private var previousCamera: CameraType? = null
     private var ridingRover = false
     private var previousVehicle: GroundVehicle? = null
+    /** The server keeps the last input until the driver leaves, so input is only sent when it changes. */
+    private var sentInput: VehicleInput? = null
 
     fun register(bus: IEventBus) {
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
@@ -62,6 +64,7 @@ internal object VehicleClient {
                 key.copy().append("  - ").append(Component.translatable("vehicle.foundation.$action")), false,
             )
         }
+        if (previousVehicle !== vehicle) sentInput = null
         previousVehicle = vehicle
         val rover = vehicle is MarsRover
         if (rover && !ridingRover && !AdminConfig.disableVehicleCameraChanges.get()) {
@@ -74,10 +77,16 @@ internal object VehicleClient {
         ridingRover = rover
         var open = false
         while (inventoryKey.consumeClick()) open = true
-        if (vehicle == null || vehicle.firstPassenger !== client.player) return
+        if (vehicle == null || vehicle.firstPassenger !== client.player) {
+            sentInput = null
+            return
+        }
         val options = client.options
         val input = if (client.screen == null) VehicleInput(options.keyUp.isDown, options.keyDown.isDown, options.keyLeft.isDown, options.keyRight.isDown)
             else VehicleInput()
-        PacketDistributor.sendToServer(VehicleInputPayload(input, open && client.screen == null))
+        val openInventory = open && client.screen == null
+        if (input == sentInput && !openInventory) return
+        sentInput = input
+        PacketDistributor.sendToServer(VehicleInputPayload(input, openInventory))
     }
 }
