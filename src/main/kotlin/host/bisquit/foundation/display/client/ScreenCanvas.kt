@@ -1,6 +1,7 @@
 package host.bisquit.foundation.display.client
 
 import com.mojang.blaze3d.vertex.PoseStack
+import com.mojang.blaze3d.vertex.VertexConsumer
 import host.bisquit.foundation.Foundation
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
@@ -28,12 +29,17 @@ internal class ScreenCanvas(val pose: PoseStack, val buffers: MultiBufferSource,
         val ur = u0 + (u1 - u0) * (right - x) / w
         val vt = v0 + (v1 - v0) * (top - y) / h
         val vb = v0 + (v1 - v0) * (bottom - y) / h
-        val buffer = buffers.getBuffer(RenderType.entityTranslucentEmissive(texture))
-        for ((px, py, u, v) in listOf(floatArrayOf(left, top, ul, vt), floatArrayOf(left, bottom, ul, vb),
-            floatArrayOf(right, bottom, ur, vb), floatArrayOf(right, top, ur, vt))) {
-            buffer.addVertex(pose.last(), px, py, depth).setColor(color).setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(pose.last(), 0f, 0f, 1f)
-        }
+        val buffer = buffers.getBuffer(if (texture == WHITE) WHITE_TYPE else RenderType.entityTranslucentEmissive(texture))
+        val last = pose.last()
+        vertex(buffer, last, left, top, depth, color, ul, vt)
+        vertex(buffer, last, left, bottom, depth, color, ul, vb)
+        vertex(buffer, last, right, bottom, depth, color, ur, vb)
+        vertex(buffer, last, right, top, depth, color, ur, vt)
+    }
+
+    private fun vertex(buffer: VertexConsumer, last: PoseStack.Pose, x: Float, y: Float, z: Float, color: Int, u: Float, v: Float) {
+        buffer.addVertex(last, x, y, z).setColor(color).setUv(u, v)
+            .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(last, 0f, 0f, 1f)
     }
 
     fun fill(color: Int) = image(WHITE, 0f, 0f, width, height, color, depth = -0.005f)
@@ -45,10 +51,12 @@ internal class ScreenCanvas(val pose: PoseStack, val buffers: MultiBufferSource,
         val dy = y1 - y0
         var from = 0f
         var to = 1f
-        for ((p, q) in listOf(-dx to (x0 - BORDER), dx to (width - BORDER - x0), -dy to (y0 - BORDER), dy to (height - BORDER - y0))) {
-            if (p == 0f) { if (q < 0) return }
-            else if (p < 0) from = max(from, q / p) else to = min(to, q / p)
+        fun clip(p: Float, q: Float): Boolean {
+            if (p == 0f) return q >= 0
+            if (p < 0) from = max(from, q / p) else to = min(to, q / p)
+            return true
         }
+        if (!clip(-dx, x0 - BORDER) || !clip(dx, width - BORDER - x0) || !clip(-dy, y0 - BORDER) || !clip(dy, height - BORDER - y0)) return
         if (from > to) return
         ax += dx * from; ay += dy * from
         val bx = x0 + dx * to
@@ -57,17 +65,22 @@ internal class ScreenCanvas(val pose: PoseStack, val buffers: MultiBufferSource,
         if (length == 0f) return
         val nx = -dy / length * thickness / 2
         val ny = dx / length * thickness / 2
-        val buffer = buffers.getBuffer(RenderType.entityTranslucentEmissive(WHITE))
-        for ((x, y) in listOf(ax + nx to ay + ny, ax - nx to ay - ny, bx - nx to by - ny, bx + nx to by + ny)) {
-            buffer.addVertex(pose.last(), x.coerceIn(BORDER, width - BORDER), y.coerceIn(BORDER, height - BORDER), 0f)
-                .setColor(color).setUv(0.5f, 0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(pose.last(), 0f, 0f, 1f)
-        }
+        val buffer = buffers.getBuffer(WHITE_TYPE)
+        val last = pose.last()
+        corner(buffer, last, ax + nx, ay + ny, color)
+        corner(buffer, last, ax - nx, ay - ny, color)
+        corner(buffer, last, bx - nx, by - ny, color)
+        corner(buffer, last, bx + nx, by + ny, color)
     }
 
-    fun text(lines: List<Component>, color: Int, reserveEntity: Boolean = false) {
+    private fun corner(buffer: VertexConsumer, last: PoseStack.Pose, x: Float, y: Float, color: Int) =
+        vertex(buffer, last, x.coerceIn(BORDER, width - BORDER), y.coerceIn(BORDER, height - BORDER), 0f, color, 0.5f, 0.5f)
+
+    /** Draws rows top to bottom, centered and scaled to fit; [widest] is the font width of the widest row. */
+    fun text(rows: List<Component>, widest: Int, color: Int, reserveEntity: Boolean = false) {
         val font = Minecraft.getInstance().font
-        val pixelsHigh = 60 - (if (lines[4].string.isEmpty()) 10 else 0) - (if (lines[5].string.isEmpty()) 10 else 0)
-        val pixelsWide = max(155, lines.maxOf(font::width) * if (reserveEntity) 2 else 1)
+        val pixelsHigh = rows.size * 10
+        val pixelsWide = max(155, widest * if (reserveEntity) 2 else 1)
         val availableWidth = width - BORDER * 2
         val availableHeight = height - BORDER * 2
         val scale = min((availableWidth - 0.05f * min(width, height)) / pixelsWide,
@@ -76,12 +89,8 @@ internal class ScreenCanvas(val pose: PoseStack, val buffers: MultiBufferSource,
         pose.translate(BORDER + (if (reserveEntity) availableWidth / 2 else 0f) + (availableWidth - pixelsWide * scale) / 2,
             BORDER + (availableHeight - pixelsHigh * scale) / 2 + scale, 0.0005f)
         pose.scale(scale, scale, 1f)
-        var row = 0
-        lines.forEachIndexed { index, text ->
-            if (index < 4 || text.string.isNotEmpty()) {
-                font.drawInBatch(text, 0f, row * 10f, color, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT)
-                row++
-            }
+        rows.forEachIndexed { row, text ->
+            font.drawInBatch(text, 0f, row * 10f, color, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT)
         }
         pose.popPose()
     }
@@ -89,5 +98,6 @@ internal class ScreenCanvas(val pose: PoseStack, val buffers: MultiBufferSource,
     companion object {
         const val BORDER = 0.098f
         private val WHITE = Foundation.id("textures/misc/light.png")
+        private val WHITE_TYPE = RenderType.entityTranslucentEmissive(WHITE)
     }
 }

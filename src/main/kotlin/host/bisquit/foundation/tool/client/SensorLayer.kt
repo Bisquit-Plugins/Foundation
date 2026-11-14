@@ -18,6 +18,8 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 
+private val SENSOR_TYPE = RenderType.entityTranslucent(Foundation.id("textures/block/sensor_mobs.png"))
+
 private class SensorLayer<T : LivingEntity, M : EntityModel<T>>(parent: RenderLayerParent<T, M>) : RenderLayer<T, M>(parent) {
     override fun render(pose: PoseStack, buffers: MultiBufferSource, light: Int, entity: T,
         limbSwing: Float, limbAmount: Float, partialTick: Float, age: Float, yaw: Float, pitch: Float) {
@@ -26,7 +28,7 @@ private class SensorLayer<T : LivingEntity, M : EntityModel<T>>(parent: RenderLa
         pose.pushPose()
         pose.translate(0f, 0.045f, 0f)
         pose.scale(1.07f, 1.035f, 1.07f)
-        parentModel.renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(Foundation.id("textures/block/sensor_mobs.png"))), 15728880,
+        parentModel.renderToBuffer(pose, buffers.getBuffer(SENSOR_TYPE), 15728880,
             OverlayTexture.NO_OVERLAY, -1)
         pose.popPose()
     }

@@ -38,15 +38,19 @@ internal fun finderRenderer(event: RegisterClientExtensionsEvent) {
 private class DungeonFinderRenderer : BlockEntityWithoutLevelRenderer(Minecraft.getInstance().blockEntityRenderDispatcher,
     Minecraft.getInstance().entityModels) {
     override fun renderByItem(stack: ItemStack, context: ItemDisplayContext, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
-        val buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/item/dungeonfinder.png")))
+        val buffer = buffers.getBuffer(TYPE)
         val v = ToolClient.finderFrame / 32f
-        val vertices = listOf(
-            floatArrayOf(0f, 0f, 0f, v + 1f / 32), floatArrayOf(1f, 0f, 1f, v + 1f / 32),
-            floatArrayOf(1f, 1f, 1f, v), floatArrayOf(0f, 1f, 0f, v),
-        )
-        vertices.forEach { vertex ->
-            buffer.addVertex(pose.last(), vertex[0], vertex[1], 0.5f).setColor(-1).setUv(vertex[2], vertex[3])
-                .setOverlay(overlay).setLight(light).setNormal(pose.last(), 0f, 0f, 1f)
+        val last = pose.last()
+        for (corner in 0 until 4) {
+            buffer.addVertex(last, CORNER_X[corner], CORNER_Y[corner], 0.5f).setColor(-1).setUv(CORNER_X[corner], v + CORNER_V[corner])
+                .setOverlay(overlay).setLight(light).setNormal(last, 0f, 0f, 1f)
         }
+    }
+
+    private companion object {
+        val TYPE: RenderType = RenderType.entityCutoutNoCull(Foundation.id("textures/item/dungeonfinder.png"))
+        val CORNER_X = floatArrayOf(0f, 1f, 1f, 0f)
+        val CORNER_Y = floatArrayOf(0f, 0f, 1f, 1f)
+        val CORNER_V = floatArrayOf(1f / 32, 1f / 32, 0f, 0f)
     }
 }

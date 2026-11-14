@@ -1,6 +1,5 @@
 package host.bisquit.foundation.display.client
 
-import com.mojang.blaze3d.platform.NativeImage
 import host.bisquit.foundation.display.DisplayBlockEntity
 import host.bisquit.foundation.display.DisplayFeature
 import host.bisquit.foundation.display.DisplayMap
@@ -16,7 +15,8 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.network.PacketDistributor
 
 internal object DisplayClient {
-    private data class CachedMap(val width: Int, val height: Int, var texture: ResourceLocation? = null, var requested: Long? = null)
+    private class CachedMap(val width: Int, val height: Int, var texture: ResourceLocation? = null, var image: DynamicTexture? = null,
+        var requested: Long? = null)
     private val maps = mutableMapOf<DisplayBlockEntity, CachedMap>()
 
     fun register(bus: IEventBus) {
@@ -45,18 +45,27 @@ internal object DisplayClient {
     fun receive(payload: DisplayMapPayload) {
         val client = Minecraft.getInstance()
         val world = client.level ?: return
-        if (world.dimension().location() != payload.dimension || payload.rgb.size != DisplayMap.IMAGE_BYTES) return
+        if (world.dimension().location() != payload.dimension || !payload.valid) return
         val screen = world.getBlockEntity(payload.pos) as? DisplayBlockEntity ?: return
         if (!screen.isCorner || screen.channel != 1 || screen.width != payload.width || screen.height != payload.height) return
-        release(screen)
-        val image = NativeImage(DisplayMap.SIZE, DisplayMap.SIZE, false)
-        val pixels = DisplayMap.decode(payload.rgb)
-        for (y in 0 until DisplayMap.SIZE) for (x in 0 until DisplayMap.SIZE) {
-            val color = pixels[x + y * DisplayMap.SIZE]
+        val cached = maps[screen]?.takeIf { it.width == screen.width && it.height == screen.height }
+        val existing = cached?.image
+        val full = payload.region == DisplayMap.FULL
+        if (existing == null && !full) return
+        val texture = existing ?: DynamicTexture(DisplayMap.SIZE, DisplayMap.SIZE, false)
+        val image = texture.pixels ?: return
+        DisplayMap.decode(payload.rgb, payload.region) { x, y, color ->
             image.setPixelRGBA(x, y, (color and -0x1000000) or ((color and 255) shl 16) or (color and 0xFF00) or (color shr 16 and 255))
         }
-        val texture = client.textureManager.register("foundation_display", DynamicTexture(image))
-        maps[screen] = CachedMap(screen.width, screen.height, texture)
+        if (existing == null) {
+            texture.upload()
+            release(screen)
+            maps[screen] = CachedMap(screen.width, screen.height, client.textureManager.register("foundation_display", texture), texture)
+        } else {
+            texture.bind()
+            val region = payload.region
+            image.upload(0, region.x, region.y, region.x, region.y, region.width, region.height, false, false)
+        }
     }
 
     fun release(screen: DisplayBlockEntity) {

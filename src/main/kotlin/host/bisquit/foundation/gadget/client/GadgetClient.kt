@@ -3,10 +3,12 @@ package host.bisquit.foundation.gadget.client
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.gadget.GadgetFeature
 import host.bisquit.foundation.gadget.Schematics
+import net.minecraft.client.Minecraft
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.ModelEvent
 import net.neoforged.neoforge.common.NeoForge
@@ -29,6 +31,7 @@ internal object GadgetClient {
             event.registerEntityRenderer(GadgetFeature.smallAsteroid.get(), ::SmallAsteroidRenderer)
         }
         bus.addListener { _: ModelEvent.BakingCompleted -> GrappleGeometry.clear() }
+        NeoForge.EVENT_BUS.addListener { _: ClientTickEvent.Post -> FlagTextures.prune(Minecraft.getInstance().level) }
         NeoForge.EVENT_BUS.addListener { event: ItemTooltipEvent ->
             val id = BuiltInRegistries.ITEM.getKey(event.itemStack.item)
             if (id.namespace == Foundation.ID && id.path in Schematics.items) {

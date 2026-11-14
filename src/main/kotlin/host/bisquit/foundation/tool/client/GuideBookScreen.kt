@@ -16,6 +16,8 @@ import net.minecraft.client.resources.language.I18n
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.util.FormattedCharSequence
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.ShapedRecipe
 import kotlin.math.max
@@ -30,6 +32,21 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
     private val scale get() = min(1f, min(width / 450f, height / 250f))
     private val left get() = (width - 450 * scale) / 2f
     private val top get() = (height - 250 * scale) / 2f
+    private var pageView: PageView? = null
+    private var bodyView: BodyView? = null
+
+    /** A page's wrapped text and recipe, resolved once per page and layout. */
+    private class PageView(val page: GuidePage, val title: Component, val lines: List<FormattedCharSequence>, val textX: Int, val textY: Int,
+        val recipe: RecipeView?)
+    private class RecipeView(val width: Int, val inputs: List<ItemStack>, val result: ItemStack)
+    private class BodyView(val key: ResourceKey<CelestialBody>, val title: Component, val icon: ResourceLocation?, val description: Component,
+        val resources: List<ItemStack>)
+
+    /** Drops resolved pages, for a new layout or changed recipes. */
+    fun invalidate() {
+        pageView = null
+        bodyView = null
+    }
 
     private fun title(page: GuidePage): Component = when {
         page.item != null -> BuiltInRegistries.ITEM.get(Foundation.id(page.item)).description
@@ -38,6 +55,7 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
     }
 
     override fun init() {
+        invalidate()
         if (category != null) addRenderableWidget(Button.builder(toolText("book.button.back.name")) {
             when {
                 body != null -> body = null
@@ -94,79 +112,90 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
         graphics.pose().pushPose()
         graphics.pose().translate(left, top, 0f)
         graphics.pose().scale(scale, scale, 1f)
-        graphics.blit(Foundation.id("textures/gui/tablet_ac.png"), 0, 0, 450, 250, 0f, 0f, 400, 256, 512, 256)
+        graphics.blit(TABLET, 0, 0, 450, 250, 0f, 0f, 400, 256, 512, 256)
         val mx = ((mouseX - left) / scale).toInt()
         val my = ((mouseY - top) / scale).toInt()
         super.render(graphics, mx, my, partialTick)
         val page = selected
         if (page != null) {
-            graphics.drawCenteredString(font, title(page), 250, 22, -1)
-            if (page.system != null) renderBody(graphics, page) else renderPage(graphics, page, mx, my)
+            if (page.system != null) {
+                graphics.drawCenteredString(font, title(page), 250, 22, -1)
+                renderBody(graphics, page)
+            } else renderPage(graphics, page, mx, my)
         }
         graphics.pose().popPose()
     }
 
-    private fun renderPage(graphics: GuiGraphics, page: GuidePage, mouseX: Int, mouseY: Int) {
-        var textY = 48
-        if (page.picture != null) {
-            when (page.picture) {
-                "about_addon" -> {
-                    graphics.blit(Foundation.id("textures/gui/guimenu.png"), 100, 44, 180, 50, 250f, 5f, 180, 50, 512, 512)
-                    textY = 100
-                }
-                else -> {
-                    graphics.blit(Foundation.id("textures/gui/book/star_bg.png"), 40, 50, 70, 90, 0f, 0f, 256, 256, 256, 256)
-                    val gui = Foundation.id("textures/gui/gui_ac.png")
-                    when (page.picture) {
-                        "solar_radiation" -> graphics.blit(gui, 65, 60, 16, 61, 65f, 0f, 16, 56, 256, 256)
-                        "atmosphere_pressure" -> graphics.blit(gui, 45, 70, 60, 16, 0f, 0f, 64, 16, 256, 256)
-                        "temp_on_planet" -> graphics.blit(gui, 45, 65, 60, 28, 0f, 16f, 64, 28, 256, 256)
-                    }
-                }
-            }
-        }
+    private fun pageView(page: GuidePage): PageView {
+        pageView?.takeIf { it.page == page }?.let { return it }
+        val textY = if (page.picture == "about_addon") 100 else 48
         val textX = if (page.picture != null && page.picture != "about_addon") 120 else 40
         val textWidth = if (page.recipeType != null) 210 else 400 - textX
         val text = if (page.textLines.isEmpty()) legacyText(page.text) else page.textLines.joinToString("\n")
-        val lines = font.split(Component.literal(text), textWidth)
-        val visible = (220 - textY) / (font.lineHeight + 2)
-        maxScroll = max(0, lines.size - visible)
+        return PageView(page, title(page), font.split(Component.literal(text), textWidth), textX, textY, recipeView(page)).also { pageView = it }
+    }
+
+    private fun recipeView(page: GuidePage): RecipeView? {
+        val level = minecraft?.level ?: return null
+        val item = BuiltInRegistries.ITEM.get(Foundation.id(page.item ?: return null))
+        val recipe = level.recipeManager.recipes.firstOrNull {
+            BuiltInRegistries.RECIPE_TYPE.getKey(it.value().type).toString() == page.recipeType && it.value().getResultItem(level.registryAccess()).`is`(item)
+        }?.value() ?: return null
+        return RecipeView((recipe as? ShapedRecipe)?.width ?: 3, recipe.ingredients.take(9).map { it.items.firstOrNull() ?: ItemStack.EMPTY },
+            ItemStack(item))
+    }
+
+    private fun renderPage(graphics: GuiGraphics, page: GuidePage, mouseX: Int, mouseY: Int) {
+        val view = pageView(page)
+        graphics.drawCenteredString(font, view.title, 250, 22, -1)
+        when (page.picture) {
+            null -> {}
+            "about_addon" -> graphics.blit(MENU, 100, 44, 180, 50, 250f, 5f, 180, 50, 512, 512)
+            else -> {
+                graphics.blit(STAR_BACKGROUND, 40, 50, 70, 90, 0f, 0f, 256, 256, 256, 256)
+                when (page.picture) {
+                    "solar_radiation" -> graphics.blit(GUI, 65, 60, 16, 61, 65f, 0f, 16, 56, 256, 256)
+                    "atmosphere_pressure" -> graphics.blit(GUI, 45, 70, 60, 16, 0f, 0f, 64, 16, 256, 256)
+                    "temp_on_planet" -> graphics.blit(GUI, 45, 65, 60, 28, 0f, 16f, 64, 28, 256, 256)
+                }
+            }
+        }
+        val visible = (220 - view.textY) / (font.lineHeight + 2)
+        maxScroll = max(0, view.lines.size - visible)
         scroll = scroll.coerceIn(0, maxScroll)
-        lines.drop(scroll).take(visible).forEachIndexed { index, line -> graphics.drawString(font, line, textX, textY + index * (font.lineHeight + 2),
-            -1, false) }
-        val level = minecraft?.level ?: return
-        val itemId = page.item ?: return
-        val item = BuiltInRegistries.ITEM.get(Foundation.id(itemId))
-        val recipe = level.recipeManager.recipes.map { it.value() }.firstOrNull {
-            BuiltInRegistries.RECIPE_TYPE.getKey(it.type).toString() == page.recipeType && it.getResultItem(level.registryAccess()).`is`(item)
-        } ?: return
-        val inputs = recipe.ingredients
-        val recipeWidth = (recipe as? ShapedRecipe)?.width ?: 3
-        inputs.take(9).forEachIndexed { index, ingredient ->
-            val x = 285 + index % recipeWidth * 25
-            val y = 80 + index / recipeWidth * 25
-            graphics.blit(Foundation.id("textures/gui/tablet_ac.png"), x - 2, y - 2, 20, 20, 452f, 94f, 20, 20, 576, 250)
-            val stack = ingredient.items.firstOrNull() ?: ItemStack.EMPTY
+        for (index in 0 until min(visible, view.lines.size - scroll)) {
+            graphics.drawString(font, view.lines[scroll + index], view.textX, view.textY + index * (font.lineHeight + 2), -1, false)
+        }
+        val recipe = view.recipe ?: return
+        recipe.inputs.forEachIndexed { index, stack ->
+            val x = 285 + index % recipe.width * 25
+            val y = 80 + index / recipe.width * 25
+            graphics.blit(TABLET, x - 2, y - 2, 20, 20, 452f, 94f, 20, 20, 576, 250)
             graphics.renderItem(stack, x, y)
             if (!stack.isEmpty && mouseX in x..x + 16 && mouseY in y..y + 16) graphics.renderTooltip(font, stack, mouseX, mouseY)
         }
-        graphics.renderItem(ItemStack(item), 310, 170)
+        graphics.renderItem(recipe.result, 310, 170)
     }
 
-    private fun renderBody(graphics: GuiGraphics, page: GuidePage) {
-        val registry = minecraft?.level?.registryAccess()?.celestialBodies ?: return
+    private fun bodyView(page: GuidePage): BodyView? {
+        val registry = minecraft?.level?.registryAccess()?.celestialBodies ?: return null
         val selected = body ?: registry.childrenOf(ResourceKey.create(CelestialBodies.REGISTRY, Foundation.id(page.system
-            ?: return))).firstOrNull()?.key() ?: return
-        val value = registry.get(selected) ?: return
-        value.icon?.let { graphics.blit(it, 250, 50, 70, 70, 0f, 0f, 16, 16, 16, 16) }
-        graphics.drawCenteredString(font, selected.displayName, 290, 126, -1)
+            ?: return null))).firstOrNull()?.key() ?: return null
+        bodyView?.takeIf { it.key == selected }?.let { return it }
+        val value = registry.get(selected) ?: return null
         val prefix = when (page.system) { "sol_system" -> "sol"; "barnards_system" -> "barnards"; "proxima_system" -> "proxima"; else -> "tauceti" }
         val oldId = selected.location().path
         val description = legacyText(if (value.kind == CelestialBody.Kind.STAR) "book.page.star.$oldId.desc" else "book.page.solarsystem.$prefix.$oldId")
-        graphics.drawWordWrap(font, Component.literal(description), 215, 145, 180, -1)
-        val resources = guideResources[oldId].orEmpty()
-        resources.forEachIndexed { index, id -> graphics.renderItem(ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id))), 215 + index % 9 * 20,
-            190 + index / 9 * 20) }
+        val resources = guideResources[oldId].orEmpty().map { ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(it))) }
+        return BodyView(selected, selected.displayName, value.icon, Component.literal(description), resources).also { bodyView = it }
+    }
+
+    private fun renderBody(graphics: GuiGraphics, page: GuidePage) {
+        val view = bodyView(page) ?: return
+        view.icon?.let { graphics.blit(it, 250, 50, 70, 70, 0f, 0f, 16, 16, 16, 16) }
+        graphics.drawCenteredString(font, view.title, 290, 126, -1)
+        graphics.drawWordWrap(font, view.description, 215, 145, 180, -1)
+        view.resources.forEachIndexed { index, stack -> graphics.renderItem(stack, 215 + index % 9 * 20, 190 + index / 9 * 20) }
     }
 
     override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int) = super.mouseClicked((mouseX - left) / scale, (mouseY - top) / scale, button)
@@ -184,6 +213,11 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
             "§e").replace("!c_g", "§a")
     }
 }
+
+private val TABLET = Foundation.id("textures/gui/tablet_ac.png")
+private val MENU = Foundation.id("textures/gui/guimenu.png")
+private val STAR_BACKGROUND = Foundation.id("textures/gui/book/star_bg.png")
+private val GUI = Foundation.id("textures/gui/gui_ac.png")
 
 private val guideResources = mapOf(
     "mercury" to listOf("mercury_nickel_ore", "mercury_iron_ore", "mercury_magnesium_ore"),

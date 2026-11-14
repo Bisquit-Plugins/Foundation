@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.dungeon.DungeonChestBlockEntity
+import host.bisquit.foundation.dungeon.DungeonTier
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
@@ -39,7 +40,9 @@ class TreasureChestRenderer(context: BlockEntityRendererProvider.Context) : Bloc
         }
         pose.mulPose(Axis.YP.rotationDegrees(angle))
         pose.translate(-0.5f, -0.5f, -0.5f)
-        model.root.render(pose, buffers.getBuffer(RenderType.entityCutout(Foundation.id("textures/model/${chest.tier.texture}.png"))), light, overlay)
+        model.root.render(pose, buffers.getBuffer(TYPES.getValue(chest.tier)), light, overlay)
         pose.popPose()
     }
 }
+
+private val TYPES = DungeonTier.entries.associateWith { RenderType.entityCutout(Foundation.id("textures/model/${it.texture}.png")) }

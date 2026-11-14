@@ -4,6 +4,7 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.gadget.FlagDesign
 import host.bisquit.foundation.gadget.GadgetFeature
+import host.bisquit.foundation.gadget.MeteorChunkItem
 import host.bisquit.foundation.gadget.gadgetItem
 import host.bisquit.foundation.race.RaceColor
 import host.bisquit.foundation.race.SpaceRaces
@@ -171,12 +172,17 @@ object GadgetGameTests {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val hot = ItemStack(gadgetItem("hot_meteor_chunk"), 2)
         hot.set(DataComponents.CUSTOM_NAME, Component.literal("Cooling stones"))
-        CustomData.update(DataComponents.CUSTOM_DATA, hot) { it.putFloat("MeteorBurnTimeF", 0f) }
         player.setItemInHand(InteractionHand.OFF_HAND, hot)
+        hot.item.inventoryTick(hot, helper.level, player, 40, false)
+        helper.assertTrue(player.offhandItem === hot && MeteorChunkItem.coolsAt(hot) == helper.level.gameTime + MeteorChunkItem.COOLING_TICKS,
+            "A hot chunk must start a 1800-tick cooling deadline on its first inventory tick")
+        hot.item.inventoryTick(hot, helper.level, player, 40, false)
+        helper.assertTrue(player.offhandItem === hot, "A hot chunk must stay hot before its deadline")
+        CustomData.update(DataComponents.CUSTOM_DATA, hot) { it.putLong("MeteorCoolsAt", helper.level.gameTime) }
         hot.item.inventoryTick(hot, helper.level, player, 40, false)
         val cooled = player.offhandItem
         helper.assertTrue(cooled.`is`(gadgetItem("meteor_chunk")) && cooled.count == 2 &&
-            cooled.get(DataComponents.CUSTOM_NAME) == hot.get(DataComponents.CUSTOM_NAME),
+            cooled.get(DataComponents.CUSTOM_NAME) == hot.get(DataComponents.CUSTOM_NAME) && MeteorChunkItem.coolsAt(cooled) == null,
                 "Cooling must replace the hot variant without losing count or components")
         helper.setBlock(8, 3, 5, Blocks.STONE)
         val meteor = helper.spawn(GadgetFeature.meteorChunk.get(), Vec3(5.5, 3.5, 5.5))

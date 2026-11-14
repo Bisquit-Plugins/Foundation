@@ -43,7 +43,6 @@ object ToolFeature : Feature {
         NeoForge.EVENT_BUS.addListener(Footprints::onPlayerTick)
         NeoForge.EVENT_BUS.addListener(Footprints::onLevelTick)
         NeoForge.EVENT_BUS.addListener(Footprints::onChunkSent)
-        NeoForge.EVENT_BUS.addListener(Footprints::onChunkUnwatched)
         NeoForge.EVENT_BUS.addListener(Footprints::onBlockChanged)
         if (FMLEnvironment.dist.isClient) {
             ModLoadingContext.get().activeContainer.registerConfig(ModConfig.Type.CLIENT, ToolClientConfig.SPEC, "foundation-tool-client.toml")

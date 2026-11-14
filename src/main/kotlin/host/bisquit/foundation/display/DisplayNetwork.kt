@@ -15,10 +15,13 @@ import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 
-/** RGB is 371,712 bytes, below ClientboundCustomPayloadPacket's 1,048,576-byte limit. */
+/** RGB of one changed [region] of the map image; a full image is 371,712 bytes, below the 1,048,576-byte payload limit. */
 internal data class DisplayMapPayload(val dimension: ResourceLocation, val pos: BlockPos, val width: Int, val height: Int,
-    val rgb: ByteArray) : CustomPacketPayload {
+    val region: MapRegion, val rgb: ByteArray) : CustomPacketPayload {
     override fun type() = TYPE
+    val valid get() = region.x >= 0 && region.y >= 0 && region.width > 0 && region.height > 0 &&
+        region.x + region.width <= DisplayMap.SIZE && region.y + region.height <= DisplayMap.SIZE &&
+        rgb.size == region.width * region.height * 3
     companion object {
         val TYPE = CustomPacketPayload.Type<DisplayMapPayload>(Foundation.id("display_map"))
         val CODEC: StreamCodec<FriendlyByteBuf, DisplayMapPayload> = StreamCodec.of(
@@ -27,9 +30,14 @@ internal data class DisplayMapPayload(val dimension: ResourceLocation, val pos: 
                 buffer.writeBlockPos(data.pos)
                 buffer.writeVarInt(data.width)
                 buffer.writeVarInt(data.height)
+                buffer.writeVarInt(data.region.x)
+                buffer.writeVarInt(data.region.y)
+                buffer.writeVarInt(data.region.width)
+                buffer.writeVarInt(data.region.height)
                 buffer.writeByteArray(data.rgb)
             },
             { buffer -> DisplayMapPayload(buffer.readResourceLocation(), buffer.readBlockPos(), buffer.readVarInt(), buffer.readVarInt(),
+                MapRegion(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt()),
                 buffer.readByteArray(DisplayMap.IMAGE_BYTES)) },
         )
     }
@@ -65,10 +73,11 @@ internal object DisplayNetwork {
         }
     }
 
-    fun sendMap(screen: DisplayBlockEntity, player: ServerPlayer? = null) {
+    fun sendMap(screen: DisplayBlockEntity, player: ServerPlayer? = null, region: MapRegion = DisplayMap.FULL) {
         val level = screen.level as? ServerLevel ?: return
         val pixels = screen.mapPixels ?: return
-        val payload = DisplayMapPayload(level.dimension().location(), screen.blockPos, screen.width, screen.height, DisplayMap.encode(pixels))
+        val payload = DisplayMapPayload(level.dimension().location(), screen.blockPos, screen.width, screen.height, region,
+            DisplayMap.encode(pixels, region))
         if (player == null) PacketDistributor.sendToPlayersTrackingChunk(level, ChunkPos(screen.blockPos), payload)
         else PacketDistributor.sendToPlayer(player, payload)
     }
