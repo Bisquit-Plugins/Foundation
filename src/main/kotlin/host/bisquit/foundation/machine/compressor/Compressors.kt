@@ -12,6 +12,7 @@ import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.batterySlot
 import host.bisquit.foundation.machine.inputSlot
 import host.bisquit.foundation.machine.outputSlot
+import host.bisquit.foundation.recipe.recipesOf
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
@@ -128,7 +129,7 @@ class CompressingGrid(private val machine: MachineBlockEntity, private val first
         if (!result().isEmpty) return ItemStack.isSameItemSameComponents(inventory[slot], stack)
         val manager = machine.level?.recipeManager ?: return false
         val known = ingredients?.takeIf { it.recipes === manager }
-            ?: Ingredients(manager, manager.getAllRecipesFor(Compressors.COMPRESSING.get()).flatMap { it.value().ingredients }).also { ingredients = it }
+            ?: Ingredients(manager, manager.recipesOf(Compressors.COMPRESSING.get()).flatMap { it.value().ingredients }).also { ingredients = it }
         val simple = stack.componentsPatch.isEmpty
         if (simple) known.byItem[stack.item]?.let { return it }
         return known.all.any { it.test(stack) }.also { if (simple) known.byItem[stack.item] = it }

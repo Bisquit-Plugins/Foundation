@@ -103,8 +103,8 @@ internal object SurvivalHud {
             if (invalid) quad(thermal - 5, bottom - markerTop - 3, thermal - 1, bottom - markerBottom + 3, 84f, 56f, 89f, 47f, RED)
             quad(right, top, right + 19, bottom, 85f, 0f, 104f, 47f)
             quad(left, top, left + 19, bottom, 85f, 0f, 104f, 47f)
-            tankFill(left, top, emptiness(gear[GearSlot.LEFT_TANK]), lineFromTop = true)
-            tankFill(right, top, emptiness(gear[GearSlot.RIGHT_TANK]), lineFromTop = false)
+            tankFill(left, top, emptiness(gear.peek(GearSlot.LEFT_TANK)), lineFromTop = true)
+            tankFill(right, top, emptiness(gear.peek(GearSlot.RIGHT_TANK)), lineFromTop = false)
         }
 
         if (invalid) {

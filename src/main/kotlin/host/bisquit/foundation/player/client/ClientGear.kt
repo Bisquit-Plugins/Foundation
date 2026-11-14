@@ -11,6 +11,9 @@ import java.util.UUID
 class EquippedGear internal constructor(private val stacks: List<ItemStack>) {
     internal val look = GearLook(stacks)
     operator fun get(slot: GearSlot): ItemStack = stacks[slot.ordinal].copy()
+
+    /** The cached stack itself, for callers that only read it. */
+    internal fun peek(slot: GearSlot): ItemStack = stacks[slot.ordinal]
 }
 
 fun gearOf(player: Player): EquippedGear = ClientGear.of(player.uuid)

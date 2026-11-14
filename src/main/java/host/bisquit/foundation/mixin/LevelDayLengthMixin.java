@@ -15,7 +15,8 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class LevelDayLengthMixin implements LevelTimeAccess {
     @Override
     public float getTimeOfDay(float partialTick) {
-        return DayLength.timeOfDay((Level) (Object) this, LevelTimeAccess.super.getTimeOfDay(partialTick));
+        float own = DayLength.timeOfDay((Level) (Object) this);
+        return Float.isNaN(own) ? LevelTimeAccess.super.getTimeOfDay(partialTick) : own;
     }
 
     @Override

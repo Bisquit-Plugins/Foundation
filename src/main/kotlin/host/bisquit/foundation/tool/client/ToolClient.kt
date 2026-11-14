@@ -129,7 +129,7 @@ internal object ToolClient {
         val atmosphere = level.environment?.atmosphere ?: return
         val positional = sound.attenuation != SoundInstance.Attenuation.NONE && !sound.isRelative && sound.source != SoundSource.MUSIC
         if (!positional) return
-        val module = !gearOf(player)[GearSlot.FREQUENCY_MODULE].isEmpty
+        val module = !gearOf(player).peek(GearSlot.FREQUENCY_MODULE).isEmpty
         val bothInAir = Breathability.isBreathable(level, player.eyePosition) && Breathability.isBreathable(level, Vec3(sound.x, sound.y, sound.z))
         val factor = soundVolume(1f, atmosphere.soundVolume, module, positional, bothInAir)
         if (factor == 1f) return

@@ -8,12 +8,12 @@ import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 
 object DayLength {
-    /** Vanilla's time of day, stretched to the day of the level's celestial body where that differs from 24000 ticks. */
+    /** The time of day stretched to the day of the level's celestial body, or NaN where vanilla's 24000-tick day applies. */
     @JvmStatic
-    fun timeOfDay(level: Level, vanilla: Float): Float {
-        if (level.dimensionType().hasFixedTime()) return vanilla
-        val length = level.celestialBody?.value()?.environment?.dayLength ?: return vanilla
-        return if (length <= 0L || length == 24000L) vanilla else celestialAngle(level.dayTime, length)
+    fun timeOfDay(level: Level): Float {
+        if (level.dimensionType().hasFixedTime()) return Float.NaN
+        val length = level.celestialBody?.value()?.environment?.dayLength ?: return Float.NaN
+        return if (length <= 0L || length == 24000L) Float.NaN else celestialAngle(level.dayTime, length)
     }
 
     /**

@@ -8,6 +8,7 @@ import host.bisquit.foundation.fluid.SpaceFluidType
 import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.machine.*
 import host.bisquit.foundation.oxygen.Breathability
+import host.bisquit.foundation.recipe.recipesOf
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
@@ -117,7 +118,7 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
         if (fuelRecipes !== level.recipeManager || !FluidStack.isSameFluidSameComponents(fuelFluid, stack) || fuelFluid.isEmpty != stack.isEmpty) {
             fuelRecipes = level.recipeManager
             fuelFluid = stack.copyWithAmount(1)
-            fuelRecipe = level.recipeManager.getAllRecipesFor(GsFluidRecipes.GENERATOR_FUEL.get())
+            fuelRecipe = level.recipeManager.recipesOf(GsFluidRecipes.GENERATOR_FUEL.get())
                 .firstOrNull { it.value.gas == gas && it.value.matches(FluidMachineInput(stack), level) }?.value
         }
         return fuelRecipe
@@ -318,7 +319,7 @@ class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
         val world = level ?: return false
         if (!world.hasChunkAt(pos)) return false
         val state = world.getBlockState(pos)
-        val recipe = world.recipeManager.getAllRecipesFor(GsFluidRecipes.LIQUID_EXTRACTING.get())
+        val recipe = world.recipeManager.recipesOf(GsFluidRecipes.LIQUID_EXTRACTING.get())
             .firstOrNull { it.value.matches(FluidMachineInput(block = state), world) }?.value
         if (recipe != null) {
             return fluidTank.fill(recipe.fluid, EXECUTE) > 0

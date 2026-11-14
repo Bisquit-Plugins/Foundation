@@ -3,6 +3,7 @@ package host.bisquit.foundation.gsmachine
 import host.bisquit.foundation.energy.EnergyBuffer
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.machine.*
+import host.bisquit.foundation.recipe.recipesOf
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
@@ -55,7 +56,7 @@ class LiquidSeparatorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
         return memo.get(level, emptyList(), listOf(fluidTank.fluid, firstTank.fluid, secondTank.fluid), reverse) { match(level) }
     }
 
-    private fun match(level: Level) = level.recipeManager.getAllRecipesFor(GsFluidRecipes.LIQUID_SEPARATING.get()).firstOrNull { holder ->
+    private fun match(level: Level) = level.recipeManager.recipesOf(GsFluidRecipes.LIQUID_SEPARATING.get()).firstOrNull { holder ->
         val recipe = holder.value
         if (!reverse) contains(fluidTank, recipe.input) && fits(firstTank, recipe.first) && fits(secondTank, recipe.second)
         else fits(fluidTank, recipe.input) && (contains(firstTank, recipe.first) && contains(secondTank, recipe.second) ||

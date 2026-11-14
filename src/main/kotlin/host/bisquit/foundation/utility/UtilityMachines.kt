@@ -15,6 +15,9 @@ import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.batterySlot
 import host.bisquit.foundation.machine.holdsEnergy
 import host.bisquit.foundation.machine.inputSlot
+import host.bisquit.foundation.recipe.recipesOf
+import java.util.Collections
+import java.util.WeakHashMap
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
@@ -34,8 +37,6 @@ import net.minecraft.world.item.crafting.ShapelessRecipe
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
-import java.util.Collections
-import java.util.WeakHashMap
 
 object UtilityMachines : MachineFamily() {
     val DECONSTRUCTOR = blockEntity("deconstructor", ::DeconstructorBlockEntity)
@@ -91,12 +92,12 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
     fun salvage(input: ItemStack): List<ItemStack> {
         val level = level ?: return emptyList()
         fun ingredients(stack: ItemStack): List<Ingredient> {
-            val workbench = level.recipeManager.getAllRecipesFor(Workbenches.RECIPES.get()).firstOrNull {
+            val workbench = level.recipeManager.recipesOf(Workbenches.RECIPES.get()).firstOrNull {
                 val result = it.value().result
                 result.count == 1 && ItemStack.isSameItem(result, stack) && result.damageValue == stack.damageValue
             }?.value()
             if (workbench != null) return workbench.ingredients
-            return level.recipeManager.getAllRecipesFor(RecipeType.CRAFTING).firstOrNull {
+            return level.recipeManager.recipesOf(RecipeType.CRAFTING).firstOrNull {
                 val recipe = it.value()
                 val result = recipe.getResultItem(level.registryAccess())
                 (recipe is ShapedRecipe || recipe is ShapelessRecipe) && result.count == 1 && ItemStack.isSameItem(result,

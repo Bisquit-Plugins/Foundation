@@ -138,11 +138,10 @@ object PersistenceGameTests {
                 val first = requireNotNull(type.create(helper.level))
                 first.moveTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
                 seedEntity(helper, first)
-                val saved = first.saveWithoutId(CompoundTag())
+                val saved = savedEntity(first)
                 val second = requireNotNull(type.create(helper.level))
                 second.load(saved.copy())
-                helper.assertTrue(saved == second.saveWithoutId(CompoundTag()),
-                    "${key.location()} lost state: $saved -> ${second.saveWithoutId(CompoundTag())}")
+                helper.assertTrue(saved == savedEntity(second), "${key.location()} lost state: $saved -> ${savedEntity(second)}")
                 if (first is Slimeling && second is Slimeling) helper.assertTrue(first.feedingCredit == second.feedingCredit, "Paid feeding credit must survive")
                 if (first is ArrivalVehicle) helper.assertTrue(first.tickCount == second.tickCount, "Arrival descent must resume at its saved flight age")
                 if (first is EntryPod && second is EntryPod) helper.assertTrue(first.groundY == second.groundY, "The pod's braking altitude must survive")
@@ -260,6 +259,11 @@ object PersistenceGameTests {
             17 -> ItemStack(Items.IRON_INGOT, 13)
             else -> ItemStack.EMPTY
         } }, 1731))
+    }
+
+    /** Entity data with its attributes in a fixed order; the attribute map saves them in identity-hash order. */
+    private fun savedEntity(entity: Entity) = entity.saveWithoutId(CompoundTag()).apply {
+        if (contains("attributes")) put("attributes", ListTag().apply { addAll(getList("attributes", 10).sortedBy { (it as CompoundTag).getString("id") }) })
     }
 
     private fun seedEntity(helper: GameTestHelper, entity: Entity) {

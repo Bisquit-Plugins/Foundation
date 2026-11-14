@@ -101,8 +101,10 @@ object AdminGameTests {
         helper.assertTrue(refused && player.position() == before, "A body with no destination must be refused without moving")
         val dispatcher = player.server.commands.dispatcher
         val source = player.createCommandSourceStack().withPermission(2)
-        val suggestions = dispatcher.getCompletionSuggestions(dispatcher.parse("dimensiontp foundation:", source)).join().list
-        helper.assertTrue(suggestions.any { it.text == "foundation:moon" }, "Body suggestions must come from the registry")
+        fun suggested(typed: String) = dispatcher.getCompletionSuggestions(dispatcher.parse("dimensiontp $typed", source)).join().list.map { it.text }
+        helper.assertTrue("foundation:overworld" in suggested("foundation:") && "overworld" in suggested(""),
+            "Reachable bodies must be suggested, with the namespace only once it is typed")
+        helper.assertTrue("foundation:sun" !in suggested("foundation:"), "A body with no loaded destination must not be suggested")
         try {
             helper.assertTrue(run(player, "dimensiontp foundation:overworld") == 1 && player.y == 250.0, "Teleport must use the body's arrival rules")
         } finally {
