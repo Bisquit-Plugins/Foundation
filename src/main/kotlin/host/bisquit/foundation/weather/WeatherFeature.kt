@@ -67,11 +67,12 @@ object WeatherFeature : Feature {
         driveWeather(level, storms)
         if (seen(before) != seen(data.snapshot)) sync(level)
         if (level.players().isEmpty()) return
+        val meteorsActive = storms[WeatherKind.METEORIC_RAIN]?.active == true && level.gameRules.getBoolean(GameRules.RULE_WEATHER_CYCLE)
+        val lightning = profile.lightning
+        if (!meteorsActive && lightning == null) return
         for (player in level.players()) {
-            val nearest = level.getNearestPlayer(player, 100.0)
-            val eligible = nearest == null || nearest.id <= player.id
-            val meteorsActive = storms[WeatherKind.METEORIC_RAIN]?.active == true && level.gameRules.getBoolean(GameRules.RULE_WEATHER_CYCLE)
-            meteorRequest(meteorsActive, level.random, eligible)?.let { request ->
+            val eligible = lazy(LazyThreadSafetyMode.NONE) { level.getNearestPlayer(player, 100.0).let { it == null || it.id <= player.id } }
+            meteorRequest(meteorsActive, level.random, eligible::value)?.let { request ->
                 val meteor = Meteor(Spawning.METEOR.get(), level)
                 meteor.meteorSize = request.size
                 meteor.blastDivisor = 2
@@ -80,9 +81,9 @@ object WeatherFeature : Feature {
                 meteor.deltaMovement = Vec3(request.motionX, 0.0, request.motionZ)
                 level.addFreshEntity(meteor)
             }
-            val frequency = profile.lightning ?: continue
-            val strikes = lightningRequests(frequency, level.getRainLevel(1f), level.getThunderLevel(1f), level.random)
-            if (!eligible) continue
+            if (lightning == null) continue
+            val strikes = lightningRequests(lightning, level.getRainLevel(1f), level.getThunderLevel(1f), level.random)
+            if (strikes == 0 || !eligible.value) continue
             repeat(strikes) {
                 val pos = BlockPos.containing(player.x + level.random.nextInt(40) - 50, player.y, player.z + level.random.nextInt(40) - 50)
                 if (level.hasChunkAt(pos)) {
@@ -99,16 +100,19 @@ object WeatherFeature : Feature {
     private fun entityTick(event: EntityTickEvent.Post) {
         val entity = event.entity as? LivingEntity ?: return
         val level = entity.level() as? ServerLevel ?: return
+        val time = level.gameTime
+        val dustTick = time % 20L == 0L
+        val rainTick = time % 15L == 0L && entity is Player
+        if (!dustTick && !rainTick || !WeatherConfig.damage.get() || level.players().isEmpty()) return
         val profile = weatherProfile(level) ?: return
-        if (profile.vanilla || level.players().isEmpty()) return
-        val storms = effectiveStorms(profile, WeatherState.of(level).snapshot)
-        val dust = storms[WeatherKind.DUST_STORM]?.active == true
-        val titanRain = level.celestialBody?.key?.location()?.path == "titan" && level.isRaining && entity is Player
-        if (!dust && !titanRain) return
-        if (!WeatherConfig.damage.get() || level.gameTime % (if (dust) 20L else 15L) != 0L || dust && entity.isInvertedHealAndHarm) return
+        if (profile.vanilla) return
+        val dust = effectiveStorms(profile, WeatherState.of(level).snapshot)[WeatherKind.DUST_STORM]?.active == true
+        if (dust) {
+            if (!dustTick || entity.isInvertedHealAndHarm) return
+        } else if (!rainTick || !level.isRaining || level.celestialBody?.key?.location()?.path != "titan") return
         val kind = if (dust) WeatherKind.DUST_STORM else WeatherKind.ACID_RAIN
         val multiplier = if (dust) WeatherConfig.stormDamageRate else WeatherConfig.toxicRainDamageRate
-        applyWeatherEffects(entity, kind, true, level.gameTime, weatherExposed(entity), WeatherConfig.damage.get(), multiplier.get().toFloat())
+        applyWeatherEffects(entity, kind, true, time, weatherExposed(entity), true, multiplier.get().toFloat())
     }
 
     private fun sendInitial(player: ServerPlayer?) {

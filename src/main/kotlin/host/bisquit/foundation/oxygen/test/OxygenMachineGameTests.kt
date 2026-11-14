@@ -411,6 +411,21 @@ object OxygenMachineGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
     @JvmStatic
+    fun airLockOpensWhenItsFrameBreaks(helper: GameTestHelper) {
+        for (x in 3..7) for (y in 2..6) if (x == 3 || x == 7 || y == 2 || y == 6) helper.setBlock(x, y, 5, CoreMachines.AIR_LOCK_FRAME.get())
+        val controllerPos = BlockPos(3, 3, 5)
+        helper.setBlock(controllerPos, CoreMachines.AIR_LOCK_CONTROLLER.get())
+        helper.getBlockEntity<AirLockController>(controllerPos).playerDistanceActivation = false
+        val center = BlockPos(5, 4, 5)
+        helper.startSequence().thenWaitUntil {
+            helper.assertTrue(helper.getBlockState(center).block is AirLockSealBlock, "A complete frame must close")
+        }.thenExecute { helper.setBlock(7, 6, 5, Blocks.AIR) }.thenWaitUntil {
+            helper.assertTrue(helper.getBlockState(center).isAir, "A broken frame must open")
+        }.thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @JvmStatic
     fun horizontalAirLockSurvivesReloadAndClearsOnBreak(helper: GameTestHelper) {
         for (x in 3..7) for (z in 3..7) if (x == 3 || x == 7 || z == 3 || z == 7) helper.setBlock(x, 3, z, CoreMachines.AIR_LOCK_FRAME.get())
         val pos = BlockPos(3, 3, 5)

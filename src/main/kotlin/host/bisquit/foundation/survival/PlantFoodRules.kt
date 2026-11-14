@@ -8,7 +8,9 @@ import host.bisquit.foundation.oxygen.environment
 import host.bisquit.foundation.space.Atmosphere
 import host.bisquit.foundation.space.Environment
 import net.minecraft.ChatFormatting
+import it.unimi.dsi.fastutil.longs.LongLinkedOpenHashSet
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -24,6 +26,7 @@ import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.BushBlock
+import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.phys.AABB
 import net.neoforged.neoforge.common.NeoForge
@@ -31,17 +34,27 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import net.neoforged.neoforge.event.level.ChunkEvent
 import net.neoforged.neoforge.event.level.LevelEvent
 import java.util.WeakHashMap
+import kotlin.math.floor
+import kotlin.math.ln
 
 internal object PlantFoodRules {
-    private val chunks = WeakHashMap<ServerLevel, MutableSet<ChunkPos>>()
+    private const val SLICES = 20
+    private val LN_STAY = ln(7.0 / 8.0)
+
+    private class Chunks {
+        val loaded = LongLinkedOpenHashSet()
+        var snapshot = LongArray(0)
+    }
+
+    private val chunks = WeakHashMap<ServerLevel, Chunks>()
     private val spaceFood: TagKey<Item> = TagKey.create(Registries.ITEM, Foundation.id("space_food"))
 
     fun register() {
         NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Load ->
-            (event.level as? ServerLevel)?.let { chunks.getOrPut(it, ::linkedSetOf).add(event.chunk.pos) }
+            (event.level as? ServerLevel)?.let { chunks.getOrPut(it, ::Chunks).loaded.add(event.chunk.pos.toLong()) }
         }
         NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload ->
-            (event.level as? ServerLevel)?.let { chunks[it]?.remove(event.chunk.pos) }
+            (event.level as? ServerLevel)?.let { chunks[it]?.loaded?.remove(event.chunk.pos.toLong()) }
         }
         NeoForge.EVENT_BUS.addListener { event: LevelEvent.Unload -> chunks.remove(event.level) }
         NeoForge.EVENT_BUS.addListener { event: PlayerInteractEvent.RightClickItem ->
@@ -66,32 +79,54 @@ internal object PlantFoodRules {
         return true
     }
 
-    fun tickPlants(player: Player, environment: Environment?) {
-        val world = player.level() as? ServerLevel ?: return
-        if (!AdminConfig.enableOxygenForPlantsAndFoods.get() || environment == null || environment.atmosphere.breathable ||
-            Atmosphere.Gas.OXYGEN in environment.atmosphere.gases) return
+    /**
+     * Each tick of a space level without oxygen, every ticking chunk has one random column walked down from its top
+     * for plants to dry out, as GalaxySpace did for one player. The chunks are split into [SLICES] groups that take
+     * turns, each walking [SLICES] columns, so the rate per chunk stays the same however many players are online.
+     */
+    fun tickPlants(world: ServerLevel, environment: Environment?) {
+        if (environment == null || environment.atmosphere.breathable || Atmosphere.Gas.OXYGEN in environment.atmosphere.gases ||
+            !AdminConfig.enableOxygenForPlantsAndFoods.get() || world.players().isEmpty()) return
+        val tracked = chunks[world] ?: return
+        val slice = (world.gameTime % SLICES).toInt()
+        if (slice == 0) tracked.snapshot = tracked.loaded.toLongArray()
         val temperature = environment.thermalModifier(world)
         val thermal = temperature > 2f || temperature < -1.2f
-        for (chunk in chunks[world].orEmpty().toList()) {
-            if (!world.shouldTickBlocksAt(chunk.toLong())) continue
-            val x = chunk.minBlockX + world.random.nextInt(16)
-            val z = chunk.minBlockZ + world.random.nextInt(16)
-            var pos = world.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, BlockPos(x, 0, z))
-            var scanned = 0
-            while (scanned++ < pos.y) {
-                if (world.getBlockState(pos).isAir) {
-                    if (world.random.nextInt(8) == 0) pos = pos.below()
-                    continue
-                }
-                decayPlant(world, pos, thermal)
-                pos = pos.below()
-            }
+        val snapshot = tracked.snapshot
+        for (index in slice until snapshot.size step SLICES) {
+            val chunk = snapshot[index]
+            if (!world.shouldTickBlocksAt(chunk)) continue
+            repeat(SLICES) { walkColumn(world, ChunkPos.getX(chunk) shl 4, ChunkPos.getZ(chunk) shl 4, thermal) }
         }
     }
 
-    fun decayPlant(world: Level, pos: BlockPos, thermal: Boolean) {
-        val state = world.getBlockState(pos)
-        if (!state.`is`(BlockTags.LEAVES) && (state.block !is BushBlock || state.`is`(Blocks.DEAD_BUSH))) return
+    /**
+     * Walks down from the top of a random column with a step budget of the current height. Every plant on the way
+     * is checked; each air block uses up a geometric number of steps (one in eight moves on), the cost of the
+     * original loop rolling a die per step, without reading the block again.
+     */
+    private fun walkColumn(world: ServerLevel, minX: Int, minZ: Int, thermal: Boolean) {
+        val random = world.random
+        val pos = world.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, BlockPos(minX + random.nextInt(16), 0, minZ + random.nextInt(16)))
+            .mutable()
+        var scanned = 0
+        while (scanned < pos.y) {
+            val state = world.getBlockState(pos)
+            if (state.isAir) {
+                scanned += 1 + floor(ln(1.0 - random.nextDouble()) / LN_STAY).toInt()
+                if (scanned > pos.y) return
+            } else {
+                scanned++
+                if (decays(state)) decayPlant(world, pos.immutable(), thermal, state)
+            }
+            pos.move(Direction.DOWN)
+        }
+    }
+
+    private fun decays(state: BlockState) = state.`is`(BlockTags.LEAVES) || state.block is BushBlock && !state.`is`(Blocks.DEAD_BUSH)
+
+    fun decayPlant(world: Level, pos: BlockPos, thermal: Boolean, state: BlockState = world.getBlockState(pos)) {
+        if (!decays(state)) return
         val air = Breathability.sourcedAir(world, AABB(pos))
         if (air == Air.CONDITIONED || !thermal && air == Air.BREATHABLE) return
         val replacement = if (state.`is`(BlockTags.LEAVES)) BuiltInRegistries.BLOCK.get(Foundation.id("dry_leaves"))

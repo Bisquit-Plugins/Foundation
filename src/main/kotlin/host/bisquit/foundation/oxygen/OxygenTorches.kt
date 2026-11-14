@@ -1,6 +1,5 @@
 package host.bisquit.foundation.oxygen
 
-import host.bisquit.foundation.Foundation
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -11,14 +10,16 @@ import net.minecraft.world.level.block.state.BlockState
 import kotlin.math.floor
 
 internal object OxygenTorches {
-    private val torches = setOf("unlit_torch", "unlit_torch_lit", "unlit_wall_torch", "unlit_wall_torch_lit")
+    private val torches by lazy {
+        setOf(Blocks.TORCH, Blocks.WALL_TORCH) + listOf("unlit_torch", "unlit_torch_lit", "unlit_wall_torch", "unlit_wall_torch_lit").map(::oxygenBlock)
+    }
 
-    fun isTorch(state: BlockState) = state.`is`(Blocks.TORCH) || state.`is`(Blocks.WALL_TORCH) ||
-        BuiltInRegistries.BLOCK.getKey(state.block).let { it.namespace == Foundation.ID && it.path in torches }
+    fun isTorch(state: BlockState) = state.block in torches
 
-    fun update(level: Level, pos: BlockPos) {
-        if (level.isClientSide || !level.hasChunkAt(pos)) return
-        val state = level.getBlockState(pos)
+    /** Lights or snuffs the torch at [pos] for the air around it; [known] is its state when the caller already has it. */
+    fun update(level: Level, pos: BlockPos, known: BlockState? = null) {
+        if (level.isClientSide || known != null && !isTorch(known) || !level.hasChunkAt(pos)) return
+        val state = known ?: level.getBlockState(pos)
         if (!isTorch(state)) return
         val atmospheric = Breathability.atmosphereBreathable(level, pos.center)
         val breathable = atmospheric || OxygenBubbles.contains(level, pos.center.add(0.0, .1, 0.0)) || contact(level, pos)

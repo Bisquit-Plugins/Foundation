@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.Vec3
 import host.bisquit.foundation.admin.AdminConfig
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet
 import java.util.WeakHashMap
 
 internal class SealedRoom {
@@ -18,6 +20,7 @@ internal class SealedRoom {
     var cells = setOf<BlockPos>()
     var sealedCells = setOf<BlockPos>()
     var observed = setOf<BlockPos>()
+    var chunks = LongArray(0)
     var sealed = false
     var retired = false
     var job: SealWork? = null
@@ -35,14 +38,26 @@ object RoomSealing {
         val sealers = linkedSetOf<OxygenSealer>()
         val rooms = linkedSetOf<SealedRoom>()
         val index = mutableMapOf<BlockPos, MutableSet<SealedRoom>>()
+        val chunkRooms = Long2ObjectOpenHashMap<MutableSet<SealedRoom>>()
         val edges = linkedSetOf<BlockPos>()
         val dirty = linkedSetOf<SealedRoom>()
         val jobs = ArrayDeque<SealWork>()
         val availability = mutableMapOf<OxygenSealer, Boolean>()
         var changing = false
+
+        /** Work left this tick; whole-room bookkeeping can overdraw it, and the debt delays the following ticks. */
+        var budget = 0
+
+        /** Charges set work over [cells] cells; a search step does several block and set lookups, so it counts as eight cells. */
+        fun charge(cells: Int) { budget -= cells / 8 }
+
+        /** Searches started by unindexed edges; a seed one of them still has queued needs no search of its own. */
+        val recoveries = mutableListOf<Recover>()
     }
 
     private val levels = WeakHashMap<Level, Rooms>()
+
+    /** Steps per tick; neighbor notifications take at most half of it, so a flood of block changes never starves the searches. */
     private const val WORK_PER_TICK = OxygenSealer.BLOCK_BUDGET
 
     fun add(sealer: OxygenSealer) {
@@ -98,17 +113,26 @@ object RoomSealing {
     fun tick(level: ServerLevel) {
         val state = levels[level] ?: return
         if (level.gameTime % 20L == 0L) OxygenNetwork.sendTraces(level, state.sealers)
-        for (edge in state.edges) {
+        state.budget = minOf(state.budget + WORK_PER_TICK, WORK_PER_TICK)
+        val edges = state.edges.iterator()
+        while (state.budget > WORK_PER_TICK / 2 && edges.hasNext()) {
+            val edge = edges.next()
+            edges.remove()
             val affected = state.index[edge].orEmpty()
             state.dirty.addAll(affected)
+            state.budget--
             if (affected.isEmpty()) {
-                val seeds = (listOf(edge) + Direction.entries.map(edge::relative)).filter {
-                    level.hasChunkAt(it) && level.getBlockState(it).block is OxygenAirBlock
+                state.recoveries.removeIf { !it.searching }
+                val seeds = (listOf(edge) + Direction.entries.map(edge::relative)).filter { seed ->
+                    level.hasChunkAt(seed) && level.getBlockState(seed).block is OxygenAirBlock && state.recoveries.none { it.waits(seed) }
                 }
-                if (seeds.isNotEmpty()) state.jobs.add(Recover(level, state, null, seeds, true))
+                if (seeds.isNotEmpty()) {
+                    val recovery = Recover(level, state, null, seeds, true)
+                    state.recoveries.add(recovery)
+                    state.jobs.add(recovery)
+                }
             }
         }
-        state.edges.clear()
         val dirty = state.dirty.toList()
         state.dirty.clear()
         dirty.filterNot { it.retired }.forEach { room ->
@@ -120,8 +144,9 @@ object RoomSealing {
             room.members.forEach { it.checking = true }
             state.jobs.add(job)
         }
-        repeat(WORK_PER_TICK) {
+        while (state.budget > 0) {
             val work = state.jobs.firstOrNull() ?: return
+            state.budget--
             if (work.cancelled || work.step()) state.jobs.removeFirst()
         }
     }
@@ -131,40 +156,67 @@ object RoomSealing {
     fun chunkChanged(level: LevelAccessor, chunk: ChunkPos) {
         if (level !is ServerLevel) return
         val state = levels[level] ?: return
-        state.rooms.filter { room -> room.observed.any { ChunkPos.asLong(it) == chunk.toLong() } }.forEach { room ->
+        state.chunkRooms[chunk.toLong()]?.filter { !it.retired }?.forEach { room ->
             room.job?.cancelled = true
             room.job = null
             state.dirty.add(room)
         }
     }
 
+    /**
+     * Air reaching [pos] from pressurized cells: the cell itself, or for a position inside a partial block, cells
+     * within five blocks through its unsealed faces.
+     */
     fun airAt(level: Level, pos: Vec3): Air {
-        val queue = ArrayDeque<Pair<BlockPos, Int>>()
-        queue.add(BlockPos.containing(pos) to 0)
-        val checked = hashSetOf<BlockPos>()
+        val origin = BlockPos.containing(pos)
+        if (!level.hasChunkAt(origin)) return Air.NONE
+        val start = level.getBlockState(origin)
+        if (start.block is OxygenAirBlock) return start.oxygenAir
+        if (start.isAir || start.block is LiquidBlock) return Air.NONE
+        val queue = ArrayDeque<BlockPos>()
+        val distances = hashMapOf(origin to 0)
+        queue.add(origin)
         var air = Air.NONE
         while (queue.isNotEmpty()) {
-            val (blockPos, distance) = queue.removeFirst()
-            if (!checked.add(blockPos) || !level.hasChunkAt(blockPos)) continue
-            val state = level.getBlockState(blockPos)
+            val blockPos = queue.removeFirst()
+            val distance = distances.getValue(blockPos)
+            val state = if (blockPos === origin) start else level.getBlockState(blockPos)
             if (state.block is OxygenAirBlock) {
-                air = maxOf(air, if (state.getValue(OxygenAirBlock.THERMAL)) Air.CONDITIONED else Air.BREATHABLE)
+                air = maxOf(air, state.oxygenAir)
+                if (air == Air.CONDITIONED) return air
                 continue
             }
             if (state.isAir || state.block is LiquidBlock || distance >= 5) continue
-            for (side in Direction.entries) if (!SealableBlocks.seals(level, blockPos, side)) queue.add(blockPos.relative(side) to distance + 1)
+            for (side in Direction.entries) {
+                if (SealableBlocks.seals(level, blockPos, side)) continue
+                val next = blockPos.relative(side)
+                if (next !in distances && level.hasChunkAt(next)) {
+                    distances[next] = distance + 1
+                    queue.add(next)
+                }
+            }
         }
         return air
     }
 
+    private val BlockState.oxygenAir get() = if (getValue(OxygenAirBlock.THERMAL)) Air.CONDITIONED else Air.BREATHABLE
+
     private fun index(state: Rooms, room: SealedRoom) {
         room.observed.forEach { state.index.getOrPut(it, ::linkedSetOf).add(room) }
+        room.chunks = room.observed.mapTo(LongOpenHashSet()) { ChunkPos.asLong(it) }.toLongArray()
+        room.chunks.forEach { state.chunkRooms.computeIfAbsent(it) { linkedSetOf() }.add(room) }
+        state.charge(room.observed.size)
     }
 
     private fun unindex(state: Rooms, room: SealedRoom) {
         room.observed.forEach { pos ->
             state.index[pos]?.let { rooms -> if (rooms.remove(room) && rooms.isEmpty()) state.index.remove(pos) }
         }
+        room.chunks.forEach { chunk ->
+            state.chunkRooms[chunk]?.let { rooms -> if (rooms.remove(room) && rooms.isEmpty()) state.chunkRooms.remove(chunk) }
+        }
+        room.chunks = LongArray(0)
+        state.charge(room.observed.size)
     }
 
     private fun change(level: ServerLevel, state: Rooms, pos: BlockPos, next: BlockState) {
@@ -266,6 +318,7 @@ object RoomSealing {
             if (room.retired) return
             val oldRooms = (members.mapNotNull { it.room } + room).distinct()
             val previousCells = oldRooms.flatMap { it.cells }.toSet()
+            state.charge(previousCells.size + visited.size)
             val displaced = oldRooms.flatMap { it.members }.filter { it !in members && !it.isRemoved }
             oldRooms.forEach { old ->
                 unindex(state, old)
@@ -370,10 +423,17 @@ object RoomSealing {
     private class Recover(val level: ServerLevel, val state: Rooms, val room: SealedRoom?, seeds: List<BlockPos>, val trySealers: Boolean) : SealWork {
         override var cancelled = false
         private val queue = ArrayDeque(seeds)
+        private val waiting = seeds.toHashSet()
         private val visited = seeds.toMutableSet()
         private val cells = linkedSetOf<BlockPos>()
         private val members = linkedSetOf<OxygenSealer>()
         private var pending: Iterator<BlockPos>? = null
+        private var done = false
+
+        val searching get() = !done && pending == null
+
+        /** Whether [pos] is queued and will still be read in its current state. */
+        fun waits(pos: BlockPos) = pos in waiting
 
         override fun step(): Boolean {
             val replacements = pending
@@ -384,6 +444,7 @@ object RoomSealing {
                         it.sealed = false
                         it.members.forEach { sealer -> sealer.sealed = false; sealer.checking = false }
                     }
+                    done = true
                     return true
                 }
                 val pos = replacements.next()
@@ -397,15 +458,17 @@ object RoomSealing {
                 } else OxygenTorches.update(level, pos)
                 return false
             }
-            val pos = queue.removeFirstOrNull()
+            val pos = queue.removeFirstOrNull()?.also(waiting::remove)
             if (pos == null) {
                 val head = if (trySealers) members.firstOrNull { it.available } else null
                 if (head != null) {
                     val restored = room ?: head.room ?: SealedRoom().also { state.rooms.add(it) }
+                    state.charge(restored.cells.size + cells.size)
                     restored.cells = restored.cells + cells
                     restored.members.addAll(members)
                     restored.members.forEach { it.room = restored }
                     state.dirty.add(restored)
+                    done = true
                     return true
                 }
                 pending = cells.iterator()
@@ -420,7 +483,10 @@ object RoomSealing {
                 if (side == Direction.DOWN) (level.getBlockEntity(next) as? OxygenSealer)?.let { members.add(it) }
                 val block = level.getBlockState(next)
                 if (block.block !is OxygenAirBlock && block.isAir) continue
-                if (!SealableBlocks.seals(level, next, side.opposite) && visited.add(next)) queue.add(next)
+                if (!SealableBlocks.seals(level, next, side.opposite) && visited.add(next)) {
+                    queue.add(next)
+                    waiting.add(next)
+                }
             }
             return false
         }

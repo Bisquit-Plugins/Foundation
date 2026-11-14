@@ -12,11 +12,13 @@ import net.minecraft.world.phys.AABB
 
 /** Uses the imported sphere's vertices and UVs, with the original bubble texture and translucent blue tint. */
 class BubbleRenderer : BlockEntityRenderer<OxygenDistributor> {
-    private data class Point(val x: Float, val y: Float, val z: Float, val u: Float, val v: Float)
+    private class Point(val x: Float, val y: Float, val z: Float, val u: Float, val v: Float)
+
+    /** Faces as one flat list of points, four per quad. */
     private val mesh by lazy {
         val vertices = mutableListOf<List<Float>>()
         val texture = mutableListOf<List<Float>>()
-        val faces = mutableListOf<List<Point>>()
+        val faces = mutableListOf<Point>()
         Minecraft.getInstance().resourceManager.getResourceOrThrow(Foundation.id("models/obj/sphere.obj")).openAsReader().useLines { lines ->
             lines.forEach { line ->
                 val parts = line.trim().split(Regex("\\s+"))
@@ -30,12 +32,13 @@ class BubbleRenderer : BlockEntityRenderer<OxygenDistributor> {
                             val uv = texture[indices[1] - 1]
                             Point(v[0], v[1], v[2], uv[0], 1f - uv[1])
                         }
-                        if (points.size == 3) faces.add(points + points.last()) else faces.add(points)
+                        faces.addAll(points)
+                        if (points.size == 3) faces.add(points.last())
                     }
                 }
             }
         }
-        faces
+        faces.toTypedArray()
     }
 
     override fun render(machine: OxygenDistributor, partialTick: Float, poses: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
@@ -44,13 +47,15 @@ class BubbleRenderer : BlockEntityRenderer<OxygenDistributor> {
         poses.translate(.5, 1.0, .5)
         poses.scale(machine.radius, machine.radius, machine.radius)
         val pose = poses.last()
-        val consumer = buffers.getBuffer(RenderType.entityTranslucentEmissive(Foundation.id("textures/block/bubble.png")))
-        mesh.forEach { face -> face.forEach { point ->
+        val consumer = buffers.getBuffer(renderType)
+        for (point in mesh) {
             consumer.addVertex(pose, point.x, point.y, point.z).setColor(31, 31, 127, 30).setUv(point.u, point.v)
                 .setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0).setNormal(pose, point.x, point.y, point.z)
-        } }
+        }
         poses.popPose()
     }
+
+    private val renderType = RenderType.entityTranslucentEmissive(Foundation.id("textures/block/bubble.png"))
 
     override fun getRenderBoundingBox(machine: OxygenDistributor) = AABB(machine.blockPos).inflate(machine.radius.toDouble())
     override fun shouldRenderOffScreen(machine: OxygenDistributor) = true

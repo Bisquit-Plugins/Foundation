@@ -52,11 +52,18 @@ object Breathability {
     fun sourcedAir(level: Level, pos: Vec3): Air = sources.maxOfOrNull { it.airAt(level, pos) } ?: Air.NONE
 
     fun sourcedAir(level: Level, bounds: AABB): Air {
-        var air = sourcedAir(level, bounds.center)
+        val center = bounds.center
+        var air = sourcedAir(level, center)
+        if (air == Air.CONDITIONED) return air
+        val centerBlock = BlockPos.containing(center)
         for (pos in BlockPos.betweenClosed(
             BlockPos(floor(bounds.minX + .001).toInt(), floor(bounds.minY + .001).toInt(), floor(bounds.minZ + .001).toInt()),
             BlockPos(floor(bounds.maxX - .001).toInt(), floor(bounds.maxY - .001).toInt(), floor(bounds.maxZ - .001).toInt()),
-        )) air = maxOf(air, RoomSealing.airAt(level, pos.center))
+        )) {
+            if (pos == centerBlock) continue
+            air = maxOf(air, RoomSealing.airAt(level, pos.center))
+            if (air == Air.CONDITIONED) return air
+        }
         return air
     }
 

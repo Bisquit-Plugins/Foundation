@@ -44,8 +44,8 @@ fun applyWeatherEffects(entity: LivingEntity, kind: WeatherKind, active: Boolean
 data class MeteorRequest(val dx: Int, val dy: Int, val dz: Int, val motionX: Double, val motionZ: Double, val size: Int, val fallenBlock: Boolean)
 
 /** One 1/12 roll per player per tick, then the nearest-player id check. */
-fun meteorRequest(active: Boolean, random: RandomSource, eligible: Boolean = true): MeteorRequest? {
-    if (!active || random.nextInt(12) != 0 || !eligible) return null
+fun meteorRequest(active: Boolean, random: RandomSource, eligible: () -> Boolean = { true }): MeteorRequest? {
+    if (!active || random.nextInt(12) != 0 || !eligible()) return null
     val dx = random.nextInt(60) - 30
     val dy = random.nextInt(20) + 200
     val dz = random.nextInt(60) - 30

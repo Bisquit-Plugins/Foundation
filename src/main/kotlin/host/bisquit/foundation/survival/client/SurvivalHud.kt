@@ -2,6 +2,7 @@ package host.bisquit.foundation.survival.client
 
 import host.bisquit.foundation.admin.AdminConfig
 import com.mojang.blaze3d.systems.RenderSystem
+import com.mojang.blaze3d.vertex.BufferBuilder
 import com.mojang.blaze3d.vertex.BufferUploader
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.Tesselator
@@ -26,13 +27,17 @@ import net.minecraft.client.gui.LayeredDraw
 import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.client.player.LocalPlayer
 import net.minecraft.client.renderer.GameRenderer
+import net.minecraft.core.Direction
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+import net.neoforged.neoforge.common.NeoForge
+import org.joml.Matrix4f
 import kotlin.math.abs
 import kotlin.math.sin
 
@@ -47,7 +52,11 @@ internal object SurvivalHud {
     private const val RED = 0xFFFF0000.toInt()
     private const val WARNING_RED = 0xFFFF0A0A.toInt()
 
+    /** Water blocks from the player's feet up to the first air, counted once per client tick. */
+    private var waterColumn = 0
+
     fun register(modBus: IEventBus) {
+        NeoForge.EVENT_BUS.addListener { _: ClientTickEvent.Post -> waterColumn = waterColumn() }
         modBus.addListener { event: RegisterGuiLayersEvent ->
             event.registerAboveAll(Foundation.id("oxygen_tanks"), layer { it.tanks() })
             event.registerAboveAll(Foundation.id("environment_detectors"), layer { it.detectors() })
@@ -85,17 +94,18 @@ internal object SurvivalHud {
         val scaled = heat.coerceIn(1, 45)
         val markerTop = minOf(scaled + 2, 45)
         val markerBottom = maxOf(markerTop - 2, 0)
-        graphics.quad(GUI, thermal, top, thermal + 9, bottom, 66f, 94f, 75f, 47f)
-        graphics.quad(GUI, thermal + 1, bottom - markerTop, thermal + 8, bottom - markerBottom, 76f, 93f - scaled, 83f, 93f - scaled)
-        if (invalid) graphics.quad(GUI, thermal - 5, bottom - markerTop - 3, thermal - 1, bottom - markerBottom + 3, 84f, 56f, 89f, 47f, RED)
-
         val gear = gearOf(player)
         val left = thermal + 10f
         val right = thermal + 30f
-        graphics.quad(GUI, right, top, right + 19, bottom, 85f, 0f, 104f, 47f)
-        graphics.quad(GUI, left, top, left + 19, bottom, 85f, 0f, 104f, 47f)
-        tankFill(left, top, emptiness(gear[GearSlot.LEFT_TANK]), lineFromTop = true)
-        tankFill(right, top, emptiness(gear[GearSlot.RIGHT_TANK]), lineFromTop = false)
+        graphics.quads(GUI) {
+            quad(thermal, top, thermal + 9, bottom, 66f, 94f, 75f, 47f)
+            quad(thermal + 1, bottom - markerTop, thermal + 8, bottom - markerBottom, 76f, 93f - scaled, 83f, 93f - scaled)
+            if (invalid) quad(thermal - 5, bottom - markerTop - 3, thermal - 1, bottom - markerBottom + 3, 84f, 56f, 89f, 47f, RED)
+            quad(right, top, right + 19, bottom, 85f, 0f, 104f, 47f)
+            quad(left, top, left + 19, bottom, 85f, 0f, 104f, 47f)
+            tankFill(left, top, emptiness(gear[GearSlot.LEFT_TANK]), lineFromTop = true)
+            tankFill(right, top, emptiness(gear[GearSlot.RIGHT_TANK]), lineFromTop = false)
+        }
 
         if (invalid) {
             val text = Component.translatable("hud.foundation.invalid_thermal")
@@ -111,11 +121,11 @@ internal object SurvivalHud {
         return if (shown <= 0) 90 else 90 - shown
     }
 
-    private fun View.tankFill(x: Float, top: Float, empty: Int, lineFromTop: Boolean) {
+    private fun Quads.tankFill(x: Float, top: Float, empty: Int, lineFromTop: Boolean) {
         if (empty <= 0) return
         val half = (empty / 2).toFloat()
-        graphics.quad(GUI, x + 1, top + 1, x + 18, top + 1 + half, 105f, 1f, 122f, half)
-        graphics.quad(GUI, x, top + half, x + 18, top + 1 + half, 66f, if (lineFromTop) 1f else half, 83f, half)
+        quad(x + 1, top + 1, x + 18, top + 1 + half, 105f, 1f, 122f, half)
+        quad(x, top + half, x + 18, top + 1 + half, 66f, if (lineFromTop) 1f else half, 83f, half)
     }
 
     private fun View.oxygenWarning() {
@@ -137,7 +147,7 @@ internal object SurvivalHud {
             if (pressure != 0f) pressureIndicator(pressure, pressure > 25 && !protectedFromPressure(player))
             if (environment.radiation) radiationIndicator(state.radiation, state.radiation > RadiationRules.WARNING)
             if (environment.waterPressure > 0 && player.isInWater) {
-                val water = waterPressure()
+                val water = waterColumn * 0.1f * environment.waterPressure
                 waterPressureIndicator(water, water > 40 && !protectedFromPressure(player))
             }
         }
@@ -148,17 +158,21 @@ internal object SurvivalHud {
         val y = if (vacuum) 57.5f else 5.5f
         val x = width - 59f
         val fill = minOf(pressure, 48f) * 0.5f
-        graphics.quad(DETECTORS, x, y + 1, x + 49, y + 10, 0f, 0f, 64f, 9f)
-        graphics.quad(DETECTORS, x, y + 2, x + fill, y + 8, 0f, 9f, fill + 14, 15f)
-        graphics.quad(DETECTORS, x, y + 4, x + 50, y + 9, 0f, 15f, 64f, 20f)
+        graphics.quads(DETECTORS) {
+            quad(x, y + 1, x + 49, y + 10, 0f, 0f, 64f, 9f)
+            quad(x, y + 2, x + fill, y + 8, 0f, 9f, fill + 14, 15f)
+            quad(x, y + 4, x + 50, y + 9, 0f, 15f, 64f, 20f)
+        }
         if (invalid) warning("hud.foundation.high_pressure", width - 9, y.toInt() + 14, WARNING_RED)
     }
 
     private fun View.radiationIndicator(radiation: Int, invalid: Boolean) {
         val y = if (vacuum) 10.5f else 5.5f
         val x = width - 69f
-        graphics.quad(DETECTORS, x, y, x + 8, y + 56, 65f, 0f, 73f, 56f)
-        graphics.quad(DETECTORS, x, y + 56 - radiation, x + 8, y + 56, 73f, 56f - radiation, 81f, 56f)
+        graphics.quads(DETECTORS) {
+            quad(x, y, x + 8, y + 56, 65f, 0f, 73f, 56f)
+            quad(x, y + 56 - radiation, x + 8, y + 56, 73f, 56f - radiation, 81f, 56f)
+        }
         if (invalid) warning("hud.foundation.high_radiation", width - 71, y.toInt() + 14, 0xFFFFFF0A.toInt())
     }
 
@@ -166,18 +180,25 @@ internal object SurvivalHud {
         val top = 10f
         val x = width - 79f
         val marker = minOf(pressure, 52f)
-        graphics.quad(DETECTORS, x, top + 0.5f, x + 16, top + 56.5f, 73f, 55f, 89f, 111f)
-        graphics.quad(DETECTORS, x + 1, top + 1.5f + marker, x + 7, top + 2.5f + marker, 16f, 9f, 17f, 10f, RED)
+        graphics.quads(DETECTORS) {
+            quad(x, top + 0.5f, x + 16, top + 56.5f, 73f, 55f, 89f, 111f)
+            quad(x + 1, top + 1.5f + marker, x + 7, top + 2.5f + marker, 16f, 9f, 17f, 10f, RED)
+        }
         if (invalid) warning("hud.foundation.high_water_pressure", width - 89, 54, WARNING_RED)
     }
 
-    /** Pressure of the water above the player: a tenth of the body's water pressure per block. */
-    private fun View.waterPressure(): Float {
+    /** The water pressure gauge reads a tenth of the body's water pressure per block of this column. */
+    private fun waterColumn(): Int {
+        val player = Minecraft.getInstance().player ?: return 0
         val level = player.level()
-        val blocks = generateSequence(player.blockPosition()) { it.above() }
-            .takeWhile { it.y < level.maxBuildHeight && !level.getBlockState(it).isAir }
-            .count()
-        return blocks * 0.1f * environment.waterPressure
+        if (!player.isInWater || (level.environment?.waterPressure ?: 0f) <= 0f) return 0
+        val pos = player.blockPosition().mutable()
+        var blocks = 0
+        while (pos.y < level.maxBuildHeight && !level.getBlockState(pos).isAir) {
+            blocks++
+            pos.move(Direction.UP)
+        }
+        return blocks
     }
 
     private fun View.temperaturePanel() {
@@ -186,8 +207,10 @@ internal object SurvivalHud {
         val modifier = environment.thermalModifier(player.level())
         val extreme = modifier > 2f || modifier < -1.2f
         val comfortable = state.air == Air.CONDITIONED || state.air == Air.BREATHABLE && !extreme
-        graphics.quad(DETECTORS, x, y + 1, x + 65, y + 27, 0f, 21f, 65f, 43f)
-        graphics.quad(DETECTORS, x + 53, y + 6, x + 65, y + 21, 81f, 0f, 93f, 14f)
+        graphics.quads(DETECTORS) {
+            quad(x, y + 1, x + 65, y + 27, 0f, 21f, 65f, 43f)
+            quad(x + 53, y + 6, x + 65, y + 21, 81f, 0f, 93f, 14f)
+        }
         val font = minecraft.font
         if (comfortable) {
             graphics.drawString(font, "20.0${if (AdminConfig.enableRenderDegreeSymbol.get()) "°" else ""}C", x.toInt() + 10, y.toInt() + 10,
@@ -205,23 +228,24 @@ internal object SurvivalHud {
         graphics.drawString(font, text, right - font.width(text), centre - font.lineHeight / 2 - 1, color, false)
     }
 
-    /** Draws [texture] (256 units square) from (u0, v0)-(u1, v1) onto (x0, y0)-(x1, y1); swapped coordinates flip it. */
-    private fun GuiGraphics.quad(
-        texture: ResourceLocation,
-        x0: Float, y0: Float, x1: Float, y1: Float,
-        u0: Float, v0: Float, u1: Float, v1: Float,
-        color: Int = WHITE,
-    ) {
+    /** Quads of one 256-unit-square texture, drawn together; (u0, v0)-(u1, v1) maps onto (x0, y0)-(x1, y1), swapped coordinates flip it. */
+    private class Quads(private val buffer: BufferBuilder, private val matrix: Matrix4f) {
+        fun quad(x0: Float, y0: Float, x1: Float, y1: Float, u0: Float, v0: Float, u1: Float, v1: Float, color: Int = WHITE) {
+            buffer.addVertex(matrix, x0, y0, 0f).setUv(u0 / 256, v0 / 256).setColor(color)
+            buffer.addVertex(matrix, x0, y1, 0f).setUv(u0 / 256, v1 / 256).setColor(color)
+            buffer.addVertex(matrix, x1, y1, 0f).setUv(u1 / 256, v1 / 256).setColor(color)
+            buffer.addVertex(matrix, x1, y0, 0f).setUv(u1 / 256, v0 / 256).setColor(color)
+        }
+    }
+
+    /** Draws every quad [draw] adds in one call, in the order added; text drawn afterwards lands on top as before. */
+    private inline fun GuiGraphics.quads(texture: ResourceLocation, draw: Quads.() -> Unit) {
         RenderSystem.setShaderTexture(0, texture)
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader)
         RenderSystem.enableBlend()
         RenderSystem.defaultBlendFunc()
-        val matrix = pose().last().pose()
         val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR)
-        buffer.addVertex(matrix, x0, y0, 0f).setUv(u0 / 256, v0 / 256).setColor(color)
-        buffer.addVertex(matrix, x0, y1, 0f).setUv(u0 / 256, v1 / 256).setColor(color)
-        buffer.addVertex(matrix, x1, y1, 0f).setUv(u1 / 256, v1 / 256).setColor(color)
-        buffer.addVertex(matrix, x1, y0, 0f).setUv(u1 / 256, v0 / 256).setColor(color)
-        BufferUploader.drawWithShader(buffer.buildOrThrow())
+        Quads(buffer, pose().last().pose()).draw()
+        buffer.build()?.let(BufferUploader::drawWithShader)
     }
 }

@@ -197,6 +197,16 @@ object SurvivalGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun thermalSlownessEndsWithTheCold(helper: GameTestHelper) {
+        val player = player(helper).also { it.live(testEnvironment(temperature = -2f, breathable = true), 1000) }
+        helper.assertTrue(player.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "A frozen player must be slowed")
+        player.live(testEnvironment(breathable = true), 1)
+        helper.assertFalse(player.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Slowness must end as soon as the cold does")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun venusHeatNeedsTierTwoPadding(helper: GameTestHelper) {
         val venus = testEnvironment(temperature = 5f, breathable = true)
         val tierOne = player(helper).also { it.wear(TIER_1) }.also { it.live(venus, 1000) }

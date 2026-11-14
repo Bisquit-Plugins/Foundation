@@ -19,8 +19,8 @@ data class SurvivalState(
     val radiation: Int = 0,
     val oxygenValid: Boolean = true,
     val air: Air = Air.NONE,
-    val nextSuffocation: Long = 0,
-    val suffocationHits: Int = 0,
+    var nextSuffocation: Long = 0,
+    var suffocationHits: Int = 0,
 ) {
     internal var lastSyncedHud: SurvivalState? = null
 

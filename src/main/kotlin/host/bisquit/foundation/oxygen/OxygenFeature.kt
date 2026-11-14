@@ -32,7 +32,7 @@ object OxygenFeature : Feature {
         NeoForge.EVENT_BUS.addListener { event: BlockEvent.NeighborNotifyEvent ->
             val level = event.level as? ServerLevel ?: return@addListener
             RoomSealing.changed(level, event.pos)
-            OxygenTorches.update(level, event.pos)
+            OxygenTorches.update(level, event.pos, event.state)
         }
         NeoForge.EVENT_BUS.addListener { event: LevelEvent.Unload ->
             (event.level as? Level)?.let { RoomSealing.clear(it); OxygenBubbles.clear(it) }

@@ -15,7 +15,7 @@ internal object OxygenRules {
     const val DRAIN_INTERVAL = 9
     val SUFFOCATION_INTERVAL get() = AdminConfig.suffocationCooldown.get()
     val SUFFOCATION_DAMAGE get() = AdminConfig.suffocationDamage.get().toFloat()
-    private const val RECHARGE_INTERVAL = 10
+    const val RECHARGE_INTERVAL = 10
     private val RECHARGE_AMOUNT get() = AdminConfig.oxygenRecharge.get()
 
     /**
@@ -44,11 +44,13 @@ internal object OxygenRules {
             suffocationHits = if (AdminConfig.hardMode.get()) state.suffocationHits + 1 else 0)
     }
 
+    /** Cheap checks that rule out [tickMob] for this tick before anything looks at the level. */
+    fun mobMayChoke(entity: LivingEntity) = entity !is Player && entity.tickCount % SUFFOCATION_INTERVAL == 0 &&
+        !entity.type.`is`(Protection.BREATHLESS) && (entity as? Breathless)?.canBreatheWithoutOxygen != true
+
     /** Mobs that are neither [Breathless] nor tagged [Protection.BREATHLESS] lose one health every [SUFFOCATION_INTERVAL] ticks outside breathable air. */
     fun tickMob(entity: LivingEntity, environment: Environment?) {
-        if (entity is Player || entity.tickCount % SUFFOCATION_INTERVAL != 0 || entity.type.`is`(Protection.BREATHLESS) ||
-            (entity as? Breathless)?.canBreatheWithoutOxygen == true
-        ) return
+        if (!mobMayChoke(entity)) return
         if (!Breathability.isBreathable(entity.level(), entity.eyePosition, environment)) {
             entity.hurt(HazardDamage.OXYGEN_SUFFOCATION, SUFFOCATION_DAMAGE / 2)
         }

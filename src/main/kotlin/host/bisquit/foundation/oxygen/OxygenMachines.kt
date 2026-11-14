@@ -115,6 +115,7 @@ class OxygenCollector(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMa
             collected = 0f
             return
         }
+        if (fluidTank.space <= 0) return
         val atmosphere = world.environment?.atmosphere
         val amount = if (atmosphere == null || Atmosphere.Gas.OXYGEN in atmosphere.gases) 93 else plantOxygen()
         collected = amount / 10f

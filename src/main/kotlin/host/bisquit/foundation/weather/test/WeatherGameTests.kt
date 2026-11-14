@@ -177,7 +177,7 @@ object WeatherGameTests {
                 helper.assertTrue(request.motionX >= -.5 && request.motionX < .5 && request.motionZ >= -.5 && request.motionZ < .5 && request.size in 0..2,
                     "Meteor velocity and size must match meteoric rain")
             }
-            helper.assertTrue(meteorRequest(false, random) == null && meteorRequest(true, random, eligible = false) == null,
+            helper.assertTrue(meteorRequest(false, random) == null && meteorRequest(true, random) { false } == null,
                 "Inactive storms and ineligible players must never request meteors")
         }
         helper.assertTrue(meteors in 4700..5300, "Expected about 5000 meteors in 60000 ticks, got $meteors")

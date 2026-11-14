@@ -4,7 +4,9 @@ import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.oxygen.Air
 import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.space.Environment
+import net.minecraft.core.Holder
 import net.minecraft.util.Mth
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.player.Player
@@ -35,14 +37,41 @@ fun displayedTemperature(modifier: Float) = (if (modifier > 0) modifier + 1 else
 
 internal object ThermalRules {
     const val LIMIT = 22
+
+    /** Under 60 ticks so nausea never reaches its full-strength wobble, as with the original 5-tick effect. */
+    private const val EFFECT_TICKS = 40
+    private const val REFRESH_TICKS = 10
     private val PADDING = listOf(GearSlot.THERMAL_HELMET, GearSlot.THERMAL_CHESTPLATE, GearSlot.THERMAL_LEGGINGS, GearSlot.THERMAL_BOOTS)
 
     /**
      * Moves the thermal level one step toward the environment's temperature every few ticks. Each worn
      * padding piece slows that down; a full set also pulls the level back toward 0 at a rate set by its
-     * average tier, and a high enough tier outpaces the environment. Conditioned air restores comfort.
+     * average tier, and a high enough tier outpaces the environment. Conditioned air restores comfort. Past 15
+     * either way the player is slowed or nauseous until the level recovers or the rules stop applying.
      */
     fun tick(player: Player, environment: Environment?, air: Air, state: SurvivalState): SurvivalState {
+        val next = step(player, environment, air, state)
+        val suffering = environment != null && !player.isCreative && !player.isSpectator && air != Air.CONDITIONED && !next.thermalNormalising
+        sustain(player, MobEffects.MOVEMENT_SLOWDOWN, suffering && next.thermalLevel < -15)
+        sustain(player, MobEffects.CONFUSION, suffering && next.thermalLevel > 15)
+        return next
+    }
+
+    /**
+     * Keeps a thermal effect up while [active] by refreshing it shortly before it runs out, rather than every tick,
+     * and removes it as soon as the condition ends. Effects from other sources are left alone.
+     */
+    private fun sustain(player: Player, effect: Holder<MobEffect>, active: Boolean) {
+        val current = player.getEffect(effect)
+        val ours = current != null && current.amplifier == 2 && current.isAmbient && !current.isInfiniteDuration && current.duration <= EFFECT_TICKS
+        if (!active) {
+            if (ours) player.removeEffect(effect)
+        } else if (current == null || current.amplifier < 2 || ours && current.endsWithin(REFRESH_TICKS)) {
+            player.addEffect(MobEffectInstance(effect, EFFECT_TICKS, 2, true, true))
+        }
+    }
+
+    private fun step(player: Player, environment: Environment?, air: Air, state: SurvivalState): SurvivalState {
         if (environment == null || player.isCreative || player.isSpectator) return state
         var modifier = environment.thermalModifier(player.level())
         if (modifier == 0f) return state.normalise(3)
@@ -71,8 +100,6 @@ internal object ThermalRules {
 
         if (!normalising) {
             if (tick % cooldown == 0 && abs(level) >= LIMIT) player.hurt(HazardDamage.THERMAL, 1.5f)
-            if (level < -15) player.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 2, true, true))
-            if (level > 15) player.addEffect(MobEffectInstance(MobEffects.CONFUSION, 5, 2, true, true))
         } else level = level.towardZero(2)
         return state.copy(thermalLevel = level, thermalNormalising = normalising)
     }

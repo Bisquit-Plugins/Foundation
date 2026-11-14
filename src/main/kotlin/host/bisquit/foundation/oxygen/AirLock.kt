@@ -24,9 +24,24 @@ import net.minecraft.world.level.block.state.properties.EnumProperty
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.shapes.CollisionContext
 
-class AirLockFrameBlock(properties: Properties) : Block(properties)
+class AirLockFrameBlock(properties: Properties) : Block(properties) {
+    override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
+        super.onPlace(state, level, pos, oldState, moving)
+        AirLockController.framesChanged(level, state, oldState)
+    }
+
+    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
+        AirLockController.framesChanged(level, state, newState)
+        super.onRemove(state, level, pos, newState, moving)
+    }
+}
 
 class AirLockControllerBlock(properties: Properties) : MachineBlock(properties, OxygenMachines.AIR_LOCK) {
+    override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
+        super.onPlace(state, level, pos, oldState, moving)
+        AirLockController.framesChanged(level, state, oldState)
+    }
+
     override fun setPlacedBy(level: Level, pos: BlockPos, state: BlockState, placer: LivingEntity?, stack: ItemStack) {
         super.setPlacedBy(level, pos, state, placer, stack)
         if (placer is Player) (level.getBlockEntity(pos) as? AirLockController)?.apply {
@@ -37,6 +52,7 @@ class AirLockControllerBlock(properties: Properties) : MachineBlock(properties, 
 
     override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
         if (!state.`is`(newState.block) && !level.isClientSide) (level.getBlockEntity(pos) as? AirLockController)?.clearOpening()
+        AirLockController.framesChanged(level, state, newState)
         super.onRemove(state, level, pos, newState, moving)
     }
 }
@@ -64,6 +80,10 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
     var playerToOpenFor = ""
     private val seals = linkedSetOf<BlockPos>()
     private var lastOpening: Opening? = null
+    private var cachedOpening: Opening? = null
+    private var cachedVersion = -1L
+    private var cachedHorizontal = false
+    private var frameLoaded = true
 
     override fun tick() {
         val world = level ?: return
@@ -78,7 +98,7 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
             condition = players.any { !playerNameMatches || it.gameProfile.name.equals(playerToOpenFor, ignoreCase = true) }
         }
         val close = if (invertSelection) condition else !condition
-        val opening = findOpening()
+        val opening = opening()
         val shouldClose = close && opening != null
         if (!shouldClose || lastOpening != opening) clearOpening()
         if (shouldClose) fillOpening(opening)
@@ -90,6 +110,16 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
     }
 
     private data class Opening(val cells: Set<BlockPos>, val connection: SealConnection)
+
+    /** The frame's opening, searched again only after a frame or controller changed somewhere or the mode changed. */
+    private fun opening(): Opening? {
+        if (cachedVersion == frameVersion && cachedHorizontal == horizontalMode) return cachedOpening
+        frameLoaded = true
+        cachedOpening = findOpening()
+        cachedHorizontal = horizontalMode
+        cachedVersion = if (frameLoaded) frameVersion else -1
+        return cachedOpening
+    }
 
     private fun findOpening(): Opening? {
         val world = level ?: return null
@@ -103,7 +133,11 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
                 if (dx == 0 && dy == 0 && dz == 0) continue
                 val next = pos.offset(dx, dy, dz)
                 if (!horizontalMode && next.x != blockPos.x && next.z != blockPos.z) continue
-                if (next in found || !world.hasChunkAt(next)) continue
+                if (next in found) continue
+                if (!world.hasChunkAt(next)) {
+                    frameLoaded = false
+                    continue
+                }
                 val block = world.getBlockState(next).block
                 if (block is AirLockFrameBlock || block is AirLockControllerBlock) {
                     found.add(next)
@@ -212,6 +246,13 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
 
     companion object {
         val DISTANCES = listOf(1.0, 2.0, 5.0, 10.0)
+
+        /** Bumped whenever a frame or controller block appears or disappears on the server; cached openings compare against it. */
+        private var frameVersion = 0L
+
+        fun framesChanged(level: Level, state: BlockState, other: BlockState) {
+            if (!level.isClientSide && !state.`is`(other.block)) frameVersion++
+        }
         private val OPEN_SOUND = SoundEvent.createVariableRangeEvent(Foundation.id("player.openairlock"))
         private val CLOSE_SOUND = SoundEvent.createVariableRangeEvent(Foundation.id("player.closeairlock"))
     }

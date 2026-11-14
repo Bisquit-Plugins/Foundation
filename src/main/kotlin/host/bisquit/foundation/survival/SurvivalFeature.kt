@@ -13,10 +13,12 @@ import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.level.Level
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.attachment.AttachmentType
@@ -24,6 +26,7 @@ import net.neoforged.neoforge.attachment.AttachmentSyncHandler
 import net.neoforged.neoforge.attachment.IAttachmentHolder
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.tick.EntityTickEvent
+import net.neoforged.neoforge.event.tick.LevelTickEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
@@ -61,28 +64,39 @@ object SurvivalFeature : Feature {
         modBus.addListener { event: RegisterDataMapTypesEvent -> event.register(Protection.THERMAL_PADDING) }
         NeoForge.EVENT_BUS.addListener { event: PlayerTickEvent.Post ->
             val player = event.entity
-            if (!player.level().isClientSide && player.isAlive) {
-                tick(player, player.level().environment)
-                PlantFoodRules.tickPlants(player, player.level().environment)
-            }
+            if (!player.level().isClientSide && player.isAlive) tick(player, player.level().environment)
+        }
+        NeoForge.EVENT_BUS.addListener { event: LevelTickEvent.Post ->
+            (event.level as? ServerLevel)?.let { PlantFoodRules.tickPlants(it, it.environment) }
         }
         NeoForge.EVENT_BUS.addListener { event: EntityTickEvent.Post ->
             val entity = event.entity
-            if (entity is LivingEntity && !entity.level().isClientSide && entity.isAlive) OxygenRules.tickMob(entity, entity.level().environment)
+            if (entity is LivingEntity && OxygenRules.mobMayChoke(entity) && !entity.level().isClientSide && entity.isAlive) {
+                OxygenRules.tickMob(entity, entity.level().environment)
+            }
         }
         if (FMLEnvironment.dist.isClient) SurvivalHud.register(modBus)
     }
 
-    /** Runs one tick of every survival rule for a player in [environment]. */
+    /**
+     * Runs one tick of every survival rule for a player in [environment]. Outside space, air only matters on the
+     * Nether-style dimensions' tank recharge ticks. A change to the server-only suffocation counters is written in place,
+     * since a new attachment value would send a packet every tick.
+     */
     fun tick(player: Player, environment: Environment?) {
         val before = player.getData(state)
-        val air = Breathability.sourcedAir(player.level(), headBounds(player))
+        val level = player.level()
+        val air = if (environment != null || level.dimension() != Level.OVERWORLD && player.tickCount % OxygenRules.RECHARGE_INTERVAL == 0)
+            Breathability.sourcedAir(level, headBounds(player)) else before.air
         var after = ThermalRules.tick(player, environment, air, before.copy(air = air))
         after = OxygenRules.tick(player, environment, air, after)
         CorrosionRules.tick(player, environment)
         after = RadiationRules.tick(player, environment, after)
         PressureRules.tick(player, environment)
-        if (after != before) {
+        if (after.hudState() == before.hudState()) {
+            before.nextSuffocation = after.nextSuffocation
+            before.suffocationHits = after.suffocationHits
+        } else {
             after.lastSyncedHud = before.lastSyncedHud
             player.setData(state, after)
         }
