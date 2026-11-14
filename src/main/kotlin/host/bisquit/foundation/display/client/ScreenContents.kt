@@ -8,12 +8,17 @@ import host.bisquit.foundation.space.celestialBodies
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.space.childrenOf
 import host.bisquit.foundation.space.parentOf
+import host.bisquit.foundation.utility.TelemetryData
+import net.minecraft.client.Minecraft
 import net.minecraft.core.Holder
+import net.minecraft.network.chat.Component
+import java.util.WeakHashMap
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
+import kotlin.math.sqrt
 
 internal fun interface ScreenContent {
     fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, ticks: Float)
@@ -66,6 +71,12 @@ private fun bodyIcon(canvas: ScreenCanvas, body: Holder.Reference<CelestialBody>
     body.value().icon?.let { canvas.image(it, x - size / 2, y - size / 2, size, size) }
 }
 
+private const val RING_SEGMENTS = 90
+private val RING_SIN = FloatArray(RING_SEGMENTS + 1) { sin((it * 2 * PI / RING_SEGMENTS).toFloat()) }
+private val RING_COS = FloatArray(RING_SEGMENTS + 1) { cos((it * 2 * PI / RING_SEGMENTS).toFloat()) }
+/** A ring whose every chord lies past the canvas corners draws nothing. */
+private val RING_CHORD = cos(PI / RING_SEGMENTS).toFloat()
+
 private fun orbit(canvas: ScreenCanvas, body: Holder.Reference<CelestialBody>, ticks: Float, planet: Boolean) {
     val orbit = body.value().orbit ?: return
     var distance = orbit.distance
@@ -75,11 +86,11 @@ private fun orbit(canvas: ScreenCanvas, body: Holder.Reference<CelestialBody>, t
     val radius = normalized * scale
     val grey = ((0.1f + 0.65f * max(0f, 0.5f - normalized)) * 255).toInt()
     val color = 0xFF000000.toInt() or (grey shl 16) or (grey shl 8) or grey
-    for (segment in 0 until 90) {
-        val a = (segment * 2 * PI / 90).toFloat()
-        val b = ((segment + 1) * 2 * PI / 90).toFloat()
-        canvas.line(canvas.width / 2 + sin(a) * radius, canvas.height / 2 + cos(a) * radius,
-            canvas.width / 2 + sin(b) * radius, canvas.height / 2 + cos(b) * radius, 0.002f, color)
+    val centerX = canvas.width / 2
+    val centerY = canvas.height / 2
+    if (radius * RING_CHORD <= sqrt(centerX * centerX + centerY * centerY)) for (segment in 0 until RING_SEGMENTS) {
+        canvas.line(centerX + RING_SIN[segment] * radius, centerY + RING_COS[segment] * radius,
+            centerX + RING_SIN[segment + 1] * radius, centerY + RING_COS[segment + 1] * radius, 0.002f, color)
     }
     if (orbit.period == 0f) return
     val angle = ticks / ((if (planet) 200f else 2f) * orbit.period) + orbit.phase
@@ -87,9 +98,19 @@ private fun orbit(canvas: ScreenCanvas, body: Holder.Reference<CelestialBody>, t
     bodyIcon(canvas, body, canvas.width / 2 + sin(angle) * radius, canvas.height / 2 + cos(angle) * radius, relSize / 70 * scale)
 }
 
+/** Rows are rebuilt only when the screen's telemetry snapshot or its displayed clock changes. */
 private object TelemetryContent : ScreenContent {
+    private class Lines(val data: TelemetryData, val clock: Long, val rows: List<Component>, val widest: Int)
+    private val lines = WeakHashMap<DisplayBlockEntity, Lines>()
+
     override fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, ticks: Float) {
         val entity = TelemetryPreview.draw(canvas, screen, ticks % 1)
-        canvas.text(TelemetryText.lines(screen.telemetry, screen.level?.dayTime ?: 0), TelemetryText.COLOR, reserveEntity = entity)
+        val data = screen.telemetry
+        val clock = if (data.name.isEmpty() && !data.unitPresent) screen.level?.dayTime ?: 0 else 0
+        val cached = lines[screen]?.takeIf { it.data === data && it.clock == clock } ?: run {
+            val rows = TelemetryText.lines(data, clock).filterIndexed { index, text -> index < 4 || text.string.isNotEmpty() }
+            Lines(data, clock, rows, rows.maxOf(Minecraft.getInstance().font::width)).also { lines[screen] = it }
+        }
+        canvas.text(cached.rows, cached.widest, TelemetryText.COLOR, reserveEntity = entity)
     }
 }
