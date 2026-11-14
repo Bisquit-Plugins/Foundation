@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.context.BlockPlaceContext
@@ -25,10 +26,12 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
+import net.minecraft.world.phys.shapes.Shapes
 import net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent
 import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
+import java.util.UUID
 
 class CryogenicBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.CRYOGENIC_CHAMBER) {
     override fun getRenderShape(state: BlockState) = RenderShape.INVISIBLE
@@ -40,7 +43,7 @@ class CryogenicBlock(properties: Properties) : UtilityBlock(properties, UtilityR
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, old: BlockState, moving: Boolean) {
         if (!level.isClientSide && !old.`is`(this) && PowerMultiblock.canPlace(level, pos, parts(pos))) PowerMultiblock.place(level, pos, parts(pos))
     }
-    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(0.0, 0.0, 0.0, 16.0, 16.0, 16.0)
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = Shapes.block()
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? CryogenicBlockEntity)?.sleep(player)
         return InteractionResult.sidedSuccess(level.isClientSide)
@@ -49,7 +52,7 @@ class CryogenicBlock(properties: Properties) : UtilityBlock(properties, UtilityR
     override fun isBed(state: BlockState, level: BlockGetter, pos: BlockPos, sleeper: LivingEntity?) = true
     override fun getBedDirection(state: BlockState, level: LevelReader, pos: BlockPos) = state.getValue(FacingBlock.FACING)
     override fun setBedOccupied(state: BlockState, level: Level, pos: BlockPos, sleeper: LivingEntity, occupied: Boolean) {
-        (level.getBlockEntity(pos) as? CryogenicBlockEntity)?.setOccupied(occupied)
+        (level.getBlockEntity(pos) as? CryogenicBlockEntity)?.setOccupied(occupied, sleeper)
     }
 
     companion object {
@@ -60,6 +63,7 @@ class CryogenicBlock(properties: Properties) : UtilityBlock(properties, UtilityR
 class CryogenicBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(UtilityRegistries.CRYOGENIC_CHAMBER.get(), pos, state) {
     var occupied = false
         private set
+    private var sleeper: UUID? = null
 
     override fun onLoad() {
         super.onLoad()
@@ -68,7 +72,11 @@ class CryogenicBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
         if (PowerMultiblock.canPlace(world, worldPosition, parts)) PowerMultiblock.place(world, worldPosition, parts)
     }
 
-    fun setOccupied(value: Boolean) { occupied = value; sync() }
+    fun setOccupied(value: Boolean, by: Entity? = null) {
+        occupied = value
+        sleeper = if (value) by?.uuid else null
+        sync()
+    }
 
     fun sleep(player: Player): Boolean {
         val level = level as? ServerLevel ?: return false
@@ -91,11 +99,12 @@ class CryogenicBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
         return true
     }
 
+    /** Occupation starts and ends through the bed hooks; this only catches a sleeper that vanished without waking. */
     override fun tick() {
-        val level = level ?: return
-        if (level.isClientSide) return
-        val sleeping = level.players().any { it.isSleeping && it.sleepingPos.orElse(null) == worldPosition }
-        if (occupied != sleeping) setOccupied(sleeping)
+        val level = level as? ServerLevel ?: return
+        if (!occupied) return
+        val player = sleeper?.let(level::getEntity) as? Player
+        if (player == null || !player.isSleeping || player.sleepingPos.orElse(null) != worldPosition) setOccupied(false)
     }
 
     override fun broken() {
@@ -133,7 +142,9 @@ internal object CryogenicSleep {
     fun onContinue(event: CanContinueSleepingEvent) {
         val entity = event.entity
         val pos = entity.sleepingPos.orElse(null) ?: return
-        if (entity.level().getBlockEntity(pos) is CryogenicBlockEntity) event.setContinueSleeping(true)
+        val chamber = entity.level().getBlockEntity(pos) as? CryogenicBlockEntity ?: return
+        event.setContinueSleeping(true)
+        if (!entity.level().isClientSide && !chamber.occupied) chamber.setOccupied(true, entity)
     }
 
     fun onWake(event: PlayerWakeUpEvent) {

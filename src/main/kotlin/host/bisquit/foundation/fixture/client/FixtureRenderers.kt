@@ -11,6 +11,8 @@ import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
 import org.joml.Vector2f
 import org.joml.Vector3f
@@ -18,13 +20,24 @@ import kotlin.math.sin
 import net.neoforged.neoforge.client.model.data.ModelData
 
 internal class PanelRenderer : BlockEntityRenderer<LightingPanelEntity> {
+    /** Block-space corners of each state's light rectangles, four vertices of three floats per rectangle. */
+    private val geometry = HashMap<BlockState, FloatArray>()
+
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(entity: LightingPanelEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
         Minecraft.getInstance().blockRenderer.renderSingleBlock(entity.base, pose, buffers, light, overlay, ModelData.EMPTY, null)
         val state = entity.blockState
+        val color = if (state.getValue(LightingPanelBlock.POWERED)) 0xFF181818.toInt() else entity.color or 0xFF000000.toInt()
+        val buffer = buffers.getBuffer(RenderType.debugQuads())
+        val matrix = pose.last().pose()
+        val corners = geometry.getOrPut(state) { geometry(state) }
+        for (i in corners.indices step 3) buffer.addVertex(matrix, corners[i], corners[i + 1], corners[i + 2]).setColor(color)
+    }
+
+    private fun geometry(state: BlockState): FloatArray {
         val facing = state.getValue(LightingPanelBlock.FACING)
         val id = BuiltInRegistries.BLOCK.getKey(state.block).path
-        pose.pushPose()
+        val pose = PoseStack()
         pose.translate(0.5, 0.5, 0.5)
         when (facing) {
             Direction.UP -> Unit
@@ -37,10 +50,12 @@ internal class PanelRenderer : BlockEntityRenderer<LightingPanelEntity> {
         val turn = state.getValue(LightingPanelBlock.TURN) + if (facing.axis == Direction.Axis.X) 1 else 0
         pose.mulPose(Axis.YP.rotationDegrees(90f * turn + if (id == "dark_diagonal_lighting_panel") 45f else 0f))
         pose.translate(-0.5, -0.5, -0.5)
-        val color = if (state.getValue(LightingPanelBlock.POWERED)) 0xFF181818.toInt() else entity.color or 0xFF000000.toInt()
-        val buffer = buffers.getBuffer(RenderType.debugQuads())
+        val corners = ArrayList<Float>()
         fun rect(a: Float, b: Float, c: Float, d: Float) {
-            listOf(a to d, b to d, b to c, a to c).forEach { (x, z) -> buffer.addVertex(pose.last().pose(), x, 1.01f, z).setColor(color) }
+            for ((x, z) in listOf(a to d, b to d, b to c, a to c)) {
+                val point = pose.last().pose().transformPosition(Vector3f(x, 1.01f, z))
+                corners += listOf(point.x, point.y, point.z)
+            }
         }
         if (id == "dark_diagonal_lighting_panel") {
             pose.translate(0.239, 0.0, -0.345)
@@ -61,12 +76,13 @@ internal class PanelRenderer : BlockEntityRenderer<LightingPanelEntity> {
             rect(1 - a, 1 - b, 1 - c, 1 - b)
             rect(a, b, 1 - c, 1 - b)
         }
-        pose.popPose()
+        return corners.toFloatArray()
     }
 }
 
 internal class CrystalRenderer : BlockEntityRenderer<CrystalBlockEntity> {
     private val model = CrystalModel.create()
+    private val texture = Foundation.id("textures/model/enceladus_crystal.png")
     override fun render(entity: CrystalBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
         pose.pushPose()
         pose.translate(0.5, 1.8, 0.5)
@@ -75,8 +91,7 @@ internal class CrystalRenderer : BlockEntityRenderer<CrystalBlockEntity> {
         if (world != null && world.getBlockState(entity.blockPos.above()).isSolidRender(world, entity.blockPos.above())) pose.translate(0.0, -2.15, 0.0)
         else pose.mulPose(Axis.ZP.rotationDegrees(180f))
         pose.mulPose(Axis.YP.rotationDegrees(90f * entity.blockState.getValue(FacingBlock.FACING).get2DDataValue()))
-        model.render(pose, buffers.getBuffer(RenderType.entityTranslucent(Foundation.id("textures/model/enceladus_crystal.png"))), 220, overlay,
-            0xCCFFFFFF.toInt())
+        model.render(pose, buffers.getBuffer(RenderType.entityTranslucent(texture)), 220, overlay, 0xCCFFFFFF.toInt())
         pose.popPose()
     }
 }
@@ -108,12 +123,14 @@ internal class DishRenderer : BlockEntityRenderer<DishBlockEntity> {
 /** The dish OBJs have no material library. Their UVs refer directly to their individual model textures. */
 internal object DishMeshes {
     private data class Vertex(val position: Vector3f, val uv: Vector2f, val normal: Vector3f)
-    private val meshes = mutableMapOf<String, List<Vertex>>()
+    private class Mesh(val texture: ResourceLocation, val vertices: List<Vertex>)
+    private val meshes = mutableMapOf<String, Mesh>()
     fun clear() = meshes.clear()
 
     fun draw(name: String, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
-        val consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/model/$name.png")))
-        for (vertex in meshes.getOrPut(name) { load(name) }) {
+        val mesh = meshes.getOrPut(name) { Mesh(Foundation.id("textures/model/$name.png"), load(name)) }
+        val consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(mesh.texture))
+        for (vertex in mesh.vertices) {
             consumer.addVertex(pose.last().pose(), vertex.position.x, vertex.position.y, vertex.position.z).setColor(-1)
                 .setUv(vertex.uv.x, 1f - vertex.uv.y).setOverlay(overlay).setLight(light).setNormal(pose.last(), vertex.normal.x, vertex.normal.y,
                     vertex.normal.z)

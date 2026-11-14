@@ -83,6 +83,22 @@ object CraftingGameTests {
         helper.succeed()
     }
 
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @JvmStatic
+    fun fabricatorRematchesWhenAMissGetsItsLastInput(helper: GameTestHelper) {
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("circuit_fabricator")))
+        val machine = helper.getBlockEntity<CircuitFabricatorBlockEntity>(POS)
+        machine.energy.stored = machine.energy.capacity
+        machine.inventory[1] = ItemStack(Items.DIAMOND)
+        machine.inventory[2] = stack("raw_silicon")
+        machine.inventory[3] = stack("raw_silicon")
+        machine.inventory[4] = ItemStack(Items.REDSTONE)
+        helper.startSequence().thenIdle(5).thenExecute {
+            helper.assertTrue(machine.progress == 0, "Four of five ingredients must not start fabricating")
+            machine.inventory[5] = ItemStack(Items.REDSTONE_TORCH)
+        }.thenWaitUntil { helper.assertTrue(machine.progress > 0, "Adding the last ingredient must start fabricating") }.thenSucceed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
     @JvmStatic
     fun fabricatorsMakeWafersAndUseEnergy(helper: GameTestHelper) {

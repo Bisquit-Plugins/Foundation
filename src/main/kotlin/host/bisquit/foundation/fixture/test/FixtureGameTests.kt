@@ -286,6 +286,23 @@ object FixtureGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 300)
     @JvmStatic
+    fun settledGratingStopsTickingUntilANeighborChanges(helper: GameTestHelper) {
+        val pos = BlockPos(7, 3, 7)
+        val absolute = helper.absolutePos(pos)
+        val grating = block("grating") as GratingBlock
+        helper.setBlock(pos, grating)
+        grating.placeLiquid(helper.level, absolute, helper.getBlockState(pos), Fluids.WATER.getSource(false))
+        fun ticking() = helper.level.blockTicks.hasScheduledTick(absolute, grating)
+        helper.startSequence().thenWaitUntil { helper.assertFalse(ticking(), "A settled water grating must stop scheduling ticks") }
+            .thenExecute {
+                helper.setBlock(pos.above(), Blocks.STONE)
+                helper.assertTrue(ticking(), "A neighbor change must wake the grating")
+                helper.assertTrue(helper.getBlockState(pos).fluidState.isSource, "The grating must keep its water")
+            }.thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 300)
+    @JvmStatic
     fun oilFlowsIntoAndThroughGrating(helper: GameTestHelper) {
         val pos = BlockPos(7, 5, 7)
         val grating = block("grating") as GratingBlock

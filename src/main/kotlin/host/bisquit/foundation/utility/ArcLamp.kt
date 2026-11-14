@@ -46,20 +46,13 @@ class ArcLampBlock(properties: Properties) : UtilityBlock(properties, UtilityReg
         if (!canSurvive(state, level, pos)) level.destroyBlock(pos, true)
         else {
             level.setBlock(pos, state.setValue(POWERED, level.hasNeighborSignal(pos)), UPDATE_CLIENTS)
-            (level.getBlockEntity(pos) as? ArcLampBlockEntity)?.updateLight()
+            (level.getBlockEntity(pos) as? ArcLampBlockEntity)?.requestLight()
         }
     }
 
     override fun getLightEmission(state: BlockState, level: BlockGetter, pos: BlockPos) = if (state.getValue(POWERED)) 0 else 13
-    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = when (state.getValue(FACING)) {
-        Direction.DOWN -> box(3.2, 0.0, 3.2, 12.8, 9.6, 12.8)
-        Direction.UP -> box(3.2, 6.4, 3.2, 12.8, 16.0, 12.8)
-        Direction.NORTH -> box(3.2, 3.2, 0.0, 12.8, 12.8, 9.6)
-        Direction.SOUTH -> box(3.2, 3.2, 6.4, 12.8, 12.8, 16.0)
-        Direction.WEST -> box(0.0, 3.2, 3.2, 9.6, 12.8, 12.8)
-        Direction.EAST -> box(6.4, 3.2, 3.2, 16.0, 12.8, 12.8)
-    }
-    override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(3.2, 3.2, 3.2, 12.8, 12.8, 12.8)
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = SHAPES[state.getValue(FACING).ordinal]
+    override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = COLLISION
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
         hit: BlockHitResult): ItemInteractionResult {
@@ -71,6 +64,17 @@ class ArcLampBlock(properties: Properties) : UtilityBlock(properties, UtilityReg
     companion object {
         val FACING = BlockStateProperties.FACING
         val POWERED = BlockStateProperties.POWERED
+        private val COLLISION = box(3.2, 3.2, 3.2, 12.8, 12.8, 12.8)
+        private val SHAPES = Direction.entries.map {
+            when (it) {
+                Direction.DOWN -> box(3.2, 0.0, 3.2, 12.8, 9.6, 12.8)
+                Direction.UP -> box(3.2, 6.4, 3.2, 12.8, 16.0, 12.8)
+                Direction.NORTH -> box(3.2, 3.2, 0.0, 12.8, 12.8, 9.6)
+                Direction.SOUTH -> box(3.2, 3.2, 6.4, 12.8, 12.8, 16.0)
+                Direction.WEST -> box(0.0, 3.2, 3.2, 9.6, 12.8, 12.8)
+                Direction.EAST -> box(6.4, 3.2, 3.2, 16.0, 12.8, 12.8)
+            }
+        }
     }
 }
 
@@ -79,6 +83,7 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
     var rotation = 0
         private set
     private var ticks = 0
+    private var lightRequested = false
     private val lights = BrightAir()
     val enabled get() = !blockState.getValue(ArcLampBlock.POWERED)
     val rear: Direction get() = blockState.getValue(ArcLampBlock.FACING)
@@ -93,7 +98,7 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
     override fun tick() {
         val level = level ?: return
         if (level.isClientSide) return
-        if (!enabled || ticks++ % 100 == 0) updateLight()
+        if (lightRequested || ticks++ % 100 == 0) updateLight()
         if (enabled && level.random.nextInt(20) == 0) {
             val ranges = Direction.entries.associateWith { if (it == rear) 2.0 else if (it == beam.opposite) 4.0 else 25.0 }
             val p = worldPosition
@@ -109,9 +114,13 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
         sync()
     }
 
+    /** Neighbour updates coalesce into one refresh on the next tick. */
+    fun requestLight() { lightRequested = true }
+
     fun updateLight() {
         val level = level ?: return
         if (level.isClientSide) return
+        lightRequested = false
         if (!enabled) { if (lights.clear(level)) setChanged(); return }
         val origin = worldPosition
         val front = origin.relative(beam)
@@ -154,8 +163,7 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
             }
             layer = next
         }
-        lights.replace(level, lit)
-        setChanged()
+        if (lights.replace(level, lit)) setChanged()
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putInt("Rotation", rotation) }
@@ -177,21 +185,23 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
 internal class BrightAir {
     private val positions = mutableSetOf<BlockPos>()
 
-    fun replace(level: Level, wanted: Set<BlockPos>) {
+    /** Returns whether the remembered positions changed. */
+    fun replace(level: Level, wanted: Set<BlockPos>): Boolean {
         val unwanted = positions.filter { it !in wanted && level.hasChunkAt(it) }
         unwanted.forEach { darken(level, it) }
-        positions.removeAll(unwanted.toSet())
+        var changed = positions.removeAll(unwanted.toSet())
         for (pos in wanted) {
             if (!level.hasChunkAt(pos) || level.isOutsideBuildHeight(pos)) continue
             val state = level.getBlockState(pos)
             val bright = when {
-                state.`is`(Blocks.AIR) -> block("bright_air")
-                state.`is`(block("breathable_air")) -> block("bright_breathable_air")
+                state.`is`(Blocks.AIR) -> brightAir
+                state.`is`(breathableAir) -> brightBreathableAir
                 else -> continue
             }
             level.setBlock(pos, bright.defaultBlockState(), Block.UPDATE_CLIENTS)
-            positions.add(pos.immutable())
+            if (positions.add(pos.immutable())) changed = true
         }
+        return changed
     }
 
     fun clear(level: Level): Boolean {
@@ -206,8 +216,8 @@ internal class BrightAir {
         if (!level.hasChunkAt(pos)) return
         val state = level.getBlockState(pos)
         val dark = when {
-            state.`is`(block("bright_air")) -> Blocks.AIR
-            state.`is`(block("bright_breathable_air")) -> block("breathable_air")
+            state.`is`(brightAir) -> Blocks.AIR
+            state.`is`(brightBreathableAir) -> breathableAir
             else -> return
         }
         level.setBlock(pos, dark.defaultBlockState(), Block.UPDATE_CLIENTS)
@@ -217,8 +227,10 @@ internal class BrightAir {
     fun load(tag: CompoundTag) { positions.clear(); tag.getLongArray("BrightAir").mapTo(positions, BlockPos::of) }
 
     companion object {
-        private fun block(id: String) = BuiltInRegistries.BLOCK.get(Foundation.id(id))
-        fun isAir(state: BlockState) = listOf("bright_air", "breathable_air", "bright_breathable_air").any { state.`is`(block(it)) }
+        private val brightAir: Block by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("bright_air")) }
+        private val breathableAir: Block by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("breathable_air")) }
+        private val brightBreathableAir: Block by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("bright_breathable_air")) }
+        fun isAir(state: BlockState) = state.`is`(brightAir) || state.`is`(breathableAir) || state.`is`(brightBreathableAir)
     }
 }
 

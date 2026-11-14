@@ -87,15 +87,11 @@ object MarsItems : ContentModule("mars_items") {
         )
     }
 
+    private val deshArmorTextures = (1..3).map { Foundation.id("textures/model/armor/desh_$it.png") }
     private fun armor(id: String, type: ArmorItem.Type, durability: Int) = item(id, Tab.GEAR) {
         object : ArmorItem(DESH_MATERIAL, type, spaceItem().durability(durability)) {
             override fun getArmorTexture(stack: ItemStack, entity: Entity, slot: EquipmentSlot, layer: ArmorMaterial.Layer,
-                innerModel: Boolean): ResourceLocation =
-                Foundation.id("textures/model/armor/desh_${when (slot) {
-                    EquipmentSlot.HEAD -> 1
-                    EquipmentSlot.LEGS -> 3
-                    else -> 2
-                }}.png")
+                innerModel: Boolean): ResourceLocation = deshArmorTextures[when (slot) { EquipmentSlot.HEAD -> 0; EquipmentSlot.LEGS -> 2; else -> 1 }]
         }
     }
 

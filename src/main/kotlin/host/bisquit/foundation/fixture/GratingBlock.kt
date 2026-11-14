@@ -46,9 +46,8 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
     LiquidBlockContainer, BucketPickup {
     init { registerDefaultState(stateDefinition.any().setValue(LIQUID, GratingLiquid.EMPTY).setValue(LEVEL, 0)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(LIQUID, LEVEL) }
-    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(0.0, 14.0, 0.0, 16.0, 16.0, 16.0)
-    override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) =
-        getShape(state, level, pos, context)
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = SHAPE
+    override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = SHAPE
     override fun getOcclusionShape(state: BlockState, level: BlockGetter, pos: BlockPos) = Shapes.empty()
     override fun getBlockSupportShape(state: BlockState, level: BlockGetter, pos: BlockPos) = Shapes.empty()
     override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
@@ -137,16 +136,18 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
         }
         if (current.fluidState.isSource) {
             fluid.tick(level, pos, current.fluidState)
-            schedule(current, level, pos)
             return
         }
+        var changed = current != state
         fun flow(target: BlockPos, flowing: FluidState): Boolean {
             val neighbor = level.getBlockState(target)
             val block = neighbor.block
-            if (block is LiquidBlockContainer) return block.placeLiquid(level, target, neighbor, flowing)
+            if (block is LiquidBlockContainer) return block.placeLiquid(level, target, neighbor, flowing).also {
+                if (it && level.getBlockState(target) != neighbor) changed = true
+            }
             if (!neighbor.canBeReplaced(flowing.type) || neighbor.fluidState.isSource) return false
             if (!neighbor.isAir && neighbor.fluidState.isEmpty) dropResources(neighbor, level, target)
-            level.setBlockAndUpdate(target, flowing.createLegacyBlock())
+            if (level.setBlockAndUpdate(target, flowing.createLegacyBlock())) changed = true
             return true
         }
         val below = level.getBlockState(pos.below())
@@ -155,10 +156,11 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
             val amount = (if (current.getValue(LEVEL) >= 8) 8 else current.fluidState.amount) - drop
             if (amount > 0) Direction.Plane.HORIZONTAL.forEach { flow(pos.relative(it), fluid.getFlowing(amount, false)) }
         }
-        schedule(current, level, pos)
+        if (changed) schedule(current, level, pos)
     }
     companion object {
         val LIQUID: EnumProperty<GratingLiquid> = EnumProperty.create("liquid", GratingLiquid::class.java)
         val LEVEL: IntegerProperty = IntegerProperty.create("level", 0, 15)
+        private val SHAPE = box(0.0, 14.0, 0.0, 16.0, 16.0, 16.0)
     }
 }

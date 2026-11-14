@@ -36,7 +36,7 @@ internal class WalkwayBlock(properties: Properties, private val connectsDown: Bo
         return if (index < 0) state else state.setValue(CONNECTIONS[index], connected(level, pos, direction))
     }
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape =
-        box(0.0, if (state.getValue(BlockStateProperties.DOWN)) 0.0 else 5.12, 0.0, 16.0, 16.0, 16.0)
+        if (state.getValue(BlockStateProperties.DOWN)) FULL else RAISED
     override fun rotate(state: BlockState, rotation: Rotation): BlockState =
         Direction.Plane.HORIZONTAL.fold(state) { result, direction ->
             result.setValue(CONNECTIONS[DIRECTIONS.indexOf(rotation.rotate(direction))], state.getValue(CONNECTIONS[DIRECTIONS.indexOf(direction)]))
@@ -46,6 +46,8 @@ internal class WalkwayBlock(properties: Properties, private val connectsDown: Bo
             result.setValue(CONNECTIONS[DIRECTIONS.indexOf(mirror.mirror(direction))], state.getValue(CONNECTIONS[DIRECTIONS.indexOf(direction)]))
         }
     companion object {
+        private val FULL = box(0.0, 0.0, 0.0, 16.0, 16.0, 16.0)
+        private val RAISED = box(0.0, 5.12, 0.0, 16.0, 16.0, 16.0)
         private val DIRECTIONS = listOf(Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST, Direction.DOWN)
         private val CONNECTIONS = listOf(BlockStateProperties.NORTH, BlockStateProperties.EAST, BlockStateProperties.SOUTH, BlockStateProperties.WEST,
             BlockStateProperties.DOWN)

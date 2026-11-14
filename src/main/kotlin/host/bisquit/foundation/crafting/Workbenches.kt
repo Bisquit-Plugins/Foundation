@@ -109,12 +109,15 @@ class WorkbenchBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
         PowerMultiblock.clear(level, worldPosition, Workbenches.offsets.map { PowerPart(worldPosition.offset(it), MultiblockType.NASA_WORKBENCH) })
     }
 
+    private var validated = false
+
+    /** Removing a part destroys the workbench itself, so assembled parts are only rechecked after loading and as a slow fallback. */
     override fun tick() {
-        if (compact) return
-        if (Workbenches.offsets.any { level?.hasChunkAt(worldPosition.offset(it)) != true }) return
+        val level = level ?: return
+        if (compact || assembled && validated && ticks % 100 != 0L) return
+        if (Workbenches.offsets.any { !level.hasChunkAt(worldPosition.offset(it)) }) return
         if (!assembled) createParts()
-        else if (Workbenches.offsets.any { !Workbenches.isPart(level?.getBlockState(worldPosition.offset(it)) ?: return) }) {
-            level?.destroyBlock(worldPosition, true)
-        }
+        else if (Workbenches.offsets.any { !Workbenches.isPart(level.getBlockState(worldPosition.offset(it))) }) level.destroyBlock(worldPosition, true)
+        validated = true
     }
 }

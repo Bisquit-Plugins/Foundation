@@ -14,6 +14,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer
 internal class GeyserGasParticle(level: ClientLevel, x: Double, y: Double, z: Double, dx: Double, dy: Double, dz: Double, private val options: GeyserParticle) :
     TextureSheetParticle(level, x, y, z, 0.0, 0.0, 0.0) {
     private val initialSize: Float
+    private val triton = level.dimension().location().path.endsWith("triton")
+    private var textureIndex = -1
 
     init {
         if (options.acid) {
@@ -38,9 +40,10 @@ internal class GeyserGasParticle(level: ClientLevel, x: Double, y: Double, z: Do
     }
 
     private fun texture(index: Int) {
+        if (index == textureIndex) return
+        textureIndex = index
         val atlas = Minecraft.getInstance().textureManager.getTexture(TextureAtlas.LOCATION_PARTICLES) as TextureAtlas
-        val name = when (index) { 17 -> "splash_0"; 32 -> "bubble"; 48 -> "flame"; else -> "generic_${index.coerceIn(0, 7)}" }
-        setSprite(atlas.getSprite(ResourceLocation.withDefaultNamespace(name)))
+        setSprite(atlas.getSprite(when (index) { 17 -> SPLASH; 32 -> BUBBLE; 48 -> FLAME; else -> GENERIC[index.coerceIn(0, 7)] }))
     }
 
     override fun tick() {
@@ -58,7 +61,7 @@ internal class GeyserGasParticle(level: ClientLevel, x: Double, y: Double, z: Do
         } else {
             if (age > lifetime / 10 && options.gravity) yd -= 0.04 * options.speed
             yd += 0.01 * options.speed
-            if (level.dimension().location().path.endsWith("triton") && lifetime > 200 && age > lifetime / 2) { xd -= 0.01 * options.speed; yd *= 0.5 }
+            if (triton && lifetime > 200 && age > lifetime / 2) { xd -= 0.01 * options.speed; yd *= 0.5 }
             move(xd, yd, zd)
             xd *= 0.9599999785423279
             yd *= 0.9599999785423279
@@ -85,4 +88,11 @@ internal class GeyserGasParticle(level: ClientLevel, x: Double, y: Double, z: Do
         return ((light and 255) + (fraction * 240).toInt()).coerceAtMost(240) or (light and -256)
     }
     override fun getRenderType() = ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT
+
+    private companion object {
+        val SPLASH: ResourceLocation = ResourceLocation.withDefaultNamespace("splash_0")
+        val BUBBLE: ResourceLocation = ResourceLocation.withDefaultNamespace("bubble")
+        val FLAME: ResourceLocation = ResourceLocation.withDefaultNamespace("flame")
+        val GENERIC = Array(8) { ResourceLocation.withDefaultNamespace("generic_$it") }
+    }
 }
