@@ -13,6 +13,7 @@ import net.minecraft.world.level.LightLayer
 import net.minecraft.world.level.material.FogType
 import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent
 import net.neoforged.neoforge.client.event.ViewportEvent
 import net.neoforged.neoforge.common.NeoForge
@@ -27,6 +28,7 @@ object SkyClient {
         }
         NeoForge.EVENT_BUS.addListener(::fogColor)
         NeoForge.EVENT_BUS.addListener(::fogDistance)
+        NeoForge.EVENT_BUS.addListener { _: ClientPlayerNetworkEvent.LoggingOut -> SkyGeometry.release() }
         OverworldSky.register(modBus)
     }
 
