@@ -45,7 +45,7 @@ class Lander(type: EntityType<Lander>, level: Level) : ArrivalVehicle(type, leve
             return
         }
         if (passengers.isEmpty()) keys = 0
-        LanderKey.entries.filter { keys and it.bit != 0 }.forEach(::press)
+        for (key in LanderKey.entries) if (keys and key.bit != 0) press(key)
         val drift = -sin(Math.toRadians(xRot.toDouble()))
         val yaw = Math.toRadians(yRot.toDouble())
         deltaMovement = Vec3(cos(yaw) * drift / 2, deltaMovement.y - 0.008, sin(yaw) * drift / 2)

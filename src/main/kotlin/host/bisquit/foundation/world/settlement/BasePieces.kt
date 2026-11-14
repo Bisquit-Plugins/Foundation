@@ -146,11 +146,13 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
 
     private fun multiblocks(p: Placement, maxX: Int, maxZ: Int) {
         if (roomType != RoomType.ENGINEERING && roomType != RoomType.CRYO) return
+        val workbench = settlementBlock("nasa_workbench")
+        val chamber = settlementBlock("cryogenic_chamber")
+        val part = state("multiblock_part")
         for (x in 1 until maxX) for (y in 1 until sizeY) for (z in 0 until maxZ) {
-            val block = contentState(x, y, z, maxX - 1, maxZ - 1, position(x, y, z)).block
-            val type = when (block) {
-                settlementBlock("nasa_workbench") -> MultiblockType.NASA_WORKBENCH
-                settlementBlock("cryogenic_chamber") -> MultiblockType.CRYO_CHAMBER
+            val type = when (contentState(x, y, z, maxX - 1, maxZ - 1, position(x, y, z)).block) {
+                workbench -> MultiblockType.NASA_WORKBENCH
+                chamber -> MultiblockType.CRYO_CHAMBER
                 else -> continue
             }
             val positions = if (type == MultiblockType.CRYO_CHAMBER) listOf(position(x, y + 1, z), position(x, y + 2, z))
@@ -158,7 +160,7 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
                 for (dy in 1..2) for (dx in -1..1) for (dz in -1..1) if (dx == 0 || dz == 0) add(position(x + dx, y + dy, z + dz))
                 add(position(x, y + 3, z))
             }
-            for (pos in positions) if (p.bounds.isInside(pos)) p.level.setBlock(pos, state("multiblock_part").setValue(MultiblockPartBlock.TYPE, type), 2)
+            for (pos in positions) if (p.bounds.isInside(pos)) p.level.setBlock(pos, part.setValue(MultiblockPartBlock.TYPE, type), 2)
         }
     }
 

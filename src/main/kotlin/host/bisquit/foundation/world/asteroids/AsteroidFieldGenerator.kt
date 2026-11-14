@@ -1,6 +1,8 @@
 package host.bisquit.foundation.world.asteroids
 
 import com.mojang.serialization.MapCodec
+import host.bisquit.foundation.world.terrain.GridCache
+import host.bisquit.foundation.world.terrain.fillChunkAsync
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
@@ -18,7 +20,6 @@ import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.structure.StructureSet
-import java.util.EnumSet
 import java.util.concurrent.CompletableFuture
 
 /**
@@ -29,43 +30,31 @@ import java.util.concurrent.CompletableFuture
  * Algorithm and float noise derived from Galacticraft, Copyright (c) 2023 Team Galacticraft, MIT.
  */
 class AsteroidFieldGenerator(val field: Holder<AsteroidField>) : ChunkGenerator(FixedBiomeSource(field.value().biome)) {
-    @Volatile
-    private var terrain = AsteroidTerrain(field.value(), 0)
-
-    private data class ColumnChunk(val terrain: AsteroidTerrain, val x: Int, val z: Int, val volume: FieldVolume)
-    @Volatile
-    private var columnChunk: ColumnChunk? = null
-
-    private fun volume(x: Int, z: Int): FieldVolume {
-        val terrain = terrain
-        return (columnChunk?.takeIf { it.terrain === terrain && it.x == x && it.z == z }
-            ?: ColumnChunk(terrain, x, z, terrain.generate(x, z)).also { columnChunk = it }).volume
+    /** The terrain for the world seed, with the chunks its height queries were answered from. */
+    private class Seeded(val terrain: AsteroidTerrain) {
+        val columns = GridCache(3) { x, z -> terrain.generate(x, z) }
     }
+
+    @Volatile
+    private var seeded = Seeded(AsteroidTerrain(field.value(), 0))
+
+    private fun volume(x: Int, z: Int) = seeded.columns[x, z]
 
     override fun codec() = CODEC
 
     override fun createState(structureSets: HolderLookup<StructureSet>, randomState: RandomState, seed: Long): ChunkGeneratorStructureState {
-        terrain = AsteroidTerrain(field.value(), seed)
+        seeded = Seeded(AsteroidTerrain(field.value(), seed))
         return super.createState(structureSets, randomState, seed)
     }
 
-    override fun fillFromNoise(blender: Blender, randomState: RandomState, structures: StructureManager, chunk: ChunkAccess): CompletableFuture<ChunkAccess> {
-        val volume = terrain.generate(chunk.pos.x, chunk.pos.z)
-        for (sectionY in maxOf(chunk.minBuildHeight, 0) until minOf(chunk.maxBuildHeight, 256) step 16) {
-            val section = chunk.getSection(chunk.getSectionIndex(sectionY))
-            section.acquire()
-            try {
-                for (y in sectionY until minOf(sectionY + 16, 256)) for (x in 0 until 16) for (z in 0 until 16) {
-                    val state = volume[volume.minX + x, y, volume.minZ + z]
-                    section.setBlockState(x, y and 15, z, state, false)
-                }
-            } finally {
-                section.release()
+    override fun fillFromNoise(blender: Blender, randomState: RandomState, structures: StructureManager, chunk: ChunkAccess): CompletableFuture<ChunkAccess> =
+        fillChunkAsync(chunk) {
+            val volume = seeded.terrain.generate(chunk.pos.x, chunk.pos.z)
+            for (y in maxOf(chunk.minBuildHeight, 0) until minOf(chunk.maxBuildHeight, 256)) {
+                val section = chunk.getSection(chunk.getSectionIndex(y))
+                for (x in 0 until 16) for (z in 0 until 16) section.setBlockState(x, y and 15, z, volume[volume.minX + x, y, volume.minZ + z], false)
             }
         }
-        Heightmap.primeHeightmaps(chunk, EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG))
-        return CompletableFuture.completedFuture(chunk)
-    }
 
     override fun getBaseColumn(x: Int, z: Int, level: LevelHeightAccessor, randomState: RandomState): NoiseColumn {
         val volume = volume(x shr 4, z shr 4)

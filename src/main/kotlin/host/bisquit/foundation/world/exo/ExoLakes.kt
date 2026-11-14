@@ -34,10 +34,11 @@ internal fun lake(level: WorldGenLevel, random: RandomSource, origin: BlockPos, 
         }
         w++
     }
+    val pos = BlockPos.MutableBlockPos()
     for (x in 0 until 16) for (z in 0 until 16) {
         for (dy in 0 until 8) {
             val index = (x * 16 + z) * 8 + dy
-            val pos = BlockPos(origin.x + x, y + dy, origin.z + z)
+            pos.set(origin.x + x, y + dy, origin.z + z)
             val boundary = !cells[index] && (
                 x < 15 && cells[index + 128] || x > 0 && cells[index - 128] ||
                     z < 15 && cells[index + 8] || z > 0 && cells[index - 8] ||
@@ -50,7 +51,7 @@ internal fun lake(level: WorldGenLevel, random: RandomSource, origin: BlockPos, 
             }
             if (cells[index]) level.setBlock(pos, if (dy >= 4) Blocks.AIR.defaultBlockState() else fluid, 3)
         }
-        if (y + 4 >= 111 + random.nextInt(3)) level.setBlock(BlockPos(origin.x + x, y + 4, origin.z + z), Blocks.ICE.defaultBlockState(), 3)
+        if (y + 4 >= 111 + random.nextInt(3)) level.setBlock(pos.set(origin.x + x, y + 4, origin.z + z), Blocks.ICE.defaultBlockState(), 3)
     }
     return true
 }
@@ -60,10 +61,12 @@ internal fun oilPool(level: WorldGenLevel, random: RandomSource, origin: BlockPo
     if (origin.y <= 4) return false
     val radius = 5 + random.nextInt(4)
     val radiusSq = radius * radius
+    val shell = exoState("proxima_b_stone")
+    val oil = exoState("oil")
     for (x in -radius..radius) for (y in -radius..radius) for (z in -radius..radius) {
         val distance = x * x + y * y + z * z
         if (distance <= radiusSq) {
-            val block = if (distance >= radiusSq - 16) exoState("proxima_b_stone") else if (y <= 0) exoState("oil") else Blocks.AIR.defaultBlockState()
+            val block = if (distance >= radiusSq - 16) shell else if (y <= 0) oil else Blocks.AIR.defaultBlockState()
             level.setBlock(origin.offset(x, y, z), block, if (distance == radiusSq) 3 else 2)
         }
     }
@@ -73,8 +76,8 @@ internal fun oilPool(level: WorldGenLevel, random: RandomSource, origin: BlockPo
 /** A five-block-thick replacement disc. */
 internal fun circle(level: WorldGenLevel, random: RandomSource, origin: BlockPos, block: BlockState, replace: BlockState, radius: Int) {
     val r = random.nextInt(radius - 2) + 2
+    val pos = BlockPos.MutableBlockPos()
     for (x in -r..r) for (z in -r..r) if (x * x + z * z <= r * r) for (y in -2..2) {
-        val pos = origin.offset(x, y, z)
-        if (level.getBlockState(pos) == replace) level.setBlock(pos, block, 2)
+        if (level.getBlockState(pos.setWithOffset(origin, x, y, z)) == replace) level.setBlock(pos, block, 2)
     }
 }

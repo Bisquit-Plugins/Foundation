@@ -12,9 +12,10 @@ class CaveCarver(private val caves: Caves, private val worldSeed: Long) {
         val random = Random(worldSeed)
         val xFactor = random.nextLong()
         val zFactor = random.nextLong()
+        val target = Target(chunkX, chunkZ, primer)
         for (sourceX in chunkX - RANGE..chunkX + RANGE) for (sourceZ in chunkZ - RANGE..chunkZ + RANGE) {
             random.setSeed((sourceX * xFactor) xor (sourceZ * zFactor) xor worldSeed)
-            startSystems(random, sourceX, sourceZ, Target(chunkX, chunkZ, primer))
+            startSystems(random, sourceX, sourceZ, target)
         }
     }
 

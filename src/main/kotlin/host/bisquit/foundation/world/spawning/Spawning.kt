@@ -7,6 +7,7 @@ import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.world.spawning.client.MeteorClient
 import host.bisquit.foundation.world.spawning.test.SpawningGameTests
 import net.minecraft.core.registries.Registries
+import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.EntityType
@@ -21,6 +22,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 
 object Spawning : Feature {
+    private val JUNGLE = ResourceKey.create(Registries.BIOME, Foundation.id("barnarda_c_jungle"))
+
     private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, Foundation.ID)
     val METEOR = entities.register("meteor") { ->
         EntityType.Builder.of(::Meteor, MobCategory.MISC).sized(1f, 1f).fireImmune()
@@ -33,7 +36,8 @@ object Spawning : Feature {
         entities.register(modBus)
         NeoForge.EVENT_BUS.addListener(::playerTick)
         NeoForge.EVENT_BUS.addListener { event: LevelEvent.PotentialSpawns ->
-            if (event.level.getBiome(event.pos).unwrapKey().orElse(null)?.location() == Foundation.id("barnarda_c_jungle")) jungleSpawns(event)
+            if ((event.mobCategory == MobCategory.CREATURE || event.mobCategory == MobCategory.MONSTER) &&
+                event.level.getBiome(event.pos).`is`(JUNGLE)) jungleSpawns(event)
         }
         if (FMLEnvironment.dist.isClient) MeteorClient.register(modBus)
     }

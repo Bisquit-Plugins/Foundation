@@ -1,12 +1,11 @@
 package host.bisquit.foundation.world.settlement
 
 import host.bisquit.foundation.world.asteroids.AsteroidFieldGenerator
-import host.bisquit.foundation.world.asteroids.asteroidCentersForChunk
+import host.bisquit.foundation.world.asteroids.AsteroidTerrain
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.util.RandomSource
-import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.minecraft.world.level.levelgen.structure.Structure
 import java.util.Optional
@@ -17,7 +16,7 @@ internal enum class RoomType { ENGINEERING, POWER, STORE, EMPTY, MEDICAL, CREW, 
 
 internal data class BaseConfiguration(val y: Int, val baseType: BaseType, val hangar: Boolean, val roomDepth: Int,
                                       val roomsNo: Int, val roomTypes: List<RoomType>) {
-    val wall get() = state(if (baseType == BaseType.HUMANOID) "tin_decoration_block_2" else "moon_rock")
+    val wall by lazy { state(if (baseType == BaseType.HUMANOID) "tin_decoration_block_2" else "moon_rock") }
     val roomHeight get() = if (hangar) 6 else baseType.height
     val corridorWidth get() = if (hangar) 7 else baseType.width
     val roomsOnSide get() = if (hangar) 2 else roomsNo
@@ -54,9 +53,8 @@ internal class AbandonedBase(settings: StructureSettings) : Structure(settings) 
         val origin = BlockPos(chunk.middleBlockX, 148, chunk.middleBlockZ)
         val generator = context.chunkGenerator() as? AsteroidFieldGenerator
         val asteroid = generator?.let {
-            (-8..8).flatMap { x -> (-8..8).flatMap { z ->
-                asteroidCentersForChunk(context.seed(), it.field.value(), ChunkPos(chunk.x + x, chunk.z + z))
-            } }.minByOrNull { center ->
+            val terrain = AsteroidTerrain(it.field.value(), context.seed())
+            (-8..8).flatMap { x -> (-8..8).flatMap { z -> terrain.centers(chunk.x + x, chunk.z + z) } }.minByOrNull { center ->
                 val dx = center.position.x.toLong() - origin.x
                 val dz = center.position.z.toLong() - origin.z
                 dx * dx + dz * dz

@@ -3,6 +3,7 @@ package host.bisquit.foundation.world.exo
 import net.minecraft.core.BlockPos
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.SnowLayerBlock
+import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
@@ -12,10 +13,17 @@ internal class MountainSnowFeature : Feature<NoneFeatureConfiguration>(NoneFeatu
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
         val level = context.level()
         val random = context.random()
+        val pos = BlockPos.MutableBlockPos()
         for (x in 0 until 16) for (z in 0 until 16) {
+            val wx = context.origin().x + x
+            val wz = context.origin().z + z
+            // Everything above the highest block is air: only its altitude draws are kept.
+            val top = level.getHeight(Heightmap.Types.WORLD_SURFACE, wx, wz) - 1
             var y = 255
+            while (y > top && y >= 120 + random.nextInt(9)) y--
+            if (y > top) continue
             while (y >= 120 + random.nextInt(9)) {
-                val pos = BlockPos(context.origin().x + x, y, context.origin().z + z)
+                pos.set(wx, y, wz)
                 val block = level.getBlockState(pos)
                 if (!block.isAir) {
                     if (block.`is`(Blocks.WATER)) {

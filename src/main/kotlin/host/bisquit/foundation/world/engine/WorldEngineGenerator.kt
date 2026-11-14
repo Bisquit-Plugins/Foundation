@@ -1,6 +1,7 @@
 package host.bisquit.foundation.world.engine
 
 import com.mojang.serialization.MapCodec
+import host.bisquit.foundation.world.terrain.fillChunkAsync
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
@@ -21,7 +22,6 @@ import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.structure.StructureSet
-import java.util.EnumSet
 import java.util.concurrent.CompletableFuture
 
 /**
@@ -40,23 +40,18 @@ class WorldEngineGenerator private constructor(val planet: Holder<Planet>, priva
         return super.createState(structureSets, randomState, seed)
     }
 
-    override fun fillFromNoise(blender: Blender, randomState: RandomState, structures: StructureManager, chunk: ChunkAccess): CompletableFuture<ChunkAccess> {
-        val primer = terrain.generate(chunk.pos.x, chunk.pos.z)
-        val minY = maxOf(chunk.minBuildHeight, 0)
-        val maxY = minOf(chunk.maxBuildHeight, Primer.HEIGHT)
-        for (y in minY until maxY) {
-            val section = chunk.getSection(chunk.getSectionIndex(y))
-            section.acquire()
-            for (x in 0 until 16) for (z in 0 until 16) {
-                val state = primer[x, y, z]
-                if (state.isAir) continue
-                section.setBlockState(x, y and 15, z, state, false)
+    override fun fillFromNoise(blender: Blender, randomState: RandomState, structures: StructureManager, chunk: ChunkAccess): CompletableFuture<ChunkAccess> =
+        fillChunkAsync(chunk) {
+            val primer = terrain.generate(chunk.pos.x, chunk.pos.z)
+            for (y in maxOf(chunk.minBuildHeight, 0) until minOf(chunk.maxBuildHeight, Primer.HEIGHT)) {
+                val section = chunk.getSection(chunk.getSectionIndex(y))
+                for (x in 0 until 16) for (z in 0 until 16) {
+                    val state = primer[x, y, z]
+                    if (state.isAir) continue
+                    section.setBlockState(x, y and 15, z, state, false)
+                }
             }
-            section.release()
         }
-        Heightmap.primeHeightmaps(chunk, EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG))
-        return CompletableFuture.completedFuture(chunk)
-    }
 
     override fun getBaseHeight(x: Int, z: Int, type: Heightmap.Types, level: LevelHeightAccessor, randomState: RandomState): Int {
         val ground = terrain.heightAt(x, z)

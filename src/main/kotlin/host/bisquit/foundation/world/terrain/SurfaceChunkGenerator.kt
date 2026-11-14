@@ -13,7 +13,6 @@ import net.minecraft.world.level.StructureManager
 import net.minecraft.world.level.biome.BiomeManager
 import net.minecraft.world.level.biome.BiomeSource
 import net.minecraft.world.level.biome.Climate
-import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.chunk.ChunkAccess
 import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState
@@ -22,7 +21,6 @@ import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.structure.StructureSet
-import java.util.EnumSet
 import java.util.concurrent.CompletableFuture
 
 /**
@@ -30,15 +28,16 @@ import java.util.concurrent.CompletableFuture
  * in the noise step, so the surface and carver steps do nothing. Decoration comes from the biomes as usual.
  */
 class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrain>) : ChunkGenerator(biomeSource) {
+    /** The generator for one random state, with the cave-less chunks its height queries were answered from. */
+    private class Seeded(val state: RandomState, val generator: TerrainGenerator) {
+        val columns = GridCache(3) { x, z -> generator.generate(x, z, withCaves = false) }
+    }
+
     @Volatile
-    private var cached: Pair<RandomState, TerrainGenerator>? = null
+    private var cached: Seeded? = null
 
     @Volatile
     private var worldSeed = 0L
-
-    private data class ColumnChunk(val generator: TerrainGenerator, val x: Int, val z: Int, val primer: Primer)
-    @Volatile
-    private var columnChunk: ColumnChunk? = null
 
     override fun createState(structureSets: HolderLookup<StructureSet>, randomState: RandomState, seed: Long): ChunkGeneratorStructureState {
         worldSeed = seed
@@ -56,14 +55,14 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
         }
     }
 
-    private fun generator(state: RandomState): TerrainGenerator = cached?.takeIf { it.first === state }?.second
-        ?: terrainGenerator(worldSeed, state.sampler()).also { cached = state to it }
+    private fun seeded(state: RandomState): Seeded = cached?.takeIf { it.state === state }
+        ?: Seeded(state, terrainGenerator(worldSeed, state.sampler())).also { cached = it }
 
     override fun codec() = CODEC
 
     override fun fillFromNoise(blender: Blender, randomState: RandomState, structureManager: StructureManager,
-        chunk: ChunkAccess): CompletableFuture<ChunkAccess> {
-        val primer = generator(randomState).generate(chunk.pos.x, chunk.pos.z)
+        chunk: ChunkAccess): CompletableFuture<ChunkAccess> = fillChunkAsync(chunk) {
+        val primer = seeded(randomState).generator.generate(chunk.pos.x, chunk.pos.z)
         val minY = chunk.minBuildHeight.coerceAtLeast(0)
         val maxY = chunk.maxBuildHeight.coerceAtMost(Primer.HEIGHT)
         for (y in minY until maxY) {
@@ -74,8 +73,6 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
                 section.setBlockState(x, y and 15, z, state, false)
             }
         }
-        Heightmap.primeHeightmaps(chunk, EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG))
-        return CompletableFuture.completedFuture(chunk)
     }
 
     override fun applyCarvers(region: WorldGenRegion, seed: Long, randomState: RandomState, biomeManager: BiomeManager, structureManager: StructureManager,
@@ -92,20 +89,16 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
     override fun getMinY() = 0
 
     override fun getBaseHeight(x: Int, z: Int, type: Heightmap.Types, level: LevelHeightAccessor, randomState: RandomState): Int {
-        val column = column(x, z, randomState)
-        return (column.size - 1 downTo 0).firstOrNull { type.isOpaque().test(column[it]) }?.plus(1) ?: 0
+        val primer = columns(x, z, randomState)
+        return (Primer.HEIGHT - 1 downTo 0).firstOrNull { type.isOpaque().test(primer[x and 15, it, z and 15]) }?.plus(1) ?: 0
     }
 
-    override fun getBaseColumn(x: Int, z: Int, level: LevelHeightAccessor, randomState: RandomState) = NoiseColumn(0, column(x, z, randomState))
-
-    private fun column(x: Int, z: Int, randomState: RandomState): Array<BlockState> {
-        val generator = generator(randomState)
-        val cx = x shr 4
-        val cz = z shr 4
-        val cached = columnChunk?.takeIf { it.generator === generator && it.x == cx && it.z == cz }
-            ?: ColumnChunk(generator, cx, cz, generator.generate(cx, cz, withCaves = false)).also { columnChunk = it }
-        return Array(Primer.HEIGHT) { cached.primer[x and 15, it, z and 15] }
+    override fun getBaseColumn(x: Int, z: Int, level: LevelHeightAccessor, randomState: RandomState): NoiseColumn {
+        val primer = columns(x, z, randomState)
+        return NoiseColumn(0, Array(Primer.HEIGHT) { primer[x and 15, it, z and 15] })
     }
+
+    private fun columns(x: Int, z: Int, randomState: RandomState) = seeded(randomState).columns[x shr 4, z shr 4]
 
     override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos) {}
 

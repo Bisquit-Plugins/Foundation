@@ -189,14 +189,16 @@ internal class BarnardaPlantsFeature(private val kind: BarnardaPlants) : Feature
             val pos = BlockPos(x, 64 + random.nextInt(50), z)
             if (level.getBlockState(pos) == exoState("barnarda_c_test_log")) level.setBlock(pos, exoState("barnarda_c_test_glow_log"), 3)
         }
+        val leaves = exoState("barnarda_c_leaves")
+        val log = exoState("barnarda_c_test_log")
         repeat(attempts["vines"]) {
             for (y in 40 until 150) {
                 val x = origin.x + random.nextInt(16) + 8
                 val z = origin.z + random.nextInt(16) + 8
                 val pos = BlockPos(x, y, z)
-                for (direction in listOf(Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH)) {
+                for (direction in VINE_SIDES) {
                     val support = level.getBlockState(pos.relative(direction))
-                    if (support == exoState("barnarda_c_leaves") || support == exoState("barnarda_c_test_log")) {
+                    if (support == leaves || support == log) {
                         var size = 0
                         while (size < random.nextInt(15) + 5) {
                             if (!level.isEmptyBlock(pos.below(size))) break
@@ -216,14 +218,16 @@ internal class BarnardaPlantsFeature(private val kind: BarnardaPlants) : Feature
     }
 }
 
+private val VINE_SIDES = listOf(Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH)
+
 private fun hangingPlants(level: WorldGenLevel, random: RandomSource, origin: BlockPos, attempts: Int) {
+    val leaves = exoState("barnarda_c_leaves")
     repeat(attempts) {
         for (y in 40 until 150) {
             val x = origin.x + random.nextInt(16) + 8
             val z = origin.z + random.nextInt(16) + 8
             val pos = BlockPos(x, y, z)
-            if (level.isEmptyBlock(pos.below()) && level.getBlockState(pos.above()) == exoState("barnarda_c_leaves")) level.setBlock(pos,
-                exoState("barnarda_c_leaves_balls"), 3)
+            if (level.getBlockState(pos.above()) == leaves && level.isEmptyBlock(pos.below())) level.setBlock(pos, exoState("barnarda_c_leaves_balls"), 3)
         }
     }
 }

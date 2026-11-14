@@ -16,6 +16,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 
 /** Sealed underground crude-oil pockets, with two independent biome-dependent generation rolls. */
 object OilDepositFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
+    private val SIDES_AND_BELOW = Direction.entries.filter { it != Direction.UP }
+
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
         val level = context.level()
         val random = context.random()
@@ -36,7 +38,7 @@ object OilDepositFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfigur
         for (x in -radius..radius) for (dy in -radius + 2..radius - 2) for (z in -radius..radius) {
             if (x * x + dy * dy * 3 + z * z > radius * radius) continue
             val pos = center.offset(x, dy, z)
-            val open = Direction.entries.filter { it != Direction.UP }.any { direction ->
+            val open = SIDES_AND_BELOW.any { direction ->
                 val adjacent = level.getBlockState(pos.relative(direction))
                 adjacent.isAir || !adjacent.fluidState.isEmpty && adjacent.block != oil.block
             }

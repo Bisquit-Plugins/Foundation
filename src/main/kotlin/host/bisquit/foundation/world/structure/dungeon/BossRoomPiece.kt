@@ -18,11 +18,20 @@ class BossRoomPiece(configuration: DungeonConfiguration, room: DungeonRoom) : Du
             if (configuration.boss.style != BossStyle.WEB_DOME) return AABB(
                 room.x + 1.0, room.y + 1.0, room.z + 1.0, room.x + sx.toDouble(), room.y + sy.toDouble(), room.z + sz.toDouble(),
             )
-            val interior = buildList {
-                for (x in 0..sx) for (z in 0..sz) for (y in 1..sy) if (y < domeHeight(x, z)) add(position(x, y, z))
+            var minX = Int.MAX_VALUE
+            var minZ = Int.MAX_VALUE
+            var maxX = Int.MIN_VALUE
+            var maxY = Int.MIN_VALUE
+            var maxZ = Int.MIN_VALUE
+            for (x in 0..sx) for (z in 0..sz) {
+                val height = domeHeight(x, z)
+                val top = (1..sy).lastOrNull { it < height } ?: continue
+                minX = minOf(minX, x); maxX = maxOf(maxX, x)
+                minZ = minOf(minZ, z); maxZ = maxOf(maxZ, z)
+                maxY = maxOf(maxY, top)
             }
-            return AABB(interior.minOf { it.x }.toDouble(), interior.minOf { it.y }.toDouble(), interior.minOf { it.z }.toDouble(),
-                interior.maxOf { it.x } + 1.0, interior.maxOf { it.y } + 1.0, interior.maxOf { it.z } + 1.0)
+            if (maxY == Int.MIN_VALUE) throw NoSuchElementException("The dome has no interior")
+            return AABB(room.x + minX.toDouble(), room.y + 1.0, room.z + minZ.toDouble(), room.x + maxX + 1.0, room.y + maxY + 1.0, room.z + maxZ + 1.0)
         }
 
     override fun generate(level: WorldGenLevel, random: RandomSource, clip: BoundingBox) {
@@ -109,8 +118,9 @@ class BossRoomPiece(configuration: DungeonConfiguration, room: DungeonRoom) : Du
     }
 
     private fun dome(level: WorldGenLevel, random: RandomSource, clip: BoundingBox) {
+        val heights = Array(sx + 1) { x -> DoubleArray(sz + 1) { z -> domeHeight(x, z) } }
         for (x in 0..sx) for (y in 0..sy) for (z in 0..sz) {
-            val height = domeHeight(x, z)
+            val height = heights[x][z]
             val state = when {
                 y == 0 -> palette.floor
                 y < height -> air

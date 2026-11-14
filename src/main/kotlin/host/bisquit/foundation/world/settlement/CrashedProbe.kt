@@ -52,8 +52,9 @@ class CrashedProbeBlock : FacingBlock(Properties.of().mapColor(MapColor.METAL).s
         super.onRemove(state, level, pos, replacement, moving)
     }
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
-        for ((x, y, z) in listOf(Triple(0.65, 1.0, 0.9), Triple(0.2, 1.0, 0.2), Triple(1.0, 0.25, 0.5)))
-            level.addParticle(ParticleTypes.SMOKE, pos.x + x, pos.y + y, pos.z + z, 0.0, 0.0, 0.0)
+        level.addParticle(ParticleTypes.SMOKE, pos.x + 0.65, pos.y + 1.0, pos.z + 0.9, 0.0, 0.0, 0.0)
+        level.addParticle(ParticleTypes.SMOKE, pos.x + 0.2, pos.y + 1.0, pos.z + 0.2, 0.0, 0.0, 0.0)
+        level.addParticle(ParticleTypes.SMOKE, pos.x + 1.0, pos.y + 0.25, pos.z + 0.5, 0.0, 0.0, 0.0)
     }
 }
 

@@ -16,13 +16,18 @@ internal class TauCetiPlantsFeature(private val kind: TauCetiPlants) : Feature<V
         val random = context.random()
         val origin = context.origin()
         val attempts = context.config()
+        val stone = exoState("tauceti_f_stone")
         fun scan(count: Int, action: (BlockPos) -> Boolean) {
             repeat(count) {
                 val x = origin.x + random.nextInt(16) + 8
                 val z = origin.z + random.nextInt(16) + 8
+                var state = level.getBlockState(BlockPos(x, 100, z))
                 for (y in 100 downTo 1) {
-                    val pos = BlockPos(x, y, z)
-                    if (level.getBlockState(pos).`is`(Blocks.WATER) && level.getBlockState(pos.below()) == exoState("tauceti_f_stone") && action(pos)) break
+                    val below = level.getBlockState(BlockPos(x, y - 1, z))
+                    if (state.`is`(Blocks.WATER) && below == stone) {
+                        if (action(BlockPos(x, y, z))) break
+                        state = level.getBlockState(BlockPos(x, y - 1, z))
+                    } else state = below
                 }
             }
         }

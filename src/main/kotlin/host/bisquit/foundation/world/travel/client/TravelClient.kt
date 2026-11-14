@@ -75,12 +75,13 @@ internal object TravelClient {
         }
         if (vehicle != null && !AdminConfig.disableVehicleCameraChanges.get()) client.options.cameraType = CameraType.THIRD_PERSON_BACK
 
-        val options = client.options
-        val held = mapOf(
-            LanderKey.FORWARD to options.keyUp, LanderKey.BACK to options.keyDown, LanderKey.LEFT to options.keyLeft,
-            LanderKey.RIGHT to options.keyRight, LanderKey.JUMP to options.keyJump, LanderKey.SNEAK to options.keyShift,
-        )
-        val keys = if (vehicle is Lander && client.screen == null) held.entries.filter { it.value.isDown }.sumOf { it.key.bit } else 0
+        val keys = if (vehicle is Lander && client.screen == null) {
+            val options = client.options
+            listOf(
+                LanderKey.FORWARD to options.keyUp, LanderKey.BACK to options.keyDown, LanderKey.LEFT to options.keyLeft,
+                LanderKey.RIGHT to options.keyRight, LanderKey.JUMP to options.keyJump, LanderKey.SNEAK to options.keyShift,
+            ).sumOf { (key, mapping) -> if (mapping.isDown) key.bit else 0 }
+        } else 0
         if (keys != sentKeys && player.vehicle is Lander) PacketDistributor.sendToServer(LanderKeysPayload(keys))
         sentKeys = keys
 

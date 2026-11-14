@@ -26,6 +26,7 @@ class OreVeinFeature(private val clump: Boolean = false, private val inclusive: 
         val clumpSize = if (clump) (random.nextDouble() * size + 1.0) / 16.0 else 0.0
         val level = context.level()
         var placed = false
+        val pos = BlockPos.MutableBlockPos()
         for (step in 0 until size + if (inclusive) 1 else 0) {
             val fraction = step.toFloat() / size
             val x = ax + (bx - ax).toDouble() * fraction
@@ -42,7 +43,7 @@ class OreVeinFeature(private val clump: Boolean = false, private val inclusive: 
                     for (pz in Mth.floor(z - radius)..Mth.floor(z + radius)) {
                         val fz = (pz + 0.5 - z) / radius
                         if (fx * fx + fy * fy + fz * fz >= 1) continue
-                        val pos = BlockPos(px, py, pz)
+                        pos.set(px, py, pz)
                         if (!level.ensureCanWrite(pos)) continue
                         val state = level.getBlockState(pos)
                         val target = config.targetStates.firstOrNull { it.target.test(state, random) } ?: continue

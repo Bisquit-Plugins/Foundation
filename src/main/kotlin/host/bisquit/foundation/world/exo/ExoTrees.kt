@@ -4,9 +4,11 @@ import host.bisquit.foundation.Foundation
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.tags.BlockTags
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.WorldGenLevel
+import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.LeavesBlock
 import net.minecraft.world.level.block.RotatedPillarBlock
@@ -14,13 +16,24 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
+import net.minecraft.world.level.levelgen.structure.BoundingBox
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate
+import net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.abs
 
-internal fun exoState(name: String): BlockState = BuiltInRegistries.BLOCK.get(Foundation.id(name)).defaultBlockState()
+private val exoStates = ConcurrentHashMap<String, BlockState>()
+
+/** A block of this mod by id, remembered once registered; features look the same few up for every block they place. */
+internal fun exoState(name: String): BlockState = exoStates[name]
+    ?: BuiltInRegistries.BLOCK.get(Foundation.id(name)).defaultBlockState().also { if (!it.isAir) exoStates[name] = it }
 
 internal val barnardaSoil = setOf("barnarda_c_grass", "barnarda_c_dirt", "barnarda_c_dirt_1")
 
-internal fun WorldGenLevel.onSoil(pos: BlockPos, soils: Set<String>) = soils.any { getBlockState(pos.below()).`is`(exoState(it).block) }
+internal fun WorldGenLevel.onSoil(pos: BlockPos, soils: Set<String>): Boolean {
+    val ground = getBlockState(pos.below())
+    return soils.any { ground.`is`(exoState(it).block) }
+}
 
 /** Places a fixed tree matrix with the original three-way random rotation and block traversal order. */
 internal class MatrixTreeFeature(
@@ -38,6 +51,7 @@ internal class MatrixTreeFeature(
         if (!level.onSoil(origin, soils) || origin.y + matrix.size > 256) return false
         val wood = exoState(log)
         val foliage = leaves?.let(::exoState) ?: Blocks.AIR.defaultBlockState()
+        val placed = mutableListOf<BlockPos>()
         val leafPositions = mutableListOf<BlockPos>()
         for (y in matrix.indices) for (x in matrix[y].indices) for (z in matrix[y][x].indices) {
             val size = matrix[y].size
@@ -55,10 +69,12 @@ internal class MatrixTreeFeature(
                 else -> continue
             }
             val pos = origin.offset(x - size / 2, y, z - matrix[y][x].length / 2)
-            level.setBlock(pos, block, 3)
+            level.setBlock(pos, block, TREE_FLAGS)
+            placed += pos
             if (block.hasProperty(LeavesBlock.DISTANCE)) leafPositions += pos
         }
         finishLeaves(level, leafPositions)
+        updateEdges(level, placed)
         return true
     }
 }
@@ -77,7 +93,7 @@ internal class FrozenTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeature
             1 -> TreeCoordinates.FROZEN_1
             else -> TreeCoordinates.FROZEN_2
         }
-        placeVoxels(level, pos, shape, exoState("proxima_b_log_2"), Blocks.AIR.defaultBlockState(), 3)
+        placeVoxels(level, pos, shape, exoState("proxima_b_log_2"), Blocks.AIR.defaultBlockState())
         return true
     }
 
@@ -87,22 +103,54 @@ internal class FrozenTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeature
     }
 }
 
-internal fun placeVoxels(level: WorldGenLevel, origin: BlockPos, shape: List<TreeVoxel>, wood: BlockState, leaves: BlockState, flags: Int = 2) {
-    shape.forEach { level.setBlock(origin.offset(it.x, it.y, it.z), if (it.leaves) leaves else wood, flags) }
-    if (leaves.hasProperty(LeavesBlock.DISTANCE)) finishLeaves(level, shape.filter { it.leaves }.map { origin.offset(it.x, it.y, it.z) })
+internal fun placeVoxels(level: WorldGenLevel, origin: BlockPos, shape: List<TreeVoxel>, wood: BlockState, leaves: BlockState) {
+    val placed = shape.map { origin.offset(it.x, it.y, it.z) }
+    shape.forEachIndexed { i, voxel -> level.setBlock(placed[i], if (voxel.leaves) leaves else wood, TREE_FLAGS) }
+    if (leaves.hasProperty(LeavesBlock.DISTANCE)) finishLeaves(level, placed.filterIndexed { i, _ -> shape[i].leaves })
+    updateEdges(level, placed)
 }
 
-/** Assigns modern leaf distances after a complete shape is placed, as vanilla tree generation does. */
+/** Placement flags of vanilla trees: neighbours are told, but shapes are only updated along the finished outside. */
+private const val TREE_FLAGS = Block.UPDATE_ALL or Block.UPDATE_KNOWN_SHAPE
+
+/** The shape update vanilla trees make along their outside once complete, for trees grown in a live level; generated trees keep their neighbours as placed. */
+private fun updateEdges(level: WorldGenLevel, positions: List<BlockPos>) {
+    if (level !is ServerLevel) return
+    val box = BoundingBox.encapsulatingPositions(positions).orElse(null) ?: return
+    val shape = BitSetDiscreteVoxelShape(box.xSpan, box.ySpan, box.zSpan)
+    positions.forEach { shape.fill(it.x - box.minX(), it.y - box.minY(), it.z - box.minZ()) }
+    StructureTemplate.updateShapeAtEdge(level, Block.UPDATE_ALL, shape, box.minX(), box.minY(), box.minZ())
+}
+
+/**
+ * Assigns modern leaf distances after a complete shape is placed, as vanilla tree generation does: up to six rounds,
+ * each giving distance d to leaves among [positions] beside a log (d = 1) or a leaf at d - 1. The rounds run on the
+ * states read once, and each changed leaf is written once.
+ */
 private fun finishLeaves(level: WorldGenLevel, positions: List<BlockPos>) {
-    for (distance in 1 until LeavesBlock.DECAY_DISTANCE) for (pos in positions) {
-        val state = level.getBlockState(pos)
-        if (!state.hasProperty(LeavesBlock.DISTANCE) || state.getValue(LeavesBlock.DISTANCE) <= distance) continue
-        val attached = Direction.entries.any { direction ->
-            val neighbor = level.getBlockState(pos.relative(direction))
-            if (distance == 1) neighbor.`is`(BlockTags.LOGS)
-            else neighbor.hasProperty(LeavesBlock.DISTANCE) && neighbor.getValue(LeavesBlock.DISTANCE) == distance - 1
+    val leaves = LinkedHashMap<BlockPos, BlockState>()
+    for (pos in positions) level.getBlockState(pos).let { if (it.hasProperty(LeavesBlock.DISTANCE)) leaves[pos] = it }
+    if (leaves.isEmpty()) return
+    val distances = HashMap<BlockPos, Int>()
+    leaves.forEach { (pos, state) -> distances[pos] = state.getValue(LeavesBlock.DISTANCE) }
+    val around = HashMap<BlockPos, BlockState>()
+    fun outside(pos: BlockPos) = around.getOrPut(pos) { level.getBlockState(pos) }
+    val neighbours = leaves.keys.associateWith { pos -> Direction.entries.map(pos::relative) }
+    for (distance in 1 until LeavesBlock.DECAY_DISTANCE) for ((pos, sides) in neighbours) {
+        if (distances.getValue(pos) <= distance) continue
+        val attached = sides.any { side ->
+            val leaf = distances[side]
+            when {
+                leaf != null -> distance > 1 && leaf == distance - 1
+                distance == 1 -> outside(side).`is`(BlockTags.LOGS)
+                else -> outside(side).let { it.hasProperty(LeavesBlock.DISTANCE) && it.getValue(LeavesBlock.DISTANCE) == distance - 1 }
+            }
         }
-        if (attached) level.setBlock(pos, state.setValue(LeavesBlock.DISTANCE, distance), 2)
+        if (attached) distances[pos] = distance
+    }
+    leaves.forEach { (pos, state) ->
+        val distance = distances.getValue(pos)
+        if (distance != state.getValue(LeavesBlock.DISTANCE)) level.setBlock(pos, state.setValue(LeavesBlock.DISTANCE, distance), TREE_FLAGS)
     }
 }
 
@@ -116,8 +164,9 @@ internal class JungleTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeature
 
     fun grow(level: WorldGenLevel, random: RandomSource, pos: BlockPos, type: Int, crown: Int): Boolean {
         if (pos.y < 1 || pos.y + 1 > 256 || !level.onSoil(pos, barnardaSoil - "barnarda_c_dirt_1")) return false
+        val probe = BlockPos.MutableBlockPos()
         for (y in pos.y..pos.y + 1) for (x in pos.x - 2..pos.x + 2) for (z in pos.z - 2..pos.z + 2) {
-            val block = level.getBlockState(BlockPos(x, y, z))
+            val block = level.getBlockState(probe.set(x, y, z))
             if (y !in 0..255 || !(block.isAir || block.`is`(BlockTags.LEAVES) || block.canBeReplaced() || block.`is`(BlockTags.LOGS))) return false
         }
         if (pos.y >= 255) return true
@@ -130,12 +179,9 @@ internal class JungleTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeature
         }
         val wood = exoState("barnarda_c_test_log")
         val leaves = exoState("barnarda_c_leaves")
-        for (height in 0 until 3) {
-            val block = level.getBlockState(pos.above(height))
-            if (block.isAir || block.`is`(BlockTags.LEAVES)) {
-                placeVoxels(level, pos, if (type == 1) TreeCoordinates.JUNGLE_ROOTS_1 else TreeCoordinates.JUNGLE_ROOTS_2, wood, leaves)
-                placeVoxels(level, pos.offset(0, 6, -1), if (crown == 1) TreeCoordinates.JUNGLE_CROWN_1 else TreeCoordinates.JUNGLE_CROWN_2, wood, leaves)
-            }
+        if ((0 until 3).any { height -> level.getBlockState(pos.above(height)).let { it.isAir || it.`is`(BlockTags.LEAVES) } }) {
+            placeVoxels(level, pos, if (type == 1) TreeCoordinates.JUNGLE_ROOTS_1 else TreeCoordinates.JUNGLE_ROOTS_2, wood, leaves)
+            placeVoxels(level, pos.offset(0, 6, -1), if (crown == 1) TreeCoordinates.JUNGLE_CROWN_1 else TreeCoordinates.JUNGLE_CROWN_2, wood, leaves)
         }
         return true
     }
