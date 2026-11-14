@@ -17,7 +17,15 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
     var contents: FluidStack = FluidStack.EMPTY
         private set
 
+    /** One stack of tanks, shared by its members until a tank joins or leaves it. */
+    private class Column(val tanks: List<FluidTankBlockEntity>) {
+        var valid = true
+    }
+
+    private var cachedColumn: Column? = null
+
     private fun column(): List<FluidTankBlockEntity> {
+        cachedColumn?.takeIf { it.valid }?.let { return it.tanks }
         val world = level ?: return listOf(this)
         fun tank(pos: BlockPos) = if (world.hasChunkAt(pos)) world.getBlockEntity(pos) as? FluidTankBlockEntity else null
         var bottom = this
@@ -28,7 +36,32 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
             tanks.add(current)
             current = tank(current.blockPos.above())
         }
+        val column = Column(tanks)
+        tanks.forEach {
+            it.cachedColumn?.valid = false
+            it.cachedColumn = column
+        }
         return tanks
+    }
+
+    /** A tank was placed or removed above or below this one. */
+    internal fun columnChanged() {
+        cachedColumn?.valid = false
+        cachedColumn = null
+    }
+
+    override fun onLoad() {
+        super.onLoad()
+        val world = level ?: return
+        columnChanged()
+        for (pos in listOf(blockPos.above(), blockPos.below())) {
+            if (world.hasChunkAt(pos)) (world.getBlockEntity(pos) as? FluidTankBlockEntity)?.columnChanged()
+        }
+    }
+
+    override fun setRemoved() {
+        columnChanged()
+        super.setRemoved()
     }
 
     private fun fluid(tanks: List<FluidTankBlockEntity>): FluidStack {
@@ -40,13 +73,13 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
 
     private fun storeLocal(fluid: FluidStack) {
         if (FluidStack.matches(contents, fluid)) return
+        val light = light(contents)
         contents = fluid
         setChanged()
         val world = level ?: return
         if (!world.isClientSide) {
             world.sendBlockUpdated(blockPos, blockState, blockState, 2)
-            world.updateNeighbourForOutputSignal(blockPos, blockState.block)
-            world.lightEngine.checkBlock(blockPos)
+            if (light(fluid) != light) world.lightEngine.checkBlock(blockPos)
         }
     }
 
@@ -121,6 +154,7 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
 
     companion object {
         const val CAPACITY = 16000
+        fun light(fluid: FluidStack) = if (fluid.isEmpty) 0 else fluid.fluidType.getLightLevel(fluid)
         fun gaseous(fluid: FluidStack) = !fluid.isEmpty && ((fluid.fluidType as? SpaceFluidType)?.gaseous ?: (fluid.fluidType.density < 0))
     }
 }

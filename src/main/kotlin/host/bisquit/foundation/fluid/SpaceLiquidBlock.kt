@@ -66,7 +66,10 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
         if (entity is Player && entity.abilities.flying) return
         val type = BuiltInRegistries.ENTITY_TYPE.getOptional(Foundation.id("sludgeling")).orElse(null) ?: return
         val nearby = AABB(pos.x - 5.0, pos.y - 5.0, pos.z - 5.0, pos.x + 5.0, pos.y + 5.0, pos.z + 5.0)
-        if (entity.type == type || level.getEntities(null, nearby) { it.type == type }.size >= 3) return
+        if (entity.type == type) return
+        val sludgelings = mutableListOf<Entity>()
+        level.getEntities(type, nearby, { true }, sludgelings, 3)
+        if (sludgelings.size >= 3) return
         val sludgeling = type.create(level) ?: return
         sludgeling.setPos((pos.x + level.random.nextInt(5) - 2).toDouble(), pos.y.toDouble(), (pos.z + level.random.nextInt(5) - 2).toDouble())
         level.addFreshEntity(sludgeling)
@@ -115,11 +118,11 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
         when (entry.effect) {
             FluidEffect.OIL -> burn(state, level, pos)
             FluidEffect.NATURAL_GAS -> {
-                val ignition = BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1)).any {
+                val ignition = AdminConfig.enableGasExplosion.get() && BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1)).any {
                     val block = level.getBlockState(it).block
                     block == Blocks.FIRE || block == Blocks.TORCH || block == Blocks.MAGMA_BLOCK
                 }
-                if (ignition && AdminConfig.enableGasExplosion.get()) explode(level, pos, 5f) else level.scheduleTick(pos, this, 5)
+                if (ignition) explode(level, pos, 5f) else level.scheduleTick(pos, this, 5)
             }
             else -> Unit
         }

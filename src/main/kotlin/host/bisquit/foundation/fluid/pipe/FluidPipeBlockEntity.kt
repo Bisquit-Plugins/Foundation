@@ -14,18 +14,22 @@ import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import net.neoforged.neoforge.network.PacketDistributor
+import kotlin.math.roundToInt
 
 class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FluidPipes.PIPE.get(), pos, state) {
     internal var cachedNetwork: FluidNetwork? = null
     internal var lastNetworkTick = Long.MIN_VALUE
+    internal var networkIndex = 0
     var ticks = 0
         private set
-    var buffer: FluidStack = FluidStack.EMPTY
-        private set
+    private var saved: FluidStack = FluidStack.EMPTY
+
+    /** This pipe's share of its network's fluid, which is what it saves. */
+    val buffer: FluidStack get() = cachedNetwork?.takeIf { it.valid }?.shareOf(this) ?: saved
     var renderFluid: FluidStack = FluidStack.EMPTY
     var renderFraction = 0f
     private var sentFluid: FluidStack = FluidStack.EMPTY
-    private var sentFraction = -1f
+    private var sentLevel = -1
     private val neighbors = arrayOfNulls<BlockCapabilityCache<IFluidHandler, *>>(Direction.entries.size)
     val color get() = blockState.getValue(FluidPipeBlock.COLOR)
     val pull get() = (blockState.block as FluidPipeBlock).pull
@@ -50,18 +54,16 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         else world.getCapability(Capabilities.FluidHandler.BLOCK, pos, side.opposite) != null
     }
 
-    internal fun store(fluid: FluidStack) {
-        if (FluidStack.matches(buffer, fluid)) return
-        buffer = fluid
-        cachedNetwork?.contentsChanged()
-        setChanged()
+    internal fun store(fluid: FluidStack, mark: Boolean = true) {
+        if (FluidStack.matches(saved, fluid)) return
+        saved = fluid
+        if (mark) setChanged()
     }
 
+    /** The handler on [side]; the network only asks for sides that held no pipe when it was built. */
     internal fun neighborFluid(side: Direction): IFluidHandler? {
         val world = level as? ServerLevel ?: return null
-        val pos = blockPos.relative(side)
-        if (!world.hasChunkAt(pos) || world.getBlockEntity(pos) is FluidPipeBlockEntity) return null
-        val cache = neighbors[side.ordinal] ?: BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, world, pos, side.opposite)
+        val cache = neighbors[side.ordinal] ?: BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, world, blockPos.relative(side), side.opposite)
             .also { neighbors[side.ordinal] = it }
         return cache.capability
     }
@@ -72,14 +74,18 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         if (!world.isClientSide) network.tick(world)
     }
 
+    /** Sends the fill to watching clients when the fluid or its fill in sixteenths changes. */
     internal fun sync(fluid: FluidStack, fraction: Float) {
         val world = level as? ServerLevel ?: return
-        val visual = fluid.copyWithAmount(if (fluid.isEmpty) 0 else 1)
-        if (FluidStack.matches(sentFluid, visual) && sentFraction == fraction) return
-        sentFluid = visual
-        sentFraction = fraction
-        renderFluid = visual
         renderFraction = fraction.coerceIn(0f, 1f)
+        val level = if (renderFraction <= 0f) 0 else (renderFraction * 16).roundToInt().coerceAtLeast(1)
+        if (sentLevel == level && sentFluid.isEmpty == fluid.isEmpty && (fluid.isEmpty || FluidStack.isSameFluidSameComponents(sentFluid, fluid))) {
+            return
+        }
+        val visual = fluid.copyWithAmount(1)
+        sentFluid = visual
+        sentLevel = level
+        renderFluid = visual
         PacketDistributor.sendToPlayersTrackingChunk(world, ChunkPos(blockPos),
             FluidContentsPayload(blockPos, visual, renderFraction))
     }
@@ -120,10 +126,10 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
 
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
-        buffer = FluidStack.parseOptional(registries, tag.getCompound("Buffer"))
+        cachedNetwork?.invalidate()
+        saved = FluidStack.parseOptional(registries, tag.getCompound("Buffer"))
         renderFluid = FluidStack.parseOptional(registries, tag.getCompound("RenderFluid"))
         renderFraction = tag.getFloat("Fraction")
-        cachedNetwork?.invalidate()
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag {

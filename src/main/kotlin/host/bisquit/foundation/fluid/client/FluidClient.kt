@@ -53,9 +53,11 @@ object FluidClient {
     private fun extensions(event: RegisterClientExtensionsEvent) {
         SpaceFluids.all.forEach { fluid ->
             val fog = fogs[fluid]
+            val still = Foundation.id(fluid.still)
+            val flowing = Foundation.id(fluid.flowingTexture)
             event.registerFluidType(object : IClientFluidTypeExtensions {
-                override fun getStillTexture() = Foundation.id(fluid.still)
-                override fun getFlowingTexture() = Foundation.id(fluid.flowingTexture)
+                override fun getStillTexture() = still
+                override fun getFlowingTexture() = flowing
                 override fun getTintColor() = -1
 
                 override fun modifyFogColor(camera: Camera, partialTick: Float, level: ClientLevel, renderDistance: Int, darkenWorldAmount: Float,

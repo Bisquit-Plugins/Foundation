@@ -32,6 +32,12 @@ fun holdsEnergy(stack: ItemStack) = stack.getCapability(Capabilities.EnergyStora
 
 /** A machine's items. Slot rules come from [rules]; [changed] runs after any slot changes. */
 class MachineInventory(val rules: List<MachineSlot>, private val changed: (Int) -> Unit) : ItemStackHandler(rules.size) {
+    /** Every slot index, in order. */
+    val indices = rules.indices.toList()
+
+    /** Whether automation may put anything in or take anything out. */
+    val automatable = rules.any { it.insert != null || it.extract }
+
     override fun isItemValid(slot: Int, stack: ItemStack) = rules[slot].mayPlace(stack)
     override fun getSlotLimit(slot: Int) = rules[slot].limit
     override fun onContentsChanged(slot: Int) = changed(slot)
@@ -54,7 +60,18 @@ class MachineInventory(val rules: List<MachineSlot>, private val changed: (Int) 
         return left
     }
 
-    fun fits(targets: Iterable<Int>, stack: ItemStack) = output(targets, stack, simulate = true).isEmpty
+    fun fits(targets: Iterable<Int>, stack: ItemStack): Boolean {
+        var left = stack.count
+        if (left <= 0) return true
+        for (slot in targets) {
+            val current = this[slot]
+            val room = minOf(getSlotLimit(slot), stack.maxStackSize) - current.count
+            if (room <= 0 || !current.isEmpty && !ItemStack.isSameItemSameComponents(current, stack)) continue
+            left -= room
+            if (left <= 0) return true
+        }
+        return false
+    }
 
     fun dropAll(level: Level, pos: BlockPos) {
         for (slot in rules.indices) Containers.dropItemStack(level, pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble(), this[slot])

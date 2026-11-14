@@ -19,8 +19,14 @@ import net.neoforged.neoforge.client.model.data.ModelData
 
 internal class PowerRenderer : BlockEntityRenderer<PowerBlockEntity> {
     private val solar = PowerModels.solar()
+    private val solarPole = solar.getChild("pole")
+    private val solarPanel = solar.getChild("panel")
     private val solarWind = PowerModels.solarWind()
+    private val solarWindPole = solarWind.getChild("Pole")
+    private val solarWindPanel = solarWind.getChild("panel")
     private val wind = PowerModels.wind()
+    private val windBody = wind.getChild("shape1")
+    private val windRotor = wind.getChild("rotor")
     private val motion = WeakHashMap<PowerBlockEntity, Motion>()
 
     override fun render(machine: PowerBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
@@ -33,24 +39,23 @@ internal class PowerRenderer : BlockEntityRenderer<PowerBlockEntity> {
         pose.pushPose()
         when (machine.kind) {
             PowerKind.BASIC_SOLAR, PowerKind.ADVANCED_SOLAR -> {
-                val texture = Foundation.id("textures/model/solar_panel_${if (machine.kind == PowerKind.BASIC_SOLAR) "basic" else "advanced"}.png")
-                val buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture))
+                val buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(if (machine.kind == PowerKind.BASIC_SOLAR) BASIC_SOLAR else ADVANCED_SOLAR))
                 pose.translate(0.5, 1.0, 0.5)
-                solar.getChild("pole").render(pose, buffer, light, overlay)
+                solarPole.render(pose, buffer, light, overlay)
                 pose.translate(0.0, 1.5, 0.0)
                 pose.mulPose(Axis.ZP.rotationDegrees(180f))
                 pose.mulPose(Axis.YP.rotationDegrees(-90f))
                 pose.mulPose(Axis.XP.rotationDegrees(movement.panel + 0.784690560f * 360))
-                solar.getChild("panel").render(pose, buffer, light, overlay)
+                solarPanel.render(pose, buffer, light, overlay)
             }
             PowerKind.SOLAR_WIND -> {
-                val buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/model/solarwind_panel.png")))
+                val buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(SOLAR_WIND))
                 pose.translate(0.5, 1.0, 0.5)
-                solarWind.getChild("Pole").render(pose, buffer, light, overlay)
+                solarWindPole.render(pose, buffer, light, overlay)
                 pose.translate(0.0, 1.5, 0.0)
                 pose.mulPose(Axis.ZP.rotationDegrees(-180f))
                 pose.mulPose(Axis.YP.rotationDegrees(90f))
-                solarWind.getChild("panel").render(pose, buffer, light, overlay)
+                solarWindPanel.render(pose, buffer, light, overlay)
             }
             PowerKind.MODERN_SOLAR -> {
                 pose.translate(0.5, 3.1, 0.48)
@@ -67,14 +72,14 @@ internal class PowerRenderer : BlockEntityRenderer<PowerBlockEntity> {
                 obj("modern_solar_panels", pose, buffers, light, overlay)
             }
             PowerKind.WIND -> {
-                val buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/model/wind_turbine.png")))
+                val buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(WIND))
                 pose.translate(0.49, 3.3, 0.48)
                 pose.mulPose(Axis.ZP.rotationDegrees(180f))
                 pose.mulPose(Axis.YP.rotationDegrees(machine.facing.get2DDataValue() * 90f + 90))
                 pose.scale(0.87f, 0.87f, 0.87f)
-                wind.getChild("shape1").render(pose, buffer, light, overlay)
+                windBody.render(pose, buffer, light, overlay)
                 pose.mulPose(Axis.ZP.rotationDegrees(movement.blades))
-                if (machine.fan >= 0) wind.getChild("rotor").render(pose, buffer, light, overlay, fanColor(machine.fan))
+                if (machine.fan >= 0) windRotor.render(pose, buffer, light, overlay, fanColor(machine.fan))
             }
             PowerKind.ADVANCED_WIND -> {
                 pose.translate(0.5, 1.0, 0.48)
@@ -114,4 +119,11 @@ internal class PowerRenderer : BlockEntityRenderer<PowerBlockEntity> {
     }
 
     private class Motion(var time: Double, var panel: Float, var blades: Float)
+
+    private companion object {
+        val BASIC_SOLAR = Foundation.id("textures/model/solar_panel_basic.png")
+        val ADVANCED_SOLAR = Foundation.id("textures/model/solar_panel_advanced.png")
+        val SOLAR_WIND = Foundation.id("textures/model/solarwind_panel.png")
+        val WIND = Foundation.id("textures/model/wind_turbine.png")
+    }
 }

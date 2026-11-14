@@ -40,8 +40,9 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
     var treeUses by saved(0)
     var terrainCount by saved(0)
     var grassCount by saved(0)
-    private val terrain = mutableListOf<BlockPos>()
-    private val grass = mutableListOf<BlockPos>()
+    private var terrain = mutableListOf<BlockPos>()
+    private var grass = mutableListOf<BlockPos>()
+    private var scan: Scan? = null
     private val grownTrees = mutableListOf<BlockPos>()
     private var lastActive = false
     private var controlCooldown = 0
@@ -63,7 +64,15 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         grownTrees.addAll(tag.getLongArray("GrownTrees").map(BlockPos::of))
         terrain.clear()
         grass.clear()
+        scan = null
         lastActive = false
+    }
+
+    /** A sweep of the bubble's cube, one x slice per tick, whose results replace the lists when it finishes. */
+    private class Scan(val grass: Boolean, val trees: Boolean) {
+        var slice = 0
+        val terrain = mutableListOf<BlockPos>()
+        val grassBlocks = mutableListOf<BlockPos>()
     }
 
     private fun first(slots: IntRange) = slots.firstOrNull { !inventory[it].isEmpty }
@@ -74,11 +83,8 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         if (controlCooldown > 0) controlCooldown--
         emptyContainer(0, fluidTank)
         active = radius == MAX_RADIUS && hasEnoughEnergyToRun && first(2..5) != null && !fluidTank.isEmpty
-        if (active != lastActive || ticks % 60 == 0L) {
-            terrain.clear()
-            grass.clear()
-            if (active) scan(world)
-        }
+        if (active != lastActive || ticks % 60 == 0L) startScan()
+        scan?.let { scanSlice(world, it) }
         if (terrain.isNotEmpty() && ticks % 15 == 0L) {
             val pos = terrain.removeAt(world.random.nextInt(terrain.size))
             if (terraformable(world, pos)) {
@@ -112,17 +118,32 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         else id in AIR_EXPOSED_TERRAIN && above.isAir
     }
 
-    private fun scan(world: ServerLevel) {
-        val extent = MAX_RADIUS.toInt()
+    private fun startScan() {
         val doGrass = !grassDisabled && first(10..13) != null
         val doTrees = !treesDisabled && first(6..9) != null
+        if (!active || !doGrass && !doTrees) {
+            terrain.clear()
+            grass.clear()
+            scan = null
+        } else scan = Scan(doGrass, doTrees)
+    }
+
+    private fun scanSlice(world: ServerLevel, scan: Scan) {
+        val extent = MAX_RADIUS.toInt()
+        val x = scan.slice - extent
         val center = worldPosition.center
-        for (pos in BlockPos.betweenClosed(worldPosition.offset(-extent, -extent, -extent), worldPosition.offset(extent - 1, extent - 1, extent - 1))) {
+        for (pos in BlockPos.betweenClosed(worldPosition.offset(x, -extent, -extent), worldPosition.offset(x, extent - 1, extent - 1))) {
             if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || center.distanceToSqr(pos.x.toDouble(), pos.y.toDouble(),
                 pos.z.toDouble()) >= radius * radius) continue
-            if (doGrass && terraformable(world, pos)) terrain += pos.immutable()
-            else if (doTrees && world.getBlockState(pos).`is`(Blocks.GRASS_BLOCK) && world.getBlockState(pos.above()).isAir) grass += pos.immutable()
+            if (scan.grass && terraformable(world, pos)) scan.terrain += pos.immutable()
+            else if (scan.trees && world.getBlockState(pos).`is`(Blocks.GRASS_BLOCK) && world.getBlockState(pos.above()).isAir) {
+                scan.grassBlocks += pos.immutable()
+            }
         }
+        if (++scan.slice < 2 * extent) return
+        terrain = scan.terrain
+        grass = scan.grassBlocks
+        this.scan = null
     }
 
     private fun plant(world: ServerLevel) {
