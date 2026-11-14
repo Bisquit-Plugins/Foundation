@@ -113,6 +113,10 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     private var view = Matrix4f()
     private val positions = HashMap<ResourceKey<CelestialBody>, Vector2f>()
     private val hits = mutableListOf<Hit>()
+    private val ringPoints = List(RING_POINTS) { Vector2f() }
+    private val innerRingPoints = List(RING_POINTS) { Vector2f() }
+    private val projected = Vector3f()
+    private var info: Pair<MapBody, List<InfoLine>>? = null
     private lateinit var canvas: MapCanvas
 
     init {
@@ -259,8 +263,31 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         return Vector2f((x + orbit.offset.x) * stretch(orbit.stretch.x), (y + orbit.offset.y) * stretch(orbit.stretch.y))
     }
 
-    private fun ring(center: Vector2f, radius: Float, orbit: Orbit? = null) =
-        (0 until RING_POINTS).map { project(orbitPoint(orbit, radius, it * TAU / RING_POINTS).add(center)) }
+    /**
+     * Projects the ring into [into], reused across frames, and returns it, or null when [cull] is set and the ring's screen
+     * bounds miss the view.
+     */
+    private fun ring(center: Vector2f, radius: Float, orbit: Orbit? = null, into: List<Vector2f> = ringPoints, cull: Boolean = true): List<Vector2f>? {
+        var minX = Float.MAX_VALUE
+        var minY = Float.MAX_VALUE
+        var maxX = -Float.MAX_VALUE
+        var maxY = -Float.MAX_VALUE
+        for (i in 0 until RING_POINTS) {
+            var x = RING_SIN[i] * radius
+            var y = RING_COS[i] * radius
+            if (orbit != null) {
+                x = (x + orbit.offset.x) * if (orbit.stretch.x > 0f) orbit.stretch.x else 1f
+                y = (y + orbit.offset.y) * if (orbit.stretch.y > 0f) orbit.stretch.y else 1f
+            }
+            view.transformPosition(x + center.x, y + center.y, 0f, projected)
+            into[i].set(projected.x, projected.y)
+            minX = min(minX, projected.x)
+            minY = min(minY, projected.y)
+            maxX = max(maxX, projected.x)
+            maxY = max(maxY, projected.y)
+        }
+        return into.takeIf { !cull || maxX >= 0f && minX <= width && maxY >= 0f && minY <= height }
+    }
 
     private fun iconWidth(body: MapBody): Int {
         val enlarged = body == selected && selection == Selection.SELECTED
@@ -317,7 +344,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         val center = pos(star)
         val pose = canvas.graphics.pose()
         for (count in 1..8) {
-            canvas.loop(ring(center, 1000f * count), rgba(0.2f, 0.2f, 0.2f, 0.5f), lineWidth())
+            ring(center, 1000f * count)?.let { canvas.loop(it, rgba(0.2f, 0.2f, 0.2f, 0.5f), lineWidth()) }
             pose.pushPose()
             pose.mulPose(view)
             canvas.graphics.drawString(font, "${count * 5} l.y.", (center.x + 1000f * count).toInt(), center.y.toInt(), WHITE, false)
@@ -350,14 +377,14 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
                     val (inner, outer) = if (body.role == MapRole.PLANET) 72f to 78f else 1 / 1.9f to 1 / 1.5f
                     drawZone(center, inner * orbit.distance, outer * orbit.distance, band)
                 }
-                else -> canvas.loop(ring(center, orbitRadius(body), orbit), color, lineWidth())
+                else -> ring(center, orbitRadius(body), orbit)?.let { canvas.loop(it, color, lineWidth()) }
             }
         }
     }
 
     private fun drawZone(center: Vector2f, inner: Float, outer: Float, rgb: Int) {
-        val innerRing = ring(center, inner)
-        val outerRing = ring(center, outer)
+        val outerRing = ring(center, outer) ?: return
+        val innerRing = ring(center, inner, into = innerRingPoints, cull = false) ?: return
         val r = FastColor.ARGB32.red(rgb) / 255f
         val g = FastColor.ARGB32.green(rgb) / 255f
         val b = FastColor.ARGB32.blue(rgb) / 255f
@@ -389,6 +416,8 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             val p = project(pos(body))
             val scale = bodyScale(body)
             val width = iconWidth(body)
+            val extent = scale * max(GLOW_EXTENT * width, HIT_EXTENT)
+            if (p.x + extent < 0f || p.x - extent > this.width || p.y + extent < 0f || p.y - extent > height) continue
             pose.pushPose()
             pose.translate(p.x, p.y, 0f)
             pose.scale(scale, scale, 1f)
@@ -429,8 +458,11 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         if (star.type == Star.Type.BLACK_HOLE) return
         val rgb = STAR_COLORS.getValue(star.color)
         val radius = width * 4f * min(2f - zoom / 2f, 2f)
-        val rim = (0..6).map { Vector2f(radius * cos(it * PI / 3).toFloat(), radius * sin(it * PI / 3).toFloat()) }
-        canvas.fan(Vector2f(), FastColor.ARGB32.color(178, rgb), rim, 0)
+        val pose = canvas.graphics.pose()
+        pose.pushPose()
+        pose.scale(radius, radius, 1f)
+        canvas.fan(ORIGIN, FastColor.ARGB32.color(178, rgb), GLOW_RIM, 0)
+        pose.popPose()
     }
 
     private fun spin(body: MapBody): Float? = when {
@@ -632,7 +664,8 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
                 text(Component.literal("->"), x + 100, panelTop + 114, CYAN)
             }
         }
-        for (line in BodyInfo.lines(sel, bodies)) {
+        val lines = info?.takeIf { it.first == sel }?.second ?: BodyInfo.lines(sel, bodies).also { info = sel to it }
+        for (line in lines) {
             val color = if (line.header) CYAN else WHITE
             when {
                 !small -> text(line.text, x, top + 115 + line.y, color)
@@ -1122,6 +1155,14 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         const val RING_POINTS = 90
         const val CATALOG_PAGE = 8
         const val TAU = (2 * PI).toFloat()
+        val RING_SIN = FloatArray(RING_POINTS) { sin(it * TAU / RING_POINTS) }
+        val RING_COS = FloatArray(RING_POINTS) { cos(it * TAU / RING_POINTS) }
+        val ORIGIN = Vector2f()
+        val GLOW_RIM = List(7) { Vector2f(cos(it * PI / 3).toFloat(), sin(it * PI / 3).toFloat()) }
+
+        /** A body's drawing reaches at most this many icon widths (its star glow) or hit half-sizes from its center, in scaled units. */
+        const val GLOW_EXTENT = 8f
+        const val HIT_EXTENT = 6f
 
         var small = Minecraft.getInstance().options.guiScale().get() == 0
         var showInfo = true
