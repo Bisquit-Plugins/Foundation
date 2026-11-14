@@ -7,6 +7,7 @@ import host.bisquit.foundation.gsmachine.SuitModule
 import host.bisquit.foundation.gsmachine.installedModules
 import host.bisquit.foundation.world.physics.GravityArmor
 import net.minecraft.core.Holder
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
@@ -17,6 +18,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.component.ItemAttributeModifiers
 import net.neoforged.neoforge.energy.IEnergyStorage
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
 
 interface PoweredGear {
@@ -36,12 +38,22 @@ internal fun drain(stack: ItemStack, joules: Number) {
     stack.set(EnergyFeature.ENERGY, (energy(stack) - gj(joules)).coerceAtLeast(0))
 }
 
-fun modules(stack: ItemStack): List<SuitModule> = buildList {
+private val moduleBits = SuitModule.entries.associate { it.key to (1 shl it.ordinal) }
+private val moduleCache = ConcurrentHashMap<Long, List<SuitModule>>()
+
+/** The installed modules that work in this item, cached per item and installed set since suits query them every tick and frame. */
+fun modules(stack: ItemStack): List<SuitModule> {
     val installed = installedModules(stack)
-    for (module in SuitModule.entries) {
-        if (module.key !in installed || !module.available(stack)) continue
-        if (any { it in module.forbidden || module in it.forbidden }) continue
-        if (size < SuitModule.sockets(stack)) add(module)
+    if (installed.isEmpty()) return emptyList()
+    val mask = installed.fold(0) { bits, key -> bits or (moduleBits[key] ?: 0) }
+    return moduleCache.getOrPut(BuiltInRegistries.ITEM.getId(stack.item).toLong() shl 32 or mask.toLong()) {
+        buildList {
+            for (module in SuitModule.entries) {
+                if (module.key !in installed || !module.available(stack)) continue
+                if (any { it in module.forbidden || module in it.forbidden }) continue
+                if (size < SuitModule.sockets(stack)) add(module)
+            }
+        }
     }
 }
 

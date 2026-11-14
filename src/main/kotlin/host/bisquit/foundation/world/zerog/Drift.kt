@@ -2,7 +2,6 @@ package host.bisquit.foundation.world.zerog
 
 import host.bisquit.foundation.space.Environment
 import host.bisquit.foundation.space.celestialBody
-import host.bisquit.foundation.world.station.StationGrid
 import host.bisquit.foundation.world.station.StationOrbit
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
@@ -16,6 +15,7 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.event.tick.EntityTickEvent
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -70,16 +70,17 @@ private fun carry(entity: Entity, spin: SpinView): Boolean {
     return true
 }
 
-/** One server tick of a level: station spin, then, if it is weightless, everything that floats. */
-internal fun tickLevel(level: ServerLevel) {
-    ServerSpin.tick(level)
+/**
+ * Floats [EntityTickEvent.Post]'s entity right after it moved. Station spin has already stepped this tick (see [ServerSpin.tick]).
+ * A client moves only its own items, TNT and falling blocks; mobs follow the server.
+ */
+internal fun afterEntityTick(event: EntityTickEvent.Post) {
+    val entity = event.entity
+    if (entity.isRemoved || !drifts(entity)) return
+    val level = entity.level()
     val environment = level.celestialBody?.value()?.environment ?: return
-    if (!environment.zeroGravity && StationOrbit.forDimension(level.dimension()) == null) return
-    val spins = HashMap<Int?, SpinView?>()
-    for (entity in level.allEntities.filter(::drifts)) {
-        val spin = spins.getOrPut(StationGrid.indexAt(entity.x, entity.z)) {
-            ServerSpin.spinAt(level, entity.x, entity.z)?.view
-        }
-        drift(entity, environment, spin)
+    if (level is ServerLevel) drift(entity, environment, ServerSpin.spinAt(level, entity.x, entity.z)?.view)
+    else if (entity !is LivingEntity && environment.zeroGravity) {
+        drift(entity, environment, SpinSync.client?.takeIf { StationOrbit.forDimension(level.dimension()) != null })
     }
 }

@@ -14,7 +14,9 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.RecipeManager
 import net.minecraft.world.level.block.BaseFireBlock
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
@@ -23,6 +25,7 @@ import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.energy.IEnergyStorage
 import net.neoforged.neoforge.fluids.FluidStack
@@ -103,8 +106,22 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
     private var extracted = 0
     val generating get() = gj(if (gas) heat else (heat - 1).coerceAtLeast(0f))
 
-    private fun fuel(stack: FluidStack) = level?.recipeManager?.getAllRecipesFor(GsFluidRecipes.GENERATOR_FUEL.get())
-        ?.firstOrNull { it.value.gas == gas && it.value.matches(FluidMachineInput(stack), checkNotNull(level)) }?.value
+    private var receiver: BlockCapabilityCache<IEnergyStorage, Direction?>? = null
+    private var fuelRecipes: RecipeManager? = null
+    private var fuelFluid = FluidStack.EMPTY
+    private var fuelRecipe: GeneratorFuelRecipe? = null
+
+    /** Fuel matches by fluid and components alone, so the last answer holds until the fluid changes or recipes reload. */
+    private fun fuel(stack: FluidStack): GeneratorFuelRecipe? {
+        val level = level ?: return null
+        if (fuelRecipes !== level.recipeManager || !FluidStack.isSameFluidSameComponents(fuelFluid, stack) || fuelFluid.isEmpty != stack.isEmpty) {
+            fuelRecipes = level.recipeManager
+            fuelFluid = stack.copyWithAmount(1)
+            fuelRecipe = level.recipeManager.getAllRecipesFor(GsFluidRecipes.GENERATOR_FUEL.get())
+                .firstOrNull { it.value.gas == gas && it.value.matches(FluidMachineInput(stack), level) }?.value
+        }
+        return fuelRecipe
+    }
 
     val powerOutput: IEnergyStorage = object : IEnergyStorage by energy.output {
         override fun extractEnergy(toExtract: Int, simulate: Boolean): Int {
@@ -115,6 +132,11 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
     }
 
     fun sidedPower(side: Direction?) = when (side) { null, Face.RIGHT.of(facing) -> powerOutput; else -> null }
+
+    override fun setRemoved() {
+        receiver = null
+        super.setRemoved()
+    }
 
     override fun tick() {
         extracted = 0
@@ -127,15 +149,14 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
                 fluidTank.fill(FluidStack(Fluids.LAVA, 1), EXECUTE)
             }
         }
-        val world = level ?: return
+        val world = level as? ServerLevel ?: return
         val side = Face.RIGHT.of(facing)
         val target = worldPosition.relative(side)
-        if (world.hasChunkAt(target)) {
-            val receiver = world.getCapability(Capabilities.EnergyStorage.BLOCK, target, side.opposite)
-            if (receiver != null) {
-                val offered = powerOutput.extractEnergy(outputRate, true)
-                powerOutput.extractEnergy(receiver.receiveEnergy(offered, false), false)
-            }
+        val offered = powerOutput.extractEnergy(outputRate, true)
+        if (offered > 0 && world.hasChunkAt(target)) {
+            val cache = receiver?.takeIf { it.pos() == target && it.context() == side.opposite }
+                ?: BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, world, target, side.opposite).also { receiver = it }
+            cache.capability?.let { powerOutput.extractEnergy(it.receiveEnergy(offered, false), false) }
         }
         val recipe = fuel(fluidTank.fluid)
         if (recipe == null || fluidTank.fluidAmount <= if (gas) recipe.fuel.amount else 0) {

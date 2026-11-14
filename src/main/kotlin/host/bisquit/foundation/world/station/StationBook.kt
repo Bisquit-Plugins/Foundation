@@ -83,11 +83,16 @@ class StationBook private constructor(private var nextId: Int, records: List<Sta
 
     private val records = records.associateByTo(LinkedHashMap()) { it.id }
 
+    /** Stations by orbit and grid index, which never change once a station is opened. */
+    private val places = records.groupByTo(HashMap(), StationRecord::orbit).mapValuesTo(HashMap()) { (_, stations) ->
+        stations.associateByTo(HashMap(), StationRecord::index)
+    }
+
     val all: Collection<StationRecord> get() = records.values
 
     operator fun get(id: Int) = records[id]
 
-    fun at(orbit: StationOrbit, index: Int) = records.values.find { it.orbit == orbit && it.index == index }
+    fun at(orbit: StationOrbit, index: Int) = places[orbit]?.get(index)
 
     fun ownedBy(player: UUID) = records.values.filter { it.owner == player }
 
@@ -149,6 +154,7 @@ class StationBook private constructor(private var nextId: Int, records: List<Sta
 
     private fun put(station: StationRecord) {
         records[station.id] = station
+        places.getOrPut(station.orbit, ::HashMap)[station.index] = station
         setDirty()
     }
 

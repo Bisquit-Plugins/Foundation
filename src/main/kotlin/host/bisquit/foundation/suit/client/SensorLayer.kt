@@ -26,10 +26,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent
 private class SensorLayer<T : LivingEntity, M : EntityModel<T>>(parent: RenderLayerParent<T, M>) : RenderLayer<T, M>(parent) {
     override fun render(pose: PoseStack, buffers: MultiBufferSource, light: Int, entity: T,
         limbSwing: Float, limbAmount: Float, partialTick: Float, age: Float, yaw: Float, pitch: Float) {
-        val player = Minecraft.getInstance().player ?: return
-        if (entity is Player || entity.isInvisible) return
-        val helmet = player.getItemBySlot(EquipmentSlot.HEAD)
-        if (!enabled(helmet) || energy(helmet) < gj(2) || SuitModule.SENSOR !in modules(helmet)) return
+        if (!SuitClient.sensorActive || entity is Player || entity.isInvisible) return
         pose.pushPose()
         pose.translate(0f, 0.045f, 0f)
         pose.scale(1.07f, 1.035f, 1.07f)

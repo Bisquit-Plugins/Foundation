@@ -18,7 +18,9 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent
 object ZeroG : Feature {
     override fun register(modBus: IEventBus) {
         modBus.addListener(SpinSync::register)
-        NeoForge.EVENT_BUS.addListener { event: LevelTickEvent.Post -> (event.level as? ServerLevel)?.let(::tickLevel) }
+        NeoForge.EVENT_BUS.addListener { event: LevelTickEvent.Pre -> (event.level as? ServerLevel)?.let(ServerSpin::tick) }
+        NeoForge.EVENT_BUS.addListener { event: LevelTickEvent.Post -> (event.level as? ServerLevel)?.let(ServerSpin::refreshPending) }
+        NeoForge.EVENT_BUS.addListener(::afterEntityTick)
         NeoForge.EVENT_BUS.addListener(SpinSync::onPlayerTick)
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerChangedDimensionEvent -> SpinSync.forget(event) }
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerRespawnEvent -> SpinSync.forget(event) }

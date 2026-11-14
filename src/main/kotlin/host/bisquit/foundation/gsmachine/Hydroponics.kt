@@ -90,9 +90,11 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
 
     override fun tick() {
         val level = level ?: return
-        val modules = (1..3).takeWhile { level.getBlockEntity(worldPosition.above(it)) is HydroponicFarmBlockEntity }.size
-        if (modules != moduleLevel) {
-            moduleLevel = modules
+        val farms = buildList {
+            for (above in 1..3) add(level.getBlockEntity(worldPosition.above(above)) as? HydroponicFarmBlockEntity ?: break)
+        }
+        if (farms.size != moduleLevel) {
+            moduleLevel = farms.size
             level.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
         }
         inventory.transferContainer(1, fluidTank, true)
@@ -119,10 +121,7 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
                 if (level.random.nextInt(4) == 0) setProgress(it, progress(it) + 1)
             }
         }
-        repeat(moduleLevel) { index ->
-            val farm = level.getBlockEntity(worldPosition.above(index + 1)) as? HydroponicFarmBlockEntity ?: return@repeat
-            farm.updatePlant(crop(index)?.let(hydroponicCrops::indexOf) ?: -1, progress(index))
-        }
+        farms.forEachIndexed { index, farm -> farm.updatePlant(crop(index)?.let(hydroponicCrops::indexOf) ?: -1, progress(index)) }
     }
 
     private fun harvest(index: Int) {

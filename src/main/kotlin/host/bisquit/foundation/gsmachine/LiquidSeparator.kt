@@ -8,6 +8,7 @@ import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.*
@@ -47,7 +48,14 @@ class LiquidSeparatorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
         return machinePower(75 + 35 * speed - 15 * efficiency, 90 + 40 * speed - 20 * efficiency)
     }
 
-    private fun recipe() = level?.recipeManager?.getAllRecipesFor(GsFluidRecipes.LIQUID_SEPARATING.get())?.firstOrNull { holder ->
+    private val memo = RecipeMemo<LiquidSeparatingRecipe>()
+
+    private fun recipe(): LiquidSeparatingRecipe? {
+        val level = level ?: return null
+        return memo.get(level, emptyList(), listOf(fluidTank.fluid, firstTank.fluid, secondTank.fluid), reverse) { match(level) }
+    }
+
+    private fun match(level: Level) = level.recipeManager.getAllRecipesFor(GsFluidRecipes.LIQUID_SEPARATING.get()).firstOrNull { holder ->
         val recipe = holder.value
         if (!reverse) contains(fluidTank, recipe.input) && fits(firstTank, recipe.first) && fits(secondTank, recipe.second)
         else fits(fluidTank, recipe.input) && (contains(firstTank, recipe.first) && contains(secondTank, recipe.second) ||

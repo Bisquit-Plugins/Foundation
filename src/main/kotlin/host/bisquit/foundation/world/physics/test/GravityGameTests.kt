@@ -3,6 +3,7 @@ package host.bisquit.foundation.world.physics.test
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.space.Atmosphere
 import host.bisquit.foundation.space.Environment
+import host.bisquit.foundation.world.physics.AREA_GRAVITY_MODIFIER
 import host.bisquit.foundation.world.physics.GRAVITY_MODIFIER
 import host.bisquit.foundation.world.physics.GravityKind
 import host.bisquit.foundation.world.physics.applyGravity
@@ -122,6 +123,25 @@ object GravityGameTests {
         applyGravity(zombie, moon.copy(gravity = 1f))
         close(helper, attribute.value, original, "Vanilla gravity must restore the original attribute")
         helper.assertTrue(!attribute.hasModifier(GRAVITY_MODIFIER), "Vanilla gravity must remove the modifier")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun gravityModuleOverridesZeroGravityWithoutResync(helper: GameTestHelper) {
+        val zombie = helper.spawn(EntityType.ZOMBIE, 0, 1, 0)
+        val attribute = requireNotNull(zombie.getAttribute(Attributes.GRAVITY))
+        val weightless = moon.copy(gravity = 0f)
+        applyGravity(zombie, weightless)
+        close(helper, attribute.value, 0.0, "A zero-gravity body removes gravity")
+        applyGravity(zombie, weightless, area = 0.05)
+        close(helper, attribute.value, 0.05, "A gravity module adds its acceleration to the body's zero gravity")
+        zombie.attributes.attributesToSync.clear()
+        applyGravity(zombie, weightless, area = 0.05)
+        helper.assertFalse(attribute in zombie.attributes.attributesToSync, "Unchanged gravity must not resync the attribute")
+        applyGravity(zombie, weightless)
+        close(helper, attribute.value, 0.0, "Leaving the module must restore the body's zero gravity")
+        helper.assertFalse(attribute.hasModifier(AREA_GRAVITY_MODIFIER), "Leaving the module must remove its modifier")
         helper.succeed()
     }
 

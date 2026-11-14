@@ -9,12 +9,11 @@ import host.bisquit.foundation.survival.Protection
 import net.minecraft.core.Direction
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.ai.attributes.AttributeInstance
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
-import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.common.NeoForgeMod
 
 internal data class ModuleTick(val player: Player, val stack: ItemStack, val input: SuitInput, val state: SuitRuntime)
 
@@ -39,7 +38,9 @@ internal object Nightvision : ModuleEffect {
     override val cost = 4
     override fun tick(context: ModuleTick, active: Boolean) {
         if (active) {
-            context.player.addEffect(MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 15, 0, true, false))
+            if (context.player.getEffect(MobEffects.NIGHT_VISION)?.endsWithin(20 * 11) != false) {
+                context.player.addEffect(MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 15, 0, true, false))
+            }
             context.state.nightvision = true
         } else if (context.state.nightvision) {
             context.player.removeEffect(MobEffects.NIGHT_VISION)
@@ -88,12 +89,10 @@ internal object Gravity : ModuleEffect {
 }
 
 internal object Stepassist : ModuleEffect {
-    val MODIFIER = Foundation.id("suit_stepassist")
+    val MODIFIER = AttributeModifier(Foundation.id("suit_stepassist"), 0.5, AttributeModifier.Operation.ADD_VALUE)
     override val cost = 4
     override fun tick(context: ModuleTick, active: Boolean) {
-        if (active && context.input.forward) context.player.getAttribute(Attributes.STEP_HEIGHT)?.addOrUpdateTransientModifier(
-            AttributeModifier(MODIFIER, 0.5, AttributeModifier.Operation.ADD_VALUE),
-        )
+        if (active && context.input.forward) context.state.stepAssist = true
     }
 }
 
@@ -118,7 +117,7 @@ internal object ProtectionModule : ModuleEffect {
 
 internal object Jetpack : ModuleEffect {
     override fun tick(context: ModuleTick, active: Boolean) {
-        tickFlight(context.player, context.stack, active && context.input.jump)
+        if (tickFlight(context.player, context.stack, active && context.input.jump)) context.state.flight = true
     }
 }
 
@@ -135,13 +134,17 @@ internal fun tickFlight(player: Player, stack: ItemStack, thrust: Boolean): Bool
     val power = ((limit - player.y) / 25.0).coerceIn(0.0, 1.0)
     if (power <= 0) return false
     if (!player.onGround() && !consume(stack, 1)) return false
-    player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT)?.addOrUpdateTransientModifier(
-        AttributeModifier(FLIGHT_PERMISSION, 1.0, AttributeModifier.Operation.ADD_VALUE),
-    )
     player.deltaMovement = player.deltaMovement.with(Direction.Axis.Y, minOf(player.deltaMovement.y + power * 0.15f, 0.6000000238418579))
     player.fallDistance = 0f
     player.hurtMarked = true
     return true
 }
 
-internal val FLIGHT_PERMISSION = Foundation.id("jetpack_flight")
+/** Thrusting grants flight permission so the server accepts the climb; the caller applies it with [toggle]. */
+internal val FLIGHT_PERMISSION = AttributeModifier(Foundation.id("jetpack_flight"), 1.0, AttributeModifier.Operation.ADD_VALUE)
+
+/** Adds or removes a constant modifier only when its presence changes, since each change resyncs the attribute. */
+internal fun AttributeInstance.toggle(modifier: AttributeModifier, on: Boolean) {
+    if (hasModifier(modifier.id()) == on) return
+    if (on) addTransientModifier(modifier) else removeModifier(modifier.id())
+}

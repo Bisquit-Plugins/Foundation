@@ -25,7 +25,7 @@ object Stations : Feature {
         Journeys.stations = ServerStations
         NeoForge.EVENT_BUS.addListener(StationCommands::register)
         NeoForge.EVENT_BUS.addListener(StationBounds::onPlayerTick)
-        NeoForge.EVENT_BUS.addListener(StationBounds::onLevelTick)
+        NeoForge.EVENT_BUS.addListener(StationBounds::onEntityTick)
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerChangedDimensionEvent ->
             StationBounds.forget(event)
             val player = event.entity as? ServerPlayer
