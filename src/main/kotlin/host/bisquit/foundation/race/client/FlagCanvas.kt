@@ -16,15 +16,18 @@ internal enum class FlagTool(val iconY: Int, val key: String) {
 }
 
 /** Pixel operations are independent of screen scale; selections clip the circular brush and eraser. */
-internal class FlagEditor(design: FlagDesign) {
-    val pixels = design.colors.toMutableList()
+internal class FlagEditor(initial: FlagDesign) {
+    private val pixels = initial.colors.toMutableList()
     var tool = FlagTool.BRUSH
     var color = RaceColor(0.0, 0.0, 0.0)
     var brush = 0.0
     var eraser = 0.0
     var grid = false
     var selection: Pair<IntRange, IntRange>? = null
-    val design get() = FlagDesign(RaceTeam.FLAG_WIDTH, RaceTeam.FLAG_HEIGHT, pixels.toList())
+    private var snapshot: FlagDesign? = initial
+    val design get() = snapshot ?: FlagDesign(RaceTeam.FLAG_WIDTH, RaceTeam.FLAG_HEIGHT, pixels.toList()).also { snapshot = it }
+
+    fun pixel(x: Int, y: Int) = pixels[y * RaceTeam.FLAG_WIDTH + x]
 
     fun paint(x: Int, y: Int): Boolean {
         if (tool != FlagTool.BRUSH && tool != FlagTool.ERASER) return false
@@ -38,6 +41,7 @@ internal class FlagEditor(design: FlagDesign) {
             val index = py * RaceTeam.FLAG_WIDTH + px
             if (pixels[index] != rgb) { pixels[index] = rgb; changed = true }
         }
+        if (changed) snapshot = null
         return changed
     }
 }
@@ -76,7 +80,7 @@ internal class FlagCanvas(
 
     private fun apply(px: Int, py: Int) {
         if (editor.tool == FlagTool.EYEDROPPER) {
-            val rgb = editor.pixels[py * RaceTeam.FLAG_WIDTH + px]
+            val rgb = editor.pixel(px, py)
             editor.color = RaceColor((rgb shr 16 and 255) / 255.0, (rgb shr 8 and 255) / 255.0, (rgb and 255) / 255.0)
             picked(editor.color)
         } else if (editor.paint(px, py)) changed()

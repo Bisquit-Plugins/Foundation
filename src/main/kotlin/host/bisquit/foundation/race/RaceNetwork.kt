@@ -166,8 +166,11 @@ internal object RaceNetwork {
                     val now = player.server.overworld().gameTime
                     if (player.persistentData.contains(key) && now - player.persistentData.getLong(key) < 20) return@playToServer
                     player.persistentData.putLong(key, now)
-                    SpaceRaces.sync(player.server, only = player)
-                    SpaceRaces.status(player, payload.open)
+                    if (payload.open == RaceStatusPayload.NONE) SpaceRaces.refresh(player)
+                    else {
+                        SpaceRaces.sync(player)
+                        SpaceRaces.status(player, payload.open)
+                    }
                 }
             }
         }
@@ -188,10 +191,10 @@ internal object RaceNetwork {
         val now = player.server.overworld().gameTime
         if (player.persistentData.contains(key) && now - player.persistentData.getLong(key) < 20) return
         player.persistentData.putLong(key, now)
-        val previous = SpaceRaces.data(player.serverLevel()).all
+        val change = SpaceRaces.Change(player.server)
         if (action()) {
             SpaceRaces.arrival(player)
-            SpaceRaces.sync(player.server, previous)
+            change.publish()
         }
     }
 }
