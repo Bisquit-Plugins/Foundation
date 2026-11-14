@@ -20,7 +20,7 @@ class IceSpike(type: EntityType<out IceSpike>, level: Level) : ThrowableProjecti
         super.tick()
         if (level().isClientSide && tickCount > 2) {
             repeat(minOf(20, tickCount)) {
-                level().addParticle(ParticleTypes.ITEM_SNOWBALL, true, x, y, z,
+                level().addParticle(ParticleTypes.ITEM_SNOWBALL, x, y, z,
                     random.nextGaussian() * 0.0025 * tickCount,
                     random.nextDouble() * 0.025 * minOf(25, tickCount),
                     random.nextGaussian() * 0.0025 * tickCount)

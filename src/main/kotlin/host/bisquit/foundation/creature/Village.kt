@@ -43,9 +43,26 @@ internal class Village private constructor(val doors: List<VillageDoor>) {
         fun around(level: Level, pos: BlockPos, known: Village?): Village? {
             val kept = known?.doors.orEmpty().mapNotNull { if (level.isLoaded(it.pos)) door(level, it.pos) else null }
             val found = if (!level.hasChunksAt(pos.x - 16, pos.z - 16, pos.x + 15, pos.z + 15)) emptyList()
-                else BlockPos.betweenClosed(pos.offset(-16, -4, -16), pos.offset(15, 3, 15)).mapNotNull { door(level, it) }
+                else scan(level, pos.offset(-16, -4, -16), pos.offset(15, 3, 15))
             val doors = (kept + found).distinct()
             return if (doors.isEmpty()) null else Village(doors).takeIf { it.near(pos, 32) }
+        }
+
+        /** Doors between [from] and [to], skipping chunk sections whose palette holds no wooden door. */
+        private fun scan(level: Level, from: BlockPos, to: BlockPos): List<VillageDoor> {
+            val doors = mutableListOf<VillageDoor>()
+            for (chunkX in (from.x shr 4)..(to.x shr 4)) for (chunkZ in (from.z shr 4)..(to.z shr 4)) {
+                val chunk = level.getChunk(chunkX, chunkZ)
+                for (sectionY in (from.y shr 4)..(to.y shr 4)) {
+                    val section = chunk.sections.getOrNull(level.getSectionIndexFromSectionY(sectionY)) ?: continue
+                    if (section.hasOnlyAir() || !section.maybeHas { it.`is`(BlockTags.WOODEN_DOORS) }) continue
+                    BlockPos.betweenClosed(
+                        maxOf(from.x, chunkX shl 4), maxOf(from.y, sectionY shl 4), maxOf(from.z, chunkZ shl 4),
+                        minOf(to.x, (chunkX shl 4) + 15), minOf(to.y, (sectionY shl 4) + 15), minOf(to.z, (chunkZ shl 4) + 15),
+                    ).mapNotNullTo(doors) { door(level, it) }
+                }
+            }
+            return doors
         }
 
         private fun door(level: Level, pos: BlockPos): VillageDoor? {

@@ -44,6 +44,7 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
     var shouldEvade = false
         private set
     private var rangedCooldown = 0
+    private var repath = 0
     private val children = mutableListOf<UUID>()
     private val childPositions = mutableMapOf<UUID, BlockPos>()
     private val defeatedChildren = mutableSetOf<UUID>()
@@ -88,7 +89,10 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
         val dy = room.maxY - y
         val speed = getAttributeValue(Attributes.MOVEMENT_SPEED)
         deltaMovement = Vec3((dx / 2).coerceIn(-speed, speed), deltaMovement.y, (dz / 2).coerceIn(-speed, speed))
-        navigation.moveTo(room.center.x, y, room.center.z, speed)
+        if (--repath <= 0) {
+            navigation.moveTo(room.center.x, y, room.center.z, speed)
+            repath = 10
+        }
         if (abs(dx) < 0.1 && abs(dz) < 0.1) {
             deltaMovement = Vec3(deltaMovement.x, dy.coerceAtMost(0.2), deltaMovement.z)
             if (abs(dy) - bbHeight < 1.1 && abs(y - yo) < 0.05) {

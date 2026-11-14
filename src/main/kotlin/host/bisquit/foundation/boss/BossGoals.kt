@@ -8,17 +8,24 @@ import java.util.EnumSet
 internal class BossRangedGoal<T>(private val boss: T, private val radius: Float) : Goal()
     where T : Boss, T : RangedAttackMob {
     private var cooldown = -1
+    private var repath = 0
 
     init { flags = EnumSet.of(Flag.MOVE, Flag.LOOK) }
 
     override fun canUse() = boss.target?.isAlive == true
     override fun canContinueToUse() = canUse() || !boss.navigation.isDone
     override fun requiresUpdateEveryTick() = true
-    override fun stop() { cooldown = -1 }
+    override fun stop() {
+        cooldown = -1
+        repath = 0
+    }
 
     override fun tick() {
         val target = boss.target ?: return
-        boss.navigation.moveTo(target, 1.0)
+        if (--repath <= 0) {
+            boss.navigation.moveTo(target, 1.0)
+            repath = 4 + boss.random.nextInt(7)
+        }
         boss.lookControl.setLookAt(target, 30f, 30f)
         cooldown--
         if (cooldown == 0) {

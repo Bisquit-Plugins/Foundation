@@ -35,7 +35,7 @@ class GhastBoss(type: EntityType<out GhastBoss>, level: Level) :
         goalSelector.addGoal(2, RandomFlightGoal())
         goalSelector.addGoal(2, LookGoal())
         goalSelector.addGoal(3, FireballGoal())
-        targetSelector.addGoal(1, NearestAttackableTargetGoal(this, Player::class.java, 0, true, false, null))
+        targetSelector.addGoal(1, NearestAttackableTargetGoal(this, Player::class.java, 10, true, false, null))
     }
 
     override fun hurt(source: DamageSource, amount: Float): Boolean {

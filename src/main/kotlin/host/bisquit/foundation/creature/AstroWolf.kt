@@ -40,9 +40,10 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
 
     private fun syncGear() {
         if (level().isClientSide) return
-        entityData.set(MASK, gear.getItem(0).copy())
-        entityData.set(SUIT, gear.getItem(1).copy())
-        entityData.set(TANK, gear.getItem(2).copy())
+        listOf(MASK, SUIT, TANK).forEachIndexed { slot, key ->
+            val stack = gear.getItem(slot)
+            if (!ItemStack.matches(stack, entityData.get(key))) entityData.set(key, stack.copy())
+        }
     }
 
     override fun tick() {
