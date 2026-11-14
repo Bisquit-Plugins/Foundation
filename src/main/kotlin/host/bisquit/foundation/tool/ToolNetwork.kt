@@ -47,7 +47,14 @@ internal data class DungeonTargetPayload(val dimension: ResourceLocation, val ta
     }
 }
 
-internal data class FootprintsPayload(val dimension: ResourceLocation, val chunk: Long, val prints: List<Footprint>) : CustomPacketPayload {
+/** Prints to append to a chunk (or to replace its list when [replace]), and grounds whose prints were removed. */
+internal data class FootprintsPayload(
+    val dimension: ResourceLocation,
+    val chunk: Long,
+    val prints: List<Footprint>,
+    val removed: List<BlockPos> = emptyList(),
+    val replace: Boolean = false,
+) : CustomPacketPayload {
     override fun type() = TYPE
     companion object {
         val TYPE = CustomPacketPayload.Type<FootprintsPayload>(Foundation.id("footprints"))
@@ -55,15 +62,20 @@ internal data class FootprintsPayload(val dimension: ResourceLocation, val chunk
             override fun decode(buffer: RegistryFriendlyByteBuf): FootprintsPayload {
                 val dimension = buffer.readResourceLocation()
                 val chunk = buffer.readLong()
+                val replace = buffer.readBoolean()
                 val count = buffer.readVarInt()
                 require(count in 0..65536)
-                return FootprintsPayload(dimension, chunk, List(count) {
+                val prints = List(count) {
                     Footprint(Vec3(buffer.readDouble(), buffer.readDouble(), buffer.readDouble()), buffer.readFloat(), buffer.readLong(), buffer.readBlockPos())
-                })
+                }
+                val removedCount = buffer.readVarInt()
+                require(removedCount in 0..65536)
+                return FootprintsPayload(dimension, chunk, prints, List(removedCount) { buffer.readBlockPos() }, replace)
             }
             override fun encode(buffer: RegistryFriendlyByteBuf, value: FootprintsPayload) {
                 buffer.writeResourceLocation(value.dimension)
                 buffer.writeLong(value.chunk)
+                buffer.writeBoolean(value.replace)
                 buffer.writeVarInt(value.prints.size)
                 value.prints.forEach {
                     buffer.writeDouble(it.position.x)
@@ -73,6 +85,8 @@ internal data class FootprintsPayload(val dimension: ResourceLocation, val chunk
                     buffer.writeLong(it.created)
                     buffer.writeBlockPos(it.ground)
                 }
+                buffer.writeVarInt(value.removed.size)
+                value.removed.forEach(buffer::writeBlockPos)
             }
         }
     }

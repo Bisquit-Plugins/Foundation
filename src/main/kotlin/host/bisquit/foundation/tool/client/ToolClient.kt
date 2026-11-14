@@ -9,7 +9,6 @@ import host.bisquit.foundation.player.client.gearOf
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.tool.ChecklistPayload
 import host.bisquit.foundation.tool.DungeonTargetPayload
-import host.bisquit.foundation.tool.Footprint
 import host.bisquit.foundation.tool.FootprintsPayload
 import host.bisquit.foundation.tool.SensorGlassesItem
 import host.bisquit.foundation.tool.ToolFeature
@@ -41,6 +40,7 @@ import net.neoforged.neoforge.client.event.sound.PlaySoundEvent
 import net.neoforged.neoforge.client.settings.KeyConflictContext
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
+import net.neoforged.neoforge.event.level.ChunkEvent
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -54,7 +54,7 @@ internal object ToolClient {
     private var compassVelocity = 0.0
     internal val finderFrame get() = ((compassAngle / (Math.PI * 2) + 1.5) * 32).toInt().mod(32)
     private var tick = 0
-    internal val prints = mutableMapOf<Long, List<Footprint>>()
+    internal val prints = HashMap<Long, ChunkPrints>()
     private var dimension: ResourceLocation? = null
     private val sensorKey = KeyMapping(
         "key.foundation.sensor_toggle", KeyConflictContext.IN_GAME,
@@ -76,6 +76,7 @@ internal object ToolClient {
         NeoForge.EVENT_BUS.addListener(::onTick)
         NeoForge.EVENT_BUS.addListener(::renderFootprints)
         NeoForge.EVENT_BUS.addListener { _: ClientPlayerNetworkEvent.LoggingOut -> clear() }
+        NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload -> if (event.level.isClientSide) prints.remove(event.chunk.pos.toLong()) }
         NeoForge.EVENT_BUS.addListener { event: ScreenEvent.Opening ->
             if (ToolClientConfig.newMenu.get() && event.newScreen is TitleScreen && event.newScreen !is GalaxyMainMenu) event.newScreen = GalaxyMainMenu()
         }
@@ -109,7 +110,7 @@ internal object ToolClient {
             prints.clear()
             dimension = payload.dimension
         }
-        if (payload.prints.isEmpty()) prints.remove(payload.chunk) else prints[payload.chunk] = payload.prints
+        prints.getOrPut(payload.chunk) { ChunkPrints(payload.chunk) }.apply(payload)
     }
 
     private fun selectMusic(event: SelectMusicEvent) {
@@ -144,7 +145,7 @@ internal object ToolClient {
         while (sensorKey.consumeClick()) advancedSensor = !advancedSensor
         if (minecraft.isPaused) return
         tick++
-        prints.entries.removeIf { (_, values) -> values.all { it.expired(level.gameTime) } }
+        if (tick % 20 == 0) prints.values.removeIf { it.expire(level.gameTime); it.prints.isEmpty() }
         if (tick % 20 == 0) {
             ores.clear()
             if (player.getItemBySlot(EquipmentSlot.HEAD).item is SensorGlassesItem) {

@@ -63,7 +63,7 @@ internal object Footprints {
         levels.getOrPut(level, ::mutableMapOf).getOrPut(chunk.toLong(), ::mutableListOf).add(print)
         step.right = !step.right
         step.distance = 0.0
-        sync(level, chunk)
+        send(level, chunk, FootprintsPayload(level.dimension().location(), chunk.toLong(), listOf(print)))
     }
 
     private fun fitToSurface(level: ServerLevel, start: Vec3, rotation: Float, playerGround: BlockPos): Vec3 {
@@ -84,15 +84,20 @@ internal object Footprints {
             position.z.coerceIn(floor(position.z) + halfDepth, floor(position.z) + 1 - halfDepth))
     }
 
-    private fun isSurface(level: ServerLevel, pos: BlockPos) = level.getBlockState(pos).`is`(BuiltInRegistries.BLOCK.get(Foundation.id("moon_turf")))
+    private val turf by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("moon_turf")) }
+    private fun isSurface(level: ServerLevel, pos: BlockPos) = level.getBlockState(pos).`is`(turf)
 
     fun expire(level: ServerLevel, time: Long = level.gameTime) {
         val chunks = levels[level] ?: return
         val iterator = chunks.iterator()
         while (iterator.hasNext()) {
             val (key, prints) = iterator.next()
-            val changed = prints.removeAll { it.expired(time) || level.hasChunkAt(it.ground) && !isSurface(level, it.ground) }
-            if (changed) sync(level, ChunkPos(key))
+            prints.removeAll { it.expired(time) }
+            val lost = prints.filter { level.hasChunkAt(it.ground) && !isSurface(level, it.ground) }
+            if (lost.isNotEmpty()) {
+                prints.removeAll(lost)
+                removed(level, ChunkPos(key), lost.map { it.ground }.distinct())
+            }
             if (prints.isEmpty()) iterator.remove()
         }
     }
@@ -102,22 +107,23 @@ internal object Footprints {
         if (level.gameTime % 100L == 0L) expire(level)
     }
 
+    /** Sends a chunk's prints once when a player starts watching it; the client drops them on its own chunk unload. */
     fun onChunkSent(event: ChunkWatchEvent.Sent) {
-        PacketDistributor.sendToPlayer(event.player, snapshot(event.level, event.pos))
-    }
-
-    fun onChunkUnwatched(event: ChunkWatchEvent.UnWatch) {
-        PacketDistributor.sendToPlayer(event.player, FootprintsPayload(event.level.dimension().location(), event.pos.toLong(), emptyList()))
+        val prints = levels[event.level]?.get(event.pos.toLong())?.takeIf { it.isNotEmpty() } ?: return
+        PacketDistributor.sendToPlayer(event.player, FootprintsPayload(event.level.dimension().location(), event.pos.toLong(), prints.toList(), replace = true))
     }
 
     fun onBlockChanged(event: BlockEvent.NeighborNotifyEvent) {
         val level = event.level as? ServerLevel ?: return
-        if (isSurface(level, event.pos)) return
+        val chunks = levels[level] ?: return
         val chunk = ChunkPos(event.pos)
-        val prints = levels[level]?.get(chunk.toLong()) ?: return
-        if (prints.removeAll { it.ground == event.pos }) sync(level, chunk)
+        val prints = chunks[chunk.toLong()] ?: return
+        if (event.state.`is`(turf)) return
+        if (prints.removeAll { it.ground == event.pos }) removed(level, chunk, listOf(event.pos.immutable()))
     }
 
-    private fun snapshot(level: ServerLevel, chunk: ChunkPos) = FootprintsPayload(level.dimension().location(), chunk.toLong(), inChunk(level, chunk))
-    private fun sync(level: ServerLevel, chunk: ChunkPos) = PacketDistributor.sendToPlayersTrackingChunk(level, chunk, snapshot(level, chunk))
+    private fun removed(level: ServerLevel, chunk: ChunkPos, grounds: List<BlockPos>) =
+        send(level, chunk, FootprintsPayload(level.dimension().location(), chunk.toLong(), emptyList(), grounds))
+
+    private fun send(level: ServerLevel, chunk: ChunkPos, payload: FootprintsPayload) = PacketDistributor.sendToPlayersTrackingChunk(level, chunk, payload)
 }
