@@ -31,9 +31,7 @@ internal object TitaniumAxeTier : Tier {
 
 internal class TitaniumArmor(material: Holder<ArmorMaterial>, type: Type, properties: Properties) : ArmorItem(material, type, properties) {
     override fun getArmorTexture(stack: ItemStack, entity: Entity, slot: EquipmentSlot, layer: ArmorMaterial.Layer, innerModel: Boolean) =
-        Foundation.id("textures/model/armor/titanium_${when (slot) {
-            EquipmentSlot.HEAD -> 1
-            EquipmentSlot.LEGS -> 3
-            else -> 2
-        }}.png")
+        TEXTURES[when (slot) { EquipmentSlot.HEAD -> 0; EquipmentSlot.LEGS -> 2; else -> 1 }]
+
+    private companion object { val TEXTURES = (1..3).map { Foundation.id("textures/model/armor/titanium_$it.png") } }
 }

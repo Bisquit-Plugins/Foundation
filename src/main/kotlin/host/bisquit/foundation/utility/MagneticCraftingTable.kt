@@ -22,6 +22,8 @@ import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.item.crafting.CraftingInput
+import net.minecraft.world.item.crafting.CraftingRecipe
+import net.minecraft.world.item.crafting.RecipeHolder
 import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
@@ -80,25 +82,35 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
     private var consuming = false
     private val viewers = mutableSetOf<MagneticCraftingMenu>()
 
+    /** A recipe lookup, hit or miss, valid until its stacks change or the recipe set is replaced. */
+    private class Match(val recipes: Collection<*>, val recipe: RecipeHolder<CraftingRecipe>?, val result: ItemStack)
+    private var current: Match? = null
+    private var remembered: Match? = null
+
     init {
         grid.addListener {
+            current = null
             setChanged()
             if (!consuming) viewers.toList().forEach(MagneticCraftingMenu::updateResult)
         }
     }
 
     private fun input(stacks: List<ItemStack> = (0 until 9).map(grid::getItem)) = CraftingInput.ofPositioned(3, 3, stacks)
-    private fun recipe() = level?.let { it.recipeManager.getRecipeFor(RecipeType.CRAFTING, input().input(), it).orElse(null) }
-    fun result(): ItemStack = level?.let { recipe()?.value()?.assemble(input().input(), it.registryAccess()) } ?: ItemStack.EMPTY
-    fun rememberedResult(): ItemStack {
-        val level = level ?: return ItemStack.EMPTY
-        val input = input(memory).input()
-        return level.recipeManager.getRecipeFor(RecipeType.CRAFTING, input, level).map { it.value().assemble(input,
-            level.registryAccess()) }.orElse(ItemStack.EMPTY)
+    private fun match(cached: Match?, stacks: List<ItemStack>): Match? {
+        val level = level ?: return null
+        val recipes = level.recipeManager.recipes
+        if (cached?.recipes === recipes) return cached
+        val input = input(stacks).input()
+        val recipe = level.recipeManager.getRecipeFor(RecipeType.CRAFTING, input, level).orElse(null)
+        return Match(recipes, recipe, recipe?.value()?.assemble(input, level.registryAccess()) ?: ItemStack.EMPTY)
     }
+    private fun currentMatch() = match(current, (0 until 9).map(grid::getItem)).also { current = it }
+    private val currentResult get() = currentMatch()?.result ?: ItemStack.EMPTY
+    fun result(): ItemStack = currentResult.copy()
+    fun rememberedResult(): ItemStack = match(remembered, memory).also { remembered = it }?.result ?: ItemStack.EMPTY
 
     private fun matchesMemory() = memory.any { !it.isEmpty } && memory.indices.all { ItemStack.isSameItemSameComponents(memory[it], grid.getItem(it)) }
-    private fun overridden() = !result().isEmpty && memory.indices.any { !grid.getItem(it).isEmpty && !ItemStack.isSameItemSameComponents(memory[it],
+    private fun overridden() = !currentResult.isEmpty && memory.indices.any { !grid.getItem(it).isEmpty && !ItemStack.isSameItemSameComponents(memory[it],
         grid.getItem(it)) }
 
     fun transferTargets(stack: ItemStack) = if (overridden() && (0 until 9).any { ItemStack.isSameItemSameComponents(grid.getItem(it), stack) })
@@ -114,12 +126,13 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
 
     fun consume(player: Player? = null): Boolean {
         val level = level ?: return false
-        val recipe = recipe() ?: return false
+        val recipe = currentMatch()?.recipe ?: return false
         val positioned = input()
         val input = positioned.input()
         val output = recipe.value().assemble(input, level.registryAccess())
         if (output.isEmpty) return false
         for (slot in memory.indices) memory[slot] = grid.getItem(slot).copyWithCount(1)
+        remembered = null
         val remainders = recipe.value().getRemainingItems(input)
         consuming = true
         try {
@@ -152,7 +165,7 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
     val automation: IItemHandler = object : IItemHandler {
         override fun getSlots() = 10
         override fun getSlotLimit(slot: Int) = 64
-        override fun getStackInSlot(slot: Int): ItemStack = if (slot < 9) grid.getItem(slot) else if (!buffer.isEmpty) buffer else result()
+        override fun getStackInSlot(slot: Int): ItemStack = if (slot < 9) grid.getItem(slot) else if (!buffer.isEmpty) buffer else currentResult
         override fun isItemValid(slot: Int, stack: ItemStack) = accepts(slot, stack)
         override fun insertItem(slot: Int, stack: ItemStack, simulate: Boolean): ItemStack {
             if (!accepts(slot, stack)) return stack
@@ -201,6 +214,7 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
         ContainerHelper.loadAllItems(tag, items, registries)
         consuming = true
         try { for (i in 0 until 9) { grid.setItem(i, items[i]); memory[i] = items[i + 9] } } finally { consuming = false }
+        remembered = null
         buffer = ItemStack.parseOptional(registries, tag.getCompound("Buffer"))
     }
 }

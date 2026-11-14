@@ -7,6 +7,7 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.BlockGetter
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
@@ -23,12 +24,17 @@ import kotlin.math.sign
 class HydraulicPlatformBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.PLATFORM) {
     init { registerDefaultState(stateDefinition.any().setValue(CORNER, PlatformCorner.NONE)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(CORNER) }
-    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(0.0, 6.0, 0.0, 16.0, 14.0, 16.0)
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = SHAPE
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) =
-        if ((context as? EntityCollisionContext)?.entity.let { it is Player && PlatformBlockEntity.riding(it) }) Shapes.empty()
-        else getShape(state, level, pos, context)
+        if ((context as? EntityCollisionContext)?.entity.let { it is Player && PlatformBlockEntity.riding(it) }) Shapes.empty() else SHAPE
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, from: BlockPos, moving: Boolean) {
+        (level.getBlockEntity(pos) as? PlatformBlockEntity)?.revalidate()
+    }
 
-    companion object { val CORNER: EnumProperty<PlatformCorner> = EnumProperty.create("corner", PlatformCorner::class.java) }
+    companion object {
+        val CORNER: EnumProperty<PlatformCorner> = EnumProperty.create("corner", PlatformCorner::class.java)
+        private val SHAPE = box(0.0, 6.0, 0.0, 16.0, 14.0, 16.0)
+    }
 }
 
 /** The northwest corner owns movement; the other three corners retain their own block entities. */
@@ -44,18 +50,26 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
     private var rider: Player? = null
     private var destination: BlockPos? = null
     private var velocity = 0.0
+    private var ticks = 0
+    private var validate = true
 
     val corner get() = blockState.getValue(HydraulicPlatformBlock.CORNER)
     private fun origin() = worldPosition.offset(if (corner == PlatformCorner.NE || corner == PlatformCorner.SE) -1 else 0, 0,
         if (corner == PlatformCorner.SW || corner == PlatformCorner.SE) -1 else 0)
 
+    /** Formation and integrity are checked after loading and neighbour changes; the northwest corner also rechecks once a second. */
+    fun revalidate() { validate = true }
+
     override fun tick() {
         val level = level ?: return
         if (level.isClientSide) return
-        if (corner == PlatformCorner.NONE) form()
-        else if (!intact(origin())) {
-            reset()
-            return
+        if (validate || corner == PlatformCorner.NW && ++ticks % 20 == 0) {
+            validate = false
+            if (corner == PlatformCorner.NONE) form()
+            else if (!intact(origin())) {
+                reset()
+                return
+            }
         }
         if (corner != PlatformCorner.NW) return
         if (errorTicks > 0) { errorTicks--; if (errorTicks == 0) sync() }

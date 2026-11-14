@@ -27,6 +27,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.resources.model.BlockModelRotation
 import net.minecraft.client.resources.model.ModelResourceLocation
 import net.minecraft.core.Direction
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.RandomSource
 import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.phys.AABB
@@ -40,8 +41,8 @@ internal object UtilityObj {
     private val models = mutableMapOf<String, List<BakedQuad>>()
     fun clear() = models.clear()
 
-    fun draw(name: String, texture: String, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
-        val consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id(texture)))
+    fun draw(name: String, texture: ResourceLocation, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
+        val consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture))
         for (quad in models.getOrPut(name) { bake(name) }) consumer.putBulkData(pose.last(), quad, 1f, 1f, 1f, 1f, light, overlay)
     }
 
@@ -74,11 +75,15 @@ internal class ArcLampRenderer : BlockEntityRenderer<ArcLampBlockEntity> {
         pose.mulPose(Axis.YP.rotationDegrees(when (facing) { 1 -> 180f; 2 -> 90f; 3 -> 270f; else -> 0f }))
         pose.mulPose(Axis.XN.rotationDegrees(45f))
         pose.scale(0.048f, 0.048f, 0.048f)
-        UtilityObj.draw("arclamp_metal", "textures/misc/underoil.png", pose, buffers, light, overlay)
+        UtilityObj.draw("arclamp_metal", METAL, pose, buffers, light, overlay)
         val color = if (entity.enabled) -1 else 0xFF1A1A1A.toInt()
-        quad(pose, buffers, listOf(floatArrayOf(-3.4331f, 2.3703f, 3.4331f), floatArrayOf(3.4331f, 2.3703f, 3.4331f),
-            floatArrayOf(3.4331f, 2.3703f, -3.4331f), floatArrayOf(-3.4331f, 2.3703f, -3.4331f)), color, overlay)
+        quad(pose, buffers, LENS, color, overlay)
         pose.popPose()
+    }
+
+    private companion object {
+        val METAL = Foundation.id("textures/misc/underoil.png")
+        val LENS = floatArrayOf(-3.4331f, 2.3703f, 3.4331f, 3.4331f, 2.3703f, 3.4331f, 3.4331f, 2.3703f, -3.4331f, -3.4331f, 2.3703f, -3.4331f)
     }
 }
 
@@ -98,7 +103,7 @@ internal class EmergencyPostRenderer : BlockEntityRenderer<EmergencyPostBlockEnt
             pose.pushPose()
             pose.scale(0.5f, 0.5f, 0.5f)
             pack.y = height * 2
-            pack.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/model/parachute/red.png"))), light, overlay)
+            pack.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(PARACHUTE)), light, overlay)
             pose.popPose()
             pose.pushPose()
             pose.mulPose(Axis.XP.rotationDegrees(180f))
@@ -106,22 +111,22 @@ internal class EmergencyPostRenderer : BlockEntityRenderer<EmergencyPostBlockEnt
             pose.pushPose()
             pose.scale(1 / 3f, 1 / 3f, 1 / 3f)
             mask.y = -height * 3
-            mask.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/model/oxygen.png"))), light, overlay)
+            mask.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(OXYGEN)), light, overlay)
             pose.popPose()
             pose.translate(0.1, 0.11, 0.3)
             for (i in 0..1) {
                 pose.pushPose()
                 pose.scale(1 / 3f, 1 / 3f, 1 / 3f)
                 tank.y = -height * 3
-                tank.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/model/player.png"))), light, overlay)
+                tank.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(PLAYER)), light, overlay)
                 pose.popPose()
                 pose.translate(-0.2, 0.0, 0.0)
             }
             pose.popPose()
         }
         plinth.y = height
-        plinth.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/block/emergency_box.png"))), light, overlay)
-        val flaps = buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/block/emergency_box_flap.png")))
+        plinth.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(BOX)), light, overlay)
+        val flaps = buffers.getBuffer(RenderType.entityCutoutNoCull(FLAP))
         for (i in 0..3) {
             flap.xRot = Math.toRadians(angles[i].toDouble()).toFloat()
             flap.render(pose, flaps, light, overlay)
@@ -129,7 +134,7 @@ internal class EmergencyPostRenderer : BlockEntityRenderer<EmergencyPostBlockEnt
         }
         pose.mulPose(Axis.YP.rotationDegrees(-90f))
         pose.mulPose(Axis.XP.rotationDegrees(180f))
-        for (i in listOf(1, 0, 3, 2)) {
+        for (i in FLAP_ORDER) {
             flap.xRot = Math.toRadians(angles[i].toDouble()).toFloat()
             flap.render(pose, flaps, light, overlay)
             pose.mulPose(Axis.YP.rotationDegrees(90f))
@@ -137,6 +142,15 @@ internal class EmergencyPostRenderer : BlockEntityRenderer<EmergencyPostBlockEnt
         pose.popPose()
     }
     override fun getRenderBoundingBox(entity: EmergencyPostBlockEntity) = AABB(entity.blockPos).inflate(1.0)
+
+    private companion object {
+        val PARACHUTE = Foundation.id("textures/model/parachute/red.png")
+        val OXYGEN = Foundation.id("textures/model/oxygen.png")
+        val PLAYER = Foundation.id("textures/model/player.png")
+        val BOX = Foundation.id("textures/block/emergency_box.png")
+        val FLAP = Foundation.id("textures/block/emergency_box_flap.png")
+        val FLAP_ORDER = intArrayOf(1, 0, 3, 2)
+    }
 }
 
 internal class PlatformRenderer : BlockEntityRenderer<PlatformBlockEntity> {
@@ -148,28 +162,39 @@ internal class PlatformRenderer : BlockEntityRenderer<PlatformBlockEntity> {
         pose.pushPose()
         val scale = 16 * 1.125f / 44
         pose.scale(scale, scale, scale)
-        platform.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/model/platform_moving.png"))), light, overlay)
+        platform.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), light, overlay)
         pose.popPose()
         pose.translate(0.0, -0.79, 0.0)
         if (entity.lit || entity.moving) {
             val color = if (entity.errorTicks > 0) 0xFFFF7373.toInt() else 0xFF7DFF7D.toInt()
             for (i in 0..3) {
-                quad(pose, buffers, listOf(floatArrayOf(-0.58f, 0.9376f, 0.72f), floatArrayOf(0.58f, 0.9376f, 0.72f),
-                    floatArrayOf(0.58f, 0.9376f, 0.7f), floatArrayOf(-0.58f, 0.9376f, 0.7f)), color, overlay)
+                quad(pose, buffers, EDGE, color, overlay)
                 pose.mulPose(Axis.YP.rotationDegrees(90f))
             }
         }
         if (entity.moving) for (i in 0..3) {
-            for ((a, b) in listOf(0.552f to 0.578f, 0.482f to 0.504666f)) {
-                quad(pose, buffers, listOf(floatArrayOf(-0.563f, a + 0.26f, 0.523f), floatArrayOf(-0.563f, b + 0.26f, 0.523f),
-                    floatArrayOf(-0.563f, b + 0.26f, -0.523f), floatArrayOf(-0.563f, a + 0.26f, -0.523f)), 0xFFFFD641.toInt(), overlay)
-            }
+            for (stripe in STRIPES) quad(pose, buffers, stripe, 0xFFFFD641.toInt(), overlay)
             pose.mulPose(Axis.YP.rotationDegrees(90f))
         }
         pose.popPose()
     }
-    override fun getRenderBoundingBox(entity: PlatformBlockEntity) = AABB(entity.blockPos).inflate(1.0, 18.0, 1.0)
-    override fun shouldRenderOffScreen(entity: PlatformBlockEntity) = true
+
+    /** Only the northwest corner draws: the two-by-two platform at its current height. */
+    override fun getRenderBoundingBox(entity: PlatformBlockEntity): AABB {
+        val pos = entity.blockPos
+        if (entity.corner != PlatformCorner.NW) return AABB(pos)
+        val y = pos.y + entity.movingY.toDouble()
+        return AABB(pos.x.toDouble(), y, pos.z.toDouble(), pos.x + 2.0, y + 1.0, pos.z + 2.0)
+    }
+    override fun shouldRenderOffScreen(entity: PlatformBlockEntity) = entity.corner == PlatformCorner.NW
+
+    private companion object {
+        val TEXTURE = Foundation.id("textures/model/platform_moving.png")
+        val EDGE = floatArrayOf(-0.58f, 0.9376f, 0.72f, 0.58f, 0.9376f, 0.72f, 0.58f, 0.9376f, 0.7f, -0.58f, 0.9376f, 0.7f)
+        val STRIPES = listOf(0.552f to 0.578f, 0.482f to 0.504666f).map { (a, b) ->
+            floatArrayOf(-0.563f, a + 0.26f, 0.523f, -0.563f, b + 0.26f, 0.523f, -0.563f, b + 0.26f, -0.523f, -0.563f, a + 0.26f, -0.523f)
+        }
+    }
 }
 
 /** The upper two legacy model sections are drawn by the main block; their collision parts stay invisible. */
@@ -204,12 +229,15 @@ private fun part(width: Int, height: Int, cubes: CubeListBuilder, pose: PartPose
     return LayerDefinition.create(mesh, width, height).bakeRoot().getChild("part")
 }
 
-private fun quad(pose: PoseStack, buffers: MultiBufferSource, corners: List<FloatArray>, color: Int, overlay: Int) {
-    val buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(Foundation.id("textures/misc/light.png")))
-    val uv = listOf(0f to 1f, 1f to 1f, 1f to 0f, 0f to 0f)
-    for (i in corners.indices) {
-        val point = corners[i]
-        buffer.addVertex(pose.last(), point[0], point[1], point[2]).setColor(color).setUv(uv[i].first, uv[i].second)
+private val lightTexture = Foundation.id("textures/misc/light.png")
+private val quadU = floatArrayOf(0f, 1f, 1f, 0f)
+private val quadV = floatArrayOf(1f, 1f, 0f, 0f)
+
+/** Draws one full-bright quad from four corners packed as x, y, z. */
+private fun quad(pose: PoseStack, buffers: MultiBufferSource, corners: FloatArray, color: Int, overlay: Int) {
+    val buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(lightTexture))
+    for (i in 0..3) {
+        buffer.addVertex(pose.last(), corners[i * 3], corners[i * 3 + 1], corners[i * 3 + 2]).setColor(color).setUv(quadU[i], quadV[i])
             .setOverlay(overlay).setLight(LightTexture.FULL_BRIGHT).setNormal(pose.last(), 0f, 1f, 0f)
     }
 }

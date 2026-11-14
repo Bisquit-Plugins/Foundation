@@ -63,23 +63,7 @@ class DishBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(Fix
     override val inventory = slots(batterySlot())
     override val batterySlot = 0
     override val redstoneControl = false
-    var targetAngle by saved(0f)
-    var currentAngle by saved(0f)
     var rotationTicks = 0L
         private set
     fun clientTick() { rotationTicks++ }
-
-    override fun tick() {
-        val world = level ?: return
-        val celestial = world.getTimeOfDay(1f)
-        val angle = ((celestial + if (celestial < 0.7845194f) 1f - 0.7845194f else -0.7845194f) * 360f) % 360f
-        targetAngle = when {
-            angle > 30f && angle < 150f -> targetAngle - (targetAngle - angle) / 20f
-            !world.isDay || world.isRaining || world.isThundering -> 257.5f
-            angle < 50f -> 50f
-            angle > 150f -> 150f
-            else -> targetAngle
-        }
-        currentAngle += (targetAngle - currentAngle) / 20f
-    }
 }

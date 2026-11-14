@@ -19,9 +19,20 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent
 import net.minecraft.client.particle.ParticleProvider
+import net.neoforged.neoforge.client.event.ClientTickEvent
+import net.neoforged.neoforge.common.NeoForge
 
 object FixtureClient {
+    private val unpainted = intArrayOf(-1, -1, -1)
+
+    /** The nearest painter's glass colors, read once per client tick so chunk meshing never searches painters. */
+    @Volatile
+    private var paint = unpainted
+
+    private class GlassTint(val type: Int, val base: Int)
+
     fun register(bus: IEventBus) {
+        NeoForge.EVENT_BUS.addListener(::onTick)
         bus.addListener { event: RegisterParticleProvidersEvent -> event.registerSpecial(FixtureParticles.GAS.get(), ParticleProvider { options,
             level, x, y, z, dx, dy, dz -> GeyserGasParticle(level, x, y, z, dx, dy, dz, options) }) }
         bus.addListener { event: RegisterMenuScreensEvent -> event.register(FixtureMachines.COMPRESSOR_MENU.get(), ::AdvancedCompressorScreen) }
@@ -31,15 +42,16 @@ object FixtureClient {
             event.registerBlockEntityRenderer(FixtureMachines.DISH.get()) { DishRenderer() }
         }
         bus.addListener { event: RegisterColorHandlersEvent.Block ->
+            val glasses = BuiltInRegistries.BLOCK.filterIsInstance<VacuumGlassBlock>()
+            val tints = glasses.associateWith { block ->
+                val id = BuiltInRegistries.BLOCK.getKey(block).path
+                GlassTint(when { "strong" in id -> 2; "clear" in id -> 1; else -> 0 }, if (id.startsWith("tin_")) 0xFFFFFF else 0xFAFAF7)
+            }
             event.register({ state, _, _, _ ->
-                val client = Minecraft.getInstance()
-                val player = client.player
-                val world = client.level
-                val id = BuiltInRegistries.BLOCK.getKey(state.block).path
-                val type = when { "strong" in id -> 2; "clear" in id -> 1; else -> 0 }
-                val paint = if (world != null && player != null) PainterBlockEntity.nearest(world, player.blockPosition())?.glassColor(type) ?: -1 else -1
-                if (paint >= 0) paint else if (id.startsWith("tin_")) 0xFFFFFF else 0xFAFAF7
-            }, *BuiltInRegistries.BLOCK.filterIsInstance<VacuumGlassBlock>().toTypedArray())
+                val tint = tints[state.block]
+                val color = tint?.let { paint[it.type] } ?: -1
+                if (color >= 0) color else tint?.base ?: 0xFAFAF7
+            }, *glasses.toTypedArray())
             event.register({ _, level, pos, _ ->
                 val heat = if (level != null && pos != null) (level.getBlockEntity(pos) as? MeteorBlockEntity)?.heat ?: 0 else 0
                 val cold = 200 - heat * 200 / MeteorBlockEntity.MAX_HEAT
@@ -51,6 +63,17 @@ object FixtureClient {
                 *BuiltInRegistries.BLOCK.filterIsInstance<VacuumGlassBlock>().toTypedArray())
         }
         bus.addListener { event: RegisterClientReloadListenersEvent -> event.registerReloadListener(ResourceManagerReloadListener { DishMeshes.clear() }) }
+    }
+
+    private fun onTick(event: ClientTickEvent.Post) {
+        val client = Minecraft.getInstance()
+        val world = client.level
+        val player = client.player
+        if (world == null || player == null) { paint = unpainted; return }
+        val painter = PainterBlockEntity.nearest(world, player.blockPosition())
+        val next = painter?.let { intArrayOf(it.glass, it.clearGlass, it.strongGlass) } ?: unpainted
+        if (!next.contentEquals(paint)) paint = next
+        GeyserEmitters.tick(world, player.blockPosition())
     }
 }
 

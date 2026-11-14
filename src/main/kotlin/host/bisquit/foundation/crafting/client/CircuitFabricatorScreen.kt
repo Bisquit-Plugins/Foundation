@@ -52,9 +52,9 @@ class CircuitFabricatorScreen(menu: MachineMenu<CircuitFabricatorBlockEntity>, i
         blit(175, 96, 0, 141, 26, 7)
         menu.slots.forEachIndexed { index, slot -> blit(slot.x - 1, slot.y - 1, if (index in 7..10) 84 else if (index == 0) 21 else 0, 62, 18, 18) }
         blit(85, 22, 184, 47, 58, 9)
-        graphics.blit(guiTexture("circuit_fabricator_gs"), leftPos + 30, topPos + 22, 0, 0, 131, 61)
+        graphics.blit(OVERLAY, leftPos + 30, topPos + 22, 0, 0, 131, 61)
         val progress = machine.progress * 52 / machine.processTime
-        if (progress > 0) graphics.blit(guiTexture("circuit_fabricator_gs"), leftPos + 86, topPos + 23, 192, 1 + machine.progress % 9 / 3 * 10, progress, 7)
+        if (progress > 0) graphics.blit(OVERLAY, leftPos + 86, topPos + 23, 192, 1 + machine.progress % 9 / 3 * 10, progress, 7)
         blit(5, 92, 180, 56, 9, 8)
         blit(16, 92, 180, 47, 56, 9)
         if (machine.energy.stored > 0) {
@@ -75,3 +75,5 @@ class CircuitFabricatorScreen(menu: MachineMenu<CircuitFabricatorBlockEntity>, i
         graphics.centered(machine.status(active, short = true), 115, y + 10)
     }
 }
+
+private val OVERLAY = guiTexture("circuit_fabricator_gs")

@@ -41,8 +41,9 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
     override fun getShadeBrightness(state: BlockState, level: BlockGetter, pos: BlockPos) = 1f
 
     fun connections(level: BlockGetter, pos: BlockPos) = Direction.Plane.HORIZONTAL.filter { level.getBlockState(pos.relative(it)).`is`(this) }.toSet()
-    private fun mask(level: BlockGetter, pos: BlockPos) = connections(level, pos).sumOf { bit(it) }
-    private fun bit(side: Direction) = when (side) { Direction.NORTH -> 8; Direction.SOUTH -> 4; Direction.WEST -> 2; Direction.EAST -> 1; else -> 0 }
+    private fun glass(level: BlockGetter, pos: BlockPos) = level.getBlockState(pos).`is`(this)
+    private fun mask(level: BlockGetter, pos: BlockPos) = (if (glass(level, pos.north())) 8 else 0) or (if (glass(level, pos.south())) 4 else 0) or
+        (if (glass(level, pos.west())) 2 else 0) or (if (glass(level, pos.east())) 1 else 0)
 
     private fun preferredEW(level: BlockGetter, pos: BlockPos): Boolean {
         // Glass is never a solid side, avoiding recursive shape queries between glass variants.
@@ -83,27 +84,28 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
         if (thereMask == 0 && ((here and 3 == 0 && there != 3) || (here and 12 == 0 && there == 3))) return false
         fun axes(mask: Int) = (if (mask and 3 != 0) 2 else 0) + (if (mask and 12 != 0) 1 else 0)
         if (axes(hereMask) != axes(thereMask)) return true
-        if (here in listOf(1, 2, 4, 8) || there in listOf(1, 2, 4, 8)) return false
-        return listOf(7, 11, 13, 14).any { here and it != there and it }
+        if (Integer.bitCount(here) == 1 || Integer.bitCount(there) == 1) return false
+        return intArrayOf(7, 11, 13, 14).any { here and it != there and it }
     }
 
     fun connected(level: BlockGetter, pos: BlockPos): BlockState {
-        val sides = connections(level, pos)
-        val n = Direction.NORTH in sides
-        val s = Direction.SOUTH in sides
-        val w = Direction.WEST in sides
-        val e = Direction.EAST in sides
+        val sides = mask(level, pos)
+        val count = Integer.bitCount(sides)
+        val n = sides and 8 != 0
+        val s = sides and 4 != 0
+        val w = sides and 2 != 0
+        val e = sides and 1 != 0
         val down = verticalFrame(level, pos, Direction.DOWN)
         val up = verticalFrame(level, pos, Direction.UP)
         var rotation = 0
         var corners = 0
-        if (sides.size == 4) return model(4, rotation, down, false, false, up, 0)
-        if (sides.size == 3) {
+        if (count == 4) return model(4, rotation, down, false, false, up, 0)
+        if (count == 3) {
             rotation = when { !e -> 2; !n -> 1; !s -> 3; else -> 0 }
             return model(3, rotation, down, false, false, up, 0)
         }
-        if (sides.isEmpty()) return model(1, if (plane(level, pos) == 3) 1 else 0, down, true, true, up, 0)
-        if (w && e || sides.size == 1 && (w || e)) {
+        if (count == 0) return model(1, if (plane(level, pos) == 3) 1 else 0, down, true, true, up, 0)
+        if (w && e || count == 1 && (w || e)) {
             rotation = 1
             if (w && !up && verticalFrame(level, pos.west(), Direction.UP)) corners++
             if (w && !down && verticalFrame(level, pos.west(), Direction.DOWN)) corners += 5
@@ -111,7 +113,7 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
             if (e && !down && verticalFrame(level, pos.east(), Direction.DOWN)) { corners += 5; if (w) rotation = 3 }
             return model(1, rotation, down, !w, !e, up, corners)
         }
-        if (n && s || sides.size == 1) {
+        if (n && s || count == 1) {
             if (n && !up && verticalFrame(level, pos.north(), Direction.UP)) {
                 corners = corners or if (s) 1 else 5
                 if (s || !down) rotation = 2
@@ -130,7 +132,7 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
     private fun model(kind: Int, rotation: Int, down: Boolean, left: Boolean, right: Boolean, up: Boolean, corners: Int): BlockState {
         var y = if (rotation % 2 == 1) rotation xor 2 else rotation
         var x = 0
-        val solids = listOf(down, left, right, up).count { it }
+        val solids = (if (down) 1 else 0) + (if (left) 1 else 0) + (if (right) 1 else 0) + (if (up) 1 else 0)
         val model = if (kind == 1) when {
             solids == 4 -> GlassModel.STANDARDS4
             solids == 3 -> {
@@ -166,44 +168,48 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
         return defaultBlockState().setValue(MODEL, model).setValue(ROTATION, GlassRotation.entries[y + 4 * x])
     }
 
-    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape {
-        return bounds(level, pos, false)
-    }
-
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = bounds(level, pos, false)
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = bounds(level, pos, true)
 
     private fun bounds(level: BlockGetter, pos: BlockPos, collision: Boolean): VoxelShape {
-        val sides = connections(level, pos)
-        val plates = Direction.entries.filterTo(mutableSetOf()) { !level.getBlockState(pos.relative(it)).`is`(this) }
-        if (sides.any { it.axis == Direction.Axis.X }) plates.removeAll(listOf(Direction.NORTH, Direction.SOUTH))
-        if (sides.any { it.axis == Direction.Axis.Z }) plates.removeAll(listOf(Direction.WEST, Direction.EAST))
-        if (sides.isEmpty()) {
-            val adjacent = listOf(pos.below(), pos.above()).firstOrNull { level.getBlockState(it).`is`(this) }
-            val ew = preferredEW(level, pos) || adjacent?.let { connections(level, it).any { side -> side.axis == Direction.Axis.X } || preferredEW(level,
-                it) } == true
-            plates.removeAll(if (ew) listOf(Direction.NORTH, Direction.SOUTH) else listOf(Direction.WEST, Direction.EAST))
-        }
-        val up = Direction.UP in plates
-        val down = Direction.DOWN in plates
-        val north = Direction.NORTH in plates
-        val south = Direction.SOUTH in plates
-        val west = Direction.WEST in plates
-        val east = Direction.EAST in plates
-        val selectionMin = if (plates.size > 2 || up && down || north && south || west && east) 4.0 else 6.0
-        val xMin = if (collision) { if (up || down || north || south) 3.6 else 6.0 } else selectionMin
-        val zMin = if (collision) { if (up || down || west || east) 3.6 else 6.0 } else selectionMin
-        if (collision && (Direction.WEST in sides) != (Direction.EAST in sides) &&
-            (Direction.NORTH in sides) != (Direction.SOUTH in sides) && !(up && down)) {
-            val x = if (Direction.WEST in sides) 3.84 else 12.0
-            val z = if (Direction.NORTH in sides) 3.84 else 12.0
-            return box(x, 0.0, z, x + 0.16, 16.0, z + 0.16)
-        }
-        return box(if (west || Direction.WEST in sides) 0.0 else xMin, 0.0, if (north || Direction.NORTH in sides) 0.0 else zMin,
-            if (east || Direction.EAST in sides) 16.0 else 16 - xMin, 16.0, if (south || Direction.SOUTH in sides) 16.0 else 16 - zMin)
+        val sides = mask(level, pos)
+        val above = glass(level, pos.above())
+        val below = glass(level, pos.below())
+        val ew = sides == 0 && (preferredEW(level, pos) || (if (below) pos.below() else if (above) pos.above() else null)
+            ?.let { mask(level, it) and 3 != 0 || preferredEW(level, it) } == true)
+        return SHAPES[sides or (if (above) 0 else 16) or (if (below) 0 else 32) or (if (ew) 64 else 0) or (if (collision) 128 else 0)]
     }
 
     companion object {
         val MODEL: EnumProperty<GlassModel> = EnumProperty.create("modeltype", GlassModel::class.java)
         val ROTATION: EnumProperty<GlassRotation> = EnumProperty.create("rot", GlassRotation::class.java)
+
+        /** Indexed by the horizontal glass mask, then plates up (16) and down (32), east-west plane (64) and collision (128). */
+        private val SHAPES = Array(256) { key ->
+            val sides = key and 15
+            val collision = key and 128 != 0
+            val up = key and 16 != 0
+            val down = key and 32 != 0
+            var north = sides and 8 == 0
+            var south = sides and 4 == 0
+            var west = sides and 2 == 0
+            var east = sides and 1 == 0
+            if (sides and 3 != 0 || sides == 0 && key and 64 != 0) { north = false; south = false }
+            if (sides and 12 != 0 || sides == 0 && key and 64 == 0) { west = false; east = false }
+            val plates = listOf(up, down, north, south, west, east).count { it }
+            val selectionMin = if (plates > 2 || up && down || north && south || west && east) 4.0 else 6.0
+            val xMin = if (collision) { if (up || down || north || south) 3.6 else 6.0 } else selectionMin
+            val zMin = if (collision) { if (up || down || west || east) 3.6 else 6.0 } else selectionMin
+            val w = sides and 2 != 0
+            val e = sides and 1 != 0
+            val n = sides and 8 != 0
+            val s = sides and 4 != 0
+            if (collision && w != e && n != s && !(up && down)) {
+                val x = if (w) 3.84 else 12.0
+                val z = if (n) 3.84 else 12.0
+                box(x, 0.0, z, x + 0.16, 16.0, z + 0.16)
+            } else box(if (west || w) 0.0 else xMin, 0.0, if (north || n) 0.0 else zMin, if (east || e) 16.0 else 16 - xMin, 16.0,
+                if (south || s) 16.0 else 16 - zMin)
+        }
     }
 }

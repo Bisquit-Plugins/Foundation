@@ -58,7 +58,7 @@ class MagneticCraftingScreen(menu: MagneticCraftingMenu, inventory: Inventory, t
     AbstractContainerScreen<MagneticCraftingMenu>(menu, inventory, title) {
     init { titleLabelX = 28; inventoryLabelY = imageHeight - 94 }
     override fun renderBg(graphics: GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {
-        graphics.blit(guiTexture("crafting_table"), leftPos, topPos, 0, 0, imageWidth, imageHeight)
+        graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight)
         graphics.renderItem(menu.table.rememberedResult(), leftPos + 124, topPos + 59)
     }
     override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
@@ -68,3 +68,5 @@ class MagneticCraftingScreen(menu: MagneticCraftingMenu, inventory: Inventory, t
             gui(if (menu.table.memory.any { !it.isEmpty }) "crafting.memory" else "crafting.no_memory"), mouseX, mouseY)
     }
 }
+
+private val TEXTURE = guiTexture("crafting_table")

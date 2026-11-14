@@ -34,6 +34,7 @@ import net.minecraft.world.item.crafting.ShapelessRecipe
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
+import java.util.Collections
 import java.util.WeakHashMap
 
 object UtilityMachines : MachineFamily() {
@@ -186,9 +187,20 @@ class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(
 
     companion object {
         const val RANGE = 96
-        private val loaded = WeakHashMap<Level, MutableSet<PainterBlockEntity>>()
-        fun nearest(level: Level, pos: BlockPos) = loaded[level]?.asSequence()?.filter { !it.isRemoved && it.blockPos.distSqr(pos) < RANGE * RANGE }
-            ?.minByOrNull { it.blockPos.distSqr(pos) }
+        /** Client and server levels register from their own threads, so the map is synchronized; each level's set stays on its thread. */
+        private val loaded = Collections.synchronizedMap(WeakHashMap<Level, MutableSet<PainterBlockEntity>>())
+
+        /** Called every player tick on the server and once per client tick for glass tints; a plain scan of the level's few painters. */
+        fun nearest(level: Level, pos: BlockPos): PainterBlockEntity? {
+            var best: PainterBlockEntity? = null
+            var bestDistance = (RANGE * RANGE).toDouble()
+            for (painter in loaded[level] ?: return null) {
+                if (painter.isRemoved) continue
+                val distance = painter.blockPos.distSqr(pos)
+                if (distance < bestDistance) { best = painter; bestDistance = distance }
+            }
+            return best
+        }
 
         fun glassType(stack: ItemStack): Int? = (stack.item as? BlockItem)?.block?.let(::glassType)
         fun glassType(block: Block): Int? {

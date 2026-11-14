@@ -21,7 +21,10 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.Containers
+import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
+import host.bisquit.foundation.recipe.recipesOf
 import net.minecraft.world.item.crafting.RecipeManager
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.capabilities.Capabilities
@@ -68,20 +71,34 @@ class CircuitFabricatorBlockEntity(pos: BlockPos, state: BlockState, val advance
     val powerUsage get() = gj(drawGj)
     override val energyUsage get() = if (advanced) 0 else powerUsage
     private val recipes = RecipeManager.createCheck(Fabricators.RECIPES.get())
+    private var matchedInputs = emptyList<ItemStack>()
+    private var matchedRecipes: Collection<*>? = null
+    private var matched: CircuitFabricatingRecipe? = null
 
     override fun shouldUseEnergy() = progress > 0
+
+    /** Matching reads only each input's item and components, so the last match or miss holds until one of those changes. */
+    private fun recipe(level: Level): CircuitFabricatingRecipe? {
+        val source = level.recipeManager.recipes
+        if (source === matchedRecipes && (1..5).all { ItemStack.isSameItemSameComponents(inventory[it], matchedInputs[it - 1]) }) return matched
+        val inputs = (1..5).map { inventory[it] }
+        matched = recipes.getRecipeFor(CircuitInput(inputs), level).orElse(null)?.value()
+        matchedInputs = inputs.map { it.copyWithCount(1) }
+        matchedRecipes = source
+        return matched
+    }
 
     override fun tick() {
         val level = level ?: return
         val powered = if (advanced) updatePower() else hasEnoughEnergyToRun
-        val recipe = recipes.getRecipeFor(CircuitInput((1..5).map { inventory[it] }), level).orElse(null)?.value()
-        if (!powered || recipe == null || !inventory.fits(OUTPUT, recipe.result)) {
+        val recipe = if (powered) recipe(level) else null
+        if (recipe == null || !inventory.fits(OUTPUT, recipe.result)) {
             progress = 0
             return
         }
-        val speed = upgrades("module_speed")
-        if (advanced) drawGj = if (AdminConfig.hardMode.get()) 90 + 40 * speed - 20 * upgrades("module_energy")
-            else 75 + 35 * speed - 15 * upgrades("module_energy")
+        val speed = upgrades(SPEED_MODULE)
+        if (advanced) drawGj = if (AdminConfig.hardMode.get()) 90 + 40 * speed - 20 * upgrades(ENERGY_MODULE)
+            else 75 + 35 * speed - 15 * upgrades(ENERGY_MODULE)
         processTime = 300 * 2 / (1 + energy.poweredByTier)
         progress += if (advanced) 2 + speed else 1
         if (progress < processTime) return
@@ -101,10 +118,10 @@ class CircuitFabricatorBlockEntity(pos: BlockPos, state: BlockState, val advance
         level.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.3f, level.random.nextFloat() * 0.1f + 0.9f)
     }
 
-    private fun accepts(index: Int, stack: ItemStack) = level?.recipeManager?.getAllRecipesFor(Fabricators.RECIPES.get())
+    private fun accepts(index: Int, stack: ItemStack) = level?.recipeManager?.recipesOf(Fabricators.RECIPES.get())
         ?.any { it.value().inputs[index].test(stack) } == true
 
-    private fun upgrades(id: String) = if (advanced) (7..10).count { BuiltInRegistries.ITEM.getKey(inventory[it].item) == Foundation.id(id) } else 0
+    private fun upgrades(module: Item) = if (advanced) (7..10).count { inventory[it].`is`(module) } else 0
 
     /** The upgrade-dependent draw also changes the battery and cable receive limit. The kit's buffer limits are fixed. */
     private fun updatePower(): Boolean {
@@ -145,7 +162,8 @@ class CircuitFabricatorBlockEntity(pos: BlockPos, state: BlockState, val advance
     private companion object {
         val OUTPUT = listOf(6)
         val BASIC_ITEMS = setOf("basic_wafer", "advanced_wafer", "solar_wafer")
-        fun isUpgrade(stack: ItemStack) = BuiltInRegistries.ITEM.getKey(stack.item).path in setOf("module_speed", "module_energy") &&
-            BuiltInRegistries.ITEM.getKey(stack.item).namespace == Foundation.ID
+        val SPEED_MODULE: Item by lazy { BuiltInRegistries.ITEM.get(Foundation.id("module_speed")) }
+        val ENERGY_MODULE: Item by lazy { BuiltInRegistries.ITEM.get(Foundation.id("module_energy")) }
+        fun isUpgrade(stack: ItemStack) = !stack.isEmpty && (stack.`is`(SPEED_MODULE) || stack.`is`(ENERGY_MODULE))
     }
 }

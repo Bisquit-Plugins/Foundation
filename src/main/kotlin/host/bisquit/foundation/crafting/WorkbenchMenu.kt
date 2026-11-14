@@ -1,5 +1,6 @@
 package host.bisquit.foundation.crafting
 
+import host.bisquit.foundation.recipe.recipesOf
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerPlayer
@@ -61,7 +62,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
             return id.namespace == Foundation.ID &&
                 (SchematicPages.all.any { it.schematic == id.path } || id.path == "schematic_port_nuclear_reactor")
         }
-        return player.level().recipeManager.getAllRecipesFor(Workbenches.RECIPES.get())
+        return player.level().recipeManager.recipesOf(Workbenches.RECIPES.get())
             .any { it.value().page == page.id && it.value().inputs[index]?.test(stack) == true }
     }
 

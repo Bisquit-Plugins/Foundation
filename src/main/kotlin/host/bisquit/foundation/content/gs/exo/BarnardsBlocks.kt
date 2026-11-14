@@ -111,7 +111,9 @@ class ReedsBlock(private val soil: Soil, private val fruit: ItemLike, private va
 class WaterGrassBlock(properties: Properties) : WaterlilyBlock(properties) {
     override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity) {
         super.entityInside(state, level, pos, entity)
-        if (!level.isClientSide && entity is LivingEntity) entity.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 3))
+        if (level.isClientSide || entity !is LivingEntity) return
+        val slowness = entity.getEffect(MobEffects.MOVEMENT_SLOWDOWN)
+        if (slowness == null || slowness.amplifier < 3 || slowness.duration <= 5) entity.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 3))
     }
 }
 

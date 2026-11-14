@@ -51,7 +51,7 @@ class WorkbenchScreen(menu: WorkbenchMenu, inventory: Inventory, title: Componen
             }
         }
         page.decoration?.let { sprite ->
-            graphics.blit(guiTexture("schematics/schematic_parts"), leftPos + sprite.x, topPos + sprite.y, sprite.u, sprite.v, sprite.width, sprite.height)
+            graphics.blit(PARTS, leftPos + sprite.x, topPos + sprite.y, sprite.u, sprite.v, sprite.width, sprite.height)
         }
     }
 
@@ -71,3 +71,5 @@ class WorkbenchScreen(menu: WorkbenchMenu, inventory: Inventory, title: Componen
         }
     }
 }
+
+private val PARTS = guiTexture("schematics/schematic_parts")

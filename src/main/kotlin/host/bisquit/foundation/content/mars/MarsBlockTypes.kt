@@ -81,13 +81,7 @@ class CavernousVineBlock : Block(Properties.of().mapColor(MapColor.PLANT).streng
 
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
         if (!level.isEmptyBlock(pos.below()) || !level.isEmptyBlock(pos.below(2))) return
-        var length = 0
-        var cursor = pos
-        while (level.getBlockState(cursor).`is`(this)) {
-            length++
-            cursor = cursor.above()
-        }
-        level.setBlockAndUpdate(pos.below(), defaultBlockState().setValue(SEGMENT, length % 3))
+        level.setBlockAndUpdate(pos.below(), defaultBlockState().setValue(SEGMENT, (state.getValue(SEGMENT) + 1) % 3))
     }
 
     /**
@@ -110,7 +104,9 @@ class CavernousVineBlock : Block(Properties.of().mapColor(MapColor.PLANT).streng
         if (entity !is LivingEntity || entity is Player && entity.abilities.flying) return
         entity.deltaMovement = entity.deltaMovement.multiply(1.0, 0.0, 1.0).add(0.0, 0.06, 0.0)
         entity.yRot += 0.4f
-        if (!level.isClientSide) entity.addEffect(MobEffectInstance(MobEffects.POISON, 5, 20))
+        val poison = entity.getEffect(MobEffects.POISON)
+        if (!level.isClientSide && (poison == null || poison.amplifier < 20 || poison.duration <= 2)) entity.addEffect(MobEffectInstance(MobEffects.POISON,
+            5, 20))
     }
 
     override fun isLadder(state: BlockState, level: LevelReader, pos: BlockPos, entity: LivingEntity) = true

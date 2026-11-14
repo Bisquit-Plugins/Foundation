@@ -40,7 +40,7 @@ class FallenMeteorBlock(properties: Properties) : Block(properties), EntityBlock
     override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =
         if (type != FixtureEntities.METEOR.get()) null else BlockEntityTicker { _, _, _, entity -> (entity as? MeteorBlockEntity)?.tick() }
 
-    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(2.4, 0.8, 2.4, 13.6, 12.0, 13.6)
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = SHAPE
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) { level.scheduleTick(pos, this, 10) }
     override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos,
         moving: Boolean) { level.scheduleTick(pos, this, 10) }
@@ -86,6 +86,8 @@ class FallenMeteorBlock(properties: Properties) : Block(properties), EntityBlock
 
     override fun getExpDrop(state: BlockState, level: LevelAccessor, pos: BlockPos, blockEntity: BlockEntity?, breaker: Entity?,
         tool: ItemStack) = 3 + level.random.nextInt(5)
+
+    private companion object { val SHAPE = box(2.4, 0.8, 2.4, 13.6, 12.0, 13.6) }
 }
 
 class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureEntities.METEOR.get(), pos, state) {
@@ -99,12 +101,11 @@ class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureE
     }
 
     fun tick() {
-        if (level?.isClientSide != false || heat <= 0) return
+        val world = level ?: return
+        if (world.isClientSide || heat <= 0) return
         heat--
-        if (level?.isClientSide == false) {
-            setChanged()
-            if (heat % 100 == 0) level?.sendBlockUpdated(blockPos, blockState, blockState, Block.UPDATE_CLIENTS)
-        }
+        world.getChunkAt(blockPos).isUnsaved = true
+        if (heat % 100 == 0) world.sendBlockUpdated(blockPos, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.saveAdditional(tag, registries); tag.putInt("Heat", heat) }
@@ -166,8 +167,8 @@ class CreeperEggBlock : DragonEggBlock(Properties.of().mapColor(MapColor.COLOR_B
 }
 
 class VenusWebBlock(properties: Properties, private val glowing: Boolean) : Block(properties) {
-    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = box(5.6, if (glowing) 4.0 else 0.0, 5.6, 10.4,
-        16.0, 10.4)
+    private val shape = box(5.6, if (glowing) 4.0 else 0.0, 5.6, 10.4, 16.0, 10.4)
+    override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = shape
     override fun canSurvive(state: BlockState, level: LevelReader, pos: BlockPos): Boolean {
         val above = level.getBlockState(pos.above())
         return above.isSolid || (above.block as? VenusWebBlock)?.glowing == false

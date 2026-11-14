@@ -1,6 +1,7 @@
 package host.bisquit.foundation.fixture
 
 import host.bisquit.foundation.admin.AdminConfig
+import host.bisquit.foundation.recipe.recipesOf
 import host.bisquit.foundation.core.registry.ModSounds
 import host.bisquit.foundation.energy.EnergyBuffer
 import host.bisquit.foundation.energy.gj
@@ -74,7 +75,7 @@ class AdvancedCompressor(pos: BlockPos, state: BlockState) : MachineBlockEntity(
     private fun acceptsInput(index: Int, stack: ItemStack): Boolean {
         if (!grid.result().isEmpty) return !inventory[index + 3].isEmpty && ItemStack.isSameItem(inventory[index + 3], stack)
         val world = level ?: return false
-        for (holder in world.recipeManager.getAllRecipesFor(Compressors.COMPRESSING.get())) {
+        for (holder in world.recipeManager.recipesOf(Compressors.COMPRESSING.get())) {
             val recipe = holder.value()
             val ingredients = recipe.ingredients
             when (recipe) {
