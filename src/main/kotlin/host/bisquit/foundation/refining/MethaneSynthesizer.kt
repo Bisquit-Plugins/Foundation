@@ -12,6 +12,7 @@ import host.bisquit.foundation.space.Atmosphere
 import host.bisquit.foundation.space.celestialBody
 import net.minecraft.core.BlockPos
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
@@ -50,8 +51,7 @@ class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(Refini
     override fun tick() {
         val world = level ?: return
         if (!hasCarbonDioxide()) carbonDioxideTank.fluid = FluidStack.EMPTY
-        else if (isValve(inventory[2]) && world.getBlockState(worldPosition.above()).isAir && world.getBlockState(worldPosition.above())
-            .block !is OxygenAirBlock && !OxygenBubbles.contains(world, worldPosition.center.add(0.0, .5, 0.0))) {
+        else if (carbonDioxideTank.space > 0 && isValve(inventory[2]) && openAir(world)) {
             carbonDioxideTank.fill(FluidStack(SpaceFluids.CARBON_DIOXIDE.source, ATMOSPHERIC_INPUT), FluidAction.EXECUTE)
         }
         fillContainer(4, methaneTank)
@@ -63,6 +63,11 @@ class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(Refini
             val made = methaneTank.fill(FluidStack(SpaceFluids.METHANE.source, METHANE_OUTPUT), FluidAction.EXECUTE)
             hydrogenTank.drain(made * HYDROGEN_PER_METHANE, FluidAction.EXECUTE)
         }
+    }
+
+    private fun openAir(world: Level): Boolean {
+        val above = world.getBlockState(worldPosition.above())
+        return above.isAir && above.block !is OxygenAirBlock && !OxygenBubbles.contains(world, worldPosition.center.add(0.0, .5, 0.0))
     }
 
     fun synthesizingStatus() = fluidStatus(missing = if (!hasCarbon()) "needs_carbon" else null)

@@ -84,7 +84,17 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     open val fluidOutputs: Set<Face> = emptySet()
     open val fluidOutputRate: Int = 0
     open val fluidPorts: List<MachineFluidPort>
-        get() = listOfNotNull(fluidTank?.let { MachineFluidPort(it, fluidInputs, fluidOutputs, fluidOutputRate) })
+        get() {
+            val tank = fluidTank ?: return emptyList()
+            val inputs = fluidInputs
+            val outputs = fluidOutputs
+            val port = defaultPort.firstOrNull()
+            if (port == null || port.tank !== tank || port.inputs != inputs || port.outputs != outputs || port.outputRate != fluidOutputRate) {
+                defaultPort = listOf(MachineFluidPort(tank, inputs, outputs, fluidOutputRate))
+            }
+            return defaultPort
+        }
+    private var defaultPort = emptyList<MachineFluidPort>()
 
     internal val fields = mutableListOf<MachineField<*>>()
     var disabled by saved(false)
@@ -100,6 +110,10 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     private var lastEnergy = 0
     private var dirty = false
     private var ticking = false
+
+    /** Counts [setChanged] calls, so open menus can tell when configuration may have changed. */
+    internal var revision = 0
+        private set
     private var output: BlockCapabilityCache<IEnergyStorage, *>? = null
     private val fluidReceivers = arrayOfNulls<BlockCapabilityCache<IFluidHandler, *>>(Direction.entries.size)
 
@@ -113,18 +127,26 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     private fun <F : MachineField<*>> field(field: F) = PropertyDelegateProvider<MachineBlockEntity, F> { _, property ->
         field.also {
             it.name = property.name
-            it.changed = ::markDirty
+            it.changed = ::setChanged
             fields += it
         }
     }
 
-    private fun markDirty() {
-        if (ticking) dirty = true else setChanged()
+    /**
+     * Coalesced on the server: the chunk is marked at once when this happens outside the machine's own tick, and the
+     * neighbor notification of [BlockEntity.setChanged] runs once at the end of the next tick.
+     */
+    override fun setChanged() {
+        revision++
+        val world = level
+        if (world == null || world.isClientSide) return super.setChanged()
+        if (!ticking) world.blockEntityChanged(worldPosition)
+        dirty = true
     }
 
     override fun setLevel(level: Level) {
         super.setLevel(level)
-        energy?.changed = ::markDirty
+        energy?.changed = ::setChanged
     }
 
     override fun setRemoved() {
@@ -141,7 +163,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
 
     protected open fun inventoryChanged(slot: Int) {}
 
-    open fun insertionOrder(stack: ItemStack) = inventory?.rules?.indices?.toList().orEmpty()
+    open fun insertionOrder(stack: ItemStack) = inventory?.indices.orEmpty()
 
     /** One saved fluid tank. [fluidInputs] and [fluidOutputs] expose it relative to [facing]. */
     protected fun tank(capacity: Int, accepts: (FluidStack) -> Boolean = { true }) =
@@ -167,10 +189,15 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected open fun tick() {}
     protected open fun beforeTick() {}
 
-    /** Retains the original visual update interval and only queues chunks with viewers. */
+    /** Retains the original visual update interval and only queues a block update when viewers would see a change. */
     internal fun syncIfChanged(): Boolean {
         val world = level as? ServerLevel ?: return false
-        if (world.chunkSource.chunkMap.getPlayers(ChunkPos(worldPosition), false).isEmpty()) return false
+        if (world.chunkSource.chunkMap.getPlayers(ChunkPos(worldPosition), false).isEmpty()) {
+            lastRenderTags.remove(this)
+            return false
+        }
+        val tag = getUpdateTag(world.registryAccess())
+        if (tag.isEmpty || lastRenderTags[this] == tag) return false
         world.sendBlockUpdated(worldPosition, blockState, blockState, 2)
         return true
     }
@@ -193,7 +220,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         ticking = false
         if (dirty) {
             dirty = false
-            setChanged()
+            super.setChanged()
         }
     }
 
@@ -290,7 +317,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         }
     }
 
-    protected open fun automationSlots(side: Direction?) = inventory?.rules?.indices?.toList().orEmpty()
+    protected open fun automationSlots(side: Direction?) = inventory?.indices.orEmpty()
 
     open fun isSlotLocked(slot: Int) = false
 
@@ -301,7 +328,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     }
 
     fun itemsFor(side: Direction?): IItemHandler? =
-        inventory?.takeIf { it.rules.any { slot -> slot.insert != null || slot.extract } }?.automation { automationSlots(side) }
+        inventory?.takeIf { it.automatable }?.automation { automationSlots(side) }
 
     /**
      * The status line of electric machines: off under redstone, no power, [missingInput], ready while disabled,
@@ -325,9 +352,15 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag()
     override fun getUpdatePacket(): ClientboundBlockEntityDataPacket? = updatePacketIfChanged()
 
-    /** World and menu configuration packets are partial; preserve slots already synchronized by an open menu. */
+    /**
+     * World and menu configuration packets are partial. One holding only saved fields and energy is applied directly;
+     * anything else is merged over the current state so slots already synchronized by an open menu are kept.
+     */
     override fun handleUpdateTag(tag: CompoundTag, registries: HolderLookup.Provider) {
-        loadWithComponents(saveWithoutMetadata(registries).merge(tag), registries)
+        if (tag.allKeys.all { key -> key == "Energy" || fields.any { it.name == key } }) {
+            fields.forEach { it.load(tag) }
+            energy?.let { if (tag.contains("Energy")) it.stored = tag.getInt("Energy") }
+        } else loadWithComponents(saveWithoutMetadata(registries).merge(tag), registries)
     }
 
     override fun onDataPacket(connection: Connection, packet: ClientboundBlockEntityDataPacket, registries: HolderLookup.Provider) =

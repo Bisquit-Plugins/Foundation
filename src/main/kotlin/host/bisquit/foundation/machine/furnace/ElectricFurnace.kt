@@ -27,6 +27,7 @@ import net.minecraft.world.item.crafting.AbstractCookingRecipe
 import net.minecraft.world.item.crafting.RecipeManager
 import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.item.crafting.SingleRecipeInput
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.event.EventHooks
@@ -71,6 +72,10 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
 
     private val smelting = RecipeManager.createCheck(RecipeType.SMELTING)
     private val recipesUsed = mutableMapOf<ResourceLocation, Int>()
+    private var cached: Cached? = null
+
+    /** The last [result]: it depends only on the input's item and components, and on the loaded recipes. */
+    private class Cached(val input: ItemStack, val recipes: RecipeManager, val result: ItemStack)
 
     override fun insertionOrder(stack: ItemStack) = when {
         holdsEnergy(stack) -> listOf(0)
@@ -147,6 +152,11 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
     private fun result(input: ItemStack): ItemStack {
         val level = level ?: return ItemStack.EMPTY
         if (input.isEmpty) return ItemStack.EMPTY
+        cached?.takeIf { it.recipes === level.recipeManager && ItemStack.isSameItemSameComponents(it.input, input) }?.let { return it.result }
+        return smelt(input, level).also { cached = Cached(input.copyWithCount(1), level.recipeManager, it) }
+    }
+
+    private fun smelt(input: ItemStack, level: Level): ItemStack {
         val recipeInput = SingleRecipeInput(input)
         val smelted = smelting.getRecipeFor(recipeInput, level).map { it.value().assemble(recipeInput, level.registryAccess()) }.orElse(ItemStack.EMPTY)
         return when {

@@ -261,6 +261,37 @@ object FluidPipeGameTests {
 
     @GameTest(template = "empty")
     @JvmStatic
+    fun unrelatedNeighborsAndTankFillsKeepTheNetwork(helper: GameTestHelper) {
+        place(helper, 0, "fluid_pipe")
+        place(helper, 1, "fluid_pipe")
+        place(helper, 2, "fluid_tank")
+        val network = pipe(helper, 0).network
+        helper.setBlock(BlockPos(0, 1, 0), Blocks.STONE)
+        tank(helper, 2).fill(fuel(50), FluidAction.EXECUTE)
+        helper.assertTrue(pipe(helper, 0).network === network, "Non-pipe neighbors and tank contents must not rebuild the network")
+        pipe(helper, 0).handler.fill(fuel(100), FluidAction.EXECUTE)
+        pipe(helper, 0).tick()
+        FluidNetwork.tickEnd(helper.level)
+        helper.assertTrue(tank(helper, 2).contents.amount == 150, "The endpoint recorded at build time must receive the network's fluid")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun tankColumnsFollowPlacedAndRemovedTanks(helper: GameTestHelper) {
+        place(helper, 0, "fluid_tank")
+        val lower = tank(helper, 0)
+        helper.assertTrue(lower.fill(fuel(16500), FluidAction.EXECUTE) == 16000, "A single tank must hold 16000 mB")
+        place(helper, 0, "fluid_tank", 1)
+        helper.assertTrue(lower.fill(fuel(500), FluidAction.EXECUTE) == 500 && tank(helper, 0, 1).contents.amount == 500,
+            "A tank placed on top must join the column")
+        helper.setBlock(BlockPos(0, 1, 0), Blocks.AIR)
+        helper.assertTrue(lower.getTankCapacity(0) == 16000 && lower.fill(fuel(1), FluidAction.SIMULATE) == 0, "A removed tank must leave the column")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
     fun tankBucketsAndCanistersTransferByHand(helper: GameTestHelper) {
         place(helper, 0, "fluid_tank")
         val pos = helper.absolutePos(BlockPos.ZERO)

@@ -325,6 +325,21 @@ object MachineGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun outsideChangesMarkTheChunkAndRecipesFollowTheInput(helper: GameTestHelper) {
+        helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
+        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        val chunk = helper.level.getChunkAt(furnace.blockPos)
+        chunk.isUnsaved = false
+        furnace.energy.receiveEnergy(100, false)
+        helper.assertTrue(chunk.isUnsaved, "Energy received outside the machine's tick must mark its chunk")
+        val input = requireNotNull(furnace.itemsFor(Direction.UP))
+        helper.assertTrue(input.isItemValid(1, ItemStack(Items.RAW_IRON)) && !input.isItemValid(1, ItemStack(Items.DIRT)) &&
+            input.isItemValid(1, ItemStack(Items.RAW_GOLD)), "Automation must follow each offered item's smelting recipe")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun brokenMachineDropsContents(helper: GameTestHelper) {
         val furnace = helper.poweredFurnace(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
         furnace.inventory[0] = ItemStack(CoreItems.BATTERY.get())

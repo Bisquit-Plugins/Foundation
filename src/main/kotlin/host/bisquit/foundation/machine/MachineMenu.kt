@@ -51,6 +51,7 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
     private var playerSlots = IntRange.EMPTY
     private val lastFluids = mutableMapOf<Int, FluidStack>()
     private var lastConfiguration: CompoundTag? = null
+    private var configurationRevision = -1
 
     init {
         type.layout(this)
@@ -144,10 +145,13 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
     override fun broadcastChanges() {
         super.broadcastChanges()
         val player = playerInventory.player as? ServerPlayer ?: return
-        val configuration = machine.menuConfigurationTag()
-        if (configuration != lastConfiguration) {
-            lastConfiguration = configuration
-            if (!configuration.isEmpty) player.connection.send(ClientboundBlockEntityDataPacket.create(machine) { _, _ -> configuration })
+        if (configurationRevision != machine.revision) {
+            configurationRevision = machine.revision
+            val configuration = machine.menuConfigurationTag()
+            if (configuration != lastConfiguration) {
+                lastConfiguration = configuration
+                if (!configuration.isEmpty) player.connection.send(ClientboundBlockEntityDataPacket.create(machine) { _, _ -> configuration })
+            }
         }
         machine.fluidPorts.forEachIndexed { index, port ->
             val fluid = port.tank.fluid

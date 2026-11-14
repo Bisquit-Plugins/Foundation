@@ -70,10 +70,16 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
 
     override fun updateShape(state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos): BlockState {
         if (level is Level) {
-            (level.getBlockEntity(pos) as? FluidPipeBlockEntity)?.topologyChanged()
+            neighborUpdated(level, pos, neighbor)
             return connections(state, level, pos)
         }
         return state
+    }
+
+    /** Only a pipe next door can change which pipes form the network; any neighbor can change this pipe's sides. */
+    private fun neighborUpdated(level: Level, pos: BlockPos, neighbor: BlockState) {
+        val pipe = level.getBlockEntity(pos) as? FluidPipeBlockEntity ?: return
+        if (neighbor.block is FluidPipeBlock) pipe.topologyChanged() else pipe.invalidateCapabilities()
     }
 
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, movedByPiston: Boolean) {
@@ -83,7 +89,7 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
 
     override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos, movedByPiston: Boolean) {
         if (!level.isClientSide) {
-            (level.getBlockEntity(pos) as? FluidPipeBlockEntity)?.topologyChanged()
+            neighborUpdated(level, pos, level.getBlockState(fromPos))
             level.scheduleTick(pos, this, 1)
         }
     }
@@ -99,6 +105,7 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
             if (!level.isClientSide) {
                 val pipe = level.getBlockEntity(pos) as? FluidPipeBlockEntity
                 if (pipe != null && pipe.ticks < 10) return ItemInteractionResult.CONSUME
+                pipe?.cachedNetwork?.invalidate()
                 val saved = pipe?.saveWithoutMetadata(level.registryAccess())
                 val target = BuiltInRegistries.BLOCK.get(Foundation.id(if (pull) "fluid_pipe" else "pull_fluid_pipe"))
                 pipe?.store(FluidStack.EMPTY)

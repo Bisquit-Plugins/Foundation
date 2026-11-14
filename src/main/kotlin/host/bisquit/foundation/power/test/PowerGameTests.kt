@@ -130,6 +130,24 @@ object PowerGameTests {
         }
     }
 
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun arrayControllerFollowsPlacedAndRemovedModules(helper: GameTestHelper) {
+        helper.setDayTime(6000)
+        helper.level.setWeatherParameters(6000, 0, false, false)
+        val pos = BlockPos(8, 1, 8)
+        helper.setBlock(pos, block(PowerKind.ARRAY_CONTROLLER.id))
+        for (distance in 1..2) helper.setBlock(pos.west(distance), block(PowerKind.ARRAY_MODULE.id))
+        val controller = helper.getBlockEntity<PowerBlockEntity>(pos)
+        helper.startSequence()
+            .thenWaitUntil { helper.assertTrue(controller.connected == 2, "two modules must be connected") }
+            .thenExecute { helper.setBlock(pos.west(3), block(PowerKind.ARRAY_MODULE.id)) }
+            .thenWaitUntil { helper.assertTrue(controller.connected == 3, "a module placed later must join the array") }
+            .thenExecute { helper.setBlock(pos.west(2), Blocks.AIR) }
+            .thenWaitUntil { helper.assertTrue(controller.connected == 1, "removing a module must disconnect the modules behind it") }
+            .thenSucceed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun panelControllerCollectsSinglesAndModernSingles(helper: GameTestHelper) {

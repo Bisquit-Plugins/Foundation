@@ -18,7 +18,10 @@ enum class PowerKind(val id: String, val capacity: Int = 16000, val maxOutput: I
 
     val collector get() = capacity == 0
     val wind get() = this == WIND || this == ADVANCED_WIND
-    val animated get() = this in setOf(BASIC_SOLAR, ADVANCED_SOLAR, MODERN_SOLAR, SOLAR_WIND, WIND, ADVANCED_WIND)
+    val animated get() = when (this) {
+        BASIC_SOLAR, ADVANCED_SOLAR, MODERN_SOLAR, SOLAR_WIND, WIND, ADVANCED_WIND -> true
+        else -> false
+    }
     val screenHeight get() = if (this == ARRAY_CONTROLLER) 209 else 201
 }
 

@@ -35,7 +35,7 @@ class TerraformerBubbleRenderer : BlockEntityRenderer<Terraformer> {
                 }
             }
         }
-        faces
+        faces.flatten().flatMap { listOf(it.x, it.y, it.z, it.u, it.v) }.toFloatArray()
     }
 
     override fun render(machine: Terraformer, partialTick: Float, poses: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
@@ -44,14 +44,22 @@ class TerraformerBubbleRenderer : BlockEntityRenderer<Terraformer> {
         poses.translate(.5, 1.0, .5)
         poses.scale(machine.radius, machine.radius, machine.radius)
         val pose = poses.last()
-        val consumer = buffers.getBuffer(RenderType.entityTranslucentEmissive(Foundation.id("textures/block/bubble.png")))
-        mesh.forEach { face -> face.forEach { point ->
-            consumer.addVertex(pose, point.x, point.y, point.z).setColor(31, 127, 31, 30).setUv(point.u, point.v)
-                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0).setNormal(pose, point.x, point.y, point.z)
-        } }
+        val consumer = buffers.getBuffer(RenderType.entityTranslucentEmissive(TEXTURE))
+        val mesh = mesh
+        for (i in mesh.indices step 5) {
+            val x = mesh[i]
+            val y = mesh[i + 1]
+            val z = mesh[i + 2]
+            consumer.addVertex(pose, x, y, z).setColor(31, 127, 31, 30).setUv(mesh[i + 3], mesh[i + 4])
+                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0).setNormal(pose, x, y, z)
+        }
         poses.popPose()
     }
 
     override fun getRenderBoundingBox(machine: Terraformer) = AABB(machine.blockPos).inflate(machine.radius.toDouble())
     override fun shouldRenderOffScreen(machine: Terraformer) = true
+
+    private companion object {
+        val TEXTURE = Foundation.id("textures/block/bubble.png")
+    }
 }

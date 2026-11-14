@@ -39,10 +39,13 @@ class FluidTankBlock(properties: Properties) : Block(properties), EntityBlock {
         .setValue(DOWN, context.level.getBlockState(context.clickedPos.below()).block is FluidTankBlock)
 
     override fun updateShape(state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos,
-        neighborPos: BlockPos): BlockState = when (side) {
-        Direction.UP -> state.setValue(UP, neighbor.block is FluidTankBlock)
-        Direction.DOWN -> state.setValue(DOWN, neighbor.block is FluidTankBlock)
-        else -> state
+        neighborPos: BlockPos): BlockState {
+        if (side.axis == Direction.Axis.Y) (level.getBlockEntity(pos) as? FluidTankBlockEntity)?.columnChanged()
+        return when (side) {
+            Direction.UP -> state.setValue(UP, neighbor.block is FluidTankBlock)
+            Direction.DOWN -> state.setValue(DOWN, neighbor.block is FluidTankBlock)
+            else -> state
+        }
     }
 
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = FluidTankBlockEntity(pos, state)
@@ -51,7 +54,7 @@ class FluidTankBlock(properties: Properties) : Block(properties), EntityBlock {
         else BlockEntityTicker { _, _, _, tank -> (tank as? FluidTankBlockEntity)?.tick() }
 
     override fun getLightEmission(state: BlockState, level: BlockGetter, pos: BlockPos): Int =
-        (level.getBlockEntity(pos) as? FluidTankBlockEntity)?.contents?.let { if (it.isEmpty) 0 else it.fluidType.getLightLevel(it) } ?: 0
+        (level.getBlockEntity(pos) as? FluidTankBlockEntity)?.contents?.let(FluidTankBlockEntity::light) ?: 0
 
     override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, movedByPiston: Boolean) {
         if (state.block != newState.block && !level.isClientSide) {

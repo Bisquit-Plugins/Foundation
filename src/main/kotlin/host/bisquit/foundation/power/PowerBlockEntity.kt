@@ -62,8 +62,12 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
     var windBoost by saved(0f)
     var bladeAngle by saved(0f)
     val generating get() = gj(generateWatts)
+    private var arrayModules = emptyList<BlockPos>()
+    private var arrayRevision = -1
+    private var arrayFacing: Direction? = null
 
     override fun tick() {
+        if (kind.collector) return
         val level = level ?: return
         energy?.let { it.stored += generating }
         if (inventory != null && kind != PowerKind.PANEL_CONTROLLER) charge(0, gj(kind.maxOutput * if (tier > 1) 2.5f else 1f))
@@ -95,7 +99,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
                 generateWatts = if (disabled) 0 else PowerFormula.array(solarStrength, boost, daytime, raining)
             }
             PowerKind.PANEL_CONTROLLER -> {
-                scanPanels(level)
+                if (ticks % 20 == 0L && daytime && !raining && boost > 0) scanPanels(level)
                 generateWatts = if (disabled) 0 else PowerFormula.controller(connected, solarStrength, boost, daytime, raining)
             }
             PowerKind.GEOTHERMAL -> {
@@ -116,9 +120,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
                 bladeAngle = (bladeAngle + minOf(worldPosition.y / 500f * windBoost * 10, 15f)) % 360
                 if (generateWatts > 0 && ticks % 20 == 0L) wearFan()
             }
-            PowerKind.ARRAY_MODULE, PowerKind.SINGLE_SOLAR, PowerKind.MODERN_SINGLE_SOLAR -> {
-                solarStrength = if (level.canSeeSky(worldPosition.above())) 1 else 0
-            }
+            PowerKind.ARRAY_MODULE, PowerKind.SINGLE_SOLAR, PowerKind.MODERN_SINGLE_SOLAR -> Unit
         }
         if (kind.animated && ticks % 20 == 0L) syncIfChanged()
     }
@@ -168,29 +170,42 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         return planet.orbit?.distance?.let(PowerFormula::solarWindBoost) ?: 1f
     }
 
+    /** Counts the lit modules within 16 blocks among those connected to the controller, refound only when modules change. */
     private fun scanArray(level: Level) {
+        if (!daytime || raining) {
+            connected = 0
+            solarStrength = 0
+            return
+        }
+        if (arrayRevision != moduleRevision || arrayFacing != facing) {
+            arrayRevision = moduleRevision
+            arrayFacing = facing
+            arrayModules = connectedModules(level)
+        }
+        connected = arrayModules.size
+        solarStrength = arrayModules.count(level::canSeeSky)
+    }
+
+    /** The whole connected array is walked, since a module in range may only connect through modules outside it. */
+    private fun connectedModules(level: Level): List<BlockPos> {
         val visited = mutableSetOf<BlockPos>()
         val queue = ArrayDeque<BlockPos>()
+        val modules = mutableListOf<BlockPos>()
         Direction.Plane.HORIZONTAL.filter { it != facing }.forEach { queue.add(worldPosition.relative(it)) }
-        connected = 0
-        solarStrength = 0
-        if (!daytime || raining) return
         while (queue.isNotEmpty()) {
             val pos = queue.removeFirst()
             if (!visited.add(pos) || !level.hasChunkAt(pos)) continue
             val module = level.getBlockState(pos).block as? PowerBlock ?: continue
             if (module.kind != PowerKind.ARRAY_MODULE) continue
-            if (abs(pos.x - worldPosition.x) <= 16 && abs(pos.z - worldPosition.z) <= 16) {
-                connected++
-                if (level.canSeeSky(pos)) solarStrength++
-            }
+            if (abs(pos.x - worldPosition.x) <= 16 && abs(pos.z - worldPosition.z) <= 16) modules += pos
             Direction.Plane.HORIZONTAL.forEach { queue.add(pos.relative(it)) }
         }
+        return modules
     }
 
     private fun scanPanels(level: Level) {
-        connected = 0
-        solarStrength = 0
+        var connected = 0
+        var solarStrength = 0
         for (across in -2..2) {
             for (distance in 1..20) {
                 val pos = worldPosition.relative(facing, distance).relative(facing.clockWise, across)
@@ -208,6 +223,8 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
                 if (panel == PowerKind.MODERN_SINGLE_SOLAR) solarStrength++
             }
         }
+        this.connected = connected
+        this.solarStrength = solarStrength
     }
 
     private fun wearFan() {
@@ -232,6 +249,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
 
     override fun onLoad() {
         super.onLoad()
+        if (kind == PowerKind.ARRAY_MODULE && level?.isClientSide == false) moduleRevision++
         if (level?.isClientSide == false) {
             generateWatts = 0
             solarStrength = 0
@@ -239,9 +257,16 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
             validSpout = false
         }
     }
+    override fun setRemoved() {
+        if (kind == PowerKind.ARRAY_MODULE && level?.isClientSide == false) moduleRevision++
+        super.setRemoved()
+    }
+
     override fun getUpdatePacket() = updatePacketIfChanged()
 
     companion object {
+        /** Bumped whenever an array module is loaded, placed, removed or unloaded on the server. */
+        private var moduleRevision = 0
         private val FANS = listOf("iron_fan", "steel_fan", "plastic_fan", "carbon_fan").map(Foundation::id)
         private val FAN_DURABILITY = listOf(600 * 3, 1800 * 3, 7200 * 3, 21600 * 3)
         private val GALACTICRAFT_BODIES = setOf(CelestialBodies.MOON, CelestialBodies.VENUS, CelestialBodies.ASTEROIDS)

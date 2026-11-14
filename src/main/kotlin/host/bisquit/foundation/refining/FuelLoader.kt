@@ -7,7 +7,9 @@ import host.bisquit.foundation.rocket.PadKind
 import host.bisquit.foundation.vehicle.BuggyFuelingPad
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.state.BlockState
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
@@ -21,6 +23,12 @@ class FuelLoader(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachin
     override val menuType = RefiningMachines.LOADER_MENU
     var loadedFuel by saved(false)
     private var attached: BlockPos? = null
+    private var receiverCache: BlockCapabilityCache<IFluidHandler, Direction?>? = null
+
+    override fun setRemoved() {
+        receiverCache = null
+        super.setRemoved()
+    }
 
     override fun cyclePowerSides() {
         sideConfiguration = (sideConfiguration + 1) % Face.HORIZONTAL_PAIRS.size
@@ -28,11 +36,12 @@ class FuelLoader(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachin
         level?.sendBlockUpdated(blockPos, blockState, blockState, 2)
     }
 
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     private fun receiver(): IFluidHandler? {
-        val world = level ?: return null
+        val world = level as? ServerLevel ?: return null
         val target = attached ?: return null
-        return if (world.hasChunkAt(target)) world.getCapability(Capabilities.FluidHandler.BLOCK, target, null) else null
+        val cache = receiverCache?.takeIf { it.pos() == target }
+            ?: BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, world, target, null).also { receiverCache = it }
+        return cache.capability
     }
 
     private fun findReceiver(): BlockPos? {
@@ -54,7 +63,7 @@ class FuelLoader(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachin
         emptyContainer(1, fluidTank)
         if (ticks % 100 == 0L) attached = findReceiver()
         loadedFuel = false
-        if (disabled || !hasEnoughEnergyToRun) return
+        if (disabled || !hasEnoughEnergyToRun || fluidTank.isEmpty) return
         val handler = receiver() ?: return
         val filled = handler.fill(fluidTank.drain(2, FluidAction.SIMULATE), FluidAction.EXECUTE)
         fluidTank.drain(filled, FluidAction.EXECUTE)

@@ -52,20 +52,33 @@ abstract class FluidMachine(type: BlockEntityType<*>, pos: BlockPos, state: Bloc
         }
     }
 
+    /** A container that could not be emptied or filled, skipped until it or its tank changes. */
+    private class Blocked(val slot: Int, val stack: ItemStack, val tank: MachineTank, val fluid: FluidStack)
+
+    private var blocked: Blocked? = null
+
+    private fun isBlocked(slot: Int, tank: MachineTank, stack: ItemStack) = blocked?.let {
+        it.slot == slot && it.tank === tank && FluidStack.matches(it.fluid, tank.fluid) && ItemStack.matches(it.stack, stack)
+    } == true
+
     protected fun emptyContainer(slot: Int, tank: MachineTank) {
         val inventory = inventory ?: return
-        val result = FluidUtil.tryEmptyContainer(inventory[slot], tank, tank.space, null, true)
-        if (result.isSuccess) inventory[slot] = result.result
+        val stack = inventory[slot]
+        if (stack.isEmpty || tank.space <= 0 || isBlocked(slot, tank, stack)) return
+        val result = FluidUtil.tryEmptyContainer(stack, tank, tank.space, null, true)
+        if (result.isSuccess) inventory[slot] = result.result else blocked = Blocked(slot, stack.copy(), tank, tank.fluid.copy())
     }
 
     protected fun fillContainer(slot: Int, tank: MachineTank) {
         val inventory = inventory ?: return
-        if (isValve(inventory[slot])) {
+        val stack = inventory[slot]
+        if (isValve(stack)) {
             tank.drain(4, FluidAction.EXECUTE)
             return
         }
-        val result = FluidUtil.tryFillContainer(inventory[slot], tank, tank.fluidAmount, null, true)
-        if (result.isSuccess) inventory[slot] = result.result
+        if (stack.isEmpty || tank.isEmpty || isBlocked(slot, tank, stack)) return
+        val result = FluidUtil.tryFillContainer(stack, tank, tank.fluidAmount, null, true)
+        if (result.isSuccess) inventory[slot] = result.result else blocked = Blocked(slot, stack.copy(), tank, tank.fluid.copy())
     }
 
     protected fun fluidStatus(input: String = "no_gas", working: String = "processing", missing: String? = null) =
@@ -95,5 +108,7 @@ internal fun fluidContainer(accepts: (FluidStack) -> Boolean, output: Boolean = 
     } == true },
 )
 
-internal fun isValve(stack: ItemStack) = stack.`is`(refiningItem("atmospheric_valve"))
+private val VALVE by lazy { refiningItem("atmospheric_valve") }
+
+internal fun isValve(stack: ItemStack) = stack.`is`(VALVE)
 internal fun refiningItem(id: String) = BuiltInRegistries.ITEM.get(Foundation.id(id))
