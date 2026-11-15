@@ -134,5 +134,6 @@
   "config.foundation.world.meteorSpawnModifier": "Meteor Spawn Modifier",
   "config.foundation.world.meteorSpawnModifier.tooltip": "Set to a value between 0.0 and 1.0 to decrease meteor spawn chance (all dimensions).",
   "config.foundation.worldgen.enableDungeonsGeneration": "enable Dungeons Generation",
-  "config.foundation.worldgen.enableDungeonsGeneration.tooltip": "Enable/Disable Dungeons Generation on Planets/Moon (Global Config)."
+  "config.foundation.worldgen.enableDungeonsGeneration.tooltip": "Enable/Disable Dungeons Generation on Planets/Moon (Global Config).",
+  "commands.foundation.no_station": "There is no space station around %s you can enter."
 }

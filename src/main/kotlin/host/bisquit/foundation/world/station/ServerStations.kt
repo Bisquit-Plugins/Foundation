@@ -3,6 +3,7 @@ package host.bisquit.foundation.world.station
 import host.bisquit.foundation.map.SpaceStations
 import host.bisquit.foundation.progress.ProgressTriggers
 import host.bisquit.foundation.space.CelestialBody
+import host.bisquit.foundation.space.celestialBodies
 import host.bisquit.foundation.world.travel.Landing
 import host.bisquit.foundation.world.travel.StationArrivals
 import net.minecraft.core.Holder
@@ -31,6 +32,13 @@ internal object ServerStations : SpaceStations, StationArrivals {
     }
 
     override fun rename(player: ServerPlayer, station: Int, name: String) = book(player.server).rename(player.uuid, station, name)
+
+    /** Where `/dimensiontp` puts [player] in [orbit]: on their own station there, else the first one that admits them */
+    fun landing(player: ServerPlayer, orbit: StationOrbit): Landing? {
+        val book = book(player.server)
+        val station = book.ownedBy(player.uuid, orbit) ?: book.visible(player, orbit).firstOrNull() ?: return null
+        return landing(player, player.server.registryAccess().celestialBodies.getHolderOrThrow(orbit.body), station.id)
+    }
 
     /** Standing on the arrival block, no parachute, with rocket cargo in a parachest nearby. */
     override fun landing(player: ServerPlayer, body: Holder.Reference<CelestialBody>, station: Int): Landing? {

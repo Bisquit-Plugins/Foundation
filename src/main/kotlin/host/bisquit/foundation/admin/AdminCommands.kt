@@ -9,6 +9,8 @@ import host.bisquit.foundation.miner.MinerOwners
 import host.bisquit.foundation.player.PlayerFeature
 import host.bisquit.foundation.space.celestialBodies
 import host.bisquit.foundation.space.celestialBody
+import host.bisquit.foundation.world.station.ServerStations
+import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.travel.Arrivals
 import host.bisquit.foundation.world.travel.Journeys
 import host.bisquit.foundation.world.travel.RocketCargo
@@ -32,6 +34,7 @@ import java.util.UUID
 internal object AdminCommands {
     private val confirmation = mutableMapOf<UUID, Long>()
     private val unavailable = DynamicCommandExceptionType { Component.translatable("commands.foundation.destination_unavailable", it.toString()) }
+    private val noStation = DynamicCommandExceptionType { Component.translatable("commands.foundation.no_station", it.toString()) }
     private val unknownPlayer = DynamicCommandExceptionType { Component.translatable("argument.player.unknown", it.toString()) }
     private val invalidCount = DynamicCommandExceptionType { Component.translatable("commands.foundation.invalid_miner_count", it.toString()) }
 
@@ -97,7 +100,9 @@ internal object AdminCommands {
             ?: if (id.namespace == ResourceLocation.DEFAULT_NAMESPACE) bodies.getHolder(Foundation.id(id.path)).orElse(null) else null
         val destination = body?.value()?.destination ?: throw unavailable.create(id)
         val level = source.server.getLevel(destination.dimension) ?: throw unavailable.create(id)
-        Journeys.travel(player, RocketCargo(emptyList(), 0), Arrivals.of(body.key()).landing(level, player.position(), player.random))
+        val landing = StationOrbit.forDimension(destination.dimension)?.let { ServerStations.landing(player, it) ?: throw noStation.create(id) }
+            ?: Arrivals.of(body.key()).landing(level, player.position(), player.random)
+        Journeys.travel(player, RocketCargo(emptyList(), 0), landing)
         source.sendSuccess({ Component.translatable("commands.dimensionteleport", "[${player.scoreboardName}", "]") }, true)
         return 1
     }

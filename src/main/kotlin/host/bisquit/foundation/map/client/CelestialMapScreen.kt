@@ -593,7 +593,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     /** The bodies the catalog lists: a zoomed planet's moons, or the selected parent's children, a page at a time in small mode. */
     private fun catalog(all: Boolean = false): List<MapBody> {
         val parent = selected?.takeIf { zoomed && selectedParent.role != MapRole.PLANET } ?: selectedParent
-        val listed = bodies.listedUnder(parent)
+        val listed = listedUnder(parent)
         return if (small && !all) listed.drop(scroll).take(CATALOG_PAGE) else listed
     }
 
@@ -610,7 +610,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             val bar = when {
                 child.body.reachable -> if (isSelected) rgba(0f, 1f, 1f, a) else rgba(0f, 0.6f + glow, 0f, a)
                 child.body.star != null -> rgba(0f, 0.4f, 0.6f + glow, a)
-                bodies.listedUnder(child).any { it.body.reachable } -> rgba(0.6f + glow, 0.6f, 0f, a)
+                listedUnder(child).any { it.body.reachable } -> rgba(0.6f + glow, 0.6f, 0f, a)
                 else -> rgba(0.6f + glow, 0f, 0f, a)
             }
             canvas.sprite(MAIN0, 3 + x, yBase + y + 1, 86, 10, 0, 489, 86, 10, bar)
@@ -620,7 +620,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
                 text(child.name, 17 + x, yBase + y + 2, 0xFFE0E0E0.toInt())
             }
             y += 14
-            val grandchildren = if (recursive && isSelected) bodies.listedUnder(child).take(if (small) CATALOG_PAGE else Int.MAX_VALUE) else emptyList()
+            val grandchildren = if (recursive && isSelected) listedUnder(child).take(if (small) CATALOG_PAGE else Int.MAX_VALUE) else emptyList()
             if (grandchildren.isNotEmpty()) {
                 val full = 14f * grandchildren.size
                 if (animateGrandchildren >= full) {
@@ -916,7 +916,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             row += 14
             if (!zoomed && child == selected) {
                 var offset = 0
-                for (grandchild in bodies.listedUnder(child)) {
+                for (grandchild in listedUnder(child)) {
                     if (offset + 14 > animateGrandchildren) break
                     if (testClicked(grandchild, 10, row, x, y, true)) return true
                     row += 14
@@ -1091,6 +1091,10 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             transit = route
         }
     }
+
+    /** What the catalog lists under [parent]: [MapBodies.listedUnder], then under a planet the stations the player can reach */
+    private fun listedUnder(parent: MapBody) = bodies.listedUnder(parent) +
+        if (parent.role == MapRole.PLANET) bodies.stationsAround(parent).filter { travel?.bodies?.contains(it.key) == true } else emptyList()
 
     private fun stationsAt(station: MapBody) = station.body.parent?.let { travel?.stations?.get(it) }.orEmpty()
 

@@ -23,7 +23,7 @@ internal object StationClient {
         modBus.addListener { event: RegisterDimensionSpecialEffectsEvent ->
             event.register(StationOrbit.OVERWORLD.body.location(), StationEffects(OrbitSky))
             event.register(StationOrbit.MARS.body.location(), StationEffects(PlanetStationSky.MARS))
-            event.register(StationOrbit.VENUS.body.location(), StationEffects(PlanetStationSky.VENUS, clouds = 10f))
+            event.register(StationOrbit.VENUS.body.location(), StationEffects(PlanetStationSky.VENUS))
         }
         NeoForge.EVENT_BUS.addListener(::venusFog)
     }
@@ -41,9 +41,9 @@ internal object StationClient {
     }
 }
 
-/** A station's void: its own [sky], vanilla clouds at [clouds] if set, no weather. */
-private class StationEffects(private val sky: StationSky, clouds: Float = Float.NaN) :
-    DimensionSpecialEffects(clouds, false, SkyType.NORMAL, false, false) {
+/** A station's void: its own [sky], no clouds and no weather. */
+private class StationEffects(private val sky: StationSky) :
+    DimensionSpecialEffects(Float.NaN, false, SkyType.NORMAL, false, false) {
     override fun getBrightnessDependentFogColor(color: Vec3, brightness: Float) = color
     override fun isFoggyAt(x: Int, z: Int) = false
     override fun getSunriseColor(time: Float, partialTick: Float): FloatArray? = null
@@ -55,7 +55,7 @@ private class StationEffects(private val sky: StationSky, clouds: Float = Float.
     }
 
     override fun renderClouds(level: ClientLevel, ticks: Int, partialTick: Float, poseStack: PoseStack, camX: Double,
-        camY: Double, camZ: Double, modelViewMatrix: Matrix4f, projectionMatrix: Matrix4f) = false
+        camY: Double, camZ: Double, modelViewMatrix: Matrix4f, projectionMatrix: Matrix4f) = true
 
     override fun renderSnowAndRain(level: ClientLevel, ticks: Int, partialTick: Float, lightTexture: LightTexture,
         camX: Double, camY: Double, camZ: Double) = true
