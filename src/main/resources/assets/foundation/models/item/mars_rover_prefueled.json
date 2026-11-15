@@ -1,0 +1,136 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/mars_rover.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "gui_light": "front",
+  "textures": {
+    "particle": "foundation:model/mars_rover"
+  },
+  "visibility": {
+    "wheel": false,
+    "fork": false,
+    "dish": false
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -1.295,
+        -3.822,
+        -2.16
+      ],
+      "scale": [
+        0.118,
+        0.118,
+        0.118
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.48,
+        -0.232,
+        0.451
+      ],
+      "scale": [
+        0.06,
+        0.06,
+        0.06
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0.827,
+        -4.092,
+        -0.88
+      ],
+      "scale": [
+        0.11,
+        0.11,
+        0.11
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0.439,
+        0.512,
+        -0.014
+      ],
+      "scale": [
+        0.04,
+        0.04,
+        0.04
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0.439,
+        0.512,
+        -0.014
+      ],
+      "scale": [
+        0.04,
+        0.04,
+        0.04
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0.658,
+        1.942,
+        -2.161
+      ],
+      "scale": [
+        0.06,
+        0.06,
+        0.06
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0.658,
+        1.942,
+        -2.161
+      ],
+      "scale": [
+        0.06,
+        0.06,
+        0.06
+      ]
+    }
+  }
+}

@@ -761,6 +761,13 @@
       "meta": 0,
       "class": "ItemMarsRover",
       "todo": []
+    },
+    {
+      "id": "mars_rover_prefueled",
+      "source": "galaxyspace:mars_rover",
+      "meta": 0,
+      "class": "ItemMarsRover",
+      "todo": []
     }
   ]
 }

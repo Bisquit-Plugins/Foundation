@@ -5,5 +5,6 @@
   "block.foundation.mars_redstone_ore": "Redstone Ore",
   "block.foundation.mars_silicon_ore": "Silicon Ore",
   "block.foundation.mars_aluminum_ore": "Aluminum Ore",
-  "item.foundation.mars_rover": "Mars Rover"
+  "item.foundation.mars_rover": "Mars Rover",
+  "item.foundation.mars_rover_prefueled": "Mars Rover"
 }

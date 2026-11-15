@@ -756,7 +756,7 @@ class Audit:
         evidence([item.removeprefix(MOD) for item in self.items if item.endswith('_spawn_egg')], 'GCItems',
                  'Spawn eggs have no legacy survival recipe, loot or trade source; the new individual eggs replace creative entity spawning.', 'public class GCItems')
         for item in sorted(self.items):
-            if 'prefueled' in item:
+            if 'prefueled' in item and 'rover' not in item:
                 old = self.sources[item]['class']
                 evidence([item], old, 'Prefueled creative rocket variant; normal rockets retain fuel as stack data without changing item id.', 'getSubItems')
         evidence(['infinite_battery'], 'ItemBatteryInfinite', 'Creative infinite energy item; no survival acquisition.', 'class ItemBatteryInfinite')
@@ -784,7 +784,7 @@ class Audit:
                  'Registered ice variants have no active legacy generation or crafting source. Oxygen, nitrogen and dry ice generate.', 'class BlockSurfaceIce')
         evidence(['laser_turret'], 'RecipeManagerVenus', 'No recipe, loot or world placement source for the registered laser turret in the supplied legacy corpus.', 'public static void addUniversalRecipes')
         evidence(['mars_boss_spawner', 'venus_boss_spawner'], 'BlockBossSpawner', 'Technical dungeon spawners have no item drop or survival recipe.', 'class BlockBossSpawner')
-        evidence(['mars_rover'], 'GalaxySpace:CraftingRecipesMars', 'Registered rover has no active recipe or other survival source.', 'public class CraftingRecipesMars')
+        evidence(['mars_rover', 'mars_rover_prefueled'], 'GalaxySpace:CraftingRecipesMars', 'Registered rover has no active recipe or other survival source.', 'public class CraftingRecipesMars')
         evidence(['schematic_port_nuclear_reactor'], 'ItemSchematics', 'Registered texture/item only; no enabled workbench page, recipe or treasure source.', 'class ItemSchematics')
         evidence(['proxima_b_tallgrass', 'proxima_b_tallgrass_2'], 'Proxima_B_Dandelions', 'No block item drops; shearing is disabled.', 'public Item getItemDropped')
         evidence(['tauceti_f_algae', 'tauceti_f_algae_base', 'tauceti_f_algae_top', 'tauceti_f_red_algae', 'tauceti_f_slime_algae_base',
@@ -823,7 +823,7 @@ class Audit:
             'gsmachine/GsMachines.kt': ['module_energy', 'module_expander', 'module_speed', 'module_stabiliser'],
             'content/gs/exo/Barnards.kt': ['barnarda_c_violet_reeds'],
             'miner/AstroMinerItem.kt': ['astro_miner'],
-            'world/travel/Vehicles.kt': ['buggy', 'buggy_18_cargo', 'buggy_36_cargo', 'buggy_54_cargo', 'mars_rover'],
+            'world/travel/Vehicles.kt': ['buggy', 'buggy_18_cargo', 'buggy_36_cargo', 'buggy_54_cargo', 'mars_rover', 'mars_rover_prefueled'],
             'gsmachine/ModificationTable.kt': ['ion_engine', 'sublight_engine', 'oxygen_tank_epp_1'],
             'energy/BatteryItem.kt': ['battery', 'infinite_battery', 'advanced_battery', 'extra_battery', 'modern_battery', 'ultimate_battery'],
             'tool/AtomicBatteryItem.kt': ['atomic_battery'],

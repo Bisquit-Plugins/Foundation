@@ -7,12 +7,12 @@
     "silk_touch": "Vanilla enchanted tools are available under the requested vanilla-item seed assumption."
   },
   "counts": {
-    "items": 813,
+    "items": 814,
     "blocks": 469,
-    "standalone_items": 374,
+    "standalone_items": 375,
     "obtainable_items": 728,
-    "unobtainable_items": 85,
-    "expected_unobtainable_items": 85,
+    "unobtainable_items": 86,
+    "expected_unobtainable_items": 86,
     "unexpected_unobtainable": 0,
     "unexpected_unobtainable_blocks": 0,
     "obtainable_blocks": 423,
@@ -4505,6 +4505,19 @@
       },
       "missing": {
         "node": "foundation:mars_rover",
+        "reason": "no source"
+      }
+    },
+    "foundation:mars_rover_prefueled": {
+      "status": "unobtainable",
+      "expected": true,
+      "evidence": {
+        "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/mars/recipes/CraftingRecipesMars.java",
+        "line": 12,
+        "reason": "Registered rover has no active recipe or other survival source."
+      },
+      "missing": {
+        "node": "foundation:mars_rover_prefueled",
         "reason": "no source"
       }
     },
@@ -22920,6 +22933,9 @@
       "placement: BlockItem placement"
     ],
     "foundation:mars_rover": [
+      "behavior: src/main/kotlin/host/bisquit/foundation/world/travel/Vehicles.kt"
+    ],
+    "foundation:mars_rover_prefueled": [
       "behavior: src/main/kotlin/host/bisquit/foundation/world/travel/Vehicles.kt"
     ],
     "foundation:mars_silicon_ore": [

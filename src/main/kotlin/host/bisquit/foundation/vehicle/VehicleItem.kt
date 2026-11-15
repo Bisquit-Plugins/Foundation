@@ -1,5 +1,6 @@
 package host.bisquit.foundation.vehicle
 
+import net.minecraft.ChatFormatting
 import net.minecraft.core.BlockPos
 import net.minecraft.core.component.DataComponents
 import net.minecraft.network.chat.Component
@@ -18,7 +19,8 @@ import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import host.bisquit.foundation.fluid.SpaceFluids
 
-class VehicleItem(properties: Properties, val kind: VehicleKind, val variant: Int = 0) : Item(properties) {
+/** A placeable [kind] vehicle. [prefueled] vehicles are creative items that arrive with a full tank. */
+class VehicleItem(properties: Properties, val kind: VehicleKind, val variant: Int = 0, val prefueled: Boolean = false) : Item(properties) {
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
         val stack = player.getItemInHand(hand)
         val eye = player.eyePosition
@@ -42,7 +44,8 @@ class VehicleItem(properties: Properties, val kind: VehicleKind, val variant: In
         vehicle.variant = variant
         vehicle.setPos(pos.x + 0.5, pos.y + 1.0, pos.z + 0.5)
         if (!level.noCollision(vehicle, vehicle.boundingBox.deflate(0.1))) return false
-        val fuel = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel")
+        val fuel = if (prefueled) kind.tankCapacity
+            else stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel")
         vehicle.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), fuel.coerceIn(0, kind.tankCapacity)), FluidAction.EXECUTE)
         if (!level.isClientSide) {
             if (!level.addFreshEntity(vehicle)) return false
@@ -53,6 +56,7 @@ class VehicleItem(properties: Properties, val kind: VehicleKind, val variant: In
 
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
         if (variant != 0) tooltip += Component.translatable("vehicle.foundation.storage_space").append(": ${variant * 18}")
+        if (prefueled) tooltip += Component.translatable("gui.foundation.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC)
         val data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag()
         if (data.contains("BuggyFuel")) tooltip += Component.translatable("vehicle.foundation.fuel")
             .append(": ${data.getInt("BuggyFuel")} / ${kind.tankCapacity}")
