@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": [
+    {
+      "item": "foundation:mercury_raw_magnesium"
+    },
+    {
+      "item": "foundation:ganymede_raw_magnesium"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "foundation:magnesium_ingot"
+  }
+}

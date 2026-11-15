@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "foundation:item/proxima_b_raw_copper"
+  }
+}

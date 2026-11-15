@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": [
+    {
+      "item": "foundation:venus_raw_galena"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "foundation:lead_ingot"
+  }
+}

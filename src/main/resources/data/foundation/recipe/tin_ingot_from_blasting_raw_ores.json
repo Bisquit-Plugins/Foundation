@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": [
+    {
+      "item": "foundation:raw_tin"
+    },
+    {
+      "item": "foundation:moon_raw_tin"
+    },
+    {
+      "item": "foundation:mars_raw_tin"
+    },
+    {
+      "item": "foundation:venus_raw_tin"
+    },
+    {
+      "item": "foundation:proxima_b_raw_tin"
+    },
+    {
+      "item": "foundation:barnarda_c_raw_tin"
+    },
+    {
+      "item": "foundation:barnarda_c1_raw_tin"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "foundation:tin_ingot"
+  }
+}

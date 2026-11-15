@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": [
+    {
+      "item": "foundation:moon_raw_copper"
+    },
+    {
+      "item": "foundation:mars_raw_copper"
+    },
+    {
+      "item": "foundation:venus_raw_copper"
+    },
+    {
+      "item": "foundation:io_raw_copper"
+    },
+    {
+      "item": "foundation:proxima_b_raw_copper"
+    },
+    {
+      "item": "foundation:barnarda_c_raw_copper"
+    },
+    {
+      "item": "foundation:barnarda_c1_raw_copper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "foundation:copper_ingot"
+  }
+}

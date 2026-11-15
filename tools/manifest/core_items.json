@@ -1008,6 +1008,293 @@
       "meta": 0,
       "class": "",
       "todo": []
+    },
+    {
+      "id": "raw_tin",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "raw_aluminum",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "raw_cobalt",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "raw_nickel",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "moon_raw_copper",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "moon_raw_tin",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "mars_raw_copper",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "mars_raw_tin",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "mars_raw_iron",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "mars_raw_gold",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "mars_raw_aluminum",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "asteroid_raw_aluminum",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "asteroid_raw_iron",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "venus_raw_aluminum",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "venus_raw_copper",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "venus_raw_galena",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "venus_raw_tin",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "mercury_raw_iron",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "mercury_raw_magnesium",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "mercury_raw_nickel",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "phobos_raw_nickel",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "europa_raw_aluminum",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "ganymede_raw_magnesium",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "io_raw_copper",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "haumea_raw_aluminum",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "miranda_raw_cobalt",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "miranda_raw_iron",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "miranda_raw_nickel",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "proxima_b_raw_copper",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "proxima_b_raw_gold",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "proxima_b_raw_tin",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "barnarda_c_raw_aluminum",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "barnarda_c_raw_cobalt",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "barnarda_c_raw_copper",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "barnarda_c_raw_gold",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "barnarda_c_raw_iron",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "barnarda_c_raw_nickel",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "barnarda_c_raw_tin",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "barnarda_c1_raw_copper",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "barnarda_c1_raw_iron",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
+      "id": "barnarda_c1_raw_tin",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
     }
   ],
   "skipped": [
