@@ -1,5 +1,6 @@
 package host.bisquit.foundation.content.gs.solar
 
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.ToolLevel
 import net.minecraft.world.level.block.SoundType
@@ -14,5 +15,5 @@ object HaumeaContent : ContentModule("gs_haumea") {
     val HAUMEA_STONE = block("haumea_stone") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "foundation:haumea_cobblestone") }.drops(solarDrops).pickaxe(ToolLevel.IRON)
     val HAUMEA_ALUMINUM_ORE = block("haumea_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
-        3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+        3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON).dropsRaw()
 }

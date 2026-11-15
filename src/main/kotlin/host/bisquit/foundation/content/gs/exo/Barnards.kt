@@ -3,6 +3,7 @@ package host.bisquit.foundation.content.gs.exo
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.core.blocks.ContentLoot
 import host.bisquit.foundation.content.core.blocks.mineralDrop
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.BlockEntry
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.Drops
@@ -119,8 +120,8 @@ object Barnards : ContentModule("gs_exo_barnards") {
         .axe().tag(BlockTags.WOODEN_TRAPDOORS).itemTag(ItemTags.WOODEN_TRAPDOORS)
 
     val COAL_ORE = ore("coal", ToolLevel.ANY).dropsOre({ Items.COAL })
-    val IRON_ORE = ore("iron", ToolLevel.STONE)
-    val GOLD_ORE = ore("gold", ToolLevel.IRON)
+    val IRON_ORE = ore("iron", ToolLevel.STONE).dropsRaw()
+    val GOLD_ORE = ore("gold", ToolLevel.IRON).dropsRaw()
     val REDSTONE_ORE = ore("redstone", ToolLevel.IRON).drops(Drops.WithLookup { block, lookup ->
         ContentLoot(lookup).bonusOre(block, Items.REDSTONE, 2f)
     })
@@ -131,21 +132,21 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val SILICON_ORE = ore("silicon", ToolLevel.IRON).drops(Drops.WithLookup { block, lookup ->
         ContentLoot(lookup).bonusOre(block, RAW_SILICON.get(), 1f)
     })
-    val COPPER_ORE = ore("copper", ToolLevel.STONE)
-    val TIN_ORE = ore("tin", ToolLevel.STONE)
-    val ALUMINUM_ORE = ore("aluminum", ToolLevel.ANY)
+    val COPPER_ORE = ore("copper", ToolLevel.STONE).dropsRaw()
+    val TIN_ORE = ore("tin", ToolLevel.STONE).dropsRaw()
+    val ALUMINUM_ORE = ore("aluminum", ToolLevel.ANY).dropsRaw()
     val QUARTZ_ORE = ore("quartz", ToolLevel.IRON).dropsOre({ Items.QUARTZ })
-    val COBALT_ORE = ore("cobalt", ToolLevel.IRON)
-    val NICKEL_ORE = ore("nickel", ToolLevel.IRON)
+    val COBALT_ORE = ore("cobalt", ToolLevel.IRON).dropsRaw()
+    val NICKEL_ORE = ore("nickel", ToolLevel.IRON).dropsRaw()
 
     val C1_SNOWY_SURFACE = block("barnarda_c1_snowy_surface", groundProperties(1f, SoundType.SNOW)).shovel()
     val C1_SNOWY_SUBSURFACE = block("barnarda_c1_snowy_subsurface", groundProperties(1f, SoundType.SNOW)).shovel()
     val C1_ICY_SUBSURFACE = block("barnarda_c1_icy_subsurface", Properties.of().mapColor(MapColor.ICE).strength(1f, 0f).sound(SoundType.GLASS)).pickaxe()
     val C1_STONE = block("barnarda_c1_stone", rock()).pickaxe()
     val C1_ONYX_ORE = block("barnarda_c1_onyx_ore", rock()).pickaxe(ToolLevel.IRON).dropsOre(ONYX)
-    val C1_IRON_ORE = block("barnarda_c1_iron_ore", rock()).pickaxe(ToolLevel.IRON)
-    val C1_COPPER_ORE = block("barnarda_c1_copper_ore", rock()).pickaxe(ToolLevel.IRON)
-    val C1_TIN_ORE = block("barnarda_c1_tin_ore", rock()).pickaxe(ToolLevel.IRON)
+    val C1_IRON_ORE = block("barnarda_c1_iron_ore", rock()).pickaxe(ToolLevel.IRON).dropsRaw()
+    val C1_COPPER_ORE = block("barnarda_c1_copper_ore", rock()).pickaxe(ToolLevel.IRON).dropsRaw()
+    val C1_TIN_ORE = block("barnarda_c1_tin_ore", rock()).pickaxe(ToolLevel.IRON).dropsRaw()
     val C1_DRIPSTONES = listOf("base", "large", "medium", "small", "thin").map { size ->
         block("barnarda_c1_dripstone_$size") {
             IcicleBlock(soilOf(C1_ICY_SUBSURFACE),

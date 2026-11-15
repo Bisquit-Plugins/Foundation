@@ -1,5 +1,6 @@
 package host.bisquit.foundation.content.gs.solar
 
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.ToolLevel
 import host.bisquit.foundation.fixture.GeyserBlock
@@ -20,7 +21,7 @@ object EuropaContent : ContentModule("gs_europa") {
     val EUROPA_SILICON_ORE = block("europa_silicon_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "foundation:raw_silicon") }.drops(solarDrops).pickaxe(ToolLevel.IRON)
     val EUROPA_ALUMINUM_ORE = block("europa_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
-        3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+        3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON).dropsRaw()
     val EUROPA_SURFACE_ICE_2 = block("europa_surface_ice_2", Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val EUROPA_GEYSER = block("europa_geyser") { GeyserBlock(Properties.of().mapColor(MapColor.GRASS).strength(0.5f, 0.5f).sound(SoundType.GLASS),

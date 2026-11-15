@@ -37,33 +37,27 @@ import kotlin.math.sin
 internal fun gadgetItem(id: String): Item = BuiltInRegistries.ITEM.get(Foundation.id(id))
 
 class FlagItem(properties: Properties) : Item(properties) {
-    override fun getUseDuration(stack: ItemStack, entity: LivingEntity) = 72000
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
-        player.startUsingItem(hand)
-        return InteractionResultHolder.success(player.getItemInHand(hand))
-    }
-
-    override fun releaseUsing(stack: ItemStack, level: Level, entity: LivingEntity, remaining: Int) {
-        val player = entity as? Player ?: return
-        if (level.isClientSide || getUseDuration(stack, entity) - remaining < 20) return
+        val stack = player.getItemInHand(hand)
         val hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.ANY)
-        if (hit.type != HitResult.Type.BLOCK) return
+        if (hit.type != HitResult.Type.BLOCK) return InteractionResultHolder.pass(stack)
+        if (level.isClientSide) return InteractionResultHolder.success(stack)
         val pos = hit.blockPos
         if (level.getEntitiesOfClass(Flag::class.java, AABB(pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble(),
                 pos.x + 1.0, pos.y + 3.0, pos.z + 1.0)).isNotEmpty()) {
             player.displayClientMessage(Component.translatable("message.foundation.flag_already_placed"), false)
-            return
+            return InteractionResultHolder.fail(stack)
         }
         val flag = Flag(GadgetFeature.flag.get(), level)
         flag.setPos(pos.x + 0.5, pos.y + 1.0, pos.z + 0.5)
         flag.facingAngle = (player.yRot - 90).toInt()
         flag.ownerName = player.gameProfile.name
         flag.design = FlagDesigns.designFor(player)
-        if (level.addFreshEntity(flag)) {
-            level.playSound(null, pos, SoundType.METAL.breakSound, SoundSource.BLOCKS,
-                SoundType.METAL.volume, SoundType.METAL.pitch + 2f)
-            stack.consume(1, player)
-        }
+        if (!level.addFreshEntity(flag)) return InteractionResultHolder.fail(stack)
+        level.playSound(null, pos, SoundType.METAL.breakSound, SoundSource.BLOCKS,
+            SoundType.METAL.volume, SoundType.METAL.pitch + 2f)
+        stack.consume(1, player)
+        return InteractionResultHolder.success(stack)
     }
 }
 

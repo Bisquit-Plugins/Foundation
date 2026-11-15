@@ -23,7 +23,7 @@ import kotlin.math.sin
 
 internal class FlagRenderer(context: EntityRendererProvider.Context) : EntityRenderer<Flag>(context) {
     private val model = context.bakeLayer(GadgetClient.FLAG)
-    init { shadowRadius = 1f }
+    init { shadowRadius = 0f }
     override fun getTextureLocation(entity: Flag) = TEXTURE
 
     override fun shouldRender(entity: Flag, camera: Frustum, x: Double, y: Double, z: Double) =

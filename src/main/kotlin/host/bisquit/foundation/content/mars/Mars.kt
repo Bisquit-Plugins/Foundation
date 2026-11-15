@@ -1,5 +1,6 @@
 package host.bisquit.foundation.content.mars
 
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.SpaceRarity
 import host.bisquit.foundation.core.registry.Tab
@@ -19,10 +20,10 @@ abstract class MarsBlockModule(name: String) : ContentModule(name) {
 
 object MarsTerrain : MarsBlockModule("mars_terrain") {
     private fun rock() = Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f).requiresCorrectToolForDrops()
-    val COPPER_ORE = marsBlock("mars_copper_ore", rock()).pickaxe(ToolLevel.STONE)
-    val TIN_ORE = marsBlock("mars_tin_ore", rock()).pickaxe(ToolLevel.STONE)
+    val COPPER_ORE = marsBlock("mars_copper_ore", rock()).pickaxe(ToolLevel.STONE).dropsRaw()
+    val TIN_ORE = marsBlock("mars_tin_ore", rock()).pickaxe(ToolLevel.STONE).dropsRaw()
     val DESH_ORE = marsBlock("mars_desh_ore") { DeshOreBlock(rock()) }.pickaxe(ToolLevel.DIAMOND).dropsOther(MarsItems.RAW_DESH)
-    val IRON_ORE = marsBlock("mars_iron_ore", rock()).pickaxe(ToolLevel.STONE)
+    val IRON_ORE = marsBlock("mars_iron_ore", rock()).pickaxe(ToolLevel.STONE).dropsRaw()
     val COBBLESTONE = marsBlock("mars_cobblestone", rock()).pickaxe()
     val SURFACE = marsBlock("mars_fine_regolith", Properties.of().mapColor(MapColor.DIRT).strength(2.2f).requiresCorrectToolForDrops()).shovel()
     val MIDDLE = marsBlock("mars_regolith", Properties.of().mapColor(MapColor.COLOR_RED).strength(2.2f).requiresCorrectToolForDrops()).shovel()

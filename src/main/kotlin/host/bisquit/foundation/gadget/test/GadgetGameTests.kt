@@ -53,16 +53,13 @@ object GadgetGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun flagChargePlacementAndDrop(helper: GameTestHelper) {
+    fun flagPlacementAndDrop(helper: GameTestHelper) {
         helper.setBlock(4, 1, 4, Blocks.STONE)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         player.moveTo(helper.absoluteVec(Vec3(4.5, 3.0, 4.5)), 0f, 90f)
         val stack = ItemStack(gadgetItem("flag"))
         player.setItemInHand(InteractionHand.MAIN_HAND, stack)
         stack.item.use(helper.level, player, InteractionHand.MAIN_HAND)
-        stack.item.releaseUsing(stack, helper.level, player, 72000 - 19)
-        helper.assertTrue(helper.getEntities(GadgetFeature.flag.get()).isEmpty() && stack.count == 1, "Flag needs a full second of planting")
-        stack.item.releaseUsing(stack, helper.level, player, 72000 - 20)
         val flag = helper.getEntities(GadgetFeature.flag.get()).single()
         helper.assertTrue(stack.isEmpty, "Planting must consume the flag")
         helper.assertTrue(!helper.level.noCollision(player, flag.boundingBox), "Planted flags must block entity movement")

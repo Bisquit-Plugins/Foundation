@@ -1,5 +1,6 @@
 package host.bisquit.foundation.content.gs.solar
 
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.ToolLevel
 import net.minecraft.world.level.block.SoundType
@@ -12,7 +13,7 @@ object GanymedeContent : ContentModule("gs_ganymede") {
     val GANYMEDE_STONE = block("ganymede_stone", Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val GANYMEDE_MAGNESIUM_ORE = block("ganymede_magnesium_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
-        3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+        3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON).dropsRaw()
     val GANYMEDE_TITANIUM_ORE = block("ganymede_titanium_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "foundation:titanium_shard") }.drops(solarDrops).pickaxe(ToolLevel.IRON)
 }

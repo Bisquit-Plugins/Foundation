@@ -4,6 +4,7 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.beam.BeamMachineBlock
 import host.bisquit.foundation.beam.BeamNodeBlock
 import host.bisquit.foundation.beam.TelepadPartBlock
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.content.description
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.Drops
@@ -55,12 +56,12 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val ASTEROID_ROCK_2 = rareBlock("asteroid_rock_2", Properties.of().mapColor(MapColor.STONE).strength(3f,
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val ASTEROID_ALUMINUM_ORE = rareBlock("asteroid_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
-        0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+        0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON).dropsRaw()
     val ASTEROID_ILMENITE_ORE = rareBlock("asteroid_ilmenite_ore") { DropExperienceBlock(UniformInt.of(2, 3),
         Properties.of().mapColor(MapColor.STONE).strength(3f,
         0f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.DIAMOND).drops(Drops.WithLookup { block, lookup -> AsteroidLoot(lookup).ilmenite(block) })
     val ASTEROID_IRON_ORE = rareBlock("asteroid_iron_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
-        0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+        0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON).dropsRaw()
     val ASTEROID_DECORATION = rareBlock("asteroid_decoration", Properties.of().mapColor(MapColor.STONE).strength(3f,
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val TITANIUM_BLOCK = rareBlock("titanium_block", Properties.of().mapColor(MapColor.STONE).strength(3f,

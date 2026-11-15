@@ -1,5 +1,6 @@
 package host.bisquit.foundation.content.gs.solar
 
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.ToolLevel
 import host.bisquit.foundation.dungeon.DungeonChestBlock
@@ -19,7 +20,7 @@ object IoContent : ContentModule("gs_io") {
     val IO_ASH = block("io_ash") { IoAshBlock(Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).sound(SoundType.STONE).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.IRON)
     val IO_COPPER_ORE = block("io_copper_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
-        3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+        3f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON).dropsRaw()
     val IO_SULFUR_ORE = block("io_sulfur_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(3f,
         3f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "foundation:sulfur") }.drops(solarDrops).pickaxe(ToolLevel.IRON)
     val IO_VOLCANIC_ORE = block("io_volcanic_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(3f,

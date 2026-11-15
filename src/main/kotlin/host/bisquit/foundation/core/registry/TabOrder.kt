@@ -103,7 +103,7 @@ internal object TabOrder {
                 id.has("ingot", "nugget") -> Kind.INGOT
                 id.startsWith("compressed_") || id.has("heavy_duty_plate", "heavy_plating") -> Kind.PLATE
                 id.has("wafer") -> Kind.CIRCUIT
-                id.startsWith("raw_") || id.has("shard", "fragments", "dust", "crystal", "sapphire", "chunk", "hematite",
+                id.has("raw_", "shard", "fragments", "dust", "crystal", "sapphire", "chunk", "hematite",
                     "sulfur", "onyx", "dolomite", "volcanic_stone", "strange_seed") || id == "plastic" -> Kind.RAW
                 id.has("engine", "booster", "fins", "cone", "rocket_", "fan", "vent", "concentrator", "lens", "pole",
                     "canvas", "buggy_", "solar_", "drive", "valve", "core", "cloth", "fabric", "solarflares", "stick") -> Kind.PART

@@ -1,5 +1,6 @@
 package host.bisquit.foundation.content.core.blocks
 
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.Drops
 import host.bisquit.foundation.core.registry.ToolLevel
 import net.minecraft.util.valueproviders.UniformInt
@@ -15,8 +16,8 @@ import net.minecraft.world.level.material.PushReaction
 private fun moonSoil(): Properties = Properties.of().mapColor(MapColor.STONE).strength(0.5f)
 
 object MoonBlocks : GalacticraftBlocks("moon_blocks") {
-    val MOON_COPPER_ORE = spaceBlock("moon_copper_ore", rock(5f, 3f)).pickaxe(ToolLevel.STONE)
-    val MOON_TIN_ORE = spaceBlock("moon_tin_ore", rock(5f, 3f)).pickaxe(ToolLevel.STONE)
+    val MOON_COPPER_ORE = spaceBlock("moon_copper_ore", rock(5f, 3f)).pickaxe(ToolLevel.STONE).dropsRaw()
+    val MOON_TIN_ORE = spaceBlock("moon_tin_ore", rock(5f, 3f)).pickaxe(ToolLevel.STONE).dropsRaw()
     val MOON_CHEESE_ORE = spaceBlock("moon_cheese_ore") { DropExperienceBlock(UniformInt.of(2, 5), rock(3f, 3f)) }
         .pickaxe(ToolLevel.STONE).drops(Drops.WithLookup { block, lookup -> ContentLoot(lookup).cheese(block, foreignItem("cheese_curd").get()) })
     val MOON_DIRT = spaceBlock("moon_dirt", moonSoil()).shovel()

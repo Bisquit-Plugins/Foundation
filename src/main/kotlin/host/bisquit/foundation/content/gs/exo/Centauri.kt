@@ -2,6 +2,7 @@ package host.bisquit.foundation.content.gs.exo
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.core.blocks.mineralDrop
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.BlockEntry
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.ToolLevel
@@ -23,9 +24,9 @@ object Centauri : ContentModule("gs_exo_centauri") {
     val STONE = terrain("stone")
     val ICE_SURFACE = terrain("ice_surface")
     val ASH_ROCK = terrain("ash_rock")
-    val GOLD_ORE = terrain("gold_ore")
-    val TIN_ORE = terrain("tin_ore")
-    val COPPER_ORE = terrain("copper_ore")
+    val GOLD_ORE = terrain("gold_ore").dropsRaw()
+    val TIN_ORE = terrain("tin_ore").dropsRaw()
+    val COPPER_ORE = terrain("copper_ore").dropsRaw()
     val COAL_ORE = terrain("coal_ore").drops(mineralDrop { Items.COAL })
     val SILICON_ORE = terrain("silicon_ore").drops(mineralDrop(RAW_SILICON))
     val DIAMOND_ORE = terrain("diamond_ore").drops(mineralDrop { Items.DIAMOND })

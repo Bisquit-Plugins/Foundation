@@ -1,5 +1,6 @@
 package host.bisquit.foundation.content.gs.solar
 
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.ToolLevel
 import net.minecraft.world.level.block.SoundType
@@ -17,7 +18,7 @@ object PhobosContent : ContentModule("gs_phobos") {
         2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "foundation:raw_meteoric_iron",
         fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.DIAMOND)
     val PHOBOS_NICKEL_ORE = block("phobos_nickel_ore", Properties.of().mapColor(MapColor.STONE).strength(2f,
-        2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
+        2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON).dropsRaw()
     val PHOBOS_DESH_ORE = block("phobos_desh_ore") { SolarDropBlock(Properties.of().mapColor(MapColor.STONE).strength(2f,
         2f).sound(SoundType.STONE).requiresCorrectToolForDrops(), "foundation:raw_desh", fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.DIAMOND)
 }

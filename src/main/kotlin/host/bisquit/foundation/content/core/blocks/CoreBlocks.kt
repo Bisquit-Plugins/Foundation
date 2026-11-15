@@ -1,6 +1,7 @@
 package host.bisquit.foundation.content.core.blocks
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.BlockEntry
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.Drops
@@ -74,8 +75,8 @@ private fun glowstoneTorch(): Properties = Properties.of().noCollission().instab
 object CoreBlocks : GalacticraftBlocks("core_blocks") {
     val TIN_DECORATION_BLOCK_1 = spaceBlock("tin_decoration_block_1", rock(1f, 2f)).pickaxe()
     val TIN_DECORATION_BLOCK_2 = spaceBlock("tin_decoration_block_2", rock(1f, 2f)).pickaxe()
-    val TIN_ORE = spaceBlock("tin_ore", rock(5f, 3f)).pickaxe(ToolLevel.STONE)
-    val ALUMINUM_ORE = spaceBlock("aluminum_ore", rock(6f, 3f)).pickaxe(ToolLevel.STONE)
+    val TIN_ORE = spaceBlock("tin_ore", rock(5f, 3f)).pickaxe(ToolLevel.STONE).dropsRaw()
+    val ALUMINUM_ORE = spaceBlock("aluminum_ore", rock(6f, 3f)).pickaxe(ToolLevel.STONE).dropsRaw()
     val SILICON_ORE = spaceBlock("silicon_ore") { DropExperienceBlock(UniformInt.of(2, 5), rock(3f, 3f)) }
         .pickaxe(ToolLevel.IRON).dropsOre(foreignItem("raw_silicon"))
     val COPPER_BLOCK = spaceBlock("copper_block", rock(1f, 6f)).pickaxe()

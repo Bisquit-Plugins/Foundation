@@ -2,6 +2,7 @@ package host.bisquit.foundation.content.gs.blocks
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.core.blocks.mineralDrop
+import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.Drops
 import host.bisquit.foundation.core.registry.ToolLevel
@@ -42,8 +43,8 @@ object GsDecoration : ContentModule("gs_decoration") {
         .tag(Tags.Blocks.ORES, BlockTags.create(common("ores/$metal")))
         .itemTag(Tags.Items.ORES, ItemTags.create(common("ores/$metal")))
 
-    val COBALT_ORE = ore("cobalt_ore", "cobalt")
-    val NICKEL_ORE = ore("nickel_ore", "nickel")
+    val COBALT_ORE = ore("cobalt_ore", "cobalt").dropsRaw()
+    val NICKEL_ORE = ore("nickel_ore", "nickel").dropsRaw()
     val URANIUM_ORE = ore("uranium_ore", "uranium").drops(mineralDrop(gsItem("uranium_fragments")))
 
     private fun rockBlock(id: String, sound: SoundType = SoundType.STONE) = block(id, rock(1f, sound)).pickaxe(ToolLevel.IRON)
