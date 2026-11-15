@@ -24,6 +24,8 @@ import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.animal.Cow
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.Item
+import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.UseOnContext
@@ -186,12 +188,30 @@ object SuitGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, cage)
         cage.item.interactLivingEntity(cage, player, animal, InteractionHand.MAIN_HAND)
         helper.assertTrue(animal.isRemoved && data(cage).contains("entityData"), "The cage must capture the animal's data")
+        val tooltip = mutableListOf<Component>()
+        cage.item.appendHoverText(cage, Item.TooltipContext.of(helper.level), tooltip, TooltipFlag.NORMAL)
+        helper.assertTrue(tooltip.any { it.string.contains(EntityType.COW.description.string) && it.string.contains("Passenger") },
+            "The tooltip must name the stored animal")
         val pos = helper.absolutePos(BlockPos(7, 1, 7))
         cage.item.useOn(UseOnContext(player, InteractionHand.MAIN_HAND, BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false)))
         helper.assertFalse(data(cage).contains("entityData"), "Releasing the cow must empty the cage")
-        helper.assertTrue(data(cage).getInt("destroyedLvl") == 1, "Releasing must use one of three cage uses")
+        helper.assertTrue(cage.damageValue == 1 && cage.maxDamage == 64, "Releasing must use one of the cage's 64 durability")
         val released = helper.level.getEntitiesOfClass(Cow::class.java, AABB(pos.above()))
         helper.assertTrue(released.any { it.customName?.string == "Passenger" }, "The released cow must preserve its name")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    fun creativeCageKeepsTheAnimal(helper: GameTestHelper) {
+        val player = helper.makeMockPlayer(GameType.CREATIVE)
+        val cage = stack("animal_cage")
+        player.setItemInHand(InteractionHand.MAIN_HAND, cage)
+        val first = helper.spawnWithNoFreeWill(EntityType.CAT, BlockPos(6, 2, 6))
+        val second = helper.spawnWithNoFreeWill(EntityType.CAT, BlockPos(8, 2, 8))
+        player.interactOn(first, InteractionHand.MAIN_HAND)
+        player.interactOn(second, InteractionHand.MAIN_HAND)
+        helper.assertTrue(first.isRemoved && data(player.mainHandItem).contains("entityData"), "A creative player's cage must hold the animal it took")
+        helper.assertTrue(!second.isRemoved, "A full cage must leave other animals alone")
         helper.succeed()
     }
 

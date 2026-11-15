@@ -164,13 +164,15 @@ internal fun tickEmergencyTeleport(player: Player) {
     stack.shrink(1)
 }
 
-class AnimalCageItem : Item(Properties().stacksTo(1)) {
+/** Holds one animal. In creative mode vanilla passes entity interactions a copy of the held stack, so the animal goes on the held one. */
+class AnimalCageItem : Item(Properties().durability(64)) {
     override fun interactLivingEntity(stack: ItemStack, player: Player, target: LivingEntity, hand: InteractionHand): InteractionResult {
-        if (target !is Animal || !target.isAlive || data(stack).contains("entityData") || target.isPassenger || target.isVehicle) return InteractionResult.PASS
+        val cage = player.getItemInHand(hand).takeIf { it.`is`(this) } ?: return InteractionResult.PASS
+        if (target !is Animal || !target.isAlive || data(cage).contains("entityData") || target.isPassenger || target.isVehicle) return InteractionResult.PASS
         if (!player.level().isClientSide) {
             val entity = CompoundTag()
             if (!target.save(entity)) return InteractionResult.FAIL
-            update(stack) { it.put("entityData", entity) }
+            update(cage) { it.put("entityData", entity) }
             target.discard()
         }
         return InteractionResult.sidedSuccess(player.level().isClientSide)
@@ -188,20 +190,20 @@ class AnimalCageItem : Item(Properties().stacksTo(1)) {
             val pos = context.clickedPos.above()
             animal.moveTo(pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble(), animal.yRot, animal.xRot)
             if (!level.noCollision(animal) || !level.addFreshEntity(animal)) return InteractionResult.FAIL
-            update(stack) { it.remove("entityData"); it.putInt("destroyedLvl", it.getInt("destroyedLvl") + 1) }
-            if (data(stack).getInt("destroyedLvl") >= 3) stack.shrink(1)
+            update(stack) { it.remove("entityData") }
+            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.hand))
         }
         return InteractionResult.sidedSuccess(level.isClientSide)
     }
-    override fun isBarVisible(stack: ItemStack) = data(stack).contains("destroyedLvl")
-    override fun getBarWidth(stack: ItemStack) = (13 * (1 - data(stack).getInt("destroyedLvl") / 3f)).roundToInt().coerceIn(0, 13)
-    override fun getBarColor(stack: ItemStack) = wearColor(1 - data(stack).getInt("destroyedLvl") / 3f)
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
         tooltip += suitText("animal_cage.desc")
-        if (data(stack).contains("entityData")) {
-            val id = ResourceLocation.tryParse(data(stack).getCompound("entityData").getString("id"))
-            if (id != null) tooltip += suitText("animal_cage_stored.desc").append(" ").append(BuiltInRegistries.ENTITY_TYPE.get(id).description)
+        val entity = data(stack).getCompound("entityData")
+        val id = ResourceLocation.tryParse(entity.getString("id")) ?: return
+        val line = suitText("animal_cage_stored.desc").append(" ").append(BuiltInRegistries.ENTITY_TYPE.get(id).description)
+        val name = context.registries()?.let { registries ->
+            entity.getString("CustomName").takeIf(String::isNotEmpty)?.let { Component.Serializer.fromJson(it, registries) }
         }
+        tooltip += if (name == null) line else line.append(" (").append(name).append(")")
     }
 }
 
