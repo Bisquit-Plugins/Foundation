@@ -22,24 +22,39 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object RawOreTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun metalOresDropTheirOwnRawItemAndSmeltIntoTheirIngot(helper: GameTestHelper) {
+    fun metalOresDropTheSharedRawItem(helper: GameTestHelper) {
         val position = helper.absolutePos(BlockPos.ZERO)
         val pickaxe = ItemStack(Items.NETHERITE_PICKAXE)
         val silkPickaxe = ItemStack(Items.NETHERITE_PICKAXE).also {
             it.enchant(helper.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1)
         }
-        for (oreId in RawOres.ORES.keys) {
+        val expected = mapOf(
+            "tin_ore" to "foundation:raw_tin", "mars_tin_ore" to "foundation:raw_tin", "barnarda_c1_tin_ore" to "foundation:raw_tin",
+            "mars_iron_ore" to "minecraft:raw_iron", "proxima_b_gold_ore" to "minecraft:raw_gold",
+            "venus_copper_ore" to "minecraft:raw_copper", "venus_galena_ore" to "foundation:raw_lead",
+            "mercury_magnesium_ore" to "foundation:raw_magnesium", "miranda_cobalt_ore" to "foundation:raw_cobalt",
+        )
+        for ((oreId, rawId) in expected) {
             val ore = BuiltInRegistries.BLOCK.get(Foundation.id(oreId))
-            val raw = BuiltInRegistries.ITEM.get(Foundation.id(rawOreId(oreId)))
             val drops = Block.getDrops(ore.defaultBlockState(), helper.level, position, null, null, pickaxe)
-            helper.assertTrue(drops.size == 1 && drops.single().`is`(raw), "$oreId must drop ${rawOreId(oreId)}, dropped $drops")
+            helper.assertTrue(drops.singleOrNull()?.item?.let(BuiltInRegistries.ITEM::getKey).toString() == rawId,
+                "$oreId must drop $rawId, dropped $drops")
             val preserved = Block.getDrops(ore.defaultBlockState(), helper.level, position, null, null, silkPickaxe)
             helper.assertTrue(preserved.singleOrNull()?.`is`(ore.asItem()) == true, "Silk Touch must keep $oreId")
+        }
+        helper.succeed()
+    }
 
-            val oreIngot = smelt(helper, RecipeType.SMELTING, ItemStack(ore))
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun rawMetalsCookIntoTheirOresIngot(helper: GameTestHelper) {
+        val ores = mapOf("tin" to "tin_ore", "aluminum" to "aluminum_ore", "cobalt" to "cobalt_ore", "nickel" to "nickel_ore",
+            "magnesium" to "mercury_magnesium_ore", "lead" to "venus_galena_ore")
+        for (metal in RawOres.METALS) {
+            val ingot = smelt(helper, RecipeType.SMELTING, ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(ores.getValue(metal)))))
             for (type in listOf(RecipeType.SMELTING, RecipeType.BLASTING)) {
-                val ingot = smelt(helper, type, ItemStack(raw))
-                helper.assertTrue(!ingot.isEmpty && ingot.item == oreIngot.item, "${rawOreId(oreId)} must cook into the ore's ingot")
+                val result = smelt(helper, type, ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("raw_$metal"))))
+                helper.assertTrue(!result.isEmpty && result.item == ingot.item, "raw_$metal must cook into ${ingot.item}")
             }
         }
         helper.succeed()

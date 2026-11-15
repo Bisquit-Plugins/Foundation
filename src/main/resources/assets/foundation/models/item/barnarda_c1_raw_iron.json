@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "foundation:item/barnarda_c1_raw_iron"
-  }
-}
