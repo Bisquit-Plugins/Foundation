@@ -69,8 +69,14 @@ class LandingPadPartBlock(properties: Properties) : SlabShapedBlock(properties, 
         builder.add(EDGE)
     }
 
+    /** Inner parts are drawn a pixel taller than the edge ring, so their sides show above the edge. */
+    override fun getOcclusionShape(state: BlockState, level: BlockGetter, pos: BlockPos): VoxelShape =
+        if (state.getValue(EDGE)) EDGE_SHAPE else INNER_SHAPE
+
     companion object {
         val EDGE: BooleanProperty = BooleanProperty.create("edge")
+        private val EDGE_SHAPE = box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0)
+        private val INNER_SHAPE = box(0.0, 0.0, 0.0, 16.0, 4.0, 16.0)
     }
 }
 

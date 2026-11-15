@@ -35,9 +35,12 @@ import kotlin.math.abs
  * A square of single pads that assembles into one full pad: Galacticraft's 3x3 launch pad and GalaxySpace's 5x5
  * advanced pad. The center becomes [full], the rest become filler parts.
  */
-enum class PadKind(val radius: Int, private val singleId: String, private val fullId: String) {
-    STANDARD(1, "landing_pad", "landing_pad_full"),
-    ADVANCED(2, "advanced_landing_pad", "advanced_landing_pad_full");
+enum class PadKind(val radius: Int, private val singleId: String, private val fullId: String, fullHeight: Double) {
+    STANDARD(1, "landing_pad", "landing_pad_full", 4.0),
+    ADVANCED(2, "advanced_landing_pad", "advanced_landing_pad_full", 5.0);
+
+    /** The full pad's model stands taller than its parts, so its sides must not be culled against them. */
+    val fullOcclusion: VoxelShape = Block.box(0.0, 0.0, 0.0, 16.0, fullHeight, 16.0)
 
     val size get() = radius * 2 + 1
     val single: Block by lazy { block(singleId) }
@@ -114,6 +117,8 @@ class LandingPadFullBlock(val kind: PadKind, properties: Properties) : BaseEntit
     override fun getRenderShape(state: BlockState) = RenderShape.MODEL
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = PadKind.shape()
+
+    override fun getOcclusionShape(state: BlockState, level: BlockGetter, pos: BlockPos) = kind.fullOcclusion
 
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = LandingPadBlockEntity(pos, state)
 
