@@ -16,5 +16,6 @@
   "gui.foundation.map.select_station": "Вибрати космічну станцію",
   "gui.foundation.map.station_owner": "власник:",
   "gui.foundation.map.tier": "Рівень %s",
-  "key.foundation.celestial_map": "Галактична карта"
+  "key.foundation.celestial_map": "Галактична карта",
+  "gui.foundation.map.space_station": "Космічна станція"
 }

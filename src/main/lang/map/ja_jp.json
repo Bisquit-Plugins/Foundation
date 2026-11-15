@@ -54,5 +54,6 @@
   "gui.foundation.map.unknown": "不詳",
   "gui.foundation.map.wind": "風速:",
   "gui.foundation.map.yes": "Yes",
-  "key.foundation.celestial_map": "ギャラクシーマップ"
+  "key.foundation.celestial_map": "ギャラクシーマップ",
+  "gui.foundation.map.space_station": "宇宙ステーション"
 }

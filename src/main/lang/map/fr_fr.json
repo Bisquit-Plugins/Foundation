@@ -64,5 +64,6 @@
   "gui.foundation.map.unknown": "Inconnu",
   "gui.foundation.map.wind": "Mode Des Vents:",
   "gui.foundation.map.yes": "Oui",
-  "key.foundation.celestial_map": "Carte de la galaxie"
+  "key.foundation.celestial_map": "Carte de la galaxie",
+  "gui.foundation.map.space_station": "Station spatiale"
 }

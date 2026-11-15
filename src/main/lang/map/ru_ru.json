@@ -64,5 +64,6 @@
   "gui.foundation.map.unknown": "Неизвестно",
   "gui.foundation.map.wind": "Модиф. Ветра:",
   "gui.foundation.map.yes": "Да",
-  "key.foundation.celestial_map": "Галактическая карта"
+  "key.foundation.celestial_map": "Галактическая карта",
+  "gui.foundation.map.space_station": "Космическая станция"
 }

@@ -16,5 +16,6 @@
   "gui.foundation.map.select_station": "우주정거장을 선택하십시오",
   "gui.foundation.map.station_owner": "주인:",
   "gui.foundation.map.tier": "%s티어",
-  "key.foundation.celestial_map": "은하 지도"
+  "key.foundation.celestial_map": "은하 지도",
+  "gui.foundation.map.space_station": "우주 정거장"
 }

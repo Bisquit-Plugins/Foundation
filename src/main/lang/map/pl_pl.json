@@ -16,5 +16,6 @@
   "gui.foundation.map.select_station": "Wybierz Stację Kosmiczną",
   "gui.foundation.map.station_owner": "Właściciel:",
   "gui.foundation.map.tier": "Poziom %s",
-  "key.foundation.celestial_map": "Mapa galaktyki"
+  "key.foundation.celestial_map": "Mapa galaktyki",
+  "gui.foundation.map.space_station": "Stacja kosmiczna"
 }

@@ -16,5 +16,6 @@
   "gui.foundation.map.select_station": "Uzay İstasyonunu Seç",
   "gui.foundation.map.station_owner": "Sahibi:",
   "gui.foundation.map.tier": "Tier %s",
-  "key.foundation.celestial_map": "Galaksi Haritası"
+  "key.foundation.celestial_map": "Galaksi Haritası",
+  "gui.foundation.map.space_station": "Uzay İstasyonu"
 }

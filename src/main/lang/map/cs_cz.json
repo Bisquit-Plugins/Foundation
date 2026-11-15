@@ -16,5 +16,6 @@
   "gui.foundation.map.select_station": "Vyberte vesmírnou stanici",
   "gui.foundation.map.station_owner": "Vlastník:",
   "gui.foundation.map.tier": "Typ %s",
-  "key.foundation.celestial_map": "Mapa galaxie"
+  "key.foundation.celestial_map": "Mapa galaxie",
+  "gui.foundation.map.space_station": "Vesmírná stanice"
 }

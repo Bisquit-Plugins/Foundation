@@ -617,7 +617,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             canvas.sprite(MAIN0, 2 + x, yBase + y, 93, 12, 95, 464, 93, 12, rgba(3 * glow, 0.6f + 2 * glow, 1f, a))
             if (shown > 0f) {
                 child.body.icon?.let { canvas.image(it, x + 7f, yBase + y + 2f, 8f, 8f) }
-                text(child.name, 17 + x, yBase + y + 2, 0xFFE0E0E0.toInt())
+                text(if (child.isStation) mapText("space_station") else child.name, 17 + x, yBase + y + 2, 0xFFE0E0E0.toInt())
             }
             y += 14
             val grandchildren = if (recursive && isSelected) listedUnder(child).take(if (small) CATALOG_PAGE else Int.MAX_VALUE) else emptyList()

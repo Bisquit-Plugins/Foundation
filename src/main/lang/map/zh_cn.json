@@ -16,5 +16,6 @@
   "gui.foundation.map.select_station": "选定空间站",
   "gui.foundation.map.station_owner": "拥有者:",
   "gui.foundation.map.tier": " %s阶",
-  "key.foundation.celestial_map": "星图"
+  "key.foundation.celestial_map": "星图",
+  "gui.foundation.map.space_station": "空间站"
 }

@@ -16,5 +16,6 @@
   "gui.foundation.map.select_station": "Select a Space Station ##NEEDS TRANSLATE##",
   "gui.foundation.map.station_owner": "Owner: ##NEEDS TRANSLATE##",
   "gui.foundation.map.tier": "Tier %s ##NEEDS TRANSLATE##",
-  "key.foundation.celestial_map": "Galaxy Map"
+  "key.foundation.celestial_map": "Galaxy Map",
+  "gui.foundation.map.space_station": "Station spatiale"
 }

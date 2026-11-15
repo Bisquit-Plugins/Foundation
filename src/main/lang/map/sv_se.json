@@ -16,5 +16,6 @@
   "gui.foundation.map.select_station": "Välj en rymdstation",
   "gui.foundation.map.station_owner": "Ägare:",
   "gui.foundation.map.tier": "Nivå %s",
-  "key.foundation.celestial_map": "Rymdkarta"
+  "key.foundation.celestial_map": "Rymdkarta",
+  "gui.foundation.map.space_station": "Rymdstation"
 }
