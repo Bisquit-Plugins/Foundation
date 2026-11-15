@@ -63,11 +63,6 @@ bind fixed ports, so only one agent at a time runs them, and only when its task 
 - `tools/prism_client.sh` - the same tours in a production client, through a Prism Launcher instance.
 - `tools/gradle.sh jar` generates data before packaging; `src/generated` is never committed.
 
-"Rerun" from the owner means: rebuild the jar, replace the old Foundation jar in the owner's `Foundation Tests`
-game instance with it (leaving no old jar behind), and relaunch that instance so the owner can play-test. It is
-the owner's own instance in any launcher, not the automated tour instance of `tools/prism_client.sh`. Only if that
-instance exists; otherwise say nothing about it and go by the chat's context (another instance may already be in use).
-
 ## How content is declared
 
 A module is a Kotlin `object` extending `ContentModule` (see `core/registry/ContentModule.kt` and
