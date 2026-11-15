@@ -217,6 +217,24 @@ object VehicleGameTests {
 
     @GameTest(template = "empty")
     @JvmStatic
+    fun prefueledRoverPlacesWithAFullTank(helper: GameTestHelper) {
+        for (x in 0..3) for (y in 0..3) for (z in 0..3) helper.setBlock(BlockPos(x, y, z), Blocks.AIR)
+        val support = helper.absolutePos(BlockPos(1, 0, 1))
+        helper.setBlock(BlockPos(1, 0, 1), Blocks.STONE)
+        val player = helper.makeMockPlayer(GameType.CREATIVE)
+        player.setPos(support.x + 0.5, support.y + 1.0, support.z + 0.5)
+        player.xRot = 90f
+        val item = BuiltInRegistries.ITEM.get(Foundation.id("mars_rover_prefueled")) as VehicleItem
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(item))
+        item.use(helper.level, player, InteractionHand.MAIN_HAND)
+        val rover = helper.level.getEntitiesOfClass(GroundVehicle::class.java, AABB(support).inflate(2.0)) { it.isAlive }.single()
+        helper.assertTrue(rover is MarsRover && rover.fuelAmount == VehicleKind.MARS_ROVER.tankCapacity,
+            "The creative rover must spawn as a rover with a full tank")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
     fun savingAndBreakingKeepVariantFuelAndSeparateCargoDrops(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         for (variant in 0..3) {

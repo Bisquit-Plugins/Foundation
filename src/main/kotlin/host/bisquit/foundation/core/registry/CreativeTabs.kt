@@ -7,7 +7,9 @@ import net.minecraft.network.chat.Component
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.neoforged.bus.api.EventPriority
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 
 object CreativeTabs {
@@ -28,5 +30,8 @@ object CreativeTabs {
 
     private fun contents(tab: Tab) = Modules.all.flatMap { it.tabContents(tab) }
 
-    fun register(bus: IEventBus) = register.register(bus)
+    fun register(bus: IEventBus) {
+        register.register(bus)
+        bus.addListener(EventPriority.LOWEST, false, BuildCreativeModeTabContentsEvent::class.java, TabOrder::sort)
+    }
 }

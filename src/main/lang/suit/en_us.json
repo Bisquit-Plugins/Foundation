@@ -1,6 +1,6 @@
 {
   "effect.foundation.antiradiation": "Anti-Radiation Effect",
-  "suit.foundation.animal_cage.desc": "Allows you to transport animals. It is destroyed when the animal is released.",
+  "suit.foundation.animal_cage.desc": "Allows you to transport animals. Releasing an animal uses durability.",
   "suit.foundation.animal_cage_stored.desc": "Stored Animal:",
   "suit.foundation.attached.desc": "Attached:",
   "suit.foundation.bonemeal.desc": "It seems that this item works similarly to bone meal.",

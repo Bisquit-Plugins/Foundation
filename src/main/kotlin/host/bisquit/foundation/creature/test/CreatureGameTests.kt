@@ -323,4 +323,18 @@ object CreatureGameTests {
         helper.assertTrue(restored.canBreatheWithoutOxygen && restored.maxHealth == 35f, "Wolf equipment and health must survive save/load")
         helper.succeed()
     }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun wolfGearEquipsByRightClick(helper: GameTestHelper) {
+        val wolf = helper.spawnWithNoFreeWill(CreatureFeature.astroWolf.get(), 4, 2, 4)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        wolf.tame(player)
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(creatureItem("wolf_thermal_suit"), 2))
+        wolf.mobInteract(player, InteractionHand.MAIN_HAND)
+        helper.assertTrue(wolf.thermalSuit.count == 1 && player.mainHandItem.count == 1, "Right-clicking must equip one suit")
+        wolf.mobInteract(player, InteractionHand.MAIN_HAND)
+        helper.assertTrue(wolf.thermalSuit.count == 1 && player.mainHandItem.count == 1, "An occupied slot must not take another suit")
+        helper.succeed()
+    }
 }

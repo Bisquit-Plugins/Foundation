@@ -25,4 +25,7 @@ object MarsContent : ContentModule("gs_mars") {
     val MARS_ALUMINUM_ORE = block("mars_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(2f,
         2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON)
     val MARS_ROVER = item("mars_rover") { VehicleItem(Item.Properties().stacksTo(1).rarity(SpaceRarity.SPACE), VehicleKind.MARS_ROVER) }
+    val MARS_ROVER_PREFUELED = item("mars_rover_prefueled") {
+        VehicleItem(Item.Properties().stacksTo(1).rarity(SpaceRarity.SPACE), VehicleKind.MARS_ROVER, prefueled = true)
+    }
 }

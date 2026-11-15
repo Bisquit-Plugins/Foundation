@@ -75,6 +75,11 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
             return InteractionResult.sidedSuccess(level().isClientSide)
         }
         val stack = player.getItemInHand(hand)
+        val slot = (0..2).firstOrNull { gear.canPlaceItem(it, stack) && listOf(mask, thermalSuit, tank)[it].isEmpty }
+        if (isTame && ownerUUID == player.uuid && slot != null) {
+            if (!level().isClientSide) gear.setItem(slot, stack.consumeAndReturn(1, player))
+            return InteractionResult.sidedSuccess(level().isClientSide)
+        }
         if (isTame && isFood(stack) && health < 35f) {
             if (!level().isClientSide) {
                 heal(stack.getFoodProperties(this)?.nutrition()?.toFloat() ?: 0f)
