@@ -385,7 +385,6 @@ internal val convertedRecipeIds = listOf(
     "silicon_block",
     "single_solar_module",
     "slime_ball",
-    "slimeling_cargo",
     "solar_array_controller",
     "solar_array_module",
     "solar_module_2",

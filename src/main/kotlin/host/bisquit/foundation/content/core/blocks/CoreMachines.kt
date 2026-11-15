@@ -92,7 +92,7 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
 
     val PARACHEST = spaceBlock("parachest",
         Tab.MACHINES) { ParachestBlock(Properties.of().mapColor(MapColor.WOOD).strength(3f).sound(SoundType.WOOD).noOcclusion()) }.axe()
-    val TIER_1_TREASURE_CHEST = spaceBlock("tier_1_treasure_chest", Tab.MACHINES) {
+    val TIER_1_TREASURE_CHEST = spaceBlock("tier_1_treasure_chest", Tab.BLOCKS) {
         DungeonChestBlock(DungeonTier.MOON)
     }.pickaxe()
 

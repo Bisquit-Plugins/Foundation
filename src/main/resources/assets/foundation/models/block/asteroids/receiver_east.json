@@ -23,5 +23,8 @@
       180,
       0
     ]
+  },
+  "textures": {
+    "particle": "foundation:block/beam_receiver"
   }
 }

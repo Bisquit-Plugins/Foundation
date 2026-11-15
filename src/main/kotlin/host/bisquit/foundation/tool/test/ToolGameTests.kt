@@ -19,21 +19,17 @@ import host.bisquit.foundation.tool.soundVolume
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.core.registries.Registries
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.EquipmentSlot
-import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.UseOnContext
-import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
-import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
@@ -90,23 +86,9 @@ object ToolGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun deshEggHarvestAndSilkTouchCoating(helper: GameTestHelper) {
+    fun stickyDeshCollectsCreeperEgg(helper: GameTestHelper) {
         val player = player(helper)
-        val egg = BuiltInRegistries.BLOCK.get(Foundation.id("red_slimeling_egg"))
         val pos = helper.absolutePos(BlockPos(6, 2, 6))
-        player.setItemSlot(EquipmentSlot.MAINHAND, stack("sticky_desh_pickaxe"))
-        helper.level.setBlockAndUpdate(pos, egg.defaultBlockState())
-        player.gameMode.destroyBlock(pos)
-        helper.assertTrue(helper.level.getEntitiesOfClass(ItemEntity::class.java, AABB(pos).inflate(1.0)).any { it.item.`is`(egg.asItem()) },
-            "Sticky desh pickaxe must collect the slimeling egg")
-        val plain = stack("desh_pickaxe")
-        plain.enchant(helper.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1)
-        plain.damageValue = 10
-        player.setItemSlot(EquipmentSlot.MAINHAND, plain)
-        helper.level.setBlockAndUpdate(pos, egg.defaultBlockState())
-        player.gameMode.destroyBlock(pos)
-        helper.assertTrue(player.mainHandItem.`is`(stack("sticky_desh_pickaxe").item), "Silk Touch must coat plain desh with slime")
-        helper.assertTrue(player.mainHandItem.damageValue == 11, "Coating must preserve tool wear")
         val creeperEgg = BuiltInRegistries.BLOCK.get(Foundation.id("mars_creeper_egg")).defaultBlockState()
         player.setItemSlot(EquipmentSlot.MAINHAND, stack("desh_pickaxe"))
         helper.assertTrue(!creeperEgg.canHarvestBlock(helper.level, pos, player), "Plain desh must not collect a creeper egg")

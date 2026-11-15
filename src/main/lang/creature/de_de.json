@@ -1,23 +1,5 @@
 {
-  "container.slimeling_inventory.name": "Schleimling Inventar",
   "entity.foundation.alien_villager": "Alien-Dorfbewohner",
-  "entity.foundation.slimeling": "Schleimling",
-  "gui.message.breed.name": "Aufziehen",
-  "gui.message.grow.name": "Wachsen",
-  "gui.message.heal.name": "Heilen",
-  "gui.message.strengthen.name": "Stärken",
   "gui.message.thermal_status.name": "Temperaturkontrolle",
-  "gui.message.unnamed.name": "Unbenannt",
-  "gui.oxygen_storage.desc.1": "Sauerstoff",
-  "gui.slimeling.button.follow": "Folgen",
-  "gui.slimeling.button.sit": "Sitzen",
-  "gui.slimeling.chat.wrong_player": "Das ist nicht mein Schleimling!",
-  "gui.slimeling.damage": "Angriffsschaden",
-  "gui.slimeling.following": "Folgend",
-  "gui.slimeling.food": "Lieblingsessen",
-  "gui.slimeling.kills": "Kills",
-  "gui.slimeling.name": "Name",
-  "gui.slimeling.owner": "Besitzer",
-  "gui.slimeling.scale": "Größe",
-  "gui.slimeling.sitting": "Sitzend"
+  "gui.oxygen_storage.desc.1": "Sauerstoff"
 }

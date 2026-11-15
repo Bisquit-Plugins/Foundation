@@ -1,26 +1,8 @@
 {
-  "container.slimeling_inventory.name": "Slimeling Inventory",
   "entity.foundation.alien_villager": "Alien Villager",
   "entity.foundation.astro_wolf": "Astro Wolf",
-  "entity.foundation.slimeling": "Slimeling",
-  "gui.message.breed.name": "Breed",
-  "gui.message.grow.name": "Grow",
-  "gui.message.heal.name": "Heal",
   "gui.message.no": "No",
-  "gui.message.strengthen.name": "Strengthen",
   "gui.message.thermal_status.name": "Thermal Control",
-  "gui.message.unnamed.name": "Unnamed",
   "gui.message.yes": "Yes",
-  "gui.oxygen_storage.desc.1": "Oxygen",
-  "gui.slimeling.button.follow": "Follow",
-  "gui.slimeling.button.sit": "Sit",
-  "gui.slimeling.chat.wrong_player": "This isn't my Slimeling!",
-  "gui.slimeling.damage": "Attack Damage",
-  "gui.slimeling.following": "Following",
-  "gui.slimeling.food": "Favorite food",
-  "gui.slimeling.kills": "Kills",
-  "gui.slimeling.name": "Name",
-  "gui.slimeling.owner": "Owner",
-  "gui.slimeling.scale": "Scale",
-  "gui.slimeling.sitting": "Sitting"
+  "gui.oxygen_storage.desc.1": "Oxygen"
 }

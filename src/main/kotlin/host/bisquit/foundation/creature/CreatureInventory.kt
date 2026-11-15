@@ -36,28 +36,6 @@ open class CreatureInventory(size: Int) : SimpleContainer(size) {
     }
 }
 
-class SlimelingInventory(private val slimeling: Slimeling) : CreatureInventory(28) {
-    val hasCargo get() = getItem(0).`is`(creatureItem("slimeling_cargo"))
-    private var hadCargo = false
-
-    override fun canPlaceItem(index: Int, stack: ItemStack) = when (index) {
-        0 -> stack.`is`(creatureItem("slimeling_cargo"))
-        in 1..27 -> hasCargo
-        else -> false
-    }
-
-    override fun setChanged() {
-        super.setChanged()
-        if (hadCargo && !hasCargo && !slimeling.level().isClientSide) {
-            for (slot in 1..27) {
-                val stack = removeItemNoUpdate(slot)
-                if (!stack.isEmpty) slimeling.spawnAtLocation(stack)
-            }
-        }
-        hadCargo = hasCargo
-    }
-}
-
 class AstroWolfInventory : CreatureInventory(3) {
     override fun getMaxStackSize() = 1
     override fun canPlaceItem(index: Int, stack: ItemStack) = when (index) {

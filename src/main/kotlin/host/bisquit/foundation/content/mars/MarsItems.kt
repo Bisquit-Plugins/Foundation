@@ -41,7 +41,6 @@ object MarsItems : ContentModule("mars_items") {
     val DESH_STICK = item("desh_stick", spaceItem())
     val DESH_INGOT = item("desh_ingot", spaceItem())
     val HEAVY_DUTY_PLATE_TIER_2 = item("heavy_duty_plate_tier_2", spaceItem().description("tier2"))
-    val SLIMELING_CARGO = item("slimeling_cargo", spaceItem())
     val COMPRESSED_DESH = item("compressed_desh", spaceItem())
     val FLUID_MANIPULATOR = item("fluid_manipulator", spaceItem())
     val CARBON_FRAGMENTS = item("carbon_fragments") {

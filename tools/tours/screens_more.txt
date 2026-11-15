@@ -1,5 +1,5 @@
 # More screens: every NASA workbench page, telepad, miner base, crashed probe, parachest, rocket and vehicle
-# inventories with their HUDs, slimeling and astro wolf screens, alien villager trades.
+# inventories with their HUDs, astro wolf screen, alien villager trades.
 guiscale 6
 server gamemode creative
 server gamerule doDaylightCycle false
@@ -189,17 +189,6 @@ server ride @s dismount
 server kill @e[type=foundation:mars_rover]
 server tp @s 4.5 151 3.5 0 30
 wait 5
-server summon foundation:slimeling 4.5 151 6.5 {NoAI:1b,PersistenceRequired:1b}
-wait 5
-tame foundation:slimeling
-wait 3
-useentity foundation:slimeling
-wait 8
-mouse 0 0
-shot slimeling_screen
-close
-wait 2
-server kill @e[type=foundation:slimeling]
 server summon foundation:astro_wolf 4.5 151 6.5 {NoAI:1b,PersistenceRequired:1b}
 wait 5
 tame foundation:astro_wolf

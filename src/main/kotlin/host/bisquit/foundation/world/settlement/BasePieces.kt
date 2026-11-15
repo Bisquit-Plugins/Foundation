@@ -173,7 +173,6 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
                 entity.addCargo(ItemStack(Items.ROTTEN_FLESH, 64))
                 fun cargo(id: String, count: Int = 1) = entity.addCargo(ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)), count))
                 cargo("steel_pole", semi % 31 + 2)
-                cargo("slimeling_cargo", semi % 2 + 1)
                 cargo("thermal_cloth", semi % 23 + 41)
                 repeat(5) { entity.addCargo(CanisterItem.emptyCanister()) }
                 when (configuration.baseType) {

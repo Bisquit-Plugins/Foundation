@@ -1,11 +1,9 @@
 package host.bisquit.foundation.creature.client
 
 import com.mojang.blaze3d.vertex.PoseStack
-import com.mojang.math.Axis
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.creature.AlienVillager
 import host.bisquit.foundation.creature.AstroWolf
-import host.bisquit.foundation.creature.Slimeling
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.entity.EntityRendererProvider
@@ -19,17 +17,6 @@ internal class AlienVillagerRenderer(context: EntityRendererProvider.Context) :
     override fun scale(entity: AlienVillager, pose: PoseStack, partialTick: Float) {
         val scale = if (entity.isBaby) 0.46875f else 0.9375f
         pose.scale(scale, scale, scale)
-    }
-}
-
-internal class SlimelingRenderer(context: EntityRendererProvider.Context) :
-    MobRenderer<Slimeling, SlimelingModel>(context, SlimelingModel(context.bakeLayer(CreatureClient.SLIMELING)), 0.5f) {
-    override fun getTextureLocation(entity: Slimeling) = Foundation.id("textures/model/slimeling/green.png")
-    override fun scale(entity: Slimeling, pose: PoseStack, partialTick: Float) {
-        pose.mulPose(Axis.YP.rotationDegrees(180f))
-        val scale = entity.growthScale
-        pose.scale(scale, scale, scale)
-        pose.translate(0f, 1.1f, 0f)
     }
 }
 

@@ -92,27 +92,6 @@
       "todo": []
     },
     {
-      "id": "red_slimeling_egg",
-      "source": "galacticraftplanets:slimeling_egg",
-      "meta": 0,
-      "class": "BlockSlimelingEgg",
-      "todo": []
-    },
-    {
-      "id": "blue_slimeling_egg",
-      "source": "galacticraftplanets:slimeling_egg",
-      "meta": 1,
-      "class": "BlockSlimelingEgg",
-      "todo": []
-    },
-    {
-      "id": "yellow_slimeling_egg",
-      "source": "galacticraftplanets:slimeling_egg",
-      "meta": 2,
-      "class": "BlockSlimelingEgg",
-      "todo": []
-    },
-    {
       "id": "mars_creeper_egg",
       "source": "galacticraftplanets:creeper_egg",
       "meta": 0,
@@ -202,13 +181,6 @@
       "id": "heavy_duty_plate_tier_2",
       "source": "galacticraftplanets:item_basic_mars",
       "meta": 3,
-      "class": "ItemBasicMars",
-      "todo": []
-    },
-    {
-      "id": "slimeling_cargo",
-      "source": "galacticraftplanets:item_basic_mars",
-      "meta": 4,
       "class": "ItemBasicMars",
       "todo": []
     },

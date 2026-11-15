@@ -1,22 +1,5 @@
 {
   "entity.foundation.alien_villager": "Vanzemaljac",
-  "entity.foundation.slimeling": "Slimeling",
-  "gui.message.breed.name": "Množi",
-  "gui.message.grow.name": "Rasti",
-  "gui.message.heal.name": "Izliječi",
-  "gui.message.strengthen.name": "Ojačaj",
   "gui.message.thermal_status.name": "Termalna kontrola",
-  "gui.message.unnamed.name": "Neimenovan",
-  "gui.oxygen_storage.desc.1": "Kisik",
-  "gui.slimeling.button.follow": "Prati ",
-  "gui.slimeling.button.sit": "Sjedi",
-  "gui.slimeling.chat.wrong_player": "Ovo nije moj Sludeling!",
-  "gui.slimeling.damage": "Oštečenje ",
-  "gui.slimeling.following": "Prati ",
-  "gui.slimeling.food": "Najdraža Hrana ",
-  "gui.slimeling.kills": "Ubojstva ",
-  "gui.slimeling.name": "Ime ",
-  "gui.slimeling.owner": "Vlasnik ",
-  "gui.slimeling.scale": "Veličina",
-  "gui.slimeling.sitting": "Sjedi"
+  "gui.oxygen_storage.desc.1": "Kisik"
 }

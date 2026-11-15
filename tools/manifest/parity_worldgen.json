@@ -85,8 +85,6 @@
       "decorations": [
         {"feature":"mars_ice","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["mars_plains","mars_high_plains","mars_mountains","mars_highlands"],"attempts":4,"height":[60,119]},
         {"feature":"mars_regolith_blob","result":"fixed","note":"Keep source attempt count, target and height; restore the old ore-volume sampler for this terrain deposit.","biomes":["mars_plains","mars_high_plains","mars_mountains","mars_highlands"],"attempts":20,"height":[0,199]},
-        {"feature":"mars_plains_eggs","result":"added","note":"Restore one displaced slimeling egg attempt, 1/5 in plains and 1/4 in high plains, on fine regolith.","biomes":["mars_plains"],"one_in":5},
-        {"feature":"mars_high_plains_eggs","result":"added","note":"Restore one displaced slimeling egg attempt, 1/5 in plains and 1/4 in high plains, on fine regolith.","biomes":["mars_high_plains"],"one_in":4},
         {"feature":"craters","result":"same","note":"Probability noise/2000; weighted radius ranges 23..26, 28..31, 33..39, 41..44."},
         {"feature":"caves","result":"same","note":"WE_CaveGen: 1/7 source-chunk gate, nested count frequency 15; source Y nextInt(nextInt(120)+16).","settings":{"replace":["foundation:mars_stone"]}},
         {"feature":"mars_cavern_vines_and_sludge","result":"added","note":"Restore 1/200 ceiling-vine and floor-sludge checks inside the existing cavern volume; vine segments cycle 0,1,2. Cavern source gate remains 1/100 at y 25."}

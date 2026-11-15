@@ -455,11 +455,11 @@
     "note": "Salvage recipe search can spike with large recipe packs, but memoizing it requires reload and random salvage/output semantics to stay separate. No per-tick full recipe recursion occurs."
   },
   {
-    "where": "fixture/Dish.kt:tick; fixture/NaturalFixtures.kt:MeteorBlockEntity.tick; creature/SlimelingEggBlock.kt:tick",
-    "cost": "Dish performs constant-size angle math. Hot meteor BE decrements a saved heat counter until zero and syncs each 100 heat units. A hatching egg decrements its saved countdown and spawns once; dormant eggs return immediately.",
+    "where": "fixture/Dish.kt:tick; fixture/NaturalFixtures.kt:MeteorBlockEntity.tick",
+    "cost": "Dish performs constant-size angle math. Hot meteor BE decrements a saved heat counter until zero and syncs each 100 heat units.",
     "fix": null,
     "measured": null,
-    "note": "These dirty marks represent actual saved state changes. No zero-heat or dormant egg scan occurs. Dish client animation was not edited."
+    "note": "These dirty marks represent actual saved state changes. No zero-heat scan occurs. Dish client animation was not edited."
   },
   {
     "where": "fixture/Geysers.kt:tick/active; fixture/OxygenTorches.kt:tick/randomTick; fixture/GratingBlock.kt:tick; fixture/NaturalFixtures.kt:FallenMeteorBlock.tick/DenseIceBlock.randomTick",
@@ -497,8 +497,8 @@
     "note": "No AI, navigation, target or attack intervals changed. The 200-mob benchmark uses live AI rather than NoAI entities."
   },
   {
-    "where": "creature/AstroWolf.kt:tick/tickSpaceGear; creature/Slimeling.kt:tick; creature/AlienVillager.kt:aiStep",
-    "cost": "Wolves searched breathable air every tick, though tank drain uses it only each 40th tick; thermal damage is each 20th tick. Slimeling grows each second tick while immature. Alien villager restocks once when its delay reaches zero.",
+    "where": "creature/AstroWolf.kt:tick/tickSpaceGear; creature/AlienVillager.kt:aiStep",
+    "cost": "Wolves searched breathable air every tick, though tank drain uses it only each 40th tick; thermal damage is each 20th tick. Alien villager restocks once when its delay reaches zero.",
     "fix": "Run wolf gear checks on their existing 20-tick boundaries and air queries only on the existing 40-tick tank-drain boundaries.",
     "measured": null,
     "note": "Thermal and oxygen event ticks, gear changes and damage remain unchanged. Existing creature and suit game tests are retained. No caching of changing air across a needed query."
@@ -666,7 +666,7 @@
   },
   {
     "where": "tools/perf/scenarios.py:entities/200_mobs_50_creatures",
-    "cost": "Moon: 100 evolved zombies, 100 evolved spiders, 25 slimelings and 25 astro wolves, live AI, persistent and invulnerable, inside a bounded barrier enclosure.",
+    "cost": "Moon: 100 evolved zombies, 100 evolved spiders and 50 astro wolves, live AI, persistent and invulnerable, inside a bounded barrier enclosure.",
     "fix": "Combined server performance changes.",
     "measured": {"before": {"ms_per_tick": [2.224, 2.383, 2.279], "mean_ms_per_tick": 2.295333}, "after": {"ms_per_tick": [1.548, 1.943, 2.093], "mean_ms_per_tick": 1.861333}},
     "note": "Before numbers are from before-entities-standing using original binaries, spawning at y197 on the y196 floor. Final entity count was exactly 250. Initial environment-vulnerable and floor-embedded runs were discarded."

@@ -1,7 +1,6 @@
 package host.bisquit.foundation.creature.test
 
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.content.mars.MarsBlocks
 import host.bisquit.foundation.creature.*
 import host.bisquit.foundation.energy.EnergyFeature
 import host.bisquit.foundation.fluid.CanisterItem
@@ -28,7 +27,6 @@ import net.minecraft.world.level.block.DoorBlock
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
-import kotlin.math.abs
 
 @GameTestHolder(Foundation.ID)
 @PrefixGameTestTemplate(false)
@@ -124,15 +122,9 @@ object CreatureGameTests {
     @JvmStatic
     fun creaturesAndAttributes(helper: GameTestHelper) {
         val villager = helper.spawn(CreatureFeature.alienVillager.get(), 1, 2, 1)
-        val pet = helper.spawn(CreatureFeature.slimeling.get(), 2, 2, 1)
         val wolf = helper.spawn(CreatureFeature.astroWolf.get(), 3, 2, 1)
         helper.assertTrue(villager.maxHealth == 20f, "Alien villager health must be 20")
-        helper.assertTrue(pet.maxHealth == 8f, "Wild slimeling health must be 8")
         helper.assertTrue(wolf.maxHealth == 8f, "Wild astro wolf health must be 8")
-        pet.setTame(true, true)
-        helper.assertTrue(abs(pet.maxHealth - 20.001f) < 0.001f, "Newborn tamed slimeling health must be 20.001")
-        pet.growth = Slimeling.MAX_GROWTH
-        helper.assertTrue(abs(pet.maxHealth - 50.001f) < 0.001f, "Adult slimeling health must be 50.001")
         wolf.setTame(true, true)
         helper.assertTrue(wolf.maxHealth == 35f, "Tamed astro wolf health must be 35")
         helper.succeed()
@@ -167,132 +159,6 @@ object CreatureGameTests {
         restored.load(villager.saveWithoutId(CompoundTag()))
         helper.assertTrue(restored.getOffers().size == offers.size, "Trades must survive save/load")
         helper.succeed()
-    }
-
-    @GameTest(template = "empty")
-    @JvmStatic
-    fun tameAndSit(helper: GameTestHelper) {
-        val pet = helper.spawn(CreatureFeature.slimeling.get(), 1, 2, 1)
-        val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(Items.SLIME_BALL, 64))
-        pet.random.setSeed(1L)
-        repeat(64) { if (!pet.isTame) pet.mobInteract(player, InteractionHand.MAIN_HAND) }
-        helper.assertTrue(pet.isTame && pet.ownerUUID == player.uuid && pet.isOrderedToSit, "Slimeball must tame and sit the pet")
-        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY)
-        pet.mobInteract(player, InteractionHand.MAIN_HAND)
-        helper.assertTrue(pet.isOrderedToSit, "Opening stats must preserve sitting")
-        pet.toggleSitting()
-        helper.assertTrue(!pet.isOrderedToSit, "The stats command must stand the pet")
-        pet.toggleSitting()
-        helper.assertTrue(pet.isOrderedToSit, "The stats command must sit the pet")
-        val stranger = helper.makeMockPlayer(GameType.SURVIVAL)
-        pet.mobInteract(stranger, InteractionHand.MAIN_HAND)
-        helper.assertTrue(pet.isOrderedToSit, "A stranger cannot change sitting")
-        helper.succeed()
-    }
-
-    @GameTest(template = "empty")
-    @JvmStatic
-    fun cargoRoundTrip(helper: GameTestHelper) {
-        val pet = helper.spawn(CreatureFeature.slimeling.get(), 1, 2, 1)
-        pet.cargo.setItem(0, ItemStack(creatureItem("slimeling_cargo")))
-        pet.cargo.setItem(1, ItemStack(Items.DIAMOND, 17))
-        pet.cargo.setItem(27, ItemStack(Items.IRON_PICKAXE).apply { damageValue = 23 })
-        val restored = requireNotNull(CreatureFeature.slimeling.get().create(helper.level))
-        restored.load(pet.saveWithoutId(CompoundTag()))
-        helper.assertTrue(restored.cargo.hasCargo, "Cargo upgrade must survive save/load")
-        helper.assertTrue(ItemStack.matches(pet.cargo.getItem(1), restored.cargo.getItem(1)), "Cargo stack lost")
-        helper.assertTrue(ItemStack.matches(pet.cargo.getItem(27), restored.cargo.getItem(27)), "Sparse cargo slot/components lost")
-        helper.assertTrue(restored.cargo.getItem(2).isEmpty, "Empty slots must retain their indices")
-        restored.cargo.getItem(1).shrink(1)
-        helper.assertTrue(pet.cargo.getItem(1).count == 17, "Loaded cargo must be independent")
-        helper.succeed()
-    }
-
-    @GameTest(template = "empty")
-    @JvmStatic
-    fun feedingAndBreeding(helper: GameTestHelper) {
-        val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        val pet = helper.spawn(CreatureFeature.slimeling.get(), 1, 2, 1)
-        pet.tame(player)
-        fun feed(action: SlimelingAction) {
-            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(pet.favoriteFood, 2))
-            pet.mobInteract(player, InteractionHand.MAIN_HAND)
-            helper.assertTrue(player.mainHandItem.count == 1, "Feeding must consume one favorite food")
-            pet.feed(action, player)
-        }
-        pet.feed(SlimelingAction.GROW, player)
-        helper.assertTrue(pet.growth == 0, "Growth actions need a consumed favorite food")
-        feed(SlimelingAction.GROW)
-        helper.assertTrue(pet.growth == 5000, "Growth feeding adds 5000 age")
-        pet.feed(SlimelingAction.GROW, player)
-        helper.assertTrue(pet.growth == 5000, "A food can only apply one action")
-        feed(SlimelingAction.STRENGTHEN)
-        helper.assertTrue(abs(pet.strength - 0.15f) < 0.001f, "Strength feeding adds 0.1")
-        pet.health = 5f
-        feed(SlimelingAction.HEAL)
-        helper.assertTrue(pet.health == 10f, "Healing feeding restores five health")
-        pet.growth = Slimeling.MAX_GROWTH
-        feed(SlimelingAction.BREED)
-        val partner = helper.spawn(CreatureFeature.slimeling.get(), 2, 2, 1)
-        partner.tame(player)
-        partner.growth = Slimeling.MAX_GROWTH
-        partner.setInLove(player)
-        pet.color = 0xff0000
-        partner.color = 0xffff00
-        helper.assertTrue(pet.canMate(partner), "Fed adults must be able to breed")
-        val baby = requireNotNull(pet.getBreedOffspring(helper.level, partner))
-        helper.assertTrue(baby.isTame && baby.ownerUUID == player.uuid && baby.growth == 0, "Baby must inherit its owner and start at age zero")
-        helper.assertTrue(baby.color == 0xffa000, "Red and yellow must blend to the legacy orange")
-        helper.succeed()
-    }
-
-    @GameTest(template = "empty")
-    @JvmStatic
-    fun cargoTransfersAndRemoval(helper: GameTestHelper) {
-        val pet = helper.spawn(CreatureFeature.slimeling.get(), 1, 2, 1)
-        val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        pet.tame(player)
-        val menu = CreatureMenu(1, player.inventory, pet)
-        player.inventory.setItem(9, ItemStack(creatureItem("slimeling_cargo")))
-        menu.quickMoveStack(player, 28)
-        helper.assertTrue(pet.cargo.hasCargo, "Shift clicking the upgrade must equip it")
-        for (slot in 1..27) pet.cargo.setItem(slot, ItemStack(Items.DIAMOND, 63))
-        player.inventory.setItem(9, ItemStack(Items.DIAMOND, 27))
-        menu.quickMoveStack(player, 28)
-        helper.assertTrue(player.inventory.getItem(9).isEmpty && (1..27).all { pet.cargo.getItem(it).count == 64 },
-            "Cargo shift click must merge into partially filled slots")
-        menu.quickMoveStack(player, 0)
-        helper.assertTrue(pet.cargo.hasCargo, "Shift clicking an equipped bag must leave it installed")
-        menu.slots[0].remove(1)
-        helper.assertTrue(!pet.cargo.hasCargo && (1..27).all { pet.cargo.getItem(it).isEmpty }, "Removing the bag must release all cargo")
-        helper.assertTrue((1..27).none { menu.slots[it].isActive || menu.slots[it].mayPlace(ItemStack(Items.DIAMOND)) },
-            "Cargo slots must disable without the bag")
-        helper.succeed()
-    }
-
-    @GameTest(template = "empty", timeoutTicks = 100)
-    @JvmStatic
-    fun coloredEggsHatch(helper: GameTestHelper) {
-        val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        for (x in 0..4) for (z in 0..3) helper.setBlock(x, 1, z, Blocks.STONE)
-        val eggs = listOf(MarsBlocks.RED_SLIMELING_EGG, MarsBlocks.BLUE_SLIMELING_EGG, MarsBlocks.YELLOW_SLIMELING_EGG)
-        eggs.forEachIndexed { index, entry ->
-            val relative = BlockPos(index + 1, 2, 1)
-            helper.setBlock(relative, entry.get())
-            val pos = helper.absolutePos(relative)
-            val block = entry.get()
-            val state = helper.level.getBlockState(pos)
-            state.onDestroyedByPlayer(helper.level, pos, player, false, state.fluidState)
-            val egg = helper.level.getBlockEntity(pos) as SlimelingEggEntity
-            helper.assertTrue(egg.timeToHatch in 0..29 && egg.owner == player.uuid, "Hit must crack the egg with its original delay and owner")
-        }
-        helper.runAfterDelay(35) {
-            val pets = helper.getEntities(CreatureFeature.slimeling.get(), BlockPos(2, 2, 1), 6.0)
-            for (color in Slimeling.EGG_COLORS) helper.assertTrue(pets.any { it.color == color && it.isTame && it.ownerUUID == player.uuid },
-                "Egg did not hatch with color $color and owner")
-            helper.succeed()
-        }
     }
 
     @GameTest(template = "empty")

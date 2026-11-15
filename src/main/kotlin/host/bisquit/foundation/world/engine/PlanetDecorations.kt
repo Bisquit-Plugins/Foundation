@@ -9,19 +9,6 @@ import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 
-/** A single displaced slimeling egg attempt, after the biome's one-in-four or one-in-five roll. */
-object MarsEggFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
-    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
-        val random = context.random()
-        val center = context.origin().offset(random.nextInt(16) + 8, 0, random.nextInt(16) + 8)
-        val pos = center.offset(random.nextInt(8) - random.nextInt(8), random.nextInt(4) - random.nextInt(4), random.nextInt(8) - random.nextInt(8))
-        val level = context.level()
-        if (!level.isEmptyBlock(pos) || !level.getBlockState(pos.below()).`is`(planetBlock("mars_fine_regolith"))) return false
-        val color = listOf("red", "blue", "yellow")[random.nextInt(3)]
-        return level.setBlock(pos, planetBlock("${color}_slimeling_egg").defaultBlockState(), 2)
-    }
-}
-
 /** Enceladus's underground crystals. Mountain attempts scatter a short cluster at a shared height. */
 class EnceladusCrystalFeature(private val clustered: Boolean) : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {

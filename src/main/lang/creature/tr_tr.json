@@ -1,22 +1,5 @@
 {
   "entity.foundation.alien_villager": "Uzaylı Köylü",
-  "entity.foundation.slimeling": "Slimeling",
-  "gui.message.breed.name": "Yetiştir",
-  "gui.message.grow.name": "Büyüt",
-  "gui.message.heal.name": "İyileştir",
-  "gui.message.strengthen.name": "Güçlendir",
   "gui.message.thermal_status.name": "Sıcaklık Kontrolü",
-  "gui.message.unnamed.name": "Adsız",
-  "gui.oxygen_storage.desc.1": "Oksijen",
-  "gui.slimeling.button.follow": "Takip Ettir",
-  "gui.slimeling.button.sit": "Oturt",
-  "gui.slimeling.chat.wrong_player": "Bu benim Slimeling'im değil!",
-  "gui.slimeling.damage": "Saldırı Hasarı",
-  "gui.slimeling.following": "Takip Ediyor",
-  "gui.slimeling.food": "Favori Besini",
-  "gui.slimeling.kills": "Öldürülen",
-  "gui.slimeling.name": "Adı",
-  "gui.slimeling.owner": "Sahibi",
-  "gui.slimeling.scale": "Seviye",
-  "gui.slimeling.sitting": "Oturuyor"
+  "gui.oxygen_storage.desc.1": "Oksijen"
 }

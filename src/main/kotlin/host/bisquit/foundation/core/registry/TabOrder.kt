@@ -1,6 +1,7 @@
 package host.bisquit.foundation.core.registry
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.dungeon.DungeonChestBlock
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.ArmorItem
@@ -26,7 +27,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
  */
 internal object TabOrder {
     private enum class Kind {
-        TERRAIN, ORE, STORAGE_BLOCK, BUILDING, SLAB, STAIRS, WALL, GLASS, LIGHT, PLANT, SPECIAL_BLOCK,
+        TERRAIN, ORE, STORAGE_BLOCK, BUILDING, SLAB, STAIRS, WALL, GLASS, LIGHT, PLANT, SPECIAL_BLOCK, TREASURE_CHEST,
         GENERATOR, ENERGY_STORAGE, CABLE, PROCESSING, OXYGEN, LOGISTICS, OTHER_MACHINE,
         RAW, INGOT, PLATE, CIRCUIT, PART, CANISTER, BUCKET, CELL, BATTERY, FOOD, CANNED_FOOD, SCHEMATIC, KEY, OTHER_ITEM, SPAWN_EGG,
         TOOL, ARMOR, OXYGEN_GEAR, ROCKET, VEHICLE, PARACHUTE, OTHER_GEAR,
@@ -39,7 +40,7 @@ internal object TabOrder {
         val parent = event.parentEntries
         val search = event.searchEntries
         val entries = parent.toList() + search.filterNot(parent::contains)
-        entries.sortedBy { kind(tab, it) }.forEach { stack ->
+        entries.sortedWith(compareBy({ kind(tab, it) }, { chestTier(it) })).forEach { stack ->
             val visibility = when {
                 stack !in search -> TabVisibility.PARENT_TAB_ONLY
                 stack !in parent -> TabVisibility.SEARCH_TAB_ONLY
@@ -50,6 +51,8 @@ internal object TabOrder {
         }
     }
 
+    private fun chestTier(stack: ItemStack) = ((stack.item as? BlockItem)?.block as? DungeonChestBlock)?.tier?.ordinal ?: 0
+
     private fun String.has(vararg parts: String) = parts.any { it in this }
 
     private fun kind(tab: Tab, stack: ItemStack): Kind {
@@ -59,10 +62,11 @@ internal object TabOrder {
             Tab.BLOCKS -> {
                 val block = (item as? BlockItem)?.block
                 when {
+                    block is DungeonChestBlock -> Kind.TREASURE_CHEST
                     block is SlabBlock -> Kind.SLAB
                     block is StairBlock -> Kind.STAIRS
                     block is WallBlock -> Kind.WALL
-                    id.has("treasure_chest", "egg", "geyser", "spout", "concealed", "fallen_meteor") -> Kind.SPECIAL_BLOCK
+                    id.has("egg", "geyser", "spout", "concealed", "fallen_meteor") -> Kind.SPECIAL_BLOCK
                     id.has("glass") -> Kind.GLASS
                     id.has("lighting_panel", "torch") -> Kind.LIGHT
                     id.endsWith("_ore") -> Kind.ORE

@@ -1,23 +1,6 @@
 {
   "entity.foundation.alien_villager": "Alien Villager",
   "entity.foundation.astro_wolf": "Astro Wolf",
-  "entity.foundation.slimeling": "Vaseux",
-  "gui.message.breed.name": "Breed ##NEEDS TRANSLATE##",
-  "gui.message.grow.name": "Grow ##NEEDS TRANSLATE##",
-  "gui.message.heal.name": "Heal ##NEEDS TRANSLATE##",
-  "gui.message.strengthen.name": "Strengthen ##NEEDS TRANSLATE##",
   "gui.message.thermal_status.name": "Thermal Control ##NEEDS TRANSLATE##",
-  "gui.message.unnamed.name": "Unnamed ##NEEDS TRANSLATE##",
-  "gui.oxygen_storage.desc.1": "Oxygen ##NEEDS TRANSLATE##",
-  "gui.slimeling.button.follow": "Follow ##NEEDS TRANSLATE##",
-  "gui.slimeling.button.sit": "Sit ##NEEDS TRANSLATE##",
-  "gui.slimeling.chat.wrong_player": "This isn't my Slimeling! ##NEEDS TRANSLATE##",
-  "gui.slimeling.damage": "Attack Damage ##NEEDS TRANSLATE##",
-  "gui.slimeling.following": "Following ##NEEDS TRANSLATE##",
-  "gui.slimeling.food": "Favorite food ##NEEDS TRANSLATE##",
-  "gui.slimeling.kills": "Kills ##NEEDS TRANSLATE##",
-  "gui.slimeling.name": "Name ##NEEDS TRANSLATE##",
-  "gui.slimeling.owner": "Owner ##NEEDS TRANSLATE##",
-  "gui.slimeling.scale": "Scale ##NEEDS TRANSLATE##",
-  "gui.slimeling.sitting": "Sitting ##NEEDS TRANSLATE##"
+  "gui.oxygen_storage.desc.1": "Oxygen ##NEEDS TRANSLATE##"
 }

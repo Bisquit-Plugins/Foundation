@@ -1,8 +1,6 @@
 package host.bisquit.foundation.content.mars
 
 import host.bisquit.foundation.core.registry.Tab
-import host.bisquit.foundation.core.registry.ToolLevel
-import host.bisquit.foundation.creature.SlimelingEggBlock
 import host.bisquit.foundation.dungeon.DungeonChestBlock
 import host.bisquit.foundation.dungeon.DungeonSpawnerBlock
 import host.bisquit.foundation.dungeon.DungeonTier
@@ -18,9 +16,6 @@ import net.minecraft.world.level.material.MapColor
 
 object MarsBlocks : MarsBlockModule("mars_blocks") {
     val CAVERNOUS_VINE = marsBlock("mars_cavernous_vine") { CavernousVineBlock() }
-    val RED_SLIMELING_EGG = marsBlock("red_slimeling_egg") { SlimelingEggBlock(0xff0000) }.pickaxe(ToolLevel.DIAMOND)
-    val BLUE_SLIMELING_EGG = marsBlock("blue_slimeling_egg") { SlimelingEggBlock(0x0000ff) }.pickaxe(ToolLevel.DIAMOND)
-    val YELLOW_SLIMELING_EGG = marsBlock("yellow_slimeling_egg") { SlimelingEggBlock(0xffff00) }.pickaxe(ToolLevel.DIAMOND)
     val CREEPER_EGG = marsBlock("mars_creeper_egg") { CreeperEggBlock() }
     val TREASURE_CHEST = marsBlock("tier_2_treasure_chest") {
         DungeonChestBlock(DungeonTier.MARS)

@@ -38,9 +38,6 @@ class Sludgeling(type: EntityType<out Sludgeling>, level: Level) : Monster(type,
         targetSelector.addGoal(2, NearestAttackableTargetGoal(this, LivingEntity::class.java, 10, false, true) {
             it is EvolvedZombie || it is EvolvedSkeleton || it is EvolvedSpider || it is EvolvedCreeper
         })
-        targetSelector.addGoal(3, NearestAttackableTargetGoal(this, LivingEntity::class.java, 200, false, true) {
-            BuiltInRegistries.ENTITY_TYPE.getKey(it.type) == Foundation.id("slimeling")
-        })
     }
 
     override fun canDrownInFluidType(type: FluidType) = type != NeoForgeMod.WATER_TYPE.value() && super.canDrownInFluidType(type)

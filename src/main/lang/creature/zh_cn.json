@@ -1,24 +1,6 @@
 {
-  "container.slimeling_inventory.name": "黏滑兽背包",
   "entity.foundation.alien_villager": "外星村民",
   "entity.foundation.astro_wolf": "太空狼",
-  "entity.foundation.slimeling": "黏滑兽",
-  "gui.message.breed.name": "繁殖",
-  "gui.message.grow.name": "生长",
-  "gui.message.heal.name": "治疗",
-  "gui.message.strengthen.name": "强化",
   "gui.message.thermal_status.name": "温度控制器",
-  "gui.message.unnamed.name": "未命名",
-  "gui.oxygen_storage.desc.1": "氧气",
-  "gui.slimeling.button.follow": "跟随",
-  "gui.slimeling.button.sit": "坐",
-  "gui.slimeling.chat.wrong_player": "这不是我的黏滑兽!",
-  "gui.slimeling.damage": "攻击伤害",
-  "gui.slimeling.following": "跟随模式",
-  "gui.slimeling.food": "最爱的食品",
-  "gui.slimeling.kills": "击杀",
-  "gui.slimeling.name": "名字",
-  "gui.slimeling.owner": "主人",
-  "gui.slimeling.scale": "比例",
-  "gui.slimeling.sitting": "坐着"
+  "gui.oxygen_storage.desc.1": "氧气"
 }

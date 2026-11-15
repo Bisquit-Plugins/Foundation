@@ -1,23 +1,5 @@
 {
-  "container.slimeling_inventory.name": "ช่องเก็บของสไลม์ลิ่ง",
   "entity.foundation.alien_villager": "ชาวบ้านอวกาศ",
-  "entity.foundation.slimeling": "สไลม์ลิ่ง",
-  "gui.message.breed.name": "ให้อาหาร",
-  "gui.message.grow.name": "ทำให้โต",
-  "gui.message.heal.name": "เพิ่มเลือด",
-  "gui.message.strengthen.name": "เพิ่มความแข็งแรง",
   "gui.message.thermal_status.name": "สถานะเครื่องควบคุมอุณหภูมิ",
-  "gui.message.unnamed.name": "ไม่มีชื่อ",
-  "gui.oxygen_storage.desc.1": "ออกซิเจน",
-  "gui.slimeling.button.follow": "ตามเจ้าของ",
-  "gui.slimeling.button.sit": "นั่ง",
-  "gui.slimeling.chat.wrong_player": "นี่ไม่ใช่สไลม์ลิ่งของฉัน!",
-  "gui.slimeling.damage": "แรงโจมตี",
-  "gui.slimeling.following": "ตามเจ้าของ",
-  "gui.slimeling.food": "อาหารที่ชอบ",
-  "gui.slimeling.kills": "ฆ่าได้",
-  "gui.slimeling.name": "ชื่อ",
-  "gui.slimeling.owner": "เจ้าของ",
-  "gui.slimeling.scale": "ขนาด",
-  "gui.slimeling.sitting": "นั่ง"
+  "gui.oxygen_storage.desc.1": "ออกซิเจน"
 }

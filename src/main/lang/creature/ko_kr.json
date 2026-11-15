@@ -1,23 +1,5 @@
 {
-  "container.slimeling_inventory.name": "슬라임링 인벤토리",
   "entity.foundation.alien_villager": "외계주민",
-  "entity.foundation.slimeling": "슬라임링",
-  "gui.message.breed.name": "교배",
-  "gui.message.grow.name": "성장",
-  "gui.message.heal.name": "치료",
-  "gui.message.strengthen.name": "강화",
   "gui.message.thermal_status.name": "열 제어",
-  "gui.message.unnamed.name": "이름 미정",
-  "gui.oxygen_storage.desc.1": "산소",
-  "gui.slimeling.button.follow": "따라가기",
-  "gui.slimeling.button.sit": "앉기",
-  "gui.slimeling.chat.wrong_player": "내 슬라임링이 아닙니다!",
-  "gui.slimeling.damage": "공격 데미지",
-  "gui.slimeling.following": "따라오는 중",
-  "gui.slimeling.food": "기호 음식",
-  "gui.slimeling.kills": "킬 수",
-  "gui.slimeling.name": "이름",
-  "gui.slimeling.owner": "주인",
-  "gui.slimeling.scale": "크기",
-  "gui.slimeling.sitting": "앉은 상태"
+  "gui.oxygen_storage.desc.1": "산소"
 }

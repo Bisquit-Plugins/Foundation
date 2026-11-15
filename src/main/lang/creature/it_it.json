@@ -1,22 +1,5 @@
 {
   "entity.foundation.alien_villager": "Paesano alieno",
-  "entity.foundation.slimeling": "Slimeling",
-  "gui.message.breed.name": "Incrocia",
-  "gui.message.grow.name": "Cresci",
-  "gui.message.heal.name": "Curare",
-  "gui.message.strengthen.name": "Rinforzato",
   "gui.message.thermal_status.name": "Controllo termale",
-  "gui.message.unnamed.name": "Anonima",
-  "gui.oxygen_storage.desc.1": "Ossigeno",
-  "gui.slimeling.button.follow": "Segui",
-  "gui.slimeling.button.sit": "Siedi",
-  "gui.slimeling.chat.wrong_player": "Questo non è il mio Slimeling.",
-  "gui.slimeling.damage": "Danno da Attacco",
-  "gui.slimeling.following": "Seguendo",
-  "gui.slimeling.food": "Cibo Preferito",
-  "gui.slimeling.kills": "Uccisioni",
-  "gui.slimeling.name": "Nome",
-  "gui.slimeling.owner": "Proprietario",
-  "gui.slimeling.scale": "Ingrandimento",
-  "gui.slimeling.sitting": "Sedendo"
+  "gui.oxygen_storage.desc.1": "Ossigeno"
 }

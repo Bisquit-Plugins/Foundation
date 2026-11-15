@@ -201,7 +201,7 @@ def main(label):
         dimension(moon, "fill 0 195 0 63 195 63 stone")
         dimension(moon, "fill 0 196 0 63 207 63 barrier hollow")
         for index in range(250):
-            kind = "evolved_zombie" if index < 100 else "evolved_spider" if index < 200 else "slimeling" if index < 225 else "astro_wolf"
+            kind = "evolved_zombie" if index < 100 else "evolved_spider" if index < 200 else "astro_wolf"
             x, z = 2 + index % 16 * 4, 2 + index // 16 * 4
             dimension(moon, f'summon foundation:{kind} {x} 197 {z} {{PersistenceRequired:1b,Invulnerable:1b,Tags:["perf"]}}')
         samples(moon, "entities/200_mobs_50_creatures")

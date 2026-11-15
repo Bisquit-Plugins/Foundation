@@ -60,22 +60,6 @@
   },
   {
     "kind": "packet",
-    "name": "SlimelingActionPayload",
-    "file": "src/main/kotlin/host/bisquit/foundation/creature/CreatureNetwork.kt",
-    "result": "fixed",
-    "fixed": [
-      "Reject inactive senders, unloaded creatures and oversized names; avoid repeated opens of the same inventory."
-    ]
-  },
-  {
-    "kind": "packet",
-    "name": "SlimelingScreenPayload",
-    "file": "src/main/kotlin/host/bisquit/foundation/creature/CreatureNetwork.kt",
-    "result": "ok",
-    "fixed": []
-  },
-  {
-    "kind": "packet",
     "name": "IgniteRocketPayload",
     "file": "src/main/kotlin/host/bisquit/foundation/rocket/RocketNetwork.kt",
     "result": "fixed",

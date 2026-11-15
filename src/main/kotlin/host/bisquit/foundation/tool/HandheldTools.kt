@@ -1,14 +1,11 @@
 package host.bisquit.foundation.tool
 
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.creature.SlimelingEggBlock
 import host.bisquit.foundation.machine.MachineBlock
 import host.bisquit.foundation.utility.TelemetryBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.Holder
-import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.core.registries.Registries
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.Entity
@@ -24,7 +21,6 @@ import net.minecraft.world.item.PickaxeItem
 import net.minecraft.world.item.SwordItem
 import net.minecraft.world.item.Tier
 import net.minecraft.world.item.context.UseOnContext
-import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.BambooStalkBlock
@@ -34,7 +30,6 @@ import net.minecraft.world.level.block.SugarCaneBlock
 import net.minecraft.world.level.block.VineBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.properties.DirectionProperty
-import net.neoforged.neoforge.event.level.BlockDropsEvent
 import java.util.UUID
 
 class SensorGlassesItem(material: Holder<ArmorMaterial>, properties: Properties) : ArmorItem(material, Type.HELMET, properties) {
@@ -84,19 +79,6 @@ class VolcanicPickaxeItem(tier: Tier, properties: Properties) : PickaxeItem(tier
 }
 
 class DeshPickaxeItem(tier: Tier, properties: Properties, val sticky: Boolean = false) : PickaxeItem(tier, properties)
-
-/** Collecting a slimeling egg with Silk Touch coats a plain desh pickaxe in slime, preserving its components. */
-internal fun coatDeshPickaxe(event: BlockDropsEvent) {
-    if (event.state.block !is SlimelingEggBlock) return
-    val pickaxe = event.tool.item as? DeshPickaxeItem ?: return
-    if (pickaxe.sticky) return
-    val silkTouch = event.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH)
-    if (event.tool.getEnchantmentLevel(silkTouch) == 0) return
-    val player = event.breaker as? ServerPlayer ?: return
-    if (player.mainHandItem.item !== pickaxe) return
-    val sticky = BuiltInRegistries.ITEM.get(Foundation.id("sticky_desh_pickaxe"))
-    player.setItemSlot(EquipmentSlot.MAINHAND, player.mainHandItem.transmuteCopy(sticky))
-}
 
 class TitaniumSwordItem(tier: Tier, properties: Properties) : SwordItem(tier, properties) {
     override fun mineBlock(stack: ItemStack, level: Level, state: BlockState, pos: BlockPos, entity: LivingEntity): Boolean {

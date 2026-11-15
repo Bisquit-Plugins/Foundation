@@ -1,25 +1,8 @@
 {
   "entity.foundation.alien_villager": "Villageois alien",
   "entity.foundation.astro_wolf": "Astro Loup",
-  "entity.foundation.slimeling": "Vaseux",
-  "gui.message.breed.name": "Nourir",
-  "gui.message.grow.name": "Grandir",
-  "gui.message.heal.name": "Soigner",
   "gui.message.no": "Non",
-  "gui.message.strengthen.name": "Renforcer",
   "gui.message.thermal_status.name": "Contrôle thermique",
-  "gui.message.unnamed.name": "sans-nom",
   "gui.message.yes": "Oui",
-  "gui.oxygen_storage.desc.1": "Oxygène",
-  "gui.slimeling.button.follow": "Suivre",
-  "gui.slimeling.button.sit": "S'assoir",
-  "gui.slimeling.chat.wrong_player": "Ce n'est pas mon Slimeling ! ",
-  "gui.slimeling.damage": "Domage d'attaque",
-  "gui.slimeling.following": "Suit",
-  "gui.slimeling.food": "Nourriture favorite",
-  "gui.slimeling.kills": "Meurtres",
-  "gui.slimeling.name": "Nom",
-  "gui.slimeling.owner": "Propriétaire",
-  "gui.slimeling.scale": "Echelle",
-  "gui.slimeling.sitting": "Est assis"
+  "gui.oxygen_storage.desc.1": "Oxygène"
 }

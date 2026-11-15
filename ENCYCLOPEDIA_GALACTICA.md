@@ -174,7 +174,7 @@ Used for: compressed steel, compressed coal, batteries, carbon fragments, and fu
 
 ### Diamond
 
-Used for: every wafer made in the circuit fabricator, slimeling cargo, plus everything vanilla
+Used for: every wafer made in the circuit fabricator, plus everything vanilla
 
 | Body | Block | Height | Veins | Blocks per vein | Drops |
 |---|---|---|---|---|---|

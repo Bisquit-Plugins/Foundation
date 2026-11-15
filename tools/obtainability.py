@@ -268,7 +268,6 @@ class Audit:
             self.block(block, body, source)
         # Code-generated decorations, from the named source files.
         outputs = {
-            'mars_egg': ('world/engine/PlanetDecorations.kt', ['red_slimeling_egg', 'blue_slimeling_egg', 'yellow_slimeling_egg']),
             'enceladus_crystal': ('world/engine/PlanetDecorations.kt', ['enceladus_crystal']),
             'enceladus_crystal_cluster': ('world/engine/PlanetDecorations.kt', ['enceladus_crystal']),
             'triton_striped_geyser': ('world/engine/PlanetDecorations.kt', ['triton_geyser_2']),
@@ -473,7 +472,6 @@ class Audit:
             ('ice_bucket', ['minecraft:bucket', 'minecraft:ice'], 'suit/UtilityItems.kt'),
             ('radioisotope_core', ['block:foundation:venus_crashed_probe'], 'world/settlement/CrashedProbe.kt'),
             ('unknow_crystal', ['block:foundation:enceladus_crystal'], 'fixture/Geysers.kt'),
-            ('sticky_desh_pickaxe', ['desh_pickaxe', 'block:foundation:red_slimeling_egg'], 'tool/HandheldTools.kt'),
             ('barnarda_c_tree_juice', ['minecraft:iron_axe', 'block:foundation:barnarda_c_test_glow_log'], 'content/gs/exo/BarnardsBlocks.kt'),
             ('barnarda_c_yellow_fruits', ['block:foundation:barnarda_c_reeds'], 'content/gs/exo/BarnardsBlocks.kt'),
             ('strange_seed', ['body:foundation:asteroids'], 'world/settlement/BasePieces.kt'),
@@ -483,7 +481,6 @@ class Audit:
             self.edge(ident(output), [ident(n) if ':' not in n else n for n in inputs], str(KOTLIN.relative_to(ROOT) / code), 'interaction')
         spawns = [
             ('astro_wolf', ['minecraft:bone', 'oxygen_mask', 'body:minecraft:overworld'], 'creature/CreatureFeature.kt'),
-            ('slimeling', ['block:foundation:red_slimeling_egg'], 'creature/SlimelingEggBlock.kt'),
             ('sludgeling', ['block:foundation:bacterial_sludge'], 'fluid/SpaceLiquidBlock.kt'),
             ('juicer', ['entity:foundation:spider_queen'], 'boss/SpiderQueen.kt'),
             ('evolved_witch', ['entity:foundation:alien_villager', 'minecraft:trident'], 'creature/AlienVillager.kt'),
@@ -818,7 +815,6 @@ class Audit:
             'gadget/MeteorChunk.kt': ['hot_meteor_chunk'],
             'tool/Checklist.kt': ['prelaunch_checklist'],
             'player/GearInventory.kt': ['infinite_oxygen', 'oxygen_tank_6', 'sensor_glasses', 'shield_controller', 'temp_shield_control'],
-            'creature/CreatureInventory.kt': ['slimeling_cargo'],
             'creature/AstroWolf.kt': ['wolf_thermal_suit'],
             'gsmachine/GsMachines.kt': ['module_energy', 'module_expander', 'module_speed', 'module_stabiliser'],
             'content/gs/exo/Barnards.kt': ['barnarda_c_violet_reeds'],

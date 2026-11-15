@@ -1526,13 +1526,6 @@
     "file": "src/main/resources/data/foundation/recipe/desh_ingot.json"
   },
   {
-    "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/item_basic_mars_4.json",
-    "kind": "shaped",
-    "result": "galacticraftplanets:item_basic_mars:4",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/slimeling_cargo.json"
-  },
-  {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/item_basic_mars_6.json",
     "kind": "shaped",
     "result": "galacticraftplanets:item_basic_mars:6",

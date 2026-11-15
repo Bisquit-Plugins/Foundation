@@ -1,22 +1,5 @@
 {
   "entity.foundation.alien_villager": "Aldeão Alienígena",
-  "entity.foundation.slimeling": "Slimeling",
-  "gui.message.breed.name": "Procriar",
-  "gui.message.grow.name": "Crescer",
-  "gui.message.heal.name": "Curar",
-  "gui.message.strengthen.name": "Fortalecer",
   "gui.message.thermal_status.name": "Controle térmico",
-  "gui.message.unnamed.name": "Sem nome",
-  "gui.oxygen_storage.desc.1": "Oxigênio",
-  "gui.slimeling.button.follow": "Seguir",
-  "gui.slimeling.button.sit": "Sentar",
-  "gui.slimeling.chat.wrong_player": "Este não é meu Slimeling!",
-  "gui.slimeling.damage": "Força de ataque",
-  "gui.slimeling.following": "Seguindo",
-  "gui.slimeling.food": "Comida favorita",
-  "gui.slimeling.kills": "Vítimas",
-  "gui.slimeling.name": "Nome",
-  "gui.slimeling.owner": "Dono",
-  "gui.slimeling.scale": "Tamanho",
-  "gui.slimeling.sitting": "Sentado"
+  "gui.oxygen_storage.desc.1": "Oxigênio"
 }

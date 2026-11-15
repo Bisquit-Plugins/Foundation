@@ -25,7 +25,6 @@ object WorldEngine : Feature {
         biomeSources.register("world_engine") { -> PlanetBiomeSource.CODEC }
         generators.register(modBus)
         biomeSources.register(modBus)
-        features.register("mars_egg") { -> MarsEggFeature }
         features.register("enceladus_crystal") { -> EnceladusCrystalFeature(clustered = false) }
         features.register("enceladus_crystal_cluster") { -> EnceladusCrystalFeature(clustered = true) }
         features.register("triton_striped_geyser") { -> TritonStripedGeyserFeature }

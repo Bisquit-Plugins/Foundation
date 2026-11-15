@@ -1,26 +1,8 @@
 {
-  "container.slimeling_inventory.name": "Инвентарь слаймлинга",
   "entity.foundation.alien_villager": "Инопланетный житель",
   "entity.foundation.astro_wolf": "Астро Волк",
-  "entity.foundation.slimeling": "Слаймлинг",
-  "gui.message.breed.name": "Размножать",
-  "gui.message.grow.name": "Расти",
-  "gui.message.heal.name": "Лечить",
   "gui.message.no": "Нет",
-  "gui.message.strengthen.name": "Укреплять",
   "gui.message.thermal_status.name": "Тепловой контроль",
-  "gui.message.unnamed.name": "Без имени",
   "gui.message.yes": "Да",
-  "gui.oxygen_storage.desc.1": "Кислород",
-  "gui.slimeling.button.follow": "Следовать",
-  "gui.slimeling.button.sit": "Сидеть",
-  "gui.slimeling.chat.wrong_player": "Это не мой слаймлинг!",
-  "gui.slimeling.damage": "Урон",
-  "gui.slimeling.following": "Следует",
-  "gui.slimeling.food": "Любимая еда",
-  "gui.slimeling.kills": "Убийств",
-  "gui.slimeling.name": "Имя",
-  "gui.slimeling.owner": "Владелец",
-  "gui.slimeling.scale": "Размер",
-  "gui.slimeling.sitting": "Сидит"
+  "gui.oxygen_storage.desc.1": "Кислород"
 }

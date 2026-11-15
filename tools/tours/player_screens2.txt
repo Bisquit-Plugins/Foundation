@@ -101,17 +101,6 @@ shot inv_noshield
 close
 server gamemode creative
 wait 5
-server summon foundation:slimeling 7.5 151 4.5 {NoAI:1b,PersistenceRequired:1b}
-wait 5
-tame foundation:slimeling
-wait 3
-useentity foundation:slimeling
-wait 8
-mouse 0 0
-shot slimeling_screen
-close
-wait 2
-server kill @e[type=foundation:slimeling]
 server summon foundation:astro_wolf 7.5 151 4.5 {NoAI:1b,PersistenceRequired:1b}
 wait 5
 tame foundation:astro_wolf

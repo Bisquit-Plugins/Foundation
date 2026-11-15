@@ -55,14 +55,6 @@
       }
     ]
   },
-  "entity.slime_death": {
-    "sounds": [
-      {
-        "name": "foundation:entity/slime_death",
-        "stream": false
-      }
-    ]
-  },
   "entity.ooh": {
     "sounds": [
       {

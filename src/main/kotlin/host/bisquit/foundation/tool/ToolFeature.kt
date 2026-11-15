@@ -39,7 +39,6 @@ object ToolFeature : Feature {
         ExtraTags.block(sensorDetectable, "minecraft:coal_ore", "minecraft:diamond_ore", "minecraft:gold_ore", "minecraft:iron_ore", "minecraft:lapis_ore",
             "minecraft:redstone_ore")
         ExtraTags.block(sensorDetectable, *Modules.all.flatMap { it.blocks }.map { it.id.path }.filter { it.endsWith("_ore") }.toTypedArray())
-        NeoForge.EVENT_BUS.addListener(::coatDeshPickaxe)
         NeoForge.EVENT_BUS.addListener(Footprints::onPlayerTick)
         NeoForge.EVENT_BUS.addListener(Footprints::onLevelTick)
         NeoForge.EVENT_BUS.addListener(Footprints::onChunkSent)

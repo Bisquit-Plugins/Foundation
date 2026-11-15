@@ -142,7 +142,6 @@ object PersistenceGameTests {
                 val second = requireNotNull(type.create(helper.level))
                 second.load(saved.copy())
                 helper.assertTrue(saved == savedEntity(second), "${key.location()} lost state: $saved -> ${savedEntity(second)}")
-                if (first is Slimeling && second is Slimeling) helper.assertTrue(first.feedingCredit == second.feedingCredit, "Paid feeding credit must survive")
                 if (first is ArrivalVehicle) helper.assertTrue(first.tickCount == second.tickCount, "Arrival descent must resume at its saved flight age")
                 if (first is EntryPod && second is EntryPod) helper.assertTrue(first.groundY == second.groundY, "The pod's braking altitude must survive")
                 if (first is RocketEntity && second is RocketEntity) {
@@ -235,7 +234,6 @@ object PersistenceGameTests {
             is ParachestBlockEntity -> seedHold(entity.hold)
             is LightingPanelEntity -> { entity.color = 0x125678; entity.copyBase(Blocks.OAK_LOG.defaultBlockState()) }
             is MeteorBlockEntity -> entity.setHeat(321)
-            is SlimelingEggEntity -> { entity.owner = UUID.randomUUID(); entity.ownerName = "persistence"; entity.timeToHatch = 123 }
             is TelemetryBlockEntity -> entity.link(UUID.randomUUID())
             is ArcLampBlockEntity -> entity.rotateBeam()
             is EmergencyPostBlockEntity -> entity.click(AdminGameTests.mockPlayer(helper), Direction.NORTH, InteractionHand.MAIN_HAND)
@@ -313,21 +311,6 @@ object PersistenceGameTests {
             }
             is ArrivalVehicle -> { seedHold(entity.hold); entity.tickCount = 131 }
             is Parachest -> { seedHold(entity.hold); entity.color = net.minecraft.world.item.DyeColor.PURPLE }
-            is Slimeling -> {
-                val owner = AdminGameTests.mockPlayer(helper)
-                entity.ownerUUID = owner.uuid
-                entity.ownerName = "persistence"
-                entity.setTame(true, true)
-                entity.growth = 13131
-                entity.strength = 0.7f
-                entity.color = 0x123456
-                entity.kills = 23
-                entity.cargo.setItem(0, stack("slimeling_cargo"))
-                entity.cargo.setItem(7, ItemStack(Items.DIAMOND, 3))
-                entity.cargo.setItem(27, ItemStack(Items.IRON_INGOT, 17))
-                owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(entity.favoriteFood))
-                entity.mobInteract(owner, InteractionHand.MAIN_HAND)
-            }
             is AstroWolf -> {
                 entity.ownerUUID = UUID.randomUUID()
                 entity.setTame(true, true)

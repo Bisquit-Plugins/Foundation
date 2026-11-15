@@ -2047,8 +2047,7 @@
     "aliases": {
       "galacticraftcore:galacticraft.music_space": "foundation:music.space",
       "EntityAdvMeteor": "world/spawning/Meteor.kt, using blastDivisor and leavesBlock",
-      "rocket_t1 through rocket_tier_6 and rocket_cargo": "rocket/RocketEntity.kt and RocketTier.kt",
-      "GuiSlimelingFeed": "creature/client/SlimelingScreen.kt feeding mode"
+      "rocket_t1 through rocket_tier_6 and rocket_cargo": "rocket/RocketEntity.kt and RocketTier.kt"
     },
     "inventory_helper": "tools/helpers/content/audit_coverage.py",
     "rough_name_coverage": "tools/coverage.py run; unmatched names checked for obsolete language keys, metadata fill states, and third-party compatibility content."
