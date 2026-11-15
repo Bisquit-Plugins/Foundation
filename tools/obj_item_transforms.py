@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes the display transforms of OBJ item models from the 1.12 ModelTransformWrapper matrices (ItemModelRocket*,
-ItemModelBuggy, ItemModelFlag, ItemModelAstroMiner, ItemModelBeamReceiver, ItemModelBeamReflector,
-ItemModelGrapple, ItemModelTelepad, ItemRendererJetpack).
+"""Writes the display transforms of OBJ item models from the 1.12 ModelTransformWrapper matrices (ItemModelBuggy,
+ItemModelFlag, ItemModelAstroMiner, ItemModelBeamReceiver, ItemModelBeamReflector, ItemModelGrapple, ItemModelTelepad,
+ItemRendererJetpack).
 
 Each 1.12 wrapper built one matrix per perspective as a product of rotations, scales and translations and applied it to
 the raw OBJ. The item models here keep the raw OBJ too (no root transform), so each product is decomposed into
@@ -57,60 +57,7 @@ def product(*matrices):
     return result
 
 
-def gui(s, offset, trans, final=0.3):
-    tx, tz = trans
-    return product(xyz_degrees(30, 225, 0), scale(s), translate(*offset), rot("y", HALF_PI), rot("x", math.pi / 4),
-                   translate(tx, 0, tz), translate(-tx, 0, -tz), scale(final))
-
-
-GROUND_GC = product(scale(0.1), translate(0.5, 0, 0.5))
-FIXED_GC = product(scale(0.135), rot("y", 0), translate(0.5, -2.75, 0.5))
-GROUND_TALL = product(scale(0.135), translate(0.5, 1.5, 0.5))
-FIXED_TALL = product(scale(0.135), rot("y", 3.1), translate(0.5, -1.5, 0.5))
-
-
-def first_tall(s, trans):
-    return product(xyz_degrees(0, 45, 0), scale(s), rot("x", HALF_PI), rot("z", -0.65 + math.pi), translate(*trans), rot("x", math.pi))
-
-
-def third_tall(degrees, s, trans, first_x=math.pi / 3):
-    return product(xyz_degrees(*degrees), scale(s), rot("x", first_x), rot("z", -math.pi / 2), rot("x", 0.3), translate(*trans))
-
-
-T456_GUI = dict(final=0.25, trans=(-0.12, -0.12))
 TRANSFORMS = {
-    "rocket_t1.obj": {
-        "gui": gui(0.57, (-0.5, -0.6, 0), (-0.15, -0.15)),
-        "firstperson": product(xyz_degrees(0, 45, 0), scale(0.5), rot("x", HALF_PI), rot("z", -0.65), translate(0.5, -3.2, -2.6)),
-        "thirdperson": product(xyz_degrees(75, 0, 0), scale(0.5), rot("z", -HALF_PI), rot("y", HALF_PI), rot("x", 0.2), rot("z", 0.5),
-                               rot("z", -0.65), translate(0.4, -2.8, 1.2)),
-        "ground": GROUND_GC, "fixed": FIXED_GC,
-    },
-    "rocket_t2.obj": {
-        "gui": gui(0.5, (-0.6, -0.7, 0), (-0.15, -0.15)),
-        "firstperson": first_tall(0.5, (0.5, 4.2, -3.6)),
-        "thirdperson": third_tall((75, 15, 5), 0.5, (0.0, -3.9, 1.45), first_x=math.pi / 2),
-        "ground": GROUND_GC, "fixed": FIXED_GC,
-    },
-    "cargo_rocket.obj": {
-        "gui": gui(0.5, (-0.3, -0.4, 0), (-0.15, -0.15)),
-        "firstperson": product(xyz_degrees(0, 45, 0), scale(4.0), rot("x", HALF_PI), rot("z", -0.65 + math.pi), translate(-2.5, 1.8, -3.0),
-                               rot("y", math.pi / 4), rot("x", math.pi)),
-        "thirdperson": product(third_tall((65, 15, -3), 0.5, (1.2, -2.7, 1.0)), rot("y", math.pi / 4)),
-        "ground": GROUND_GC, "fixed": FIXED_GC,
-    },
-    "tier3rocket.obj": {
-        "gui": gui(0.61, (-0.25, -0.35, 0), (-0.15, -0.15)),
-        "firstperson": first_tall(0.45, (0.5, 3.2, -3.6)),
-        "thirdperson": third_tall((75, 15, 0), 0.6, (1.0, -2.5, 1.05)),
-        "ground": GROUND_TALL, "fixed": FIXED_TALL,
-    },
-    "tier4rocket.obj": {
-        "gui": gui(0.61, (-0.7, -0.7, 0), **T456_GUI),
-        "firstperson": first_tall(0.45, (0.5, 3.2, -3.6)),
-        "thirdperson": third_tall((75, 15, 0), 0.6, (1.0, -3.5, 1.05)),
-        "ground": GROUND_TALL, "fixed": FIXED_TALL,
-    },
     "buggy_inv.obj": {
         "gui": product(xyz_degrees(30, 225, 0), scale(0.1085), translate(0.2, -0.8, 0), rot("y", -0.3)),
         "firstperson": product(scale(0.15), translate(0, -0.4, -0.3)),
@@ -178,12 +125,6 @@ TRANSFORMS = {
         "ground": product(scale(0.65), translate(0.5, 1.0, 0)),
         "fixed": product(xyz_degrees(30, 0, 0), scale(0.8), rot("y", 3.15), translate(0, 0, 0.4)),
     },
-    **{obj: {
-        "gui": gui(0.41, (-1.1, -1.0, 0), **T456_GUI),
-        "firstperson": first_tall(0.45, (0.5, 3.2, -3.6)),
-        "thirdperson": third_tall((75, 15, 0), 0.5, (1.0, -8.5, 1.05)),
-        "ground": GROUND_TALL, "fixed": FIXED_TALL,
-    } for obj in ("tier5rocket.obj", "tier6rocket.obj")},
 }
 
 
@@ -203,8 +144,8 @@ def decompose(m):
         a, c = math.atan2(r[2][1], r[1][1]), 0.0
     translation = [m[i][3] * 16 for i in range(3)]
     if any(abs(t) > 80 for t in translation) or s > 4.001:
-        # Beyond the vanilla range: the cargo rocket and astro miner in first person, four times their size and 7 to 12
-        # blocks above the camera, which 1.12 drew out of view. Nothing is drawn instead.
+        # Beyond the vanilla range: the astro miner in first person, four times its size and blocks above the camera,
+        # which 1.12 drew out of view. Nothing is drawn instead.
         return {"scale": [0, 0, 0]}
     rounded = lambda v: round(v, 4) + 0.0
     return {"rotation": [rounded(math.degrees(v)) for v in (a, b, c)], "translation": [rounded(t) for t in translation],

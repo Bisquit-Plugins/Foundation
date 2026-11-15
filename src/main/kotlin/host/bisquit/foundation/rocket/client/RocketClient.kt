@@ -5,21 +5,17 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.rocket.IgniteRocketPayload
 import host.bisquit.foundation.rocket.OpenRocketInventoryPayload
-import host.bisquit.foundation.rocket.RocketData
 import host.bisquit.foundation.rocket.RocketEntity
 import host.bisquit.foundation.rocket.RocketFeature
-import host.bisquit.foundation.rocket.RocketTier
 import host.bisquit.foundation.rocket.SteerRocketPayload
 import net.minecraft.client.CameraType
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
-import net.minecraft.client.resources.model.ModelResourceLocation
 import net.minecraft.network.chat.Component
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
-import net.neoforged.neoforge.client.event.ModelEvent
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
@@ -40,12 +36,6 @@ internal object RocketClient {
 
     fun register(bus: IEventBus) {
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers -> event.registerEntityRenderer(RocketFeature.rocket.get(), ::RocketRenderer) }
-        bus.addListener { event: EntityRenderersEvent.RegisterLayerDefinitions -> event.registerLayerDefinition(Tier1RocketModel.LAYER,
-            Tier1RocketModel::create) }
-        bus.addListener { event: ModelEvent.RegisterAdditional ->
-            event.register(ModelResourceLocation.standalone(RocketData.tier3Light))
-            RocketTier.entries.map { it.model }.distinct().forEach { event.register(ModelResourceLocation.standalone(RocketData.modelId(it))) }
-        }
         bus.addListener(RocketParticles::register)
         bus.addListener { event: RegisterMenuScreensEvent -> event.register(RocketFeature.menu.get(), ::RocketScreen) }
         bus.addListener { event: RegisterKeyMappingsEvent -> event.register(inventoryKey) }

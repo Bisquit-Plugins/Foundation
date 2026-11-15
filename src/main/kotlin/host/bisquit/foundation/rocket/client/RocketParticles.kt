@@ -25,13 +25,13 @@ private abstract class LaunchParticle(level: ClientLevel, x: Double, y: Double, 
 /** Rocket exhaust flame. Burns out into smoke; [launched] flames are big, idle ones on the pad tiny. */
 private class FlameParticle(
     level: ClientLevel, x: Double, y: Double, z: Double, dx: Double, dy: Double, dz: Double,
-    private val launched: Boolean, blue: Boolean, sprites: SpriteSet,
+    private val launched: Boolean, sprites: SpriteSet,
 ) : LaunchParticle(level, x, y, z, sprites) {
     init {
         xd = dx
         yd = dy
         zd = dz
-        if (blue) setColor(0.3f, 0.5f, 1f) else setColor(1f, 120f / 255f + random.nextFloat() / 3, 55f / 255f)
+        setColor(1f, 120f / 255f + random.nextFloat() / 3, 55f / 255f)
         baseSize = quadSize * if (launched) 4f else 0.1f
         hasPhysics = true
         pickSprite()
@@ -140,9 +140,8 @@ private class SmokeParticle(
 
 internal object RocketParticles {
     fun register(event: RegisterParticleProvidersEvent) {
-        flame(event, RocketFeature.launchFlame.get(), launched = true, blue = false)
-        flame(event, RocketFeature.launchFlameIdle.get(), launched = false, blue = false)
-        flame(event, RocketFeature.blueFlame.get(), launched = true, blue = true)
+        flame(event, RocketFeature.launchFlame.get(), launched = true)
+        flame(event, RocketFeature.launchFlameIdle.get(), launched = false)
         smoke(event, RocketFeature.launchSmoke.get(), 1f, true)
         smoke(event, RocketFeature.launchSmokeIdle.get(), 1f, false)
         smoke(event, RocketFeature.launchSmokeLarge.get(), 2.5f, true)
@@ -152,9 +151,9 @@ internal object RocketParticles {
         }
     }
 
-    private fun flame(event: RegisterParticleProvidersEvent, type: SimpleParticleType, launched: Boolean, blue: Boolean) =
+    private fun flame(event: RegisterParticleProvidersEvent, type: SimpleParticleType, launched: Boolean) =
         event.registerSpriteSet(type) { sprites ->
-            ParticleProvider { _, level, x, y, z, dx, dy, dz -> FlameParticle(level, x, y, z, dx, dy, dz, launched, blue, sprites) }
+            ParticleProvider { _, level, x, y, z, dx, dy, dz -> FlameParticle(level, x, y, z, dx, dy, dz, launched, sprites) }
         }
 
     private fun smoke(event: RegisterParticleProvidersEvent, type: SimpleParticleType, size: Float, launched: Boolean) =

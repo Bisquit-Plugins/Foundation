@@ -36,6 +36,9 @@ In this repository:
   mods are already imported; `tools/asset_map.json` says where each old file went.
 - `src/main/lang/<module>/<locale>.json` - language fragments, merged at build time.
 - `tools/manifest/<group>.json` - old id to new id mapping, written by content agents.
+- `tools/rockets/<model>.py` and `tools/rover_model.py` - generate the rocket and rover models (OBJ, texture, item models)
+  with `tools/modelkit.py`; `tools/rockets/rocketkit.py` holds the rockets' shared style. `tools/model_preview.py <model>`
+  renders one to `build/preview` without starting the game.
 - `src/generated` - data generator output. Not committed; regenerate with `tools/gradle.sh runData`.
 
 ## Build and verify

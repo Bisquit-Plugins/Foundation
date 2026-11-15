@@ -6,67 +6,67 @@ import io.netty.buffer.ByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.util.StringRepresentable
+import net.minecraft.world.phys.Vec3
+import kotlin.math.cos
+import kotlin.math.sin
 
-/** How a tier's exhaust looks: Galacticraft's single and double flames, or GalaxySpace-style flame balls. */
-sealed interface Exhaust {
-    /** Tier 1: one flame of nine particles. */
-    data object Single : Exhaust
+/** An engine's mouth in model space (a block per unit, y 0 the pad, front toward -z): where a flame starts and how wide it is. */
+data class Nozzle(val x: Double, val y: Double, val z: Double, val radius: Double)
 
-    /** Cargo rocket: nine flames packed half as tight as tier 1's, from below the hull. */
-    data object Cargo : Exhaust
-
-    /** Tier 2: a flame with a larger one behind it and four blue side jets. */
-    data object Double : Exhaust
-
-    /** Flames around the nozzle at [angles] degrees, 0.1 of the flame distance out, plus one in the middle when [center]. */
-    data class Balls(val angles: List<Float>, val center: Boolean) : Exhaust
+/** [count] nozzles evenly around the axis, [distance] from it, the first at azimuth [start] degrees from the front. */
+private fun ring(distance: Double, y: Double, radius: Double, count: Int, start: Double) = List(count) {
+    val azimuth = Math.toRadians(start + 360.0 * it / count)
+    Nozzle(-sin(azimuth) * distance, y, -cos(azimuth) * distance, radius)
 }
-
-/** The look of a tier: an OBJ model drawn at [scale], raised by [offsetY] and turned by [yaw] degrees. */
-data class RocketModel(val obj: String, val scale: Float, val offsetY: Float, val yaw: Float = 0f)
 
 /**
  * Everything that differs between rocket tiers. One [RocketEntity] class flies all of them.
  *
  * Launched speed ramps as `timeSinceLaunch / 150` up to [maxSpeed] (or [maxSpeedVacuum] where the body has no
  * atmosphere), multiplied by [thrust]. Every `burnInterval / fuelUsage` ticks of flight burn [burn] mB.
+ *
+ * [model] names the OBJ model and texture that `tools/rockets/<model>.py` generates; [width], [height], [seat]
+ * and [nozzles] are the numbers that script prints.
  */
 enum class RocketTier(
     val tier: Int,
     private val baseFuelCapacity: Int,
-    val width: Float,
-    val height: Float,
     val pads: Set<PadKind>,
-    val riderOffset: Double,
-    val padOffset: Double,
     val thrust: Double,
     val maxSpeed: Double,
     val maxSpeedVacuum: Double,
     val burn: Int,
     val burnInterval: Int,
-    val exhaust: Exhaust,
-    val flameDistance: Double,
-    val model: RocketModel,
+    val model: String,
+    val width: Float,
+    val height: Float,
+    /** Where the rider's feet stand, in model space. */
+    val seat: Vec3,
+    val nozzles: List<Nozzle>,
     /** GalaxySpace rockets carry an engine and puff steam from their fuel engine while idle. */
     val hasEngine: Boolean = false,
     val unmanned: Boolean = false,
     val preLaunchTicks: Int = 400,
 ) {
-    CARGO(Int.MAX_VALUE, 2000, 0.98f, 2f, setOf(PadKind.STANDARD), 0.0, -0.05, 5.0, 1.0, 1.0, 1, 3,
-        Exhaust.Cargo, 2.0, RocketModel("cargo_rocket", 0.4f, -0.1f), unmanned = true, preLaunchTicks = 20),
-    TIER_1(1, 1000, 1.2f, 3.5f, setOf(PadKind.STANDARD), 0.3, 0.0, 1.0, 1.0, 1.6, 1, 3,
-        Exhaust.Single, 2.0, RocketModel("rocket_t1", 0.62f, -0.2f)),
-    TIER_2(2, 1500, 1.2f, 4.5f, setOf(PadKind.STANDARD), 1.6, -0.2, 2.0, 1.2, 1.8, 1, 2,
-        Exhaust.Double, 2.9, RocketModel("rocket_t2", 0.8f, 0.1f)),
-    TIER_3(3, 1500, 1.8f, 6f, setOf(PadKind.STANDARD), 1.75, 0.0, 2.5, 1.4, 2.0, 1, 2,
-        Exhaust.Balls(listOf(0f, 90f, 180f, 270f), center = false), 3.2, RocketModel("tier3rocket", 0.8f, 1f)),
-    TIER_4(4, 2200, 2f, 10f, setOf(PadKind.STANDARD, PadKind.ADVANCED), 3.75, 0.0, 2.5, 1.4, 2.0, 4, 2,
-        Exhaust.Balls(listOf(0f, 180f), center = true), 3.2, RocketModel("tier4rocket", 0.8f, -0.15f, 180f), hasEngine = true),
-    TIER_5(5, 2800, 2.2f, 11f, setOf(PadKind.ADVANCED), 0.75, 0.0, 2.5, 1.4, 2.0, 4, 2,
-        Exhaust.Balls(listOf(0f, 90f, 180f, 270f, -45f, 45f, 135f, 225f), center = true), 3.2,
-        RocketModel("tier5rocket", 0.8f, -0.15f, 180f), hasEngine = true),
-    TIER_6(6, 4500, 2.2f, 11f, setOf(PadKind.ADVANCED), 2.75, 0.0, 2.5, 1.4, 2.0, 4, 2,
-        Exhaust.Balls(listOf(0f, 90f, 180f, 270f), center = true), 3.2, RocketModel("tier6rocket", 0.8f, -0.2f, 180f), hasEngine = true);
+    CARGO(Int.MAX_VALUE, 2000, setOf(PadKind.STANDARD), 5.0, 1.0, 1.0, 1, 3,
+        "rocket_cargo", 0.9f, 3.8f, Vec3.ZERO, listOf(Nozzle(0.0, 0.03, 0.0, 0.235)), unmanned = true, preLaunchTicks = 20),
+    TIER_1(1, 1000, setOf(PadKind.STANDARD), 1.0, 1.0, 1.6, 1, 3,
+        "rocket_tier_1", 1.2f, 4.1875f, Vec3(0.0, 1.0, 0.0), listOf(Nozzle(0.0, 0.06, 0.0, 0.34))),
+    TIER_2(2, 1500, setOf(PadKind.STANDARD), 2.0, 1.2, 1.8, 1, 2,
+        "rocket_tier_2", 1.3f, 7.0625f, Vec3(0.0, 4.2, 0.0),
+        listOf(Nozzle(0.0, 0.0, 0.0, 0.3)) + ring(0.853, 0.0, 0.32, 4, 45.0)),
+    TIER_3(3, 1500, setOf(PadKind.STANDARD), 2.5, 1.4, 2.0, 1, 2,
+        "rocket_tier_3", 1.3f, 8f, Vec3(0.0, 5.3, 0.0), listOf(Nozzle(0.0, 0.3, 0.0, 0.5))),
+    TIER_4(4, 2200, setOf(PadKind.STANDARD, PadKind.ADVANCED), 2.5, 1.4, 2.0, 4, 2,
+        "rocket_tier_4", 2f, 9.55f, Vec3(0.0, 6.6, 0.0),
+        listOf(Nozzle(0.0, 0.0, 0.0, 0.36)) + ring(0.87, 0.0, 0.36, 4, 45.0), hasEngine = true),
+    TIER_5(5, 2800, setOf(PadKind.ADVANCED), 2.5, 1.4, 2.0, 4, 2,
+        "rocket_tier_5", 2.2f, 10.5f, Vec3(0.0, 4.7, -0.75),
+        listOf(Nozzle(1.2, 0.0, 0.6, 0.31), Nozzle(-1.2, 0.0, 0.6, 0.31), Nozzle(0.0, 0.38, -1.02, 0.215), Nozzle(0.27, 0.38, -0.6, 0.215),
+            Nozzle(-0.27, 0.38, -0.6, 0.215)), hasEngine = true),
+    TIER_6(6, 4500, setOf(PadKind.ADVANCED), 2.5, 1.4, 2.0, 4, 2,
+        "rocket_tier_6", 2.1f, 12.67f, Vec3(0.0, 8.2, 0.0),
+        listOf(Nozzle(0.0, 0.0, 0.0, 0.3)) + ring(0.68, 0.0, 0.3, 6, 0.0), hasEngine = true);
 
     val fuelCapacity get() =
         baseFuelCapacity * if (AdminConfig.SERVER_SPEC.isLoaded) AdminConfig.rocketFuelFactor.get() else AdminConfig.rocketFuelFactor.default

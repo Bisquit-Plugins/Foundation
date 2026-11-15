@@ -21,7 +21,10 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler
 class RocketItem(val tier: RocketTier, val cargoSlots: Int = 0, val prefueled: Boolean = false, properties: Properties) :
     Item(properties.stacksTo(1)) {
 
-    /** Places the rocket on the full pad that the clicked block belongs to, if that pad is free and of a kind this tier uses. */
+    /**
+     * Places the rocket on the full pad that the clicked block belongs to, its front toward the player, if that pad
+     * is free and of a kind this tier uses.
+     */
     override fun useOn(context: UseOnContext): InteractionResult {
         val level = context.level
         val (kind, center) = PadKind.padAt(level, context.clickedPos) ?: return InteractionResult.PASS
@@ -38,7 +41,7 @@ class RocketItem(val tier: RocketTier, val cargoSlots: Int = 0, val prefueled: B
         val rocket = create(level, context.itemInHand) ?: return InteractionResult.FAIL
         if (prefueled) rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), tier.fuelCapacity),
             IFluidHandler.FluidAction.EXECUTE)
-        rocket.moveTo(center.x + 0.5, center.y + 0.4 + tier.padOffset, center.z + 0.5, if (tier.tier in 3..6) 45f else 0f, 0f)
+        rocket.moveTo(center.x + 0.5, center.y + PadKind.TOP, center.z + 0.5, context.horizontalDirection.opposite.toYRot(), 0f)
         level.addFreshEntity(rocket)
         context.itemInHand.consume(1, context.player)
         return InteractionResult.SUCCESS

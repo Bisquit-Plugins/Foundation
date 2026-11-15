@@ -12,190 +12,24 @@ usage: tools/rover_model.py
 import json
 import math
 import os
-import random
-import struct
-import zlib
+
+from modelkit import ROOT, Model, add, clip, mix, mul, newell, ring, rot_x, rot_y, rot_z, shade
 
 D = 16
-ATLAS = 512
-ROOT = os.path.join(os.path.dirname(__file__), "..", "src/main/resources/assets/foundation")
 
 WHEEL_R, WHEEL_W, WHEEL_Y, WHEEL_X = 0.8, 0.62, 0.8, 2.0
 WHEEL_Z = (-2.4, 0.0, 2.4)
 DISH_AT = (-0.95, 5.0, -1.0)
 
 
-def add(a, b): return tuple(x + y for x, y in zip(a, b))
-def sub(a, b): return tuple(x - y for x, y in zip(a, b))
-def mul(a, s): return tuple(x * s for x in a)
-def dot(a, b): return sum(x * y for x, y in zip(a, b))
-def cross(a, b): return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
-def norm(a):
-    length = math.sqrt(dot(a, a)) or 1.0
-    return mul(a, 1 / length)
+m = Model("mars_rover", "tools/rover_model.py", material="rover")
+face, solid, box, placed_box, cylinder = m.face, m.solid, m.box, m.placed_box, m.cylinder
 
 
-def newell(points):
-    n = [0.0, 0.0, 0.0]
-    for i, p in enumerate(points):
-        q = points[(i + 1) % len(points)]
-        n[0] += (p[1] - q[1]) * (p[2] + q[2])
-        n[1] += (p[2] - q[2]) * (p[0] + q[0])
-        n[2] += (p[0] - q[0]) * (p[1] + q[1])
-    return norm(tuple(n))
-
-
-def centroid(points): return mul(tuple(map(sum, zip(*points))), 1 / len(points))
-
-
-def rot_x(p, a):
-    c, s = math.cos(a), math.sin(a)
-    return (p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c)
-
-
-def rot_y(p, a):
-    c, s = math.cos(a), math.sin(a)
-    return (p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c)
-
-
-def rot_z(p, a):
-    c, s = math.cos(a), math.sin(a)
-    return (p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2])
-
-
-class Surface:
-    """Polygons sharing one texture rectangle, mapped by planar projection or, for strips, by an explicit u."""
-
-    def __init__(self, group, material, polys, right=None, up=None, strip=None, normals=None):
-        self.group, self.material, self.polys = group, material, polys
-        self.normals = normals
-        self.strip = strip
-        if strip is None:
-            n = newell(polys[0])
-            if right is None:
-                up = norm((0, 0, -1) if abs(n[1]) > 0.9 else sub((0, 1, 0), mul(n, n[1])))
-                right = cross(up, n)
-            self.right, self.up, self.n = right, up, n
-            us = [dot(p, right) for poly in polys for p in poly]
-            ts = [dot(p, up) for poly in polys for p in poly]
-            self.u0, self.t1 = min(us), max(ts)
-            self.plane = dot(polys[0][0], n)
-            self.w = max(1, math.ceil((max(us) - self.u0) * D - 1e-6))
-            self.h = max(1, math.ceil((self.t1 - min(ts)) * D - 1e-6))
-        else:
-            length, width = strip
-            self.w, self.h = max(1, math.ceil(length * D - 1e-6)), max(1, math.ceil(width * D - 1e-6))
-
-    def texel(self, p, uv=None):
-        if self.strip is not None:
-            return uv[0] * self.w, uv[1] * self.h
-        return (dot(p, self.right) - self.u0) * D, (self.t1 - dot(p, self.up)) * D
-
-    def world(self, x, y):
-        if self.strip is not None:
-            return None
-        u, t = self.u0 + (x + 0.5) / D, self.t1 - (y + 0.5) / D
-        return add(add(mul(self.right, u), mul(self.up, t)), mul(self.n, self.plane))
-
-
-surfaces = []
-
-
-def face(group, material, points, center=None, **kw):
-    """One convex polygon; with a center inside the solid it is turned to face outward."""
-    if center is not None and dot(newell(points), sub(centroid(points), center)) < 0:
-        points = points[::-1]
-    surfaces.append(Surface(group, material, [points], **kw))
-
-
-def solid(group, sections, materials, caps=(None, None)):
-    """Loft between equal-length point rings: one face per edge, with optional end caps."""
-    center = centroid([p for ring in sections for p in ring])
-    for a, b in zip(sections, sections[1:]):
-        for i in range(len(a)):
-            j = (i + 1) % len(a)
-            material = materials[i] if isinstance(materials, (list, tuple)) else materials
-            if material:
-                face(group, material, [a[i], a[j], b[j], b[i]], center)
-    for ring, material in zip((sections[0], sections[-1]), caps):
-        if material:
-            face(group, material, list(ring), center)
-
-
-def box(group, lo, hi, material, sides=None):
-    """Axis-aligned box; `sides` maps "+x", "-y"... to materials that differ from `material`."""
-    sides = sides or {}
-    x0, y0, z0 = lo
-    x1, y1, z1 = hi
-    c = mul(add(lo, hi), 0.5)
-    quads = {
-        "+x": [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)],
-        "-x": [(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)],
-        "+y": [(x0, y1, z0), (x0, y1, z1), (x1, y1, z1), (x1, y1, z0)],
-        "-y": [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)],
-        "+z": [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)],
-        "-z": [(x0, y0, z0), (x0, y1, z0), (x1, y1, z0), (x1, y0, z0)],
-    }
-    for key, quad in quads.items():
-        material = sides.get(key, material)
-        if material:
-            face(group, material, quad, c)
-
-
-def placed_box(group, lo, hi, material, place, sides=None):
-    """A box built at the origin and moved by `place`, a function of a point."""
-    start = len(surfaces)
-    box(group, lo, hi, material, sides)
-    surfaces[start:] = [Surface(group, s.material, [[place(p) for p in s.polys[0]]]) for s in surfaces[start:]]
-
-
-def ring(center, radius, n, axis, phase=0.0):
-    """Points of a regular n-gon around `axis` ("x", "y" or "z"), counter-clockwise seen from +axis."""
-    points = []
-    for k in range(n):
-        a = phase + 2 * math.pi * k / n
-        c, s = math.cos(a) * radius, math.sin(a) * radius
-        offset = {"x": (0, c, s), "y": (s, 0, c), "z": (c, s, 0)}[axis]
-        points.append(add(center, offset))
-    return points
-
-
-def cylinder(group, center, radius, length, axis, n, side, caps, smooth=False):
-    """A cylinder along `axis` starting at `center`; the side is one strip around it."""
-    step = {"x": (length, 0, 0), "y": (0, length, 0), "z": (0, 0, length)}[axis]
-    a, b = ring(center, radius, n, axis), ring(add(center, step), radius, n, axis)
-    middle = add(center, mul(step, 0.5))
-    polys, uvs, normals = [], [], []
-    for k in range(n):
-        j = (k + 1) % n
-        quad = [a[k], a[j], b[j], b[k]]
-        if dot(newell(quad), sub(centroid(quad), middle)) < 0:
-            quad, order = quad[::-1], [(k + 1, 1), (k, 1), (k, 0), (k + 1, 0)]
-        else:
-            order = [(k, 0), (k + 1, 0), (k + 1, 1), (k, 1)]
-        polys.append(quad)
-        uvs.append([(i / n, t) for i, t in order])
-        normals.append([norm(sub(p, add(center, mul(norm(step), dot(sub(p, center), norm(step)))))) for p in quad])
-    surface = Surface(group, side, polys, strip=(2 * math.pi * radius, length), normals=normals if smooth else None)
-    surface.uvs = uvs
-    surfaces.append(surface)
-    for points, material in zip((a, b), caps):
-        if material:
-            face(group, material, list(points), middle)
-
-
-def clip(points, axis, value, keep_above):
-    """Sutherland-Hodgman clip of a convex polygon against one axis-aligned plane."""
-    out = []
-    inside = (lambda p: p[axis] >= value) if keep_above else (lambda p: p[axis] <= value)
-    for i, p in enumerate(points):
-        q = points[(i + 1) % len(points)]
-        if inside(p):
-            out.append(p)
-        if inside(p) != inside(q):
-            t = (value - p[axis]) / (q[axis] - p[axis])
-            out.append(add(p, mul(sub(q, p), t)))
-    return out
+def onward(side, material):
+    """Box sides from `side` on, in the order +x -x +y -y +z -z, all in `material`."""
+    order = ("+x", "-x", "+y", "-y", "+z", "-z")
+    return {key: material for key in order[order.index(side):]}
 
 
 def octagon(z, cy, hw, hh, chamfer):
@@ -221,19 +55,19 @@ solid("body", [cab_back, hull_back], "paint", caps=(None, "paint"))
 box("body", (-1.5, 1.75, -1.2), (1.5, 4.1, -1.1), "metal")
 box("body", (-0.42, 1.75, -1.75), (0.42, 2.12, -1.25), "dark")
 box("body", (-0.42, 2.12, -1.4), (0.42, 3.1, -1.25), "dark")
-box("body", (-1.0, 1.75, -3.25), (1.0, 2.45, -2.75), "dark", {"+y": "console"})
+box("body", (-1.0, 1.75, -3.25), (1.0, 2.45, -2.75), "dark", onward("+y", "console"))
 
 # Chassis, rocker beams and bumpers.
 box("body", (-1.15, 0.95, -3.0), (1.15, 1.75, 3.2), "dark")
 for sx in (-1, 1):
     box("body", (min(sx * 1.2, sx * 1.72), 1.6, -2.65), (max(sx * 1.2, sx * 1.72), 1.8, 2.65), "dark")
 box("body", (-1.3, 1.25, -3.85), (1.3, 1.85, -2.9), "dark", {"-z": "hazard"})
-box("body", (-1.35, 1.25, 3.1), (1.35, 1.8, 3.6), "dark", {"+z": "hazard"})
+box("body", (-1.35, 1.25, 3.1), (1.35, 1.8, 3.6), "dark", onward("+z", "hazard"))
 box("body", (-0.6, 1.25, 3.6), (0.6, 1.33, 3.95), "metal")
 
 # Doors, lockers and rear handrails.
-box("body", (-1.58, 1.95, -0.85), (-1.55, 3.7, 0.4), "paint", {"-x": "door"})
-box("body", (1.55, 1.92, 0.7), (1.68, 2.35, 2.6), "dark", {"+x": "vent"})
+box("body", (-1.58, 1.95, -0.85), (-1.55, 3.7, 0.4), "paint", onward("-x", "door"))
+box("body", (1.55, 1.92, 0.7), (1.68, 2.35, 2.6), "dark", onward("+x", "vent"))
 for sx in (-1, 1):
     box("body", (sx * 1.38 - 0.04, 2.0, 3.1), (sx * 1.38 + 0.04, 3.7, 3.2), "metal")
 
@@ -247,7 +81,7 @@ for z in (0.0, 2.3):
 for sx in (-1, 1):
     tilt = math.radians(12) * sx
     placed_box("body", (0.0 if sx > 0 else -1.45, 0, -0.5), (1.45 if sx > 0 else 0.0, 0.05, 2.85), "metal",
-               lambda p, tilt=tilt, sx=sx: add(rot_z(p, tilt), (sx * 0.06, 4.45, 0)), {"+y": "solar"})
+               lambda p, tilt=tilt, sx=sx: add(rot_z(p, tilt), (sx * 0.06, 4.45, 0)), onward("+y", "solar"))
 box("body", (DISH_AT[0] - 0.06, 4.15, DISH_AT[2] - 0.06), (DISH_AT[0] + 0.06, DISH_AT[1], DISH_AT[2] + 0.06), "metal")
 box("body", (0.95, 4.15, -1.95), (1.05, 5.1, -1.85), "metal")
 box("body", (0.8, 5.1, -2.08), (1.2, 5.36, -1.8), "dark")
@@ -281,8 +115,7 @@ dish_rings = [ring((0, 0.06, 0), 0.06, 12, "y"), ring((0, 0.24, 0), 0.5, 12, "y"
 solid("dish", [ring((0, 0.0, 0), 0.06, 12, "y"), ring((0, 0.2, 0), 0.5, 12, "y")], "metal", caps=("metal", None))
 dish_quads = [[a, b, c, d] for a, b, c, d in zip(
     dish_rings[0], dish_rings[0][1:] + dish_rings[0][:1], dish_rings[1][1:] + dish_rings[1][:1], dish_rings[1])]
-surfaces.append(Surface("dish", "dish", [q if newell(q)[1] > 0 else q[::-1] for q in dish_quads],
-                        right=(1, 0, 0), up=(0, 0, -1)))
+m.surface("dish", "dish", [q if newell(q)[1] > 0 else q[::-1] for q in dish_quads], right=(1, 0, 0), up=(0, 0, -1))
 solid("dish", [ring((0, 0.2, 0), 0.5, 12, "y"), ring((0, 0.24, 0), 0.5, 12, "y")], "metal")
 box("dish", (-0.035, 0.06, -0.035), (0.035, 0.42, 0.035), "dark")
 box("dish", (-0.06, 0.42, -0.06), (0.06, 0.5, 0.06), "dark")
@@ -306,43 +139,13 @@ for source, target, places in (
     ("fork", "item_wheels", [wheel_place(z, left) for z in WHEEL_Z for left in (False, True)]),
     ("dish", "item_dish", [dish_place]),
 ):
-    for s in [s for s in surfaces if s.group == source]:
-        for place in places:
-            copy = Surface(target, s.material, [[place(p) for p in poly] for poly in s.polys],
-                           strip=s.strip, normals=None)
-            if s.strip is not None:
-                copy.uvs = s.uvs
-            else:
-                copy.right, copy.up = norm(sub(place(s.right), place((0, 0, 0)))), norm(sub(place(s.up), place((0, 0, 0))))
-                copy.n = cross(copy.right, copy.up)
-                copy.u0 = min(dot(p, copy.right) for poly in copy.polys for p in poly)
-                copy.t1 = max(dot(p, copy.up) for poly in copy.polys for p in poly)
-                copy.plane = dot(copy.polys[0][0], copy.n)
-            copy.shared = s
-            surfaces.append(copy)
-
-
-# Packing: shelves of rectangles, tallest first; copies reuse their source's rectangle.
-PAD = 1
-x = y = shelf = 0
-for s in sorted([s for s in surfaces if not hasattr(s, "shared")], key=lambda s: -s.h):
-    if x + s.w + 2 * PAD > ATLAS:
-        x, y, shelf = 0, y + shelf, 0
-    s.rect = (x + PAD, y + PAD)
-    x += s.w + 2 * PAD
-    shelf = max(shelf, s.h + 2 * PAD)
-    assert y + shelf <= ATLAS, "atlas full"
-for s in surfaces:
-    if hasattr(s, "shared"):
-        s.rect = s.shared.rect
+    m.copy(source, target, places)
 
 
 # Painting.
 PAINT, ORANGE, DUST = (234, 233, 228), (231, 116, 36), (176, 106, 72)
 
 
-def mix(a, b, t): return tuple(int(round(x + (y - x) * t)) for x, y in zip(a, b))
-def shade(c, d): return tuple(max(0, min(255, int(x + d))) for x in c)
 
 
 def paint(s, x, y, rng):
@@ -501,73 +304,10 @@ MATERIALS = {
     "amber": emissive((255, 160, 36), (200, 110, 20)),
 }
 
-pixels = [[(0, 0, 0, 0)] * ATLAS for _ in range(ATLAS)]
-for i, s in enumerate(s for s in surfaces if not hasattr(s, "shared")):
-    rng = random.Random(i * 7919 + s.w * 31 + s.h)
-    painter = MATERIALS[s.material]
-    rx, ry = s.rect
-    for yy in range(-PAD, s.h + PAD):
-        for xx in range(-PAD, s.w + PAD):
-            c = painter(s, min(max(xx, 0), s.w - 1), min(max(yy, 0), s.h - 1), rng)
-            pixels[ry + yy][rx + xx] = c if len(c) == 4 else c + (255,)
-
-
-def write_png(path, rows):
-    raw = b"".join(b"\0" + bytes(v for px in row for v in px) for row in rows)
-    def chunk(kind, data):
-        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
-    with open(path, "wb") as f:
-        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", ATLAS, ATLAS, 8, 6, 0, 0, 0))
-                + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
-
-
-write_png(os.path.join(ROOT, "textures/model/mars_rover.png"), pixels)
-
-
-# OBJ: triangles and quads only, since the loader reads at most four corners per face.
-lines = ["# Generated by tools/rover_model.py", "mtllib mars_rover.mtl"]
-v_count = vt_count = vn_count = 0
-for group in dict.fromkeys(s.group for s in surfaces):
-    lines += [f"o {group}", "usemtl rover"]
-    for s in (s for s in surfaces if s.group == group):
-        rx, ry = s.rect
-        for k, poly in enumerate(s.polys):
-            if s.strip is not None:
-                uv = [s.texel(p, t) for p, t in zip(poly, s.uvs[k])]
-            else:
-                uv = [s.texel(p) for p in poly]
-            normals = s.normals[k] if s.normals else [newell(poly)] * len(poly)
-            base = (v_count, vt_count, vn_count)
-            for p, (tx, ty), n in zip(poly, uv, normals):
-                tx = min(max(tx, 0), s.w)
-                ty = min(max(ty, 0), s.h)
-                lines.append("v %.5f %.5f %.5f" % p)
-                lines.append("vt %.6f %.6f" % ((rx + tx) / ATLAS, 1 - (ry + ty) / ATLAS))
-                lines.append("vn %.4f %.4f %.4f" % n)
-            v_count, vt_count, vn_count = v_count + len(poly), vt_count + len(poly), vn_count + len(poly)
-            idx = list(range(len(poly)))
-            tris = [idx] if len(poly) <= 4 else [[0, i, i + 1] for i in range(1, len(poly) - 1)]
-            for t in tris:
-                lines.append("f " + " ".join(f"{base[0] + i + 1}/{base[1] + i + 1}/{base[2] + i + 1}" for i in t))
-
-with open(os.path.join(ROOT, "models/obj/mars_rover.obj"), "w") as f:
-    f.write("\n".join(lines) + "\n")
-with open(os.path.join(ROOT, "models/obj/mars_rover.mtl"), "w") as f:
-    f.write("newmtl rover\nKa 1.0 1.0 1.0\nKd 1.0 1.0 1.0\nd 1.0\nmap_Kd foundation:model/mars_rover\n")
-print(f"{len(surfaces)} surfaces, {v_count} vertices")
-
-
-def display(rotation, scale, offset=(0, 0, 0)):
-    """A display transform that turns the model by `rotation` (XYZ degrees), scales it and puts its center at
-    `offset` (in sixteenths), undoing the item renderer's half-block shift."""
-    points = [p for s in surfaces if s.group in ITEM_GROUPS for poly in s.polys for p in poly]
-    center = [(min(p[i] for p in points) + max(p[i] for p in points)) / 2 for i in range(3)]
-    p = sub(center, (0.5, 0.5, 0.5))
-    p = rot_z(p, math.radians(rotation[2]))
-    p = rot_y(p, math.radians(rotation[1]))
-    p = rot_x(p, math.radians(rotation[0]))
-    translation = [round(-v * scale * D + o, 3) for v, o in zip(p, offset)]
-    return {"rotation": list(rotation), "translation": translation, "scale": [scale] * 3}
+m.pack()
+m.paint(MATERIALS)
+m.write()
+print(f"{len(m.surfaces)} surfaces, {m.vertices} vertices")
 
 
 ITEM_GROUPS = ("body", "glass", "lights", "item_wheels", "item_dish")
@@ -580,13 +320,13 @@ item = {
     "textures": {"particle": "foundation:model/mars_rover"},
     "visibility": {group: False for group in ("wheel", "fork", "dish")},
     "display": {
-        "gui": display((30, 225, 0), 0.118),
-        "ground": display((0, 0, 0), 0.06, (0, 2, 0)),
-        "fixed": display((0, 90, 0), 0.11),
-        "firstperson_righthand": display((0, 45, 0), 0.04, (0, 2, 0)),
-        "firstperson_lefthand": display((0, 45, 0), 0.04, (0, 2, 0)),
-        "thirdperson_righthand": display((75, 45, 0), 0.06, (0, 2.5, 0)),
-        "thirdperson_lefthand": display((75, 45, 0), 0.06, (0, 2.5, 0)),
+        "gui": m.display(ITEM_GROUPS, (30, 225, 0), 0.118),
+        "ground": m.display(ITEM_GROUPS, (0, 0, 0), 0.06, (0, 2, 0)),
+        "fixed": m.display(ITEM_GROUPS, (0, 90, 0), 0.11),
+        "firstperson_righthand": m.display(ITEM_GROUPS, (0, 45, 0), 0.04, (0, 2, 0)),
+        "firstperson_lefthand": m.display(ITEM_GROUPS, (0, 45, 0), 0.04, (0, 2, 0)),
+        "thirdperson_righthand": m.display(ITEM_GROUPS, (75, 45, 0), 0.06, (0, 2.5, 0)),
+        "thirdperson_lefthand": m.display(ITEM_GROUPS, (75, 45, 0), 0.06, (0, 2.5, 0)),
     },
 }
 with open(os.path.join(ROOT, "models/item/mars_rover.json"), "w") as f:

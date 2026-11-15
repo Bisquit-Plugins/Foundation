@@ -72,6 +72,9 @@ enum class PadKind(val radius: Int, private val singleId: String, private val fu
     companion object {
         private val SHAPE: VoxelShape = Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0)
 
+        /** Height of a pad's surface above its block position, where a docked rocket stands. */
+        const val TOP = 3.0 / 16
+
         fun shape() = SHAPE
 
         /** The full pad at or around [pos], of whichever kind. */

@@ -107,6 +107,9 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         private set(value) = entityData.set(PHASE, value.ordinal.toByte())
     val launched get() = phase >= Phase.LAUNCHED
 
+    /** Whether the engines are lit: counting down, climbing or landing, with fuel left. */
+    val burning get() = fuel > 0 && (phase == Phase.IGNITED || phase == Phase.LAUNCHED || phase == Phase.LANDING)
+
     /** Fuel as a fraction of capacity, in whole percent. */
     val fuelPercent get() = fuel * 100 / tier.fuelCapacity
 
@@ -354,7 +357,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     private fun landingMotion(): Vec3 {
         val target = destination ?: return Vec3.ZERO
         if (fuel <= 0) return Vec3(0.0, deltaMovement.y - abs(sin(timeSinceLaunch / 1000.0)) / 20, 0.0)
-        val height = y - tier.padOffset - target.pad.y
+        val height = y - PadKind.TOP - target.pad.y
         return Vec3(((target.pad.x + 0.5 - x) / 100).coerceIn(-0.1, 0.1), max(-2.0, (height - 0.04) / -55.0) - if (tier.unmanned) 0.0 else 0.008,
             ((target.pad.z + 0.5 - z) / 100).coerceIn(-0.1, 0.1))
     }
@@ -368,10 +371,10 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
             return
         }
         burnFuel()
-        val height = y - tier.padOffset - target.pad.y
+        val height = y - PadKind.TOP - target.pad.y
         if (height in 1.0..4.0) pad?.dockedRocket?.takeIf { it !== this }?.onPadDestroyed()
-        if (height < 0.4 && pad != null && tier.accepts((pad.blockState.block as LandingPadFullBlock).kind)) {
-            moveTo(target.pad.x + 0.5, target.pad.y + 0.4 + tier.padOffset, target.pad.z + 0.5, yRot, 0f)
+        if (height < 0.2 && pad != null && tier.accepts((pad.blockState.block as LandingPadFullBlock).kind)) {
+            moveTo(target.pad.x + 0.5, target.pad.y + PadKind.TOP, target.pad.z + 0.5, yRot, 0f)
             deltaMovement = Vec3.ZERO
             phase = Phase.IDLE
             destination = null
@@ -435,8 +438,15 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
 
     override fun shouldRiderSit() = false
 
-    override fun getPassengerAttachmentPoint(passenger: Entity, dimensions: EntityDimensions, scale: Float) =
-        Vec3(0.0, tier.riderOffset + 0.25, 0.0)
+    /**
+     * A point of the tier's model as an offset from this rocket's position, turned by its yaw and pitch the way the
+     * renderer turns the model.
+     */
+    fun fromModel(point: Vec3): Vec3 = point.zRot(Math.toRadians(xRot.toDouble()).toFloat()).yRot(Math.toRadians(180.0 - yRot).toFloat())
+
+    /** The rider's feet stand on the tier's seat. */
+    override fun getPassengerAttachmentPoint(passenger: Entity, dimensions: EntityDimensions, scale: Float): Vec3 =
+        fromModel(tier.seat).add(passenger.getVehicleAttachmentPoint(this))
 
     /** The rider shakes along with an ignited rocket. */
     override fun positionRider(passenger: Entity, move: Entity.MoveFunction) {

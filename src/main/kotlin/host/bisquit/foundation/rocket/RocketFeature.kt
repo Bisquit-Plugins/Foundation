@@ -49,7 +49,6 @@ object RocketFeature : Feature {
 
     val launchFlame = particle("launch_flame")
     val launchFlameIdle = particle("launch_flame_idle")
-    val blueFlame = particle("blue_flame")
     val launchSmoke = particle("launch_smoke")
     val launchSmokeIdle = particle("launch_smoke_idle")
     val launchSmokeLarge = particle("launch_smoke_large")

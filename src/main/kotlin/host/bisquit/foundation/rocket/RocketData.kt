@@ -9,28 +9,13 @@ import net.minecraft.data.PackOutput
 import net.neoforged.neoforge.data.event.GatherDataEvent
 import java.util.concurrent.CompletableFuture
 
-/** Rocket models for the entity renderer, launch particle definitions and the crash damage type. */
+/** Launch particle definitions and the crash damage type. */
 object RocketData {
-    val tier3Light = Foundation.id("rocket/tier3_light")
-    fun modelId(model: RocketModel) = Foundation.id("rocket/${model.obj}")
-
     fun gather(event: GatherDataEvent) {
         val output = event.generator.packOutput
-        event.generator.addProvider(event.includeClient(), Provider("Rocket models and particles") { cache ->
-            val models = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models")
+        event.generator.addProvider(event.includeClient(), Provider("Rocket particles") { cache ->
             val particles = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "particles")
-            (RocketTier.entries.map { it.model }.distinct().map { it to modelId(it) } + (RocketTier.TIER_3.model to tier3Light)).map { (model, id) ->
-                DataProvider.saveStable(cache, JsonObject().apply {
-                    addProperty("loader", "neoforge:obj")
-                    addProperty("model", "foundation:models/obj/${model.obj}.obj")
-                    addProperty("flip_v", true)
-                    addProperty("automatic_culling", false)
-                    if (model == RocketTier.TIER_3.model) add("visibility", JsonObject().apply {
-                        addProperty("Cube", id == tier3Light)
-                        if (id == tier3Light) listOf("NoseCone", "Boosters", "Rocket").forEach { addProperty(it, false) }
-                    })
-                }, models.json(id))
-            } + RocketFeature.particleNames.map { name ->
+            RocketFeature.particleNames.map { name ->
                 val textures = JsonArray().apply { (0..7).forEach { add("minecraft:generic_$it") } }
                 DataProvider.saveStable(cache, JsonObject().apply { add("textures", textures) }, particles.json(Foundation.id(name)))
             }
