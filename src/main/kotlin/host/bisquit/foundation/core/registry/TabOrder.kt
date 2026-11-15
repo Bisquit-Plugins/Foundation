@@ -28,7 +28,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
 internal object TabOrder {
     private enum class Kind {
         TERRAIN, ORE, STORAGE_BLOCK, BUILDING, SLAB, STAIRS, WALL, GLASS, LIGHT, PLANT, SPECIAL_BLOCK, TREASURE_CHEST,
-        GENERATOR, ENERGY_STORAGE, CABLE, PROCESSING, OXYGEN, LOGISTICS, OTHER_MACHINE,
+        GENERATOR, ENERGY_STORAGE, CABLE, PROCESSING, OXYGEN, LAUNCH_PAD, LOGISTICS, OTHER_MACHINE,
         RAW, INGOT, PLATE, CIRCUIT, PART, CANISTER, BUCKET, CELL, BATTERY, FOOD, CANNED_FOOD, SCHEMATIC, KEY, OTHER_ITEM, SPAWN_EGG,
         TOOL, ARMOR, OXYGEN_GEAR, ROCKET, VEHICLE, PARACHUTE, OTHER_GEAR,
     }
@@ -40,7 +40,7 @@ internal object TabOrder {
         val parent = event.parentEntries
         val search = event.searchEntries
         val entries = parent.toList() + search.filterNot(parent::contains)
-        entries.sortedWith(compareBy({ kind(tab, it) }, { chestTier(it) })).forEach { stack ->
+        entries.sortedWith(compareBy({ kind(tab, it) }, { rank(it) })).forEach { stack ->
             val visibility = when {
                 stack !in search -> TabVisibility.PARENT_TAB_ONLY
                 stack !in parent -> TabVisibility.SEARCH_TAB_ONLY
@@ -51,7 +51,11 @@ internal object TabOrder {
         }
     }
 
-    private fun chestTier(stack: ItemStack) = ((stack.item as? BlockItem)?.block as? DungeonChestBlock)?.tier?.ordinal ?: 0
+    private val pads = listOf("landing_pad", "advanced_landing_pad", "buggy_fueling_pad")
+
+    /** Order inside a kind where declaration order is wrong: chests by dungeon tier, pads by [pads]. */
+    private fun rank(stack: ItemStack) = ((stack.item as? BlockItem)?.block as? DungeonChestBlock)?.tier?.ordinal
+        ?: pads.indexOf(BuiltInRegistries.ITEM.getKey(stack.item).path).coerceAtLeast(0)
 
     private fun String.has(vararg parts: String) = parts.any { it in this }
 
@@ -86,7 +90,8 @@ internal object TabOrder {
                 id.has("compressor", "furnace", "fabricator", "refinery", "liquefier", "synthesizer", "electrolyzer",
                     "recycler", "assembl", "extractor", "separator", "deconstructor", "workbench", "crafting_table",
                     "applicator", "modification_table") -> Kind.PROCESSING
-                id.has("loader", "fluid_tank", "landing_pad", "fueling_pad", "launch_controller", "parachest", "telepad") -> Kind.LOGISTICS
+                id in pads -> Kind.LAUNCH_PAD
+                id.has("loader", "fluid_tank", "launch_controller", "parachest", "telepad") -> Kind.LOGISTICS
                 else -> Kind.OTHER_MACHINE
             }
             Tab.ITEMS -> when {
