@@ -713,7 +713,6 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             val y = top + 35 + createOffset + 24 * min(i / 4, 2)
             val stack = items[(sinceSelection / 20f).toInt() % items.size]
             g.renderItem(stack, x, y)
-            g.renderItemDecorations(font, stack, x, y)
             if (mouseX in x..x + 16 && mouseY in y..y + 16) hovered = stack
             val enough = amountHeld(ingredient) >= ingredient.count()
             affordable = affordable && enough
