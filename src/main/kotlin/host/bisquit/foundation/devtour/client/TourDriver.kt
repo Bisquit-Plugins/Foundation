@@ -279,6 +279,7 @@ internal object TourDriver {
                 check(ModList.get().isLoaded("jei")) { "JEI is not loaded" }
                 when (args[0]) {
                     "list" -> log.info("tour: JEI categories {}", JeiTour.categories())
+                    "order" -> log.info("tour: JEI order {}", JeiTour.order())
                     "each" -> insert(JeiTour.categories().flatMap { listOf("jei $it", "wait 10", "mouse 0 0", "shot jei_${it.replace('/', '_')}",
                         "close", "wait 2") })
                     else -> check(JeiTour.show(args[0])) { "no JEI category ${args[0]}" }

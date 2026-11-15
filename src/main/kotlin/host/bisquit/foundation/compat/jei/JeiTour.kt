@@ -13,6 +13,9 @@ internal object JeiTour {
 
     fun categories() = types().map { it.uid.path }
 
+    fun order() = runtime?.ingredientFilter?.filteredItemStacks.orEmpty()
+        .map { net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it.item) }.filter { it.namespace == Foundation.ID }.map { it.path }
+
     fun show(path: String): Boolean {
         val type = types().find { it.uid.path == path } ?: return false
         checkNotNull(runtime).recipesGui.showTypes(listOf(type))
