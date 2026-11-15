@@ -3,6 +3,7 @@
   "loader": "neoforge:obj",
   "model": "foundation:models/obj/hydroponic_farm.obj",
   "flip_v": true,
+  "render_type": "minecraft:cutout",
   "visibility": {
     "ferma_1": false
   },

@@ -28,7 +28,7 @@ internal object TabOrder {
     private enum class Kind {
         TERRAIN, ORE, STORAGE_BLOCK, BUILDING, SLAB, STAIRS, WALL, GLASS, LIGHT, PLANT, SPECIAL_BLOCK,
         GENERATOR, ENERGY_STORAGE, CABLE, PROCESSING, OXYGEN, LOGISTICS, OTHER_MACHINE,
-        RAW, INGOT, PLATE, CIRCUIT, PART, CONTAINER, BATTERY, FOOD, CANNED_FOOD, SCHEMATIC, KEY, OTHER_ITEM, SPAWN_EGG,
+        RAW, INGOT, PLATE, CIRCUIT, PART, CANISTER, BUCKET, CELL, BATTERY, FOOD, CANNED_FOOD, SCHEMATIC, KEY, OTHER_ITEM, SPAWN_EGG,
         TOOL, ARMOR, OXYGEN_GEAR, ROCKET, VEHICLE, PARACHUTE, OTHER_GEAR,
     }
 
@@ -91,7 +91,9 @@ internal object TabOrder {
                 id.has("dungeon_key") -> Kind.KEY
                 id.has("battery") -> Kind.BATTERY
                 id.startsWith("module_") -> Kind.PART
-                item is BucketItem || id.has("canister", "bucket", "plasma_cell") -> Kind.CONTAINER
+                id.has("canister") -> Kind.CANISTER
+                item is BucketItem || id.has("bucket") -> Kind.BUCKET
+                id.has("plasma_cell") -> Kind.CELL
                 id.startsWith("canned_") || id.startsWith("dehydrated_") -> Kind.CANNED_FOOD
                 stack.has(DataComponents.FOOD) -> Kind.FOOD
                 id.has("ingot", "nugget") -> Kind.INGOT
