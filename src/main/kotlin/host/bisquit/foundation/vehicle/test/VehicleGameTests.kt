@@ -32,6 +32,8 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.level.BlockEvent
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import net.neoforged.neoforge.gametest.GameTestHolder
@@ -307,6 +309,46 @@ object VehicleGameTests {
             helper.assertTrue(vehicle.isAlive && !vehicle.isPushable, "Vehicles must ignore cactus and mob attacks and cannot be pushed")
             vehicle.discard()
             zombie.discard()
+        }
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun brakeStopsAMovingVehicle(helper: GameTestHelper) {
+        for (x in 1..14) for (z in 1..14) helper.setBlock(BlockPos(x, 1, z), Blocks.STONE)
+        val rover = requireNotNull(VehicleFeature.rover.get().create(helper.level))
+        rover.moveTo(helper.absoluteVec(Vec3(7.5, 2.0, 7.5)))
+        rover.fuelTank.fill(fuel(1000), FluidAction.EXECUTE)
+        helper.level.addFreshEntity(rover)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.startRiding(rover, true)
+        rover.setInput(VehicleInput(forward = true))
+        repeat(20) { rover.tick() }
+        helper.assertTrue(rover.speed > 0.1, "Holding forward must get the rover moving")
+        rover.setInput(VehicleInput(brake = true))
+        repeat(30) { rover.tick() }
+        helper.assertTrue(rover.speed == 0.0, "Holding the brake must bring the rover to a stop, speed is ${rover.speed}")
+        player.stopRiding()
+        rover.discard()
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun roverRidersCannotBreakBlocksButBuggyRidersCan(helper: GameTestHelper) {
+        for ((type, breaks) in listOf(VehicleFeature.rover.get() to false, VehicleFeature.buggy.get() to true)) {
+            val pos = BlockPos(7, 1, 7)
+            helper.setBlock(pos, Blocks.STONE)
+            val vehicle = helper.spawn(type, BlockPos(2, 1, 2))
+            val player = helper.makeMockPlayer(GameType.SURVIVAL)
+            helper.assertTrue(player.startRiding(vehicle, true), "Player must mount the vehicle")
+            val event = BlockEvent.BreakEvent(helper.level, helper.absolutePos(pos), helper.getBlockState(pos), player)
+            helper.assertTrue(NeoForge.EVENT_BUS.post(event).isCanceled != breaks,
+                "Riding a ${type.description.string} must ${if (breaks) "allow" else "block"} breaking blocks")
+            player.stopRiding()
+            player.discard()
+            vehicle.discard()
         }
         helper.succeed()
     }

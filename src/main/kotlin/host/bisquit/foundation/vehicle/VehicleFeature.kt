@@ -13,7 +13,10 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
+import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
+import net.neoforged.neoforge.event.level.BlockEvent
 import net.neoforged.neoforge.items.wrapper.InvWrapper
 import net.neoforged.neoforge.registries.DeferredRegister
 
@@ -51,6 +54,12 @@ object VehicleFeature : Feature {
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, pad.get()) { entity, _ -> entity.handler }
             event.registerEntity(Capabilities.ItemHandler.ENTITY, buggy.get()) { entity, _ -> InvWrapper(entity.cargo) }
             event.registerEntity(Capabilities.ItemHandler.ENTITY, rover.get()) { entity, _ -> InvWrapper(entity.cargo) }
+        }
+        NeoForge.EVENT_BUS.addListener { event: PlayerInteractEvent.LeftClickBlock ->
+            if (event.entity.vehicle is MarsRover) event.isCanceled = true
+        }
+        NeoForge.EVENT_BUS.addListener { event: BlockEvent.BreakEvent ->
+            if (event.player.vehicle is MarsRover) event.isCanceled = true
         }
         if (FMLEnvironment.dist.isClient) VehicleClient.register(modBus)
     }

@@ -14,13 +14,15 @@ internal data class VehicleInputPayload(val input: VehicleInput, val openInvento
         val TYPE = CustomPacketPayload.Type<VehicleInputPayload>(Foundation.id("vehicle_input"))
         val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, VehicleInputPayload> {
             override fun decode(buffer: RegistryFriendlyByteBuf) = VehicleInputPayload(
-                VehicleInput(buffer.readBoolean(), buffer.readBoolean(), buffer.readBoolean(), buffer.readBoolean()), buffer.readBoolean(),
+                VehicleInput(buffer.readBoolean(), buffer.readBoolean(), buffer.readBoolean(), buffer.readBoolean(), buffer.readBoolean()),
+                buffer.readBoolean(),
             )
             override fun encode(buffer: RegistryFriendlyByteBuf, value: VehicleInputPayload) {
                 buffer.writeBoolean(value.input.forward)
                 buffer.writeBoolean(value.input.back)
                 buffer.writeBoolean(value.input.left)
                 buffer.writeBoolean(value.input.right)
+                buffer.writeBoolean(value.input.brake)
                 buffer.writeBoolean(value.openInventory)
             }
         }

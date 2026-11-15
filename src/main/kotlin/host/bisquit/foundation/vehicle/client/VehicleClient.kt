@@ -82,7 +82,9 @@ internal object VehicleClient {
             return
         }
         val options = client.options
-        val input = if (client.screen == null) VehicleInput(options.keyUp.isDown, options.keyDown.isDown, options.keyLeft.isDown, options.keyRight.isDown)
+        val input = if (client.screen == null) VehicleInput(
+            options.keyUp.isDown, options.keyDown.isDown, options.keyLeft.isDown, options.keyRight.isDown, options.keyJump.isDown,
+        )
             else VehicleInput()
         val openInventory = open && client.screen == null
         if (input == sentInput && !openInventory) return

@@ -46,7 +46,7 @@ enum class VehicleKind(val tankCapacity: Int, val maxSpeed: Float, val accelerat
     }
 }
 
-data class VehicleInput(val forward: Boolean = false, val back: Boolean = false, val left: Boolean = false, val right: Boolean = false)
+data class VehicleInput(val forward: Boolean = false, val back: Boolean = false, val left: Boolean = false, val right: Boolean = false, val brake: Boolean = false)
 
 abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, val kind: VehicleKind) : Entity(type, level) {
     var cargo = SimpleContainer(0)
@@ -132,7 +132,8 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         if (!onGround()) vertical -= 0.08 * gravityScale(level()) * 0.5
         if (isInWater && speed > 0.2) level().playSound(null, x, y, z, SoundEvents.GENERIC_BURN, SoundSource.NEUTRAL,
             0.5f, 2.6f + (random.nextFloat() - random.nextFloat()) * 0.8f)
-        speed *= 0.98
+        speed *= if (input.brake) 0.8 else 0.98
+        if (input.brake && abs(speed) < 0.01) speed = 0.0
         speed = speed.coerceAtMost(kind.maxSpeed.toDouble())
         if (horizontalCollision && shouldClimb) {
             speed *= 0.9
