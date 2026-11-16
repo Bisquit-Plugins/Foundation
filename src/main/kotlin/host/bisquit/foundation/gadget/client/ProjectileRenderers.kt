@@ -70,30 +70,35 @@ internal class GrappleRenderer(context: EntityRendererProvider.Context) : Entity
 
     private companion object {
         val TEXTURE = Foundation.id("textures/model/grapple.png")
+        /** Where the rope ties on: the far side of the ring at the tail, along the model's x axis. */
+        const val RING_X = 0.17f
     }
     override fun shouldRender(entity: Grapple, camera: Frustum, x: Double, y: Double, z: Double) = entity.shouldRender(x, y, z)
 
     override fun render(entity: Grapple, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
+        val turn = Axis.YP.rotationDegrees(Mth.lerp(partialTick, entity.yRotO, entity.yRot) - 90)
+            .mul(Axis.ZP.rotationDegrees(Mth.lerp(partialTick, entity.xRotO, entity.xRot) - 180))
+            .mul(Axis.XP.rotationDegrees(Mth.lerp(partialTick, entity.previousRoll, entity.roll)))
         entity.shooter?.let { player ->
-            val delta = player.getRopeHoldPosition(partialTick).subtract(entity.getPosition(partialTick).add(0.0, 0.25, 0.0))
+            val ring = turn.transform(Vector3f(RING_X, 0f, 0f))
+            val delta = player.getRopeHoldPosition(partialTick).subtract(entity.getPosition(partialTick))
+                .subtract(ring.x.toDouble(), ring.y.toDouble(), ring.z.toDouble())
             val consumer = buffers.getBuffer(RenderType.lineStrip())
             val transform = pose.last()
             for (segment in 0..16) {
                 val fraction = segment / 16f
                 val next = (segment + 1) / 16f
-                val x = delta.x.toFloat() * fraction
-                val y = delta.y.toFloat() * (fraction * fraction + fraction) * 0.5f + 0.25f
-                val z = delta.z.toFloat() * fraction
-                val normal = Vector3f(delta.x.toFloat() / 16, delta.y.toFloat() * (next * next + next) * 0.5f + 0.25f - y,
+                val x = ring.x + delta.x.toFloat() * fraction
+                val y = ring.y + delta.y.toFloat() * (fraction * fraction + fraction) * 0.5f
+                val z = ring.z + delta.z.toFloat() * fraction
+                val normal = Vector3f(delta.x.toFloat() / 16, delta.y.toFloat() * ((next * next + next) - (fraction * fraction + fraction)) * 0.5f,
                     delta.z.toFloat() / 16).normalize()
                 consumer.addVertex(transform, x, y, z).setColor(203, 203, 192, 255)
                     .setNormal(transform, normal.x, normal.y, normal.z)
             }
         }
         pose.pushPose()
-        pose.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, entity.yRotO, entity.yRot) - 90))
-        pose.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTick, entity.xRotO, entity.xRot) - 180))
-        pose.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTick, entity.previousRoll, entity.roll)))
+        pose.mulPose(turn)
         val consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity)))
         for (quad in GrappleGeometry.quads()) {
             consumer.putBulkData(pose.last(), quad, 1f, 1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY)
