@@ -3,16 +3,7 @@
   "textures": {
     "layer0": "foundation:item/grapple"
   },
-  "display": {
-    "thirdperson_righthand": {
-      "rotation": [0, 0, 180],
-      "translation": [0, 3, 1],
-      "scale": [0.55, 0.55, 0.55]
-    },
-    "firstperson_righthand": {
-      "rotation": [0, -90, 205],
-      "translation": [1.13, 3.2, 1.13],
-      "scale": [0.68, 0.68, 0.68]
-    }
-  }
+  "overrides": [
+    {"predicate": {"foundation:aiming": 1}, "model": "foundation:item/grapple_aiming"}
+  ]
 }

@@ -3,11 +3,14 @@ package host.bisquit.foundation.gadget.client
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.gadget.GadgetFeature
 import host.bisquit.foundation.gadget.Schematics
+import host.bisquit.foundation.content.asteroids.AsteroidContent
 import net.minecraft.client.Minecraft
+import net.minecraft.client.renderer.item.ItemProperties
 import net.minecraft.client.model.geom.ModelLayerLocation
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.ModelEvent
@@ -29,6 +32,13 @@ internal object GadgetClient {
             event.registerEntityRenderer(GadgetFeature.meteorChunk.get(), ::MeteorChunkRenderer)
             event.registerEntityRenderer(GadgetFeature.grapple.get(), ::GrappleRenderer)
             event.registerEntityRenderer(GadgetFeature.smallAsteroid.get(), ::SmallAsteroidRenderer)
+        }
+        bus.addListener { event: FMLClientSetupEvent ->
+            event.enqueueWork {
+                ItemProperties.register(AsteroidContent.GRAPPLE.get(), Foundation.id("aiming")) { stack, _, entity, _ ->
+                    if (entity != null && entity.isUsingItem && entity.useItem === stack) 1f else 0f
+                }
+            }
         }
         bus.addListener { _: ModelEvent.BakingCompleted -> GrappleGeometry.clear() }
         NeoForge.EVENT_BUS.addListener { _: ClientTickEvent.Post -> FlagTextures.prune(Minecraft.getInstance().level) }
