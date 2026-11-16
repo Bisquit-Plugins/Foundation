@@ -110,9 +110,9 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val GRAPPLE = item("grapple", Tab.GEAR) { GrappleItem(Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1)) }
     val ASTRO_MINER = item("astro_miner", Tab.GEAR) { AstroMinerItem(Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1)) }
     val TIER_3_ROCKET = item("tier_3_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_3, properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
-    val TIER_3_ROCKET_PREFUELED = item("tier_3_rocket_prefueled", Tab.GEAR) { RocketItem(RocketTier.TIER_3, prefueled = true,
-        properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
     val TIER_3_CARGO_ROCKET = item("tier_3_cargo_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_3, cargoOnly = true,
+        properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
+    val TIER_3_ROCKET_PREFUELED = item("tier_3_rocket_prefueled", Tab.GEAR) { RocketItem(RocketTier.TIER_3, prefueled = true,
         properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
     val METHANE_CANISTER = item("methane_canister", Tab.ITEMS) { CanisterItem(SpaceFluids.METHANE, Item.Properties().rarity(SpaceRarity.SPACE)) }
     val LIQUID_OXYGEN_CANISTER = item("liquid_oxygen_canister", Tab.ITEMS) { CanisterItem(SpaceFluids.LIQUID_OXYGEN,

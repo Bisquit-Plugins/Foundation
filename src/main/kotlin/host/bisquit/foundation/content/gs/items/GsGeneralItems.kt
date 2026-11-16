@@ -189,19 +189,19 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val GEO_SCANNER = item("geo_scanner") { GeologicalScannerItem() }
     val GAS_EXTRACTOR = item("gas_extractor") { GasExtractorItem() }
     val ROCKET_TIER_4 = item("rocket_tier_4", Tab.GEAR) { RocketItem(RocketTier.TIER_4, properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
-    val ROCKET_TIER_4_PREFUELED = item("rocket_tier_4_prefueled", Tab.GEAR) { RocketItem(RocketTier.TIER_4, prefueled = true,
-        properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
     val TIER_4_CARGO_ROCKET = item("tier_4_cargo_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_4, cargoOnly = true,
         properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
-    val ROCKET_TIER_5 = item("rocket_tier_5", Tab.GEAR) { RocketItem(RocketTier.TIER_5, properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
-    val ROCKET_TIER_5_PREFUELED = item("rocket_tier_5_prefueled", Tab.GEAR) { RocketItem(RocketTier.TIER_5, prefueled = true,
+    val ROCKET_TIER_4_PREFUELED = item("rocket_tier_4_prefueled", Tab.GEAR) { RocketItem(RocketTier.TIER_4, prefueled = true,
         properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
+    val ROCKET_TIER_5 = item("rocket_tier_5", Tab.GEAR) { RocketItem(RocketTier.TIER_5, properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
     val TIER_5_CARGO_ROCKET = item("tier_5_cargo_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_5, cargoOnly = true,
         properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
-    val ROCKET_TIER_6 = item("rocket_tier_6", Tab.GEAR) { RocketItem(RocketTier.TIER_6, properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
-    val ROCKET_TIER_6_PREFUELED = item("rocket_tier_6_prefueled", Tab.GEAR) { RocketItem(RocketTier.TIER_6, prefueled = true,
+    val ROCKET_TIER_5_PREFUELED = item("rocket_tier_5_prefueled", Tab.GEAR) { RocketItem(RocketTier.TIER_5, prefueled = true,
         properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
+    val ROCKET_TIER_6 = item("rocket_tier_6", Tab.GEAR) { RocketItem(RocketTier.TIER_6, properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
     val TIER_6_CARGO_ROCKET = item("tier_6_cargo_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_6, cargoOnly = true,
+        properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
+    val ROCKET_TIER_6_PREFUELED = item("rocket_tier_6_prefueled", Tab.GEAR) { RocketItem(RocketTier.TIER_6, prefueled = true,
         properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
     val COBALT_SWORD = item("cobalt_sword", Tab.GEAR) { SwordItem(cobaltTier, Item.Properties().attributes(SwordItem.createAttributes(cobaltTier, 3, -2.4f))) }
     val COBALT_AXE = item("cobalt_axe", Tab.GEAR) { AxeItem(cobaltTier, Item.Properties().attributes(AxeItem.createAttributes(cobaltTier, 2f, -3f))) }

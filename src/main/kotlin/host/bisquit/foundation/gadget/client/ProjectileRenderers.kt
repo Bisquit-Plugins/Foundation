@@ -69,7 +69,7 @@ internal class GrappleRenderer(context: EntityRendererProvider.Context) : Entity
     override fun getTextureLocation(entity: Grapple) = TEXTURE
 
     private companion object {
-        val TEXTURE = Foundation.id("textures/block/grapple.png")
+        val TEXTURE = Foundation.id("textures/model/grapple.png")
     }
     override fun shouldRender(entity: Grapple, camera: Frustum, x: Double, y: Double, z: Double) = entity.shouldRender(x, y, z)
 
