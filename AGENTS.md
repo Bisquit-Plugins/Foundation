@@ -4,9 +4,8 @@ A NeoForge 1.21.1 mod written in Kotlin that recreates three Forge 1.12.2 mods a
 (core and planets), GalaxySpace, and the AsmodeusCore library GalaxySpace depends on. Mod id
 `foundation`, package `host.bisquit.foundation`.
 
-The goal is the same content with almost the same looks and behavior, built the way a modern mod is
-built. Do not translate data structures or APIs one to one. Read the old code to learn what a thing
-is and does, then write the simplest 1.21.1 implementation of that.
+Do not translate data structures or APIs one to one. Read the old code to learn what a thing is and
+does, then write the simplest 1.21.1 implementation of that.
 
 ## Where things are
 
