@@ -103,12 +103,10 @@ internal class DishRenderer : BlockEntityRenderer<DishBlockEntity> {
         val elevation = (sin(ticks / 12f / 40f) + 1f) * 22.5f
         pose.pushPose()
         pose.translate(0.5, 1.0, 0.5)
-        pose.scale(1.6f, 1.25f, 1.6f)
         DishMeshes.draw("telesupport", pose, buffers, light, overlay)
-        pose.scale(1.25f, 1.6f, 1.25f)
-        pose.translate(0.0, 2.88 * 0.15 / 1.6, 0.0)
-        pose.scale(0.85f, 0.85f, 0.85f)
         pose.mulPose(Axis.YN.rotationDegrees(hour))
+        pose.translate(0.0, STAND_HEIGHT - FORK_BOTTOM * DISH_SCALE, 0.0)
+        pose.scale(DISH_SCALE, DISH_SCALE, DISH_SCALE)
         DishMeshes.draw("telefork", pose, buffers, light, overlay)
         pose.translate(0.0, 2.3, 0.0)
         pose.mulPose(Axis.XP.rotationDegrees(elevation))
@@ -116,8 +114,16 @@ internal class DishRenderer : BlockEntityRenderer<DishBlockEntity> {
         DishMeshes.draw("teledish", pose, buffers, light, overlay)
         pose.popPose()
     }
-    override fun getRenderBoundingBox(entity: DishBlockEntity) = AABB(entity.blockPos).inflate(3.0, 0.0, 3.0).expandTowards(0.0, 8.0, 0.0)
+    override fun getRenderBoundingBox(entity: DishBlockEntity) = AABB(entity.blockPos).inflate(3.0, 0.0, 3.0).expandTowards(0.0, 5.0, 0.0)
     override fun shouldRenderOffScreen(entity: DishBlockEntity) = true
+
+    private companion object {
+        /** Height of the telesupport pedestal above the base block, in blocks. */
+        const val STAND_HEIGHT = 0.875
+        /** Bottom of the telefork yoke in the dish's model units, where it rests on the pedestal. */
+        const val FORK_BOTTOM = 1.8f
+        const val DISH_SCALE = 1.35f
+    }
 }
 
 /** The dish OBJs have no material library. Their UVs refer directly to their individual model textures. */

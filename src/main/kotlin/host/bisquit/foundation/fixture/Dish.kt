@@ -48,8 +48,8 @@ class DishBlock(properties: Properties) : MachineBlock(properties, FixtureMachin
 }
 
 fun dishParts(pos: BlockPos) = buildList {
-    for (y in 1..8) {
-        val radius = when (y) { 1, 2, 3 -> 0; 4, 5 -> 1; 6, 7 -> 3; else -> 2 }
+    for (y in 1..5) {
+        val radius = when (y) { 1 -> 0; 2 -> 1; 3, 4 -> 3; else -> 2 }
         for (x in -radius..radius) for (z in -radius..radius) {
             if (radius >= 2 && abs(x) + abs(z) == radius * 2) continue
             add(PowerPart(pos.offset(x, y, z), MultiblockType.DISH_LARGE))

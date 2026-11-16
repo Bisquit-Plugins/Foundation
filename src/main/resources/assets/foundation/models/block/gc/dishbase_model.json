@@ -3,7 +3,7 @@
   "textures": {
     "particle": "foundation:block/dishbase",
     "down": "foundation:block/dishbase",
-    "up": "foundation:block/dishbase",
+    "up": "foundation:block/dishbase_top",
     "north": "foundation:block/dishbase",
     "east": "foundation:block/dishbase",
     "south": "foundation:block/dishbase",
