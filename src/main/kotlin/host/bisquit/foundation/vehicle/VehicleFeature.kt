@@ -41,7 +41,6 @@ object VehicleFeature : Feature {
 
     private fun menuType() = IMenuTypeExtension.create { id, inventory, buffer ->
         val vehicle = requireNotNull(inventory.player.level().getEntity(buffer.readVarInt()) as? GroundVehicle)
-        vehicle.variant = buffer.readVarInt()
         VehicleMenu(id, inventory, vehicle)
     }
 

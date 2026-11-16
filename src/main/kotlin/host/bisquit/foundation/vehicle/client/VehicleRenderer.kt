@@ -52,9 +52,9 @@ internal class VehicleRenderer<T : GroundVehicle>(context: EntityRendererProvide
         pose.mulPose(Axis.ZP.rotationDegrees(cos(ticks * 0.1).toFloat() * 50f))
         draw("RadarDish_Dish")
         pose.popPose()
-        if (entity.variant > 0) draw("CargoLeft")
-        if (entity.variant > 1) draw("CargoMid")
-        if (entity.variant > 2) draw("CargoRight")
+        draw("CargoLeft")
+        draw("CargoMid")
+        draw("CargoRight")
     }
 
     /** The groups come from tools/rover_model.py: front and rear wheels steer opposite ways, the dish keeps turning. */

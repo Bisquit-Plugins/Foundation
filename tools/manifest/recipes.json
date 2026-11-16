@@ -4131,58 +4131,58 @@
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
     "kind": "nasa_workbench",
+    "status": "skipped",
+    "result": "foundation:buggy",
+    "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "skipped",
+    "result": "foundation:buggy_18_cargo",
+    "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "skipped",
+    "result": "foundation:buggy_18_cargo",
+    "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "skipped",
+    "result": "foundation:buggy_18_cargo",
+    "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "skipped",
+    "result": "foundation:buggy_36_cargo",
+    "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "skipped",
+    "result": "foundation:buggy_36_cargo",
+    "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
+    "status": "skipped",
+    "result": "foundation:buggy_36_cargo",
+    "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
+  },
+  {
+    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
+    "kind": "nasa_workbench",
     "status": "converted",
     "file": "src/main/resources/data/foundation/recipe/nasa_workbench/moon_buggy/000.json",
     "result": "foundation:buggy"
-  },
-  {
-    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/moon_buggy/001.json",
-    "result": "foundation:buggy_18_cargo"
-  },
-  {
-    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/moon_buggy/002.json",
-    "result": "foundation:buggy_18_cargo"
-  },
-  {
-    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/moon_buggy/003.json",
-    "result": "foundation:buggy_18_cargo"
-  },
-  {
-    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/moon_buggy/004.json",
-    "result": "foundation:buggy_36_cargo"
-  },
-  {
-    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/moon_buggy/005.json",
-    "result": "foundation:buggy_36_cargo"
-  },
-  {
-    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/moon_buggy/006.json",
-    "result": "foundation:buggy_36_cargo"
-  },
-  {
-    "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/moon_buggy/007.json",
-    "result": "foundation:buggy_54_cargo"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",

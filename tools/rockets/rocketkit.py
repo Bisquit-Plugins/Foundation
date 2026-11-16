@@ -25,13 +25,13 @@ What makes the rockets one family, whatever their shape:
 - A black and white `checker` ring 0.3 high right above the engine section.
 - Engines are `nozzle` bells, windows `porthole`s, and a `beacon` sits on the very top.
 - Sixteen sides for the main hull, twelve for boosters and other secondary bodies, eight or fewer for thin parts.
-- The front (azimuth 0) carries the hatch (`door`) and, on a crewed rocket, a porthole at the rider's head.
+- The front (azimuth 0) carries the hatch (`door`) and, on a crewed rocket, a porthole at the pilot's head.
 - No logos, flags, names or lettering from the real world.
 
 Every crewed tier also has a cargo-only twin, written by the same script run with `--cargo` (`CARGO` is then true)
 into `<name>_cargo`. It keeps the tier's shape and paint and changes only what says "no crew": the ORANGE band under
 the nose becomes YELLOW and BLACK `hazard` stripes (write that band as `accent`), every `porthole` is plated over,
-glass is left out, and the `crate` placard sits where the rider's porthole was.
+glass is left out, and the `crate` placard sits where the pilot's porthole was.
 """
 import json
 import math
@@ -463,7 +463,7 @@ class Rocket(Model):
         return painted
 
     def finish(self, seat, hitbox):
-        """Packs, paints and writes the model and its item models. `seat` is where the rider's feet stand
+        """Packs, paints and writes the model and its item models. `seat` is where the pilot's feet stand
         (x, y, z), dropped on a cargo-only rocket, and `hitbox` the entity's (width, height)."""
         groups = {s.group for s in self.surfaces}
         assert not (self.cargo and "glass" in groups), "a cargo-only rocket has no windows"

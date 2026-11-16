@@ -12,8 +12,8 @@ import net.minecraft.world.item.ItemStack
 class VehicleMenu(id: Int, inventory: Inventory, val vehicle: GroundVehicle) : AbstractContainerMenu(
     if (vehicle.kind == VehicleKind.BUGGY) VehicleFeature.buggyMenu.get() else VehicleFeature.roverMenu.get(), id,
 ) {
-    val variant = vehicle.variant
-    private val cargoSlots = vehicle.cargo.containerSize
+    val cargoSlots = vehicle.cargo.containerSize
+    private val rows = cargoSlots / 9
     private val fuel = DataSlot.standalone()
     val fuelAmount get() = fuel.get()
     val capacity get() = vehicle.kind.tankCapacity
@@ -21,13 +21,13 @@ class VehicleMenu(id: Int, inventory: Inventory, val vehicle: GroundVehicle) : A
     init {
         addDataSlot(fuel)
         fuel.set(vehicle.fuelAmount)
-        for (row in 0 until variant * 2) for (column in 0..8) {
+        for (row in 0 until rows) for (column in 0..8) {
             addSlot(Slot(vehicle.cargo, column + row * 9, 8 + column * 18, 50 + row * 18))
         }
         for (row in 0..2) for (column in 0..8) {
-            addSlot(Slot(inventory, column + row * 9 + 9, 8 + column * 18, 49 + row * 18 + 14 + variant * 36))
+            addSlot(Slot(inventory, column + row * 9 + 9, 8 + column * 18, 49 + row * 18 + 14 + rows * 18))
         }
-        for (column in 0..8) addSlot(Slot(inventory, column, 8 + column * 18, 107 + 14 + variant * 36))
+        for (column in 0..8) addSlot(Slot(inventory, column, 8 + column * 18, 107 + 14 + rows * 18))
     }
 
     override fun broadcastChanges() {
@@ -56,7 +56,6 @@ class VehicleMenu(id: Int, inventory: Inventory, val vehicle: GroundVehicle) : A
             if (vehicle.firstPassenger !== player || !vehicle.isAlive) return
             player.openMenu(SimpleMenuProvider({ id, inventory, _ -> VehicleMenu(id, inventory, vehicle) }, vehicle.name)) {
                 it.writeVarInt(vehicle.id)
-                it.writeVarInt(vehicle.variant)
             }
         }
     }

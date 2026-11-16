@@ -40,7 +40,7 @@ enum class RocketTier(
     val model: String,
     val width: Float,
     val height: Float,
-    /** Where the rider's feet stand, in model space. */
+    /** Where the pilot's feet stand, in model space. */
     val seat: Vec3,
     val nozzles: List<Nozzle>,
     /** GalaxySpace rockets carry an engine and puff steam from their fuel engine while idle. */

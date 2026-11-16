@@ -136,7 +136,7 @@ object CraftingGameTests {
             "Missing or unexpected circuit recipes: ${CraftingRecipeIds.CIRCUIT_FABRICATING.toSet() - circuits}")
         helper.assertTrue(workbench == CraftingRecipeIds.NASA_WORKBENCH.toSet(),
             "Missing or unexpected workbench recipes: ${CraftingRecipeIds.NASA_WORKBENCH.toSet() - workbench}")
-        helper.assertTrue(circuits.size == 6 && workbench.size == 38, "All six circuit and 38 workbench recipes must load")
+        helper.assertTrue(circuits.size == 6 && workbench.size == 31, "All six circuit and 31 workbench recipes must load")
         manager.getAllRecipesFor(Workbenches.RECIPES.get()).forEach { holder ->
             val recipe = holder.value()
             val page = SchematicPages.find(recipe.page)

@@ -583,27 +583,6 @@
       "todo": []
     },
     {
-      "id": "buggy_18_cargo",
-      "source": "galacticraftcore:buggy",
-      "meta": 1,
-      "class": "ItemBuggy",
-      "todo": []
-    },
-    {
-      "id": "buggy_36_cargo",
-      "source": "galacticraftcore:buggy",
-      "meta": 2,
-      "class": "ItemBuggy",
-      "todo": []
-    },
-    {
-      "id": "buggy_54_cargo",
-      "source": "galacticraftcore:buggy",
-      "meta": 3,
-      "class": "ItemBuggy",
-      "todo": []
-    },
-    {
       "id": "flag",
       "source": "galacticraftcore:flag",
       "meta": 0,

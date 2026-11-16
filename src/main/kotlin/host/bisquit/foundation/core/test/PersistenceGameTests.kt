@@ -305,7 +305,6 @@ object PersistenceGameTests {
                 entity.timeInCurrentState = 111
             }
             is GroundVehicle -> {
-                entity.variant = 3
                 entity.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, 731), FluidAction.EXECUTE)
                 if (entity.cargo.containerSize > 0) entity.cargo.setItem(entity.cargo.containerSize - 1, ItemStack(Items.DIAMOND, 17))
             }

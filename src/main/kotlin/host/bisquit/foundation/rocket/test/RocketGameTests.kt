@@ -45,7 +45,7 @@ import kotlin.math.abs
 object RocketGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun steeringRejectsNonFiniteAndNonRiderInput(helper: GameTestHelper) {
+    fun steeringRejectsNonFiniteAndNonPilotInput(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
         val rocket = requireNotNull(RocketFeature.rocket.get().create(helper.level))
         rocket.load(ItemStack(item("rocket_tier_1")))
@@ -59,10 +59,10 @@ object RocketGameTests {
         }
         player.stopRiding()
         MachineGameTests.deliverPacket(player, SteerRocketPayload(30f, 10f))
-        helper.assertTrue((rocket.yRot to rocket.xRot) == before, "A non-rider must not steer")
+        helper.assertTrue((rocket.yRot to rocket.xRot) == before, "A non-pilot must not steer")
         player.startRiding(rocket, true)
         MachineGameTests.deliverPacket(player, SteerRocketPayload(30f, 10f))
-        helper.assertTrue(rocket.yRot == 30f && rocket.xRot == 10f, "Valid rider steering must still work")
+        helper.assertTrue(rocket.yRot == 30f && rocket.xRot == 10f, "Valid pilot steering must still work")
         player.stopRiding()
         rocket.discard()
         helper.succeed()
@@ -95,7 +95,7 @@ object RocketGameTests {
             helper.level.addFreshEntity(rocket)
             helper.assertTrue(rocket.tier.tier == tier && rocket.unmanned, "Tier $tier cargo rocket keeps its tier and flies uncrewed")
             helper.assertTrue(rocket.cargo.containerSize == 54, "Tier $tier cargo rocket holds 54 stacks")
-            helper.assertFalse(player.startRiding(rocket), "Tier $tier cargo rocket refuses a rider")
+            helper.assertFalse(player.startRiding(rocket), "Tier $tier cargo rocket refuses a pilot")
             rocket.requestCargoLaunch()
             helper.assertTrue(rocket.cargoLaunchStatus == 1, "Tier $tier cargo rocket takes the launch button")
             rocket.discard()

@@ -68,8 +68,8 @@ object RocketFeature : Feature {
         modBus.addListener(RocketNetwork::register)
         modBus.addListener(::registerCapabilities)
         modBus.addListener(RocketData::gather)
-        NeoForge.EVENT_BUS.addListener(::keepRiders)
-        NeoForge.EVENT_BUS.addListener(::protectRiders)
+        NeoForge.EVENT_BUS.addListener(::keepPilots)
+        NeoForge.EVENT_BUS.addListener(::protectPilots)
         if (FMLEnvironment.dist.isClient) RocketClient.register(modBus)
     }
 
@@ -83,12 +83,12 @@ object RocketFeature : Feature {
     }
 
     /** No stepping out of a rocket in flight. */
-    private fun keepRiders(event: EntityMountEvent) {
+    private fun keepPilots(event: EntityMountEvent) {
         val rocket = event.entityBeingMounted as? RocketEntity ?: return
         if (event.isDismounting && rocket.isAlive && rocket.launched && event.entityMounting.isShiftKeyDown) event.isCanceled = true
     }
 
-    private fun protectRiders(event: LivingIncomingDamageEvent) {
+    private fun protectPilots(event: LivingIncomingDamageEvent) {
         val rocket = event.entity.vehicle as? RocketEntity ?: return
         if (rocket.phase == RocketEntity.Phase.EXITED) event.isCanceled = true
     }

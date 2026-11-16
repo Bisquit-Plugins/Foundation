@@ -37,7 +37,7 @@ fun interface StationArrivals {
 
 /**
  * The journey, server side. A rocket leaving the atmosphere opens the celestial map for everyone aboard and keeps
- * them while they choose; the choice captures the rocket and [travel]s its rider to the body by [Arrivals].
+ * them while they choose; the choice captures the rocket and [travel]s its pilot to the body by [Arrivals].
  */
 object Journeys {
     var stations = StationArrivals.NONE

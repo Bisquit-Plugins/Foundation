@@ -15,8 +15,8 @@ import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
 
 /**
- * A rocket of [tier]. A crewed rocket carries its rider and nothing else; a [cargoOnly] rocket carries 54 stacks
- * and no rider, sent by a launch controller or its own launch button. [prefueled] rockets are creative items that
+ * A rocket of [tier]. A crewed rocket carries its pilot and nothing else; a [cargoOnly] rocket carries 54 stacks
+ * and no pilot, sent by a launch controller or its own launch button. [prefueled] rockets are creative items that
  * arrive with a full tank. Fuel, cargo and engine travel with the stack as components.
  */
 class RocketItem(val tier: RocketTier, val prefueled: Boolean = false, val cargoOnly: Boolean = false, properties: Properties) :

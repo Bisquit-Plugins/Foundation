@@ -57,7 +57,7 @@ import kotlin.math.sin
  * A rocket of any [RocketTier]. Its identity is the rocket item it was placed from ([item]); tier, cargo size
  * and the item it drops all follow from that.
  *
- * Placed on a pad it is [Phase.IDLE]. A rider's launch key ([ignite]) or controller starts its tier's countdown.
+ * Placed on a pad it is [Phase.IDLE]. A pilot's launch key ([ignite]) or controller starts its tier's countdown.
  * It launches, takes its pad unless the controller retains it, and climbs. Above the body's exit height it stops and posts
  * [RocketLeftAtmosphereEvent] once; whatever handles that event decides what happens next.
  */
@@ -99,7 +99,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
 
     val item: ItemStack get() = entityData.get(ITEM)
     val tier: RocketTier get() = (item.item as? RocketItem)?.tier ?: RocketTier.TIER_1
-    /** A cargo-only rocket: no rider, launched by its own button or a launch controller. */
+    /** A cargo-only rocket: no pilot, launched by its own button or a launch controller. */
     val unmanned get() = (item.item as? RocketItem)?.cargoOnly ?: false
     /** Ticks between ignition and lift-off; nobody aboard needs time to brace. */
     val preLaunchTicks get() = if (unmanned) 20 else 400
@@ -235,7 +235,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         }
     }
 
-    /** Living things in the flame catch fire; the rider sits above it. */
+    /** Living things in the flame catch fire; the pilot sits above it. */
     private fun scorchExhaust() {
         val flame = AABB(x - 1.5, y - 3.5, z - 1.5, x + 1.5, y + 0.5, z + 1.5)
         level().getEntitiesOfClass(LivingEntity::class.java, flame) { !it.fireImmune() && !hasPassenger(it) }.forEach { it.igniteForSeconds(3f) }
@@ -445,11 +445,11 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
      */
     fun fromModel(point: Vec3): Vec3 = point.zRot(Math.toRadians(xRot.toDouble()).toFloat()).yRot(Math.toRadians(180.0 - yRot).toFloat())
 
-    /** The rider's feet stand on the tier's seat. */
+    /** The pilot's feet stand on the tier's seat. */
     override fun getPassengerAttachmentPoint(passenger: Entity, dimensions: EntityDimensions, scale: Float): Vec3 =
         fromModel(tier.seat).add(passenger.getVehicleAttachmentPoint(this))
 
-    /** The rider shakes along with an ignited rocket. */
+    /** The pilot shakes along with an ignited rocket. */
     override fun positionRider(passenger: Entity, move: Entity.MoveFunction) {
         val seat = getPassengerRidingPosition(passenger).subtract(passenger.getVehicleAttachmentPoint(this))
         val shake = if (phase == Phase.IGNITED || phase == Phase.LAUNCHED) (random.nextInt(3) - 2) / (37.0 - 5 * max(tier.tier, 5)) else 0.0
@@ -466,7 +466,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         return Vec3.atBottomCenterOf(ground)
     }
 
-    /** The rider steers its own rocket, so server rotation updates must not undo the turn it just made. */
+    /** The pilot steers its own rocket, so server rotation updates must not undo the turn it just made. */
     override fun lerpTo(x: Double, y: Double, z: Double, yRot: Float, xRot: Float, steps: Int) {
         setPos(x, y, z)
         if (passengers.none { it is Player && it.isLocalPlayer }) setRot(yRot, xRot)

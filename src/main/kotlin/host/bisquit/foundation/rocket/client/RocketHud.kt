@@ -11,7 +11,7 @@ import kotlin.math.floor
 
 /**
  * Third-person rocket HUD, as 1.12's `OverlayRocket` and `OverlayLaunchCountdown`: the altitude bar of the body
- * being left with the rider's head climbing it, and the countdown in red until launch.
+ * being left with the pilot's head climbing it, and the countdown in red until launch.
  */
 internal object RocketHud {
     private val BARS = setOf("overworld", "moon", "mars", "venus")

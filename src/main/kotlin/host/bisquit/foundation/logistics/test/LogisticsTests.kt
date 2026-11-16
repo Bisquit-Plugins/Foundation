@@ -236,7 +236,7 @@ object LogisticsTests {
             fuel(rocket, 1)
         }
         helper.succeedWhen {
-            helper.assertTrue(rocket.phase == RocketEntity.Phase.IGNITED || rocket.launched, "An enabled instant controller ignites without a rider")
+            helper.assertTrue(rocket.phase == RocketEntity.Phase.IGNITED || rocket.launched, "An enabled instant controller ignites without a pilot")
         }
     }
 

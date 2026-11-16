@@ -20,7 +20,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import host.bisquit.foundation.fluid.SpaceFluids
 
 /** A placeable [kind] vehicle. [prefueled] vehicles are creative items that arrive with a full tank. */
-class VehicleItem(properties: Properties, val kind: VehicleKind, val variant: Int = 0, val prefueled: Boolean = false) : Item(properties) {
+class VehicleItem(properties: Properties, val kind: VehicleKind, val prefueled: Boolean = false) : Item(properties) {
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
         val stack = player.getItemInHand(hand)
         val eye = player.eyePosition
@@ -41,7 +41,6 @@ class VehicleItem(properties: Properties, val kind: VehicleKind, val variant: In
             VehicleKind.BUGGY -> VehicleFeature.buggy.get().create(level)
             VehicleKind.MARS_ROVER -> VehicleFeature.rover.get().create(level)
         } ?: return false
-        vehicle.variant = variant
         vehicle.setPos(pos.x + 0.5, pos.y + 1.0, pos.z + 0.5)
         if (!level.noCollision(vehicle, vehicle.boundingBox.deflate(0.1))) return false
         val fuel = if (prefueled) kind.tankCapacity
@@ -55,7 +54,7 @@ class VehicleItem(properties: Properties, val kind: VehicleKind, val variant: In
     }
 
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
-        if (variant != 0) tooltip += Component.translatable("vehicle.foundation.storage_space").append(": ${variant * 18}")
+        if (kind.cargoSlots > 0) tooltip += Component.translatable("vehicle.foundation.storage_space").append(": ${kind.cargoSlots}")
         if (prefueled) tooltip += Component.translatable("gui.foundation.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC)
         val data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag()
         if (data.contains("BuggyFuel")) tooltip += Component.translatable("vehicle.foundation.fuel")

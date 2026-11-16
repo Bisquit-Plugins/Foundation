@@ -214,10 +214,7 @@ object CoreItems : ContentModule("core_items") {
     val TIER_1_ROCKET = item("tier_1_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_1, properties = properties()) }
     val PREFUELED_TIER_1_ROCKET = item("prefueled_tier_1_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_1, prefueled = true, properties = properties()) }
     val TIER_1_CARGO_ROCKET = item("tier_1_cargo_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_1, cargoOnly = true, properties = properties()) }
-    val BUGGY = item("buggy", Tab.GEAR) { VehicleItem(properties().stacksTo(1), VehicleKind.BUGGY, 0) }
-    val BUGGY_18_CARGO = item("buggy_18_cargo", Tab.GEAR) { VehicleItem(properties().stacksTo(1), VehicleKind.BUGGY, 1) }
-    val BUGGY_36_CARGO = item("buggy_36_cargo", Tab.GEAR) { VehicleItem(properties().stacksTo(1), VehicleKind.BUGGY, 2) }
-    val BUGGY_54_CARGO = item("buggy_54_cargo", Tab.GEAR) { VehicleItem(properties().stacksTo(1), VehicleKind.BUGGY, 3) }
+    val BUGGY = item("buggy", Tab.GEAR) { VehicleItem(properties().stacksTo(1), VehicleKind.BUGGY) }
     val PARACHUTE = item("parachute", properties().stacksTo(1), Tab.GEAR)
     val BLACK_PARACHUTE = item("black_parachute", properties().stacksTo(1), Tab.GEAR)
     val LIGHT_BLUE_PARACHUTE = item("light_blue_parachute", properties().stacksTo(1), Tab.GEAR)

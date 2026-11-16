@@ -6,7 +6,6 @@ import host.bisquit.foundation.world.physics.gravityScale
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.sounds.SoundEvents
@@ -36,26 +35,16 @@ import kotlin.math.floor
 import kotlin.math.pow
 import kotlin.math.sin
 
-enum class VehicleKind(val tankCapacity: Int, val maxSpeed: Float, val acceleration: Float, val wheelDegreesPerBlock: Float) {
-    BUGGY(1000, 0.5f, 0.2f, 150f),
-    MARS_ROVER(3000, 0.8f, 0.4f, 71.6f);
-
-    fun itemId(variant: Int) = when (this) {
-        BUGGY -> if (variant == 0) "buggy" else "buggy_${variant * 18}_cargo"
-        MARS_ROVER -> "mars_rover"
-    }
+enum class VehicleKind(val itemId: String, val tankCapacity: Int, val cargoSlots: Int, val maxSpeed: Float, val acceleration: Float,
+    val wheelDegreesPerBlock: Float) {
+    BUGGY("buggy", 1000, 54, 0.5f, 0.2f, 150f),
+    MARS_ROVER("mars_rover", 3000, 0, 0.8f, 0.4f, 71.6f),
 }
 
 data class VehicleInput(val forward: Boolean = false, val back: Boolean = false, val left: Boolean = false, val right: Boolean = false, val brake: Boolean = false)
 
 abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, val kind: VehicleKind) : Entity(type, level) {
-    var cargo = SimpleContainer(0)
-        private set
-    var variant: Int
-        get() = entityData.get(VARIANT)
-        set(value) {
-            entityData.set(VARIANT, if (kind == VehicleKind.BUGGY) value.coerceIn(0, 3) else 0)
-        }
+    val cargo = SimpleContainer(kind.cargoSlots)
     val fuelTank = object : FluidTank(kind.tankCapacity, { isFuel(it) }) {
         override fun fill(resource: FluidStack, action: FluidAction): Int =
             if (isFuel(resource)) super.fill(FluidStack(SpaceFluids.FUEL.source.get(), resource.amount), action) else 0
@@ -85,7 +74,6 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
     }
 
     override fun defineSynchedData(builder: SynchedEntityData.Builder) {
-        builder.define(VARIANT, 0)
         builder.define(FUEL, 0)
         builder.define(STEERING, 0f)
         builder.define(DAMAGE, 0)
@@ -93,10 +81,6 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         builder.define(ROCK_DIRECTION, 1)
     }
 
-    override fun onSyncedDataUpdated(key: EntityDataAccessor<*>) {
-        super.onSyncedDataUpdated(key)
-        if (key == VARIANT) cargo = SimpleContainer(entityData.get(VARIANT) * 18)
-    }
 
     fun setInput(value: VehicleInput) { input = value }
 
@@ -236,20 +220,18 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         return true
     }
 
-    fun vehicleItem() = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(VehicleKind.BUGGY.itemId(variant)))).also { stack ->
+    fun vehicleItem() = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(VehicleKind.BUGGY.itemId))).also { stack ->
         CustomData.update(DataComponents.CUSTOM_DATA, stack) { it.putInt("BuggyFuel", fuelAmount) }
     }
 
-    override fun getPickResult() = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(VehicleKind.BUGGY.itemId(variant))))
+    override fun getPickResult() = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(VehicleKind.BUGGY.itemId)))
 
     override fun addAdditionalSaveData(tag: CompoundTag) {
-        tag.putInt("buggyType", variant)
         tag.put("fuelTank", fuelTank.writeToNBT(registryAccess(), CompoundTag()))
         ContainerHelper.saveAllItems(tag, cargo.items, registryAccess())
     }
 
     override fun readAdditionalSaveData(tag: CompoundTag) {
-        variant = tag.getInt("buggyType")
         cargo.clearContent()
         ContainerHelper.loadAllItems(tag, cargo.items, registryAccess())
         fuelTank.readFromNBT(registryAccess(), tag.getCompound("fuelTank"))
@@ -257,7 +239,6 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
     }
 
     companion object {
-        private val VARIANT = SynchedEntityData.defineId(GroundVehicle::class.java, EntityDataSerializers.INT)
         private val FUEL = SynchedEntityData.defineId(GroundVehicle::class.java, EntityDataSerializers.INT)
         private val STEERING = SynchedEntityData.defineId(GroundVehicle::class.java, EntityDataSerializers.FLOAT)
         private val DAMAGE = SynchedEntityData.defineId(GroundVehicle::class.java, EntityDataSerializers.INT)

@@ -103,13 +103,12 @@ object VehicleGameTests {
 
     @GameTest(template = "empty")
     @JvmStatic
-    fun buggyVariantsAndRoverPlaceFromTheirItems(helper: GameTestHelper) {
+    fun buggyAndRoverPlaceFromTheirItems(helper: GameTestHelper) {
         for (x in 0..3) for (y in 0..3) for (z in 0..3) helper.setBlock(BlockPos(x, y, z), Blocks.AIR)
         val support = helper.absolutePos(BlockPos(1, 0, 1))
         helper.setBlock(BlockPos(1, 0, 1), Blocks.STONE)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        val ids = listOf("buggy", "buggy_18_cargo", "buggy_36_cargo", "buggy_54_cargo", "mars_rover")
-        for ((index, id) in ids.withIndex()) {
+        for (id in listOf("buggy", "mars_rover")) {
             player.setPos(support.x + 0.5, support.y + 1.0, support.z + 0.5)
             player.xRot = 90f
             val item = BuiltInRegistries.ITEM.get(Foundation.id(id)) as VehicleItem
@@ -121,7 +120,7 @@ object VehicleGameTests {
             helper.assertTrue(placed.size == 1, "$id must place exactly one vehicle, found ${placed.size}")
             val entity = placed.single()
             helper.assertTrue(if (id == "mars_rover") entity is MarsRover else entity is Buggy, "$id must spawn the matching entity")
-            helper.assertTrue(entity.cargo.containerSize == if (index < 4) index * 18 else 0, "$id must have its legacy inventory size")
+            helper.assertTrue(entity.cargo.containerSize == if (id == "buggy") 54 else 0, "$id must have its inventory size")
             helper.assertTrue(entity.fuelAmount == 321 && stack.isEmpty, "Placement must restore fuel and consume the survival item")
             val menu = VehicleMenu(0, player.inventory, entity)
             helper.assertTrue(menu.slots.size == entity.cargo.containerSize + 36, "Menu must expose cargo and player inventory")
@@ -140,7 +139,7 @@ object VehicleGameTests {
         helper.setBlock(BlockPos(1, 0, 1), Blocks.STONE)
         val support = helper.absolutePos(BlockPos(1, 0, 1))
         for (kind in VehicleKind.entries) {
-            val item = BuiltInRegistries.ITEM.get(Foundation.id(kind.itemId(0))) as VehicleItem
+            val item = BuiltInRegistries.ITEM.get(Foundation.id(kind.itemId)) as VehicleItem
             val stack = ItemStack(item)
             helper.setBlock(BlockPos(1, 1, 1), Blocks.STONE)
             helper.assertTrue(!item.place(helper.level, player, stack, support) && stack.count == 1, "Solid space must reject placement")
@@ -237,37 +236,31 @@ object VehicleGameTests {
 
     @GameTest(template = "empty")
     @JvmStatic
-    fun savingAndBreakingKeepVariantFuelAndSeparateCargoDrops(helper: GameTestHelper) {
+    fun savingAndBreakingKeepFuelAndSeparateCargoDrops(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        for (variant in 0..3) {
-            val original = helper.spawn(VehicleFeature.buggy.get(), BlockPos(1, 1, 1))
-            original.variant = variant
-            original.fuelTank.fill(fuel(543), FluidAction.EXECUTE)
-            if (variant != 0) original.cargo.setItem(variant * 18 - 1, ItemStack(Items.DIAMOND, 7))
-            val saved = original.saveWithoutId(CompoundTag())
-            original.discard()
-            val buggy = helper.spawn(VehicleFeature.buggy.get(), BlockPos(1, 1, 1))
-            buggy.load(saved)
-            helper.assertTrue(buggy.variant == variant && buggy.cargo.containerSize == variant * 18 && buggy.fuelAmount == 543,
-                "Reload must keep variant, cargo capacity and fuel")
-            if (variant != 0) helper.assertTrue(buggy.cargo.getItem(variant * 18 - 1).count == 7 && buggy.cargo.getItem(0).isEmpty,
-                "Reload must preserve cargo slot positions")
-            val bounds = buggy.boundingBox.inflate(2.0)
-            buggy.hurt(helper.level.damageSources().playerAttack(player), 1f)
-            val drops = helper.level.getEntitiesOfClass(ItemEntity::class.java, bounds) { it.isAlive }
-            val item = drops.single { it.item.item === BuiltInRegistries.ITEM.get(Foundation.id(VehicleKind.BUGGY.itemId(variant))) }.item
-            helper.assertTrue(buggy.isRemoved && item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 543,
-                "Broken buggy item must keep its cargo variant and fuel")
-            helper.assertTrue(drops.filter { it.item.`is`(Items.DIAMOND) }.sumOf { it.item.count } == if (variant == 0) 0 else 7,
-                "Cargo must drop separately, once")
-            drops.forEach { it.discard() }
-        }
+        val original = helper.spawn(VehicleFeature.buggy.get(), BlockPos(1, 1, 1))
+        original.fuelTank.fill(fuel(543), FluidAction.EXECUTE)
+        original.cargo.setItem(53, ItemStack(Items.DIAMOND, 7))
+        val saved = original.saveWithoutId(CompoundTag())
+        original.discard()
+        val buggy = helper.spawn(VehicleFeature.buggy.get(), BlockPos(1, 1, 1))
+        buggy.load(saved)
+        helper.assertTrue(buggy.cargo.containerSize == 54 && buggy.fuelAmount == 543, "Reload must keep cargo capacity and fuel")
+        helper.assertTrue(buggy.cargo.getItem(53).count == 7 && buggy.cargo.getItem(0).isEmpty, "Reload must preserve cargo slot positions")
+        val buggyBounds = buggy.boundingBox.inflate(2.0)
+        buggy.hurt(helper.level.damageSources().playerAttack(player), 1f)
+        val drops = helper.level.getEntitiesOfClass(ItemEntity::class.java, buggyBounds) { it.isAlive }
+        val item = drops.single { it.item.item === BuiltInRegistries.ITEM.get(Foundation.id("buggy")) }.item
+        helper.assertTrue(buggy.isRemoved && item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 543,
+            "Broken buggy item must keep its fuel")
+        helper.assertTrue(drops.filter { it.item.`is`(Items.DIAMOND) }.sumOf { it.item.count } == 7, "Cargo must drop separately, once")
+        drops.forEach { it.discard() }
         val rover = helper.spawn(VehicleFeature.rover.get(), BlockPos(1, 1, 1))
         rover.fuelTank.fill(fuel(2345), FluidAction.EXECUTE)
-        val bounds = rover.boundingBox.inflate(2.0)
+        val roverBounds = rover.boundingBox.inflate(2.0)
         rover.hurt(helper.level.damageSources().playerAttack(player), 1f)
         val roverItem = helper.level.getEntitiesOfClass(ItemEntity::class.java,
-            bounds) { it.item.`is`(BuiltInRegistries.ITEM.get(Foundation.id("buggy"))) }.single().item
+            roverBounds) { it.item.`is`(BuiltInRegistries.ITEM.get(Foundation.id("buggy"))) }.single().item
         helper.assertTrue(roverItem.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 2345,
             "The legacy rover drops a buggy item carrying its remaining fuel")
         helper.succeed()

@@ -9,9 +9,9 @@ import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 
 internal class VehicleScreen(menu: VehicleMenu, inventory: Inventory, title: Component) : AbstractContainerScreen<VehicleMenu>(menu, inventory, title) {
-    private val texture = Foundation.id("textures/gui/buggy_${menu.variant * 18}.png")
+    private val texture = Foundation.id("textures/gui/buggy_${menu.cargoSlots}.png")
 
-    init { imageHeight = 145 + menu.variant * 36 }
+    init { imageHeight = 145 + menu.cargoSlots * 2 }
 
     override fun renderBg(graphics: GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {
         graphics.blit(texture, leftPos, topPos, 0, 0, 176, imageHeight)
@@ -22,7 +22,7 @@ internal class VehicleScreen(menu: VehicleMenu, inventory: Inventory, title: Com
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         val fuel = Component.translatable("vehicle.foundation.fuel")
         graphics.drawString(font, fuel, 8, 5, 4210752, false)
-        graphics.drawString(font, playerInventoryTitle, 8, if (menu.variant == 0) 50 else 39, 4210752, false)
+        graphics.drawString(font, playerInventoryTitle, 8, if (menu.cargoSlots == 0) 50 else 39, 4210752, false)
         graphics.drawString(font, fuel.copy().append(":"), 125, 18, 4210752, false)
         val percentage = menu.fuelAmount * 100 / menu.capacity
         val color = if (percentage > 80) ChatFormatting.GREEN else if (percentage > 40) ChatFormatting.GOLD else ChatFormatting.RED

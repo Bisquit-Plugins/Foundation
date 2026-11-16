@@ -95,8 +95,8 @@
     }
   },
   "visibility": {
-    "CargoLeft": false,
-    "CargoMid": false,
-    "CargoRight": false
+    "CargoLeft": true,
+    "CargoMid": true,
+    "CargoRight": true
   }
 }

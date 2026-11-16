@@ -819,7 +819,7 @@ class Audit:
             'gsmachine/GsMachines.kt': ['module_energy', 'module_expander', 'module_speed', 'module_stabiliser'],
             'content/gs/exo/Barnards.kt': ['barnarda_c_violet_reeds'],
             'miner/AstroMinerItem.kt': ['astro_miner'],
-            'world/travel/Vehicles.kt': ['buggy', 'buggy_18_cargo', 'buggy_36_cargo', 'buggy_54_cargo', 'mars_rover', 'mars_rover_prefueled'],
+            'world/travel/Vehicles.kt': ['buggy', 'mars_rover', 'mars_rover_prefueled'],
             'gsmachine/ModificationTable.kt': ['ion_engine', 'sublight_engine', 'oxygen_tank_epp_1'],
             'energy/BatteryItem.kt': ['battery', 'infinite_battery', 'advanced_battery', 'extra_battery', 'modern_battery', 'ultimate_battery'],
             'tool/AtomicBatteryItem.kt': ['atomic_battery'],

@@ -4,7 +4,7 @@
 One model gives a turnaround: front, right, back, from above and from below. The view from below draws the
 `burn` group (the engine running); the others leave it out. Several models give a lineup at one scale.
 A gray figure the size of a player stands beside each model, and `--seat` puts a magenta one inside it
-where the rider stands, which shows only through glass and holes.
+where the pilot stands, which shows only through glass and holes.
 
 usage: tools/model_preview.py <name> [<name> ...] [--out file.png] [--scale pixels per block]
            [--views front,right,back,left,above,below] [--seat x,y,z] [--hitbox width,height] [--hide group,...]
