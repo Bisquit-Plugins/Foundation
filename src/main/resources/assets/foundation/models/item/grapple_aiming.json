@@ -2,7 +2,7 @@
   "parent": "foundation:item/grapple",
   "display": {
     "firstperson_righthand": {
-      "rotation": [0, -90, -20],
+      "rotation": [0, -90, 70],
       "translation": [1.13, 3.2, 1.13],
       "scale": [0.68, 0.68, 0.68]
     }
