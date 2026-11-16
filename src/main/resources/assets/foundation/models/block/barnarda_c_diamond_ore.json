@@ -1,6 +1,6 @@
 {
-  "parent": "block/cube_all",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "foundation:block/barnardssystem/barnarda_c/diamond_ore"
+    "all": "foundation:block/ore/barnarda_c_diamond_ore"
   }
 }

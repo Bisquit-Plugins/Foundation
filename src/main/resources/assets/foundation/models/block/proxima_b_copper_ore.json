@@ -1,6 +1,6 @@
 {
-  "parent": "block/cube_all",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "foundation:block/proximasystem/proxima_b/copper_ore"
+    "all": "foundation:block/ore/proxima_b_copper_ore"
   }
 }

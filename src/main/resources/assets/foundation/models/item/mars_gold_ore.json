@@ -1,6 +1,3 @@
 {
-  "parent": "foundation:block/mars_gold_ore",
-  "textures": {
-    "all": "foundation:block/solarsystem/mars/mars_gold"
-  }
+  "parent": "foundation:block/mars_gold_ore"
 }

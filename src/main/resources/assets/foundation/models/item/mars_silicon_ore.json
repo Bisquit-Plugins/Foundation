@@ -1,6 +1,3 @@
 {
-  "parent": "foundation:block/mars_silicon_ore",
-  "textures": {
-    "all": "foundation:block/solarsystem/mars/mars_silicon"
-  }
+  "parent": "foundation:block/mars_silicon_ore"
 }

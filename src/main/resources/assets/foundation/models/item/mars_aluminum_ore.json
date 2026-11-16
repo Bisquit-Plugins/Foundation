@@ -1,6 +1,3 @@
 {
-  "parent": "foundation:block/mars_aluminum_ore",
-  "textures": {
-    "all": "foundation:block/solarsystem/mars/mars_aluminum"
-  }
+  "parent": "foundation:block/mars_aluminum_ore"
 }

@@ -1,6 +1,6 @@
 {
-  "parent": "block/cube_all",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "foundation:block/solarsystem/mars/mars_coal"
+    "all": "foundation:block/ore/mars_coal_ore"
   }
 }

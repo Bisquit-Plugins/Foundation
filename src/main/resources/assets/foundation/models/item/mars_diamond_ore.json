@@ -1,6 +1,3 @@
 {
-  "parent": "foundation:block/mars_diamond_ore",
-  "textures": {
-    "all": "foundation:block/solarsystem/mars/mars_diamond"
-  }
+  "parent": "foundation:block/mars_diamond_ore"
 }

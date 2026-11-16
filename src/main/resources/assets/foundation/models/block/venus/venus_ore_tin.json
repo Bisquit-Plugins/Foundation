@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "foundation:block/ore_tin_venus"
+    "all": "foundation:block/ore/venus_tin_ore"
   }
 }

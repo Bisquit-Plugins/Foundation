@@ -1,6 +1,3 @@
 {
-  "parent": "foundation:block/mercury_iron_ore",
-  "textures": {
-    "all": "foundation:block/solarsystem/mercury/mercury_iron_ore"
-  }
+  "parent": "foundation:block/mercury_iron_ore"
 }

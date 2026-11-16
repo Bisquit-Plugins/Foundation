@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "foundation:block/ore_iron_asteroids"
+    "all": "foundation:block/ore/asteroid_iron_ore"
   }
 }

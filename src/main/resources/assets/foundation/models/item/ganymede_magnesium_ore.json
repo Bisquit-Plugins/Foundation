@@ -1,6 +1,3 @@
 {
-  "parent": "foundation:block/ganymede_magnesium_ore",
-  "textures": {
-    "all": "foundation:block/solarsystem/ganymede/ganymede_magnesium_ore"
-  }
+  "parent": "foundation:block/ganymede_magnesium_ore"
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "foundation:block/ore_copper_moon"
+    "all": "foundation:block/ore/moon_copper_ore"
   }
 }

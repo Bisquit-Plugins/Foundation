@@ -1,6 +1,3 @@
 {
-  "parent": "foundation:block/mercury_nickel_ore",
-  "textures": {
-    "all": "foundation:block/solarsystem/mercury/mercury_nickel_ore"
-  }
+  "parent": "foundation:block/mercury_nickel_ore"
 }

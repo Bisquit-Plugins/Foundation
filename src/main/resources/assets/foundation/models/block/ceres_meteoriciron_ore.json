@@ -1,6 +1,6 @@
 {
-  "parent": "block/cube_all",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "foundation:block/solarsystem/ceres/ceres_meteoriciron_ore"
+    "all": "foundation:block/ore/ceres_meteoriciron_ore"
   }
 }

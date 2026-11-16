@@ -1,6 +1,3 @@
 {
-  "parent": "foundation:block/ceres_dolomite_ore",
-  "textures": {
-    "all": "foundation:block/solarsystem/ceres/ceres_dolomite_ore"
-  }
+  "parent": "foundation:block/ceres_dolomite_ore"
 }

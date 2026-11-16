@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "foundation:block/moonore_sapphire"
+    "all": "foundation:block/ore/moon_sapphire_ore"
   }
 }

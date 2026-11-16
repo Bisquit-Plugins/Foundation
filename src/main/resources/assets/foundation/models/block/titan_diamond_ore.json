@@ -1,6 +1,6 @@
 {
-  "parent": "block/cube_all",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "foundation:block/solarsystem/titan/titan_diamond_ore"
+    "all": "foundation:block/ore/titan_diamond_ore"
   }
 }

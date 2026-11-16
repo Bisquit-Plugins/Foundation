@@ -1,6 +1,6 @@
 {
-  "parent": "block/cube_all",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "foundation:block/solarsystem/mercury/mercury_iron_ore"
+    "all": "foundation:block/ore/mercury_iron_ore"
   }
 }

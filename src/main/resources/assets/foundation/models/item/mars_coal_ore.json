@@ -1,6 +1,3 @@
 {
-  "parent": "foundation:block/mars_coal_ore",
-  "textures": {
-    "all": "foundation:block/solarsystem/mars/mars_coal"
-  }
+  "parent": "foundation:block/mars_coal_ore"
 }

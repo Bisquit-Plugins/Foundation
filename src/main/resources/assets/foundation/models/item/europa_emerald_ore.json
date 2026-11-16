@@ -1,6 +1,3 @@
 {
-  "parent": "foundation:block/europa_emerald_ore",
-  "textures": {
-    "all": "foundation:block/solarsystem/europa/europa_emerald_ore"
-  }
+  "parent": "foundation:block/europa_emerald_ore"
 }

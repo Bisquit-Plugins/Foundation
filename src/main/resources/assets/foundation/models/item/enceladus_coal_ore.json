@@ -1,6 +1,3 @@
 {
-  "parent": "foundation:block/enceladus_coal_ore",
-  "textures": {
-    "all": "foundation:block/solarsystem/enceladus/enceladus_coal_ore"
-  }
+  "parent": "foundation:block/enceladus_coal_ore"
 }
