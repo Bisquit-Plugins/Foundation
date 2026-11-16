@@ -3,7 +3,6 @@
   "pools": [{
     "rolls": 1,
     "entries": [
-      {"type": "minecraft:item", "name": "foundation:cargo_rocket_schematic"},
       {"type": "minecraft:item", "name": "foundation:tier_3_rocket_schematic"},
       {"type": "minecraft:item", "name": "foundation:astro_miner_schematic"},
       {"type": "minecraft:item", "name": "foundation:schematic_box", "conditions": [{"condition": "foundation:advanced_rocket_craft"}]}

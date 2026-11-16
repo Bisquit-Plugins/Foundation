@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Deszowe nogawice",
   "item.foundation.desh_boots": "Deszowe buty",
   "item.foundation.tier_3_rocket_schematic": "Rakieta poziomu 3",
-  "item.foundation.cargo_rocket_schematic": "Automatyczna rakieta transportowa",
   "item.foundation.astro_miner_schematic": "Astro Kopacz",
   "item.foundation.tier_2_rocket": "Rakieta poziomu 2",
-  "item.foundation.tier_2_rocket_18_slots": "Rakieta poziomu 2",
-  "item.foundation.tier_2_rocket_36_slots": "Rakieta poziomu 2",
-  "item.foundation.tier_2_rocket_54_slots": "Rakieta poziomu 2",
-  "item.foundation.tier_2_rocket_prefueled": "Rakieta poziomu 2",
-  "item.foundation.cargo_rocket_18_slots": "Rakieta transportowa",
-  "item.foundation.cargo_rocket_36_slots": "Rakieta transportowa",
-  "item.foundation.cargo_rocket_54_slots": "Rakieta transportowa",
-  "item.foundation.cargo_rocket_prefueled": "Rakieta transportowa"
+  "item.foundation.tier_2_rocket_prefueled": "Rakieta poziomu 2"
 }

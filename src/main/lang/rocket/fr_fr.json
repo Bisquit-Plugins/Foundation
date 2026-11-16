@@ -14,7 +14,5 @@
   "gui.foundation.rocket.turn": "Tourner (droite-gauche)",
   "gui.foundation.rocket.up_down": "Tourner (haut-bas)",
   "key.foundation.rocket_inventory": "Ouvrir l'inventaire du vaisseau spatial",
-  "tooltip.foundation.rocket.storage_18": "Espace de stockage : 18",
-  "tooltip.foundation.rocket.storage_36": "Espace de stockage : 36",
   "tooltip.foundation.rocket.storage_54": "Espace de stockage : 56"
 }

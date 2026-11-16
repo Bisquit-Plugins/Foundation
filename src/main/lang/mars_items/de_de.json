@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Desh-Beinschutz",
   "item.foundation.desh_boots": "Desh-Stiefel",
   "item.foundation.tier_3_rocket_schematic": "Rakete (Stufe 3)",
-  "item.foundation.cargo_rocket_schematic": "Automatische Güterrakete",
   "item.foundation.astro_miner_schematic": "Astrominer",
   "item.foundation.tier_2_rocket": "Rakete (Stufe 2)",
-  "item.foundation.tier_2_rocket_18_slots": "Rakete (Stufe 2)",
-  "item.foundation.tier_2_rocket_36_slots": "Rakete (Stufe 2)",
-  "item.foundation.tier_2_rocket_54_slots": "Rakete (Stufe 2)",
-  "item.foundation.tier_2_rocket_prefueled": "Rakete (Stufe 2)",
-  "item.foundation.cargo_rocket_18_slots": "Güterrakete",
-  "item.foundation.cargo_rocket_36_slots": "Güterrakete",
-  "item.foundation.cargo_rocket_54_slots": "Güterrakete",
-  "item.foundation.cargo_rocket_prefueled": "Güterrakete"
+  "item.foundation.tier_2_rocket_prefueled": "Rakete (Stufe 2)"
 }

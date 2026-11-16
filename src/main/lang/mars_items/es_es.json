@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Grebas de desh",
   "item.foundation.desh_boots": "Botas de desh",
   "item.foundation.tier_3_rocket_schematic": "Cohete de Nivel 3",
-  "item.foundation.cargo_rocket_schematic": "Cohete de carga automático",
   "item.foundation.astro_miner_schematic": "AstroMinador",
   "item.foundation.tier_2_rocket": "Cohete de Nivel 2",
-  "item.foundation.tier_2_rocket_18_slots": "Cohete de Nivel 2",
-  "item.foundation.tier_2_rocket_36_slots": "Cohete de Nivel 2",
-  "item.foundation.tier_2_rocket_54_slots": "Cohete de Nivel 2",
-  "item.foundation.tier_2_rocket_prefueled": "Cohete de Nivel 2",
-  "item.foundation.cargo_rocket_18_slots": "Cohete de Carga",
-  "item.foundation.cargo_rocket_36_slots": "Cohete de Carga",
-  "item.foundation.cargo_rocket_54_slots": "Cohete de Carga",
-  "item.foundation.cargo_rocket_prefueled": "Cohete de Carga"
+  "item.foundation.tier_2_rocket_prefueled": "Cohete de Nivel 2"
 }

@@ -20,8 +20,8 @@ internal object AutomatedFlight {
         val destination = rocket.destination ?: return
         val source = rocket.level() as? ServerLevel ?: return
         val target = source.server.getLevel(destination.dimension)
-        if (target == null && !rocket.tier.unmanned) return
-        if (!rocket.tier.unmanned && target != null && target !== source &&
+        if (target == null && !rocket.unmanned) return
+        if (target != null && target !== source &&
             (target.dimension() == Level.OVERWORLD && AdminConfig.disableRocketsToOverworld.get() ||
                 target.dimension() != Level.OVERWORLD && target.celestialBody?.value()?.tier?.let { it <= rocket.tier.tier } != true)) return
         if (target != null && !target.hasChunkAt(destination.pad) &&
@@ -38,7 +38,7 @@ internal object AutomatedFlight {
         if (target == null || pad == null || block == null || !rocket.tier.accepts(block.kind) ||
             ControllerDirectory.of(target).address(destination.frequency)?.pad != destination.pad ||
             block.kind.area(destination.pad).any { !target.hasChunkAt(it) || it != destination.pad && !block.kind.isPart(target.getBlockState(it)) }) {
-            if (rocket.tier.unmanned) rocket.discard()
+            if (rocket.unmanned) rocket.discard()
             else replace(rocket, source, rocket.position()) { it.fallFromFailedDestination() }
             return
         }

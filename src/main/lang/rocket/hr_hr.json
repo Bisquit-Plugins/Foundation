@@ -13,7 +13,5 @@
   "gui.foundation.rocket.turn": "Skreni lijevo-desno",
   "gui.foundation.rocket.up_down": "Idi gore-dolje",
   "key.foundation.rocket_inventory": "Otvori Raketski Inventar",
-  "tooltip.foundation.rocket.storage_18": "Prostor: 18",
-  "tooltip.foundation.rocket.storage_36": "Prostor: 36",
   "tooltip.foundation.rocket.storage_54": "Prostor: 56"
 }

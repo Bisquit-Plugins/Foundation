@@ -38,7 +38,7 @@ class RocketMenu(id: Int, inventory: Inventory, val rocket: RocketEntity) : Abst
     }
 
     override fun clickMenuButton(player: Player, button: Int): Boolean {
-        if (button != 0 || !stillValid(player) || !rocket.tier.unmanned) return false
+        if (button != 0 || !stillValid(player) || !rocket.unmanned) return false
         rocket.requestCargoLaunch()
         return true
     }

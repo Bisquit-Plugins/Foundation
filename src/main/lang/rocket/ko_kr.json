@@ -13,7 +13,5 @@
   "gui.foundation.rocket.turn": "좌/우회전",
   "gui.foundation.rocket.up_down": "위/아래 회전",
   "key.foundation.rocket_inventory": "우주선 인벤토리 열기",
-  "tooltip.foundation.rocket.storage_18": "저장 용량: 18",
-  "tooltip.foundation.rocket.storage_36": "저장 용량: 36",
   "tooltip.foundation.rocket.storage_54": "저장 용량: 56"
 }

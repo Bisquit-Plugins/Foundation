@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Jambières en silicium",
   "item.foundation.desh_boots": "Bottes en silicium",
   "item.foundation.tier_3_rocket_schematic": "Fusée Niveau 3",
-  "item.foundation.cargo_rocket_schematic": "Cargaison automatique de fusée",
   "item.foundation.astro_miner_schematic": "Astro-mineur",
   "item.foundation.tier_2_rocket": "Fusée niveau 2",
-  "item.foundation.tier_2_rocket_18_slots": "Fusée niveau 2",
-  "item.foundation.tier_2_rocket_36_slots": "Fusée niveau 2",
-  "item.foundation.tier_2_rocket_54_slots": "Fusée niveau 2",
-  "item.foundation.tier_2_rocket_prefueled": "Fusée niveau 2",
-  "item.foundation.cargo_rocket_18_slots": "Cargaison de fusée",
-  "item.foundation.cargo_rocket_36_slots": "Cargaison de fusée",
-  "item.foundation.cargo_rocket_54_slots": "Cargaison de fusée",
-  "item.foundation.cargo_rocket_prefueled": "Cargaison de fusée"
+  "item.foundation.tier_2_rocket_prefueled": "Fusée niveau 2"
 }

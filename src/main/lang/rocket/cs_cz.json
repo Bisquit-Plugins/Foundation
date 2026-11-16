@@ -13,7 +13,5 @@
   "gui.foundation.rocket.turn": "Zatáčení vlevo-vpravo",
   "gui.foundation.rocket.up_down": "Zatáčení nahoru-dolu",
   "key.foundation.rocket_inventory": "Otevření inventáře",
-  "tooltip.foundation.rocket.storage_18": "Nákladní prostor: 18",
-  "tooltip.foundation.rocket.storage_36": "Nákladní prostor: 36",
   "tooltip.foundation.rocket.storage_54": "Nákladní prostor: 56"
 }

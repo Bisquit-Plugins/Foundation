@@ -17,7 +17,7 @@ close
 chat clear
 hud off
 server fill -19 201 -1 -17 201 1 foundation:landing_pad
-server summon foundation:rocket -17.5 201.1875 0.5 {Item:{id:"foundation:cargo_rocket_18_slots",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f]}
+server summon foundation:rocket -17.5 201.1875 0.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f]}
 server fill -13 201 -1 -11 201 1 foundation:landing_pad
 server summon foundation:rocket -11.5 201.1875 0.5 {Item:{id:"foundation:tier_1_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f]}
 server fill -7 201 -1 -5 201 1 foundation:landing_pad
@@ -210,7 +210,7 @@ server kill @e[type=foundation:rocket]
 server tp @s 1.5 203 -20.5 0 0
 fly
 wait 5
-server summon foundation:rocket -17.5 201.1875 0.5 {Item:{id:"foundation:cargo_rocket_18_slots",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:1,Countdown:50}
+server summon foundation:rocket -17.5 201.1875 0.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:1,Countdown:50}
 server tp @s -14.35 201.60 -6.50 24.2 3.8
 wait 25
 shot cargo_ignited
@@ -315,7 +315,7 @@ shot tier_6_climb
 server kill @e[type=foundation:rocket]
 server fill 19 201 -2 23 201 2 foundation:advanced_landing_pad
 wait 4
-server summon foundation:rocket -17.5 262 0.5 {Item:{id:"foundation:cargo_rocket_18_slots",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:-4947802324791L}}
+server summon foundation:rocket -17.5 262 0.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},Fuel:{Fluid:{id:"foundation:fuel",amount:1000}},Rotation:[180f,0f],Phase:4,Destination:{Frequency:0,Dimension:"minecraft:overworld",Pad:-4947802324791L}}
 server tp @s -8.50 203.00 -11.50 36.9 -61.3
 wait 50
 shot cargo_landing_high
@@ -348,7 +348,7 @@ server kill @e[type=foundation:rocket]
 hud on
 server tp @s 0.5 201 -6.5 0 0
 wait 10
-server item replace entity @s hotbar.0 with foundation:cargo_rocket_18_slots
+server item replace entity @s hotbar.0 with foundation:tier_1_cargo_rocket
 server item replace entity @s hotbar.1 with foundation:tier_1_rocket
 server item replace entity @s hotbar.2 with foundation:tier_2_rocket
 server item replace entity @s hotbar.3 with foundation:tier_3_rocket
@@ -361,10 +361,10 @@ shot hotbar 0 0 1000 1000
 select 0
 wait 8
 camera first
-shot hand_cargo_rocket_18_slots
+shot hand_tier_1_cargo_rocket
 camera front
 wait 3
-shot hand3p_cargo_rocket_18_slots
+shot hand3p_tier_1_cargo_rocket
 camera first
 select 1
 wait 8
@@ -415,7 +415,7 @@ wait 3
 shot hand3p_rocket_tier_6
 camera first
 server clear @s
-server summon item -4.5 201 -2 {Item:{id:"foundation:cargo_rocket_18_slots",count:1},NoGravity:1b,PickupDelay:32767}
+server summon item -4.5 201 -2 {Item:{id:"foundation:tier_1_cargo_rocket",count:1},NoGravity:1b,PickupDelay:32767}
 server summon item -3.0 201 -2 {Item:{id:"foundation:tier_1_rocket",count:1},NoGravity:1b,PickupDelay:32767}
 server summon item -1.5 201 -2 {Item:{id:"foundation:tier_2_rocket",count:1},NoGravity:1b,PickupDelay:32767}
 server summon item 0.0 201 -2 {Item:{id:"foundation:tier_3_rocket",count:1},NoGravity:1b,PickupDelay:32767}
@@ -423,7 +423,7 @@ server summon item 1.5 201 -2 {Item:{id:"foundation:rocket_tier_4",count:1},NoGr
 server summon item 3.0 201 -2 {Item:{id:"foundation:rocket_tier_5",count:1},NoGravity:1b,PickupDelay:32767}
 server summon item 4.5 201 -2 {Item:{id:"foundation:rocket_tier_6",count:1},NoGravity:1b,PickupDelay:32767}
 server fill -5 201 1 5 203 1 minecraft:stone
-server summon item_frame -4 202 0 {Facing:2,Item:{id:"foundation:cargo_rocket_18_slots",count:1}}
+server summon item_frame -4 202 0 {Facing:2,Item:{id:"foundation:tier_1_cargo_rocket",count:1}}
 server summon item_frame -3 202 0 {Facing:2,Item:{id:"foundation:tier_1_rocket",count:1}}
 server summon item_frame -2 202 0 {Facing:2,Item:{id:"foundation:tier_2_rocket",count:1}}
 server summon item_frame 0 202 0 {Facing:2,Item:{id:"foundation:tier_3_rocket",count:1}}

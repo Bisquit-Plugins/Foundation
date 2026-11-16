@@ -227,7 +227,7 @@ hull_layers = [
     *[stripe(a, 2 * math.pi * R3 / 8, STAGE3 + PX, AFT3, BLACK) for a in AXES],
     band(UNIT, ADAPTER, DARK),
     band(SERVICE, BAND, STEEL), brushed(SERVICE, BAND),
-    band(BAND, CAPSULE, ORANGE),
+    accent(BAND, CAPSULE),
 
     ribs(BASE, THRUST), ribs(INTERTANK, LOX), ribs(SKIRT1, STAGE1, 10), ribs(STAGE1 + PX, STAGE2),
     ribs(STAGE2 + PX, AFT2, 10), ribs(FWD2, TOP2, 10), ribs(TOP2 + PX, STAGE3, 9), ribs(STAGE3 + PX, AFT3, 10),
@@ -255,6 +255,7 @@ hull_layers = [
     numeral(4, 0, MARK, scale=3), numeral(4, 180, MARK, scale=3),
     emblem(90, MARK), emblem(270, MARK),
     door(0, AFT3 + 2 * PX, FWD3 - 2 * PX, 0.5),
+    *([crate(305, 113.5 * PX), crate(158, 113.5 * PX)] if CARGO else []),
 ]
 
 r.materials.update({

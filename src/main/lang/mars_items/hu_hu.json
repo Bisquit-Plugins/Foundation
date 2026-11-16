@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Desh Lábszárvédo",
   "item.foundation.desh_boots": "Desh Bakancs",
   "item.foundation.tier_3_rocket_schematic": "3-As Szintu Rakéta",
-  "item.foundation.cargo_rocket_schematic": "Távvezérlésu Teherrakéta",
   "item.foundation.astro_miner_schematic": "Astro Miner ##NEEDS TRANSLATE##",
   "item.foundation.tier_2_rocket": "Raketa Ranga 2",
-  "item.foundation.tier_2_rocket_18_slots": "Raketa Ranga 2",
-  "item.foundation.tier_2_rocket_36_slots": "Raketa Ranga 2",
-  "item.foundation.tier_2_rocket_54_slots": "Raketa Ranga 2",
-  "item.foundation.tier_2_rocket_prefueled": "Raketa Ranga 2",
-  "item.foundation.cargo_rocket_18_slots": "Raketa s Teretom",
-  "item.foundation.cargo_rocket_36_slots": "Raketa s Teretom",
-  "item.foundation.cargo_rocket_54_slots": "Raketa s Teretom",
-  "item.foundation.cargo_rocket_prefueled": "Raketa s Teretom"
+  "item.foundation.tier_2_rocket_prefueled": "Raketa Ranga 2"
 }

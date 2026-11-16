@@ -14,7 +14,5 @@
   "gui.foundation.rocket.turn": "Turn left-right ##NEEDS TRANSLATE##",
   "gui.foundation.rocket.up_down": "Turn up-down ##NEEDS TRANSLATE##",
   "key.foundation.rocket_inventory": "Open Spaceship Inventory",
-  "tooltip.foundation.rocket.storage_18": "Storage Space: 18 ##NEEDS TRANSLATE##",
-  "tooltip.foundation.rocket.storage_36": "Storage Space: 36 ##NEEDS TRANSLATE##",
   "tooltip.foundation.rocket.storage_54": "Storage Space: 56 ##NEEDS TRANSLATE##"
 }

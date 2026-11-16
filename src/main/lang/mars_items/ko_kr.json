@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "데쉬 각반",
   "item.foundation.desh_boots": "데쉬 부츠",
   "item.foundation.tier_3_rocket_schematic": "3티어 로켓",
-  "item.foundation.cargo_rocket_schematic": "자동 화물 로켓",
   "item.foundation.astro_miner_schematic": "천체 광업기계",
   "item.foundation.tier_2_rocket": "2티어 로켓",
-  "item.foundation.tier_2_rocket_18_slots": "2티어 로켓",
-  "item.foundation.tier_2_rocket_36_slots": "2티어 로켓",
-  "item.foundation.tier_2_rocket_54_slots": "2티어 로켓",
-  "item.foundation.tier_2_rocket_prefueled": "2티어 로켓",
-  "item.foundation.cargo_rocket_18_slots": "화물 로켓",
-  "item.foundation.cargo_rocket_36_slots": "화물 로켓",
-  "item.foundation.cargo_rocket_54_slots": "화물 로켓",
-  "item.foundation.cargo_rocket_prefueled": "화물 로켓"
+  "item.foundation.tier_2_rocket_prefueled": "2티어 로켓"
 }

@@ -27,6 +27,11 @@ What makes the rockets one family, whatever their shape:
 - Sixteen sides for the main hull, twelve for boosters and other secondary bodies, eight or fewer for thin parts.
 - The front (azimuth 0) carries the hatch (`door`) and, on a crewed rocket, a porthole at the rider's head.
 - No logos, flags, names or lettering from the real world.
+
+Every crewed tier also has a cargo-only twin, written by the same script run with `--cargo` (`CARGO` is then true)
+into `<name>_cargo`. It keeps the tier's shape and paint and changes only what says "no crew": the ORANGE band under
+the nose becomes YELLOW and BLACK `hazard` stripes (write that band as `accent`), every `porthole` is plated over,
+glass is left out, and the `crate` placard sits where the rider's porthole was.
 """
 import json
 import math
@@ -39,14 +44,15 @@ from modelkit import (ROOT, Model, add, azimuth_point, centroid, cross, dot, mix
 
 WHITE, ORANGE, DARK, METAL = (234, 233, 228), (231, 116, 36), (62, 64, 70), (168, 172, 178)
 BLACK, RED, STEEL, FOAM, SOOT = (34, 34, 36), (196, 48, 36), (186, 190, 196), (204, 108, 48), (50, 48, 48)
+YELLOW = (236, 178, 34)
+
+CARGO = "--cargo" in sys.argv
 
 ITEMS = {
-    "cargo": ["cargo_rocket_18_slots", "cargo_rocket_36_slots", "cargo_rocket_54_slots", "cargo_rocket_prefueled"],
-    1: ["tier_1_rocket", "tier_1_rocket_18_cargo", "tier_1_rocket_36_cargo", "tier_1_rocket_54_cargo", "prefueled_tier_1_rocket"],
-    2: ["tier_2_rocket", "tier_2_rocket_18_slots", "tier_2_rocket_36_slots", "tier_2_rocket_54_slots", "tier_2_rocket_prefueled"],
-    3: ["tier_3_rocket", "tier_3_rocket_cargo_18", "tier_3_rocket_cargo_36", "tier_3_rocket_cargo_54", "tier_3_rocket_prefueled"],
-    **{tier: [f"rocket_tier_{tier}", f"rocket_tier_{tier}_inventory_27", f"rocket_tier_{tier}_inventory_36",
-              f"rocket_tier_{tier}_inventory_54", f"rocket_tier_{tier}_prefueled"] for tier in (4, 5, 6)},
+    1: ["tier_1_rocket", "prefueled_tier_1_rocket"],
+    2: ["tier_2_rocket", "tier_2_rocket_prefueled"],
+    3: ["tier_3_rocket", "tier_3_rocket_prefueled"],
+    **{tier: [f"rocket_tier_{tier}", f"rocket_tier_{tier}_prefueled"] for tier in (4, 5, 6)},
 }
 
 GLYPHS = {
@@ -56,8 +62,22 @@ GLYPHS = {
     "4": ("...#.", "..##.", ".#.#.", "#..#.", "#####", "...#.", "...#."),
     "5": ("#####", "#....", "####.", "....#", "....#", "#...#", ".###."),
     "6": (".###.", "#....", "#....", "####.", "#...#", "#...#", ".###."),
-    "C": (".###.", "#...#", "#....", "#....", "#....", "#...#", ".###."),
 }
+
+
+CRATE = (
+    "bbbbbbbbbbb",
+    "byyyyyyyyyb",
+    "bybbbbbbbyb",
+    "bybb...bbyb",
+    "byb.b.b.byb",
+    "byb..b..byb",
+    "byb.b.b.byb",
+    "bybb...bbyb",
+    "bybbbbbbbyb",
+    "byyyyyyyyyb",
+    "bbbbbbbbbbb",
+)
 
 
 def _emblem():
@@ -171,8 +191,8 @@ def stamp(bitmap, azimuth, y, colors, scale=1):
 
 
 def numeral(tier, azimuth, y, color=DARK, scale=2):
-    """The tier's number (or C for cargo) as the family writes it."""
-    return stamp(GLYPHS["C" if tier == "cargo" else str(tier)], azimuth, y, {"#": color}, scale)
+    """The tier's number as the family writes it."""
+    return stamp(GLYPHS[str(tier)], azimuth, y, {"#": color}, scale)
 
 
 def emblem(azimuth, y, scale=1):
@@ -196,6 +216,27 @@ def door(azimuth, y0, y1, width, color=DARK):
             return ORANGE
         return None
     return layer
+
+
+def hazard(y0, y1, width=2):
+    """YELLOW and BLACK stripes slanting around the hull between two heights, `width` texels each."""
+    def layer(q, c):
+        if not y0 <= q.h < y1:
+            return None
+        d = q.s.density
+        return YELLOW if (math.floor(q.arc(0) * d) + math.floor(q.h * d)) // width % 2 else BLACK
+    return layer
+
+
+def accent(y0, y1):
+    """The family band under the nose: ORANGE, or `hazard` stripes on a cargo-only rocket."""
+    return hazard(y0, y1) if CARGO else band(y0, y1, ORANGE)
+
+
+def crate(azimuth, y, scale=1):
+    """The cargo-only placard: a WHITE crate drawn in BLACK on a YELLOW square, 11 texels a side at `scale` 1.
+    Being odd, it lands on whole texels only when its center is half a texel off the grid."""
+    return stamp(CRATE, azimuth, y, {"b": BLACK, "y": YELLOW, ".": WHITE}, scale)
 
 
 def beyond(radius, color):
@@ -267,6 +308,18 @@ def _grid(s, x, y, rng):
     return shade((104, 108, 116), rng.randint(-4, 4)) if x % 3 == 0 or y % 3 == 0 else (0, 0, 0, 0)
 
 
+def _plate(p, at, radius, distance, rng):
+    """A texel of the bolted cover over a plated porthole: a dark rim, four bolts and the sheet."""
+    if distance > radius + 0.05:
+        return shade(METAL, -34)
+    if distance > radius - 0.02:
+        return shade(METAL, -12 + rng.randint(-3, 3))
+    across, up = math.hypot(p[0] - at[0], p[2] - at[2]), p[1] - at[1]
+    if abs(distance - radius * 0.68) < 0.035 and min(across, abs(up)) < 0.035:
+        return shade(DARK, rng.randint(-4, 4))
+    return shade(mix(WHITE, METAL, 0.55), rng.randint(-4, 4))
+
+
 def _brushed(q, c):
     """Stainless sheet: columns of slightly different sheen."""
     return shade(c, (int(q.a * q.r * 0.9) * 37 % 9) - 4)
@@ -316,13 +369,15 @@ def hull_at(profile, y):
 
 
 class Rocket(Model):
-    """A rocket of `tier` (1 to 6 or "cargo") named `name`, the base name of its files."""
+    """A rocket of `tier` (1 to 6) named `name`, the base name of its files."""
 
     def __init__(self, name, tier, atlas=512):
-        super().__init__(name, f"tools/rockets/{name}.py", atlas)
+        self.cargo = CARGO
+        super().__init__(name + "_cargo" if self.cargo else name, f"tools/rockets/{name}.py", atlas)
         self.tier = tier
         self.materials = dict(FAMILY)
         self.holes = []
+        self.plates = []
         self.nozzles = []
 
     def body(self, profile, material="hull", n=16, center=(0.0, 0.0), caps=(None, None), group="body"):
@@ -355,8 +410,11 @@ class Rocket(Model):
 
     def porthole(self, azimuth, y, radius, profile, center=(0.0, 0.0)):
         """A round window through the hull section `profile` (as given to `body`): a hole with a metal rim and a
-        pane of glass behind it."""
+        pane of glass behind it, or on a cargo-only rocket a bolted cover plate in its place."""
         r, (nr, ny) = hull_at(profile, y)
+        if self.cargo:
+            self.plates.append((azimuth_point(azimuth, r, y, center), radius))
+            return
         out = sub(azimuth_point(azimuth, 1, 0), (0, 0, 0))
         normal = norm(add(mul(out, nr), (0, ny, 0)))
         at = azimuth_point(azimuth, r, y, center)
@@ -397,13 +455,18 @@ class Rocket(Model):
                         return (0, 0, 0, 0)
                     if distance < radius + 0.1:
                         return shade(METAL, -34 if distance > radius + 0.05 else rng.randint(-4, 4))
+                for at, radius in self.plates:
+                    distance = math.dist(p, at)
+                    if distance < radius + 0.1:
+                        return _plate(p, at, radius, distance, rng)
             return painter(s, x, y, rng)
         return painted
 
     def finish(self, seat, hitbox):
         """Packs, paints and writes the model and its item models. `seat` is where the rider's feet stand
-        (x, y, z; None for the cargo rocket) and `hitbox` the entity's (width, height)."""
+        (x, y, z), dropped on a cargo-only rocket, and `hitbox` the entity's (width, height)."""
         groups = {s.group for s in self.surfaces}
+        assert not (self.cargo and "glass" in groups), "a cargo-only rocket has no windows"
         assert {"body", "burn", "beacon"} <= groups <= {"body", "burn", "beacon", "glass", "lights"}, groups
         assert 1 <= len(self.nozzles) <= 7, "a rocket has one to seven exhaust flames"
         lo, hi = self.bounds(("body",))
@@ -433,7 +496,9 @@ class Rocket(Model):
                 "thirdperson_lefthand": self.display(shown, (0, 180, 0), 0.9 / length, (0, 4, 0)),
             },
         }
-        for name in ITEMS[self.tier]:
+        if self.cargo:
+            seat = None
+        for name in [f"tier_{self.tier}_cargo_rocket"] if self.cargo else ITEMS[self.tier]:
             with open(os.path.join(ROOT, f"models/item/{name}.json"), "w") as f:
                 json.dump(item, f, indent=2)
                 f.write("\n")

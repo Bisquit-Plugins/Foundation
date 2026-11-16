@@ -75,7 +75,7 @@ def setup():
     commands += [
         f'fill {main+55} {y} {z+7} {main+57} {y} {z+9} foundation:landing_pad',
         f'fill {main+75} {y} {z+7} {main+77} {y} {z+9} foundation:landing_pad',
-        f'summon foundation:rocket {main+56.5} {y+0.35} {z+8.5} {{Tags:["persistence_rocket"],Item:{{id:"foundation:cargo_rocket_18_slots",count:1}},Fuel:{{Fluid:{{id:"foundation:fuel",amount:1371}}}},Items:[{item(2, "minecraft:diamond", 7)},{item(17, "minecraft:gold_ingot", 13)}],Destination:{{Frequency:2002,Dimension:"minecraft:overworld",Pad:{packed(main+76,y,z+8)}L}},RetainPad:1b}}',
+        f'summon foundation:rocket {main+56.5} {y+0.35} {z+8.5} {{Tags:["persistence_rocket"],Item:{{id:"foundation:tier_1_cargo_rocket",count:1}},Fuel:{{Fluid:{{id:"foundation:fuel",amount:1371}}}},Items:[{item(2, "minecraft:diamond", 7)},{item(17, "minecraft:gold_ingot", 13)}],Destination:{{Frequency:2002,Dimension:"minecraft:overworld",Pad:{packed(main+76,y,z+8)}L}},RetainPad:1b}}',
         f'setblock {main+54} {y} {z+8} foundation:cargo_loader',
         f'data merge block {main+54} {y} {z+8} {{Energy:10000,{machine_items(15, item(0, "foundation:infinite_battery"), item(1, "minecraft:iron_ingot", 64))}}}',
     ]

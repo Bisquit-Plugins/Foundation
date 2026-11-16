@@ -14,6 +14,7 @@ STAGE_R, FAIRING_R, NECK_R, BOOSTER_R = 0.565, 0.6366, 0.48, 0.398
 STAGE_BASE, BAND, STAGE_TOP, FAIRING_BASE, JOINT = 3.75, 4.125, 4.375, 4.5, 5.4375
 SHOULDER, NECK, NOSE, APEX, TIP = 6.125, 6.25, 6.5, 7.0625, 7.74
 SEAT, MARK, FIN_BASE = 4.2, 4.9375, 5.25
+CRATE_Y = (JOINT + SHOULDER) / 2
 CORE = [(0.25, 0.335), (0.4, 0.36), (0.6875, 0.36), (1.0, 0.36), (2.0, 0.455), (3.0625, 0.555), (3.125, 0.585),
         (3.25, 0.585), (3.4375, STAGE_R)]
 STAGE = [(STAGE_BASE, STAGE_R), (STAGE_TOP, STAGE_R)]
@@ -161,7 +162,7 @@ r.materials.update({
         ribs(STAGE_BASE + PX, BAND),
         band(STAGE_BASE, STAGE_BASE + PX, DARK), scorch(STAGE_BASE + PX, 4.0, strength=0.35),
         stamp(PORT, 62, 3.96875, {"m": shade(METAL, -20), "d": BLACK}), stamp(PORT, 242, 3.96875, {"m": shade(METAL, -20), "d": BLACK}),
-        band(BAND, STAGE_TOP, ORANGE), seam(BAND, depth=-40),
+        accent(BAND, STAGE_TOP), seam(BAND, depth=-40),
         seams=0, sectors=0, soot=0),
     "fairing": paint(
         shade(WHITE, 4),
@@ -171,8 +172,9 @@ r.materials.update({
         band(JOINT, SHOULDER, WHITE), seam(JOINT, depth=-40), rivets(JOINT - 1.5 * PX, JOINT + 1.5 * PX),
         split((90, 270), JOINT + PX, NOSE, -34), split((90, 270), NOSE, APEX, -20),
         stamp(DASHES, 164, 5.78, {"#": INK}), stamp(ARROW, 196, 5.6, {"#": RED}),
-        stamp(DASHES, 100, 5.78, {"#": INK}), stamp(DASHES, 260, 5.78, {"#": INK}),
-        stamp(ARROW, 80, 5.6, {"#": RED}), stamp(ARROW, 280, 5.6, {"#": RED}),
+        *((crate(90, CRATE_Y), crate(270, CRATE_Y)) if CARGO else
+          (stamp(DASHES, 100, 5.78, {"#": INK}), stamp(DASHES, 260, 5.78, {"#": INK}),
+           stamp(ARROW, 80, 5.6, {"#": RED}), stamp(ARROW, 280, 5.6, {"#": RED}))),
         hatch(0, JOINT, SHOULDER - PX, 0.5625, shade(WHITE, -70)),
         seam(SHOULDER, depth=-36), seam(NECK, depth=-30), band(NECK, NOSE, shade(WHITE, -8)),
         split((0, 45, 135, 180, 225, 315), NECK + PX, NOSE, -16), rivets(NECK + 1.5 * PX, NOSE - 1.5 * PX),

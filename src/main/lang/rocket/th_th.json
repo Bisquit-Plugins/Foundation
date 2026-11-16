@@ -13,7 +13,5 @@
   "gui.foundation.rocket.turn": "ไปทางซ้าย-ขวา",
   "gui.foundation.rocket.up_down": "ขึ้นข้างบน-ลงข้างล่าง",
   "key.foundation.rocket_inventory": "เปิดช่องเก็บของยานอวกาศ",
-  "tooltip.foundation.rocket.storage_18": "พื้นที่เก็บของ: 18",
-  "tooltip.foundation.rocket.storage_36": "พื้นที่เก็บของ: 36",
   "tooltip.foundation.rocket.storage_54": "พื้นที่เก็บของ: 56"
 }

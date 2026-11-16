@@ -857,27 +857,6 @@
       "todo": []
     },
     {
-      "id": "rocket_tier_4_inventory_27",
-      "source": "galaxyspace:rocket_tier_4",
-      "meta": 1,
-      "class": "ItemTier4Rocket",
-      "todo": []
-    },
-    {
-      "id": "rocket_tier_4_inventory_36",
-      "source": "galaxyspace:rocket_tier_4",
-      "meta": 2,
-      "class": "ItemTier4Rocket",
-      "todo": []
-    },
-    {
-      "id": "rocket_tier_4_inventory_54",
-      "source": "galaxyspace:rocket_tier_4",
-      "meta": 3,
-      "class": "ItemTier4Rocket",
-      "todo": []
-    },
-    {
       "id": "rocket_tier_4_prefueled",
       "source": "galaxyspace:rocket_tier_4",
       "meta": 4,
@@ -885,30 +864,16 @@
       "todo": []
     },
     {
+      "id": "tier_4_cargo_rocket",
+      "source": null,
+      "meta": 0,
+      "class": "RocketItem",
+      "todo": []
+    },
+    {
       "id": "rocket_tier_5",
       "source": "galaxyspace:rocket_tier_5",
       "meta": 0,
-      "class": "ItemTier5Rocket",
-      "todo": []
-    },
-    {
-      "id": "rocket_tier_5_inventory_27",
-      "source": "galaxyspace:rocket_tier_5",
-      "meta": 1,
-      "class": "ItemTier5Rocket",
-      "todo": []
-    },
-    {
-      "id": "rocket_tier_5_inventory_36",
-      "source": "galaxyspace:rocket_tier_5",
-      "meta": 2,
-      "class": "ItemTier5Rocket",
-      "todo": []
-    },
-    {
-      "id": "rocket_tier_5_inventory_54",
-      "source": "galaxyspace:rocket_tier_5",
-      "meta": 3,
       "class": "ItemTier5Rocket",
       "todo": []
     },
@@ -920,30 +885,16 @@
       "todo": []
     },
     {
+      "id": "tier_5_cargo_rocket",
+      "source": null,
+      "meta": 0,
+      "class": "RocketItem",
+      "todo": []
+    },
+    {
       "id": "rocket_tier_6",
       "source": "galaxyspace:rocket_tier_6",
       "meta": 0,
-      "class": "ItemTier6Rocket",
-      "todo": []
-    },
-    {
-      "id": "rocket_tier_6_inventory_27",
-      "source": "galaxyspace:rocket_tier_6",
-      "meta": 1,
-      "class": "ItemTier6Rocket",
-      "todo": []
-    },
-    {
-      "id": "rocket_tier_6_inventory_36",
-      "source": "galaxyspace:rocket_tier_6",
-      "meta": 2,
-      "class": "ItemTier6Rocket",
-      "todo": []
-    },
-    {
-      "id": "rocket_tier_6_inventory_54",
-      "source": "galaxyspace:rocket_tier_6",
-      "meta": 3,
       "class": "ItemTier6Rocket",
       "todo": []
     },
@@ -952,6 +903,13 @@
       "source": "galaxyspace:rocket_tier_6",
       "meta": 4,
       "class": "ItemTier6Rocket",
+      "todo": []
+    },
+    {
+      "id": "tier_6_cargo_rocket",
+      "source": null,
+      "meta": 0,
+      "class": "RocketItem",
       "todo": []
     },
     {

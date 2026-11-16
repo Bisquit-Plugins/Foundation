@@ -13,7 +13,5 @@
   "gui.foundation.rocket.turn": "Links-rechts bewegen",
   "gui.foundation.rocket.up_down": "Hoch-runter bewegen",
   "key.foundation.rocket_inventory": "Öffne Raumschiff-Inventar",
-  "tooltip.foundation.rocket.storage_18": "Lagerraum: 18",
-  "tooltip.foundation.rocket.storage_36": "Lagerraum: 36",
   "tooltip.foundation.rocket.storage_54": "Lagerraum: 56"
 }

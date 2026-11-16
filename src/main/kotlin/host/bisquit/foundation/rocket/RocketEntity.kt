@@ -99,6 +99,11 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
 
     val item: ItemStack get() = entityData.get(ITEM)
     val tier: RocketTier get() = (item.item as? RocketItem)?.tier ?: RocketTier.TIER_1
+    /** A cargo-only rocket: no rider, launched by its own button or a launch controller. */
+    val unmanned get() = (item.item as? RocketItem)?.cargoOnly ?: false
+    /** Ticks between ignition and lift-off; nobody aboard needs time to brace. */
+    val preLaunchTicks get() = if (unmanned) 20 else 400
+    val model get() = (item.item as? RocketItem)?.model ?: tier.model
     val engine: RocketEngine get() = item.getOrDefault(RocketFeature.engine.get(), RocketEngine.FUEL_ENGINE)
     val fuel: Int get() = entityData.get(FUEL)
     val countdown: Int get() = entityData.get(COUNTDOWN)
@@ -136,7 +141,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
             if (rocket.tier.hasEngine) set(RocketFeature.engine.get(), stack.getOrDefault(RocketFeature.engine.get(), RocketEngine.FUEL_ENGINE))
         })
         fitToItem()
-        entityData.set(COUNTDOWN, tier.preLaunchTicks)
+        entityData.set(COUNTDOWN, preLaunchTicks)
         val fuel = stack.get(RocketFeature.fuel.get()) ?: if (rocket.prefueled) tier.fuelCapacity else 0
         fuelTank.fluid = if (fuel > 0) FluidStack(SpaceFluids.FUEL.source.get(), fuel) else FluidStack.EMPTY
         syncFuel()
@@ -177,7 +182,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         if (cargoLaunchDelay > 0 && --cargoLaunchDelay == 0 && cargoLaunchStatus == 3 && phase == Phase.IDLE) phase = Phase.IGNITED
         when (phase) {
             Phase.IDLE -> {
-                entityData.set(COUNTDOWN, tier.preLaunchTicks)
+                entityData.set(COUNTDOWN, preLaunchTicks)
                 tickAutomation()
             }
             Phase.IGNITED -> {
@@ -209,10 +214,6 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         val yaw = Math.toRadians(yRot.toDouble())
         val drift = 50 * sin(Math.toRadians(xRot * 0.01))
         val vertical = if (fuel > 0) {
-            if (tier.unmanned) {
-                val weight = 1.0 + cargo.items.count { !it.isEmpty } * 0.1
-                return Vec3(-cos(yaw) * drift, min(timeSinceLaunch / 250.0, 1.0) * 5.0 / weight * cos(Math.toRadians(xRot.toDouble())), -sin(yaw) * drift)
-            }
             val speed = when {
                 tier == RocketTier.TIER_6 -> if (engine == RocketEngine.SUBLIGHT_ENGINE) 5.0 else 1.0
                 tier.hasEngine -> engine.speed
@@ -246,7 +247,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
      */
     fun ignite(player: Player): Boolean {
         if (level().dimension().location().toString() in AdminConfig.disableRocketLaunchDimensions.get()) return false
-        if (tier.unmanned) return false
+        if (unmanned) return false
         if (phase != Phase.IDLE) return false
         if (fuel <= 0) {
             if (chatCooldown == 0) {
@@ -297,7 +298,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     internal fun launchNow() = launch()
 
     fun requestCargoLaunch() {
-        if (!tier.unmanned || phase != Phase.IDLE) return
+        if (!unmanned || phase != Phase.IDLE) return
         cargoLaunchStatus = when {
             fuel <= 0 -> 1
             destination == null -> 2
@@ -320,7 +321,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         val condition = autoLaunch ?: return
         if (level().dimension().location().toString() in AdminConfig.disableRocketLaunchDimensions.get() ||
             destination?.dimension == Level.OVERWORLD && AdminConfig.disableRocketsToOverworld.get()) return
-        if (!tier.unmanned && passengers.isEmpty() && condition != AutoLaunch.REDSTONE_SIGNAL) return
+        if (!unmanned && passengers.isEmpty() && condition != AutoLaunch.REDSTONE_SIGNAL) return
         val ready = when (condition) {
             AutoLaunch.CARGO_IS_UNLOADED -> cargo.isEmpty
             AutoLaunch.CARGO_IS_FULL -> cargoFull
@@ -358,7 +359,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         val target = destination ?: return Vec3.ZERO
         if (fuel <= 0) return Vec3(0.0, deltaMovement.y - abs(sin(timeSinceLaunch / 1000.0)) / 20, 0.0)
         val height = y - PadKind.TOP - target.pad.y
-        return Vec3(((target.pad.x + 0.5 - x) / 100).coerceIn(-0.1, 0.1), max(-2.0, (height - 0.04) / -55.0) - if (tier.unmanned) 0.0 else 0.008,
+        return Vec3(((target.pad.x + 0.5 - x) / 100).coerceIn(-0.1, 0.1), max(-2.0, (height - 0.04) / -55.0) - if (unmanned) 0.0 else 0.008,
             ((target.pad.z + 0.5 - z) / 100).coerceIn(-0.1, 0.1))
     }
 
@@ -381,8 +382,8 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
             launchController = null
             exitPosted = false
             timeSinceLaunch = 0
-            launchCooldown = if (tier.unmanned) 0 else 40
-            entityData.set(COUNTDOWN, tier.preLaunchTicks)
+            launchCooldown = if (unmanned) 0 else 40
+            entityData.set(COUNTDOWN, preLaunchTicks)
         } else if (onGround()) crash()
     }
 
@@ -420,7 +421,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
     }
 
     override fun interact(player: Player, hand: InteractionHand): InteractionResult {
-        if (tier.unmanned) {
+        if (unmanned) {
             if (player is ServerPlayer) RocketMenu.open(player, this)
             return InteractionResult.sidedSuccess(level().isClientSide)
         }
@@ -431,10 +432,10 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         return InteractionResult.sidedSuccess(level().isClientSide)
     }
 
-    override fun canAddPassenger(passenger: Entity) = !tier.unmanned && passengers.isEmpty() && !launched
+    override fun canAddPassenger(passenger: Entity) = !unmanned && passengers.isEmpty() && !launched
 
     @Suppress("OVERRIDE_DEPRECATION")
-    override fun couldAcceptPassenger() = !tier.unmanned && super.couldAcceptPassenger()
+    override fun couldAcceptPassenger() = !unmanned && super.couldAcceptPassenger()
 
     override fun shouldRiderSit() = false
 

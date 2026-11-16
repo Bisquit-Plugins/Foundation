@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "デッシュのレギンス",
   "item.foundation.desh_boots": "デッシュのブーツ",
   "item.foundation.tier_3_rocket_schematic": "レベル3 ロケット",
-  "item.foundation.cargo_rocket_schematic": "自動貨物ロケット",
   "item.foundation.astro_miner_schematic": "アストロマイナー",
   "item.foundation.tier_2_rocket": "レベル2 ロケット",
-  "item.foundation.tier_2_rocket_18_slots": "レベル2 ロケット",
-  "item.foundation.tier_2_rocket_36_slots": "レベル2 ロケット",
-  "item.foundation.tier_2_rocket_54_slots": "レベル2 ロケット",
-  "item.foundation.tier_2_rocket_prefueled": "レベル2 ロケット",
-  "item.foundation.cargo_rocket_18_slots": "貨物ロケット",
-  "item.foundation.cargo_rocket_36_slots": "貨物ロケット",
-  "item.foundation.cargo_rocket_54_slots": "貨物ロケット",
-  "item.foundation.cargo_rocket_prefueled": "貨物ロケット"
+  "item.foundation.tier_2_rocket_prefueled": "レベル2 ロケット"
 }

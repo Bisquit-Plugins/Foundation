@@ -140,7 +140,8 @@ r.materials["hull"] = paint(
             emblem(90, 5.2), emblem(270, 5.2)),
     # Trunk
     between(STAGE_2_TOP, BAND, solar, rows(STAGE_2_TOP, d=-40)),
-    band(BAND, TRUNK_TOP, ORANGE),
+    accent(BAND, TRUNK_TOP),
+    *(crate(a, 6.03125) for a in ((0, 180) if CARGO else ())),
     # Capsule
     between(HEEL, SHOULDER,
             tone(7),

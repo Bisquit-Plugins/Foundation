@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "กางเกงเดรช",
   "item.foundation.desh_boots": "รองเท้าเดรช",
   "item.foundation.tier_3_rocket_schematic": "จรวด เทียร์ 3",
-  "item.foundation.cargo_rocket_schematic": "จรวดขนส่งอัตโนมัติ",
   "item.foundation.astro_miner_schematic": "แอสโทรไมเนอร์",
   "item.foundation.tier_2_rocket": "จรวด เทียร์ 2",
-  "item.foundation.tier_2_rocket_18_slots": "จรวด เทียร์ 2",
-  "item.foundation.tier_2_rocket_36_slots": "จรวด เทียร์ 2",
-  "item.foundation.tier_2_rocket_54_slots": "จรวด เทียร์ 2",
-  "item.foundation.tier_2_rocket_prefueled": "จรวด เทียร์ 2",
-  "item.foundation.cargo_rocket_18_slots": "จรวดขนส่ง",
-  "item.foundation.cargo_rocket_36_slots": "จรวดขนส่ง",
-  "item.foundation.cargo_rocket_54_slots": "จรวดขนส่ง",
-  "item.foundation.cargo_rocket_prefueled": "จรวดขนส่ง"
+  "item.foundation.tier_2_rocket_prefueled": "จรวด เทียร์ 2"
 }

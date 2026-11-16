@@ -15,11 +15,17 @@ import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
 
 /**
- * A rocket of [tier] with [cargoSlots] of storage (0, 18, 36 or 54). [prefueled] rockets are creative items that
+ * A rocket of [tier]. A crewed rocket carries its rider and nothing else; a [cargoOnly] rocket carries 54 stacks
+ * and no rider, sent by a launch controller or its own launch button. [prefueled] rockets are creative items that
  * arrive with a full tank. Fuel, cargo and engine travel with the stack as components.
  */
-class RocketItem(val tier: RocketTier, val cargoSlots: Int = 0, val prefueled: Boolean = false, properties: Properties) :
+class RocketItem(val tier: RocketTier, val prefueled: Boolean = false, val cargoOnly: Boolean = false, properties: Properties) :
     Item(properties.stacksTo(1)) {
+
+    val cargoSlots get() = if (cargoOnly) 54 else 0
+
+    /** The OBJ model and texture, as `tools/rockets/<tier model>.py` writes them (with `--cargo` for a cargo-only twin). */
+    val model get() = if (cargoOnly) "${tier.model}_cargo" else tier.model
 
     /**
      * Places the rocket on the full pad that the clicked block belongs to, its front toward the player, if that pad
@@ -47,10 +53,13 @@ class RocketItem(val tier: RocketTier, val cargoSlots: Int = 0, val prefueled: B
         return InteractionResult.SUCCESS
     }
 
+    override fun isFoil(stack: ItemStack) = prefueled || super.isFoil(stack)
+
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
         if (cargoSlots > 0) tooltip += Component.translatable("tooltip.foundation.rocket.storage_$cargoSlots").withStyle(ChatFormatting.GRAY)
         if (prefueled) tooltip += Component.translatable("gui.foundation.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC)
-        if (tier.unmanned) tooltip += Component.translatableWithFallback("gui.requires_controller.desc",
+        if (cargoOnly) tooltip += Component.translatable("tooltip.foundation.rocket.cargo_only").withStyle(ChatFormatting.GOLD)
+        if (cargoOnly) tooltip += Component.translatableWithFallback("gui.requires_controller.desc",
             "Requires Launch Controller").withStyle(ChatFormatting.AQUA)
         if (tier == RocketTier.TIER_5 || tier == RocketTier.TIER_6) tooltip += Component.translatableWithFallback("gui.message.need_advanced_lp.desc",
             "Can only be placed on Advanced Landing Pad.").withStyle(ChatFormatting.YELLOW)

@@ -297,27 +297,6 @@
       "todo": []
     },
     {
-      "id": "tier_2_rocket_18_slots",
-      "source": "galacticraftplanets:rocket_t2",
-      "meta": 1,
-      "class": "ItemTier2Rocket",
-      "todo": []
-    },
-    {
-      "id": "tier_2_rocket_36_slots",
-      "source": "galacticraftplanets:rocket_t2",
-      "meta": 2,
-      "class": "ItemTier2Rocket",
-      "todo": []
-    },
-    {
-      "id": "tier_2_rocket_54_slots",
-      "source": "galacticraftplanets:rocket_t2",
-      "meta": 3,
-      "class": "ItemTier2Rocket",
-      "todo": []
-    },
-    {
       "id": "tier_2_rocket_prefueled",
       "source": "galacticraftplanets:rocket_t2",
       "meta": 4,
@@ -325,44 +304,16 @@
       "todo": []
     },
     {
-      "id": "cargo_rocket_18_slots",
-      "source": "galacticraftplanets:rocket_t2",
-      "meta": 11,
-      "class": "ItemTier2Rocket",
-      "todo": []
-    },
-    {
-      "id": "cargo_rocket_36_slots",
-      "source": "galacticraftplanets:rocket_t2",
-      "meta": 12,
-      "class": "ItemTier2Rocket",
-      "todo": []
-    },
-    {
-      "id": "cargo_rocket_54_slots",
-      "source": "galacticraftplanets:rocket_t2",
-      "meta": 13,
-      "class": "ItemTier2Rocket",
-      "todo": []
-    },
-    {
-      "id": "cargo_rocket_prefueled",
-      "source": "galacticraftplanets:rocket_t2",
-      "meta": 14,
-      "class": "ItemTier2Rocket",
+      "id": "tier_2_cargo_rocket",
+      "source": null,
+      "meta": 0,
+      "class": "RocketItem",
       "todo": []
     },
     {
       "id": "tier_3_rocket_schematic",
       "source": "galacticraftplanets:schematic",
       "meta": 0,
-      "class": "ItemSchematicTier2",
-      "todo": []
-    },
-    {
-      "id": "cargo_rocket_schematic",
-      "source": "galacticraftplanets:schematic",
-      "meta": 1,
       "class": "ItemSchematicTier2",
       "todo": []
     },

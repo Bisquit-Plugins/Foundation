@@ -13,8 +13,13 @@
   "gui.foundation.rocket.no_parachute": "У вас нет парашюта! Если вы нажмёте \"Запуск\" снова, пути назад не будет!",
   "gui.foundation.rocket.turn": "Повернуть влево-вправо",
   "gui.foundation.rocket.up_down": "Повернуть вверх-вниз",
+  "item.foundation.tier_1_cargo_rocket": "Грузовая ракета 1 уровня",
+  "item.foundation.tier_2_cargo_rocket": "Грузовая ракета 2 уровня",
+  "item.foundation.tier_3_cargo_rocket": "Грузовая ракета 3 уровня",
+  "item.foundation.tier_4_cargo_rocket": "Грузовая ракета 4 уровня",
+  "item.foundation.tier_5_cargo_rocket": "Грузовая ракета 5 уровня",
+  "item.foundation.tier_6_cargo_rocket": "Грузовая ракета 6 уровня",
   "key.foundation.rocket_inventory": "Открыть инвентарь космического корабля",
-  "tooltip.foundation.rocket.storage_18": "Размер хранилища: 18",
-  "tooltip.foundation.rocket.storage_36": "Размер хранилища: 36",
+  "tooltip.foundation.rocket.cargo_only": "Только груз, без экипажа",
   "tooltip.foundation.rocket.storage_54": "Размер хранилища: 54"
 }

@@ -41,7 +41,7 @@ internal object ChallengeStart {
         item("desh_ingot", 16), item("basic_wafer", 8), item("solar_panel", 2), item("dehydrated_apple", 16),
         ItemStack(Items.EGG, 12), ItemStack(Items.COW_SPAWN_EGG, 2),
         PotionContents.createItemStack(Items.POTION, Potions.LONG_NIGHT_VISION).copyWithCount(4),
-        item("cryogenic_chamber"), item("tier_3_rocket_cargo_36"),
+        item("cryogenic_chamber"), item("tier_3_rocket"),
     )
 
     private fun item(id: String, count: Int = 1) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)), count)

@@ -30,7 +30,6 @@ internal object Schematics {
         "buggy_schematic" to "schematic_buggy",
         "tier_2_rocket_schematic" to "schematic_rocket_t2",
         "tier_3_rocket_schematic" to "schematic_rocket_t3",
-        "cargo_rocket_schematic" to "schematic_rocket_cargo",
         "astro_miner_schematic" to "schematic_astro_miner",
     )
 

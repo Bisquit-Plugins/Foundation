@@ -95,14 +95,14 @@ camera front
 wait 3
 shot hand3p_jetpack
 camera first
-server item replace entity @s weapon.mainhand with foundation:cargo_rocket_18_slots
-server item replace entity @s weapon.offhand with foundation:cargo_rocket_18_slots
+server item replace entity @s weapon.mainhand with foundation:tier_1_cargo_rocket
+server item replace entity @s weapon.offhand with foundation:tier_1_cargo_rocket
 wait 12
 camera first
-shot hand_cargo_rocket_18_slots
+shot hand_tier_1_cargo_rocket
 camera front
 wait 3
-shot hand3p_cargo_rocket_18_slots
+shot hand3p_tier_1_cargo_rocket
 camera first
 server item replace entity @s weapon.offhand with minecraft:air
 server item replace entity @s hotbar.0 with foundation:mars_rover
@@ -114,7 +114,7 @@ server item replace entity @s hotbar.5 with foundation:beam_reflector
 server item replace entity @s hotbar.6 with foundation:grapple
 server item replace entity @s hotbar.7 with foundation:short_range_telepad
 server item replace entity @s hotbar.8 with foundation:jetpack
-server item replace entity @s inventory.0 with foundation:cargo_rocket_18_slots
+server item replace entity @s inventory.0 with foundation:tier_1_cargo_rocket
 select 0
 wait 5
 shot hotbar

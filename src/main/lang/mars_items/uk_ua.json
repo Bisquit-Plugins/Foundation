@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Поножі з деш",
   "item.foundation.desh_boots": "Черевики з деш",
   "item.foundation.tier_3_rocket_schematic": "Ракета 3-го рівня",
-  "item.foundation.cargo_rocket_schematic": "Автоматична вантажна ракета",
   "item.foundation.astro_miner_schematic": "Астрономіческий шахтер",
   "item.foundation.tier_2_rocket": "Ракета 2-го рівня",
-  "item.foundation.tier_2_rocket_18_slots": "Ракета 2-го рівня",
-  "item.foundation.tier_2_rocket_36_slots": "Ракета 2-го рівня",
-  "item.foundation.tier_2_rocket_54_slots": "Ракета 2-го рівня",
-  "item.foundation.tier_2_rocket_prefueled": "Ракета 2-го рівня",
-  "item.foundation.cargo_rocket_18_slots": "Вантажна ракета",
-  "item.foundation.cargo_rocket_36_slots": "Вантажна ракета",
-  "item.foundation.cargo_rocket_54_slots": "Вантажна ракета",
-  "item.foundation.cargo_rocket_prefueled": "Вантажна ракета"
+  "item.foundation.tier_2_rocket_prefueled": "Ракета 2-го рівня"
 }

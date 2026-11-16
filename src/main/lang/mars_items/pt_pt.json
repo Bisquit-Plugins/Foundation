@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Perneiras de Desh",
   "item.foundation.desh_boots": "Botas de Desh ",
   "item.foundation.tier_3_rocket_schematic": "Foguetão Nível 3",
-  "item.foundation.cargo_rocket_schematic": "Foguetão de Carga Automático",
   "item.foundation.astro_miner_schematic": "Astrominerador",
   "item.foundation.tier_2_rocket": "Foguetão Nível 2",
-  "item.foundation.tier_2_rocket_18_slots": "Foguetão Nível 2",
-  "item.foundation.tier_2_rocket_36_slots": "Foguetão Nível 2",
-  "item.foundation.tier_2_rocket_54_slots": "Foguetão Nível 2",
-  "item.foundation.tier_2_rocket_prefueled": "Foguetão Nível 2",
-  "item.foundation.cargo_rocket_18_slots": "Foguetão de Carga",
-  "item.foundation.cargo_rocket_36_slots": "Foguetão de Carga",
-  "item.foundation.cargo_rocket_54_slots": "Foguetão de Carga",
-  "item.foundation.cargo_rocket_prefueled": "Foguetão de Carga"
+  "item.foundation.tier_2_rocket_prefueled": "Foguetão Nível 2"
 }

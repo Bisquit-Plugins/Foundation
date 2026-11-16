@@ -120,8 +120,9 @@ def hatch(q, c):
     return DARK if across < -2 and int((q.h - 8.3125) * 16) in (2, 3, 10, 11) else shade(STEEL, 14)
 
 
-def front_band(y0, y1, color):
-    return lambda q, c: color if y0 <= q.h < y1 and not shielded(q) else None
+def front_band(y0, y1):
+    stripe = accent(y0, y1)
+    return lambda q, c: None if shielded(q) else stripe(q, c)
 
 
 def flap_layer(outlines):
@@ -266,11 +267,11 @@ r.materials.update({
         band(7.0625, STAGE, shade(STEEL, -60)),
         vented(337.5, 4.25), vented(200, 5.5, 0.3), vented(30, 11.6, 0.3), vented(-30, 11.6, 0.3),
         stamp(PLATE, 0, 1.6875, MARKS), stamp(PLATE, 22.5, 7.8125, MARKS),
-        stamp(ARROW, -31, 8.71875, MARKS), stamp(STENCIL, 30, 8.71875, MARKS),
+        crate(-34.4, 8.65625) if CARGO else stamp(ARROW, -31, 8.71875, MARKS), stamp(STENCIL, 30, 8.71875, MARKS),
         stamp(STENCIL, 67.5, 2.21875, MARKS), stamp(STENCIL, 247.5, 2.21875, MARKS),
         frame(90, 1.5, 2.0, 9), frame(270, 1.5, 2.0, 9), frame(0, 10.75, 11.0, 14),
         tiles(TILE0, TILE1, SHIP, 99), shield,
-        front_band(10.0, NOSE, ORANGE),
+        front_band(10.0, NOSE),
         turned(checker(AFT, AFT + 0.3, sectors=16), 1.0),
         numeral(6, 0, MARK, scale=3), numeral(6, 180, MARK, scale=3),
         emblem(90, MARK), emblem(270, MARK),

@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Desh Pantolon",
   "item.foundation.desh_boots": "Desh Bot",
   "item.foundation.tier_3_rocket_schematic": "Tier 3 Roketi",
-  "item.foundation.cargo_rocket_schematic": "Otomatik Kargo Roketi",
   "item.foundation.astro_miner_schematic": "Astro Maden Makinesi",
   "item.foundation.tier_2_rocket": "Tier 2 Roketi",
-  "item.foundation.tier_2_rocket_18_slots": "Tier 2 Roketi",
-  "item.foundation.tier_2_rocket_36_slots": "Tier 2 Roketi",
-  "item.foundation.tier_2_rocket_54_slots": "Tier 2 Roketi",
-  "item.foundation.tier_2_rocket_prefueled": "Tier 2 Roketi",
-  "item.foundation.cargo_rocket_18_slots": "Kargo Roketi",
-  "item.foundation.cargo_rocket_36_slots": "Kargo Roketi",
-  "item.foundation.cargo_rocket_54_slots": "Kargo Roketi",
-  "item.foundation.cargo_rocket_prefueled": "Kargo Roketi"
+  "item.foundation.tier_2_rocket_prefueled": "Tier 2 Roketi"
 }

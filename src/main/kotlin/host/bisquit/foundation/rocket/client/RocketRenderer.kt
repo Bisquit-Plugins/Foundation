@@ -20,7 +20,7 @@ import org.joml.Vector3f
  * from tools/rockets/rocketkit.py: the beacon blinks, and the engines' glow shows while they run.
  */
 internal class RocketRenderer(context: EntityRendererProvider.Context) : EntityRenderer<RocketEntity>(context) {
-    override fun getTextureLocation(rocket: RocketEntity): ResourceLocation = Foundation.id("textures/model/${rocket.tier.model}.png")
+    override fun getTextureLocation(rocket: RocketEntity): ResourceLocation = Foundation.id("textures/model/${rocket.model}.png")
 
     /** Boosters, fins and legs reach past the hitbox. */
     override fun shouldRender(rocket: RocketEntity, camera: Frustum, x: Double, y: Double, z: Double) =
@@ -33,15 +33,16 @@ internal class RocketRenderer(context: EntityRendererProvider.Context) : EntityR
         pose.mulPose(Axis.YP.rotationDegrees(180f - Mth.lerp(partialTick, rocket.yRotO, rocket.yRot)))
         pose.mulPose(Axis.ZP.rotationDegrees(-Mth.lerp(partialTick, rocket.xRotO, rocket.xRot)))
         val roll = (if (tier == RocketTier.TIER_1) rocket.rollAmplitude.toFloat() else rocket.rollAmplitude / 3f) - partialTick
-        if (roll > 0 && !tier.unmanned) {
+        if (roll > 0 && !rocket.unmanned) {
             val strength = if (rocket.launched) (5 - rocket.countdown / 85) / 10f else 0.3f
             val angle = Mth.sin(roll) * roll * strength * partialTick
             pose.mulPose(Axis.XP.rotationDegrees(angle))
             pose.mulPose(Axis.of(DIAGONAL).rotationDegrees(angle))
         }
-        val groups = VehicleObjModels.groups(tier.model)
+        val model = rocket.model
+        val groups = VehicleObjModels.groups(model)
         fun draw(group: String, light: Int, translucent: Boolean = false) {
-            if (group in groups) VehicleObjModels.draw(tier.model, group, pose, buffers, light, translucent)
+            if (group in groups) VehicleObjModels.draw(model, group, pose, buffers, light, translucent)
         }
         draw("body", light)
         draw("lights", LightTexture.FULL_BRIGHT)

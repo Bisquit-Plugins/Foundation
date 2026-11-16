@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Desh Leggings ##NEEDS TRANSLATE##",
   "item.foundation.desh_boots": "Desh Boots ##NEEDS TRANSLATE##",
   "item.foundation.tier_3_rocket_schematic": "Tier 3 Rocket ##NEEDS TRANSLATE##",
-  "item.foundation.cargo_rocket_schematic": "Automatic Cargo Rocket ##NEEDS TRANSLATE##",
   "item.foundation.astro_miner_schematic": "Astro Miner ##NEEDS TRANSLATE##",
   "item.foundation.tier_2_rocket": "Tier 2 Rocket ##NEEDS TRANSLATE##",
-  "item.foundation.tier_2_rocket_18_slots": "Tier 2 Rocket ##NEEDS TRANSLATE##",
-  "item.foundation.tier_2_rocket_36_slots": "Tier 2 Rocket ##NEEDS TRANSLATE##",
-  "item.foundation.tier_2_rocket_54_slots": "Tier 2 Rocket ##NEEDS TRANSLATE##",
-  "item.foundation.tier_2_rocket_prefueled": "Tier 2 Rocket ##NEEDS TRANSLATE##",
-  "item.foundation.cargo_rocket_18_slots": "Cargo Rocket ##NEEDS TRANSLATE##",
-  "item.foundation.cargo_rocket_36_slots": "Cargo Rocket ##NEEDS TRANSLATE##",
-  "item.foundation.cargo_rocket_54_slots": "Cargo Rocket ##NEEDS TRANSLATE##",
-  "item.foundation.cargo_rocket_prefueled": "Cargo Rocket ##NEEDS TRANSLATE##"
+  "item.foundation.tier_2_rocket_prefueled": "Tier 2 Rocket ##NEEDS TRANSLATE##"
 }

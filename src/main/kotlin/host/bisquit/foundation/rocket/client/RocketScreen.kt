@@ -22,14 +22,14 @@ internal class RocketScreen(menu: RocketMenu, inventory: Inventory, title: Compo
 
     override fun init() {
         super.init()
-        if (menu.rocket.tier.unmanned) addRenderableWidget(Button.builder(Component.translatable("gui.foundation.rocket.launch")) {
+        if (menu.rocket.unmanned) addRenderableWidget(Button.builder(Component.translatable("gui.foundation.rocket.launch")) {
             minecraft?.gameMode?.handleInventoryButtonClick(menu.containerId, 0)
         }.bounds(leftPos + 116, topPos + 26, 50, 20).build())
     }
 
     override fun containerTick() {
         super.containerTick()
-        if (menu.rocket.tier.unmanned && menu.launchStatus == 3 && menu.launchDelay in 1..3) onClose()
+        if (menu.rocket.unmanned && menu.launchStatus == 3 && menu.launchDelay in 1..3) onClose()
     }
 
     override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
@@ -51,7 +51,7 @@ internal class RocketScreen(menu: RocketMenu, inventory: Inventory, title: Compo
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         val dark = 0x404040
-        if (menu.rocket.tier.unmanned) {
+        if (menu.rocket.unmanned) {
             val lines = when {
                 menu.launchDelay > 0 && menu.launchStatus == 1 -> listOf("gui.message.not_enough.name" to "Not Enough", "gui.foundation.fuel" to "Fuel")
                 menu.launchDelay > 0 && menu.launchStatus == 2 -> listOf("gui.message.frequency.name" to "Frequency", "gui.message.not_set.name" to "Not Set")

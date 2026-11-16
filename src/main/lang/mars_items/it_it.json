@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Gambali Di Desh",
   "item.foundation.desh_boots": "Stivali Di Desh",
   "item.foundation.tier_3_rocket_schematic": "Razzo di Livello 3",
-  "item.foundation.cargo_rocket_schematic": "Razzo-Cargo automatico",
   "item.foundation.astro_miner_schematic": "Astro Miner",
   "item.foundation.tier_2_rocket": "Razzo di Livello 2",
-  "item.foundation.tier_2_rocket_18_slots": "Razzo di Livello 2",
-  "item.foundation.tier_2_rocket_36_slots": "Razzo di Livello 2",
-  "item.foundation.tier_2_rocket_54_slots": "Razzo di Livello 2",
-  "item.foundation.tier_2_rocket_prefueled": "Razzo di Livello 2",
-  "item.foundation.cargo_rocket_18_slots": "Razzo-Cargo",
-  "item.foundation.cargo_rocket_36_slots": "Razzo-Cargo",
-  "item.foundation.cargo_rocket_54_slots": "Razzo-Cargo",
-  "item.foundation.cargo_rocket_prefueled": "Razzo-Cargo"
+  "item.foundation.tier_2_rocket_prefueled": "Razzo di Livello 2"
 }

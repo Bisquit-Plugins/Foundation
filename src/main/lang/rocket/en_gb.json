@@ -12,8 +12,13 @@
   "gui.foundation.rocket.no_parachute": "I don't have a parachute! If I press launch again, there's no going back!",
   "gui.foundation.rocket.turn": "Turn left-right",
   "gui.foundation.rocket.up_down": "Turn up-down",
+  "item.foundation.tier_1_cargo_rocket": "Tier 1 Cargo Rocket",
+  "item.foundation.tier_2_cargo_rocket": "Tier 2 Cargo Rocket",
+  "item.foundation.tier_3_cargo_rocket": "Tier 3 Cargo Rocket",
+  "item.foundation.tier_4_cargo_rocket": "Tier 4 Cargo Rocket",
+  "item.foundation.tier_5_cargo_rocket": "Tier 5 Cargo Rocket",
+  "item.foundation.tier_6_cargo_rocket": "Tier 6 Cargo Rocket",
   "key.foundation.rocket_inventory": "Open Spaceship Inventory",
-  "tooltip.foundation.rocket.storage_18": "Storage Space: 18",
-  "tooltip.foundation.rocket.storage_36": "Storage Space: 36",
+  "tooltip.foundation.rocket.cargo_only": "Cargo only, no crew",
   "tooltip.foundation.rocket.storage_54": "Storage Space: 56"
 }

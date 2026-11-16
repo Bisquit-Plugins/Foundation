@@ -140,11 +140,11 @@ object TravelGameTests {
         }
     }
 
-    private const val ROCKET = "tier_1_rocket_18_cargo"
+    private const val ROCKET = "tier_1_rocket"
 
     private fun item(id: String) = BuiltInRegistries.ITEM.get(Foundation.id(id))
 
-    /** Cargo of an 18-slot tier 1 rocket: five diamonds in slot 3, its launch pad, the rocket, 300 mB of fuel. */
+    /** An 18-slot hold, as an arrival vehicle hands it back: five diamonds in slot 3, a launch pad, a rocket, 300 mB of fuel. */
     private fun cargo() = RocketCargo(
         List(18) { if (it == 3) ItemStack(Items.DIAMOND, 5) else ItemStack.EMPTY } + PadKind.STANDARD.padItems + ItemStack(item(ROCKET)),
         300,
@@ -256,7 +256,6 @@ object TravelGameTests {
         rocket.moveTo(helper.absoluteVec(Vec3(8.5, 0.0, 8.5)).with(Direction.Axis.Y, 1198.0))
         helper.level.addFreshEntity(rocket)
         rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), 300), IFluidHandler.FluidAction.EXECUTE)
-        rocket.cargo.setItem(0, ItemStack(Items.EMERALD, 2))
         player.startRiding(rocket, true)
         rocket.launchNow()
         return rocket
@@ -282,8 +281,8 @@ object TravelGameTests {
                     helper.assertTrue(player.y == 250.0 && Parachutes.deployed(player), "The Overworld receives players under a parachute from 250")
                     helper.assertTrue(chests.size == 1, "Exactly one parachest for a choice sent twice, got ${chests.size}")
                     val items = chests[0].hold.items
-                    helper.assertTrue(items.getItem(0).`is`(Items.EMERALD) && items.getItem(19).`is`(item(ROCKET)),
-                        "The parachest has the cargo and the rocket")
+                    helper.assertTrue(items.containerSize == 3 && items.getItem(1).`is`(item(ROCKET)),
+                        "The parachest has the crewed rocket and nothing for cargo")
                     helper.assertTrue(chests[0].hold.fuel.fluidAmount in 1..300 && chests[0].color == DyeColor.WHITE,
                         "The rocket's fuel, under a plain parachute")
                 } finally {

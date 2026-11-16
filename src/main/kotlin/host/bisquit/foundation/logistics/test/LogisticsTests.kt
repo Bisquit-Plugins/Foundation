@@ -106,7 +106,7 @@ object LogisticsTests {
         return helper.absolutePos(center)
     }
 
-    private fun place(helper: GameTestHelper, center: BlockPos, id: String = "cargo_rocket_18_slots"): RocketEntity {
+    private fun place(helper: GameTestHelper, center: BlockPos, id: String = "tier_1_cargo_rocket"): RocketEntity {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val stack = ItemStack(item(id))
         player.setItemInHand(InteractionHand.MAIN_HAND, stack)
@@ -122,7 +122,7 @@ object LogisticsTests {
         return (helper.level.getBlockEntity(helper.absolutePos(pos)) as LaunchController).apply { energy.stored = energy.capacity }
     }
 
-    private fun route(helper: GameTestHelper, condition: AutoLaunch = AutoLaunch.INSTANT, rocketItem: String = "cargo_rocket_18_slots"): Pair<RocketEntity,
+    private fun route(helper: GameTestHelper, condition: AutoLaunch = AutoLaunch.INSTANT, rocketItem: String = "tier_1_cargo_rocket"): Pair<RocketEntity,
         LaunchController> {
         val source = pad(helper, SOURCE)
         pad(helper, TARGET)
@@ -142,16 +142,14 @@ object LogisticsTests {
     @JvmStatic
     fun cargoVariantsPlaceUncrewedRockets(helper: GameTestHelper) {
         val center = pad(helper, SOURCE)
-        for (size in listOf(18, 36, 54)) {
-            val rocket = place(helper, center, "cargo_rocket_${size}_slots")
-            helper.assertTrue(rocket.cargo.containerSize == size && rocket.tier.fuelCapacity == 2000, "The item defines cargo size and tank capacity")
+        for (tier in 1..4) {
+            val rocket = place(helper, center, "tier_${tier}_cargo_rocket")
+            helper.assertTrue(rocket.cargo.containerSize == 54 && rocket.tier.tier == tier, "The item defines cargo size and tier")
             val player = helper.makeMockPlayer(GameType.SURVIVAL)
             helper.assertTrue(!player.startRiding(rocket), "Cargo rockets cannot be mounted")
             helper.assertTrue(!player.startRiding(rocket, true), "Cargo rockets also refuse forced mounting")
             rocket.discard()
         }
-        val creative = place(helper, center, "cargo_rocket_prefueled")
-        helper.assertTrue(creative.fuel == 2000 && creative.cargo.containerSize == 0, "Legacy creative variant is fueled without cargo extensions")
         helper.succeed()
     }
 
@@ -230,8 +228,8 @@ object LogisticsTests {
     @JvmStatic
     fun instantLaunchRequiresMinimumFuel(helper: GameTestHelper) {
         val (rocket, controller) = route(helper)
-        rocket.fuelTank.drain(2000, FluidAction.EXECUTE)
-        fuel(rocket, 800)
+        rocket.fuelTank.drain(rocket.fuel, FluidAction.EXECUTE)
+        fuel(rocket, rocket.tier.fuelCapacity * 2 / 5)
         controller.schedulingEnabled = true
         helper.runAfterDelay(30) {
             helper.assertTrue(rocket.phase == RocketEntity.Phase.IDLE, "Forty percent fuel is insufficient for automatic launch")
@@ -287,30 +285,16 @@ object LogisticsTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
-    @JvmStatic
-    fun prefueledCargoRocketKeepsRemainingFuel(helper: GameTestHelper) {
-        val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item("cargo_rocket_prefueled"))))
-        rocket.fuelTank.drain(1200, FluidAction.EXECUTE)
-        val copy = requireNotNull(RocketItem.create(helper.level, rocket.toItemStack()))
-        helper.assertTrue(copy.fuel == 800, "Recreating a creative rocket must not refill its tank in flight")
-        copy.fuelTank.drain(800, FluidAction.EXECUTE)
-        helper.assertTrue(RocketItem.create(helper.level, copy.toItemStack())?.fuel == 0, "An empty tank stays empty")
-        helper.succeed()
-    }
-
     @GameTest(template = "empty", skyAccess = true)
     @JvmStatic
     fun missingCrewedDestinationFallsWithoutFuel(helper: GameTestHelper) {
-        val (rocket, _) = route(helper, rocketItem = "tier_1_rocket_18_cargo")
-        rocket.cargo.setItem(0, ItemStack(Items.EMERALD, 3))
+        val (rocket, _) = route(helper, rocketItem = "tier_1_rocket")
         helper.level.removeBlock(helper.absolutePos(TARGET), false)
         NeoForge.EVENT_BUS.post(RocketLeftAtmosphereEvent(rocket))
         val falling = helper.level.getEntitiesOfClass(RocketEntity::class.java,
             AABB(helper.absolutePos(SOURCE)).expandTowards(0.0, 1200.0, 0.0)).singleOrNull()
         helper.assertTrue(rocket.isRemoved && falling?.phase == RocketEntity.Phase.LAUNCHED && falling.fuel == 0,
             "A crewed rocket with a missing pad falls back without fuel instead of opening the map")
-        helper.assertTrue(falling?.cargo?.getItem(0)?.count == 3, "The falling rocket retains cargo")
         falling?.discard()
         helper.succeed()
     }
@@ -318,7 +302,7 @@ object LogisticsTests {
     @GameTest(template = "empty", skyAccess = true)
     @JvmStatic
     fun crewedControllerFlightRejectsNonCelestialDimensions(helper: GameTestHelper) {
-        val (rocket, controller) = route(helper, rocketItem = "tier_1_rocket_18_cargo")
+        val (rocket, controller) = route(helper, rocketItem = "tier_1_rocket")
         val target = requireNotNull(helper.level.server.getLevel(Level.NETHER))
         val center = helper.absolutePos(TARGET).atY(120)
         val controllerPos = center.east(2)
@@ -344,14 +328,12 @@ object LogisticsTests {
             controller.serverTick()
             helper.assertTrue(rocket.destination == RocketDestination(frequency, target.dimension(), center),
                 "The directory resolves another dimension without a chunk scan")
-            rocket.cargo.setItem(0, ItemStack(Items.DIAMOND, 7))
             val fuel = rocket.fuel
             player.startRiding(rocket, true)
             NeoForge.EVENT_BUS.post(RocketLeftAtmosphereEvent(rocket))
             helper.assertTrue(!rocket.isRemoved && player.level() === helper.level && player.vehicle === rocket,
                 "A crewed rocket must refuse an interdimension controller route to the Nether")
-            helper.assertTrue(rocket.fuel == fuel && rocket.cargo.getItem(0).count == 7,
-                "Refusing a controlled destination preserves the departure cargo and fuel")
+            helper.assertTrue(rocket.fuel == fuel, "Refusing a controlled destination preserves the departure fuel")
         } finally {
             arrival?.ejectPassengers()
             arrival?.discard()

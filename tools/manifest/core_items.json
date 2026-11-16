@@ -562,31 +562,17 @@
       "todo": []
     },
     {
-      "id": "tier_1_rocket_18_cargo",
-      "source": "galacticraftcore:rocket_t1",
-      "meta": 1,
-      "class": "ItemTier1Rocket",
-      "todo": []
-    },
-    {
-      "id": "tier_1_rocket_36_cargo",
-      "source": "galacticraftcore:rocket_t1",
-      "meta": 2,
-      "class": "ItemTier1Rocket",
-      "todo": []
-    },
-    {
-      "id": "tier_1_rocket_54_cargo",
-      "source": "galacticraftcore:rocket_t1",
-      "meta": 3,
-      "class": "ItemTier1Rocket",
-      "todo": []
-    },
-    {
       "id": "prefueled_tier_1_rocket",
       "source": "galacticraftcore:rocket_t1",
       "meta": 4,
       "class": "ItemTier1Rocket",
+      "todo": []
+    },
+    {
+      "id": "tier_1_cargo_rocket",
+      "source": null,
+      "meta": 0,
+      "class": "RocketItem",
       "todo": []
     },
     {

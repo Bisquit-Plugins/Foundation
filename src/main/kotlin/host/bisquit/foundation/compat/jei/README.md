@@ -21,7 +21,6 @@ In the JEI ingredient list, hover the catalyst and press **U**, then choose the 
 | Liquid combining | `liquid_separating`, reversed | 3 | `liquid_separator` | No | Yes, arrows |
 | NASA: tier 1 rocket | `nasa_workbench`, page `tier_1_rocket` | 8 | Both workbenches | Yes | Yes, result slot |
 | NASA: moon buggy | `nasa_workbench`, page `moon_buggy` | 8 | Both workbenches | Yes | Yes, result slot |
-| NASA: cargo rocket | `nasa_workbench`, page `cargo_rocket` | 7 | Both workbenches | Yes | Yes, result slot |
 | NASA: astro miner | `nasa_workbench`, page `astro_miner` | 1 | Both workbenches | Yes | Yes, result slot |
 | NASA: tier 2 rocket | `nasa_workbench`, page `tier_2_rocket` | 32 | Both workbenches | Yes | Yes, result slot |
 | NASA: rocket cone | `nasa_workbench`, page `rocket_cone` | 4 | Both workbenches | Yes | Yes, result slot |

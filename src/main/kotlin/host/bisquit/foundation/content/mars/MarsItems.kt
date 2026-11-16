@@ -100,16 +100,9 @@ object MarsItems : ContentModule("mars_items") {
     val DESH_BOOTS = armor("desh_boots", ArmorItem.Type.BOOTS, 13 * 42)
 
     val TIER_2_ROCKET = item("tier_2_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_2, properties = spaceItem()) }
-    val TIER_2_ROCKET_18 = item("tier_2_rocket_18_slots", Tab.GEAR) { RocketItem(RocketTier.TIER_2, 18, properties = spaceItem()) }
-    val TIER_2_ROCKET_36 = item("tier_2_rocket_36_slots", Tab.GEAR) { RocketItem(RocketTier.TIER_2, 36, properties = spaceItem()) }
-    val TIER_2_ROCKET_54 = item("tier_2_rocket_54_slots", Tab.GEAR) { RocketItem(RocketTier.TIER_2, 54, properties = spaceItem()) }
     val TIER_2_ROCKET_FUELED = item("tier_2_rocket_prefueled", Tab.GEAR) { RocketItem(RocketTier.TIER_2, prefueled = true, properties = spaceItem()) }
-    val CARGO_ROCKET_18 = item("cargo_rocket_18_slots", Tab.GEAR) { RocketItem(RocketTier.CARGO, 18, properties = spaceItem()) }
-    val CARGO_ROCKET_36 = item("cargo_rocket_36_slots", Tab.GEAR) { RocketItem(RocketTier.CARGO, 36, properties = spaceItem()) }
-    val CARGO_ROCKET_54 = item("cargo_rocket_54_slots", Tab.GEAR) { RocketItem(RocketTier.CARGO, 54, properties = spaceItem()) }
-    val CARGO_ROCKET_FUELED = item("cargo_rocket_prefueled", Tab.GEAR) { RocketItem(RocketTier.CARGO, prefueled = true, properties = spaceItem()) }
+    val TIER_2_CARGO_ROCKET = item("tier_2_cargo_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_2, cargoOnly = true, properties = spaceItem()) }
     val TIER_3_ROCKET_SCHEMATIC = item("tier_3_rocket_schematic", spaceItem().description("tier_3_rocket_schematic").stacksTo(1))
-    val CARGO_ROCKET_SCHEMATIC = item("cargo_rocket_schematic", spaceItem().description("cargo_rocket_schematic").stacksTo(1))
     val ASTRO_MINER_SCHEMATIC = item("astro_miner_schematic", spaceItem().description("astro_miner_schematic").stacksTo(1))
 }
 

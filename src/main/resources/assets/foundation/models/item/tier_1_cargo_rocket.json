@@ -1,0 +1,134 @@
+{
+  "loader": "neoforge:obj",
+  "model": "foundation:models/obj/rocket_tier_1_cargo.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "gui_light": "front",
+  "textures": {
+    "particle": "foundation:model/rocket_tier_1_cargo"
+  },
+  "visibility": {
+    "burn": false
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        -141.894,
+        -11.974,
+        -137.216
+      ],
+      "translation": [
+        -6.95,
+        -3.248,
+        -3.116
+      ],
+      "scale": [
+        0.23494860499265785,
+        0.23494860499265785,
+        0.23494860499265785
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        1.253,
+        -3.228,
+        1.253
+      ],
+      "scale": [
+        0.15663240332843859,
+        0.15663240332843859,
+        0.15663240332843859
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        -180.0,
+        0.0,
+        135.0
+      ],
+      "translation": [
+        4.392,
+        -7.161,
+        -1.958
+      ],
+      "scale": [
+        0.24473813020068527,
+        0.24473813020068527,
+        0.24473813020068527
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        200,
+        0
+      ],
+      "translation": [
+        -1.004,
+        1.232,
+        -0.468
+      ],
+      "scale": [
+        0.09789525208027411,
+        0.09789525208027411,
+        0.09789525208027411
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        200,
+        0
+      ],
+      "translation": [
+        -1.004,
+        1.232,
+        -0.468
+      ],
+      "scale": [
+        0.09789525208027411,
+        0.09789525208027411,
+        0.09789525208027411
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        -1.41,
+        -1.882,
+        -1.41
+      ],
+      "scale": [
+        0.1762114537444934,
+        0.1762114537444934,
+        0.1762114537444934
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        -1.41,
+        -1.882,
+        -1.41
+      ],
+      "scale": [
+        0.1762114537444934,
+        0.1762114537444934,
+        0.1762114537444934
+      ]
+    }
+  }
+}

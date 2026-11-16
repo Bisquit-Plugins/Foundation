@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Desh Gamaše",
   "item.foundation.desh_boots": "Desh Čizme",
   "item.foundation.tier_3_rocket_schematic": "Raketa Ranga 3",
-  "item.foundation.cargo_rocket_schematic": "Automatska Teret Raketa",
   "item.foundation.astro_miner_schematic": "Astro Rudar",
   "item.foundation.tier_2_rocket": "Raketa Ranga 2",
-  "item.foundation.tier_2_rocket_18_slots": "Raketa Ranga 2",
-  "item.foundation.tier_2_rocket_36_slots": "Raketa Ranga 2",
-  "item.foundation.tier_2_rocket_54_slots": "Raketa Ranga 2",
-  "item.foundation.tier_2_rocket_prefueled": "Raketa Ranga 2",
-  "item.foundation.cargo_rocket_18_slots": "Raketa s Teretom",
-  "item.foundation.cargo_rocket_36_slots": "Raketa s Teretom",
-  "item.foundation.cargo_rocket_54_slots": "Raketa s Teretom",
-  "item.foundation.cargo_rocket_prefueled": "Raketa s Teretom"
+  "item.foundation.tier_2_rocket_prefueled": "Raketa Ranga 2"
 }

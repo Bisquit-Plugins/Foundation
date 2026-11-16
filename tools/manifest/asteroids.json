@@ -255,31 +255,17 @@
       "todo": []
     },
     {
-      "id": "tier_3_rocket_cargo_18",
-      "source": "galacticraftplanets:rocket_t3",
-      "meta": 1,
-      "class": "ItemTier3Rocket",
-      "todo": []
-    },
-    {
-      "id": "tier_3_rocket_cargo_36",
-      "source": "galacticraftplanets:rocket_t3",
-      "meta": 2,
-      "class": "ItemTier3Rocket",
-      "todo": []
-    },
-    {
-      "id": "tier_3_rocket_cargo_54",
-      "source": "galacticraftplanets:rocket_t3",
-      "meta": 3,
-      "class": "ItemTier3Rocket",
-      "todo": []
-    },
-    {
       "id": "tier_3_rocket_prefueled",
       "source": "galacticraftplanets:rocket_t3",
       "meta": 4,
       "class": "ItemTier3Rocket",
+      "todo": []
+    },
+    {
+      "id": "tier_3_cargo_rocket",
+      "source": null,
+      "meta": 0,
+      "class": "RocketItem",
       "todo": []
     },
     {

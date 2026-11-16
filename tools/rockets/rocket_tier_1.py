@@ -105,6 +105,8 @@ def instruments(q, c):
     if box(q, 9, 22, 35, 47) or box(q, 38, 51, 35, 47):
         return shade(METAL, -24) if box(q, 14, 17, 40, 42) or box(q, 43, 46, 40, 42) else BLACK
     c = shade(c, -8)
+    if CARGO and box(q, 26, 34, 37, 45):
+        return c
     if frame(q, 26, 34, 37, 45):
         return shade(c, -34)
     if box(q, 27, 33, 38, 44):
@@ -133,7 +135,7 @@ def shingles(q, c):
     if -3 <= x < 3 and 55.5 <= row(q) < 60.5:
         if abs(x + 0.5) > 2 or not 56.5 <= row(q) < 59.5:
             return shade(DARK, 26)
-        return (52, 96, 140) if abs(x + 0.5) < 1 and 57.5 <= row(q) else shade(c, 4)
+        return (52, 96, 140) if not CARGO and abs(x + 0.5) < 1 and 57.5 <= row(q) else shade(c, 4)
     if q.y == q.s.h - 1:
         return mix(c, (150, 92, 58), 0.5)
     if q.y % 3 == 0:
@@ -188,12 +190,13 @@ r.materials["hull"] = paint(
     WHITE,
     tank, instruments,
     checker(TAIL, CHECK),
-    band(BAND, TOP, ORANGE), band(BAND, BAND + PX, shade(ORANGE, -34)),
+    accent(BAND, TOP), band(BAND, BAND + PX, shade(ORANGE, -34)),
     numeral(1, 0, MARK), numeral(1, 180, MARK),
     emblem(90 + HALF, MARK), emblem(270 - HALF, MARK),
     bitmap(("mmm", "mrm", "mmm"), 5, 22, {"m": shade(METAL, -20), "r": RED}),
     bitmap(("dd.", "...", "ddd"), 5, 26, {"d": shade(WHITE, -40)}),
     hatch,
+    *((crate(HALF, EYE + PX / 2), crate(180 - HALF, EYE + PX / 2)) if CARGO else ()),
     seams=0, sectors=0,
 )
 r.materials["fin"] = paint(WHITE, fin_marks, seams=0, sectors=0)
@@ -231,7 +234,8 @@ tank = [(TAIL, R), (TOP, R)]
 r.body(tail, "tail")
 collar(12 * PX, TAIL, 0.57, 0.62, "metal")
 r.body(tank)
-r.porthole(0, EYE, 0.17, tank)
+if not CARGO:
+    r.porthole(0, EYE, 0.17, tank)
 collar(34 * PX, JOINT, 0.57, R + 0.015, "metal")
 
 for a in FINS:

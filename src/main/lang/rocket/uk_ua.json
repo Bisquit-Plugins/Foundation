@@ -14,7 +14,5 @@
   "gui.foundation.rocket.turn": "Повернути вліво-вправо",
   "gui.foundation.rocket.up_down": "Повернути вгору-вниз",
   "key.foundation.rocket_inventory": "Відкрити інвентар космічного корабля",
-  "tooltip.foundation.rocket.storage_18": "Розмір сховища: 18",
-  "tooltip.foundation.rocket.storage_36": "Розмір сховища: 36",
   "tooltip.foundation.rocket.storage_54": "Розмір сховища: 54"
 }

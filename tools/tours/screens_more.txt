@@ -129,7 +129,7 @@ server ride @s dismount
 server kill @e[type=foundation:rocket]
 server tp @s 4.5 151 3.5 0 30
 wait 5
-server summon foundation:rocket 4.5 151 6.5 {Item:{id:"foundation:cargo_rocket_18_slots",count:1}}
+server summon foundation:rocket 4.5 151 6.5 {Item:{id:"foundation:tier_1_cargo_rocket",count:1}}
 wait 5
 server ride @s mount @e[type=foundation:rocket,limit=1,sort=nearest]
 wait 10

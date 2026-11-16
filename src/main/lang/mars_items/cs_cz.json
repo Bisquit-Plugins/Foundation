@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Kalhoty z frikcního kovu",
   "item.foundation.desh_boots": "Boty z frikcního kovu",
   "item.foundation.tier_3_rocket_schematic": "Raketa typ 3",
-  "item.foundation.cargo_rocket_schematic": "Automatická nákladní raketa",
   "item.foundation.astro_miner_schematic": "Těžební souprava",
   "item.foundation.tier_2_rocket": "Raketa typ 2",
-  "item.foundation.tier_2_rocket_18_slots": "Raketa typ 2",
-  "item.foundation.tier_2_rocket_36_slots": "Raketa typ 2",
-  "item.foundation.tier_2_rocket_54_slots": "Raketa typ 2",
-  "item.foundation.tier_2_rocket_prefueled": "Raketa typ 2",
-  "item.foundation.cargo_rocket_18_slots": "Nákladní raketa",
-  "item.foundation.cargo_rocket_36_slots": "Nákladní raketa",
-  "item.foundation.cargo_rocket_54_slots": "Nákladní raketa",
-  "item.foundation.cargo_rocket_prefueled": "Nákladní raketa"
+  "item.foundation.tier_2_rocket_prefueled": "Raketa typ 2"
 }

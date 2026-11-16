@@ -45,11 +45,7 @@ enum class RocketTier(
     val nozzles: List<Nozzle>,
     /** GalaxySpace rockets carry an engine and puff steam from their fuel engine while idle. */
     val hasEngine: Boolean = false,
-    val unmanned: Boolean = false,
-    val preLaunchTicks: Int = 400,
 ) {
-    CARGO(Int.MAX_VALUE, 2000, setOf(PadKind.STANDARD), 5.0, 1.0, 1.0, 1, 3,
-        "rocket_cargo", 0.9f, 3.8f, Vec3.ZERO, listOf(Nozzle(0.0, 0.03, 0.0, 0.235)), unmanned = true, preLaunchTicks = 20),
     TIER_1(1, 1000, setOf(PadKind.STANDARD), 1.0, 1.0, 1.6, 1, 3,
         "rocket_tier_1", 1.2f, 4.1875f, Vec3(0.0, 1.0, 0.0), listOf(Nozzle(0.0, 0.06, 0.0, 0.34))),
     TIER_2(2, 1500, setOf(PadKind.STANDARD), 2.0, 1.2, 1.8, 1, 2,

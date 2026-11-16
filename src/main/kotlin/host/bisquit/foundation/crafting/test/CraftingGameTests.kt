@@ -136,7 +136,7 @@ object CraftingGameTests {
             "Missing or unexpected circuit recipes: ${CraftingRecipeIds.CIRCUIT_FABRICATING.toSet() - circuits}")
         helper.assertTrue(workbench == CraftingRecipeIds.NASA_WORKBENCH.toSet(),
             "Missing or unexpected workbench recipes: ${CraftingRecipeIds.NASA_WORKBENCH.toSet() - workbench}")
-        helper.assertTrue(circuits.size == 6 && workbench.size == 93, "All six circuit and 93 workbench recipes must load")
+        helper.assertTrue(circuits.size == 6 && workbench.size == 38, "All six circuit and 38 workbench recipes must load")
         manager.getAllRecipesFor(Workbenches.RECIPES.get()).forEach { holder ->
             val recipe = holder.value()
             val page = SchematicPages.find(recipe.page)
@@ -165,8 +165,8 @@ object CraftingGameTests {
             listOf(10, 11, 13, 14).forEach { menu.matrix.setItem(it, stack("rocket_fins")) }
             menu.matrix.setItem(12, stack("tier_1_rocket_engine"))
             if (chests) (15..17).forEach { menu.matrix.setItem(it, ItemStack(Items.CHEST)) }
-            val expected = stack(if (chests) "tier_1_rocket_54_cargo" else "tier_1_rocket")
-            helper.assertTrue(menu.slots[0].item.`is`(expected.item), "Three chests must select the 54-slot rocket; no chests must select the basic rocket")
+            val expected = stack(if (chests) "tier_1_cargo_rocket" else "tier_1_rocket")
+            helper.assertTrue(menu.slots[0].item.`is`(expected.item), "Three chests must select the cargo-only rocket; no chests must select the basic rocket")
             val crafted = menu.quickMoveStack(player, 0)
             helper.assertTrue(crafted.`is`(expected.item), "Shift-click must take the displayed rocket")
             helper.assertTrue(menu.matrix.isEmpty && menu.slots[0].item.isEmpty, "Taking a rocket must consume the parts and clear the result")

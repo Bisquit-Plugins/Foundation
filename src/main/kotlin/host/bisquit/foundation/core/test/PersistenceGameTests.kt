@@ -277,7 +277,7 @@ object PersistenceGameTests {
         if (entity is BlazeBoss) entity.aiStep()
         when (entity) {
             is RocketEntity -> {
-                val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.tier.unmanned && it.cargoSlots > 0 }
+                val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.cargoOnly }
                 entity.load(ItemStack(item))
                 entity.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, 1371), FluidAction.EXECUTE)
                 entity.cargo.setItem(2, ItemStack(Items.DIAMOND, 7))
@@ -401,7 +401,7 @@ object PersistenceGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun addressedCargoWaitsForAnUnloadedDestination(helper: GameTestHelper) {
-        val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.tier.unmanned && it.cargoSlots > 0 }
+        val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.cargoOnly }
         val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item)))
         rocket.moveTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
         rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, 731), FluidAction.EXECUTE)

@@ -15,6 +15,7 @@ MARK = 4.8
 RCC = shade(DARK, 22)
 TILE, TILE_LINE = (30, 31, 35), (52, 54, 60)
 LINE = shade(WHITE, -62)
+COVER = mix(WHITE, METAL, 0.55)
 
 
 def tile(q):
@@ -160,7 +161,7 @@ def srb_paint(outer):
         if 2.75 < h < 4.375 or 6.125 < h < 7.5:
             return shade(WHITE, -7)
         return None
-    return paint(WHITE, skin, checker(0.875, 1.1875), band(7.625, 7.875, ORANGE), emblem(outer, MARK),
+    return paint(WHITE, skin, checker(0.875, 1.1875), accent(7.625, 7.875), emblem(outer, MARK),
                  seams=0, sectors=0)
 
 
@@ -236,7 +237,7 @@ def orbiter_skin(q, c):
     if panes is not None:
         for x0, y0, x1, y1 in panes:
             if x0 <= q.x < x1 and y0 <= q.y < y1:
-                return (0, 0, 0, 0)
+                return shade(COVER, -8 if q.y == y0 else 0) if CARGO else (0, 0, 0, 0)
         return shade(BLACK, 6 if q.y == 0 else 0)
     if y > 6.98:
         return RCC
@@ -249,9 +250,10 @@ def orbiter_skin(q, c):
         return tile(q)
     if y > 6.5625:
         return DARK if int(y * 16) % 3 == 1 and q.x % 3 == 1 else None
-    if n[2] < -0.9 and 5.84 < y < 5.97 and 0.06 < abs(x) < 0.2:
+    overhead = n[2] < -0.9 and not CARGO
+    if overhead and 5.84 < y < 5.97 and 0.06 < abs(x) < 0.2:
         return (0, 0, 0, 0)
-    if n[2] < -0.9 and 5.78 < y < 6.03 and abs(x) < 0.26:
+    if overhead and 5.78 < y < 6.03 and abs(x) < 0.26:
         return shade(BLACK, 8)
     yi = int(y * 16)
     if roof:
@@ -287,7 +289,8 @@ def orbiter_skin(q, c):
     return c
 
 
-r.materials["orbiter"] = paint(WHITE, orbiter_skin, stamp_front(GLYPHS["5"], 0, MARK, {"#": DARK}, 3),
+placard = [stamp_front(CRATE, 0, 5.90625, {"b": BLACK, "y": YELLOW, ".": WHITE}, 1)] if CARGO else []
+r.materials["orbiter"] = paint(WHITE, orbiter_skin, stamp_front(GLYPHS["5"], 0, MARK, {"#": DARK}, 3), *placard,
                                seams=0, sectors=0, soot=0, outline=0)
 r.materials["tiles"] = paint(BLACK, lambda q, c: tile(q), seams=0, sectors=0, soot=0, outline=0)
 r.materials["rcc"] = flat(RCC)
@@ -306,9 +309,12 @@ skin = loft([hull_ring(*s) for s in STATIONS], "orbiter", caps=("base", "rcc"))
 for i in (3, 4, 5, 6, 7):
     s = skin[10 + i]
     s.panes = [(1, 2, 4, s.h - 2), (5, 2, s.w - 1, s.h - 2)] if i == 5 else [(1, 2, s.w - 1, s.h - 2)]
+    if CARGO:
+        continue
     middle = centroid(s.polys[0])
     r.face("glass", "glass", [sub(add(middle, mul(sub(p, middle), 0.86)), mul(s.n, 0.03)) for p in s.polys[0]])
-r.face("glass", "glass", [(-0.25, 5.8, ROOF + 0.03), (0.25, 5.8, ROOF + 0.03), (0.25, 6.02, ROOF + 0.03), (-0.25, 6.02, ROOF + 0.03)])
+if not CARGO:
+    r.face("glass", "glass", [(-0.25, 5.8, ROOF + 0.03), (0.25, 5.8, ROOF + 0.03), (0.25, 6.02, ROOF + 0.03), (-0.25, 6.02, ROOF + 0.03)])
 
 
 def wing_skin(q, c):

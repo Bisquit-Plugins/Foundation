@@ -13,7 +13,5 @@
   "gui.foundation.rocket.turn": "Gira a destra-sinistra",
   "gui.foundation.rocket.up_down": "Ruota in alto-basso",
   "key.foundation.rocket_inventory": "Apri l'inventario del razzo",
-  "tooltip.foundation.rocket.storage_18": "Storage Space: 18",
-  "tooltip.foundation.rocket.storage_36": "Storage Space: 36",
   "tooltip.foundation.rocket.storage_54": "Storage Space: 56"
 }

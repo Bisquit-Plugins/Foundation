@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Deshbyxor",
   "item.foundation.desh_boots": "Deshstövlar",
   "item.foundation.tier_3_rocket_schematic": "N3-raket",
-  "item.foundation.cargo_rocket_schematic": "Automatisk fraktraket",
   "item.foundation.astro_miner_schematic": "Astrobrytare",
   "item.foundation.tier_2_rocket": "N2-raket",
-  "item.foundation.tier_2_rocket_18_slots": "N2-raket",
-  "item.foundation.tier_2_rocket_36_slots": "N2-raket",
-  "item.foundation.tier_2_rocket_54_slots": "N2-raket",
-  "item.foundation.tier_2_rocket_prefueled": "N2-raket",
-  "item.foundation.cargo_rocket_18_slots": "Fraktraket",
-  "item.foundation.cargo_rocket_36_slots": "Fraktraket",
-  "item.foundation.cargo_rocket_54_slots": "Fraktraket",
-  "item.foundation.cargo_rocket_prefueled": "Fraktraket"
+  "item.foundation.tier_2_rocket_prefueled": "N2-raket"
 }

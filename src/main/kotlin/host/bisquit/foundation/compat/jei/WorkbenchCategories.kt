@@ -18,7 +18,6 @@ internal class WorkbenchCategory(gui: IGuiHelper, val page: SchematicPage) {
         tallRocket -> 126
         page.galaxySpace -> 151
         page.name == "astro_miner" -> 91
-        page.name == "cargo_rocket" -> 125
         else -> 130
     }
     private val background = gui.createDrawable(

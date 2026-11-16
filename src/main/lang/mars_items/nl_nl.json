@@ -10,15 +10,7 @@
   "item.foundation.desh_leggings": "Desh Beenstukken",
   "item.foundation.desh_boots": "Desh Laarzen",
   "item.foundation.tier_3_rocket_schematic": "Tier 3 Raket",
-  "item.foundation.cargo_rocket_schematic": "Automatische Vracht Raket",
   "item.foundation.astro_miner_schematic": "Astroïde Mijner",
   "item.foundation.tier_2_rocket": "Tier 2 Raket",
-  "item.foundation.tier_2_rocket_18_slots": "Tier 2 Raket",
-  "item.foundation.tier_2_rocket_36_slots": "Tier 2 Raket",
-  "item.foundation.tier_2_rocket_54_slots": "Tier 2 Raket",
-  "item.foundation.tier_2_rocket_prefueled": "Tier 2 Raket",
-  "item.foundation.cargo_rocket_18_slots": "Vracht Raket",
-  "item.foundation.cargo_rocket_36_slots": "Vracht Raket",
-  "item.foundation.cargo_rocket_54_slots": "Vracht Raket",
-  "item.foundation.cargo_rocket_prefueled": "Vracht Raket"
+  "item.foundation.tier_2_rocket_prefueled": "Tier 2 Raket"
 }

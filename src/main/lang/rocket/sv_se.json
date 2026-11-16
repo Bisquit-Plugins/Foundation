@@ -13,7 +13,5 @@
   "gui.foundation.rocket.turn": "Styr höger-vänster",
   "gui.foundation.rocket.up_down": "Styr upp-ner",
   "key.foundation.rocket_inventory": "Öppna rymdskeppsbagage",
-  "tooltip.foundation.rocket.storage_18": "Lastutrymme: 18",
-  "tooltip.foundation.rocket.storage_36": "Lastutrymme: 36",
   "tooltip.foundation.rocket.storage_54": "Lastutrymme: 56"
 }

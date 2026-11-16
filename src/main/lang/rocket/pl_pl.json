@@ -13,7 +13,5 @@
   "gui.foundation.rocket.turn": "Obrót w lewo-prawo",
   "gui.foundation.rocket.up_down": "Ster w górę-dół",
   "key.foundation.rocket_inventory": "Otwórz ekwipunek statku kosmicznego",
-  "tooltip.foundation.rocket.storage_18": "Wielkość magazynu: 18",
-  "tooltip.foundation.rocket.storage_36": "Wielkość magazynu: 36",
   "tooltip.foundation.rocket.storage_54": "Wielkość magazynu: 54"
 }
