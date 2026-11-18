@@ -21,54 +21,54 @@
         "down": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "up": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "north": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "south": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "west": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "east": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         }
@@ -90,45 +90,45 @@
         "down": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "texture": "#aluminum_wire"
         },
         "up": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "texture": "#aluminum_wire"
         },
         "north": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "south": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "west": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "rotation": 90,
           "texture": "#aluminum_wire"
@@ -136,9 +136,9 @@
         "east": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "rotation": 90,
           "texture": "#aluminum_wire"
@@ -161,9 +161,9 @@
         "down": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "rotation": 90,
           "texture": "#aluminum_wire"
@@ -171,9 +171,9 @@
         "up": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "rotation": 90,
           "texture": "#aluminum_wire"
@@ -181,9 +181,9 @@
         "north": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "rotation": 90,
           "texture": "#aluminum_wire"
@@ -191,9 +191,9 @@
         "south": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "rotation": 90,
           "texture": "#aluminum_wire"
@@ -201,18 +201,18 @@
         "west": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "east": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         }
@@ -234,54 +234,54 @@
         "down": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "up": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "north": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "texture": "#aluminum_wire"
         },
         "south": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "texture": "#aluminum_wire"
         },
         "west": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "texture": "#aluminum_wire"
         },
         "east": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "texture": "#aluminum_wire"
         }
@@ -303,54 +303,54 @@
         "down": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "up": {
           "uv": [
             0,
+            5,
             6,
-            4,
-            10
+            11
           ],
           "texture": "#aluminum_wire"
         },
         "north": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "texture": "#aluminum_wire"
         },
         "south": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "texture": "#aluminum_wire"
         },
         "west": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "texture": "#aluminum_wire"
         },
         "east": {
           "uv": [
             0,
+            0,
             6,
-            4,
-            10
+            5
           ],
           "texture": "#aluminum_wire"
         }

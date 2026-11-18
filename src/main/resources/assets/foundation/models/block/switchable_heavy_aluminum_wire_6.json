@@ -1,7 +1,7 @@
 {
   "parent": "foundation:block/gc/hvy_alu_wire_nsd",
   "textures": {
-    "aluminum_wire": "foundation:block/aluminum_wire_switch",
-    "particle": "foundation:block/aluminum_wire_switch"
+    "aluminum_wire": "foundation:gc5/block/switchable_heavy_aluminum_wire",
+    "particle": "foundation:gc5/block/switchable_heavy_aluminum_wire"
   }
 }
