@@ -157,6 +157,87 @@ def keys(note, seconds, velocity=0.7, ring=2.5, rng=None):
     return out * damp * attack * velocity * 0.4
 
 
+def felt(note, seconds, velocity=0.6, ring=1.0, rng=None):
+    """A soft upright piano with the felt down. Every partial is a pair of strings a fraction of a cent apart, so a
+    held note shimmers, and it decays in two stages: a quick drop, then a long aftersound. `velocity` darkens the
+    tone as well as quieting it. The note sounds for `seconds` and the array runs on while the damper falls."""
+    rng = rng or np.random.default_rng()
+    f = hz(note)
+    total = seconds + 0.5
+    t = _t(total)
+    stiffness = max(0.00035 * (f / 262) ** 1.1, 0.0001)
+    hammer = 500 + 2200 * velocity
+    second_string = 2 ** (rng.uniform(0.4, 1.1) / 1200)
+    out = np.zeros_like(t)
+    levels = 0.0
+    for k in range(1, 28):
+        fk = k * f * np.sqrt(1 + stiffness * k * k)
+        if fk > 7000:
+            break
+        level = abs(np.sin(k * np.pi * 0.13)) * k ** -(2.6 - 0.8 * velocity) / (1 + (fk / hammer) ** 2)
+        slow = ring * 2.4 * (fk / 262) ** -0.55
+        decay = 0.65 * np.exp(-t * 4 / slow) + 0.35 * np.exp(-t / slow)
+        out += level * decay * (np.sin(2 * np.pi * fk * t) + 0.35 * np.sin(2 * np.pi * fk * second_string * t))
+        levels += level
+    out /= levels
+    out += noise(total, 150, 1500, rng) * np.exp(-t * 60) * 0.05
+    damper = np.where(t < seconds, 1.0, np.exp(-(t - seconds) * 10))
+    return out * damper * np.clip(t / 0.006, 0, 1) * velocity * 0.35
+
+
+@lru_cache(maxsize=None)
+def string(note: Note, seconds=7.0, damping=0.5, sustain=7.0) -> np.ndarray:
+    """A plucked nylon string: a burst of noise circling a delay line that loses its highs on every pass
+    (Karplus-Strong). `sustain` is the seconds the fundamental takes to die away. Cached and read-only."""
+    f = hz(note)
+    smooth = damping * min(1.0, 262 / f) ** 1.2
+    n = int(SR / f - smooth)
+    fraction = SR / f - smooth - n
+    loss = 10 ** (-3 / (f * sustain))
+    loop = np.zeros(n + 3)
+    loop[0] = 1
+    loop[n:] -= loss * np.convolve([1 - smooth, smooth], [1 - fraction, fraction])
+    burst = signal.sosfilt(signal.butter(1, 2200, fs=SR, output="sos"), np.random.default_rng(int(f * 10)).standard_normal(n))
+    burst -= np.roll(burst, int(n * 0.18)) * 0.9
+    excitation = np.zeros(int(seconds * SR))
+    excitation[:n] = burst - burst.mean()
+    out = signal.lfilter([1], loop, excitation)
+    out *= envelope(seconds, 0.001, 0.3) * 0.4 / np.max(np.abs(out))
+    out.setflags(write=False)
+    return out
+
+
+_VOWELS = {"oo": ((320, 1.0, 90), (800, 0.25, 110), (2500, 0.04, 200)),
+           "ah": ((700, 1.0, 120), (1150, 0.55, 130), (2700, 0.12, 200))}
+
+
+def choir(note, seconds, attack=3.0, release=4.0, vowel="oo", voices=5, rng=None):
+    """A few singers holding one note. Each has their own tuning, vibrato and vocal tract; the vowel's formants
+    (centre hz, level, width) shape the harmonics, and the first formant follows notes sung above it."""
+    rng = rng or np.random.default_rng()
+    f = hz(note)
+    t = _t(seconds)
+    out = np.zeros_like(t)
+    for _ in range(voices):
+        own = f * 2 ** (rng.normal(0, 6) / 1200)
+        vibrato = rng.uniform(0.002, 0.005) * np.clip((t - rng.uniform(0.5, 2)) / 2, 0, 1) * np.sin(
+            2 * np.pi * rng.uniform(4.6, 5.8) * t + rng.uniform(0, 6))
+        wander = 0.003 * np.sin(2 * np.pi * rng.uniform(0.07, 0.3) * t + rng.uniform(0, 6))
+        phase = _phase(own * (1 + vibrato + wander), len(t))
+        tract = rng.uniform(0.94, 1.06)
+        voice = np.zeros_like(t)
+        power = 0.0
+        for k in range(1, int(5000 / f) + 1):
+            level = sum(gain / (1 + ((k * own - max(centre * tract, own if i == 0 else 0)) / width) ** 2)
+                        for i, (centre, gain, width) in enumerate(_VOWELS[vowel])) / k
+            voice += level * np.sin(k * phase + rng.uniform(0, 6))
+            power += level ** 2 / 2
+        breathing = 1 + 0.12 * np.sin(2 * np.pi * rng.uniform(0.1, 0.25) * t + rng.uniform(0, 6))
+        out += voice * breathing / np.sqrt(power)
+    breath = noise(seconds, 900, 2800, rng) * 0.005
+    return (out / np.sqrt(voices) * 0.2 + breath) * envelope(seconds, attack, release)
+
+
 def bell(note, seconds, ratio=3.5, index=2.0, decay=1.2, velocity=0.6):
     """An FM bell; a low `ratio` near 1.4 gives a metallic groan instead."""
     f = hz(note)
