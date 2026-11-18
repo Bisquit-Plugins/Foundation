@@ -34,8 +34,5 @@
   "block.foundation.venus_silicon_ore": "硅矿石",
   "block.foundation.venus_vapor_spout": "硫蒸汽泉",
   "block.foundation.venus_volcanic_rock": "金星火山岩",
-  "block.foundation.venus_web_string": "悬垂蛛丝",
-  "block.foundation.walkway": "通道",
-  "block.foundation.walkway_pipe": "管道通道",
-  "block.foundation.walkway_wire": "线缆通道"
+  "block.foundation.venus_web_string": "悬垂蛛丝"
 }

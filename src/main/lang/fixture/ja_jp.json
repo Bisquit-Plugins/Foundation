@@ -34,8 +34,5 @@
   "block.foundation.venus_silicon_ore": "シリコン鉱石",
   "block.foundation.venus_vapor_spout": "蒸気噴出口",
   "block.foundation.venus_volcanic_rock": "金星の火山岩",
-  "block.foundation.venus_web_string": "クモの糸",
-  "block.foundation.walkway": "通路",
-  "block.foundation.walkway_pipe": "通路",
-  "block.foundation.walkway_wire": "通路"
+  "block.foundation.venus_web_string": "クモの糸"
 }

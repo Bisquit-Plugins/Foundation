@@ -21,8 +21,5 @@
   "block.foundation.venus_silicon_ore": "Minerais de silicium",
   "block.foundation.venus_vapor_spout": "Bec de vapeur",
   "block.foundation.venus_volcanic_rock": "Roche Volcanique Vénus",
-  "block.foundation.venus_web_string": "Chaîne Web",
-  "block.foundation.walkway": "Passerelle",
-  "block.foundation.walkway_pipe": "Passerelle",
-  "block.foundation.walkway_wire": "Passerelle"
+  "block.foundation.venus_web_string": "Chaîne Web"
 }

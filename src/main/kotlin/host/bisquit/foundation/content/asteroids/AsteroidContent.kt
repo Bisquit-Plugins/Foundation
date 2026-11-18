@@ -67,12 +67,12 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val TITANIUM_BLOCK = rareBlock("titanium_block", Properties.of().mapColor(MapColor.STONE).strength(3f,
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val WALKWAY = rareBlock("walkway",
-        Tab.BLOCKS) { WalkwayBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops()
+        Tab.MACHINES) { WalkwayBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops()
         .noOcclusion()) }.pickaxe()
-    val WALKWAY_WIRE = rareBlock("walkway_wire",
+    val HEAVY_ALUMINUM_WIRE_WALKWAY = rareBlock("heavy_aluminum_wire_walkway",
         Tab.MACHINES) { WalkwayWireBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops()
         .noOcclusion()) }.pickaxe()
-    val WALKWAY_PIPE = rareBlock("walkway_pipe",
+    val FLUID_PIPE_WALKWAY = rareBlock("fluid_pipe_walkway",
         Tab.MACHINES) { WalkwayPipeBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops()
         .noOcclusion()) }.pickaxe()
     val BEAM_REFLECTOR = rareBlock("beam_reflector", Tab.MACHINES) { BeamNodeBlock(Properties.of().mapColor(MapColor.METAL).strength(0f,

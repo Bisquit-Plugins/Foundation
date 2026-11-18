@@ -9324,21 +9324,21 @@
         "foundation:compressed_titanium"
       ]
     },
-    "foundation:walkway_pipe": {
+    "foundation:fluid_pipe_walkway": {
       "status": "obtainable",
       "step": 38,
       "kind": "recipe",
-      "source": "src/main/resources/data/foundation/recipe/walkway_pipe.json",
+      "source": "src/main/resources/data/foundation/recipe/fluid_pipe_walkway.json",
       "prerequisites": [
         "foundation:compressed_titanium",
         "foundation:fluid_pipe"
       ]
     },
-    "foundation:walkway_wire": {
+    "foundation:heavy_aluminum_wire_walkway": {
       "status": "obtainable",
       "step": 38,
       "kind": "recipe",
-      "source": "src/main/resources/data/foundation/recipe/walkway_wire.json",
+      "source": "src/main/resources/data/foundation/recipe/heavy_aluminum_wire_walkway.json",
       "prerequisites": [
         "foundation:compressed_titanium",
         "foundation:heavy_aluminum_wire"
@@ -19075,11 +19075,11 @@
         ]
       }
     },
-    "foundation:walkway_pipe": {
+    "foundation:fluid_pipe_walkway": {
       "status": "obtainable",
       "step": 38,
       "kind": "recipe",
-      "source": "src/main/resources/data/foundation/recipe/walkway_pipe.json",
+      "source": "src/main/resources/data/foundation/recipe/fluid_pipe_walkway.json",
       "prerequisites": [
         "foundation:compressed_titanium",
         "foundation:fluid_pipe"
@@ -19091,15 +19091,15 @@
         "kind": "placement",
         "source": "BlockItem placement",
         "prerequisites": [
-          "foundation:walkway_pipe"
+          "foundation:fluid_pipe_walkway"
         ]
       }
     },
-    "foundation:walkway_wire": {
+    "foundation:heavy_aluminum_wire_walkway": {
       "status": "obtainable",
       "step": 38,
       "kind": "recipe",
-      "source": "src/main/resources/data/foundation/recipe/walkway_wire.json",
+      "source": "src/main/resources/data/foundation/recipe/heavy_aluminum_wire_walkway.json",
       "prerequisites": [
         "foundation:compressed_titanium",
         "foundation:heavy_aluminum_wire"
@@ -19111,7 +19111,7 @@
         "kind": "placement",
         "source": "BlockItem placement",
         "prerequisites": [
-          "foundation:walkway_wire"
+          "foundation:heavy_aluminum_wire_walkway"
         ]
       }
     },
@@ -21594,8 +21594,8 @@
       "recipe: src/main/resources/data/foundation/recipe/titanium_shovel.json",
       "recipe: src/main/resources/data/foundation/recipe/titanium_sword.json",
       "recipe: src/main/resources/data/foundation/recipe/walkway.json",
-      "recipe: src/main/resources/data/foundation/recipe/walkway_pipe.json",
-      "recipe: src/main/resources/data/foundation/recipe/walkway_wire.json"
+      "recipe: src/main/resources/data/foundation/recipe/fluid_pipe_walkway.json",
+      "recipe: src/main/resources/data/foundation/recipe/heavy_aluminum_wire_walkway.json"
     ],
     "foundation:compressor": [
       "advancement_criterion: src/main/resources/data/foundation/advancement/galacticraft/compressor.json",
@@ -22026,8 +22026,8 @@
       "recipe: src/main/resources/data/foundation/recipe/oxygen_tank_5.json",
       "recipe: src/main/resources/data/foundation/recipe/oxygen_tank_6.json",
       "recipe: src/main/resources/data/foundation/recipe/sealable_fluid_pipe.json",
-      "recipe: src/main/resources/data/foundation/recipe/walkway_pipe.json",
-      "recipe: src/main/resources/data/foundation/recipe/walkway_pipe_2.json",
+      "recipe: src/main/resources/data/foundation/recipe/fluid_pipe_walkway.json",
+      "recipe: src/main/resources/data/foundation/recipe/fluid_pipe_walkway_2.json",
       "recipe: src/main/resources/data/foundation/recipe/water_electrolyzer.json"
     ],
     "foundation:fluid_tank": [
@@ -22293,8 +22293,8 @@
       "recipe: src/main/resources/data/foundation/recipe/solar_array_module.json",
       "recipe: src/main/resources/data/foundation/recipe/switchable_heavy_aluminum_wire.json",
       "recipe: src/main/resources/data/foundation/recipe/universal_recycler.json",
-      "recipe: src/main/resources/data/foundation/recipe/walkway_wire.json",
-      "recipe: src/main/resources/data/foundation/recipe/walkway_wire_2.json"
+      "recipe: src/main/resources/data/foundation/recipe/heavy_aluminum_wire_walkway.json",
+      "recipe: src/main/resources/data/foundation/recipe/heavy_aluminum_wire_walkway_2.json"
     ],
     "foundation:heavy_duty_plate_tier_2": [
       "recipe: src/main/resources/data/foundation/recipe/compressing/tier_3_heavy_duty_plate.json",
@@ -30264,14 +30264,14 @@
     "foundation:walkway": [
       "placeable block",
       "placement: BlockItem placement",
-      "recipe: src/main/resources/data/foundation/recipe/walkway_pipe_2.json",
-      "recipe: src/main/resources/data/foundation/recipe/walkway_wire_2.json"
+      "recipe: src/main/resources/data/foundation/recipe/fluid_pipe_walkway_2.json",
+      "recipe: src/main/resources/data/foundation/recipe/heavy_aluminum_wire_walkway_2.json"
     ],
-    "foundation:walkway_pipe": [
+    "foundation:fluid_pipe_walkway": [
       "placeable block",
       "placement: BlockItem placement"
     ],
-    "foundation:walkway_wire": [
+    "foundation:heavy_aluminum_wire_walkway": [
       "placeable block",
       "placement: BlockItem placement"
     ],
@@ -34315,20 +34315,20 @@
         "foundation:walkway"
       ]
     },
-    "block:foundation:walkway_pipe": {
+    "block:foundation:fluid_pipe_walkway": {
       "step": 39,
       "kind": "placement",
       "source": "BlockItem placement",
       "prerequisites": [
-        "foundation:walkway_pipe"
+        "foundation:fluid_pipe_walkway"
       ]
     },
-    "block:foundation:walkway_wire": {
+    "block:foundation:heavy_aluminum_wire_walkway": {
       "step": 39,
       "kind": "placement",
       "source": "BlockItem placement",
       "prerequisites": [
-        "foundation:walkway_wire"
+        "foundation:heavy_aluminum_wire_walkway"
       ]
     },
     "block:foundation:water_electrolyzer": {

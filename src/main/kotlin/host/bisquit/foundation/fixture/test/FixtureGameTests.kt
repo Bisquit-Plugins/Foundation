@@ -74,7 +74,7 @@ object FixtureGameTests {
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 160)
     @JvmStatic
     fun enclosedAndWalkwayWiresCarryGeneratorPower(helper: GameTestHelper) {
-        val sinks = listOf("sealable_aluminum_wire", "sealable_heavy_aluminum_wire", "walkway_wire").mapIndexed { index, id ->
+        val sinks = listOf("sealable_aluminum_wire", "sealable_heavy_aluminum_wire", "heavy_aluminum_wire_walkway").mapIndexed { index, id ->
             val start = BlockPos(2, 2, 2 + index * 3)
             helper.setBlock(start, block("coal_generator").defaultBlockState().setValue(FacingBlock.FACING, Direction.NORTH))
             val generator = helper.getBlockEntity<CoalGeneratorBlockEntity>(start)
@@ -97,7 +97,7 @@ object FixtureGameTests {
         val start = BlockPos(3, 3, 3)
         helper.setBlock(start, block("fluid_tank"))
         helper.setBlock(start.east(), block("pull_fluid_pipe"))
-        helper.setBlock(start.east(2), block("walkway_pipe"))
+        helper.setBlock(start.east(2), block("fluid_pipe_walkway"))
         helper.setBlock(start.east(3), block("fluid_tank"))
         val source = helper.getBlockEntity<FluidTankBlockEntity>(start)
         val target = helper.getBlockEntity<FluidTankBlockEntity>(start.east(3))

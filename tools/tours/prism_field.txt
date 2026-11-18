@@ -487,8 +487,8 @@ server setblock 27 200 55 foundation:venus_volcanic_rock
 server setblock 29 200 55 foundation:venus_web_string
 server setblock 31 200 55 foundation:walkway
 log row 27 ends with walkway
-server setblock 1 200 57 foundation:walkway_pipe
-server setblock 3 200 57 foundation:walkway_wire
+server setblock 1 200 57 foundation:fluid_pipe_walkway
+server setblock 3 200 57 foundation:heavy_aluminum_wire_walkway
 server setblock 5 200 57 foundation:water_electrolyzer
 server setblock 7 200 57 foundation:white_futuristic_glass
 server setblock 9 200 57 foundation:wind_generator
@@ -524,7 +524,7 @@ log shot field_06: rows 24..27: tauceti_f_stone tauceti_f_thick_algae tauceti_f_
 server tp @s 16 211 43 0 55
 wait 30
 shot field_06
-log shot field_07: rows 28..28: walkway_pipe walkway_wire water_electrolyzer white_futuristic_glass wind_generator yellow_futuristic_glass
+log shot field_07: rows 28..28: fluid_pipe_walkway heavy_aluminum_wire_walkway water_electrolyzer white_futuristic_glass wind_generator yellow_futuristic_glass
 server tp @s 16 211 51 0 55
 wait 30
 shot field_07

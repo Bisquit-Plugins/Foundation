@@ -29,7 +29,7 @@ object MinerRules {
         "minecraft:bedrock", "minecraft:mossy_cobblestone", "minecraft:end_portal", "minecraft:end_portal_frame",
         "minecraft:nether_portal", "minecraft:stone_bricks", "minecraft:mossy_stone_bricks", "minecraft:cracked_stone_bricks",
         "minecraft:chiseled_stone_bricks", "minecraft:farmland", "minecraft:rail", "minecraft:lever", "minecraft:redstone_wire",
-        "walkway", "walkway_wire", "walkway_pipe",
+        "walkway", "heavy_aluminum_wire_walkway", "fluid_pipe_walkway",
     )
 
     fun obstruction(miner: AstroMiner, pos: BlockPos, state: BlockState): Boolean {

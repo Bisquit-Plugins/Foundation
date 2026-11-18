@@ -25,8 +25,5 @@
   "block.foundation.venus_silicon_ore": "Siliziumerz",
   "block.foundation.venus_vapor_spout": "Dampffontäne",
   "block.foundation.venus_volcanic_rock": "Venus-Vulkangestein",
-  "block.foundation.venus_web_string": "Spinnweben-Faden",
-  "block.foundation.walkway": "Gehweg",
-  "block.foundation.walkway_pipe": "Gehweg",
-  "block.foundation.walkway_wire": "Gehweg"
+  "block.foundation.venus_web_string": "Spinnweben-Faden"
 }

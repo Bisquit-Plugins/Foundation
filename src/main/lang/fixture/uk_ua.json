@@ -34,8 +34,5 @@
   "block.foundation.venus_silicon_ore": "Кремнієва руда",
   "block.foundation.venus_vapor_spout": "Сірчаний гейзер",
   "block.foundation.venus_volcanic_rock": "Вулканічний Венеріанський камінь",
-  "block.foundation.venus_web_string": "Звисаюча павутина",
-  "block.foundation.walkway": "Доріжка",
-  "block.foundation.walkway_pipe": "доріжка",
-  "block.foundation.walkway_wire": "Доріжка"
+  "block.foundation.venus_web_string": "Звисаюча павутина"
 }

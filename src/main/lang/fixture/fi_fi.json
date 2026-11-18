@@ -8,8 +8,5 @@
   "block.foundation.unlit_torch": "Soihtu",
   "block.foundation.unlit_torch_lit": "Soihtu",
   "block.foundation.unlit_wall_torch": "Soihtu",
-  "block.foundation.unlit_wall_torch_lit": "Soihtu",
-  "block.foundation.walkway": "Walkway ##NEEDS TRANSLATE##",
-  "block.foundation.walkway_pipe": "Walkway ##NEEDS TRANSLATE##",
-  "block.foundation.walkway_wire": "Walkway ##NEEDS TRANSLATE##"
+  "block.foundation.unlit_wall_torch_lit": "Soihtu"
 }

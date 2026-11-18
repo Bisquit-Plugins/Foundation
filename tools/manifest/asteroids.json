@@ -64,14 +64,14 @@
       "todo": []
     },
     {
-      "id": "walkway_wire",
+      "id": "heavy_aluminum_wire_walkway",
       "source": "galacticraftplanets:walkway",
       "meta": 1,
       "class": "BlockWalkway",
       "todo": []
     },
     {
-      "id": "walkway_pipe",
+      "id": "fluid_pipe_walkway",
       "source": "galacticraftplanets:walkway",
       "meta": 2,
       "class": "BlockWalkway",

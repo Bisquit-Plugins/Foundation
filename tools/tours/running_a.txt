@@ -46,7 +46,7 @@ server setblock 16 201 8 foundation:fluid_tank[up=true,down=false]{Fluid:{id:"fo
 server setblock 16 202 8 foundation:fluid_tank[up=false,down=true]{Fluid:{id:"foundation:oil",amount:5000}}
 server fill 4 201 4 12 201 4 foundation:fluid_pipe[east=true,west=true]{Buffer:{id:"foundation:fuel",amount:150}}
 server fill 4 201 2 12 201 2 foundation:fluid_pipe[east=true,west=true]{Buffer:{id:"foundation:oxygen",amount:120}}
-server fill 14 201 2 14 201 6 foundation:walkway_pipe[north=true,south=true]{Buffer:{id:"minecraft:water",amount:100}}
+server fill 14 201 2 14 201 6 foundation:fluid_pipe_walkway[north=true,south=true]{Buffer:{id:"minecraft:water",amount:100}}
 server fill 18 201 2 18 201 6 foundation:fluid_pipe[north=true,south=true]
 server tp @s 10.5 204 -3.5 0 30
 wait 40

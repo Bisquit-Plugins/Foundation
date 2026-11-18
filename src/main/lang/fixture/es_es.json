@@ -19,8 +19,5 @@
   "block.foundation.venus_scorched_rock": "Roca de Venus Chamuscada",
   "block.foundation.venus_silicon_ore": "Mena de Silicio",
   "block.foundation.venus_vapor_spout": "Salida de Vapor",
-  "block.foundation.venus_volcanic_rock": "Roca Volcánica de Venus",
-  "block.foundation.walkway": "Pasarela",
-  "block.foundation.walkway_pipe": "Pasarela",
-  "block.foundation.walkway_wire": "Pasarela"
+  "block.foundation.venus_volcanic_rock": "Roca Volcánica de Venus"
 }
