@@ -2,7 +2,9 @@ package host.bisquit.foundation.world.station.test
 
 import com.mojang.authlib.GameProfile
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.admin.test.AdminGameTests
 import host.bisquit.foundation.core.test.CoreGameTests
+import host.bisquit.foundation.world.station.ServerStations
 import host.bisquit.foundation.world.station.StationBook
 import host.bisquit.foundation.world.station.StationGrid
 import host.bisquit.foundation.world.station.StationOrbit
@@ -16,6 +18,7 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ClientInformation
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
@@ -143,6 +146,20 @@ object StationGameTests {
         val windows = listOf(BlockPos(-2, 1, -3), BlockPos(2, 1, -3), BlockPos(3, 1, -2), BlockPos(3, 1, 2), BlockPos(-2, 1, 3), BlockPos(2, 1, 3))
         helper.assertTrue(windows.all { helper.level.getBlockState(base.offset(it)).`is`(Blocks.GLASS_PANE) }, "The windows are not where 1.12 put them")
         helper.assertTrue(box.count { it.`is`(Blocks.GLASS_PANE) } == windows.size, "Extra windows")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun buildCommandIsRefusedOutsideCreative(helper: GameTestHelper) {
+        val player = AdminGameTests.mockPlayer(helper)
+        val book = ServerStations.book(helper.level.server)
+        fun run(command: String) = player.server.commands.dispatcher.execute(command, player.createCommandSourceStack().withSuppressedOutput())
+        give(player, "tin_ingot" to 32, "aluminum_ingot" to 16, "minecraft:iron_ingot" to 24, "advanced_wafer" to 1)
+        helper.assertTrue(run("ssbuild overworld") == 0 && book.ownedBy(player.uuid).isEmpty(), "Built a station outside creative")
+        helper.assertTrue(count(player, "tin_ingot") == 32, "A refused command took materials")
+        player.setGameMode(GameType.CREATIVE)
+        helper.assertTrue(run("ssbuild jupiter") == 0 && book.ownedBy(player.uuid).isEmpty(), "Built a station in an orbit that does not exist")
         helper.succeed()
     }
 

@@ -1,4 +1,8 @@
 {
+  "commands.foundation.ssbuild.not_creative": "You need to be in creative mode to build a Space Station with this command",
+  "commands.foundation.ssbuild.refused": "Could not build a Space Station around %s",
+  "commands.foundation.ssbuild.success": "Took you to your Space Station around %s",
+  "commands.foundation.ssbuild.unknown_orbit": "No Space Station can orbit %s",
   "commands.foundation.ssinvite.not_found": "Could not find space station for your username, you need to travel there first!",
   "commands.foundation.ssnewowner.wrong_usage": "Cannot recognise Space Station ID# - does it even exist? Usage: %s",
   "commands.foundation.ssuninvite.no_player": "Couldn't find player with username %s on your Space Station list!",

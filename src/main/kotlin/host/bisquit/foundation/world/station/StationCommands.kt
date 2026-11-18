@@ -3,6 +3,9 @@ package host.bisquit.foundation.world.station
 import com.mojang.brigadier.arguments.IntegerArgumentType
 import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.context.CommandContext
+import host.bisquit.foundation.space.displayName
+import host.bisquit.foundation.world.travel.Journeys
+import host.bisquit.foundation.world.travel.RocketCargo
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 import net.minecraft.commands.SharedSuggestionProvider
@@ -12,7 +15,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent
 
 /**
  * Any player may run `/ssinvite <player> | +all | -all` and `/ssuninvite <player>` for the
- * stations they own; `/ssnewowner <station> <player>` needs permission level 2.
+ * stations they own; `/ssnewowner <station> <player>` needs permission level 2. `/ssbuild <orbit>` builds the
+ * player's station in that orbit for free while they are in creative mode, then takes them onto it.
  */
 internal object StationCommands {
     fun register(event: RegisterCommandsEvent) {
@@ -35,6 +39,29 @@ internal object StationCommands {
                     .then(Commands.argument("player", GameProfileArgument.gameProfile()).executes(::changeOwner)),
             ),
         )
+        event.dispatcher.register(
+            Commands.literal("ssbuild").then(
+                Commands.argument("orbit", StringArgumentType.word())
+                    .suggests { _, builder -> SharedSuggestionProvider.suggest(StationOrbit.entries.map { it.serializedName }, builder) }
+                    .executes(::build),
+            ),
+        )
+    }
+
+    private fun build(context: CommandContext<CommandSourceStack>): Int {
+        val player = context.source.playerOrException
+        val name = StringArgumentType.getString(context, "orbit")
+        val orbit = StationOrbit.entries.find { it.serializedName == name }
+            ?: return fail(context, Component.translatable("commands.foundation.ssbuild.unknown_orbit", name))
+        if (!player.isCreative) return fail(context, Component.translatable("commands.foundation.ssbuild.not_creative"))
+        val owned = ServerStations.book(context.source.server).ownedBy(player.uuid, orbit) != null
+        if (!owned && !ServerStations.create(player, orbit.planet)) {
+            return fail(context, Component.translatable("commands.foundation.ssbuild.refused", orbit.planet.displayName))
+        }
+        val landing = ServerStations.landing(player, orbit) ?: return notFound(context)
+        Journeys.travel(player, RocketCargo(emptyList(), 0), landing)
+        context.source.sendSuccess({ Component.translatable("commands.foundation.ssbuild.success", orbit.planet.displayName) }, false)
+        return 1
     }
 
     private fun invite(context: CommandContext<CommandSourceStack>): Int {
@@ -83,8 +110,10 @@ internal object StationCommands {
         return 1
     }
 
-    private fun notFound(context: CommandContext<CommandSourceStack>): Int {
-        context.source.sendFailure(Component.translatable("commands.foundation.ssinvite.not_found"))
+    private fun notFound(context: CommandContext<CommandSourceStack>) = fail(context, Component.translatable("commands.foundation.ssinvite.not_found"))
+
+    private fun fail(context: CommandContext<CommandSourceStack>, message: Component): Int {
+        context.source.sendFailure(message)
         return 0
     }
 
