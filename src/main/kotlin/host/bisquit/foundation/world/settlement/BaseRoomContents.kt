@@ -137,7 +137,7 @@ internal fun BaseRoom.contentState(x: Int, y: Int, z: Int, maxX: Int, maxZ: Int,
                 if ((z == maxZ - 2 && x == maxX / 2 + 1 || (z == closerz && (x == 2 || x == maxX - 1)) && maxX > 5) && maxZ > 3) {
                     state = state("nasa_workbench")
                 } else {
-                    state = state("asteroid_decoration")
+                    state = state("steel_decoration_block")
                 }
             }
         }
@@ -195,7 +195,7 @@ internal fun BaseRoom.contentState(x: Int, y: Int, z: Int, maxX: Int, maxZ: Int,
         RoomType.CONTROL -> {
             if (y == 1) {
                 if (x == maxX / 2 + 1 && z == maxZ - 2) {
-                    state = state("asteroid_decoration")
+                    state = state("steel_decoration_block")
                 } else {
                     state = baseSlab(6)
                 }
@@ -218,10 +218,10 @@ internal fun BaseRoom.contentState(x: Int, y: Int, z: Int, maxX: Int, maxZ: Int,
                 if ((z == 1 && x > 1) && x < maxX) {
                     state = baseSlab(6)
                 } else if ((z != 0 || !xEntrance) || highEntrance) {
-                    state = state("asteroid_decoration")
+                    state = state("steel_decoration_block")
                 }
             } else if (z == 0 && (y > (if (highEntrance) 5 else 3) || !xEntrance)) {
-                state = state("asteroid_decoration")
+                state = state("steel_decoration_block")
             } else if (y <= 4 && ((z == maxZ || x == 1) || x == maxX)) {
                 if ((z == maxZ && x % 2 == 0) && x < maxX) {
                     if (y == 2) {
@@ -232,10 +232,10 @@ internal fun BaseRoom.contentState(x: Int, y: Int, z: Int, maxX: Int, maxZ: Int,
                         state = horizontal("cryogenic_chamber", 4 + (if (x == 1) facing else facing2))
                     }
                 } else {
-                    state = state("asteroid_decoration")
+                    state = state("steel_decoration_block")
                 }
             } else if ((y > 5 || y == configuration.roomHeight) || ((z == maxZ || x == 1) || x == maxX)) {
-                state = state("asteroid_decoration")
+                state = state("steel_decoration_block")
             }
         }
     }

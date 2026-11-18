@@ -113,7 +113,7 @@
       "todo": []
     },
     {
-      "id": "dark_decoration_slab",
+      "id": "steel_decoration_slab",
       "source": "galacticraftcore:slab_gc_half",
       "meta": 6,
       "class": "BlockSlabGC",

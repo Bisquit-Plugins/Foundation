@@ -38,7 +38,7 @@ object SettlementTests {
         data.details.putInt("Room", RoomType.CONTROL.ordinal)
         val room = BaseRoom(data)
         room.build(placement(helper, room))
-        helper.assertTrue(helper.level.getBlockState(origin.offset(4, 0, 0)).`is`(settlementBlock("asteroid_decoration")),
+        helper.assertTrue(helper.level.getBlockState(origin.offset(4, 0, 0)).`is`(settlementBlock("steel_decoration_block")),
             "Control room entrance must use asteroid decoration")
         helper.succeed()
     }

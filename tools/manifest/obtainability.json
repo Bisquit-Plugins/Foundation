@@ -327,13 +327,13 @@
         "block:foundation:asteroid_aluminum_ore"
       ]
     },
-    "foundation:asteroid_decoration": {
+    "foundation:steel_decoration_block": {
       "status": "obtainable",
       "step": 36,
       "kind": "loot",
-      "source": "src/generated/resources/data/foundation/loot_table/blocks/asteroid_decoration.json",
+      "source": "src/generated/resources/data/foundation/loot_table/blocks/steel_decoration_block.json",
       "prerequisites": [
-        "block:foundation:asteroid_decoration"
+        "block:foundation:steel_decoration_block"
       ]
     },
     "foundation:asteroid_ilmenite_ore": {
@@ -2343,13 +2343,13 @@
         "foundation:parachute"
       ]
     },
-    "foundation:dark_decoration_slab": {
+    "foundation:steel_decoration_slab": {
       "status": "obtainable",
       "step": 36,
       "kind": "loot",
-      "source": "src/generated/resources/data/foundation/loot_table/blocks/dark_decoration_slab.json",
+      "source": "src/generated/resources/data/foundation/loot_table/blocks/steel_decoration_slab.json",
       "prerequisites": [
-        "block:foundation:dark_decoration_slab"
+        "block:foundation:steel_decoration_slab"
       ]
     },
     "foundation:dark_diagonal_lighting_panel": {
@@ -9853,13 +9853,13 @@
         ]
       }
     },
-    "foundation:asteroid_decoration": {
+    "foundation:steel_decoration_block": {
       "status": "obtainable",
       "step": 36,
       "kind": "loot",
-      "source": "src/generated/resources/data/foundation/loot_table/blocks/asteroid_decoration.json",
+      "source": "src/generated/resources/data/foundation/loot_table/blocks/steel_decoration_block.json",
       "prerequisites": [
-        "block:foundation:asteroid_decoration"
+        "block:foundation:steel_decoration_block"
       ],
       "has_item": true,
       "world_state": {
@@ -12292,13 +12292,13 @@
         ]
       }
     },
-    "foundation:dark_decoration_slab": {
+    "foundation:steel_decoration_slab": {
       "status": "obtainable",
       "step": 36,
       "kind": "loot",
-      "source": "src/generated/resources/data/foundation/loot_table/blocks/dark_decoration_slab.json",
+      "source": "src/generated/resources/data/foundation/loot_table/blocks/steel_decoration_slab.json",
       "prerequisites": [
-        "block:foundation:dark_decoration_slab"
+        "block:foundation:steel_decoration_slab"
       ],
       "has_item": true,
       "world_state": {
@@ -20624,7 +20624,7 @@
       "recipe: src/main/resources/data/foundation/recipe/aluminum_ingot_4.json",
       "recipe: src/main/resources/data/foundation/recipe/aluminum_ingot_5.json"
     ],
-    "foundation:asteroid_decoration": [
+    "foundation:steel_decoration_block": [
       "placeable block",
       "placement: BlockItem placement"
     ],
@@ -21688,7 +21688,7 @@
     "foundation:cyan_parachute": [
       "recipe: src/main/resources/data/foundation/recipe/module_lander_2.json"
     ],
-    "foundation:dark_decoration_slab": [
+    "foundation:steel_decoration_slab": [
       "placeable block",
       "placement: BlockItem placement"
     ],
@@ -30959,7 +30959,7 @@
         "body:foundation:asteroids"
       ]
     },
-    "block:foundation:asteroid_decoration": {
+    "block:foundation:steel_decoration_block": {
       "step": 35,
       "kind": "world_generation",
       "source": "src/main/kotlin/host/bisquit/foundation/world/settlement/BasePieces.kt",
@@ -31813,7 +31813,7 @@
         "foundation:cyan_futuristic_glass"
       ]
     },
-    "block:foundation:dark_decoration_slab": {
+    "block:foundation:steel_decoration_slab": {
       "step": 35,
       "kind": "world_generation",
       "source": "src/main/kotlin/host/bisquit/foundation/world/settlement/BasePieces.kt",

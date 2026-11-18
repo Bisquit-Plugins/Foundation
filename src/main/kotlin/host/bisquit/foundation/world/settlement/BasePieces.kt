@@ -91,14 +91,14 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
         val maxZ = if (ew) sizeX else sizeZ
         p.random.nextInt(99)
         val floor = when (roomType) {
-            RoomType.ENGINEERING, RoomType.CRYO -> state("asteroid_decoration")
+            RoomType.ENGINEERING, RoomType.CRYO -> state("steel_decoration_block")
             RoomType.MEDICAL -> Blocks.IRON_TRAPDOOR.defaultBlockState()
             RoomType.CONTROL -> baseSlab(6)
             else -> null
         }
         val entrance = when (roomType) {
             RoomType.MEDICAL -> baseTrapdoor(8)
-            RoomType.CONTROL -> state("asteroid_decoration")
+            RoomType.CONTROL -> state("steel_decoration_block")
             else -> floor
         }
         for (x in 0..maxX) for (y in 0..sizeY) for (z in 0..maxZ) {

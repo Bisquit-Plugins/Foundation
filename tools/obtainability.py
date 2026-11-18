@@ -489,7 +489,7 @@ class Audit:
             self.edge('entity:' + ident(entity), [ident(n) if ':' not in n else n for n in needs], str(KOTLIN.relative_to(ROOT) / code), 'code_spawn')
         for block in ('mars_desh_ore', 'mars_stone'):
             self.edge(ident(block), ['block:' + ident(block), 'minecraft:diamond_pickaxe'], 'src/main/kotlin/host/bisquit/foundation/content/mars/MarsBlockTypes.kt', 'silk_touch')
-        for block in ('asteroid_decoration', 'concealed_detector', 'dark_decoration_slab'):
+        for block in ('steel_decoration_block', 'concealed_detector', 'steel_decoration_slab'):
             self.block(ident(block), ident('asteroids'), 'src/main/kotlin/host/bisquit/foundation/world/settlement/BasePieces.kt')
         for block in ('mars_cavernous_vine', 'bacterial_sludge'):
             self.block(ident(block), ident('mars'), 'src/main/kotlin/host/bisquit/foundation/world/engine/Carver.kt')

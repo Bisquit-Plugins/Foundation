@@ -108,7 +108,7 @@ object Arrivals {
 internal class AsteroidLanding(private val level: ServerLevel, private val field: AsteroidField) {
     private val geometry = field.geometry
     private val rock = listOf("asteroid_rock", "asteroid_rock_1", "asteroid_rock_2", "asteroid_aluminum_ore",
-        "asteroid_ilmenite_ore", "asteroid_iron_ore", "asteroid_decoration", "titanium_block")
+        "asteroid_ilmenite_ore", "asteroid_iron_ore", "steel_decoration_block", "titanium_block")
         .mapTo(HashSet()) { BuiltInRegistries.BLOCK.get(Foundation.id(it)) }
 
     fun find(at: BlockPos): BlockPos {

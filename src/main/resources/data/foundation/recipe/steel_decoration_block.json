@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:steel_decoration_block",
+    "count": 4
+  },
+  "pattern": [
+    "XX ",
+    "XXY",
+    "   "
+  ],
+  "key": {
+    "X": {
+      "tag": "c:stones"
+    },
+    "Y": {
+      "tag": "c:plates/steel"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "block.foundation.asteroid_aluminum_ore": "Алюминиевая руда",
-  "block.foundation.asteroid_decoration": "Тёмный декоративный блок",
+  "block.foundation.steel_decoration_block": "Стальной декоративный блок",
   "block.foundation.asteroid_ilmenite_ore": "Ильменитовая руда",
   "block.foundation.asteroid_iron_ore": "Железная руда",
   "block.foundation.asteroid_rock": "Астероидный камень",
@@ -8,8 +8,8 @@
   "block.foundation.asteroid_rock_2": "Астероидный камень",
   "block.foundation.beam_receiver": "Лучевой приёмник энергии",
   "block.foundation.beam_reflector": "Лучевой отражатель энергии",
-  "block.foundation.dark_decoration_stairs": "Тёмные декоративные ступеньки",
-  "block.foundation.dark_decoration_wall": "Тёмная декоративная стена",
+  "block.foundation.steel_decoration_stairs": "Стальные декоративные ступеньки",
+  "block.foundation.steel_decoration_wall": "Стальная декоративная стена",
   "block.foundation.dense_ice": "Плотный лёд",
   "block.foundation.fluid_pipe_walkway": "Дорожка с жидкостной трубой",
   "block.foundation.heavy_aluminum_wire_walkway": "Дорожка с толстым алюминиевым проводом",

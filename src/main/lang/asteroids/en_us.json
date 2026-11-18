@@ -1,6 +1,6 @@
 {
   "block.foundation.asteroid_aluminum_ore": "Aluminum Ore",
-  "block.foundation.asteroid_decoration": "Dark Decoration Block",
+  "block.foundation.steel_decoration_block": "Steel Decoration Block",
   "block.foundation.asteroid_ilmenite_ore": "Ilmenite Ore",
   "block.foundation.asteroid_iron_ore": "Iron Ore",
   "block.foundation.asteroid_rock": "Asteroid Rock",
@@ -8,8 +8,8 @@
   "block.foundation.asteroid_rock_2": "Asteroid Rock",
   "block.foundation.beam_receiver": "Energy Beam Receiver",
   "block.foundation.beam_reflector": "Energy Beam Reflector",
-  "block.foundation.dark_decoration_stairs": "Dark Decoration Stairs",
-  "block.foundation.dark_decoration_wall": "Dark Decoration Wall",
+  "block.foundation.steel_decoration_stairs": "Steel Decoration Stairs",
+  "block.foundation.steel_decoration_wall": "Steel Decoration Wall",
   "block.foundation.dense_ice": "Dense Ice",
   "block.foundation.fluid_pipe_walkway": "Fluid Pipe Walkway",
   "block.foundation.heavy_aluminum_wire_walkway": "Heavy Aluminum Wire Walkway",

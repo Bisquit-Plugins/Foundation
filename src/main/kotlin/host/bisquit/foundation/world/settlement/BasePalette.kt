@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.properties.SlabType
 private val STAIR_FACINGS = listOf(Direction.EAST, Direction.WEST, Direction.SOUTH, Direction.NORTH)
 private val WIRES = listOf("aluminum_wire", "heavy_aluminum_wire", "switchable_aluminum_wire", "switchable_heavy_aluminum_wire")
 private val SLABS = listOf("tin_decoration_slab_1", "tin_decoration_slab_2", "moon_rock_slab", "moon_dungeon_brick_slab",
-    "mars_cobblestone_slab", "mars_dungeon_brick_slab", "dark_decoration_slab")
+    "mars_cobblestone_slab", "mars_dungeon_brick_slab", "steel_decoration_slab")
 private val WALLS = listOf("tin_decoration_wall_1", "tin_decoration_wall_2", "moon_rock_wall", "moon_dungeon_brick_wall")
 
 internal fun stairs(id: String, meta: Int) = state(id)

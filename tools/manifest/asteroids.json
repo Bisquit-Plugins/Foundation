@@ -43,7 +43,7 @@
       "todo": []
     },
     {
-      "id": "asteroid_decoration",
+      "id": "steel_decoration_block",
       "source": "galacticraftplanets:asteroids_block",
       "meta": 6,
       "class": "BlockBasicAsteroids",
@@ -134,14 +134,14 @@
       "todo": []
     },
     {
-      "id": "dark_decoration_stairs",
+      "id": "steel_decoration_stairs",
       "source": "",
       "meta": 0,
       "class": "StairBlock",
       "todo": []
     },
     {
-      "id": "dark_decoration_wall",
+      "id": "steel_decoration_wall",
       "source": "",
       "meta": 0,
       "class": "WallBlock",

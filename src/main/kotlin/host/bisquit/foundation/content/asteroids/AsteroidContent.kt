@@ -70,10 +70,10 @@ internal object AsteroidContent : ContentModule("asteroids") {
         0f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.DIAMOND).drops(Drops.WithLookup { block, lookup -> AsteroidLoot(lookup).ilmenite(block) })
     val ASTEROID_IRON_ORE = rareBlock("asteroid_iron_ore", Properties.of().mapColor(MapColor.STONE).strength(3f,
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON).dropsRaw()
-    val ASTEROID_DECORATION = rareBlock("asteroid_decoration", Properties.of().mapColor(MapColor.STONE).strength(3f,
+    val STEEL_DECORATION_BLOCK = rareBlock("steel_decoration_block", Properties.of().mapColor(MapColor.STONE).strength(3f,
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
-    val DARK_DECORATION_STAIRS = rareBlock("dark_decoration_stairs") { stairsOf(ASTEROID_DECORATION) }.pickaxe().stairs()
-    val DARK_DECORATION_WALL = rareBlock("dark_decoration_wall") { wallOf(ASTEROID_DECORATION) }.pickaxe().wall()
+    val STEEL_DECORATION_STAIRS = rareBlock("steel_decoration_stairs") { stairsOf(STEEL_DECORATION_BLOCK) }.pickaxe().stairs()
+    val STEEL_DECORATION_WALL = rareBlock("steel_decoration_wall") { wallOf(STEEL_DECORATION_BLOCK) }.pickaxe().wall()
     val TITANIUM_BLOCK = rareBlock("titanium_block", Properties.of().mapColor(MapColor.STONE).strength(3f,
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val WALKWAY = rareBlock("walkway",
@@ -154,10 +154,10 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val STRANGE_SEED_1 = item("strange_seed_1", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
 
     override fun recipes(output: RecipeOutput) =
-        output.decorationShapes(ASTEROID_DECORATION, CoreBlocks.DARK_DECORATION_SLAB, DARK_DECORATION_STAIRS, DARK_DECORATION_WALL)
+        output.decorationShapes(STEEL_DECORATION_BLOCK, CoreBlocks.STEEL_DECORATION_SLAB, STEEL_DECORATION_STAIRS, STEEL_DECORATION_WALL)
 
     override fun blockStates(provider: BlockStateProvider) =
-        provider.decorationShapes(Foundation.id("block/asteroids/asteroid_deco_model"), DARK_DECORATION_STAIRS, DARK_DECORATION_WALL)
+        provider.decorationShapes(Foundation.id("block/asteroids/asteroid_deco_model"), STEEL_DECORATION_STAIRS, STEEL_DECORATION_WALL)
 
     private fun rareBlock(id: String, properties: Properties, tab: Tab? = Tab.BLOCKS) =
         rareBlock(id, tab) { Block(properties) }

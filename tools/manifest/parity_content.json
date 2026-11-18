@@ -116,7 +116,7 @@
         "what": "Restore colored-glass blast resistance to 0.2; only plain glass retains resistance 2."
       },
       {
-        "id": "dark_decoration_slab",
+        "id": "steel_decoration_slab",
         "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockSlabGC."
       },
       {
