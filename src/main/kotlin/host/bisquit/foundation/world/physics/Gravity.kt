@@ -32,6 +32,10 @@ internal const val LIVING_GRAVITY = 0.08
 internal val GRAVITY_MODIFIER = Foundation.id("celestial_gravity")
 internal val AREA_GRAVITY_MODIFIER = Foundation.id("gravitation_module")
 
+/** The environment whose gravity [this] feels: none (the Overworld's) for a player who chose `/gravity earth`. */
+val Entity.gravityEnvironment: Environment?
+    get() = if (this is Player && getData(Physics.earthGravity)) null else level().celestialBody?.value()?.environment
+
 /** Entities with their own propulsion ignore gravity outside celestial dimensions. */
 interface AntiGravity
 
@@ -125,23 +129,23 @@ internal object GravityEvents {
     fun onJoin(event: EntityJoinLevelEvent) {
         if (event.level.isClientSide) return
         val entity = event.entity as? LivingEntity ?: return
-        applyGravity(entity, event.level.celestialBody?.value()?.environment)
+        applyGravity(entity, entity.gravityEnvironment)
     }
 
     fun onDimensionChange(event: PlayerEvent.PlayerChangedDimensionEvent) {
-        applyGravity(event.entity, event.entity.level().celestialBody?.value()?.environment)
+        applyGravity(event.entity, event.entity.gravityEnvironment)
     }
 
     fun onTick(event: EntityTickEvent.Pre) {
         val entity = event.entity as? LivingEntity ?: return
         if (entity.level().isClientSide) return
-        val environment = entity.level().celestialBody?.value()?.environment
+        val environment = entity.gravityEnvironment
         val chickenHasAir = entity is Chicken && environment != null && chickenHasAir(entity)
         applyGravity(entity, environment, chickenHasAir, areaGravity(entity))
     }
 
     fun onFall(event: LivingFallEvent) {
-        event.distance = fallDistance(event.distance, event.entity.level().celestialBody?.value()?.environment)
+        event.distance = fallDistance(event.distance, event.entity.gravityEnvironment)
     }
 }
 

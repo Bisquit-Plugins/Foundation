@@ -3,6 +3,7 @@ package host.bisquit.foundation.world.zerog.client
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import host.bisquit.foundation.space.celestialBody
+import host.bisquit.foundation.world.physics.Physics
 import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.zerog.SpinSync
 import net.minecraft.client.Minecraft
@@ -46,12 +47,12 @@ internal object ZeroGClient {
     }
 
     /**
-     * 1.12's `ModelBipedGC`: a player off the ground on another world, not riding, swims through the air, arms sweeping slowly
+     * 1.12's `ModelBipedGC`: a player off the ground on another world, not riding nor keeping Earth gravity, swims through the air, arms sweeping slowly
      * opposite each other and legs kicking at a third of the walking pace. Called at the end of [HumanoidModel.setupAnim].
      */
     @JvmStatic
     fun pose(model: HumanoidModel<*>, entity: LivingEntity, swing: Float, amount: Float) {
-        if (entity !is Player || entity.onGround() || entity.isPassenger || entity.level().let { it.dimension() == Level.OVERWORLD
+        if (entity !is Player || entity.onGround() || entity.isPassenger || entity.getData(Physics.earthGravity) || entity.level().let { it.dimension() == Level.OVERWORLD
             || it.celestialBody == null }) return
         val stroke = cos(swing * 0.1162f)
         val rightArmWalk = if (model.rightArmPose == HumanoidModel.ArmPose.ITEM) 1f else 2f

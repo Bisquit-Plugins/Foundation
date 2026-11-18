@@ -32,8 +32,7 @@ object ZeroG : Feature {
     /** Off the ground in zero gravity, slow digging is sped back up to the speed it has on the ground. */
     private fun breakSpeed(event: PlayerEvent.BreakSpeed) {
         val player = event.entity
-        if (!AdminConfig.hardMode.get() && !player.onGround() && player.level()
-            .weightless != null && event.originalSpeed < 5f) event.newSpeed = event.originalSpeed * 5f
+        if (!AdminConfig.hardMode.get() && !player.onGround() && player.weightless != null && event.originalSpeed < 5f) event.newSpeed = event.originalSpeed * 5f
     }
 
     override val gameTests = listOf(ZeroGGameTests::class.java)

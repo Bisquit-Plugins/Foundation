@@ -1,11 +1,14 @@
 package host.bisquit.foundation.world.physics.test
 
+import com.mojang.brigadier.exceptions.CommandSyntaxException
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.admin.test.AdminGameTests
 import host.bisquit.foundation.space.Atmosphere
 import host.bisquit.foundation.space.Environment
 import host.bisquit.foundation.world.physics.AREA_GRAVITY_MODIFIER
 import host.bisquit.foundation.world.physics.GRAVITY_MODIFIER
 import host.bisquit.foundation.world.physics.GravityKind
+import host.bisquit.foundation.world.physics.Physics
 import host.bisquit.foundation.world.physics.applyGravity
 import host.bisquit.foundation.world.physics.chickenHasAir
 import host.bisquit.foundation.world.physics.fallDistance
@@ -98,6 +101,22 @@ object GravityGameTests {
         close(helper, livingGravityMultiplier(moon.copy(gravity = 2f), armorOverride = 50), 1.5, "High-gravity armor override")
         close(helper, livingGravityMultiplier(moon, armorOverride = 150), 1.0, "Armor override is capped at 100 percent")
         close(helper, livingGravityMultiplier(moon, armorOverride = -50), 0.225, "Negative armor override is clamped")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun gravityCommandSwitchesEarthGravity(helper: GameTestHelper) {
+        val player = AdminGameTests.mockPlayer(helper)
+        val dispatcher = player.server.commands.dispatcher
+        fun run(command: String, permission: Int = 2) =
+            dispatcher.execute(command, player.createCommandSourceStack().withPermission(permission).withSuppressedOutput())
+        val denied = try { run("gravity earth", permission = 0); false } catch (_: CommandSyntaxException) { true }
+        helper.assertTrue(denied && !player.getData(Physics.earthGravity), "Non-operators must not change their gravity")
+        run("gravity earth")
+        helper.assertTrue(player.getData(Physics.earthGravity), "/gravity earth must keep Overworld gravity")
+        run("gravity default")
+        helper.assertTrue(!player.getData(Physics.earthGravity), "/gravity default must restore the body's gravity")
         helper.succeed()
     }
 

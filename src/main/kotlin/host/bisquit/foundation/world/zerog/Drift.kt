@@ -2,6 +2,7 @@ package host.bisquit.foundation.world.zerog
 
 import host.bisquit.foundation.space.Environment
 import host.bisquit.foundation.space.celestialBody
+import host.bisquit.foundation.world.physics.Physics
 import host.bisquit.foundation.world.station.StationOrbit
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
@@ -23,6 +24,9 @@ import kotlin.math.sin
 
 /** The environment of [level] if it is weightless. */
 val Level.weightless: Environment? get() = celestialBody?.value()?.environment?.takeIf { it.zeroGravity }
+
+/** The environment of [player]'s level if it leaves them weightless, which `/gravity earth` stops. */
+val Player.weightless: Environment? get() = level().weightless?.takeIf { !getData(Physics.earthGravity) }
 
 /** Things that float and spin: items, mobs, primed TNT and falling blocks. Players move themselves. */
 fun drifts(entity: Entity) = entity is ItemEntity || entity is LivingEntity && entity !is Player || entity is PrimedTnt || entity is FallingBlockEntity

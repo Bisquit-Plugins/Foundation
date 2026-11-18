@@ -1,0 +1,4 @@
+{
+  "commands.foundation.gravity.default": "Your gravity is now the gravity of the body you are on",
+  "commands.foundation.gravity.earth": "Your gravity is now Overworld gravity on every body"
+}

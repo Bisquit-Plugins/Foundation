@@ -59,7 +59,7 @@ internal object FreefallClient {
     fun onTick(event: PlayerTickEvent.Post) {
         val player = event.entity as? LocalPlayer ?: return
         val state = freefall ?: return
-        val environment = player.level().weightless ?: return
+        val environment = player.weightless ?: return
         val spin = SpinSync.client?.takeIf { StationOrbit.forDimension(player.level().dimension()) != null }
         val free = state.freefall(controls) { reachesSurface(player.boundingBox, player.yRot, spin?.box, player.level()::loadedBlock) }
         val (push, collided) = if (free && spin != null) spinWith(player, spin) else Vec3.ZERO to !free
@@ -108,5 +108,5 @@ internal object FreefallClient {
 
     private fun halve(distance: Double) = (distance / 2).takeIf { it >= 0.01 || it <= -0.01 } ?: 0.0
 
-    private fun active(player: LocalPlayer) = player.level().weightless != null && !player.isPassenger && !player.isSpectator
+    private fun active(player: LocalPlayer) = player.weightless != null && !player.isPassenger && !player.isSpectator
 }

@@ -55,6 +55,7 @@ import host.bisquit.foundation.vehicle.GroundVehicle
 import host.bisquit.foundation.weather.StormState
 import host.bisquit.foundation.weather.WeatherKind
 import host.bisquit.foundation.weather.WeatherState
+import host.bisquit.foundation.world.physics.Physics
 import host.bisquit.foundation.world.settlement.CrashedProbeBlockEntity
 import host.bisquit.foundation.world.spawning.Meteor
 import host.bisquit.foundation.world.station.StationBook
@@ -558,6 +559,7 @@ object PersistenceGameTests {
         player.setData(Travel.bedSpawns, setOf(Level.OVERWORLD))
         player.setData(Travel.bedWarning, true)
         player.setData(Travel.justLanded, true)
+        player.setData(Physics.earthGravity, true)
         val saved = requireNotNull(player.serializeAttachments(player.registryAccess()))
         val restored = AdminGameTests.mockPlayer(helper)
         restored.load(player.saveWithoutId(CompoundTag()))
