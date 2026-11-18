@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.ItemInteractionResult
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.util.DefaultRandomPos
 import net.minecraft.world.entity.monster.Enemy
@@ -35,6 +36,10 @@ class ArcLampBlock(properties: Properties) : UtilityBlock(properties, UtilityReg
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(FACING, POWERED) }
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState = defaultBlockState()
         .setValue(FACING, context.clickedFace.opposite).setValue(POWERED, context.level.hasNeighborSignal(context.clickedPos))
+
+    override fun setPlacedBy(level: Level, pos: BlockPos, state: BlockState, placer: LivingEntity?, stack: ItemStack) {
+        if (!level.isClientSide && placer != null) (level.getBlockEntity(pos) as? ArcLampBlockEntity)?.aim(placer.lookAngle)
+    }
 
     override fun canSurvive(state: BlockState, level: LevelReader, pos: BlockPos): Boolean {
         val rear = state.getValue(FACING)
@@ -87,13 +92,22 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
     private val lights = BrightAir()
     val enabled get() = !blockState.getValue(ArcLampBlock.POWERED)
     val rear: Direction get() = blockState.getValue(ArcLampBlock.FACING)
-    val beam: Direction get() = Direction.from3DDataValue(when (rear) {
+    val beam: Direction get() = beam(rotation)
+
+    private fun beam(rotation: Int) = Direction.from3DDataValue(when (rear) {
         Direction.DOWN, Direction.UP -> rotation + 2
         Direction.NORTH -> if (rotation > 1) 7 - rotation else rotation
         Direction.SOUTH -> if (rotation > 1) rotation + 2 else rotation
         Direction.WEST -> rotation
         Direction.EAST -> if (rotation > 1) 5 - rotation else rotation
     })
+
+    /** Turns the beam to whichever of its four directions is closest to [look], as when a player places the lamp. */
+    fun aim(look: Vec3) {
+        rotation = (0..3).maxBy { beam(it).let { d -> d.stepX * look.x + d.stepY * look.y + d.stepZ * look.z } }
+        requestLight()
+        sync()
+    }
 
     override fun tick() {
         val level = level ?: return

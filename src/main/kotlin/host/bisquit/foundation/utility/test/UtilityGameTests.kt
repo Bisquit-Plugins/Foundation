@@ -11,6 +11,7 @@ import host.bisquit.foundation.core.block.FacingBlock
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.power.PowerPartBlockEntity
 import host.bisquit.foundation.utility.ArcLampBlock
+import host.bisquit.foundation.utility.ArcLampBlockEntity
 import host.bisquit.foundation.utility.ConcealedRedstoneBlock
 import host.bisquit.foundation.utility.CryogenicBlockEntity
 import host.bisquit.foundation.utility.DeconstructorBlockEntity
@@ -136,6 +137,31 @@ object UtilityGameTests {
                 helper.assertTrue(helper.getBlockState(lamp).getValue(ArcLampBlock.POWERED), "redstone should turn off the lamp")
             }.thenSucceed()
     }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun placedLampAimsWhereThePlayerLooks(helper: GameTestHelper) {
+        val pos = BlockPos(7, 2, 7)
+        helper.setBlock(pos.below(), Blocks.STONE)
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        for ((rear, yaw, pitch, expected) in listOf(
+            Quad(Direction.DOWN, 270f, 30f, Direction.EAST),
+            Quad(Direction.DOWN, 0f, 60f, Direction.SOUTH),
+            Quad(Direction.UP, 90f, -40f, Direction.WEST),
+            Quad(Direction.NORTH, 0f, 80f, Direction.DOWN),
+        )) {
+            val state = CoreMachines.ARC_LAMP.get().defaultBlockState().setValue(ArcLampBlock.FACING, rear)
+            helper.setBlock(pos, state)
+            player.yRot = yaw
+            player.xRot = pitch
+            state.block.setPlacedBy(helper.level, helper.absolutePos(pos), state, player, ItemStack.EMPTY)
+            val beam = helper.getBlockEntity<ArcLampBlockEntity>(pos).beam
+            helper.assertTrue(beam == expected, "A lamp mounted $rear placed looking $expected must aim $expected, got $beam")
+        }
+        helper.succeed()
+    }
+
+    private data class Quad(val rear: Direction, val yaw: Float, val pitch: Float, val expected: Direction)
 
     private fun lamp(helper: GameTestHelper): BlockPos {
         val pos = BlockPos(7, 4, 10)
