@@ -2,11 +2,14 @@ package host.bisquit.foundation.sky.test
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.sky.Clouds
+import host.bisquit.foundation.sky.SideSun
 import host.bisquit.foundation.sky.SkyData
 import host.bisquit.foundation.sky.Weather
 import host.bisquit.foundation.space.celestialBodies
+import net.minecraft.core.BlockPos
 import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.nio.file.Files
@@ -77,6 +80,17 @@ object SkyGameTests {
             profile.images.mapNotNull { it.body }.filterNot { registry.containsKey(Foundation.id(it)) }.map { "$id -> $it" }
         }
         helper.assertTrue(missing.isEmpty(), "Sky images refer to unregistered celestial bodies: $missing")
+        helper.succeed()
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun sideSunLightsOnlyAsteroidsAndIsBlockedByWalls(helper: GameTestHelper) {
+        helper.assertTrue(SkyData.profiles.filterValues { it.sideSun }.keys == setOf("asteroids"), "Only the asteroid field has a side sun")
+        helper.assertTrue(SideSun.shade(-1f, 0f) > SideSun.shade(0f, 0f) && SideSun.shade(0f, 0f) > SideSun.shade(1f, 0f),
+            "West faces are brightest and east faces darkest")
+        for (y in 1..2) helper.setBlock(BlockPos(4, y, 8), Blocks.STONE)
+        helper.assertTrue(!SideSun.reaches(helper.level, helper.absolutePos(BlockPos(8, 1, 8))), "A two-block wall to the west shades a mob")
         helper.succeed()
     }
 }

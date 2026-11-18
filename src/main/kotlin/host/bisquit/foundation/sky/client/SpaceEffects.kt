@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.LightTexture
 import net.minecraft.world.phys.Vec3
 import org.joml.Matrix4f
 
-internal class SpaceEffects(private val profile: SkyProfile) : DimensionSpecialEffects(profile.cloudHeight, profile.skyColored, SkyType.NORMAL, false, false) {
+internal class SpaceEffects(val profile: SkyProfile) : DimensionSpecialEffects(profile.cloudHeight, profile.skyColored, SkyType.NORMAL, false, false) {
     private val renderer = SpaceSkyRenderer(profile)
     private val clouds = SpaceCloudRenderer(profile)
 

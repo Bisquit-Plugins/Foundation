@@ -70,6 +70,8 @@ ALLOW = {
     "host/bisquit/foundation/mixin/CameraCryogenicMixin": (CLIENT_MIXIN, {"Camera", "CryogenicView", "CryogenicView$Shot"}),
     "host/bisquit/foundation/mixin/CapeLayerCryogenicMixin": (CLIENT_MIXIN,
         {"CapeLayer", "AbstractClientPlayer", "CryogenicView", "PoseStack", "MultiBufferSource"}),
+    "host/bisquit/foundation/mixin/ClientLevelShadeMixin": (CLIENT_MIXIN, {"ClientLevel", "SideSunShading"}),
+    "host/bisquit/foundation/mixin/ModelBlockRendererShadeMixin": (CLIENT_MIXIN, {"ModelBlockRenderer", "BakedQuad", "PoseStack", "PoseStack$Pose", "VertexConsumer", "SideSunShading"}),
     "host/bisquit/foundation/mixin/HumanoidModelFreefallMixin": (CLIENT_MIXIN, {"HumanoidModel", "ZeroGClient", "CryogenicView"}),
     "host/bisquit/foundation/mixin/LivingEntityRendererCryogenicMixin": (CLIENT_MIXIN,
         {"LivingEntityRenderer", "CryogenicView", "PoseStack", "MultiBufferSource"}),

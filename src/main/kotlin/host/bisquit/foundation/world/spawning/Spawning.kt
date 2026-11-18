@@ -3,6 +3,7 @@ package host.bisquit.foundation.world.spawning
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.core.Feature
+import host.bisquit.foundation.sky.SideSun
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.world.spawning.client.MeteorClient
 import host.bisquit.foundation.world.spawning.test.SpawningGameTests
@@ -12,11 +13,13 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
+import net.minecraft.world.entity.MobSpawnType
 import net.minecraft.world.level.biome.MobSpawnSettings
 import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.entity.living.MobSpawnEvent
 import net.neoforged.neoforge.event.level.LevelEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import net.neoforged.neoforge.registries.DeferredRegister
@@ -39,7 +42,16 @@ object Spawning : Feature {
             if ((event.mobCategory == MobCategory.CREATURE || event.mobCategory == MobCategory.MONSTER) &&
                 event.level.getBiome(event.pos).`is`(JUNGLE)) jungleSpawns(event)
         }
+        NeoForge.EVENT_BUS.addListener(::shadedMonsters)
         if (FMLEnvironment.dist.isClient) MeteorClient.register(modBus)
+    }
+
+    /** Under a side sun, natural monsters spawn only in the shade of something to their west. */
+    private fun shadedMonsters(event: MobSpawnEvent.SpawnPlacementCheck) {
+        if (event.entityType.category != MobCategory.MONSTER) return
+        if (event.spawnType != MobSpawnType.NATURAL && event.spawnType != MobSpawnType.CHUNK_GENERATION) return
+        val level = event.level.level
+        if (SideSun.shines(level) && SideSun.reaches(level, event.pos)) event.result = MobSpawnEvent.SpawnPlacementCheck.Result.FAIL
     }
 
     internal fun jungleSpawns(event: LevelEvent.PotentialSpawns) {

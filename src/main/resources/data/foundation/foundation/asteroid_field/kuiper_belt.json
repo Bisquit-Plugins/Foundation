@@ -163,8 +163,5 @@
       "Name": "foundation:dense_ice"
     },
     "ores": []
-  },
-  "lit_air": {
-    "Name": "minecraft:air"
   }
 }

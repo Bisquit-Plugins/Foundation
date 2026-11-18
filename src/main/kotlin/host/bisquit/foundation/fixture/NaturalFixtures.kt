@@ -118,7 +118,7 @@ class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureE
 
 /**
  * Asteroid ice, melting in light like vanilla ice, but not within two blocks of bright air, as far as its light is bright
- * enough to melt ice: the asteroid fields lay bright air against every west-facing asteroid surface.
+ * enough to melt ice, so arc lamps and other bright air leave it standing.
  */
 class DenseIceBlock(properties: Properties) : HalfTransparentBlock(properties.randomTicks()) {
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {

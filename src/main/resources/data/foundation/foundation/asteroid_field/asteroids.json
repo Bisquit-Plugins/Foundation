@@ -196,8 +196,5 @@
         "chance": 250
       }
     ]
-  },
-  "lit_air": {
-    "Name": "foundation:bright_air"
   }
 }

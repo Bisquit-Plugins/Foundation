@@ -21,10 +21,9 @@ data class AsteroidField(
     val hollowShell: AsteroidMaterial,
     val debris: Debris,
     val interior: Interior,
-    val litAir: BlockState,
 ) {
     val palette get() = buildSet {
-        add(rock); add(fill); add(litAir)
+        add(rock); add(fill)
         addAll(cores.map(AsteroidMaterial::block)); addAll(shells.map(AsteroidMaterial::block))
         add(hollowShell.block); add(debris.block); addAll(debris.ores.map(DebrisOre::block))
         addAll(interior.blocks)
@@ -42,7 +41,6 @@ data class AsteroidField(
                 AsteroidMaterial.CODEC.fieldOf("hollow_shell").forGetter(AsteroidField::hollowShell),
                 Debris.CODEC.fieldOf("debris").forGetter(AsteroidField::debris),
                 Interior.CODEC.fieldOf("interior").forGetter(AsteroidField::interior),
-                BlockState.CODEC.fieldOf("lit_air").forGetter(AsteroidField::litAir),
             ).apply(i, ::AsteroidField)
         }.validate { field ->
             if (field.cores.isEmpty() || field.shells.isEmpty() || field.interior.flowers.isEmpty())
