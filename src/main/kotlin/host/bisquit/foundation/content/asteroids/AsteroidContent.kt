@@ -4,6 +4,12 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.beam.BeamMachineBlock
 import host.bisquit.foundation.beam.BeamNodeBlock
 import host.bisquit.foundation.beam.TelepadPartBlock
+import host.bisquit.foundation.content.core.blocks.CoreBlocks
+import host.bisquit.foundation.content.core.blocks.decorationShapes
+import host.bisquit.foundation.content.core.blocks.stairs
+import host.bisquit.foundation.content.core.blocks.stairsOf
+import host.bisquit.foundation.content.core.blocks.wall
+import host.bisquit.foundation.content.core.blocks.wallOf
 import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.content.description
 import host.bisquit.foundation.core.registry.ContentModule
@@ -25,6 +31,7 @@ import host.bisquit.foundation.rocket.RocketTier
 import host.bisquit.foundation.tool.TitaniumAxeItem
 import host.bisquit.foundation.tool.TitaniumSwordItem
 import net.minecraft.core.registries.Registries
+import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.valueproviders.UniformInt
 import net.minecraft.world.item.*
@@ -34,6 +41,7 @@ import net.minecraft.world.level.block.DropExperienceBlock
 import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
+import net.neoforged.neoforge.client.model.generators.BlockStateProvider
 import net.neoforged.neoforge.event.RegisterGameTestsEvent
 import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
 
@@ -64,6 +72,8 @@ internal object AsteroidContent : ContentModule("asteroids") {
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON).dropsRaw()
     val ASTEROID_DECORATION = rareBlock("asteroid_decoration", Properties.of().mapColor(MapColor.STONE).strength(3f,
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
+    val DARK_DECORATION_STAIRS = rareBlock("dark_decoration_stairs") { stairsOf(ASTEROID_DECORATION) }.pickaxe().stairs()
+    val DARK_DECORATION_WALL = rareBlock("dark_decoration_wall") { wallOf(ASTEROID_DECORATION) }.pickaxe().wall()
     val TITANIUM_BLOCK = rareBlock("titanium_block", Properties.of().mapColor(MapColor.STONE).strength(3f,
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val WALKWAY = rareBlock("walkway",
@@ -142,6 +152,13 @@ internal object AsteroidContent : ContentModule("asteroids") {
         Item.Properties().rarity(SpaceRarity.SPACE).attributes(SwordItem.createAttributes(TitaniumTier, 5f, -2.8f))) }
     val STRANGE_SEED = item("strange_seed", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
     val STRANGE_SEED_1 = item("strange_seed_1", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
+
+    override fun recipes(output: RecipeOutput) =
+        output.decorationShapes(ASTEROID_DECORATION, CoreBlocks.DARK_DECORATION_SLAB, DARK_DECORATION_STAIRS, DARK_DECORATION_WALL)
+
+    override fun blockStates(provider: BlockStateProvider) =
+        provider.decorationShapes(Foundation.id("block/asteroids/asteroid_deco_model"), DARK_DECORATION_STAIRS, DARK_DECORATION_WALL)
+
     private fun rareBlock(id: String, properties: Properties, tab: Tab? = Tab.BLOCKS) =
         rareBlock(id, tab) { Block(properties) }
 

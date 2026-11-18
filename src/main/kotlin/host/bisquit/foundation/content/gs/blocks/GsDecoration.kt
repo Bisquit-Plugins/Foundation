@@ -1,12 +1,21 @@
 package host.bisquit.foundation.content.gs.blocks
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.core.blocks.decorationShapes
 import host.bisquit.foundation.content.core.blocks.mineralDrop
+import host.bisquit.foundation.content.core.blocks.shapeId
+import host.bisquit.foundation.content.core.blocks.slab
+import host.bisquit.foundation.content.core.blocks.slabOf
+import host.bisquit.foundation.content.core.blocks.stairs
+import host.bisquit.foundation.content.core.blocks.stairsOf
+import host.bisquit.foundation.content.core.blocks.wall
+import host.bisquit.foundation.content.core.blocks.wallOf
 import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.Drops
 import host.bisquit.foundation.core.registry.ToolLevel
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.BlockTags
 import net.minecraft.tags.ItemTags
@@ -30,7 +39,7 @@ import net.neoforged.neoforge.client.model.generators.ItemModelProvider
 import net.neoforged.neoforge.common.Tags
 import java.util.function.Supplier
 
-/** GalaxySpace ores, metal and decoration blocks, machine frames, surface ices, futuristic glass and dry leaves. */
+/** GalaxySpace ores, metal and decoration blocks with their slabs, stairs and walls, machine frames, surface ices, futuristic glass and dry leaves. */
 object GsDecoration : ContentModule("gs_decoration") {
     /** Needs a pickaxe to drop anything. */
     private fun rock(hardness: Float, sound: SoundType = SoundType.STONE) = Properties.of().mapColor(MapColor.STONE)
@@ -55,6 +64,14 @@ object GsDecoration : ContentModule("gs_decoration") {
 
     val DECORATION_BLOCKS = listOf("cobalt", "magnesium", "nickel", "copper", "aluminum")
         .flatMap { metal -> (1..2).map { rockBlock("${metal}_decoration_block_$it") } }
+
+    val DECORATION_SHAPES = DECORATION_BLOCKS.associateWith { base ->
+        listOf(
+            block(base.shapeId("slab")) { slabOf(base) }.pickaxe(ToolLevel.IRON).slab(),
+            block(base.shapeId("stairs")) { stairsOf(base) }.pickaxe(ToolLevel.IRON).stairs(),
+            block(base.shapeId("wall")) { wallOf(base) }.pickaxe(ToolLevel.IRON).wall(),
+        )
+    }
 
     val BASIC_MACHINE_FRAME = rockBlock("basic_machine_frame")
     val ADVANCED_MACHINE_FRAME = rockBlock("advanced_machine_frame")
@@ -98,9 +115,15 @@ object GsDecoration : ContentModule("gs_decoration") {
         )
     })
 
-    override fun blockStates(provider: BlockStateProvider) =
-        blocks.forEach { provider.simpleBlock(it.get(), provider.models().getExistingFile(provider.modLoc("block/${it.id.path}"))) }
+    private val fullBlocks get() = blocks - DECORATION_SHAPES.values.flatten().toSet()
+
+    override fun recipes(output: RecipeOutput) = DECORATION_SHAPES.forEach { (base, shapes) -> output.decorationShapes(base, *shapes.toTypedArray()) }
+
+    override fun blockStates(provider: BlockStateProvider) {
+        fullBlocks.forEach { provider.simpleBlock(it.get(), provider.models().getExistingFile(provider.modLoc("block/${it.id.path}"))) }
+        DECORATION_SHAPES.forEach { (base, shapes) -> provider.decorationShapes(provider.modLoc("block/${base.id.path}"), *shapes.toTypedArray()) }
+    }
 
     override fun itemModels(provider: ItemModelProvider) =
-        blocks.forEach { provider.withExistingParent(it.id.path, provider.modLoc("block/${it.id.path}")) }
+        fullBlocks.forEach { provider.withExistingParent(it.id.path, provider.modLoc("block/${it.id.path}")) }
 }

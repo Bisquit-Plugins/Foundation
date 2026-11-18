@@ -496,6 +496,216 @@
       "meta": 15,
       "class": "BlockFutureGlasses",
       "todo": []
+    },
+    {
+      "id": "cobalt_decoration_slab_1",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "cobalt_decoration_stairs_1",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "cobalt_decoration_wall_1",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
+    },
+    {
+      "id": "cobalt_decoration_slab_2",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "cobalt_decoration_stairs_2",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "cobalt_decoration_wall_2",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_slab_1",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_stairs_1",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_wall_1",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_slab_2",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_stairs_2",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_wall_2",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_slab_1",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_stairs_1",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_wall_1",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_slab_2",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_stairs_2",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_wall_2",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_slab_1",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_stairs_1",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_wall_1",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_slab_2",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_stairs_2",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_wall_2",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
+    },
+    {
+      "id": "aluminum_decoration_slab_1",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "aluminum_decoration_stairs_1",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "aluminum_decoration_wall_1",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
+    },
+    {
+      "id": "aluminum_decoration_slab_2",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "aluminum_decoration_stairs_2",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "aluminum_decoration_wall_2",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
     }
   ],
   "items": []
