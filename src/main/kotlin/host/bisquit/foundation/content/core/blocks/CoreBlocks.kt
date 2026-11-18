@@ -41,7 +41,7 @@ import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction
 import java.util.function.Supplier
 
-val coreBlockModules: List<ContentModule> = listOf(CoreBlocks, MoonBlocks, CoreMachines, CoreTechnical)
+val coreBlockModules: List<ContentModule> = listOf(CoreBlocks, MoonBlocks, CoreMachines, CoreTechnical, DecorationSealables)
 
 /** Block items share the blue Space rarity, including custom block item classes. */
 abstract class GalacticraftBlocks(name: String) : ContentModule(name) {

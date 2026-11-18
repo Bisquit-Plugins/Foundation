@@ -818,6 +818,153 @@
       "meta": 0,
       "class": "BlockFluidPipe",
       "todo": []
+    },
+    {
+      "id": "steel_decoration_sealable_aluminum_wire",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "steel_decoration_sealable_heavy_aluminum_wire",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "steel_decoration_sealable_fluid_pipe",
+      "source": "",
+      "meta": 0,
+      "class": "FluidPipeBlock",
+      "todo": []
+    },
+    {
+      "id": "desh_decoration_sealable_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "desh_decoration_sealable_heavy_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "desh_decoration_sealable_fluid_pipe_2",
+      "source": "",
+      "meta": 0,
+      "class": "FluidPipeBlock",
+      "todo": []
+    },
+    {
+      "id": "cobalt_decoration_sealable_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "cobalt_decoration_sealable_heavy_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "cobalt_decoration_sealable_fluid_pipe_2",
+      "source": "",
+      "meta": 0,
+      "class": "FluidPipeBlock",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_sealable_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_sealable_heavy_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_sealable_fluid_pipe_2",
+      "source": "",
+      "meta": 0,
+      "class": "FluidPipeBlock",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_sealable_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_sealable_heavy_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_sealable_fluid_pipe_2",
+      "source": "",
+      "meta": 0,
+      "class": "FluidPipeBlock",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_sealable_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_sealable_heavy_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_sealable_fluid_pipe_2",
+      "source": "",
+      "meta": 0,
+      "class": "FluidPipeBlock",
+      "todo": []
+    },
+    {
+      "id": "aluminum_decoration_sealable_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "aluminum_decoration_sealable_heavy_aluminum_wire_2",
+      "source": "",
+      "meta": 0,
+      "class": "EnclosedWireBlock",
+      "todo": []
+    },
+    {
+      "id": "aluminum_decoration_sealable_fluid_pipe_2",
+      "source": "",
+      "meta": 0,
+      "class": "FluidPipeBlock",
+      "todo": []
     }
   ],
   "items": []

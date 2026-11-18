@@ -1,6 +1,7 @@
 package host.bisquit.foundation.fluid.pipe
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.core.blocks.decoratedSealablePipes
 import host.bisquit.foundation.fluid.tank.FluidTankBlockEntity
 import host.bisquit.foundation.fluid.tank.TankSpills
 import net.minecraft.core.registries.BuiltInRegistries
@@ -19,7 +20,7 @@ object FluidPipes {
     private val types = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Foundation.ID)
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val PIPE = types.register("fluid_pipe") { ->
-        BlockEntityType.Builder.of(::FluidPipeBlockEntity, *listOf("fluid_pipe", "pull_fluid_pipe", "sealable_fluid_pipe")
+        BlockEntityType.Builder.of(::FluidPipeBlockEntity, *(listOf("fluid_pipe", "pull_fluid_pipe", "sealable_fluid_pipe") + decoratedSealablePipes)
             .map { BuiltInRegistries.BLOCK.get(Foundation.id(it)) }.toTypedArray()).build(null)
     }
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
