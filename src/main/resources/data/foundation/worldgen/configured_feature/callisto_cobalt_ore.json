@@ -1,16 +1,16 @@
 {
-  "type": "foundation:overworld_ore",
+  "type": "foundation:clump_ore",
   "config": {
-    "size": 5,
     "discard_chance_on_air_exposure": 0,
+    "size": 8,
     "targets": [
       {
         "target": {
           "predicate_type": "minecraft:block_match",
-          "block": "minecraft:stone"
+          "block": "foundation:callisto_stone"
         },
         "state": {
-          "Name": "foundation:cobalt_ore"
+          "Name": "foundation:callisto_cobalt_ore"
         }
       }
     ]

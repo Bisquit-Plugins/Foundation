@@ -100,6 +100,7 @@ ORES = {
     "venus_tin_ore": ("tin", "venus_hard_rock"),
     "ceres_dolomite_ore": ("dolomite", "ceres_subgrunt"),
     "ceres_meteoriciron_ore": ("meteoric_iron", "ceres_subgrunt"),
+    "callisto_cobalt_ore": ("cobalt", "callisto_stone"),
     "enceladus_coal_ore": ("coal", "enceladus_grunt"),
     "europa_aluminum_ore": ("aluminum", "europa_stone"),
     "europa_emerald_ore": ("emerald", "europa_stone"),

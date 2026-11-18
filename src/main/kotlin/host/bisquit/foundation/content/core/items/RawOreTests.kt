@@ -33,6 +33,7 @@ object RawOreTests {
             "mars_iron_ore" to "minecraft:raw_iron", "proxima_b_gold_ore" to "minecraft:raw_gold",
             "venus_copper_ore" to "minecraft:raw_copper", "venus_galena_ore" to "foundation:raw_lead",
             "mercury_magnesium_ore" to "foundation:raw_magnesium", "miranda_cobalt_ore" to "foundation:raw_cobalt",
+            "callisto_cobalt_ore" to "foundation:raw_cobalt",
         )
         for ((oreId, rawId) in expected) {
             val ore = BuiltInRegistries.BLOCK.get(Foundation.id(oreId))

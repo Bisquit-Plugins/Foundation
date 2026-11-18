@@ -49,6 +49,7 @@ object ContentTags {
             "foundation:barnarda_c_redstone_ore",
             "foundation:barnarda_c_silicon_ore",
             "foundation:barnarda_c_tin_ore",
+            "foundation:callisto_cobalt_ore",
             "foundation:ceres_dolomite_ore",
             "foundation:ceres_meteoriciron_ore",
             "foundation:cobalt_ore",
@@ -138,6 +139,7 @@ object ContentTags {
         ExtraTags.block(
             TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/cobalt")),
             "foundation:barnarda_c_cobalt_ore",
+            "foundation:callisto_cobalt_ore",
             "foundation:cobalt_ore",
             "foundation:miranda_cobalt_ore",
         )
@@ -440,6 +442,7 @@ object ContentTags {
             "foundation:barnarda_c_redstone_ore",
             "foundation:barnarda_c_silicon_ore",
             "foundation:barnarda_c_tin_ore",
+            "foundation:callisto_cobalt_ore",
             "foundation:ceres_dolomite_ore",
             "foundation:ceres_meteoriciron_ore",
             "foundation:cobalt_ore",
@@ -529,6 +532,7 @@ object ContentTags {
         ExtraTags.item(
             TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores/cobalt")),
             "foundation:barnarda_c_cobalt_ore",
+            "foundation:callisto_cobalt_ore",
             "foundation:cobalt_ore",
             "foundation:miranda_cobalt_ore",
         )

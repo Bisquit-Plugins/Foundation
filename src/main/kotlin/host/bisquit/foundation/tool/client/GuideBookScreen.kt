@@ -231,6 +231,7 @@ private val guideResources = mapOf(
     "io" to listOf("io_copper_ore", "io_sulfur_ore", "io_volcanic_ore"),
     "europa" to listOf("europa_brown_ice", "europa_emerald_ore", "europa_silicon_ore", "europa_aluminum_ore"),
     "ganymede" to listOf("ganymede_magnesium_ore", "ganymede_titanium_ore"),
+    "callisto" to listOf("callisto_cobalt_ore"),
     "enceladus" to listOf("enceladus_coal_ore", "enceladus_crystal"),
     "titan" to listOf("methane_canister"),
     "miranda" to listOf("miranda_iron_ore", "miranda_dolomite_ore"),

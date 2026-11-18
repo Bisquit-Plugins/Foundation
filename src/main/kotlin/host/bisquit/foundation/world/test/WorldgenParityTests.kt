@@ -43,7 +43,7 @@ object WorldgenParityTests {
         "io" to "copper sulfur",
         "europa" to "emerald silicon aluminum",
         "ganymede" to "magnesium titanium",
-        "callisto" to "",
+        "callisto" to "cobalt",
         "enceladus" to "coal",
         "titan" to "sapphire emerald diamond coal lapis redstone",
         "miranda" to "iron dolomite diamond quartz cobalt nickel",

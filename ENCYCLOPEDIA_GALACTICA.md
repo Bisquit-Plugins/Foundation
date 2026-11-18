@@ -70,7 +70,7 @@ How to read the tables:
 - **Blocks per vein** is the average, followed by the typical range (8 of 10 veins land inside it). Measured by running the generator's own vein code many times in solid rock; caves and other ores cut real veins smaller, and the ore only replaces its own host rock
 - **Drops** is what mining it without Silk Touch gives. Ores that drop themselves are smelted into the ingot named in the section heading
 
-Bodies not listed for a resource have none of it. Callisto, Pluto, Triton and Tau Ceti F have no ores at all
+Bodies not listed for a resource have none of it. Pluto, Triton and Tau Ceti F have no ores at all
 
 ### Tin
 
@@ -265,10 +265,10 @@ Used for: cobalt tools and armor, the energy and expander modules, the universal
 
 | Body | Block | Height | Veins | Blocks per vein | Drops |
 |---|---|---|---|---|---|
-| Overworld | `cobalt_ore` | 0-59 | 6 | 3.6 (2-5) | Itself |
-| Miranda | `miranda_cobalt_ore` | 10-49 | 10 | 7 (2-12) | Itself |
-| Barnard C | `barnarda_c_cobalt_ore` | 5-24 | 20 | 2 (0-4) | Itself |
-| Kuiper Belt | `cobalt_ore` | see [Asteroid fields](#asteroid-fields) | | | Itself |
+| Callisto | `callisto_cobalt_ore` | 10-59 | 8 | 5 (2-8) | Raw cobalt |
+| Miranda | `miranda_cobalt_ore` | 10-49 | 10 | 7 (2-12) | Raw cobalt |
+| Barnard C | `barnarda_c_cobalt_ore` | 5-24 | 20 | 2 (0-4) | Raw cobalt |
+| Kuiper Belt | `cobalt_ore` | see [Asteroid fields](#asteroid-fields) | | | Raw cobalt |
 
 ### Nickel
 

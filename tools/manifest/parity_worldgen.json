@@ -199,6 +199,7 @@
       "palette": "same",
       "palette_detail": {"bedrock":"y 0 solid, probability (5-y)/5 through y 4","sea_level":70,"sea":"none","filler_depth":3,"ice_layer":"minecraft:packed_ice","biomes":[{"biome":"callisto","top":"foundation:callisto_grunt","filler":"foundation:dry_ice","stone":"foundation:callisto_stone"}]},
       "ores": [
+        {"ore":"callisto_cobalt_ore","result":"added","note":"New: moves cobalt off the Overworld so it is first found at tier 4, before the tier 5 heavy duty plate that needs it.","block":["foundation:callisto_cobalt_ore"],"vein_size":8,"veins_per_chunk":8,"height":[10,59],"replaces":["foundation:callisto_stone"],"biomes":"all body biomes"}
       ],
       "decorations": [
         {"feature":"craters","result":"same","note":"Probability noise/500; radius classes weighted 14:8:2:1, 23..26, 28..31, 33..39, 41..44.","floor":{"block":"foundation:oxygen_ice","chance":8}},
@@ -491,7 +492,7 @@
         {"ore":"overworld_tin","result":"added","note":"Restore missing legacy addition, exact stone target and exclusive upper Y bound; no ore-generation config switches currently exist in admin/.","vein_size":7,"veins_per_chunk":22,"height":[0,59],"replaces":["minecraft:stone"]},
         {"ore":"overworld_aluminum","result":"added","note":"Restore missing legacy addition, exact stone target and exclusive upper Y bound; no ore-generation config switches currently exist in admin/.","vein_size":7,"veins_per_chunk":18,"height":[0,44],"replaces":["minecraft:stone"]},
         {"ore":"overworld_silicon","result":"added","note":"Restore missing legacy addition, exact stone target and exclusive upper Y bound; no ore-generation config switches currently exist in admin/.","vein_size":7,"veins_per_chunk":3,"height":[0,24],"replaces":["minecraft:stone"]},
-        {"ore":"overworld_cobalt","result":"added","note":"Restore missing legacy addition, exact stone target and exclusive upper Y bound; no ore-generation config switches currently exist in admin/.","vein_size":5,"veins_per_chunk":6,"height":[0,59],"replaces":["minecraft:stone"]},
+        {"ore":"overworld_cobalt","result":"removed","note":"Moved to Callisto so cobalt is a tier 4 resource."},
         {"ore":"overworld_nickel","result":"added","note":"85% chance/chunk at y 5..39. Restore the 4x4x4 matrix with cell-wise rotation, asteroid-rock envelope, nickel centers and a copper/nickel cell. Replaces normal cubes."}
       ],
       "decorations": [
