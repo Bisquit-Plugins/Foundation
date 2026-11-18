@@ -20,6 +20,18 @@
       {
         "name": "foundation:music/spacerace_jc",
         "stream": true
+      },
+      {
+        "name": "foundation:music/earth_in_the_window",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/cinder_traverse",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/antenna_at_dawn",
+        "stream": true
       }
     ]
   },
