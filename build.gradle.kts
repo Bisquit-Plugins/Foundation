@@ -140,7 +140,7 @@ tasks.jar {
     dependsOn("runData")
     val generated = layout.projectDirectory.dir("src/generated/resources").asFile
     val processed = layout.buildDirectory.dir("resources/main").get().asFile
-    eachFile { if (file.startsWith(processed) && generated.resolve(path).isFile) exclude() }
+    eachFile { if (' ' in name || file.startsWith(processed) && generated.resolve(path).isFile) exclude() }
     from(generated) { exclude(".cache/**") }
 }
 
@@ -148,5 +148,7 @@ tasks.processResources {
     val props = mapOf("mod_id" to modId, "mod_version" to modVersion)
     inputs.properties(props)
     filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
+    // iCloud leaves conflict copies such as "stone 2.json", which the game rejects
+    exclude("**/* *")
     duplicatesStrategy = DuplicatesStrategy.FAIL
 }

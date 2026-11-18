@@ -53,9 +53,21 @@ internal object TabOrder {
 
     private val pads = listOf("landing_pad", "advanced_landing_pad", "buggy_fueling_pad")
 
-    /** Order inside a kind where declaration order is wrong: chests by dungeon tier, pads by [pads]. */
-    private fun rank(stack: ItemStack) = ((stack.item as? BlockItem)?.block as? DungeonChestBlock)?.tier?.ordinal
-        ?: pads.indexOf(BuiltInRegistries.ITEM.getKey(stack.item).path).coerceAtLeast(0)
+    /** Ids that go first or last in their kind, in this order; the rest stay in declaration order between them. */
+    private val leading = pads + listOf("blank_schematic")
+    private val trailing = listOf("license_t4", "license_t5", "license_t6", "schematic_box")
+
+    /** Order inside a kind where declaration order is wrong: chests by dungeon tier, then [leading] and [trailing]. */
+    private fun rank(stack: ItemStack): Int {
+        val chest = ((stack.item as? BlockItem)?.block as? DungeonChestBlock)
+        if (chest != null) return chest.tier.ordinal
+        val id = BuiltInRegistries.ITEM.getKey(stack.item).path
+        return when (id) {
+            in leading -> leading.indexOf(id)
+            in trailing -> leading.size + 1 + trailing.indexOf(id)
+            else -> leading.size
+        }
+    }
 
     private fun String.has(vararg parts: String) = parts.any { it in this }
 
