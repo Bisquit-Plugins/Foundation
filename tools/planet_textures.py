@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generates the 64x64 planet and moon textures in textures/gui/celestialbodies from their 8 to 16 pixel originals.
+"""Generates the 32x32 planet and moon textures in textures/gui/celestialbodies from their 8 to 16 pixel originals.
 
 Each body keeps the colors and layout of its 1.12 texture: the original is resampled through a noise warp, which
 turns its pixel grid into organic shapes, then gets fine detail, relief lit from the upper left and the surface
-features of its kind (craters, bands, coastlines and clouds, cracks, calderas). Originals are read from the
+features of its kind (craters, bands, coastlines and clouds, cracks, calderas), and is cut down to a small palette
+so it stays pixel art. Originals are read from the
 reference mods through asset_map.json, so a rerun writes the same files.
 
 usage: tools/planet_textures.py [name ...] [--preview]
@@ -19,7 +20,9 @@ from PIL import Image, ImageDraw
 
 from assetlib import ASSETS, ROOT, SOURCES, asset_map
 
-SIZE = 64
+SIZE = 32
+SCALE = SIZE / 64  # feature sizes below are in pixels of a 64 pixel texture
+COLORS = 20
 FOLDER = "textures/gui/celestialbodies/"
 
 
@@ -183,8 +186,8 @@ def luma(c):
 def craters(body, rng):
     """Crater rims and bowls as (x, y, radius) in output pixels, many small and few large."""
     found = []
-    for _ in range(body.craters):
-        r = (1.2 + 7 * rng.random() ** 3) * body.crater_size
+    for _ in range(int(body.craters * .45)):
+        r = max((1.2 + 7 * rng.random() ** 3) * body.crater_size * SCALE, 1.6)
         found.append((rng.uniform(0, SIZE), rng.uniform(0, SIZE), r))
     if "big_crater" in body.extra:
         u, v, r = body.extra["big_crater"]
@@ -192,10 +195,16 @@ def craters(body, rng):
     return found
 
 
-def crater_height(d):
-    """Height of a crater at d = distance / radius: a bowl inside, a rim at the edge, flat beyond."""
-    bowl = (d * d - 1) * .9 if d < 1 else 0
-    return bowl + .55 * math.exp(-((d - 1) / .28) ** 2)
+def crater_light(dx, dy, r):
+    """Brightness factor of a crater at offset (dx, dy) from its center, lit from the upper left like the relief:
+    the inner wall on the light's side is in shadow, the opposite wall and the outer rim facing the light are lit."""
+    d = math.hypot(dx, dy) / r
+    toward = -(dx + dy) / (math.sqrt(2) * r)
+    if d < 1:
+        return 1 - .1 - .35 * toward
+    if d < 1.45:
+        return 1 + .14 * toward * (1.45 - d) / .45
+    return 1
 
 
 def cracks(body, rng):
@@ -206,7 +215,7 @@ def cracks(body, rng):
         points = [(x, y)]
         for _ in range(rng.randint(14, 40)):
             angle += rng.gauss(0, .18)
-            x, y = x + math.cos(angle) * 1.6, y + math.sin(angle) * 1.6
+            x, y = x + math.cos(angle) * 1.6 * SCALE, y + math.sin(angle) * 1.6 * SCALE
             points.append((x, y))
         lines.append(points)
     return lines
@@ -253,8 +262,9 @@ def generate(name, body):
     sx, sy = src.w / SIZE, src.h / SIZE
     found_craters = craters(body, rng)
     found_cracks = cracks(body, rng)
-    spot_size = (4.5, 6.5) if body.kind == "gas" else (1.5, 4.5)
-    spots = [(rng.uniform(10, SIZE - 10), rng.uniform(10, SIZE - 10), rng.uniform(*spot_size)) for _ in range(body.spots)]
+    spot_size = (4.5 * SCALE, 6.5 * SCALE) if body.kind == "gas" else (1.2, 3.0)
+    margin = 10 * SCALE
+    spots = [(rng.uniform(margin, SIZE - margin), rng.uniform(margin, SIZE - margin), rng.uniform(*spot_size)) for _ in range(body.spots)]
 
     if body.kind == "terra":
         land_src, sea_src = (Source(img) for img in separate(src_image, lambda c: not water(c)))
@@ -280,8 +290,8 @@ def generate(name, body):
             wx = (warp_x.fbm(u * 5, v * 5) - .5) * 2 * body.warp
             wy = (warp_y.fbm(u * 5, v * 5) - .5) * 2 * body.warp
             ox, oy = (x + .5) * sx + wx, (y + .5) * sy + wy
-            fine = noise.fbm(u * 14, v * 14, 4)
-            h = fine
+            fine = noise.fbm(u * 10, v * 10, 3)
+            h = fine * .4
             if body.kind == "gas":
                 along, across = (v, u) if body.axis == "y" else (u, v)
                 count = src.h if body.axis == "y" else src.w
@@ -292,7 +302,7 @@ def generate(name, body):
                 c = tuple(ch * (1 + (streak - .5) * body.detail * 2.5) for ch in c[:3]) + (255,)
                 h = streak * .3
             elif body.kind == "terra":
-                wetness = luma(wet_src.at(ox, oy)) / 255 + (noise.fbm(u * 9, v * 9, 5) - .5) * .7
+                wetness = luma(wet_src.at(ox, oy)) / 255 + (noise.fbm(u * 7, v * 7, 3) - .5) * .5
                 if wetness < .5:
                     c = land_src.at(ox, oy)
                     c = tuple(ch * (1 + (fine - .5) * .5) for ch in c[:3]) + (255,)
@@ -308,10 +318,11 @@ def generate(name, body):
                 c = tuple(ch * (1 + (fine - .5) * body.detail * 2.5) for ch in c[:3]) + (c[3],)
             for cx, cy, r in found_craters:
                 d = math.hypot(x + .5 - cx, y + .5 - cy) / r
-                if d < 1.8:
-                    h += crater_height(d) * min(r, 4) * .35
+                if d < 1.45:
+                    light = crater_light(x + .5 - cx, y + .5 - cy, r)
+                    c = tuple(ch * light for ch in c[:3]) + (c[3],)
                     if body.fresh and d < 1.4:
-                        c = mix(c, (255, 255, 255, c[3]), body.fresh * (1 - d / 1.4) * (1.4 if r < 3 else 1))
+                        c = mix(c, (255, 255, 255, c[3]), body.fresh * (1 - d / 1.4) * (1.4 if r < 3 * SCALE else 1))
             height[y][x] = h
             color[y][x] = c
 
@@ -357,10 +368,10 @@ def generate(name, body):
             for x in range(SIZE):
                 u, v = (x + .5) / SIZE, (y + .5) / SIZE
                 swirl = warp_y.fbm(u * 3, v * 3, 3) * 2.5
-                n = clouds_noise.fbm(u * 6 + swirl, v * 6 - swirl * .6, 5)
-                a = smoothstep(1 - body.clouds * .9 - .05, 1 - body.clouds * .9 + .2, n)
+                n = clouds_noise.fbm(u * 5 + swirl, v * 5 - swirl * .6, 3)
+                a = smoothstep(1 - body.clouds * .9, 1 - body.clouds * .9 + .08, n)
                 if a > 0:
-                    cp[x, y] = (250, 252, 255, int(235 * a))
+                    cp[x, y] = (245, 248, 252, int(255 * a))
         shadow = Image.new("RGBA", (SIZE, SIZE))
         shadow.putdata([(0, 0, 0, a // 3) for *_, a in cover.getdata()])
         out = Image.alpha_composite(out, mask_alpha(shadow.transform((SIZE, SIZE), Image.AFFINE, (1, 0, -1, 0, 1, -1)), out))
@@ -368,6 +379,9 @@ def generate(name, body):
 
     if body.disc:
         out = disc(out, src)
+    alpha = out.getchannel("A")
+    out = out.convert("RGB").quantize(COLORS, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGBA")
+    out.putalpha(alpha)
     return out
 
 
@@ -387,7 +401,7 @@ def disc(image, src):
     for y in range(SIZE):
         for x in range(SIZE):
             ox, oy = (x + .5) / SIZE * src.w, (y + .5) / SIZE * src.h
-            a = src.at(ox, oy)[3] / 255 + (edge.fbm(x / 6, y / 6) - .5) * .3
+            a = src.at(ox, oy)[3] / 255 + (edge.fbm(x / (6 * SCALE), y / (6 * SCALE)) - .5) * .3
             dx, dy = (x + .5) / SIZE - .44, (y + .5) / SIZE - .44
             lit = 1.15 - math.hypot(dx, dy) * 1.1
             c = px[x, y]
@@ -396,7 +410,7 @@ def disc(image, src):
 
 
 def preview(names, made):
-    tile = SIZE * 2
+    tile = 128
     cols = 8
     rows = (len(names) + cols - 1) // cols
     sheet = Image.new("RGBA", (cols * (tile * 2 + 12), rows * (tile + 18)), (24, 24, 28, 255))
