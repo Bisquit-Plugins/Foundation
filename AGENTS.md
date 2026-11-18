@@ -38,6 +38,8 @@ In this repository:
 - `tools/rockets/<model>.py` and `tools/rover_model.py` - generate the rocket and rover models (OBJ, texture, item models)
   with `tools/modelkit.py`; `tools/rockets/rocketkit.py` holds the rockets' shared style. `tools/model_preview.py <model>`
   renders one to `build/preview` without starting the game.
+- `tools/music/<track>.py` - compose the soundtrack with `tools/music/musickit.py`; `uv run --script tools/music/<track>.py`
+  writes `sounds/music/<track>.ogg`, which joins the `music.space` pool in `sounds.json`.
 - `src/generated` - data generator output. Not committed; regenerate with `tools/gradle.sh runData`.
 
 ## Build and verify

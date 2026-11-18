@@ -32,6 +32,18 @@
       {
         "name": "foundation:music/antenna_at_dawn",
         "stream": true
+      },
+      {
+        "name": "foundation:music/sulfur_rain",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/under_europa",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/heliopause",
+        "stream": true
       }
     ]
   },
