@@ -175,7 +175,6 @@ class AirLockScreen(menu: MachineMenu<AirLockController>, inventory: Inventory, 
         name.setResponder { value -> PacketDistributor.sendToServer(OxygenControl(menu.containerId, OxygenOption.PLAYER_NAME, text = value)) }
         addRenderableWidget(name)
         toggle(OxygenOption.INVERT, "invert", 7, 80, { machine.invertSelection }) { machine.invertSelection = it }
-        toggle(OxygenOption.HORIZONTAL, "horizontal", 7, 96, { machine.horizontalMode }) { machine.horizontalMode = it }
     }
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {

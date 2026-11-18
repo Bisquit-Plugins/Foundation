@@ -74,7 +74,6 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
     var playerDistanceSelection by saved(0)
     var playerNameMatches by saved(false)
     var invertSelection by saved(false)
-    var horizontalMode by saved(false)
     var active by saved(false)
     var owner = ""
     var playerToOpenFor = ""
@@ -82,7 +81,6 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
     private var lastOpening: Opening? = null
     private var cachedOpening: Opening? = null
     private var cachedVersion = -1L
-    private var cachedHorizontal = false
     private var frameLoaded = true
 
     override fun tick() {
@@ -111,17 +109,20 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
 
     private data class Opening(val cells: Set<BlockPos>, val connection: SealConnection)
 
-    /** The frame's opening, searched again only after a frame or controller changed somewhere or the mode changed. */
+    /** The frame's opening, searched again only after a frame or controller changed somewhere. */
     private fun opening(): Opening? {
-        if (cachedVersion == frameVersion && cachedHorizontal == horizontalMode) return cachedOpening
+        if (cachedVersion == frameVersion) return cachedOpening
         frameLoaded = true
         cachedOpening = findOpening()
-        cachedHorizontal = horizontalMode
         cachedVersion = if (frameLoaded) frameVersion else -1
         return cachedOpening
     }
 
-    private fun findOpening(): Opening? {
+    /** The first of the three planes through the controller (two upright, one flat) whose frame encloses a valid opening. */
+    private fun findOpening(): Opening? = listOf(Direction.Axis.X, Direction.Axis.Z, Direction.Axis.Y).firstNotNullOfOrNull(::findOpening)
+
+    /** The opening framed in the plane through the controller across [axis], if its frame is a complete rectangle. */
+    private fun findOpening(axis: Direction.Axis): Opening? {
         val world = level ?: return null
         val found = linkedSetOf(blockPos)
         val queue = ArrayDeque<Pair<BlockPos, Int>>()
@@ -129,10 +130,9 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
         while (queue.isNotEmpty()) {
             val (pos, depth) = queue.removeFirst()
             if (depth >= 26) continue
-            for (dx in -1..1) for (dy in (if (horizontalMode) 0..0 else -1..1)) for (dz in -1..1) {
-                if (dx == 0 && dy == 0 && dz == 0) continue
+            for (dx in -1..1) for (dy in -1..1) for (dz in -1..1) {
+                if (dx == 0 && dy == 0 && dz == 0 || axis.choose(dx, dy, dz) != 0) continue
                 val next = pos.offset(dx, dy, dz)
-                if (!horizontalMode && next.x != blockPos.x && next.z != blockPos.z) continue
                 if (next in found) continue
                 if (!world.hasChunkAt(next)) {
                     frameLoaded = false
@@ -147,41 +147,20 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
         }
         val min = BlockPos(found.minOf { it.x }, found.minOf { it.y }, found.minOf { it.z })
         val max = BlockPos(found.maxOf { it.x }, found.maxOf { it.y }, found.maxOf { it.z })
-        val dx = max.x - min.x
-        val dy = max.y - min.y
-        val dz = max.z - min.z
-        if (dx + dy + dz > 24) return null
-        val connection = when {
-            horizontalMode && dy == 0 && dx > 1 && dz > 1 -> SealConnection.FLAT
-            !horizontalMode && dx == 0 && dy > 1 && dz > 1 -> SealConnection.X
-            !horizontalMode && dz == 0 && dy > 1 && dx > 1 -> SealConnection.Z
-            else -> return null
-        }
-        val cells = linkedSetOf<BlockPos>()
-        for (mutable in BlockPos.betweenClosed(min, max)) {
-            val pos = mutable.immutable()
-            val edge = when (connection) {
-                SealConnection.FLAT -> pos.x == min.x || pos.x == max.x || pos.z == min.z || pos.z == max.z
-                SealConnection.X -> pos.y == min.y || pos.y == max.y || pos.z == min.z || pos.z == max.z
-                SealConnection.Z -> pos.x == min.x || pos.x == max.x || pos.y == min.y || pos.y == max.y
-            }
-            if (!edge) cells.add(pos)
-        }
-        val edges = when (connection) {
-            SealConnection.FLAT -> listOf(
-                found.count { it.x == min.x }, found.count { it.x == max.x },
-                found.count { it.z == min.z }, found.count { it.z == max.z },
-            )
-            SealConnection.X -> listOf(
-                found.count { it.z == min.z }, found.count { it.z == max.z },
-                found.count { it.y == min.y }, found.count { it.y == max.y },
-            )
-            SealConnection.Z -> listOf(
-                found.count { it.x == min.x }, found.count { it.x == max.x },
-                found.count { it.y == min.y }, found.count { it.y == max.y },
-            )
-        }
+        val (first, second) = Direction.Axis.entries.filter { it != axis }
+        if (max.get(first) - min.get(first) < 2 || max.get(second) - min.get(second) < 2) return null
+        if (max.get(first) - min.get(first) + max.get(second) - min.get(second) > 24) return null
+        val edges = listOf(min.get(first), max.get(first)).map { at -> found.count { it.get(first) == at } } +
+            listOf(min.get(second), max.get(second)).map { at -> found.count { it.get(second) == at } }
         if (edges.any { it == 0 } || edges[0] != edges[1] || edges[2] != edges[3]) return null
+        val cells = BlockPos.betweenClosed(min, max).map { it.immutable() }.filter { pos ->
+            pos.get(first) != min.get(first) && pos.get(first) != max.get(first) && pos.get(second) != min.get(second) && pos.get(second) != max.get(second)
+        }.toCollection(linkedSetOf())
+        val connection = when (axis) {
+            Direction.Axis.X -> SealConnection.X
+            Direction.Axis.Z -> SealConnection.Z
+            Direction.Axis.Y -> SealConnection.FLAT
+        }
         return Opening(cells, connection)
     }
 

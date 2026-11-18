@@ -213,7 +213,6 @@ object PersistenceGameTests {
             is AirLockController -> {
                 entity.owner = "persistence"
                 entity.playerToOpenFor = "guest"
-                entity.horizontalMode = true
                 entity.playerDistanceActivation = false
                 entity.redstoneActivation = false
                 entity.invertSelection = false

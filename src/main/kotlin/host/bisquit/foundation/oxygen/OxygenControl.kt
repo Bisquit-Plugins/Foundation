@@ -7,7 +7,7 @@ import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 
-enum class OxygenOption { BUBBLE, REDSTONE, DISTANCE, RANGE, NAME_MATCH, INVERT, HORIZONTAL, PLAYER_NAME }
+enum class OxygenOption { BUBBLE, REDSTONE, DISTANCE, RANGE, NAME_MATCH, INVERT, PLAYER_NAME }
 
 data class OxygenControl(val menu: Int, val option: OxygenOption, val value: Int = 0, val text: String = "") : CustomPacketPayload {
     override fun type() = TYPE
@@ -49,7 +49,6 @@ data class OxygenControl(val menu: Int, val option: OxygenOption, val value: Int
                             OxygenOption.RANGE -> machine.playerDistanceSelection = payload.value
                             OxygenOption.NAME_MATCH -> machine.playerNameMatches = payload.value != 0
                             OxygenOption.INVERT -> machine.invertSelection = payload.value != 0
-                            OxygenOption.HORIZONTAL -> machine.horizontalMode = payload.value != 0
                             OxygenOption.PLAYER_NAME -> machine.playerToOpenFor = payload.text
                             OxygenOption.BUBBLE -> return@playToServer
                         }

@@ -3,6 +3,7 @@ package host.bisquit.foundation.oxygen.test
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.test.AdminGameTests
 import host.bisquit.foundation.content.core.blocks.CoreMachines
+import host.bisquit.foundation.content.core.blocks.SealConnection
 import host.bisquit.foundation.content.core.blocks.CoreTechnical
 import host.bisquit.foundation.content.core.items.CoreItems
 import host.bisquit.foundation.content.gs.blocks.GsMachines
@@ -422,13 +423,11 @@ object OxygenMachineGameTests {
         val center = BlockPos(5, 4, 5)
         helper.startSequence().thenExecute { helper.setBlock(controllerPos.west(), Blocks.REDSTONE_BLOCK) }.thenWaitUntil {
             helper.assertTrue(controller.active && helper.getBlockState(center).block is AirLockSealBlock, "An active controller must fill the rectangle")
+            helper.assertTrue(helper.getBlockState(center).getValue(AirLockSealBlock.CONNECTION) == SealConnection.Z,
+                "An upright frame across z must seal with upright seals")
         }.thenExecute { helper.setBlock(controllerPos.west(), Blocks.AIR) }.thenWaitUntil {
             helper.assertTrue(!controller.active && helper.getBlockState(center).isAir, "Ending the condition must clear the opening")
-        }.thenExecute {
-            controller.horizontalMode = true
-            helper.setBlock(controllerPos.west(), Blocks.REDSTONE_BLOCK)
-        }.thenWaitUntil { helper.assertTrue(controller.active && helper.getBlockState(center).isAir,
-            "An active condition must not seal an invalid horizontal frame") }.thenSucceed()
+        }.thenSucceed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
@@ -453,11 +452,11 @@ object OxygenMachineGameTests {
         val pos = BlockPos(3, 3, 5)
         helper.setBlock(pos, CoreMachines.AIR_LOCK_CONTROLLER.get())
         val controller = helper.getBlockEntity<AirLockController>(pos)
-        controller.horizontalMode = true
         controller.playerDistanceActivation = false
         val center = BlockPos(5, 3, 5)
         helper.startSequence().thenWaitUntil {
-            helper.assertTrue(helper.getBlockState(center).block is AirLockSealBlock, "Horizontal rectangle must close")
+            helper.assertTrue(helper.getBlockState(center).block is AirLockSealBlock, "A flat rectangle must be found and close without any setting")
+            helper.assertTrue(helper.getBlockState(center).getValue(AirLockSealBlock.CONNECTION) == SealConnection.FLAT, "A flat frame must seal flat")
         }.thenExecute {
             val saved = controller.saveWithoutMetadata(helper.level.registryAccess())
             controller.loadWithComponents(saved, helper.level.registryAccess())
