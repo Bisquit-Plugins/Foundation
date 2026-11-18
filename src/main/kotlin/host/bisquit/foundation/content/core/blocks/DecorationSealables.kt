@@ -15,8 +15,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider
 
-/** The plain decoration blocks that sealable wires and pipes can be dressed in; tin decoration block 2 has the original three. */
-private val sealableBases = listOf("steel_decoration_block", "desh_decoration_block_2") +
+/** The decoration blocks that sealable wires and pipes can be dressed in; tin decoration block 2 has the original three. */
+private val sealableBases = listOf("steel_decoration_block", "desh_decoration_block_2", "cobalt_decoration_block_1") +
     listOf("cobalt", "magnesium", "nickel", "copper", "aluminum").map { "${it}_decoration_block_2" }
 
 /** What runs through a sealable block, and the item it is crafted around. */
