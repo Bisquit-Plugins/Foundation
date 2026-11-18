@@ -16,15 +16,51 @@ RESOURCE_ROOTS = [ROOT / "src/main/resources", ROOT / "src/generated/resources"]
 VANILLA_JAR = "build/moddev/artifacts/neoforge-21.1.265-client-extra-aka-minecraft-resources.jar"
 
 _vanilla = None
+_vanilla_jar = next((root / VANILLA_JAR for root in (ROOT, REFERENCE) if (root / VANILLA_JAR).is_file()), None)
 
 
 def vanilla_has(relative):
     """Whether a file exists in the vanilla client resources, so 1.12 texture and model names that were renamed are caught."""
     global _vanilla
     if _vanilla is None:
-        jar = next((root / VANILLA_JAR for root in (ROOT, REFERENCE) if (root / VANILLA_JAR).is_file()), None)
-        _vanilla = set(zipfile.ZipFile(jar).namelist()) if jar else set()
+        _vanilla = set(zipfile.ZipFile(_vanilla_jar).namelist()) if _vanilla_jar else set()
     return not _vanilla or f"assets/minecraft/{relative}" in _vanilla
+
+
+def vanilla_json(relative):
+    return json.loads(zipfile.ZipFile(_vanilla_jar).read(f"assets/minecraft/{relative}")) if _vanilla_jar else None
+
+
+def stair_piece(ref, seen=()):
+    """Which vanilla stair model (stairs, inner_stairs or outer_stairs) a model inherits from, if any."""
+    namespace, path = split(ref)
+    if namespace == "minecraft" and path in ("block/stairs", "block/inner_stairs", "block/outer_stairs"):
+        return path
+    if namespace == MOD_ID:
+        file = find(f"assets/{MOD_ID}/models/{path}.json")
+        model = json.loads(file.read_text()) if file else {}
+    else:
+        model = vanilla_json(f"models/{path}.json") if vanilla_has(f"models/{path}.json") else {}
+    parent = (model or {}).get("parent")
+    return stair_piece(parent, (*seen, ref)) if parent and parent not in seen else None
+
+
+_stairs = None
+
+
+def check_stairs(variants, problems):
+    """Compares a stairs blockstate with vanilla's: each facing, half and shape needs the same piece and rotation.
+    1.12 blockstates mirror the corners of upside-down stairs, so converted ones get left and right swapped."""
+    global _stairs
+    if _stairs is None:
+        reference = vanilla_json("blockstates/stone_stairs.json")
+        _stairs = {frozenset(key.split(",")): value for key, value in reference["variants"].items()} if reference else {}
+    def layout(value):
+        return stair_piece(value["model"]), value.get("x", 0), value.get("y", 0), value.get("uvlock", False)
+    for key, value in variants.items():
+        expected = _stairs.get(frozenset(key.split(",")))
+        if expected and layout(value) != layout(expected):
+            problems.append(f"stairs variant {key} does not match vanilla stone_stairs")
 
 
 def find(relative):
@@ -96,6 +132,8 @@ def main(wanted):
                 variants = definition.get("variants", {})
                 if "" in variants and len(variants) > 1:
                     found.append('blockstate has the catch-all variant "" next to others; the client rejects that as overlapping')
+                if "facing=east,half=top,shape=inner_left" in variants:
+                    check_stairs(variants, found)
                 for model in blockstate_models(definition):
                     check_model(model, found, set())
             if block["item"]:

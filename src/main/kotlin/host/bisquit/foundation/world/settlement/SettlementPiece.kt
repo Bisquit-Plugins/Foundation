@@ -13,6 +13,7 @@ import net.minecraft.world.level.StructureManager
 import net.minecraft.world.level.WorldGenLevel
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.levelgen.Heightmap
@@ -68,8 +69,12 @@ internal abstract class SettlementPiece(val kind: String, val data: PieceData) :
 
     /** The world box of a piece-coordinate box; pieces only translate, turn and mirror, so its corners bound it. */
     fun worldBox(x1: Int, y1: Int, z1: Int, x2: Int, y2: Int, z2: Int): BoundingBox = BoundingBox.fromCorners(getWorldPos(x1, y1, z1), getWorldPos(x2, y2, z2))
-    fun put(level: WorldGenLevel, state: BlockState, x: Int, y: Int, z: Int, bounds: BoundingBox) =
+    /** Places [state] like vanilla pieces do; stairs are reshaped once their chunk is complete, so neighbouring flights form corners. */
+    fun put(level: WorldGenLevel, state: BlockState, x: Int, y: Int, z: Int, bounds: BoundingBox) {
         placeBlock(level, state, x, y, z, bounds)
+        val pos = getWorldPos(x, y, z)
+        if (state.block is StairBlock && bounds.isInside(pos)) level.getChunk(pos).markPosForPostprocessing(pos)
+    }
 
     fun ground(p: Placement, offset: Int): Boolean {
         if (grounded) return true
