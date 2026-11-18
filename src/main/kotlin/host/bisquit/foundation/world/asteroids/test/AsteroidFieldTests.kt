@@ -70,7 +70,7 @@ object AsteroidFieldTests {
             helper.assertTrue(generator.field.`is`(Foundation.id(name)), "$name references the wrong field")
             helper.assertTrue(stem.type().`is`(Foundation.id(name)), "$name references the wrong dimension type")
             val type = stem.type().value()
-            helper.assertTrue(type.minY() == 0 && type.height() == 256 && !type.hasSkyLight() && type.ambientLight() == 0f,
+            helper.assertTrue(type.minY() == 0 && type.height() == 256 && type.hasSkyLight() == (name == "asteroids") && type.ambientLight() == 0f,
                 "$name has wrong height or lighting")
             generator.validate()
             val field = generator.field.value()
