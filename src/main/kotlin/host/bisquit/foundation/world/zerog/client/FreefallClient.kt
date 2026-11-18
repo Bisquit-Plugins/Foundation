@@ -10,11 +10,10 @@ import host.bisquit.foundation.world.zerog.Freefall
 import host.bisquit.foundation.world.zerog.SpinSync
 import host.bisquit.foundation.world.zerog.SpinView
 import host.bisquit.foundation.world.zerog.loadedBlock
+import host.bisquit.foundation.world.zerog.floorUnder
 import host.bisquit.foundation.world.zerog.reachesSurface
-import host.bisquit.foundation.world.zerog.standsOn
 import host.bisquit.foundation.world.zerog.weightless
 import net.minecraft.client.player.LocalPlayer
-import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.entity.MoverType
 import net.minecraft.world.phys.Vec3
@@ -41,14 +40,11 @@ internal object FreefallClient {
         val input = event.input
         controls = Controls(input.forwardImpulse, input.jumping, input.shiftKeyDown)
         val level = player.level()
-        val standing = standsOn(player.boundingBox, level::loadedBlock) { pos, found ->
-            found.getShape(level, pos).max(Direction.Axis.Y)
-        }
-        if (standing) {
+        val floor = floorUnder(player.boundingBox, level::loadedBlock) { pos, found -> found.getShape(level, pos).max(Direction.Axis.Y) }
+        val standing = floor != null
+        if (floor != null) {
             player.setOnGround(true)
-            val floor = BlockPos.containing(player.x, player.boundingBox.minY - 0.01, player.z)
-            val top = floor.y + level.loadedBlock(floor).getShape(level, floor).max(Direction.Axis.Y)
-            if (player.boundingBox.minY > top || !level.noCollision(player, player.boundingBox)) player.setPos(player.x, top, player.z)
+            if (player.boundingBox.minY > floor || !level.noCollision(player, player.boundingBox)) player.setPos(player.x, floor, player.z)
         }
         state.before(player.deltaMovement, player.onGround(), standing)
         if (state.landingTicks > 0) {

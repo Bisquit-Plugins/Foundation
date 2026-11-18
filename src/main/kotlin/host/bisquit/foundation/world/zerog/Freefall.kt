@@ -70,7 +70,7 @@ class Freefall {
     private var downLast = 0.0
     private var downBefore = 0.0
 
-    /** Records the player before vanilla moves them. [standing] is [standsOn] for their position. */
+    /** Records the player before vanilla moves them. [standing] is whether [floorUnder] found a floor. */
     fun before(motion: Vec3, onGround: Boolean, standing: Boolean) {
         wasInFreefall = inFreefall
         this.standing = standing
@@ -182,15 +182,20 @@ private fun Vec3.limit(horizontal: Double, vertical: Double) =
 fun isVacuum(state: BlockState) = state.isAir && state.block !is OxygenAirBlock
 
 /**
- * Whether feet at the bottom of [box] rest on the block below: within 0.01 above its top or sunk less than half a block
- * into it. Liquids and air hold nothing up.
+ * The top of the floor that feet at the bottom of [box] rest on: the highest block anywhere under the box whose top is
+ * within 0.01 below them or sunk less than half a block into them, so a player hanging over an edge still stands. Liquids
+ * and air hold nothing up. Null when nothing does.
  */
-fun standsOn(box: AABB, block: (BlockPos) -> BlockState, shapeTop: (BlockPos, BlockState) -> Double): Boolean {
-    val pos = BlockPos.containing((box.minX + box.maxX) / 2, box.minY - 0.01, (box.minZ + box.maxZ) / 2)
-    val state = block(pos)
-    if (state.isAir || state.block is LiquidBlock) return false
-    val gap = box.minY - (pos.y + shapeTop(pos, state))
-    return gap < 0.01 && gap > -0.5
+fun floorUnder(box: AABB, block: (BlockPos) -> BlockState, shapeTop: (BlockPos, BlockState) -> Double): Double? {
+    val y = Mth.floor(box.minY - 0.01)
+    val tops = (Mth.floor(box.minX)..Mth.floor(box.maxX - 1e-7)).flatMap { x ->
+        (Mth.floor(box.minZ)..Mth.floor(box.maxZ - 1e-7)).mapNotNull { z ->
+            val pos = BlockPos(x, y, z)
+            val state = block(pos)
+            if (state.isAir || state.block is LiquidBlock) null else (pos.y + shapeTop(pos, state)).takeIf { box.minY - it in -0.5..0.01 }
+        }
+    }
+    return tops.maxOrNull()
 }
 
 /**

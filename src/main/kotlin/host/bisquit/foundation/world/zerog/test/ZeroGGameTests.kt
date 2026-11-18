@@ -21,10 +21,10 @@ import host.bisquit.foundation.world.zerog.Step
 import host.bisquit.foundation.world.zerog.Thrust
 import host.bisquit.foundation.world.zerog.drift
 import host.bisquit.foundation.world.zerog.entityFloats
+import host.bisquit.foundation.world.zerog.floorUnder
 import host.bisquit.foundation.world.zerog.reachesSurface
 import host.bisquit.foundation.world.zerog.scanStructure
 import host.bisquit.foundation.world.zerog.spinPart
-import host.bisquit.foundation.world.zerog.standsOn
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -135,8 +135,12 @@ object ZeroGGameTests {
             "Nothing outside a station's extent is looked at")
 
         val top = { _: BlockPos, _: BlockState -> 1.0 }
-        helper.assertTrue(standsOn(player, world(BlockPos(0, 0, 0) to stone), top), "Feet on a block stand")
-        helper.assertTrue(!standsOn(player.move(0.0, 0.02, 0.0), world(BlockPos(0, 0, 0) to stone), top), "Feet 0.02 above a block float")
+        helper.assertTrue(floorUnder(player, world(BlockPos(0, 0, 0) to stone), top) == 1.0, "Feet on a block stand")
+        helper.assertTrue(floorUnder(player.move(0.0, 0.02, 0.0), world(BlockPos(0, 0, 0) to stone), top) == null, "Feet 0.02 above a block float")
+        helper.assertTrue(floorUnder(player.move(0.6, 0.0, 0.0), world(BlockPos(0, 0, 0) to stone), top) == 1.0,
+            "Feet hanging over the edge of a block, as sneaking allows, still stand")
+        helper.assertTrue(floorUnder(player.move(0.2, 0.0, 0.0), world(BlockPos(1, 0, 0) to stone), top) == null,
+            "Feet touching only the side of a block float")
 
         val freefall = Freefall()
         freefall.before(Vec3.ZERO, onGround = false, standing = false)
