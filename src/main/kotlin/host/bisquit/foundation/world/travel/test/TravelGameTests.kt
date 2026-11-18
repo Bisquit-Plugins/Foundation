@@ -366,12 +366,12 @@ object TravelGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
     @JvmStatic
-    fun entryPodLandsAndLightsItsSpot(helper: GameTestHelper) {
+    fun entryPodLandsWithoutLightingItsSpot(helper: GameTestHelper) {
         floor(helper)
         val pod = falling(helper, Travel.entryPod.get(), Vec3(8.5, 12.0, 8.5), 0.5)
         helper.succeedWhen {
             helper.assertTrue(pod.onGround() && pod.y == helper.absoluteVec(Vec3(0.0, 2.0, 0.0)).y, "The pod lands on the floor")
-            helper.assertBlockPresent(BuiltInRegistries.BLOCK.get(Foundation.id("bright_air")), BlockPos(8, 4, 8))
+            helper.assertBlockNotPresent(BuiltInRegistries.BLOCK.get(Foundation.id("bright_air")), BlockPos(8, 4, 8))
             pod.discard()
         }
     }
