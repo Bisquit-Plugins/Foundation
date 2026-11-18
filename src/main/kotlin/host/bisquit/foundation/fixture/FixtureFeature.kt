@@ -35,7 +35,7 @@ object FixtureFeature : Feature {
             FixtureMachines.registerCapabilities(event)
         }
         modBus.addListener { event: BlockEntityTypeAddBlocksEvent -> event.modify(FluidPipes.PIPE.get(),
-            BuiltInRegistries.BLOCK.get(Foundation.id("walkway_pipe"))) }
+            BuiltInRegistries.BLOCK.get(Foundation.id("fluid_pipe_walkway"))) }
         NeoForge.EVENT_BUS.addListener(FixtureTorches::placed)
         if (FMLEnvironment.dist.isClient) FixtureClient.register(modBus)
     }

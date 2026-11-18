@@ -8,8 +8,5 @@
   "block.foundation.unlit_torch": "Fackla",
   "block.foundation.unlit_torch_lit": "Fackla",
   "block.foundation.unlit_wall_torch": "Fackla",
-  "block.foundation.unlit_wall_torch_lit": "Fackla",
-  "block.foundation.walkway": "Gångbro",
-  "block.foundation.walkway_pipe": "Gångbro (syrgasledning)",
-  "block.foundation.walkway_wire": "Gångbro (elledning)"
+  "block.foundation.unlit_wall_torch_lit": "Fackla"
 }

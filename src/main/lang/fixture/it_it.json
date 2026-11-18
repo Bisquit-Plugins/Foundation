@@ -8,8 +8,5 @@
   "block.foundation.unlit_torch": "Torcia",
   "block.foundation.unlit_torch_lit": "Torcia",
   "block.foundation.unlit_wall_torch": "Torcia",
-  "block.foundation.unlit_wall_torch_lit": "Torcia",
-  "block.foundation.walkway": "Strada",
-  "block.foundation.walkway_pipe": "Strada",
-  "block.foundation.walkway_wire": "Strada"
+  "block.foundation.unlit_wall_torch_lit": "Torcia"
 }

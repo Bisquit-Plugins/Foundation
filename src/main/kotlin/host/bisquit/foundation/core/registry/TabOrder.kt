@@ -78,12 +78,12 @@ internal object TabOrder {
                     block is BushBlock || block is LeavesBlock || block is CactusBlock || block is VineBlock ||
                         id.has("_log", "leaves", "sapling", "vine", "coral", "algae", "flower", "fern", "tallgrass",
                             "tall_grass", "glow_plant", "light_balls", "web_string") -> Kind.PLANT
-                    id.has("brick", "decoration", "grating", "walkway", "frame", "planks", "door", "_top", "_floor") -> Kind.BUILDING
+                    id.has("brick", "decoration", "grating", "frame", "planks", "door", "_top", "_floor") -> Kind.BUILDING
                     else -> Kind.TERRAIN
                 }
             }
             Tab.MACHINES -> when {
-                id.has("wire", "pipe") -> Kind.CABLE
+                id.has("wire", "pipe", "walkway") -> Kind.CABLE
                 id.has("oxygen", "air_lock", "terraformer") -> Kind.OXYGEN
                 id.has("generator", "solar") || id == "panel_controller" -> Kind.GENERATOR
                 id.has("storage_module", "storage_cluster", "energy_pad", "beam_") -> Kind.ENERGY_STORAGE

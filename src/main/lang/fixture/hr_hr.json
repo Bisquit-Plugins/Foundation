@@ -8,8 +8,5 @@
   "block.foundation.unlit_torch": "Baklja",
   "block.foundation.unlit_torch_lit": "Baklja",
   "block.foundation.unlit_wall_torch": "Baklja",
-  "block.foundation.unlit_wall_torch_lit": "Baklja",
-  "block.foundation.walkway": "Staza",
-  "block.foundation.walkway_pipe": "Staza s Cijevima za Zrakom",
-  "block.foundation.walkway_wire": "Staza s Cijevima za Strujom"
+  "block.foundation.unlit_wall_torch_lit": "Baklja"
 }

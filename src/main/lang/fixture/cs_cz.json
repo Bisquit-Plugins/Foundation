@@ -10,8 +10,5 @@
   "block.foundation.unlit_wall_torch": "Pochodeň",
   "block.foundation.unlit_wall_torch_lit": "Pochodeň",
   "block.foundation.venus_silicon_ore": "Křemíková ruda",
-  "block.foundation.venus_volcanic_rock": "Venušin vulkanický kámen",
-  "block.foundation.walkway": "Lávka",
-  "block.foundation.walkway_pipe": "Lávka s trubkou",
-  "block.foundation.walkway_wire": "Lávka s kabelem"
+  "block.foundation.venus_volcanic_rock": "Venušin vulkanický kámen"
 }

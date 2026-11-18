@@ -8,8 +8,5 @@
   "block.foundation.unlit_torch": "Tocha",
   "block.foundation.unlit_torch_lit": "Tocha",
   "block.foundation.unlit_wall_torch": "Tocha",
-  "block.foundation.unlit_wall_torch_lit": "Tocha",
-  "block.foundation.walkway": "Passadiço",
-  "block.foundation.walkway_pipe": "Passadiço",
-  "block.foundation.walkway_wire": "Passadiço"
+  "block.foundation.unlit_wall_torch_lit": "Tocha"
 }

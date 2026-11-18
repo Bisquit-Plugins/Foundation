@@ -35,8 +35,5 @@
   "block.foundation.venus_silicon_ore": "Кремниевая руда",
   "block.foundation.venus_vapor_spout": "Серный гейзер",
   "block.foundation.venus_volcanic_rock": "Вулканический Венерианский камень",
-  "block.foundation.venus_web_string": "Свисающая паутина",
-  "block.foundation.walkway": "Дорожка",
-  "block.foundation.walkway_pipe": "Дорожка",
-  "block.foundation.walkway_wire": "Дорожка"
+  "block.foundation.venus_web_string": "Свисающая паутина"
 }

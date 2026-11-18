@@ -27,8 +27,5 @@
   "block.foundation.venus_silicon_ore": "규소 광석",
   "block.foundation.venus_vapor_spout": "증기 분출기",
   "block.foundation.venus_volcanic_rock": "금성 화산석",
-  "block.foundation.venus_web_string": "거미줄",
-  "block.foundation.walkway": "통로",
-  "block.foundation.walkway_pipe": "통로",
-  "block.foundation.walkway_wire": "통로"
+  "block.foundation.venus_web_string": "거미줄"
 }

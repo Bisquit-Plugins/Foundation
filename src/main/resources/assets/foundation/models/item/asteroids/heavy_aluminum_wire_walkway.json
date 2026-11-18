@@ -1,0 +1,5 @@
+{
+  "parent": "foundation:block/asteroids/heavy_aluminum_wire_walkway_neswd",
+  "display": {},
+  "render_type": "minecraft:cutout"
+}

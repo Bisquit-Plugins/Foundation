@@ -25,8 +25,5 @@
   "block.foundation.venus_silicon_ore": "Silicon Ore",
   "block.foundation.venus_vapor_spout": "Vapour Spout",
   "block.foundation.venus_volcanic_rock": "Venus Volcanic Rock",
-  "block.foundation.venus_web_string": "Web String",
-  "block.foundation.walkway": "Walkway",
-  "block.foundation.walkway_pipe": "Walkway",
-  "block.foundation.walkway_wire": "Walkway"
+  "block.foundation.venus_web_string": "Web String"
 }

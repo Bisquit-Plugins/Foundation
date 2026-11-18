@@ -1,130 +1,130 @@
 {
   "variants": {
     "down=false,east=false,north=false,south=false,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen"
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway"
     },
     "down=false,east=false,north=true,south=false,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_n",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_n",
       "y": 0
     },
     "down=false,east=true,north=false,south=false,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_n",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_n",
       "y": 90
     },
     "down=false,east=true,north=true,south=false,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_ne",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_ne",
       "y": 0
     },
     "down=false,east=false,north=false,south=true,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_n",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_n",
       "y": 180
     },
     "down=false,east=false,north=true,south=true,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_ns",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_ns",
       "y": 0
     },
     "down=false,east=true,north=false,south=true,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_ne",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_ne",
       "y": 90
     },
     "down=false,east=true,north=true,south=true,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nes",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nes",
       "y": 0
     },
     "down=false,east=false,north=false,south=false,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_n",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_n",
       "y": 270
     },
     "down=false,east=false,north=true,south=false,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_ne",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_ne",
       "y": 270
     },
     "down=false,east=true,north=false,south=false,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_ns",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_ns",
       "y": 90
     },
     "down=false,east=true,north=true,south=false,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nes",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nes",
       "y": 270
     },
     "down=false,east=false,north=false,south=true,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_ne",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_ne",
       "y": 180
     },
     "down=false,east=false,north=true,south=true,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nes",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nes",
       "y": 180
     },
     "down=false,east=true,north=false,south=true,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nes",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nes",
       "y": 90
     },
     "down=false,east=true,north=true,south=true,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nesw",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nesw",
       "y": 0
     },
     "down=true,east=false,north=false,south=false,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_d",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_d",
       "y": 0
     },
     "down=true,east=false,north=true,south=false,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nd",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nd",
       "y": 0
     },
     "down=true,east=true,north=false,south=false,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nd",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nd",
       "y": 90
     },
     "down=true,east=true,north=true,south=false,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_ned",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_ned",
       "y": 0
     },
     "down=true,east=false,north=false,south=true,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nd",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nd",
       "y": 180
     },
     "down=true,east=false,north=true,south=true,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nsd",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nsd",
       "y": 0
     },
     "down=true,east=true,north=false,south=true,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_ned",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_ned",
       "y": 90
     },
     "down=true,east=true,north=true,south=true,west=false": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nesd",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nesd",
       "y": 0
     },
     "down=true,east=false,north=false,south=false,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nd",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nd",
       "y": 270
     },
     "down=true,east=false,north=true,south=false,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_ned",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_ned",
       "y": 270
     },
     "down=true,east=true,north=false,south=false,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nsd",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nsd",
       "y": 90
     },
     "down=true,east=true,north=true,south=false,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nesd",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nesd",
       "y": 270
     },
     "down=true,east=false,north=false,south=true,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_ned",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_ned",
       "y": 180
     },
     "down=true,east=false,north=true,south=true,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nesd",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nesd",
       "y": 180
     },
     "down=true,east=true,north=false,south=true,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_nesd",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_nesd",
       "y": 90
     },
     "down=true,east=true,north=true,south=true,west=true": {
-      "model": "foundation:block/asteroids/walkway_oxygen_neswd",
+      "model": "foundation:block/asteroids/heavy_aluminum_wire_walkway_neswd",
       "y": 0
     }
   }

@@ -8,8 +8,5 @@
   "block.foundation.unlit_torch": "Fakkel",
   "block.foundation.unlit_torch_lit": "Fakkel",
   "block.foundation.unlit_wall_torch": "Fakkel",
-  "block.foundation.unlit_wall_torch_lit": "Fakkel",
-  "block.foundation.walkway": "Passage",
-  "block.foundation.walkway_pipe": "Passage",
-  "block.foundation.walkway_wire": "Passage"
+  "block.foundation.unlit_wall_torch_lit": "Fakkel"
 }

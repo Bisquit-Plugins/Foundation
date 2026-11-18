@@ -1796,28 +1796,28 @@
     "kind": "shaped",
     "result": "galacticraftplanets:walkway:1",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/walkway_wire.json"
+    "file": "src/main/resources/data/foundation/recipe/heavy_aluminum_wire_walkway.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/walkway_1_alt.json",
     "kind": "shapeless",
     "result": "galacticraftplanets:walkway:1",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/walkway_wire_2.json"
+    "file": "src/main/resources/data/foundation/recipe/heavy_aluminum_wire_walkway_2.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/walkway_2.json",
     "kind": "shaped",
     "result": "galacticraftplanets:walkway:2",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/walkway_pipe.json"
+    "file": "src/main/resources/data/foundation/recipe/fluid_pipe_walkway.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftplanets/recipes/walkway_2_alt.json",
     "kind": "shapeless",
     "result": "galacticraftplanets:walkway:2",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/walkway_pipe_2.json"
+    "file": "src/main/resources/data/foundation/recipe/fluid_pipe_walkway_2.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java:99 (RecipeManagerGC.addUniversalRecipes)",

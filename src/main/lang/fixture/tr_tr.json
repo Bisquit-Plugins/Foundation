@@ -8,8 +8,5 @@
   "block.foundation.unlit_torch": "Meşale",
   "block.foundation.unlit_torch_lit": "Meşale",
   "block.foundation.unlit_wall_torch": "Meşale",
-  "block.foundation.unlit_wall_torch_lit": "Meşale",
-  "block.foundation.walkway": "Yürüme Bloğu",
-  "block.foundation.walkway_pipe": "Yürüme Bloğu",
-  "block.foundation.walkway_wire": "Yürüme Bloğu"
+  "block.foundation.unlit_wall_torch_lit": "Meşale"
 }

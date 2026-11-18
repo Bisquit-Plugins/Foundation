@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "result": {
-    "id": "foundation:walkway_pipe",
+    "id": "foundation:fluid_pipe_walkway",
     "count": 1
   },
   "ingredients": [

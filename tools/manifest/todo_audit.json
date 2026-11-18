@@ -956,7 +956,7 @@
   "remaining": [
     {
       "manifest": "asteroids.json",
-      "id": "walkway_wire",
+      "id": "heavy_aluminum_wire_walkway",
       "flags": [
         "block_entity",
         "behavior"
@@ -965,7 +965,7 @@
     },
     {
       "manifest": "asteroids.json",
-      "id": "walkway_pipe",
+      "id": "fluid_pipe_walkway",
       "flags": [
         "block_entity",
         "behavior"

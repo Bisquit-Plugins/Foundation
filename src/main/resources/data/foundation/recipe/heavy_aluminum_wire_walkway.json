@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "result": {
-    "id": "foundation:walkway_wire",
+    "id": "foundation:heavy_aluminum_wire_walkway",
     "count": 5
   },
   "pattern": [
