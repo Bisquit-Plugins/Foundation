@@ -1,10 +1,15 @@
-"""A small additive synthesizer for the mod's soundtrack. Each track is one script in this directory that builds a
-`Mix`, places instrument notes on it and calls `finish`, which writes sounds/music/<name>.ogg.
+"""A small synthesizer for the mod's soundtrack. Each track is one script in this directory that builds a `Mix`,
+places instrument notes on its buses and calls `finish`, which writes sounds/music/<name>.ogg.
 
-Times are in beats of the mix's tempo unless a name says seconds. Instruments return mono sample arrays; `Mix.add`
-pans them into the stereo mix and sends part of them to the shared hall reverb and the ping-pong delay.
+Times are in beats of the mix's tempo unless a name says seconds. Instruments return mono sample arrays. A `Bus`
+groups the notes of one part and processes them together: a swept low-pass filter, chorus, ducking under `Mix.pump`
+hits, and sends to the shared hall reverb and ping-pong delay. A bus with `dry=0` feeds only the reverb, which is
+how a part gets a shimmer an octave above it.
 """
 import re
+from collections.abc import Callable
+from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -17,14 +22,39 @@ MUSIC = ROOT / "src/main/resources/assets/foundation/sounds/music"
 
 _STEPS = {"C": -9, "D": -7, "E": -5, "F": -4, "G": -2, "A": 0, "B": 2}
 
+type Note = str | float
+type Curve = Callable[[np.ndarray], np.ndarray]
 
-def hz(note: str | float) -> float:
+
+def hz(note: Note) -> float:
     """`"A4"`, `"F#3"` or `"Bb2"` as a frequency; a number passes through."""
     if not isinstance(note, str):
         return note
     letter, accidental, octave = re.fullmatch(r"([A-G])([#b]?)(-?\d)", note).groups()
     semis = _STEPS[letter] + {"#": 1, "b": -1, "": 0}[accidental] + 12 * (int(octave) - 4)
     return 440.0 * 2 ** (semis / 12)
+
+
+def within(note: Note, low: Note) -> float:
+    """The note moved by octaves into the octave starting at `low`."""
+    f, floor = hz(note), hz(low)
+    while f < floor:
+        f *= 2
+    while f >= floor * 2:
+        f /= 2
+    return f
+
+
+def ramp(*points: tuple[float, float]) -> Curve:
+    """A cutoff curve through (seconds, hz) points, interpolated on a log scale."""
+    times = [p[0] for p in points]
+    logs = np.log([p[1] for p in points])
+    return lambda t: np.exp(np.interp(t, times, logs))
+
+
+def wave(low: float, high: float, period: float, phase=0.0) -> Curve:
+    """A cutoff curve rocking between two frequencies."""
+    return lambda t: low * (high / low) ** (0.5 - 0.5 * np.cos(2 * np.pi * t / period + phase))
 
 
 def _t(seconds: float) -> np.ndarray:
@@ -56,8 +86,8 @@ def _harmonics(phase: np.ndarray, f: float, rolloff: float, bright: float, fmax:
     return out
 
 
-def pad(note, seconds, attack=2.0, release=2.5, bright=4.0, voices=3, detune=7.0, rng=None):
-    """A slow string-machine chord voice: detuned saws with a soft top."""
+def pad(note, seconds, attack=2.0, release=2.5, bright=12.0, voices=3, detune=8.0, rng=None):
+    """Detuned saws that drift a little in pitch. Bright by default: the bus filter is what darkens them."""
     rng = rng or np.random.default_rng()
     f = hz(note)
     t = _t(seconds)
@@ -65,9 +95,30 @@ def pad(note, seconds, attack=2.0, release=2.5, bright=4.0, voices=3, detune=7.0
     for v in range(voices):
         cents = detune * (v - (voices - 1) / 2)
         drift = 1 + 0.0015 * np.sin(2 * np.pi * rng.uniform(0.05, 0.15) * t + rng.uniform(0, 6))
-        fv = f * 2 ** (cents / 1200) * drift
-        out += _harmonics(_phase(fv, len(t)), f, 1.0, bright, 7000, rng)
+        out += _harmonics(_phase(f * 2 ** (cents / 1200) * drift, len(t)), f, 1.0, bright, 6500, rng)
     return out / voices * envelope(seconds, attack, release) * 0.5
+
+
+@lru_cache(maxsize=None)
+def pluck(note: Note, seconds=1.0, tone=10.0, decay=6.0, fade=3.0) -> np.ndarray:
+    """A sequencer synth note: two slightly detuned saws behind a low-pass that snaps shut. Cached, since
+    arpeggios repeat the same few notes; the returned array is read-only."""
+    f = hz(note)
+    t = _t(seconds)
+    cutoff = f * (1.2 + tone * np.exp(-t * decay))
+    out = np.zeros_like(t)
+    for detune in (1.0, 1.0045):
+        for k in range(1, int(9000 / f) + 1):
+            out += np.sin(2 * np.pi * k * f * detune * t + k) / k / np.sqrt(1 + (k * f / cutoff) ** 4)
+    out *= np.exp(-t * fade) * envelope(seconds, 0.002, 0.05) * 0.3
+    out.setflags(write=False)
+    return out
+
+
+def sub(note, seconds, attack=0.02, release=0.3, drive=1.6):
+    """A sine bass, softly saturated so it reads on small speakers."""
+    t = _t(seconds)
+    return np.tanh(drive * np.sin(2 * np.pi * hz(note) * t)) / np.tanh(drive) * envelope(seconds, attack, release) * 0.5
 
 
 def lead(note, seconds, attack=0.25, release=0.8, bright=3.0, vibrato=0.004, rng=None):
@@ -133,11 +184,11 @@ def glide(start, end, seconds, attack=1.5, release=2.5):
     return tone * envelope(seconds, attack, release) * 0.5
 
 
-def thump(seconds=0.9, start=62.0, end=38.0, velocity=1.0):
-    """A soft low drum hit whose pitch falls quickly."""
+def thump(seconds=0.6, start=110.0, end=45.0, velocity=1.0):
+    """A soft, round kick whose pitch falls quickly."""
     t = _t(seconds)
-    freq = end + (start - end) * np.exp(-t * 18)
-    return np.sin(_phase(freq, len(t))) * np.exp(-t * 6) * np.clip(t / 0.005, 0, 1) * velocity * 0.8
+    freq = end + (start - end) * np.exp(-t * 30)
+    return np.sin(_phase(freq, len(t))) * np.exp(-t * 7) * np.clip(t / 0.003, 0, 1) * velocity * 0.8
 
 
 def noise(seconds, low, high, rng, order=2):
@@ -152,25 +203,65 @@ def swell(seconds, low, high, rng, period=9.0):
     return noise(seconds, low, high, rng) * wander * envelope(seconds, 3, 4) * 0.5
 
 
-def thunder(rng, seconds=6.0):
-    """A distant roll: low noise with a rumbling, decaying level."""
-    t = _t(seconds)
-    rumble = np.abs(signal.sosfilt(signal.butter(1, 6, fs=SR, output="sos"), rng.standard_normal(len(t)))) * 30
-    body = signal.sosfilt(signal.butter(3, 220, fs=SR, output="sos"), rng.standard_normal(len(t)))
-    return body * rumble * np.exp(-t * 0.8) * np.clip(t / 0.3, 0, 1) * 0.9
+@dataclass
+class Bus:
+    reverb: float = 0.3
+    delay: float = 0.0
+    dry: float = 1.0
+    cutoff: Curve | None = None
+    resonance: float = 0.7
+    chorus: bool = False
+    duck: float = 0.0
+
+
+def _lowpass(x: np.ndarray, cutoff: np.ndarray, q: float, block=256) -> np.ndarray:
+    """A 24 dB low-pass whose cutoff follows a per-sample curve, updated every block."""
+    out = np.empty_like(x)
+    state = np.zeros((2, 2, 2))
+    for start in range(0, x.shape[1], block):
+        w = 2 * np.pi * min(cutoff[start], SR * 0.45) / SR
+        seg = x[:, start:start + block]
+        for stage, stage_q in enumerate((0.7071, q)):
+            alpha = np.sin(w) / (2 * stage_q)
+            b = np.array([1 - np.cos(w), 2 * (1 - np.cos(w)), 1 - np.cos(w)]) / 2
+            a = np.array([1 + alpha, -2 * np.cos(w), 1 - alpha])
+            seg, state[stage] = signal.lfilter(b, a, seg, axis=1, zi=state[stage])
+        out[:, start:start + block] = seg
+    return out
+
+
+def _modulated_delay(x: np.ndarray, seconds: np.ndarray) -> np.ndarray:
+    idx = np.arange(x.shape[-1])
+    return np.interp(idx - seconds * SR, idx, x)
+
+
+def _chorus(x: np.ndarray) -> np.ndarray:
+    t = np.arange(x.shape[1]) / SR
+    out = x * 0.8
+    for ch in range(2):
+        for phase in (0.0, 2.1):
+            out[ch] += 0.45 * _modulated_delay(x[ch], 0.013 + 0.004 * np.sin(2 * np.pi * 0.21 * t + phase + 1.3 * ch))
+    return out
+
+
+def _wobble(x: np.ndarray) -> np.ndarray:
+    """Tape wow and flutter: the whole mix bends very slightly in pitch."""
+    t = np.arange(x.shape[1]) / SR
+    lag = 0.003 + 0.0005 * np.sin(2 * np.pi * 0.37 * t) + 0.00006 * np.sin(2 * np.pi * 5.7 * t)
+    return np.stack([_modulated_delay(ch, lag) for ch in x])
 
 
 class Mix:
-    """A stereo mix at a fixed tempo with a hall reverb send and a ping-pong delay send."""
+    """A stereo mix at a fixed tempo. Notes go onto named buses; `main` always exists."""
 
-    def __init__(self, bars: float, bpm: float, meter=4, seed=1, hall=4.5, echo=0.75):
+    def __init__(self, bars: float, bpm: float, meter=4, seed=1, hall=6.0, echo=0.75, **buses: Bus):
         self.bpm, self.meter = bpm, meter
         self.rng = np.random.default_rng(seed)
         self.hall, self.echo = hall, echo
-        n = int(self.seconds(bars * meter) * SR) + 12 * SR
-        self.dry = np.zeros((2, n))
-        self.wet = np.zeros((2, n))
-        self.delay = np.zeros((2, n))
+        self.length = int(self.seconds(bars * meter) * SR) + 14 * SR
+        self.buses = {"main": Bus(), **buses}
+        self.audio = {name: np.zeros((2, self.length)) for name in self.buses}
+        self.pumps: list[float] = []
 
     def seconds(self, beats: float) -> float:
         return beats * 60 / self.bpm
@@ -178,18 +269,30 @@ class Mix:
     def bar(self, bars: float) -> float:
         return bars * self.meter
 
-    def add(self, sound: np.ndarray, at: float, pan=0.0, gain=1.0, reverb=0.3, delay=0.0, jitter=0.0):
+    def add(self, sound: np.ndarray, at: float, bus="main", pan=0.0, gain=1.0, jitter=0.0):
         """Places `sound` at beat `at`. `pan` runs from -1 (left) to 1 (right); `jitter` is seconds of random
         timing slop."""
-        start = int((self.seconds(at) + self.rng.uniform(-jitter, jitter)) * SR) if jitter else int(self.seconds(at) * SR)
-        start = max(start, 0)
-        end = min(start + len(sound), self.dry.shape[1])
+        offset = self.rng.uniform(-jitter, jitter) if jitter else 0.0
+        start = max(int((self.seconds(at) + offset) * SR), 0)
+        end = min(start + len(sound), self.length)
         piece = sound[: end - start] * gain
         angle = (pan + 1) * np.pi / 4
-        for ch, g in enumerate((np.cos(angle), np.sin(angle))):
-            self.dry[ch, start:end] += piece * g
-            self.wet[ch, start:end] += piece * g * reverb
-            self.delay[ch, start:end] += piece * g * delay
+        self.audio[bus][0, start:end] += piece * np.cos(angle)
+        self.audio[bus][1, start:end] += piece * np.sin(angle)
+
+    def pump(self, at: float):
+        """Ducks every bus with `duck` set, as a kick at beat `at` would through a sidechain compressor."""
+        self.pumps.append(self.seconds(at))
+
+    def _ducking(self, depth: float) -> np.ndarray:
+        curve = np.ones(self.length)
+        hit = _t(0.6)
+        shape = 1 - depth * np.clip(hit / 0.004, 0, 1) * np.exp(-hit / 0.16)
+        for at in self.pumps:
+            s = int(at * SR)
+            e = min(s + len(shape), self.length)
+            curve[s:e] = np.minimum(curve[s:e], shape[: e - s])
+        return curve
 
     def _reverb(self, x: np.ndarray) -> np.ndarray:
         t = _t(self.hall)
@@ -215,9 +318,24 @@ class Mix:
         return out
 
     def finish(self, name: str, rms_db=-22.0, fade_in=1.5, fade_out=8.0):
-        """Renders the sends, trims trailing silence, levels and writes sounds/music/<name>.ogg."""
-        echo = self._echo(self.delay)
-        mix = self.dry + echo + self._reverb(self.wet + echo * 0.6)
+        """Processes the buses, renders the sends, trims trailing silence, levels and writes sounds/music/<name>.ogg."""
+        t = np.arange(self.length) / SR
+        dry, wet, delay = (np.zeros((2, self.length)) for _ in range(3))
+        for key, bus in self.buses.items():
+            x = self.audio[key]
+            if not x.any():
+                continue
+            if bus.cutoff:
+                x = _lowpass(x, bus.cutoff(t), bus.resonance)
+            if bus.chorus:
+                x = _chorus(x)
+            if bus.duck and self.pumps:
+                x = x * self._ducking(bus.duck)
+            dry += x * bus.dry
+            wet += x * bus.reverb
+            delay += x * bus.delay
+        echo = self._echo(delay)
+        mix = _wobble(dry + echo + self._reverb(wet + echo * 0.6))
         mix = signal.sosfilt(signal.butter(2, 28, "highpass", fs=SR, output="sos"), mix, axis=1)
         loud = np.flatnonzero(np.max(np.abs(mix), axis=0) > 1e-4 * np.max(np.abs(mix)))
         mix = mix[:, : loud[-1] + 1]
