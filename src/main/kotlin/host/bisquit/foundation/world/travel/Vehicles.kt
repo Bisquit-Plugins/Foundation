@@ -1,9 +1,7 @@
 package host.bisquit.foundation.world.travel
 
-import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.rocket.RocketFeature
 import net.minecraft.core.Direction
-import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
@@ -188,11 +186,6 @@ class EntryPod(type: EntityType<EntryPod>, level: Level) : ArrivalVehicle(type, 
         else -> deltaMovement
     }
 
-    /** Asteroid pods place bright air above their landing spot. */
-    override fun landed(speed: Double) {
-        val light = blockPosition().above(2)
-        if (!venus && level().getBlockState(light).isAir) level().setBlockAndUpdate(light, BuiltInRegistries.BLOCK.get(BRIGHT_AIR).defaultBlockState())
-    }
 
     override fun addAdditionalSaveData(tag: CompoundTag) {
         super.addAdditionalSaveData(tag)
@@ -205,7 +198,6 @@ class EntryPod(type: EntityType<EntryPod>, level: Level) : ArrivalVehicle(type, 
     }
 
     companion object {
-        private val BRIGHT_AIR = Foundation.id("bright_air")
         private val GROUND_Y: EntityDataAccessor<Int> = SynchedEntityData.defineId(EntryPod::class.java, EntityDataSerializers.INT)
     }
 }

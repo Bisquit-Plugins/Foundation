@@ -103,13 +103,14 @@ object Arrivals {
 
 /**
  * Asteroid arrival: the nearest of up to five asteroids within 160 blocks that a pod can drop
- * onto, clearing asteroid rock out of its way; failing that, a small rock platform under the arrival point.
+ * onto, clearing the field's asteroid blocks out of its way; failing that, a small platform of the field's rock under
+ * the arrival point.
  */
 internal class AsteroidLanding(private val level: ServerLevel, private val field: AsteroidField) {
     private val geometry = field.geometry
-    private val rock = listOf("asteroid_rock", "asteroid_rock_1", "asteroid_rock_2", "asteroid_aluminum_ore",
-        "asteroid_ilmenite_ore", "asteroid_iron_ore", "steel_decoration_block", "titanium_block")
-        .mapTo(HashSet()) { BuiltInRegistries.BLOCK.get(Foundation.id(it)) }
+    private val solid = (listOf(field.rock, field.fill, field.hollowShell.block, field.debris.block) +
+        field.cores.map { it.block } + field.shells.map { it.block } + field.debris.ores.map { it.block })
+        .mapTo(HashSet()) { it.block } + listOf("steel_decoration_block", "titanium_block").map { BuiltInRegistries.BLOCK.get(Foundation.id(it)) }
 
     fun find(at: BlockPos): BlockPos {
         val target = BlockPos(at.x, 128, at.z)
@@ -135,7 +136,7 @@ internal class AsteroidLanding(private val level: ServerLevel, private val field
         } ?: return false
         for (y in surface + 2 until level.maxBuildHeight) {
             for (pos in listOf(column.atY(y), column.offset(-1, 0, 0).atY(y), column.offset(0, 0, -1).atY(y), column.offset(-1, 0, -1).atY(y))) {
-                if (level.getBlockState(pos).block in rock) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2)
+                if (level.getBlockState(pos).block in solid) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2)
             }
         }
         return true
@@ -153,8 +154,7 @@ internal class AsteroidLanding(private val level: ServerLevel, private val field
     }
 
     private fun place(pos: BlockPos) {
-        val rock = BuiltInRegistries.BLOCK.get(Foundation.id(if (level.random.nextFloat() * 1.5f < 1f) "asteroid_rock" else "asteroid_rock_1"))
-        if (level.getBlockState(pos).isAir) level.setBlock(pos, rock.defaultBlockState(), 2)
+        if (level.getBlockState(pos).isAir) level.setBlock(pos, if (level.random.nextFloat() * 1.5f < 1f) field.rock else field.fill, 2)
     }
 
     private companion object {
