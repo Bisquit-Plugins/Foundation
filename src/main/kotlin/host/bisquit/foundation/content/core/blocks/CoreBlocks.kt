@@ -20,6 +20,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.util.RandomSource
 import net.minecraft.util.valueproviders.UniformInt
 import net.minecraft.world.item.BlockItem
@@ -85,21 +86,21 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     val METEORIC_IRON_BLOCK = spaceBlock("meteoric_iron_block", rock(1f, 8f)).pickaxe()
     val SILICON_BLOCK = spaceBlock("silicon_block", rock(1f, 6f)).pickaxe()
 
-    val TIN_DECORATION_SLAB_1 = spaceBlock("tin_decoration_slab_1") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
-    val TIN_DECORATION_SLAB_2 = spaceBlock("tin_decoration_slab_2") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
-    val MARS_COBBLESTONE_SLAB = spaceBlock("mars_cobblestone_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
-    val MARS_DUNGEON_BRICK_SLAB = spaceBlock("mars_dungeon_brick_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.DIAMOND).drops(Drops.Custom(::slabLoot))
-    val DARK_DECORATION_SLAB = spaceBlock("dark_decoration_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).drops(Drops.Custom(::slabLoot))
+    val TIN_DECORATION_SLAB_1 = spaceBlock("tin_decoration_slab_1") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).slab()
+    val TIN_DECORATION_SLAB_2 = spaceBlock("tin_decoration_slab_2") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).slab()
+    val MARS_COBBLESTONE_SLAB = spaceBlock("mars_cobblestone_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).slab()
+    val MARS_DUNGEON_BRICK_SLAB = spaceBlock("mars_dungeon_brick_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.DIAMOND).slab()
+    val DARK_DECORATION_SLAB = spaceBlock("dark_decoration_slab") { SlabBlock(rock(2f, 0f)) }.pickaxe(ToolLevel.STONE).slab()
 
     val TIN_DECORATION_STAIRS_1 = spaceBlock("tin_decoration_stairs_1") { StairBlock(TIN_DECORATION_BLOCK_1.get().defaultBlockState(), rock(2f, 2f)) }
-        .pickaxe(ToolLevel.STONE)
+        .pickaxe(ToolLevel.STONE).stairs()
     val TIN_DECORATION_STAIRS_2 = spaceBlock("tin_decoration_stairs_2") { StairBlock(TIN_DECORATION_BLOCK_2.get().defaultBlockState(), rock(2f, 2f)) }
-        .pickaxe()
+        .pickaxe().stairs()
 
-    val TIN_DECORATION_WALL_1 = spaceBlock("tin_decoration_wall_1") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE)
-    val TIN_DECORATION_WALL_2 = spaceBlock("tin_decoration_wall_2") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE)
-    val MARS_COBBLESTONE_WALL = spaceBlock("mars_cobblestone_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe()
-    val MARS_DUNGEON_BRICK_WALL = spaceBlock("mars_dungeon_brick_wall") { WallBlock(rock(1.5f, 1.5f)) }.shovel()
+    val TIN_DECORATION_WALL_1 = spaceBlock("tin_decoration_wall_1") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE).wall()
+    val TIN_DECORATION_WALL_2 = spaceBlock("tin_decoration_wall_2") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE).wall()
+    val MARS_COBBLESTONE_WALL = spaceBlock("mars_cobblestone_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe().wall()
+    val MARS_DUNGEON_BRICK_WALL = spaceBlock("mars_dungeon_brick_wall") { WallBlock(rock(1.5f, 1.5f)) }.shovel().wall()
 
     val VACUUM_GLASS = spaceBlock("vacuum_glass") { VacuumGlassBlock(vacuumGlass(0.3f, 1.8f)) }
     val CLEAR_VACUUM_GLASS = spaceBlock("clear_vacuum_glass") { VacuumGlassBlock(vacuumGlass(0.3f, 1.8f)) }
@@ -144,5 +145,10 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
         object : TorchBlock(ParticleTypes.FLAME, glowstoneTorch()) {
             override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {}
         }
+    }
+
+    override fun recipes(output: RecipeOutput) {
+        output.decorationShapes(TIN_DECORATION_BLOCK_1, TIN_DECORATION_SLAB_1, TIN_DECORATION_STAIRS_1, TIN_DECORATION_WALL_1, crafting = false)
+        output.decorationShapes(TIN_DECORATION_BLOCK_2, TIN_DECORATION_SLAB_2, TIN_DECORATION_STAIRS_2, TIN_DECORATION_WALL_2, crafting = false)
     }
 }

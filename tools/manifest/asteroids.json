@@ -132,6 +132,20 @@
       "meta": 0,
       "class": "BlockSpaceWart",
       "todo": []
+    },
+    {
+      "id": "dark_decoration_stairs",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "dark_decoration_wall",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
     }
   ],
   "items": [
