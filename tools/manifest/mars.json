@@ -153,6 +153,62 @@
       "meta": 0,
       "class": "BlockBossSpawnerMars",
       "todo": []
+    },
+    {
+      "id": "desh_decoration_block_1",
+      "source": "",
+      "meta": 0,
+      "class": "Block",
+      "todo": []
+    },
+    {
+      "id": "desh_decoration_slab_1",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "desh_decoration_stairs_1",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "desh_decoration_wall_1",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
+    },
+    {
+      "id": "desh_decoration_block_2",
+      "source": "",
+      "meta": 0,
+      "class": "Block",
+      "todo": []
+    },
+    {
+      "id": "desh_decoration_slab_2",
+      "source": "",
+      "meta": 0,
+      "class": "SlabBlock",
+      "todo": []
+    },
+    {
+      "id": "desh_decoration_stairs_2",
+      "source": "",
+      "meta": 0,
+      "class": "StairBlock",
+      "todo": []
+    },
+    {
+      "id": "desh_decoration_wall_2",
+      "source": "",
+      "meta": 0,
+      "class": "WallBlock",
+      "todo": []
     }
   ],
   "items": [

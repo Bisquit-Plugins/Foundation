@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "down": "foundation:block/desh_decoration_2",
+    "up": "foundation:block/desh_decoration_0",
+    "north": "foundation:block/desh_decoration_1",
+    "south": "foundation:block/desh_decoration_1",
+    "west": "foundation:block/desh_decoration_1",
+    "east": "foundation:block/desh_decoration_1",
+    "particle": "foundation:block/desh_decoration_1"
+  }
+}

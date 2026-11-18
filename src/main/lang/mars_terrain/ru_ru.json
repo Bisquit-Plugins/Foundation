@@ -15,5 +15,13 @@
   "item.foundation.desh_stick": "Палка из деш",
   "item.foundation.fluid_manipulator": "Жидкостный манипулятор",
   "item.foundation.raw_desh": "Необработанная деш",
-  "item.foundation.heavy_duty_plate_tier_2": "Сверхпрочная пластина"
+  "item.foundation.heavy_duty_plate_tier_2": "Сверхпрочная пластина",
+  "block.foundation.desh_decoration_block_1": "Декоративный блок из деша",
+  "block.foundation.desh_decoration_slab_1": "Декоративная плита из деша",
+  "block.foundation.desh_decoration_stairs_1": "Декоративные ступеньки из деша",
+  "block.foundation.desh_decoration_wall_1": "Декоративная стена из деша",
+  "block.foundation.desh_decoration_block_2": "Декоративный блок из деша",
+  "block.foundation.desh_decoration_slab_2": "Декоративная плита из деша",
+  "block.foundation.desh_decoration_stairs_2": "Декоративные ступеньки из деша",
+  "block.foundation.desh_decoration_wall_2": "Декоративная стена из деша"
 }
