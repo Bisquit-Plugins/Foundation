@@ -19,6 +19,7 @@ import host.bisquit.foundation.oxygen.OxygenAirBlock
 import host.bisquit.foundation.oxygen.OxygenCollector
 import host.bisquit.foundation.oxygen.OxygenControl
 import host.bisquit.foundation.oxygen.OxygenDetectorBlock
+import host.bisquit.foundation.oxygen.OxygenDetectorMenu
 import host.bisquit.foundation.oxygen.OxygenDistributor
 import host.bisquit.foundation.oxygen.OxygenMachines
 import host.bisquit.foundation.oxygen.OxygenNetwork
@@ -385,6 +386,27 @@ object OxygenMachineGameTests {
             helper.assertTrue(helper.getBlockState(pos).getSignal(helper.level, helper.absolutePos(pos), Direction.UP) == 0,
                 "Blocking breathable air must turn the detector off")
         }.thenSucceed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun detectorScreenInvertsTheSignal(helper: GameTestHelper) {
+        val pos = BlockPos(5, 3, 5)
+        Direction.entries.forEach { helper.setBlock(pos.relative(it), Blocks.STONE) }
+        helper.setBlock(pos, CoreMachines.OXYGEN_DETECTOR.get())
+        val player = AdminGameTests.mockPlayer(helper)
+        val menu = OxygenDetectorMenu(0, player.inventory, helper.absolutePos(pos))
+        fun signal() = helper.getBlockState(pos).getSignal(helper.level, helper.absolutePos(pos), Direction.UP)
+        helper.assertTrue(signal() == 0 && !menu.powered, "A detector without air must start off")
+        helper.assertTrue(menu.clickMenuButton(player, OxygenDetectorMenu.INVERT_BUTTON), "The invert button must be accepted")
+        menu.broadcastChanges()
+        helper.assertTrue(signal() == 15 && menu.inverted && menu.powered, "An inverted detector without air must power redstone")
+        player.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)).add(0.0, 0.0, 20.0))
+        helper.assertFalse(menu.clickMenuButton(player, OxygenDetectorMenu.INVERT_BUTTON), "A distant player must not toggle the detector")
+        player.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+        menu.clickMenuButton(player, OxygenDetectorMenu.INVERT_BUTTON)
+        helper.assertTrue(signal() == 0, "Toggling again must restore the plain signal")
+        helper.succeed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)

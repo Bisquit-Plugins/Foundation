@@ -1,5 +1,6 @@
 package host.bisquit.foundation.oxygen.client
 
+import host.bisquit.foundation.oxygen.OxygenFeature
 import host.bisquit.foundation.oxygen.OxygenMachines
 import host.bisquit.foundation.oxygen.oxygenBlock
 import net.minecraft.client.renderer.ItemBlockRenderTypes
@@ -21,6 +22,7 @@ object OxygenClient {
             event.register(OxygenMachines.DISTRIBUTOR_MENU.get(), ::DistributorScreen)
             event.register(OxygenMachines.SEALER_MENU.get(), ::SealerScreen)
             event.register(OxygenMachines.AIR_LOCK_MENU.get(), ::AirLockScreen)
+            event.register(OxygenFeature.detectorMenu.get(), ::OxygenDetectorScreen)
         }
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
             event.registerBlockEntityRenderer(OxygenMachines.DISTRIBUTOR.get()) { BubbleRenderer() }
