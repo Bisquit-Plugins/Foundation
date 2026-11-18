@@ -965,27 +965,6 @@
       "meta": 0,
       "class": "FluidPipeBlock",
       "todo": []
-    },
-    {
-      "id": "cobalt_decoration_sealable_aluminum_wire_1",
-      "source": "",
-      "meta": 0,
-      "class": "EnclosedWireBlock",
-      "todo": []
-    },
-    {
-      "id": "cobalt_decoration_sealable_heavy_aluminum_wire_1",
-      "source": "",
-      "meta": 0,
-      "class": "EnclosedWireBlock",
-      "todo": []
-    },
-    {
-      "id": "cobalt_decoration_sealable_fluid_pipe_1",
-      "source": "",
-      "meta": 0,
-      "class": "FluidPipeBlock",
-      "todo": []
     }
   ],
   "items": []
