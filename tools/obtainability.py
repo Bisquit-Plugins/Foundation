@@ -836,7 +836,7 @@ class Audit:
                 uses[item].add('spawn entity in creative')
             if re.search(r'(?:sword|axe|pickaxe|shovel|spade|hoe)$', item):
                 uses[item].add('tool or weapon: content registrations')
-            if re.search(r'(?:helmet|helm_tier_[34]|chestplate|leggings|boots|cobalt_chest|cobalt_legs|space_suit_(?:light_)?(?:head|chest|legs|feet)|jetpack)$', item):
+            if re.search(r'(?:helmet|helm_tier_[34]|chestplate|leggings|boots|space_suit_(?:light_)?(?:head|feet)|jetpack)$', item):
                 uses[item].add('wearable: player/GearInventory.kt and content registrations')
             if 'rocket' in item and re.search(r'(?:tier_[123]_rocket|rocket_tier_[456]|cargo_rocket)', item) and not any(p in item for p in ('engine', 'fins', 'schematic')):
                 uses[item].add('vehicle: rocket/RocketItem.kt')

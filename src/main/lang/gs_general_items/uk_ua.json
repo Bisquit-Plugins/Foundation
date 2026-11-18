@@ -113,12 +113,12 @@
   "item.foundation.cobalt_hoe": "Кобальтова Мотика",
   "item.foundation.cobalt_pickaxe": "Кобальтове Кайло",
   "item.foundation.space_suit_head": "Шолом Космічного Костюма",
-  "item.foundation.space_suit_chest": "Нагрудник Космічного Костюма",
-  "item.foundation.space_suit_legs": "Наголінники Космічного Костюма",
+  "item.foundation.space_suit_chestplate": "Нагрудник Космічного Костюма",
+  "item.foundation.space_suit_leggings": "Наголінники Космічного Костюма",
   "item.foundation.space_suit_feet": "Чоботи Космічного Костюма",
   "item.foundation.cobalt_helmet": "Кобальтовий Шолом",
-  "item.foundation.cobalt_chest": "Кобальтова Кіраса",
-  "item.foundation.cobalt_legs": "Кобальтові Наголінники",
+  "item.foundation.cobalt_chestplate": "Кобальтова Кіраса",
+  "item.foundation.cobalt_leggings": "Кобальтові Наголінники",
   "item.foundation.cobalt_boots": "Кобальтові Чоботи",
   "item.foundation.jetpack": "Реактивний Електроранец"
 }

@@ -69,8 +69,8 @@
       "source": "src/main/resources/data/foundation/recipe/advanced_emergency_kit.json",
       "prerequisites": [
         "foundation:space_suit_head",
-        "foundation:space_suit_chest",
-        "foundation:space_suit_legs",
+        "foundation:space_suit_chestplate",
+        "foundation:space_suit_leggings",
         "foundation:space_suit_feet",
         "foundation:thermal_padding_helmet",
         "foundation:thermal_padding_chestplate",
@@ -1872,11 +1872,11 @@
         "foundation:cobaltum_ingot"
       ]
     },
-    "foundation:cobalt_chest": {
+    "foundation:cobalt_chestplate": {
       "status": "obtainable",
       "step": 4,
       "kind": "recipe",
-      "source": "src/main/resources/data/foundation/recipe/cobalt_chest.json",
+      "source": "src/main/resources/data/foundation/recipe/cobalt_chestplate.json",
       "prerequisites": [
         "foundation:cobaltum_ingot"
       ]
@@ -1920,11 +1920,11 @@
         "minecraft:stick"
       ]
     },
-    "foundation:cobalt_legs": {
+    "foundation:cobalt_leggings": {
       "status": "obtainable",
       "step": 4,
       "kind": "recipe",
-      "source": "src/main/resources/data/foundation/recipe/cobalt_legs.json",
+      "source": "src/main/resources/data/foundation/recipe/cobalt_leggings.json",
       "prerequisites": [
         "foundation:cobaltum_ingot"
       ]
@@ -7282,11 +7282,11 @@
         "foundation:steel_pole"
       ]
     },
-    "foundation:space_suit_chest": {
+    "foundation:space_suit_chestplate": {
       "status": "obtainable",
       "step": 29,
       "kind": "recipe",
-      "source": "src/main/resources/data/foundation/recipe/assembling/space_suit_chest.json",
+      "source": "src/main/resources/data/foundation/recipe/assembling/space_suit_chestplate.json",
       "prerequisites": [
         "foundation:compressed_desh",
         "foundation:nickel_ingot",
@@ -7339,11 +7339,11 @@
         "energy"
       ]
     },
-    "foundation:space_suit_legs": {
+    "foundation:space_suit_leggings": {
       "status": "obtainable",
       "step": 29,
       "kind": "recipe",
-      "source": "src/main/resources/data/foundation/recipe/assembling/space_suit_legs.json",
+      "source": "src/main/resources/data/foundation/recipe/assembling/space_suit_leggings.json",
       "prerequisites": [
         "foundation:compressed_sdhd120",
         "foundation:compressed_desh",
@@ -7358,17 +7358,17 @@
         "energy"
       ]
     },
-    "foundation:space_suit_light_chest": {
+    "foundation:space_suit_light_chestplate": {
       "status": "obtainable",
       "step": 12,
       "kind": "recipe",
-      "source": "src/main/resources/data/foundation/recipe/space_suit_light_chest.json",
+      "source": "src/main/resources/data/foundation/recipe/space_suit_light_chestplate.json",
       "prerequisites": [
         "foundation:advanced_battery",
         "foundation:compressed_nickel",
         "foundation:compressed_aluminum",
         "foundation:canvas",
-        "foundation:cobalt_chest"
+        "foundation:cobalt_chestplate"
       ]
     },
     "foundation:space_suit_light_feet": {
@@ -7397,17 +7397,17 @@
         "foundation:cobalt_helmet"
       ]
     },
-    "foundation:space_suit_light_legs": {
+    "foundation:space_suit_light_leggings": {
       "status": "obtainable",
       "step": 12,
       "kind": "recipe",
-      "source": "src/main/resources/data/foundation/recipe/space_suit_light_legs.json",
+      "source": "src/main/resources/data/foundation/recipe/space_suit_light_leggings.json",
       "prerequisites": [
         "foundation:advanced_battery",
         "foundation:compressed_nickel",
         "foundation:compressed_aluminum",
         "foundation:canvas",
-        "foundation:cobalt_legs"
+        "foundation:cobalt_leggings"
       ]
     },
     "foundation:spider_queen_spawn_egg": {
@@ -20382,10 +20382,10 @@
       "behavior: src/main/kotlin/host/bisquit/foundation/energy/BatteryItem.kt",
       "recipe: src/main/resources/data/foundation/recipe/assembling/geo_scanner.json",
       "recipe: src/main/resources/data/foundation/recipe/modern_battery.json",
-      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_chest.json",
+      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_chestplate.json",
       "recipe: src/main/resources/data/foundation/recipe/space_suit_light_feet.json",
       "recipe: src/main/resources/data/foundation/recipe/space_suit_light_head.json",
-      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_legs.json"
+      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_leggings.json"
     ],
     "foundation:advanced_circuit_fabricator": [
       "placeable block",
@@ -20611,10 +20611,10 @@
       "recipe: src/main/resources/data/foundation/recipe/assembling/schematic_oxygen_tank.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/schematic_stabiliser.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/single_solar_panel.json",
-      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_chest.json",
+      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_chestplate.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_feet.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_head.json",
-      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_legs.json",
+      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_leggings.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/tier_2_rocket_schematic.json",
       "recipe: src/main/resources/data/foundation/recipe/rocket_assembler.json"
     ],
@@ -21160,10 +21160,10 @@
       "recipe: src/main/resources/data/foundation/recipe/module_lander_2.json",
       "recipe: src/main/resources/data/foundation/recipe/parachute.json",
       "recipe: src/main/resources/data/foundation/recipe/prelaunch_checklist.json",
-      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_chest.json",
+      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_chestplate.json",
       "recipe: src/main/resources/data/foundation/recipe/space_suit_light_feet.json",
       "recipe: src/main/resources/data/foundation/recipe/space_suit_light_head.json",
-      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_legs.json"
+      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_leggings.json"
     ],
     "foundation:carbon_fan": [
       "behavior: src/main/kotlin/host/bisquit/foundation/power/PowerBlockEntity.kt"
@@ -21289,8 +21289,8 @@
       "recipe: src/main/resources/data/foundation/recipe/space_suit_light_feet.json",
       "wearable: player/GearInventory.kt and content registrations"
     ],
-    "foundation:cobalt_chest": [
-      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_chest.json",
+    "foundation:cobalt_chestplate": [
+      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_chestplate.json",
       "wearable: player/GearInventory.kt and content registrations"
     ],
     "foundation:cobalt_decoration_block_1": [
@@ -21308,8 +21308,8 @@
     "foundation:cobalt_hoe": [
       "tool or weapon: content registrations"
     ],
-    "foundation:cobalt_legs": [
-      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_legs.json",
+    "foundation:cobalt_leggings": [
+      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_leggings.json",
       "wearable: player/GearInventory.kt and content registrations"
     ],
     "foundation:cobalt_ore": [
@@ -21331,10 +21331,10 @@
       "recipe: src/main/resources/data/foundation/recipe/cobalt_axe.json",
       "recipe: src/main/resources/data/foundation/recipe/cobalt_block.json",
       "recipe: src/main/resources/data/foundation/recipe/cobalt_boots.json",
-      "recipe: src/main/resources/data/foundation/recipe/cobalt_chest.json",
+      "recipe: src/main/resources/data/foundation/recipe/cobalt_chestplate.json",
       "recipe: src/main/resources/data/foundation/recipe/cobalt_helmet.json",
       "recipe: src/main/resources/data/foundation/recipe/cobalt_hoe.json",
-      "recipe: src/main/resources/data/foundation/recipe/cobalt_legs.json",
+      "recipe: src/main/resources/data/foundation/recipe/cobalt_leggings.json",
       "recipe: src/main/resources/data/foundation/recipe/cobalt_pickaxe.json",
       "recipe: src/main/resources/data/foundation/recipe/cobalt_spade.json",
       "recipe: src/main/resources/data/foundation/recipe/cobalt_sword.json",
@@ -21376,10 +21376,10 @@
       "recipe: src/main/resources/data/foundation/recipe/oxygen_detector.json",
       "recipe: src/main/resources/data/foundation/recipe/oxygen_distributor.json",
       "recipe: src/main/resources/data/foundation/recipe/oxygen_sealer.json",
-      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_chest.json",
+      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_chestplate.json",
       "recipe: src/main/resources/data/foundation/recipe/space_suit_light_feet.json",
       "recipe: src/main/resources/data/foundation/recipe/space_suit_light_head.json",
-      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_legs.json",
+      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_leggings.json",
       "recipe: src/main/resources/data/foundation/recipe/strong_vacuum_glass.json"
     ],
     "foundation:compressed_bronze": [
@@ -21420,10 +21420,10 @@
       "recipe: src/main/resources/data/foundation/recipe/advanced_circuit_fabricator.json",
       "recipe: src/main/resources/data/foundation/recipe/advanced_wind_generator.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/single_solar_panel.json",
-      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_chest.json",
+      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_chestplate.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_feet.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_head.json",
-      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_legs.json",
+      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_leggings.json",
       "recipe: src/main/resources/data/foundation/recipe/compressing/tier_3_heavy_duty_plate.json",
       "recipe: src/main/resources/data/foundation/recipe/cryogenic_chamber.json",
       "recipe: src/main/resources/data/foundation/recipe/energy_pad.json",
@@ -21465,19 +21465,19 @@
       "recipe: src/main/resources/data/foundation/recipe/assembling/heavy_duty_plate_tier_5.json",
       "recipe: src/main/resources/data/foundation/recipe/nickel_decoration_block_1.json",
       "recipe: src/main/resources/data/foundation/recipe/nickel_decoration_block_2.json",
-      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_chest.json",
+      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_chestplate.json",
       "recipe: src/main/resources/data/foundation/recipe/space_suit_light_feet.json",
-      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_legs.json"
+      "recipe: src/main/resources/data/foundation/recipe/space_suit_light_leggings.json"
     ],
     "foundation:compressed_sdhd120": [
       "recipe: src/main/resources/data/foundation/recipe/assembling/advanced_landing_pad.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/heavy_duty_plate_tier_4.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/heavy_duty_plate_tier_6.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/module_small_fuelcanister.json",
-      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_chest.json",
+      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_chestplate.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_feet.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_head.json",
-      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_legs.json",
+      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_leggings.json",
       "recipe: src/main/resources/data/foundation/recipe/gravitation_module.json"
     ],
     "foundation:compressed_steel": [
@@ -23631,9 +23631,9 @@
       "placement: BlockItem placement"
     ],
     "foundation:nickel_ingot": [
-      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_chest.json",
+      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_chestplate.json",
       "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_feet.json",
-      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_legs.json",
+      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_leggings.json",
       "recipe: src/main/resources/data/foundation/recipe/compressing/compressed_nickel.json",
       "recipe: src/main/resources/data/foundation/recipe/module_speed.json",
       "recipe: src/main/resources/data/foundation/recipe/nickel_block.json",
@@ -28542,7 +28542,7 @@
     "foundation:solarflares": [
       "recipe: src/main/resources/data/foundation/recipe/solar_wind_panel.json"
     ],
-    "foundation:space_suit_chest": [
+    "foundation:space_suit_chestplate": [
       "recipe: src/main/resources/data/foundation/recipe/advanced_emergency_kit.json",
       "wearable: player/GearInventory.kt and content registrations"
     ],
@@ -28554,11 +28554,11 @@
       "recipe: src/main/resources/data/foundation/recipe/advanced_emergency_kit.json",
       "wearable: player/GearInventory.kt and content registrations"
     ],
-    "foundation:space_suit_legs": [
+    "foundation:space_suit_leggings": [
       "recipe: src/main/resources/data/foundation/recipe/advanced_emergency_kit.json",
       "wearable: player/GearInventory.kt and content registrations"
     ],
-    "foundation:space_suit_light_chest": [
+    "foundation:space_suit_light_chestplate": [
       "wearable: player/GearInventory.kt and content registrations"
     ],
     "foundation:space_suit_light_feet": [
@@ -28567,7 +28567,7 @@
     "foundation:space_suit_light_head": [
       "wearable: player/GearInventory.kt and content registrations"
     ],
-    "foundation:space_suit_light_legs": [
+    "foundation:space_suit_light_leggings": [
       "wearable: player/GearInventory.kt and content registrations"
     ],
     "foundation:spider_queen_spawn_egg": [
@@ -28601,7 +28601,7 @@
       "wearable: player/GearInventory.kt and content registrations"
     ],
     "foundation:steel_chestplate": [
-      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_chest.json",
+      "recipe: src/main/resources/data/foundation/recipe/assembling/space_suit_chestplate.json",
       "recipe: src/main/resources/data/foundation/recipe/jetpack.json",
       "wearable: player/GearInventory.kt and content registrations"
     ],

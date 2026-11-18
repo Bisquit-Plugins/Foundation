@@ -85,7 +85,7 @@ internal class AntiRadiationEffect : MobEffect(MobEffectCategory.HARMFUL, 0x0a64
 
 enum class Kit(val contents: List<String>) {
     SCHEMATICS(listOf("schematic_cone", "schematic_body", "schematic_engine", "schematic_booster", "schematic_stabiliser")),
-    EMERGENCY(listOf("space_suit_head", "space_suit_chest", "space_suit_legs", "space_suit_feet",
+    EMERGENCY(listOf("space_suit_head", "space_suit_chestplate", "space_suit_leggings", "space_suit_feet",
         "thermal_padding_helmet", "thermal_padding_chestplate", "thermal_padding_leggings", "thermal_padding_boots", "emergency_kit")),
     COLONIST(listOf("oxygen_distributor", "oxygen_collector", "oxygen_compressor", "advanced_solar_panel", "advanced_emergency_kit",
         "advanced_solar_panel", "electric_furnace", "terraformer", "deconstructor")),

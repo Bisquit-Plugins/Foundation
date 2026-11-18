@@ -2843,14 +2843,14 @@
     "kind": "shaped",
     "result": "galaxyspace:cobalt_chest:0",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/cobalt_chest.json"
+    "file": "src/main/resources/data/foundation/recipe/cobalt_chestplate.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:147 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:cobalt_legs:0",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/cobalt_legs.json"
+    "file": "src/main/resources/data/foundation/recipe/cobalt_leggings.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:148 (CraftingRecipesOverworld.addItemRecipes)",
@@ -2976,14 +2976,14 @@
     "kind": "shaped",
     "result": "galaxyspace:space_suit_light_chest:0",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/space_suit_light_chest.json"
+    "file": "src/main/resources/data/foundation/recipe/space_suit_light_chestplate.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:173 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:space_suit_light_legs:0",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/space_suit_light_legs.json"
+    "file": "src/main/resources/data/foundation/recipe/space_suit_light_leggings.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:174 (CraftingRecipesOverworld.addItemRecipes)",
@@ -3369,15 +3369,15 @@
     "source": "CraftingRecipesOverworld.java:291",
     "kind": "assembling",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/assembling/space_suit_chest.json",
-    "result": "foundation:space_suit_chest"
+    "file": "src/main/resources/data/foundation/recipe/assembling/space_suit_chestplate.json",
+    "result": "foundation:space_suit_chestplate"
   },
   {
     "source": "CraftingRecipesOverworld.java:292",
     "kind": "assembling",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/assembling/space_suit_legs.json",
-    "result": "foundation:space_suit_legs"
+    "file": "src/main/resources/data/foundation/recipe/assembling/space_suit_leggings.json",
+    "result": "foundation:space_suit_leggings"
   },
   {
     "source": "CraftingRecipesOverworld.java:293",

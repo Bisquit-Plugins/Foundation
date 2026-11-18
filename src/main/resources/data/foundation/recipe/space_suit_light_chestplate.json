@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "result": {
-    "id": "foundation:space_suit_light_legs",
+    "id": "foundation:space_suit_light_chestplate",
     "count": 1,
     "components": {
       "!foundation:energy": {}
@@ -21,7 +21,7 @@
       "item": "foundation:canvas"
     },
     "Z": {
-      "item": "foundation:cobalt_legs"
+      "item": "foundation:cobalt_chestplate"
     },
     "W": {
       "tag": "c:plates/nickel"

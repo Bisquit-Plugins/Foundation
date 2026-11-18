@@ -976,14 +976,14 @@
       "todo": []
     },
     {
-      "id": "space_suit_chest",
+      "id": "space_suit_chestplate",
       "source": "galaxyspace:space_suit_chest",
       "meta": 0,
       "class": "ItemSpaceSuitTier1",
       "todo": []
     },
     {
-      "id": "space_suit_legs",
+      "id": "space_suit_leggings",
       "source": "galaxyspace:space_suit_legs",
       "meta": 0,
       "class": "ItemSpaceSuitTier1",
@@ -1004,14 +1004,14 @@
       "todo": []
     },
     {
-      "id": "space_suit_light_chest",
+      "id": "space_suit_light_chestplate",
       "source": "galaxyspace:space_suit_light_chest",
       "meta": 0,
       "class": "ItemSpaceSuitLight",
       "todo": []
     },
     {
-      "id": "space_suit_light_legs",
+      "id": "space_suit_light_leggings",
       "source": "galaxyspace:space_suit_light_legs",
       "meta": 0,
       "class": "ItemSpaceSuitLight",
@@ -1032,14 +1032,14 @@
       "todo": []
     },
     {
-      "id": "cobalt_chest",
+      "id": "cobalt_chestplate",
       "source": "galaxyspace:cobalt_chest",
       "meta": 0,
       "class": "ItemArmorGS",
       "todo": []
     },
     {
-      "id": "cobalt_legs",
+      "id": "cobalt_leggings",
       "source": "galaxyspace:cobalt_legs",
       "meta": 0,
       "class": "ItemArmorGS",

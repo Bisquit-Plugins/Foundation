@@ -55,8 +55,8 @@ wait 5
 shot gear_tanks_epp_back
 gear mask=empty gear=empty left_tank=empty right_tank=empty parachute=empty frequency_module=empty shield_controller=empty thermal_helmet=empty thermal_chestplate=empty thermal_leggings=empty thermal_boots=empty
 server item replace entity @s armor.head with foundation:space_suit_head
-server item replace entity @s armor.chest with foundation:space_suit_chest
-server item replace entity @s armor.legs with foundation:space_suit_legs
+server item replace entity @s armor.chest with foundation:space_suit_chestplate
+server item replace entity @s armor.legs with foundation:space_suit_leggings
 server item replace entity @s armor.feet with foundation:space_suit_feet
 wait 10
 camera front
@@ -66,8 +66,8 @@ camera back
 wait 5
 shot armor_space_suit_back
 server item replace entity @s armor.head with foundation:space_suit_light_head
-server item replace entity @s armor.chest with foundation:space_suit_light_chest
-server item replace entity @s armor.legs with foundation:space_suit_light_legs
+server item replace entity @s armor.chest with foundation:space_suit_light_chestplate
+server item replace entity @s armor.legs with foundation:space_suit_light_leggings
 server item replace entity @s armor.feet with foundation:space_suit_light_feet
 wait 10
 camera front
@@ -88,8 +88,8 @@ camera back
 wait 5
 shot armor_jetpack_back
 server item replace entity @s armor.head with foundation:cobalt_helmet
-server item replace entity @s armor.chest with foundation:cobalt_chest
-server item replace entity @s armor.legs with foundation:cobalt_legs
+server item replace entity @s armor.chest with foundation:cobalt_chestplate
+server item replace entity @s armor.legs with foundation:cobalt_leggings
 server item replace entity @s armor.feet with foundation:cobalt_boots
 wait 10
 camera front

@@ -19,13 +19,13 @@
     },
     "B": {
       "type": "neoforge:components",
-      "items": "foundation:space_suit_chest",
+      "items": "foundation:space_suit_chestplate",
       "components": {},
       "strict": true
     },
     "C": {
       "type": "neoforge:components",
-      "items": "foundation:space_suit_legs",
+      "items": "foundation:space_suit_leggings",
       "components": {},
       "strict": true
     },

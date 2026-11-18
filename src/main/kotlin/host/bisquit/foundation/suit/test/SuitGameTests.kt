@@ -89,7 +89,7 @@ object SuitGameTests {
         helper.assertTrue(modules(helmet).count { it == SuitModule.SENSOR || it == SuitModule.NIGHTVISION } == 1,
             "Conflicting vision modules must not both be active")
         helper.assertFalse(SuitModule.SPEED in modules(helmet), "Leg modules must never run in a helmet")
-        val expanded = module("space_suit_chest", "energy", "protection")
+        val expanded = module("space_suit_chestplate", "energy", "protection")
         helper.assertTrue(modules(expanded).size == 1, "Energy and protection must conflict")
         helper.assertTrue(requireNotNull(expanded.getCapability(Capabilities.EnergyStorage.ITEM)).maxEnergyStored == gj(180000),
             "The energy module must expand heavy suit capacity")

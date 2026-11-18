@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "result": {
-    "id": "foundation:cobalt_legs",
+    "id": "foundation:cobalt_leggings",
     "count": 1
   },
   "pattern": [

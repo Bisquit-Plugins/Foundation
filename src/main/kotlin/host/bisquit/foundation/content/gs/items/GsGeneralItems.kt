@@ -216,16 +216,16 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val PLASMA_PICKAXE = item("plasma_pickaxe", Tab.GEAR) { PlasmaPickaxeItem(plasmaTier,
         Item.Properties().attributes(PickaxeItem.createAttributes(plasmaTier, 1f, -2.8f))) }
     val SPACE_SUIT_HEAD = item("space_suit_head", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.HELMET) }
-    val SPACE_SUIT_CHEST = item("space_suit_chest", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.CHESTPLATE) }
-    val SPACE_SUIT_LEGS = item("space_suit_legs", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.LEGGINGS) }
+    val SPACE_SUIT_CHESTPLATE = item("space_suit_chestplate", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.CHESTPLATE) }
+    val SPACE_SUIT_LEGGINGS = item("space_suit_leggings", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.LEGGINGS) }
     val SPACE_SUIT_FEET = item("space_suit_feet", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.BOOTS) }
     val SPACE_SUIT_LIGHT_HEAD = item("space_suit_light_head", Tab.GEAR) { SpaceSuitItem(light, ArmorItem.Type.HELMET, true) }
-    val SPACE_SUIT_LIGHT_CHEST = item("space_suit_light_chest", Tab.GEAR) { SpaceSuitItem(light, ArmorItem.Type.CHESTPLATE, true) }
-    val SPACE_SUIT_LIGHT_LEGS = item("space_suit_light_legs", Tab.GEAR) { SpaceSuitItem(light, ArmorItem.Type.LEGGINGS, true) }
+    val SPACE_SUIT_LIGHT_CHESTPLATE = item("space_suit_light_chestplate", Tab.GEAR) { SpaceSuitItem(light, ArmorItem.Type.CHESTPLATE, true) }
+    val SPACE_SUIT_LIGHT_LEGGINGS = item("space_suit_light_leggings", Tab.GEAR) { SpaceSuitItem(light, ArmorItem.Type.LEGGINGS, true) }
     val SPACE_SUIT_LIGHT_FEET = item("space_suit_light_feet", Tab.GEAR) { SpaceSuitItem(light, ArmorItem.Type.BOOTS, true) }
     val COBALT_HELMET = item("cobalt_helmet", Tab.GEAR) { ArmorItem(armorCobalt, ArmorItem.Type.HELMET, Item.Properties().durability(143)) }
-    val COBALT_CHEST = item("cobalt_chest", Tab.GEAR) { ArmorItem(armorCobalt, ArmorItem.Type.CHESTPLATE, Item.Properties().durability(208)) }
-    val COBALT_LEGS = item("cobalt_legs", Tab.GEAR) { ArmorItem(armorCobalt, ArmorItem.Type.LEGGINGS, Item.Properties().durability(195)) }
+    val COBALT_CHESTPLATE = item("cobalt_chestplate", Tab.GEAR) { ArmorItem(armorCobalt, ArmorItem.Type.CHESTPLATE, Item.Properties().durability(208)) }
+    val COBALT_LEGGINGS = item("cobalt_leggings", Tab.GEAR) { ArmorItem(armorCobalt, ArmorItem.Type.LEGGINGS, Item.Properties().durability(195)) }
     val COBALT_BOOTS = item("cobalt_boots", Tab.GEAR) { ArmorItem(armorCobalt, ArmorItem.Type.BOOTS, Item.Properties().durability(169)) }
     val JETPACK = item("jetpack", Tab.GEAR) { JetpackItem(suit) }
 }

@@ -13,9 +13,9 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import convert_recipes as recipes
 
 POWERED = {'battery', 'advanced_battery', 'modern_battery', 'extra_battery', 'ultimate_battery',
-           'jetpack', 'gas_extractor', 'geo_scanner', 'space_suit_head', 'space_suit_chest',
-           'space_suit_legs', 'space_suit_feet', 'space_suit_light_head', 'space_suit_light_chest',
-           'space_suit_light_legs', 'space_suit_light_feet'}
+           'jetpack', 'gas_extractor', 'geo_scanner', 'space_suit_head', 'space_suit_chestplate',
+           'space_suit_leggings', 'space_suit_feet', 'space_suit_light_head', 'space_suit_light_chestplate',
+           'space_suit_light_leggings', 'space_suit_light_feet'}
 
 
 class StateConverter(recipes.Converter):

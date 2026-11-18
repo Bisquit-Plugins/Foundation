@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "result": {
-    "id": "foundation:cobalt_chest",
+    "id": "foundation:cobalt_chestplate",
     "count": 1
   },
   "pattern": [

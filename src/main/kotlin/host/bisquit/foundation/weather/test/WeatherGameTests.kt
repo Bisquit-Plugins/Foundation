@@ -150,8 +150,8 @@ object WeatherGameTests {
         helper.assertTrue(bare.health == 19.5f, "Titan rain must deal 0.5 damage every 15 ticks")
         val armored = player(helper)
         listOf(
-            EquipmentSlot.HEAD to "space_suit_head", EquipmentSlot.CHEST to "space_suit_chest",
-            EquipmentSlot.LEGS to "space_suit_legs", EquipmentSlot.FEET to "space_suit_feet",
+            EquipmentSlot.HEAD to "space_suit_head", EquipmentSlot.CHEST to "space_suit_chestplate",
+            EquipmentSlot.LEGS to "space_suit_leggings", EquipmentSlot.FEET to "space_suit_feet",
         ).forEach { (slot, id) -> armored.setItemSlot(slot, ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))) }
         applyWeatherEffects(armored, WeatherKind.ACID_RAIN, true, 15, true, true, 1f)
         helper.assertTrue(armored.health == 20f, "A complete protective suit must stop toxic rain")

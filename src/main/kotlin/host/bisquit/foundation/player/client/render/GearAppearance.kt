@@ -86,8 +86,8 @@ internal class GearLook(private val stacks: List<ItemStack>) {
 internal enum class SuitAppearance { SPACE_SUIT, LIGHT_SUIT, JETPACK }
 
 internal fun suitAppearance(stack: ItemStack) = when (itemId(stack)) {
-    "space_suit_head", "space_suit_chest", "space_suit_legs", "space_suit_feet" -> SuitAppearance.SPACE_SUIT
-    "space_suit_light_head", "space_suit_light_chest", "space_suit_light_legs", "space_suit_light_feet" -> SuitAppearance.LIGHT_SUIT
+    "space_suit_head", "space_suit_chestplate", "space_suit_leggings", "space_suit_feet" -> SuitAppearance.SPACE_SUIT
+    "space_suit_light_head", "space_suit_light_chestplate", "space_suit_light_leggings", "space_suit_light_feet" -> SuitAppearance.LIGHT_SUIT
     "jetpack" -> SuitAppearance.JETPACK
     else -> null
 }

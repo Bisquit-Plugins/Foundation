@@ -67,12 +67,12 @@
   {
     "kind": "assembling",
     "source": "CraftingRecipesOverworld.java:291",
-    "id": "assembling/space_suit_chest"
+    "id": "assembling/space_suit_chestplate"
   },
   {
     "kind": "assembling",
     "source": "CraftingRecipesOverworld.java:292",
-    "id": "assembling/space_suit_legs"
+    "id": "assembling/space_suit_leggings"
   },
   {
     "kind": "assembling",

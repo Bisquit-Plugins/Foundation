@@ -2,6 +2,15 @@
   "type": "foundation:assembling",
   "ingredients": [
     {
+      "item": "foundation:compressed_sdhd120"
+    },
+    {
+      "tag": "c:plates/desh"
+    },
+    {
+      "item": "foundation:compressed_sdhd120"
+    },
+    {
       "tag": "c:plates/desh"
     },
     {
@@ -11,19 +20,10 @@
       "tag": "c:plates/desh"
     },
     {
-      "item": "foundation:compressed_sdhd120"
-    },
-    {
-      "item": "foundation:steel_chestplate"
-    },
-    {
-      "item": "foundation:compressed_sdhd120"
-    },
-    {
       "tag": "c:plates/desh"
     },
     {
-      "item": "foundation:compressed_sdhd120"
+      "tag": "c:ingots/nickel"
     },
     {
       "tag": "c:plates/desh"
@@ -31,7 +31,7 @@
   ],
   "shaped": false,
   "result": {
-    "id": "foundation:space_suit_chest",
+    "id": "foundation:space_suit_leggings",
     "count": 1
   }
 }

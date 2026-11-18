@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "foundation:item/armor/space_suit_legs"
+    "layer0": "foundation:item/armor/cobalt_leggings"
   }
 }

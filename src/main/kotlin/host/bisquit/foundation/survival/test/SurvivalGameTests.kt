@@ -224,8 +224,8 @@ object SurvivalGameTests {
         helper.assertFalse(exposed.hasEffect(SurvivalFeature.radiation), "GalaxySpace cancels radiation exposure for non-android players")
         helper.assertTrue(exposed.getData(SurvivalFeature.state).radiation == 56, "Cancelled exposure must leave radiation level unchanged")
         val suited = irradiated(helper)
-        listOf(EquipmentSlot.HEAD to "space_suit_light_head", EquipmentSlot.CHEST to "space_suit_light_chest",
-            EquipmentSlot.LEGS to "space_suit_light_legs", EquipmentSlot.FEET to "space_suit_light_feet",
+        listOf(EquipmentSlot.HEAD to "space_suit_light_head", EquipmentSlot.CHEST to "space_suit_light_chestplate",
+            EquipmentSlot.LEGS to "space_suit_light_leggings", EquipmentSlot.FEET to "space_suit_light_feet",
         ).forEach { (slot, id) -> suited.setItemSlot(slot, stack(id)) }
         suited.live(sunny, 20)
         helper.assertFalse(suited.hasEffect(SurvivalFeature.radiation), "A full radiation-proof suit must protect")

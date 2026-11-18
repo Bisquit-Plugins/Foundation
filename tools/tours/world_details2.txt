@@ -87,8 +87,8 @@ shot plasma_axe_hot_3p
 camera first
 server item replace entity @s weapon.mainhand with minecraft:air
 server item replace entity @s armor.head with foundation:cobalt_helmet
-server item replace entity @s armor.chest with foundation:cobalt_chest
-server item replace entity @s armor.legs with foundation:cobalt_legs
+server item replace entity @s armor.chest with foundation:cobalt_chestplate
+server item replace entity @s armor.legs with foundation:cobalt_leggings
 server item replace entity @s armor.feet with foundation:cobalt_boots
 camera front
 wait 10

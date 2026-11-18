@@ -82,8 +82,8 @@ server time set 6000
 # Cobalt armour, front and back.
 server tp @s 30.5 200 10.5 0 0
 server item replace entity @s armor.head with foundation:cobalt_helmet
-server item replace entity @s armor.chest with foundation:cobalt_chest
-server item replace entity @s armor.legs with foundation:cobalt_legs
+server item replace entity @s armor.chest with foundation:cobalt_chestplate
+server item replace entity @s armor.legs with foundation:cobalt_leggings
 server item replace entity @s armor.feet with foundation:cobalt_boots
 wait 10
 camera front

@@ -121,12 +121,12 @@
   "item.foundation.cobalt_hoe": "Cobalt Hoe",
   "item.foundation.cobalt_pickaxe": "Cobalt Pickaxe",
   "item.foundation.space_suit_head": "SpaceSuit Helmet",
-  "item.foundation.space_suit_chest": "SpaceSuit Chestplate",
-  "item.foundation.space_suit_legs": "SpaceSuit Leggings",
+  "item.foundation.space_suit_chestplate": "SpaceSuit Chestplate",
+  "item.foundation.space_suit_leggings": "SpaceSuit Leggings",
   "item.foundation.space_suit_feet": "SpaceSuit Boots",
   "item.foundation.cobalt_helmet": "Cobalt Helmet",
-  "item.foundation.cobalt_chest": "Cobalt Chestplate",
-  "item.foundation.cobalt_legs": "Cobalt Leggings",
+  "item.foundation.cobalt_chestplate": "Cobalt Chestplate",
+  "item.foundation.cobalt_leggings": "Cobalt Leggings",
   "item.foundation.cobalt_boots": "Cobalt Boots",
   "item.foundation.jetpack": "Electric Jetpack"
 }

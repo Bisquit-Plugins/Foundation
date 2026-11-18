@@ -409,7 +409,7 @@
         "what": "Restore the compressed-steel armor repair ingredient."
       },
       {
-        "id": "cobalt_chest",
+        "id": "cobalt_chestplate",
         "what": "Restore the compressed-steel armor repair ingredient."
       },
       {
@@ -421,7 +421,7 @@
         "what": "Restore legacy registration values or tooltip lines from ItemHoeGS."
       },
       {
-        "id": "cobalt_legs",
+        "id": "cobalt_leggings",
         "what": "Restore the compressed-steel armor repair ingredient."
       },
       {
@@ -805,10 +805,10 @@
       "modern_battery",
       "recycling/ethane_canister",
       "recycling/oil_canister",
-      "space_suit_light_chest",
+      "space_suit_light_chestplate",
       "space_suit_light_feet",
       "space_suit_light_head",
-      "space_suit_light_legs",
+      "space_suit_light_leggings",
       "ultimate_battery"
     ],
     "files": 732,
