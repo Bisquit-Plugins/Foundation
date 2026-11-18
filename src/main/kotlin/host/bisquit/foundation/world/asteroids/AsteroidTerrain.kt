@@ -164,11 +164,6 @@ class AsteroidTerrain(val field: AsteroidField, val seed: Long) {
                 }
             }
         }
-        if (!field.litAir.`is`(Blocks.AIR)) {
-            for (x in volume.minX + 1 until volume.maxX) for (z in volume.minZ until volume.maxZ) for (y in volume.minY until volume.maxY) {
-                if (!volume[x, y, z].isAir && volume[x - 1, y, z].isAir) volume[x - 1, y, z] = field.litAir
-            }
-        }
         return volume
     }
 

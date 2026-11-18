@@ -4,7 +4,7 @@
   "package": "host.bisquit.foundation.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["EntityGravityMixin", "LevelDayLengthMixin", "ServerLevelDayTimeMixin", "ServerLevelWeatherMixin"],
-  "client": ["WorldOpenFlowsMixin", "HumanoidModelFreefallMixin", "CameraCryogenicMixin", "LivingEntityRendererCryogenicMixin", "CapeLayerCryogenicMixin"],
+  "client": ["ClientLevelShadeMixin", "WorldOpenFlowsMixin", "HumanoidModelFreefallMixin", "CameraCryogenicMixin", "LivingEntityRendererCryogenicMixin", "CapeLayerCryogenicMixin"],
   "injectors": {
     "defaultRequire": 1
   }

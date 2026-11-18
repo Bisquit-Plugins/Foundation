@@ -93,6 +93,7 @@ data class SkyProfile(
     val special: SpecialDrawing = SpecialDrawing.NONE,
     val fixedAngle: Float? = null,
     val vanillaSky: Boolean = false,
+    val sideSun: Boolean = false,
 )
 
 fun rgb(r: Int, g: Int, b: Int, scale: Float = 1f) = SkyColor(r / 255f * scale, g / 255f * scale, b / 255f * scale)
@@ -200,7 +201,7 @@ object SkyData {
                 atmosphere = Atmosphere(8.5f, rgb(120, 160, 180, .9f)))), special = SpecialDrawing.TRITON),
         "asteroids" to profile("Asteroids", Sun(4.5f, whiteSun), stars = Stars(0f, 1f), planetBelow = false,
             images = listOf(body("ceres", 4.5f, listOf(scale(.6f), rotate(-170f, 50f, 1f, 0f), rotate(90f, 190f, 50f, 0f), y(80f)))),
-            skyClass = "asmodeuscore.core.astronomy.sky.galacticraft.SkyProviderAsteroids", skyColored = true, fixedAngle = .25f),
+            skyClass = "asmodeuscore.core.astronomy.sky.galacticraft.SkyProviderAsteroids", skyColored = true, fixedAngle = .25f, sideSun = true),
         "kuiper_belt" to profile("KuiperBelt", Sun(.4f, blankSun, expandAura = -4f, darken = 1.25f, daylight = 1.2f, multiplier = 1f, minimum = 0f,
             weatherDimming = false),
             planetBelow = false, skyColored = true, fixedAngle = .22f),
@@ -248,11 +249,11 @@ object SkyData {
         images: List<SkyImage> = emptyList(), backgrounds: Boolean = true, alwaysLitBackgrounds: Boolean = false,
         planetBelow: Boolean = true, atmosphere: Atmosphere? = null, clouds: Clouds = Clouds.NONE, cloudHeight: Float = Float.NaN,
         cloudLayers: CloudLayers = CloudLayers(), sunrise: Boolean = false, skyColored: Boolean = false, weather: Weather = Weather.NONE, density: FogDensity = FogDensity.NONE,
-        special: SpecialDrawing = SpecialDrawing.NONE, skyClass: String = "SkyProvider$name", fixedAngle: Float? = null,
+        special: SpecialDrawing = SpecialDrawing.NONE, skyClass: String = "SkyProvider$name", fixedAngle: Float? = null, sideSun: Boolean = false,
     ) = SkyProfile(skyClass, "WorldProvider$name" + if (name in setOf("Mars", "Haumea", "Europa", "Enceladus", "Triton", "Proxima_B", "Barnarda_C",
         "Barnarda_C1", "TauCeti_F")) "_WE" else "",
         sun, sky, fog, stars, images, backgrounds, alwaysLitBackgrounds,
-        planetBelow, atmosphere, clouds, cloudHeight, cloudLayers, sunrise, skyColored, weather, density, special, fixedAngle)
+        planetBelow, atmosphere, clouds, cloudHeight, cloudLayers, sunrise, skyColored, weather, density, special, fixedAngle, sideSun = sideSun)
 
     private fun body(id: String, size: Float, transforms: List<SkyTransform>, alpha: Float = 1f, light: ImageLight = ImageLight.CONSTANT,
         tint: Float = 1f, shadow: Float = 0f, atmosphere: Atmosphere? = null, clearWeatherOnly: Boolean = false, blend: Blend = Blend.OPAQUE) =
