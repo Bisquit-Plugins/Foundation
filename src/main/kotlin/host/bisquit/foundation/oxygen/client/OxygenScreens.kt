@@ -122,7 +122,7 @@ class SealerScreen(menu: MachineMenu<OxygenSealer>, inventory: Inventory, title:
     init {
         batteryInfo(33, 22)
         info(9, 21, 18, 18) { listOf(gui("oxygen.supply_slot.0"), gui("oxygen.supply_slot.1")) }
-        disableButton(50, 91, 76, 20) { gui(if (machine.disabled) "oxygen.enable_seal" else "oxygen.disable_seal") }
+        disableButton(50, 86, 76, 20) { gui(if (machine.disabled) "oxygen.enable_seal" else "oxygen.disable_seal") }
         info(55, 21, 18, 18) { listOf(gui("oxygen.thermal_slot.0"), gui("oxygen.thermal_slot.1"), gui("oxygen.thermal_slot.2")) }
     }
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
@@ -140,6 +140,7 @@ class SealerScreen(menu: MachineMenu<OxygenSealer>, inventory: Inventory, title:
         status(graphics, gui("status").append(": ").append(machine.oxygenStatus().copy().withStyle(color)))
         status(graphics, gui("oxygen.use").append(": ${machine.oxygenUse * 20}").append(gui("oxygen.per_second")), 55)
         status(graphics, gui("oxygen.thermal_status").append(": ").append(gui(if (machine.thermal) "oxygen.on" else "oxygen.off")), 65)
+        status(graphics, if (machine.sealed) gui("oxygen.room_size", machine.roomSize) else gui("oxygen.room_size_none"), 75)
     }
 }
 

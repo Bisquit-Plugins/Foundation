@@ -37,6 +37,8 @@
   "gui.foundation.oxygen.player_name": "Имя игрока:",
   "gui.foundation.oxygen.player_within": "Игрок в пределах",
   "gui.foundation.oxygen.redstone": "Открывается по сигналу красного камня",
+  "gui.foundation.oxygen.room_size": "Объём комнаты: %s бл.",
+  "gui.foundation.oxygen.room_size_none": "Объём комнаты: -",
   "gui.foundation.oxygen.sealed": "Герметично",
   "gui.foundation.oxygen.storage": "Хранилище кислорода",
   "gui.foundation.oxygen.supply_slot.0": "Слот для кислорода, положите канистру с кислородом или резервуар",

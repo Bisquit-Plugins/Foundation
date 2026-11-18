@@ -37,6 +37,8 @@
   "gui.foundation.oxygen.player_name": "Player name is",
   "gui.foundation.oxygen.player_within": "Player is within",
   "gui.foundation.oxygen.redstone": "Opens on Redstone Signal",
+  "gui.foundation.oxygen.room_size": "Room Size: %s blocks",
+  "gui.foundation.oxygen.room_size_none": "Room Size: -",
   "gui.foundation.oxygen.sealed": "Sealed",
   "gui.foundation.oxygen.storage": "Oxygen Storage",
   "gui.foundation.oxygen.supply_slot.0": "Oxygen slot, place oxygen canister",
