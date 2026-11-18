@@ -9,6 +9,7 @@
   "icon": "foundation:textures/gui/celestialbodies/space_station.png",
   "destination": {
     "dimension": "foundation:mars_station",
+    "music": "foundation:music.orbit",
     "tier": 3,
     "exit_height": 1000,
     "fuel_usage": 0.5,

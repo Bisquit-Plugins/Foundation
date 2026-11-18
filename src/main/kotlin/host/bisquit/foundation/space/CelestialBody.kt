@@ -5,9 +5,11 @@ import com.mojang.serialization.DataResult
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.Util
+import net.minecraft.core.Holder
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.sounds.SoundEvent
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
@@ -118,6 +120,8 @@ data class Destination(
     val exitHeight: Int,
     val fuelUsage: Float,
     val environment: Environment,
+    /** The music pool heard here. Null plays the general `music.space`. */
+    val music: Holder<SoundEvent>? = null,
 ) {
     companion object {
         val CODEC: Codec<Destination> = RecordCodecBuilder.create { i ->
@@ -127,7 +131,10 @@ data class Destination(
                 Codec.INT.fieldOf("exit_height").forGetter(Destination::exitHeight),
                 Codec.FLOAT.fieldOf("fuel_usage").forGetter(Destination::fuelUsage),
                 Environment.MAP_CODEC.forGetter(Destination::environment),
-            ).apply(i, ::Destination)
+                SoundEvent.CODEC.nullableField("music", Destination::music),
+            ).apply(i) { dimension, tier, exitHeight, fuelUsage, environment, music ->
+                Destination(dimension, tier, exitHeight, fuelUsage, environment, music.getOrNull())
+            }
         }
     }
 }

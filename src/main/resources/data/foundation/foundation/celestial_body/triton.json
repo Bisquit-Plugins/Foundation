@@ -11,6 +11,7 @@
   "ring_color": "#0066E6",
   "destination": {
     "dimension": "foundation:triton",
+    "music": "foundation:music.deep",
     "tier": 6,
     "exit_height": 1000,
     "fuel_usage": 0.8,

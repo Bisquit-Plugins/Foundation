@@ -11,6 +11,7 @@
   "ring_color": "#FF0000",
   "destination": {
     "dimension": "foundation:kuiper_belt",
+    "music": "foundation:music.deep",
     "tier": 6,
     "exit_height": 1000,
     "fuel_usage": 0.9,

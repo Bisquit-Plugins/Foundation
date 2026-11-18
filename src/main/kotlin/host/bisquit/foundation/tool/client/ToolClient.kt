@@ -117,8 +117,9 @@ internal object ToolClient {
 
     private fun selectMusic(event: SelectMusicEvent) {
         val level = Minecraft.getInstance().level ?: return
-        if (level.dimension().location().namespace == Foundation.ID && level.celestialBody != null)
-            event.music = Music(ModSounds.MUSIC_SPACE, 12000, 24000, true)
+        val destination = level.celestialBody?.value()?.destination ?: return
+        if (level.dimension().location().namespace == Foundation.ID)
+            event.music = Music(destination.music ?: ModSounds.MUSIC_SPACE, 12000, 24000, true)
     }
 
     private fun playSound(event: PlaySoundEvent) {

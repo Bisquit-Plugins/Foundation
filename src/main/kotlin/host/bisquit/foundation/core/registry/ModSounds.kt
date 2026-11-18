@@ -12,6 +12,13 @@ object ModSounds {
     private val register = DeferredRegister.create(Registries.SOUND_EVENT, Foundation.ID)
 
     val MUSIC_SPACE: DeferredHolder<SoundEvent, SoundEvent> = sound("music.space")
+    val MUSIC_MOON: DeferredHolder<SoundEvent, SoundEvent> = sound("music.moon")
+    val MUSIC_MARS: DeferredHolder<SoundEvent, SoundEvent> = sound("music.mars")
+    val MUSIC_ORBIT: DeferredHolder<SoundEvent, SoundEvent> = sound("music.orbit")
+    val MUSIC_HOT: DeferredHolder<SoundEvent, SoundEvent> = sound("music.hot")
+    val MUSIC_ICE: DeferredHolder<SoundEvent, SoundEvent> = sound("music.ice")
+    val MUSIC_BELT: DeferredHolder<SoundEvent, SoundEvent> = sound("music.belt")
+    val MUSIC_DEEP: DeferredHolder<SoundEvent, SoundEvent> = sound("music.deep")
     val PLAYER_UNLOCKCHEST: DeferredHolder<SoundEvent, SoundEvent> = sound("player.unlockchest")
     val PLAYER_PARACHUTE: DeferredHolder<SoundEvent, SoundEvent> = sound("player.parachute")
     val PLAYER_OPENAIRLOCK: DeferredHolder<SoundEvent, SoundEvent> = sound("player.openairlock")

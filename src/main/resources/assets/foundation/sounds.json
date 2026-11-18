@@ -47,6 +47,90 @@
       }
     ]
   },
+  "music.moon": {
+    "sounds": [
+      {
+        "name": "foundation:music/earthrise",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/mimas_jc",
+        "stream": true
+      }
+    ]
+  },
+  "music.mars": {
+    "sounds": [
+      {
+        "name": "foundation:music/blue_sunset",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/mars_jc",
+        "stream": true
+      }
+    ]
+  },
+  "music.orbit": {
+    "sounds": [
+      {
+        "name": "foundation:music/freefall",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/orbit_jc",
+        "stream": true
+      }
+    ]
+  },
+  "music.hot": {
+    "sounds": [
+      {
+        "name": "foundation:music/sulfur_rain",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/scary_ambience",
+        "stream": true
+      }
+    ]
+  },
+  "music.ice": {
+    "sounds": [
+      {
+        "name": "foundation:music/under_europa",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/mimas_jc",
+        "stream": true
+      }
+    ]
+  },
+  "music.belt": {
+    "sounds": [
+      {
+        "name": "foundation:music/spacerace_jc",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/orbit_jc",
+        "stream": true
+      }
+    ]
+  },
+  "music.deep": {
+    "sounds": [
+      {
+        "name": "foundation:music/heliopause",
+        "stream": true
+      },
+      {
+        "name": "foundation:music/spacerace_jc",
+        "stream": true
+      }
+    ]
+  },
   "player.unlockchest": {
     "sounds": [
       {

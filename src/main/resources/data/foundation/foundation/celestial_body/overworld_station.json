@@ -10,6 +10,7 @@
   "ring_color": "#0066E6",
   "destination": {
     "dimension": "foundation:overworld_station",
+    "music": "foundation:music.orbit",
     "tier": 1,
     "exit_height": 750,
     "fuel_usage": 0.5,
