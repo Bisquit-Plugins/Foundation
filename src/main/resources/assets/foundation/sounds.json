@@ -2,26 +2,6 @@
   "music.space": {
     "sounds": [
       {
-        "name": "foundation:music/mars_jc",
-        "stream": true
-      },
-      {
-        "name": "foundation:music/mimas_jc",
-        "stream": true
-      },
-      {
-        "name": "foundation:music/orbit_jc",
-        "stream": true
-      },
-      {
-        "name": "foundation:music/scary_ambience",
-        "stream": true
-      },
-      {
-        "name": "foundation:music/spacerace_jc",
-        "stream": true
-      },
-      {
         "name": "foundation:music/earthrise",
         "stream": true
       },
@@ -52,10 +32,6 @@
       {
         "name": "foundation:music/earthrise",
         "stream": true
-      },
-      {
-        "name": "foundation:music/mimas_jc",
-        "stream": true
       }
     ]
   },
@@ -63,10 +39,6 @@
     "sounds": [
       {
         "name": "foundation:music/blue_sunset",
-        "stream": true
-      },
-      {
-        "name": "foundation:music/mars_jc",
         "stream": true
       }
     ]
@@ -76,10 +48,6 @@
       {
         "name": "foundation:music/freefall",
         "stream": true
-      },
-      {
-        "name": "foundation:music/orbit_jc",
-        "stream": true
       }
     ]
   },
@@ -88,10 +56,6 @@
       {
         "name": "foundation:music/sulfur_rain",
         "stream": true
-      },
-      {
-        "name": "foundation:music/scary_ambience",
-        "stream": true
       }
     ]
   },
@@ -99,10 +63,6 @@
     "sounds": [
       {
         "name": "foundation:music/under_europa",
-        "stream": true
-      },
-      {
-        "name": "foundation:music/mimas_jc",
         "stream": true
       }
     ]
@@ -123,10 +83,6 @@
     "sounds": [
       {
         "name": "foundation:music/heliopause",
-        "stream": true
-      },
-      {
-        "name": "foundation:music/spacerace_jc",
         "stream": true
       }
     ]
