@@ -77,11 +77,11 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     }
     val METEORIC_IRON_FRAGMENTS = item("meteoric_iron_fragments")
     val BLANK_SCHEMATIC = item("blank_schematic")
-    val URANIUM_FRAGMENTS = item("uranium_fragments")
+    val URANIUM_FRAGMENTS = item("uranium_fragments", tab = Tab.WIP)
     val TEMP_SHIELD_CONTROL = item("temp_shield_control") { ShieldControllerItem() }
     val ICE_BUCKET = item("ice_bucket", Item.Properties().stacksTo(1))
     val EMERGENCY_PORTABLE_TELEPORT = item("emergency_portable_teleport") { EmergencyTeleportItem() }
-    val GUIDE_BOOK = item("guide_book") { GuideBookItem() }
+    val GUIDE_BOOK = item("guide_book", Tab.WIP) { GuideBookItem() }
     val ADVANCED_EMERGENCY_KIT = item("advanced_emergency_kit") { KitItem(Kit.EMERGENCY) }
     val THERMAL_CLOTH_T3 = item("thermal_cloth_t3")
     val THERMAL_CLOTH_T4 = item("thermal_cloth_t4")
@@ -91,7 +91,7 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val HYDROGEN_ICE_CRYSTAL = item("hydrogen_ice_crystal")
     val DRY_ICE_CRYSTAL = item("dry_ice_crystal")
     val COLONIST_KIT = item("colonist_kit") { KitItem(Kit.COLONIST) }
-    val EMPTY_PLASMA_CELL = item("empty_plasma_cell")
+    val EMPTY_PLASMA_CELL = item("empty_plasma_cell", tab = Tab.WIP)
     val FILLED_PLASMA_CELL = item("filled_plasma_cell")
     val WOLF_THERMAL_SUIT = item("wolf_thermal_suit", Item.Properties().stacksTo(1))
     val ANIMAL_CAGE = item("animal_cage") { AnimalCageItem() }
@@ -120,9 +120,9 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val MODULE_LANDER_3 = item("module_lander_3", Item.Properties().description("module"))
     val MODULE_SMALL_FUELCANISTER = item("module_small_fuelcanister", Item.Properties().description("module"))
     val ION_ENGINE = item("ion_engine", Item.Properties().description("module"))
-    val PLASMA_ENGINE = item("plasma_engine", Item.Properties().description("module"))
+    val PLASMA_ENGINE = item("plasma_engine", Item.Properties().description("module"), Tab.WIP)
     val SUBLIGHT_ENGINE = item("sublight_engine", Item.Properties().description("module"))
-    val BLACKHOLE_ENGINE = item("blackhole_engine", Item.Properties().description("module"))
+    val BLACKHOLE_ENGINE = item("blackhole_engine", Item.Properties().description("module"), Tab.WIP)
     val LICENSE_T4 = item("license_t4", Item.Properties().description("module", "gs_tier4"))
     val LICENSE_T5 = item("license_t5", Item.Properties().description("module", "gs_tier5"))
     val LICENSE_T6 = item("license_t6", Item.Properties().description("module", "gs_tier6"))
@@ -153,7 +153,7 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val SCHEMATIC_STABILISER = item("schematic_stabiliser", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("schematic_stabiliser"))
     val SCHEMATIC_OXYGEN_TANK = item("schematic_oxygen_tank", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("schematic_oxygen_tank"))
     val SCHEMATIC_PORT_NUCLEAR_REACTOR = item("schematic_port_nuclear_reactor",
-        Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("schematic_port_nuclear_reactor"))
+        Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("schematic_port_nuclear_reactor"), Tab.WIP)
     val DUNGEON_KEY_TIER_4 = item("dungeon_key_tier_4", Item.Properties().stacksTo(1).description("gs_tier4"))
     val DUNGEON_KEY_TIER_5 = item("dungeon_key_tier_5", Item.Properties().stacksTo(1).description("gs_tier5"))
     val MODULE_EXPANDER = item("module_expander", Item.Properties().stacksTo(8))

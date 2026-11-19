@@ -204,6 +204,11 @@ internal object TabOrder {
                 id.has("parachute") -> Kind.PARACHUTE
                 else -> Kind.OTHER_GEAR
             }
+            Tab.WIP -> when {
+                item is BlockItem -> Kind.TERRAIN
+                id.startsWith("music_disc_") -> Kind.MUSIC_DISC
+                else -> Kind.OTHER_ITEM
+            }
         }
     }
 }

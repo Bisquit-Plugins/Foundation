@@ -2,5 +2,6 @@
   "itemGroup.foundation.blocks": "Foundation: Blocks",
   "itemGroup.foundation.machines": "Foundation: Machines",
   "itemGroup.foundation.items": "Foundation: Items",
-  "itemGroup.foundation.gear": "Foundation: Gear"
+  "itemGroup.foundation.gear": "Foundation: Gear",
+  "itemGroup.foundation.wip": "Foundation: WIP"
 }

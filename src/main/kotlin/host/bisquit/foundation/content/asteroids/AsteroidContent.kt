@@ -150,8 +150,8 @@ internal object AsteroidContent : ContentModule("asteroids") {
         Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(TitaniumTier, -4f, 1f))) }
     val TITANIUM_SWORD = item("titanium_sword", Tab.GEAR) { TitaniumSwordItem(TitaniumTier,
         Item.Properties().rarity(SpaceRarity.SPACE).attributes(SwordItem.createAttributes(TitaniumTier, 5f, -2.8f))) }
-    val STRANGE_SEED = item("strange_seed", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
-    val STRANGE_SEED_1 = item("strange_seed_1", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
+    val STRANGE_SEED = item("strange_seed", Item.Properties().rarity(SpaceRarity.SPACE), Tab.WIP)
+    val STRANGE_SEED_1 = item("strange_seed_1", Item.Properties().rarity(SpaceRarity.SPACE), Tab.WIP)
 
     override fun recipes(output: RecipeOutput) =
         output.decorationShapes(STEEL_DECORATION_BLOCK, CoreBlocks.STEEL_DECORATION_SLAB, STEEL_DECORATION_STAIRS, STEEL_DECORATION_WALL)

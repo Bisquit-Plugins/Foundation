@@ -14,7 +14,7 @@ import net.neoforged.neoforge.registries.DeferredItem
 import java.util.function.Supplier
 
 /** Creative tabs that content can be listed under. */
-enum class Tab { BLOCKS, MACHINES, ITEMS, GEAR }
+enum class Tab { BLOCKS, MACHINES, ITEMS, GEAR, WIP }
 
 /** Minimum tool tier needed for a block to drop anything. */
 enum class ToolLevel(val tag: TagKey<Block>?) {

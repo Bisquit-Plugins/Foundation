@@ -55,11 +55,11 @@ object Barnards : ContentModule("gs_exo_barnards") {
 
     val DIRT: BlockEntry<TillableBlock> = block("barnarda_c_dirt") { TillableBlock(FARMLAND, groundProperties(0.5f)) }.shovel()
     val GRASS = block("barnarda_c_grass") { ExoGrassBlock(DIRT, TALL_GRASS, FARMLAND, grass()) }.shovel().drops(host.bisquit.foundation.content.core.blocks.mineralDrop(DIRT))
-    val GRASS_1 = block("barnarda_c_grass_1") { ExoGrassBlock(DIRT, TALL_GRASS, null, grass()) }.shovel().drops(host.bisquit.foundation.content.core.blocks.mineralDrop(DIRT))
-    val DIRT_1 = block("barnarda_c_dirt_1", groundProperties(0.5f)).shovel()
+    val GRASS_1 = block("barnarda_c_grass_1", Tab.WIP) { ExoGrassBlock(DIRT, TALL_GRASS, null, grass()) }.shovel().drops(host.bisquit.foundation.content.core.blocks.mineralDrop(DIRT))
+    val DIRT_1 = block("barnarda_c_dirt_1", groundProperties(0.5f), Tab.WIP).shovel()
     val COBBLESTONE = block("barnarda_c_cobblestone", rock()).pickaxe()
     val STONE = block("barnarda_c_stone", rock()).pickaxe().drops(mineralDrop(COBBLESTONE))
-    val SANDSTONE = block("barnarda_c_sandstone", rock()).pickaxe()
+    val SANDSTONE = block("barnarda_c_sandstone", rock(), Tab.WIP).pickaxe()
     val STONE_BRICKS = block("barnarda_c_stone_bricks", rock()).pickaxe()
     val PLANKS = block("barnarda_c_oak_planks", blockItem = { block, properties -> FuelBlockItem(block, properties, 180) }) {
         Block(Properties.of().mapColor(MapColor.WOOD).strength(1.5f,

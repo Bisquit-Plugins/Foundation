@@ -2,6 +2,7 @@ package host.bisquit.foundation.content.core.items
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.registry.ContentModule
+import host.bisquit.foundation.core.registry.Tab
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
@@ -21,6 +22,6 @@ object MusicDiscs : ContentModule("music_discs") {
         val sound = "music_disc.$track"
         sounds.register(sound) { -> SoundEvent.createVariableRangeEvent(Foundation.id(sound)) }
         val song = ResourceKey.create(Registries.JUKEBOX_SONG, Foundation.id(track))
-        item("music_disc_$track", Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(song)).tag(musicDiscs)
+        item("music_disc_$track", Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(song), Tab.WIP).tag(musicDiscs)
     }
 }

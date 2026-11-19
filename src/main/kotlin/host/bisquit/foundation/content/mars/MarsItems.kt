@@ -102,7 +102,7 @@ object MarsItems : ContentModule("mars_items") {
     val TIER_2_ROCKET = item("tier_2_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_2, properties = spaceItem()) }
     val TIER_2_CARGO_ROCKET = item("tier_2_cargo_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_2, cargoOnly = true, properties = spaceItem()) }
     val TIER_2_ROCKET_FUELED = item("tier_2_rocket_prefueled", Tab.GEAR) { RocketItem(RocketTier.TIER_2, prefueled = true, properties = spaceItem()) }
-    val TIER_3_ROCKET_SCHEMATIC = item("tier_3_rocket_schematic", spaceItem().description("tier_3_rocket_schematic").stacksTo(1))
+    val TIER_3_ROCKET_SCHEMATIC = item("tier_3_rocket_schematic", spaceItem().description("tier_3_rocket_schematic").stacksTo(1), Tab.WIP)
     val ASTRO_MINER_SCHEMATIC = item("astro_miner_schematic", spaceItem().description("astro_miner_schematic").stacksTo(1))
 }
 
