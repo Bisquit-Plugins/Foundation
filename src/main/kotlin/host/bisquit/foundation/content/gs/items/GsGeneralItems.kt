@@ -87,8 +87,8 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val THERMAL_CLOTH_T4 = item("thermal_cloth_t4")
     val OXYGEN_ICE_CRYSTAL = item("oxygen_ice_crystal")
     val NITROGEN_ICE_CRYSTAL = item("nitrogen_ice_crystal")
-    val METHANE_ICE_CRYSTAL = item("methane_ice_crystal")
-    val HYDROGEN_ICE_CRYSTAL = item("hydrogen_ice_crystal")
+    val METHANE_ICE_CRYSTAL = item("methane_ice_crystal", tab = Tab.WIP)
+    val HYDROGEN_ICE_CRYSTAL = item("hydrogen_ice_crystal", tab = Tab.WIP)
     val DRY_ICE_CRYSTAL = item("dry_ice_crystal")
     val COLONIST_KIT = item("colonist_kit") { KitItem(Kit.COLONIST) }
     val EMPTY_PLASMA_CELL = item("empty_plasma_cell", tab = Tab.WIP)
@@ -210,10 +210,10 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val COBALT_HOE = item("cobalt_hoe", Tab.GEAR) { HoeItem(cobaltTier, Item.Properties().attributes(HoeItem.createAttributes(cobaltTier, -2f, -1f))) }
     val COBALT_PICKAXE = item("cobalt_pickaxe", Tab.GEAR) { PickaxeItem(cobaltTier, Item.Properties().attributes(PickaxeItem.createAttributes(cobaltTier,
         1f, -2.8f))) }
-    val PLASMA_SWORD = item("plasma_sword", Tab.GEAR) { PlasmaSwordItem(plasmaTier, Item.Properties().attributes(SwordItem.createAttributes(plasmaTier, 3,
+    val PLASMA_SWORD = item("plasma_sword", Tab.WIP) { PlasmaSwordItem(plasmaTier, Item.Properties().attributes(SwordItem.createAttributes(plasmaTier, 3,
         -2.4f))) }
-    val PLASMA_AXE = item("plasma_axe", Tab.GEAR) { PlasmaAxeItem(plasmaTier, Item.Properties().attributes(AxeItem.createAttributes(plasmaTier, 0f, -3f))) }
-    val PLASMA_PICKAXE = item("plasma_pickaxe", Tab.GEAR) { PlasmaPickaxeItem(plasmaTier,
+    val PLASMA_AXE = item("plasma_axe", Tab.WIP) { PlasmaAxeItem(plasmaTier, Item.Properties().attributes(AxeItem.createAttributes(plasmaTier, 0f, -3f))) }
+    val PLASMA_PICKAXE = item("plasma_pickaxe", Tab.WIP) { PlasmaPickaxeItem(plasmaTier,
         Item.Properties().attributes(PickaxeItem.createAttributes(plasmaTier, 1f, -2.8f))) }
     val SPACE_SUIT_HEAD = item("space_suit_head", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.HELMET) }
     val SPACE_SUIT_CHESTPLATE = item("space_suit_chestplate", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.CHESTPLATE) }

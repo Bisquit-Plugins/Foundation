@@ -13,6 +13,7 @@ import host.bisquit.foundation.content.core.blocks.wallOf
 import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.Drops
+import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.core.registry.ToolLevel
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.data.recipes.RecipeOutput
@@ -77,14 +78,14 @@ object GsDecoration : ContentModule("gs_decoration") {
     val ADVANCED_MACHINE_FRAME = rockBlock("advanced_machine_frame")
     val MODERN_MACHINE_FRAME = rockBlock("modern_machine_frame")
 
-    private fun ice(gas: String) = block("${gas}_ice") {
+    private fun ice(gas: String, tab: Tab = Tab.BLOCKS) = block("${gas}_ice", tab) {
         HalfTransparentBlock(Properties.of().mapColor(MapColor.ICE).strength(1f).friction(0.8f).sound(SoundType.GLASS).noOcclusion())
     }.pickaxe().drops(host.bisquit.foundation.content.core.blocks.mineralDrop(gsItem("${gas}_ice_crystal")))
 
     val OXYGEN_ICE = ice("oxygen")
     val NITROGEN_ICE = ice("nitrogen")
-    val METHANE_ICE = ice("methane")
-    val HYDROGEN_ICE = ice("hydrogen")
+    val METHANE_ICE = ice("methane", Tab.WIP)
+    val HYDROGEN_ICE = ice("hydrogen", Tab.WIP)
     val DRY_ICE = ice("dry")
 
     private fun glass(id: String, resistance: Float = 0.2f) = block(id) {

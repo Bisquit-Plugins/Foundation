@@ -206,6 +206,7 @@ internal object TabOrder {
             }
             Tab.WIP -> when {
                 item is BlockItem -> Kind.TERRAIN
+                item is TieredItem -> Kind.TOOL
                 id.startsWith("music_disc_") -> Kind.MUSIC_DISC
                 else -> Kind.OTHER_ITEM
             }

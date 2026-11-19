@@ -88,7 +88,7 @@ internal object VenusContent : ContentModule("venus") {
         Tab.MACHINES) { PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL).requiresCorrectToolForDrops()
         .noOcclusion(), PowerKind.ARRAY_CONTROLLER) }.pickaxe()
     val LASER_TURRET = rareBlock("laser_turret",
-        Tab.MACHINES) { BeamMachineBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+        Tab.WIP) { BeamMachineBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops(),
         false) }.pickaxe()
     val SHIELD_CONTROLLER = item("shield_controller", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)
     val LEAD_INGOT = item("lead_ingot", Item.Properties().rarity(SpaceRarity.SPACE), Tab.ITEMS)

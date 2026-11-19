@@ -208,7 +208,7 @@ object CoreItems : ContentModule("core_items") {
     val BUGGY_SCHEMATIC = item("buggy_schematic", properties().description("buggy_schematic").stacksTo(1))
     val TIER_2_ROCKET_SCHEMATIC = item("tier_2_rocket_schematic", properties().description("tier_2_rocket_schematic").stacksTo(1))
     val PRELAUNCH_CHECKLIST = item("prelaunch_checklist") { PrelaunchChecklistItem(properties().stacksTo(1)) }
-    val DUNGEON_FINDER = item("dungeon_finder") { DungeonFinderItem(properties()) }
+    val DUNGEON_FINDER = item("dungeon_finder", Tab.WIP) { DungeonFinderItem(properties()) }
     val EMERGENCY_KIT = item("emergency_kit") { EmergencyKitItem(properties().stacksTo(1)) }
     val FLAG = item("flag", Tab.GEAR) { FlagItem(properties().stacksTo(1)) }
     val TIER_1_ROCKET = item("tier_1_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_1, properties = properties()) }

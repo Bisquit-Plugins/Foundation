@@ -76,7 +76,7 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val VIOLET_LOG = block("barnarda_c_test_log") { RotatedPillarBlock(logProperties()) }.log(ToolLevel.STONE)
     val GLOWING_LOG = block("barnarda_c_test_glow_log", tab = null) { GlowingLogBlock(VIOLET_LOG, TREE_JUICE, logProperties().lightLevel { 5 }) }
         .log(ToolLevel.STONE)
-    val BIRCH_LOG = block("barnarda_c_birch_log") { RotatedPillarBlock(logProperties()) }.log(ToolLevel.STONE).dropsOther(VIOLET_LOG)
+    val BIRCH_LOG = block("barnarda_c_birch_log", Tab.WIP) { RotatedPillarBlock(logProperties()) }.log(ToolLevel.STONE).dropsOther(VIOLET_LOG)
 
     private val violetTree = TreeGrower(
         "${Foundation.ID}:barnarda_c_violet",

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "tag": "c:plates/cobalt"
+    },
+    "Z": {
+      "item": "foundation:aluminum_wire"
+    },
+    "V": {
+      "item": "foundation:battery"
+    },
+    "Y": {
+      "item": "foundation:steel_pole"
+    }
+  },
+  "pattern": [
+    "XXX",
+    " Y ",
+    "ZVZ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "foundation:plasma_pickaxe"
+  }
+}
