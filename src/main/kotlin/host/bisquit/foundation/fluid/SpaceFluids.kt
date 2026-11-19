@@ -4,6 +4,7 @@ import host.bisquit.foundation.Foundation
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.sounds.SoundEvents
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.BucketItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
@@ -13,6 +14,7 @@ import net.minecraft.world.level.material.Fluid
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.common.NeoForgeMod
 import net.neoforged.neoforge.common.SoundActions
 import net.neoforged.neoforge.fluids.BaseFlowingFluid
 import net.neoforged.neoforge.fluids.FluidType
@@ -20,7 +22,17 @@ import net.neoforged.neoforge.registries.DeferredHolder
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 
-class SpaceFluidType(properties: Properties, val gaseous: Boolean) : FluidType(properties)
+class SpaceFluidType(properties: Properties, val gaseous: Boolean) : FluidType(properties) {
+    companion object {
+        /**
+         * The fluid a jumping entity jumps in. Gas gives way to an ordinary jump for an entity on the ground, since vanilla would
+         * otherwise swim it up with too little force to leave the floor when gas fills the space above its feet.
+         */
+        @JvmStatic
+        fun jumpFluid(entity: LivingEntity, type: FluidType): FluidType =
+            if (entity.onGround() && type is SpaceFluidType && type.gaseous) NeoForgeMod.EMPTY_TYPE.value() else type
+    }
+}
 
 object SpaceFluids {
     private val types = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Foundation.ID)

@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "host.bisquit.foundation.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["EntityGravityMixin", "LevelDayLengthMixin", "ServerLevelDayTimeMixin", "ServerLevelWeatherMixin"],
+  "mixins": ["EntityGravityMixin", "LivingEntityGasJumpMixin", "LevelDayLengthMixin", "ServerLevelDayTimeMixin", "ServerLevelWeatherMixin"],
   "client": ["ClientLevelShadeMixin", "ModelBlockRendererShadeMixin", "WorldOpenFlowsMixin", "HumanoidModelFreefallMixin", "CameraCryogenicMixin", "LivingEntityRendererCryogenicMixin", "CapeLayerCryogenicMixin"],
   "injectors": {
     "defaultRequire": 1

@@ -54,7 +54,7 @@ internal class TauCetiPlantsFeature(private val kind: TauCetiPlants) : Feature<V
             TauCetiPlants.ALGAE -> scan(attempts["algae"]) { pos -> algae(pos); true }
             TauCetiPlants.DEEP -> {
                 scan(attempts["dirt_discs"]) { pos ->
-                    circle(level, random, pos, Blocks.DIRT.defaultBlockState(), exoState("tauceti_f_stone"), 8)
+                    circle(level, random, pos, exoState("tauceti_f_dirt"), stone, 8)
                     false
                 }
                 scan(attempts["algae"]) { pos -> if (pos.y > 35) { algae(pos); true } else false }
