@@ -12,6 +12,15 @@
         "state": {
           "Name": "foundation:aluminum_ore"
         }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "minecraft:deepslate_ore_replaceables"
+        },
+        "state": {
+          "Name": "foundation:deepslate_aluminum_ore"
+        }
       }
     ]
   }

@@ -29,7 +29,7 @@ object RawOreTests {
             it.enchant(helper.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1)
         }
         val expected = mapOf(
-            "tin_ore" to "foundation:raw_tin", "mars_tin_ore" to "foundation:raw_tin", "barnarda_c1_tin_ore" to "foundation:raw_tin",
+            "tin_ore" to "foundation:raw_tin", "deepslate_tin_ore" to "foundation:raw_tin", "deepslate_aluminum_ore" to "foundation:raw_aluminum", "mars_tin_ore" to "foundation:raw_tin", "barnarda_c1_tin_ore" to "foundation:raw_tin",
             "mars_iron_ore" to "minecraft:raw_iron", "proxima_b_gold_ore" to "minecraft:raw_gold",
             "venus_copper_ore" to "minecraft:raw_copper", "venus_galena_ore" to "foundation:raw_lead",
             "mercury_magnesium_ore" to "foundation:raw_magnesium", "miranda_cobalt_ore" to "foundation:raw_cobalt",

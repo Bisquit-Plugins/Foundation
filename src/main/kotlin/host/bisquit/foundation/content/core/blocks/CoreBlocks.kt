@@ -59,6 +59,9 @@ internal fun foreignItem(id: String) = Supplier<Item> { BuiltInRegistries.ITEM.g
 internal fun rock(hardness: Float, resistance: Float): Properties =
     Properties.of().mapColor(MapColor.STONE).strength(hardness, resistance).requiresCorrectToolForDrops()
 
+/** Deepslate counterpart of an Overworld ore, harder by the same margin as vanilla's. */
+private fun deepslate(hardness: Float): Properties = rock(hardness, 3f).mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE)
+
 /** Metal block that needs a pickaxe to drop anything. */
 internal fun metal(hardness: Float, resistance: Float): Properties =
     Properties.of().mapColor(MapColor.METAL).strength(hardness, resistance).sound(SoundType.METAL).requiresCorrectToolForDrops()
@@ -79,6 +82,10 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     val TIN_ORE = spaceBlock("tin_ore", rock(5f, 3f)).pickaxe(ToolLevel.STONE).dropsRaw()
     val ALUMINUM_ORE = spaceBlock("aluminum_ore", rock(6f, 3f)).pickaxe(ToolLevel.STONE).dropsRaw()
     val SILICON_ORE = spaceBlock("silicon_ore") { DropExperienceBlock(UniformInt.of(2, 5), rock(3f, 3f)) }
+        .pickaxe(ToolLevel.IRON).dropsOre(foreignItem("raw_silicon"))
+    val DEEPSLATE_TIN_ORE = spaceBlock("deepslate_tin_ore", deepslate(6.5f)).pickaxe(ToolLevel.STONE).dropsRaw()
+    val DEEPSLATE_ALUMINUM_ORE = spaceBlock("deepslate_aluminum_ore", deepslate(7.5f)).pickaxe(ToolLevel.STONE).dropsRaw()
+    val DEEPSLATE_SILICON_ORE = spaceBlock("deepslate_silicon_ore") { DropExperienceBlock(UniformInt.of(2, 5), deepslate(4.5f)) }
         .pickaxe(ToolLevel.IRON).dropsOre(foreignItem("raw_silicon"))
     val COPPER_BLOCK = spaceBlock("copper_block", rock(1f, 6f)).pickaxe()
     val TIN_BLOCK = spaceBlock("tin_block", rock(1f, 6f)).pickaxe()

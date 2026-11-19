@@ -5,6 +5,9 @@
     "foundation:overworld_tin",
     "foundation:overworld_aluminum",
     "foundation:overworld_silicon",
+    "foundation:overworld_deepslate_tin",
+    "foundation:overworld_deepslate_aluminum",
+    "foundation:overworld_deepslate_silicon",
     "foundation:overworld_natural_gas",
     "foundation:overworld_nickel",
     "foundation:overworld_oil"

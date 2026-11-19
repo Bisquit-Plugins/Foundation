@@ -36,6 +36,27 @@
       "todo": []
     },
     {
+      "id": "deepslate_tin_ore",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 6,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "deepslate_aluminum_ore",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 7,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
+      "id": "deepslate_silicon_ore",
+      "source": "galacticraftcore:basic_block_core",
+      "meta": 8,
+      "class": "BlockBasic",
+      "todo": []
+    },
+    {
       "id": "copper_block",
       "source": "galacticraftcore:basic_block_core",
       "meta": 9,

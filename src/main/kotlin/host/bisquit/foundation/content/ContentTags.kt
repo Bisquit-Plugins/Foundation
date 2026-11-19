@@ -29,6 +29,7 @@ object ContentTags {
         ExtraTags.block(
             TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores")),
             "foundation:aluminum_ore",
+            "foundation:deepslate_aluminum_ore",
             "foundation:asteroid_aluminum_ore",
             "foundation:asteroid_ilmenite_ore",
             "foundation:asteroid_iron_ore",
@@ -98,7 +99,9 @@ object ContentTags {
             "foundation:proxima_b_silicon_ore",
             "foundation:proxima_b_tin_ore",
             "foundation:silicon_ore",
+            "foundation:deepslate_silicon_ore",
             "foundation:tin_ore",
+            "foundation:deepslate_tin_ore",
             "foundation:titan_coal_ore",
             "foundation:titan_diamond_ore",
             "foundation:titan_emerald_ore",
@@ -114,9 +117,12 @@ object ContentTags {
             "foundation:venus_solar_ore",
             "foundation:venus_tin_ore",
         )
+        ExtraTags.block(TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores_in_ground/deepslate")), "foundation:deepslate_aluminum_ore", "foundation:deepslate_silicon_ore", "foundation:deepslate_tin_ore")
+        ExtraTags.item(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores_in_ground/deepslate")), "foundation:deepslate_aluminum_ore", "foundation:deepslate_silicon_ore", "foundation:deepslate_tin_ore")
         ExtraTags.block(
             TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/aluminum")),
             "foundation:aluminum_ore",
+            "foundation:deepslate_aluminum_ore",
             "foundation:asteroid_aluminum_ore",
             "foundation:barnarda_c_aluminum_ore",
             "foundation:europa_aluminum_ore",
@@ -257,6 +263,7 @@ object ContentTags {
             "foundation:mars_silicon_ore",
             "foundation:proxima_b_silicon_ore",
             "foundation:silicon_ore",
+            "foundation:deepslate_silicon_ore",
             "foundation:venus_silicon_ore",
         )
         ExtraTags.block(
@@ -275,6 +282,7 @@ object ContentTags {
             "foundation:moon_tin_ore",
             "foundation:proxima_b_tin_ore",
             "foundation:tin_ore",
+            "foundation:deepslate_tin_ore",
             "foundation:venus_tin_ore",
         )
         ExtraTags.block(
@@ -422,6 +430,7 @@ object ContentTags {
         ExtraTags.item(
             TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores")),
             "foundation:aluminum_ore",
+            "foundation:deepslate_aluminum_ore",
             "foundation:asteroid_aluminum_ore",
             "foundation:asteroid_ilmenite_ore",
             "foundation:asteroid_iron_ore",
@@ -491,7 +500,9 @@ object ContentTags {
             "foundation:proxima_b_silicon_ore",
             "foundation:proxima_b_tin_ore",
             "foundation:silicon_ore",
+            "foundation:deepslate_silicon_ore",
             "foundation:tin_ore",
+            "foundation:deepslate_tin_ore",
             "foundation:titan_coal_ore",
             "foundation:titan_diamond_ore",
             "foundation:titan_emerald_ore",
@@ -510,6 +521,7 @@ object ContentTags {
         ExtraTags.item(
             TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores/aluminum")),
             "foundation:aluminum_ore",
+            "foundation:deepslate_aluminum_ore",
             "foundation:asteroid_aluminum_ore",
             "foundation:barnarda_c_aluminum_ore",
             "foundation:europa_aluminum_ore",
@@ -643,6 +655,7 @@ object ContentTags {
             "foundation:mars_silicon_ore",
             "foundation:proxima_b_silicon_ore",
             "foundation:silicon_ore",
+            "foundation:deepslate_silicon_ore",
             "foundation:venus_silicon_ore",
         )
         ExtraTags.item(
@@ -661,6 +674,7 @@ object ContentTags {
             "foundation:moon_tin_ore",
             "foundation:proxima_b_tin_ore",
             "foundation:tin_ore",
+            "foundation:deepslate_tin_ore",
             "foundation:venus_tin_ore",
         )
         ExtraTags.item(
