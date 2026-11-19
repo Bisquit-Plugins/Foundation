@@ -1,0 +1,8 @@
+{
+  "comparator_output": 7,
+  "description": {
+    "translate": "jukebox_song.foundation.sulfur_rain"
+  },
+  "length_in_seconds": 265.9,
+  "sound_event": "foundation:music_disc.sulfur_rain"
+}

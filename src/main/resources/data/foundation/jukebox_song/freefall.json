@@ -1,0 +1,8 @@
+{
+  "comparator_output": 5,
+  "description": {
+    "translate": "jukebox_song.foundation.freefall"
+  },
+  "length_in_seconds": 314.0,
+  "sound_event": "foundation:music_disc.freefall"
+}

@@ -50,7 +50,7 @@ import net.neoforged.neoforge.client.model.generators.ItemModelProvider
 import net.neoforged.neoforge.common.SimpleTier
 import java.util.Optional
 
-val coreItemModules: List<ContentModule> = listOf(CoreItems, RawOres)
+val coreItemModules: List<ContentModule> = listOf(CoreItems, RawOres, MusicDiscs)
 
 object CoreItems : ContentModule("core_items") {
     private val armorMaterials = registry(Registries.ARMOR_MATERIAL)

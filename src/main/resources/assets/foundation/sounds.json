@@ -206,5 +206,53 @@
         "stream": false
       }
     ]
+  },
+  "music_disc.earthrise": {
+    "sounds": [
+      {
+        "name": "foundation:music/earthrise",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.blue_sunset": {
+    "sounds": [
+      {
+        "name": "foundation:music/blue_sunset",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.freefall": {
+    "sounds": [
+      {
+        "name": "foundation:music/freefall",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.sulfur_rain": {
+    "sounds": [
+      {
+        "name": "foundation:music/sulfur_rain",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.under_europa": {
+    "sounds": [
+      {
+        "name": "foundation:music/under_europa",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.heliopause": {
+    "sounds": [
+      {
+        "name": "foundation:music/heliopause",
+        "stream": true
+      }
+    ]
   }
 }
