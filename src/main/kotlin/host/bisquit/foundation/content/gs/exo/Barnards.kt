@@ -105,11 +105,11 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val YELLOW_GRASS = block("barnarda_c_yellow_grass", blockItem = ::DoubleHighBlockItem) { ExoDoublePlantBlock(soil,
         plantProperties().replaceable()) }.dropsNothing()
 
-    val VIOLET_REEDS: ItemEntry<ItemNameBlockItem> = item("barnarda_c_violet_reeds") { ItemNameBlockItem(REEDS.get(), Item.Properties()) }
+    val VIOLET_REEDS: ItemEntry<ItemNameBlockItem> = item("barnarda_c_violet_reeds", Tab.BLOCKS) { ItemNameBlockItem(REEDS.get(), Item.Properties()) }
     val REEDS: BlockEntry<ReedsBlock> = block("barnarda_c_reeds", tab = null, blockItem = null) { ReedsBlock(soil, YELLOW_FRUITS, VIOLET_REEDS,
         plantProperties().randomTicks()) }
         .dropsOther(VIOLET_REEDS)
-    val WATER_GRASS = block("barnarda_c_water_grass", Tab.ITEMS, ::PlaceOnWaterBlockItem) {
+    val WATER_GRASS = block("barnarda_c_water_grass", Tab.BLOCKS, ::PlaceOnWaterBlockItem) {
         WaterGrassBlock(Properties.of().mapColor(MapColor.PLANT).instabreak().sound(SoundType.GRASS).noCollission().noOcclusion()
             .pushReaction(PushReaction.DESTROY))
     }.dropsNothing()

@@ -29,7 +29,7 @@ internal object TabOrder {
     private enum class Kind {
         TERRAIN, ORE, STORAGE_BLOCK, BUILDING, SLAB, STAIRS, WALL, GLASS, LIGHT, PLANT, SPECIAL_BLOCK, TREASURE_CHEST,
         GENERATOR, ENERGY_STORAGE, CABLE, PROCESSING, OXYGEN, LAUNCH_PAD, LOGISTICS, OTHER_MACHINE,
-        RAW, INGOT, PLATE, CIRCUIT, PART, CANISTER, BUCKET, CELL, BATTERY, FOOD, CANNED_FOOD, SCHEMATIC, KEY, OTHER_ITEM, SPAWN_EGG,
+        RAW, INGOT, PLATE, CIRCUIT, PART, CANISTER, BUCKET, CELL, BATTERY, FOOD, CANNED_FOOD, SCHEMATIC, KEY, MUSIC_DISC, OTHER_ITEM, SPAWN_EGG,
         TOOL, ARMOR, OXYGEN_GEAR, ROCKET, VEHICLE, PARACHUTE, OTHER_GEAR,
     }
 
@@ -40,7 +40,10 @@ internal object TabOrder {
         val parent = event.parentEntries
         val search = event.searchEntries
         val entries = parent.toList() + search.filterNot(parent::contains)
-        entries.sortedWith(compareBy({ kind(tab, it) }, { rank(it) })).forEach { stack ->
+        val first = HashMap<String, Int>()
+        entries.forEachIndexed { index, stack -> first.putIfAbsent(family(id(stack)), index) }
+        val order = compareBy<ItemStack>({ kind(tab, it) }, { layout(kind(tab, it), id(it)) }, { rank(it) }, { first[family(id(it))] })
+        entries.sortedWith(order).forEach { stack ->
             val visibility = when {
                 stack !in search -> TabVisibility.PARENT_TAB_ONLY
                 stack !in parent -> TabVisibility.SEARCH_TAB_ONLY
@@ -55,18 +58,83 @@ internal object TabOrder {
 
     /** Ids that go first or last in their kind, in this order; the rest stay in declaration order between them. */
     private val leading = pads + listOf("blank_schematic")
-    private val trailing = listOf("license_t4", "license_t5", "license_t6", "schematic_box")
+    private val trailing = listOf("license_t4", "license_t5", "license_t6", "schematic_box", "infinite_battery")
 
     /** Order inside a kind where declaration order is wrong: chests by dungeon tier, then [leading] and [trailing]. */
     private fun rank(stack: ItemStack): Int {
         val chest = ((stack.item as? BlockItem)?.block as? DungeonChestBlock)
         if (chest != null) return chest.tier.ordinal
-        val id = BuiltInRegistries.ITEM.getKey(stack.item).path
+        val id = id(stack)
         return when (id) {
             in leading -> leading.indexOf(id)
             in trailing -> leading.size + 1 + trailing.indexOf(id)
             else -> leading.size
         }
+    }
+
+    /** Bodies from Earth (no prefix) outwards, matched by id prefix. */
+    private val bodies = listOf("moon", "mars", "phobos", "asteroid", "venus", "mercury", "ceres", "io", "europa",
+        "ganymede", "callisto", "enceladus", "titan", "miranda", "triton", "pluto", "haumea", "barnarda_c", "barnarda_c1",
+        "proxima_b", "tauceti_f")
+    private val decorationMetals = listOf("tin", "steel", "desh", "aluminum", "copper", "cobalt", "magnesium", "nickel")
+
+    private fun body(id: String) = bodies.indexOfFirst { id.startsWith("${it}_") } + 1
+
+    private val toolMaterials = listOf("steel", "desh", "titanium", "volcanic", "cobalt", "plasma")
+    private val toolTypes = listOf(listOf("shovel", "spade"), listOf("pickaxe"), listOf("axe"), listOf("hoe"), listOf("sword"))
+
+    private fun id(stack: ItemStack) = BuiltInRegistries.ITEM.getKey(stack.item).path
+
+    /** Entries that belong next to another one declared elsewhere; stacks sharing an id always stay together. */
+    private fun family(id: String) = if (id == "hydroponic_farm") "hydroponic_base" else id
+
+    /** Subgroups inside a kind, for kinds whose entries come from several modules declared out of order. */
+    private fun layout(kind: Kind, id: String): Int = when (kind) {
+        Kind.ORE, Kind.BUILDING, Kind.SLAB, Kind.STAIRS, Kind.WALL -> {
+            val metal = decorationMetals.indexOfFirst { id.startsWith("${it}_decoration") }
+            when {
+                metal >= 0 -> metal
+                id.endsWith("machine_frame") -> decorationMetals.size
+                else -> decorationMetals.size + 1 + body(id)
+            }
+        }
+        Kind.RAW -> when {
+            id.has("plastic") -> 2
+            id.startsWith("raw_") -> 0
+            else -> 1
+        }
+        Kind.INGOT -> if (id.has("nugget")) 1 else 0
+        Kind.PLATE -> if (id.startsWith("compressed_")) 0 else 1
+        Kind.PART -> when {
+            id.startsWith("rocket_") && id.has("_tier_") -> 1
+            id.has("rocket_engine", "booster", "fins", "nose_cone") -> 0
+            id.has("ion_engine", "plasma_engine", "sublight_engine", "blackhole_engine", "orion_drive") -> 2
+            id.startsWith("buggy_") -> 3
+            id.has("solar") -> 4
+            id.startsWith("oxygen_") -> 5
+            id.endsWith("_fan") -> 6
+            id.startsWith("module_") -> 8
+            else -> 7
+        }
+        Kind.TOOL -> toolMaterials.indexOfFirst { id.has(it) } * toolTypes.size + toolTypes.indexOfFirst { names -> names.any { id.has(it) } }
+        Kind.ARMOR -> when {
+            id.has("sensor_glasses", "jetpack") -> 3
+            id.startsWith("space_suit") -> 2
+            id.has("thermal") -> 1
+            else -> 0
+        }
+        Kind.GENERATOR -> if (id.has("solar") || id == "panel_controller") 1 else 0
+        Kind.ENERGY_STORAGE -> if (id.has("storage")) 0 else 1
+        Kind.OXYGEN -> if (id.has("storage_module")) 0 else 1
+        Kind.PROCESSING -> when {
+            id.has("compressor") -> 0
+            id.has("furnace") -> 1
+            id.has("fabricator") -> 2
+            id.has("refinery", "liquefier", "synthesizer", "electrolyzer", "extractor", "separator") -> 3
+            id.has("deconstructor", "recycler") -> 4
+            else -> 5
+        }
+        else -> 0
     }
 
     private fun String.has(vararg parts: String) = parts.any { it in this }
@@ -89,7 +157,7 @@ internal object TabOrder {
                     id.endsWith("_block") && !id.has("decoration") -> Kind.STORAGE_BLOCK
                     block is BushBlock || block is LeavesBlock || block is CactusBlock || block is VineBlock ||
                         id.has("_log", "leaves", "sapling", "vine", "coral", "algae", "flower", "fern", "tallgrass",
-                            "tall_grass", "glow_plant", "light_balls", "web_string") -> Kind.PLANT
+                            "tall_grass", "glow_plant", "light_balls", "web_string", "reeds", "water_grass") -> Kind.PLANT
                     id.has("brick", "decoration", "grating", "frame", "planks", "door", "_top", "_floor") -> Kind.BUILDING
                     else -> Kind.TERRAIN
                 }
@@ -108,6 +176,7 @@ internal object TabOrder {
             }
             Tab.ITEMS -> when {
                 item is SpawnEggItem || id.endsWith("_spawn_egg") -> Kind.SPAWN_EGG
+                id.startsWith("music_disc_") -> Kind.MUSIC_DISC
                 id.has("schematic", "license_") -> Kind.SCHEMATIC
                 id.has("dungeon_key") -> Kind.KEY
                 id.has("battery") -> Kind.BATTERY
@@ -121,7 +190,7 @@ internal object TabOrder {
                 id.startsWith("compressed_") || id.has("heavy_duty_plate", "heavy_plating") -> Kind.PLATE
                 id.has("wafer") -> Kind.CIRCUIT
                 id.has("raw_", "shard", "fragments", "dust", "crystal", "sapphire", "chunk", "hematite",
-                    "sulfur", "onyx", "dolomite", "volcanic_stone", "strange_seed") || id == "plastic" -> Kind.RAW
+                    "sulfur", "onyx", "dolomite", "volcanic_stone", "strange_seed", "tree_juice") || id == "plastic" -> Kind.RAW
                 id.has("engine", "booster", "fins", "cone", "rocket_", "fan", "vent", "concentrator", "lens", "pole",
                     "canvas", "buggy_", "solar_", "drive", "valve", "core", "cloth", "fabric", "solarflares", "stick") -> Kind.PART
                 else -> Kind.OTHER_ITEM

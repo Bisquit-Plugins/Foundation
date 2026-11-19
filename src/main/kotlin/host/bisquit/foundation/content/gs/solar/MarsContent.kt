@@ -3,6 +3,7 @@ package host.bisquit.foundation.content.gs.solar
 import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.SpaceRarity
+import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.core.registry.ToolLevel
 import host.bisquit.foundation.vehicle.VehicleItem
 import host.bisquit.foundation.vehicle.VehicleKind
@@ -25,8 +26,8 @@ object MarsContent : ContentModule("gs_mars") {
         fortune = true) }.drops(solarDrops).pickaxe(ToolLevel.IRON)
     val MARS_ALUMINUM_ORE = block("mars_aluminum_ore", Properties.of().mapColor(MapColor.STONE).strength(2f,
         2f).sound(SoundType.STONE).requiresCorrectToolForDrops()).pickaxe(ToolLevel.IRON).dropsRaw()
-    val MARS_ROVER = item("mars_rover") { VehicleItem(Item.Properties().stacksTo(1).rarity(SpaceRarity.SPACE), VehicleKind.MARS_ROVER) }
-    val MARS_ROVER_PREFUELED = item("mars_rover_prefueled") {
+    val MARS_ROVER = item("mars_rover", Tab.GEAR) { VehicleItem(Item.Properties().stacksTo(1).rarity(SpaceRarity.SPACE), VehicleKind.MARS_ROVER) }
+    val MARS_ROVER_PREFUELED = item("mars_rover_prefueled", Tab.GEAR) {
         VehicleItem(Item.Properties().stacksTo(1).rarity(SpaceRarity.SPACE), VehicleKind.MARS_ROVER, prefueled = true)
     }
 }

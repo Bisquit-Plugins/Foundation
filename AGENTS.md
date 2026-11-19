@@ -87,6 +87,9 @@ yours; `content/Modules.kt` already includes every group.
 - Recipes, and blockstates or models you prefer to generate, go in the module's `recipes`,
   `blockStates` and `itemModels` overrides. Hand-written or converted JSON under
   `src/main/resources` is equally fine; use whichever is less work for the block at hand.
+- Creative tabs and JEI are sorted by `core/registry/TabOrder.kt`, which groups entries by id and class. When you add
+  blocks or items, check where they land among their neighbours (an id such as `music_disc_sulfur_rain` can match
+  the wrong group) and extend `TabOrder` if they would be scattered or misplaced.
 - Tags for content you do not own, and all entity type tags, go through `core/datagen/ExtraTags`. The data
   generator allows one tag provider per registry per mod, so never add your own tags provider.
 - Other registries (block entity types, entity types, menus, sounds, armor materials, fluids) come
