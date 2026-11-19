@@ -70,11 +70,7 @@
   "music.belt": {
     "sounds": [
       {
-        "name": "foundation:music/spacerace_jc",
-        "stream": true
-      },
-      {
-        "name": "foundation:music/orbit_jc",
+        "name": "foundation:music/heliopause",
         "stream": true
       }
     ]
