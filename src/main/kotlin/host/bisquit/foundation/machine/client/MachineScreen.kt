@@ -70,7 +70,7 @@ abstract class MachineScreen<T : MachineBlockEntity>(
 ) : AbstractContainerScreen<MachineMenu<T>>(menu, inventory, title) {
     protected val machine: T get() = menu.machine
     private val elements = mutableListOf<ScreenElement>()
-    private val disableButtons = mutableListOf<DisableButton>()
+    private val menuButtons = mutableListOf<MenuButton>()
 
     init {
         imageHeight = height
@@ -127,24 +127,28 @@ abstract class MachineScreen<T : MachineBlockEntity>(
     }
 
     /** The button that toggles [MachineBlockEntity.disabled]; [label] is read every frame. */
-    protected fun disableButton(x: Int, y: Int, width: Int = 76, height: Int = 20, label: () -> Component = ::disableLabel) {
-        disableButtons += DisableButton(x, y, width, height, label)
+    protected fun disableButton(x: Int, y: Int, width: Int = 76, height: Int = 20, label: () -> Component = ::disableLabel) =
+        menuButton(x, y, width, height, MachineMenu.DISABLE_BUTTON, label)
+
+    /** A button that sends [id] to [MachineBlockEntity.pressButton]; [label] is read every frame. */
+    protected fun menuButton(x: Int, y: Int, width: Int, height: Int, id: Int, label: () -> Component) {
+        menuButtons += MenuButton(x, y, width, height, id, label)
     }
 
     private fun disableLabel(): Component = gui(if (machine.disabled) "button.enable" else "button.disable")
 
     override fun init() {
         super.init()
-        for (spec in disableButtons) {
+        for (spec in menuButtons) {
             spec.button = addRenderableWidget(
-                Button.builder(spec.label()) { minecraft?.gameMode?.handleInventoryButtonClick(menu.containerId, MachineMenu.DISABLE_BUTTON) }
+                Button.builder(spec.label()) { minecraft?.gameMode?.handleInventoryButtonClick(menu.containerId, spec.id) }
                     .bounds(leftPos + spec.x, topPos + spec.y, spec.width, spec.height).build(),
             )
         }
     }
 
     override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        disableButtons.forEach { spec -> spec.button?.message = spec.label() }
+        menuButtons.forEach { spec -> spec.button?.message = spec.label() }
         super.render(graphics, mouseX, mouseY, partialTick)
         renderTooltip(graphics, mouseX, mouseY)
         if (!menu.carried.isEmpty || hoveredSlot?.hasItem() == true) return
@@ -160,7 +164,7 @@ abstract class MachineScreen<T : MachineBlockEntity>(
 
     protected fun GuiGraphics.centered(text: Component, x: Int, y: Int, color: Int = TEXT_COLOR) = text(text, x - font.width(text) / 2, y, color)
 
-    private class DisableButton(val x: Int, val y: Int, val width: Int, val height: Int, val label: () -> Component) {
+    private class MenuButton(val x: Int, val y: Int, val width: Int, val height: Int, val id: Int, val label: () -> Component) {
         var button: Button? = null
     }
 

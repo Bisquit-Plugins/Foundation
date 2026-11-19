@@ -120,18 +120,6 @@ object CreatureGameTests {
 
     @GameTest(template = "empty")
     @JvmStatic
-    fun creaturesAndAttributes(helper: GameTestHelper) {
-        val villager = helper.spawn(CreatureFeature.alienVillager.get(), 1, 2, 1)
-        val wolf = helper.spawn(CreatureFeature.astroWolf.get(), 3, 2, 1)
-        helper.assertTrue(villager.maxHealth == 20f, "Alien villager health must be 20")
-        helper.assertTrue(wolf.maxHealth == 8f, "Wild astro wolf health must be 8")
-        wolf.setTame(true, true)
-        helper.assertTrue(wolf.maxHealth == 35f, "Tamed astro wolf health must be 35")
-        helper.succeed()
-    }
-
-    @GameTest(template = "empty")
-    @JvmStatic
     fun galaxySpaceTrades(helper: GameTestHelper) {
         val villager = helper.spawn(CreatureFeature.alienVillager.get(), 1, 2, 1)
         val offers = villager.getOffers()

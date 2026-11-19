@@ -164,7 +164,8 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
 
     override fun clickMenuButton(player: Player, id: Int): Boolean {
         if (player.level().isClientSide || !player.isAlive || player.isSpectator || player.containerMenu !== this ||
-            !stillValid(player) || id != DISABLE_BUTTON) return false
+            !stillValid(player)) return false
+        if (id != DISABLE_BUTTON) return machine.pressButton(id)
         when (machine) {
             is Telepad -> if (!machine.canConfigure(player)) return false
             is LaserTurret -> if (!machine.canConfigure(player)) return false

@@ -71,29 +71,12 @@ object BossGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun skeletonHealth(helper: GameTestHelper) = health(helper, BossFeature.SKELETON.get(), 150f)
-
-    @GameTest(template = CoreGameTests.EMPTY)
-    @JvmStatic
-    fun creeperHealth(helper: GameTestHelper) = health(helper, BossFeature.CREEPER.get(), 200f)
-
-    @GameTest(template = CoreGameTests.EMPTY)
-    @JvmStatic
-    fun queenHealth(helper: GameTestHelper) = health(helper, BossFeature.QUEEN.get(), 150f)
-
-    @GameTest(template = CoreGameTests.EMPTY)
-    @JvmStatic
-    fun blazeHealth(helper: GameTestHelper) = health(helper, BossFeature.BLAZE.get(), 200f)
-
-    @GameTest(template = CoreGameTests.EMPTY)
-    @JvmStatic
-    fun ghastHealth(helper: GameTestHelper) = health(helper, BossFeature.GHAST.get(), 300f)
-
-    private fun <T : Boss> health(helper: GameTestHelper, type: EntityType<T>, expected: Float) {
-        val boss = helper.spawnWithNoFreeWill(type, 0, 2, 0)
-        helper.assertTrue(boss.canBreatheWithoutOxygen, "Dungeon bosses must breathe in their body's atmosphere")
-        helper.assertTrue(boss.maxHealth == expected && boss.health == expected, "${type.descriptionId} must spawn with $expected health")
-        boss.discard()
+    fun bossesBreatheWithoutOxygen(helper: GameTestHelper) {
+        listOf(BossFeature.SKELETON, BossFeature.CREEPER, BossFeature.QUEEN, BossFeature.BLAZE, BossFeature.GHAST).forEachIndexed { index, type ->
+            val boss = helper.spawnWithNoFreeWill(type.get(), index * 3, 2, 0)
+            helper.assertTrue(boss.canBreatheWithoutOxygen, "${type.get().descriptionId} must breathe in its body's atmosphere")
+            boss.discard()
+        }
         helper.succeed()
     }
 

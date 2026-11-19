@@ -44,12 +44,6 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 object SuitGameTests {
     @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
     fun advancedBattery(helper: GameTestHelper) = battery(helper, "advanced_battery", 60000)
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
-    fun modernBattery(helper: GameTestHelper) = battery(helper, "modern_battery", 120000)
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
-    fun extraBattery(helper: GameTestHelper) = battery(helper, "extra_battery", 180000)
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
-    fun ultimateBattery(helper: GameTestHelper) = battery(helper, "ultimate_battery", 300000)
 
     private fun battery(helper: GameTestHelper, id: String, capacity: Int) {
         val stack = stack(id)

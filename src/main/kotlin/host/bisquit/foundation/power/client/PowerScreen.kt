@@ -29,7 +29,10 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
                 info(energyX + 10, energyY, 56, 9) { machine.energy?.let(::energyTooltip).orEmpty() }
             } else energyGauge(97, 25, 187, 0, 83, 24, 176, 0)
             batteryInfo(152, if (kind == PowerKind.ARRAY_CONTROLLER) 91 else if (kind.wind) 84 else if (panels) 83 + EXTRA else 83)
-            disableButton(52, if (kind == PowerKind.ARRAY_CONTROLLER) 93 else if (panels) 81 + EXTRA else 81, 72)
+            if (panels) {
+                menuButton(7, 81 + EXTRA, 70, 20, PowerBlockEntity.SHOW_AREA_BUTTON) { text(if (machine.showArea) "button.hide_area" else "button.show_area") }
+                disableButton(79, 81 + EXTRA, 70)
+            } else disableButton(52, if (kind == PowerKind.ARRAY_CONTROLLER) 93 else 81, 72)
         }
         when {
             kind.wind -> {

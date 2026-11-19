@@ -170,11 +170,18 @@ object PowerGameTests {
         val pos = BlockPos(7, 1, 8)
         helper.setBlock(pos, block(PowerKind.PANEL_CONTROLLER.id))
         for (distance in 1..3) helper.setBlock(pos.north(distance), block(PowerKind.SINGLE_SOLAR.id))
+        helper.setBlock(pos.east(2), block(PowerKind.SINGLE_SOLAR.id))
         val controller = helper.getBlockEntity<PowerBlockEntity>(pos)
         val menu = PowerMachines.menus.getValue(PowerKind.PANEL_CONTROLLER).open(0, helper.makeMockPlayer(GameType.SURVIVAL).inventory, controller)
         helper.assertTrue(menu.slots.size == 37, "the panel controller menu needs a battery slot and the player inventory")
+        helper.assertTrue(!controller.showArea, "the panel area must be hidden by default")
+        controller.toggleDisabled()
+        helper.assertTrue(controller.disabled, "the disable button must disable the controller")
+        controller.toggleDisabled()
+        helper.assertTrue(!controller.disabled, "a quick second press must enable the controller again")
+        helper.assertTrue(controller.pressButton(PowerBlockEntity.SHOW_AREA_BUTTON) && controller.showArea, "the area button must show the panel area")
         helper.succeedWhen {
-            helper.assertTrue(controller.connected == 3, "attached panels must be counted at night")
+            helper.assertTrue(controller.connected == 4, "panels in front and beside the controller must be counted at night")
             helper.assertTrue(controller.generateWatts == 0, "the controller must not generate at night")
         }
     }

@@ -77,7 +77,6 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     open val batterySlot: Int? = null
     open val tier: Int = 1
     open val redstoneControl: Boolean = true
-    open val disableDelay: Int = 10
     open val menuType: MachineMenuType<*>? = null
     open val fluidTank: MachineTank? = null
     open val fluidInputs: Set<Face> = emptySet()
@@ -106,7 +105,6 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         private set
     protected var ticks = 0L
         private set
-    private var disableCooldown = 0
     private var lastEnergy = 0
     private var dirty = false
     private var ticking = false
@@ -208,7 +206,6 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         ticking = true
         ticks++
         beforeTick()
-        if (disableCooldown > 0) disableCooldown--
         energy?.let { buffer ->
             buffer.startTick()
             if (energyUsage > 0) useEnergy(buffer)
@@ -280,10 +277,11 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         if (charged > 0) setChanged()
     }
 
+    /** Handles a menu button other than [MachineMenu.DISABLE_BUTTON]; returns whether [id] belongs to this machine. */
+    open fun pressButton(id: Int) = false
+
     open fun toggleDisabled() {
-        if (disableCooldown > 0) return
         disabled = !disabled
-        disableCooldown = disableDelay
     }
 
     /** Cycles the three horizontal faces in the same order as the wrench's side configuration. */

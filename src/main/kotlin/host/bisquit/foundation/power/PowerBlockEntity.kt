@@ -22,7 +22,10 @@ import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.CustomData
+import net.minecraft.core.particles.DustParticleOptions
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
+import org.joml.Vector3f
 import net.minecraft.world.level.block.state.BlockState
 import kotlin.math.abs
 import kotlin.math.cos
@@ -37,12 +40,18 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
     }
     override val tier = if (kind == PowerKind.ADVANCED_SOLAR) 2 else 1
     override val redstoneControl = false
-    override val disableDelay = 20
     override val inventory = if (kind.collector) null else if (kind.wind) slots(
         MachineSlot(::holdsEnergy, extract = true, limit = 1),
         MachineSlot({ fanType(it) >= 0 }, insert = null, limit = 1),
     ) else slots(MachineSlot(::holdsEnergy, extract = true, limit = 1))
     override val menuType = if (kind.collector) null else PowerMachines.menus.getValue(kind)
+
+    override fun pressButton(id: Int): Boolean {
+        if (kind != PowerKind.PANEL_CONTROLLER || id != SHOW_AREA_BUTTON) return false
+        showArea = !showArea
+        setChanged()
+        return true
+    }
 
     override fun toggleDisabled() {
         if (!kind.collector) super.toggleDisabled()
@@ -51,6 +60,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
     var generateWatts by saved(0)
     var solarStrength by saved(0)
     var connected by saved(0)
+    var showArea by saved(false)
     var validSpout by saved(false)
     var daytime by saved(false)
     var raining by saved(false)
@@ -99,6 +109,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
             }
             PowerKind.PANEL_CONTROLLER -> {
                 if (ticks % 20 == 0L) scanPanels(level)
+                if (showArea && ticks % 10 == 0L && level is ServerLevel) outlinePanelArea(level)
                 generateWatts = if (disabled) 0 else PowerFormula.controller(connected, solarStrength, boost, daytime, raining)
             }
             PowerKind.GEOTHERMAL -> {
@@ -202,16 +213,17 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         return modules
     }
 
+    /** Counts mini-panels in a strip 5 wide that starts beside the controller and runs 20 blocks out of its face, each line unbroken. */
     private fun scanPanels(level: Level) {
         var connected = 0
         var solarStrength = 0
         for (across in -2..2) {
-            for (distance in 1..20) {
+            for (distance in 0..PANEL_REACH) {
                 val pos = worldPosition.relative(facing, distance).relative(facing.clockWise, across)
                 if (!level.hasChunkAt(pos)) continue
                 val panel = (level.getBlockState(pos).block as? PowerBlock)?.kind
                 if (panel != PowerKind.SINGLE_SOLAR && panel != PowerKind.MODERN_SINGLE_SOLAR) continue
-                if (distance > (if (facing == Direction.WEST) 2 else 1)) {
+                if (distance > 1) {
                     val previousPos = pos.relative(facing.opposite)
                     if (!level.hasChunkAt(previousPos)) break
                     val previous = (level.getBlockState(previousPos).block as? PowerBlock)?.kind
@@ -224,6 +236,23 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         }
         this.connected = connected
         this.solarStrength = solarStrength
+    }
+
+    /** Traces the border of the area [scanPanels] reads with red dust, half a block apart. */
+    private fun outlinePanelArea(level: ServerLevel) {
+        val forward = facing.normal
+        val side = facing.clockWise.normal
+        fun dust(along: Double, across: Double) = level.sendParticles(AREA_DUST,
+            worldPosition.x + 0.5 + forward.x * along + side.x * across, worldPosition.y + 0.3,
+            worldPosition.z + 0.5 + forward.z * along + side.z * across, 1, 0.0, 0.0, 0.0, 0.0)
+        for (step in 0..(PANEL_REACH + 1) * 2) {
+            dust(step * 0.5 - 0.5, -2.5)
+            dust(step * 0.5 - 0.5, 2.5)
+        }
+        for (step in 1..9) {
+            dust(-0.5, step * 0.5 - 2.5)
+            dust(PANEL_REACH + 0.5, step * 0.5 - 2.5)
+        }
     }
 
     private fun wearFan() {
@@ -266,6 +295,9 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
     companion object {
         /** Bumped whenever an array module is loaded, placed, removed or unloaded on the server. */
         private var moduleRevision = 0
+        const val SHOW_AREA_BUTTON = 1
+        private const val PANEL_REACH = 20
+        private val AREA_DUST = DustParticleOptions(Vector3f(1f, 0.15f, 0.15f), 1f)
         private val FANS = listOf("iron_fan", "steel_fan", "plastic_fan", "carbon_fan").map(Foundation::id)
         private val FAN_DURABILITY = listOf(600 * 3, 1800 * 3, 7200 * 3, 21600 * 3)
         private val GALACTICRAFT_BODIES = setOf(CelestialBodies.MOON, CelestialBodies.VENUS, CelestialBodies.ASTEROIDS)
