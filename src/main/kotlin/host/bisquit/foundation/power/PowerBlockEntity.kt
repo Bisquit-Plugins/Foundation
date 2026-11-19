@@ -38,15 +38,14 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
     override val tier = if (kind == PowerKind.ADVANCED_SOLAR) 2 else 1
     override val redstoneControl = false
     override val disableDelay = 20
-    override val inventory = if (kind.collector) null else if (kind == PowerKind.PANEL_CONTROLLER) slots(MachineSlot({ false },
-        insert = null)) else if (kind.wind) slots(
+    override val inventory = if (kind.collector) null else if (kind.wind) slots(
         MachineSlot(::holdsEnergy, extract = true, limit = 1),
         MachineSlot({ fanType(it) >= 0 }, insert = null, limit = 1),
     ) else slots(MachineSlot(::holdsEnergy, extract = true, limit = 1))
-    override val menuType = if (kind.collector || kind == PowerKind.PANEL_CONTROLLER) null else PowerMachines.menus.getValue(kind)
+    override val menuType = if (kind.collector) null else PowerMachines.menus.getValue(kind)
 
     override fun toggleDisabled() {
-        if (kind != PowerKind.PANEL_CONTROLLER && !kind.collector) super.toggleDisabled()
+        if (!kind.collector) super.toggleDisabled()
     }
 
     var generateWatts by saved(0)
@@ -70,7 +69,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         if (kind.collector) return
         val level = level ?: return
         energy?.let { it.stored += generating }
-        if (inventory != null && kind != PowerKind.PANEL_CONTROLLER) charge(0, gj(kind.maxOutput * if (tier > 1) 2.5f else 1f))
+        if (inventory != null) charge(0, gj(kind.maxOutput * if (tier > 1) 2.5f else 1f))
         val body = level.celestialBody
         val environment = body?.value()?.environment
         val fraction = PowerFormula.sunFraction(level.dayTime, environment?.dayLength ?: 24000)
@@ -99,7 +98,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
                 generateWatts = if (disabled) 0 else PowerFormula.array(solarStrength, boost, daytime, raining)
             }
             PowerKind.PANEL_CONTROLLER -> {
-                if (ticks % 20 == 0L && daytime && !raining && boost > 0) scanPanels(level)
+                if (ticks % 20 == 0L) scanPanels(level)
                 generateWatts = if (disabled) 0 else PowerFormula.controller(connected, solarStrength, boost, daytime, raining)
             }
             PowerKind.GEOTHERMAL -> {

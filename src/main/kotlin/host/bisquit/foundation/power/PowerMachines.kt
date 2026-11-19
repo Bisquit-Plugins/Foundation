@@ -22,16 +22,20 @@ enum class PowerKind(val id: String, val capacity: Int = 16000, val maxOutput: I
         BASIC_SOLAR, ADVANCED_SOLAR, MODERN_SOLAR, SOLAR_WIND, WIND, ADVANCED_WIND -> true
         else -> false
     }
-    val screenHeight get() = if (this == ARRAY_CONTROLLER) 209 else 201
+    val screenHeight get() = when (this) {
+        ARRAY_CONTROLLER -> 209
+        PANEL_CONTROLLER -> 212
+        else -> 201
+    }
 }
 
 object PowerMachines : MachineFamily() {
     val types = PowerKind.entries.associateWith { kind -> blockEntity(kind.id, { pos, state -> PowerBlockEntity(kind, pos, state) }) }
     val menus = PowerKind.entries.associateWith { kind ->
         menu<PowerBlockEntity>(kind.id) {
-            if (!kind.collector) slot(0, 152, if (kind.wind) 84 else if (kind == PowerKind.ARRAY_CONTROLLER) 91 else 83)
+            if (!kind.collector) slot(0, 152, if (kind.wind) 84 else if (kind == PowerKind.ARRAY_CONTROLLER) 91 else 83 + kind.screenHeight - 201)
             if (kind.wind) slot(1, 152, 22)
-            playerInventory(if (kind.wind) 133 else if (kind == PowerKind.MODERN_SOLAR || kind == PowerKind.PANEL_CONTROLLER) 134 else kind.screenHeight - 82)
+            playerInventory(if (kind.wind) 133 else if (kind == PowerKind.MODERN_SOLAR) 134 else kind.screenHeight - 82)
         }
     }
     val PART = blockEntity("power_multiblock_part", ::PowerPartBlockEntity, "multiblock_part")

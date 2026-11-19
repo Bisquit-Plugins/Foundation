@@ -165,6 +165,22 @@ object PowerGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun panelControllerMenuShowsPanelsAtNight(helper: GameTestHelper) {
+        helper.setDayTime(18000)
+        val pos = BlockPos(7, 1, 8)
+        helper.setBlock(pos, block(PowerKind.PANEL_CONTROLLER.id))
+        for (distance in 1..3) helper.setBlock(pos.north(distance), block(PowerKind.SINGLE_SOLAR.id))
+        val controller = helper.getBlockEntity<PowerBlockEntity>(pos)
+        val menu = PowerMachines.menus.getValue(PowerKind.PANEL_CONTROLLER).open(0, helper.makeMockPlayer(GameType.SURVIVAL).inventory, controller)
+        helper.assertTrue(menu.slots.size == 37, "the panel controller menu needs a battery slot and the player inventory")
+        helper.succeedWhen {
+            helper.assertTrue(controller.connected == 3, "attached panels must be counted at night")
+            helper.assertTrue(controller.generateWatts == 0, "the controller must not generate at night")
+        }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun menusChargeBatteriesAndRestrictFanSlots(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
         helper.setBlock(pos, block(PowerKind.WIND.id))

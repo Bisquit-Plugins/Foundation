@@ -16,19 +16,20 @@ import kotlin.math.roundToInt
 internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inventory, title: Component) :
     MachineScreen<PowerBlockEntity>(menu, inventory, title, texture(menu.machine.kind), menu.machine.kind.screenHeight) {
     private val kind = machine.kind
-    private val modern = kind == PowerKind.MODERN_SOLAR || kind.wind || kind == PowerKind.PANEL_CONTROLLER || kind.collector
+    private val modern = kind == PowerKind.MODERN_SOLAR || kind.wind || kind.collector
     private val color = if (modern) 0xFFFFFF else TEXT_COLOR
     private val energyX = if (kind.wind) 55 else 83
     private val energyY = if (kind.wind) 25 else 24
-    private val lowered = kind == PowerKind.ARRAY_CONTROLLER || kind == PowerKind.PANEL_CONTROLLER
+    private val panels = kind == PowerKind.PANEL_CONTROLLER
+    private val sunVisible get() = if (panels) machine.generateWatts > 0 else machine.solarStrength > 0
 
     init {
         if (!kind.collector) {
             if (modern) {
                 info(energyX + 10, energyY, 56, 9) { machine.energy?.let(::energyTooltip).orEmpty() }
             } else energyGauge(97, 25, 187, 0, 83, 24, 176, 0)
-            batteryInfo(152, if (kind == PowerKind.ARRAY_CONTROLLER) 91 else if (kind.wind) 84 else 83)
-            disableButton(52, if (lowered) 93 else 81, 72)
+            batteryInfo(152, if (kind == PowerKind.ARRAY_CONTROLLER) 91 else if (kind.wind) 84 else if (panels) 83 + EXTRA else 83)
+            disableButton(52, if (kind == PowerKind.ARRAY_CONTROLLER) 93 else if (panels) 81 + EXTRA else 81, 72)
         }
         when {
             kind.wind -> {
@@ -39,8 +40,10 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
             }
             kind == PowerKind.GEOTHERMAL -> gauge(33, 21, 176, 10, 46, 16, Fill.UP) { machine.generateWatts / 199f }
             else -> {
-                sprite(if (modern) 51 else 48, 21, if (modern) 203 else 176, if (modern) 201 else 10, 16, 16) { machine.solarStrength > 0 }
-                info(47, 20, 22, 22) {
+                sprite(if (modern) 51 else 48, 21, if (modern) 203 else 176, if (modern) 201 else 10, 16, 16) { sunVisible }
+                if (panels) info(47, 20, 22, 22) {
+                    listOf(text("message.attached_panels", machine.connected, machine.solarStrength), text("message.panel_range"))
+                } else info(47, 20, 22, 22) {
                     val total = if (kind == PowerKind.ARRAY_CONTROLLER) machine.connected else if (kind.collector) 1 else 9
                     listOf(if (machine.solarStrength == 0) text("status.blockedfully") else text("status.sun_visible")
                         .append(": ${if (total == 0) 0f else (machine.solarStrength * 1000f / total).roundToInt() / 10f}%"))
@@ -58,6 +61,13 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
     }
 
     override fun renderBg(graphics: GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {
+        if (panels) {
+            super.renderBg(graphics, partialTick, mouseX, mouseY)
+            val texture = texture(kind)
+            graphics.blit(texture, leftPos, topPos + SPLIT, 0, 46, imageWidth, EXTRA)
+            graphics.blit(texture, leftPos, topPos + SPLIT + EXTRA, 0, SPLIT, imageWidth, imageHeight - SPLIT - EXTRA)
+            return
+        }
         if (!modern) {
             super.renderBg(graphics, partialTick, mouseX, mouseY)
             return
@@ -88,24 +98,25 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
             graphics.setColor(1f, 1f, 1f, 1f)
         } else {
             piece(48, 18, 180, 198, 22, 22)
-            if (machine.solarStrength > 0) piece(51, 21, 203, 201, 16, 16)
+            if (sunVisible) piece(51, 21, 203, 201, 16, 16)
         }
     }
 
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         graphics.text(title, titleLabelX, titleLabelY, color)
         graphics.text(playerInventoryTitle, inventoryLabelX, inventoryLabelY, color)
+        val lines = listOf(46, 57, 68, 79)
         graphics.centered(text("message.generating").append(": ").append(
-            if (machine.generateWatts > 0) Component.literal("${formatEnergy(machine.generating)}/t") else text("status.not_generating")), 88, 46, color)
-        graphics.centered(text("message.status").append(": ").append(status()), 88, 57, color)
+            if (machine.generateWatts > 0) Component.literal("${formatEnergy(machine.generating)}/t") else text("status.not_generating")), 88, lines[0], color)
+        graphics.centered(text("message.status").append(": ").append(status()), 88, lines[1], color)
         if (kind == PowerKind.GEOTHERMAL) {
-            if (!machine.validSpout && !machine.disabled) graphics.centered(text("status.invalid_spout_2").withStyle(ChatFormatting.RED), 88, 68)
+            if (!machine.validSpout && !machine.disabled) graphics.centered(text("status.invalid_spout_2").withStyle(ChatFormatting.RED), 88, lines[2])
         } else {
             val boost = if (kind.wind) machine.windBoost else machine.boost
-            graphics.centered(text("message.environment").append(": ${((boost - 1) * 1000).roundToInt() / 10f}%"), 88, 68, color)
+            graphics.centered(text("message.environment").append(": ${((boost - 1) * 1000).roundToInt() / 10f}%"), 88, lines[2], color)
         }
-        if (kind == PowerKind.ARRAY_CONTROLLER || kind == PowerKind.PANEL_CONTROLLER)
-            graphics.centered(text("message.connected_solar_controller", machine.connected), 88, 79, color)
+        if (kind == PowerKind.ARRAY_CONTROLLER) graphics.centered(text("message.connected_solar_controller", machine.connected), 88, lines[3], color)
+        if (panels) graphics.centered(text("message.attached_panels", machine.connected, machine.solarStrength), 88, lines[3], color)
     }
 
     private fun status(): Component {
@@ -115,6 +126,7 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
             kind.wind && machine.windBoost <= 0 -> "nowind"
             !kind.wind && kind != PowerKind.GEOTHERMAL && !machine.daytime -> "blockedfully"
             !kind.wind && kind != PowerKind.GEOTHERMAL && machine.raining -> "raining"
+            kind == PowerKind.PANEL_CONTROLLER && machine.connected == 0 -> "no_panels"
             kind != PowerKind.GEOTHERMAL && !kind.wind && kind != PowerKind.PANEL_CONTROLLER && machine.solarStrength == 0 -> "blockedfully"
             kind.animated && !kind.wind && machine.solarStrength < 9 -> "blockedpartial"
             machine.generateWatts > 0 || kind.collector && machine.solarStrength > 0 -> "collectingenergy"
@@ -128,11 +140,14 @@ internal class PowerScreen(menu: MachineMenu<PowerBlockEntity>, inventory: Inven
     }
 
     companion object {
+        /** The panel controller's classic background is stretched by [EXTRA] rows of plain body inserted at [SPLIT], below every overlay. */
+        private const val SPLIT = 80
+        private const val EXTRA = 11
         private fun text(key: String, vararg args: Int) = Component.translatable("gui.foundation.power.$key", *args.toTypedArray())
         private fun texture(kind: PowerKind) = guiTexture(when {
             kind == PowerKind.GEOTHERMAL -> "geothermal"
             kind == PowerKind.ARRAY_CONTROLLER -> "solar_array_controller"
-            kind == PowerKind.MODERN_SOLAR || kind.wind || kind == PowerKind.PANEL_CONTROLLER || kind.collector -> "modern_gui"
+            kind == PowerKind.MODERN_SOLAR || kind.wind || kind.collector -> "modern_gui"
             else -> "solar"
         })
     }
