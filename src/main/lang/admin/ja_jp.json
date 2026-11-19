@@ -1,6 +1,6 @@
 {
   "command.gcastrominer.count": "%s のアストロ採掘機の数は %s 個です",
-  "commands.dimensionteleport": "%s が大気圏へ行った%s",
+  "commands.dimensionteleport": "%s を %s へ送りました",
   "commands.emergencykit": "%s は応急キットを渡された!",
   "commands.gchouston.confirm.1": "こちら宇宙管制センター、もう一度言ってください。",
   "commands.gchouston.confirm.2": "(任務を放棄するなら、確認のために再度 /gchouston を入力する)",

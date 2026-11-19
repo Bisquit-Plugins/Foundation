@@ -142,9 +142,11 @@ object GsMachines : ContentModule("gs_machines") {
 
     override fun itemModels(provider: ItemModelProvider) {
         val full = setOf<BlockEntry<*>>(MODERN_STORAGE_MODULE, ADVANCED_OXYGEN_STORAGE_MODULE)
+        val panelTops = mapOf<BlockEntry<*>, String>(MODERN_SOLAR_PANEL to "modern_solarpanel_top", SOLAR_WIND_PANEL to "solarwind_top")
         blocks.filter { it.item != null }.forEach { entry ->
             val id = entry.id.path
-            provider.withExistingParent(id, provider.modLoc(if (entry in full) "block/${id}_16" else "block/$id"))
+            val model = provider.withExistingParent(id, provider.modLoc(if (entry in full) "block/${id}_16" else "block/$id"))
+            panelTops[entry]?.let { model.texture("up", provider.modLoc("block/overworld/$it")) }
         }
     }
 }

@@ -1,6 +1,6 @@
 {
   "command.gcastrominer.count": "%s 의 천체 광업기계 수는 %s 입니다.",
-  "commands.dimensionteleport": "%s 님이 해당 대기권으로 진입하였습니다:%s",
+  "commands.dimensionteleport": "%s 님이 %s(으)로 이동했습니다",
   "commands.emergencykit": "%s가 응급상자를 받았습니다!",
   "commands.gchouston.confirm.1": "여기는 우주통제센터입니다, 다시 말해주세요?",
   "commands.gchouston.confirm.2": "(임무 포기를 하고 싶다면 /gchouston을 다시 한번 입력하여 확인하세요.)",

@@ -1,6 +1,6 @@
 {
   "command.gcastrominer.count": "Die Astromineranzahl von Spieler %s ist %s",
-  "commands.dimensionteleport": "%s wurde in die Atmosphäre geschickt%s",
+  "commands.dimensionteleport": "%s wurde nach %s geschickt",
   "commands.emergencykit": "%s hat ein Notfallpaket erhalten!",
   "commands.gchouston.confirm.1": "Hier ist Mission Control, bitte wiederholen?",
   "commands.gchouston.confirm.2": "(Gebe /gchouston noch einmal zur Bestätigung ein.)",

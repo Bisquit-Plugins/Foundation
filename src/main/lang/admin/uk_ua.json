@@ -1,6 +1,6 @@
 {
   "command.gcastrominer.count": "Для гравця %s є %s астрошахтерів",
-  "commands.dimensionteleport": "%s був направлений в атмосферу  %s",
+  "commands.dimensionteleport": "%s відправлено до пункту призначення: %s",
   "commands.emergencykit": "%s отримав саморятівник!",
   "commands.gchouston.confirm.1": "Це Центр управління польотами, повторіть будь ласка?",
   "commands.gchouston.confirm.2": "(Щоб перервати місію, наберіть /gchouston ще раз для підтвердження.)",

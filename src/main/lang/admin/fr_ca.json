@@ -1,6 +1,6 @@
 {
   "command.gcastrominer.count": "The Astro Miner count for player %s is %s ##NEEDS TRANSLATE##",
-  "commands.dimensionteleport": "%s was sent into the atmosphere%s ##NEEDS TRANSLATE##",
+  "commands.dimensionteleport": "%s a été envoyé vers %s",
   "config.foundation.boss.healthMultiplier": "Dungeon Boss Health Modifier",
   "config.foundation.display.disableRocketParticles": "Disable Rocket Particles",
   "config.foundation.miner.maximumAstroMiners": "Maximum number of Astro Miners per player",

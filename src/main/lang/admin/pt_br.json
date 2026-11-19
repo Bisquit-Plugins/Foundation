@@ -1,6 +1,6 @@
 {
   "command.gcastrominer.count": "O número de astromineradores do jogador %s é %s",
-  "commands.dimensionteleport": "%s foi enviado para a atmosfera%s",
+  "commands.dimensionteleport": "%s foi enviado para %s",
   "config.foundation.boss.healthMultiplier": "Modificador de Vida de Boss de Masmorra",
   "config.foundation.display.disableRocketParticles": "Desativar Partículas de Foguetes",
   "config.foundation.miner.maximumAstroMiners": "No. máximo de Astromineradores por jogador",

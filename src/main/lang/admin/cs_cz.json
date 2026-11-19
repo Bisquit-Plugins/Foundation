@@ -1,6 +1,6 @@
 {
   "command.gcastrominer.count": "Hráč %s má  %s těžebních souprav.",
-  "commands.dimensionteleport": "%s byl/a odeslán do atmosféry%s",
+  "commands.dimensionteleport": "%s byl/a odeslán/a na %s",
   "config.foundation.boss.healthMultiplier": "Modifikátor života (boss)",
   "config.foundation.display.disableRocketParticles": "Nezobrazovat částice z motoru rakety",
   "config.foundation.miner.maximumAstroMiners": "Maximální počet těžebních souprav na hráče",

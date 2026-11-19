@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "foundation:gc5/item/solar_array_panel"
+    "layer0": "foundation:item/solar_array_module"
   }
 }

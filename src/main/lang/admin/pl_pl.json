@@ -1,6 +1,6 @@
 {
   "command.gcastrominer.count": "Liczba Astro Kopaczy dla gracza %s wynosi %s",
-  "commands.dimensionteleport": "Gracz %s został wysłany do atmosfery gracza %s",
+  "commands.dimensionteleport": "Gracz %s został wysłany na %s",
   "commands.emergencykit": "Graczowi %s został dany zestaw awaryjny!",
   "commands.gchouston.confirm.1": "Tutaj Kontrola Misji, możesz powtórzyć?",
   "commands.gchouston.confirm.2": "(Aby opuścić misję, wpisz /gchouston znowu aby potwierdzić.)",

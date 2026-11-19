@@ -1,3 +1,6 @@
 {
-  "parent": "foundation:block/gc/advanced_solar_model"
+  "parent": "foundation:block/gc/advanced_solar_model",
+  "textures": {
+    "up": "foundation:block/solar_advanced_0"
+  }
 }

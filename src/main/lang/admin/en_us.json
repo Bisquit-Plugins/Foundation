@@ -20,7 +20,7 @@
   "commands.foundation.gear_restore": "[GCInv] Restored GC inventory slots of %s, or queued restoration for next login.",
   "commands.foundation.gear_save": "[GCInv] Saving and clearing GC inventory slots of %s",
   "commands.foundation.invalid_miner_count": "Invalid Astro Miner count: %s. Use show, reset, set<number> or set <number>.",
-  "commands.dimensionteleport": "%s was sent into the atmosphere%s",
+  "commands.dimensionteleport": "%s was sent to %s",
   "commands.emergencykit": "%s was given an emergency kit!",
   "commands.gchouston.confirm.1": "This is Mission Control, say again please?",
   "commands.gchouston.confirm.2": "(To abandon mission, type /gchouston again to confirm.)",

@@ -1,6 +1,6 @@
 {
   "command.gcastrominer.count": "玩家%s的阿斯抽挖掘機數量有%s",
-  "commands.dimensionteleport": "%s被傳送到%s附近。",
+  "commands.dimensionteleport": "%s 已被傳送至 %s",
   "commands.emergencykit": "%s被給予一個應急工具包！",
   "commands.gchouston.confirm.1": "這是任務控制，請再說一次？",
   "commands.gchouston.confirm.2": "（再次輸入/gchouston確認以放棄任務。）",

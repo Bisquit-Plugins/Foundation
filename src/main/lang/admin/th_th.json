@@ -1,6 +1,6 @@
 {
   "command.gcastrominer.count": "จำนวนแอสโทรไมน์เนอร์ของผู้เล่น %s คือ %s",
-  "commands.dimensionteleport": "%s ถูกส่งไปยังชั้นบรรยากาศ %s",
+  "commands.dimensionteleport": "%s ถูกส่งไปยัง %s",
   "commands.emergencykit": "%s ได้ให้ชุดอุปกรณ์ฉุกเฉิน!",
   "commands.gchouston.confirm.1": "นี่ศูนย์ควบคุมภารกิจ พูดอีกครั้งได้ไหม?",
   "commands.gchouston.confirm.2": "(เพื่อยกเลิกภารกิจ, พิมพ์คำสั่ง /gchouston อีกครั้งเพื่อยืนยัน)",

@@ -1,6 +1,6 @@
 {
   "command.gcastrominer.count": " Antalet aktiva astrobrytare %s har är %s",
-  "commands.dimensionteleport": "%s teleporterades till en annan himlakropp%s",
+  "commands.dimensionteleport": "%s skickades till %s",
   "config.foundation.boss.healthMultiplier": "Dungeon Boss Health Modifier",
   "config.foundation.display.disableRocketParticles": "Disable Rocket Particles",
   "config.foundation.miner.maximumAstroMiners": "Maximum number of Astro Miners per player",
