@@ -5,7 +5,7 @@ import host.bisquit.foundation.boss.SkeletonBoss
 import host.bisquit.foundation.boss.SpiderQueen
 import net.minecraft.client.model.HierarchicalModel
 import net.minecraft.client.model.geom.ModelPart
-import org.joml.Quaternionf
+import org.joml.Matrix3f
 import org.joml.Vector3f
 import kotlin.math.PI
 import kotlin.math.cos
@@ -124,4 +124,4 @@ internal fun gcRotation(part: ModelPart) {
 
 /** The vanilla (Z, Y, X order) angles of ModelRendererGC's rotation by [yaw], then [roll], then [pitch]. */
 internal fun gcAngles(pitch: Float, yaw: Float, roll: Float): Vector3f =
-    Quaternionf().rotateY(yaw).rotateZ(roll).rotateX(pitch).getEulerAnglesZYX(Vector3f())
+    Matrix3f().rotateY(yaw).rotateZ(roll).rotateX(pitch).getEulerAnglesZYX(Vector3f())
