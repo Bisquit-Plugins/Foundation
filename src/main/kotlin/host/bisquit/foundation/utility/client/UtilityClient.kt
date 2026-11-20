@@ -6,15 +6,11 @@ import host.bisquit.foundation.utility.UtilityMachines
 import host.bisquit.foundation.utility.UtilityRegistries
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.utility.EmergencyPostBlock
-import host.bisquit.foundation.utility.utilityItem
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.Font
-import net.minecraft.client.gui.GuiGraphics
-import net.minecraft.world.item.ItemStack
+import net.minecraft.client.renderer.item.ItemProperties
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.neoforged.neoforge.client.IItemDecorator
-import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
@@ -41,26 +37,18 @@ object UtilityClient {
             event.registerBlockEntityRenderer(UtilityRegistries.PLATFORM.get()) { PlatformRenderer() }
             event.registerBlockEntityRenderer(UtilityRegistries.CRYOGENIC_CHAMBER.get()) { CryogenicRenderer() }
         }
-        bus.addListener { event: RegisterItemDecorationsEvent ->
-            event.register(BuiltInRegistries.ITEM.get(Foundation.id("emergency_post")), IItemDecorator(::drawKit))
+        bus.addListener { event: FMLClientSetupEvent ->
+            event.enqueueWork {
+                ItemProperties.register(BuiltInRegistries.ITEM.get(Foundation.id("emergency_post")), Foundation.id("kit")) { stack, _, _, _ ->
+                    if (stack.get(DataComponents.BLOCK_STATE)?.get(EmergencyPostBlock.KIT) == true) 1f else 0f
+                }
+            }
         }
         bus.addListener { event: ModelEvent.RegisterAdditional -> CryogenicRenderer.models.forEach(event::register) }
         bus.addListener { event: RegisterClientReloadListenersEvent -> event.registerReloadListener(ResourceManagerReloadListener { UtilityObj.clear() }) }
         PainterColors.register(bus)
         NeoForge.EVENT_BUS.addListener(::onTick)
         NeoForge.EVENT_BUS.addListener(CryogenicView::onRenderPlayer)
-    }
-
-    /** A prefilled emergency post shows a small emergency kit in the corner of its slot. */
-    private fun drawKit(graphics: GuiGraphics, font: Font, stack: ItemStack, x: Int, y: Int): Boolean {
-        if (stack.get(DataComponents.BLOCK_STATE)?.get(EmergencyPostBlock.KIT) != true) return false
-        val pose = graphics.pose()
-        pose.pushPose()
-        pose.translate(x + 7f, y + 7f, 100f)
-        pose.scale(0.5625f, 0.5625f, 1f)
-        graphics.renderItem(utilityItem("emergency_kit"), 0, 0)
-        pose.popPose()
-        return false
     }
 
     private fun onTick(event: ClientTickEvent.Post) {
