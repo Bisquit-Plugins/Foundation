@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.phys.Vec3
 import kotlin.math.abs
 
@@ -36,6 +37,22 @@ data class Landing(
  */
 data class Arrival(val vehicle: Vehicle?, val height: Double, val chestHeight: Double? = null, val chestRange: Double = 5.0) {
     fun landing(level: ServerLevel, from: Vec3, random: RandomSource): Landing {
+        val (x, z) = column(level, from)
+        val chest = chestHeight?.takeIf { vehicle == null }?.let {
+            Vec3(x + (random.nextDouble() * 2 - 1) * chestRange, it, z + (random.nextDouble() * 2 - 1) * chestRange)
+        }
+        return Landing(level, Vec3(x, height, z), vehicle, parachute = vehicle == null, chest = chest)
+    }
+
+    /** Standing on the ground of the column this arrival would come down in, with no vehicle */
+    fun surface(level: ServerLevel, from: Vec3): Landing {
+        val (x, z) = column(level, from)
+        val pos = BlockPos.containing(x, 0.0, z)
+        val y = level.getChunk(pos).getHeight(Heightmap.Types.MOTION_BLOCKING, pos.x, pos.z) + 1
+        return Landing(level, Vec3(pos.x + 0.5, y.toDouble(), pos.z + 0.5))
+    }
+
+    private fun column(level: ServerLevel, from: Vec3): Pair<Double, Double> {
         val border = level.worldBorder
         var x = from.x.coerceIn(border.minX + 1, border.maxX - 1)
         var z = from.z.coerceIn(border.minZ + 1, border.maxZ - 1)
@@ -49,10 +66,7 @@ data class Arrival(val vehicle: Vehicle?, val height: Double, val chestHeight: D
             x = column.x.toDouble()
             z = column.z.toDouble()
         }
-        val chest = chestHeight?.takeIf { vehicle == null }?.let {
-            Vec3(x + (random.nextDouble() * 2 - 1) * chestRange, it, z + (random.nextDouble() * 2 - 1) * chestRange)
-        }
-        return Landing(level, Vec3(x, height, z), vehicle, parachute = vehicle == null, chest = chest)
+        return x to z
     }
 }
 

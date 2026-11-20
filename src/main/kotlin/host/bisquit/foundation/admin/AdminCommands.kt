@@ -102,7 +102,7 @@ internal object AdminCommands {
         val destination = body?.value()?.destination ?: throw unavailable.create(id)
         val level = source.server.getLevel(destination.dimension) ?: throw unavailable.create(id)
         val landing = StationOrbit.forDimension(destination.dimension)?.let { ServerStations.landing(player, it) ?: throw noStation.create(it.planet.displayName) }
-            ?: Arrivals.of(body.key()).landing(level, player.position(), player.random)
+            ?: Arrivals.of(body.key()).surface(level, player.position())
         Journeys.travel(player, RocketCargo(emptyList(), 0), landing)
         source.sendSuccess({ Component.translatable("commands.dimensionteleport", player.displayName, body.key().displayName) }, true)
         return 1

@@ -21,7 +21,6 @@ import host.bisquit.foundation.rocket.RocketItem
 import host.bisquit.foundation.survival.OxygenRules
 import host.bisquit.foundation.survival.SurvivalState
 import host.bisquit.foundation.world.spawning.meteorInterval
-import host.bisquit.foundation.world.travel.Parachest
 import io.netty.channel.embedded.EmbeddedChannel
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
@@ -40,7 +39,7 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
-import net.minecraft.world.phys.AABB
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent
@@ -105,12 +104,11 @@ object AdminGameTests {
         helper.assertTrue("foundation:overworld" in suggested("foundation:") && "overworld" in suggested(""),
             "Reachable bodies must be suggested, with the namespace only once it is typed")
         helper.assertTrue("foundation:sun" !in suggested("foundation:"), "A body with no loaded destination must not be suggested")
-        try {
-            helper.assertTrue(run(player, "dimensiontp foundation:overworld") == 1 && player.y == 250.0, "Teleport must use the body's arrival rules")
-        } finally {
-            val bounds = AABB(helper.absoluteVec(Vec3.ZERO), helper.absoluteVec(Vec3(16.0, 16.0, 16.0))).inflate(0.0, 1000.0, 0.0)
-            helper.level.getEntitiesOfClass(Parachest::class.java, bounds).forEach(Entity::discard)
-        }
+        val ground = helper.absolutePos(BlockPos(4, 1, 4))
+        helper.setBlock(BlockPos(4, 1, 4), Blocks.STONE)
+        player.teleportTo(ground.x + 0.5, ground.y + 5.0, ground.z + 0.5)
+        helper.assertTrue(run(player, "dimensiontp foundation:overworld") == 1 && player.vehicle == null &&
+            player.blockPosition() == ground.above(), "Teleport must put the player on the surface without a vehicle")
         helper.succeed()
     }
 
