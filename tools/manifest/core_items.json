@@ -240,6 +240,13 @@
       "todo": []
     },
     {
+      "id": "rcs_thruster",
+      "source": "",
+      "meta": 0,
+      "class": "",
+      "todo": []
+    },
+    {
       "id": "buggy_wheel",
       "source": "galacticraftcore:buggymat",
       "meta": 0,

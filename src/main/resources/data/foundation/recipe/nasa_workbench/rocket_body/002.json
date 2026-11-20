@@ -9,7 +9,7 @@
       "item": "foundation:heavy_duty_plate_tier_5"
     },
     "3": {
-      "item": "foundation:spin_thruster"
+      "item": "foundation:rcs_thruster"
     },
     "4": {
       "item": "foundation:heavy_duty_plate_tier_5"
@@ -63,7 +63,7 @@
       "item": "foundation:heavy_duty_plate_tier_5"
     },
     "21": {
-      "item": "foundation:spin_thruster"
+      "item": "foundation:rcs_thruster"
     },
     "22": {
       "item": "foundation:heavy_duty_plate_tier_5"

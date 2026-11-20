@@ -103,6 +103,7 @@ object CoreItems : ContentModule("core_items") {
     val HEAVY_PLATING = item("heavy_plating", properties().description("tier1"))
     val TIER_1_ROCKET_ENGINE = item("tier_1_rocket_engine", properties())
     val TIER_1_BOOSTER = item("tier_1_booster", properties())
+    val RCS_THRUSTER = item("rcs_thruster", properties())
     val ROCKET_FINS = item("rocket_fins", properties())
     val NOSE_CONE = item("nose_cone", properties())
     val SENSOR_LENS = item("sensor_lens", properties())

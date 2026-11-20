@@ -107,7 +107,7 @@ internal object TabOrder {
         Kind.PLATE -> if (id.startsWith("compressed_")) 0 else 1
         Kind.PART -> when {
             id.startsWith("rocket_") && id.has("_tier_") -> 1
-            id.has("rocket_engine", "booster", "fins", "nose_cone") -> 0
+            id.has("rocket_engine", "booster", "fins", "nose_cone", "thruster") -> 0
             id.has("ion_engine", "plasma_engine", "sublight_engine", "blackhole_engine", "orion_drive") -> 2
             id.startsWith("buggy_") -> 3
             id.has("solar") -> 4
@@ -194,7 +194,7 @@ internal object TabOrder {
                 id.has("wafer") -> Kind.CIRCUIT
                 id.has("raw_", "shard", "fragments", "dust", "crystal", "sapphire", "chunk", "hematite",
                     "sulfur", "onyx", "dolomite", "volcanic_stone", "strange_seed", "tree_juice") || id == "plastic" -> Kind.RAW
-                id.has("engine", "booster", "fins", "cone", "rocket_", "fan", "vent", "concentrator", "lens", "pole",
+                id.has("engine", "booster", "thruster", "fins", "cone", "rocket_", "fan", "vent", "concentrator", "lens", "pole",
                     "canvas", "buggy_", "solar_", "drive", "valve", "core", "cloth", "fabric", "solarflares", "stick") -> Kind.PART
                 else -> Kind.OTHER_ITEM
             }

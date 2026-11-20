@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:rcs_thruster",
+    "count": 2
+  },
+  "pattern": [
+    "SVS",
+    "VEV",
+    "SVS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "item": "foundation:oxygen_vent"
+    },
+    "E": {
+      "item": "foundation:tier_1_rocket_engine"
+    }
+  }
+}
