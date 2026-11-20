@@ -20,12 +20,13 @@ HEAVY_DUTY = {
     "hdp/hdp6": ((0xa6, 0xb4, 0xc2), (0x8e, 0x3c, 0x24)),  # tier 5 plate, SDHD-120, volcanic stone
 }
 
-# Item -> mid tone the compressed iron's b8b8b8 maps to.
+# Item -> mid tone the compressed iron's b8b8b8 maps to, or a pair of them an alloy fades between from top left to bottom right.
 COMPRESSED = {
     "compressed_plates/compressed_cobaltum": (0x6e, 0xb8, 0xae),
     "compressed_plates/compressed_magnesium": (0xc0, 0x84, 0xb2),
     "compressed_plates/compressed_nickel": (0xc5, 0xbc, 0x92),
     "compressed_plates/compressed_coal": (0x26, 0x26, 0x28),
+    "compressed_plates/compressed_sdhd120": ((0xa2, 0x62, 0x2e), (0x4a, 0x4a, 0x52)),  # bronze to coal
 }
 
 
@@ -40,16 +41,6 @@ def shade(color, ratio):
 def luma(rgb):
     r, g, b = rgb[:3]
     return 0.299 * r + 0.587 * g + 0.114 * b
-
-
-def recolor(template, pick):
-    """Maps every opaque template pixel through pick(rgb), which returns the new color"""
-    out = Image.new("RGBA", template.size)
-    for xy in ((x, y) for y in range(template.height) for x in range(template.width)):
-        px = template.getpixel(xy)
-        if px[3]:
-            out.putpixel(xy, (*pick(px), px[3]))
-    return out
 
 
 def mix(a, b, t):
@@ -78,9 +69,18 @@ def heavy_duty(body, tint):
 def compressed(color):
     template = Image.open(ITEMS / "basic_item.compressed_iron.png").convert("RGBA")
     mid = luma((0xb8, 0xb8, 0xb8))
+    start, end = color if isinstance(color[0], tuple) else (color, color)
     # Coal has no metallic shine, so its highlights stay close to the body
-    soft = max(color) < 0x60
-    return recolor(template, lambda px: shade(color, min(luma(px) / mid, 1.12) if soft else luma(px) / mid))
+    soft = max(start) < 0x60
+    out = Image.new("RGBA", template.size)
+    for y in range(template.height):
+        for x in range(template.width):
+            px = template.getpixel((x, y))
+            if px[3]:
+                ratio = min(luma(px) / mid, 1.12) if soft else luma(px) / mid
+                fade = min(1.0, max(0.0, (x + y - 8) / 14))
+                out.putpixel((x, y), (*shade(mix(start, end, fade), ratio), px[3]))
+    return out
 
 
 def main():
