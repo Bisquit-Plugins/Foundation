@@ -398,7 +398,6 @@ internal val convertedRecipeIds = listOf(
     "space_suit_light_feet",
     "space_suit_light_head",
     "space_suit_light_leggings",
-    "spin_thruster",
     "spotlight_lighting_panel",
     "square_lighting_panel",
     "standard_wrench",

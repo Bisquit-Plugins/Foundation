@@ -28,7 +28,6 @@ internal val convertedAdvancements = mapOf(
     "galacticraft/rocket_t1" to "galacticraft/rocket_workbench",
     "galacticraft/rocket_workbench" to "galacticraft/compressor",
     "galacticraft/root" to null,
-    "galacticraft/spin_thruster" to "galacticraft/create_space_station",
     "galaxyspace/fuel_generator" to "galaxyspace/root",
     "galaxyspace/root" to null,
 )

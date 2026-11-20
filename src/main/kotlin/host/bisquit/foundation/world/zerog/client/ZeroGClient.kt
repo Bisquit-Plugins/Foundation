@@ -1,49 +1,20 @@
 package host.bisquit.foundation.world.zerog.client
 
-import com.mojang.blaze3d.vertex.PoseStack
-import com.mojang.math.Axis
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.world.physics.Physics
-import host.bisquit.foundation.world.station.StationOrbit
-import host.bisquit.foundation.world.zerog.SpinSync
-import net.minecraft.client.Minecraft
 import net.minecraft.client.model.HumanoidModel
-import net.minecraft.util.Mth
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
-import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.common.NeoForge
 import kotlin.math.PI
 import kotlin.math.cos
 
-/** The client half of weightlessness: the local player's freefall, the turning sky, floating items and the freefall pose. */
+/** The client half of weightlessness: the local player's freefall, floating items and the freefall pose. */
 internal object ZeroGClient {
-    private var skyAngle = 0f
-    private var skyAnglePrev = 0f
-
     fun register() {
         NeoForge.EVENT_BUS.addListener(FreefallClient::onInput)
         NeoForge.EVENT_BUS.addListener(FreefallClient::onTick)
-        NeoForge.EVENT_BUS.addListener(::onClientTick)
-        NeoForge.EVENT_BUS.addListener { _: ClientPlayerNetworkEvent.LoggingOut -> SpinSync.client = null }
-    }
-
-    /** Turns a station's sky the way the station spins, as 1.12's `SkyProviderOrbit` did. */
-    fun rotateSky(pose: PoseStack, partialTick: Float) {
-        pose.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick, skyAnglePrev, skyAngle)))
-    }
-
-    private fun onClientTick(event: ClientTickEvent.Post) {
-        val level = Minecraft.getInstance().level ?: return
-        skyAnglePrev = skyAngle
-        val spin = SpinSync.client?.takeIf { StationOrbit.forDimension(level.dimension()) != null } ?: return
-        skyAngle -= spin.degrees.toFloat()
-        if (skyAngle < -180f) {
-            skyAngle += 360f
-            skyAnglePrev += 360f
-        }
     }
 
     /**

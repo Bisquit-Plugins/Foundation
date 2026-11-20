@@ -40,7 +40,6 @@ import host.bisquit.foundation.utility.TelemetryBlock
 import host.bisquit.foundation.utility.UtilityMachines
 import host.bisquit.foundation.vehicle.BuggyFuelingPad
 import host.bisquit.foundation.world.travel.ParachestBlock
-import host.bisquit.foundation.world.zerog.SpinThrusterBlock
 import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
@@ -101,9 +100,6 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
     val TELEMETRY_UNIT = spaceBlock("telemetry_unit", Tab.MACHINES) { TelemetryBlock(metal(1f, 1f)) }.pickaxe()
     val DISPLAY_SCREEN = spaceBlock("display_screen", Tab.MACHINES) {
         DisplayBlock(Properties.of().strength(0.1f).sound(SoundType.GLASS).noOcclusion())
-    }
-    val SPIN_THRUSTER = spaceBlock("spin_thruster", Tab.MACHINES) {
-        SpinThrusterBlock(Properties.of().strength(0.1f).sound(SoundType.METAL).noOcclusion())
     }
     val NASA_WORKBENCH = spaceBlock("nasa_workbench", Tab.MACHINES) { WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(), compact = false) }.pickaxe()
     val MAGNETIC_CRAFTING_TABLE = spaceBlock("magnetic_crafting_table", Tab.MACHINES) { MagneticCraftingBlock(metal(0.6f, 0.6f)) }.pickaxe()

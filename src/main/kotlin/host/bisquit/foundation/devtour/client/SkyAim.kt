@@ -11,7 +11,6 @@ import host.bisquit.foundation.sky.client.SpaceSkyRenderer
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.station.client.PlanetStationSky
-import host.bisquit.foundation.world.zerog.client.ZeroGClient
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes
 import net.minecraft.world.phys.Vec3
@@ -35,7 +34,6 @@ internal object SkyAim {
     private fun direction(level: ClientLevel, camera: Vec3, target: String, dayTime: Long = level.dayTime): Vector3f {
         val profile = profile(level)
         val pose = PoseStack()
-        if (StationOrbit.forDimension(level.dimension()) != null) ZeroGClient.rotateSky(pose, 0f)
         val point = if (target == "sun" || target == "moon") {
             val angle = profile?.let { SkyState(level, it, 0f, camera, dayTime).angle } ?: level.getTimeOfDay(0f)
             pose.mulPose(Axis.YP.rotationDegrees(-90f))

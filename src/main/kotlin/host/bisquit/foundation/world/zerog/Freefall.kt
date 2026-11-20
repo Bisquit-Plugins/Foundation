@@ -83,18 +83,15 @@ class Freefall {
     fun freefall(controls: Controls, reach: () -> Boolean) =
         !standing && jumpTicks == 0 && !(groundLast && controls.jump) && !reach()
 
-    /**
-     * Turns vanilla's [motion] into weightless motion. [push] is the kick spin gave a player it carried into a wall and
-     * [pull] the station's artificial gravity, both zero off a spinning station.
-     */
-    fun after(motion: Vec3, controls: Controls, body: Body, freefall: Boolean, push: Vec3 = Vec3.ZERO, pull: Vec3 = Vec3.ZERO): Step {
+    /** Turns vanilla's [motion] into weightless motion. */
+    fun after(motion: Vec3, controls: Controls, body: Body, freefall: Boolean): Step {
         inFreefall = freefall
         val fallen = if (body.flying) motion else motion.subtract(0.0, body.gravity * 0.98, 0.0)
         val step = when {
             !freefall -> Step(surface(fallen, controls, body))
-            body.creative -> Step(hover(undrag(fallen).add(push)), fly = true)
-            else -> drift(undrag(fallen).add(push), controls, body)
-        }.let { it.copy(motion = it.motion.add(pull)) }
+            body.creative -> Step(hover(undrag(fallen)), fly = true)
+            else -> drift(undrag(fallen), controls, body)
+        }
         if (freefall) jumpTicks = 0 else land()
         if (landingTicks > 0) landingTicks--
         prevMotion = step.motion
@@ -189,9 +186,9 @@ fun floorUnder(box: AABB, block: (BlockPos) -> BlockState, shapeTop: (BlockPos, 
 
 /**
  * Whether anything but vacuum is within arm's reach of [box]: the box itself, stretched 0.2 along the sides selected
- * by [yaw]. On a station whose extent [station] is known, nothing outside it counts.
+ * by [yaw].
  */
-fun reachesSurface(box: AABB, yaw: Float, station: AABB?, block: (BlockPos) -> BlockState): Boolean {
+fun reachesSurface(box: AABB, yaw: Float, block: (BlockPos) -> BlockState): Boolean {
     val heading = (yaw % 360 + 360) % 360
     val reachZ = when {
         heading > 100f && heading < 260f -> -0.2
@@ -204,7 +201,6 @@ fun reachesSurface(box: AABB, yaw: Float, station: AABB?, block: (BlockPos) -> B
         else -> 0.0
     }
     val reach = box.expandTowards(reachX, 0.0, reachZ)
-    if (station != null && !station.intersects(reach)) return false
     return BlockPos.betweenClosedStream(reach).anyMatch { !isVacuum(block(it)) }
 }
 

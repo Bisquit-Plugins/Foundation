@@ -57,7 +57,7 @@ internal object TabOrder {
     private val pads = listOf("landing_pad", "advanced_landing_pad", "buggy_fueling_pad")
 
     /** Ids that go first or last in their kind, in this order; the rest stay in declaration order between them. */
-    private val leading = pads + listOf("blank_schematic")
+    private val leading = pads + listOf("blank_schematic", "module_base")
     private val trailing = listOf("license_t4", "license_t5", "license_t6", "schematic_box", "atomic_battery", "infinite_battery", "infinite_oxygen")
 
     /** Order inside a kind where declaration order is wrong: chests by dungeon tier, then [leading] and [trailing]. */

@@ -1092,13 +1092,6 @@
     "file": "src/main/resources/data/foundation/recipe/tin_vacuum_glass.json"
   },
   {
-    "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/spin_thruster.json",
-    "kind": "shaped",
-    "result": "galacticraftcore:spin_thruster:0",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/spin_thruster.json"
-  },
-  {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/standard_wrench.json",
     "kind": "shaped",
     "result": "galacticraftcore:standard_wrench:0",

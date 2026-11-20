@@ -1,7 +1,7 @@
 {
   "removed_flags": 144,
-  "remaining_flags": 59,
-  "remaining_entries": 36,
+  "remaining_flags": 57,
+  "remaining_entries": 35,
   "removed": [
     {
       "manifest": "asteroids.json",
@@ -1132,15 +1132,6 @@
         "renderer"
       ],
       "reason": "Registration is still a plain block; original dish block entity, behavior and animated renderer are absent."
-    },
-    {
-      "manifest": "core_blocks.json",
-      "id": "spin_thruster",
-      "flags": [
-        "block_entity",
-        "behavior"
-      ],
-      "reason": "Only SpinThrusterBlock geometry/state exists in this checkout; no station-spin block entity/controller."
     },
     {
       "manifest": "gs_exo.json",

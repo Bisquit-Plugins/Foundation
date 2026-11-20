@@ -61,9 +61,6 @@ import host.bisquit.foundation.world.spawning.Meteor
 import host.bisquit.foundation.world.station.StationBook
 import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.travel.*
-import host.bisquit.foundation.world.zerog.StationSpin
-import host.bisquit.foundation.world.zerog.StationSpins
-import host.bisquit.foundation.world.zerog.SpinStructure
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -87,7 +84,6 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.saveddata.SavedData
-import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
@@ -493,10 +489,6 @@ object PersistenceGameTests {
             setOpenToAll(owner.id, true)
         }
         roundTrip(helper, book, StationBook.FACTORY)
-        val structure = SpinStructure(BlockPos(7, 73, 17), 7.5, 17.5, 731.0, BoundingBox(1, 70, 10, 15, 80, 30),
-            listOf(BlockPos(3, 73, 17), BlockPos(13, 73, 17)), listOf(BlockPos(7, 73, 11)))
-        val spins = StationSpins().apply { this[2] = StationSpin(structure, omega = 0.03, target = 0.05, accel = 0.001, firing = true) }
-        roundTrip(helper, spins, StationSpins.FACTORY)
         val weather = WeatherState().apply { WeatherKind.entries.forEach { this[it] = StormState(true, 731, 1371, 0.3f, 0.5f, 71) } }
         roundTrip(helper, weather, WeatherState.FACTORY)
         val pads = TelepadAddresses().apply {

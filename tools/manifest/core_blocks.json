@@ -631,13 +631,6 @@
       "todo": []
     },
     {
-      "id": "spin_thruster",
-      "source": "galacticraftcore:spin_thruster",
-      "meta": 0,
-      "class": "BlockSpinThruster",
-      "todo": []
-    },
-    {
       "id": "nasa_workbench",
       "source": "galacticraftcore:rocket_workbench",
       "meta": 0,
