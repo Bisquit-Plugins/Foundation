@@ -310,14 +310,14 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with foundation:rocket_assembler
+server item replace entity @s weapon.mainhand with foundation:advanced_rocket_assembler
 wait 2
 use 4 150 6 up
 wait 6
 use 4 151 6 north
 mouse 0 0
 wait 8
-shot rocket_assembler gui
+shot advanced_rocket_assembler gui
 close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
@@ -466,26 +466,26 @@ close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with foundation:nasa_workbench
+server item replace entity @s weapon.mainhand with foundation:rocket_assembler
 wait 2
 use 4 150 6 up
 wait 6
 use 4 151 6 north
 mouse 0 0
 wait 8
-shot nasa_workbench gui
+shot rocket_assembler gui
 close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air
 wait 3
-server item replace entity @s weapon.mainhand with foundation:compact_nasa_workbench
+server item replace entity @s weapon.mainhand with foundation:compact_rocket_assembler
 wait 2
 use 4 150 6 up
 wait 6
 use 4 151 6 north
 mouse 0 0
 wait 8
-shot compact_nasa_workbench gui
+shot compact_rocket_assembler gui
 close
 wait 2
 server fill 0 151 5 9 156 12 minecraft:air

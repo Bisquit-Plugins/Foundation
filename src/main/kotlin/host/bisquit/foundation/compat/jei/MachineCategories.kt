@@ -87,7 +87,7 @@ internal class MachineCategories(gui: IGuiHelper) {
             77 to 24, 100 to 24, 121 to 24, 142 to 24)
         SpaceCategory(
             holderType<AssemblyRecipe>("rocket_assembling"), jeiText("category.rocket_assembling"),
-            gui.region("rocket_assembly", 3, 15, 161, 141), gui.createDrawableItemLike(item("rocket_assembler")),
+            gui.region("rocket_assembly", 3, 15, 161, 141), gui.createDrawableItemLike(item("advanced_rocket_assembler")),
             layout = { builder, holder ->
                 positions.forEachIndexed { index, (x, y) ->
                     val input = builder.addInputSlot(x, y).setBackground(slot, -2, -2)

@@ -3,7 +3,7 @@ package host.bisquit.foundation.compat.jei
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.crafting.Fabricators
 import host.bisquit.foundation.crafting.CraftingFeature
-import host.bisquit.foundation.crafting.NasaWorkbenchRecipe
+import host.bisquit.foundation.crafting.RocketAssemblerRecipe
 import host.bisquit.foundation.crafting.WorkbenchMenu
 import host.bisquit.foundation.crafting.Workbenches
 import host.bisquit.foundation.crafting.client.CircuitFabricatorScreen
@@ -117,13 +117,13 @@ class FoundationJeiPlugin : IModPlugin {
         catalysts(machines.compressing.recipeType, "compressor", "electric_compressor", "advanced_compressor")
         catalysts(machines.fabricating.recipeType, "circuit_fabricator", "advanced_circuit_fabricator")
         catalysts(machines.assembling.recipeType, "assembly_machine")
-        catalysts(machines.rocketAssembling.recipeType, "rocket_assembler")
+        catalysts(machines.rocketAssembling.recipeType, "advanced_rocket_assembler")
         catalysts(machines.recycling.recipeType, "universal_recycler")
         catalysts(machines.generatorFuel.recipeType, "fuel_generator", "gas_generator")
         catalysts(machines.extracting.recipeType, "liquid_extractor")
         catalysts(machines.separating.recipeType, "liquid_separator")
         catalysts(machines.combining.recipeType, "liquid_separator")
-        workbenches.forEach { catalysts(it.category.recipeType, "nasa_workbench", "compact_nasa_workbench") }
+        workbenches.forEach { catalysts(it.category.recipeType, "rocket_assembler", "compact_rocket_assembler") }
         catalysts(oxygen.compressing.recipeType, "oxygen_compressor")
         catalysts(oxygen.decompressing.recipeType, "oxygen_decompressor")
         registration.addRecipeCatalyst(Items.CRAFTING_TABLE, oxygen.refill.recipeType)
@@ -219,11 +219,11 @@ private class DirectMachineTransfer<R : Any>(
     override fun getInventorySlots(menu: MachineMenu<*>, recipe: R) = menu.slots.takeLast(36)
 }
 
-private class WorkbenchTransfer(private val category: WorkbenchCategory) : IRecipeTransferInfo<WorkbenchMenu, RecipeHolder<NasaWorkbenchRecipe>> {
+private class WorkbenchTransfer(private val category: WorkbenchCategory) : IRecipeTransferInfo<WorkbenchMenu, RecipeHolder<RocketAssemblerRecipe>> {
     override fun getContainerClass() = WorkbenchMenu::class.java
     override fun getMenuType() = Optional.of(CraftingFeature.workbenchMenu.get())
     override fun getRecipeType() = category.category.recipeType
-    override fun canHandle(menu: WorkbenchMenu, recipe: RecipeHolder<NasaWorkbenchRecipe>) = menu.page.id == recipe.value.page
-    override fun getRecipeSlots(menu: WorkbenchMenu, recipe: RecipeHolder<NasaWorkbenchRecipe>) = menu.slots.subList(1, 1 + menu.page.slots.size)
-    override fun getInventorySlots(menu: WorkbenchMenu, recipe: RecipeHolder<NasaWorkbenchRecipe>) = menu.slots.takeLast(36)
+    override fun canHandle(menu: WorkbenchMenu, recipe: RecipeHolder<RocketAssemblerRecipe>) = menu.page.id == recipe.value.page
+    override fun getRecipeSlots(menu: WorkbenchMenu, recipe: RecipeHolder<RocketAssemblerRecipe>) = menu.slots.subList(1, 1 + menu.page.slots.size)
+    override fun getInventorySlots(menu: WorkbenchMenu, recipe: RecipeHolder<RocketAssemblerRecipe>) = menu.slots.takeLast(36)
 }

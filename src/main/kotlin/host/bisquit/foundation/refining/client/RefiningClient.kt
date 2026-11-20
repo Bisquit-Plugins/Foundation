@@ -1,5 +1,6 @@
 package host.bisquit.foundation.refining.client
 
+import host.bisquit.foundation.oxygen.client.BubbleRenderer
 import host.bisquit.foundation.refining.RefiningMachines
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
@@ -16,7 +17,9 @@ object RefiningClient {
             event.register(RefiningMachines.TERRAFORMER_MENU.get(), ::TerraformerScreen)
         }
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
-            event.registerBlockEntityRenderer(RefiningMachines.TERRAFORMER.get()) { TerraformerBubbleRenderer() }
+            event.registerBlockEntityRenderer(RefiningMachines.TERRAFORMER.get()) {
+                BubbleRenderer(0x6EFF8C) { if (it.bubbleVisible) it.radius else 0f }
+            }
         }
     }
 }

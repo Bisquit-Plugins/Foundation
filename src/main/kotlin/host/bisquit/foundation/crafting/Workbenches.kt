@@ -25,9 +25,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import kotlin.math.abs
 
 object Workbenches : MachineFamily() {
-    val RECIPES = recipeType<NasaWorkbenchRecipe>("nasa_workbench")
-    val SERIALIZER = recipeSerializer("nasa_workbench", NasaWorkbenchRecipe.CODEC, NasaWorkbenchRecipe.STREAM_CODEC)
-    val BLOCK_ENTITY = blockEntity("nasa_workbench", ::WorkbenchBlockEntity, "nasa_workbench", "compact_nasa_workbench")
+    val RECIPES = recipeType<RocketAssemblerRecipe>("rocket_assembler")
+    val SERIALIZER = recipeSerializer("rocket_assembler", RocketAssemblerRecipe.CODEC, RocketAssemblerRecipe.STREAM_CODEC)
+    val BLOCK_ENTITY = blockEntity("rocket_assembler", ::WorkbenchBlockEntity, "rocket_assembler", "compact_rocket_assembler")
 
     fun menuFor(id: Int, inventory: Inventory, pos: BlockPos, page: SchematicPage): WorkbenchMenu? =
         if (UnlockedSchematics.of(inventory.player).canOpen(page)) WorkbenchMenu(id, inventory, pos, page) else null
@@ -59,7 +59,7 @@ object Workbenches : MachineFamily() {
     }
 
     internal fun isPart(state: BlockState) = state.hasProperty(MultiblockPartBlock.TYPE) &&
-        state.getValue(MultiblockPartBlock.TYPE) == MultiblockType.NASA_WORKBENCH
+        state.getValue(MultiblockPartBlock.TYPE) == MultiblockType.ROCKET_ASSEMBLER
 }
 
 class WorkbenchBlock(properties: Properties, val compact: Boolean) : MachineBlock(properties, Workbenches.BLOCK_ENTITY) {
@@ -99,14 +99,14 @@ class WorkbenchBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
             level.destroyBlock(worldPosition, true)
             return
         }
-        PowerMultiblock.place(level, worldPosition, positions.map { PowerPart(it, MultiblockType.NASA_WORKBENCH) })
+        PowerMultiblock.place(level, worldPosition, positions.map { PowerPart(it, MultiblockType.ROCKET_ASSEMBLER) })
         assembled = true
     }
 
     internal fun removeParts() {
         val level = level ?: return
         if (!assembled || compact) return
-        PowerMultiblock.clear(level, worldPosition, Workbenches.offsets.map { PowerPart(worldPosition.offset(it), MultiblockType.NASA_WORKBENCH) })
+        PowerMultiblock.clear(level, worldPosition, Workbenches.offsets.map { PowerPart(worldPosition.offset(it), MultiblockType.ROCKET_ASSEMBLER) })
     }
 
     private var validated = false

@@ -29,7 +29,7 @@
   "block.foundation.hydraulic_platform": "Platforma hydrauliczna",
   "block.foundation.landing_pad": "Platforma startowa",
   "block.foundation.magnetic_crafting_table": "Magnetyczny stół rzemieślniczy",
-  "block.foundation.nasa_workbench": "Stół warsztatowy NASA",
+  "block.foundation.rocket_assembler": "Montażownica rakiet",
   "block.foundation.oxygen_collector": "Zbieracz tlenu",
   "block.foundation.oxygen_compressor": "Kompresor tlenu",
   "block.foundation.oxygen_decompressor": "Dekompresor tlenu",
@@ -45,5 +45,7 @@
   "block.foundation.switchable_aluminum_wire": "Przełączalny kabel aluminiowy",
   "block.foundation.switchable_heavy_aluminum_wire": "Przełączalny gruby kabel aluminiowy",
   "block.foundation.telemetry_unit": "Urządzenie telemetryczne",
-  "block.foundation.tier_1_treasure_chest": "Skrzynia skarbów"
+  "block.foundation.tier_1_treasure_chest": "Skrzynia skarbów",
+  "block.foundation.compact_rocket_assembler": "Kompaktowa montażownica rakiet",
+  "block.foundation.advanced_rocket_assembler": "Zaawansowana montażownica rakiet"
 }

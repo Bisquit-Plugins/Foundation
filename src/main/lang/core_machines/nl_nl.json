@@ -21,7 +21,7 @@
   "block.foundation.fuel_loader": "Brandstof Lader",
   "block.foundation.heavy_aluminum_wire": "Zware Aluminium Draad",
   "block.foundation.landing_pad": "Raket Lanceerplatform",
-  "block.foundation.nasa_workbench": "NASA werkbank",
+  "block.foundation.rocket_assembler": "Raketbouwer",
   "block.foundation.oxygen_collector": "Zuurstof verzamelaar",
   "block.foundation.oxygen_compressor": "Zuurstof Compressor",
   "block.foundation.oxygen_decompressor": "Zuurstof Decompressor",
@@ -35,5 +35,7 @@
   "block.foundation.sealable_fluid_pipe": "Afsluitbare zuurstof pipe",
   "block.foundation.sealable_heavy_aluminum_wire": "Afsluitbare Zware Aluminium Draad",
   "block.foundation.telemetry_unit": "telemetrie Eenheid",
-  "block.foundation.tier_1_treasure_chest": "Schatkist"
+  "block.foundation.tier_1_treasure_chest": "Schatkist",
+  "block.foundation.compact_rocket_assembler": "Compacte raketbouwer",
+  "block.foundation.advanced_rocket_assembler": "Geavanceerde raketbouwer"
 }

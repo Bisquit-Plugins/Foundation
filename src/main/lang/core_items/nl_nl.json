@@ -8,7 +8,7 @@
   "item.foundation.blue_parachute": "Blauwe Parachute",
   "item.foundation.brown_parachute": "Bruine Parachute",
   "item.foundation.buggy": "Buggy",
-  "item.foundation.buggy_schematic": "NASA werkbank schema",
+  "item.foundation.buggy_schematic": "Raketbouwer schema",
   "item.foundation.buggy_seat": "Buggy Seat",
   "item.foundation.buggy_storage": "Buggy Storage Box",
   "item.foundation.buggy_wheel": "Buggy Wheel",
@@ -85,7 +85,7 @@
   "item.foundation.tier_1_dungeon_key": "Level 1 Kerker sleutel",
   "item.foundation.tier_1_rocket": "Ruimteschip",
   "item.foundation.tier_1_rocket_engine": "Tier 1 Rocket Motor",
-  "item.foundation.tier_2_rocket_schematic": "NASA werkbank schema",
+  "item.foundation.tier_2_rocket_schematic": "Raketbouwer schema",
   "item.foundation.tin_canister": "Tin bus",
   "item.foundation.tin_ingot": "Tinnen Staaf",
   "item.foundation.yellow_parachute": "Gele Parachute"

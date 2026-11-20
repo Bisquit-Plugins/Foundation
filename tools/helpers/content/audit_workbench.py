@@ -52,7 +52,7 @@ def extract(text, source, page=None, k=0, i=0):
                             'addRocketBenchT2Recipe': 'tier_2_rocket_gc', 'adCargoRocketRecipe': 'cargo_rocket',
                             'addT3RocketRecipe': 'tier_3_rocket_gc', 'addAstroMinerRecipe': 'astro_miner'}.get(match[3].split('.')[1])
             if name:
-                entries.append({'source': source, 'page': name, 'expected': {'type': 'foundation:nasa_workbench',
+                entries.append({'source': source, 'page': name, 'expected': {'type': 'foundation:rocket_assembler',
                                 'page': 'foundation:' + name, 'ingredients': dict(maps[args[1]]), 'result': result}})
     return entries
 
@@ -72,7 +72,7 @@ def compare():
             expected += extract(text, str(path.relative_to(legacy.REFERENCE)), page,
                                 k=variant if cls != 'Tier2' else 0, i=variant)
     expected = list({json.dumps(entry['expected'], sort_keys=True): entry for entry in expected}.values())
-    actual = {str(p.relative_to(ROOT)): json.loads(p.read_text()) for p in (ROOT / 'src/main/resources/data/foundation/recipe/nasa_workbench').rglob('*.json')}
+    actual = {str(p.relative_to(ROOT)): json.loads(p.read_text()) for p in (ROOT / 'src/main/resources/data/foundation/recipe/rocket_assembler').rglob('*.json')}
     different = []
     for entry in expected:
         candidates = [(name, data) for name, data in actual.items() if data['page'] == entry['expected']['page'] and data['result'] == entry['expected']['result']]

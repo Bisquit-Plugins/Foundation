@@ -21,7 +21,7 @@
   "block.foundation.fuel_loader": "Tanwydd Loader",
   "block.foundation.heavy_aluminum_wire": "Wire Alwminiwm trwm",
   "block.foundation.landing_pad": "Roced Pad Lansio",
-  "block.foundation.nasa_workbench": "Rocket Assembler",
+  "block.foundation.rocket_assembler": "Rocket Assembler",
   "block.foundation.oxygen_collector": "Ocsigen Casglwr",
   "block.foundation.oxygen_compressor": "Ocsigen Cywasgydd",
   "block.foundation.oxygen_decompressor": "Ocsigen Decompressor",
@@ -35,5 +35,7 @@
   "block.foundation.sealable_fluid_pipe": "gellir eu selio Pipe Ocsigen",
   "block.foundation.sealable_heavy_aluminum_wire": "gellir eu selio trwm Alwminiwm Wire",
   "block.foundation.telemetry_unit": "Telemetry Unit ##NEEDS TRANSLATE##",
-  "block.foundation.tier_1_treasure_chest": "Treasure Chest"
+  "block.foundation.tier_1_treasure_chest": "Treasure Chest",
+  "block.foundation.compact_rocket_assembler": "Compact Rocket Assembler",
+  "block.foundation.advanced_rocket_assembler": "Advanced Rocket Assembler"
 }

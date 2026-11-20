@@ -39,7 +39,7 @@ object CraftingGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun unopenedSchematicMenuCannotUnlock(helper: GameTestHelper) {
-        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("compact_nasa_workbench")))
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("compact_rocket_assembler")))
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val pos = helper.absolutePos(POS)
         player.setPos(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5)
@@ -134,8 +134,8 @@ object CraftingGameTests {
         val workbench = manager.getAllRecipesFor(Workbenches.RECIPES.get()).map { it.id().path }.toSet()
         helper.assertTrue(circuits == CraftingRecipeIds.CIRCUIT_FABRICATING.toSet(),
             "Missing or unexpected circuit recipes: ${CraftingRecipeIds.CIRCUIT_FABRICATING.toSet() - circuits}")
-        helper.assertTrue(workbench == CraftingRecipeIds.NASA_WORKBENCH.toSet(),
-            "Missing or unexpected workbench recipes: ${CraftingRecipeIds.NASA_WORKBENCH.toSet() - workbench}")
+        helper.assertTrue(workbench == CraftingRecipeIds.ROCKET_ASSEMBLER.toSet(),
+            "Missing or unexpected workbench recipes: ${CraftingRecipeIds.ROCKET_ASSEMBLER.toSet() - workbench}")
         helper.assertTrue(circuits.size == 6 && workbench.size == 31, "All six circuit and 31 workbench recipes must load")
         manager.getAllRecipesFor(Workbenches.RECIPES.get()).forEach { holder ->
             val recipe = holder.value()
@@ -154,7 +154,7 @@ object CraftingGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun tierOneRocketCargoAndConsumption(helper: GameTestHelper) {
-        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("compact_nasa_workbench")))
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("compact_rocket_assembler")))
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val pos = helper.absolutePos(POS)
         player.setPos(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5)
@@ -179,7 +179,7 @@ object CraftingGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun schematicUnlockGatesTierTwo(helper: GameTestHelper) {
-        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("compact_nasa_workbench")))
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("compact_rocket_assembler")))
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val pos = helper.absolutePos(POS)
         player.setPos(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5)
@@ -238,7 +238,7 @@ object CraftingGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun workbenchPartsFollowMainBlock(helper: GameTestHelper) {
-        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("nasa_workbench")))
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("rocket_assembler")))
         val machine = helper.getBlockEntity<WorkbenchBlockEntity>(POS)
         machine.createParts()
         helper.assertTrue(Workbenches.offsets.all { Workbenches.isPart(helper.level.getBlockState(helper.absolutePos(POS.offset(it)))) },

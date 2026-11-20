@@ -88,7 +88,7 @@
   "config.foundation.items.storageOxygenTankTierEPP": "storage Oxygen Tank Tier EPP",
   "config.foundation.items.storageOxygenTankTierEPP.tooltip": "Amount storage for Oxygen Tank Tier EPP",
   "config.foundation.machines.rocketAssemblyTimeFactor": "Rocket assembly time factor",
-  "config.foundation.machines.rocketAssemblyTimeFactor.tooltip": "Rocket Assembly craft speed factor",
+  "config.foundation.machines.rocketAssemblyTimeFactor.tooltip": "Advanced Rocket Assembler craft speed factor",
   "config.foundation.map.enableImgOnGalaxyMap": "enable Img On Galaxy Map",
   "config.foundation.map.enableImgOnGalaxyMap.tooltip": "Enable/Disable background image on Galaxy Map. (If false, returned black color and grid)",
   "config.foundation.miner.maximumAstroMiners": "Maximum number of Astro Miners per player",

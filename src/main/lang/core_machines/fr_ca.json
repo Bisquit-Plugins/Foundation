@@ -21,7 +21,7 @@
   "block.foundation.fuel_loader": "Fuel Loader ##NEEDS TRANSLATE##",
   "block.foundation.heavy_aluminum_wire": "Heavy Aluminum Wire ##NEEDS TRANSLATE##",
   "block.foundation.landing_pad": "Rampe de lancement de fusée",
-  "block.foundation.nasa_workbench": "Table de travail de rocket",
+  "block.foundation.rocket_assembler": "Assembleur de fusée",
   "block.foundation.oxygen_collector": "Collecteur d'oxygène",
   "block.foundation.oxygen_compressor": "Oxygen Compressor ##NEEDS TRANSLATE##",
   "block.foundation.oxygen_decompressor": "Oxygen Decompressor ##NEEDS TRANSLATE##",
@@ -35,5 +35,6 @@
   "block.foundation.sealable_fluid_pipe": "Sealable Oxygen Pipe",
   "block.foundation.sealable_heavy_aluminum_wire": "Sealable Heavy Aluminum Wire ##NEEDS TRANSLATE##",
   "block.foundation.telemetry_unit": "Telemetry Unit ##NEEDS TRANSLATE##",
-  "block.foundation.tier_1_treasure_chest": "Coffre au trésor"
+  "block.foundation.tier_1_treasure_chest": "Coffre au trésor",
+  "block.foundation.compact_rocket_assembler": "Assembleur de fusée compact"
 }

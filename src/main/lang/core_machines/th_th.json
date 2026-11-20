@@ -28,7 +28,7 @@
   "block.foundation.hydraulic_platform": "แพลตฟอร์มไฮดรอลิค",
   "block.foundation.landing_pad": "ฐานปล่อยจรวด",
   "block.foundation.magnetic_crafting_table": "โต๊ะงานช่างแบบแม่เหล็ก",
-  "block.foundation.nasa_workbench": "โต๊ะทำงานนาซ่า",
+  "block.foundation.rocket_assembler": "เครื่องประกอบจรวด",
   "block.foundation.oxygen_collector": "เครื่องกักเก็บออกซิเจน",
   "block.foundation.oxygen_compressor": "เครื่องบีบอัดออกซิเจน",
   "block.foundation.oxygen_decompressor": "เครื่องลดความดันออกซิเจน",
@@ -44,5 +44,7 @@
   "block.foundation.switchable_aluminum_wire": "สายไฟอลูมิเนียมแบบสวิตซ์",
   "block.foundation.switchable_heavy_aluminum_wire": "สายไฟอลูมิเนียมแรงสูงแบบสวิตซ์",
   "block.foundation.telemetry_unit": "เทเลเมตรี",
-  "block.foundation.tier_1_treasure_chest": "กล่องสมบัติ"
+  "block.foundation.tier_1_treasure_chest": "กล่องสมบัติ",
+  "block.foundation.compact_rocket_assembler": "เครื่องประกอบจรวดขนาดกะทัดรัด",
+  "block.foundation.advanced_rocket_assembler": "เครื่องประกอบจรวดขั้นสูง"
 }

@@ -582,7 +582,7 @@
       "todo": []
     },
     {
-      "id": "compact_nasa_workbench",
+      "id": "compact_rocket_assembler",
       "source": "galacticraftcore:compact_workbench",
       "meta": 0,
       "class": "BlockCompactNasaWorkbench",
@@ -631,7 +631,7 @@
       "todo": []
     },
     {
-      "id": "nasa_workbench",
+      "id": "rocket_assembler",
       "source": "galacticraftcore:rocket_workbench",
       "meta": 0,
       "class": "BlockNasaWorkbench",

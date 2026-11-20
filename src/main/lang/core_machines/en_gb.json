@@ -26,7 +26,7 @@
   "block.foundation.heavy_aluminum_wire": "Heavy Aluminium Wire",
   "block.foundation.landing_pad": "Rocket Launch Pad",
   "block.foundation.magnetic_crafting_table": "Magnetic Crafting Table",
-  "block.foundation.nasa_workbench": "Rocket Assembler",
+  "block.foundation.rocket_assembler": "Rocket Assembler",
   "block.foundation.oxygen_collector": "Oxygen Collector",
   "block.foundation.oxygen_compressor": "Oxygen Compressor",
   "block.foundation.oxygen_decompressor": "Oxygen Decompressor",
@@ -42,5 +42,7 @@
   "block.foundation.switchable_aluminum_wire": "Switchable Aluminium Wire",
   "block.foundation.switchable_heavy_aluminum_wire": "Switchable Heavy Aluminium Wire",
   "block.foundation.telemetry_unit": "Telemetry Unit",
-  "block.foundation.tier_1_treasure_chest": "Treasure Chest"
+  "block.foundation.tier_1_treasure_chest": "Treasure Chest",
+  "block.foundation.compact_rocket_assembler": "Compact Rocket Assembler",
+  "block.foundation.advanced_rocket_assembler": "Advanced Rocket Assembler"
 }

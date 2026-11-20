@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "result": {
+    "id": "foundation:compact_rocket_assembler",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "foundation:rocket_assembler"
+    }
+  ]
+}

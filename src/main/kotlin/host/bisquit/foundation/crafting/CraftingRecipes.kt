@@ -59,7 +59,7 @@ data class WorkbenchInput(val page: ResourceLocation, val stacks: List<ItemStack
 }
 
 /** Slot numbers are the workbench matrix numbers, starting at one. Unspecified slots must be empty. */
-class NasaWorkbenchRecipe(val page: ResourceLocation, val inputs: Map<Int, Ingredient>, result: ItemStack) :
+class RocketAssemblerRecipe(val page: ResourceLocation, val inputs: Map<Int, Ingredient>, result: ItemStack) :
     MachineRecipe<WorkbenchInput>(result) {
     init {
         require(inputs.isNotEmpty() && inputs.keys.all { it in 1..25 }) { "Invalid workbench slot numbers" }
@@ -78,25 +78,25 @@ class NasaWorkbenchRecipe(val page: ResourceLocation, val inputs: Map<Int, Ingre
             { entries -> entries.mapKeys { it.key.toInt() } },
             { entries: Map<Int, Ingredient> -> entries.mapKeys { it.key.toString() } },
         )
-        val CODEC: MapCodec<NasaWorkbenchRecipe> = RecordCodecBuilder.mapCodec { instance ->
+        val CODEC: MapCodec<RocketAssemblerRecipe> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
-                ResourceLocation.CODEC.fieldOf("page").forGetter(NasaWorkbenchRecipe::page),
-                INPUTS.fieldOf("ingredients").forGetter(NasaWorkbenchRecipe::inputs),
-                ItemStack.STRICT_CODEC.fieldOf("result").forGetter(NasaWorkbenchRecipe::result),
-            ).apply(instance, ::NasaWorkbenchRecipe)
+                ResourceLocation.CODEC.fieldOf("page").forGetter(RocketAssemblerRecipe::page),
+                INPUTS.fieldOf("ingredients").forGetter(RocketAssemblerRecipe::inputs),
+                ItemStack.STRICT_CODEC.fieldOf("result").forGetter(RocketAssemblerRecipe::result),
+            ).apply(instance, ::RocketAssemblerRecipe)
         }
-        val STREAM_CODEC = object : StreamCodec<RegistryFriendlyByteBuf, NasaWorkbenchRecipe> {
-            override fun decode(buffer: RegistryFriendlyByteBuf): NasaWorkbenchRecipe {
+        val STREAM_CODEC = object : StreamCodec<RegistryFriendlyByteBuf, RocketAssemblerRecipe> {
+            override fun decode(buffer: RegistryFriendlyByteBuf): RocketAssemblerRecipe {
                 val page = buffer.readResourceLocation()
                 val size = buffer.readVarInt()
                 require(size in 1..25)
                 val inputs = buildMap {
                     repeat(size) { put(buffer.readVarInt(), Ingredient.CONTENTS_STREAM_CODEC.decode(buffer)) }
                 }
-                return NasaWorkbenchRecipe(page, inputs, ItemStack.STREAM_CODEC.decode(buffer))
+                return RocketAssemblerRecipe(page, inputs, ItemStack.STREAM_CODEC.decode(buffer))
             }
 
-            override fun encode(buffer: RegistryFriendlyByteBuf, value: NasaWorkbenchRecipe) {
+            override fun encode(buffer: RegistryFriendlyByteBuf, value: RocketAssemblerRecipe) {
                 buffer.writeResourceLocation(value.page)
                 buffer.writeVarInt(value.inputs.size)
                 value.inputs.forEach { (slot, ingredient) ->

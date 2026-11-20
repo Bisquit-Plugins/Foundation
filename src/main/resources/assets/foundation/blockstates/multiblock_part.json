@@ -9,7 +9,7 @@
     "type=rocket_pad": {
       "model": "foundation:block/gc/landing_pad_model"
     },
-    "type=nasa_workbench": {
+    "type=rocket_assembler": {
       "model": "foundation:block/gc/block_multi_model"
     },
     "type=solar_panel": {

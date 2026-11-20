@@ -21,7 +21,7 @@
   "block.foundation.fuel_loader": "Üzemanyag-Töltő",
   "block.foundation.heavy_aluminum_wire": "Nehéz Alumíniumvezeték",
   "block.foundation.landing_pad": "Rakéta-Kilövőállás",
-  "block.foundation.nasa_workbench": "Rakéta-Barkácsasztal",
+  "block.foundation.rocket_assembler": "Rakéta-összeszerelő",
   "block.foundation.oxygen_collector": "Légkiválasztó",
   "block.foundation.oxygen_compressor": "Légsűrítő",
   "block.foundation.oxygen_decompressor": "Légritkító",
@@ -35,5 +35,7 @@
   "block.foundation.sealable_fluid_pipe": "Szivárgásmentes Légcső",
   "block.foundation.sealable_heavy_aluminum_wire": "zivárgásmentes Nehéz Alumíniumvezeték",
   "block.foundation.telemetry_unit": "Telemetry Unit ##NEEDS TRANSLATE##",
-  "block.foundation.tier_1_treasure_chest": "Kincsesláda"
+  "block.foundation.tier_1_treasure_chest": "Kincsesláda",
+  "block.foundation.compact_rocket_assembler": "Kompakt rakéta-összeszerelő",
+  "block.foundation.advanced_rocket_assembler": "Fejlett rakéta-összeszerelő"
 }

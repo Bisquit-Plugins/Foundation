@@ -8,7 +8,7 @@
   "item.foundation.blue_parachute": "Blauer Fallschirm",
   "item.foundation.brown_parachute": "Brauner Fallschirm",
   "item.foundation.buggy": "Mondrover",
-  "item.foundation.buggy_schematic": "Raketenwerkbank-Bauplan",
+  "item.foundation.buggy_schematic": "Raketenmontageanlage-Bauplan",
   "item.foundation.buggy_seat": "Mondrover-Sitz",
   "item.foundation.buggy_storage": "Mondrover-Lagerbox",
   "item.foundation.buggy_wheel": "Mondrover-Rad",
@@ -88,7 +88,7 @@
   "item.foundation.tier_1_dungeon_key": "Dungeonschlüssel (Stufe 1)",
   "item.foundation.tier_1_rocket": "Rakete (Stufe 1)",
   "item.foundation.tier_1_rocket_engine": "Raketentriebwerk (Stufe 1)",
-  "item.foundation.tier_2_rocket_schematic": "Raketenwerkbank-Bauplan",
+  "item.foundation.tier_2_rocket_schematic": "Raketenmontageanlage-Bauplan",
   "item.foundation.tin_canister": "Zinnkanister",
   "item.foundation.tin_ingot": "Zinnbarren",
   "item.foundation.yellow_parachute": "Gelber Fallschirm"

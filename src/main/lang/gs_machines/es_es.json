@@ -20,7 +20,7 @@
   "block.foundation.panel_controller": "Controlador de minipaneles solares",
   "block.foundation.planet_shield": "Escudo planetario",
   "block.foundation.radiation_stabiliser": "Generador de campo magnético",
-  "block.foundation.rocket_assembler": "Ensamblador de cohetes",
+  "block.foundation.advanced_rocket_assembler": "Ensamblador de cohetes avanzado",
   "block.foundation.single_solar_panel": "Minipanel solar",
   "block.foundation.solar_wind_panel": "Panel de viento solar",
   "block.foundation.universal_recycler": "Reciclador universal",

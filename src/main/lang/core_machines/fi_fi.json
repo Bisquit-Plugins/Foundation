@@ -21,7 +21,7 @@
   "block.foundation.fuel_loader": "Polttoaineen lastaaja",
   "block.foundation.heavy_aluminum_wire": "Heavy Aluminum Wire ##NEEDS TRANSLATE##",
   "block.foundation.landing_pad": "Laukaisualusta",
-  "block.foundation.nasa_workbench": "NASA -työpöytä",
+  "block.foundation.rocket_assembler": "Raketin kokoamislaite",
   "block.foundation.oxygen_collector": "Hapenkeräin",
   "block.foundation.oxygen_compressor": "Oxygen Compressor ##NEEDS TRANSLATE##",
   "block.foundation.oxygen_decompressor": "Oxygen Decompressor ##NEEDS TRANSLATE##",
@@ -35,5 +35,7 @@
   "block.foundation.sealable_fluid_pipe": "Sinetöitävä happiputki",
   "block.foundation.sealable_heavy_aluminum_wire": "Sealable Heavy Aluminum Wire ##NEEDS TRANSLATE##",
   "block.foundation.telemetry_unit": "Telemetry Unit ##NEEDS TRANSLATE##",
-  "block.foundation.tier_1_treasure_chest": "Aarrearkku"
+  "block.foundation.tier_1_treasure_chest": "Aarrearkku",
+  "block.foundation.compact_rocket_assembler": "Kompakti raketin kokoamislaite",
+  "block.foundation.advanced_rocket_assembler": "Edistynyt raketin kokoamislaite"
 }

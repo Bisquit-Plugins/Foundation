@@ -51,7 +51,7 @@ internal val guidePages = listOf(
     GuidePage("advanced_oxygen_storage_module", "blocks", text = "book.page.tile.oxygen_storage_module_1.name.text",
         item = "advanced_oxygen_storage_module", recipeType = "minecraft:crafting"),
     GuidePage("planet_shield", "blocks", text = "book.page.tile.planet_shield.name.text", item = "planet_shield", recipeType = "minecraft:crafting"),
-    GuidePage("rocket_assembler", "blocks", text = "book.page.tile.rocket_assembler.name.text", item = "rocket_assembler", recipeType = "minecraft:crafting"),
+    GuidePage("advanced_rocket_assembler", "blocks", text = "book.page.tile.advanced_rocket_assembler.name.text", item = "advanced_rocket_assembler", recipeType = "minecraft:crafting"),
     GuidePage("single_solar_panel", "blocks", text = "book.page.tile.single_solarpanel.name.text", item = "single_solar_panel",
         recipeType = "foundation:assembling"),
     GuidePage("solar_wind_panel", "blocks", text = "book.page.tile.solarwind_panel.name.text", item = "solar_wind_panel", recipeType = "minecraft:crafting"),

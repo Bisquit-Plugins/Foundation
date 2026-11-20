@@ -64,7 +64,7 @@
       "todo": []
     },
     {
-      "id": "rocket_assembler",
+      "id": "advanced_rocket_assembler",
       "source": "galaxyspace:rocket_assembler",
       "meta": 0,
       "class": "BlockRocketAssembler",

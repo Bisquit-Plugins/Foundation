@@ -23,7 +23,7 @@
   "block.foundation.fuel_loader": "Carregador de Combustível",
   "block.foundation.heavy_aluminum_wire": "Cabo de Alumínio Pesado",
   "block.foundation.landing_pad": "Base de Lançamento de Foguetes",
-  "block.foundation.nasa_workbench": "Bancada de Trabalho NASA",
+  "block.foundation.rocket_assembler": "Montador de foguetes",
   "block.foundation.oxygen_collector": "Coletor de Oxigênio",
   "block.foundation.oxygen_compressor": "Compressor de Oxigênio",
   "block.foundation.oxygen_decompressor": "Descompressor de Oxigênio",
@@ -37,5 +37,7 @@
   "block.foundation.sealable_fluid_pipe": "Cano de Oxigênio Selável",
   "block.foundation.sealable_heavy_aluminum_wire": "Cabo de Alumínio Pesado Selável",
   "block.foundation.telemetry_unit": "Unidade de Telemetria",
-  "block.foundation.tier_1_treasure_chest": "Baú de Tesouro"
+  "block.foundation.tier_1_treasure_chest": "Baú de Tesouro",
+  "block.foundation.compact_rocket_assembler": "Montador de foguetes compacto",
+  "block.foundation.advanced_rocket_assembler": "Montador de foguetes avançado"
 }

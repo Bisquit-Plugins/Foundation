@@ -7,7 +7,7 @@
       "translate": "advancement.foundation.galacticraft.rocket_workbench.description"
     },
     "icon": {
-      "id": "foundation:nasa_workbench"
+      "id": "foundation:rocket_assembler"
     },
     "frame": "task",
     "show_toast": true,
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "foundation:nasa_workbench"
+            "items": "foundation:rocket_assembler"
           }
         ]
       }

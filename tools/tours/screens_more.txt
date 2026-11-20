@@ -12,7 +12,7 @@ server execute in foundation:moon run tp @s 4.5 151 3.5 0 30
 settle
 chat clear
 schematics
-server item replace entity @s weapon.mainhand with foundation:nasa_workbench
+server item replace entity @s weapon.mainhand with foundation:rocket_assembler
 wait 2
 use 4 150 6 up
 wait 6

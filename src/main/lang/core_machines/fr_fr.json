@@ -21,7 +21,7 @@
   "block.foundation.fuel_loader": "Chargeur de carburant",
   "block.foundation.heavy_aluminum_wire": "Câble en aluminium lourd",
   "block.foundation.landing_pad": "Rampe de lancement de fusée",
-  "block.foundation.nasa_workbench": "Table de travail de rocket",
+  "block.foundation.rocket_assembler": "Assembleur de fusée",
   "block.foundation.oxygen_collector": "Collecteur d'oxygène",
   "block.foundation.oxygen_compressor": "Compresseur d'oxygène",
   "block.foundation.oxygen_decompressor": "Décompresseur d'oxygène",
@@ -35,5 +35,6 @@
   "block.foundation.sealable_fluid_pipe": "Tuyau d'oxygène hermétique",
   "block.foundation.sealable_heavy_aluminum_wire": "Câble hermétique en aluminium lourd",
   "block.foundation.telemetry_unit": "Unité de télémétrie",
-  "block.foundation.tier_1_treasure_chest": "Coffre au trésor"
+  "block.foundation.tier_1_treasure_chest": "Coffre au trésor",
+  "block.foundation.compact_rocket_assembler": "Assembleur de fusée compact"
 }

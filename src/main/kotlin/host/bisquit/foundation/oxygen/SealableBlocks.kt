@@ -30,7 +30,7 @@ object SealableBlocks {
     val TAG: TagKey<Block> = TagKey.create(Registries.BLOCK, Foundation.id("sealable"))
     private val complete = setOf(
         "sealable_aluminum_wire", "sealable_heavy_aluminum_wire", "sealable_fluid_pipe", "basic_solar_panel", "advanced_solar_panel",
-        "compact_nasa_workbench", "communications_dish", "display_screen", "nasa_workbench", "air_lock_seal", "terraformer",
+        "compact_rocket_assembler", "communications_dish", "display_screen", "rocket_assembler", "air_lock_seal", "terraformer",
         "launch_controller", "geothermal_generator", "solar_array_controller", "laser_turret",
     )
     private val horizontalFaces = setOf("vacuum_glass", "clear_vacuum_glass", "strong_vacuum_glass", "tin_vacuum_glass", "tin_clear_vacuum_glass",

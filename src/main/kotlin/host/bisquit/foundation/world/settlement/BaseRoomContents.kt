@@ -135,7 +135,7 @@ internal fun BaseRoom.contentState(x: Int, y: Int, z: Int, maxX: Int, maxZ: Int,
             if (y == 1) {
                 val closerz = (if (maxZ <= 5) 2 else 3)
                 if ((z == maxZ - 2 && x == maxX / 2 + 1 || (z == closerz && (x == 2 || x == maxX - 1)) && maxX > 5) && maxZ > 3) {
-                    state = state("nasa_workbench")
+                    state = state("rocket_assembler")
                 } else {
                     state = state("steel_decoration_block")
                 }

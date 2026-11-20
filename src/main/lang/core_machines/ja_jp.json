@@ -28,7 +28,7 @@
   "block.foundation.hydraulic_platform": "プラットフォーム",
   "block.foundation.landing_pad": "発射台",
   "block.foundation.magnetic_crafting_table": "磁気作業台",
-  "block.foundation.nasa_workbench": "NASA作業台",
+  "block.foundation.rocket_assembler": "ロケット組み立て機",
   "block.foundation.oxygen_collector": "酸素収集機",
   "block.foundation.oxygen_compressor": "酸素圧縮機",
   "block.foundation.oxygen_decompressor": "酸素減圧装置",
@@ -44,5 +44,6 @@
   "block.foundation.switchable_aluminum_wire": "切り替え可能なアルミワイヤー",
   "block.foundation.switchable_heavy_aluminum_wire": "切り替え可能な大型アルミワイヤー",
   "block.foundation.telemetry_unit": "遠隔測定装置",
-  "block.foundation.tier_1_treasure_chest": "宝箱"
+  "block.foundation.tier_1_treasure_chest": "宝箱",
+  "block.foundation.compact_rocket_assembler": "コンパクトロケット組み立て機"
 }

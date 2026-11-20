@@ -41,7 +41,7 @@ object GsMachineGameTests {
     fun processingUpgradeChangesRefreshTransferLimits(helper: GameTestHelper) {
         val machines = listOf(
             GsMachines.ASSEMBLY_MACHINE.get() to 2,
-            GsMachines.ROCKET_ASSEMBLER.get() to 3,
+            GsMachines.ADVANCED_ROCKET_ASSEMBLER.get() to 3,
             GsMachines.UNIVERSAL_RECYCLER.get() to 5,
             GsMachines.GAS_COLLECTOR.get() to 3,
             GsMachines.LIQUID_EXTRACTOR.get() to 3,
@@ -191,7 +191,7 @@ object GsMachineGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun rocketAssemblerUsesItsComponentGrid(helper: GameTestHelper) {
-        helper.setBlock(POS, GsMachines.ROCKET_ASSEMBLER.get())
+        helper.setBlock(POS, GsMachines.ADVANCED_ROCKET_ASSEMBLER.get())
         val machine = helper.getBlockEntity<AssemblyBlockEntity>(POS)
         val recipe = helper.level.recipeManager.byKey(Foundation.id("rocket_assembling/tier_4_0")).orElseThrow().value() as AssemblyRecipe
         recipe.inputs.forEachIndexed { index, ingredient -> machine.inventory[9 + index] = ingredient.items.first().copy() }

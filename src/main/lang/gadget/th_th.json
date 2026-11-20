@@ -1,7 +1,7 @@
 {
   "entity.foundation.flag": "ธง",
   "entity.foundation.grapple": "ตะขอ",
-  "entity.foundation.hanging_schematic": "แผนผังโต๊ะทำงานนาซ่า",
+  "entity.foundation.hanging_schematic": "แผนผังเครื่องประกอบจรวด",
   "entity.foundation.meteor_chunk": "เศษอุกกาบาต",
   "entity.foundation.small_asteroid": "ดาวเคราะห์น้อยขนาดเล็ก",
   "message.foundation.flag_already_placed": "ธงได้วางตรงนี้อยู่แล้ว!",

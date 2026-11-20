@@ -21,7 +21,7 @@
   "block.foundation.fuel_loader": "Cargador de combustible",
   "block.foundation.heavy_aluminum_wire": "Cable de aluminio grande",
   "block.foundation.landing_pad": "Plataforma de lanzamiento",
-  "block.foundation.nasa_workbench": "Mesa de trabajo de la NASA",
+  "block.foundation.rocket_assembler": "Ensamblador de cohetes",
   "block.foundation.oxygen_collector": "Recolector de oxígeno",
   "block.foundation.oxygen_compressor": "Compresor de oxígeno",
   "block.foundation.oxygen_decompressor": "Descompresor de oxígeno",
@@ -35,5 +35,6 @@
   "block.foundation.sealable_fluid_pipe": "Tubo de oxígeno precintable",
   "block.foundation.sealable_heavy_aluminum_wire": "Cable de aluminio grande precintable",
   "block.foundation.telemetry_unit": "Unidad de telemetría",
-  "block.foundation.tier_1_treasure_chest": "Cofre del tesoro"
+  "block.foundation.tier_1_treasure_chest": "Cofre del tesoro",
+  "block.foundation.compact_rocket_assembler": "Ensamblador de cohetes compacto"
 }

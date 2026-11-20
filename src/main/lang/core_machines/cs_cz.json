@@ -21,7 +21,7 @@
   "block.foundation.fuel_loader": "Palivové čerpadlo",
   "block.foundation.heavy_aluminum_wire": "Zesílený hliníkový kabel",
   "block.foundation.landing_pad": "Startovací rampa",
-  "block.foundation.nasa_workbench": "Raketové konstrukční pracoviště",
+  "block.foundation.rocket_assembler": "Raketový montážní stroj",
   "block.foundation.oxygen_collector": "Kyslikový kolektor",
   "block.foundation.oxygen_compressor": "Kyslíkový kompresor",
   "block.foundation.oxygen_decompressor": "Kyslíkový dekompresor",
@@ -35,5 +35,7 @@
   "block.foundation.sealable_fluid_pipe": "Utěsněná kyslíková trubka",
   "block.foundation.sealable_heavy_aluminum_wire": "Utěsněný zesílený Al kabel",
   "block.foundation.telemetry_unit": "Jednotka telemetrie",
-  "block.foundation.tier_1_treasure_chest": "Pokladnice"
+  "block.foundation.tier_1_treasure_chest": "Pokladnice",
+  "block.foundation.compact_rocket_assembler": "Kompaktní raketový montážní stroj",
+  "block.foundation.advanced_rocket_assembler": "Pokročilý raketový montážní stroj"
 }

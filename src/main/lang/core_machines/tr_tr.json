@@ -21,7 +21,7 @@
   "block.foundation.fuel_loader": "Yakıt Yükleyicisi",
   "block.foundation.heavy_aluminum_wire": "Ağır Alüminyum Teli",
   "block.foundation.landing_pad": "Roket Fırlatma Pedi",
-  "block.foundation.nasa_workbench": "NASA Çalışma Masası",
+  "block.foundation.rocket_assembler": "Roket Montajcısı",
   "block.foundation.oxygen_collector": "Oksijen Toplayıcısı",
   "block.foundation.oxygen_compressor": "Oksijen Kompresör",
   "block.foundation.oxygen_decompressor": "Oksijen Açıcı",
@@ -35,5 +35,7 @@
   "block.foundation.sealable_fluid_pipe": "Mühürlenebilir Oksijen Borusu",
   "block.foundation.sealable_heavy_aluminum_wire": "Mühürlenebilir Ağır Alüminyum Teli",
   "block.foundation.telemetry_unit": "Telemetri Ünitesi",
-  "block.foundation.tier_1_treasure_chest": "Hazine Sandığı"
+  "block.foundation.tier_1_treasure_chest": "Hazine Sandığı",
+  "block.foundation.compact_rocket_assembler": "Kompakt Roket Montajcısı",
+  "block.foundation.advanced_rocket_assembler": "Gelişmiş Roket Montajcısı"
 }

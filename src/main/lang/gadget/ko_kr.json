@@ -1,7 +1,7 @@
 {
   "entity.foundation.flag": "우주 깃발",
   "entity.foundation.grapple": "쇠갈고리",
-  "entity.foundation.hanging_schematic": "KARI 작업대 설계도",
+  "entity.foundation.hanging_schematic": "로켓 조립기 설계도",
   "entity.foundation.meteor_chunk": "운석 덩어리",
   "entity.foundation.small_asteroid": "작은 소행성",
   "message.foundation.flag_already_placed": "깃발이 이미 꽂혀 있습니다!",

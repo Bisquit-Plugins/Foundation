@@ -1,0 +1,46 @@
+{
+  "type": "foundation:rocket_assembler",
+  "page": "foundation:rocket_fins",
+  "ingredients": {
+    "1": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    },
+    "2": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    },
+    "3": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    },
+    "4": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    },
+    "5": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    },
+    "6": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    },
+    "7": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    },
+    "8": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    },
+    "9": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    },
+    "10": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    },
+    "11": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    },
+    "12": {
+      "item": "foundation:heavy_duty_plate_tier_6"
+    }
+  },
+  "result": {
+    "id": "foundation:rocket_stabiliser_tier_6",
+    "count": 1
+  }
+}

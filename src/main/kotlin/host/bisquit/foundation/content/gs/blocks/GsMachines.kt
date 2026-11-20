@@ -65,7 +65,7 @@ object GsMachines : ContentModule("gs_machines") {
         PowerKind.MODERN_SOLAR) }.pickaxe().also { facingMachines += it }
     val UNIVERSAL_RECYCLER = block<FacingBlock>("universal_recycler", Tab.MACHINES) { MachineBlock(machine(),
         GsProcessing.RECYCLER) }.pickaxe().also { facingMachines += it }
-    val ROCKET_ASSEMBLER = block<FacingBlock>("rocket_assembler", Tab.MACHINES) { MachineBlock(machine(),
+    val ADVANCED_ROCKET_ASSEMBLER = block<FacingBlock>("advanced_rocket_assembler", Tab.MACHINES) { MachineBlock(machine(),
         GsProcessing.ROCKET) }.pickaxe().also { facingMachines += it }
     val LIQUID_EXTRACTOR = block<FacingBlock>("liquid_extractor", Tab.MACHINES) { MachineBlock(machine(),
         GsFluidMachines.EXTRACTOR) }.pickaxe().also { facingMachines += it }

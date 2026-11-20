@@ -1,7 +1,7 @@
 {
   "entity.foundation.flag": "Flagge",
   "entity.foundation.grapple": "Greifhaken",
-  "entity.foundation.hanging_schematic": "Raketenwerkbank-Bauplan",
+  "entity.foundation.hanging_schematic": "Raketenmontageanlage-Bauplan",
   "entity.foundation.meteor_chunk": "Meteorbrocken",
   "entity.foundation.small_asteroid": "Kleiner Asteroid",
   "message.foundation.flag_already_placed": "Hier ist bereits eine Flagge platziert!",

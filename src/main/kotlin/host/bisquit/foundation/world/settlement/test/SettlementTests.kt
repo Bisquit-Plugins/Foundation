@@ -193,7 +193,7 @@ object SettlementTests {
         data.details.putInt("Room", RoomType.ENGINEERING.ordinal)
         val room = BaseRoom(data)
         room.build(placement(helper, room))
-        helper.assertBlockPresent(settlementBlock("nasa_workbench"), 6, 3, 6)
+        helper.assertBlockPresent(settlementBlock("rocket_assembler"), 6, 3, 6)
         helper.assertBlockPresent(settlementBlock("multiblock_part"), 6, 4, 6)
         helper.assertTrue(helper.getEntities(GadgetFeature.hangingSchematic.get()).size == 2, "Engineering room lost its two schematics")
         helper.succeed()

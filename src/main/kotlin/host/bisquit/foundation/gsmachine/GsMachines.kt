@@ -50,7 +50,7 @@ internal fun MachineInventory.onSide(allowed: Set<Int>): IItemHandler = object :
 
 object GsProcessing : MachineFamily() {
     val ASSEMBLER = blockEntity("assembly_machine", { pos, state -> AssemblyBlockEntity(pos, state, false) })
-    val ROCKET = blockEntity("rocket_assembler", { pos, state -> AssemblyBlockEntity(pos, state, true) })
+    val ROCKET = blockEntity("advanced_rocket_assembler", { pos, state -> AssemblyBlockEntity(pos, state, true) })
     val RECYCLER = blockEntity("universal_recycler", ::RecyclerBlockEntity)
     val ASSEMBLER_MENU = menu<AssemblyBlockEntity>("assembly_machine") {
         slot(0, 77, 83)
@@ -59,7 +59,7 @@ object GsProcessing : MachineFamily() {
         slot(1, 138, 36)
         playerInventory(129)
     }
-    val ROCKET_MENU = menu<AssemblyBlockEntity>("rocket_assembler") {
+    val ROCKET_MENU = menu<AssemblyBlockEntity>("advanced_rocket_assembler") {
         slot(0, 183, 142)
         repeat(4) { slot(3 + it, 207, 11 + 21 * it) }
         slot(1, 174, 87)

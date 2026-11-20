@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "foundation:block/advanced_rocket_assembler_side",
+    "down": "foundation:block/advanced_rocket_assembler_bottom",
+    "up": "foundation:block/advanced_rocket_assembler_top",
+    "north": "foundation:block/advanced_rocket_assembler_side",
+    "east": "foundation:block/advanced_rocket_assembler_energy_input",
+    "south": "foundation:block/advanced_rocket_assembler_side",
+    "west": "foundation:block/advanced_rocket_assembler_side"
+  }
+}

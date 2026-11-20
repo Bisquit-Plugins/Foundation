@@ -86,7 +86,7 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
     val CARGO_UNLOADER = spaceBlock("cargo_unloader", Tab.MACHINES) { MachineBlock(rock(1f, 1f).sound(SoundType.METAL), LogisticsMachines.UNLOADER) }.pickaxe()
     val BASIC_SOLAR_PANEL = spaceBlock("basic_solar_panel", Tab.MACHINES) { PowerBlock(metal(1f, 1f).noOcclusion(), PowerKind.BASIC_SOLAR) }.pickaxe()
     val ADVANCED_SOLAR_PANEL = spaceBlock("advanced_solar_panel", Tab.MACHINES) { PowerBlock(metal(1f, 1f).noOcclusion(), PowerKind.ADVANCED_SOLAR) }.pickaxe()
-    val COMPACT_NASA_WORKBENCH = spaceBlock("compact_nasa_workbench", Tab.MACHINES) { WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(),
+    val COMPACT_ROCKET_ASSEMBLER = spaceBlock("compact_rocket_assembler", Tab.MACHINES) { WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(),
         compact = true) }.pickaxe()
 
     val PARACHEST = spaceBlock("parachest",
@@ -101,7 +101,7 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
     val DISPLAY_SCREEN = spaceBlock("display_screen", Tab.MACHINES) {
         DisplayBlock(Properties.of().strength(0.1f).sound(SoundType.GLASS).noOcclusion())
     }
-    val NASA_WORKBENCH = spaceBlock("nasa_workbench", Tab.MACHINES) { WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(), compact = false) }.pickaxe()
+    val ROCKET_ASSEMBLER = spaceBlock("rocket_assembler", Tab.MACHINES) { WorkbenchBlock(metal(2.5f, 2.5f).noOcclusion(), compact = false) }.pickaxe()
     val MAGNETIC_CRAFTING_TABLE = spaceBlock("magnetic_crafting_table", Tab.MACHINES) { MagneticCraftingBlock(metal(0.6f, 0.6f)) }.pickaxe()
     val FLUID_TANK = spaceBlock("fluid_tank", Tab.MACHINES) {
         FluidTankBlock(Properties.of().strength(3f, 4.8f).sound(SoundType.GLASS).noOcclusion())

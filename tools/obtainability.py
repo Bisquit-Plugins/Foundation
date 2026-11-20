@@ -384,8 +384,8 @@ class Audit:
     def recipes_graph(self):
         machines = {
             'circuit_fabricating': 'circuit_fabricator', 'assembling': 'assembly_machine',
-            'rocket_assembling': 'rocket_assembler', 'recycling': 'universal_recycler',
-            'nasa_workbench': 'nasa_workbench', 'liquid_extracting': 'liquid_extractor',
+            'rocket_assembling': 'advanced_rocket_assembler', 'recycling': 'universal_recycler',
+            'rocket_assembler': 'rocket_assembler', 'liquid_extracting': 'liquid_extractor',
             'liquid_separating': 'liquid_separator',
         }
         pages_text = (KOTLIN / 'crafting/LegacySchematicPages.kt').read_text()
@@ -431,7 +431,7 @@ class Audit:
                 needs.extend([ident('compressor'), 'minecraft:coal'])
             elif kind in machines:
                 needs.append(ident(machines[kind]))
-                if kind != 'nasa_workbench':
+                if kind != 'rocket_assembler':
                     needs.append('energy')
             elif kind in ('smelting', 'blasting'):
                 needs.extend(['minecraft:furnace', 'minecraft:coal'])
@@ -442,7 +442,7 @@ class Audit:
                 continue
             elif kind not in ('crafting_shaped', 'crafting_shapeless', 'quick_crafting', 'oxygen_refill'):
                 raise ValueError(f'Unsupported recipe type: {kind}')
-            if kind == 'nasa_workbench':
+            if kind == 'rocket_assembler':
                 needs.append('page:' + recipe['page'])
             if kind == 'liquid_extracting':
                 needs.append({'block:' + block for block in recipe['blocks']})

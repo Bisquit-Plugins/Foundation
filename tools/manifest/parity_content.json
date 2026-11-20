@@ -332,7 +332,7 @@
         "what": "Correct registration properties or legacy loot rule; see commit diff and source class BlockRefinery."
       },
       {
-        "id": "rocket_assembler",
+        "id": "advanced_rocket_assembler",
         "what": "Restore blast resistance of 1 from the legacy machine hardness setter."
       },
       {
@@ -815,7 +815,7 @@
     "comparison": {
       "crafting_and_smelting": 460,
       "machine_recipes": 114,
-      "nasa_workbench_layouts": 93,
+      "rocket_assembler_layouts": 93,
       "adventure_compressing": 8,
       "fluid_machine_recipes": 17
     },
@@ -2081,7 +2081,7 @@
         "matched": 114,
         "different": 0
       },
-      "nasa_workbench": {
+      "rocket_assembler": {
         "old": 93,
         "matched": 93,
         "different": 0

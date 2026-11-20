@@ -28,7 +28,7 @@
   "block.foundation.hydraulic_platform": "Hydraulische Plattform",
   "block.foundation.landing_pad": "Raketenstartrampe",
   "block.foundation.magnetic_crafting_table": "Magnetische Werkbank",
-  "block.foundation.nasa_workbench": "Raketenwerkbank",
+  "block.foundation.rocket_assembler": "Raketenmontageanlage",
   "block.foundation.oxygen_collector": "Sauerstoffsammler",
   "block.foundation.oxygen_compressor": "Sauerstoffkompressor",
   "block.foundation.oxygen_decompressor": "Sauerstoffdekompressor",
@@ -44,5 +44,7 @@
   "block.foundation.switchable_aluminum_wire": "Schaltbares Aluminiumkabel",
   "block.foundation.switchable_heavy_aluminum_wire": "Schaltbares Schweres Aluminiumkabel",
   "block.foundation.telemetry_unit": "Telemetrieempfänger",
-  "block.foundation.tier_1_treasure_chest": "Schatztruhe"
+  "block.foundation.tier_1_treasure_chest": "Schatztruhe",
+  "block.foundation.compact_rocket_assembler": "Kompakte Raketenmontageanlage",
+  "block.foundation.advanced_rocket_assembler": "Fortgeschrittene Raketenmontageanlage"
 }

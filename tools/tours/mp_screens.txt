@@ -16,7 +16,7 @@ chat clear
 gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:medium_oxygen_tank parachute=foundation:red_parachute frequency_module=foundation:frequency_module
 schematics
 select 8
-server item replace entity @s weapon.mainhand with foundation:nasa_workbench
+server item replace entity @s weapon.mainhand with foundation:rocket_assembler
 wait 2
 use 4 150 6 up
 wait 6
@@ -100,7 +100,7 @@ mouse 0 0
 shot telepad_after_rejoin gui
 close
 server tp @s 4.5 151 3.5 0 30
-server setblock 4 151 6 foundation:nasa_workbench
+server setblock 4 151 6 foundation:rocket_assembler
 wait 5
 use 4 151 6 north
 wait 10

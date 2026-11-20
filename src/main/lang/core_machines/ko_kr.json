@@ -29,7 +29,7 @@
   "block.foundation.hydraulic_platform": "유압 플랫폼",
   "block.foundation.landing_pad": "로켓 발사대",
   "block.foundation.magnetic_crafting_table": "자석 조합대",
-  "block.foundation.nasa_workbench": "KARI 작업대",
+  "block.foundation.rocket_assembler": "로켓 조립기",
   "block.foundation.oxygen_collector": "산소 수집기",
   "block.foundation.oxygen_compressor": "산소 압축기",
   "block.foundation.oxygen_decompressor": "산소 감압기",
@@ -45,5 +45,7 @@
   "block.foundation.switchable_aluminum_wire": "개폐식 알루미늄 전선",
   "block.foundation.switchable_heavy_aluminum_wire": "개폐식 중형 알루미늄 전선",
   "block.foundation.telemetry_unit": "원격측정 유닛",
-  "block.foundation.tier_1_treasure_chest": "보물상자"
+  "block.foundation.tier_1_treasure_chest": "보물상자",
+  "block.foundation.compact_rocket_assembler": "소형 로켓 조립기",
+  "block.foundation.advanced_rocket_assembler": "고급 로켓 조립기"
 }

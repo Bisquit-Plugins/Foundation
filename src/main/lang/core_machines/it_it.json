@@ -21,7 +21,7 @@
   "block.foundation.fuel_loader": "Caricatore di benzina",
   "block.foundation.heavy_aluminum_wire": "Cavo di alluminio rinforzato",
   "block.foundation.landing_pad": "Piattaforma di lancio del razzo",
-  "block.foundation.nasa_workbench": "Tavolo di lavoro della NASA",
+  "block.foundation.rocket_assembler": "Assemblatore di razzi",
   "block.foundation.oxygen_collector": "Assorbitore di ossigeno",
   "block.foundation.oxygen_compressor": "Compressore di ossigeno",
   "block.foundation.oxygen_decompressor": "Decompressore di ossigeno",
@@ -35,5 +35,7 @@
   "block.foundation.sealable_fluid_pipe": "Tubo di ossigeno sigillato",
   "block.foundation.sealable_heavy_aluminum_wire": "Cavo di alluminio rinforzato sigillato",
   "block.foundation.telemetry_unit": "Telemetry Unit",
-  "block.foundation.tier_1_treasure_chest": "Cassa del tesoro"
+  "block.foundation.tier_1_treasure_chest": "Cassa del tesoro",
+  "block.foundation.compact_rocket_assembler": "Assemblatore di razzi compatto",
+  "block.foundation.advanced_rocket_assembler": "Assemblatore di razzi avanzato"
 }

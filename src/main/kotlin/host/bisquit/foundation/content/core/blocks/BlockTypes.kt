@@ -155,7 +155,7 @@ enum class MultiblockType(val shape: VoxelShape) : StringRepresentable {
     SOLAR(Block.box(0.0, 3.2, 0.0, 16.0, 12.8, 16.0)),
     SS_BASE(Block.box(0.0, 0.0, 0.0, 16.0, 16.0, 16.0)),
     ROCKET_PAD(Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0)),
-    NASA_WORKBENCH(Block.box(0.0, 0.0, 0.0, 16.0, 16.0, 16.0)),
+    ROCKET_ASSEMBLER(Block.box(0.0, 0.0, 0.0, 16.0, 16.0, 16.0)),
     SOLAR_PANEL(Block.box(0.0, 3.2, 0.0, 16.0, 12.8, 16.0)),
     CRYO_CHAMBER(Block.box(0.0, 0.0, 0.0, 16.0, 16.0, 16.0)),
     BUGGY_PAD(Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0)),

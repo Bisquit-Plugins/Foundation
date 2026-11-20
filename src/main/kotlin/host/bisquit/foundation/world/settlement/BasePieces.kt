@@ -146,12 +146,12 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
 
     private fun multiblocks(p: Placement, maxX: Int, maxZ: Int) {
         if (roomType != RoomType.ENGINEERING && roomType != RoomType.CRYO) return
-        val workbench = settlementBlock("nasa_workbench")
+        val workbench = settlementBlock("rocket_assembler")
         val chamber = settlementBlock("cryogenic_chamber")
         val part = state("multiblock_part")
         for (x in 1 until maxX) for (y in 1 until sizeY) for (z in 0 until maxZ) {
             val type = when (contentState(x, y, z, maxX - 1, maxZ - 1, position(x, y, z)).block) {
-                workbench -> MultiblockType.NASA_WORKBENCH
+                workbench -> MultiblockType.ROCKET_ASSEMBLER
                 chamber -> MultiblockType.CRYO_CHAMBER
                 else -> continue
             }

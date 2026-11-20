@@ -326,7 +326,7 @@
     "kind": "shapeless",
     "result": "galacticraftcore:compact_workbench:0",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/compact_nasa_workbench.json"
+    "file": "src/main/resources/data/foundation/recipe/compact_rocket_assembler.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/concealed_redstone.json",
@@ -956,14 +956,14 @@
     "kind": "shaped",
     "result": "galacticraftcore:rocket_workbench:0",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench.json"
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/rocket_workbench_convert.json",
     "kind": "shapeless",
     "result": "galacticraftcore:rocket_workbench:0",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench_2.json"
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler_2.json"
   },
   {
     "source": "Galacticraft-Legacy/src/main/resources/assets/galacticraftcore/recipes/sealer.json",
@@ -2661,7 +2661,7 @@
     "kind": "shaped",
     "result": "galaxyspace:rocket_assembler:0",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/rocket_assembler.json"
+    "file": "src/main/resources/data/foundation/recipe/advanced_rocket_assembler.json"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:107 (CraftingRecipesOverworld.addBlockRecipes)",
@@ -4067,651 +4067,651 @@
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/tier_1_rocket/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/tier_1_rocket/000.json",
     "result": "foundation:tier_1_rocket"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_1_rocket_18_cargo",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_1_rocket_18_cargo",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_1_rocket_18_cargo",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_1_rocket_36_cargo",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_1_rocket_36_cargo",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_1_rocket_36_cargo",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/tier_1_rocket/007.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/tier_1_rocket/007.json",
     "result": "foundation:tier_1_cargo_rocket"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:buggy",
     "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:buggy_18_cargo",
     "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:buggy_18_cargo",
     "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:buggy_18_cargo",
     "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:buggy_36_cargo",
     "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:buggy_36_cargo",
     "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:buggy_36_cargo",
     "reason": "The buggy always has 54 slots; only its three-storage recipe remains"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/core/recipe/RecipeManagerGC.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/moon_buggy/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/moon_buggy/000.json",
     "result": "foundation:buggy"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/tier_2_rocket_gc/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/tier_2_rocket_gc/000.json",
     "result": "foundation:tier_2_rocket"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/tier_2_rocket_gc/007.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/tier_2_rocket_gc/007.json",
     "result": "foundation:tier_2_cargo_rocket"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:cargo_rocket_18_slots",
     "reason": "The cargo rocket was replaced by cargo-only twins of tiers 1 to 6"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:cargo_rocket_18_slots",
     "reason": "The cargo rocket was replaced by cargo-only twins of tiers 1 to 6"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:cargo_rocket_18_slots",
     "reason": "The cargo rocket was replaced by cargo-only twins of tiers 1 to 6"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:cargo_rocket_36_slots",
     "reason": "The cargo rocket was replaced by cargo-only twins of tiers 1 to 6"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:cargo_rocket_36_slots",
     "reason": "The cargo rocket was replaced by cargo-only twins of tiers 1 to 6"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:cargo_rocket_36_slots",
     "reason": "The cargo rocket was replaced by cargo-only twins of tiers 1 to 6"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/mars/recipe/RecipeManagerMars.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:cargo_rocket_54_slots",
     "reason": "The cargo rocket was replaced by cargo-only twins of tiers 1 to 6"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/tier_3_rocket_gc/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/tier_3_rocket_gc/000.json",
     "result": "foundation:tier_3_rocket"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_3_rocket_cargo_18",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_3_rocket_cargo_18",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_3_rocket_cargo_18",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_3_rocket_cargo_36",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_3_rocket_cargo_36",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_3_rocket_cargo_36",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/tier_3_rocket_gc/007.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/tier_3_rocket_gc/007.json",
     "result": "foundation:tier_3_cargo_rocket"
   },
   {
     "source": "Galacticraft-Legacy/src/main/java/micdoodle8/mods/galacticraft/planets/asteroids/recipe/RecipeManagerAsteroids.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/astro_miner/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/astro_miner/000.json",
     "result": "foundation:astro_miner"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBodyRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_body/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_body/000.json",
     "result": "foundation:rocket_body_tier_3"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBodyRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_body/001.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_body/001.json",
     "result": "foundation:rocket_body_tier_4"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBodyRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_body/002.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_body/002.json",
     "result": "foundation:rocket_body_tier_5"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBodyRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_body/003.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_body/003.json",
     "result": "foundation:rocket_body_tier_6"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBoosterRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_booster/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_booster/000.json",
     "result": "foundation:rocket_booster_tier_3"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBoosterRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_booster/001.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_booster/001.json",
     "result": "foundation:rocket_booster_tier_4"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBoosterRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_booster/002.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_booster/002.json",
     "result": "foundation:rocket_booster_tier_5"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicBoosterRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_booster/003.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_booster/003.json",
     "result": "foundation:rocket_booster_tier_6"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicConeRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_cone/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_cone/000.json",
     "result": "foundation:rocket_cone_tier_3"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicConeRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_cone/001.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_cone/001.json",
     "result": "foundation:rocket_cone_tier_4"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicConeRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_cone/002.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_cone/002.json",
     "result": "foundation:rocket_cone_tier_5"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicConeRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_cone/003.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_cone/003.json",
     "result": "foundation:rocket_cone_tier_6"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicEngineRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_engine/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_engine/000.json",
     "result": "foundation:rocket_engine_tier_3"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicEngineRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_engine/001.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_engine/001.json",
     "result": "foundation:rocket_engine_tier_4"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicEngineRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_engine/002.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_engine/002.json",
     "result": "foundation:rocket_engine_tier_5"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicEngineRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_engine/003.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_engine/003.json",
     "result": "foundation:rocket_engine_tier_6"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicFinsRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_fins/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_fins/000.json",
     "result": "foundation:rocket_stabiliser_tier_3"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicFinsRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_fins/001.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_fins/001.json",
     "result": "foundation:rocket_stabiliser_tier_4"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicFinsRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_fins/002.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_fins/002.json",
     "result": "foundation:rocket_stabiliser_tier_5"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicFinsRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/rocket_fins/003.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/rocket_fins/003.json",
     "result": "foundation:rocket_stabiliser_tier_6"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicOxTankRecipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/oxygen_tank/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/oxygen_tank/000.json",
     "result": "foundation:oxygen_tank_epp_1"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/tier_2_rocket/000.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/tier_2_rocket/000.json",
     "result": "foundation:tier_2_rocket"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/nasa_workbench/tier_2_rocket/010.json",
+    "file": "src/main/resources/data/foundation/recipe/rocket_assembler/tier_2_rocket/010.json",
     "result": "foundation:tier_2_cargo_rocket"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_cargo_rocket",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_cargo_rocket",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_18_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_rocket_36_slots",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/schematic/SchematicTier2Recipe.java",
-    "kind": "nasa_workbench",
+    "kind": "rocket_assembler",
     "status": "skipped",
     "result": "foundation:tier_2_cargo_rocket",
     "reason": "Crewed rockets carry no cargo; the cargo-only rockets took the three-chest recipes"

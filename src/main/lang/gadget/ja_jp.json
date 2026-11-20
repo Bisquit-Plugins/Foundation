@@ -1,7 +1,7 @@
 {
   "entity.foundation.flag": "旗",
   "entity.foundation.grapple": "グラップリングフック",
-  "entity.foundation.hanging_schematic": "NASA作業台 設計図",
+  "entity.foundation.hanging_schematic": "ロケット組み立て機 設計図",
   "entity.foundation.meteor_chunk": "隕石チャンク",
   "entity.foundation.small_asteroid": "小型小惑星",
   "message.foundation.flag_already_placed": "旗が既に置いてある！",

@@ -6,31 +6,28 @@
     "count": 1
   },
   "pattern": [
-    "VWV",
-    "XYZ",
-    "BNB"
+    "XZX",
+    "UWU",
+    "YVY"
   ],
   "key": {
+    "U": {
+      "item": "minecraft:lever"
+    },
     "V": {
-      "item": "foundation:advanced_wafer"
+      "item": "minecraft:redstone_torch"
     },
     "W": {
-      "item": "foundation:nasa_workbench"
+      "tag": "foundation:wafer_advanced"
     },
     "X": {
-      "item": "foundation:electric_compressor"
+      "tag": "c:plates/steel"
     },
     "Y": {
-      "item": "foundation:basic_machine_frame"
+      "tag": "c:plates/steel"
     },
     "Z": {
-      "item": "foundation:circuit_fabricator"
-    },
-    "B": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "N": {
-      "item": "foundation:assembly_machine"
+      "item": "minecraft:crafting_table"
     }
   }
 }

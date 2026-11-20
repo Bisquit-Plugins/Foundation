@@ -22,7 +22,7 @@ object CraftingFeature : Feature {
         AttachmentType.builder { -> UnlockedSchematics() }.serialize(UnlockedSchematics.Serializer).copyOnDeath()
             .sync({ holder, player -> holder === player }, UnlockedSchematics.STREAM_CODEC).build()
     }
-    val workbenchMenu = menus.register("nasa_workbench") { ->
+    val workbenchMenu = menus.register("rocket_assembler") { ->
         IMenuTypeExtension.create { id, inventory, buffer ->
             val pos = buffer.readBlockPos()
             val page = requireNotNull(SchematicPages.find(buffer.readResourceLocation()))

@@ -1,7 +1,7 @@
 package host.bisquit.foundation.compat.jei
 
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.crafting.NasaWorkbenchRecipe
+import host.bisquit.foundation.crafting.RocketAssemblerRecipe
 import host.bisquit.foundation.crafting.SchematicPage
 import host.bisquit.foundation.crafting.SchematicPages
 import mezz.jei.api.helpers.IGuiHelper
@@ -32,9 +32,9 @@ internal class WorkbenchCategory(gui: IGuiHelper, val page: SchematicPage) {
     }
 
     val category = SpaceCategory(
-        holderType<NasaWorkbenchRecipe>("nasa_workbench/${page.name}"),
-        jeiText("category.nasa_workbench").append(": ").append(page.title), background,
-        gui.createDrawableItemLike(item("nasa_workbench")),
+        holderType<RocketAssemblerRecipe>("rocket_assembler/${page.name}"),
+        jeiText("category.rocket_assembler").append(": ").append(page.title), background,
+        gui.createDrawableItemLike(item("rocket_assembler")),
         layout = { builder, holder ->
             val recipe = holder.value
             page.slots.forEach { location ->
@@ -54,7 +54,7 @@ internal class WorkbenchCategory(gui: IGuiHelper, val page: SchematicPage) {
             page.decoration?.let { sprite ->
                 graphics.blit(texture("schematics/schematic_parts"), sprite.x - 3, sprite.y - 4, sprite.u, sprite.v, sprite.width, sprite.height)
             }
-        }, recipeId = RecipeHolder<NasaWorkbenchRecipe>::id,
+        }, recipeId = RecipeHolder<RocketAssemblerRecipe>::id,
     )
 }
 

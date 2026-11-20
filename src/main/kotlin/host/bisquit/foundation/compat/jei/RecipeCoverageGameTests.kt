@@ -24,7 +24,7 @@ object RecipeCoverageGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun categoriesHaveRecipes(helper: GameTestHelper) {
-        val types = setOf("compressing", "circuit_fabricating", "nasa_workbench", "assembling", "recycling", "rocket_assembling",
+        val types = setOf("compressing", "circuit_fabricating", "rocket_assembler", "assembling", "recycling", "rocket_assembling",
             "generator_fuel", "liquid_extracting", "liquid_separating")
         val registered = BuiltInRegistries.RECIPE_TYPE.keySet().filter { it.namespace == Foundation.ID }.map { it.path }.toSet()
         helper.assertTrue(registered == types, "Every registered custom recipe type must have a JEI category: $registered")

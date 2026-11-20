@@ -25,7 +25,9 @@ object OxygenClient {
             event.register(OxygenFeature.detectorMenu.get(), ::OxygenDetectorScreen)
         }
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
-            event.registerBlockEntityRenderer(OxygenMachines.DISTRIBUTOR.get()) { BubbleRenderer() }
+            event.registerBlockEntityRenderer(OxygenMachines.DISTRIBUTOR.get()) {
+                BubbleRenderer(0x6EAAFF) { if (it.bubbleVisible) it.radius else 0f }
+            }
         }
         bus.addListener { event: FMLClientSetupEvent ->
             event.enqueueWork {

@@ -1,7 +1,7 @@
 {
   "entity.foundation.flag": "Vlag",
   "entity.foundation.grapple": "Werpanker",
-  "entity.foundation.hanging_schematic": "NASA werkbank schema",
+  "entity.foundation.hanging_schematic": "Raketbouwer schema",
   "entity.foundation.meteor_chunk": "Meteoor Brokstuk",
   "entity.foundation.small_asteroid": "Kleine Asteroïde",
   "message.foundation.flag_already_placed": "Vlag is hier al geplaatst!",

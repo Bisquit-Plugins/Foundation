@@ -14,23 +14,23 @@ In the JEI ingredient list, hover the catalyst and press **U**, then choose the 
 | Circuit fabricating | `circuit_fabricating` | 6 | `circuit_fabricator`, `advanced_circuit_fabricator` | Yes, both menus | Yes, both arrows |
 | Assembling | `assembling` | 40 | `assembly_machine` | Yes | Yes, arrow |
 | Recycling | `recycling` | 30 | `universal_recycler` | Yes | Yes, progress graphic |
-| Rocket assembling | `rocket_assembling` | 16 | `rocket_assembler` | Yes | Yes, arrow |
+| Rocket assembling | `rocket_assembling` | 16 | `advanced_rocket_assembler` | Yes | Yes, arrow |
 | Generator fuel | `generator_fuel` | 9 | `fuel_generator`, `gas_generator` | No | Yes, arrow |
 | Liquid extracting | `liquid_extracting` | 5 | `liquid_extractor` | No | No, screen has no progress arrow |
 | Liquid separating | `liquid_separating` | 3 | `liquid_separator` | No | Yes, arrows |
 | Liquid combining | `liquid_separating`, reversed | 3 | `liquid_separator` | No | Yes, arrows |
-| NASA: tier 1 rocket | `nasa_workbench`, page `tier_1_rocket` | 8 | Both workbenches | Yes | Yes, result slot |
-| NASA: moon buggy | `nasa_workbench`, page `moon_buggy` | 8 | Both workbenches | Yes | Yes, result slot |
-| NASA: astro miner | `nasa_workbench`, page `astro_miner` | 1 | Both workbenches | Yes | Yes, result slot |
-| NASA: tier 2 rocket | `nasa_workbench`, page `tier_2_rocket` | 32 | Both workbenches | Yes | Yes, result slot |
-| NASA: rocket cone | `nasa_workbench`, page `rocket_cone` | 4 | Both workbenches | Yes | Yes, result slot |
-| NASA: rocket body | `nasa_workbench`, page `rocket_body` | 4 | Both workbenches | Yes | Yes, result slot |
-| NASA: rocket engine | `nasa_workbench`, page `rocket_engine` | 4 | Both workbenches | Yes | Yes, result slot |
-| NASA: rocket booster | `nasa_workbench`, page `rocket_booster` | 4 | Both workbenches | Yes | Yes, result slot |
-| NASA: rocket fins | `nasa_workbench`, page `rocket_fins` | 4 | Both workbenches | Yes | Yes, result slot |
-| NASA: oxygen tank | `nasa_workbench`, page `oxygen_tank` | 1 | Both workbenches | Yes | Yes, result slot |
-| NASA: Galacticraft tier 2 | `nasa_workbench`, page `tier_2_rocket_gc` | 8 | Both workbenches | No, disabled page | No, disabled page |
-| NASA: Galacticraft tier 3 | `nasa_workbench`, page `tier_3_rocket_gc` | 8 | Both workbenches | No, disabled page | No, disabled page |
+| NASA: tier 1 rocket | `rocket_assembler`, page `tier_1_rocket` | 8 | Both workbenches | Yes | Yes, result slot |
+| NASA: moon buggy | `rocket_assembler`, page `moon_buggy` | 8 | Both workbenches | Yes | Yes, result slot |
+| NASA: astro miner | `rocket_assembler`, page `astro_miner` | 1 | Both workbenches | Yes | Yes, result slot |
+| NASA: tier 2 rocket | `rocket_assembler`, page `tier_2_rocket` | 32 | Both workbenches | Yes | Yes, result slot |
+| NASA: rocket cone | `rocket_assembler`, page `rocket_cone` | 4 | Both workbenches | Yes | Yes, result slot |
+| NASA: rocket body | `rocket_assembler`, page `rocket_body` | 4 | Both workbenches | Yes | Yes, result slot |
+| NASA: rocket engine | `rocket_assembler`, page `rocket_engine` | 4 | Both workbenches | Yes | Yes, result slot |
+| NASA: rocket booster | `rocket_assembler`, page `rocket_booster` | 4 | Both workbenches | Yes | Yes, result slot |
+| NASA: rocket fins | `rocket_assembler`, page `rocket_fins` | 4 | Both workbenches | Yes | Yes, result slot |
+| NASA: oxygen tank | `rocket_assembler`, page `oxygen_tank` | 1 | Both workbenches | Yes | Yes, result slot |
+| NASA: Galacticraft tier 2 | `rocket_assembler`, page `tier_2_rocket_gc` | 8 | Both workbenches | No, disabled page | No, disabled page |
+| NASA: Galacticraft tier 3 | `rocket_assembler`, page `tier_3_rocket_gc` | 8 | Both workbenches | No, disabled page | No, disabled page |
 | Oxygen compressor | Fixed, tank item capacities | 7 | `oxygen_compressor` | No | Yes, oxygen bar |
 | Oxygen decompressor | Fixed, tank item capacities | 7 | `oxygen_decompressor` | No | Yes, oxygen bar |
 | Oxygen refill | Crafting `oxygen_refill`, evaluated with each tank and supply | 14 | `minecraft:crafting_table`, `magnetic_crafting_table` | Yes, both crafting menus | Yes, magnetic table arrow |
@@ -39,7 +39,7 @@ In the JEI ingredient list, hover the catalyst and press **U**, then choose the 
 | Methane synthesizer | Fixed, `MethaneSynthesizer` companion constants | 2 | `methane_synthesizer` | No | Yes, methane gauge |
 | Water electrolyzer | Fixed, `WaterElectrolyzer` companion constants | 1 | `water_electrolyzer` | No | Yes, output gauges |
 
-Both workbenches means `nasa_workbench` and `compact_nasa_workbench`. NASA transfer requires the corresponding unlocked page to be open. The disabled Galacticraft pages remain visible with an explanatory output tooltip; they have no usable menu. The add-schematic page has no crafting result or recipes and is not a recipe category. The advanced compressor currently has no processing menu in the repository; it is still registered as a catalyst as requested.
+Both workbenches means `rocket_assembler` and `compact_rocket_assembler`. NASA transfer requires the corresponding unlocked page to be open. The disabled Galacticraft pages remain visible with an explanatory output tooltip; they have no usable menu. The add-schematic page has no crafting result or recipes and is not a recipe category. The advanced compressor currently has no processing menu in the repository; it is still registered as a catalyst as requested.
 
 Fluid transfer is skipped for generators, extraction, separation, combining, oxygen processors, and refining machines. These recipes consume world blocks, fluids, or tank-item state, while their menus expose container-item slots. The registered transfer handlers only move item ingredients.
 

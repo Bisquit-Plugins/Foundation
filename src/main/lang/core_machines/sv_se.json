@@ -21,7 +21,7 @@
   "block.foundation.fuel_loader": "Bränslepump",
   "block.foundation.heavy_aluminum_wire": "Förstärkt aluminiumledning",
   "block.foundation.landing_pad": "Raketrampsplatta",
-  "block.foundation.nasa_workbench": "Rymdteknikställ",
+  "block.foundation.rocket_assembler": "Raketmonterare",
   "block.foundation.oxygen_collector": "Syrgasutvinnare",
   "block.foundation.oxygen_compressor": "Syrgastapp",
   "block.foundation.oxygen_decompressor": "Syrgaskompressor",
@@ -35,5 +35,7 @@
   "block.foundation.sealable_fluid_pipe": "Lufttätande syrgasledning",
   "block.foundation.sealable_heavy_aluminum_wire": "Förstärkt lufttätande aluminiumledning",
   "block.foundation.telemetry_unit": "Fjärrmätare",
-  "block.foundation.tier_1_treasure_chest": "Månskattkista"
+  "block.foundation.tier_1_treasure_chest": "Månskattkista",
+  "block.foundation.compact_rocket_assembler": "Kompakt raketmonterare",
+  "block.foundation.advanced_rocket_assembler": "Avancerad raketmonterare"
 }
