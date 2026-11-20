@@ -48,7 +48,6 @@ object PowerGameTests {
         helper.assertTrue(PowerFormula.controller(20, 20, 1f, true, false) == 314, "modern collectors must use the legacy modern-panel bonus")
         helper.assertTrue(PowerFormula.controller(20, 20, 0f, true, false) == 0 && PowerFormula.controller(20, 20, 1f, false, false) == 0,
             "panel controllers must respect the body and night")
-        helper.assertTrue(PowerFormula.sunFraction(6000) == 0f && PowerFormula.sunFraction(12000, 48000) == 0f, "noon must follow the body's day length")
         helper.assertTrue(PowerFormula.solarWindBoost(0.5f) == 4f && PowerFormula.solarWindBoost(2f) == 0.25f,
             "solar wind must follow AsmodeusCore's inverse-square distance")
         helper.succeed()

@@ -82,11 +82,12 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         if (inventory != null) charge(0, gj(kind.maxOutput * if (tier > 1) 2.5f else 1f))
         val body = level.celestialBody
         val environment = body?.value()?.environment
-        val fraction = PowerFormula.sunFraction(level.dayTime, environment?.dayLength ?: 24000)
+        val fraction = level.getTimeOfDay(1f)
         val station = body?.value()?.kind == CelestialBody.Kind.STATION
         val venus = body?.key() == CelestialBodies.VENUS
+        val retrograde = environment?.retrograde == true
         val modern = kind == PowerKind.MODERN_SOLAR || kind == PowerKind.SOLAR_WIND
-        val sun = PowerFormula.sunAngle(fraction, if (modern || station) 0f else 12.5f, venus && !modern)
+        val sun = PowerFormula.sunAngle(fraction, if (modern || station) 0f else 12.5f, retrograde && !modern)
         daytime = station || fraction < 0.25f || fraction > 0.75f
         raining = (environment?.atmosphere?.precipitation ?: true) && (level.isRaining || level.isThundering)
         boost = environment?.solarEnergy ?: 1f
@@ -98,8 +99,8 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         when (kind) {
             PowerKind.BASIC_SOLAR, PowerKind.ADVANCED_SOLAR, PowerKind.MODERN_SOLAR, PowerKind.SOLAR_WIND -> {
                 if (!disabled && ticks % 20 == 0L) solarStrength = sampleSun(level)
-                movePanel(PowerFormula.sunAngle(fraction, if (modern || station) 0f else 12.5f, venus && !modern, tracking = true), modern)
-                if (kind == PowerKind.SOLAR_WIND && boost > 0) boost = solarWindBoost(level)
+                movePanel(PowerFormula.sunAngle(fraction, if (modern || station) 0f else 12.5f, retrograde && !modern, tracking = true), modern)
+                if (kind == PowerKind.SOLAR_WIND) boost = if (body != null || level.dimensionType().hasSkyLight()) solarWindBoost(level) else 0f
                 generateWatts = if (disabled) 0 else PowerFormula.solar(solarStrength, sun, currentAngle, boost, daytime, raining,
                     kind == PowerKind.MODERN_SOLAR, kind == PowerKind.SOLAR_WIND)
             }

@@ -2,19 +2,12 @@ package host.bisquit.foundation.power
 
 import host.bisquit.foundation.admin.AdminConfig
 import kotlin.math.abs
-import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /** Generator outputs in gJ, before the single conversion to FE at the energy buffer. */
 object PowerFormula {
-    fun sunFraction(time: Long, dayLength: Long = 24000): Float {
-        val phase = Math.floorMod(time, dayLength.coerceAtLeast(1)).toDouble() / dayLength.coerceAtLeast(1) - 0.25
-        val wrapped = phase - floor(phase)
-        return (wrapped * 2 / 3 + (1 - cos(wrapped * Math.PI)) / 6).toFloat()
-    }
-
     fun sunAngle(fraction: Float, offset: Float = 12.5f, retrograde: Boolean = false, tracking: Boolean = false): Float {
         val shift = if (tracking) 0.7845194f else 0.784690560f
         val angle = (fraction + if (fraction < shift) 1 - shift else -shift) * 360 + offset

@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.power.PowerBlockEntity
-import host.bisquit.foundation.power.PowerFormula
 import host.bisquit.foundation.power.PowerKind
 import host.bisquit.foundation.space.celestialBody
 import net.minecraft.client.Minecraft
@@ -63,7 +62,7 @@ internal class PowerRenderer : BlockEntityRenderer<PowerBlockEntity> {
                 obj("modern_solar_base", pose, buffers, light, overlay)
                 val retrograde = machine.level?.celestialBody?.value()?.environment?.retrograde == true
                 val sky = if (retrograde) {
-                    val fraction = PowerFormula.sunFraction(machine.level?.dayTime ?: 0, machine.level?.celestialBody?.value()?.environment?.dayLength ?: 24000)
+                    val fraction = machine.level?.getTimeOfDay(1f) ?: 0f
                     (2 * fraction - 0.784690560f) * 360
                 } else -0.784690560f * 360
                 pose.mulPose(Axis.XP.rotationDegrees(movement.panel - if (machine.raining) 80f else sky))

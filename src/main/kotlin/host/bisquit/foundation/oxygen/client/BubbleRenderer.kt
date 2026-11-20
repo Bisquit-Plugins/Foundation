@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.world.phys.AABB
 
-/** Uses the imported sphere's vertices and UVs, with the original bubble texture and translucent blue tint. */
+/** Uses the imported sphere's vertices and UVs, with the original bubble texture and light blue tint at the texture's own faint alpha. */
 class BubbleRenderer : BlockEntityRenderer<OxygenDistributor> {
     private class Point(val x: Float, val y: Float, val z: Float, val u: Float, val v: Float)
 
@@ -49,7 +49,7 @@ class BubbleRenderer : BlockEntityRenderer<OxygenDistributor> {
         val pose = poses.last()
         val consumer = buffers.getBuffer(renderType)
         for (point in mesh) {
-            consumer.addVertex(pose, point.x, point.y, point.z).setColor(31, 31, 127, 30).setUv(point.u, point.v)
+            consumer.addVertex(pose, point.x, point.y, point.z).setColor(110, 170, 255, 255).setUv(point.u, point.v)
                 .setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0).setNormal(pose, point.x, point.y, point.z)
         }
         poses.popPose()

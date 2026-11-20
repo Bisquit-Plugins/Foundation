@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:emergency_post",
+    "count": 1,
+    "components": {
+      "minecraft:block_state": {
+        "kit": "true"
+      }
+    }
+  },
+  "pattern": [
+    "XYX",
+    "YKY",
+    "XYX"
+  ],
+  "key": {
+    "X": {
+      "item": "foundation:glowstone_torch"
+    },
+    "Y": {
+      "item": "foundation:compressed_tin"
+    },
+    "K": {
+      "item": "foundation:emergency_kit"
+    }
+  }
+}

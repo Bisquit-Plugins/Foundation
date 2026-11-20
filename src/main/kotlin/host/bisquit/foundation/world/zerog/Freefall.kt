@@ -53,7 +53,7 @@ data class Step(val motion: Vec3, val move: Vec3 = Vec3.ZERO, val fly: Boolean =
  * thrusts (forward along their heading, jump up, sneak down) and never go faster than [DRIFT_LIMIT]. Within reach of a
  * block, or standing on one, vanilla movement applies with the body's weak gravity: holding jump on the ground charges a
  * push-off released with the key, holding it against a wall climbs, and sneaking pulls down. Arriving at speed from
- * freefall plays a landing of up to [MAX_LANDING_TICKS] ticks.
+ * freefall slows walking for a landing of up to [MAX_LANDING_TICKS] ticks.
  */
 class Freefall {
     var inFreefall = false
@@ -65,7 +65,6 @@ class Freefall {
     private var wasInFreefall = false
     private var standing = false
     private var groundLast = false
-    private var landingFrom = 0
     private var prevMotion = Vec3.ZERO
     private var downLast = 0.0
     private var downBefore = 0.0
@@ -100,16 +99,6 @@ class Freefall {
         if (landingTicks > 0) landingTicks--
         prevMotion = step.motion
         return step
-    }
-
-    /** Whether the player should crouch: through a landing after its first tick and while charging, never while weightless. */
-    fun crouches(sneak: Boolean): Boolean {
-        if (landingTicks > 0) {
-            if (landingFrom == 0) landingFrom = landingTicks
-            return landingTicks < landingFrom
-        }
-        landingFrom = 0
-        return jumpTicks > 0 || !inFreefall && sneak
     }
 
     private fun undrag(motion: Vec3) = Vec3(motion.x / 0.91, motion.y / 0.98, motion.z / 0.91)
@@ -164,7 +153,7 @@ class Freefall {
         return Vec3(motion.x, y, motion.z)
     }
 
-    /** Arriving out of freefall faster than 0.008 down starts a landing, longer the faster; a hard one also crouches. */
+    /** Arriving out of freefall faster than 0.008 down starts a landing, longer the faster; a hard one also charges a push-off. */
     private fun land() {
         if (!wasInFreefall || downBefore >= -0.008) return
         landingTicks = 5 - (min(downBefore, downLast) * 40).toInt()

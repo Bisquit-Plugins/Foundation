@@ -53,7 +53,7 @@ internal object FreefallClient {
         }
         if (player.abilities.flying) return
         input.jumping = false
-        input.shiftKeyDown = state.crouches(controls.sneak)
+        input.shiftKeyDown = controls.sneak && !state.inFreefall
     }
 
     fun onTick(event: PlayerTickEvent.Post) {

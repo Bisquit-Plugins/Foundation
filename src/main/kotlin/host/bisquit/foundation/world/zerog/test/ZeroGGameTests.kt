@@ -104,7 +104,7 @@ object ZeroGGameTests {
             close(helper, pushOff.tick(Controls(jump = true), free = false, body = standing).motion, Vec3.ZERO,
                 "Charging a push-off must hold the player still")
         }
-        helper.assertTrue(pushOff.freefall.jumpTicks == 10 && pushOff.freefall.crouches(false), "Ten ticks of charge must be held, crouching")
+        helper.assertTrue(pushOff.freefall.jumpTicks == 10, "Ten ticks of charge must be held")
         close(helper, pushOff.tick(free = false, body = standing).motion, Vec3(0.0, 10 * PUSH_PER_TICK - ORBIT_GRAVITY * 0.98, 0.0),
             "Releasing jump must push off by 0.0145 per tick of charge")
 
@@ -159,7 +159,7 @@ object ZeroGGameTests {
         val hard = Sim(Vec3(0.0, -0.5, 0.0))
         hard.tick()
         hard.tick(free = false)
-        helper.assertTrue(hard.freefall.landingTicks == 14 && hard.freefall.jumpTicks == 5, "A hard landing is capped at 15 ticks and crouches")
+        helper.assertTrue(hard.freefall.landingTicks == 14 && hard.freefall.jumpTicks == 5, "A hard landing is capped at 15 ticks and charges a push-off")
         helper.succeed()
     }
 
