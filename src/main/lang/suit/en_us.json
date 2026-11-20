@@ -63,5 +63,8 @@
   "suit.foundation.spacesuit.type.1": "Light",
   "suit.foundation.spacesuit.type.2": "Heavy",
   "suit.foundation.status.heat.name": "Heat",
-  "suit.foundation.temp_shield_control.desc": "Provides protection against atmospheric corrosion, but degrades over time."
+  "suit.foundation.temp_shield_control.desc": "Provides protection against atmospheric corrosion, but degrades over time.",
+  "subtitles.foundation.item.geological_scanner.found": "Scanner finds something",
+  "subtitles.foundation.item.geological_scanner.nothing": "Scanner finds nothing",
+  "subtitles.foundation.item.geological_scanner.empty": "Scanner beeps: battery low"
 }

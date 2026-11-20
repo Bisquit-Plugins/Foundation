@@ -22,6 +22,7 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.BaseFireBlock
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
@@ -57,11 +58,14 @@ object FluidGameTests {
         for (x in 6..8) for (y in 0..4) for (z in 6..8) if (x != 7 || z != 7 || y == 0 || y == 4) helper.setBlock(x, y, z, Blocks.STONE)
         helper.setBlock(7, 2, 7, gas)
         helper.setBlock(7, 3, 7, gas)
-        val zombie = helper.spawn(EntityType.ZOMBIE, 7.5f, 1f, 7.5f)
-        zombie.setNoAi(true)
-        val floor = zombie.y
-        helper.onEachTick { zombie.setJumping(true) }
-        helper.succeedWhen { helper.assertTrue(zombie.y > floor + 0.5, "A grounded entity with gas above its feet must still jump") }
+        val player = helper.makeMockPlayer(GameType.CREATIVE)
+        val floor = helper.absoluteVec(Vec3(7.5, 1.0, 7.5))
+        player.setPos(floor)
+        helper.onEachTick {
+            player.setJumping(true)
+            player.tick()
+        }
+        helper.succeedWhen { helper.assertTrue(player.y > floor.y + 0.5, "A grounded player with gas above their feet must still jump") }
     }
 
     @GameTest(template = "empty", timeoutTicks = 200)

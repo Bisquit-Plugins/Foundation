@@ -63,5 +63,8 @@
   "suit.foundation.spacesuit.type.1": "Легкий",
   "suit.foundation.spacesuit.type.2": "Тяжелый",
   "suit.foundation.status.heat.name": "Перегрев",
-  "suit.foundation.temp_shield_control.desc": "Защищает от коррозии атмосферы, но разрушается через некоторое время работы."
+  "suit.foundation.temp_shield_control.desc": "Защищает от коррозии атмосферы, но разрушается через некоторое время работы.",
+  "subtitles.foundation.item.geological_scanner.found": "Сканер что-то находит",
+  "subtitles.foundation.item.geological_scanner.nothing": "Сканер ничего не находит",
+  "subtitles.foundation.item.geological_scanner.empty": "Сканер пищит: батарея разряжена"
 }

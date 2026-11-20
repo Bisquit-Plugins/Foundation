@@ -34,6 +34,9 @@ object ModSounds {
     val BLOCK_DECONSTRUCTOR: DeferredHolder<SoundEvent, SoundEvent> = sound("block.deconstructor")
     val LASER_CHARGE: DeferredHolder<SoundEvent, SoundEvent> = sound("laser.charge")
     val LASER_SHOOT: DeferredHolder<SoundEvent, SoundEvent> = sound("laser.shoot")
+    val SCANNER_FOUND: DeferredHolder<SoundEvent, SoundEvent> = sound("item.geological_scanner.found")
+    val SCANNER_NOTHING: DeferredHolder<SoundEvent, SoundEvent> = sound("item.geological_scanner.nothing")
+    val SCANNER_EMPTY: DeferredHolder<SoundEvent, SoundEvent> = sound("item.geological_scanner.empty")
 
     private fun sound(name: String) = register.register(name) { -> SoundEvent.createVariableRangeEvent(Foundation.id(name)) }
 

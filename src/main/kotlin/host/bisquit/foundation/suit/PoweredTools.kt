@@ -1,6 +1,7 @@
 package host.bisquit.foundation.suit
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.core.registry.ModSounds
 import host.bisquit.foundation.energy.formatEnergy
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.fluid.CanisterItem
@@ -15,6 +16,8 @@ import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.sounds.SoundEvent
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.InteractionResultHolder
@@ -51,7 +54,10 @@ class GeologicalScannerItem : PoweredToolItem(60000, "geological_scanner.desc") 
         val player = context.player ?: return InteractionResult.PASS
         val level = context.level
         val stack = context.itemInHand
-        if (energy(stack) < gj(100)) return InteractionResult.PASS
+        if (energy(stack) < gj(100)) {
+            if (!level.isClientSide && !player.isShiftKeyDown) playScanSound(player, ModSounds.SCANNER_EMPTY.get())
+            return InteractionResult.PASS
+        }
         if (!level.isClientSide) {
             if (player.isShiftKeyDown) {
                 update(stack) { it.putBoolean("scanner_fluid_mode", !it.getBoolean("scanner_fluid_mode")) }
@@ -95,8 +101,12 @@ class GeologicalScannerItem : PoweredToolItem(60000, "geological_scanner.desc") 
             if (!player.isCreative) consume(stack, 20)
         }
         if (player is ServerPlayer) PacketDistributor.sendToPlayer(player, ScanResult(lines, icons, duration))
+        playScanSound(player, if (lines.isEmpty()) ModSounds.SCANNER_NOTHING.get() else ModSounds.SCANNER_FOUND.get())
         return lines
     }
+
+    private fun playScanSound(player: Player, sound: SoundEvent) =
+        player.level().playSound(null, player.x, player.y, player.z, sound, SoundSource.PLAYERS, 1f, 1f)
 }
 
 class GasExtractorItem : PoweredToolItem(6000, "gas_extractor.desc") {

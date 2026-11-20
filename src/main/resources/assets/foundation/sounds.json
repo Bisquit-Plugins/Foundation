@@ -254,5 +254,32 @@
         "stream": true
       }
     ]
+  },
+  "item.geological_scanner.found": {
+    "sounds": [
+      {
+        "name": "foundation:item/geological_scanner/found",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.foundation.item.geological_scanner.found"
+  },
+  "item.geological_scanner.nothing": {
+    "sounds": [
+      {
+        "name": "foundation:item/geological_scanner/nothing",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.foundation.item.geological_scanner.nothing"
+  },
+  "item.geological_scanner.empty": {
+    "sounds": [
+      {
+        "name": "foundation:item/geological_scanner/empty",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.foundation.item.geological_scanner.empty"
   }
 }
