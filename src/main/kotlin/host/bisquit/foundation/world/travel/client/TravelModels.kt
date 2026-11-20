@@ -71,10 +71,10 @@ internal object TravelModels {
 
     private fun radians(degrees: Float) = Math.toRadians(degrees.toDouble()).toFloat()
 
-    /** ModelLander's boxes use texture offsets, pivots and rotations in radians, in ModelRendererGC's Y, Z, X order. */
+    /** ModelLander's boxes use texture offsets, pivots and rotations in radians, in ModelRendererGC's Y, Z, X order; 1.12 mirrored only the boxes that set `mirror` before `addBox`. */
     private class Part(
         val u: Int, val v: Int, val x: Float, val y: Float, val z: Float, val width: Float, val height: Float, val depth: Float,
-        val pivotX: Float, val pivotY: Float, val pivotZ: Float, val pitch: Float, val yaw: Float, val roll: Float, val mirror: Boolean = true,
+        val pivotX: Float, val pivotY: Float, val pivotZ: Float, val pitch: Float, val yaw: Float, val roll: Float, val mirror: Boolean = false,
     )
 
     private val LANDER_PARTS = listOf(
@@ -113,7 +113,7 @@ internal object TravelModels {
         Part(289, 166, -6f, -44f, -16f, 32f, 32f, 32f, 0f, 0f, 0f, 0f, 0f, 0f),
         Part(249, 234, -16f, -30f, -13f, 32f, 16f, 26f, 0f, 0f, 0f, 0f, 0f, 0f),
         Part(70, 300, 16f, -46f, -20.9f, 5f, 30f, 37f, 0f, 0f, 0f, 0f, 0f, 0f),
-        Part(197, 293, -20f, -48f, -25f, 5f, 36f, 42f, 0f, 0f, 0f, 0f, 0f, 0f, mirror = false),
+        Part(197, 293, -20f, -48f, -25f, 5f, 36f, 42f, 0f, 0f, 0f, 0f, 0f, 0f, mirror = true),
         Part(197, 293, -30f, -48f, -25f, 5f, 36f, 42f, 0f, 0f, 0f, 0f, 0f, 0f),
         Part(295, 300, -25f, -44f, -21f, 5f, 28f, 34f, 0f, 0f, 0f, 0f, 0f, 0f),
         Part(85, 238, 26f, -34f, -13f, 4f, 16f, 26f, 0f, 0f, 0f, 0f, 0f, 0f),
@@ -128,7 +128,7 @@ internal object TravelModels {
         Part(50, 0, 5f, -39f, -5f, 3f, 5f, 10f, 0f, 0f, 0f, 0f, 0f, 0.785398f),
         Part(50, 0, -43f, -4f, -5f, 3f, 6f, 10f, 0f, 0f, 0f, 0f, 0f, 2.35619f),
         Part(0, 23, 24f, -28f, 13.7f, 3f, 6f, 6f, 0f, 0f, 0f, 0f, 0.785398f, 0f),
-        Part(0, 23, 24f, -28f, -19.5f, 3f, 6f, 6f, 0f, 0f, 0f, 0f, -0.785398f, 0f, mirror = false),
+        Part(0, 23, 24f, -28f, -19.5f, 3f, 6f, 6f, 0f, 0f, 0f, 0f, -0.785398f, 0f, mirror = true),
         Part(40, 9, -44f, -3f, -1f, 1f, 2f, 2f, 0f, 0f, 0f, 0f, 0f, 2.35619f),
         Part(30, 9, -45f, -3.5f, -1.5f, 1f, 3f, 3f, 0f, 0f, 0f, 0f, 0f, 2.35619f),
         Part(29, 0, -46f, -4f, -2f, 1f, 4f, 4f, 0f, 0f, 0f, 0f, 0f, 2.35619f),
