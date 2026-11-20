@@ -125,11 +125,11 @@ server execute in foundation:mars run spreadplayers 0 0 0 5 false @s
 wait 20
 settle
 wait 40
-server toggleduststorm
+server duststorm
 wait 200
 look 0 0
 shot mars_dust
-server toggleduststorm
+server duststorm
 server execute in foundation:venus run spreadplayers 0 0 0 5 false @s
 wait 20
 settle
@@ -141,16 +141,16 @@ server execute in foundation:titan run spreadplayers 0 0 0 5 false @s
 wait 20
 settle
 wait 40
-server toggleduststorm
+server duststorm
 wait 200
 shot titan_storm
-server toggleduststorm
+server duststorm
 server execute in foundation:proxima_b run spreadplayers 0 0 0 5 false @s
 wait 20
 settle
 wait 40
-server togglefrozenstorm
+server frozenstorm
 wait 200
 shot proxima_frozen
-server togglefrozenstorm
+server frozenstorm
 quit

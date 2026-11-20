@@ -48,7 +48,7 @@
           "Flag 2: challenge drops and Asteroid Enderman spawn weight 250",
           "Flag 4: guaranteed hollow asteroid tree attempts",
           "Flag 8: asteroid pod, fuel, supplies and schematic unlocks",
-          "Survival /gchouston refusal"
+          "Survival /houston refusal"
         ],
         "no_home": [
           "GC tier 2/3 pages remain disabled by the fixed advanced crafting set. Their unlock ids are retained for when alternatives exist.",
@@ -72,19 +72,19 @@
     },
     {
       "source": "CommandGCKit",
-      "name": "gckit",
+      "name": "emergencykit",
       "decision": "ported",
       "reason": "Optional player, permission 2; gives the existing emergency_kit item."
     },
     {
       "source": "CommandGCHouston",
-      "name": "gchouston",
+      "name": "houston",
       "decision": "ported",
       "reason": "Permission 0 for self, operator-only target, per-player 250-tick confirmation and Overworld home return. Challenge mode refuses survival-player self rescue."
     },
     {
       "source": "CommandGCAstroMiner",
-      "name": "gcastrominer",
+      "name": "astrominer",
       "decision": "ported",
       "reason": "show/reset/set<number> [player], plus set <n> [player], permission 2. Count adjustment preserves real ownership records."
     },
@@ -132,19 +132,19 @@
     },
     {
       "source": "CommandDustStormToggle",
-      "name": "toggleduststorm",
+      "name": "duststorm",
       "decision": "not_wired",
       "reason": "Dust storms are not built."
     },
     {
       "source": "CommandFrozenStormToggle",
-      "name": "togglefrozenstorm",
+      "name": "frozenstorm",
       "decision": "not_wired",
       "reason": "Frozen storms are not built."
     },
     {
       "source": "CommandMeteoricRainToggle",
-      "name": "togglemeteoricrain",
+      "name": "meteoricrain",
       "decision": "not_wired",
       "reason": "Meteoric-rain storms are not built; this is separate from ordinary meteor spawning."
     }

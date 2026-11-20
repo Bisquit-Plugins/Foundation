@@ -1,5 +1,5 @@
 {
-  "command.gcastrominer.count": "%s adlı kişinin Astro Madenci Makinesi adeti: %s",
+  "command.astrominer.count": "%s adlı kişinin Astro Madenci Makinesi adeti: %s",
   "commands.dimensionteleport": "%s, %s konumuna gönderildi",
   "config.foundation.boss.healthMultiplier": "Zindan Bosu Can Değiştirici",
   "config.foundation.display.disableRocketParticles": "Rokettin Partiküllerini Gizle",

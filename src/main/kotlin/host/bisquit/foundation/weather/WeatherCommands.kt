@@ -7,9 +7,9 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent
 
 object WeatherCommands {
     val kinds = mapOf(
-        "toggleduststorm" to WeatherKind.DUST_STORM,
-        "togglefrozenstorm" to WeatherKind.FROZEN_STORM,
-        "togglemeteoricrain" to WeatherKind.METEORIC_RAIN,
+        "duststorm" to WeatherKind.DUST_STORM,
+        "frozenstorm" to WeatherKind.FROZEN_STORM,
+        "meteoricrain" to WeatherKind.METEORIC_RAIN,
     )
 
     fun register(event: RegisterCommandsEvent) {

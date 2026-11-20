@@ -48,7 +48,7 @@ internal object AdminCommands {
                 .then(playerArgument().executes { teleport(it.source, ResourceLocationArgument.getId(it, "body"), target(it.source,
                     StringArgumentType.getString(it, "player"))) })))
 
-        dispatcher.register(literal("gckit").requires { it.hasPermission(2) }
+        dispatcher.register(literal("emergencykit").requires { it.hasPermission(2) }
             .executes { kit(it.source, it.source.playerOrException) }
             .then(playerArgument().executes { kit(it.source, target(it.source, StringArgumentType.getString(it, "player"))) }))
 
@@ -60,12 +60,12 @@ internal object AdminCommands {
         }
         dispatcher.register(inventory)
 
-        dispatcher.register(literal("gchouston").executes { houston(it.source, it.source.playerOrException, confirm = true) }
+        dispatcher.register(literal("houston").executes { houston(it.source, it.source.playerOrException, confirm = true) }
             .then(playerArgument().requires { it.hasPermission(2) }.executes {
                 houston(it.source, target(it.source, StringArgumentType.getString(it, "player")), confirm = false)
             }))
 
-        val miner = literal("gcastrominer").requires { it.hasPermission(2) }
+        val miner = literal("astrominer").requires { it.hasPermission(2) }
         for (operation in listOf("show", "reset")) {
             miner.then(literal(operation).executes { miner(it.source, it.source.playerOrException, if (operation == "reset") 0 else null) }
                 .then(playerArgument().executes { miner(it.source, target(it.source, StringArgumentType.getString(it, "player")),
@@ -151,15 +151,15 @@ internal object AdminCommands {
         if (confirm) {
             if (!player.isCreative && (AdminConfig.challengeMode.get() || player.level().dimension() == Level.OVERWORLD || player.level()
                 .celestialBody == null)) {
-                source.sendFailure(Component.translatable("commands.gchouston.fail"))
+                source.sendFailure(Component.translatable("commands.houston.fail"))
                 return 0
             }
             val now = source.server.overworld().gameTime
             val until = confirmation.remove(player.uuid)
             if (until == null || now > until) {
                 confirmation[player.uuid] = now + 250
-                source.sendSuccess({ Component.translatable("commands.gchouston.confirm.1").append(" ")
-                    .append(Component.translatable("commands.gchouston.confirm.2")) }, false)
+                source.sendSuccess({ Component.translatable("commands.houston.confirm.1").append(" ")
+                    .append(Component.translatable("commands.houston.confirm.2")) }, false)
                 return 0
             }
         }
@@ -170,13 +170,13 @@ internal object AdminCommands {
         player.closeContainer()
         CelestialMap.forget(player.uuid)
         player.changeDimension(home)
-        source.sendSuccess({ Component.translatable("commands.gchouston.success", player.scoreboardName) }, true)
+        source.sendSuccess({ Component.translatable("commands.houston.success", player.scoreboardName) }, true)
         return 1
     }
 
     private fun miner(source: CommandSourceStack, player: ServerPlayer, count: Int?): Int {
         if (count != null) MinerCounts.set(player, count)
-        source.sendSuccess({ Component.translatable("command.gcastrominer.count", player.scoreboardName, player.getData(MinerOwners.DATA).count) }, false)
+        source.sendSuccess({ Component.translatable("command.astrominer.count", player.scoreboardName, player.getData(MinerOwners.DATA).count) }, false)
         return 1
     }
 

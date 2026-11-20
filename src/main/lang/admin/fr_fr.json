@@ -1,5 +1,5 @@
 {
-  "command.gcastrominer.count": "The Astro Miner count for player %s is %s ##NEEDS TRANSLATE##",
+  "command.astrominer.count": "The Astro Miner count for player %s is %s ##NEEDS TRANSLATE##",
   "commands.dimensionteleport": "%s a été envoyé vers %s",
   "config.foundation.boss.healthMultiplier": "Modificateur de santé du boss de donjon",
   "config.foundation.display.disableRocketParticles": "Désactiver les particules des fusées",

@@ -428,7 +428,7 @@
   },
   {
     "kind": "command",
-    "name": "gckit",
+    "name": "emergencykit",
     "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminCommands.kt",
     "result": "ok",
     "fixed": []
@@ -442,35 +442,35 @@
   },
   {
     "kind": "command",
-    "name": "gchouston",
+    "name": "houston",
     "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
-    "name": "gcastrominer",
+    "name": "astrominer",
     "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
-    "name": "toggleduststorm",
+    "name": "duststorm",
     "file": "src/main/kotlin/host/bisquit/foundation/weather/WeatherCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
-    "name": "togglefrozenstorm",
+    "name": "frozenstorm",
     "file": "src/main/kotlin/host/bisquit/foundation/weather/WeatherCommands.kt",
     "result": "ok",
     "fixed": []
   },
   {
     "kind": "command",
-    "name": "togglemeteoricrain",
+    "name": "meteoricrain",
     "file": "src/main/kotlin/host/bisquit/foundation/weather/WeatherCommands.kt",
     "result": "ok",
     "fixed": []

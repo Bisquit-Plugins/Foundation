@@ -63,8 +63,8 @@ wait 40
 look 30 -5
 wait 5
 shot c1_clear
-server togglefrozenstorm
+server frozenstorm
 wait 300
 shot c1_storm
-server togglefrozenstorm
+server frozenstorm
 quit

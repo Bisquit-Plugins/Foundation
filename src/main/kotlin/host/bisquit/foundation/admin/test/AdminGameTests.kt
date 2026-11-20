@@ -80,9 +80,9 @@ object AdminGameTests {
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
     fun kitAndOperatorPermissions(helper: GameTestHelper) = withPlayer(helper) { player ->
-        run(player, "gckit")
+        run(player, "emergencykit")
         helper.assertTrue(player.inventory.countItem(stack("emergency_kit").item) == 1, "Kit command must give an emergency kit")
-        for (command in listOf("gckit", "gcinv clear admin-test", "dimensiontp sun", "gcastrominer reset", "gchouston admin-test")) {
+        for (command in listOf("emergencykit", "gcinv clear admin-test", "dimensiontp sun", "astrominer reset", "houston admin-test")) {
             val source = player.createCommandSourceStack().withPermission(0).withSuppressedOutput()
             val parsed = player.server.commands.dispatcher.parse(command, source)
             val denied = try { player.server.commands.dispatcher.execute(parsed); false } catch (_: CommandSyntaxException) { true }
@@ -120,8 +120,8 @@ object AdminGameTests {
         player.setRespawnPosition(helper.level.dimension(), home, 0f, true, false)
         player.moveTo(helper.absoluteVec(Vec3(3.5, 2.0, 3.5)))
         val before = player.position()
-        helper.assertTrue(run(player, "gchouston", 0) == 0 && player.position() == before, "First Houston call must request confirmation")
-        helper.assertTrue(run(player, "gchouston", 0) == 1, "The second Houston call must return home")
+        helper.assertTrue(run(player, "houston", 0) == 0 && player.position() == before, "First Houston call must request confirmation")
+        helper.assertTrue(run(player, "houston", 0) == 1, "The second Houston call must return home")
         helper.assertTrue(player.blockPosition() == home, "Houston must use the Overworld home position")
         helper.succeed()
     }
@@ -135,12 +135,12 @@ object AdminGameTests {
         val previous = AdminConfig.minerLimit.get()
         try {
             AdminConfig.minerLimit.set(3)
-            run(player, "gcastrominer set 3")
+            run(player, "astrominer set 3")
             helper.assertTrue(owners.count >= MinerOwners.LIMIT, "Set must change the count read by the deployment limit check")
             helper.assertTrue(owners.miners.size == 1 && id in owners.miners, "Count correction must preserve miner records")
-            run(player, "gcastrominer set2 admin-test")
+            run(player, "astrominer set2 admin-test")
             helper.assertTrue(owners.count == 2 && owners.count < MinerOwners.LIMIT, "The legacy set<number> spelling must also change the limit check")
-            run(player, "gcastrominer show")
+            run(player, "astrominer show")
             helper.assertTrue(owners.count == 2, "Show must leave the count alone")
             val restored = mockPlayer(helper)
             restored.load(player.saveWithoutId(CompoundTag()))
@@ -149,7 +149,7 @@ object AdminGameTests {
             val clone = mockPlayer(helper)
             NeoForge.EVENT_BUS.post(PlayerEvent.Clone(clone, player, true))
             helper.assertTrue(clone.getData(MinerOwners.DATA).count == 2, "Count binding must happen after NeoForge copies attachments on death")
-            run(player, "gcastrominer reset")
+            run(player, "astrominer reset")
             helper.assertTrue(owners.count == 0, "Reset must clear the counter")
         } finally { AdminConfig.minerLimit.set(previous) }
         helper.succeed()

@@ -1,5 +1,5 @@
 {
-  "command.gcastrominer.count": "De hoeveelheid ruimtemijners voor speler %s is %s",
+  "command.astrominer.count": "De hoeveelheid ruimtemijners voor speler %s is %s",
   "commands.dimensionteleport": "%s werd naar %s gestuurd",
   "config.foundation.boss.healthMultiplier": "Kerker baas levens modifier",
   "config.foundation.display.disableRocketParticles": "Zet raketrook en vlammen uit",
