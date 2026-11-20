@@ -2,12 +2,7 @@
   "type": "foundation:assembling",
   "ingredients": [
     {
-      "type": "foundation:config",
-      "option": "duplicate_schematic",
-      "value": true,
-      "ingredient": {
-        "item": "foundation:blank_schematic"
-      }
+      "item": "foundation:blank_schematic"
     },
     {
       "item": "foundation:schematic_stabiliser"

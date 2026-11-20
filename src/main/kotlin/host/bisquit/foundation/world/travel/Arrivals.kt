@@ -100,17 +100,7 @@ object Arrivals {
     )
 
     /** Every other body, all of GalaxySpace's moons and planets among them, lands its travellers in a lander. */
-    fun of(body: ResourceKey<CelestialBody>): Arrival {
-        val arrival = byBody[body] ?: LANDER
-        return configured(body, arrival, AdminConfig.disableLander.get())
-    }
-
-    internal fun configured(body: ResourceKey<CelestialBody>, arrival: Arrival, disableLander: Boolean): Arrival = when {
-        !disableLander -> arrival
-        body == CelestialBodies.MOON -> Arrival(null, 250.0, 220.0, 4.0)
-        arrival.vehicle in setOf(Vehicle.LANDER, Vehicle.BALLOONS) -> arrival.copy(height = 250.0)
-        else -> arrival
-    }
+    fun of(body: ResourceKey<CelestialBody>) = byBody[body] ?: LANDER
 
     private fun body(name: String): ResourceKey<CelestialBody> = ResourceKey.create(CelestialBodies.REGISTRY, Foundation.id(name))
 }

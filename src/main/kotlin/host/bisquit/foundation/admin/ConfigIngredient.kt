@@ -18,7 +18,6 @@ data class ConfigIngredient(val ingredient: Ingredient, val option: String, val 
     override fun test(stack: ItemStack): Boolean {
         val config = when (option) {
             "advanced_rocket_craft" -> AdminConfig.enableAdvancedRocketCraft
-            "duplicate_schematic" -> AdminConfig.enableDuplicateSchematic
             else -> return false
         }
         return (if (AdminConfig.SERVER_SPEC.isLoaded) config.get() else config.default) == value && ingredient.test(stack)

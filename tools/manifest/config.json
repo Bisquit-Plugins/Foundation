@@ -1063,12 +1063,12 @@
       "default_expression": "false",
       "description": "If this is true, the player will parachute onto the Moon instead - use only in debug situations.",
       "language_key": "gc.configgui.disable_lander",
-      "decision": "ported",
+      "decision": "obsolete",
       "target": {
         "file": "src/main/kotlin/host/bisquit/foundation/world/travel/Arrivals.kt",
         "symbol": "Arrivals.of"
       },
-      "reason": "Legacy default retained; read by the existing behavior after config loading.",
+      "reason": "Always uses the lander; parachuting onto the Moon was a debug option.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/systems/ACentauriSystem/planets/proxima_b/dimension/TeleportTypeProxima_B.java:57:            return new Vector3(x, ConfigManagerCore.disableLander ? 250.0 : 900.0, z);",
@@ -1227,12 +1227,12 @@
       "default_expression": "2.0",
       "description": "Solar panels will work (default 2x) more effective on space stations.",
       "language_key": "gc.configgui.space_station_energy_scalar",
-      "decision": "ported",
+      "decision": "obsolete",
       "target": {
         "file": "src/main/kotlin/host/bisquit/foundation/power/PowerBlockEntity.kt",
         "symbol": "tick"
       },
-      "reason": "Legacy default retained; read by the existing behavior after config loading.",
+      "reason": "Fixed at the legacy default of 2; station bodies carry the bonus in their solar_energy.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/systems/ACentauriSystem/planets/proxima_b/dimension/WorldProviderProxima_B_WE.java:474:\t\t\tsolarMultiplier = s * s * s * ConfigManagerCore.spaceStationEnergyScalar;",
@@ -4439,13 +4439,13 @@
       "default_expression": "true",
       "description": "Enable/Disable make duplicate schematic.",
       "language_key": "gc.configgui.enableDuplicateSchematic",
-      "decision": "ported",
+      "decision": "obsolete",
       "target": {
         "file": "src/main/kotlin/host/bisquit/foundation/admin/AdminConfig.kt",
         "symbol": "enableDuplicateSchematic",
         "path": "crafting.enableDuplicateSchematic"
       },
-      "reason": "Blank-schematic and copy recipes use the server option when matching ingredients.",
+      "reason": "Blank-schematic and copy recipes are always enabled.",
       "previous_decision": "not_wired",
       "legacy_reads": [
         "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/items/ItemBasicGS.java:208:\t\telse if (n == BasicItems.BLANK_SCHEMATIC.getMeta() && !GSConfigSchematics.enableDuplicateSchematic) {",

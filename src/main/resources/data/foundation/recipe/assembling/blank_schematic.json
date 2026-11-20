@@ -2,12 +2,7 @@
   "type": "foundation:assembling",
   "ingredients": [
     {
-      "type": "foundation:config",
-      "option": "duplicate_schematic",
-      "value": true,
-      "ingredient": {
-        "tag": "c:plates/meteoric_iron"
-      }
+      "tag": "c:plates/meteoric_iron"
     },
     {
       "item": "minecraft:ink_sac"

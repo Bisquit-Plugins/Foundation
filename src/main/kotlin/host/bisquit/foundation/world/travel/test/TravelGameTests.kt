@@ -90,19 +90,6 @@ object TravelGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun disableLanderOnlyRemovesTheMoonVehicle(helper: GameTestHelper) {
-        val moon = Arrivals.configured(CelestialBodies.MOON, Arrivals.of(CelestialBodies.MOON), true)
-        val mars = Arrivals.configured(CelestialBodies.MARS, Arrivals.of(CelestialBodies.MARS), true)
-        val venus = Arrivals.configured(CelestialBodies.VENUS, Arrivals.of(CelestialBodies.VENUS), true)
-        helper.assertTrue(moon.vehicle == null && moon.chestHeight == 220.0 && moon.chestRange == 4.0,
-            "Moon uses a parachute and a chest four blocks away at y=220")
-        helper.assertTrue(mars.vehicle == Vehicle.BALLOONS && mars.height == 250.0, "Mars retains its balloons at the lower entry height")
-        helper.assertTrue(venus.vehicle == Vehicle.VENUS_ENTRY_POD && venus.height == 900.0, "Venus ignores disableLander")
-        helper.succeed()
-    }
-
-    @GameTest(template = CoreGameTests.EMPTY)
-    @JvmStatic
     fun arrivalVehicleIgnoresCactusDamage(helper: GameTestHelper) {
         val lander = requireNotNull(Travel.lander.get().create(helper.level))
         val at = helper.absolutePos(BlockPos(8, 3, 8))

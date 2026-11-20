@@ -1,7 +1,6 @@
 package host.bisquit.foundation.power
 
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.energy.EnergyBuffer
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.machine.Face
@@ -91,7 +90,6 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         daytime = station || fraction < 0.25f || fraction > 0.75f
         raining = (environment?.atmosphere?.precipitation ?: true) && (level.isRaining || level.isThundering)
         boost = environment?.solarEnergy ?: 1f
-        if (station || body?.key() == CelestialBodies.ASTEROIDS) boost *= AdminConfig.spaceStationEnergyScalar.get().toFloat() / 2f
         if (venus && worldPosition.y > 90 && !modern) boost += (worldPosition.y - 90) / 1000f
         if (kind == PowerKind.ARRAY_CONTROLLER && station) boost *= 1.1f
         if (!level.dimensionType().hasSkyLight()) boost = 0f

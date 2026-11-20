@@ -22,7 +22,6 @@ import host.bisquit.foundation.survival.OxygenRules
 import host.bisquit.foundation.survival.SurvivalState
 import host.bisquit.foundation.world.station.StationBook
 import host.bisquit.foundation.world.station.StationOrbit
-import host.bisquit.foundation.world.travel.Arrivals
 import host.bisquit.foundation.world.travel.constrainLanding
 import host.bisquit.foundation.world.zerog.Body
 import host.bisquit.foundation.world.zerog.Controls
@@ -139,18 +138,13 @@ object ConfigGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun arrivalOptionsChangeVehicleAndLandingCoordinates(helper: GameTestHelper) {
-        val lander = AdminConfig.disableLander.get()
+    fun worldBordersConstrainLandingCoordinates(helper: GameTestHelper) {
         val border = AdminConfig.otherPlanetWorldBorders.get()
         try {
-            AdminConfig.disableLander.set(true)
-            val arrival = Arrivals.of(CelestialBodies.MOON)
-            helper.assertTrue(arrival.vehicle == null && arrival.height == 250.0, "Disabling the lander must use a parachute arrival at 250")
             AdminConfig.otherPlanetWorldBorders.set(100)
             val landing = constrainLanding(1000.0, 500.0)
             helper.assertTrue(landing == 98.0 to 49.0, "Landing limits must preserve the incoming direction")
         } finally {
-            AdminConfig.disableLander.set(lander)
             AdminConfig.otherPlanetWorldBorders.set(border)
         }
         helper.succeed()
