@@ -281,5 +281,21 @@
       }
     ],
     "subtitle": "subtitles.foundation.item.geological_scanner.empty"
+  },
+  "cutscene.moon_flight": {
+    "sounds": [
+      {
+        "name": "foundation:cutscene/moon_flight",
+        "stream": true
+      }
+    ]
+  },
+  "cutscene.earth_return": {
+    "sounds": [
+      {
+        "name": "foundation:cutscene/earth_return",
+        "stream": true
+      }
+    ]
   }
 }

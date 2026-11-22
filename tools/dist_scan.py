@@ -23,6 +23,7 @@ ALLOW = {
     "host/bisquit/foundation/beam/BeamFeature": (SETUP, {"BeamClient"}),
     "host/bisquit/foundation/boss/BossFeature": (SETUP, {"BossClient"}),
     "host/bisquit/foundation/crafting/CraftingFeature": (SETUP, {"CraftingClient"}),
+    "host/bisquit/foundation/cutscene/CutsceneFeature": (HANDLER, {"CutsceneClient"}),
     "host/bisquit/foundation/creature/CreatureFeature": (SETUP, {"CreatureClient"}),
     "host/bisquit/foundation/display/DisplayFeature": (SETUP, {"DisplayClient"}),
     "host/bisquit/foundation/dungeon/DungeonFeature": (SETUP, {"DungeonClient"}),

@@ -4,6 +4,7 @@ import host.bisquit.foundation.admin.AdminFeature
 import host.bisquit.foundation.beam.BeamFeature
 import host.bisquit.foundation.boss.BossFeature
 import host.bisquit.foundation.crafting.CraftingFeature
+import host.bisquit.foundation.cutscene.CutsceneFeature
 import host.bisquit.foundation.creature.CreatureFeature
 import host.bisquit.foundation.devtour.DevTourFeature
 import host.bisquit.foundation.display.DisplayFeature
@@ -44,6 +45,6 @@ object Features {
         CraftingFeature, PowerFeature, GsMachineFeature, RefiningFeature, LogisticsFeature,
         GadgetFeature, MinerFeature, UtilityFeature, BeamFeature,
         RaceFeature, DisplayFeature, AdminFeature, SuitFeature,
-        FixtureFeature, ToolFeature, WeatherFeature, DevTourFeature,
+        FixtureFeature, ToolFeature, WeatherFeature, DevTourFeature, CutsceneFeature,
     )
 }
