@@ -189,6 +189,20 @@ object UtilityGameTests {
         }
     }
 
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @JvmStatic
+    fun emergencyPostOpensOnRedstone(helper: GameTestHelper) {
+        helper.setBlock(POS, CoreMachines.EMERGENCY_POST.get())
+        helper.setBlock(POS.north(), Blocks.STONE)
+        val post = helper.getBlockEntity<EmergencyPostBlockEntity>(POS)
+        helper.startSequence()
+            .thenExecute { helper.setBlock(POS.above(), Blocks.REDSTONE_BLOCK) }
+            .thenWaitUntil { helper.assertTrue(post.open == 14, "a signal should open every flap except the blocked north one") }
+            .thenExecute { helper.setBlock(POS.above(), Blocks.AIR) }
+            .thenWaitUntil { helper.assertTrue(post.open == 0, "losing the signal should close the flaps") }
+            .thenSucceed()
+    }
+
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
     @JvmStatic
     fun fourPlatformsCarryPlayerUp(helper: GameTestHelper) {

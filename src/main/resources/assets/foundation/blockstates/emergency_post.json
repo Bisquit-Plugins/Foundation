@@ -1,9 +1,6 @@
 {
   "variants": {
-    "kit=true": {
-      "model": "foundation:block/gc/emergency_box"
-    },
-    "kit=false": {
+    "": {
       "model": "foundation:block/gc/emergency_box"
     }
   }

@@ -17,12 +17,14 @@ import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.InteractionResultHolder
 import net.minecraft.world.ItemInteractionResult
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.alchemy.PotionContents
 import net.minecraft.world.item.alchemy.Potions
+import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.item.component.BlockItemStateProperties
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
@@ -30,6 +32,7 @@ import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
+import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.phys.AABB
@@ -37,8 +40,19 @@ import net.minecraft.world.phys.BlockHitResult
 import net.neoforged.neoforge.items.ItemHandlerHelper
 
 class EmergencyPostBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.EMERGENCY_POST), PartialSealableBlock {
-    init { registerDefaultState(stateDefinition.any().setValue(KIT, false)) }
-    override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(KIT) }
+    init { registerDefaultState(stateDefinition.any().setValue(KIT, false).setValue(POWERED, false)) }
+    override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(KIT, POWERED) }
+    override fun getStateForPlacement(context: BlockPlaceContext): BlockState =
+        defaultBlockState().setValue(POWERED, context.level.hasNeighborSignal(context.clickedPos))
+    override fun setPlacedBy(level: Level, pos: BlockPos, state: BlockState, placer: LivingEntity?, stack: ItemStack) {
+        if (state.getValue(POWERED)) (level.getBlockEntity(pos) as? EmergencyPostBlockEntity)?.powered(true)
+    }
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, from: BlockPos, moving: Boolean) {
+        val powered = level.hasNeighborSignal(pos)
+        if (level.isClientSide || powered == state.getValue(POWERED)) return
+        level.setBlock(pos, state.setValue(POWERED, powered), Block.UPDATE_CLIENTS)
+        (level.getBlockEntity(pos) as? EmergencyPostBlockEntity)?.powered(powered)
+    }
     override fun isSealed(level: BlockGetter, pos: BlockPos, state: BlockState, face: Direction) = face.axis.isVertical
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? EmergencyPostBlockEntity)?.click(player, hit.direction, InteractionHand.MAIN_HAND)
@@ -57,6 +71,7 @@ class EmergencyPostBlock(properties: Properties) : UtilityBlock(properties, Util
 
     companion object {
         val KIT = BooleanProperty.create("kit")
+        val POWERED: BooleanProperty = BlockStateProperties.POWERED
         fun filledStack() = utilityItem("emergency_post").apply {
             set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(KIT, true))
             set(DataComponents.ITEM_NAME, Component.translatable("block.foundation.emergency_post.filled"))
@@ -133,6 +148,12 @@ class EmergencyPostBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockE
         }
         cooldown = 12
         open = open xor bit
+        sync()
+    }
+
+    /** A rising redstone signal opens every flap that has room, a falling one closes them all */
+    fun powered(on: Boolean) {
+        open = if (on) 15 else 0
         sync()
     }
 
