@@ -3031,22 +3031,22 @@
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:198 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:rocket_modules:0",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/module_lander_1.json"
+    "status": "skipped",
+    "reason": "Lander modules removed"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:199 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:rocket_modules:1",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/module_lander_2.json"
+    "status": "skipped",
+    "reason": "Lander modules removed"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:200 (CraftingRecipesOverworld.addItemRecipes)",
     "kind": "shaped",
     "result": "galaxyspace:rocket_modules:2",
-    "status": "converted",
-    "file": "src/main/resources/data/foundation/recipe/module_lander_3.json"
+    "status": "skipped",
+    "reason": "Lander modules removed"
   },
   {
     "source": "GalaxySpace/src/main/java/galaxyspace/systems/SolarSystem/planets/overworld/recipes/CraftingRecipesOverworld.java:202 (CraftingRecipesOverworld.addItemRecipes)",

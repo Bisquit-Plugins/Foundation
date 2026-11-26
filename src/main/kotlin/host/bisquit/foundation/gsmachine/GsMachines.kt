@@ -159,7 +159,7 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
                 val part = listOf("cone", "body", "body", "engine", "booster", "booster", "stabiliser", "stabiliser")[index]
                 (3..7).any { stack.isItem("rocket_${part}_tier_$it") }
             }
-            8 -> listOf("module_lander_3", "license_t4", "license_t5", "license_t6").any(stack::isItem)
+            8 -> listOf("license_t4", "license_t5", "license_t6").any(stack::isItem)
             else -> stack.`is`(Items.CHEST)
         }
     }, limit = 1)

@@ -423,30 +423,6 @@
     },
     {
       "manifest": "gs_items.json",
-      "id": "module_lander_1",
-      "flags": [
-        "behavior"
-      ],
-      "evidence": "Legacy ItemRocketModules has tooltips only. CraftingRecipesOverworld, SchematicTier2Recipe, SchematicConeRecipe, SchematicBodyRecipe and SlotRocketAssembly consume them as ingredients/licenses. Current recipes and gsmachine assembly consume the same ids."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "module_lander_2",
-      "flags": [
-        "behavior"
-      ],
-      "evidence": "Legacy ItemRocketModules has tooltips only. CraftingRecipesOverworld, SchematicTier2Recipe, SchematicConeRecipe, SchematicBodyRecipe and SlotRocketAssembly consume them as ingredients/licenses. Current recipes and gsmachine assembly consume the same ids."
-    },
-    {
-      "manifest": "gs_items.json",
-      "id": "module_lander_3",
-      "flags": [
-        "behavior"
-      ],
-      "evidence": "Legacy ItemRocketModules has tooltips only. CraftingRecipesOverworld, SchematicTier2Recipe, SchematicConeRecipe, SchematicBodyRecipe and SlotRocketAssembly consume them as ingredients/licenses. Current recipes and gsmachine assembly consume the same ids."
-    },
-    {
-      "manifest": "gs_items.json",
       "id": "module_small_fuelcanister",
       "flags": [
         "behavior"

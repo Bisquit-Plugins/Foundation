@@ -1,6 +1,8 @@
 package host.bisquit.foundation.compat.jei
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.Modules
+import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.crafting.Fabricators
 import host.bisquit.foundation.crafting.CraftingFeature
 import host.bisquit.foundation.crafting.RocketAssemblerRecipe
@@ -28,6 +30,7 @@ import host.bisquit.foundation.utility.client.MagneticCraftingScreen
 import mezz.jei.api.IModPlugin
 import mezz.jei.api.JeiPlugin
 import mezz.jei.api.constants.RecipeTypes
+import mezz.jei.api.constants.VanillaTypes
 import mezz.jei.api.gui.handlers.IGuiClickableArea
 import mezz.jei.api.gui.handlers.IGuiContainerHandler
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter
@@ -59,6 +62,8 @@ class FoundationJeiPlugin : IModPlugin {
 
     override fun onRuntimeAvailable(jeiRuntime: IJeiRuntime) {
         JeiTour.runtime = jeiRuntime
+        val wip = Modules.all.flatMap { it.tabContents(Tab.WIP) }.map { ItemStack(it) }
+        jeiRuntime.ingredientManager.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, wip)
     }
 
     override fun registerItemSubtypes(registration: ISubtypeRegistration) {

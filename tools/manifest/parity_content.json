@@ -545,18 +545,6 @@
         "what": "Restore legacy registration values or tooltip lines from ItemOxygenTank."
       },
       {
-        "id": "module_lander_1",
-        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
-      },
-      {
-        "id": "module_lander_2",
-        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
-      },
-      {
-        "id": "module_lander_3",
-        "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
-      },
-      {
         "id": "module_small_fuelcanister",
         "what": "Restore legacy registration values or tooltip lines from ItemRocketModules."
       },

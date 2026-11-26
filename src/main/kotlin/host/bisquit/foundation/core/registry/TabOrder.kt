@@ -116,7 +116,6 @@ internal object TabOrder {
             id.startsWith("thermal_cloth") -> 7
             id == "thermal_fabric" -> 8
             id == "module_base" || id.startsWith("module_") && id.has("expander", "stabiliser", "speed", "energy") -> 13
-            id.startsWith("module_lander") -> 12
             id == "module_smallcanister" -> 11
             id.startsWith("module_") -> 10
             else -> 9

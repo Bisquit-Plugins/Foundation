@@ -373,27 +373,6 @@
       "todo": []
     },
     {
-      "id": "module_lander_1",
-      "source": "galaxyspace:rocket_modules",
-      "meta": 0,
-      "class": "ItemRocketModules",
-      "todo": []
-    },
-    {
-      "id": "module_lander_2",
-      "source": "galaxyspace:rocket_modules",
-      "meta": 1,
-      "class": "ItemRocketModules",
-      "todo": []
-    },
-    {
-      "id": "module_lander_3",
-      "source": "galaxyspace:rocket_modules",
-      "meta": 2,
-      "class": "ItemRocketModules",
-      "todo": []
-    },
-    {
       "id": "module_small_fuelcanister",
       "source": "galaxyspace:rocket_modules",
       "meta": 3,
