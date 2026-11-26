@@ -209,6 +209,13 @@
       "meta": 0,
       "class": "WallBlock",
       "todo": []
+    },
+    {
+      "id": "desh_decoration_ladder",
+      "source": null,
+      "meta": 0,
+      "class": "LadderBlock",
+      "todo": []
     }
   ],
   "items": [

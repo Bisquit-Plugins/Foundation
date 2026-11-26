@@ -979,6 +979,13 @@
       "meta": 0,
       "class": "FluidPipeBlock",
       "todo": []
+    },
+    {
+      "id": "tin_decoration_ladder",
+      "source": null,
+      "meta": 0,
+      "class": "LadderBlock",
+      "todo": []
     }
   ],
   "items": []

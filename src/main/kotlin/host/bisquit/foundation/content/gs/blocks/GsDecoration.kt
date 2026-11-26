@@ -1,7 +1,10 @@
 package host.bisquit.foundation.content.gs.blocks
 
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.core.blocks.decorationLadder
 import host.bisquit.foundation.content.core.blocks.decorationShapes
+import host.bisquit.foundation.content.core.blocks.ladder
+import host.bisquit.foundation.content.core.blocks.ladderOf
 import host.bisquit.foundation.content.core.blocks.mineralDrop
 import host.bisquit.foundation.content.core.blocks.shapeId
 import host.bisquit.foundation.content.core.blocks.slab
@@ -74,6 +77,10 @@ object GsDecoration : ContentModule("gs_decoration") {
         )
     }
 
+    val DECORATION_LADDERS = DECORATION_BLOCKS.chunked(2).associateBy { bases ->
+        block(bases[0].id.path.replace("block_1", "ladder")) { ladderOf(bases[0]) }.pickaxe(ToolLevel.IRON).ladder()
+    }
+
     val BASIC_MACHINE_FRAME = rockBlock("basic_machine_frame")
     val ADVANCED_MACHINE_FRAME = rockBlock("advanced_machine_frame")
     val MODERN_MACHINE_FRAME = rockBlock("modern_machine_frame")
@@ -116,13 +123,17 @@ object GsDecoration : ContentModule("gs_decoration") {
         )
     })
 
-    private val fullBlocks get() = blocks - DECORATION_SHAPES.values.flatten().toSet()
+    private val fullBlocks get() = blocks - DECORATION_SHAPES.values.flatten().toSet() - DECORATION_LADDERS.keys
 
-    override fun recipes(output: RecipeOutput) = DECORATION_SHAPES.forEach { (base, shapes) -> output.decorationShapes(base, *shapes.toTypedArray()) }
+    override fun recipes(output: RecipeOutput) {
+        DECORATION_SHAPES.forEach { (base, shapes) -> output.decorationShapes(base, *shapes.toTypedArray()) }
+        DECORATION_LADDERS.forEach { (ladder, bases) -> output.decorationLadder(ladder, *bases.toTypedArray()) }
+    }
 
     override fun blockStates(provider: BlockStateProvider) {
         fullBlocks.forEach { provider.simpleBlock(it.get(), provider.models().getExistingFile(provider.modLoc("block/${it.id.path}"))) }
         DECORATION_SHAPES.forEach { (base, shapes) -> provider.decorationShapes(provider.modLoc("block/${base.id.path}"), *shapes.toTypedArray()) }
+        DECORATION_LADDERS.keys.forEach(provider::decorationLadder)
     }
 
     override fun itemModels(provider: ItemModelProvider) =

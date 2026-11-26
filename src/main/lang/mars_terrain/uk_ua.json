@@ -15,5 +15,6 @@
   "item.foundation.desh_stick": "Палка з деш",
   "item.foundation.fluid_manipulator": "Маніпулятор рідини",
   "item.foundation.raw_desh": "Необроблена деш",
-  "item.foundation.heavy_duty_plate_tier_2": "Надміцна пластина"
+  "item.foundation.heavy_duty_plate_tier_2": "Надміцна пластина",
+  "block.foundation.desh_decoration_ladder": "Декоративна драбина з дешу"
 }

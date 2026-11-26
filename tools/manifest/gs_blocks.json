@@ -706,6 +706,41 @@
       "meta": 0,
       "class": "WallBlock",
       "todo": []
+    },
+    {
+      "id": "aluminum_decoration_ladder",
+      "source": null,
+      "meta": 0,
+      "class": "LadderBlock",
+      "todo": []
+    },
+    {
+      "id": "copper_decoration_ladder",
+      "source": null,
+      "meta": 0,
+      "class": "LadderBlock",
+      "todo": []
+    },
+    {
+      "id": "cobalt_decoration_ladder",
+      "source": null,
+      "meta": 0,
+      "class": "LadderBlock",
+      "todo": []
+    },
+    {
+      "id": "magnesium_decoration_ladder",
+      "source": null,
+      "meta": 0,
+      "class": "LadderBlock",
+      "todo": []
+    },
+    {
+      "id": "nickel_decoration_ladder",
+      "source": null,
+      "meta": 0,
+      "class": "LadderBlock",
+      "todo": []
     }
   ],
   "items": []

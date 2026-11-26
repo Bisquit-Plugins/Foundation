@@ -13,6 +13,7 @@ import net.minecraft.world.item.SpawnEggItem
 import net.minecraft.world.item.TieredItem
 import net.minecraft.world.level.block.BushBlock
 import net.minecraft.world.level.block.CactusBlock
+import net.minecraft.world.level.block.LadderBlock
 import net.minecraft.world.level.block.LeavesBlock
 import net.minecraft.world.level.block.SlabBlock
 import net.minecraft.world.level.block.StairBlock
@@ -27,7 +28,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
  */
 internal object TabOrder {
     private enum class Kind {
-        TERRAIN, ORE, STORAGE_BLOCK, BUILDING, SLAB, STAIRS, WALL, GLASS, LIGHT, PLANT, SPECIAL_BLOCK, TREASURE_CHEST,
+        TERRAIN, ORE, STORAGE_BLOCK, BUILDING, SLAB, STAIRS, WALL, LADDER, GLASS, LIGHT, PLANT, SPECIAL_BLOCK, TREASURE_CHEST,
         GENERATOR, ENERGY_STORAGE, CABLE, PROCESSING, OXYGEN, LAUNCH_PAD, LOGISTICS, OTHER_MACHINE,
         RAW, INGOT, PLATE, CIRCUIT, PART, CANISTER, BUCKET, CELL, BATTERY, FOOD, CANNED_FOOD, SCHEMATIC, KEY, MUSIC_DISC, OTHER_ITEM, SPAWN_EGG,
         TOOL, ARMOR, OXYGEN_GEAR, ROCKET, VEHICLE, PARACHUTE, OTHER_GEAR,
@@ -94,7 +95,7 @@ internal object TabOrder {
 
     /** Subgroups inside a kind, for kinds whose entries come from several modules declared out of order. */
     private fun layout(kind: Kind, id: String): Int = when (kind) {
-        Kind.ORE, Kind.BUILDING, Kind.SLAB, Kind.STAIRS, Kind.WALL -> {
+        Kind.ORE, Kind.BUILDING, Kind.SLAB, Kind.STAIRS, Kind.WALL, Kind.LADDER -> {
             val metal = decorationMetals.indexOfFirst { id.startsWith("${it}_decoration") }
             when {
                 metal >= 0 -> metal
@@ -158,6 +159,7 @@ internal object TabOrder {
                     block is SlabBlock -> Kind.SLAB
                     block is StairBlock -> Kind.STAIRS
                     block is WallBlock -> Kind.WALL
+                    block is LadderBlock -> Kind.LADDER
                     id.has("egg", "geyser", "spout", "concealed", "fallen_meteor") -> Kind.SPECIAL_BLOCK
                     id.has("glass") -> Kind.GLASS
                     id.has("lighting_panel", "torch") -> Kind.LIGHT

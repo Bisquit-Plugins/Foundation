@@ -14,16 +14,20 @@ import net.minecraft.server.packs.PackType
 import net.minecraft.tags.BlockTags
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.item.crafting.Ingredient
+import net.minecraft.world.level.block.LadderBlock
 import net.minecraft.world.level.block.SlabBlock
+import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.WallBlock
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
+import net.minecraft.world.level.material.PushReaction
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider
 import net.neoforged.neoforge.client.model.generators.ModelFile
 
 fun <T : SlabBlock> BlockEntry<T>.slab() = drops(Drops.Custom(::slabLoot)).tag(BlockTags.SLABS).itemTag(ItemTags.SLABS)
 fun <T : StairBlock> BlockEntry<T>.stairs() = tag(BlockTags.STAIRS).itemTag(ItemTags.STAIRS)
 fun <T : WallBlock> BlockEntry<T>.wall() = tag(BlockTags.WALLS).itemTag(ItemTags.WALLS)
+fun <T : LadderBlock> BlockEntry<T>.ladder() = tag(BlockTags.CLIMBABLE)
 
 /** The id of [shape] (slab, stairs or wall) of a decoration block: `cobalt_decoration_block_1` gives `cobalt_decoration_slab_1`. */
 fun BlockEntry<*>.shapeId(shape: String) = id.path.replace("block", shape)
@@ -31,6 +35,8 @@ fun BlockEntry<*>.shapeId(shape: String) = id.path.replace("block", shape)
 fun slabOf(base: BlockEntry<*>) = SlabBlock(Properties.ofFullCopy(base.get()))
 fun stairsOf(base: BlockEntry<*>) = StairBlock(base.get().defaultBlockState(), Properties.ofFullCopy(base.get()))
 fun wallOf(base: BlockEntry<*>) = WallBlock(Properties.ofFullCopy(base.get()).forceSolidOn())
+fun ladderOf(base: BlockEntry<*>) =
+    LadderBlock(Properties.ofFullCopy(base.get()).noOcclusion().sound(SoundType.METAL).pushReaction(PushReaction.DESTROY))
 
 /**
  * Blockstates and block and item models for slabs, stairs and walls textured like the full block whose model is [baseModel],
@@ -74,5 +80,27 @@ fun RecipeOutput.decorationShapes(base: BlockEntry<*>, vararg shapes: BlockEntry
             .apply { pattern.forEach(::pattern) }.unlockedBy("has_${base.id.path}", trigger).save(this)
         SingleItemRecipeBuilder.stonecutting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, shape, cut)
             .unlockedBy("has_${base.id.path}", trigger).save(this, Foundation.id("${shape.id.path}_from_${base.id.path}_stonecutting"))
+    }
+}
+
+/** Blockstate and models of a decoration ladder: the `block/decoration_ladder` shape textured with `block/<id>`, flat as an item. */
+fun BlockStateProvider.decorationLadder(ladder: BlockEntry<out LadderBlock>) {
+    val name = ladder.id.path
+    val texture = Foundation.id("block/$name")
+    horizontalBlock(ladder.get(), models().withExistingParent(name, Foundation.id("block/decoration_ladder"))
+        .texture("ladder", texture).texture("particle", texture))
+    itemModels().withExistingParent(name, "item/generated").texture("layer0", texture)
+}
+
+/** Eight ladders from seven of any of [bases] in the vanilla ladder shape, and one from each base in the stonecutter. */
+fun RecipeOutput.decorationLadder(ladder: BlockEntry<*>, vararg bases: BlockEntry<*>) {
+    ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ladder, 8).define('X', Ingredient.of(*bases))
+        .pattern("X X").pattern("XXX").pattern("X X")
+        .apply { bases.forEach { unlockedBy("has_${it.id.path}", InventoryChangeTrigger.TriggerInstance.hasItems(it)) } }
+        .save(this)
+    bases.forEach { base ->
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(base), RecipeCategory.DECORATIONS, ladder)
+            .unlockedBy("has_${base.id.path}", InventoryChangeTrigger.TriggerInstance.hasItems(base))
+            .save(this, Foundation.id("${ladder.id.path}_from_${base.id.path}_stonecutting"))
     }
 }

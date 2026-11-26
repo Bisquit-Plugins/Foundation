@@ -1,6 +1,9 @@
 package host.bisquit.foundation.content.mars
 
+import host.bisquit.foundation.content.core.blocks.decorationLadder
 import host.bisquit.foundation.content.core.blocks.decorationShapes
+import host.bisquit.foundation.content.core.blocks.ladder
+import host.bisquit.foundation.content.core.blocks.ladderOf
 import host.bisquit.foundation.content.core.blocks.shapeId
 import host.bisquit.foundation.content.core.blocks.slab
 import host.bisquit.foundation.content.core.blocks.slabOf
@@ -64,6 +67,8 @@ object MarsTerrain : MarsBlockModule("mars_terrain") {
         )
     }
 
+    val DESH_DECORATION_LADDER = marsBlock("desh_decoration_ladder") { ladderOf(DESH_DECORATION_BLOCKS[0]) }.pickaxe().ladder()
+
     private val deshRecipePatterns = listOf(listOf("XX ", "XXY"), listOf("XX ", "XX ", " Y "))
 
     override fun recipes(output: RecipeOutput) {
@@ -74,11 +79,15 @@ object MarsTerrain : MarsBlockModule("mars_terrain") {
                 .unlockedBy("has_desh", InventoryChangeTrigger.TriggerInstance.hasItems(MarsItems.COMPRESSED_DESH)).save(output)
         }
         DESH_DECORATION_SHAPES.forEach { (base, shapes) -> output.decorationShapes(base, *shapes.toTypedArray()) }
+        output.decorationLadder(DESH_DECORATION_LADDER, *DESH_DECORATION_BLOCKS.toTypedArray())
     }
 
-    override fun blockStates(provider: BlockStateProvider) = DESH_DECORATION_SHAPES.forEach { (base, shapes) ->
-        provider.simpleBlockWithItem(base.get(), provider.models().getExistingFile(provider.modLoc("block/${base.id.path}")))
-        provider.decorationShapes(provider.modLoc("block/${base.id.path}"), *shapes.toTypedArray())
+    override fun blockStates(provider: BlockStateProvider) {
+        DESH_DECORATION_SHAPES.forEach { (base, shapes) ->
+            provider.simpleBlockWithItem(base.get(), provider.models().getExistingFile(provider.modLoc("block/${base.id.path}")))
+            provider.decorationShapes(provider.modLoc("block/${base.id.path}"), *shapes.toTypedArray())
+        }
+        provider.decorationLadder(DESH_DECORATION_LADDER)
     }
 }
 

@@ -5,7 +5,10 @@ import host.bisquit.foundation.beam.BeamMachineBlock
 import host.bisquit.foundation.beam.BeamNodeBlock
 import host.bisquit.foundation.beam.TelepadPartBlock
 import host.bisquit.foundation.content.core.blocks.CoreBlocks
+import host.bisquit.foundation.content.core.blocks.decorationLadder
 import host.bisquit.foundation.content.core.blocks.decorationShapes
+import host.bisquit.foundation.content.core.blocks.ladder
+import host.bisquit.foundation.content.core.blocks.ladderOf
 import host.bisquit.foundation.content.core.blocks.stairs
 import host.bisquit.foundation.content.core.blocks.stairsOf
 import host.bisquit.foundation.content.core.blocks.wall
@@ -74,6 +77,7 @@ internal object AsteroidContent : ContentModule("asteroids") {
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val STEEL_DECORATION_STAIRS = rareBlock("steel_decoration_stairs") { stairsOf(STEEL_DECORATION_BLOCK) }.pickaxe().stairs()
     val STEEL_DECORATION_WALL = rareBlock("steel_decoration_wall") { wallOf(STEEL_DECORATION_BLOCK) }.pickaxe().wall()
+    val STEEL_DECORATION_LADDER = rareBlock("steel_decoration_ladder") { ladderOf(STEEL_DECORATION_BLOCK) }.pickaxe().ladder()
     val TITANIUM_BLOCK = rareBlock("titanium_block", Properties.of().mapColor(MapColor.STONE).strength(3f,
         0f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)
     val WALKWAY = rareBlock("walkway",
@@ -153,11 +157,15 @@ internal object AsteroidContent : ContentModule("asteroids") {
     val STRANGE_SEED = item("strange_seed", Item.Properties().rarity(SpaceRarity.SPACE), Tab.WIP)
     val STRANGE_SEED_1 = item("strange_seed_1", Item.Properties().rarity(SpaceRarity.SPACE), Tab.WIP)
 
-    override fun recipes(output: RecipeOutput) =
+    override fun recipes(output: RecipeOutput) {
         output.decorationShapes(STEEL_DECORATION_BLOCK, CoreBlocks.STEEL_DECORATION_SLAB, STEEL_DECORATION_STAIRS, STEEL_DECORATION_WALL)
+        output.decorationLadder(STEEL_DECORATION_LADDER, STEEL_DECORATION_BLOCK)
+    }
 
-    override fun blockStates(provider: BlockStateProvider) =
+    override fun blockStates(provider: BlockStateProvider) {
         provider.decorationShapes(Foundation.id("block/asteroids/asteroid_deco_model"), STEEL_DECORATION_STAIRS, STEEL_DECORATION_WALL)
+        provider.decorationLadder(STEEL_DECORATION_LADDER)
+    }
 
     private fun rareBlock(id: String, properties: Properties, tab: Tab? = Tab.BLOCKS) =
         rareBlock(id, tab) { Block(properties) }

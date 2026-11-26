@@ -39,6 +39,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction
+import net.neoforged.neoforge.client.model.generators.BlockStateProvider
 import java.util.function.Supplier
 
 val coreBlockModules: List<ContentModule> = listOf(CoreBlocks, MoonBlocks, CoreMachines, CoreTechnical, DecorationSealables)
@@ -106,6 +107,7 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
 
     val TIN_DECORATION_WALL_1 = spaceBlock("tin_decoration_wall_1") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE).wall()
     val TIN_DECORATION_WALL_2 = spaceBlock("tin_decoration_wall_2") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.STONE).wall()
+    val TIN_DECORATION_LADDER = spaceBlock("tin_decoration_ladder") { ladderOf(TIN_DECORATION_BLOCK_1) }.pickaxe(ToolLevel.STONE).ladder()
     val MARS_COBBLESTONE_WALL = spaceBlock("mars_cobblestone_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe().wall()
     val MARS_DUNGEON_BRICK_WALL = spaceBlock("mars_dungeon_brick_wall") { WallBlock(rock(1.5f, 1.5f)) }.shovel().wall()
 
@@ -157,5 +159,8 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     override fun recipes(output: RecipeOutput) {
         output.decorationShapes(TIN_DECORATION_BLOCK_1, TIN_DECORATION_SLAB_1, TIN_DECORATION_STAIRS_1, TIN_DECORATION_WALL_1, crafting = false)
         output.decorationShapes(TIN_DECORATION_BLOCK_2, TIN_DECORATION_SLAB_2, TIN_DECORATION_STAIRS_2, TIN_DECORATION_WALL_2, crafting = false)
+        output.decorationLadder(TIN_DECORATION_LADDER, TIN_DECORATION_BLOCK_1, TIN_DECORATION_BLOCK_2)
     }
+
+    override fun blockStates(provider: BlockStateProvider) = provider.decorationLadder(TIN_DECORATION_LADDER)
 }

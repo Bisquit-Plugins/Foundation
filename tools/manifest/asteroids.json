@@ -146,6 +146,13 @@
       "meta": 0,
       "class": "WallBlock",
       "todo": []
+    },
+    {
+      "id": "steel_decoration_ladder",
+      "source": null,
+      "meta": 0,
+      "class": "LadderBlock",
+      "todo": []
     }
   ],
   "items": [
