@@ -86,7 +86,11 @@ internal object TabOrder {
     private fun id(stack: ItemStack) = BuiltInRegistries.ITEM.getKey(stack.item).path
 
     /** Entries that belong next to another one declared elsewhere; stacks sharing an id always stay together. */
-    private fun family(id: String) = if (id == "hydroponic_farm") "hydroponic_base" else id
+    private fun family(id: String) = when (id) {
+        "hydroponic_farm" -> "hydroponic_base"
+        "temp_shield_control" -> "shield_controller"
+        else -> id
+    }
 
     /** Subgroups inside a kind, for kinds whose entries come from several modules declared out of order. */
     private fun layout(kind: Kind, id: String): Int = when (kind) {
