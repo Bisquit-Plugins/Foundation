@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "foundation:cube_arc_lamp",
+    "count": 1
+  },
+  "pattern": [
+    "XGX",
+    "GAG",
+    "XGX"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "A": {
+      "item": "foundation:arc_lamp"
+    }
+  }
+}

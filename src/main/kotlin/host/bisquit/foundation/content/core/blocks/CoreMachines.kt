@@ -33,6 +33,7 @@ import host.bisquit.foundation.refining.RefiningMachines
 import host.bisquit.foundation.rocket.LandingPadBlock
 import host.bisquit.foundation.rocket.PadKind
 import host.bisquit.foundation.utility.ArcLampBlock
+import host.bisquit.foundation.utility.CubeArcLampBlock
 import host.bisquit.foundation.utility.EmergencyPostBlock
 import host.bisquit.foundation.utility.HydraulicPlatformBlock
 import host.bisquit.foundation.utility.MagneticCraftingBlock
@@ -116,6 +117,9 @@ object CoreMachines : GalacticraftBlocks("core_machines") {
     val HYDRAULIC_PLATFORM = spaceBlock("hydraulic_platform", Tab.MACHINES) { HydraulicPlatformBlock(metal(1f, 6f).noOcclusion()) }.pickaxe()
     val ARC_LAMP = spaceBlock("arc_lamp", Tab.MACHINES) {
         ArcLampBlock(Properties.of().strength(0.1f).sound(SoundType.METAL).lightLevel { if (it.getValue(ArcLampBlock.POWERED)) 0 else 13 }.noOcclusion())
+    }
+    val CUBE_ARC_LAMP = spaceBlock("cube_arc_lamp", Tab.MACHINES) {
+        CubeArcLampBlock(Properties.of().strength(0.1f).sound(SoundType.METAL).lightLevel { if (it.getValue(CubeArcLampBlock.POWERED)) 0 else 15 })
     }
 
     val ALUMINUM_WIRE = spaceBlock("aluminum_wire", Tab.MACHINES) { WireBlock(WireTier.ALUMINUM, false, wire()) }

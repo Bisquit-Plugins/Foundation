@@ -701,6 +701,13 @@
       "todo": []
     },
     {
+      "id": "cube_arc_lamp",
+      "source": null,
+      "meta": 0,
+      "class": "CubeArcLampBlock",
+      "todo": []
+    },
+    {
       "id": "aluminum_wire",
       "source": "galacticraftcore:aluminum_wire",
       "meta": 0,

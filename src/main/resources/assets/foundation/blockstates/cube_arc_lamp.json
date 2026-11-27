@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "foundation:block/cube_arc_lamp"
+    },
+    "powered=true": {
+      "model": "foundation:block/cube_arc_lamp_off"
+    }
+  }
+}

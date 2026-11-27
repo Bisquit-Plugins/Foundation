@@ -13,6 +13,7 @@ object UtilityRegistries {
     val entities = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Foundation.ID)
     val menus = DeferredRegister.create(Registries.MENU, Foundation.ID)
     val ARC_LAMP = entity("arc_lamp", ::ArcLampBlockEntity)
+    val CUBE_ARC_LAMP = entity("cube_arc_lamp", ::CubeArcLampBlockEntity)
     val EMERGENCY_POST = entity("emergency_post", ::EmergencyPostBlockEntity)
     val PLATFORM = entity("hydraulic_platform", ::PlatformBlockEntity)
     val DETECTOR = entity("concealed_detector", ::PlayerDetectorBlockEntity)

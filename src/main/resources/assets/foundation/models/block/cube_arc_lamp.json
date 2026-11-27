@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "foundation:block/cube_arc_lamp_on",
+    "top": "foundation:block/cube_arc_lamp_cap",
+    "bottom": "foundation:block/cube_arc_lamp_cap",
+    "particle": "foundation:block/cube_arc_lamp_on"
+  }
+}

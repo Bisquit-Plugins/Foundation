@@ -161,6 +161,23 @@ object UtilityGameTests {
         helper.succeed()
     }
 
+    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @JvmStatic
+    fun cubeLampLightsTheGroundAroundItsPostUntilPowered(helper: GameTestHelper) {
+        for (x in 1..14) for (z in 1..14) helper.setBlock(BlockPos(x, 1, z), Blocks.STONE)
+        for (y in 2..4) helper.setBlock(BlockPos(7, y, 7), Blocks.STONE)
+        val lamp = BlockPos(7, 5, 7)
+        helper.setBlock(lamp, CoreMachines.CUBE_ARC_LAMP.get())
+        val ground = BlockPos(11, 2, 7)
+        val above = BlockPos(7, 7, 7)
+        helper.startSequence().thenWaitUntil { helper.assertBlockPresent(CoreTechnical.BRIGHT_AIR.get(), ground) }
+            .thenExecute {
+                helper.assertBlockPresent(Blocks.AIR, above)
+                helper.setBlock(lamp.east(), Blocks.REDSTONE_BLOCK)
+            }
+            .thenWaitUntil { helper.assertBlockPresent(Blocks.AIR, ground) }.thenSucceed()
+    }
+
     private data class Quad(val rear: Direction, val yaw: Float, val pitch: Float, val expected: Direction)
 
     private fun lamp(helper: GameTestHelper): BlockPos {
