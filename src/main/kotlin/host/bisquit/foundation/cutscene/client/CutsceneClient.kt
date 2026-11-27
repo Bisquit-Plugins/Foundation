@@ -1,6 +1,7 @@
 package host.bisquit.foundation.cutscene.client
 
 import host.bisquit.foundation.cutscene.Cutscene
+import host.bisquit.foundation.cutscene.CutsceneFinishedPayload
 import net.minecraft.Util
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
@@ -9,6 +10,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.client.resources.sounds.SoundInstance
 import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvent
+import net.neoforged.neoforge.network.PacketDistributor
 
 internal object CutsceneClient {
     fun play(cutscene: Cutscene) = Minecraft.getInstance().setScreen(CutsceneScreen(cutscene))
@@ -53,5 +55,6 @@ internal class CutsceneScreen(private val cutscene: Cutscene) : Screen(Component
         sound?.let { minecraft?.soundManager?.stop(it) }
         film?.close()
         film = null
+        if (minecraft?.connection != null) PacketDistributor.sendToServer(CutsceneFinishedPayload)
     }
 }

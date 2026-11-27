@@ -1,5 +1,6 @@
 package host.bisquit.foundation.world.travel
 
+import host.bisquit.foundation.cutscene.CutsceneFeature
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerPlayer
@@ -34,8 +35,8 @@ enum class Vehicle(private val type: () -> EntityType<out ArrivalVehicle>) {
 }
 
 /**
- * An arrival vehicle holds still for [HOLD_TICKS] while the world around it loads,
- * then descends by the rules of its kind. It carries what the rocket brought in [hold], keeps its rider in while it
+ * An arrival vehicle holds still for [HOLD_TICKS] while the world around it loads, and for as long as its rider watches
+ * a cutscene, then descends by the rules of its kind. It carries what the rocket brought in [hold], keeps its rider in while it
  * flies, and once empty opens its hold like a parachest. Physics run on the server; clients only draw.
  */
 abstract class ArrivalVehicle(type: EntityType<out ArrivalVehicle>, level: Level) : Entity(type, level) {
@@ -98,6 +99,7 @@ abstract class ArrivalVehicle(type: EntityType<out ArrivalVehicle>, level: Level
             if (lerpSteps > 0) lerpPositionAndRotationStep(lerpSteps--, lerpTarget.x, lerpTarget.y, lerpTarget.z, lerpYRot.toDouble(), lerpXRot.toDouble())
             return
         }
+        if (passengers.any(CutsceneFeature::watching)) tickCount = 0
         steer()
         val speed = deltaMovement.y
         deltaMovement = motion()

@@ -1,5 +1,7 @@
 package host.bisquit.foundation.world.travel
 
+import host.bisquit.foundation.cutscene.Cutscene
+import host.bisquit.foundation.cutscene.CutsceneFeature
 import host.bisquit.foundation.map.CelestialMap
 import host.bisquit.foundation.map.DestinationChosenEvent
 import host.bisquit.foundation.player.GearSlot
@@ -7,6 +9,7 @@ import host.bisquit.foundation.player.PlayerGear
 import host.bisquit.foundation.progress.ProgressTriggers
 import host.bisquit.foundation.rocket.RocketEntity
 import host.bisquit.foundation.rocket.RocketLeftAtmosphereEvent
+import host.bisquit.foundation.space.CelestialBodies
 import host.bisquit.foundation.space.CelestialBody
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
@@ -37,10 +40,13 @@ fun interface StationArrivals {
 
 /**
  * The journey, server side. A rocket leaving the atmosphere opens the celestial map for everyone aboard and keeps
- * them while they choose; the choice captures the rocket and [travel]s its pilot to the body by [Arrivals].
+ * them while they choose; the choice captures the rocket and [travel]s its pilot to the body by [Arrivals], playing
+ * the body's cutscene on the way down.
  */
 object Journeys {
     var stations = StationArrivals.NONE
+
+    private val cutscenes = mapOf(CelestialBodies.MOON to Cutscene.MOON_FLIGHT, CelestialBodies.OVERWORLD to Cutscene.EARTH_RETURN)
 
     internal fun onLeftAtmosphere(event: RocketLeftAtmosphereEvent) {
         val rocket = event.rocket
@@ -67,6 +73,7 @@ object Journeys {
         val cargo = RocketCargo.of(rocket)
         rocket.discard()
         travel(player, cargo, landing)
+        if (event.station == null) cutscenes[event.body.key()]?.let { CutsceneFeature.play(player, it) }
     }
 
     /**
