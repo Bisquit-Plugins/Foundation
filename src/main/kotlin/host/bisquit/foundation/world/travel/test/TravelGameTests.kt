@@ -63,6 +63,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
+import kotlin.math.abs
 
 @GameTestHolder(Foundation.ID)
 @PrefixGameTestTemplate(false)
@@ -319,22 +320,24 @@ object TravelGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
     @JvmStatic
-    fun landerLandsAndEngineSlowsIt(helper: GameTestHelper) {
+    fun landerBrakesToOneMeterASecondAndSurvivesFive(helper: GameTestHelper) {
         floor(helper)
-        val coasting = falling(helper, Travel.lander.get(), Vec3(4.5, 13.0, 4.5), 0.3)
-        val braking = falling(helper, Travel.lander.get(), Vec3(11.5, 13.0, 11.5), 0.3).apply { keys = LanderKey.JUMP.bit }
-        val pilot = traveller(helper).also { it.startRiding(braking, true) }
-        helper.runAfterDelay(15) {
-            helper.assertTrue(braking.y > coasting.y, "The engine slows the descent: ${braking.y} vs ${coasting.y}")
+        val braking = falling(helper, Travel.lander.get(), Vec3(4.5, 13.0, 4.5), 0.3).apply { keys = LanderKey.JUMP.bit }
+        val gentle = falling(helper, Travel.lander.get(), Vec3(11.5, 2.45, 11.5), 0.44)
+        val pilots = listOf(braking, gentle).map { lander -> traveller(helper).also { it.startRiding(lander, true) } }
+        helper.runAfterDelay(20) {
+            helper.assertTrue(braking.burning && abs(braking.deltaMovement.y + Lander.BRAKED_SPEED) < 1e-9,
+                "The engine brakes the descent to 1 m/s, falling at ${braking.deltaMovement.y}")
         }
         helper.succeedWhen {
-            for (lander in listOf(coasting, braking)) {
-                helper.assertTrue(lander.isAlive && lander.onGround(), "Both landers touch down whole")
+            for (lander in listOf(braking, gentle)) {
+                helper.assertTrue(lander.isAlive && lander.onGround(), "Touching down at up to 5 m/s leaves the lander whole")
                 helper.assertTrue(lander.y == helper.absoluteVec(Vec3(0.0, 2.0, 0.0)).y && lander.xRot == 0f, "Landed upright on the floor, at ${lander.y}")
             }
-            coasting.discard()
+            helper.assertTrue(!braking.burning && braking.canDismount, "The engine stops on the ground and the rider may step out")
             braking.discard()
-            leave(pilot)
+            gentle.discard()
+            pilots.forEach(::leave)
         }
     }
 
@@ -349,6 +352,19 @@ object TravelGameTests {
             helper.assertTrue(balloons.canDismount, "Once down, the rider may step out")
             balloons.discard()
         }
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun landerTakesTheRocketsTier(helper: GameTestHelper) {
+        val at = helper.absoluteVec(Vec3(8.5, 2.0, 8.5))
+        val tier3 = requireNotNull(Vehicle.LANDER.create(helper.level, RocketCargo(emptyList(), 0, 3), at) as? Lander)
+        val bare = requireNotNull(Vehicle.LANDER.create(helper.level, RocketCargo(emptyList(), 0), at) as? Lander)
+        helper.assertTrue(tier3.tier == 3 && tier3.model == "lander_t3", "A tier 3 rocket lands in the tier 3 lander, got ${tier3.tier}")
+        helper.assertTrue(bare.tier == 1, "Without a tier it is the tier 1 lander, got ${bare.tier}")
+        helper.assertTrue(listOf(CelestialBodies.MOON, CelestialBodies.MARS).all { Arrivals.of(it).vehicle == Vehicle.LANDER },
+            "The Moon and Mars receive travellers in the lander")
+        helper.succeed()
     }
 
     @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)

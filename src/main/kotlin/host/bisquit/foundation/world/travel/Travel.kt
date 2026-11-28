@@ -35,7 +35,7 @@ object Travel : Feature {
     private val menus = DeferredRegister.create(Registries.MENU, Foundation.ID)
     private val attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Foundation.ID)
 
-    val lander = vehicle("lander", 3f, 4.25f, ::Lander)
+    val lander = vehicle("lander", 2.2f, 3.5f, ::Lander)
     val landingBalloons = vehicle("landing_balloons", 2f, 2f, ::LandingBalloons)
     val entryPod = vehicle("entry_pod", 1.5f, 3f, ::EntryPod)
     val venusEntryPod = vehicle("venus_entry_pod", 1.5f, 3f, ::EntryPod)

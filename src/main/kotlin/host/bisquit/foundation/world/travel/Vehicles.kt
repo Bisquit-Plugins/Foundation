@@ -9,7 +9,10 @@ import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.world.damagesource.DamageSource
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntityDimensions
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.Pose
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.phys.Vec3
@@ -24,32 +27,94 @@ enum class LanderKey { FORWARD, BACK, LEFT, RIGHT, JUMP, SNEAK;
 }
 
 /**
- * Moon lander. It falls from 900 at 2.5 blocks a tick, pulled down by 0.008 a tick; pitching it drifts it
- * sideways and the engine slows it. Touching down faster than 2 blocks a tick throws the rider out and explodes.
+ * The lander: the upper stage of the rocket that flew there, one model per rocket [tier]. Its rider flies it down as the
+ * 1.12 Moon lander: pitching drifts it sideways, the engine slows the descent to [BRAKED_SPEED] and touching down faster
+ * than [CRASH_SPEED] throws the rider out and explodes.
  */
 class Lander(type: EntityType<Lander>, level: Level) : ArrivalVehicle(type, level) {
     /** [LanderKey] bits the rider holds, sent by their client. */
     var keys = 0
 
-    override val seat = 1.9
+    var tier: Int
+        get() = entityData.get(TIER)
+        set(value) = entityData.set(TIER, value.coerceIn(1, TIERS))
+
+    /** Whether the engines are firing, synced so clients draw their glow and flame. */
+    val burning get() = entityData.get(BURNING)
+
+    val model get() = "lander_t$tier"
+
+    private val shape get() = SHAPES[tier - 1]
+
+    override val seat get() = shape.seat.y
     override val canDismount get() = onGround()
+
+    override fun defineSynchedData(builder: SynchedEntityData.Builder) {
+        builder.define(TIER, 1)
+        builder.define(BURNING, false)
+    }
+
+    override fun onSyncedDataUpdated(key: EntityDataAccessor<*>) {
+        super.onSyncedDataUpdated(key)
+        if (key == TIER) refreshDimensions()
+    }
+
+    override fun getDimensions(pose: Pose): EntityDimensions = shape.size
+
+    override fun load(cargo: RocketCargo) {
+        super.load(cargo)
+        tier = cargo.tier
+    }
+
+    override fun getPassengerAttachmentPoint(passenger: Entity, dimensions: EntityDimensions, scale: Float): Vec3 =
+        Vec3(0.0, shape.seat.y, -shape.seat.z).yRot(Math.toRadians(-yRot.toDouble()).toFloat())
 
     override fun tick() {
         super.tick()
-        if (level().isClientSide && tickCount > HOLD_TICKS && !onGround()) exhaust()
+        if (level().isClientSide && burning) exhaust()
     }
 
     override fun steer() {
         if (onGround()) {
             xRot = 0f
+            entityData.set(BURNING, false)
             return
         }
         if (passengers.isEmpty()) keys = 0
+        deltaMovement = deltaMovement.with(Direction.Axis.Y, deltaMovement.y - 0.008)
         for (key in LanderKey.entries) if (keys and key.bit != 0) press(key)
+        entityData.set(BURNING, keys and LanderKey.JUMP.bit != 0)
         val drift = -sin(Math.toRadians(xRot.toDouble()))
         val yaw = Math.toRadians(yRot.toDouble())
-        deltaMovement = Vec3(cos(yaw) * drift / 2, deltaMovement.y - 0.008, sin(yaw) * drift / 2)
+        deltaMovement = Vec3(cos(yaw) * drift / 2, deltaMovement.y, sin(yaw) * drift / 2)
     }
+
+    /*
+    Autopilot, disabled: the lander flew itself down at up to TOP_SPEED blocks a tick and below BURN_HEIGHT fired its
+    engines, slowing in step with its height over the ground so it settled on its legs at TOUCHDOWN blocks a tick.
+    To bring it back, call autopilot() from steer() until the rider presses a control, and restore the constants.
+
+    private fun autopilot() {
+        val height = heightOverGround()
+        entityData.set(BURNING, tickCount >= HOLD_TICKS && height < BURN_HEIGHT)
+        val limit = -min(height * BRAKING + TOUCHDOWN, TOP_SPEED)
+        deltaMovement = Vec3(0.0, maxOf(deltaMovement.y - 0.08, limit), 0.0)
+    }
+
+    private fun heightOverGround(): Double {
+        val below = (0..BURN_HEIGHT.toInt()).firstOrNull {
+            val pos = blockPosition().below(it)
+            !level().getBlockState(pos).getCollisionShape(level(), pos).isEmpty
+        }
+            ?: return BURN_HEIGHT
+        return y - (blockY - below + 1)
+    }
+
+    const val TOP_SPEED = 3.0
+    const val BRAKING = 0.05
+    const val TOUCHDOWN = 0.15
+    const val BURN_HEIGHT = (TOP_SPEED - TOUCHDOWN) / BRAKING
+    */
 
     private fun press(key: LanderKey) {
         val fall = deltaMovement.y
@@ -58,20 +123,15 @@ class Lander(type: EntityType<Lander>, level: Level) : ArrivalVehicle(type, leve
             LanderKey.BACK -> xRot = (xRot + 1).coerceIn(-45f, 45f)
             LanderKey.LEFT -> yRot -= 1
             LanderKey.RIGHT -> yRot += 1
-            LanderKey.JUMP -> deltaMovement = deltaMovement.with(Direction.Axis.Y, min(fall + 0.03, if (y < 90) -0.15 else -1.0))
+            LanderKey.JUMP -> deltaMovement = deltaMovement.with(Direction.Axis.Y, min(fall + 0.03, -BRAKED_SPEED))
             LanderKey.SNEAK -> deltaMovement = deltaMovement.with(Direction.Axis.Y, min(fall - 0.022, -1.0))
         }
     }
 
-    override fun motion(): Vec3 = when {
-        onGround() -> Vec3.ZERO
-        tickCount < HOLD_TICKS -> deltaMovement.with(Direction.Axis.Y, 0.0)
-        tickCount < HOLD_TICKS + 5 -> deltaMovement.with(Direction.Axis.Y, -2.5)
-        else -> deltaMovement
-    }
+    override fun motion(): Vec3 = if (onGround() || tickCount < HOLD_TICKS) Vec3.ZERO else deltaMovement
 
     override fun landed(speed: Double) {
-        if (abs(speed) <= 2.0) return
+        if (abs(speed) <= CRASH_SPEED) return
         val seatY = y + seat
         passengers.toList().forEach {
             it.stopRiding()
@@ -82,14 +142,47 @@ class Lander(type: EntityType<Lander>, level: Level) : ArrivalVehicle(type, leve
         discard()
     }
 
-    /** Lander flame, pushed out along the pitch. */
+    /** Engine flame under the hull, pushed out along the pitch. */
     private fun exhaust() {
         val pitch = Math.toRadians(xRot.toDouble())
         val yaw = Math.toRadians(yRot.toDouble())
-        val fall = deltaMovement.y
-        level().addParticle(
-            RocketFeature.landerFlame.get(), x, y + 1 + fall / 2, z,
-            4 * cos(yaw) * sin(pitch), -4 * abs(cos(pitch)) + fall / 2, 4 * sin(yaw) * sin(pitch),
+        val spread = bbWidth * 0.3
+        repeat(2) {
+            level().addParticle(RocketFeature.landerFlame.get(), x + (random.nextDouble() - 0.5) * spread, y + 0.3,
+                z + (random.nextDouble() - 0.5) * spread, 3 * cos(yaw) * sin(pitch), -3 * abs(cos(pitch)), 3 * sin(yaw) * sin(pitch))
+        }
+    }
+
+    override fun readAdditionalSaveData(tag: CompoundTag) {
+        super.readAdditionalSaveData(tag)
+        tier = tag.getInt("Tier")
+    }
+
+    override fun addAdditionalSaveData(tag: CompoundTag) {
+        super.addAdditionalSaveData(tag)
+        tag.putInt("Tier", tier)
+    }
+
+    /** A tier's hitbox and where its rider sits, in model space with the front at -z. */
+    private class Shape(width: Float, height: Float, val seat: Vec3) {
+        val size: EntityDimensions = EntityDimensions.fixed(width, height)
+    }
+
+    companion object {
+        const val TIERS = 6
+        /** Touching down faster than this, in blocks per tick, blows the lander up: 5 m/s on the HUD, which shows ten times it. */
+        const val CRASH_SPEED = 0.5
+        /** The slowest the engine brakes the descent to, 1 m/s on the HUD. */
+        const val BRAKED_SPEED = 0.1
+        private val TIER: EntityDataAccessor<Int> = SynchedEntityData.defineId(Lander::class.java, EntityDataSerializers.INT)
+        private val BURNING: EntityDataAccessor<Boolean> = SynchedEntityData.defineId(Lander::class.java, EntityDataSerializers.BOOLEAN)
+        private val SHAPES = listOf(
+            Shape(2.0f, 3.5f, Vec3(0.0, 0.5, 0.0)),
+            Shape(2.2f, 3.8f, Vec3(0.0, 1.1, 0.0)),
+            Shape(2.2f, 3.2f, Vec3(0.0, 0.8, 0.0)),
+            Shape(2.6f, 3.0f, Vec3(0.0, 0.6, 0.0)),
+            Shape(2.6f, 2.4f, Vec3(0.0, 0.55, -0.9)),
+            Shape(2.0f, 4.0f, Vec3(0.0, 0.5, 0.0)),
         )
     }
 }

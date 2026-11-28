@@ -1,0 +1,5 @@
+newmtl lander_t5
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+d 1.0
+map_Kd foundation:model/lander_t5

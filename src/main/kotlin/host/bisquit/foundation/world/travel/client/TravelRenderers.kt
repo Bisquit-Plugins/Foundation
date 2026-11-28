@@ -3,6 +3,8 @@ package host.bisquit.foundation.world.travel.client
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.math.Axis
+import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.vehicle.client.VehicleObjModels
 import host.bisquit.foundation.world.travel.ArrivalVehicle
 import host.bisquit.foundation.world.travel.EntryPod
 import host.bisquit.foundation.world.travel.Lander
@@ -10,6 +12,7 @@ import host.bisquit.foundation.world.travel.LandingBalloons
 import host.bisquit.foundation.world.travel.Parachest
 import host.bisquit.foundation.world.travel.ParachestBlock
 import net.minecraft.client.Minecraft
+import net.minecraft.client.renderer.LightTexture
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.Sheets
@@ -46,27 +49,34 @@ private fun rock(vehicle: ArrivalVehicle, partialTick: Float, pose: PoseStack) {
     if (time > 0) pose.mulPose(Axis.XP.rotationDegrees(sin(time) * time * 0.8f))
 }
 
-/** `RenderLander`: the box model, turned by yaw and pitch, 1.55 blocks up. */
+/** The lander of the rocket's tier, made by tools/landers, tilted by its pitch; its engines glow while they fire. */
 internal class LanderRenderer(context: EntityRendererProvider.Context) : EntityRenderer<Lander>(context) {
-    private val model = context.bakeLayer(TravelModels.LANDER)
-
-    init {
-        shadowRadius = 2f
-    }
-
     override fun render(lander: Lander, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
+        shadowRadius = lander.bbWidth * 0.6f
         pose.pushPose()
-        pose.translate(0.0, 1.55, 0.0)
+        pose.translate(0.0, PIVOT, 0.0)
         pose.mulPose(Axis.YP.rotationDegrees(180f - yaw))
         pose.mulPose(Axis.ZP.rotationDegrees(-Mth.lerp(partialTick, lander.xRotO, lander.xRot)))
         rock(lander, partialTick, pose)
-        pose.scale(-1f, -1f, 1f)
-        model.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(TravelModels.LANDER_TEXTURE)), light, OverlayTexture.NO_OVERLAY)
+        pose.translate(0.0, -PIVOT, 0.0)
+        val model = lander.model
+        val groups = VehicleObjModels.groups(model)
+        fun draw(group: String, light: Int, translucent: Boolean = false) {
+            if (group in groups) VehicleObjModels.draw(model, group, pose, buffers, light, translucent)
+        }
+        draw("body", light)
+        draw("lights", LightTexture.FULL_BRIGHT)
+        if (lander.burning) draw("burn", LightTexture.FULL_BRIGHT)
+        draw("glass", light, translucent = true)
         pose.popPose()
         super.render(lander, yaw, partialTick, pose, buffers, light)
     }
 
-    override fun getTextureLocation(lander: Lander) = TravelModels.LANDER_TEXTURE
+    override fun getTextureLocation(lander: Lander): ResourceLocation = Foundation.id("textures/model/${lander.model}.png")
+
+    private companion object {
+        const val PIVOT = 1.5
+    }
 }
 
 /** `RenderLandingBalloons`: the tumbling balloon cluster, with a parachute above it high in the sky. */

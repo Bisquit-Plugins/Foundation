@@ -5,11 +5,9 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.vehicle.client.VehicleObjModels
-import host.bisquit.foundation.world.travel.client.TravelModels
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.LightTexture
 import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.resources.ResourceLocation
 import org.joml.Vector3f
 import java.util.Random
@@ -188,11 +186,12 @@ internal object Props {
     }
 
     private const val ROCKET = "rocket_tier_1"
+    private const val LANDER = "lander_t1"
     private val rocketTexture: ResourceLocation = Foundation.id("textures/model/$ROCKET.png")
 
-    private fun obj(mesh: MeshBuilder, group: String, shaded: Boolean, keep: (List<Vector3f>) -> Boolean = { true }) {
+    private fun obj(mesh: MeshBuilder, group: String, shaded: Boolean, model: String = ROCKET, keep: (List<Vector3f>) -> Boolean = { true }) {
         val recorder = Recorder(mesh, shaded, keep)
-        VehicleObjModels.draw(ROCKET, group, PoseStack(), MultiBufferSource { recorder }, LightTexture.FULL_BRIGHT)
+        VehicleObjModels.draw(model, group, PoseStack(), MultiBufferSource { recorder }, LightTexture.FULL_BRIGHT)
     }
 
     /** The tier 1 rocket standing on the origin, nose up: its body shaded, the burn and beacon glowing. */
@@ -225,18 +224,11 @@ internal object Props {
         return mesh.build()
     }
 
-    /** The lander's box model standing on its feet at the origin, as its renderer draws it. */
+    /** The tier 1 lander standing on its feet at the origin. */
     fun lander(): Mesh {
-        val raw = MeshBuilder(TravelModels.LANDER_TEXTURE)
-        val model = Minecraft.getInstance().entityModels.bakeLayer(TravelModels.LANDER)
-        val pose = PoseStack()
-        pose.translate(0.0, 1.55, 0.0)
-        pose.scale(-1f, -1f, 1f)
-        model.render(pose, Recorder(raw, true), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-        var low = Float.MAX_VALUE
-        raw.forEach { _, _, z, _, _, _ -> low = minOf(low, z) }
-        val mesh = MeshBuilder(TravelModels.LANDER_TEXTURE)
-        raw.forEach { x, y, z, u, v, shade -> mesh.vertex(x, y, z - low, u, v, shade, shade, shade) }
+        val mesh = MeshBuilder(Foundation.id("textures/model/$LANDER.png"))
+        obj(mesh, "body", true, LANDER)
+        obj(mesh, "glass", true, LANDER)
         return mesh.build()
     }
 }

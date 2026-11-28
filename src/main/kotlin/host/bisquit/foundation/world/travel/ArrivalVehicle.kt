@@ -29,7 +29,7 @@ enum class Vehicle(private val type: () -> EntityType<out ArrivalVehicle>) {
     val entityType get() = type()
 
     fun create(level: Level, cargo: RocketCargo, at: Vec3): ArrivalVehicle? = type().create(level)?.apply {
-        hold.load(cargo)
+        load(cargo)
         moveTo(at.x, at.y, at.z, 0f, 0f)
     }
 }
@@ -60,6 +60,9 @@ abstract class ArrivalVehicle(type: EntityType<out ArrivalVehicle>, level: Level
 
     /** Whether a player may open the hold of the empty vehicle. */
     protected open val canOpen get() = true
+
+    /** Fills the hold with what the rocket brought. */
+    open fun load(cargo: RocketCargo) = hold.load(cargo)
 
     protected open fun shouldMove() = tickCount >= HOLD_TICKS && !onGround()
 

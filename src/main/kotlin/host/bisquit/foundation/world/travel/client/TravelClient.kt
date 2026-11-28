@@ -28,6 +28,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.ModelEvent
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
+import net.neoforged.neoforge.client.event.RenderLivingEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.network.PacketDistributor
 import kotlin.math.abs
@@ -36,7 +37,7 @@ import kotlin.math.sin
 
 /**
  * Arrival on the client: the vehicles' renderers, a far third-person camera while riding one as in 1.12, the lander's
- * controls and HUD, the parachest screen and the parachute's sound.
+ * controls and HUD, the parachest screen and the parachute's sound. Riders of a lander sit hidden in its hull.
  */
 internal object TravelClient {
     private var riding: ArrivalVehicle? = null
@@ -57,6 +58,7 @@ internal object TravelClient {
         bus.addListener { event: RegisterMenuScreensEvent -> event.register(Travel.cargoMenu.get(), ::CargoScreen) }
         bus.addListener { event: RegisterGuiLayersEvent -> event.registerAboveAll(Foundation.id("lander"), LanderHud::render) }
         NeoForge.EVENT_BUS.addListener(::onTick)
+        NeoForge.EVENT_BUS.addListener(RenderLivingEvent.Pre::class.java) { if (it.entity.vehicle is Lander) it.isCanceled = true }
         NeoForge.EVENT_BUS.addListener { event: CalculateDetachedCameraDistanceEvent ->
             if (!AdminConfig.disableVehicleCameraChanges.get() && Minecraft.getInstance().player?.vehicle is ArrivalVehicle) event.distance = 15f
         }
@@ -113,7 +115,9 @@ internal class CargoScreen(menu: CargoMenu, inventory: Inventory, title: Compone
     }
 }
 
-/** 1.12's `OverlayLander`: the entry velocity, and a flashing warning to fire the engine when falling too fast to land. */
+/**
+ * 1.12's `OverlayLander`: the entry velocity, and a flashing warning to fire the engine when falling too fast to land.
+ */
 internal object LanderHud {
     fun render(graphics: GuiGraphics, delta: DeltaTracker) {
         val client = Minecraft.getInstance()
@@ -123,7 +127,7 @@ internal object LanderHud {
         val width = graphics.guiWidth()
         val height = graphics.guiHeight()
         val speed = lander.deltaMovement.y
-        if (speed < -2.0) {
+        if (speed < -Lander.CRASH_SPEED) {
             graphics.pose().pushPose()
             graphics.pose().scale(2f, 2f, 1f)
             val warning = Component.translatable("gui.foundation.lander.warning").withStyle(ChatFormatting.RED)

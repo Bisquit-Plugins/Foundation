@@ -2,6 +2,9 @@ package host.bisquit.foundation.admin
 
 import com.mojang.brigadier.arguments.IntegerArgumentType
 import com.mojang.brigadier.arguments.StringArgumentType
+import com.mojang.brigadier.builder.ArgumentBuilder
+import com.mojang.brigadier.builder.LiteralArgumentBuilder
+import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.map.CelestialMap
@@ -14,6 +17,7 @@ import host.bisquit.foundation.world.station.ServerStations
 import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.travel.Arrivals
 import host.bisquit.foundation.world.travel.Journeys
+import host.bisquit.foundation.world.travel.Lander
 import host.bisquit.foundation.world.travel.RocketCargo
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands.argument
@@ -33,6 +37,7 @@ import java.util.Locale
 import java.util.UUID
 
 internal object AdminCommands {
+    private const val LANDER = "lander_enabled"
     private val confirmation = mutableMapOf<UUID, Long>()
     private val unavailable = DynamicCommandExceptionType { Component.translatable("commands.foundation.destination_unavailable", it.toString()) }
     private val noStation = DynamicCommandExceptionType { Component.translatable("commands.foundation.no_station", it) }
@@ -44,9 +49,12 @@ internal object AdminCommands {
         dispatcher.register(literal("dimensiontp").requires { it.hasPermission(2) }
             .then(argument("body", ResourceLocationArgument.id())
                 .suggests { context, builder -> SharedSuggestionProvider.suggest(reachableBodies(context.source, ':' in builder.remaining), builder) }
-                .executes { teleport(it.source, ResourceLocationArgument.getId(it, "body"), it.source.playerOrException) }
-                .then(playerArgument().executes { teleport(it.source, ResourceLocationArgument.getId(it, "body"), target(it.source,
-                    StringArgumentType.getString(it, "player"))) })))
+                .executes { teleport(it, it.source.playerOrException) }
+                .then(landerOption({ context, tier -> teleport(context, context.source.playerOrException, lander = true, tier) }) { tier ->
+                    playerArgument().executes { teleport(it, named(it), lander = true, tier) }
+                })
+                .then(playerArgument().executes { teleport(it, named(it)) }
+                    .then(landerOption({ context, tier -> teleport(context, named(context), lander = true, tier) })))))
 
         dispatcher.register(literal("emergencykit").requires { it.hasPermission(2) }
             .executes { kit(it.source, it.source.playerOrException) }
@@ -82,6 +90,24 @@ internal object AdminCommands {
         dispatcher.register(miner)
     }
 
+    /**
+     * `lander_enabled`, optionally followed by the lander to come down in, `t1` to `t6`, running [run] with that tier
+     * or null; [next] adds the arguments that may follow either form.
+     */
+    private fun landerOption(run: (CommandContext<CommandSourceStack>, Int?) -> Int,
+                             next: ((Int?) -> ArgumentBuilder<CommandSourceStack, *>)? = null): LiteralArgumentBuilder<CommandSourceStack> {
+        val option = literal(LANDER).executes { run(it, null) }
+        next?.let { option.then(it(null)) }
+        for (tier in 1..Lander.TIERS) {
+            val choice = literal("t$tier").executes { run(it, tier) }
+            next?.let { choice.then(it(tier)) }
+            option.then(choice)
+        }
+        return option
+    }
+
+    private fun named(context: CommandContext<CommandSourceStack>) = target(context.source, StringArgumentType.getString(context, "player"))
+
     private fun playerArgument() = argument("player", StringArgumentType.word()).suggests { context, builder ->
         SharedSuggestionProvider.suggest(context.source.server.playerList.playerNamesArray, builder)
     }
@@ -95,15 +121,22 @@ internal object AdminCommands {
         .filter { (_, body) -> body.destination?.let { source.server.getLevel(it.dimension) } != null }
         .map { (key, _) -> key.location().let { if (!full && it.namespace == Foundation.ID) it.path else it.toString() } }
 
-    private fun teleport(source: CommandSourceStack, id: ResourceLocation, player: ServerPlayer): Int {
+    /**
+     * Sends [player] to the body of the command's `body` argument: onto a station in its orbit, else straight onto its
+     * surface or, with [lander], down from the sky in the vehicle the body receives rockets in, as after a flight; a
+     * lander is the one of [tier], or of tier 1.
+     */
+    private fun teleport(context: CommandContext<CommandSourceStack>, player: ServerPlayer, lander: Boolean = false, tier: Int? = null): Int {
+        val source = context.source
+        val id = ResourceLocationArgument.getId(context, "body")
         val bodies = source.registryAccess().celestialBodies
         val body = bodies.getHolder(id).orElse(null)
             ?: if (id.namespace == ResourceLocation.DEFAULT_NAMESPACE) bodies.getHolder(Foundation.id(id.path)).orElse(null) else null
         val destination = body?.value()?.destination ?: throw unavailable.create(id)
         val level = source.server.getLevel(destination.dimension) ?: throw unavailable.create(id)
         val landing = StationOrbit.forDimension(destination.dimension)?.let { ServerStations.landing(player, it) ?: throw noStation.create(it.planet.displayName) }
-            ?: Arrivals.of(body.key()).surface(level, player.position())
-        Journeys.travel(player, RocketCargo(emptyList(), 0), landing)
+            ?: Arrivals.of(body.key()).let { if (lander) it.landing(level, player.position(), player.random) else it.surface(level, player.position()) }
+        Journeys.travel(player, RocketCargo(emptyList(), 0, tier ?: 1), landing)
         source.sendSuccess({ Component.translatable("commands.dimensionteleport", player.displayName, body.key().displayName) }, true)
         return 1
     }

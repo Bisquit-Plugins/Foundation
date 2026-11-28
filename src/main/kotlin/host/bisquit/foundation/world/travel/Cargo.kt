@@ -20,11 +20,14 @@ import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.FluidUtil
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank
 
-/** What a rocket hands back where it lands, in order: its cargo, the pads it launched from, the rocket itself; and its fuel in mB. */
-data class RocketCargo(val items: List<ItemStack>, val fuel: Int) {
+/**
+ * What a rocket hands back where it lands, in order: its cargo, the pads it launched from, the rocket itself; its fuel in
+ * mB; and the [tier] of the rocket, which picks the Mars lander.
+ */
+data class RocketCargo(val items: List<ItemStack>, val fuel: Int, val tier: Int = 1) {
     companion object {
         fun of(rocket: RocketEntity) =
-            RocketCargo(rocket.cargo.items.map(ItemStack::copy) + rocket.launchPad.copy() + rocket.item.copy(), rocket.fuel)
+            RocketCargo(rocket.cargo.items.map(ItemStack::copy) + rocket.launchPad.copy() + rocket.item.copy(), rocket.fuel, rocket.tier.tier)
     }
 }
 

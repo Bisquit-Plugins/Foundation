@@ -91,7 +91,6 @@ object Arrivals {
     private val byBody: Map<ResourceKey<CelestialBody>, Arrival> = mapOf(
         CelestialBodies.OVERWORLD to Arrival(null, 250.0, chestHeight = 230.0),
         CelestialBodies.MOON to LANDER,
-        CelestialBodies.MARS to BALLOONS,
         body("mercury") to BALLOONS,
         body("barnarda_c1") to BALLOONS,
         CelestialBodies.VENUS to Arrival(Vehicle.VENUS_ENTRY_POD, 900.0),

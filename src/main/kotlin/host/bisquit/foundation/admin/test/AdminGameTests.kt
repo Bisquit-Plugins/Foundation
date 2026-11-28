@@ -114,6 +114,22 @@ object AdminGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun teleportWithLanderArrivesFromTheSky(helper: GameTestHelper) = withPlayer(helper) { player ->
+        helper.assertTrue(run(player, "dimensiontp overworld lander_enabled") == 1 && player.y == 250.0,
+            "With the lander option the player must arrive from the sky as after a flight, got y ${player.y}")
+        val dispatcher = player.server.commands.dispatcher
+        val source = player.createCommandSourceStack().withPermission(2)
+        val suggested = dispatcher.getCompletionSuggestions(dispatcher.parse("dimensiontp mars lander_enabled ", source)).join().list.map { it.text }
+        helper.assertTrue((1..6).all { "t$it" in suggested }, "The Mars landers t1 to t6 must be suggested after the lander option, got $suggested")
+        for (command in listOf("mars lander_enabled t6", "mars lander_enabled t2 admin-test", "mars admin-test lander_enabled t4")) {
+            val parsed = dispatcher.parse("dimensiontp $command", source)
+            helper.assertTrue(parsed.exceptions.isEmpty() && !parsed.reader.canRead() && parsed.context.command != null, "`dimensiontp $command` must parse")
+        }
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun houstonConfirmsBeforeReturningHome(helper: GameTestHelper) = withPlayer(helper) { player ->
         player.setGameMode(GameType.CREATIVE)
         val home = helper.absolutePos(BlockPos(8, 2, 8))
