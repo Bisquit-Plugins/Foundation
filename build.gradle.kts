@@ -52,7 +52,11 @@ neoForge {
             server()
             programArgument("--nogui")
         }
-        create("gameTestServer") { type = "gameTestServer" }
+        create("gameTestServer") {
+            type = "gameTestServer"
+            // -PgameTests=<Class,Class> runs only those game test classes (see core/test/GameTestSelection.kt).
+            findProperty("gameTests")?.let { systemProperty("foundation.gameTests", it.toString()) }
+        }
         create("data") {
             data()
             programArguments.addAll(

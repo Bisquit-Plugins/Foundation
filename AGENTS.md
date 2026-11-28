@@ -35,7 +35,7 @@ In this repository:
   mods are already imported; `tools/asset_map.json` says where each old file went.
 - `src/main/lang/<module>/<locale>.json` - language fragments, merged at build time.
 - `tools/manifest/<group>.json` - old id to new id mapping, written by content agents.
-- `tools/rockets/<model>.py` and `tools/rover_model.py` - generate the rocket and rover models (OBJ, texture, item models)
+- `tools/rockets/<model>.py`, `tools/landers/<model>.py` and `tools/rover_model.py` - generate the rocket, lander and rover models (OBJ, texture, item models)
   with `tools/modelkit.py`; `tools/rockets/rocketkit.py` holds the rockets' shared style. `tools/model_preview.py <model>`
   renders one to `build/preview` without starting the game.
 - `tools/music/<track>.py` - compose the soundtrack with `tools/music/musickit.py`; `uv run --script tools/music/<track>.py`
@@ -48,9 +48,13 @@ In this repository:
 Several agents share this machine, so always build through the wrapper, never `./gradlew` directly:
 
 - `tools/gradle.sh compileKotlin` - compile.
-- `tools/check.sh [module ...]` - the full check: data generation, asset validation for the named
-  modules (all if none), then a headless server boot with game tests. Your work is done when this
+- `GAME_TESTS=<Class,...> tools/check.sh [module ...]` - the check: data generation, asset validation for the named
+  modules (all if none), then a headless server boot with the game tests. Your work is done when this
   prints `OK` for your modules.
+- Run only the game tests relevant to your change: set `GAME_TESTS` to the simple names of the test classes of the
+  features and groups you touched, plus those of any code that calls what you changed (for example
+  `GAME_TESTS=TravelGameTests,AdminGameTests tools/check.sh travel admin`). Run the whole suite, with `GAME_TESTS`
+  unset, only after changing shared code (`core`, mixins, data generation, `build.gradle.kts`) or when asked to.
 - Do not run `runClient` or `runServer`. Do not start long-lived processes.
 
 Checks beyond the game tests, for whoever coordinates the work (they open the game on the owner's screen or

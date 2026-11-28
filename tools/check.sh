@@ -1,6 +1,7 @@
 #!/bin/sh
 # Full verification: compile, generate data, scan common code for client classes, validate assets, then boot a headless server and run the game tests.
-# usage: tools/check.sh [module ...]   (modules limit the asset validation only)
+# usage: [GAME_TESTS=Class,Class] tools/check.sh [module ...]
+#   modules limit the asset validation, GAME_TESTS the game test classes run (all when unset)
 set -e
 cd "$(dirname "$0")/.."
 
@@ -21,7 +22,9 @@ echo "== validate assets"
 python3 tools/validate_assets.py "$@"
 
 echo "== game tests"
-tools/gradle.sh runGameTestServer >"$LOG" 2>&1 || true
+# A fresh world each run: chunks saved by earlier runs can hold blocks that have since been renamed or removed.
+rm -rf run/world
+tools/gradle.sh runGameTestServer ${GAME_TESTS:+-PgameTests="$GAME_TESTS"} >"$LOG" 2>&1 || true
 grep -E "tests? (passed|failed)|required tests|optional tests" "$LOG" | sed 's/^.*GameTestServer]: //' || true
 if grep -q "All [0-9]* required tests passed" "$LOG"; then
     if grep -E "\[.*/ERROR\]" "$LOG" | grep -v "server.properties" | head -20 | grep .; then echo "server logged errors"; exit 1; fi
