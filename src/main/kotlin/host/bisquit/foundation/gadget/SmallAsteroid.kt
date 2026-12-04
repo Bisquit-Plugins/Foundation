@@ -2,6 +2,7 @@ package host.bisquit.foundation.gadget
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
+import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
@@ -29,7 +30,6 @@ class SmallAsteroid(type: EntityType<out SmallAsteroid>, level: Level) : Entity(
     override fun defineSynchedData(builder: SynchedEntityData.Builder) {
         builder.define(SPIN_PITCH, 0f)
         builder.define(SPIN_YAW, 0f)
-        builder.define(TYPE, 0)
     }
 
     override fun tick() {
@@ -63,7 +63,6 @@ class SmallAsteroid(type: EntityType<out SmallAsteroid>, level: Level) : Entity(
     companion object {
         private val SPIN_PITCH = SynchedEntityData.defineId(SmallAsteroid::class.java, EntityDataSerializers.FLOAT)
         private val SPIN_YAW = SynchedEntityData.defineId(SmallAsteroid::class.java, EntityDataSerializers.FLOAT)
-        private val TYPE = SynchedEntityData.defineId(SmallAsteroid::class.java, EntityDataSerializers.INT)
     }
 }
 
@@ -81,6 +80,7 @@ internal object AsteroidSpawning {
             val x = player.x + cos(angle) * radius
             val y = player.y + random.nextInt(5)
             val z = player.z + sin(angle) * radius
+            if (!level.isPositionEntityTicking(BlockPos.containing(x, y, z))) continue
             val asteroid = SmallAsteroid(GadgetFeature.smallAsteroid.get(), level)
             asteroid.setPos(x, y, z)
             asteroid.deltaMovement = Vec3((player.x - x + (random.nextDouble() - 0.5) * 40) / 400,

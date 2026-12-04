@@ -7,6 +7,7 @@ import host.bisquit.foundation.utility.test.UtilityGameTests
 import com.mojang.serialization.Codec
 import net.minecraft.core.Direction
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.attachment.AttachmentType
@@ -14,6 +15,7 @@ import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
+import net.neoforged.neoforge.event.level.LevelEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.items.IItemHandler
 import net.neoforged.neoforge.registries.DeferredRegister
@@ -44,6 +46,7 @@ object UtilityFeature : Feature {
         NeoForge.EVENT_BUS.addListener(CryogenicSleep::onContinue)
         NeoForge.EVENT_BUS.addListener(CryogenicSleep::onStart)
         NeoForge.EVENT_BUS.addListener(CryogenicSleep::onWake)
+        NeoForge.EVENT_BUS.addListener { event: LevelEvent.Unload -> (event.level as? Level)?.let(PainterBlockEntity::unload) }
         NeoForge.EVENT_BUS.addListener(TelemetryLinks::onEntityClick)
         NeoForge.EVENT_BUS.addListener(TelemetryLinks::onGearChanged)
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerLoggedInEvent -> UtilityNetwork.syncPaint(event.entity) }

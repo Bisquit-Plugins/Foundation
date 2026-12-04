@@ -190,7 +190,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         if (selected != null) sinceSelection += frameTime
         if (selected == null && sinceUnselection >= 0f) sinceUnselection += frameTime
         transit?.let { route ->
-            transitProgress += route.speed
+            transitProgress += route.speed * frameTime
             if (transitProgress >= route.duration) {
                 pendingDestination?.let { PacketDistributor.sendToServer(it) }
                 transit = null

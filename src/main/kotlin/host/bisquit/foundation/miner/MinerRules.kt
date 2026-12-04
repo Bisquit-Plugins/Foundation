@@ -10,8 +10,9 @@ import net.minecraft.tags.BlockTags
 import net.minecraft.tags.FluidTags
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.block.Block
-import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.BushBlock
 import net.minecraft.world.level.block.CactusBlock
 import net.minecraft.world.level.block.DeadBushBlock
@@ -50,7 +51,11 @@ object MinerRules {
         if (id == Foundation.id("fallen_meteor")) return listOf(ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("raw_meteoric_iron"))))
         if (state.`is`(BlockTags.LEAVES) || state.block is BushBlock) return emptyList()
         if (state.block is SpaceGlassBlock) return Block.getDrops(state, miner.serverLevel(), pos, null)
-        val item = state.block.asItem()
-        return if (item === Blocks.AIR.asItem()) emptyList() else listOf(ItemStack(item))
+        return Block.getDrops(state, miner.serverLevel(), pos, null, miner, tool(miner))
+    }
+
+    /** The miner collects blocks as a silk touch diamond pickaxe would, which keeps ores whole without turning loot-less blocks into items. */
+    private fun tool(miner: AstroMiner) = ItemStack(Items.DIAMOND_PICKAXE).apply {
+        enchant(miner.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1)
     }
 }

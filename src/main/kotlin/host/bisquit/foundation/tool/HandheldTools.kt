@@ -28,7 +28,11 @@ import net.minecraft.world.level.block.BushBlock
 import net.minecraft.world.level.block.GrowingPlantBlock
 import net.minecraft.world.level.block.SugarCaneBlock
 import net.minecraft.world.level.block.VineBlock
+import net.minecraft.world.level.block.piston.MovingPistonBlock
+import net.minecraft.world.level.block.piston.PistonHeadBlock
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.block.state.properties.BlockStateProperties
+import net.minecraft.world.level.block.state.properties.ChestType
 import net.minecraft.world.level.block.state.properties.DirectionProperty
 import java.util.UUID
 
@@ -54,10 +58,12 @@ class VolcanicPickaxeItem(tier: Tier, properties: Properties) : PickaxeItem(tier
                 player.xRot > 45f -> Direction.DOWN
                 else -> player.direction
             }
+            val limit = state.getDestroySpeed(level, pos) * 2
             for (adjacent in pattern(pos, facing)) {
                 if (stack.isEmpty) break
                 val adjacentState = level.getBlockState(adjacent)
-                if (!adjacentState.isAir && adjacentState.getDestroySpeed(level, adjacent) >= 0f) player.gameMode.destroyBlock(adjacent)
+                val hardness = adjacentState.getDestroySpeed(level, adjacent)
+                if (!adjacentState.isAir && hardness in 0f..limit && level.mayInteract(player, adjacent)) player.gameMode.destroyBlock(adjacent)
             }
         } finally {
             harvesting.remove(player.uuid)
@@ -107,14 +113,18 @@ class StandardWrenchItem(properties: Properties) : Item(properties) {
         if (context.level.isClientSide || player.isShiftKeyDown) return InteractionResult.PASS
         val state = context.level.getBlockState(context.clickedPos)
         if (state.block is MachineBlock || state.block is TelemetryBlock) return InteractionResult.PASS
-        val rotated = rotate(state) ?: return InteractionResult.PASS
+        val rotated = rotate(state)?.takeIf { it.canSurvive(context.level, context.clickedPos) } ?: return InteractionResult.PASS
         context.level.setBlockAndUpdate(context.clickedPos, rotated)
         stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.hand))
         return InteractionResult.SUCCESS
     }
 
     companion object {
+        /** Null for blocks whose rotation would split them or let them act on a neighbour, such as an extended piston deleting the block in front. */
         fun rotate(state: BlockState): BlockState? {
+            if (state.block is PistonHeadBlock || state.block is MovingPistonBlock || state.getOptionalValue(BlockStateProperties.EXTENDED).orElse(false) ||
+                state.hasProperty(BlockStateProperties.BED_PART) || state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) ||
+                state.getOptionalValue(BlockStateProperties.CHEST_TYPE).orElse(ChestType.SINGLE) != ChestType.SINGLE) return null
             val facing = state.properties.filterIsInstance<DirectionProperty>().firstOrNull { it.name == "facing" } ?: return null
             val values = facing.possibleValues.toList()
             val current = state.getValue(facing)

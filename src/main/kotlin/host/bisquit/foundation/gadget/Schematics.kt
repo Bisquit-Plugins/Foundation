@@ -77,7 +77,7 @@ class HangingSchematic(type: EntityType<out HangingSchematic>, level: Level) : H
     }
 
     override fun tick() {
-        if (!level().isClientSide && surfaceTicks++ == 10) {
+        if (!level().isClientSide && surfaceTicks++ == 100) {
             surfaceTicks = 0
             if (!isRemoved && !survives()) {
                 discard()

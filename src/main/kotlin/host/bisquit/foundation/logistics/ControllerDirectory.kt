@@ -49,6 +49,11 @@ class ControllerDirectory : SavedData() {
 
     fun address(frequency: Int): Address? = frequencies[frequency]
 
+    override fun setDirty() {
+        changes++
+        super.setDirty()
+    }
+
     override fun save(tag: CompoundTag, registries: HolderLookup.Provider): CompoundTag {
         frequencies.forEach { (frequency, address) ->
             tag.put(frequency.toString(), CompoundTag().apply {
@@ -61,6 +66,10 @@ class ControllerDirectory : SavedData() {
     }
 
     companion object {
+        /** Counts every change to any level's directory, so controllers recompute validity and destinations only after one. */
+        var changes = 0
+            private set
+
         internal val FACTORY = Factory(::ControllerDirectory, { tag, _ ->
             ControllerDirectory().apply {
                 tag.allKeys.forEach { key ->

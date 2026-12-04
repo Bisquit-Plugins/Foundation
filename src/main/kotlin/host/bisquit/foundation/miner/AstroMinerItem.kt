@@ -29,8 +29,14 @@ class AstroMinerItem(properties: Properties) : Item(properties) {
         if (base.energy.stored <= base.energyUsage || base.redstoneOff) return fail("no_power")
         if (!player.isCreative && player.getData(MinerOwners.DATA).count >= MinerOwners.LIMIT) return fail("limit")
         val miner = AstroMiner.docked(base, player)
-        if (!miner.clearDock()) return fail("blocked")
-        if (!level.addFreshEntity(miner)) return InteractionResult.FAIL
+        if (!miner.clearDock()) {
+            miner.dropCargo()
+            return fail("blocked")
+        }
+        if (!level.addFreshEntity(miner)) {
+            miner.dropCargo()
+            return InteractionResult.FAIL
+        }
         base.link(miner)
         base.findTargetPoints()
         MinerOwners.remember(player, miner)

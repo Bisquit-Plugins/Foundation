@@ -90,7 +90,7 @@ class TelemetryBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
         pulse = 400
         lastHurt = 0
         sample()
-        sync()
+        setChanged()
     }
 
     override fun tick() {
@@ -98,7 +98,7 @@ class TelemetryBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
         val previous = data
         val previousPulse = pulse
         sample()
-        if (data != previous) sync() else if (pulse != previousPulse) setChanged()
+        if (data != previous || pulse != previousPulse) setChanged()
     }
 
     fun sample() {

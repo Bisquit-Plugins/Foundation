@@ -26,7 +26,8 @@ class HydraulicPlatformBlock(properties: Properties) : UtilityBlock(properties, 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(CORNER) }
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = SHAPE
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) =
-        if ((context as? EntityCollisionContext)?.entity.let { it is Player && PlatformBlockEntity.riding(it) }) Shapes.empty() else SHAPE
+        if ((context as? EntityCollisionContext)?.entity.let { it is Player && !it.level().isClientSide && PlatformBlockEntity.riding(it) }) Shapes.empty()
+        else SHAPE
     override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, from: BlockPos, moving: Boolean) {
         (level.getBlockEntity(pos) as? PlatformBlockEntity)?.revalidate()
     }
@@ -52,6 +53,7 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
     private var velocity = 0.0
     private var ticks = 0
     private var validate = true
+    private var sneaking = emptyList<Player>()
 
     val corner get() = blockState.getValue(HydraulicPlatformBlock.CORNER)
     private fun origin() = worldPosition.offset(if (corner == PlatformCorner.NE || corner == PlatformCorner.SE) -1 else 0, 0,
@@ -80,7 +82,9 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
         }
         val players = level.players().filter { inCenter(it) }
         if (lit != players.isNotEmpty()) { lit = players.isNotEmpty(); sync() }
-        players.firstOrNull { it.isShiftKeyDown && !riding(it) }?.let { start(it, -1) }
+        val previous = sneaking
+        sneaking = players.filter { it.isShiftKeyDown }
+        sneaking.firstOrNull { it !in previous && !riding(it) }?.let { start(it, -1) }
     }
 
     private fun form() {
@@ -225,6 +229,7 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
     }
 
     companion object {
+        /** Server players only; the client's collision check never reads it, so it stays on the server thread. */
         private val riders = WeakHashMap<Player, PlatformBlockEntity>()
         fun riding(player: Player) = riders.containsKey(player)
         fun corners(main: BlockPos) = listOf(main to PlatformCorner.NW, main.east() to PlatformCorner.NE, main.south() to PlatformCorner.SW,

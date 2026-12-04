@@ -128,6 +128,11 @@ object ToolGameTests {
         wrench.item.onItemUseFirst(wrench, context)
         helper.assertTrue(wrench.damageValue == 1 && helper.level.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.EAST,
             "Sneaking must bypass rotation")
+        player.isShiftKeyDown = false
+        val piston = Blocks.PISTON.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH).setValue(BlockStateProperties.EXTENDED, true)
+        helper.level.setBlockAndUpdate(pos, piston)
+        wrench.item.onItemUseFirst(wrench, context)
+        helper.assertTrue(helper.level.getBlockState(pos) == piston, "An extended piston must not turn away from its head")
         helper.succeed()
     }
 

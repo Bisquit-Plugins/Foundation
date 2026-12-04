@@ -87,8 +87,7 @@ class ArcLampBlock(properties: Properties) : UtilityBlock(properties, UtilityReg
 class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(UtilityRegistries.ARC_LAMP.get(), pos, state) {
     var rotation = 0
         private set
-    private var ticks = 0
-    private var lightRequested = false
+    private var lightRequested = true
     private val lights = BrightAir()
     val enabled get() = !blockState.getValue(ArcLampBlock.POWERED)
     val rear: Direction get() = blockState.getValue(ArcLampBlock.FACING)
@@ -112,7 +111,7 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
     override fun tick() {
         val level = level ?: return
         if (level.isClientSide) return
-        if (lightRequested || ticks++ % 100 == 0) updateLight()
+        if (lightRequested || refreshDue(level, worldPosition)) updateLight()
         if (enabled && level.random.nextInt(20) == 0) {
             val ranges = Direction.entries.associateWith { if (it == rear) 2.0 else if (it == beam.opposite) 4.0 else 25.0 }
             val p = worldPosition
@@ -208,7 +207,7 @@ internal class BrightAir {
             if (!level.hasChunkAt(pos) || level.isOutsideBuildHeight(pos)) continue
             val state = level.getBlockState(pos)
             val bright = when {
-                state.`is`(Blocks.AIR) -> brightAir
+                state.`is`(Blocks.AIR) || state.`is`(Blocks.CAVE_AIR) -> brightAir
                 state.`is`(breathableAir) -> brightBreathableAir
                 else -> continue
             }
@@ -248,11 +247,16 @@ internal class BrightAir {
     }
 }
 
+/** Lamps refill their light every five seconds, spread over the period by position so they do not all flood on one tick. */
+internal fun refreshDue(level: Level, pos: BlockPos) = Math.floorMod(level.gameTime + pos.hashCode(), 100L) == 0L
+
+/** Sends up to [SCARED_PER_PASS] hostile mobs in [area] away from [pos]; each pass picks a random few so crowds are not pathfound at once. */
 internal fun scareMobs(level: Level, area: AABB, pos: BlockPos, horizontal: Int, vertical: Int, speed: Double, fallback: Pair<Int, Int>? = null,
     accepts: (PathfinderMob) -> Boolean = { true }) {
     val center = Vec3.atCenterOf(pos)
     val corner = Vec3.atLowerCornerOf(pos)
-    for (mob in level.getEntitiesOfClass(PathfinderMob::class.java, area) { it is Enemy && accepts(it) }) {
+    val mobs = level.getEntitiesOfClass(PathfinderMob::class.java, area) { it is Enemy && accepts(it) }
+    for (mob in if (mobs.size > SCARED_PER_PASS) mobs.shuffled().take(SCARED_PER_PASS) else mobs) {
         val target = DefaultRandomPos.getPosAway(mob, horizontal, vertical, center)
             ?: fallback?.let { DefaultRandomPos.getPosAway(mob, it.first, it.second, center) } ?: continue
         val distance = mob.position().distanceToSqr(corner)
@@ -262,3 +266,5 @@ internal fun scareMobs(level: Level, area: AABB, pos: BlockPos, horizontal: Int,
         }
     }
 }
+
+private const val SCARED_PER_PASS = 4

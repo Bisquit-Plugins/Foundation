@@ -9,6 +9,7 @@ import host.bisquit.foundation.machine.MachineBlockEntity
 import host.bisquit.foundation.machine.batterySlot
 import host.bisquit.foundation.machine.gui
 import host.bisquit.foundation.rocket.LandingPadFullBlock
+import host.bisquit.foundation.rocket.RocketDestination
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
@@ -19,11 +20,13 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
+import java.util.UUID
 
 class LaunchControllerBlock(properties: Properties) : MachineBlock(properties, LogisticsMachines.CONTROLLER) {
     override fun setPlacedBy(level: Level, pos: BlockPos, state: BlockState, placer: LivingEntity?, stack: ItemStack) {
         super.setPlacedBy(level, pos, state, placer, stack)
         val controller = level.getBlockEntity(pos) as? LaunchController ?: return
+        controller.owner = (placer as? Player)?.uuid
         controller.ownerName = (placer as? Player)?.gameProfile?.name.orEmpty()
         controller.setChanged()
         level.sendBlockUpdated(pos, state, state, UPDATE_ALL)
@@ -34,7 +37,10 @@ class LaunchControllerBlock(properties: Properties) : MachineBlock(properties, L
     }
 }
 
-/** Owns one frequency, configures a rocket on an adjacent pad, and keeps its pad chunks ticking while enabled. */
+/**
+ * Owns one frequency, configures a rocket on an adjacent pad, and keeps its pad chunks ticking while switched on. The owner is known by
+ * UUID; [ownerName] follows their current name, and is all the client copy and controllers saved before UUIDs know.
+ */
 class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(LogisticsMachines.CONTROLLER.get(), pos, state) {
     override val inventory = slots(batterySlot())
     override val energy = EnergyBuffer(gj(16000), gj(6), gj(15))
@@ -61,18 +67,34 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
     private var forced = emptySet<ChunkPos>()
     private var ticketsFor: Pair<Boolean, BlockPos?>? = null
     private val pads = AdjacentPad(controller = true)
+    var owner: UUID? = null
     var ownerName = ""
+    private var directoryInputs: Triple<Int, Int, BlockPos?>? = null
+    private var directoryChanges = -1
+    private var destination: RocketDestination? = null
 
-    fun canConfigure(player: Player) = player.gameProfile.name == ownerName
+    fun canConfigure(player: Player) = owner?.equals(player.uuid) ?: (player.gameProfile.name == ownerName)
 
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.saveAdditional(tag, registries)
+        owner?.let { tag.putUUID("Owner", it) }
         tag.putString("OwnerName", ownerName)
     }
 
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
+        if (tag.hasUUID("Owner")) owner = tag.getUUID("Owner")
         ownerName = tag.getString("OwnerName")
+    }
+
+    private fun followOwner(world: ServerLevel) {
+        val players = world.server.playerList
+        val id = owner
+        val player = (if (id != null) players.getPlayer(id) else players.getPlayerByName(ownerName)) ?: return
+        if (owner == player.uuid && ownerName == player.gameProfile.name) return
+        owner = player.uuid
+        ownerName = player.gameProfile.name
+        setChanged()
     }
 
     internal fun restoreTickets(chunks: Iterable<Long>) {
@@ -97,15 +119,21 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
         val pad = pads.find(world, blockPos)
         val directory = ControllerDirectory.of(world)
         val padPos = pad?.blockPos ?: directory.address(frequency)?.takeIf { it.controller == blockPos }?.pad?.takeUnless(world::hasChunkAt)
-        directory.claim(frequency, blockPos, padPos)
-        frequencyValid = ControllerDirectory.valid(world, frequency, blockPos)
-        val destination = ControllerDirectory.destination(world, destinationFrequency, blockPos)
-        destinationValid = destination != null
+        val inputs = Triple(frequency, destinationFrequency, padPos)
+        if (inputs != directoryInputs || ControllerDirectory.changes != directoryChanges) {
+            directory.claim(frequency, blockPos, padPos)
+            frequencyValid = ControllerDirectory.valid(world, frequency, blockPos)
+            destination = ControllerDirectory.destination(world, destinationFrequency, blockPos)
+            destinationValid = destination != null
+            directoryInputs = inputs
+            directoryChanges = ControllerDirectory.changes
+        }
+        if (ticks % 20 == 0L) followOwner(world)
         val ready = !disabled && hasEnoughEnergyToRun && frequencyValid && destinationValid
         controlEnabled = ready && schedulingEnabled
         pad?.dockedRocket?.configureAutomation(if (ready) destination else null,
             if (controlEnabled) AutoLaunch.entries.getOrNull(launchSelection) else null, blockPos, padRemovalDisabled)
-        val tickets = AdminConfig.launchControllerChunkLoad.get() to pad?.blockPos
+        val tickets = (AdminConfig.launchControllerChunkLoad.get() && !disabled) to pad?.blockPos
         if (tickets == ticketsFor) return
         ticketsFor = tickets
         updateTickets(world, if (!tickets.first) emptySet() else buildSet {

@@ -191,6 +191,9 @@ class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(
         /** Client and server levels register from their own threads, so the map is synchronized; each level's set stays on its thread. */
         private val loaded = Collections.synchronizedMap(WeakHashMap<Level, MutableSet<PainterBlockEntity>>())
 
+        /** Painters hold their level, so the weak key alone never frees an unloaded level's entry. */
+        fun unload(level: Level) { loaded.remove(level) }
+
         /** Called every player tick on the server and once per client tick for glass tints; a plain scan of the level's few painters. */
         fun nearest(level: Level, pos: BlockPos): PainterBlockEntity? {
             var best: PainterBlockEntity? = null

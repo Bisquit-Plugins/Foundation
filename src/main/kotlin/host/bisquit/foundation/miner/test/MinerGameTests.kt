@@ -33,6 +33,7 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.util.FakePlayerFactory
+import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
@@ -118,6 +119,21 @@ object MinerGameTests {
         helper.assertTrue(stack.item.onItemUseFirst(stack, context) == InteractionResult.SUCCESS, "creative players must be exempt from the miner limit")
         helper.assertTrue(stack.count == 1 && owners.count == MinerOwners.LIMIT, "creative deployment must not consume the item or increase the survival count")
         base.linkedMiner()?.discard()
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun minerDestroyedWhileOwnerOfflineLeavesTheLimit(helper: GameTestHelper) {
+        val base = helper.base()
+        val player = helper.player()
+        val miner = AstroMiner.docked(base, player)
+        val owners = player.getData(MinerOwners.DATA)
+        owners.miners[miner.uuid] = OwnedMiner(helper.level.dimension().location(), miner.chunkPosition().toLong(), false)
+        miner.serverTick(null)
+        miner.discard()
+        MinerOwners.login(PlayerEvent.PlayerLoggedInEvent(player))
+        helper.assertTrue(miner.uuid !in owners.miners, "a miner destroyed while its owner was offline must stop counting at their next login")
         helper.succeed()
     }
 
@@ -356,6 +372,7 @@ object MinerGameTests {
         helper.assertTrue(MinerRules.drops(miner, p, Blocks.DANDELION.defaultBlockState()).isEmpty(), "flowers should be cleared without cargo")
         helper.assertTrue(MinerRules.drops(miner, p, Blocks.DIAMOND_ORE.defaultBlockState()).single().`is`(Items.DIAMOND_ORE),
             "ores must be collected as blocks")
+        helper.assertTrue(MinerRules.drops(miner, p, Blocks.POWDER_SNOW.defaultBlockState()).isEmpty(), "powder snow must not yield a free bucket")
         val glass = block("tin_clear_vacuum_glass")
         val glassDrops = MinerRules.drops(miner, p, glass.defaultBlockState())
         helper.assertTrue(glassDrops.single().`is`(glass.asItem()), "vacuum glass loot must preserve its glass type and frame")

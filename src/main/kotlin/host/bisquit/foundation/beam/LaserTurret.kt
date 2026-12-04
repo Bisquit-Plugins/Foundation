@@ -73,8 +73,8 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
     fun canConfigure(player: Player) = owner == null || owner == player.uuid
 
     fun shouldTarget(entity: Entity): Boolean {
-        if (!entity.isAlive) return false
         val level = level ?: return false
+        if (!entity.isAlive || entity.isSpectator || entity.isInvulnerableTo(level.damageSources().source(BeamDamage.LASER))) return false
         val listed = when (entity) {
             is Player -> {
                 if (ignoreTeam && (entity.uuid == owner || owner?.let { SpaceRaces.sameTeam(it, entity.uuid, level) } == true)) return false
@@ -92,15 +92,18 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         return if (blacklistMode) listed else !listed
     }
 
-    private fun canHit(entity: Entity): Boolean {
+    /** In reach and allowed; the line of sight is checked by [visible], only for the candidates [selectTarget] tries. */
+    private fun inReach(entity: Entity): Boolean {
         if (!shouldTarget(entity)) return false
         val delta = entity.eyePosition.subtract(muzzle)
         if (delta.lengthSqr() == 0.0 || asin(delta.normalize().y) <= -Math.PI / 3) return false
-        if (entity is Meteor) {
-            return targetMeteors && delta.x * delta.x + delta.z * delta.z < 90 * 90
-        } else if (entity !is LivingEntity || delta.lengthSqr() >= 15 * 15) return false
-        val start = muzzle.add(delta.normalize())
+        return if (entity is Meteor) targetMeteors && delta.x * delta.x + delta.z * delta.z < 90 * 90
+            else entity is LivingEntity && delta.lengthSqr() < 15 * 15
+    }
+
+    private fun visible(entity: Entity): Boolean {
         val level = level ?: return false
+        val start = muzzle.add(entity.eyePosition.subtract(muzzle).normalize())
         if (!loadedBetween(level, BlockPos.containing(start), entity.blockPosition())) return false
         return level.clip(ClipContext(start, entity.eyePosition, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE,
             CollisionContext.empty())).type == HitResult.Type.MISS
@@ -108,16 +111,16 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
 
     private fun selectTarget(): Entity? {
         val level = level ?: return null
-        if (targetMeteors) level.getEntitiesOfClass(Meteor::class.java, AABB(worldPosition).inflate(90.0, level.height.toDouble(), 90.0), ::canHit)
+        if (targetMeteors) level.getEntitiesOfClass(Meteor::class.java, AABB(worldPosition).inflate(90.0, level.height.toDouble(), 90.0), ::inReach)
             .firstOrNull()?.let { return it }
-        val candidates = level.getEntitiesOfClass(LivingEntity::class.java, AABB.ofSize(muzzle, 32.0, 32.0, 32.0), ::canHit)
+        val candidates = level.getEntitiesOfClass(LivingEntity::class.java, AABB.ofSize(muzzle, 32.0, 32.0, 32.0), ::inReach)
         val order = when {
             priorityClosest < priorityLowestHealth && priorityClosest < priorityHighestHealth ->
                 listOf(0, if (priorityLowestHealth < priorityHighestHealth) 1 else 2)
             priorityLowestHealth < priorityHighestHealth && priorityLowestHealth < priorityClosest -> listOf(1, 0)
             else -> listOf(2, 0)
         }
-        return candidates.minWithOrNull { first, second ->
+        return candidates.sortedWith { first, second ->
             var result = 0
             for (key in order) {
                 result = when (key) {
@@ -128,7 +131,7 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
                 if (result != 0) break
             }
             result
-        }
+        }.firstOrNull(::visible)
     }
 
     override fun tick() {

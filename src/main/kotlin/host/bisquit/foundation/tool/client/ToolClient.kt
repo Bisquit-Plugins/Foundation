@@ -122,6 +122,7 @@ internal object ToolClient {
             event.music = Music(destination.music ?: ModSounds.MUSIC_SPACE, 12000, 24000, true)
     }
 
+    /** Muffles positional sounds in thin air by wrapping them. Jukebox songs are left alone: they are stopped by instance, which would miss a wrapper. */
     private fun playSound(event: PlaySoundEvent) {
         val sound = event.sound ?: return
         if (sound is ReducedSound || sound is ReducedTickableSound) return
@@ -129,7 +130,7 @@ internal object ToolClient {
         val level = player.level()
         val atmosphere = level.environment?.atmosphere ?: return
         val positional = sound.attenuation != SoundInstance.Attenuation.NONE && !sound.isRelative && sound.source != SoundSource.MUSIC
-        if (!positional) return
+        if (!positional || sound.source == SoundSource.RECORDS) return
         val module = !gearOf(player).peek(GearSlot.FREQUENCY_MODULE).isEmpty
         val bothInAir = Breathability.isBreathable(level, player.eyePosition) && Breathability.isBreathable(level, Vec3(sound.x, sound.y, sound.z))
         val factor = soundVolume(1f, atmosphere.soundVolume, module, positional, bothInAir)

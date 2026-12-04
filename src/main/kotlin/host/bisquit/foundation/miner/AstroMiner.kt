@@ -548,13 +548,17 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         shipDamage += amount * if (attacker is Player) 31 else 10
         if (shipDamage > 90) {
             spawnAtLocation(ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("astro_miner"))))
-            for (slot in inventory.rules.indices) {
-                if (!inventory[slot].isEmpty) spawnAtLocation(inventory[slot])
-                inventory[slot] = ItemStack.EMPTY
-            }
+            dropCargo()
             discard()
         }
         return true
+    }
+
+    fun dropCargo() {
+        for (slot in inventory.rules.indices) {
+            if (!inventory[slot].isEmpty) spawnAtLocation(inventory[slot])
+            inventory[slot] = ItemStack.EMPTY
+        }
     }
 
     override fun remove(reason: RemovalReason) {
@@ -562,7 +566,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         if (world != null) {
             if (reason.shouldDestroy()) {
                 MinerTickets.release(world, uuid)
-                owner()?.getData(MinerOwners.DATA)?.miners?.remove(uuid)
+                MinerOwners.forget(world, ownerId, owner(), uuid)
                 base()?.unlink(uuid)
             } else if (reason != RemovalReason.UNLOADED_TO_CHUNK && reason != RemovalReason.UNLOADED_WITH_PLAYER) MinerTickets.release(world, uuid)
         }

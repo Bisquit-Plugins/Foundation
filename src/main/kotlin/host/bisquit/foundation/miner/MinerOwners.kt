@@ -7,9 +7,13 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.Registries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
+import net.minecraft.nbt.NbtUtils
+import net.minecraft.nbt.Tag
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.level.saveddata.SavedData
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.attachment.AttachmentType
 import net.neoforged.neoforge.common.util.INBTSerializable
@@ -45,6 +49,35 @@ class MinerOwnerData : INBTSerializable<CompoundTag> {
     }
 }
 
+/** Miners destroyed while their owner was offline, by owner. */
+private class LostMiners : SavedData() {
+    private val byOwner = mutableMapOf<UUID, MutableSet<UUID>>()
+
+    fun add(owner: UUID, miner: UUID) {
+        byOwner.getOrPut(owner, ::mutableSetOf) += miner
+        setDirty()
+    }
+
+    fun take(owner: UUID): Set<UUID> = byOwner.remove(owner).orEmpty().also { if (it.isNotEmpty()) setDirty() }
+
+    override fun save(tag: CompoundTag, registries: HolderLookup.Provider) = tag.apply {
+        for ((owner, miners) in byOwner) put(owner.toString(), ListTag().apply { miners.forEach { add(NbtUtils.createUUID(it)) } })
+    }
+
+    companion object {
+        private val FACTORY = Factory(::LostMiners, { tag, _ ->
+            LostMiners().apply {
+                for (key in tag.allKeys) {
+                    val owner = runCatching { UUID.fromString(key) }.getOrNull() ?: continue
+                    byOwner[owner] = tag.getList(key, Tag.TAG_INT_ARRAY.toInt()).mapTo(mutableSetOf(), NbtUtils::loadUUID)
+                }
+            }
+        })
+
+        fun of(level: ServerLevel): LostMiners = level.server.overworld().dataStorage.computeIfAbsent(FACTORY, "foundation_lost_miners")
+    }
+}
+
 object MinerOwners {
     val LIMIT get() = AdminConfig.minerLimit.get()
     private val attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Foundation.ID)
@@ -58,9 +91,17 @@ object MinerOwners {
         if (miners[miner.uuid] != record) miners[miner.uuid] = record
     }
 
+    /** Drops a destroyed miner from its owner's records, at once if the owner is online or else at their next login. */
+    fun forget(level: ServerLevel, ownerId: UUID?, owner: ServerPlayer?, miner: UUID) {
+        if (owner != null) owner.getData(DATA).miners.remove(miner)
+        else if (ownerId != null) LostMiners.of(level).add(ownerId, miner)
+    }
+
     fun login(event: PlayerEvent.PlayerLoggedInEvent) {
         val player = event.entity as? ServerPlayer ?: return
-        for ((id, record) in player.getData(DATA).miners) {
+        val miners = player.getData(DATA).miners
+        LostMiners.of(player.serverLevel()).take(player.uuid).forEach(miners::remove)
+        for ((id, record) in miners) {
             val level = player.server.getLevel(ResourceKey.create(Registries.DIMENSION, record.dimension)) ?: continue
             MinerTickets.wake(level, id, record.chunk)
         }

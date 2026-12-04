@@ -18,6 +18,7 @@ import net.minecraft.world.SimpleContainer
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.inventory.ResultContainer
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.BlockPlaceContext
@@ -149,7 +150,7 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
                         grid.setChanged()
                     }
                     player != null -> if (!player.inventory.add(remainder)) player.drop(remainder, false)
-                    else -> Unit
+                    else -> Block.popResource(level, worldPosition.above(), remainder)
                 }
             }
             if (player != null) {
@@ -221,7 +222,7 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
 
 class MagneticCraftingMenu(id: Int, val inventory: Inventory,
     val table: MagneticCraftingBlockEntity) : AbstractContainerMenu(UtilityRegistries.CRAFTING_MENU.get(), id) {
-    private val result = SimpleContainer(1)
+    private val result = ResultContainer()
     init {
         addSlot(object : Slot(result, 0, 124, 33) {
             override fun mayPlace(stack: ItemStack) = false
@@ -269,6 +270,7 @@ class MagneticCraftingMenu(id: Int, val inventory: Inventory,
         return original
     }
 
+    override fun canTakeItemForPickAll(stack: ItemStack, slot: Slot) = slot.container !== result && super.canTakeItemForPickAll(stack, slot)
     override fun removed(player: Player) { table.unwatch(this); super.removed(player) }
     override fun stillValid(player: Player) = player.isAlive && table.level === player.level() &&
         player.level().isLoaded(table.blockPos) && Container.stillValidBlockEntity(table, player)

@@ -33,15 +33,14 @@ class CubeArcLampBlock(properties: Properties) : UtilityBlock(properties, Utilit
 
 /** Floods the air around and below the lamp, up to [REACH] steps away, lighting the cells next to surfaces. */
 class CubeArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(UtilityRegistries.CUBE_ARC_LAMP.get(), pos, state) {
-    private var ticks = 0
-    private var lightRequested = false
+    private var lightRequested = true
     private val lights = BrightAir()
     private val enabled get() = !blockState.getValue(CubeArcLampBlock.POWERED)
 
     override fun tick() {
         val level = level ?: return
         if (level.isClientSide) return
-        if (lightRequested || ticks++ % 100 == 0) updateLight()
+        if (lightRequested || refreshDue(level, worldPosition)) updateLight()
         if (enabled && level.random.nextInt(20) == 0) scareMobs(level, AABB(worldPosition).inflate(REACH.toDouble()), worldPosition, 28, 11, 1.3)
     }
 

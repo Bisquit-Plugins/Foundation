@@ -35,6 +35,9 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
     private var attached: BlockCapabilityCache<IEnergyStorage, *>? = null
     private var searchDelay = SEARCH_DELAY
     private var nextSearch = 0L
+    private var searched = -1
+    private var route: Set<BeamNode>? = null
+    private var routed = -1
 
     val attachment: Direction get() = blockState.getValue(BeamNodeBlock.ATTACHED)
     val point: Vec3 get() = Vec3.atCenterOf(worldPosition).add(
@@ -70,6 +73,7 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         }.ordinal
         if (mode != next) {
             mode = next
+            changed()
             nextSearch = 0
             searchDelay = SEARCH_DELAY
             sync()
@@ -84,6 +88,7 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         node.updateMode()
         if (!compatible(node) || !inRange(worldPosition, pos)) return false
         target = pos.immutable()
+        changed()
         sync()
         return true
     }
@@ -109,10 +114,18 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         val next = nodes.getOrNull((nodes.indexOfFirst { it.blockPos == target } + 1) % maxOf(nodes.size, 1))?.blockPos?.immutable()
         if (next == target) return
         target = next
+        changed()
         sync()
     }
 
     private fun route(): Set<BeamNode>? {
+        if (routed == topology) return route
+        route = findRoute()
+        routed = topology
+        return route
+    }
+
+    private fun findRoute(): Set<BeamNode>? {
         val level = level ?: return null
         val path = linkedSetOf(this)
         var node = this
@@ -133,8 +146,9 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         if (receiver && mode == ReceiverMode.RECEIVE.ordinal && buffered > 0) {
             buffered -= attachedEnergy()?.receiveEnergy(minOf(buffered, gj(1500 * 5)), false) ?: 0
         }
-        if (target == null && ticks >= nextSearch) {
+        if (target == null && ticks >= nextSearch && searched != topology) {
             cycleTarget()
+            searched = topology
             nextSearch = ticks + searchDelay
             searchDelay = if (target == null) minOf(searchDelay * 2, MAX_SEARCH_DELAY) else SEARCH_DELAY
         }
@@ -178,6 +192,18 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         }
     }
 
+    override fun onLoad() {
+        super.onLoad()
+        changed()
+    }
+
+    override fun setRemoved() {
+        changed()
+        super.setRemoved()
+    }
+
+    private fun changed() { if (level?.isClientSide == false) topology++ }
+
     private fun sync() {
         setChanged()
         level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
@@ -205,6 +231,8 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
     override fun getUpdatePacket() = updatePacketIfChanged()
 
     companion object {
+        /** Bumped on the server whenever any node appears, disappears, retargets or changes mode; cached routes and searches compare against it. */
+        private var topology = 0
         private const val SEARCH_DELAY = 20
         private const val MAX_SEARCH_DELAY = 100
 
