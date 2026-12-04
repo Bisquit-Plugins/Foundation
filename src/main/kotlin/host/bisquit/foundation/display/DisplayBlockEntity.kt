@@ -146,11 +146,9 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
                 else { left = 0; right = 1 }
             } else { left = 0; right = if (neighbor(Edge.RIGHT)?.flag(Edge.RIGHT) == false) 1 else 0 }
         }
-        val tileUp = neighbor(Edge.UP)
-        if (up == 0) { set(Edge.UP, false); tileUp?.set(Edge.DOWN, false) }
-        if (down == 0) { set(Edge.DOWN, false); tileUp?.set(Edge.UP, false) }
-        if (left == 0) { set(Edge.LEFT, false); tileUp?.set(Edge.RIGHT, false) }
-        if (right == 0) { set(Edge.RIGHT, false); tileUp?.set(Edge.LEFT, false) }
+        mapOf(Edge.UP to up, Edge.DOWN to down, Edge.LEFT to left, Edge.RIGHT to right).forEach { (edge, size) ->
+            if (size == 0) { set(edge, false); neighbor(edge)?.set(edge.opposite, false) }
+        }
         whole(up, down, left, right)
     }
 
@@ -332,6 +330,7 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
 
     companion object {
         const val MAX_SIZE = 9
+        const val VIEW_DISTANCE = 256
         const val CHANNELS = 5
         const val MAP_INTERVAL = 99L
         private const val MAP_ROWS = 4

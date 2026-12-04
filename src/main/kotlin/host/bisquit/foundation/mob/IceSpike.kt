@@ -18,6 +18,7 @@ class IceSpike(type: EntityType<out IceSpike>, level: Level) : ThrowableProjecti
 
     override fun tick() {
         super.tick()
+        if (!level().isClientSide && tickCount > MAX_AGE) discard()
         if (level().isClientSide && tickCount > 2) {
             repeat(minOf(20, tickCount)) {
                 level().addParticle(ParticleTypes.ITEM_SNOWBALL, x, y, z,
@@ -34,10 +35,15 @@ class IceSpike(type: EntityType<out IceSpike>, level: Level) : ThrowableProjecti
         val source = if (attacker != null) damageSources().mobAttack(attacker) else damageSources().thrown(this, owner)
         hit.entity.hurt(source, 10f)
         (hit.entity as? Player)?.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120))
+        discard()
     }
 
     override fun onHitBlock(hit: BlockHitResult) {
         super.onHitBlock(hit)
         if (!level().isClientSide) discard()
+    }
+
+    private companion object {
+        const val MAX_AGE = 200
     }
 }

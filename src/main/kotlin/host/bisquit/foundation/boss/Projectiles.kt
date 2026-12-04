@@ -45,6 +45,7 @@ internal fun finishBossFireballLaunch(event: EntityTickEvent.Post) {
 
 class TntProjectile(type: EntityType<out TntProjectile>, level: Level) : Fireball(type, level) {
     private var acceleration: Vec3? = null
+    private var deflected = false
 
     internal fun launch(direction: Vec3) {
         acceleration = direction.add(random.nextGaussian() * 0.4, random.nextGaussian() * 0.4, random.nextGaussian() * 0.4).normalize().scale(0.1)
@@ -53,13 +54,15 @@ class TntProjectile(type: EntityType<out TntProjectile>, level: Level) : Firebal
 
     override fun tick() {
         val movement = deltaMovement
+        deflected = false
         super.tick()
-        acceleration?.let { if (!isRemoved) deltaMovement = movement.add(it).scale((if (isInWater) liquidInertia else inertia).toDouble()) }
+        acceleration?.let { if (!isRemoved && !deflected) deltaMovement = movement.add(it).scale((if (isInWater) liquidInertia else inertia).toDouble()) }
     }
 
     override fun onDeflection(entity: Entity?, byPlayer: Boolean) {
         super.onDeflection(entity, byPlayer)
         acceleration = deltaMovement.normalize().scale(0.1)
+        deflected = true
     }
 
     override fun addAdditionalSaveData(tag: CompoundTag) {

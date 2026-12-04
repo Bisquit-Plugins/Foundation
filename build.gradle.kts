@@ -114,6 +114,7 @@ val blockAtlas by tasks.registering {
     val assets = layout.projectDirectory.dir("src/main/resources/assets/$modId")
     val output = layout.buildDirectory.dir("generated/atlas")
     inputs.dir(assets.dir("models"))
+    inputs.dir(assets.dir("textures"))
     outputs.dir(output)
     doLast {
         val textures = sortedSetOf<String>()

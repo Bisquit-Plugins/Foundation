@@ -10,6 +10,7 @@ import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
+import net.minecraft.tags.DamageTypeTags
 import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.effect.MobEffectInstance
@@ -83,7 +84,7 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
             } else if (rangedCooldown < 0) rangedCooldown = (distance / 5 * 40 + 20).toInt()
             return
         }
-        val room = spawner?.roomBounds ?: return
+        val room = spawner?.roomBounds ?: return endEvade()
         val dx = room.center.x - x
         val dz = room.center.z - z
         val dy = room.maxY - y
@@ -96,7 +97,7 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
         if (abs(dx) < 0.1 && abs(dz) < 0.1) {
             deltaMovement = Vec3(deltaMovement.x, dy.coerceAtMost(0.2), deltaMovement.z)
             if (abs(dy) - bbHeight < 1.1 && abs(y - yo) < 0.05) {
-                if (burrowedCount >= 0 && tickCount % 20 == 0 && children.size < 6) {
+                if (burrowedCount >= 0 && tickCount % 20 == 0 && children.size < MAX_CHILDREN) {
                     val child = BuiltInRegistries.ENTITY_TYPE.getOptional(Foundation.id("juicer")).orElse(null)?.create(server)
                     if (child != null) {
                         val angle = random.nextDouble() * Math.PI * 2
@@ -120,13 +121,15 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
                 defeatedChildren.add(id)
             }
         }
-        if (children.isNotEmpty() && children.all { it in defeatedChildren }) {
-            children.clear()
-            childPositions.clear()
-            defeatedChildren.clear()
-            shouldEvade = false
-            burrowedCount = -1
-        }
+        if (children.size >= MAX_CHILDREN && children.all { it in defeatedChildren }) endEvade()
+    }
+
+    private fun endEvade() {
+        children.clear()
+        childPositions.clear()
+        defeatedChildren.clear()
+        shouldEvade = false
+        burrowedCount = -1
     }
 
     fun fireWeb(target: LivingEntity) {
@@ -150,7 +153,8 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
         return result
     }
 
-    override fun isInvulnerableTo(source: DamageSource) = burrowedCount >= 0 || super.isInvulnerableTo(source)
+    override fun isInvulnerableTo(source: DamageSource) =
+        burrowedCount >= 0 && !source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY) || super.isInvulnerableTo(source)
     @Suppress("OVERRIDE_DEPRECATION")
     override fun canBeAffected(effect: MobEffectInstance) = effect.effect != MobEffects.POISON && super.canBeAffected(effect)
     override fun makeStuckInBlock(state: BlockState, motion: Vec3) {
@@ -195,6 +199,7 @@ class SpiderQueen(type: EntityType<out SpiderQueen>, level: Level) :
     }
 
     companion object {
+        private const val MAX_CHILDREN = 6
         private val BURROWED = SynchedEntityData.defineId(SpiderQueen::class.java, EntityDataSerializers.INT)
     }
 }

@@ -46,7 +46,8 @@ class CreeperBoss(type: EntityType<out CreeperBoss>, level: Level) :
         return super.isInvulnerableTo(source)
     }
 
-    override fun hurt(source: DamageSource, amount: Float) = isFireball(source) && super.hurt(source, amount)
+    override fun hurt(source: DamageSource, amount: Float) =
+        (isFireball(source) || source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY)) && super.hurt(source, amount)
     override fun getAmbientSound() = null
     override fun getDeathSound() = null
     override fun getHurtSound(source: DamageSource): SoundEvent? {

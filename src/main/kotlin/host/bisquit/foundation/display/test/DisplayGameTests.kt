@@ -101,7 +101,7 @@ object DisplayGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun tallAssemblyKeepsHorizontalPairs(helper: GameTestHelper) {
+    fun tallAssemblyJoinsUpToMaxHeight(helper: GameTestHelper) {
         val start = BlockPos(3, 13, 7)
         for (y in 0 until 10) {
             val row = start.below(y)
@@ -110,8 +110,9 @@ object DisplayGameTests {
             helper.useBlock(row)
             if (y > 0) helper.useBlock(row.above())
         }
-        helper.assertTrue((0 until 10).all { y -> screen(helper, start.below(y)).let { it.width == 2 && it.height == 1 } },
-            "legacy right-before-down joining keeps this top-to-bottom click sequence as separate horizontal pairs")
+        helper.assertTrue((0 until 9).all { y -> screen(helper, start.below(y)).let { it.width == 2 && it.height == DisplayBlockEntity.MAX_SIZE } },
+            "a two-wide column clicked top to bottom must join into one screen of the maximum height")
+        helper.assertTrue(screen(helper, start.below(9)).let { it.width == 2 && it.height == 1 }, "the row past the maximum height must stay a separate pair")
         helper.succeed()
     }
 

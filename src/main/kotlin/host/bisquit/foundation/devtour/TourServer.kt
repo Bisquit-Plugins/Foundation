@@ -15,6 +15,7 @@ import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.station.StationPlatform
 import net.minecraft.commands.Commands
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.TamableAnimal
@@ -28,45 +29,53 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent
  */
 object TourServer {
     val commands = setOf("gear", "storm", "tame", "schematics", "station")
+    private const val USAGE = "gear <slot>=<item>|empty ... | storm <kind> on|off | tame <type> | schematics | station <orbit>"
 
     fun run(player: ServerPlayer, line: String) {
         val args = line.split(' ').filter(String::isNotEmpty)
-        when (args[0]) {
+        fun arg(index: Int) = requireNotNull(args.getOrNull(index)) { "missing argument ${index + 1}" }
+        when (val command = arg(0)) {
             "gear" -> {
                 val gear = PlayerGear.inventory(player)
-                for ((slot, item) in args.drop(1).map { it.split('=') }) {
+                for ((slot, item) in args.drop(1).map { pair -> pair.split('=').also { require(it.size == 2) { "expected <slot>=<item>: $pair" } } }) {
                     gear[GearSlot.valueOf(slot.uppercase())] =
                         if (item == "empty") ItemStack.EMPTY else ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)))
                 }
             }
             "storm" -> {
                 val level = player.serverLevel()
-                WeatherState.of(level)[WeatherKind.valueOf(args[1].uppercase())] =
-                    if (args[2] == "on") StormState(active = true, remaining = 100000, intensity = 1f, targetIntensity = 1f) else StormState(untilNext = 100000)
+                WeatherState.of(level)[WeatherKind.valueOf(arg(1).uppercase())] =
+                    if (arg(2) == "on") StormState(active = true, remaining = 100000, intensity = 1f, targetIntensity = 1f) else StormState(untilNext = 100000)
                 WeatherFeature.sync(level)
             }
             "tame" -> {
-                val type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(args[1]))
+                val type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(arg(1)))
                 player.serverLevel().getEntitiesOfClass(TamableAnimal::class.java, player.boundingBox.inflate(16.0)) { it.type == type }
-                    .minByOrNull { it.distanceToSqr(player) }?.tame(player) ?: Foundation.LOGGER.warn("tour: no {} to tame", args[1])
+                    .minByOrNull { it.distanceToSqr(player) }?.tame(player) ?: Foundation.LOGGER.warn("tour: no {} to tame", arg(1))
             }
             "schematics" -> SchematicPages.enabled.forEach { UnlockedSchematics.unlock(player, it) }
             "station" -> {
-                val orbit = StationOrbit.valueOf(args[1].uppercase())
+                val orbit = StationOrbit.valueOf(arg(1).uppercase())
                 val level = checkNotNull(player.server.getLevel(orbit.dimension))
                 val station = ServerStations.book(player.server).open(orbit, player.gameProfile)
                 StationPlatform.place(level, station.center, orbit)
                 player.teleportTo(level, station.center.x + .5, station.center.y + 30.0, station.center.z + .5, 0f, 0f)
             }
-            else -> error("unknown tour server command ${args[0]}")
+            else -> throw IllegalArgumentException("unknown tour server command $command")
         }
     }
 
     fun register(event: RegisterCommandsEvent) {
         event.dispatcher.register(Commands.literal("tour").requires { it.hasPermission(2) }
             .then(Commands.argument("line", StringArgumentType.greedyString()).executes {
-                run(it.source.playerOrException, StringArgumentType.getString(it, "line"))
-                1
+                val player = it.source.playerOrException
+                try {
+                    run(player, StringArgumentType.getString(it, "line"))
+                    1
+                } catch (e: RuntimeException) {
+                    it.source.sendFailure(Component.literal("${e.message}. Usage: /tour $USAGE"))
+                    0
+                }
             }))
     }
 }

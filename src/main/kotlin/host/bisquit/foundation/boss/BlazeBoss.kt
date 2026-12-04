@@ -8,6 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
+import net.minecraft.tags.DamageTypeTags
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
@@ -39,6 +40,7 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
     }
 
     override fun hurt(source: DamageSource, amount: Float): Boolean {
+        if (source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount)
         if (isInvulnerable) return false
         val player = source.entity as? Player
         if (player != null && player.mainHandItem.isEmpty) return false
@@ -84,8 +86,9 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
     }
 
     override fun tickDeath() {
+        val before = deathTime
         super.tickDeath()
-        if (!level().isClientSide) repeat(minOf(2, tickCount)) {
+        if (!level().isClientSide && deathTime != before && deathTime % 2 == 0) {
             fireSpike(xRot + tickCount % 40, yHeadRot + random.nextInt(360), 1.5, 0f)
         }
     }

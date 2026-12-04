@@ -459,10 +459,14 @@ object PersistenceGameTests {
         queen.moveTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
         queen.linkSpawner(spawner.blockPos)
         queen.hurt(queen.damageSources().generic(), 51f)
-        val child = UUID.randomUUID()
+        val children = List(6) { UUID.randomUUID() }
+        val child = children.first()
         val saved = queen.saveWithoutId(CompoundTag()).apply {
-            put("Children", ListTag().apply { add(NbtUtils.createUUID(child)) })
-            put("ChildPositions", CompoundTag().apply { putLong(child.toString(), BlockPos(2000000, 80, 2000000).asLong()) })
+            put("Children", ListTag().apply { children.forEach { add(NbtUtils.createUUID(it)) } })
+            put("ChildPositions", CompoundTag().apply {
+                children.forEach { putLong(it.toString(), helper.absolutePos(BlockPos(9, 3, 9)).asLong()) }
+                putLong(child.toString(), BlockPos(2000000, 80, 2000000).asLong())
+            })
         }
         queen.load(saved)
         queen.tick()

@@ -49,9 +49,10 @@ internal class EvolvedSkeletonModel(root: ModelPart) : OxygenHumanoidModel<Evolv
 
 internal class EvolvedEndermanModel(root: ModelPart) : EndermanModel<EvolvedEnderman>(root) {
     private val mask = root.getChild("oxygenMask")
-    private val gear = endermanGear.map(root::getChild)
-    override fun headParts() = super.headParts() + mask
-    override fun bodyParts() = super.bodyParts() + gear
+    private val headParts = super.headParts() + mask
+    private val bodyParts = super.bodyParts() + endermanGear.map(root::getChild)
+    override fun headParts() = headParts
+    override fun bodyParts() = bodyParts
 
     override fun setupAnim(entity: EvolvedEnderman, swing: Float, amount: Float, age: Float, yaw: Float, pitch: Float) {
         carrying = entity.carriedBlock != null
@@ -164,10 +165,10 @@ internal class JuicerModel(private val root: ModelPart) : HierarchicalModel<Juic
             rightTips[index].zRot = leftTips[index].zRot
         }
         tail0.y = -1.5f
-        tail0.xRot = if (entity.target != null) 0.52f else 0.1f
+        tail0.xRot = if (entity.isAggressive) 0.52f else 0.1f
         tail0.yRot = 0f
         tail0.zRot = 0f
-        tail1.xRot = if (entity.target != null) 2.659407f else 2.7f
+        tail1.xRot = if (entity.isAggressive) 2.659407f else 2.7f
         tail1.setPos(0f, 0.5f, 4f)
         stinger.xRot = -tail0.xRot - (tail0.xRot - 2.659407f) - 0.5205006f
         stinger.setPos(0f, 0.5f, 4f)

@@ -169,7 +169,6 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
                 if (offer.isOutOfStock) trades[index] = MerchantOffer(offer.itemCostA, offer.itemCostB, offer.result.copy(),
                     offer.uses, offer.maxUses + random.nextInt(6) + random.nextInt(6) + 2, offer.xp, offer.priceMultiplier)
             }
-            updateTrades()
             if (village != null) level().broadcastEntityEvent(this, 14)
             addEffect(MobEffectInstance(MobEffects.REGENERATION, 200))
         }

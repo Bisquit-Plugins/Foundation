@@ -33,7 +33,6 @@ class Sludgeling(type: EntityType<out Sludgeling>, level: Level) : Monster(type,
 
     override fun registerGoals() {
         goalSelector.addGoal(1, MeleeAttackGoal(this, 0.25, true))
-        goalSelector.addGoal(4, MeleeAttackGoal(this, 1.0, false))
         targetSelector.addGoal(1, NearestAttackableTargetGoal(this, Player::class.java, 10, false, true, null))
         targetSelector.addGoal(2, NearestAttackableTargetGoal(this, LivingEntity::class.java, 10, false, true) {
             it is EvolvedZombie || it is EvolvedSkeleton || it is EvolvedSpider || it is EvolvedCreeper

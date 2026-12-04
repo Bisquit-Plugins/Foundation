@@ -47,12 +47,13 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
     fun serverTick() {
         val server = level as? ServerLevel ?: return
         pendingTreasure?.let { treasure ->
-            val chest = chestPos?.takeIf(server::hasChunkAt)?.let { server.getBlockEntity(it) as? DungeonChestBlockEntity }
-            if (chest?.tier == tier) {
-                chest.receiveTreasure(treasure)
-                pendingTreasure = null
-                setChanged()
-            } else return
+            val linked = chestPos
+            if (linked != null && !server.hasChunkAt(linked)) return
+            val chest = linked?.let { server.getBlockEntity(it) as? DungeonChestBlockEntity }?.takeIf { it.tier == tier }
+                ?: DungeonChestBlockEntity.findClosest(server, worldPosition.center, tier.number)
+            chest?.receiveTreasure(treasure)
+            pendingTreasure = null
+            setChanged()
         }
         if (server.gameTime % SUPPRESS_INTERVAL == 0L) suppressMobs(server)
         val occupied = server.players().any { !it.isSpectator && it.boundingBox.intersects(roomBounds) }
@@ -93,7 +94,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
      * entities around the spawner are loaded. Returns whether one was found.
      */
     private fun recoverBoss(server: ServerLevel): Boolean {
-        val bounds = tier.defaultRoom(worldPosition)
+        val bounds = roomBounds
         for (x in (bounds.minX.toInt() shr 4)..(bounds.maxX.toInt() shr 4)) for (z in (bounds.minZ.toInt() shr 4)..(bounds.maxZ.toInt() shr 4)) {
             if (!server.areEntitiesLoaded(ChunkPos.asLong(x, z))) return false
         }
@@ -124,7 +125,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         val waiting = chestPos?.let { world?.hasChunkAt(it) == false } == true
         val chest = chestPos?.takeIf { world?.hasChunkAt(it) == true }?.let { world?.getBlockEntity(it) as? DungeonChestBlockEntity }
             ?.takeIf { it.tier == tier }
-            ?: if (waiting) null else DungeonChestBlockEntity.findClosest(boss, tier.number)
+            ?: if (waiting) null else DungeonChestBlockEntity.findClosest(world, boss.position(), tier.number)
         if (chest != null) chest.receiveTreasure(treasure)
         else if (waiting) pendingTreasure = treasure.copy()
         bossId = null

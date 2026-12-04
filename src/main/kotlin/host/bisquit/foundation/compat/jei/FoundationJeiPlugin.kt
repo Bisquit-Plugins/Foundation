@@ -8,12 +8,14 @@ import host.bisquit.foundation.crafting.WorkbenchMenu
 import host.bisquit.foundation.crafting.Workbenches
 import host.bisquit.foundation.crafting.client.CircuitFabricatorScreen
 import host.bisquit.foundation.crafting.client.WorkbenchScreen
+import host.bisquit.foundation.fixture.FixtureMachines
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.gsmachine.GsFluidRecipes
 import host.bisquit.foundation.gsmachine.GsProcessing
 import host.bisquit.foundation.gsmachine.GsRecipes
 import host.bisquit.foundation.gsmachine.client.*
 import host.bisquit.foundation.machine.MachineMenu
+import host.bisquit.foundation.machine.client.MachineScreen
 import host.bisquit.foundation.machine.compressor.Compressors
 import host.bisquit.foundation.machine.compressor.client.CompressorScreen
 import host.bisquit.foundation.machine.compressor.client.ElectricCompressorScreen
@@ -137,6 +139,11 @@ class FoundationJeiPlugin : IModPlugin {
     override fun registerGuiHandlers(registration: IGuiHandlerRegistration) {
         registration.addRecipeClickArea(CompressorScreen::class.java, 77, 36, 54, 17, machines.compressing.recipeType)
         registration.addRecipeClickArea(ElectricCompressorScreen::class.java, 77, 38, 54, 17, machines.compressing.recipeType)
+        registration.addGuiContainerHandler(MachineScreen::class.java, object : IGuiContainerHandler<MachineScreen<*>> {
+            override fun getGuiClickableAreas(screen: MachineScreen<*>, mouseX: Double, mouseY: Double) =
+                if (screen.menu.type !== FixtureMachines.COMPRESSOR_MENU.get()) emptyList()
+                else listOf(IGuiClickableArea.createBasic(77, 38, 54, 17, machines.compressing.recipeType))
+        })
         registration.addRecipeClickArea(CircuitFabricatorScreen::class.java, 86, 19, 54, 14, machines.fabricating.recipeType)
         registration.addRecipeClickArea(RecyclerScreen::class.java, 44, 49, 41, 22, machines.recycling.recipeType)
         registration.addRecipeClickArea(FluidGeneratorScreen::class.java, 45, 40, 15, 15, machines.generatorFuel.recipeType)
@@ -171,6 +178,7 @@ class FoundationJeiPlugin : IModPlugin {
     override fun registerRecipeTransferHandlers(registration: IRecipeTransferRegistration) {
         registration.addRecipeTransferHandler(DirectMachineTransfer(machines.compressing.recipeType, mapOf(
             Compressors.COMPRESSOR_MENU.get() to 1..9, Compressors.ELECTRIC_COMPRESSOR_MENU.get() to 1..9,
+            FixtureMachines.COMPRESSOR_MENU.get() to 1..9,
         )))
         registration.addRecipeTransferHandler(DirectMachineTransfer(machines.fabricating.recipeType, mapOf(
             Fabricators.BASIC_MENU.get() to 1..5, Fabricators.ADVANCED_MENU.get() to 1..5,

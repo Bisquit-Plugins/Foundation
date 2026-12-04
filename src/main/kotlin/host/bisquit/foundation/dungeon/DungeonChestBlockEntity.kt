@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.CompoundContainer
 import net.minecraft.world.WorldlyContainer
-import net.minecraft.world.entity.Entity
+import net.minecraft.world.level.Level
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.ChestMenu
 import net.minecraft.world.item.ItemStack
@@ -36,7 +36,7 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
 
     override fun onLoad() {
         super.onLoad()
-        loadedChests.add(this)
+        if (level is ServerLevel) loadedChests.add(this)
     }
 
     override fun getDefaultName() = Component.translatable("container.foundation.treasure_chest")
@@ -129,11 +129,12 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putBoolean("DungeonLocked", locked) }
 
     companion object {
+        /** Server chests only, so only the server thread touches it. */
         private val loadedChests = Collections.newSetFromMap(WeakHashMap<DungeonChestBlockEntity, Boolean>())
 
-        fun findClosest(entity: Entity, tier: Int) = loadedChests.asSequence()
-            .filter { !it.isRemoved && it.level === entity.level() && it.tier.number == tier }
-            .filter { entity.distanceToSqr(Vec3.atCenterOf(it.blockPos)) < 1_000_000 }
-            .minByOrNull { entity.distanceToSqr(Vec3.atCenterOf(it.blockPos)) }
+        fun findClosest(level: Level?, pos: Vec3, tier: Int) = loadedChests.asSequence()
+            .filter { !it.isRemoved && it.level === level && it.tier.number == tier }
+            .filter { pos.distanceToSqr(Vec3.atCenterOf(it.blockPos)) < 1_000_000 }
+            .minByOrNull { pos.distanceToSqr(Vec3.atCenterOf(it.blockPos)) }
     }
 }

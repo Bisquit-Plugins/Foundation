@@ -128,7 +128,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         if (id == UNLOCK && page == SchematicPages.add) {
             val item = matrix.getItem(0)
             val unlock = SchematicPages.forItem(item) ?: return false
-            UnlockedSchematics.unlock(player, unlock)
+            if (!UnlockedSchematics.unlock(player, unlock)) return false
             if (player is ServerPlayer) SpaceRaces.shareSchematic(player, unlock)
             matrix.removeItem(0, 1)
             return true

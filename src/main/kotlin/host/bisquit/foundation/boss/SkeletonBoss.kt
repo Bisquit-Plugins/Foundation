@@ -72,8 +72,7 @@ class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
 
     override fun aiStep() {
         super.aiStep()
-        (level() as? ServerLevel)?.players()?.filter { !it.isSpectator && it.distanceToSqr(this) < 400.0 }
-            ?.forEach(ProgressTriggers::moonBossFound)
+        (level() as? ServerLevel)?.players()?.forEach { if (!it.isSpectator && it.distanceToSqr(this) < 400.0) ProgressTriggers.moonBossFound(it) }
         if (level().isClientSide || !isAlive || isNoAi) return
         if (throwTimer > 0) throwTimer--
         if (postThrowDelay > 0) postThrowDelay--

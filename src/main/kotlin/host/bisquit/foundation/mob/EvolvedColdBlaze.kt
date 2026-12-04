@@ -38,7 +38,7 @@ class EvolvedColdBlaze(type: EntityType<out EvolvedColdBlaze>, level: Level) : M
     override fun aiStep() {
         if (!onGround() && deltaMovement.y < 0) deltaMovement = deltaMovement.multiply(1.0, 0.6, 1.0)
         if (level().isClientSide) {
-            if (random.nextInt(14) == 0 && !isSilent) playSound(SoundEvents.SNOW_STEP, 0.15f, 1f)
+            if (random.nextInt(14) == 0 && !isSilent) level().playLocalSound(x, y, z, SoundEvents.SNOW_STEP, soundSource, 0.15f, 1f, false)
             repeat(2) { level().addParticle(ParticleTypes.SNOWFLAKE, getRandomX(0.5), randomY, getRandomZ(0.5), 0.0, 0.0, 0.0) }
         }
         super.aiStep()

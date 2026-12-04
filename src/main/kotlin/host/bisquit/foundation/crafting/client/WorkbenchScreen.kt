@@ -2,6 +2,7 @@ package host.bisquit.foundation.crafting.client
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.crafting.SchematicPages
+import host.bisquit.foundation.crafting.UnlockedSchematics
 import host.bisquit.foundation.crafting.WorkbenchMenu
 import host.bisquit.foundation.machine.client.guiTexture
 import host.bisquit.foundation.machine.gui
@@ -62,7 +63,7 @@ class WorkbenchScreen(menu: WorkbenchMenu, inventory: Inventory, title: Componen
     }
 
     override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        unlockButton?.active = SchematicPages.forItem(menu.matrix.getItem(0)) != null
+        unlockButton?.active = SchematicPages.forItem(menu.matrix.getItem(0))?.let { !UnlockedSchematics.of(menu.playerInventory.player).canOpen(it) } == true
         super.render(graphics, mouseX, mouseY, partialTick)
         renderTooltip(graphics, mouseX, mouseY)
         val hovered = hoveredSlot

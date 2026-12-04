@@ -60,7 +60,7 @@ internal object DisplayNetwork {
         registrar.playToServer(RequestDisplayMap.TYPE, RequestDisplayMap.CODEC) { payload, context ->
             val player = context.player() as? ServerPlayer ?: return@playToServer
             val level = player.serverLevel()
-            if (!player.isAlive || !level.isLoaded(payload.pos) || !player.canInteractWithBlock(payload.pos, 4.0)) return@playToServer
+            if (!player.isAlive || !level.isLoaded(payload.pos) || !payload.pos.closerToCenterThan(player.position(), (DisplayBlockEntity.VIEW_DISTANCE + DisplayBlockEntity.MAX_SIZE).toDouble())) return@playToServer
             if (player !in level.chunkSource.chunkMap.getPlayers(ChunkPos(payload.pos), false)) return@playToServer
             val screen = level.getBlockEntity(payload.pos) as? DisplayBlockEntity ?: return@playToServer
             if (screen.isCorner && screen.channel == 1 && screen.mapPixels != null) {

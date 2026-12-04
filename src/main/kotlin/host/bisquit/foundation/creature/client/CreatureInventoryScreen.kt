@@ -2,6 +2,7 @@ package host.bisquit.foundation.creature.client
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.creature.CreatureMenu
+import host.bisquit.foundation.survival.Protection
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
@@ -32,7 +33,7 @@ internal class CreatureInventoryScreen(menu: CreatureMenu, inventory: Inventory,
         graphics.drawString(font, Component.literal("$thermal: ").append(yesNo(menu.slots[1].hasItem())), leftPos + 80, topPos + 30, 0xffffff)
         val tank = menu.slots[2].item
         val oxygen = if (tank.isEmpty) Component.translatable("gui.message.no").withStyle(ChatFormatting.DARK_RED)
-            else Component.literal(if (tank.isDamageableItem) (tank.maxDamage - tank.damageValue).toString() else "∞").withStyle(ChatFormatting.GREEN)
+            else Component.literal(if (tank.isDamageableItem && !tank.`is`(Protection.INFINITE_OXYGEN)) (tank.maxDamage - tank.damageValue).toString() else "∞").withStyle(ChatFormatting.GREEN)
             graphics.drawString(font, Component.translatable("gui.oxygen_storage.desc.1").append(": ").append(oxygen), leftPos + 80, topPos + 40, 0xffffff)
     }
 

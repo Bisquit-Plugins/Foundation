@@ -224,6 +224,10 @@ object BossGameTests {
         val queen = helper.spawnWithNoFreeWill(BossFeature.QUEEN.get(), 0, 20, 0)
         queen.hurt(queen.damageSources().generic(), 51f)
         helper.assertTrue(queen.shouldEvade, "Crossing two thirds health must start the queen's ceiling phase")
+        queen.isNoAi = false
+        queen.tick()
+        helper.assertTrue(!queen.shouldEvade, "A queen without a spawner has no ceiling to evade to and must keep fighting")
+        queen.isNoAi = true
         helper.assertTrue(!queen.addEffect(MobEffectInstance(MobEffects.POISON, 100)), "Queen must resist poison")
         helper.assertTrue(queen.type.`is`(EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS), "Queen must retain arthropod weakness")
         queen.discard()

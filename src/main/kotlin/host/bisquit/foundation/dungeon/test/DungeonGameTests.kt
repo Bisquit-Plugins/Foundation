@@ -219,6 +219,23 @@ object DungeonGameTests {
         helper.succeed()
     }
 
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun pendingTreasureFallsBackWhenLinkedChestIsGone(helper: GameTestHelper) {
+        val spawner = placeSpawner(helper, DungeonTier.MOON)
+        val chest = placeChest(helper, DungeonTier.MOON)
+        chest.onLoad()
+        val registries = helper.level.registryAccess()
+        spawner.loadWithComponents(spawner.saveWithoutMetadata(registries).apply {
+            putLong("Chest", helper.absolutePos(BlockPos(0, 20, 5)).asLong())
+            put("PendingTreasure", ItemStack(Items.DIAMOND).save(registries))
+        }, registries)
+        spawner.serverTick()
+        helper.assertTrue(contents(chest).any { it.`is`(Items.DIAMOND) }, "Treasure waiting for a missing chest must go to the nearest chest of its tier")
+        helper.assertTrue(!spawner.saveWithoutMetadata(registries).contains("PendingTreasure"), "Delivered treasure must stop holding the spawner")
+        helper.succeed()
+    }
+
     private fun placeSpawner(helper: GameTestHelper, tier: DungeonTier): DungeonSpawnerBlockEntity {
         val relative = BlockPos(0, 20, 0)
         helper.setBlock(relative, tier.spawnerBlock)

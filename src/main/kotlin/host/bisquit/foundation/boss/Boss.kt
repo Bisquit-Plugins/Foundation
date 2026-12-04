@@ -74,7 +74,7 @@ abstract class Boss(
             bossEvent.progress = (health / maxHealth).coerceIn(0f, 1f)
             bossEvent.name = displayName ?: name
             val room = spawner?.roomBounds ?: return
-            val occupied = level().getEntitiesOfClass(Player::class.java, room).isNotEmpty()
+            val occupied = level().getEntitiesOfClass(Player::class.java, room) { !it.isSpectator }.isNotEmpty()
             if (isAlive && roomOccupied && !occupied) {
                 abandonRoom()
             }
@@ -148,7 +148,7 @@ abstract class Boss(
             val linked = spawner
             defeated = true
             if (linked != null) linked.bossDefeated(this, treasure)
-            else DungeonChestBlockEntity.findClosest(this, chestTier)?.receiveTreasure(treasure)
+            else DungeonChestBlockEntity.findClosest(level(), position(), chestTier)?.receiveTreasure(treasure)
             remove(RemovalReason.KILLED)
         }
     }

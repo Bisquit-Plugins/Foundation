@@ -9,7 +9,7 @@ import net.minecraft.core.Direction
 import net.minecraft.world.phys.AABB
 
 internal class DisplayRenderer : BlockEntityRenderer<DisplayBlockEntity> {
-    override fun getViewDistance() = 256
+    override fun getViewDistance() = DisplayBlockEntity.VIEW_DISTANCE
 
     override fun render(entity: DisplayBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
         if (!entity.isCorner) return

@@ -95,8 +95,8 @@ object CreatureGameTests {
         helper.runAfterDelay(45) {
             helper.assertTrue(offer.uses == 1 && villager.getOffers()[1].maxUses > oldMaximum && !villager.getOffers()[1].isOutOfStock,
                 "Restocking must extend exhausted trades without resetting other uses")
-            helper.assertTrue(villager.getOffers().size == 28 && villager.hasEffect(MobEffects.REGENERATION),
-                "Restocking must append the legacy trade list and grant regeneration")
+            helper.assertTrue(villager.getOffers().size == 14 && villager.hasEffect(MobEffects.REGENERATION),
+                "Restocking must keep the trade list and grant regeneration")
             villager.discard()
             helper.succeed()
         }

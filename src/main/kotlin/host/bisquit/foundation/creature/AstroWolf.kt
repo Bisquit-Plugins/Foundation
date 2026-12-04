@@ -5,6 +5,7 @@ import host.bisquit.foundation.oxygen.Breathability
 import host.bisquit.foundation.oxygen.environment
 import host.bisquit.foundation.space.Environment
 import host.bisquit.foundation.survival.HazardDamage
+import host.bisquit.foundation.survival.Protection
 import host.bisquit.foundation.survival.thermalModifier
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
@@ -29,7 +30,7 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
     val thermalSuit: ItemStack get() = if (level().isClientSide) entityData.get(SUIT) else gear.getItem(1)
     val tank: ItemStack get() = if (level().isClientSide) entityData.get(TANK) else gear.getItem(2)
     override val canBreatheWithoutOxygen get() = gear.canPlaceItem(0, mask) && gear.canPlaceItem(2, tank) &&
-        tank.isDamageableItem && tank.damageValue < tank.maxDamage
+        Protection.hasOxygen(tank)
 
     override fun defineSynchedData(builder: SynchedEntityData.Builder) {
         super.defineSynchedData(builder)
@@ -59,8 +60,10 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
             hurt(damageSources().source(HazardDamage.THERMAL), 0.2f)
         }
         if (tickCount % 40 == 0 && !breathable && canBreatheWithoutOxygen) {
-            tank.damageValue++
-            gear.setChanged()
+            if (!tank.`is`(Protection.INFINITE_OXYGEN)) {
+                tank.damageValue++
+                gear.setChanged()
+            }
         }
     }
 

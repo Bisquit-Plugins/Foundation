@@ -193,9 +193,8 @@ object CraftingGameTests {
         helper.assertTrue(add.matrix.getItem(0).isEmpty, "Unlocking must consume exactly one schematic")
         helper.assertTrue(Workbenches.menuFor(0, player.inventory, pos, tierTwo) != null, "The unlocked tier 2 page must open")
         add.matrix.setItem(0, stack("tier_2_rocket_schematic"))
-        helper.assertTrue(add.clickMenuButton(player, WorkbenchMenu.UNLOCK) && add.matrix.getItem(0).isEmpty,
-            "A duplicate unlock is consumed and can share the page with new teammates")
-        add.matrix.setItem(0, stack("tier_2_rocket_schematic"))
+        helper.assertTrue(!add.clickMenuButton(player, WorkbenchMenu.UNLOCK) && add.matrix.getItem(0).count == 1,
+            "A schematic for a page already unlocked must not be consumed")
         add.quickMoveStack(player, 0)
         helper.assertTrue(player.inventory.countItem(stack("tier_2_rocket_schematic").item) == 1, "Unused schematics must be removable from the add page")
         helper.succeed()

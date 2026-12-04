@@ -111,17 +111,16 @@ class SpiderQueenModel(private val root: ModelPart) : HierarchicalModel<SpiderQu
 
 private const val RAD = (PI / 180).toFloat()
 
+private val gcMatrix = Matrix3f()
+private val gcAngles = Vector3f()
+
 /**
  * Galacticraft's ModelRendererGC turned a part by Y, then Z, then X; vanilla parts turn by Z, Y, X. Rewrites [part]'s
- * angles, given in the old order, as the vanilla angles of the same rotation.
+ * angles, given in the old order, as the vanilla angles of the same rotation. Render thread only.
  */
 internal fun gcRotation(part: ModelPart) {
-    val angles = gcAngles(part.xRot, part.yRot, part.zRot)
+    val angles = gcMatrix.rotationY(part.yRot).rotateZ(part.zRot).rotateX(part.xRot).getEulerAnglesZYX(gcAngles)
     part.xRot = angles.x
     part.yRot = angles.y
     part.zRot = angles.z
 }
-
-/** The vanilla (Z, Y, X order) angles of ModelRendererGC's rotation by [yaw], then [roll], then [pitch]. */
-internal fun gcAngles(pitch: Float, yaw: Float, roll: Float): Vector3f =
-    Matrix3f().rotateY(yaw).rotateZ(roll).rotateX(pitch).getEulerAnglesZYX(Vector3f())
