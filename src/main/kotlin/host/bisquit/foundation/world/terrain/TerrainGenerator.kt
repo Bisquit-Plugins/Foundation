@@ -113,8 +113,14 @@ class TerrainGenerator(private val terrain: Terrain, private val seed: Long, pri
         found.toIntArray()
     }
 
+    /** How many chunks away the centre of a crater can be and still reach a chunk. */
+    private val craterReach = terrain.craters?.let { craters ->
+        val radius = CRATER_SIZES.maxOf { it.last } - 1 + craters.sizeBonus
+        (radius + 14).coerceAtLeast(0) / 16
+    } ?: 0
+
     private fun carveCraters(craters: Craters, chunkX: Int, chunkZ: Int, primer: Primer, random: Random) {
-        for (cx in chunkX - 2..chunkX + 2) for (cz in chunkZ - 2..chunkZ + 2) {
+        for (cx in chunkX - craterReach..chunkX + craterReach) for (cz in chunkZ - craterReach..chunkZ + craterReach) {
             val centers = craterCenters[cx, cz]
             for (i in centers.indices step 3) carveCrater(centers[i], centers[i + 1], chunkX * 16, chunkZ * 16, centers[i + 2], primer, craters.floor, random)
         }

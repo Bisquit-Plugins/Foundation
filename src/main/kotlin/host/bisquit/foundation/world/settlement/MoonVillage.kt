@@ -4,6 +4,7 @@ import host.bisquit.foundation.admin.AdminConfig
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.util.RandomSource
+import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.minecraft.world.level.levelgen.structure.Structure
 import java.util.Optional
@@ -17,7 +18,12 @@ internal class MoonVillage(settings: StructureSettings) : Structure(settings) {
         val x = context.chunkPos().minBlockX + 2
         val z = context.chunkPos().minBlockZ + 2
         return Optional.of(GenerationStub(BlockPos(x, 64, z)) { builder ->
-            VillageLayout(context.random(), x, z).pieces.forEach(builder::addPiece)
+            VillageLayout(context.random(), x, z).pieces.forEach { piece ->
+                piece.ground { bx, bz ->
+                    context.chunkGenerator().getBaseHeight(bx, bz, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState())
+                }
+                builder.addPiece(piece)
+            }
         })
     }
     companion object { val CODEC = simpleCodec(::MoonVillage) }

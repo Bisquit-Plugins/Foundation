@@ -1,6 +1,7 @@
 package host.bisquit.foundation.world.engine
 
 import net.minecraft.util.Mth
+import net.minecraft.world.level.levelgen.RandomSupport
 import java.util.Random
 import kotlin.math.PI
 import kotlin.math.abs
@@ -11,7 +12,7 @@ import kotlin.math.cos
  * cells laid out symmetrically around the origin. [sample] sums octaves the way [Noise] describes.
  */
 class EngineNoise(seed: Long) {
-    private val base = Math.pow(seed.toDouble(), 11.0).toLong() * 17 + 514
+    private val base = RandomSupport.mixStafford13(seed)
 
     fun sample(noise: Noise, x: Double, z: Double): Double {
         var result = 0.0

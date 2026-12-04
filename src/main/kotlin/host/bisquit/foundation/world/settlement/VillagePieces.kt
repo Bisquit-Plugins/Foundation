@@ -7,8 +7,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.levelgen.Heightmap
 
 internal open class VillageWell(data: PieceData, kind: String = "moon_well") : SettlementPiece(kind, data) {
+    override val groundOffset get() = 3
     override fun build(p: Placement) {
-        if (!ground(p, 3)) return
+        if (!ground(p)) return
         with(p) {
             fill(1, 0, 1, 4, 12, 4, state("tin_decoration_block_2"), Blocks.WATER.defaultBlockState())
             air(2, 12, 2, 3, 12, 3)
@@ -23,10 +24,12 @@ internal open class VillageWell(data: PieceData, kind: String = "moon_well") : S
 }
 internal class VillageStart(data: PieceData) : VillageWell(data, "moon_start")
 internal class VillageHouse(data: PieceData) : SettlementPiece("moon_house", data) {
-    override fun build(p: Placement) { if (ground(p, 8)) p.buildHouse() }
+    override val groundOffset get() = 8
+    override fun build(p: Placement) { if (ground(p)) p.buildHouse() }
 }
 internal class VillageWoodHut(data: PieceData) : SettlementPiece("moon_wood_hut", data) {
-    override fun build(p: Placement) { if (ground(p, 8)) p.buildWoodHut() }
+    override val groundOffset get() = 8
+    override fun build(p: Placement) { if (ground(p)) p.buildWoodHut() }
 }
 internal open class VillageRoad(data: PieceData, kind: String = "moon_road") : SettlementPiece(kind, data) {
     override fun build(p: Placement) {}
@@ -43,10 +46,12 @@ internal class VillagePath(data: PieceData) : VillageRoad(data, "moon_path") {
     }
 }
 internal class VillageField(data: PieceData) : SettlementPiece("moon_field", data) {
-    override fun build(p: Placement) { if (ground(p, 6)) p.field(false, intArrayOf()) }
+    override val groundOffset get() = 6
+    override fun build(p: Placement) { if (ground(p)) p.field(false, intArrayOf()) }
 }
 internal class VillageField2(data: PieceData) : SettlementPiece("moon_field_2", data) {
-    override fun build(p: Placement) { if (ground(p, 3)) p.field(true, data.details.getIntArray("Crops")) }
+    override val groundOffset get() = 3
+    override fun build(p: Placement) { if (ground(p)) p.field(true, data.details.getIntArray("Crops")) }
 }
 private fun Placement.field(crops: Boolean, types: IntArray) {
     air(0, 1, 0, 12, 4, 8)
@@ -66,8 +71,9 @@ private fun Placement.field(crops: Boolean, types: IntArray) {
     for (z in 0..8) for (x in 0..12) { clearUp(x, 4, z); fillDown(Blocks.DIRT.defaultBlockState(), x, -1, z) }
 }
 internal class VillageTorch(data: PieceData) : SettlementPiece("moon_torch", data) {
+    override val groundOffset get() = 3
     override fun build(p: Placement) {
-        if (!ground(p, 3)) return
+        if (!ground(p)) return
         with(p) {
             air(0, 0, 0, 2, 3, 1)
             fill(1, 0, 0, 1, 2, 0, Blocks.DARK_OAK_FENCE.defaultBlockState())

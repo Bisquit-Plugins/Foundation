@@ -76,8 +76,29 @@ internal abstract class SettlementPiece(val kind: String, val data: PieceData) :
         if (state.block is StairBlock && bounds.isInside(pos)) level.getChunk(pos).markPosForPostprocessing(pos)
     }
 
-    fun ground(p: Placement, offset: Int): Boolean {
+    /** How far above the mean ground of its footprint the piece's top sits, or null for a piece that keeps its layout height. */
+    open val groundOffset: Int? get() = null
+
+    /**
+     * Moves the piece onto the mean [height] of its whole footprint. Layouts call it before any chunk is built, so every chunk
+     * builds the piece at the same height whichever generates first.
+     */
+    fun ground(height: (x: Int, z: Int) -> Int) {
+        val offset = groundOffset ?: return
+        val box = boundingBox
+        var sum = 0L
+        // Chunk by chunk, so generators that answer from a generated chunk build each one once.
+        for (cx in (box.minX() shr 4)..(box.maxX() shr 4)) for (cz in (box.minZ() shr 4)..(box.maxZ() shr 4))
+            for (x in maxOf(box.minX(), cx * 16)..minOf(box.maxX(), cx * 16 + 15))
+                for (z in maxOf(box.minZ(), cz * 16)..minOf(box.maxZ(), cz * 16 + 15)) sum += height(x, z)
+        box.move(0, (sum / (box.xSpan * box.zSpan)).toInt() - box.maxY() + offset, 0)
+        grounded = true
+    }
+
+    /** Grounds a piece saved before it was grounded on the part of its footprint in [p]'s chunk; false if none of it is there. */
+    fun ground(p: Placement): Boolean {
         if (grounded) return true
+        val offset = groundOffset ?: return true
         var sum = 0
         var count = 0
         for (x in boundingBox.minX()..boundingBox.maxX()) for (z in boundingBox.minZ()..boundingBox.maxZ()) {

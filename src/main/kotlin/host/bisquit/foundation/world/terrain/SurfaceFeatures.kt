@@ -5,6 +5,8 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.tags.BiomeTags
+import net.minecraft.util.RandomSource
+import net.minecraft.world.level.WorldGenLevel
 import net.minecraft.world.level.biome.Biomes
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.FallingBlock
@@ -88,7 +90,7 @@ object VaporPoolFeature : Feature<VaporPoolConfig>(VaporPoolConfig.CODEC) {
         for (y in level.maxBuildHeight - 1 downTo origin.y + 1) {
             val pos = BlockPos(origin.x, y, origin.z)
             if (level.getBlockState(pos).isAir) continue
-            level.setBlock(pos, if (vented) Primer.AIR else config.vent, 2)
+            if (vented) level.setBlock(pos, Primer.AIR, 2) else ventAt(level, pos, config.vent, context.random())
             vented = true
         }
         return true
@@ -121,16 +123,22 @@ object LavaVentFeature : Feature<LavaVentConfig>(LavaVentConfig.CODEC) {
             below.`is`(config.ground) -> {
                 if (context.random().nextInt(2) != 0) return false
                 level.setBlock(pos.below(), config.fluid, 2)
-                level.setBlock(pos, config.vent, 3)
+                ventAt(level, pos, config.vent, context.random())
                 level.setBlock(pos.above(), config.fluid, 2)
                 level.scheduleTick(pos.above(), config.fluid.fluidState.type, 0)
             }
             below.fluidState.type.isSame(config.fluid.fluidState.type) -> {
-                level.setBlock(pos.below(), config.vent, 3)
+                ventAt(level, pos.below(), config.vent, context.random())
                 level.setBlock(pos.below(2), config.fluid, 2)
             }
             else -> return false
         }
         return true
     }
+}
+
+/** Places a [vent] with its first tick scheduled, which a geyser otherwise only gets from onPlace, never called in world generation. */
+private fun ventAt(level: WorldGenLevel, pos: BlockPos, vent: BlockState, random: RandomSource) {
+    level.setBlock(pos, vent, 2)
+    level.scheduleTick(pos, vent.block, 10 + random.nextInt(10))
 }

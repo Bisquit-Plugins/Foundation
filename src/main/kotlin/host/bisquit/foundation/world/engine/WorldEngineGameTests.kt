@@ -112,7 +112,8 @@ object WorldEngineGameTests {
             val planet = planet(helper, name)
             val chunk = PlanetTerrain(planet, SEED).generate(5, -3)
             helper.assertTrue(chunk.sameBlocks(PlanetTerrain(planet, SEED).generate(5, -3)), "$name: one seed gave two different chunks")
-            helper.assertTrue(!chunk.sameBlocks(PlanetTerrain(planet, SEED + 1).generate(5, -3)), "$name: the seed changes nothing")
+            helper.assertTrue(!PlanetTerrain(planet, SEED).heightsInRegion(0, 0, 256, 256, 16)
+                .contentEquals(PlanetTerrain(planet, SEED + 1).heightsInRegion(0, 0, 256, 256, 16)), "$name: the seed does not change the terrain shape")
         }
         helper.succeed()
     }

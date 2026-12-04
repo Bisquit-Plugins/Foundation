@@ -33,6 +33,13 @@ class GeyserBlock(properties: Properties, val kind: GeyserKind) : Block(properti
         if (!level.isClientSide && serverTicked) level.scheduleTick(pos, this, 10 + level.random.nextInt(10))
     }
 
+    override fun isRandomlyTicking(state: BlockState) = serverTicked
+
+    /** Restarts the eruption loop of a geyser that lost its scheduled tick or was placed without [onPlace]. */
+    override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
+        if (!level.blockTicks.hasScheduledTick(pos, this)) level.scheduleTick(pos, this, 10 + random.nextInt(10))
+    }
+
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
         if (!serverTicked) return
         if (active(level, pos)) {

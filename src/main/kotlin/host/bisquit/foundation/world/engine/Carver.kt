@@ -59,11 +59,10 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
         if (rand.nextInt(caverns.rarity) == 0) cavern(caverns, cx * 16.0 + rand.nextInt(16), cz * 16.0 + rand.nextInt(16), rand)
     }
 
-    /** Bowls 23 to 44 blocks across and up to 6 deep, centred anywhere within three chunks. */
+    /** Bowls of radius 23 to 44 and up to 6 deep, from every centre close enough to reach this chunk. */
     fun craters(rarity: Int, noise: CraterNoise) {
-        for (cx in chunkX - 2..chunkX + 2) for (cz in chunkZ - 2..chunkZ + 2) for (x in 0 until 16) for (z in 0 until 16) {
-            val wx = cx * 16 + x
-            val wz = cz * 16 + z
+        val reach = MAX_CRATER_RADIUS - 1
+        for (wx in minX - reach..minX + 15 + reach) for (wz in minZ - reach..minZ + 15 + reach) {
             if (noise.hit(wx, wz, rarity)) {
                 val random = Random((wx + wz * 5000).toLong())
                 val size = CRATER_SIZES[random.nextInt(CRATER_SIZES.size)].let { random.nextInt(it.last - it.first) + it.first + 15 }
@@ -278,5 +277,6 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
 
         /** Galacticraft's crater size classes, repeated by weight. */
         val CRATER_SIZES = List(14) { 8..12 } + List(8) { 13..17 } + List(2) { 18..25 } + List(1) { 26..30 }
+        val MAX_CRATER_RADIUS = CRATER_SIZES.maxOf { it.last } + 14
     }
 }

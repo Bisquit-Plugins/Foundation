@@ -67,6 +67,16 @@ object DungeonStructureGameTests {
             helper.assertTrue(!overlap, "$tier rooms must only share boundary walls: $a / $b")
         }
         for ((a, b) in layout.zipWithNext()) helper.assertTrue(a.bounds().intersects(b.bounds()), "$tier pieces must form one connected chain")
+        val reach = BoundingBox(-8 * 16, 0, -8 * 16, 8 * 16 + 15, 0, 8 * 16 + 15)
+        for (layoutSeed in 1L..100L) {
+            val rooms = DungeonLayout.build(configuration, RandomSource.create(layoutSeed), 2, 2)
+            helper.assertTrue(rooms.any { it.kind == DungeonPieceKind.TREASURE }, "$tier seed $layoutSeed has no treasure room")
+            for (room in rooms) {
+                val bounds = DungeonStructures.piece(configuration, room).boundingBox
+                helper.assertTrue(bounds.minX() >= reach.minX() && bounds.maxX() <= reach.maxX() && bounds.minZ() >= reach.minZ() &&
+                    bounds.maxZ() <= reach.maxZ(), "$tier seed $layoutSeed places ${room.kind} outside the chunks its start reaches: $bounds")
+            }
+        }
         val context = StructurePieceSerializationContext.fromLevel(helper.level)
         for (room in layout) {
             val piece = DungeonStructures.piece(configuration, room)

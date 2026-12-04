@@ -5,7 +5,6 @@ import net.minecraft.core.Direction
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.levelgen.structure.BoundingBox
-import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.pow
 
@@ -54,7 +53,10 @@ data class DungeonRoom(
     }
 }
 
-/** Builds the complete chain before any chunk is placed, including the absolute treasure link. */
+/**
+ * Builds the complete chain before any chunk is placed, including the absolute treasure link. Chains that end before their
+ * treasure room are retried from the same random stream; empty if none of [ATTEMPTS] completes.
+ */
 object DungeonLayout {
     fun build(configuration: DungeonConfiguration, random: RandomSource, x: Int, z: Int): List<DungeonRoom> {
         val rules = configuration.layout
@@ -77,8 +79,7 @@ object DungeonLayout {
             EntranceStyle.LAVA -> DungeonRoom(DungeonPieceKind.ENTRANCE, x - entrance.size.min / 2, rules.y + entrance.floorOffset,
                 z - entrance.size.min / 2, entrance.size.min, entrance.height.sample(random), entrance.size.min, horizontal(random))
         }
-        var lastAttempt = listOf(initial)
-        repeat(10) {
+        repeat(ATTEMPTS) {
             val rooms = mutableListOf(initial)
             if (rules.entrance == EntranceStyle.CRATER) {
                 val sx = entrance.size.sample(random)
@@ -90,24 +91,23 @@ object DungeonLayout {
                 val next = if (previous.kind == DungeonPieceKind.CORRIDOR) {
                     nextRoom(configuration, rooms, random, x, z)
                 } else if (previous.kind != DungeonPieceKind.TREASURE) {
-                    if (previous.kind != DungeonPieceKind.ENTRANCE && previous.kind != DungeonPieceKind.BOSS &&
-                        (abs(initialBounds(configuration, initial, x, z).maxX() - previous.x) > 200 ||
-                            abs(initialBounds(configuration, initial, x, z).maxZ() - previous.z) > 200)) null
-                    else corridor(configuration, rooms, random, x, z)
+                    corridor(configuration, rooms, random, x, z)
                 } else null
                 if (next == null) break
                 if (previous.kind != DungeonPieceKind.CORRIDOR) rooms[rooms.lastIndex] = previous.copy(exit = next.direction.opposite)
                 rooms += next
             }
-            lastAttempt = rooms
             if (rooms.size >= 4 && rooms.last().kind == DungeonPieceKind.TREASURE && rooms[rooms.size - 3].kind == DungeonPieceKind.BOSS) {
                 val boss = rooms.size - 3
                 rooms[boss] = rooms[boss].copy(chest = rooms.last().center(1))
                 return rooms
             }
         }
-        return lastAttempt
+        return emptyList()
     }
+
+    private const val REACH = 8
+    private const val ATTEMPTS = 100
 
     private fun horizontal(random: RandomSource) = arrayOf(Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST)[random.nextInt(4)]
 
@@ -119,12 +119,21 @@ object DungeonLayout {
             configuration.layout.y + configuration.entrance.floorOffset, z - radius, x + radius - 1, 150, z + radius) }
     }
 
-    private fun intersects(configuration: DungeonConfiguration, rooms: List<DungeonRoom>, candidate: BoundingBox, x: Int, z: Int): Boolean =
-        rooms.dropLast(1).withIndex().any { (index, room) ->
+    /**
+     * Whether [candidate] cannot be placed: it overlaps an earlier room, or leaves the chunks within [REACH] of the start chunk,
+     * the only ones vanilla builds a structure's pieces in.
+     */
+    private fun blocked(configuration: DungeonConfiguration, rooms: List<DungeonRoom>, candidate: BoundingBox, x: Int, z: Int): Boolean {
+        val chunkX = x shr 4
+        val chunkZ = z shr 4
+        if (candidate.minX() < (chunkX - REACH) * 16 || candidate.maxX() > (chunkX + REACH) * 16 + 15 ||
+            candidate.minZ() < (chunkZ - REACH) * 16 || candidate.maxZ() > (chunkZ + REACH) * 16 + 15) return true
+        return rooms.dropLast(1).withIndex().any { (index, room) ->
             val bounds = if (index == 0) initialBounds(configuration, room, x, z) else room.bounds()
             if (configuration.layout.style == LayoutStyle.ASMODEUS) bounds.intersects(candidate.minX(), candidate.minZ(), candidate.maxX(), candidate.maxZ())
             else bounds.intersects(candidate)
         }
+    }
 
     private fun extension(room: DungeonRoom, direction: Direction, length: Int, width: Int, y: Int, height: Int): BoundingBox {
         val sx = if (direction.axis == Direction.Axis.X) length else width
@@ -157,7 +166,7 @@ object DungeonLayout {
                 Direction.from2DDataValue((if (roll == parent.direction.opposite.get2DDataValue()) roll + 1 else roll) % 4)
             }
             val bounds = extension(parent, direction, rules.length.sample(random), width, rules.y, rules.hallwayHeight)
-            if (!intersects(configuration, rooms, bounds, x, z)) return DungeonRoom(
+            if (!blocked(configuration, rooms, bounds, x, z)) return DungeonRoom(
                 DungeonPieceKind.CORRIDOR, bounds.minX(), rules.y, bounds.minZ(), bounds.maxX() - bounds.minX(),
                 if (small) rules.treasureHeight else rules.hallwayHeight, bounds.maxZ() - bounds.minZ(), direction,
             )
@@ -186,9 +195,7 @@ object DungeonLayout {
             sx = rules.roomSize.sample(random)
             sz = rules.roomSize.sample(random)
             val preliminary = extension(parent, parent.direction, sx, sz, rules.y, rules.hallwayHeight)
-            if (intersects(configuration, rooms, preliminary, x, z)) return null
-            val start = initialBounds(configuration, rooms.first(), x, z)
-            if (abs(start.maxX() - parent.x) > 200 || abs(start.maxZ() - parent.z) > 200) return null
+            if (blocked(configuration, rooms, preliminary, x, z)) return null
             kind = if (rules.alternatingSpawners) {
                 if (rooms.getOrNull(rooms.size - 2)?.kind != DungeonPieceKind.SPAWNER) DungeonPieceKind.SPAWNER
                 else if (random.nextInt(2) == 0) DungeonPieceKind.EMPTY else DungeonPieceKind.CHEST
@@ -213,7 +220,7 @@ object DungeonLayout {
         }
         val bounds = extension(parent, parent.direction, if (parent.direction.axis == Direction.Axis.X) sx else sz,
             if (parent.direction.axis == Direction.Axis.X) sz else sx, rules.y, rules.hallwayHeight)
-        if (intersects(configuration, rooms, bounds, x, z)) return null
+        if (blocked(configuration, rooms, bounds, x, z)) return null
         return DungeonRoom(kind, bounds.minX(), rules.y + if (boss) configuration.boss.floorOffset else 0,
             bounds.minZ(), sx, sy, sz, parent.direction)
     }
