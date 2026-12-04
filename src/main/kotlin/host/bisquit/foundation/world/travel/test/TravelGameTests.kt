@@ -35,6 +35,7 @@ import host.bisquit.foundation.world.travel.Travel
 import host.bisquit.foundation.world.travel.Vehicle
 import io.netty.channel.embedded.EmbeddedChannel
 import net.minecraft.core.BlockPos
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.gametest.framework.GameTest
@@ -109,6 +110,18 @@ object TravelGameTests {
         helper.assertTrue(falling.fuel.fluidAmount == CargoHold.CAPACITY + 1000, "The falling chest keeps the complete return payload")
         helper.assertTrue(landed.fuel.fluidAmount == CargoHold.CAPACITY && landed.items.getItem(3).count == 5,
             "Placing the chest caps fuel while preserving its cargo")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun emptyCargoGetsTheSmallestHold(helper: GameTestHelper) {
+        val hold = CargoHold().apply { load(RocketCargo(emptyList(), 0)) }
+        hold.items.setItem(1, ItemStack(Items.DIAMOND))
+        val tag = CompoundTag().also { hold.save(it, helper.level.registryAccess()) }
+        val reloaded = CargoHold().apply { load(tag, helper.level.registryAccess()) }
+        helper.assertTrue(hold.items.containerSize == 3 && reloaded.items.containerSize == 3, "Empty cargo gets the 3-slot hold")
+        helper.assertTrue(reloaded.items.getItem(1).`is`(Items.DIAMOND), "The rocket slot survives a reload")
         helper.succeed()
     }
 

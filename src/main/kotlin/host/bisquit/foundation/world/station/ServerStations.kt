@@ -40,6 +40,18 @@ internal object ServerStations : SpaceStations, StationArrivals {
         return landing(player, player.server.registryAccess().celestialBodies.getHolderOrThrow(orbit.body), station.id)
     }
 
+    /**
+     * Where [player], dying in [orbit], respawns: at [spot] or where they died if the station there admits them, else on
+     * their own station or the first one that admits them; null if none does.
+     */
+    fun respawn(player: ServerPlayer, orbit: StationOrbit, spot: Vec3?): Vec3? {
+        val book = book(player.server)
+        fun admitting(at: Vec3) = StationGrid.indexAt(at.x, at.z)?.let { book.at(orbit, it) }?.takeIf { it.admits(player) }
+        if (spot != null && admitting(spot) != null) return spot
+        val station = admitting(player.position()) ?: book.ownedBy(player.uuid, orbit) ?: book.visible(player, orbit).firstOrNull() ?: return null
+        return Vec3.atBottomCenterOf(station.center).add(0.0, 1.0, 0.0)
+    }
+
     /** Standing on the arrival block, no parachute, with rocket cargo in a parachest nearby. */
     override fun landing(player: ServerPlayer, body: Holder.Reference<CelestialBody>, station: Int): Landing? {
         val record = book(player.server)[station]?.takeIf { it.orbit.body == body.key() && it.admits(player) } ?: return null

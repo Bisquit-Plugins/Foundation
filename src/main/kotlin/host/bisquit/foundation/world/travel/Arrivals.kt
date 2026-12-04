@@ -8,12 +8,10 @@ import host.bisquit.foundation.world.asteroids.AsteroidField
 import host.bisquit.foundation.world.asteroids.AsteroidFieldGenerator
 import host.bisquit.foundation.world.asteroids.AsteroidTerrain
 import net.minecraft.core.BlockPos
-import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.phys.Vec3
 import kotlin.math.abs
@@ -105,51 +103,54 @@ object Arrivals {
 }
 
 /**
- * Asteroid arrival: the nearest of up to five asteroids within 160 blocks that a pod can drop
- * onto, clearing the field's asteroid blocks out of its way; failing that, a small platform of the field's rock under
- * the arrival point.
+ * Asteroid arrival: the nearest of up to five asteroids within 160 blocks that a pod can drop onto, with nothing between
+ * the sky and the asteroid's surface in the pod's 2x2 footprint. Columns are shortlisted from the field's terrain, so
+ * no chunk is generated for them, and only the shortlisted column is checked in the world for anything built since.
+ * Failing that, the pod comes down on whatever is under the arrival point, or onto a small platform of the field's
+ * rock there if the column is empty.
  */
 internal class AsteroidLanding(private val level: ServerLevel, private val field: AsteroidField) {
     private val geometry = field.geometry
-    private val solid = (listOf(field.rock, field.fill, field.hollowShell.block, field.debris.block) +
-        field.cores.map { it.block } + field.shells.map { it.block } + field.debris.ores.map { it.block })
-        .mapTo(HashSet()) { it.block } + listOf("steel_decoration_block", "titanium_block").map { BuiltInRegistries.BLOCK.get(Foundation.id(it)) }
 
     fun find(at: BlockPos): BlockPos {
         val target = BlockPos(at.x, 128, at.z)
         val terrain = AsteroidTerrain(field, level.seed)
         val reach = SEARCH_RADIUS shr 4
-        val candidates = (-reach..reach).flatMap { dx -> (-reach..reach).flatMap { dz -> terrain.centers((at.x shr 4) + dx, (at.z shr 4) + dz) } }
+        return (-reach..reach).flatMap { dx -> (-reach..reach).flatMap { dz -> terrain.centers((at.x shr 4) + dx, (at.z shr 4) + dz) } }
             .filter { it.position.distSqr(target) <= SEARCH_RADIUS * SEARCH_RADIUS }
             .sortedBy { it.position.distSqr(target) }
             .take(5)
-        for (asteroid in candidates) {
-            for ((dx, dz) in OFFSETS) {
-                val column = asteroid.position.offset(dx, 0, dz)
-                if (clearWayDown(column, asteroid.position.y)) return column.atY(0)
+            .asSequence()
+            .flatMap { asteroid ->
+                val center = asteroid.position
+                val volume = terrain.generateRegion(center.x - 3, center.z - 3, 6, 6)
+                OFFSETS.map { (dx, dz) -> center.offset(dx, 0, dz) }
+                    .filter { clearWayDown(it, center.y) { pos -> !volume[pos.x, pos.y, pos.z].isAir } }
+                    .map { it to center.y }
             }
-        }
-        return smallPlatform(at)
+            .firstOrNull { (column, centerY) -> clearWayDown(column, centerY) { pos -> blocks(pos) } }
+            ?.first?.atY(0)
+            ?: smallPlatform(at)
     }
 
-    /** Finds the surface near [centerY] in [column] and clears the 2x2 shaft above it. */
-    private fun clearWayDown(column: BlockPos, centerY: Int): Boolean {
-        val surface = (geometry.maxY downTo geometry.minY + 1).firstOrNull { y ->
-            !level.getBlockState(column.atY(y)).isAir && abs(y - centerY) <= 20
-        } ?: return false
-        for (y in surface + 2 until level.maxBuildHeight) {
-            for (pos in listOf(column.atY(y), column.offset(-1, 0, 0).atY(y), column.offset(0, 0, -1).atY(y), column.offset(-1, 0, -1).atY(y))) {
-                if (level.getBlockState(pos).block in solid) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2)
-            }
-        }
-        return true
+    /** Whether the highest block in the pod's footprint at [column] is the surface of the asteroid centered at [centerY]. */
+    private fun clearWayDown(column: BlockPos, centerY: Int, solid: (BlockPos) -> Boolean): Boolean {
+        val top = topOf(column, solid) ?: return false
+        return abs(top - centerY) <= 20
     }
+
+    private fun topOf(column: BlockPos, solid: (BlockPos) -> Boolean) = (level.maxBuildHeight - 1 downTo geometry.minY + 1).firstOrNull { y ->
+        footprint(column).any { solid(it.atY(y)) }
+    }
+
+    /** The pod is centered on the corner of [column], so it comes down over these four columns. */
+    private fun footprint(column: BlockPos) = listOf(column, column.offset(-1, 0, 0), column.offset(0, 0, -1), column.offset(-1, 0, -1))
+
+    private fun blocks(pos: BlockPos) = !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty
 
     private fun smallPlatform(at: BlockPos): BlockPos {
-        val columns = listOf(at, at.offset(-1, 0, 0), at.offset(-1, 0, -1), at.offset(0, 0, -1))
-        val top = (level.maxBuildHeight - 1 downTo geometry.minY + 1).firstNotNullOfOrNull { y ->
-            columns.firstOrNull { !level.getBlockState(it.atY(y)).isAir }?.atY(y - 1)
-        } ?: at.atY(geometry.minY + level.random.nextInt(128))
+        if (topOf(at, ::blocks) != null) return at
+        val top = at.atY(geometry.minY + level.random.nextInt(128))
         for (dx in -3..2) for (dz in -3..2) if ((dx != -3 && dx != 2) || (dz != -3 && dz != 2)) place(top.offset(dx, 0, dz))
         for (dx in -2..1) for (dz in -2..1) place(top.offset(dx, -1, dz))
         for (dx in -1..0) for (dz in -1..0) place(top.offset(dx, -2, dz))

@@ -18,9 +18,17 @@ object DayLength {
 
     /**
      * Every space dimension keeps its own clock, where vanilla has them all read the Overworld's and ignore changes.
-     * Sleeping or `/time` in one world therefore leaves the others alone. A dimension starts from the Overworld's time.
+     * Sleeping in one world therefore leaves the others alone, and so does `/time` ([timeCommandReaches]). A dimension
+     * starts from the Overworld's time.
      */
     private fun hasOwnClock(level: Level) = level is ServerLevel && level.dimension() != Level.OVERWORLD && level.celestialBody != null
+
+    /**
+     * Whether `/time`, which vanilla applies to every level, changes [level] when run from [source]: a dimension with its
+     * own clock changes only from inside it, and from inside it nothing else does.
+     */
+    @JvmStatic
+    fun timeCommandReaches(level: ServerLevel, source: ServerLevel) = level === source || !hasOwnClock(level) && !hasOwnClock(source)
 
     @JvmStatic
     fun dayTime(level: Level, shared: Long): Long =

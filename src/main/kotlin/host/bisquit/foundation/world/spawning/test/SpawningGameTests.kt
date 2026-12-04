@@ -5,6 +5,7 @@ import host.bisquit.foundation.space.CelestialBodies
 import host.bisquit.foundation.world.spawning.Meteor
 import host.bisquit.foundation.world.spawning.Spawning
 import host.bisquit.foundation.world.spawning.meteorInterval
+import host.bisquit.foundation.world.spawning.meteorPath
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
 import net.minecraft.gametest.framework.GameTest
@@ -14,11 +15,13 @@ import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.level.biome.MobSpawnSettings
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.world.BiomeModifiers
 import net.neoforged.neoforge.event.level.LevelEvent
 import net.neoforged.neoforge.gametest.GameTestHolder
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import net.neoforged.neoforge.registries.NeoForgeRegistries
+import kotlin.math.abs
 
 @GameTestHolder(Foundation.ID)
 @PrefixGameTestTemplate(false)
@@ -97,5 +100,34 @@ object SpawningGameTests {
                 helper.level.registryAccess().registryOrThrow(Registries.BLOCK).get(Foundation.id("fallen_meteor")),
                 "Meteor must leave a fallen meteor above the impact")
         }
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    @JvmStatic
+    fun fastMeteorStopsAtTheFirstBlockInItsPath(helper: GameTestHelper) {
+        for (x in 6..10) for (z in 6..10) helper.setBlock(x, 2, z, Blocks.BEDROCK)
+        val meteor = Meteor(Spawning.METEOR.get(), helper.level)
+        val start = helper.absolutePos(BlockPos(8, 6, 8))
+        meteor.setPos(start.x + 0.5, start.y + 0.5, start.z + 0.5)
+        meteor.deltaMovement = Vec3(0.0, -6.0, 0.0)
+        helper.level.addFreshEntity(meteor)
+        helper.succeedWhen {
+            helper.assertTrue(meteor.isRemoved, "Meteor must collide with the floor")
+            helper.assertTrue(helper.getBlockState(BlockPos(8, 3, 8)).block ==
+                helper.level.registryAccess().registryOrThrow(Registries.BLOCK).get(Foundation.id("fallen_meteor")),
+                "A meteor crossing a floor in one tick must land on it")
+        }
+    }
+
+    @GameTest(template = "empty")
+    @JvmStatic
+    fun meteorPathStaysWithinSimulationDistance(helper: GameTestHelper) {
+        val offset = Vec3(179.0, 0.0, 9.0)
+        val motion = Vec3(-0.5, 0.0, 2.5)
+        val (start, end, _) = meteorPath(offset, motion, 290.0, 5)
+        helper.assertTrue(listOf(start.x, start.z, end.x, end.z).all { abs(it) <= 64.001 }, "A meteor must start and land within 4 chunks")
+        val near = Vec3(170.0, 0.0, 0.0)
+        helper.assertTrue(meteorPath(near, Vec3(-1.5, 0.0, 0.0), 290.0, 12).first == near, "A wide simulation distance keeps the path")
+        helper.succeed()
     }
 }

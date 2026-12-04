@@ -7,10 +7,11 @@ import host.bisquit.foundation.sky.SideSun
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.world.spawning.client.MeteorClient
 import host.bisquit.foundation.world.spawning.test.SpawningGameTests
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.util.Mth
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.entity.MobSpawnType
@@ -23,6 +24,8 @@ import net.neoforged.neoforge.event.entity.living.MobSpawnEvent
 import net.neoforged.neoforge.event.level.LevelEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import net.neoforged.neoforge.registries.DeferredRegister
+import kotlin.math.abs
+import kotlin.math.sqrt
 
 object Spawning : Feature {
     private val JUNGLE = ResourceKey.create(Registries.BIOME, Foundation.id("barnarda_c_jungle"))
@@ -73,22 +76,32 @@ object Spawning : Feature {
             if (level.random.nextInt(denominator) != 0) return@repeat
             val closest = level.getNearestPlayer(player, 100.0)
             if (closest != null && closest.id > player.id) return@repeat
-            val viewDistance = level.server.playerList.viewDistance
-            val px = Mth.floor(player.x)
-            var dx = level.random.nextInt(20) + 160
-            val dz = level.random.nextInt(20) - 10
-            val motionX = level.random.nextDouble() * 2 - 2.5
-            val motionZ = level.random.nextDouble() * 5 - 2.5
-            if (((px + dx) shr 4) - (px shr 4) >= viewDistance) {
-                dx = (((px shr 4) + viewDistance) shl 4) - 1 - px
-            }
+            val offset = Vec3(level.random.nextInt(20) + 160.0, 0.0, level.random.nextInt(20) - 10.0)
+            val motion = Vec3(level.random.nextDouble() * 2 - 2.5, 0.0, level.random.nextDouble() * 5 - 2.5)
+            val path = meteorPath(offset, motion, 355 - player.y, level.server.playerList.simulationDistance)
+            val start = player.position().add(path.first).with(Direction.Axis.Y, 355.0)
+            val end = player.position().add(path.second)
+            if (!level.isPositionEntityTicking(BlockPos.containing(start)) || !level.isPositionEntityTicking(BlockPos.containing(end))) return@repeat
             val meteor = Meteor(METEOR.get(), level)
             meteor.meteorSize = size
-            meteor.setPos(player.x + dx, 355.0, player.z + dz)
-            meteor.deltaMovement = Vec3(motionX, 0.0, motionZ)
+            meteor.setPos(start)
+            meteor.deltaMovement = path.third
             level.addFreshEntity(meteor)
         }
     }
+}
+
+/**
+ * Where a meteor starts and comes down relative to the player, and its motion: one starting at [offset] with [motion]
+ * falls [drop] blocks, then the whole path is shrunk toward the player until it lies within [simulationDistance]
+ * chunks less one, so it never enters a chunk that does not tick.
+ */
+internal fun meteorPath(offset: Vec3, motion: Vec3, drop: Double, simulationDistance: Int): Triple<Vec3, Vec3, Vec3> {
+    val ticks = (sqrt(0.0004 + 0.08 * drop.coerceAtLeast(0.0)) - 0.02) / 0.04
+    val end = offset.add(motion.scale(ticks))
+    val reach = (simulationDistance - 1) * 16.0
+    val scale = minOf(1.0, reach / maxOf(abs(offset.x), abs(offset.z), abs(end.x), abs(end.z), 1.0))
+    return Triple(offset.scale(scale), end.scale(scale), motion.scale(scale))
 }
 
 /** Denominator of the per-player, per-tick small meteor roll; zero disables meteors. */

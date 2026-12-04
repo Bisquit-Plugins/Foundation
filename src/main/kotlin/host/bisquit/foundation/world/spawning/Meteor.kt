@@ -9,7 +9,6 @@ import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
-import net.minecraft.world.entity.MoverType
 import net.minecraft.world.entity.projectile.ProjectileUtil
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
@@ -54,9 +53,6 @@ class Meteor(type: EntityType<out Meteor>, level: Level) : Entity(type, level) {
         yRot += 2f
         xRot += 2f
         deltaMovement = deltaMovement.add(0.0, -0.03999999910593033, 0.0)
-        move(MoverType.SELF, deltaMovement)
-        if (level().isClientSide) smoke()
-
         val start = position()
         val end = start.add(deltaMovement)
         val blockHit = level().clip(ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, this))
@@ -64,8 +60,10 @@ class Meteor(type: EntityType<out Meteor>, level: Level) : Entity(type, level) {
             if (blockHit.type == HitResult.Type.MISS) end else blockHit.location,
             boundingBox.expandTowards(deltaMovement).inflate(2.0), { it.canBeHitByProjectile() }, 0.01f)
         val hit = entityHit ?: blockHit
+        setPos(if (hit.type == HitResult.Type.MISS) end else hit.location)
+        if (level().isClientSide) smoke()
         if (hit.type != HitResult.Type.MISS) impact(hit)
-        if (y <= level().minBuildHeight - 20 || y >= level().maxBuildHeight + 144) discard()
+        else if (y <= level().minBuildHeight - 20 || y >= level().maxBuildHeight + 144) discard()
     }
 
     private fun smoke() {
@@ -81,12 +79,11 @@ class Meteor(type: EntityType<out Meteor>, level: Level) : Entity(type, level) {
         if (!level().isClientSide) {
             level().explode(this, x, y, z, (meteorSize / blastDivisor + 2).toFloat(), false,
                 if (AdminConfig.meteorBlockDamage.get()) Level.ExplosionInteraction.TNT else Level.ExplosionInteraction.NONE)
-            val pos = if (hit is BlockHitResult) hit.blockPos else {
+            val at = if (hit is BlockHitResult) hit.blockPos.relative(hit.direction) else {
                 level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, (hit as? EntityHitResult)?.entity?.blockPosition() ?: blockPosition())
             }
-            val above = pos.above()
-            if (leavesBlock && level().getBlockState(above).isAir) {
-                level().setBlockAndUpdate(above, BuiltInRegistries.BLOCK.get(Foundation.id("fallen_meteor")).defaultBlockState())
+            if (leavesBlock && level().getBlockState(at).isAir) {
+                level().setBlockAndUpdate(at, BuiltInRegistries.BLOCK.get(Foundation.id("fallen_meteor")).defaultBlockState())
             }
             if (hit is EntityHitResult) hit.entity.hurt(damageSources().thrown(this, null), if (AdminConfig.hardMode.get()) 12f else 6f)
         }

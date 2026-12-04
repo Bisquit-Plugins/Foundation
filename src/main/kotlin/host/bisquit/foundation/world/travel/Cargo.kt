@@ -33,7 +33,8 @@ data class RocketCargo(val items: List<ItemStack>, val fuel: Int, val tier: Int 
 
 /**
  * The contents of a parachest or arrival vehicle: a [RocketCargo]'s items plus a last slot where fuel canisters fill
- * from [fuel]. Sizes are 3, 21, 39 or 57, one per rocket cargo size.
+ * from [fuel]. Sizes are 3, 21, 39 or 57, one per rocket cargo size; cargo of any other length, empty cargo among it,
+ * is padded to the next of them.
  */
 class CargoHold(private val changed: () -> Unit = {}, private val viewers: (Int) -> Unit = {}) {
     /** Whether the tank or the items changed since a canister last failed to fill. */
@@ -62,7 +63,7 @@ class CargoHold(private val changed: () -> Unit = {}, private val viewers: (Int)
     }
 
     fun load(cargo: RocketCargo) {
-        items = container(cargo.items.size + 1)
+        items = container(validSize(cargo.items.size + 1))
         refill = true
         cargo.items.forEachIndexed { slot, stack -> items.setItem(slot, stack.copy()) }
         fuel.fluid = if (cargo.fuel > 0) FluidStack(SpaceFluids.FUEL.source.get(), cargo.fuel) else FluidStack.EMPTY

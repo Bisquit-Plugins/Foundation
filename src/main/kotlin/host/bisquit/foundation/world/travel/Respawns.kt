@@ -3,6 +3,7 @@ package host.bisquit.foundation.world.travel
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.utility.CryogenicBlock
+import host.bisquit.foundation.world.station.ServerStations
 import host.bisquit.foundation.world.station.StationOrbit
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
@@ -23,7 +24,9 @@ import kotlin.math.floor
 /**
  * Respawn rules for space dimensions: dying there respawns the player in the same dimension, at the bed they
  * used there or else where they first stepped out of their arrival vehicle. Those spots are kept per dimension, so
- * a bed on the Moon does not replace the one at home. Without a valid spot they use this dimension's spawn.
+ * a bed on the Moon does not replace the one at home. A cryogenic chamber is slept in but does not move the spot. Without
+ * a valid spot they use this dimension's spawn, or on a space station a station that admits them, else their usual
+ * respawn.
  */
 internal object Respawns {
     private fun inSpace(level: Level) = level.dimension() != Level.OVERWORLD && level.celestialBody != null
@@ -75,7 +78,7 @@ internal object Respawns {
         val pos = event.newSpawn ?: return
         val level = player.server.getLevel(event.spawnLevel) ?: return
         if (!inSpace(level)) return
-        remember(player, level, pos, bed = !event.isForced)
+        if (level.getBlockState(pos).block !is CryogenicBlock) remember(player, level, pos, bed = !event.isForced)
         event.isCanceled = true
     }
 
@@ -88,8 +91,9 @@ internal object Respawns {
                 event.dimensionTransition = DimensionTransition(player.server.overworld(), player, DimensionTransition.DO_NOTHING)
             return
         }
+        val orbit = StationOrbit.forDimension(level.dimension())
         val spot = player.getData(Travel.spawnPoints)[level.dimension()]
-        val position = spot?.let { pos ->
+        val remembered = spot?.let { pos ->
             val state = level.getBlockState(pos)
             if (level.dimension() in player.getData(Travel.bedSpawns)) {
                 if (state.block is BedBlock && level.dimensionType().bedWorks())
@@ -99,6 +103,7 @@ internal object Respawns {
                 Vec3.atBottomCenterOf(pos)
             else null
         }
+        val position = if (orbit == null) remembered else ServerStations.respawn(player, orbit, remembered) ?: return
         event.dimensionTransition = if (position != null) DimensionTransition(level, position, Vec3.ZERO, player.yRot, 0f, DimensionTransition.DO_NOTHING)
             else DimensionTransition(level, player, DimensionTransition.DO_NOTHING)
     }

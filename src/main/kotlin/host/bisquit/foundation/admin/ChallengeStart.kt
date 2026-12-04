@@ -8,7 +8,6 @@ import host.bisquit.foundation.space.celestialBodies
 import host.bisquit.foundation.world.travel.Arrivals
 import host.bisquit.foundation.world.travel.Journeys
 import host.bisquit.foundation.world.travel.RocketCargo
-import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.ItemStack
@@ -31,7 +30,6 @@ internal object ChallengeStart {
         player.setData(CraftingFeature.schematics, UnlockedSchematics(pages))
         player.syncData(CraftingFeature.schematics)
         Journeys.travel(player, RocketCargo(supplies(), 1000), landing)
-        player.setRespawnPosition(level.dimension(), BlockPos.containing(landing.position), 0f, true, false)
     }
 
     fun supplies() = listOf(
