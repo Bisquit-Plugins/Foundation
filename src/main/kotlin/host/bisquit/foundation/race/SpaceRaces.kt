@@ -41,7 +41,7 @@ object SpaceRaces {
         data.personal(player.uuid, player.gameProfile.name)
         data.renameMember(player.uuid, player.gameProfile.name)
         sync(player)
-        data.teamOf(player.uuid)?.let { syncTeam(it) }
+        data.teamOf(player.uuid)?.let { syncTeam(player.server, it) }
         applySchematics(player)
         arrival(player)
     }
@@ -64,7 +64,7 @@ object SpaceRaces {
     private fun recordArrival(player: ServerPlayer, body: ResourceLocation) {
         val data = data(player.serverLevel())
         if (!data.arrive(player.uuid, body)) return
-        data.teamOf(player.uuid)?.let { syncTeam(it) }
+        data.teamOf(player.uuid)?.let { syncTeam(player.server, it) }
     }
 
     internal fun tick(event: ServerTickEvent.Post) {
@@ -122,10 +122,20 @@ object SpaceRaces {
         team?.members?.keys?.mapNotNull(server.playerList::getPlayer)?.forEach { it.sendSystemMessage(Component.translatable(key, name)) }
     }
 
-    /** Sends every team and the player's status, for a client that may hold none or stale teams. */
+    /** Sends the player's own team, the team inviting them and their status, for a client that may hold none or stale teams. */
     internal fun sync(player: ServerPlayer) {
-        data(player.serverLevel()).all.forEach { PacketDistributor.sendToPlayer(player, RaceTeamPayload(it.save())) }
+        val data = data(player.serverLevel())
+        listOfNotNull(data.teamOf(player.uuid), data.invitation(player.uuid)?.let(data::team)).forEach { team ->
+            view(player, team, data)?.let { PacketDistributor.sendToPlayer(player, RaceTeamPayload(it)) }
+        }
         status(player)
+    }
+
+    /** What [player] may see of [team]: members all of it, an invited player the join preview, anyone else nothing. */
+    private fun view(player: ServerPlayer, team: RaceTeam, data: RaceData) = when {
+        player.uuid in team.members -> team.save()
+        data.invitation(player.uuid) == team.id -> team.save(full = false)
+        else -> null
     }
 
     /** Sends the player's own team, whose timer advances without broadcasts, and their status. */
@@ -142,13 +152,18 @@ object SpaceRaces {
 
         fun publish() {
             teams.keys.filter { data.team(it) == null }.forEach { PacketDistributor.sendToAllPlayers(RemoveRaceSyncPayload(it)) }
-            data.all.filter { teams[it.id] !== it }.forEach(::syncTeam)
-            server.playerList.players.forEach { if (statuses[it.uuid] != statusOf(it)) status(it) }
+            data.all.filter { teams[it.id] !== it }.forEach { syncTeam(server, it) }
+            server.playerList.players.forEach { if (statuses[it.uuid] != statusOf(it)) sync(it) }
         }
     }
 
-    /** Sends one team to every player, after a change that touched only that team. */
-    private fun syncTeam(team: RaceTeam) = PacketDistributor.sendToAllPlayers(RaceTeamPayload(team.save()))
+    /** Sends a changed team to the players who may see it and tells everyone else to forget it. */
+    private fun syncTeam(server: MinecraftServer, team: RaceTeam) {
+        val data = data(server.overworld())
+        server.playerList.players.forEach { player ->
+            PacketDistributor.sendToPlayer(player, view(player, team, data)?.let(::RaceTeamPayload) ?: RemoveRaceSyncPayload(team.id))
+        }
+    }
 
     private fun statusOf(player: ServerPlayer, open: Int = RaceStatusPayload.NONE) = data(player.serverLevel()).let {
         RaceStatusPayload(it.teamOf(player.uuid)?.id ?: 0, it.invitation(player.uuid) ?: 0, open)

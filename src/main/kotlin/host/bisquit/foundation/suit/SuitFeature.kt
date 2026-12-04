@@ -86,8 +86,8 @@ object SuitFeature : Feature {
             val stack = player.getItemBySlot(slot)
             val suit = stack.item as? SpaceSuitItem ?: continue
             if (energy(stack) > suit.capacity(stack)) stack.set(EnergyFeature.ENERGY, suit.capacity(stack))
-            if (!player.isCreative && player.level().environment?.atmosphere?.corrosive == true &&
-                player.getData(PlayerFeature.gear)[GearSlot.SHIELD_CONTROLLER].isEmpty) drain(stack, 50)
+            if (player.tickCount % 20 == 0 && !player.isCreative && player.level().environment?.atmosphere?.corrosive == true &&
+                player.getData(PlayerFeature.gear)[GearSlot.SHIELD_CONTROLLER].isEmpty) drain(stack, 50 * 20)
             for (module in modules(stack)) {
                 val effect = moduleEffects.getValue(module)
                 val active = (!module.active || enabled(stack)) && energy(stack) >= gj(effect.cost)

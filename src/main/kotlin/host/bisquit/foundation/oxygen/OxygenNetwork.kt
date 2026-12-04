@@ -42,7 +42,8 @@ object OxygenNetwork {
     const val TRACE_RANGE = 96.0
     const val MAX_ROUTE = 90
     var receiveTrace: (LeakTracePayload) -> Unit = {}
-    private val emptyTraces = WeakHashMap<ServerPlayer, Pair<ResourceLocation, LeakTracePayload>>()
+    /** The trace each player's client holds; clients keep a trace until replaced, so unchanged ones are not resent. */
+    private val sentTraces = WeakHashMap<ServerPlayer, Pair<ResourceLocation, LeakTracePayload>>()
 
     fun register(event: RegisterPayloadHandlersEvent) {
         event.registrar("1").playToClient(LeakTracePayload.TYPE, LeakTracePayload.CODEC) { payload, _ -> receiveTrace(payload) }
@@ -52,15 +53,12 @@ object OxygenNetwork {
         for (player in level.players()) {
             if (player.getItemBySlot(EquipmentSlot.HEAD).item !is SensorGlassesItem) continue
             val nearest = sealers.asSequence().filter { !it.isRemoved && it.blockPos.distToCenterSqr(player.position()) < TRACE_RANGE * TRACE_RANGE }
-                .minByOrNull { it.blockPos.distToCenterSqr(player.position()) } ?: continue
-            if (player !in level.chunkSource.chunkMap.getPlayers(ChunkPos(nearest.blockPos), false)) continue
-            val payload = LeakTracePayload(nearest.blockPos, if (nearest.sealed) emptyList() else nearest.leakTrace.take(MAX_ROUTE))
-            if (payload.route.isEmpty()) {
-                val snapshot = level.dimension().location() to payload
-                if (emptyTraces[player] == snapshot) continue
-                emptyTraces[player] = snapshot
-            } else emptyTraces.remove(player)
-            PacketDistributor.sendToPlayer(player, payload)
+                .minByOrNull { it.blockPos.distToCenterSqr(player.position()) }
+                ?.takeIf { player in level.chunkSource.chunkMap.getPlayers(ChunkPos(it.blockPos), false) }
+            val payload = if (nearest != null) LeakTracePayload(nearest.blockPos, if (nearest.sealed) emptyList() else nearest.leakTrace.take(MAX_ROUTE))
+                else sentTraces[player]?.second?.copy(route = emptyList()) ?: continue
+            val snapshot = level.dimension().location() to payload
+            if (sentTraces.put(player, snapshot) != snapshot) PacketDistributor.sendToPlayer(player, payload)
         }
     }
 }

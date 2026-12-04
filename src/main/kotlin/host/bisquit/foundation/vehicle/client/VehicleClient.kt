@@ -1,5 +1,6 @@
 package host.bisquit.foundation.vehicle.client
 
+import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.vehicle.GroundVehicle
 import host.bisquit.foundation.vehicle.MarsRover
@@ -11,6 +12,7 @@ import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
 import net.minecraft.network.chat.Component
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener
+import net.minecraft.world.entity.Entity
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
@@ -18,12 +20,21 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
+import net.neoforged.neoforge.client.settings.IKeyConflictContext
+import net.neoforged.neoforge.client.settings.KeyConflictContext
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.network.PacketDistributor
 import org.lwjgl.glfw.GLFW
 
+/** Active only in game while riding [vehicle], so a riding key can share a default with keys used on foot. */
+internal class RidingContext(private val vehicle: Class<out Entity>) : IKeyConflictContext {
+    override fun isActive() = KeyConflictContext.IN_GAME.isActive() && vehicle.isInstance(Minecraft.getInstance().player?.vehicle)
+    override fun conflicts(other: IKeyConflictContext) = other === this || other === KeyConflictContext.IN_GAME
+}
+
 internal object VehicleClient {
-    private val inventoryKey = KeyMapping("key.foundation.vehicle_inventory", GLFW.GLFW_KEY_F, "key.categories.foundation.vehicle")
+    private val inventoryKey = KeyMapping("key.foundation.vehicle_inventory", RidingContext(GroundVehicle::class.java), InputConstants.Type.KEYSYM,
+        GLFW.GLFW_KEY_F, "key.categories.foundation.vehicle")
     private var previousCamera: CameraType? = null
     private var ridingRover = false
     private var previousVehicle: GroundVehicle? = null

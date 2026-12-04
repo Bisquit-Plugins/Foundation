@@ -90,6 +90,15 @@ object WeatherGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun variableIntensitySettlesOnItsTarget(helper: GameTestHelper) {
+        var state = StormState(active = true, remaining = 500, intensity = .3f, targetIntensity = .302f, targetRemaining = 100)
+        repeat(3) { state = tickStorm(WeatherTable.venusRain, state, RandomSource.create(1L)) }
+        helper.assertTrue(state.intensity == state.targetIntensity, "Intensity must stop on its target instead of stepping around it")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun saveLoadAndPayloadPreserveEveryTimer(helper: GameTestHelper) {
         val data = WeatherState()
         WeatherKind.entries.forEachIndexed { index, kind ->
@@ -102,7 +111,7 @@ object WeatherGameTests {
         helper.assertTrue(restored.snapshot != data.snapshot, "Dimension state must not share mutable maps")
         val buffer = RegistryFriendlyByteBuf(Unpooled.buffer(), helper.level.registryAccess(), ConnectionType.OTHER)
         try {
-            val payload = WeatherPayload(Foundation.id("mars"), data.snapshot)
+            val payload = WeatherPayload(Foundation.id("mars"), data.snapshot, false)
             WeatherPayload.CODEC.encode(buffer, payload)
             helper.assertTrue(WeatherPayload.CODEC.decode(buffer) == payload, "The client payload must preserve dimension and states")
         } finally {

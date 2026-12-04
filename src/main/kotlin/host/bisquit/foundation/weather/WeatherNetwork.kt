@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 
-data class WeatherPayload(val dimension: ResourceLocation, val storms: Map<WeatherKind, StormState>) : CustomPacketPayload {
+data class WeatherPayload(val dimension: ResourceLocation, val storms: Map<WeatherKind, StormState>, val cycle: Boolean) : CustomPacketPayload {
     override fun type() = TYPE
 
     companion object {
@@ -26,7 +26,7 @@ data class WeatherPayload(val dimension: ResourceLocation, val storms: Map<Weath
                             buffer.readVarInt()))
                     }
                 }
-                return WeatherPayload(dimension, storms)
+                return WeatherPayload(dimension, storms, buffer.readBoolean())
             }
 
             override fun encode(buffer: RegistryFriendlyByteBuf, value: WeatherPayload) {
@@ -41,6 +41,7 @@ data class WeatherPayload(val dimension: ResourceLocation, val storms: Map<Weath
                     buffer.writeFloat(state.targetIntensity)
                     buffer.writeVarInt(state.targetRemaining)
                 }
+                buffer.writeBoolean(value.cycle)
             }
         }
 

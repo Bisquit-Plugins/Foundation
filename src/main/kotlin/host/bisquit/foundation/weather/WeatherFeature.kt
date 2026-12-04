@@ -25,8 +25,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.event.tick.EntityTickEvent
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 import net.neoforged.neoforge.network.PacketDistributor
+import java.util.WeakHashMap
 
 object WeatherFeature : Feature {
+    private val lastCycle = WeakHashMap<ServerLevel, Boolean>()
+
     override val gameTests = listOf(WeatherGameTests::class.java)
 
     override fun register(modBus: IEventBus) {
@@ -55,17 +58,18 @@ object WeatherFeature : Feature {
         val profile = weatherProfile(level) ?: return
         if (profile.vanilla) return
         val data = WeatherState.of(level)
-        val before = data.snapshot
+        val cycle = level.gameRules.getBoolean(GameRules.RULE_WEATHER_CYCLE)
+        val before = seen(profile, data.snapshot)
         if (level.players().isNotEmpty()) {
             val descriptions = profile.weather.filter { !profile.extraWeather || WeatherConfig.extraWeather.get() }
             for (description in descriptions) {
                 val state = data.initialise(description, level.random)
-                data[description.kind] = tickStorm(description, state, level.random, cycle = level.gameRules.getBoolean(GameRules.RULE_WEATHER_CYCLE))
+                data[description.kind] = tickStorm(description, state, level.random, cycle = cycle)
             }
         }
         val storms = effectiveStorms(profile, data.snapshot)
         driveWeather(level, storms)
-        if (seen(before) != seen(data.snapshot)) sync(level)
+        if (cycle != lastCycle[level] || before != seen(profile, data.snapshot)) sync(level)
         if (level.players().isEmpty()) return
         val meteorsActive = storms[WeatherKind.METEORIC_RAIN]?.active == true && level.gameRules.getBoolean(GameRules.RULE_WEATHER_CYCLE)
         val lightning = profile.lightning
@@ -85,7 +89,7 @@ object WeatherFeature : Feature {
             val strikes = lightningRequests(lightning, level.getRainLevel(1f), level.getThunderLevel(1f), level.random)
             if (strikes == 0 || !eligible.value) continue
             repeat(strikes) {
-                val pos = BlockPos.containing(player.x + level.random.nextInt(40) - 50, player.y, player.z + level.random.nextInt(40) - 50)
+                val pos = BlockPos.containing(player.x + level.random.nextInt(81) - 40, player.y, player.z + level.random.nextInt(81) - 40)
                 if (level.hasChunkAt(pos)) {
                     EntityType.LIGHTNING_BOLT.create(level)?.let { bolt ->
                         val top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos)
@@ -121,7 +125,7 @@ object WeatherFeature : Feature {
         val profile = weatherProfile(level) ?: return
         if (profile.vanilla) return
         profile.weather.forEach { WeatherState.of(level).initialise(it, level.random) }
-        PacketDistributor.sendToPlayer(player, WeatherPayload(level.dimension().location(), effectiveStorms(profile, WeatherState.of(level).snapshot)))
+        PacketDistributor.sendToPlayer(player, payload(level, profile))
     }
 
     /**
@@ -133,13 +137,18 @@ object WeatherFeature : Feature {
 
     fun sync(level: ServerLevel) {
         val profile = weatherProfile(level) ?: return
-        PacketDistributor.sendToPlayersInDimension(level, WeatherPayload(level.dimension().location(), effectiveStorms(profile,
-            WeatherState.of(level).snapshot)))
+        PacketDistributor.sendToPlayersInDimension(level, payload(level, profile))
+    }
+
+    private fun payload(level: ServerLevel, profile: BodyWeather): WeatherPayload {
+        val cycle = level.gameRules.getBoolean(GameRules.RULE_WEATHER_CYCLE).also { lastCycle[level] = it }
+        return WeatherPayload(level.dimension().location(), effectiveStorms(profile, WeatherState.of(level).snapshot), cycle)
     }
 }
 
-/** What clients see of the storms: their countdowns change every tick and are not worth a packet. */
-private fun seen(storms: Map<WeatherKind, StormState>) = storms.mapValues { (_, state) -> state.active to state.intensity }
+/** What clients cannot work out themselves: countdowns are not shown, and intensity follows its goal on both sides. */
+private fun seen(profile: BodyWeather, storms: Map<WeatherKind, StormState>) =
+    profile.weather.mapNotNull { description -> storms[description.kind]?.let { description.kind to (it.active to it.intensityGoal(description)) } }
 
 fun weatherProfile(level: Level) = level.celestialBody?.key?.location()?.let(WeatherTable.bodies::get)
 

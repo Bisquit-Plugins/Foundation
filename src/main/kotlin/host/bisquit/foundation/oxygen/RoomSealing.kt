@@ -60,6 +60,9 @@ object RoomSealing {
     /** Steps per tick; neighbor notifications take at most half of it, so a flood of block changes never starves the searches. */
     private const val WORK_PER_TICK = OxygenSealer.BLOCK_BUDGET
 
+    /** Ticks between routine rechecks of a room; neighbor notifications already catch broken walls when edge checks are on. */
+    private fun recheckDelay() = if (AdminConfig.enableSealerEdgeChecks.get()) 1200 else 75
+
     fun add(sealer: OxygenSealer) {
         val world = sealer.level ?: return
         if (world.isClientSide) return
@@ -103,11 +106,16 @@ object RoomSealing {
         }
     }
 
-    /** Coalesces neighbor notifications; our own queued replacements never schedule another search. */
+    /**
+     * Coalesces neighbor notifications; our own queued replacements never schedule another search. A change to a block a
+     * room observed rechecks that room at once; other changes queue behind each other to look for air to recover.
+     */
     fun changed(level: Level, pos: BlockPos) {
         if (level.isClientSide || !AdminConfig.enableSealerEdgeChecks.get()) return
         val state = levels[level] ?: return
-        if (!state.changing) state.edges.add(pos.immutable())
+        if (state.changing) return
+        val rooms = state.index[pos]
+        if (rooms != null) state.dirty.addAll(rooms) else state.edges.add(pos.immutable())
     }
 
     fun tick(level: ServerLevel) {
@@ -408,7 +416,7 @@ object RoomSealing {
                 if (sealed) it.leakTrace = emptyList()
                 it.checking = false
                 it.roomSize = room.cells.size
-                it.cooldown = 75 + state.sealers.size
+                it.cooldown = recheckDelay() + state.sealers.size
             }
             if (room.members.isEmpty()) {
                 unindex(state, room)
@@ -494,3 +502,4 @@ object RoomSealing {
         private fun protected(pos: BlockPos) = state.index[pos]?.any { it !== room && !it.retired && pos in it.cells } == true
     }
 }
+

@@ -7,24 +7,27 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.particle.PortalParticle
 import net.minecraft.client.renderer.texture.TextureAtlas
+import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.EquipmentSlot
+import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.common.NeoForge
 
 object LeakTrace {
+    /** The latest trace and its dimension, kept until the server replaces it, as the server only sends changes. */
     private var trace: LeakTracePayload? = null
-    private var world: ClientLevel? = null
-    private var receivedAt = 0L
+    private var dimension: ResourceKey<Level>? = null
 
     fun register() {
         OxygenNetwork.receiveTrace = { payload ->
-            world = Minecraft.getInstance().level
-            receivedAt = world?.gameTime ?: 0L
+            dimension = Minecraft.getInstance().level?.dimension()
             trace = payload
         }
         NeoForge.EVENT_BUS.addListener(::tick)
+        NeoForge.EVENT_BUS.addListener { _: ClientPlayerNetworkEvent.LoggingOut -> trace = null }
     }
 
     private fun tick(event: ClientTickEvent.Post) {
@@ -32,14 +35,9 @@ object LeakTrace {
         val level = minecraft.level
         val player = minecraft.player
         val payload = trace ?: return
-        if (level == null || level !== world || player == null || level.gameTime - receivedAt > 40 ||
+        if (level == null || level.dimension() != dimension || player == null || minecraft.isPaused ||
             player.getItemBySlot(EquipmentSlot.HEAD).item !is SensorGlassesItem ||
-            payload.sealer.distToCenterSqr(player.position()) >= OxygenNetwork.TRACE_RANGE * OxygenNetwork.TRACE_RANGE) {
-            trace = null
-            world = null
-            return
-        }
-        if (minecraft.isPaused) return
+            payload.sealer.distToCenterSqr(player.position()) >= OxygenNetwork.TRACE_RANGE * OxygenNetwork.TRACE_RANGE) return
         val route = payload.route.drop(1)
         for (i in route.indices.reversed()) {
             if (i == 1) continue

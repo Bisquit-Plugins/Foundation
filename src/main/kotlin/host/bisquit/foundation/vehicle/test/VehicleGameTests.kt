@@ -260,9 +260,9 @@ object VehicleGameTests {
         val roverBounds = rover.boundingBox.inflate(2.0)
         rover.hurt(helper.level.damageSources().playerAttack(player), 1f)
         val roverItem = helper.level.getEntitiesOfClass(ItemEntity::class.java,
-            roverBounds) { it.item.`is`(BuiltInRegistries.ITEM.get(Foundation.id("buggy"))) }.single().item
+            roverBounds) { it.item.`is`(BuiltInRegistries.ITEM.get(Foundation.id("mars_rover"))) }.single().item
         helper.assertTrue(roverItem.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 2345,
-            "The legacy rover drops a buggy item carrying its remaining fuel")
+            "A broken rover drops a rover item carrying its remaining fuel")
         helper.succeed()
     }
 

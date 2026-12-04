@@ -31,7 +31,7 @@ import kotlin.math.sqrt
 
 internal object SuitClient {
     private val keys = listOf("togglehelmet", "togglechest", "togglelegs", "toggleboots")
-        .zip(listOf(GLFW.GLFW_KEY_F, GLFW.GLFW_KEY_G, GLFW.GLFW_KEY_H, GLFW.GLFW_KEY_J))
+        .zip(listOf(GLFW.GLFW_KEY_Y, GLFW.GLFW_KEY_G, GLFW.GLFW_KEY_H, GLFW.GLFW_KEY_J))
         .map { (name, key) -> KeyMapping("suit.foundation.key.$name", key, "key.categories.foundation") }
     private val panel = Foundation.id("textures/gui/gui_ac.png")
     private val sensorHud = Foundation.id("textures/gui/hud.png")

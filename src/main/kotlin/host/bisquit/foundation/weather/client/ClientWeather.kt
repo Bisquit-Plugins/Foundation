@@ -2,6 +2,8 @@ package host.bisquit.foundation.weather.client
 
 import host.bisquit.foundation.weather.WeatherPayload
 import host.bisquit.foundation.weather.driveWeather
+import host.bisquit.foundation.weather.followIntensity
+import host.bisquit.foundation.weather.weatherProfile
 import net.minecraft.client.Minecraft
 import net.minecraft.world.level.Level
 import net.neoforged.neoforge.common.NeoForge
@@ -14,7 +16,15 @@ object ClientWeather {
     fun register() {
         AmbientLightning.register()
         NeoForge.EVENT_BUS.addListener { event: LevelTickEvent.Post ->
-            if (event.level.isClientSide) states[event.level]?.let { driveWeather(event.level, it.storms) }
+            val level = event.level
+            if (!level.isClientSide) return@addListener
+            val payload = states[level] ?: return@addListener
+            val descriptions = weatherProfile(level)?.weather.orEmpty().associateBy { it.kind }
+            val next = payload.copy(storms = payload.storms.mapValues { (kind, state) ->
+                descriptions[kind]?.let { state.followIntensity(it, payload.cycle) } ?: state
+            })
+            states[level] = next
+            driveWeather(level, next.storms)
         }
     }
 

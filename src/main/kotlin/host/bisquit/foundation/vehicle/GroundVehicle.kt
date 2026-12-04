@@ -129,12 +129,8 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         deltaMovement = if (fuelAmount > 0) Vec3(-speed * cos(yaw), vertical, -speed * sin(yaw)) else Vec3(0.0, vertical, 0.0)
         val driving = deltaMovement
         move(MoverType.SELF, driving)
-        if (abs(driving.x * driving.z) > 0.000001) {
-            val distanceSquared = driving.x * driving.x + driving.z * driving.z
-            if (distanceSquared != 0.0 && tickCount % (floor(2 / distanceSquared).toLong() + 1) == 0L) {
-                fuelTank.drain(1, FluidAction.EXECUTE)
-            }
-        }
+        val distanceSquared = driving.x * driving.x + driving.z * driving.z
+        if (distanceSquared > 0.000001 && tickCount % (floor(2 / distanceSquared).toLong() + 1) == 0L) fuelTank.drain(1, FluidAction.EXECUTE)
     }
 
     private fun pressKey(key: Int) {
@@ -220,11 +216,11 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         return true
     }
 
-    fun vehicleItem() = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(VehicleKind.BUGGY.itemId))).also { stack ->
+    fun vehicleItem() = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(kind.itemId))).also { stack ->
         CustomData.update(DataComponents.CUSTOM_DATA, stack) { it.putInt("BuggyFuel", fuelAmount) }
     }
 
-    override fun getPickResult() = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(VehicleKind.BUGGY.itemId)))
+    override fun getPickResult() = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(kind.itemId)))
 
     override fun addAdditionalSaveData(tag: CompoundTag) {
         tag.put("fuelTank", fuelTank.writeToNBT(registryAccess(), CompoundTag()))

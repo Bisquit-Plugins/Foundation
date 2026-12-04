@@ -68,7 +68,7 @@ class TabletsItem : Item(Properties()) {
     }
 }
 
-internal class AntiRadiationEffect : MobEffect(MobEffectCategory.HARMFUL, 0x0a640a) {
+internal class AntiRadiationEffect : MobEffect(MobEffectCategory.BENEFICIAL, 0x0a640a) {
     override fun shouldApplyEffectTickThisTick(duration: Int, amplifier: Int): Boolean {
         val interval = 20 shr amplifier
         return interval <= 0 || duration % interval == 0

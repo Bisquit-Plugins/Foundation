@@ -34,7 +34,7 @@ data class StormState(
 /** Advances occupied dimensions. Ordinary rain still fades with its cycle disabled; Venus has its own cycle. */
 fun tickStorm(description: WeatherDescription, state: StormState, random: RandomSource, occupied: Boolean = true, cycle: Boolean = true): StormState {
     if (!occupied) return state
-    if (!cycle && description.kind in listOf(WeatherKind.DUST_STORM, WeatherKind.FROZEN_STORM, WeatherKind.METEORIC_RAIN)) return state
+    if (pausedBy(description, cycle)) return state
     var next = when {
         !cycle && !description.variableIntensity -> state
         !state.active && state.untilNext <= description.startBoundary -> state.copy(active = true, remaining = description.duration.sample(random),
@@ -51,15 +51,29 @@ fun tickStorm(description: WeatherDescription, state: StormState, random: Random
         WeatherKind.DUST_STORM, WeatherKind.FROZEN_STORM -> state.active
         else -> next.active
     }
-    val rising = if (description.variableIntensity) next.active && state.intensity < next.targetIntensity else active
-    val falling = if (description.variableIntensity) !next.active || state.intensity > next.targetIntensity else !active
-    val strength = state.intensity + when {
-        rising -> description.intensityStep
-        falling -> -description.intensityStep
-        else -> 0f
-    }
-    return next.copy(intensity = strength.coerceIn(0f, description.maximumIntensity))
+    return next.approachGoal(description, active)
 }
+
+/** Timed storms stop entirely, intensity included, while doWeatherCycle is off. */
+private fun pausedBy(description: WeatherDescription, cycle: Boolean) =
+    !cycle && description.kind in listOf(WeatherKind.DUST_STORM, WeatherKind.FROZEN_STORM, WeatherKind.METEORIC_RAIN)
+
+/** Where a storm's intensity is heading: its random target while variable, otherwise full strength while active. */
+fun StormState.intensityGoal(description: WeatherDescription, active: Boolean = this.active) = when {
+    !active -> 0f
+    description.variableIntensity -> targetIntensity
+    else -> description.maximumIntensity
+}.coerceIn(0f, description.maximumIntensity)
+
+/** Moves intensity one step toward its goal, stopping on it. */
+fun StormState.approachGoal(description: WeatherDescription, active: Boolean = this.active): StormState {
+    val goal = intensityGoal(description, active)
+    val step = description.intensityStep
+    return copy(intensity = if (intensity < goal) (intensity + step).coerceAtMost(goal) else (intensity - step).coerceAtLeast(goal))
+}
+
+/** One tick of intensity alone: clients follow the server with this between syncs, which only carry new goals. */
+fun StormState.followIntensity(description: WeatherDescription, cycle: Boolean) = if (pausedBy(description, cycle)) this else approachGoal(description)
 
 /** Schedules the next transition within two weather ticks. */
 fun toggleStorm(state: StormState) = if (state.active) state.copy(remaining = 1) else state.copy(untilNext = 1)

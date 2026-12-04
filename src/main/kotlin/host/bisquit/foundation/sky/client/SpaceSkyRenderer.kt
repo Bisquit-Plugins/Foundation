@@ -33,6 +33,9 @@ import org.joml.Vector3f
 import org.lwjgl.opengl.GL11
 import java.time.LocalDate
 
+/** Whether the game started around Halloween, when suns are drawn as pumpkins. */
+private val halloween = LocalDate.now().let { it.monthValue == 10 && it.dayOfMonth >= 30 || it.monthValue == 11 && it.dayOfMonth <= 1 }
+
 internal class SpaceSkyRenderer(private val profile: SkyProfile) {
     private val special = BodySkyDrawing()
 
@@ -138,8 +141,6 @@ internal class SpaceSkyRenderer(private val profile: SkyProfile) {
             RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE,
                 GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO)
             if (profile.sun.smooth) RenderSystem.disableBlend()
-            val date = LocalDate.now()
-            val halloween = date.monthValue == 10 && date.dayOfMonth >= 30 || date.monthValue == 11 && date.dayOfMonth <= 1
             SkyGeometry.image(pose.last().pose(), if (halloween) SkyData.pumpkinSun else profile.sun.texture,
                 profile.sun.size, 1f - state.rain, height = 99.9f)
             RenderSystem.enableBlend()

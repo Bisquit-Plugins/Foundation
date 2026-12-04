@@ -53,7 +53,6 @@ class OxygenAirBlock(properties: Properties) : AirBlock(properties) {
     companion object { val THERMAL: BooleanProperty = BooleanProperty.create("thermal") }
 }
 
-/** Tests the six adjacent air spaces and supplies weak and strong redstone on every side. */
 /** Powers redstone while breathable air touches it, or while none does once [INVERTED] from its screen. */
 class OxygenDetectorBlock(properties: Properties) : Block(properties) {
     init { registerDefaultState(defaultBlockState().setValue(ACTIVE, false).setValue(INVERTED, false)) }

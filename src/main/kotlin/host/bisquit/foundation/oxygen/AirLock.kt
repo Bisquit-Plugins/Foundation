@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.EnumProperty
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.shapes.CollisionContext
+import java.util.WeakHashMap
 
 class AirLockFrameBlock(properties: Properties) : Block(properties) {
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
@@ -109,12 +110,13 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
 
     private data class Opening(val cells: Set<BlockPos>, val connection: SealConnection)
 
-    /** The frame's opening, searched again only after a frame or controller changed somewhere. */
+    /** The frame's opening, searched again only after a frame or controller changed somewhere in this level. */
     private fun opening(): Opening? {
-        if (cachedVersion == frameVersion) return cachedOpening
+        val version = frameVersions[level] ?: 0L
+        if (cachedVersion == version) return cachedOpening
         frameLoaded = true
         cachedOpening = findOpening()
-        cachedVersion = if (frameLoaded) frameVersion else -1
+        cachedVersion = if (frameLoaded) version else -1
         return cachedOpening
     }
 
@@ -226,11 +228,11 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
     companion object {
         val DISTANCES = listOf(1.0, 2.0, 5.0, 10.0)
 
-        /** Bumped whenever a frame or controller block appears or disappears on the server; cached openings compare against it. */
-        private var frameVersion = 0L
+        /** Bumped whenever a frame or controller block appears or disappears in a server level; cached openings compare against it. */
+        private val frameVersions = WeakHashMap<Level, Long>()
 
         fun framesChanged(level: Level, state: BlockState, other: BlockState) {
-            if (!level.isClientSide && !state.`is`(other.block)) frameVersion++
+            if (!level.isClientSide && !state.`is`(other.block)) frameVersions.merge(level, 1L, Long::plus)
         }
         private val OPEN_SOUND = SoundEvent.createVariableRangeEvent(Foundation.id("player.openairlock"))
         private val CLOSE_SOUND = SoundEvent.createVariableRangeEvent(Foundation.id("player.closeairlock"))

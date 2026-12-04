@@ -87,6 +87,20 @@ object RocketGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun destinationSurvivesSaveAndStaysAbsentWhenUnset(helper: GameTestHelper) {
+        fun reloaded(rocket: RocketEntity) = requireNotNull(RocketFeature.rocket.get().create(helper.level)).apply {
+            load(CompoundTag().also(rocket::saveWithoutId))
+        }
+        val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item("tier_1_cargo_rocket"))))
+        helper.assertTrue(reloaded(rocket).destination == null, "A rocket saved without a destination must reload without one")
+        val target = RocketDestination(7, helper.level.dimension(), helper.absolutePos(BlockPos(3, 2, 3)))
+        rocket.configureAutomation(target, null, null, false)
+        helper.assertTrue(reloaded(rocket).destination == target, "A saved destination must reload unchanged")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun cargoOnlyTwinsKeepTheirTierButTakeNoCrew(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
         for (tier in 1..6) {

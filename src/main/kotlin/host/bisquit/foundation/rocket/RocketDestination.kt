@@ -17,7 +17,7 @@ data class RocketDestination(val frequency: Int, val dimension: ResourceKey<Leve
 
     companion object {
         fun load(tag: CompoundTag): RocketDestination? {
-            val dimension = ResourceLocation.tryParse(tag.getString("Dimension")) ?: return null
+            val dimension = tag.getString("Dimension").takeIf { it.isNotEmpty() }?.let(ResourceLocation::tryParse) ?: return null
             return RocketDestination(tag.getInt("Frequency"), ResourceKey.create(Registries.DIMENSION, dimension), BlockPos.of(tag.getLong("Pad")))
         }
     }

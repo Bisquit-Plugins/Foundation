@@ -8,6 +8,7 @@ import host.bisquit.foundation.rocket.OpenRocketInventoryPayload
 import host.bisquit.foundation.rocket.RocketEntity
 import host.bisquit.foundation.rocket.RocketFeature
 import host.bisquit.foundation.rocket.SteerRocketPayload
+import host.bisquit.foundation.vehicle.client.RidingContext
 import net.minecraft.client.CameraType
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
@@ -28,7 +29,8 @@ import org.lwjgl.glfw.GLFW
  * rocket inventory key (F) opens cargo and fuel. Riding switches to a far third-person camera.
  */
 internal object RocketClient {
-    private val inventoryKey = KeyMapping("key.foundation.rocket_inventory", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F, "key.categories.foundation")
+    private val inventoryKey = KeyMapping("key.foundation.rocket_inventory", RidingContext(RocketEntity::class.java), InputConstants.Type.KEYSYM,
+        GLFW.GLFW_KEY_F, "key.categories.foundation")
     private val sounds = HashMap<RocketEntity, RocketSound>()
     private var riding: RocketEntity? = null
     private var cameraBefore = CameraType.FIRST_PERSON

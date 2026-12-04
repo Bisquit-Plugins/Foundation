@@ -101,9 +101,9 @@ internal object PlantFoodRules {
     }
 
     /**
-     * Walks down from the top of a random column with a step budget of the current height. Every plant on the way
-     * is checked; each air block uses up a geometric number of steps (one in eight moves on), the cost of the
-     * original loop rolling a die per step, without reading the block again.
+     * Walks down from the top of a random column with a step budget of the current height, stopping at the first solid
+     * block that is not a plant. Every plant on the way is checked; each air block uses up a geometric number of steps
+     * (one in eight moves on), the cost of the original loop rolling a die per step, without reading the block again.
      */
     private fun walkColumn(world: ServerLevel, minX: Int, minZ: Int, thermal: Boolean) {
         val random = world.random
@@ -117,7 +117,7 @@ internal object PlantFoodRules {
                 if (scanned > pos.y) return
             } else {
                 scanned++
-                if (decays(state)) decayPlant(world, pos.immutable(), thermal, state)
+                if (decays(state)) decayPlant(world, pos.immutable(), thermal, state) else if (state.isSolid) return
             }
             pos.move(Direction.DOWN)
         }
