@@ -201,25 +201,29 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
 
     private fun canCollect() = !disabled && !inventory[2].isEmpty &&
         level?.getBlockState(worldPosition.above())?.isSolidRender(checkNotNull(level), worldPosition.above()) == false &&
-        fluidTank.space > 0
+        fluidTank.space >= 1000
     override fun shouldUseEnergy() = canCollect()
 
+    /** Examines the next position of the scan, which walks the cube above the collector, and takes a gas source there. */
     internal fun collect() {
         val world = level ?: return
-        val pos = worldPosition.offset(drainX, drainY, drainZ)
-        if (!world.hasChunkAt(pos)) return
-        val state = world.getBlockState(pos)
-        val source = state.fluidState
-        if (state.block is LiquidBlock && source.isSource) {
-            val fluid = FluidStack(source.type, 1000)
-            if (!fluid.isGas()) return
-            fluidTank.fill(fluid, EXECUTE)
-            if (FluidStack.isSameFluidSameComponents(fluidTank.fluid, fluid)) world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())
-            return
+        val radius = radius
+        if (drainX !in -radius..radius || drainZ !in -radius..radius || drainY !in 0..radius) {
+            drainX = -radius; drainY = 0; drainZ = -radius
         }
+        val pos = worldPosition.offset(drainX, drainY, drainZ)
         if (drainX++ == radius) { drainX = -radius; drainZ++ }
         if (drainZ == radius + 1) { drainZ = -radius; drainY++ }
         if (drainY == radius + 1) { drainX = -radius; drainY = 0; drainZ = -radius }
+        if (!world.hasChunkAt(pos)) return
+        val state = world.getBlockState(pos)
+        val source = state.fluidState
+        if (state.block !is LiquidBlock || !source.isSource) return
+        val fluid = FluidStack(source.type, 1000)
+        if (fluid.isGas() && fluidTank.fill(fluid, SIMULATE) == fluid.amount) {
+            fluidTank.fill(fluid, EXECUTE)
+            world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())
+        }
     }
 
     override fun tick() {
@@ -327,7 +331,7 @@ class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
         val source = state.fluidState
         if (!source.isSource || source.isEmpty || source.type.fluidType.let { (it as? SpaceFluidType)?.gaseous == true }) return false
         val stack = FluidStack(source.type, 1000)
-        if (fluidTank.fill(stack, SIMULATE) <= 0) return false
+        if (fluidTank.fill(stack, SIMULATE) < stack.amount) return false
         val block = state.block
         if (block is BucketPickup) {
             val pickedUp = block.pickupBlock(null, world, pos, state)

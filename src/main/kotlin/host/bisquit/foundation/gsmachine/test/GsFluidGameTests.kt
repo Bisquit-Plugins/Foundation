@@ -132,6 +132,25 @@ object GsFluidGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun collectorScansPastLiquidsAndTakesOnlyWholeSources(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.GAS_COLLECTOR.get())
+        val machine = helper.getBlockEntity<GasCollectorBlockEntity>(POS)
+        val gas = POS.offset(-1, 0, -2)
+        helper.setBlock(POS.offset(-2, 0, -2), Blocks.WATER)
+        helper.setBlock(gas, requireNotNull(SpaceFluids.NATURAL_GAS.block).get())
+        machine.fluidTank.fluid = FluidStack(SpaceFluids.NATURAL_GAS.source, 4500)
+        repeat(2) { machine.collect() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == 4500 && !helper.getBlockState(gas).isAir,
+            "A source that does not fit whole must stay in the world")
+        machine.fluidTank.fluid = FluidStack.EMPTY
+        repeat(75) { machine.collect() }
+        helper.assertTrue(machine.fluidTank.fluidAmount == 1000 && helper.getBlockState(gas).isAir,
+            "The scan must move past a water source and come back to the gas")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun collectorNeedsPowerValveAndClearIntake(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GAS_COLLECTOR.get())
         val machine = helper.getBlockEntity<GasCollectorBlockEntity>(POS)

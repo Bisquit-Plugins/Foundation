@@ -54,10 +54,12 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         else world.getCapability(Capabilities.FluidHandler.BLOCK, pos, side.opposite) != null
     }
 
-    internal fun store(fluid: FluidStack, mark: Boolean = true) {
-        if (FluidStack.matches(saved, fluid)) return
+    /** Sets the saved share and returns whether it changed. */
+    internal fun store(fluid: FluidStack, mark: Boolean = true): Boolean {
+        if (FluidStack.matches(saved, fluid)) return false
         saved = fluid
         if (mark) setChanged()
+        return true
     }
 
     /** The handler on [side]; the network only asks for sides that held no pipe when it was built. */

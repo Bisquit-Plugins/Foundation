@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.CropBlock
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
@@ -284,7 +285,7 @@ object GsMachineGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
-    fun eachHydroponicTimerHarvestsEveryAttachedFarm(helper: GameTestHelper) {
+    fun eachHydroponicTimerHarvestsOnlyItsFarm(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.HYDROPONIC_BASE.get())
         repeat(2) { helper.setBlock(POS.above(it + 1), GsMachines.HYDROPONIC_FARM.get()) }
         val base = helper.getBlockEntity<HydroponicBaseBlockEntity>(POS)
@@ -294,11 +295,36 @@ object GsMachineGameTests {
         base.inventory[2] = ItemStack(Items.WHEAT_SEEDS, 3)
         base.inventory[4] = ItemStack(Items.CARROT, 3)
         base.progress0 = HydroponicBaseBlockEntity.PROCESS_TIME - 1
-        base.progress1 = HydroponicBaseBlockEntity.PROCESS_TIME - 1
+        base.progress1 = 50
         base.serverTick()
-        helper.assertTrue(base.inventory[2].count == 1 && base.inventory[4].count == 1,
-            "Each completed timer must harvest all attached farms, consuming two seeds from each farm")
-        helper.assertTrue(base.inventory[3].count == 2 && !base.inventory[5].isEmpty, "Both farms must receive both harvests")
+        helper.assertTrue(base.inventory[2].count == 2 && base.inventory[3].`is`(Items.WHEAT) && base.inventory[4].count == 3 &&
+            base.inventory[5].isEmpty, "A completed timer must harvest only its own farm, once")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun hydroponicsNeverOverfillOrOvergrow(helper: GameTestHelper) {
+        helper.setBlock(POS, GsMachines.HYDROPONIC_BASE.get())
+        helper.setBlock(POS.above(), GsMachines.HYDROPONIC_FARM.get())
+        val base = helper.getBlockEntity<HydroponicBaseBlockEntity>(POS)
+        val farm = helper.getBlockEntity<HydroponicFarmBlockEntity>(POS.above())
+        base.water = 15000
+        base.energy.stored = base.energy.capacity
+        base.serverTick()
+        base.inventory[2] = ItemStack(Items.CARROT, 3)
+        base.inventory[3] = ItemStack(Items.CARROT, 62)
+        base.progress0 = HydroponicBaseBlockEntity.PROCESS_TIME - 1
+        base.serverTick()
+        helper.assertTrue(base.inventory[3].count == 62 && base.inventory[2].count == 3, "A harvest that may not fit must not run")
+        base.inventory[3] = ItemStack.EMPTY
+        base.inventory[8] = ItemStack(Items.BONE_MEAL, 4)
+        base.progress0 = HydroponicBaseBlockEntity.PROCESS_TIME - 101
+        base.energy.stored = base.energy.capacity
+        base.serverTick()
+        helper.assertTrue(base.progress0 == HydroponicBaseBlockEntity.PROCESS_TIME - 1 && base.inventory[8].count == 3,
+            "Bone meal must not push growth past the harvest")
+        helper.assertTrue(farm.plantState?.getValue(CropBlock.AGE) == 6, "The farm must render a valid crop stage")
         helper.succeed()
     }
 

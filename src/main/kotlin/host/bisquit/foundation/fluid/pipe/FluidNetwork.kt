@@ -77,7 +77,7 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>, en
         pending.getOrPut(level, ::linkedSetOf).add(this)
     }
 
-    private fun distribute(level: Level) {
+    private fun distribute() {
         val fluid = stored
         var transferred = 0
         if (!fluid.isEmpty) {
@@ -108,20 +108,6 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>, en
         }
         val visible = if (transferred > 0) fluid else stored
         pipes.forEach { it.sync(visible, visible.amount.toFloat() / capacity) }
-        if (!fluid.isEmpty && stored.isEmpty) {
-            pipes.forEach { pipe ->
-                Direction.entries.forEach { side ->
-                    val pos = pipe.blockPos.relative(side)
-                    if (level.hasChunkAt(pos)) {
-                        val neighbor = level.getBlockEntity(pos) as? FluidPipeBlockEntity
-                        if (neighbor != null && neighbor.cachedNetwork !== this && pipe.color.connects(neighbor.color)) {
-                            neighbor.cachedNetwork?.invalidate()
-                            invalidate()
-                        }
-                    }
-                }
-            }
-        }
     }
 
     private fun markChunks() = chunkPipes.forEach { pipe -> pipe.level?.blockEntityChanged(pipe.blockPos) }
@@ -135,7 +121,7 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>, en
             fluid.copyWithAmount(fluid.amount / count + if (index < fluid.amount % count) 1 else 0)
 
         fun tickEnd(level: Level) {
-            pending.remove(level)?.filter { it.valid }?.forEach { it.distribute(level) }
+            pending.remove(level)?.filter { it.valid }?.forEach { it.distribute() }
         }
 
         fun clear(level: Level) { pending.remove(level)?.forEach { it.invalidate() } }
@@ -168,10 +154,12 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>, en
                     if (same != null) same.grow(stored.amount) else fluids.add(stored.copy())
                 }
                 fluids.maxByOrNull { it.amount }?.let { network.stored = it.copyWithAmount(minOf(it.amount, network.capacity)) }
-                network.pipes.forEachIndexed { index, pipe ->
+                val changed = network.pipes.filterIndexed { index, pipe ->
                     pipe.cachedNetwork = network
                     pipe.networkIndex = index
+                    pipe.store(share(network.stored, index, found.size), mark = false)
                 }
+                changed.distinctBy { ChunkPos.asLong(it.blockPos) }.forEach { level.blockEntityChanged(it.blockPos) }
             }
         }
     }

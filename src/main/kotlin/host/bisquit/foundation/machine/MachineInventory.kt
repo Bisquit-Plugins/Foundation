@@ -40,7 +40,7 @@ class MachineInventory(val rules: List<MachineSlot>, private val changed: (Int) 
 
     override fun isItemValid(slot: Int, stack: ItemStack) = rules[slot].mayPlace(stack)
     override fun getSlotLimit(slot: Int) = rules[slot].limit
-    override fun onContentsChanged(slot: Int) = changed(slot)
+    public override fun onContentsChanged(slot: Int) = changed(slot)
 
     operator fun get(slot: Int): ItemStack = getStackInSlot(slot)
     operator fun set(slot: Int, stack: ItemStack) = setStackInSlot(slot, stack)

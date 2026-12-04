@@ -39,14 +39,10 @@ class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(Refini
     override fun insertionOrder(stack: ItemStack) = if (isValve(stack)) listOf(2) else super.insertionOrder(stack)
     var carbonPartial by saved(0)
 
-    override fun onLoad() {
-        super.onLoad()
-        if (level?.isClientSide == false) carbonPartial = 0
-    }
-
     internal fun hasCarbonDioxide() = level?.celestialBody?.value()?.environment?.atmosphere?.gases?.contains(Atmosphere.Gas.CARBON_DIOXIDE) == true
     private fun hasCarbon() = carbonPartial > 0 || !inventory[3].isEmpty || !carbonDioxideTank.isEmpty
-    override fun canProcess() = !disabled && !hydrogenTank.isEmpty && methaneTank.space > 0 && hasCarbon()
+    private fun methaneOutput() = minOf(METHANE_OUTPUT, hydrogenTank.fluidAmount / HYDROGEN_PER_METHANE, methaneTank.space)
+    override fun canProcess() = !disabled && methaneOutput() > 0 && hasCarbon()
 
     override fun tick() {
         val world = level ?: return
@@ -56,11 +52,12 @@ class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(Refini
         }
         fillContainer(4, methaneTank)
         process(cycleTicks(energy.poweredByTier), -8) {
+            val output = methaneOutput()
             if (carbonPartial > 0 || !inventory[3].isEmpty) {
                 if (carbonPartial == 0) inventory.extractItem(3, CARBON_FRAGMENT_INPUT, false)
                 carbonPartial = (carbonPartial + 1) % CARBON_FRAGMENT_CYCLES
             } else carbonDioxideTank.drain(CARBON_DIOXIDE_INPUT, FluidAction.EXECUTE)
-            val made = methaneTank.fill(FluidStack(SpaceFluids.METHANE.source, METHANE_OUTPUT), FluidAction.EXECUTE)
+            val made = methaneTank.fill(FluidStack(SpaceFluids.METHANE.source, output), FluidAction.EXECUTE)
             hydrogenTank.drain(made * HYDROGEN_PER_METHANE, FluidAction.EXECUTE)
         }
     }

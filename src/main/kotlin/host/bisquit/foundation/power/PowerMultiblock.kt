@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
@@ -40,10 +40,12 @@ object PowerMultiblock {
 
     fun place(level: Level, main: BlockPos, parts: List<PowerPart>) {
         val block = BuiltInRegistries.BLOCK.get(Foundation.id("multiblock_part"))
+        val owner = level.getBlockState(main).block
         for (part in parts) {
             level.setBlock(part.pos, block.defaultBlockState().setValue(MultiblockPartBlock.TYPE, part.type), Block.UPDATE_ALL)
             (level.getBlockEntity(part.pos) as? PowerPartBlockEntity)?.apply {
                 this.main = main.immutable()
+                mainBlock = owner
                 setChanged()
                 level.sendBlockUpdated(part.pos, blockState, blockState, Block.UPDATE_CLIENTS)
             }
@@ -61,8 +63,21 @@ object PowerMultiblock {
     }
 }
 
+/** A fake block of the multiblock whose controller is the [mainBlock] at [main]. */
 class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(PowerMachines.PART.get(), pos, state) {
     var main: BlockPos? = null
+    internal var mainBlock: Block? = null
+
+    /** [main] while the controller that placed this part still stands there; a stale part is removed on the server. */
+    internal val owner: BlockPos?
+        get() {
+            val world = level ?: return null
+            val origin = main ?: return null
+            if (!world.hasChunkAt(origin)) return null
+            if (world.getBlockState(origin).block == mainBlock) return origin
+            if (!world.isClientSide) world.scheduleTick(blockPos, blockState.block, 1)
+            return null
+        }
 
     override fun onLoad() {
         super.onLoad()
@@ -73,9 +88,15 @@ class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
     internal fun checkMain() {
         val world = level ?: return
         val origin = main ?: return
-        if (!world.hasChunkAt(origin)) {
-            world.scheduleTick(blockPos, blockState.block, 20)
-        } else if (world.getBlockEntity(origin) == null) {
+        if (!world.hasChunkAt(origin)) return world.scheduleTick(blockPos, blockState.block, 20)
+        val block = world.getBlockState(origin).block
+        if (mainBlock == null && block !is PowerPartBlock && world.getBlockEntity(origin) != null &&
+            BuiltInRegistries.BLOCK.getKey(block).namespace == Foundation.ID) {
+            mainBlock = block
+            setChanged()
+            world.sendBlockUpdated(blockPos, blockState, blockState, Block.UPDATE_CLIENTS)
+        }
+        if (block != mainBlock) {
             main = null
             world.removeBlock(blockPos, false)
         }
@@ -83,15 +104,22 @@ class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
 
     override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.saveAdditional(tag, registries)
-        main?.let { tag.putLong("Main", it.asLong()) }
+        saveMain(tag)
     }
 
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
         main = if (tag.contains("Main")) BlockPos.of(tag.getLong("Main")) else null
+        mainBlock = if (tag.contains("MainBlock")) BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(tag.getString("MainBlock"))).orElse(null)
+            else null
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { main?.let { putLong("Main", it.asLong()) } }
+    private fun saveMain(tag: CompoundTag) {
+        main?.let { tag.putLong("Main", it.asLong()) }
+        mainBlock?.let { tag.putString("MainBlock", BuiltInRegistries.BLOCK.getKey(it).toString()) }
+    }
+
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply(::saveMain)
     override fun getUpdatePacket() = renderUpdatePacket()
 }
 
@@ -115,7 +143,7 @@ class PowerPartBlock(properties: Properties) : Block(properties), EntityBlock {
             box(4.8, 0.0, 4.8, 11.2, 16.0, 11.2)
         else state.getValue(MultiblockPartBlock.TYPE).shape
 
-    private fun main(level: BlockGetter, pos: BlockPos) = (level.getBlockEntity(pos) as? PowerPartBlockEntity)?.main
+    private fun main(level: BlockGetter, pos: BlockPos) = (level.getBlockEntity(pos) as? PowerPartBlockEntity)?.owner
 
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         val main = main(level, pos) ?: return InteractionResult.PASS
@@ -140,9 +168,9 @@ class PowerPartBlock(properties: Properties) : Block(properties), EntityBlock {
     override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
         if (!state.`is`(newState.block) && !level.isClientSide) {
             val entity = level.getBlockEntity(pos) as? PowerPartBlockEntity
-            val main = entity?.main
+            val main = entity?.owner
             entity?.main = null
-            if (main != null && level.hasChunkAt(main)) level.destroyBlock(main, true)
+            if (main != null) level.destroyBlock(main, true)
         }
         super.onRemove(state, level, pos, newState, moving)
     }

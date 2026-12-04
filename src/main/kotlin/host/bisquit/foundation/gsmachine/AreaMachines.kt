@@ -165,16 +165,16 @@ internal fun areaGravity(entity: LivingEntity): Double? {
 }
 
 internal object AreaEffects {
-    private val machines = WeakHashMap<Level, MutableSet<AreaBlockEntity>>()
+    private val machines = WeakHashMap<Level, Map<AreaKind, MutableSet<AreaBlockEntity>>>()
     private val meteor by lazy { BuiltInRegistries.ENTITY_TYPE.get(Foundation.id("meteor")) }
     private val fallenMeteor by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("fallen_meteor")) }
 
-    fun has(level: Level, kind: AreaKind) = machines[level]?.any { it.kind == kind } == true
+    fun has(level: Level, kind: AreaKind) = machinesOf(level, kind).isNotEmpty()
 
     /** Runs [action] for each working machine of [kind] whose area holds [point]; the cheap bounds test comes first. */
     inline fun forEach(level: Level, kind: AreaKind, point: Vec3, action: (AreaBlockEntity) -> Unit) {
-        for (machine in machinesIn(level)) {
-            if (machine.kind == kind && machine.contains(point) && machine.working(level)) action(machine)
+        for (machine in machinesOf(level, kind)) {
+            if (machine.contains(point) && machine.working(level)) action(machine)
         }
     }
 
@@ -183,16 +183,18 @@ internal object AreaEffects {
         return false
     }
 
-    fun machinesIn(level: Level): Collection<AreaBlockEntity> = machines[level].orEmpty()
-    fun add(machine: AreaBlockEntity) { machine.level?.let { machines.getOrPut(it) { mutableSetOf() }.add(machine) } }
-    fun remove(machine: AreaBlockEntity) { machines[machine.level]?.remove(machine) }
+    fun machinesOf(level: Level, kind: AreaKind): Collection<AreaBlockEntity> = machines[level]?.get(kind).orEmpty()
+    fun add(machine: AreaBlockEntity) {
+        machine.level?.let { machines.getOrPut(it) { AreaKind.entries.associateWith { mutableSetOf() } }.getValue(machine.kind).add(machine) }
+    }
+    fun remove(machine: AreaBlockEntity) { machines[machine.level]?.get(machine.kind)?.remove(machine) }
     fun unload(event: LevelEvent.Unload) { machines.remove(event.level) }
 
     fun entityTick(event: EntityTickEvent.Post) {
         val entity = event.entity
         val level = entity.level()
-        if (level.isClientSide || !has(level, AreaKind.SHIELD)) return
         if (entity.type != meteor && !(entity is FallingBlockEntity && entity.blockState.block == fallenMeteor)) return
+        if (level.isClientSide || !has(level, AreaKind.SHIELD)) return
         forEach(level, AreaKind.SHIELD, entity.position()) { if (it.intercept(entity)) return }
     }
 }

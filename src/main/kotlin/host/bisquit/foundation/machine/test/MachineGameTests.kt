@@ -84,7 +84,8 @@ object MachineGameTests {
     }
 
     @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
-    fun powerRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "PowerBlockEntity", setOf("currentAngle", "targetAngle", "bladeAngle", "windBoost", "fan", "raining"), allowEmpty = true)
+    fun powerRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "PowerBlockEntity", emptySet(),
+        setOf("currentAngle", "targetAngle", "bladeAngle", "windBoost", "fan", "raining", "showArea"))
 
     @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
     fun terraformerRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "Terraformer", setOf("radius", "bubbleVisible"))
@@ -142,7 +143,7 @@ object MachineGameTests {
     fun fixtureAndPartRenderTags(helper: GameTestHelper) {
         verifyRenderTags(helper, "LightingPanelEntity", setOf("Base", "Color"), finish = false)
         verifyRenderTags(helper, "MeteorBlockEntity", setOf("Heat"), finish = false)
-        verifyRenderTags(helper, "PowerPartBlockEntity", emptySet(), setOf("Main"))
+        verifyRenderTags(helper, "PowerPartBlockEntity", emptySet(), setOf("Main", "MainBlock"))
     }
 
     private fun verifyRenderTags(helper: GameTestHelper, family: String, required: Set<String>, optional: Set<String> = emptySet(),
@@ -367,6 +368,21 @@ object MachineGameTests {
         helper.assertTrue(player.inventory.getItem(0).`is`(Items.STICK), "items the machine rejects should move to the hotbar")
         menu.quickMoveStack(player, 1)
         helper.assertTrue(furnace.inventory[1].isEmpty && player.inventory.countItem(Items.RAW_IRON) == 3, "machine items should move back to the player")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun shiftClickOntoAMachineStackMarksItChanged(helper: GameTestHelper) {
+        helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
+        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        furnace.inventory[1] = ItemStack(Items.RAW_IRON)
+        val chunk = helper.level.getChunkAt(furnace.blockPos)
+        chunk.isUnsaved = false
+        val player = helper.makeMockPlayer(GameType.SURVIVAL)
+        player.inventory.setItem(9, ItemStack(Items.RAW_IRON, 3))
+        Furnaces.ELECTRIC_FURNACE_MENU.open(0, player.inventory, furnace).quickMoveStack(player, 3)
+        helper.assertTrue(furnace.inventory[1].count == 4 && chunk.isUnsaved, "Merging into a machine stack must mark the machine to be saved")
         helper.succeed()
     }
 

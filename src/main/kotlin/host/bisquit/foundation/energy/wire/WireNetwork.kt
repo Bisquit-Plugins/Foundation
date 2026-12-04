@@ -8,9 +8,10 @@ import net.neoforged.neoforge.capabilities.BlockCapabilityCache
 import net.neoforged.neoforge.energy.IEnergyStorage
 
 /**
- * A connected set of wires and the energy receivers around them. Power is shared at the end of the level tick:
- * every receiver gets a share in proportion to what it asks for, storage blocks (anything asking for more than
- * [STORAGE_LEVEL] a tick) are filled last.
+ * A connected set of wires and the energy receivers around them. A producer's offer is handed straight to the
+ * receivers, so it is debited only what they took: every receiver gets a share in proportion to what it asks for,
+ * storage blocks (anything asking for more than [STORAGE_LEVEL] a tick) are filled last. Producers are never fed in
+ * the tick they produce.
  */
 class WireNetwork(
     private val level: ServerLevel,
@@ -21,48 +22,33 @@ class WireNetwork(
 ) {
     class Edge(val pos: BlockPos, val cache: BlockCapabilityCache<IEnergyStorage, *>)
 
-    private class Acceptor(val pos: BlockPos, val storage: IEnergyStorage, var remaining: Int)
+    private class Acceptor(val pos: BlockPos, val cache: BlockCapabilityCache<IEnergyStorage, *>, var remaining: Int)
 
     private var tick = Long.MIN_VALUE
-    private var pending = 0
-    private var producerTier = 1
     private val producers = HashSet<BlockPos>()
-    private var demandByPos = emptyMap<BlockPos, Int>()
-    private var demand = 0L
+    private var acceptors = emptyList<Acceptor>()
     private var busy = false
 
-    /** Offers [amount] FE from a producer at [producer] (skipped as a receiver); returns what the network took. */
+    /** Offers [amount] FE from a producer at [producer]; returns what the receivers took. */
     fun receive(amount: Int, simulate: Boolean, producerTier: Int, producer: BlockPos?): Int {
         if (busy || amount <= 0) return 0
         startTick()
-        val ownDemand = if (producer in producers) 0 else demandByPos[producer] ?: 0
-        val accepted = minOf(amount.toLong(), (demand - ownDemand - pending).coerceAtLeast(0)).toInt()
-        if (simulate || accepted <= 0) return accepted
-        pending += accepted
-        this.producerTier = maxOf(this.producerTier, producerTier)
-        if (producer != null && producers.add(producer)) demand -= ownDemand
-        return accepted
-    }
-
-    fun tickEnd() {
-        if (pending <= 0) return
-        val targets = findAcceptors().filter { it.pos !in producers }
+        if (producer != null && !simulate) producers += producer
+        val targets = acceptors.filter { it.remaining > 0 && it.pos != producer && it.pos !in producers }
+        if (simulate) return minOf(amount.toLong(), targets.sumOf { it.remaining.toLong() }).toInt()
         busy = true
-        val sent = try {
-            distribute(targets, pending, minOf(tier.tier, producerTier))
+        return try {
+            distribute(targets, amount, minOf(tier.tier, producerTier))
         } finally {
             busy = false
         }
-        pending = if (targets.isEmpty()) 0 else pending - sent
     }
 
     private fun startTick() {
         if (level.gameTime == tick) return
         tick = level.gameTime
-        producerTier = 1
         producers.clear()
-        demandByPos = findAcceptors().associate { it.pos to it.remaining }
-        demand = demandByPos.values.sumOf { it.toLong() }
+        acceptors = findAcceptors()
     }
 
     private fun findAcceptors(): List<Acceptor> {
@@ -73,7 +59,7 @@ class WireNetwork(
             val wanted = storage.receiveEnergy(Int.MAX_VALUE, true)
             if (wanted <= 0) return@mapNotNull null
             seen += edge.pos
-            Acceptor(edge.pos, storage, wanted)
+            Acceptor(edge.pos, edge.cache, wanted)
         }
     }
 
@@ -92,7 +78,7 @@ class WireNetwork(
             val want = wants(acceptor).toLong()
             if (want > 0 && left > 0) {
                 val offer = minOf(want, (left * want + wantLeft - 1) / wantLeft).toInt()
-                val taken = acceptor.storage.receive(offer, tier)
+                val taken = acceptor.cache.capability?.receive(offer, tier) ?: 0
                 acceptor.remaining -= taken
                 left -= taken
             }

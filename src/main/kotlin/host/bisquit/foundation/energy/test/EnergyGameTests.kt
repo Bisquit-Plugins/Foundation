@@ -207,6 +207,20 @@ object EnergyGameTests {
         }
     }
 
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
+    fun wiresTakeOnlyWhatReceiversAccept(helper: GameTestHelper) {
+        helper.place(BlockPos(1, 1, 0), CoreMachines.ALUMINUM_WIRE.get())
+        helper.place(BlockPos(2, 1, 0), CoreMachines.ENERGY_STORAGE_CLUSTER.get())
+        val sink = helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(2, 1, 0)).energy
+        val wire = requireNotNull(helper.level.getCapability(Capabilities.EnergyStorage.BLOCK, helper.absolutePos(BlockPos(1, 1, 0)), Direction.WEST))
+        val taken = wire.receiveEnergy(gj(1000), false)
+        helper.assertTrue(taken > 0 && sink.stored == taken, "What the wire takes must already be in the receiver: $taken, ${sink.stored}")
+        helper.setBlock(BlockPos(2, 1, 0), Blocks.AIR)
+        helper.assertTrue(wire.receiveEnergy(gj(1000), false) == 0, "A wire whose receiver is gone must take nothing")
+        helper.succeed()
+    }
+
     private fun GameTestHelper.place(pos: BlockPos, block: Block, facing: Direction = Direction.NORTH) {
         val state = block.defaultBlockState()
         setBlock(pos, if (state.hasProperty(FacingBlock.FACING)) state.setValue(FacingBlock.FACING, facing) else state)

@@ -22,7 +22,6 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.CustomData
 import net.minecraft.core.particles.DustParticleOptions
-import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
 import org.joml.Vector3f
 import net.minecraft.world.level.block.state.BlockState
@@ -49,6 +48,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         if (kind != PowerKind.PANEL_CONTROLLER || id != SHOW_AREA_BUTTON) return false
         showArea = !showArea
         setChanged()
+        syncIfChanged()
         return true
     }
 
@@ -108,7 +108,6 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
             }
             PowerKind.PANEL_CONTROLLER -> {
                 if (ticks % 20 == 0L) scanPanels(level)
-                if (showArea && ticks % 10 == 0L && level is ServerLevel) outlinePanelArea(level)
                 generateWatts = if (disabled) 0 else PowerFormula.controller(connected, solarStrength, boost, daytime, raining)
             }
             PowerKind.GEOTHERMAL -> {
@@ -237,13 +236,14 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         this.solarStrength = solarStrength
     }
 
-    /** Traces the border of the area [scanPanels] reads with red dust, half a block apart. */
-    private fun outlinePanelArea(level: ServerLevel) {
+    /** On the client, traces the border of the area [scanPanels] reads with red dust, half a block apart, while [showArea] is on. */
+    internal fun clientTick(level: Level) {
+        if (!showArea || level.gameTime % 10 != 0L) return
         val forward = facing.normal
         val side = facing.clockWise.normal
-        fun dust(along: Double, across: Double) = level.sendParticles(AREA_DUST,
+        fun dust(along: Double, across: Double) = level.addParticle(AREA_DUST,
             worldPosition.x + 0.5 + forward.x * along + side.x * across, worldPosition.y + 0.3,
-            worldPosition.z + 0.5 + forward.z * along + side.z * across, 1, 0.0, 0.0, 0.0, 0.0)
+            worldPosition.z + 0.5 + forward.z * along + side.z * across, 0.0, 0.0, 0.0)
         for (step in 0..(PANEL_REACH + 1) * 2) {
             dust(step * 0.5 - 0.5, -2.5)
             dust(step * 0.5 - 0.5, 2.5)
@@ -272,6 +272,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
             putInt("fan", fan)
             putBoolean("raining", raining)
         }
+        if (kind == PowerKind.PANEL_CONTROLLER) putBoolean("showArea", showArea)
     }
 
     override fun onLoad() {

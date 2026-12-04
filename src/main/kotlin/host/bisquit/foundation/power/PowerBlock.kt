@@ -13,6 +13,9 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Rotation
+import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.block.entity.BlockEntityTicker
+import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.phys.BlockHitResult
@@ -77,6 +80,10 @@ class PowerBlock(properties: Properties, val kind: PowerKind) : MachineBlock(pro
         if (!state.`is`(newState.block) && !level.isClientSide) PowerMultiblock.clear(level, pos, parts(pos, state))
         super.onRemove(state, level, pos, newState, moving)
     }
+
+    override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =
+        if (level.isClientSide && kind == PowerKind.PANEL_CONTROLLER) BlockEntityTicker { world, _, _, entity -> (entity as? PowerBlockEntity)?.clientTick(world) }
+        else super.getTicker(level, state, type)
 
     companion object { val ACTIVE = GeothermalBlock.ACTIVE }
 }

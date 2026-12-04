@@ -162,7 +162,7 @@ object PowerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest(template = CoreGameTests.EMPTY, batch = "night")
     @JvmStatic
     fun panelControllerMenuShowsPanelsAtNight(helper: GameTestHelper) {
         helper.setDayTime(18000)

@@ -37,9 +37,11 @@ data class HydroponicCrop(
     val seed: Item, val product: Item, val secondary: Item, val chance: Int, val block: Block, val stages: Int,
     val randomProduct: Boolean = false, val randomSecondary: Boolean = false, val productCount: Int = 1,
 ) {
-    fun state(progress: Int): BlockState = if (block is CropBlock) block.getStateForAge(progress * block.maxAge / HydroponicBaseBlockEntity.PROCESS_TIME)
+    fun state(progress: Int): BlockState = if (block is CropBlock) block.getStateForAge(age(progress, block.maxAge))
         else block.defaultBlockState()
 }
+
+internal fun age(progress: Int, maxAge: Int) = (progress * maxAge / HydroponicBaseBlockEntity.PROCESS_TIME).coerceIn(0, maxAge)
 
 internal val hydroponicCrops = listOf(
     HydroponicCrop(Items.WHEAT_SEEDS, Items.WHEAT, Items.WHEAT_SEEDS, 100, Blocks.WHEAT, 7, randomSecondary = true),
@@ -79,10 +81,12 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
     fun progress(index: Int) = when (index) { 0 -> progress0; 1 -> progress1; else -> progress2 }
     fun setProgress(index: Int, value: Int) { when (index) { 0 -> progress0 = value; 1 -> progress1 = value; else -> progress2 = value } }
     private fun crop(index: Int) = hydroponicCrops.firstOrNull { inventory[2 + 2 * index].`is`(it.seed) }
-    private fun canProcess() = !disabled && water >= 10 * moduleLevel && (0 until moduleLevel).all { index ->
-        crop(index)?.let {
+    private fun canProcess() = !disabled && moduleLevel > 0 && water >= 10 * moduleLevel && (0 until moduleLevel).all { index ->
+        crop(index)?.let { crop ->
             val product = inventory[3 + index * 2]
-            !(product.count >= 64 && inventory[9 + index].count >= 64) && (product.isEmpty || product.`is`(it.product))
+            val products = if (product.isEmpty) crop.productCount + if (crop.randomProduct) 2 else 0 else if (crop.randomProduct) 3 else 1
+            inventory.fits(listOf(3 + index * 2), ItemStack(crop.product, products)) &&
+                (crop.secondary == Items.AIR || inventory.fits(listOf(9 + index), ItemStack(crop.secondary, if (crop.randomSecondary) 2 else 1)))
         } == true
     }
 
@@ -100,24 +104,22 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
         inventory.transferContainer(1, fluidTank, true)
         if (canProcess() && hasEnoughEnergyToRun) {
             water--
-            for (index in 0..2) {
+            repeat(moduleLevel) { index ->
                 var progress = progress(index) + 1
                 if (progress >= PROCESS_TIME) {
-                    repeat(moduleLevel, ::harvest)
+                    harvest(index)
                     progress = 0
                 }
-                setProgress(index, progress)
-            }
-            if (!inventory[8].isEmpty) repeat(moduleLevel.coerceAtLeast(1)) { index ->
-                if (progress(index) % 100 == 0) {
-                    setProgress(index, progress(index) + 2000)
+                if (progress % 100 == 0 && !inventory[8].isEmpty) {
+                    progress = (progress + 2000).coerceAtMost(PROCESS_TIME - 1)
                     inventory.extractItem(8, 1, false)
                 }
+                setProgress(index, progress)
             }
         } else if (!canProcess()) {
             repeat(3) { setProgress(it, 0) }
         } else {
-            (0..2).firstOrNull { progress(it) in 1 until PROCESS_TIME }?.let {
+            (0 until moduleLevel).firstOrNull { progress(it) in 1 until PROCESS_TIME }?.let {
                 if (level.random.nextInt(4) == 0) setProgress(it, progress(it) + 1)
             }
         }
@@ -164,7 +166,7 @@ class HydroponicFarmBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
         putInt("crop", crop)
         val maxAge = (hydroponicCrops.getOrNull(crop)?.block as? CropBlock)?.maxAge ?: 0
-        val age = progress * maxAge / HydroponicBaseBlockEntity.PROCESS_TIME
+        val age = age(progress, maxAge)
         putInt("progress", if (maxAge == 0) 0 else (age * HydroponicBaseBlockEntity.PROCESS_TIME + maxAge - 1) / maxAge)
     }
 }
