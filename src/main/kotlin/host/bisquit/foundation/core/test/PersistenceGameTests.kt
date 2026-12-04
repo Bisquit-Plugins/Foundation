@@ -48,8 +48,6 @@ import host.bisquit.foundation.rocket.*
 import host.bisquit.foundation.suit.SuitFeature
 import host.bisquit.foundation.survival.SurvivalFeature
 import host.bisquit.foundation.survival.SurvivalState
-import host.bisquit.foundation.tool.ChecklistState
-import host.bisquit.foundation.tool.ToolFeature
 import host.bisquit.foundation.utility.*
 import host.bisquit.foundation.vehicle.GroundVehicle
 import host.bisquit.foundation.weather.StormState
@@ -548,7 +546,6 @@ object PersistenceGameTests {
         player.setData(UtilityFeature.cryoCooldown, 1371)
         player.setData(UtilityFeature.panelColor, 0x123456)
         player.setData(FixtureFeature.panelBases, mapOf("square_lighting_panel" to Blocks.OAK_LOG.defaultBlockState()))
-        player.setData(ToolFeature.checklist, ChecklistState(setOf("fuel", "oxygen")))
         player.setData(Travel.parachute, true)
         player.setData(Travel.spawnPoints, mapOf(Level.OVERWORLD to BlockPos(7, 73, 137)))
         player.setData(Travel.bedSpawns, setOf(Level.OVERWORLD))

@@ -3,7 +3,6 @@ package host.bisquit.foundation.content.asteroids
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.beam.BeamMachineBlock
 import host.bisquit.foundation.beam.BeamNodeBlock
-import host.bisquit.foundation.beam.TelepadPartBlock
 import host.bisquit.foundation.content.core.blocks.CoreBlocks
 import host.bisquit.foundation.content.core.blocks.decorationLadder
 import host.bisquit.foundation.content.core.blocks.decorationShapes
@@ -95,9 +94,6 @@ internal object AsteroidContent : ContentModule("asteroids") {
         0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), true) }.pickaxe()
     val SHORT_RANGE_TELEPAD = rareBlock("short_range_telepad", Tab.MACHINES) { BeamMachineBlock(Properties.of().mapColor(MapColor.METAL).strength(3f,
         0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), true) }.pickaxe()
-    val SHORT_RANGE_TELEPAD_PART = rareBlock("short_range_telepad_part", null,
-        null) { TelepadPartBlock(Properties.of().mapColor(MapColor.METAL).strength(0f,
-        600000000000000f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()) }.dropsNothing()
     val DENSE_ICE = rareBlock("dense_ice") { DenseIceBlock(Properties.of().mapColor(MapColor.ICE).strength(0.5f).friction(0.98f).sound(SoundType.GLASS)
         .noOcclusion()) }.pickaxe().dropsWithSilkTouch()
     val MINER_BASE = rareBlock("miner_base", Tab.MACHINES) { MinerBaseSingleBlock(Properties.of().mapColor(MapColor.STONE).strength(3f,

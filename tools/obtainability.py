@@ -508,7 +508,6 @@ class Audit:
             ('advanced_landing_pad_full', ['advanced_landing_pad'], 'rocket/LandingPad.kt'),
             ('advanced_landing_pad_part', ['advanced_landing_pad'], 'rocket/LandingPad.kt'),
             ('miner_base_full', ['miner_base'], 'miner/MinerBase.kt'),
-            ('short_range_telepad_part', ['short_range_telepad'], 'beam/Telepad.kt'),
             ('multiblock_part', ['basic_solar_panel'], 'power/PowerMultiblock.kt'),
             ('pull_fluid_pipe', ['fluid_pipe', 'standard_wrench'], 'fluid/pipe/FluidPipeBlock.kt'),
             ('air_lock_seal', ['air_lock_controller', 'air_lock_frame', 'energy'], 'oxygen/AirLock.kt'),

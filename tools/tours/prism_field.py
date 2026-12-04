@@ -11,7 +11,7 @@ FLUIDS = ["oil", "fuel", "bacterial_sludge", "sulphuric_acid", "liquid_ethane_me
 TANKS = ["oil", "fuel", "oxygen", "hydrogen", "liquid_oxygen", "liquid_nitrogen", "liquid_argon", "liquid_methane", "sulphuric_acid",
          "bacterial_sludge", "helium_3", "natural_gas"]
 PIPED = ["fuel", "oil", "oxygen"]
-SKIP = {"multiblock_part", "short_range_telepad_part", "advanced_landing_pad_part", "breathable_air", "bright_air", "bright_breathable_air"}
+SKIP = {"multiblock_part", "advanced_landing_pad_part", "breathable_air", "bright_air", "bright_breathable_air"}
 Y = 200
 
 prefix = "assets/foundation/blockstates/"

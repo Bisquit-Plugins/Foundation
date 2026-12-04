@@ -14,22 +14,14 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.ModLoadingContext
 import net.neoforged.fml.config.ModConfig
 import net.neoforged.fml.loading.FMLEnvironment
-import net.neoforged.neoforge.attachment.AttachmentType
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.registries.DeferredRegister
-import net.neoforged.neoforge.registries.NeoForgeRegistries
 
 object ToolFeature : Feature {
-    private val attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Foundation.ID)
-    val checklist = attachments.register("prelaunch_checklist") { ->
-        AttachmentType.builder { -> ChecklistState() }.serialize(ChecklistState.CODEC).copyOnDeath().build()
-    }
     val sensorDetectable = TagKey.create(Registries.BLOCK, Foundation.id("sensor_detectable"))
 
     override fun register(modBus: IEventBus) {
-        attachments.register(modBus)
         modBus.addListener(::registerToolPayloads)
         modBus.addListener { event: RegisterCapabilitiesEvent ->
             BuiltInRegistries.ITEM.filterIsInstance<AtomicBatteryItem>().forEach { battery ->

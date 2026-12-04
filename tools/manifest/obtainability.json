@@ -16976,25 +16976,6 @@
         ]
       }
     },
-    "foundation:short_range_telepad_part": {
-      "status": "obtainable",
-      "step": 39,
-      "kind": "block_transformation",
-      "source": "src/main/kotlin/host/bisquit/foundation/beam/Telepad.kt",
-      "prerequisites": [
-        "foundation:short_range_telepad"
-      ],
-      "has_item": false,
-      "world_state": {
-        "status": "obtainable",
-        "step": 39,
-        "kind": "block_transformation",
-        "source": "src/main/kotlin/host/bisquit/foundation/beam/Telepad.kt",
-        "prerequisites": [
-          "foundation:short_range_telepad"
-        ]
-      }
-    },
     "foundation:silicon_block": {
       "status": "obtainable",
       "step": 3,
@@ -33627,14 +33608,6 @@
       "step": 39,
       "kind": "placement",
       "source": "BlockItem placement",
-      "prerequisites": [
-        "foundation:short_range_telepad"
-      ]
-    },
-    "block:foundation:short_range_telepad_part": {
-      "step": 39,
-      "kind": "block_transformation",
-      "source": "src/main/kotlin/host/bisquit/foundation/beam/Telepad.kt",
       "prerequisites": [
         "foundation:short_range_telepad"
       ]

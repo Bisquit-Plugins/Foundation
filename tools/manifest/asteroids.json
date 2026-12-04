@@ -99,13 +99,6 @@
       "todo": []
     },
     {
-      "id": "short_range_telepad_part",
-      "source": "galacticraftplanets:telepad_fake",
-      "meta": 0,
-      "class": "BlockTelepadFake",
-      "todo": []
-    },
-    {
       "id": "dense_ice",
       "source": "galacticraftplanets:dense_ice",
       "meta": 0,

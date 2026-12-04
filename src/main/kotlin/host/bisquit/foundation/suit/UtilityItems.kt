@@ -2,7 +2,7 @@ package host.bisquit.foundation.suit
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.beam.Telepad
-import host.bisquit.foundation.beam.TelepadPart
+import host.bisquit.foundation.power.PowerPartBlockEntity
 import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.player.PlayerFeature
 import host.bisquit.foundation.survival.SurvivalFeature
@@ -129,7 +129,7 @@ class EmergencyTeleportItem : Item(Properties().stacksTo(1)) {
         if (!level.isClientSide) {
             val hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE)
             val machine = if (hit.type == HitResult.Type.BLOCK) level.getBlockEntity(hit.blockPos) else null
-            val pad = when (machine) { is Telepad -> machine; is TelepadPart -> machine.pad(); else -> null }
+            val pad = when (machine) { is Telepad -> machine; is PowerPartBlockEntity -> machine.main?.let { level.getBlockEntity(it) as? Telepad }; else -> null }
             if (pad != null) {
                 if (pad.addressValid && pad.energy.stored >= pad.energyUsage && !pad.disabled) {
                     update(stack) {
