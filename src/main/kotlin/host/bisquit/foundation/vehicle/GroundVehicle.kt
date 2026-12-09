@@ -1,13 +1,14 @@
 package host.bisquit.foundation.vehicle
 
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.fluid.SpaceFluids
+import host.bisquit.foundation.rocket.FuelTank
 import host.bisquit.foundation.world.physics.gravityScale
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.Mth
@@ -19,16 +20,18 @@ import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.damagesource.DamageTypes
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.InterpolationHandler
+import net.minecraft.world.entity.LinearInterpolationHandler
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.MoverType
+import net.minecraft.world.entity.player.Input
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.floor
@@ -41,36 +44,29 @@ enum class VehicleKind(val itemId: String, val tankCapacity: Int, val cargoSlots
     MARS_ROVER("mars_rover", 3000, 0, 0.8f, 0.4f, 71.6f),
 }
 
-data class VehicleInput(val forward: Boolean = false, val back: Boolean = false, val left: Boolean = false, val right: Boolean = false, val brake: Boolean = false)
-
+/**
+ * A buggy or rover. The server drives it from its rider's movement keys, which vanilla already sends as the player's
+ * [Input]: forward and back accelerate, the strafe keys turn and jump brakes. It has no controlling passenger, so the
+ * rider's client never moves it.
+ */
 abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, val kind: VehicleKind) : Entity(type, level) {
     val cargo = SimpleContainer(kind.cargoSlots)
-    val fuelTank = object : FluidTank(kind.tankCapacity, { isFuel(it) }) {
-        override fun fill(resource: FluidStack, action: FluidAction): Int =
-            if (isFuel(resource)) super.fill(FluidStack(SpaceFluids.FUEL.source.get(), resource.amount), action) else 0
-
-        override fun onContentsChanged() {
-            if (!level().isClientSide) entityData.set(FUEL, fluidAmount)
-        }
-    }
-    val fuelAmount get() = if (level().isClientSide) entityData.get(FUEL) else fuelTank.fluidAmount
+    val fuelTank = FuelTank({ kind.tankCapacity }) { if (!level().isClientSide) entityData.set(FUEL, fuelAmount) }
+    val fuelAmount: Int get() = if (level().isClientSide) entityData.get(FUEL) else fuelTank.fluidAmount
     var speed = 0.0
         private set
     private var wheelRotation = 0f
     private var wheelRotationO = 0f
     val steering get() = entityData.get(STEERING)
-    private var input = VehicleInput()
     private var timeClimbing = 0
     private var shouldClimb = false
     private var roverStepHeight = 0f
-    private var lerpSteps = 0
-    private var lerpPosition = Vec3.ZERO
-    private var lerpYaw = 0f
-    private var lerpPitch = 0f
+
+    /** What the rider holds; nothing without a player aboard. */
+    private val riderInput: Input get() = (firstPassenger as? ServerPlayer)?.lastClientInput ?: Input.EMPTY
 
     init {
         blocksBuilding = true
-        noCulling = true
     }
 
     override fun defineSynchedData(builder: SynchedEntityData.Builder) {
@@ -81,22 +77,15 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         builder.define(ROCK_DIRECTION, 1)
     }
 
-
-    fun setInput(value: VehicleInput) { input = value }
-
     fun wheelRotation(partialTick: Float) = Mth.rotLerp(partialTick, wheelRotationO, wheelRotation)
+
+    /** Clients glide to each position the server sends. */
+    override fun createInterpolationHandler(): InterpolationHandler = LinearInterpolationHandler.create(this, 8)
 
     override fun tick() {
         super.tick()
         if (level().isClientSide) {
-            val before = position()
-            if (lerpSteps > 0) {
-                setPos(position().add(lerpPosition.subtract(position()).scale(1.0 / lerpSteps)))
-                yRot += Mth.wrapDegrees(lerpYaw - yRot) / lerpSteps
-                xRot += (lerpPitch - xRot) / lerpSteps
-                lerpSteps--
-            }
-            val travelled = position().subtract(before)
+            val travelled = Vec3(x - xo, y - yo, z - zo)
             val facing = Vec3(-sin(Math.toRadians(yRot.toDouble())), 0.0, cos(Math.toRadians(yRot.toDouble())))
             wheelRotationO = wheelRotation
             wheelRotation = (wheelRotation + (travelled.horizontalDistance() * kind.wheelDegreesPerBlock * if (travelled.dot(facing) < 0) 1 else -1).toFloat()) % 360f
@@ -106,9 +95,9 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         if (entityData.get(HIT_TIME) > 0) entityData.set(HIT_TIME, entityData.get(HIT_TIME) - 1)
         if (entityData.get(DAMAGE) > 0) entityData.set(DAMAGE, entityData.get(DAMAGE) - 1)
         entityData.set(STEERING, (steering * 0.9f).coerceIn(-30f, 30f))
-        if (firstPassenger !is Player) input = VehicleInput()
+        val input = riderInput
         if (input.forward) pressKey(0)
-        if (input.back) pressKey(1)
+        if (input.backward) pressKey(1)
         if (input.left) pressKey(2)
         if (input.right) pressKey(3)
 
@@ -116,8 +105,8 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         if (!onGround()) vertical -= 0.08 * gravityScale(level()) * 0.5
         if (isInWater && speed > 0.2) level().playSound(null, x, y, z, SoundEvents.GENERIC_BURN, SoundSource.NEUTRAL,
             0.5f, 2.6f + (random.nextFloat() - random.nextFloat()) * 0.8f)
-        speed *= if (input.brake) 0.8 else 0.98
-        if (input.brake && abs(speed) < 0.01) speed = 0.0
+        speed *= if (input.jump) 0.8 else 0.98
+        if (input.jump && abs(speed) < 0.01) speed = 0.0
         speed = speed.coerceAtMost(kind.maxSpeed.toDouble())
         if (horizontalCollision && shouldClimb) {
             speed *= 0.9
@@ -130,7 +119,7 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         val driving = deltaMovement
         move(MoverType.SELF, driving)
         val distanceSquared = driving.x * driving.x + driving.z * driving.z
-        if (distanceSquared > 0.000001 && tickCount % (floor(2 / distanceSquared).toLong() + 1) == 0L) fuelTank.drain(1, FluidAction.EXECUTE)
+        if (distanceSquared > 0.000001 && tickCount % (floor(2 / distanceSquared).toLong() + 1) == 0L) fuelTank.fluidAmount -= 1
     }
 
     private fun pressKey(key: Int) {
@@ -154,12 +143,8 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
     override fun getMovementEmission() = MovementEmission.NONE
     override fun isPushable() = false
     override fun isPickable() = isAlive
-    override fun canBeCollidedWith() = isAlive
+    override fun canBeCollidedWith(other: Entity?) = isAlive
     override fun canAddPassenger(passenger: Entity) = passengers.isEmpty()
-    override fun getControllingPassenger() = firstPassenger as? LivingEntity
-
-    /** Movement belongs to the server; vanilla must not send rider-owned vehicle positions. */
-    override fun isControlledByLocalInstance() = false
 
     override fun positionRider(passenger: Entity, move: MoveFunction) {
         if (!hasPassenger(passenger)) return
@@ -172,31 +157,17 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         move.accept(passenger, x + cos(yaw) * -0.5, y + 0.4, z + sin(yaw) * -0.5)
     }
 
-    override fun interact(player: Player, hand: InteractionHand): InteractionResult {
+    override fun interact(player: Player, hand: InteractionHand, location: Vec3): InteractionResult {
         if (!level().isClientSide) {
             if (hasPassenger(player)) player.stopRiding() else player.startRiding(this)
         }
-        return InteractionResult.sidedSuccess(level().isClientSide)
+        return InteractionResult.SUCCESS
     }
 
-    override fun lerpTo(x: Double, y: Double, z: Double, yaw: Float, pitch: Float, steps: Int) {
-        lerpPosition = Vec3(x, y, z)
-        lerpYaw = yaw
-        lerpPitch = pitch
-        lerpSteps = steps + 5
-    }
-
-    override fun lerpTargetX() = if (lerpSteps > 0) lerpPosition.x else x
-    override fun lerpTargetY() = if (lerpSteps > 0) lerpPosition.y else y
-    override fun lerpTargetZ() = if (lerpSteps > 0) lerpPosition.z else z
-    override fun lerpTargetYRot() = if (lerpSteps > 0) lerpYaw else yRot
-    override fun lerpTargetXRot() = if (lerpSteps > 0) lerpPitch else xRot
-
-    override fun hurt(source: DamageSource, amount: Float): Boolean {
+    override fun hurtServer(level: ServerLevel, source: DamageSource, amount: Float): Boolean {
         if (isRemoved || source.`is`(DamageTypes.CACTUS)) return true
         val attacker = source.entity
-        if (isInvulnerableTo(source) || attacker is LivingEntity && attacker !is Player) return false
-        if (level().isClientSide) return true
+        if (isInvulnerableToBase(source) || attacker is LivingEntity && attacker !is Player) return false
         entityData.set(ROCK_DIRECTION, -entityData.get(ROCK_DIRECTION))
         entityData.set(HIT_TIME, 10)
         entityData.set(DAMAGE, (entityData.get(DAMAGE) + amount * 10).toInt())
@@ -204,10 +175,10 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         if (creative || entityData.get(DAMAGE) > 2) {
             ejectPassengers()
             if (!creative) {
-                spawnAtLocation(vehicleItem())
+                spawnAtLocation(level, vehicleItem())
                 for (slot in 0 until cargo.containerSize) {
                     val stack = cargo.getItem(slot)
-                    if (!stack.isEmpty) spawnAtLocation(stack.copy())
+                    if (!stack.isEmpty) spawnAtLocation(level, stack.copy())
                 }
             }
             cargo.clearContent()
@@ -222,15 +193,15 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
 
     override fun getPickResult() = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(kind.itemId)))
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        tag.put("fuelTank", fuelTank.writeToNBT(registryAccess(), CompoundTag()))
-        ContainerHelper.saveAllItems(tag, cargo.items, registryAccess())
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        fuelTank.serialize(output.child("fuelTank"))
+        ContainerHelper.saveAllItems(output, cargo.items)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
+    override fun readAdditionalSaveData(input: ValueInput) {
         cargo.clearContent()
-        ContainerHelper.loadAllItems(tag, cargo.items, registryAccess())
-        fuelTank.readFromNBT(registryAccess(), tag.getCompound("fuelTank"))
+        ContainerHelper.loadAllItems(input, cargo.items)
+        fuelTank.deserialize(input.childOrEmpty("fuelTank"))
         entityData.set(FUEL, fuelTank.fluidAmount)
     }
 
@@ -240,8 +211,6 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         private val DAMAGE = SynchedEntityData.defineId(GroundVehicle::class.java, EntityDataSerializers.INT)
         private val HIT_TIME = SynchedEntityData.defineId(GroundVehicle::class.java, EntityDataSerializers.INT)
         private val ROCK_DIRECTION = SynchedEntityData.defineId(GroundVehicle::class.java, EntityDataSerializers.INT)
-        fun isFuel(stack: FluidStack) = !stack.isEmpty &&
-            (SpaceFluids.FUEL.source.get().isSame(stack.fluid) || SpaceFluids.FUEL_GC.source.get().isSame(stack.fluid))
     }
 }
 

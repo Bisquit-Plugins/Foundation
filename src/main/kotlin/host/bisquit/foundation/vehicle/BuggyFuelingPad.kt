@@ -1,6 +1,7 @@
 package host.bisquit.foundation.vehicle
 
 import net.minecraft.core.BlockPos
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
@@ -13,9 +14,11 @@ import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.IntegerProperty
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.shapes.CollisionContext
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.DelegatingResourceHandler
+import net.neoforged.neoforge.transfer.EmptyResourceHandler
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import java.util.function.Supplier
 
 class BuggyFuelingPad(properties: Properties) : Block(properties), EntityBlock {
     init { registerDefaultState(stateDefinition.any().setValue(PART, 0)) }
@@ -27,8 +30,8 @@ class BuggyFuelingPad(properties: Properties) : Block(properties), EntityBlock {
         if (level.isClientSide || type != VehicleFeature.pad.get()) null
         else BlockEntityTicker { _, _, _, entity -> (entity as? BuggyFuelingPadEntity)?.tick() }
 
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, movedByPiston: Boolean) {
-        if (!level.isClientSide && state.block != newState.block && state.getValue(PART) != 0) {
+    override fun affectNeighborsAfterRemoval(state: BlockState, level: ServerLevel, pos: BlockPos, movedByPiston: Boolean) {
+        if (state.getValue(PART) != 0) {
             val center = center(pos, state.getValue(PART))
             if (level.hasChunkAt(center)) (level.getBlockEntity(center) as? BuggyFuelingPadEntity)?.undock()
             for (x in -1..1) for (z in -1..1) {
@@ -42,7 +45,7 @@ class BuggyFuelingPad(properties: Properties) : Block(properties), EntityBlock {
                 level.invalidateCapabilities(partPos)
             }
         }
-        super.onRemove(state, level, pos, newState, movedByPiston)
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston)
     }
 
     companion object {
@@ -78,16 +81,7 @@ class BuggyFuelingPadEntity(pos: BlockPos, state: BlockState) : BlockEntity(Vehi
     }
 
     /** Cached handlers resolve the current center and vehicle on every call, including after a split. */
-    val handler = object : IFluidHandler {
-        private fun tank() = center()?.fuelTank
-        override fun getTanks() = tank()?.tanks ?: 0
-        override fun getFluidInTank(tank: Int) = tank()?.getFluidInTank(tank) ?: FluidStack.EMPTY
-        override fun getTankCapacity(tank: Int) = tank()?.getTankCapacity(tank) ?: 0
-        override fun isFluidValid(tank: Int, stack: FluidStack) = tank()?.isFluidValid(tank, stack) ?: false
-        override fun fill(resource: FluidStack, action: FluidAction) = tank()?.fill(resource, action) ?: 0
-        override fun drain(resource: FluidStack, action: FluidAction) = tank()?.drain(resource, action) ?: FluidStack.EMPTY
-        override fun drain(maxDrain: Int, action: FluidAction) = tank()?.drain(maxDrain, action) ?: FluidStack.EMPTY
-    }
+    val handler = DelegatingResourceHandler(Supplier<ResourceHandler<FluidResource>> { center()?.fuelTank ?: EmptyResourceHandler.instance() })
 
     fun tick() {
         val world = level ?: return

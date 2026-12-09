@@ -3,21 +3,21 @@ package host.bisquit.foundation.rocket.client
 import host.bisquit.foundation.rocket.RocketFeature
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.particle.ParticleProvider
-import net.minecraft.client.particle.ParticleRenderType
+import net.minecraft.client.particle.SingleQuadParticle
 import net.minecraft.client.particle.SpriteSet
-import net.minecraft.client.particle.TextureSheetParticle
 import net.minecraft.core.particles.SimpleParticleType
+import net.minecraft.util.LightCoordsUtil
 import net.minecraft.util.Mth
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent
 
 /** Shared look of the launch particles: the generic smoke sheet run backwards, growing in over the first frames. */
 private abstract class LaunchParticle(level: ClientLevel, x: Double, y: Double, z: Double, protected val sprites: SpriteSet) :
-    TextureSheetParticle(level, x, y, z, 0.0, 0.0, 0.0) {
+    SingleQuadParticle(level, x, y, z, 0.0, 0.0, 0.0, sprites.first()) {
     protected var baseSize = 0f
 
     override fun getQuadSize(partialTick: Float) = baseSize * Mth.clamp((age + partialTick) / lifetime * 32f, 0f, 1f)
 
-    override fun getRenderType(): ParticleRenderType = ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT
+    override fun getLayer(): SingleQuadParticle.Layer = SingleQuadParticle.Layer.TRANSLUCENT
 
     protected fun pickSprite() = setSprite(sprites.get(lifetime - age.coerceAtMost(lifetime), lifetime))
 }
@@ -61,7 +61,7 @@ private class FlameParticle(
         zd *= 0.96
     }
 
-    override fun getLightColor(partialTick: Float) = 15728880
+    override fun getLightCoords(partialTick: Float) = LightCoordsUtil.FULL_BRIGHT
 }
 
 /** The lander's engine: a short pale blue-white burst that shrinks and cools to blue without leaving smoke. */
@@ -98,7 +98,7 @@ private class LanderFlameParticle(
         zd *= 0.96
     }
 
-    override fun getLightColor(partialTick: Float) = 15728880
+    override fun getLightCoords(partialTick: Float) = LightCoordsUtil.FULL_BRIGHT
 }
 
 /** Grey smoke left behind by the flame; [size] 1 or 2.5. Idle smoke billows sideways and lasts longer. */
@@ -147,17 +147,17 @@ internal object RocketParticles {
         smoke(event, RocketFeature.launchSmokeLarge.get(), 2.5f, true)
         smoke(event, RocketFeature.launchSmokeLargeIdle.get(), 2.5f, false)
         event.registerSpriteSet(RocketFeature.landerFlame.get()) { sprites ->
-            ParticleProvider { _, level, x, y, z, dx, dy, dz -> LanderFlameParticle(level, x, y, z, dx, dy, dz, sprites) }
+            ParticleProvider { _, level, x, y, z, dx, dy, dz, _ -> LanderFlameParticle(level, x, y, z, dx, dy, dz, sprites) }
         }
     }
 
     private fun flame(event: RegisterParticleProvidersEvent, type: SimpleParticleType, launched: Boolean) =
         event.registerSpriteSet(type) { sprites ->
-            ParticleProvider { _, level, x, y, z, dx, dy, dz -> FlameParticle(level, x, y, z, dx, dy, dz, launched, sprites) }
+            ParticleProvider { _, level, x, y, z, dx, dy, dz, _ -> FlameParticle(level, x, y, z, dx, dy, dz, launched, sprites) }
         }
 
     private fun smoke(event: RegisterParticleProvidersEvent, type: SimpleParticleType, size: Float, launched: Boolean) =
         event.registerSpriteSet(type) { sprites ->
-            ParticleProvider { _, level, x, y, z, dx, dy, dz -> SmokeParticle(level, x, y, z, dx, dy, dz, size, launched, sprites) }
+            ParticleProvider { _, level, x, y, z, dx, dy, dz, _ -> SmokeParticle(level, x, y, z, dx, dy, dz, size, launched, sprites) }
         }
 }

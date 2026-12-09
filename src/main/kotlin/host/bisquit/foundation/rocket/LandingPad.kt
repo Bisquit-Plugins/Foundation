@@ -1,6 +1,6 @@
 package host.bisquit.foundation.rocket
 
-import com.mojang.serialization.MapCodec
+import java.util.function.Supplier
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.core.blocks.MultiblockPartBlock
 import host.bisquit.foundation.content.core.blocks.MultiblockType
@@ -16,9 +16,9 @@ import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.BaseEntityBlock
 import net.minecraft.world.level.block.Block
-import net.minecraft.world.level.block.RenderShape
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -26,9 +26,10 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.DelegatingResourceHandler
+import net.neoforged.neoforge.transfer.EmptyResourceHandler
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.fluid.FluidResource
 import kotlin.math.abs
 
 /**
@@ -112,25 +113,19 @@ class LandingPadBlock(val kind: PadKind, properties: Properties) : Block(propert
  * breaks and drops its single pads, and breaking the center removes the parts.
  */
 class LandingPadFullBlock(val kind: PadKind, properties: Properties) : BaseEntityBlock(properties) {
-    override fun codec(): MapCodec<LandingPadFullBlock> = simpleCodec { LandingPadFullBlock(kind, it) }
-
-    override fun getRenderShape(state: BlockState) = RenderShape.MODEL
-
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = PadKind.shape()
 
-    override fun getOcclusionShape(state: BlockState, level: BlockGetter, pos: BlockPos) = kind.fullOcclusion
+    override fun getOcclusionShape(state: BlockState) = kind.fullOcclusion
 
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = LandingPadBlockEntity(pos, state)
 
     override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =
         if (level.isClientSide) null else createTickerHelper(type, RocketFeature.landingPad.get(), LandingPadBlockEntity::tick)
 
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, movedByPiston: Boolean) {
-        if (!state.`is`(newState.block)) {
-            dockedRocket(level, pos)?.onPadDestroyed()
-            kind.area(pos).filter { level.hasChunkAt(it) && kind.isPart(level.getBlockState(it)) }.forEach { level.removeBlock(it, false) }
-        }
-        super.onRemove(state, level, pos, newState, movedByPiston)
+    override fun affectNeighborsAfterRemoval(state: BlockState, level: ServerLevel, pos: BlockPos, movedByPiston: Boolean) {
+        dockedRocket(level, pos)?.onPadDestroyed()
+        kind.area(pos).filter { level.hasChunkAt(it) && kind.isPart(level.getBlockState(it)) }.forEach { level.removeBlock(it, false) }
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston)
     }
 
     /** The rocket standing on this pad, if it is one this pad can hold. */
@@ -175,23 +170,14 @@ class LandingPadBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Rock
     }
 
     /** Fuel loaders fill the rocket first, or the rover parked on an advanced pad. */
-    val fuel: IFluidHandler? get() = if (block.kind == PadKind.ADVANCED) advancedFuel else dockedRocket?.fuelTank
+    val fuel: ResourceHandler<FluidResource>? get() = if (block.kind == PadKind.ADVANCED) advancedFuel else dockedRocket?.fuelTank
 
-    private val advancedFuel = object : IFluidHandler {
-        private fun tank(): IFluidHandler? {
-            val world = level ?: return null
-            if (isRemoved || footprint(world) != Footprint.INTACT) return null
-            return dockedRocket?.fuelTank ?: fuelTank
-        }
-
-        override fun getTanks() = tank()?.tanks ?: 0
-        override fun getFluidInTank(tank: Int) = tank()?.getFluidInTank(tank) ?: FluidStack.EMPTY
-        override fun getTankCapacity(tank: Int) = tank()?.getTankCapacity(tank) ?: 0
-        override fun isFluidValid(tank: Int, stack: FluidStack) = tank()?.isFluidValid(tank, stack) ?: false
-        override fun fill(resource: FluidStack, action: FluidAction) = tank()?.fill(resource, action) ?: 0
-        override fun drain(resource: FluidStack, action: FluidAction) = tank()?.drain(resource, action) ?: FluidStack.EMPTY
-        override fun drain(maxDrain: Int, action: FluidAction) = tank()?.drain(maxDrain, action) ?: FluidStack.EMPTY
-    }
+    /** The advanced pad's tank, resolved again on every call: the docked rocket's, else the parked rover's, while the pad is whole. */
+    private val advancedFuel = DelegatingResourceHandler(Supplier<ResourceHandler<FluidResource>> {
+        val world = level
+        val tank = if (world == null || isRemoved || footprint(world) != Footprint.INTACT) null else dockedRocket?.fuelTank ?: fuelTank
+        tank ?: EmptyResourceHandler.instance()
+    })
 
     companion object {
         fun tick(level: Level, pos: BlockPos, state: BlockState, pad: LandingPadBlockEntity) {

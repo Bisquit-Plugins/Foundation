@@ -20,7 +20,7 @@ import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
@@ -33,8 +33,10 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import host.bisquit.foundation.machine.transact
+import host.bisquit.foundation.mob.test.loadTag
+import host.bisquit.foundation.mob.test.savedTag
 import java.util.function.Consumer
 import kotlin.math.abs
 
@@ -43,11 +45,11 @@ object RocketGameTests {
     @JvmStatic
     fun steeringRejectsNonFiniteAndNonPilotInput(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
-        val rocket = requireNotNull(RocketFeature.rocket.get().create(helper.level))
+        val rocket = newRocket(helper)
         rocket.load(ItemStack(item("rocket_tier_1")))
-        rocket.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+        rocket.snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
         helper.level.addFreshEntity(rocket)
-        player.startRiding(rocket, true)
+        player.startRiding(rocket, true, true)
         val before = rocket.yRot to rocket.xRot
         for ((yaw, pitch) in listOf(Float.NaN to 0f, Float.POSITIVE_INFINITY to 0f, 0f to Float.NEGATIVE_INFINITY, 0f to 91f)) {
             MachineGameTests.deliverPacket(player, SteerRocketPayload(yaw, pitch))
@@ -56,7 +58,7 @@ object RocketGameTests {
         player.stopRiding()
         MachineGameTests.deliverPacket(player, SteerRocketPayload(30f, 10f))
         helper.assertTrue((rocket.yRot to rocket.xRot) == before, "A non-pilot must not steer")
-        player.startRiding(rocket, true)
+        player.startRiding(rocket, true, true)
         MachineGameTests.deliverPacket(player, SteerRocketPayload(30f, 10f))
         helper.assertTrue(rocket.yRot == 30f && rocket.xRot == 10f, "Valid pilot steering must still work")
         player.stopRiding()
@@ -84,8 +86,8 @@ object RocketGameTests {
     @GameTest
     @JvmStatic
     fun destinationSurvivesSaveAndStaysAbsentWhenUnset(helper: GameTestHelper) {
-        fun reloaded(rocket: RocketEntity) = requireNotNull(RocketFeature.rocket.get().create(helper.level)).apply {
-            load(CompoundTag().also(rocket::saveWithoutId))
+        fun reloaded(rocket: RocketEntity) = newRocket(helper).apply {
+            loadTag(rocket.savedTag())
         }
         val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item("tier_1_cargo_rocket"))))
         helper.assertTrue(reloaded(rocket).destination == null, "A rocket saved without a destination must reload without one")
@@ -101,7 +103,7 @@ object RocketGameTests {
         val player = AdminGameTests.mockPlayer(helper)
         for (tier in 1..6) {
             val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item("tier_${tier}_cargo_rocket"))))
-            rocket.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+            rocket.snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
             helper.level.addFreshEntity(rocket)
             helper.assertTrue(rocket.tier.tier == tier && rocket.unmanned, "Tier $tier cargo rocket keeps its tier and flies uncrewed")
             helper.assertTrue(rocket.cargo.containerSize == 54, "Tier $tier cargo rocket holds 54 stacks")
@@ -117,13 +119,12 @@ object RocketGameTests {
     @JvmStatic
     fun tierSixSublightAppliesBothLegacySpeedMultipliers(helper: GameTestHelper) {
         fun rocket(engine: RocketEngine): RocketEntity {
-            val rocket = requireNotNull(RocketFeature.rocket.get().create(helper.level))
+            val rocket = newRocket(helper)
             rocket.load(ItemStack(item("rocket_tier_6")).apply { set(RocketFeature.engine, engine) })
             fuel(rocket, 1000)
-            val tag = CompoundTag()
-            rocket.saveWithoutId(tag)
+            val tag = rocket.savedTag()
             tag.putInt("TimeSinceLaunch", 1000)
-            rocket.load(tag)
+            rocket.loadTag(tag)
             return rocket
         }
         val fuel = rocket(RocketEngine.FUEL_ENGINE).flightMotion().y
@@ -136,6 +137,8 @@ object RocketGameTests {
     private const val EMPTY = "empty"
 
     private fun item(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
+
+    private fun newRocket(helper: GameTestHelper) = requireNotNull(RocketFeature.rocket.get().create(helper.level, EntitySpawnReason.LOAD))
 
     /** Lays a square of single pads of [kind] centered on [center] (relative), which merges as the last one lands. */
     private fun pad(helper: GameTestHelper, kind: PadKind, center: BlockPos): BlockPos {
@@ -151,8 +154,9 @@ object RocketGameTests {
         return helper.level.getEntitiesOfClass(RocketEntity::class.java, AABB(on).inflate(3.0)).firstOrNull()
     }
 
-    private fun fuel(rocket: RocketEntity, amount: Int) =
-        rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), amount), IFluidHandler.FluidAction.EXECUTE)
+    private fun fuel(rocket: RocketEntity, amount: Int) {
+        rocket.fuelTank.fluidAmount += amount
+    }
 
     @GameTest
     @JvmStatic
@@ -195,11 +199,11 @@ object RocketGameTests {
         val center = pad(helper, PadKind.STANDARD, BlockPos(1, 2, 1))
         val rocket = requireNotNull(place(helper, ItemStack(item("tier_1_rocket")), center))
         helper.assertTrue((helper.level.getBlockEntity(center) as LandingPadBlockEntity).dockedRocket == rocket, "The pad knows its rocket")
-        val tank = requireNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, center.offset(-1, 0, 0),
+        val tank = requireNotNull(helper.level.getCapability(Capabilities.Fluid.BLOCK, center.offset(-1, 0, 0),
             Direction.WEST)) { "Pad parts expose the fuel tank" }
-        val filled = tank.fill(FluidStack(SpaceFluids.FUEL_GC.source.get(), 1500), IFluidHandler.FluidAction.EXECUTE)
+        val filled = transact { tank.insert(FluidResource.of(SpaceFluids.FUEL_GC.source.get()), 1500, it) }
         helper.assertTrue(filled == 1000 && rocket.fuel == 1000, "Fuel through the pad fills the tank to its 1000 mB")
-        helper.assertTrue(tank.fill(FluidStack(SpaceFluids.OIL.source.get(), 10), IFluidHandler.FluidAction.EXECUTE) == 0, "Only fuel goes in")
+        helper.assertTrue(transact { tank.insert(FluidResource.of(SpaceFluids.OIL.source.get()), 10, it) } == 0, "Only fuel goes in")
         helper.succeed()
     }
 
@@ -242,7 +246,7 @@ object RocketGameTests {
     fun exitEventAtExitHeight(helper: GameTestHelper) {
         val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item("tier_3_rocket"))))
         val exit = 1200.0
-        rocket.moveTo(helper.absoluteVec(Vec3(0.5, 0.0, 0.5)).with(Direction.Axis.Y, exit - 2))
+        rocket.snapTo(helper.absoluteVec(Vec3(0.5, 0.0, 0.5)).with(Direction.Axis.Y, exit - 2))
         helper.level.addFreshEntity(rocket)
         fuel(rocket, 1500)
         rocket.launchNow()
@@ -266,7 +270,7 @@ object RocketGameTests {
         fuel(rocket, 400)
         rocket.cargo.setItem(3, ItemStack(Items.DIAMOND, 5))
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        rocket.hurt(helper.level.damageSources().playerAttack(player), 10f)
+        rocket.hurtServer(helper.level, helper.level.damageSources().playerAttack(player), 10f)
         helper.assertTrue(rocket.isRemoved, "Enough damage breaks the rocket")
         val drops = helper.level.getEntitiesOfClass(ItemEntity::class.java, AABB(center).inflate(6.0)).map { it.item }
         val drop = drops.single { it.item is RocketItem }

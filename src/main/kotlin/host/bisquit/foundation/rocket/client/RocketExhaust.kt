@@ -6,7 +6,7 @@ import host.bisquit.foundation.rocket.RocketEngine
 import host.bisquit.foundation.rocket.RocketEntity
 import host.bisquit.foundation.rocket.RocketFeature
 import net.minecraft.client.Minecraft
-import net.minecraft.client.ParticleStatus
+import net.minecraft.server.level.ParticleStatus
 import net.minecraft.core.particles.ParticleOptions
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.phys.Vec3
@@ -22,7 +22,7 @@ internal object RocketExhaust {
         if (client.player?.vehicle !== rocket) {
             val particles = client.options.particles().get()
             if (particles == ParticleStatus.MINIMAL || particles == ParticleStatus.DECREASED && random.nextInt(3) == 0) return
-            if (client.gameRenderer.mainCamera.position.distanceToSqr(rocket.position()) > FAR * FAR) return
+            if (client.gameRenderer.mainCamera().position().distanceToSqr(rocket.position()) > FAR * FAR) return
         }
         val flying = rocket.phase == RocketEntity.Phase.LAUNCHED || rocket.phase == RocketEntity.Phase.LANDING
         val ignited = rocket.phase == RocketEntity.Phase.IGNITED
@@ -79,7 +79,7 @@ internal object RocketExhaust {
     }
 
     private fun add(rocket: RocketEntity, type: ParticleOptions, at: Vec3, motion: Vec3) =
-        rocket.level().addParticle(type, true, at.x, at.y, at.z, motion.x, motion.y, motion.z)
+        rocket.level().addParticle(type, true, true, at.x, at.y, at.z, motion.x, motion.y, motion.z)
 
     private const val FAR = 160.0
     private val CENTER = listOf(0.0 to 0.0)
