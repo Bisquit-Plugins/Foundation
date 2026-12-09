@@ -112,7 +112,7 @@ object GapsGameTests {
         rocket.load(stack("rocket_tier_5"))
         helper.assertTrue(transact { handler.insert(fuel, 100, it) } == 100 && rocket.fuel == 100, "Rocket tank must take priority over the rover")
         rocket.discard()
-        transact { rover.fuelTank.extract(fuel, 1, it) }
+        rover.fuelTank.fluidAmount -= 1
         helper.setBlock(center.offset(2, 0, 2), Blocks.AIR)
         helper.assertTrue(transact { handler.insert(fuel, 3000, it) } == 0, "Cached handler must stop filling after the pad splits")
         rover.discard()

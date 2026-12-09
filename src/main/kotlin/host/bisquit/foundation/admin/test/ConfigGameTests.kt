@@ -9,7 +9,6 @@ import host.bisquit.foundation.fixture.GratingBlock
 import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.gsmachine.FluidGeneratorBlockEntity
 import host.bisquit.foundation.machine.compressor.ShapelessCompressingRecipe
-import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.map.CelestialMap
 import host.bisquit.foundation.oxygen.Air
 import host.bisquit.foundation.oxygen.test.testEnvironment
@@ -45,7 +44,6 @@ import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.transfer.fluid.FluidResource
 import java.util.UUID
 import kotlin.math.abs
 
@@ -87,7 +85,7 @@ object ConfigGameTests {
         val player = AdminGameTests.mockPlayer(helper)
         val rocket = requireNotNull(RocketItem.create(helper.level, stack("tier_1_rocket")))
         rocket.snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
-        transact { rocket.fuelTank.insert(FluidResource.of(SpaceFluids.FUEL.source.get()), 100, it) }
+        rocket.fuelTank.fluidAmount = 100
         PlayerGear.inventory(player)[GearSlot.PARACHUTE] = stack("parachute")
         try {
             AdminConfig.disableRocketLaunchDimensions.set(listOf(helper.level.dimension().identifier().toString()))

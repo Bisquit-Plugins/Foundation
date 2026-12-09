@@ -272,7 +272,7 @@ object PersistenceGameTests : GameTestGenerator {
             is RocketEntity -> {
                 val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.cargoOnly }
                 entity.load(ItemStack(item))
-                transact { entity.fuelTank.insert(FluidResource.of(SpaceFluids.FUEL.source.get()), 1371, it) }
+                entity.fuelTank.fluidAmount = 1371
                 entity.cargo.setItem(2, ItemStack(Items.DIAMOND, 7))
                 entity.cargo.setItem(entity.cargo.containerSize - 1, ItemStack(Items.GOLD_INGOT, 13))
                 entity.configureAutomation(RocketDestination(71, Level.OVERWORLD, helper.absolutePos(BlockPos(11, 2, 11))),
@@ -298,7 +298,7 @@ object PersistenceGameTests : GameTestGenerator {
                 entity.timeInCurrentState = 111
             }
             is GroundVehicle -> {
-                transact { entity.fuelTank.insert(FluidResource.of(SpaceFluids.FUEL.source.get()), 731, it) }
+                entity.fuelTank.fluidAmount = 731
                 if (entity.cargo.containerSize > 0) entity.cargo.setItem(entity.cargo.containerSize - 1, ItemStack(Items.DIAMOND, 17))
             }
             is ArrivalVehicle -> { seedHold(entity.hold); entity.tickCount = 131 }
@@ -397,7 +397,7 @@ object PersistenceGameTests : GameTestGenerator {
         val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.cargoOnly }
         val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item)))
         rocket.snapTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
-        transact { rocket.fuelTank.insert(FluidResource.of(SpaceFluids.FUEL.source.get()), 731, it) }
+        rocket.fuelTank.fluidAmount = 731
         rocket.cargo.setItem(7, ItemStack(Items.DIAMOND, 13))
         val address = BlockPos(2000000, 80, 2000000)
         val frequency = helper.absolutePos(BlockPos(7, 2, 7)).hashCode() and Int.MAX_VALUE

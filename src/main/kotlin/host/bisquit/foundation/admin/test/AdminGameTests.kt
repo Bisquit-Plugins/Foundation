@@ -9,13 +9,11 @@ import host.bisquit.foundation.admin.GearSaves
 import host.bisquit.foundation.admin.MinerCounts
 import host.bisquit.foundation.boss.BossFeature
 import host.bisquit.foundation.core.test.CoreGameTests
-import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.map.CelestialMap
 import host.bisquit.foundation.miner.MinerOwners
 import host.bisquit.foundation.miner.OwnedMiner
 import host.bisquit.foundation.mob.test.loadTag
 import host.bisquit.foundation.mob.test.savedTag
-import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.oxygen.Air
 import host.bisquit.foundation.oxygen.test.testEnvironment
 import host.bisquit.foundation.player.GearSlot
@@ -52,7 +50,6 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
-import net.neoforged.neoforge.transfer.fluid.FluidResource
 import java.util.UUID
 
 object AdminGameTests {
@@ -197,9 +194,8 @@ object AdminGameTests {
             AdminConfig.rocketFuelFactor.set(3)
             val rocket = requireNotNull(RocketItem.create(helper.level, stack("tier_1_rocket")))
             rocket.snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
-            val fuel = FluidResource.of(SpaceFluids.FUEL.source.get())
-            helper.assertTrue(rocket.fuelTank.getCapacityAsInt(0, fuel) == 3000, "Fuel factor must scale actual tank capacity")
-            transact { rocket.fuelTank.insert(fuel, 30, it) }
+            helper.assertTrue(rocket.fuelTank.capacity == 3000, "Fuel factor must scale actual tank capacity")
+            rocket.fuelTank.fluidAmount = 30
             rocket.launchNow()
             repeat(3) { rocket.tick() }
             helper.assertTrue(rocket.fuel < 30 && rocket.fuel % 3 == 0, "Fuel factor must scale consumption as well as capacity")
