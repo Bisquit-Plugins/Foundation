@@ -44,9 +44,9 @@ object MarsItems : ContentModule("mars_items") {
 
     val DESH_PICKAXE = item("desh_pickaxe", Tab.GEAR) { DeshPickaxeItem(spaceItem().pickaxe(deshTools, 1f, -2.8f)) }
     val STICKY_DESH_PICKAXE = item("sticky_desh_pickaxe", Tab.GEAR) { DeshPickaxeItem(spaceItem().pickaxe(deshTools, 1f, -2.8f), sticky = true) }
-    val DESH_AXE = item("desh_axe", spaceItem().axe(deshTools, 3.5f, -3f), Tab.GEAR)
-    val DESH_HOE = item("desh_hoe", spaceItem().hoe(deshTools, -2.5f, 0f), Tab.GEAR)
-    val DESH_SHOVEL = item("desh_shovel", spaceItem().shovel(deshTools, 1.5f, -3f), Tab.GEAR)
+    val DESH_AXE = item("desh_axe", Tab.GEAR) { Item(spaceItem().axe(deshTools, 3.5f, -3f)) }
+    val DESH_HOE = item("desh_hoe", Tab.GEAR) { Item(spaceItem().hoe(deshTools, -2.5f, 0f)) }
+    val DESH_SHOVEL = item("desh_shovel", Tab.GEAR) { Item(spaceItem().shovel(deshTools, 1.5f, -3f)) }
 
     val DESH_SWORD = item("desh_sword", Tab.GEAR) {
         object : Item(spaceItem().sword(deshTools, 3f, -2.4f)) {
@@ -57,10 +57,10 @@ object MarsItems : ContentModule("mars_items") {
         }
     }
 
-    val DESH_HELMET = item("desh_helmet", spaceItem().humanoidArmor(deshArmor, ArmorType.HELMET), Tab.GEAR)
-    val DESH_CHESTPLATE = item("desh_chestplate", spaceItem().humanoidArmor(deshArmor, ArmorType.CHESTPLATE), Tab.GEAR)
-    val DESH_LEGGINGS = item("desh_leggings", spaceItem().humanoidArmor(deshArmor, ArmorType.LEGGINGS), Tab.GEAR)
-    val DESH_BOOTS = item("desh_boots", spaceItem().humanoidArmor(deshArmor, ArmorType.BOOTS), Tab.GEAR)
+    val DESH_HELMET = item("desh_helmet", Tab.GEAR) { Item(spaceItem().humanoidArmor(deshArmor, ArmorType.HELMET)) }
+    val DESH_CHESTPLATE = item("desh_chestplate", Tab.GEAR) { Item(spaceItem().humanoidArmor(deshArmor, ArmorType.CHESTPLATE)) }
+    val DESH_LEGGINGS = item("desh_leggings", Tab.GEAR) { Item(spaceItem().humanoidArmor(deshArmor, ArmorType.LEGGINGS)) }
+    val DESH_BOOTS = item("desh_boots", Tab.GEAR) { Item(spaceItem().humanoidArmor(deshArmor, ArmorType.BOOTS)) }
 
     val TIER_2_ROCKET = item("tier_2_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_2, properties = spaceItem()) }
     val TIER_2_CARGO_ROCKET = item("tier_2_cargo_rocket", Tab.GEAR) { RocketItem(RocketTier.TIER_2, cargoOnly = true, properties = spaceItem()) }

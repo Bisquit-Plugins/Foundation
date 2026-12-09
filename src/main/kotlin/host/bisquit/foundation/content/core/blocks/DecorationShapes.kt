@@ -1,5 +1,6 @@
 package host.bisquit.foundation.content.core.blocks
 
+import host.bisquit.foundation.core.datagen.DataGen
 import com.google.gson.JsonParser
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.registry.BlockEntry
@@ -35,8 +36,6 @@ import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.WallBlock
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.PushReaction
-import java.nio.file.Files
-import java.nio.file.Path
 import java.util.Optional
 
 fun <T : SlabBlock> BlockEntry<T>.slab() = drops(Drops.WithLookup(::slabLoot)).tag(BlockItemTags.SLABS.block()).itemTag(BlockItemTags.SLABS.item())
@@ -66,9 +65,8 @@ private val WALL_SIDE = template("gc/wall_side", "_side", WALL, WALL_BOTTOM, WAL
 private val WALL_INVENTORY = template("gc/gc_wall_inventory", "_inventory", WALL, WALL_BOTTOM, WALL_TOP)
 private val DECORATION_LADDER = template("decoration_ladder", null, LADDER, TextureSlot.PARTICLE)
 
-/** Hand-written block models live in the main resources, where data generation runs from. */
 private fun handWrittenTextures(model: Identifier) =
-    Files.newBufferedReader(Path.of("src/main/resources/assets/${model.namespace}/models/${model.path}.json"))
+    DataGen.existing.getResourceOrThrow(model.withPath { "models/$it.json" }).openAsReader()
         .use { JsonParser.parseReader(it).asJsonObject.getAsJsonObject("textures") }
 
 /** The block state of [block] always showing [model]. */

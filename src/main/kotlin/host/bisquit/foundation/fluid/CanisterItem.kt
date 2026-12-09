@@ -33,7 +33,7 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext
 import kotlin.math.roundToInt
 
 class CanisterItem(val fluid: SpaceFluids.Entry, properties: Properties) : Item(
-    properties.stacksTo(1).component(CONTENTS, SimpleFluidContent.copyOf(FluidStack(fluid.source.get(), CAPACITY))),
+    properties.stacksTo(1).delayedComponent(CONTENTS.get()) { SimpleFluidContent.copyOf(FluidStack(fluid.source.get(), CAPACITY)) },
 ) {
     override fun isBarVisible(stack: ItemStack) = true
     override fun getBarWidth(stack: ItemStack) = (13f * fillFraction(stack)).roundToInt()

@@ -140,15 +140,15 @@ object CoreItems : ContentModule("core_items") {
         Triple("cheeseburger", cheeseburger, Consumables.DEFAULT_FOOD), Triple("barnarda_c_yellow_fruits", yellowFruitFood, Consumables.DEFAULT_FOOD),
     ).map { (food, base, consumable) -> canned("canned_$food", glint = food == "enchanted_golden_apple", base, consumable) }
 
-    val STEEL_PICKAXE = item("steel_pickaxe", properties().pickaxe(steelTools, 1f, -2.8f), Tab.GEAR)
-    val STEEL_AXE = item("steel_axe", properties().axe(steelTools, 4f, -3f), Tab.GEAR)
-    val STEEL_SHOVEL = item("steel_shovel", properties().shovel(steelTools, 1.5f, -3f), Tab.GEAR)
-    val STEEL_HOE = item("steel_hoe", properties().hoe(steelTools, -2f, 0f), Tab.GEAR)
-    val STEEL_SWORD = item("steel_sword", properties().sword(steelTools, 3f, -2.4f), Tab.GEAR)
-    val STEEL_HELMET = item("steel_helmet", properties().humanoidArmor(steelArmor, ArmorType.HELMET), Tab.GEAR)
-    val STEEL_CHESTPLATE = item("steel_chestplate", properties().humanoidArmor(steelArmor, ArmorType.CHESTPLATE), Tab.GEAR)
-    val STEEL_LEGGINGS = item("steel_leggings", properties().humanoidArmor(steelArmor, ArmorType.LEGGINGS), Tab.GEAR)
-    val STEEL_BOOTS = item("steel_boots", properties().humanoidArmor(steelArmor, ArmorType.BOOTS), Tab.GEAR)
+    val STEEL_PICKAXE = item("steel_pickaxe", Tab.GEAR) { Item(properties().pickaxe(steelTools, 1f, -2.8f)) }
+    val STEEL_AXE = item("steel_axe", Tab.GEAR) { Item(properties().axe(steelTools, 4f, -3f)) }
+    val STEEL_SHOVEL = item("steel_shovel", Tab.GEAR) { Item(properties().shovel(steelTools, 1.5f, -3f)) }
+    val STEEL_HOE = item("steel_hoe", Tab.GEAR) { Item(properties().hoe(steelTools, -2f, 0f)) }
+    val STEEL_SWORD = item("steel_sword", Tab.GEAR) { Item(properties().sword(steelTools, 3f, -2.4f)) }
+    val STEEL_HELMET = item("steel_helmet", Tab.GEAR) { Item(properties().humanoidArmor(steelArmor, ArmorType.HELMET)) }
+    val STEEL_CHESTPLATE = item("steel_chestplate", Tab.GEAR) { Item(properties().humanoidArmor(steelArmor, ArmorType.CHESTPLATE)) }
+    val STEEL_LEGGINGS = item("steel_leggings", Tab.GEAR) { Item(properties().humanoidArmor(steelArmor, ArmorType.LEGGINGS)) }
+    val STEEL_BOOTS = item("steel_boots", Tab.GEAR) { Item(properties().humanoidArmor(steelArmor, ArmorType.BOOTS)) }
 
     /** A helmet without armor points that is never enchanted or repaired. */
     val SENSOR_GLASSES = item("sensor_glasses", Tab.GEAR) {

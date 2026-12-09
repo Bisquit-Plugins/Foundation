@@ -43,12 +43,17 @@ import net.neoforged.neoforge.common.data.ItemTagsProvider
 import net.neoforged.neoforge.data.event.GatherDataEvent
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent
 import java.nio.file.Files
-import java.nio.file.Path
+import net.minecraft.server.packs.PackType
+import net.minecraft.server.packs.resources.ResourceManager
 import java.util.concurrent.CompletableFuture
 import java.util.stream.Stream
 
 /** Wires every module's entries and hooks into the vanilla data generators. Run with `tools/gradle.sh runData`. */
 object DataGen {
+    /** The hand-written client resources, for generators that build on or defer to hand-written files. */
+    lateinit var existing: ResourceManager
+        private set
+
     fun register(modBus: IEventBus) {
         modBus.addListener(::gather)
         modBus.addListener { event: GatherDataRegistryEntriesEvent ->
@@ -59,6 +64,7 @@ object DataGen {
     }
 
     private fun gather(event: GatherDataEvent.Client) {
+        existing = event.getResourceManager(PackType.CLIENT_RESOURCES)
         event.createBlockAndItemTags(::BlockTags) { output, lookup, _ -> ItemTags(output, lookup) }
         event.createProvider(::EntityTags)
         event.createProvider(::Models)
@@ -155,7 +161,6 @@ object DataGen {
      * showing the model `item/<id>`.
      */
     private class Models(output: PackOutput) : ModelProvider(output, Foundation.ID) {
-        private val handWritten = Path.of("src/main/resources/assets/${Foundation.ID}/items")
 
         override fun registerModels(blockModels: BlockModelGenerators, itemModels: ItemModelGenerators) {
             val described = mutableSetOf<Item>()
@@ -168,7 +173,7 @@ object DataGen {
             val blocks = BlockModelGenerators(blockModels.blockStateOutput, output, blockModels.modelOutput)
             Modules.all.forEach { it.models(blocks, ItemModelGenerators(output, itemModels.modelOutput)) }
             Modules.all.flatMap { module -> module.items.map { it.holder } + module.blocks.mapNotNull { it.item } }
-                .filter { it.get() !in described && !Files.exists(handWritten.resolve("${it.id.path}.json")) }
+                .filter { it.get() !in described && existing.getResource(Foundation.id("items/${it.id.path}.json")).isEmpty }
                 .forEach { itemModels.itemModelOutput.accept(it.get(), ItemModelUtils.plainModel(Foundation.id("item/${it.id.path}"))) }
         }
 
