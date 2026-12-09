@@ -35,7 +35,7 @@ object RecipeGameTests {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event)
         val pet = helper.getEntities(host.bisquit.foundation.creature.CreatureFeature.astroWolf.get(), net.minecraft.core.BlockPos(2, 2, 2), 2.0).single()
         helper.assertTrue(event.isCanceled && wolf.isRemoved, "The mask must replace the tamed wolf")
-        helper.assertTrue(pet.ownerUUID == player.uuid && pet.isTame && pet.isOrderedToSit && pet.health == 6f && pet.maxHealth == 30f,
+        helper.assertTrue(pet.ownerReference?.uuid == player.uuid && pet.isTame && pet.isOrderedToSit && pet.health == 6f && pet.maxHealth == 30f,
             "Conversion must preserve the owner, sitting state and health, with the legacy conversion maximum")
         helper.assertTrue(mask.count == 2, "The legacy conversion does not consume the mask")
         helper.assertTrue(pet.gear.canPlaceItem(1, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("wolf_thermal_suit")))),

@@ -58,7 +58,7 @@ object TourServer {
                 val orbit = StationOrbit.valueOf(arg(1).uppercase())
                 val server = player.level().server
                 val level = checkNotNull(server.getLevel(orbit.dimension))
-                val station = ServerStations.book(server).open(orbit, player.gameProfile)
+                val station = ServerStations.book(server).open(orbit, player.nameAndId())
                 StationPlatform.place(level, station.center, orbit)
                 player.teleportTo(level, station.center.x + .5, station.center.y + 30.0, station.center.z + .5, emptySet(), 0f, 0f, true)
             }

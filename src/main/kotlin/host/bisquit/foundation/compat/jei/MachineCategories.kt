@@ -1,5 +1,6 @@
 package host.bisquit.foundation.compat.jei
 
+import kotlin.jvm.optionals.getOrNull
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.crafting.CircuitFabricatingRecipe
 import host.bisquit.foundation.gsmachine.*
@@ -69,7 +70,7 @@ internal class MachineCategories(gui: IGuiHelper) {
             layout = { builder, holder ->
                 repeat(9) { index ->
                     val slot = builder.addInputSlot(index % 3 * 19 + 11, index / 3 * 19 + 21).setStandardSlotBackground()
-                    holder.value.inputs.getOrNull(index)?.let(slot::addIngredients)
+                    holder.value.inputs.getOrNull(index)?.getOrNull()?.let(slot::addIngredients)
                 }
                 builder.addOutputSlot(140, 40).setStandardSlotBackground().addItemStack(holder.value.result)
                 if (!holder.value.shaped) builder.setShapeless()
@@ -91,7 +92,7 @@ internal class MachineCategories(gui: IGuiHelper) {
             layout = { builder, holder ->
                 positions.forEachIndexed { index, (x, y) ->
                     val input = builder.addInputSlot(x, y).setBackground(slot, -2, -2)
-                    holder.value.inputs.getOrNull(index)?.let(input::addIngredients)
+                    holder.value.inputs.getOrNull(index)?.getOrNull()?.let(input::addIngredients)
                 }
                 builder.addOutputSlot(135, 70).setBackground(result, -9, -9).addItemStack(holder.value.result)
                 builder.setShapeless(85, 125)
