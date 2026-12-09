@@ -13,12 +13,13 @@ import host.bisquit.foundation.world.asteroids.AsteroidFieldGenerator
 import host.bisquit.foundation.world.asteroids.AsteroidTerrain
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+import net.minecraft.core.UUIDUtil
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import java.util.UUID
+import kotlin.jvm.optionals.getOrNull
 import kotlin.math.floor
 
 class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMachines.BASE.get(), pos, state) {
@@ -142,19 +143,19 @@ class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMach
         setChanged()
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        linkedMinerId?.let { tag.putUUID("LinkedMiner", it) }
-        tag.putBoolean("TargetsInitialized", targetsInitialized)
-        tag.putLongArray("TargetPoints", targetPoints.map(BlockPos::asLong))
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.storeNullable("LinkedMiner", UUIDUtil.CODEC, linkedMinerId)
+        output.putBoolean("TargetsInitialized", targetsInitialized)
+        output.store("TargetPoints", AstroMiner.POSITIONS, targetPoints.toList())
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        linkedMinerId = if (tag.hasUUID("LinkedMiner")) tag.getUUID("LinkedMiner") else null
-        targetsInitialized = tag.getBoolean("TargetsInitialized")
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        linkedMinerId = input.read("LinkedMiner", UUIDUtil.CODEC).getOrNull()
+        targetsInitialized = input.getBooleanOr("TargetsInitialized", false)
         targetPoints.clear()
-        targetPoints.addAll(tag.getLongArray("TargetPoints").map(BlockPos::of))
+        targetPoints.addAll(input.read("TargetPoints", AstroMiner.POSITIONS).orElse(emptyList()))
     }
 
 }

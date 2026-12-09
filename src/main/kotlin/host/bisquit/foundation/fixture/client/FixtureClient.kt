@@ -7,19 +7,23 @@ import host.bisquit.foundation.machine.client.MachineScreen
 import host.bisquit.foundation.machine.client.guiTexture
 import host.bisquit.foundation.utility.PainterBlockEntity
 import net.minecraft.client.Minecraft
-import net.minecraft.core.component.DataComponents
+import net.minecraft.client.color.block.BlockTintSource
+import net.minecraft.client.particle.ParticleProvider
+import net.minecraft.client.renderer.block.BlockAndTintGetter
+import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener
+import net.minecraft.util.ARGB
 import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent
+import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent
-import net.minecraft.client.particle.ParticleProvider
-import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.common.NeoForge
 
 object FixtureClient {
@@ -29,40 +33,47 @@ object FixtureClient {
     @Volatile
     private var paint = unpainted
 
-    private class GlassTint(val type: Int, val base: Int)
+    /** Vacuum glass takes the nearest painter's color for its kind (plain, clear or strong), else its own base color. */
+    private class GlassTint(private val type: Int, private val base: Int) : BlockTintSource {
+        override fun color(state: BlockState) = ARGB.opaque(paint[type].takeIf { it >= 0 } ?: base)
+    }
+
+    /** A fallen meteor glows hot orange and cools toward white as it loses heat. */
+    private object MeteorTint : BlockTintSource {
+        override fun color(state: BlockState) = tint(0)
+        override fun colorInWorld(state: BlockState, level: BlockAndTintGetter, pos: BlockPos) =
+            tint((level.getBlockEntity(pos) as? MeteorBlockEntity)?.heat ?: 0)
+
+        private fun tint(heat: Int): Int {
+            val cold = 200 - heat * 200 / MeteorBlockEntity.MAX_HEAT
+            return ARGB.color(255, (198 + cold).coerceAtMost(255), (108 + cold).coerceAtMost(255), (58 + cold).coerceAtMost(255))
+        }
+    }
 
     fun register(bus: IEventBus) {
         NeoForge.EVENT_BUS.addListener(::onTick)
-        bus.addListener { event: RegisterParticleProvidersEvent -> event.registerSpecial(FixtureParticles.GAS.get(), ParticleProvider { options,
-            level, x, y, z, dx, dy, dz -> GeyserGasParticle(level, x, y, z, dx, dy, dz, options) }) }
+        bus.addListener { event: RegisterParticleProvidersEvent ->
+            event.registerSpecial(FixtureParticles.GAS.get(), ParticleProvider<GeyserParticle> { options, level, x, y, z, dx, dy, dz, _ ->
+                GeyserGasParticle(level, x, y, z, dx, dy, dz, options)
+            })
+        }
         bus.addListener { event: RegisterMenuScreensEvent -> event.register(FixtureMachines.COMPRESSOR_MENU.get(), ::AdvancedCompressorScreen) }
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
-            event.registerBlockEntityRenderer(FixtureEntities.PANEL.get()) { PanelRenderer() }
+            event.registerBlockEntityRenderer(FixtureEntities.PANEL.get(), ::PanelRenderer)
             event.registerBlockEntityRenderer(FixtureEntities.CRYSTAL.get()) { CrystalRenderer() }
             event.registerBlockEntityRenderer(FixtureMachines.DISH.get()) { DishRenderer() }
         }
-        bus.addListener { event: RegisterColorHandlersEvent.Block ->
-            val glasses = BuiltInRegistries.BLOCK.filterIsInstance<VacuumGlassBlock>()
-            val tints = glasses.associateWith { block ->
-                val id = BuiltInRegistries.BLOCK.getKey(block).path
-                GlassTint(when { "strong" in id -> 2; "clear" in id -> 1; else -> 0 }, if (id.startsWith("tin_")) 0xFFFFFF else 0xFAFAF7)
+        bus.addListener { event: RegisterColorHandlersEvent.BlockTintSources ->
+            for (glass in BuiltInRegistries.BLOCK.filterIsInstance<VacuumGlassBlock>()) {
+                val id = BuiltInRegistries.BLOCK.getKey(glass).path
+                val type = when { "strong" in id -> 2; "clear" in id -> 1; else -> 0 }
+                event.register(listOf(GlassTint(type, if (id.startsWith("tin_")) 0xFFFFFF else 0xFAFAF7)), glass)
             }
-            event.register({ state, _, _, _ ->
-                val tint = tints[state.block]
-                val color = tint?.let { paint[it.type] } ?: -1
-                if (color >= 0) color else tint?.base ?: 0xFAFAF7
-            }, *glasses.toTypedArray())
-            event.register({ _, level, pos, _ ->
-                val heat = if (level != null && pos != null) (level.getBlockEntity(pos) as? MeteorBlockEntity)?.heat ?: 0 else 0
-                val cold = 200 - heat * 200 / MeteorBlockEntity.MAX_HEAT
-                (255 shl 24) or ((198 + cold).coerceAtMost(255) shl 16) or ((108 + cold).coerceAtMost(255) shl 8) or (58 + cold).coerceAtMost(255)
-            }, BuiltInRegistries.BLOCK.getValue(Foundation.id("fallen_meteor")))
+            event.register(listOf(MeteorTint), BuiltInRegistries.BLOCK.getValue(Foundation.id("fallen_meteor")))
         }
-        bus.addListener { event: RegisterColorHandlersEvent.Item ->
-            event.register({ stack, _ -> stack.get(DataComponents.DYED_COLOR)?.rgb() ?: 0xFFFFFF },
-                *BuiltInRegistries.BLOCK.filterIsInstance<VacuumGlassBlock>().toTypedArray())
+        bus.addListener { event: AddClientReloadListenersEvent ->
+            event.addListener(Foundation.id("dish_meshes"), ResourceManagerReloadListener { DishMeshes.clear() })
         }
-        bus.addListener { event: RegisterClientReloadListenersEvent -> event.registerReloadListener(ResourceManagerReloadListener { DishMeshes.clear() }) }
     }
 
     private fun onTick(event: ClientTickEvent.Post) {

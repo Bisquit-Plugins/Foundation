@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.TorchBlock
 import net.minecraft.world.level.block.WallTorchBlock
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.redstone.Orientation
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.level.BlockEvent
 
@@ -29,9 +30,10 @@ object FixtureTorches {
         val state = level.getBlockState(pos)
         if (!OxygenTorches.isTorch(state)) return
         val roomLit = state.`is`(Blocks.TORCH) || state.`is`(Blocks.WALL_TORCH) || BuiltInRegistries.BLOCK.getKey(state.block).path.endsWith("_lit")
-        val lit = breathable?.invoke(level, pos.center) ?: (Breathability.isBreathable(level, pos.center) || roomLit)
+        val center = Vec3.atCenterOf(pos)
+        val lit = breathable?.invoke(level, center) ?: (Breathability.isBreathable(level, center) || roomLit)
         val wall = state.block is WallTorchBlock
-        val atmospheric = Breathability.atmosphereBreathable(level, pos.center)
+        val atmospheric = Breathability.atmosphereBreathable(level, center)
         val target = if (lit && atmospheric) { if (wall) Blocks.WALL_TORCH else Blocks.TORCH }
         else BuiltInRegistries.BLOCK.getValue(Foundation.id("unlit_${if (wall) "wall_" else ""}torch${if (lit) "_lit" else ""}"))
         val next = target.withPropertiesOf(state)
@@ -49,7 +51,7 @@ class OxygenTorchBlock(private val lit: Boolean, properties: Properties) : Torch
         moving: Boolean) { if (!level.isClientSide) level.scheduleTick(pos, this, 1) }
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) = FixtureTorches.update(level, pos)
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) = FixtureTorches.update(level, pos)
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos, moving: Boolean) {
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?, moving: Boolean) {
         if (!level.isClientSide) level.scheduleTick(pos, this, 1)
     }
 }
@@ -67,7 +69,7 @@ class OxygenWallTorchBlock(private val lit: Boolean, properties: Properties) : W
         moving: Boolean) { if (!level.isClientSide) level.scheduleTick(pos, this, 1) }
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) = FixtureTorches.update(level, pos)
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) = FixtureTorches.update(level, pos)
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos, moving: Boolean) {
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?, moving: Boolean) {
         if (!level.isClientSide) level.scheduleTick(pos, this, 1)
     }
 }

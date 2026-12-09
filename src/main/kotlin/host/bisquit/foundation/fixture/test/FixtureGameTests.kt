@@ -3,7 +3,7 @@ package host.bisquit.foundation.fixture.test
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.core.block.FacingBlock
-import host.bisquit.foundation.core.test.CoreGameTests
+import host.bisquit.foundation.core.test.GameTest
 import host.bisquit.foundation.energy.wire.WireGrid
 import host.bisquit.foundation.fixture.*
 import host.bisquit.foundation.fluid.SpaceFluids
@@ -12,27 +12,31 @@ import host.bisquit.foundation.fluid.tank.FluidTankBlockEntity
 import host.bisquit.foundation.machine.compressor.ElectricCompressorBlockEntity
 import host.bisquit.foundation.machine.furnace.ElectricFurnaceBlockEntity
 import host.bisquit.foundation.machine.generator.CoalGeneratorBlockEntity
+import host.bisquit.foundation.machine.simulate
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.mob.EvolvedCreeper
+import host.bisquit.foundation.mob.test.loadTag
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
+import net.minecraft.world.entity.InsideBlockEffectApplier
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Explosion
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.LightLayer
+import net.minecraft.world.level.ServerExplosion
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.item.ItemResource
 
 object FixtureGameTests {
     @GameTest
@@ -73,7 +77,7 @@ object FixtureGameTests {
         val sinks = listOf("sealable_aluminum_wire", "sealable_heavy_aluminum_wire", "heavy_aluminum_wire_walkway").mapIndexed { index, id ->
             val start = BlockPos(2, 2, 2 + index * 3)
             helper.setBlock(start, block("coal_generator").defaultBlockState().setValue(FacingBlock.FACING, Direction.NORTH))
-            val generator = helper.getBlockEntity<CoalGeneratorBlockEntity>(start)
+            val generator = helper.getBlockEntity(start, CoalGeneratorBlockEntity::class.java)
             generator.heat = CoalGeneratorBlockEntity.MAX_HEAT
             generator.inventory[0] = ItemStack(Items.COAL, 4)
             helper.setBlock(start.east(), block(id))
@@ -82,7 +86,7 @@ object FixtureGameTests {
             val grid = WireGrid.of(helper.level)
             helper.assertTrue(grid.networkAt(helper.absolutePos(start.east())) === grid.networkAt(helper.absolutePos(start.east(2))),
                 "$id must belong to the ordinary wire network")
-            helper.getBlockEntity<ElectricFurnaceBlockEntity>(start.east(3))
+            helper.getBlockEntity(start.east(3), ElectricFurnaceBlockEntity::class.java)
         }
         helper.succeedWhen { helper.assertTrue(sinks.all { it.energy.stored > 0 }, "Each fixture wire must power its consumer") }
     }
@@ -95,10 +99,10 @@ object FixtureGameTests {
         helper.setBlock(start.east(), block("pull_fluid_pipe"))
         helper.setBlock(start.east(2), block("fluid_pipe_walkway"))
         helper.setBlock(start.east(3), block("fluid_tank"))
-        val source = helper.getBlockEntity<FluidTankBlockEntity>(start)
-        val target = helper.getBlockEntity<FluidTankBlockEntity>(start.east(3))
-        source.fill(FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE)
-        val pipe = helper.getBlockEntity<FluidPipeBlockEntity>(start.east(2))
+        val source = helper.getBlockEntity(start, FluidTankBlockEntity::class.java)
+        val target = helper.getBlockEntity(start.east(3), FluidTankBlockEntity::class.java)
+        transact { source.insert(FluidResource.of(Fluids.WATER), 1000, it) }
+        val pipe = helper.getBlockEntity(start.east(2), FluidPipeBlockEntity::class.java)
         helper.assertTrue(pipe.network.pipes.size == 2, "Walkway and ordinary pipe must share a network")
         helper.succeedWhen { helper.assertTrue(target.contents.amount > 0 && source.contents.amount < 1000,
             "Water must pass from the source tank through the walkway to the destination") }
@@ -112,13 +116,13 @@ object FixtureGameTests {
         val meteor = block("fallen_meteor") as FallenMeteorBlock
         val top = bottom.above(5)
         helper.setBlock(top, meteor)
-        helper.getBlockEntity<MeteorBlockEntity>(top).setHeat(4000)
+        helper.getBlockEntity(top, MeteorBlockEntity::class.java).setHeat(4000)
         helper.succeedWhen {
             helper.assertTrue(helper.getBlockState(bottom).`is`(meteor) && helper.getBlockState(top).isAir, "An unsupported meteor must fall to the floor")
-            val landed = helper.getBlockEntity<MeteorBlockEntity>(bottom)
+            val landed = helper.getBlockEntity(bottom, MeteorBlockEntity::class.java)
             helper.assertTrue(landed.heat > 0 && landed.heat <= 4000, "Falling must preserve the cooling meteor's heat")
-            val cow = helper.spawn(EntityType.COW, bottom)
-            helper.getBlockState(bottom).entityInside(helper.level, helper.absolutePos(bottom), cow)
+            val cow = helper.spawn(EntityTypes.COW, bottom)
+            helper.getBlockState(bottom).entityInside(helper.level, helper.absolutePos(bottom), cow, InsideBlockEffectApplier.NOOP, true)
             helper.assertTrue(cow.isOnFire, "Touching a hot meteor must burn a living entity")
         }
     }
@@ -129,18 +133,18 @@ object FixtureGameTests {
         val pos = BlockPos(4, 3, 4)
         val block = block("square_lighting_panel") as LightingPanelBlock
         helper.setBlock(pos, block)
-        val entity = helper.getBlockEntity<LightingPanelEntity>(pos)
+        val entity = helper.getBlockEntity(pos, LightingPanelEntity::class.java)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         player.setData(FixtureFeature.panelBases, mapOf("square_lighting_panel" to Blocks.OAK_PLANKS.defaultBlockState()))
         block.setPlacedBy(helper.level, helper.absolutePos(pos), helper.getBlockState(pos), player, ItemStack(block))
         val absolute = helper.absolutePos(pos)
         helper.assertTrue(entity.base.`is`(Blocks.OAK_PLANKS), "Placement must use the player's remembered panel base")
-        helper.getBlockState(pos).useItemOn(ItemStack(Items.STONE), helper.level, player, InteractionHand.MAIN_HAND, BlockHitResult(absolute.center,
+        helper.getBlockState(pos).useItemOn(ItemStack(Items.STONE), helper.level, player, InteractionHand.MAIN_HAND, BlockHitResult(Vec3.atCenterOf(absolute),
             Direction.UP, absolute, false))
         helper.assertTrue(entity.base.`is`(Blocks.OAK_PLANKS), "Using a block on an existing panel must not repaint its base")
         val saved = entity.saveWithoutMetadata(helper.level.registryAccess())
         val restored = LightingPanelEntity(absolute, helper.getBlockState(pos))
-        restored.loadWithComponents(saved, helper.level.registryAccess())
+        restored.loadTag(saved, helper.level.registryAccess())
         helper.assertTrue(restored.base == entity.base, "A copied base must survive saving")
         helper.assertTrue(helper.getBlockState(pos).getLightEmission(helper.level, absolute) == 11, "Square panels must emit the original light level")
         helper.setBlock(pos.east(), Blocks.REDSTONE_BLOCK)
@@ -153,26 +157,27 @@ object FixtureGameTests {
     fun advancedCompressorRejectsAMismatchedOutputAndRespectsItemSides(helper: GameTestHelper) {
         val pos = BlockPos(4, 3, 4)
         helper.setBlock(pos, block("advanced_compressor"))
-        val machine = helper.getBlockEntity<AdvancedCompressor>(pos)
+        val machine = helper.getBlockEntity(pos, AdvancedCompressor::class.java)
         machine.energy.stored = machine.energy.capacity
         machine.inventory[1] = ItemStack(Items.DIAMOND)
         machine.inventory[3] = ItemStack(Items.IRON_INGOT, 4)
         machine.inventory[7] = ItemStack(Items.IRON_INGOT, 4)
         machine.serverTick()
         helper.assertTrue(machine.progress == 0 && machine.inventory[3].count == 4, "A wrong item in either output must stop the entire compressor")
-        val down = machine.sidedItems(Direction.DOWN)
-        val up = machine.sidedItems(Direction.UP)
-        helper.assertTrue(!down.insertItem(0, ItemStack(Items.IRON_INGOT), false).isEmpty, "The bottom must not accept inputs")
-        helper.assertTrue(up.extractItem(1, 1, false).isEmpty, "Input sides must not extract the crafting grid")
-        helper.assertTrue(down.extractItem(0, 1, false).`is`(Items.DIAMOND), "The bottom must expose output extraction")
+        val down = requireNotNull(machine.itemsFor(Direction.DOWN))
+        val up = requireNotNull(machine.itemsFor(Direction.UP))
+        helper.assertTrue(simulate { down.insert(0, ItemResource.of(Items.IRON_INGOT), 1, it) } == 0, "The bottom must not accept inputs")
+        helper.assertTrue(transact { up.extract(1, up.getResource(1), 1, it) } == 0, "Input sides must not extract the crafting grid")
+        helper.assertTrue(transact { down.extract(0, ItemResource.of(Items.DIAMOND), 1, it) } == 1, "The bottom must expose output extraction")
         machine.inventory[3] = ItemStack(Items.COPPER_INGOT, 4)
         machine.inventory[7] = ItemStack.EMPTY
-        helper.assertFalse(up.isItemValid(1, ItemStack(Items.COPPER_INGOT)), "Repeated shapeless ingredients must spread into empty slots first")
-        helper.assertTrue(up.isItemValid(2, ItemStack(Items.COPPER_INGOT)), "The second copper ingredient must fit an empty cell")
+        val copper = ItemResource.of(Items.COPPER_INGOT)
+        helper.assertFalse(up.isValid(1, copper), "Repeated shapeless ingredients must spread into empty slots first")
+        helper.assertTrue(up.isValid(2, copper), "The second copper ingredient must fit an empty cell")
         machine.inventory[3] = ItemStack.EMPTY
-        val bronze = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("compressed_bronze")))
-        helper.assertFalse(up.isItemValid(1, bronze), "Shaped ingredients must not enter the wrong cell")
-        helper.assertTrue(up.isItemValid(3, bronze), "The bronze column of heavy plating must accept compressed bronze")
+        val bronze = ItemResource.of(BuiltInRegistries.ITEM.getValue(Foundation.id("compressed_bronze")))
+        helper.assertFalse(up.isValid(1, bronze), "Shaped ingredients must not enter the wrong cell")
+        helper.assertTrue(up.isValid(3, bronze), "The bronze column of heavy plating must accept compressed bronze")
         helper.succeed()
     }
 
@@ -183,8 +188,8 @@ object FixtureGameTests {
         val b = BlockPos(8, 3, 4)
         helper.setBlock(a, block("advanced_compressor"))
         helper.setBlock(b, block("electric_compressor"))
-        val advanced = helper.getBlockEntity<AdvancedCompressor>(a)
-        val electric = helper.getBlockEntity<ElectricCompressorBlockEntity>(b)
+        val advanced = helper.getBlockEntity(a, AdvancedCompressor::class.java)
+        val electric = helper.getBlockEntity(b, ElectricCompressorBlockEntity::class.java)
         for (machine in listOf(advanced, electric)) {
             val energy = requireNotNull(machine.energy)
             energy.stored = energy.capacity
@@ -220,11 +225,11 @@ object FixtureGameTests {
         helper.setBlock(pos.below(), Blocks.WATER)
         val geyser = block("europa_geyser") as GeyserBlock
         helper.setBlock(pos, geyser)
-        val cow = helper.spawn(EntityType.COW, pos.above())
+        val cow = helper.spawn(EntityTypes.COW, pos.above())
         helper.assertTrue(geyser.active(helper.level, helper.absolutePos(pos)), "Water below and air above must enable the eruption")
         var height = 0.0
         helper.startSequence().thenExecute {
-            cow.moveTo(helper.absolutePos(pos.above()).bottomCenter)
+            cow.snapTo(Vec3.atBottomCenterOf(helper.absolutePos(pos.above())))
             cow.deltaMovement = Vec3.ZERO
             height = cow.y
             geyser.stepOn(helper.level, helper.absolutePos(pos), helper.getBlockState(pos), cow)
@@ -243,14 +248,15 @@ object FixtureGameTests {
         val absolute = helper.absolutePos(pos)
         val state = helper.getBlockState(pos)
         state.attack(helper.level, absolute, player)
-        state.useWithoutItem(helper.level, player, BlockHitResult(absolute.center, Direction.UP, absolute, false))
+        state.useWithoutItem(helper.level, player, BlockHitResult(Vec3.atCenterOf(absolute), Direction.UP, absolute, false))
         helper.assertTrue(helper.getBlockState(pos) == state, "Hits and use must leave the egg in place")
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(Items.IRON_PICKAXE))
         helper.assertTrue(!egg.canHarvestBlock(state, helper.level, absolute, player), "A normal pickaxe cannot harvest the egg")
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("sticky_desh_pickaxe"))))
         helper.assertTrue(egg.canHarvestBlock(state, helper.level, absolute, player) && state.getDestroyProgress(player, helper.level, absolute) == 0.2f,
             "The sticky desh pickaxe must harvest at the old speed")
-        val explosion = Explosion(helper.level, null, absolute.x + 0.5, absolute.y.toDouble(), absolute.z + 0.5, 1f, false, Explosion.BlockInteraction.DESTROY)
+        val explosion = ServerExplosion(helper.level, null, null, null, Vec3(absolute.x + 0.5, absolute.y.toDouble(), absolute.z + 0.5), 1f, false,
+            Explosion.BlockInteraction.DESTROY)
         egg.onBlockExploded(state, helper.level, absolute, explosion)
         val hatchlings = helper.level.getEntitiesOfClass(EvolvedCreeper::class.java, AABB(absolute).inflate(1.0).expandTowards(0.0, 4.0, 0.0))
         helper.assertTrue(helper.getBlockState(pos).isAir && hatchlings.any { it.isBaby }, "Explosion must replace the egg with a baby evolved creeper")
@@ -271,7 +277,7 @@ object FixtureGameTests {
             helper.assertTrue(helper.getBlockState(pos).`is`(grating) && helper.getBlockState(pos).fluidState.type.isSame(fluid),
                 "The mesh and contained fluid must coexist")
         }
-        val item = helper.spawnItem(Items.IRON_INGOT, water.above().center)
+        val item = helper.spawnItem(Items.IRON_INGOT, Vec3.atCenterOf(water.above()))
         helper.assertTrue(!helper.getBlockState(water).getCollisionShape(helper.level, helper.absolutePos(water), CollisionContext.of(item)).isEmpty,
             "Dropped items must collide with the grating's top surface")
         helper.succeedWhen {

@@ -2,7 +2,8 @@ package host.bisquit.foundation.miner.test
 
 import com.mojang.authlib.GameProfile
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.core.test.CoreGameTests
+import host.bisquit.foundation.core.test.GameTest
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.miner.AstroMiner
 import host.bisquit.foundation.miner.MinerBase
 import host.bisquit.foundation.miner.MinerBaseSingleBlock
@@ -14,26 +15,31 @@ import host.bisquit.foundation.miner.MinerState
 import host.bisquit.foundation.miner.MinerTickets
 import host.bisquit.foundation.miner.OwnedMiner
 import host.bisquit.foundation.miner.cube
+import host.bisquit.foundation.mob.test.loadTag
+import host.bisquit.foundation.mob.test.savedTag
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.NbtUtils
+import net.minecraft.nbt.NbtOps
+import net.minecraft.util.ProblemReporter
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.UseOnContext
-import net.minecraft.world.level.ForcedChunksSavedData
 import net.minecraft.world.level.GameType
+import net.minecraft.world.level.TicketStorage
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.storage.TagValueInput
+import net.minecraft.world.level.storage.TagValueOutput
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.util.FakePlayerFactory
+import net.neoforged.neoforge.common.world.chunk.ForcedChunkManager
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
+import net.neoforged.neoforge.transfer.item.ItemResource
 import java.util.UUID
 
 object MinerGameTests {
@@ -47,7 +53,7 @@ object MinerGameTests {
         helper.startSequence().thenWaitUntil {
             helper.assertTrue(helper.level.getBlockEntity(helper.absolutePos(MAIN)) is MinerBase, "eight singles should form the base")
         }.thenExecute {
-            val base = helper.getBlockEntity<MinerBase>(MAIN)
+            val base = helper.getBlockEntity(MAIN, MinerBase::class.java)
             helper.assertTrue(base.complete, "the master should own all seven parts")
             base.inventory[1] = ItemStack(Items.IRON_ORE, 3)
             helper.destroyBlock(MAIN.offset(1, 1, 1))
@@ -63,13 +69,13 @@ object MinerGameTests {
         val base = helper.base()
         val main = base.blockPos
         val side = main.offset(1, 0, 1)
-        helper.assertTrue(helper.level.getCapability(Capabilities.EnergyStorage.BLOCK, side, Direction.SOUTH) != null, "parts should accept power on the back")
-        helper.assertTrue(helper.level.getCapability(Capabilities.EnergyStorage.BLOCK, main, Direction.NORTH) == null, "the front is not a power input")
-        helper.assertTrue(helper.level.getCapability(Capabilities.ItemHandler.BLOCK, side, Direction.NORTH) == null,
+        helper.assertTrue(helper.level.getCapability(Capabilities.Energy.BLOCK, side, Direction.SOUTH) != null, "parts should accept power on the back")
+        helper.assertTrue(helper.level.getCapability(Capabilities.Energy.BLOCK, main, Direction.NORTH) == null, "the front is not a power input")
+        helper.assertTrue(helper.level.getCapability(Capabilities.Item.BLOCK, side, Direction.NORTH) == null,
             "the docking face should be closed to cargo pipes")
-        val output = helper.level.getCapability(Capabilities.ItemHandler.BLOCK, side, Direction.UP)
+        val output = helper.level.getCapability(Capabilities.Item.BLOCK, side, Direction.UP)
         helper.assertTrue(output != null, "a part should expose the shared cargo output")
-        helper.assertTrue(output?.insertItem(1, ItemStack(Items.STONE), false)?.count == 1, "automation must not insert cargo")
+        helper.assertTrue(output != null && transact { output.insert(1, ItemResource.of(Items.STONE), 1, it) } == 0, "automation must not insert cargo")
         helper.level.destroyBlock(main, true)
         helper.assertTrue(cube(MAIN).all { helper.getBlockState(it).isAir }, "breaking the master must remove its parts")
         helper.assertItemEntityCountIs(block("miner_base").asItem(), MAIN, 3.0, 8)
@@ -125,7 +131,7 @@ object MinerGameTests {
         val player = helper.player()
         val miner = AstroMiner.docked(base, player)
         val owners = player.getData(MinerOwners.DATA)
-        owners.miners[miner.uuid] = OwnedMiner(helper.level.dimension().identifier(), miner.chunkPosition().toLong(), false)
+        owners.miners[miner.uuid] = OwnedMiner(helper.level.dimension().identifier(), miner.chunkPosition().pack(), false)
         miner.serverTick(null)
         miner.discard()
         MinerOwners.login(PlayerEvent.PlayerLoggedInEvent(player))
@@ -210,7 +216,7 @@ object MinerGameTests {
         var returned = false
         helper.onEachTick {
             returned = returned || miner.aiState == MinerState.RETURNING || miner.aiState == MinerState.DOCKING
-            for (slot in 1..72) received += base.inventory.automation.extractItem(slot, 64, false).count
+            for (slot in 1..72) received += base.pull(slot)
         }
         helper.succeedWhen {
             helper.assertTrue(returned, "a full miner must enter the return path")
@@ -228,7 +234,7 @@ object MinerGameTests {
         for (slot in 1..72) base.inventory[slot] = ItemStack(Items.COBBLESTONE, 64)
         helper.runAfterDelay(20) {
             helper.assertTrue(miner.inventory.rules.indices.all { miner.inventory[it].count == 64 }, "a full dock must not take cargo")
-            base.inventory.automation.extractItem(1, 64, false)
+            base.pull(1)
         }
         helper.succeedWhen {
             helper.assertTrue(base.inventory[1].`is`(Items.STONE), "emptying a dock slot must resume unloading")
@@ -295,14 +301,12 @@ object MinerGameTests {
         miner.givenFailMessage = 64
         val baseTag = base.saveWithFullMetadata(helper.level.registryAccess())
         val loadedBase = MinerBase(base.blockPos, base.blockState)
-        loadedBase.loadWithComponents(baseTag, helper.level.registryAccess())
+        loadedBase.loadTag(baseTag, helper.level.registryAccess())
         helper.assertTrue(loadedBase.linkedMinerId == miner.uuid && loadedBase.inventory[5].count == 17, "the base link and inventory must persist")
         helper.assertTrue(loadedBase.energy.stored == base.energy.stored && loadedBase.targetPoints == base.targetPoints,
             "base power and target queue must persist")
-        val tag = CompoundTag()
-        miner.save(tag)
         val loaded = AstroMiner(MinerFeature.MINER.get(), helper.level)
-        loaded.load(tag)
+        loaded.loadTag(miner.savedTag())
         helper.assertTrue(loaded.inventory[226].count == 63 && loaded.energyLevel == miner.energyLevel, "the last cargo slot and power must persist")
         helper.assertTrue(loaded.ownerId == miner.ownerId && loaded.posBase == miner.posBase && loaded.aiState == MinerState.MINING,
             "ownership, base, and AI state must persist")
@@ -312,9 +316,10 @@ object MinerGameTests {
             loaded.spawnedInCreative == miner.spawnedInCreative,
             "the remaining old saved fields must persist")
         val owners = MinerOwnerData()
-        repeat(MinerOwners.LIMIT) { owners.miners[UUID.randomUUID()] = OwnedMiner(helper.level.dimension().identifier(), miner.chunkPosition().toLong(), false) }
+        repeat(MinerOwners.LIMIT) { owners.miners[UUID.randomUUID()] = OwnedMiner(helper.level.dimension().identifier(), miner.chunkPosition().pack(), false) }
         val restored = MinerOwnerData()
-        restored.deserializeNBT(helper.level.registryAccess(), owners.serializeNBT(helper.level.registryAccess()))
+        val saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, helper.level.registryAccess()).also(owners::serialize).buildResult()
+        restored.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, helper.level.registryAccess(), saved))
         helper.assertTrue(restored.count == MinerOwners.LIMIT, "the six-miner player limit must survive serialization")
         miner.discard()
         helper.succeed()
@@ -327,21 +332,12 @@ object MinerGameTests {
         helper.pointNorth(miner)
         MinerTickets.update(miner, true)
         val tickets = MinerTickets.chunks(helper.level, miner.uuid)
-        helper.assertTrue(tickets.size == 2 && miner.chunkPosition().toLong() in tickets, "an active miner must hold current and next chunks")
-        val stored = helper.level.dataStorage.get(ForcedChunksSavedData.factory(), "chunks")
-        val saved = requireNotNull(stored).save(CompoundTag(), helper.level.registryAccess())
-        val restored = ForcedChunksSavedData.load(saved, helper.level.registryAccess())
-        val roundTrip = restored.save(CompoundTag(), helper.level.registryAccess())
-        val restoredTickets = buildSet {
-            for (controller in roundTrip.getList("ModForced", 10)) {
-                val entry = controller as? CompoundTag ?: continue
-                if (entry.getString("Controller") != MinerTickets.controller.id().toString()) continue
-                for (chunkEntry in entry.getList("ModForced", 10)) {
-                    val chunk = chunkEntry as? CompoundTag ?: continue
-                    if (chunk.getList("TickingEntities", 11).any { NbtUtils.loadUUID(it) == miner.uuid }) add(chunk.getLong("Chunk"))
-                }
-            }
-        }
+        helper.assertTrue(tickets.size == 2 && miner.chunkPosition().pack() in tickets, "an active miner must hold current and next chunks")
+        val stored = requireNotNull(helper.level.dataStorage.get(TicketStorage.TYPE))
+        val saved = TicketStorage.CODEC.encodeStart(NbtOps.INSTANCE, stored).orThrow
+        val roundTrip = TicketStorage.CODEC.encodeStart(NbtOps.INSTANCE, TicketStorage.CODEC.parse(NbtOps.INSTANCE, saved).orThrow).orThrow
+        val owned = ForcedChunkManager.OwnedChunks.CODEC.listOf().fieldOf("neo_ticket_data").codec().parse(NbtOps.INSTANCE, roundTrip).orThrow
+        val restoredTickets = owned.firstOrNull { it.controller() == MinerTickets.controller.id() }?.entityChunks()?.get(miner.uuid)?.normal().orEmpty()
         helper.assertTrue(restoredTickets == tickets,
             "NeoForge must save the controller's tickets for world reload")
         miner.recall()
@@ -376,11 +372,14 @@ object MinerGameTests {
         helper.succeed()
     }
 
+    /** Takes up to a stack from a dock cargo slot through the automation rules, as a pipe would. */
+    private fun MinerBase.pull(slot: Int) = inventory.automation.let { items -> transact { items.extract(slot, items.getResource(slot), 64, it) } }
+
     private fun GameTestHelper.base(powered: Boolean = true): MinerBase {
         val single = block("miner_base") as MinerBaseSingleBlock
         cube(MAIN).forEach { setBlock(it, single) }
         single.defaultBlockState().tick(level, absolutePos(MAIN), level.random)
-        return getBlockEntity<MinerBase>(MAIN).apply {
+        return getBlockEntity(MAIN, MinerBase::class.java).apply {
             repeat(15) { serverTick() }
             if (powered) energy.stored = energy.capacity
             targetsInitialized = true
