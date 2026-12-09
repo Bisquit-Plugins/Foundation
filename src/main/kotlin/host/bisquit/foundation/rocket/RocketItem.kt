@@ -1,18 +1,18 @@
 package host.bisquit.foundation.rocket
 
-import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.world.physics.gravityScale
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.Level
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
+import java.util.function.Consumer
 
 /**
  * A rocket of [tier]. A crewed rocket carries its pilot and nothing else; a [cargoOnly] rocket carries 54 stacks
@@ -45,9 +45,8 @@ class RocketItem(val tier: RocketTier, val prefueled: Boolean = false, val cargo
             return InteractionResult.FAIL
         }
         val rocket = create(level, context.itemInHand) ?: return InteractionResult.FAIL
-        if (prefueled) rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), tier.fuelCapacity),
-            IFluidHandler.FluidAction.EXECUTE)
-        rocket.moveTo(center.x + 0.5, center.y + PadKind.TOP, center.z + 0.5, context.horizontalDirection.opposite.toYRot(), 0f)
+        if (prefueled) rocket.fuelTank.fluidAmount = tier.fuelCapacity
+        rocket.snapTo(center.x + 0.5, center.y + PadKind.TOP, center.z + 0.5, context.horizontalDirection.opposite.toYRot(), 0f)
         level.addFreshEntity(rocket)
         context.itemInHand.consume(1, context.player)
         return InteractionResult.SUCCESS
@@ -55,20 +54,21 @@ class RocketItem(val tier: RocketTier, val prefueled: Boolean = false, val cargo
 
     override fun isFoil(stack: ItemStack) = prefueled || super.isFoil(stack)
 
-    override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
-        if (cargoSlots > 0) tooltip += Component.translatable("tooltip.foundation.rocket.storage_$cargoSlots").withStyle(ChatFormatting.GRAY)
-        if (prefueled) tooltip += Component.translatable("gui.foundation.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC)
-        if (cargoOnly) tooltip += Component.translatable("tooltip.foundation.rocket.cargo_only").withStyle(ChatFormatting.GOLD)
-        if (cargoOnly) tooltip += Component.translatableWithFallback("gui.requires_controller.desc",
-            "Requires Launch Controller").withStyle(ChatFormatting.AQUA)
-        if (tier == RocketTier.TIER_5 || tier == RocketTier.TIER_6) tooltip += Component.translatableWithFallback("gui.message.need_advanced_lp.desc",
-            "Can only be placed on Advanced Landing Pad.").withStyle(ChatFormatting.YELLOW)
+    override fun appendHoverText(stack: ItemStack, context: TooltipContext, display: TooltipDisplay, tooltip: Consumer<Component>,
+        flag: TooltipFlag) {
+        fun add(line: Component) = tooltip.accept(line)
+        if (cargoSlots > 0) add(Component.translatable("tooltip.foundation.rocket.storage_$cargoSlots").withStyle(ChatFormatting.GRAY))
+        if (prefueled) add(Component.translatable("gui.foundation.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC))
+        if (cargoOnly) add(Component.translatable("tooltip.foundation.rocket.cargo_only").withStyle(ChatFormatting.GOLD))
+        if (cargoOnly) add(Component.translatableWithFallback("gui.requires_controller.desc", "Requires Launch Controller").withStyle(ChatFormatting.AQUA))
+        if (tier == RocketTier.TIER_5 || tier == RocketTier.TIER_6) add(Component.translatableWithFallback("gui.message.need_advanced_lp.desc",
+            "Can only be placed on Advanced Landing Pad.").withStyle(ChatFormatting.YELLOW))
         stack.get(RocketFeature.fuel.get())?.let {
-            tooltip += Component.translatable("gui.foundation.fuel").append(": $it / ${tier.fuelCapacity}").withStyle(ChatFormatting.GRAY)
+            add(Component.translatable("gui.foundation.fuel").append(": $it / ${tier.fuelCapacity}").withStyle(ChatFormatting.GRAY))
         }
         stack.get(RocketFeature.engine.get())?.let {
-            tooltip += Component.translatable("gui.foundation.engine_type").withStyle(ChatFormatting.YELLOW)
-                .append(Component.literal(" " + it.serializedName).withStyle(ChatFormatting.WHITE))
+            add(Component.translatable("gui.foundation.engine_type").withStyle(ChatFormatting.YELLOW)
+                .append(Component.literal(" " + it.serializedName).withStyle(ChatFormatting.WHITE)))
         }
     }
 
@@ -76,7 +76,7 @@ class RocketItem(val tier: RocketTier, val prefueled: Boolean = false, val cargo
         /** A rocket entity recreated from [stack] with its fuel, cargo and engine, not yet positioned or spawned. */
         fun create(level: Level, stack: ItemStack): RocketEntity? {
             if (stack.item !is RocketItem) return null
-            return RocketFeature.rocket.get().create(level)?.apply { load(stack) }
+            return RocketFeature.rocket.get().create(level, EntitySpawnReason.SPAWN_ITEM_USE)?.apply { load(stack) }
         }
     }
 }

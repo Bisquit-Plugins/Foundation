@@ -7,6 +7,7 @@ import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.gsmachine.installedModules
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.suit.client.SuitClient
 import net.minecraft.core.BlockPos
 import net.minecraft.network.RegistryFriendlyByteBuf
@@ -20,11 +21,11 @@ import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.InteractionResultHolder
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
@@ -32,10 +33,11 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.HitResult
 import net.neoforged.fml.loading.FMLEnvironment
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
+import net.neoforged.neoforge.transfer.access.ItemAccess
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import java.util.function.Consumer
 import kotlin.math.roundToInt
 
 open class PoweredToolItem(private val joules: Int, private val description: String) : Item(Properties().stacksTo(1)), PoweredGear {
@@ -43,9 +45,9 @@ open class PoweredToolItem(private val joules: Int, private val description: Str
     override fun isBarVisible(stack: ItemStack) = energy(stack) < capacity(stack)
     override fun getBarWidth(stack: ItemStack) = (13f * energy(stack) / capacity(stack)).roundToInt().coerceIn(0, 13)
     override fun getBarColor(stack: ItemStack) = 0x2ed8db
-    override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
-        tooltip += suitText(description)
-        tooltip += Component.literal("${formatEnergy(energy(stack))}/${formatEnergy(capacity(stack))}")
+    override fun appendHoverText(stack: ItemStack, context: TooltipContext, display: TooltipDisplay, tooltip: Consumer<Component>, flag: TooltipFlag) {
+        tooltip.accept(suitText(description))
+        tooltip.accept(Component.literal("${formatEnergy(energy(stack))}/${formatEnergy(capacity(stack))}"))
     }
 }
 
@@ -60,19 +62,21 @@ class GeologicalScannerItem : PoweredToolItem(60000, "geological_scanner.desc") 
         }
         if (!level.isClientSide) {
             if (player.isShiftKeyDown) {
-                update(stack) { it.putBoolean("scanner_fluid_mode", !it.getBoolean("scanner_fluid_mode")) }
-                player.sendSystemMessage(suitText("scanner.title").append(": ${if (data(stack).getBoolean("scanner_fluid_mode")) 1 else 0}"))
+                update(stack) { it.putBoolean("scanner_fluid_mode", !it.getBooleanOr("scanner_fluid_mode", false)) }
+                player.sendSystemMessage(suitText("scanner.title").append(": ${if (fluidMode(stack)) 1 else 0}"))
             } else scan(player, stack, context.clickedPos)
         }
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
+
+    private fun fluidMode(stack: ItemStack) = data(stack).getBooleanOr("scanner_fluid_mode", false)
 
     internal fun scan(player: Player, stack: ItemStack, pos: BlockPos): List<Component> {
         val level = player.level()
         val lines: List<Component>
         val icons: List<ItemStack>
         val duration: Int
-        if (!data(stack).getBoolean("scanner_fluid_mode")) {
+        if (!fluidMode(stack)) {
             val blocks = linkedMapOf<BlockState, Int>()
             for (scan in BlockPos.betweenClosed(pos.offset(-2, -2, -2), pos.offset(2, 2, 2))) {
                 if (!level.hasChunkAt(scan)) continue
@@ -111,28 +115,25 @@ class GeologicalScannerItem : PoweredToolItem(60000, "geological_scanner.desc") 
 
 class GasExtractorItem : PoweredToolItem(6000, "gas_extractor.desc") {
     override fun capacity(stack: ItemStack) = gj(if ("energy" in installedModules(stack)) 18000 else 6000)
-    override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
+    override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResult {
         val stack = player.getItemInHand(hand)
-        if (energy(stack) < gj(100)) return InteractionResultHolder.pass(stack)
+        if (energy(stack) < gj(100)) return InteractionResult.PASS
         val eye = player.eyePosition
         val hit = level.clip(ClipContext(eye, eye.add(player.getViewVector(1f).scale(player.blockInteractionRange() + 10)), ClipContext.Block.OUTLINE,
             ClipContext.Fluid.ANY, player))
         if (hit.type != HitResult.Type.BLOCK || !level.mayInteract(player, hit.blockPos) || !player.mayUseItemAt(hit.blockPos, hit.direction,
-            stack)) return InteractionResultHolder.pass(stack)
-        if (!level.getBlockState(hit.blockPos).`is`(requireNotNull(SpaceFluids.NATURAL_GAS.block).get())) return InteractionResultHolder.pass(stack)
-        if (!level.isClientSide && !extract(player, stack, hit.blockPos)) return InteractionResultHolder.pass(stack)
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide)
+            stack)) return InteractionResult.PASS
+        if (!level.getBlockState(hit.blockPos).`is`(requireNotNull(SpaceFluids.NATURAL_GAS.block).get())) return InteractionResult.PASS
+        if (!level.isClientSide && !extract(player, stack, hit.blockPos)) return InteractionResult.PASS
+        return InteractionResult.SUCCESS
     }
 
     internal fun extract(player: Player, stack: ItemStack, pos: BlockPos): Boolean {
         if (energy(stack) < gj(100) || !player.level().getBlockState(pos).`is`(requireNotNull(SpaceFluids.NATURAL_GAS.block).get())) return false
-        for ((slot, canister) in player.inventory.items.withIndex()) {
+        val gas = FluidResource.of(SpaceFluids.NATURAL_GAS.source.get())
+        for ((slot, canister) in player.inventory.nonEquipmentItems.withIndex()) {
             if (canister.item !is CanisterItem || canister.count != 1) continue
-            val handler = CanisterItem.Handler(canister)
-            val fluid = FluidStack(SpaceFluids.NATURAL_GAS.source, 200)
-            if (handler.fill(fluid, FluidAction.SIMULATE) <= 0) continue
-            handler.fill(fluid, FluidAction.EXECUTE)
-            player.inventory.setItem(slot, handler.container)
+            if (transact { CanisterItem.Handler(ItemAccess.forPlayerSlot(player, slot)).insert(gas, 200, it) } <= 0) continue
             player.level().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())
             if (!player.isCreative) consume(stack, 100)
             return true
