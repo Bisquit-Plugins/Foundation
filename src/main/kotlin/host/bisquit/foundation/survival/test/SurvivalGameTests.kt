@@ -23,7 +23,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.effect.MobEffects
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -72,7 +72,7 @@ object SurvivalGameTests {
     @JvmStatic
     fun nativeEppTanksRechargeOnlyInOverworldOrSuppliedOxygen(helper: GameTestHelper) {
         val alien = FakePlayer(requireNotNull(helper.level.server.getLevel(Level.NETHER)), GameProfile(UUID.randomUUID(), "epp-test"))
-        alien.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+        alien.snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
         alien.tickCount = 10
         val tank = stack("oxygen_tank_epp_1").apply { damageValue = 100 }
         gear(alien)[GearSlot.LEFT_TANK] = tank
@@ -195,9 +195,9 @@ object SurvivalGameTests {
     @JvmStatic
     fun thermalSlownessEndsWithTheCold(helper: GameTestHelper) {
         val player = player(helper).also { it.live(testEnvironment(temperature = -2f, breathable = true), 1000) }
-        helper.assertTrue(player.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "A frozen player must be slowed")
+        helper.assertTrue(player.hasEffect(MobEffects.SLOWNESS), "A frozen player must be slowed")
         player.live(testEnvironment(breathable = true), 1)
-        helper.assertFalse(player.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Slowness must end as soon as the cold does")
+        helper.assertFalse(player.hasEffect(MobEffects.SLOWNESS), "Slowness must end as soon as the cold does")
         helper.succeed()
     }
 
@@ -232,7 +232,7 @@ object SurvivalGameTests {
     @GameTest
     @JvmStatic
     fun mobsSuffocateInVacuum(helper: GameTestHelper) {
-        val zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, Vec3(0.5, 1.0, 0.5))
+        val zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, Vec3(0.5, 1.0, 0.5))
         zombie.tickCount = OxygenRules.SUFFOCATION_INTERVAL
         OxygenRules.tickMob(zombie, testEnvironment(breathable = true))
         helper.assertTrue(zombie.health == zombie.maxHealth, "Mobs must breathe a breathable atmosphere")
@@ -242,7 +242,7 @@ object SurvivalGameTests {
     }
 
     private fun player(helper: GameTestHelper): Player =
-        helper.makeMockPlayer(GameType.SURVIVAL).apply { moveTo(helper.absoluteVec(Vec3(0.5, 1.0, 0.5))) }
+        helper.makeMockPlayer(GameType.SURVIVAL).apply { snapTo(helper.absoluteVec(Vec3(0.5, 1.0, 0.5))) }
 
     private fun irradiated(helper: GameTestHelper) = player(helper).apply {
         setData(SurvivalFeature.state, getData(SurvivalFeature.state).copy(radiation = 56))

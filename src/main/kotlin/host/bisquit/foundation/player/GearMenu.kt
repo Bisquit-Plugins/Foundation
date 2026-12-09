@@ -1,15 +1,13 @@
 package host.bisquit.foundation.player
 
-import com.mojang.datafixers.util.Pair
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.inventory.ArmorSlot
 import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.enchantment.EnchantmentEffectComponents
-import net.minecraft.world.item.enchantment.EnchantmentHelper
 
 class GearMenu internal constructor(id: Int, inventory: Inventory, gear: GearInventory) :
     AbstractContainerMenu(PlayerFeature.menu.get(), id) {
@@ -24,20 +22,7 @@ class GearMenu internal constructor(id: Int, inventory: Inventory, gear: GearInv
             EquipmentSlot.LEGS to InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS,
             EquipmentSlot.FEET to InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS,
         )
-        armor.forEachIndexed { i, (equipment, icon) ->
-            addSlot(object : Slot(inventory, 39 - i, 61, 8 + i * 18) {
-                override fun getMaxStackSize() = 1
-                override fun getNoItemIcon() = Pair.of(InventoryMenu.BLOCK_ATLAS, icon)
-                override fun mayPlace(stack: ItemStack) = stack.canEquip(equipment, inventory.player)
-                override fun mayPickup(player: Player) = player.isCreative ||
-                    !EnchantmentHelper.has(item, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE)
-
-                override fun setByPlayer(stack: ItemStack, previous: ItemStack) {
-                    inventory.player.onEquipItem(equipment, previous, stack)
-                    super.setByPlayer(stack, previous)
-                }
-            })
-        }
+        armor.forEachIndexed { i, (equipment, icon) -> addSlot(ArmorSlot(inventory, inventory.player, equipment, 39 - i, 61, 8 + i * 18, icon)) }
         GearSlot.entries.forEach { addSlot(GearInventorySlot(gear, it)) }
     }
 

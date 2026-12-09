@@ -9,11 +9,8 @@ import host.bisquit.foundation.space.celestialBodies
 import net.minecraft.core.BlockPos
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.world.level.MoonPhase
 import net.minecraft.world.level.block.Blocks
-import java.nio.file.Files
-import java.nio.file.Path
-import java.util.zip.ZipFile
-import kotlin.io.path.name
 
 object SkyGameTests {
     private val expected = setOf("moon", "mars", "venus", "mercury", "ceres", "pluto", "haumea", "phobos", "io",
@@ -49,22 +46,13 @@ object SkyGameTests {
                 }
             }
             add(SkyData.pumpkinSun)
+            add(SkyData.overworld.sun.texture)
+            MoonPhase.entries.forEach { add(SkyData.moonTexture(it)) }
             val registry = helper.level.registryAccess().celestialBodies
-            for ((id, profile) in SkyData.profiles) if (profile.planetBelow) registry.get(Foundation.id(id))?.icon?.let(::add)
+            for ((id, profile) in SkyData.profiles) if (profile.planetBelow) registry.getValue(Foundation.id(id))?.icon?.let(::add)
         }
-        val missing = textures.filter { it.namespace == Foundation.ID &&
-            SkyGameTests::class.java.getResource("/assets/${it.namespace}/${it.path}") == null }
-        helper.assertTrue(missing.isEmpty(), "Sky textures missing from packaged resources: $missing")
-        val vanilla = textures.filter { it.namespace == "minecraft" }
-        val clientResources = generateSequence(Path.of("").toAbsolutePath()) { it.parent }
-            .map { it.resolve("build/moddev/artifacts") }.filter(Files::isDirectory)
-            .flatMap { directory -> Files.list(directory).use { files -> files.filter {
-                it.name.endsWith("-client-extra-aka-minecraft-resources.jar") }.toList().asSequence() } }.firstOrNull()
-        helper.assertTrue(clientResources != null, "Headless sky tests need Minecraft's generated client resource jar")
-        if (clientResources != null) ZipFile(clientResources.toFile()).use { jar ->
-            val absent = vanilla.filter { jar.getEntry("assets/${it.namespace}/${it.path}") == null }
-            helper.assertTrue(absent.isEmpty(), "Sky textures missing from Minecraft's resource jar: $absent")
-        }
+        val missing = textures.filter { SkyGameTests::class.java.getResource("/assets/${it.namespace}/${it.path}") == null }
+        helper.assertTrue(missing.isEmpty(), "Sky textures missing from the development classpath: $missing")
         helper.succeed()
     }
 

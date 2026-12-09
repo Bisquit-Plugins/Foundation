@@ -1,6 +1,7 @@
 package host.bisquit.foundation.player
 
 import com.mojang.serialization.Codec
+import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.foundation.utility.PainterBlockEntity
 import net.minecraft.network.codec.ByteBufCodecs
@@ -12,7 +13,7 @@ data class GlassPalette(val glass: Int = -1, val clearGlass: Int = -1, val stron
     val colors get() = listOf(glass, clearGlass, strongGlass)
 
     companion object {
-        val CODEC: Codec<GlassPalette> = RecordCodecBuilder.create { instance ->
+        val CODEC: MapCodec<GlassPalette> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
                 Codec.INT.fieldOf("glass").forGetter(GlassPalette::glass),
                 Codec.INT.fieldOf("clear_glass").forGetter(GlassPalette::clearGlass),

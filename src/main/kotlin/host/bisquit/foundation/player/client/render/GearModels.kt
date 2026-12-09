@@ -44,13 +44,12 @@ internal object GearModels {
         return LayerDefinition.create(mesh, 128, 64)
     }
 
+    /** Tubes and tanks sit at the origin: their layers place them from the body's pose. */
     private fun tubes(): LayerDefinition {
         val mesh = MeshDefinition()
-        val z = listOf(5.8f, 6.8f, 6.8f, 6.8f, 6.8f, 5.8f, 4.8f)
         for (side in 0..1) for (i in 0..6) {
             mesh.root.addOrReplaceChild("tube_${side}_$i", CubeListBuilder.create().texOffs(0, 0)
-                .addBox(-0.5f, -0.5f, -0.5f, 1f, 1f, 1f),
-                PartPose.offset(if (side == 0) 2f else -2f, 3f - i, z[i]))
+                .addBox(-0.5f, -0.5f, -0.5f, 1f, 1f, 1f), PartPose.ZERO)
         }
         return LayerDefinition.create(mesh, 128, 64)
     }
@@ -59,8 +58,7 @@ internal object GearModels {
         val mesh = MeshDefinition()
         for (u in if (galaxy) listOf(0) else listOf(4, 16, 28)) for (side in 0..1) {
             mesh.root.addOrReplaceChild("tank_${side}_$u", CubeListBuilder.create().texOffs(u, 0)
-                .addBox(-1.5f, 0f, -1.5f, 3f, 7f, 3f),
-                PartPose.offset(if (side == 0) 2f else -2f, 2f, 3.8f))
+                .addBox(-1.5f, 0f, -1.5f, 3f, 7f, 3f), PartPose.ZERO)
         }
         return LayerDefinition.create(mesh, if (galaxy) 16 else 128, if (galaxy) 16 else 64)
     }
@@ -86,9 +84,9 @@ internal object GearModels {
         val mesh = MeshDefinition()
         val root = mesh.root
         val padding = CubeDeformation(inflation)
-        root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0)
+        val head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0)
             .addBox(-4f, -8f, -4f, 8f, 8f, 8f, padding), PartPose.ZERO)
-        root.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0)
+        head.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0)
             .addBox(-4f, -8f, -4f, 8f, 8f, 8f, padding.extend(0.5f)), PartPose.ZERO)
         root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16)
             .addBox(-4f, 0f, -2f, 8f, 12f, 4f, padding), PartPose.ZERO)

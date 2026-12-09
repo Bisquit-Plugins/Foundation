@@ -6,10 +6,10 @@ import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.LightningBolt
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent
+import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent
 import net.neoforged.neoforge.common.NeoForge
 import kotlin.math.cos
 import kotlin.math.sin
@@ -23,7 +23,7 @@ internal object AmbientLightning {
 
     fun register() {
         NeoForge.EVENT_BUS.addListener(::tick)
-        NeoForge.EVENT_BUS.addListener(::render)
+        NeoForge.EVENT_BUS.addListener(::extract)
     }
 
     private fun tick(event: ClientTickEvent.Post) {
@@ -47,22 +47,16 @@ internal object AmbientLightning {
         bolts[BlockPos.containing(x, 70.0, z)] = 20
     }
 
-    private fun render(event: RenderLevelStageEvent) {
-        if (AdminConfig.disableAmbientLightning.get()) return
-        if (event.stage != RenderLevelStageEvent.Stage.AFTER_WEATHER || bolts.isEmpty()) return
-        val minecraft = Minecraft.getInstance()
-        val bolt = LightningBolt(EntityType.LIGHTNING_BOLT, minecraft.level ?: return)
-        val renderer = minecraft.entityRenderDispatcher.getRenderer(bolt)
-        val buffers = minecraft.renderBuffers().bufferSource()
-        val camera = event.camera.position
-        val pose = event.poseStack
+    /** Adds the bolts to the level's entities for this frame, so they are drawn like real ones. */
+    private fun extract(event: ExtractLevelRenderStateEvent) {
+        if (bolts.isEmpty() || AdminConfig.disableAmbientLightning.get()) return
+        val dispatcher = Minecraft.getInstance().entityRenderDispatcher
+        val partialTick = event.deltaTracker.getGameTimeDeltaPartialTick(false)
         for ((pos, age) in bolts) {
+            val bolt = LightningBolt(EntityTypes.LIGHTNING_BOLT, event.level)
+            bolt.setPos(pos.x + .5, pos.y.toDouble(), pos.z + .5)
             bolt.seed = (age / 10 + pos.x + pos.z).toLong()
-            pose.pushPose()
-            pose.translate(pos.x + .5 - camera.x, pos.y - camera.y, pos.z + .5 - camera.z)
-            renderer.render(bolt, 0f, event.partialTick.getGameTimeDeltaPartialTick(false), pose, buffers, 0xF000F0)
-            pose.popPose()
+            event.renderState.entityRenderStates += dispatcher.extractEntity(bolt, partialTick)
         }
-        buffers.endLastBatch()
     }
 }

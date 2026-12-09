@@ -1,37 +1,39 @@
 package host.bisquit.foundation.sky.client
 
+import com.mojang.blaze3d.vertex.QuadInstance
 import host.bisquit.foundation.sky.SideSun
-import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.renderer.LightTexture
-import net.minecraft.client.renderer.block.model.BakedQuad
-import net.minecraft.core.Direction
+import net.minecraft.client.renderer.block.BlockAndTintGetter
+import net.minecraft.client.resources.model.geometry.BakedQuad
+import net.minecraft.util.ARGB
+import net.minecraft.util.LightCoordsUtil
+import net.minecraft.world.level.CardinalLighting
 
 /** Face shading under the [SideSun]; called from `ClientLevelShadeMixin` and `ModelBlockRendererShadeMixin`. */
 object SideSunShading {
-    private fun shines(level: ClientLevel?) = (level?.effects() as? SpaceEffects)?.profile?.sideSun == true
+    /** Face brightness in a level the side sun lights. */
+    @JvmField
+    val LIGHTING = CardinalLighting(SideSun.shade(0f, -1f), SideSun.shade(0f, 1f), SideSun.shade(0f, 0f), SideSun.shade(0f, 0f),
+        SideSun.shade(-1f, 0f), SideSun.shade(1f, 0f))
 
-    /** The sun's shade for a face, or null where the level has no side sun. */
+    /** The side sun's face shading for [level], or null where it has no side sun. */
     @JvmStatic
-    fun shade(level: ClientLevel, x: Float, y: Float): Float? = if (shines(level)) SideSun.shade(x, y) else null
+    fun lighting(level: ClientLevel): CardinalLighting? = if (SideSun.shines(level)) LIGHTING else null
 
     /**
      * Block light brings back the ordinary face shading the sun took away, so a torch lights the faces around it
-     * whichever way they turn. [brightness] already holds ambient occlusion times the sun's shade.
+     * whichever way they turn. [quad]'s vertex colors already hold ambient occlusion times the sun's shade.
      */
     @JvmStatic
-    fun withBlockLight(brightness: FloatArray, quad: BakedQuad, lightmap: IntArray): FloatArray {
-        if (!quad.isShade || !shines(Minecraft.getInstance().level)) return brightness
-        val direction = quad.direction
-        val sun = SideSun.shade(direction.stepX.toFloat(), direction.stepY.toFloat())
-        val lamp = when (direction) {
-            Direction.DOWN -> .5f
-            Direction.UP -> 1f
-            Direction.NORTH, Direction.SOUTH -> .8f
-            Direction.WEST, Direction.EAST -> .6f
+    fun withBlockLight(level: BlockAndTintGetter, quad: BakedQuad, instance: QuadInstance) {
+        if (level.cardinalLighting() !== LIGHTING) return
+        val direction = quad.materialInfo().shadeDirectionOverride() ?: quad.direction()
+        val sun = LIGHTING.byFace(direction)
+        val lamp = CardinalLighting.DEFAULT.byFace(direction)
+        if (lamp <= sun) return
+        for (vertex in 0..3) {
+            val scale = (sun + (lamp - sun) * LightCoordsUtil.block(instance.getLightCoords(vertex)) / 15f) / sun
+            instance.setColor(vertex, ARGB.scaleRGB(instance.getColor(vertex), scale))
         }
-        if (lamp <= sun) return brightness
-        for (i in brightness.indices) brightness[i] *= (sun + (lamp - sun) * LightTexture.block(lightmap[i]) / 15f) / sun
-        return brightness
     }
 }

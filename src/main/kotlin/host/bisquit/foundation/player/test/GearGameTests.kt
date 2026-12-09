@@ -28,8 +28,12 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.CustomData
-import net.minecraft.world.level.GameRules
+import net.minecraft.util.ProblemReporter
 import net.minecraft.world.level.GameType
+import net.minecraft.world.level.gamerules.GameRules
+import net.minecraft.world.level.storage.TagValueInput
+import net.minecraft.world.level.storage.TagValueOutput
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.attachment.AttachmentHolder
 import net.neoforged.neoforge.common.NeoForge
@@ -44,22 +48,20 @@ object GearGameTests {
     fun glassPaletteStaysWithPlayerOutsidePainterRangeAndAcrossReloads(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)
         helper.setBlock(pos, CoreMachines.CHROMATIC_APPLICATOR.get())
-        val painter = helper.getBlockEntity<PainterBlockEntity>(pos)
+        val painter = helper.getBlockEntity(pos, PainterBlockEntity::class.java)
         painter.onLoad()
         painter.glass = 0x123456
         painter.clearGlass = 0xABCDEF
         painter.strongGlass = 0x987654
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        player.moveTo(helper.absoluteVec(Vec3(7.5, 2.0, 7.5)))
+        player.snapTo(helper.absoluteVec(Vec3(7.5, 2.0, 7.5)))
         GlassPalette.update(player)
         val expected = GlassPalette(painter.glass, painter.clearGlass, painter.strongGlass)
         helper.assertTrue(player.getData(PlayerFeature.glassPalette) == expected, "The nearest painter must replace the player's palette")
-        player.moveTo(helper.absoluteVec(Vec3(7.5, 130.0, 7.5)))
+        player.snapTo(helper.absoluteVec(Vec3(7.5, 130.0, 7.5)))
         GlassPalette.update(player)
         helper.assertTrue(player.getData(PlayerFeature.glassPalette) == expected, "Leaving painter range must preserve the last palette")
-        val saved = player.saveWithoutId(CompoundTag())
-        val restored = helper.makeMockPlayer(GameType.SURVIVAL)
-        restored.load(saved)
+        val restored = reloaded(helper, player)
         helper.assertTrue(restored.getData(PlayerFeature.glassPalette) == expected, "The player's glass palette must survive a save and reload")
         val buffer = RegistryFriendlyByteBuf(Unpooled.buffer(), helper.level.registryAccess(), ConnectionType.OTHER)
         try {
@@ -115,11 +117,11 @@ object GearGameTests {
         gear[GearSlot.MASK] = stack("oxygen_mask")
         val tank = stack("heavy_oxygen_tank").apply { damageValue = 137 }
         gear[GearSlot.RIGHT_TANK] = tank
-        val saved = player.saveWithoutId(CompoundTag())
-        helper.assertTrue(saved.getCompound(AttachmentHolder.ATTACHMENTS_NBT_KEY).contains("foundation:player_gear"),
+        val saved = save(helper, player)
+        helper.assertTrue(saved.getCompoundOrEmpty(AttachmentHolder.ATTACHMENTS_NBT_KEY).contains("foundation:player_gear"),
             "The player save must contain the registered attachment")
         val restored = helper.makeMockPlayer(GameType.SURVIVAL)
-        restored.load(saved)
+        restored.load(TagValueInput.create(ProblemReporter.DISCARDING, helper.level.registryAccess(), saved))
         val loaded = restored.getData(PlayerFeature.gear)
         helper.assertTrue(ItemStack.matches(loaded[GearSlot.MASK], gear[GearSlot.MASK]), "Mask lost during attachment round trip")
         helper.assertTrue(ItemStack.matches(loaded[GearSlot.RIGHT_TANK], tank), "Tank components or slot lost during attachment round trip")
@@ -133,11 +135,10 @@ object GearGameTests {
     @JvmStatic
     fun deathAndEndReturn(helper: GameTestHelper) {
         val rules = helper.level.gameRules
-        val keepInventory = rules.getRule(GameRules.RULE_KEEPINVENTORY)
-        val previous = keepInventory.get()
+        val previous = rules.get(GameRules.KEEP_INVENTORY)
         try {
             for (keep in listOf(false, true)) {
-                keepInventory.set(keep, helper.level.server)
+                rules.set(GameRules.KEEP_INVENTORY, keep, helper.level.server)
                 val player = ServerPlayer(helper.level.server, helper.level,
                     GameProfile(UUID.randomUUID(), "gear-death-test"), ClientInformation.createDefault())
                 val gear = player.getData(PlayerFeature.gear)
@@ -159,7 +160,7 @@ object GearGameTests {
                     helper.assertTrue(drops.any { it.item.`is`(BuiltInRegistries.ITEM.getValue(Foundation.id("oxygen_mask"))) }, "Dropped mask is missing")
                 }
             }
-            keepInventory.set(false, helper.level.server)
+            rules.set(GameRules.KEEP_INVENTORY, false, helper.level.server)
             val original = helper.makeMockPlayer(GameType.SURVIVAL)
             original.getData(PlayerFeature.gear)[GearSlot.MASK] = stack("oxygen_mask")
             val returned = helper.makeMockPlayer(GameType.SURVIVAL)
@@ -168,7 +169,7 @@ object GearGameTests {
             returned.getData(PlayerFeature.gear).clearContent()
             helper.assertTrue(!original.getData(PlayerFeature.gear).isEmpty, "End return must deep copy the attachment")
         } finally {
-            keepInventory.set(previous, helper.level.server)
+            rules.set(GameRules.KEEP_INVENTORY, previous, helper.level.server)
         }
         helper.succeed()
     }
@@ -201,7 +202,7 @@ object GearGameTests {
     fun installedTankModuleRechargesOnlyEquippedTanks(helper: GameTestHelper) {
         val player = ServerPlayer(helper.level.server, helper.level,
             GameProfile(UUID.randomUUID(), "tank-module-test"), ClientInformation.createDefault())
-        player.setPos(helper.absolutePos(BlockPos(5, 2, 5)).center)
+        player.setPos(Vec3.atCenterOf(helper.absolutePos(BlockPos(5, 2, 5))))
         val tank = stack("oxygen_tank_5").apply {
             damageValue = 100
             set(GsModification.MODULES.get(), listOf("epp"))
@@ -215,10 +216,18 @@ object GearGameTests {
         player.tickCount = 10
         PlayerGear.rechargeModules(player)
         helper.assertTrue(tank.damageValue == 100 - AdminConfig.oxygenRecharge.get(), "Installed EPP must replenish an equipped tank every ten ticks")
-        helper.assertTrue(ordinary.damageValue == 100 && player.inventory.items.first { it.`is`(tank.item) }.damageValue == 100,
+        helper.assertTrue(ordinary.damageValue == 100 && player.inventory.nonEquipmentItems.first { it.`is`(tank.item) }.damageValue == 100,
             "Ordinary and unequipped tanks must not recharge")
         helper.succeed()
     }
 
     private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
+
+    private fun save(helper: GameTestHelper, player: Player) =
+        TagValueOutput.createWithContext(ProblemReporter.DISCARDING, helper.level.registryAccess()).also(player::saveWithoutId).buildResult()
+
+    /** A new mock player loaded from [player]'s save. */
+    private fun reloaded(helper: GameTestHelper, player: Player) = helper.makeMockPlayer(GameType.SURVIVAL).apply {
+        load(TagValueInput.create(ProblemReporter.DISCARDING, helper.level.registryAccess(), save(helper, player)))
+    }
 }

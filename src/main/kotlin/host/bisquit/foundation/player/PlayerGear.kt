@@ -8,8 +8,8 @@ import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.level.GameRules
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.gamerules.GameRules
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
@@ -35,27 +35,12 @@ object PlayerGear {
 
     internal fun onDrops(event: LivingDropsEvent) {
         val player = event.entity as? ServerPlayer ?: return
-        if (player.level().gameRules.getBoolean(GameRules.RULE_KEEPINVENTORY)) return
+        if (player.level().gameRules.get(GameRules.KEEP_INVENTORY)) return
         val inventory = player.getData(PlayerFeature.gear)
-        val previousDrops = player.captureDrops(event.drops)
-        try {
-            for (slot in GearSlot.entries.reversed()) {
-                val stack = inventory.removeItemNoUpdate(slot.ordinal)
-                if (!stack.isEmpty) player.drop(stack, true, false)
-            }
-        } finally {
-            player.captureDrops(previousDrops)
+        for (slot in GearSlot.entries.reversed()) {
+            player.createItemStackToDrop(inventory.removeItemNoUpdate(slot.ordinal), true, false)?.let(event.drops::add)
         }
         inventory.setChanged()
-    }
-
-    internal fun onClone(event: PlayerEvent.Clone) {
-        if (event.entity.level().isClientSide || !event.isWasDeath) return
-        if (event.original.level().gameRules.getBoolean(GameRules.RULE_KEEPINVENTORY)) {
-            val provider = event.entity.registryAccess()
-            val saved = GearInventory.Serializer.write(event.original.getData(PlayerFeature.gear), provider)
-            event.entity.setData(PlayerFeature.gear, GearInventory.Serializer.read(event.entity, saved, provider))
-        }
     }
 
     internal fun onTick(event: PlayerTickEvent.Post) {

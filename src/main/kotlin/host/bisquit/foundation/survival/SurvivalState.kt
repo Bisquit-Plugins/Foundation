@@ -1,6 +1,7 @@
 package host.bisquit.foundation.survival
 
 import com.mojang.serialization.Codec
+import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.foundation.oxygen.Air
 import io.netty.buffer.ByteBuf
@@ -27,7 +28,7 @@ data class SurvivalState(
     internal fun hudState() = copy(nextSuffocation = 0, suffocationHits = 0)
 
     companion object {
-        val CODEC: Codec<SurvivalState> = RecordCodecBuilder.create { i ->
+        val CODEC: MapCodec<SurvivalState> = RecordCodecBuilder.mapCodec { i ->
             i.group(
                 Codec.INT.optionalFieldOf("thermal_level", 0).forGetter(SurvivalState::thermalLevel),
                 Codec.INT.optionalFieldOf("radiation", 0).forGetter(SurvivalState::radiation),

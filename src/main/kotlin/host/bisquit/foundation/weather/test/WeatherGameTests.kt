@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.NbtOps
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.util.RandomSource
 import net.minecraft.world.effect.MobEffects
@@ -100,8 +100,8 @@ object WeatherGameTests {
         WeatherKind.entries.forEachIndexed { index, kind ->
             data[kind] = StormState(index % 2 == 0, 1234 + index, 9876 + index, .37f, .51f, 143)
         }
-        val saved = data.save(CompoundTag(), helper.level.registryAccess())
-        val restored = WeatherState.load(saved)
+        val saved = WeatherState.CODEC.encodeStart(NbtOps.INSTANCE, data).orThrow
+        val restored = WeatherState.CODEC.parse(NbtOps.INSTANCE, saved).orThrow
         helper.assertTrue(restored.snapshot == data.snapshot, "Saving must preserve all storm states and intensity timers")
         restored[WeatherKind.DUST_STORM] = StormState()
         helper.assertTrue(restored.snapshot != data.snapshot, "Dimension state must not share mutable maps")
@@ -122,7 +122,7 @@ object WeatherGameTests {
         val exposed = player(helper)
         applyWeatherEffects(exposed, WeatherKind.DUST_STORM, true, 20, true, true, 1f)
         helper.assertTrue(exposed.health == 19.5f, "Exposed players take 0.5 cactus damage every 20 ticks")
-        helper.assertFalse(exposed.hasEffect(MobEffects.BLINDNESS) || exposed.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
+        helper.assertFalse(exposed.hasEffect(MobEffects.BLINDNESS) || exposed.hasEffect(MobEffects.SLOWNESS),
             "Dust must not invent blindness or slowness")
         val sheltered = player(helper)
         applyWeatherEffects(sheltered, WeatherKind.DUST_STORM, true, 20, false, true, 1f)

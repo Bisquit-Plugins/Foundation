@@ -1,6 +1,5 @@
 package host.bisquit.foundation.sky
 
-import host.bisquit.foundation.Foundation
 import net.minecraft.core.BlockPos
 import net.minecraft.world.level.Level
 import kotlin.math.pow
@@ -12,7 +11,7 @@ import kotlin.math.pow
 object SideSun {
     private const val REACH = 64
 
-    fun shines(level: Level) = level.dimensionType().effectsLocation().let { it.namespace == Foundation.ID && SkyData.profiles[it.path]?.sideSun == true }
+    fun shines(level: Level) = SkyData.profile(level)?.sideSun == true
 
     /** Brightness of a face with normal ([x], [y]): full facing west, about a third sideways, nearly black facing east. */
     fun shade(x: Float, y: Float) = (.05f + .95f * ((1f - x) / 2f).pow(1.6f)) * (1f - .25f * maxOf(0f, -y))

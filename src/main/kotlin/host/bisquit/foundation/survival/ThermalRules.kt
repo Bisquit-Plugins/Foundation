@@ -20,7 +20,7 @@ import kotlin.math.max
  */
 fun Environment.thermalModifier(level: Level): Float {
     if (!AdminConfig.thermalEnabled.get() || thermalSwing == 0f || dayLength <= 0) return temperature
-    val swing = Mth.cos(celestialAngle(level.dayTime, dayLength) * Mth.TWO_PI) * thermalSwing
+    val swing = Mth.cos((celestialAngle(level.defaultClockTime, dayLength) * Mth.TWO_PI).toDouble()) * thermalSwing
     return if (temperature == 0f) swing else max(temperature + abs(temperature) * swing, -9.102f)
 }
 
@@ -28,7 +28,7 @@ fun Environment.thermalModifier(level: Level): Float {
 fun celestialAngle(time: Long, dayLength: Long): Float {
     var angle = (time % dayLength).toFloat() / dayLength - 0.25f
     if (angle < 0) angle++
-    val eased = 0.5f - Mth.cos(angle * Mth.PI) / 2f
+    val eased = 0.5f - Mth.cos((angle * Mth.PI).toDouble()) / 2f
     return angle + (eased - angle) / 3f
 }
 
@@ -52,8 +52,8 @@ internal object ThermalRules {
     fun tick(player: Player, environment: Environment?, air: Air, state: SurvivalState): SurvivalState {
         val next = step(player, environment, air, state)
         val suffering = environment != null && !player.isCreative && !player.isSpectator && air != Air.CONDITIONED && !next.thermalNormalising
-        sustain(player, MobEffects.MOVEMENT_SLOWDOWN, suffering && next.thermalLevel < -15)
-        sustain(player, MobEffects.CONFUSION, suffering && next.thermalLevel > 15)
+        sustain(player, MobEffects.SLOWNESS, suffering && next.thermalLevel < -15)
+        sustain(player, MobEffects.NAUSEA, suffering && next.thermalLevel > 15)
         return next
     }
 

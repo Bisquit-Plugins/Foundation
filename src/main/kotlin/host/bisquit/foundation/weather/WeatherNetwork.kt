@@ -16,7 +16,7 @@ data class WeatherPayload(val dimension: Identifier, val storms: Map<WeatherKind
         val TYPE = CustomPacketPayload.Type<WeatherPayload>(Foundation.id("weather"))
         val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, WeatherPayload> {
             override fun decode(buffer: RegistryFriendlyByteBuf): WeatherPayload {
-                val dimension = buffer.readResourceLocation()
+                val dimension = buffer.readIdentifier()
                 val count = buffer.readVarInt()
                 require(count in 0..WeatherKind.entries.size)
                 val storms = buildMap {
@@ -30,7 +30,7 @@ data class WeatherPayload(val dimension: Identifier, val storms: Map<WeatherKind
             }
 
             override fun encode(buffer: RegistryFriendlyByteBuf, value: WeatherPayload) {
-                buffer.writeResourceLocation(value.dimension)
+                buffer.writeIdentifier(value.dimension)
                 buffer.writeVarInt(value.storms.size)
                 value.storms.forEach { (kind, state) ->
                     buffer.writeEnum(kind)
