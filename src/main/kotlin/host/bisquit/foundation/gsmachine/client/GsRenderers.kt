@@ -1,74 +1,111 @@
 package host.bisquit.foundation.gsmachine.client
 
 import com.mojang.blaze3d.vertex.PoseStack
+import com.mojang.blaze3d.vertex.QuadInstance
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.gsmachine.AreaBlockEntity
 import host.bisquit.foundation.gsmachine.AreaKind
 import host.bisquit.foundation.gsmachine.HydroponicFarmBlockEntity
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.LightTexture
-import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.SubmitNodeCollector
+import net.minecraft.client.renderer.block.BlockModelRenderState
+import net.minecraft.client.renderer.block.model.BlockDisplayContext
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer
+import net.minecraft.client.renderer.rendertype.RenderTypes
+import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.client.renderer.texture.OverlayTexture
-import net.minecraft.client.resources.model.ModelResourceLocation
-import net.minecraft.util.RandomSource
+import net.minecraft.client.renderer.texture.TextureAtlas
 import net.minecraft.core.particles.ParticleTypes
-import net.minecraft.world.inventory.InventoryMenu
+import net.minecraft.util.ARGB
+import net.minecraft.util.LightCoordsUtil
+import net.minecraft.world.level.Level
 import net.minecraft.world.phys.AABB
-import java.util.WeakHashMap
-import net.neoforged.neoforge.client.model.data.ModelData
+import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel
+import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey
+import net.minecraft.client.resources.model.geometry.QuadCollection
+
+class HydroponicRenderState : BlockEntityRenderState() {
+    val plant = BlockModelRenderState()
+}
 
 /** The imported farm OBJ is baked by its block model; this draws its current plant at the original scale. */
-class HydroponicRenderer(context: BlockEntityRendererProvider.Context) : BlockEntityRenderer<HydroponicFarmBlockEntity> {
-    private val blocks = context.blockRenderDispatcher
+class HydroponicRenderer(context: BlockEntityRendererProvider.Context) : BlockEntityRenderer<HydroponicFarmBlockEntity, HydroponicRenderState> {
+    private val blocks = context.blockModelResolver()
 
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
-    override fun render(farm: HydroponicFarmBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
-        val plant = farm.plantState ?: return
-        pose.pushPose()
-        pose.translate(0.195, 0.3575, 0.195)
-        pose.scale(0.65f, 0.65f, 0.65f)
-        blocks.renderSingleBlock(plant, pose, buffers, light, overlay, ModelData.EMPTY, null)
-        pose.popPose()
+    override fun createRenderState() = HydroponicRenderState()
+
+    override fun extractRenderState(farm: HydroponicFarmBlockEntity, state: HydroponicRenderState, partialTicks: Float, cameraPosition: Vec3,
+        breakProgress: ModelFeatureRenderer.CrumblingOverlay?) {
+        super.extractRenderState(farm, state, partialTicks, cameraPosition, breakProgress)
+        val plant = farm.plantState
+        if (plant == null) state.plant.clear() else blocks.update(state.plant, plant, DISPLAY)
+    }
+
+    override fun submit(state: HydroponicRenderState, poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector, camera: CameraRenderState) {
+        if (state.plant.isEmpty) return
+        poseStack.pushPose()
+        poseStack.translate(0.195, 0.3575, 0.195)
+        poseStack.scale(0.65f, 0.65f, 0.65f)
+        state.plant.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0)
+        poseStack.popPose()
+    }
+
+    private companion object {
+        val DISPLAY: BlockDisplayContext = BlockDisplayContext.create()
     }
 }
 
-class AreaRenderer : BlockEntityRenderer<AreaBlockEntity> {
-    override fun render(machine: AreaBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
-        if (!machine.visible || machine.bubbleSize <= 0f) return
-        val model = Minecraft.getInstance().modelManager.getModel(MODEL)
-        val consumer = buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS))
-        val random = RandomSource.create(42)
-        pose.pushPose()
-        pose.translate(0.5, 1.0, 0.5)
-        pose.scale(machine.bubbleSize, machine.bubbleSize, machine.bubbleSize)
-        val red = if (machine.kind == AreaKind.RADIATION) 0.45f else 0f
-        val green = if (machine.kind == AreaKind.RADIATION) 0f else 1f
-        val blue = if (machine.kind == AreaKind.RADIATION) 0.1f else 1f
-        for (quad in model.getQuads(null, null, random)) {
-            consumer.putBulkData(pose.last(), quad, red, green, blue, 30f / 255, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+class AreaRenderState : BlockEntityRenderState() {
+    var size = 0f
+    var color = 0
+}
+
+/** The radiation stabiliser's and planet shield's bubble: the bubble model scaled to its size, faintly tinted and unlit. */
+class AreaRenderer : BlockEntityRenderer<AreaBlockEntity, AreaRenderState> {
+    private val quad = QuadInstance()
+
+    override fun createRenderState() = AreaRenderState()
+
+    override fun extractRenderState(machine: AreaBlockEntity, state: AreaRenderState, partialTicks: Float, cameraPosition: Vec3,
+        breakProgress: ModelFeatureRenderer.CrumblingOverlay?) {
+        super.extractRenderState(machine, state, partialTicks, cameraPosition, breakProgress)
+        state.size = if (machine.visible) machine.bubbleSize else 0f
+        state.color = if (machine.kind == AreaKind.RADIATION) ARGB.colorFromFloat(30 / 255f, 0.45f, 0f, 0.1f) else ARGB.colorFromFloat(30 / 255f, 0f, 1f, 1f)
+    }
+
+    override fun submit(state: AreaRenderState, poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector, camera: CameraRenderState) {
+        if (state.size <= 0f) return
+        val quads = Minecraft.getInstance().modelManager.getStandaloneModel(MODEL)?.all ?: return
+        poseStack.pushPose()
+        poseStack.translate(0.5, 1.0, 0.5)
+        poseStack.scale(state.size, state.size, state.size)
+        submitNodeCollector.submitCustomGeometry(poseStack, TYPE) { pose, buffer ->
+            quad.setColor(state.color)
+            quad.setLightCoords(LightCoordsUtil.FULL_BRIGHT)
+            quad.setOverlayCoords(OverlayTexture.NO_OVERLAY)
+            quads.forEach { buffer.putBakedQuad(pose, it, quad) }
         }
-        pose.popPose()
+        poseStack.popPose()
     }
 
     override fun getRenderBoundingBox(machine: AreaBlockEntity) = AABB(machine.blockPos).inflate(machine.bubbleSize.toDouble())
-    override fun shouldRenderOffScreen(machine: AreaBlockEntity) = true
+    override fun shouldRenderOffScreen() = true
 
     companion object {
-        val MODEL = ModelResourceLocation.standalone(Foundation.id("block/radiation_stabiliser_bubble"))
+        val MODEL = StandaloneModelKey<QuadCollection> { "foundation:radiation_stabiliser_bubble" }
+        val UNBAKED = SimpleUnbakedStandaloneModel.quadCollection(Foundation.id("block/radiation_stabiliser_bubble"))
+        private val TYPE = RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS)
     }
 }
 
 /** The opt-in gravity border uses the legacy critical-hit particles, emitted once per game tick. */
-class GravityBorderRenderer : BlockEntityRenderer<AreaBlockEntity> {
-    private val emitted = WeakHashMap<AreaBlockEntity, Long>()
-
-    override fun render(machine: AreaBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
+class GravityBorderRenderer : TickEffects<AreaBlockEntity>() {
+    override fun emit(machine: AreaBlockEntity, level: Level) {
         if (!machine.active || !machine.visible) return
-        val level = machine.level ?: return
-        if (emitted.put(machine, level.gameTime) == level.gameTime) return
         val radius = machine.radius
         val pos = machine.blockPos
         fun particle(x: Int, y: Int, z: Int) = level.addParticle(ParticleTypes.ENCHANTED_HIT,
@@ -84,6 +121,5 @@ class GravityBorderRenderer : BlockEntityRenderer<AreaBlockEntity> {
         }
     }
 
-    override fun shouldRenderOffScreen(machine: AreaBlockEntity) = true
     override fun getRenderBoundingBox(machine: AreaBlockEntity) = AABB(machine.blockPos).inflate(machine.radius.toDouble(), 16.0, machine.radius.toDouble())
 }

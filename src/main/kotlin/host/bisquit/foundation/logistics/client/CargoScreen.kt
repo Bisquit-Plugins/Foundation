@@ -6,7 +6,7 @@ import host.bisquit.foundation.logistics.logisticsGui
 import host.bisquit.foundation.machine.MachineMenu
 import host.bisquit.foundation.machine.client.MachineScreen
 import host.bisquit.foundation.machine.gui
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 
@@ -25,8 +25,8 @@ internal class CargoScreen(menu: MachineMenu<CargoMachine>, inventory: Inventory
         }
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+        super.extractLabels(graphics, mouseX, mouseY)
         graphics.text(gui("status").append(": ").append(machine.statusText()), 11, 67)
     }
 }

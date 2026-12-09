@@ -160,7 +160,7 @@ internal fun areaGravity(entity: LivingEntity): Double? {
         gravity += (it.strength - 0.08 * (1 - scale)) / 0.08
     }
     if (!inside) return null
-    entity.fallDistance = (entity.fallDistance - gravity.toFloat() * 10).coerceAtLeast(0f)
+    entity.fallDistance = (entity.fallDistance - gravity.toFloat() * 10.0).coerceAtLeast(0.0)
     return gravity / (if (entity is Player) 300 else 200)
 }
 

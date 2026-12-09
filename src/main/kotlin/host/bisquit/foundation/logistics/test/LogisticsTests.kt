@@ -1,8 +1,14 @@
 package host.bisquit.foundation.logistics.test
 
-import com.mojang.authlib.GameProfile
-import io.netty.channel.embedded.EmbeddedChannel
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.admin.test.AdminGameTests
+import host.bisquit.foundation.machine.simulate
+import host.bisquit.foundation.machine.transact
+import host.bisquit.foundation.mob.test.loadTag
+import host.bisquit.foundation.mob.test.savedTag
+import net.minecraft.nbt.NbtOps
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.item.ItemResource
 import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.logistics.AutoLaunch
 import host.bisquit.foundation.logistics.CargoMachine
@@ -20,19 +26,10 @@ import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.Connection
-import net.minecraft.network.PacketSendListener
-import net.minecraft.network.protocol.Packet
-import net.minecraft.network.protocol.PacketFlow
-import net.minecraft.server.level.ClientInformation
-import net.minecraft.server.level.ServerPlayer
-import net.minecraft.server.network.CommonListenerCookie
-import net.minecraft.server.network.ServerGamePacketListenerImpl
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.item.ItemEntity
-import net.minecraft.world.inventory.ClickType
+import net.minecraft.world.inventory.ContainerInput
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.UseOnContext
@@ -43,9 +40,6 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import java.util.UUID
 
 object LogisticsTests {
     private val SOURCE = BlockPos(3, 2, 3)
@@ -58,18 +52,18 @@ object LogisticsTests {
     @JvmStatic
     fun cargoLocksSurviveReloadAndDiscardContentsOnBreak(helper: GameTestHelper) {
         helper.setBlock(SOURCE, block("cargo_loader"))
-        val loader = helper.getBlockEntity<CargoMachine>(SOURCE)
+        val loader = helper.getBlockEntity(SOURCE, CargoMachine::class.java)
         loader.inventory[0] = ItemStack(item("battery"))
         loader.inventory[1] = ItemStack(Items.DIAMOND, 4)
         loader.locked = true
         val saved = loader.saveWithoutMetadata(helper.level.registryAccess())
         loader.locked = false
-        loader.loadWithComponents(saved, helper.level.registryAccess())
+        loader.loadTag(saved, helper.level.registryAccess())
         val player = helper.makeMockPlayer(GameType.CREATIVE)
         val menu = requireNotNull(loader.createMenu(0, player.inventory, player))
         helper.assertTrue(loader.locked && !menu.getSlot(1).mayPickup(player) && !menu.getSlot(1).mayPlace(ItemStack(Items.DIAMOND)),
             "Saved cargo locks must prevent taking and placing cargo")
-        menu.clicked(1, 0, ClickType.CLONE, player)
+        menu.clicked(1, 0, ContainerInput.CLONE, player)
         menu.quickMoveStack(player, 1)
         helper.assertTrue(menu.carried.isEmpty && loader.inventory[1].count == 4, "Locked cargo cannot be cloned or shift-clicked")
         helper.assertTrue(menu.getSlot(0).mayPickup(player), "The battery slot must stay accessible")
@@ -86,12 +80,12 @@ object LogisticsTests {
         for ((index, id) in listOf("cargo_loader", "cargo_unloader").withIndex()) {
             val pos = SOURCE.east(index * 3)
             helper.setBlock(pos, block(id))
-            val machine = helper.getBlockEntity<CargoMachine>(pos)
+            val machine = helper.getBlockEntity(pos, CargoMachine::class.java)
             val power = requireNotNull(machine.itemsFor(requireNotNull(machine.powerInputFace).of(machine.facing)))
-            helper.assertTrue(power.slots == 0, "Cargo automation must expose no slots on the power input")
+            helper.assertTrue(power.size() == 0, "Cargo automation must expose no slots on the power input")
             val other = requireNotNull(machine.itemsFor(machine.facing))
-            helper.assertTrue(other.slots == if (machine.unloading) 14 else 15, "Other faces must expose legacy cargo slots")
-            if (!machine.unloading) helper.assertTrue(other.insertItem(1, ItemStack(Items.DIAMOND), false).isEmpty,
+            helper.assertTrue(other.size() == if (machine.unloading) 14 else 15, "Other faces must expose legacy cargo slots")
+            if (!machine.unloading) helper.assertTrue(transact { other.insert(1, ItemResource.of(ItemStack(Items.DIAMOND)), 1, it) } == 1,
                 "Cargo insertion must still work on other faces")
         }
         helper.succeed()
@@ -110,8 +104,9 @@ object LogisticsTests {
         return requireNotNull((helper.level.getBlockEntity(center) as LandingPadBlockEntity).dockedRocket)
     }
 
-    private fun fuel(rocket: RocketEntity, amount: Int = 2000) =
-        rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), amount), FluidAction.EXECUTE)
+    private val FUEL get() = FluidResource.of(SpaceFluids.FUEL.source.get())
+
+    private fun fuel(rocket: RocketEntity, amount: Int = 2000) = transact { rocket.fuelTank.insert(FUEL, amount, it) }
 
     private fun controller(helper: GameTestHelper, pos: BlockPos): LaunchController {
         helper.setBlock(pos, block("launch_controller"))
@@ -143,7 +138,7 @@ object LogisticsTests {
             helper.assertTrue(rocket.cargo.containerSize == 54 && rocket.tier.tier == tier, "The item defines cargo size and tier")
             val player = helper.makeMockPlayer(GameType.SURVIVAL)
             helper.assertTrue(!player.startRiding(rocket), "Cargo rockets cannot be mounted")
-            helper.assertTrue(!player.startRiding(rocket, true), "Cargo rockets also refuse forced mounting")
+            helper.assertTrue(!player.startRiding(rocket, true, true), "Cargo rockets also refuse forced mounting")
             rocket.discard()
         }
         helper.succeed()
@@ -159,8 +154,8 @@ object LogisticsTests {
         helper.setBlock(SOURCE.east(2), block("cargo_loader"))
         val loader = helper.level.getBlockEntity(helper.absolutePos(SOURCE.east(2))) as CargoMachine
         loader.energy.stored = loader.energy.capacity
-        val input = requireNotNull(helper.level.getCapability(Capabilities.ItemHandler.BLOCK, loader.blockPos, Direction.NORTH))
-        helper.assertTrue(input.insertItem(1, ItemStack(Items.IRON_INGOT, 2), false).isEmpty, "Pipes can fill the loader")
+        val input = requireNotNull(helper.level.getCapability(Capabilities.Item.BLOCK, loader.blockPos, Direction.NORTH))
+        helper.assertTrue(transact { input.insert(1, ItemResource.of(Items.IRON_INGOT), 2, it) } == 2, "Pipes can fill the loader")
         helper.succeedWhen {
             helper.assertTrue(rocket.cargo.getItem(0).count == 64 && loader.inventory[1].count == 1, "Exactly the item that fits moves into the docked rocket")
             helper.assertTrue(loader.state == CargoState.TARGET_FULL, "Full cargo is reported")
@@ -178,8 +173,8 @@ object LogisticsTests {
         unloader.energy.stored = unloader.energy.capacity
         helper.succeedWhen {
             helper.assertTrue(rocket.cargo.isEmpty && unloader.state == CargoState.TARGET_EMPTY, "The unloader empties cargo and reports it")
-            val output = requireNotNull(helper.level.getCapability(Capabilities.ItemHandler.BLOCK, unloader.blockPos, Direction.NORTH))
-            helper.assertTrue(output.extractItem(0, 64, true).count == 2, "Pipes can extract the unloaded items")
+            val output = requireNotNull(helper.level.getCapability(Capabilities.Item.BLOCK, unloader.blockPos, Direction.NORTH))
+            helper.assertTrue(simulate { output.extract(0, output.getResource(0), 64, it) } == 2, "Pipes can extract the unloaded items")
         }
     }
 
@@ -195,8 +190,9 @@ object LogisticsTests {
         helper.assertTrue(!first.frequencyValid, "A duplicate frequency also invalidates the original controller")
         helper.assertTrue(ControllerDirectory.of(helper.level).address(frequency)?.controller == first.blockPos,
             "A conflicting claim cannot overwrite the address")
-        val tag = ControllerDirectory.of(helper.level).save(CompoundTag(), helper.level.registryAccess())
-        helper.assertTrue(tag.getCompound(frequency.toString()).getLong("Controller") == first.blockPos.asLong(), "Frequency ownership is persisted")
+        val saved = ControllerDirectory.CODEC.encodeStart(NbtOps.INSTANCE, ControllerDirectory.of(helper.level))
+            .flatMap { ControllerDirectory.CODEC.parse(NbtOps.INSTANCE, it) }.getOrThrow()
+        helper.assertTrue(saved.address(frequency)?.controller == first.blockPos, "Frequency ownership is persisted")
         second.setFrequency(frequency + 1)
         first.serverTick()
         helper.assertTrue(first.frequencyValid, "Retuning the duplicate releases its claim on the old frequency")
@@ -212,7 +208,7 @@ object LogisticsTests {
         helper.assertTrue(rocket.destination?.pad == helper.absolutePos(TARGET) && rocket.destination?.dimension == helper.level.dimension(),
             "The docked rocket receives its destination address")
         val reloaded = requireNotNull(RocketItem.create(helper.level, rocket.item))
-        reloaded.load(rocket.saveWithoutId(CompoundTag()))
+        reloaded.loadTag(rocket.savedTag())
         helper.assertTrue(reloaded.destination == rocket.destination, "A rocket's route survives an entity save and reload")
         controller.disabled = true
         controller.serverTick()
@@ -224,7 +220,7 @@ object LogisticsTests {
     @JvmStatic
     fun instantLaunchRequiresMinimumFuel(helper: GameTestHelper) {
         val (rocket, controller) = route(helper)
-        rocket.fuelTank.drain(rocket.fuel, FluidAction.EXECUTE)
+        transact { rocket.fuelTank.extract(FUEL, rocket.fuel, it) }
         fuel(rocket, rocket.tier.fuelCapacity * 2 / 5)
         controller.schedulingEnabled = true
         helper.runAfterDelay(30) {
@@ -305,13 +301,8 @@ object LogisticsTests {
         target.getChunkAt(center)
         target.getChunkAt(controllerPos)
         val original = (PadKind.STANDARD.area(center) + sequenceOf(controllerPos)).associateWith(target::getBlockState)
-        val profile = GameProfile(UUID.randomUUID(), "cargo-pilot")
-        val player = ServerPlayer(helper.level.server, helper.level, profile, ClientInformation.createDefault())
-        val connection = Connection(PacketFlow.SERVERBOUND).also { EmbeddedChannel(it) }
-        object : ServerGamePacketListenerImpl(helper.level.server, connection, player, CommonListenerCookie.createInitial(profile, false)) {
-            override fun send(packet: Packet<*>, listener: PacketSendListener?) {}
-        }
-        player.moveTo(helper.absoluteVec(Vec3(3.5, 2.0, 3.5)))
+        val player = AdminGameTests.mockPlayer(helper)
+        player.snapTo(helper.absoluteVec(Vec3(3.5, 2.0, 3.5)))
         helper.level.addNewPlayer(player)
         var arrival: RocketEntity? = null
         try {
@@ -325,7 +316,7 @@ object LogisticsTests {
             helper.assertTrue(rocket.destination == RocketDestination(frequency, target.dimension(), center),
                 "The directory resolves another dimension without a chunk scan")
             val fuel = rocket.fuel
-            player.startRiding(rocket, true)
+            player.startRiding(rocket, true, true)
             NeoForge.EVENT_BUS.post(RocketLeftAtmosphereEvent(rocket))
             helper.assertTrue(!rocket.isRemoved && player.level() === helper.level && player.vehicle === rocket,
                 "A crewed rocket must refuse an interdimension controller route to the Nether")
@@ -335,7 +326,7 @@ object LogisticsTests {
             arrival?.discard()
             rocket.ejectPassengers()
             rocket.discard()
-            player.serverLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED)
+            player.level().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED)
             original.forEach { (pos, state) -> target.setBlockAndUpdate(pos, state) }
         }
         helper.succeed()
