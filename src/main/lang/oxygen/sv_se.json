@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "Luftsluss stängd",
   "gui.foundation.oxygen.air_lock_open": "Luftsluss öppen",
   "gui.foundation.oxygen.air_lock_title": "%s's luftslusskontroll",
+  "gui.foundation.oxygen.area_visible": "Synligt område",
   "gui.foundation.oxygen.bubble_visible": "Synlig bubbla",
   "gui.foundation.oxygen.check_pending": "Kontroll pågår",
   "gui.foundation.oxygen.check_starting": "Påbörjar kontroll",

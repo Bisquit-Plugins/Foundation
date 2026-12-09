@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "气闸已关闭",
   "gui.foundation.oxygen.air_lock_open": "气闸已打开",
   "gui.foundation.oxygen.air_lock_title": "%s的气闸控制器",
+  "gui.foundation.oxygen.area_visible": "范围可视",
   "gui.foundation.oxygen.bubble_visible": "气泡可视",
   "gui.foundation.oxygen.check_pending": "检查待机中",
   "gui.foundation.oxygen.check_starting": "检查启动中",

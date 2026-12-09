@@ -54,6 +54,15 @@ abstract class OxygenScreen<T : OxygenMachine>(menu: MachineMenu<T>, inventory: 
 class CollectorScreen(menu: MachineMenu<OxygenCollector>, inventory: Inventory, title: Component) :
     OxygenScreen<OxygenCollector>(menu, inventory, title, "oxygen") {
     init { batteryInfo(32, 22) }
+
+    override fun init() {
+        super.init()
+        addRenderableWidget(GcCheckbox(leftPos + 85, topPos + 82, gui("oxygen.area_visible"), selected = { machine.areaVisible }) {
+            machine.areaVisible = !machine.areaVisible
+            PacketDistributor.sendToServer(OxygenControl(menu.containerId, OxygenOption.AREA, if (machine.areaVisible) 1 else 0))
+        })
+    }
+
     override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
         graphics.text(title, titleLabelX, titleLabelY)
         graphics.text(playerInventoryTitle, inventoryLabelX, inventoryLabelY)

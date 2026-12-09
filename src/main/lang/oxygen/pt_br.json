@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "Porta pressurizada fechada",
   "gui.foundation.oxygen.air_lock_open": "Porta pressurizada aberta",
   "gui.foundation.oxygen.air_lock_title": "Controle da Porta de %s",
+  "gui.foundation.oxygen.area_visible": "Área visível",
   "gui.foundation.oxygen.bubble_visible": "Bolha visível",
   "gui.foundation.oxygen.check_pending": "Verificação pendente",
   "gui.foundation.oxygen.check_starting": "Verificação iniciando",

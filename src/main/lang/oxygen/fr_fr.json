@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "Sas d'air fermé",
   "gui.foundation.oxygen.air_lock_open": "Sas d'air ouvert",
   "gui.foundation.oxygen.air_lock_title": "%s's Controlleur du sas",
+  "gui.foundation.oxygen.area_visible": "Zone visible",
   "gui.foundation.oxygen.bubble_visible": "Bulles visibles",
   "gui.foundation.oxygen.check_pending": "Contrôle suspendu",
   "gui.foundation.oxygen.check_starting": "Contrôle de départ",

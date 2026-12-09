@@ -120,6 +120,25 @@ object OxygenMachineGameTests {
 
     @GameTest(template = CoreGameTests.EMPTY)
     @JvmStatic
+    fun collectorAreaTogglesFromItsMenu(helper: GameTestHelper) {
+        val pos = BlockPos(7, 1, 7)
+        helper.setBlock(pos, CoreMachines.OXYGEN_COLLECTOR.get())
+        val collector = helper.getBlockEntity<OxygenCollector>(pos)
+        helper.assertFalse(collector.areaVisible, "The collector area must start hidden")
+        val player = AdminGameTests.mockPlayer(helper)
+        val menu = OxygenMachines.COLLECTOR_MENU.open(1, player.inventory, collector)
+        player.containerMenu = menu
+        MachineGameTests.deliverPacket(player, OxygenControl(menu.containerId, OxygenOption.BUBBLE, 1))
+        helper.assertFalse(collector.areaVisible, "Another machine's option must not show the area")
+        MachineGameTests.deliverPacket(player, OxygenControl(menu.containerId, OxygenOption.AREA, 1))
+        helper.assertTrue(collector.areaVisible, "The area option must show the area")
+        MachineGameTests.deliverPacket(player, OxygenControl(menu.containerId, OxygenOption.AREA, 0))
+        helper.assertFalse(collector.areaVisible, "The area option must hide the area again")
+        helper.succeed()
+    }
+
+    @GameTest(template = CoreGameTests.EMPTY)
+    @JvmStatic
     fun porousBlocksNeverSeal(helper: GameTestHelper) {
         val pos = BlockPos(3, 2, 3)
         for (block in listOf(Blocks.GRAVEL, Blocks.WHITE_WOOL, Blocks.SPONGE, Blocks.WET_SPONGE)) {

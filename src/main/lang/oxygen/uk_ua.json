@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "Повітряний шлюз закритий",
   "gui.foundation.oxygen.air_lock_open": "Повітряний шлюз відкритий",
   "gui.foundation.oxygen.air_lock_title": "Контролер повітряного шлюзу гравця %s",
+  "gui.foundation.oxygen.area_visible": "Видимість області",
   "gui.foundation.oxygen.bubble_visible": "Видимість бульбашок",
   "gui.foundation.oxygen.check_pending": "Очікування перевірки",
   "gui.foundation.oxygen.check_starting": "Перевірка розпочата",

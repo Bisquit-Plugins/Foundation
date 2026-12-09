@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "Légzsilip Bezárva",
   "gui.foundation.oxygen.air_lock_open": "Légzsilip Kinyitva",
   "gui.foundation.oxygen.air_lock_title": "%s Légzsilip-Kezelőpultja.",
+  "gui.foundation.oxygen.area_visible": "A Terület Láthatósága",
   "gui.foundation.oxygen.bubble_visible": "A Buborék Láthatósága",
   "gui.foundation.oxygen.check_pending": "Folytatás Ellenőrzése",
   "gui.foundation.oxygen.check_starting": "Kezdés Ellenőrzése",

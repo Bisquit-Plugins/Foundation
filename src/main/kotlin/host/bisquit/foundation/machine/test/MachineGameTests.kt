@@ -91,6 +91,9 @@ object MachineGameTests {
     fun terraformerRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "Terraformer", setOf("radius", "bubbleVisible"))
 
     @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    fun collectorRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "OxygenCollector", setOf("areaVisible"))
+
+    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
     fun areaRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "AreaBlockEntity", setOf("bubbleSize", "visible"), setOf("active", "radius"))
 
     @GameTest(template = CoreGameTests.EMPTY) @JvmStatic

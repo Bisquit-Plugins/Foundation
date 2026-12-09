@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "Hava Kilidi Kapalı",
   "gui.foundation.oxygen.air_lock_open": "Hava Kilidi Açık",
   "gui.foundation.oxygen.air_lock_title": "%s Adlı Kişinin Hava Kilidi",
+  "gui.foundation.oxygen.area_visible": "Alan Görünebilir",
   "gui.foundation.oxygen.bubble_visible": "Kabarcıklar Görünebilir",
   "gui.foundation.oxygen.check_pending": "Bekleme Kontrol Ediliyor",
   "gui.foundation.oxygen.check_starting": "Doğrulama Başlıyor",

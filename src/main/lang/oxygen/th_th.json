@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "แอร์ล็อคปิด",
   "gui.foundation.oxygen.air_lock_open": "แอร์ล็อคเปิด",
   "gui.foundation.oxygen.air_lock_title": "เครื่องควบคุมแอร์ล็อคของ %s's",
+  "gui.foundation.oxygen.area_visible": "เห็นพื้นที่",
   "gui.foundation.oxygen.bubble_visible": "เห็นฟองอากาศ",
   "gui.foundation.oxygen.check_pending": "อยู่ในระหว่างการตรวจสอบ",
   "gui.foundation.oxygen.check_starting": "เริ่มการตรวจสอบ",

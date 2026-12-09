@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "Air Lock Closed ##NEEDS TRANSLATE##",
   "gui.foundation.oxygen.air_lock_open": "Air Lock Open ##NEEDS TRANSLATE##",
   "gui.foundation.oxygen.air_lock_title": "%s's Air Lock Controller ##NEEDS TRANSLATE##",
+  "gui.foundation.oxygen.area_visible": "Alue näkyvissä",
   "gui.foundation.oxygen.bubble_visible": "Bubble Visible ##NEEDS TRANSLATE##",
   "gui.foundation.oxygen.check_pending": "Check Pending ##NEEDS TRANSLATE##",
   "gui.foundation.oxygen.check_starting": "Check Starting ##NEEDS TRANSLATE##",

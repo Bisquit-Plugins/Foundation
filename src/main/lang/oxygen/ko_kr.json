@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "에어락 닫힘",
   "gui.foundation.oxygen.air_lock_open": "에어락 열림",
   "gui.foundation.oxygen.air_lock_title": "%s's 에어락 제어기",
+  "gui.foundation.oxygen.area_visible": "범위 보임",
   "gui.foundation.oxygen.bubble_visible": "기포 보임",
   "gui.foundation.oxygen.check_pending": "확인 보류 중",
   "gui.foundation.oxygen.check_starting": "확인 시작 중",

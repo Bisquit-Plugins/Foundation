@@ -28,6 +28,7 @@ object OxygenClient {
             event.registerBlockEntityRenderer(OxygenMachines.DISTRIBUTOR.get()) {
                 BubbleRenderer(0x6EAAFF) { if (it.bubbleVisible) it.radius else 0f }
             }
+            event.registerBlockEntityRenderer(OxygenMachines.COLLECTOR.get()) { CollectorAreaRenderer }
         }
         bus.addListener { event: FMLClientSetupEvent ->
             event.enqueueWork {

@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "Luftschleuse geschlossen",
   "gui.foundation.oxygen.air_lock_open": "Luftschleuse geöffnet",
   "gui.foundation.oxygen.air_lock_title": "Luftschleusen-Controller von %s",
+  "gui.foundation.oxygen.area_visible": "Bereich Sichtbar",
   "gui.foundation.oxygen.bubble_visible": "Blase Sichtbar",
   "gui.foundation.oxygen.check_pending": "Check wird ausgeführt",
   "gui.foundation.oxygen.check_starting": "Check startet",

@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "Chiusura ad aria attivata",
   "gui.foundation.oxygen.air_lock_open": "Chiusura ad aria disattivata",
   "gui.foundation.oxygen.air_lock_title": "Controller della chiusura ad aria di %s",
+  "gui.foundation.oxygen.area_visible": "Area visibile",
   "gui.foundation.oxygen.bubble_visible": "Bolla visibile",
   "gui.foundation.oxygen.check_pending": "Controllo in coda",
   "gui.foundation.oxygen.check_starting": "Il controllo sta partendo",

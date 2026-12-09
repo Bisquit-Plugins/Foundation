@@ -7,7 +7,7 @@ import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 
-enum class OxygenOption { BUBBLE, REDSTONE, DISTANCE, RANGE, NAME_MATCH, INVERT, PLAYER_NAME }
+enum class OxygenOption { BUBBLE, AREA, REDSTONE, DISTANCE, RANGE, NAME_MATCH, INVERT, PLAYER_NAME }
 
 data class OxygenControl(val menu: Int, val option: OxygenOption, val value: Int = 0, val text: String = "") : CustomPacketPayload {
     override fun type() = TYPE
@@ -41,6 +41,11 @@ data class OxygenControl(val menu: Int, val option: OxygenOption, val value: Int
                         machine.setChanged()
                         machine.level?.sendBlockUpdated(machine.blockPos, machine.blockState, machine.blockState, 2)
                     }
+                    is OxygenCollector -> if (payload.option == OxygenOption.AREA) {
+                        machine.areaVisible = payload.value != 0
+                        machine.setChanged()
+                        machine.level?.sendBlockUpdated(machine.blockPos, machine.blockState, machine.blockState, 2)
+                    }
                     is AirLockController -> {
                         if (machine.owner.isNotEmpty() && machine.owner != player.gameProfile.name) return@playToServer
                         when (payload.option) {
@@ -50,7 +55,7 @@ data class OxygenControl(val menu: Int, val option: OxygenOption, val value: Int
                             OxygenOption.NAME_MATCH -> machine.playerNameMatches = payload.value != 0
                             OxygenOption.INVERT -> machine.invertSelection = payload.value != 0
                             OxygenOption.PLAYER_NAME -> machine.playerToOpenFor = payload.text
-                            OxygenOption.BUBBLE -> return@playToServer
+                            OxygenOption.BUBBLE, OxygenOption.AREA -> return@playToServer
                         }
                         machine.sync()
                     }

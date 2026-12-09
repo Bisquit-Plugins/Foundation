@@ -2,6 +2,7 @@
   "gui.foundation.oxygen.air_lock_closed": "Esclusa de aire cerrada",
   "gui.foundation.oxygen.air_lock_open": "Esclusa de aire abierta",
   "gui.foundation.oxygen.air_lock_title": "%s Controlador de la esclusa de aire",
+  "gui.foundation.oxygen.area_visible": "Área visible",
   "gui.foundation.oxygen.bubble_visible": "Burbuja visible",
   "gui.foundation.oxygen.check_pending": "Pendiente de comprobación",
   "gui.foundation.oxygen.check_starting": "Empezando comprobación",

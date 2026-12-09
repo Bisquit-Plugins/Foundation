@@ -15,6 +15,7 @@ import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.space.Atmosphere
 import host.bisquit.foundation.survival.Protection
 import net.minecraft.core.BlockPos
+import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.tags.BlockTags
@@ -105,6 +106,7 @@ class OxygenCollector(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMa
     override val fluidOutputRate = 500
     override val menuType = OxygenMachines.COLLECTOR_MENU
     var collected by saved(0f)
+    var areaVisible by saved(false)
 
     override fun shouldUseEnergy() = oxygen > 0 && fluidTank.space > 0
 
@@ -125,13 +127,17 @@ class OxygenCollector(pos: BlockPos, state: BlockState) : OxygenMachine(OxygenMa
     internal fun plantOxygen(): Int {
         val world = level as? ServerLevel ?: return 0
         var plants = 0
-        forEachLoadedBlock(world, worldPosition.offset(-5, -5, -5), worldPosition.offset(5, 5, 5), {
+        forEachLoadedBlock(world, worldPosition.offset(-REACH, -REACH, -REACH), worldPosition.offset(REACH, REACH, REACH), {
             it.`is`(BlockTags.LEAVES) || it.`is`(BlockTags.CROPS) || it.block is CropBlock
         }) { plants++ }
         return (plants * .75f).toInt()
     }
 
     fun oxygenStatus() = status(gui("status.active"), if (collected == 0f) gui("oxygen.missing_leaves") else null)
+
+    override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply { putBoolean("areaVisible", areaVisible) }
+
+    companion object { const val REACH = 5 }
 }
 
 class OxygenStorage(pos: BlockPos, state: BlockState, val advanced: Boolean) :
