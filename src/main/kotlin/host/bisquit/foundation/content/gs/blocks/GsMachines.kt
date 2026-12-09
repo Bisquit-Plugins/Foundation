@@ -1,8 +1,5 @@
 package host.bisquit.foundation.content.gs.blocks
 
-import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.content.core.blocks.horizontalBlock
-import host.bisquit.foundation.content.core.blocks.simpleBlock
 import host.bisquit.foundation.core.block.FacingBlock
 import host.bisquit.foundation.core.registry.BlockEntry
 import host.bisquit.foundation.core.registry.ContentModule
@@ -26,20 +23,7 @@ import host.bisquit.foundation.power.PowerKind
 import host.bisquit.foundation.rocket.LandingPadBlock
 import host.bisquit.foundation.rocket.LandingPadFullBlock
 import host.bisquit.foundation.rocket.PadKind
-import net.minecraft.client.data.models.BlockModelGenerators
-import net.minecraft.client.data.models.BlockModelGenerators.ROTATION_HORIZONTAL_FACING
-import net.minecraft.client.data.models.BlockModelGenerators.createBooleanModelDispatch
-import net.minecraft.client.data.models.BlockModelGenerators.plainVariant
-import net.minecraft.client.data.models.ItemModelGenerators
-import net.minecraft.client.data.models.blockstates.MultiVariantGenerator
-import net.minecraft.client.data.models.blockstates.PropertyDispatch
-import net.minecraft.client.data.models.model.ModelLocationUtils
-import net.minecraft.client.data.models.model.ModelTemplate
-import net.minecraft.client.data.models.model.TextureMapping
-import net.minecraft.client.data.models.model.TextureSlot
-import net.minecraft.client.resources.model.sprite.Material
 import net.minecraft.world.level.block.SoundType
-import java.util.Optional
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.storage.loot.LootPool
@@ -54,7 +38,7 @@ object GsMachines : ContentModule("gs_machines") {
     private fun machine() = Properties.of().mapColor(MapColor.METAL).strength(1f).sound(SoundType.METAL)
     private fun metal() = Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).requiresCorrectToolForDrops()
 
-    private val facingMachines = mutableListOf<BlockEntry<FacingBlock>>()
+    internal val facingMachines = mutableListOf<BlockEntry<FacingBlock>>()
 
     /** A machine that faces the player. [opaque] false for machines whose renderer draws something above the block. */
     private fun facing(id: String, opaque: Boolean = true) =
@@ -125,42 +109,4 @@ object GsMachines : ContentModule("gs_machines") {
     val ADVANCED_LANDING_PAD_PART = block("advanced_landing_pad_part", tab = null, blockItem = null) {
         LandingPadPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 1288490200f).sound(SoundType.METAL))
     }.pickaxe().dropsNothing()
-
-    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {
-        fun model(name: String) = Foundation.id("block/$name")
-
-        facingMachines.forEach { blocks.horizontalBlock(it.get(), model(it.id.path)) }
-        listOf(HYDROPONIC_FARM, SINGLE_SOLAR_PANEL, MODERN_SINGLE_SOLAR_PANEL, ADVANCED_LANDING_PAD, ADVANCED_LANDING_PAD_FULL)
-            .forEach { blocks.simpleBlock(it.get(), model(it.id.path)) }
-
-        listOf(GRAVITATION_MODULE, ENERGY_PAD).forEach { pad ->
-            blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(pad.get()).with(createBooleanModelDispatch(ActivePadBlock.ACTIVE,
-                plainVariant(model("${pad.id.path}_on")), plainVariant(model(pad.id.path)))))
-        }
-
-        mapOf(MODERN_STORAGE_MODULE to "module_t3", ADVANCED_OXYGEN_STORAGE_MODULE to "oxmodule_t2").forEach { (module, texture) ->
-            val front = ModelTemplate(Optional.of(model("${module.id.path}_base")), Optional.empty(), TextureSlot.NORTH, TextureSlot.SOUTH)
-            val levels = PropertyDispatch.initial(StorageModuleBlock.FILL).generate { fill ->
-                val face = Material(model("overworld/storage_module/${texture}_$fill"))
-                plainVariant(front.createWithSuffix(module.get(), "_$fill", TextureMapping().put(TextureSlot.NORTH, face).put(TextureSlot.SOUTH, face),
-                    blocks.modelOutput))
-            }
-            blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(module.get()).with(levels).with(ROTATION_HORIZONTAL_FACING))
-        }
-
-        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(ADVANCED_LANDING_PAD_PART.get()).with(createBooleanModelDispatch(
-            LandingPadPartBlock.EDGE, plainVariant(model("advanced_landing_pad_part_edge")), plainVariant(model("advanced_landing_pad")))))
-
-        val full = setOf<BlockEntry<*>>(MODERN_STORAGE_MODULE, ADVANCED_OXYGEN_STORAGE_MODULE)
-        val panelTops = mapOf<BlockEntry<*>, String>(MODERN_SOLAR_PANEL to "modern_solarpanel_top", SOLAR_WIND_PANEL to "solarwind_top")
-        this.blocks.filter { it.item != null }.forEach { entry ->
-            val id = entry.id.path
-            val parent = model(if (entry in full) "${id}_16" else id)
-            val item = panelTops[entry]?.let { top ->
-                ModelTemplate(Optional.of(parent), Optional.empty(), TextureSlot.UP).create(ModelLocationUtils.getModelLocation(entry.asItem()),
-                    TextureMapping().put(TextureSlot.UP, Material(model("overworld/$top"))), blocks.modelOutput)
-            } ?: parent
-            blocks.registerSimpleItemModel(entry.get(), item)
-        }
-    }
 }

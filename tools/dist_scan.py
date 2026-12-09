@@ -21,6 +21,7 @@ CLIENT_MIXIN = "listed under \"client\" in foundation.mixins.json"
 
 # class -> (why its client references never load on a dedicated server, the client classes it may name)
 ALLOW = {
+    "host/bisquit/foundation/core/datagen/DataGen": (SETUP, {"Models"}),
     "host/bisquit/foundation/beam/BeamFeature": (SETUP, {"BeamClient"}),
     "host/bisquit/foundation/boss/BossFeature": (SETUP, {"BossClient"}),
     "host/bisquit/foundation/crafting/CraftingFeature": (SETUP, {"CraftingClient"}),
@@ -55,14 +56,12 @@ ALLOW = {
     "host/bisquit/foundation/world/station/Stations": (SETUP, {"StationClient"}),
     "host/bisquit/foundation/world/travel/Travel": (SETUP, {"TravelClient"}),
     "host/bisquit/foundation/world/zerog/ZeroG": (SETUP, {"ZeroGClient"}),
-    "host/bisquit/foundation/creature/CreatureNetwork": (HANDLER, {"CreatureClient"}),
     "host/bisquit/foundation/display/DisplayNetwork": (HANDLER, {"DisplayClient"}),
     "host/bisquit/foundation/map/MapNetwork": (HANDLER, {"MapClient"}),
     "host/bisquit/foundation/player/GearNetwork": (HANDLER, {"ClientGear"}),
     "host/bisquit/foundation/race/RaceNetwork": (HANDLER, {"RaceClient"}),
     "host/bisquit/foundation/suit/ScanResult$Companion": (HANDLER, {"SuitClient"}),
     "host/bisquit/foundation/tool/ToolNetworkKt": (HANDLER + " (bidirectional: checks the side first)", {"ToolClient"}),
-    "host/bisquit/foundation/utility/UtilityNetwork": (HANDLER, {"PainterColors"}),
     "host/bisquit/foundation/weather/WeatherPayload$Companion": (HANDLER, {"ClientWeather"}),
     "host/bisquit/foundation/beam/BeamMachineBlock": ("animateTick spawns telepad particles behind dist.isClient", {"TelepadParticle", "TelepadParticle$Companion"}),
     "host/bisquit/foundation/display/DisplayBlockEntity": ("releases the screen texture on removal behind dist.isClient", {"DisplayClient"}),
@@ -70,13 +69,11 @@ ALLOW = {
     "host/bisquit/foundation/rocket/RocketEntity": ("client-side tick effects behind dist.isClient", {"RocketClient"}),
     "host/bisquit/foundation/player/test/GearRenderGameTests": ("game tests; NeoForge registers none in production", {"GearAppearanceKt", "SuitAppearance", "TankAppearance"}),
     "host/bisquit/foundation/mixin/CameraCryogenicMixin": (CLIENT_MIXIN, {"Camera", "CryogenicView", "CryogenicView$Shot"}),
-    "host/bisquit/foundation/mixin/CapeLayerCryogenicMixin": (CLIENT_MIXIN,
-        {"CapeLayer", "AbstractClientPlayer", "CryogenicView", "PoseStack", "MultiBufferSource"}),
+    "host/bisquit/foundation/mixin/ClientInputFreefallMixin": (CLIENT_MIXIN, {"ClientInput"}),
     "host/bisquit/foundation/mixin/ClientLevelShadeMixin": (CLIENT_MIXIN, {"ClientLevel", "SideSunShading"}),
-    "host/bisquit/foundation/mixin/ModelBlockRendererShadeMixin": (CLIENT_MIXIN, {"ModelBlockRenderer", "BakedQuad", "PoseStack", "PoseStack$Pose", "VertexConsumer", "SideSunShading"}),
-    "host/bisquit/foundation/mixin/HumanoidModelFreefallMixin": (CLIENT_MIXIN, {"HumanoidModel", "ZeroGClient", "CryogenicView"}),
-    "host/bisquit/foundation/mixin/LivingEntityRendererCryogenicMixin": (CLIENT_MIXIN,
-        {"LivingEntityRenderer", "CryogenicView", "PoseStack", "MultiBufferSource"}),
+    "host/bisquit/foundation/mixin/HumanoidModelFreefallMixin": (CLIENT_MIXIN, {"HumanoidModel", "HumanoidRenderState", "ZeroGClient", "CryogenicView"}),
+    "host/bisquit/foundation/mixin/ModelBlockRendererShadeMixin": (CLIENT_MIXIN,
+        {"ModelBlockRenderer", "BakedQuad", "BlockAndTintGetter", "BlockQuadOutput", "QuadInstance", "SideSunShading"}),
     "host/bisquit/foundation/mixin/WorldOpenFlowsMixin": (CLIENT_MIXIN, {"WorldOpenFlows"}),
 }
 

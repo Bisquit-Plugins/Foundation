@@ -7,7 +7,6 @@ import host.bisquit.foundation.content.core.blocks.ladder
 import host.bisquit.foundation.content.core.blocks.ladderOf
 import host.bisquit.foundation.content.core.blocks.mineralDrop
 import host.bisquit.foundation.content.core.blocks.shapeId
-import host.bisquit.foundation.content.core.blocks.simpleBlock
 import host.bisquit.foundation.content.core.blocks.slab
 import host.bisquit.foundation.content.core.blocks.slabOf
 import host.bisquit.foundation.content.core.blocks.stairs
@@ -19,8 +18,6 @@ import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.Drops
 import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.core.registry.ToolLevel
-import net.minecraft.client.data.models.BlockModelGenerators
-import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.resources.Identifier
@@ -123,20 +120,10 @@ object GsDecoration : ContentModule("gs_decoration") {
         )
     })
 
-    private val fullBlocks get() = blocks - DECORATION_SHAPES.values.flatten().toSet() - DECORATION_LADDERS.keys
+    internal val fullBlocks get() = blocks - DECORATION_SHAPES.values.flatten().toSet() - DECORATION_LADDERS.keys
 
     override fun recipes(output: RecipeOutput) {
         DECORATION_SHAPES.forEach { (base, shapes) -> output.decorationShapes(base, *shapes.toTypedArray()) }
         DECORATION_LADDERS.forEach { (ladder, bases) -> output.decorationLadder(ladder, *bases.toTypedArray()) }
-    }
-
-    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {
-        fullBlocks.forEach { entry ->
-            val model = Foundation.id("block/${entry.id.path}")
-            blocks.simpleBlock(entry.get(), model)
-            blocks.registerSimpleItemModel(entry.get(), model)
-        }
-        DECORATION_SHAPES.forEach { (base, shapes) -> blocks.decorationShapes(Foundation.id("block/${base.id.path}"), *shapes.toTypedArray()) }
-        DECORATION_LADDERS.keys.forEach(blocks::decorationLadder)
     }
 }

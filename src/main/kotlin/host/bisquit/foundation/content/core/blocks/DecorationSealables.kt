@@ -7,11 +7,6 @@ import host.bisquit.foundation.fixture.EnclosedWireBlock
 import host.bisquit.foundation.fluid.pipe.FluidPipeBlock
 import host.bisquit.foundation.oxygen.SealableBlocks
 import net.minecraft.advancements.triggers.InventoryChangeTrigger
-import net.minecraft.client.data.models.BlockModelGenerators
-import net.minecraft.client.data.models.ItemModelGenerators
-import net.minecraft.client.data.models.model.ModelTemplates
-import net.minecraft.client.data.models.model.TextureMapping
-import net.minecraft.client.resources.model.sprite.Material
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.recipes.RecipeCategory
@@ -57,11 +52,5 @@ object DecorationSealables : GalacticraftBlocks("decoration_sealables") {
         ShapedRecipeBuilder.shaped(output.lookup(Registries.ITEM), RecipeCategory.MISC, entry).pattern("XYX")
             .define('X', decoration).define('Y', BuiltInRegistries.ITEM.getValue(Foundation.id(conduit.core)))
             .unlockedBy("has_$base", InventoryChangeTrigger.TriggerInstance.hasItems(decoration)).save(output)
-    }
-
-    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) = entries.forEach { (_, _, entry) ->
-        val model = ModelTemplates.CUBE_ALL.create(entry.get(), TextureMapping.cube(Material(Foundation.id("block/sealable/${entry.id.path}"))), blocks.modelOutput)
-        blocks.simpleBlock(entry.get(), model)
-        blocks.registerSimpleItemModel(entry.get(), model)
     }
 }

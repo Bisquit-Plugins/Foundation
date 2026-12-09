@@ -2,19 +2,12 @@ package host.bisquit.foundation.core.datagen
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.Modules
+import host.bisquit.foundation.core.datagen.client.Models
 import host.bisquit.foundation.core.registry.Drops
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import net.minecraft.advancements.Advancement
-import net.minecraft.client.data.models.BlockModelGenerators
-import net.minecraft.client.data.models.ItemModelGenerators
-import net.minecraft.client.data.models.ItemModelOutput
-import net.minecraft.client.data.models.ModelProvider
-import net.minecraft.client.data.models.model.ItemModelUtils
-import net.minecraft.client.renderer.item.ClientItem
-import net.minecraft.client.renderer.item.ItemModel
-import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.CachedOutput
@@ -46,7 +39,6 @@ import java.nio.file.Files
 import net.minecraft.server.packs.PackType
 import net.minecraft.server.packs.resources.ResourceManager
 import java.util.concurrent.CompletableFuture
-import java.util.stream.Stream
 
 /** Wires every module's entries and hooks into the vanilla data generators. Run with `tools/gradle.sh runData`. */
 object DataGen {
@@ -153,31 +145,5 @@ object DataGen {
     private class Recipes(recipes: BootstrapContext<Recipe<*>>, advancements: BootstrapContext<Advancement>) :
         RecipeProvider(recipes, advancements, Foundation.ID) {
         override fun buildRecipes() = Modules.all.forEach { it.recipes(output) }
-    }
-
-    /**
-     * Block states and models from the modules' [host.bisquit.foundation.core.registry.ContentModule.models] hooks.
-     * Every item a module does not describe, and that has no hand-written `items/<id>.json`, gets a client item
-     * showing the model `item/<id>`.
-     */
-    private class Models(output: PackOutput) : ModelProvider(output, Foundation.ID) {
-
-        override fun registerModels(blockModels: BlockModelGenerators, itemModels: ItemModelGenerators) {
-            val described = mutableSetOf<Item>()
-            val output = object : ItemModelOutput by itemModels.itemModelOutput {
-                override fun accept(item: Item, model: ItemModel.Unbaked, properties: ClientItem.Properties) {
-                    described += item
-                    itemModels.itemModelOutput.accept(item, model, properties)
-                }
-            }
-            val blocks = BlockModelGenerators(blockModels.blockStateOutput, output, blockModels.modelOutput)
-            Modules.all.forEach { it.models(blocks, ItemModelGenerators(output, itemModels.modelOutput)) }
-            Modules.all.flatMap { module -> module.items.map { it.holder } + module.blocks.mapNotNull { it.item } }
-                .filter { it.get() !in described && existing.getResource(Foundation.id("items/${it.id.path}.json")).isEmpty }
-                .forEach { itemModels.itemModelOutput.accept(it.get(), ItemModelUtils.plainModel(Foundation.id("item/${it.id.path}"))) }
-        }
-
-        override fun getKnownBlocks(): Stream<out Holder<Block>> = Stream.empty()
-        override fun getKnownItems(): Stream<out Holder<Item>> = Stream.empty()
     }
 }

@@ -1,8 +1,6 @@
 package host.bisquit.foundation.core.registry
 
 import host.bisquit.foundation.Foundation
-import net.minecraft.client.data.models.BlockModelGenerators
-import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.recipes.RecipeOutput
@@ -81,12 +79,5 @@ abstract class ContentModule(val name: String) {
         otherRegisters.forEach { it.register(bus) }
     }
 
-
     open fun recipes(output: RecipeOutput) {}
-
-    /**
-     * For block states, models and client items that are simpler to generate than to hand-write. Items left out
-     * get a client item showing `item/<id>` unless `assets/foundation/items/<id>.json` exists.
-     */
-    open fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {}
 }

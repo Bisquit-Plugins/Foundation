@@ -27,9 +27,6 @@ import host.bisquit.foundation.utility.EmergencyKitItem
 import host.bisquit.foundation.vehicle.VehicleItem
 import host.bisquit.foundation.vehicle.VehicleKind
 import net.minecraft.ChatFormatting
-import net.minecraft.client.data.models.BlockModelGenerators
-import net.minecraft.client.data.models.ItemModelGenerators
-import net.minecraft.client.data.models.model.ModelTemplates
 import net.minecraft.core.component.DataComponents
 import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvents
@@ -218,10 +215,6 @@ object CoreItems : ContentModule("core_items") {
         val properties = properties().food(FoodProperties(base.nutrition * 2, base.saturation * 2, base.canAlwaysEat), consumable)
             .usingConvertsTo(TIN_CANISTER.get())
         Item(if (glint) properties.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true) else properties)
-    }
-
-    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {
-        CANNED_FOODS.forEach { items.generateFlatItem(it.get(), ModelTemplates.FLAT_ITEM) }
     }
 
     private fun food(id: String, food: FoodProperties, canned: Boolean = false) = item(id) {

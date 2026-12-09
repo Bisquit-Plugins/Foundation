@@ -88,9 +88,10 @@ Then add the object to your group's list (for example `coreBlockModules` in
 yours; `content/Modules.kt` already includes every group.
 
 - Loot tables and block and item tags are generated from the entries. Default loot is "drops itself".
-- Recipes, and blockstates or models you prefer to generate, go in the module's `recipes` and
-  `models` overrides. Every item gets a client item (`items/<id>.json`) showing `item/<id>` unless `models` describes it
-  or a hand-written one exists. Hand-written or converted JSON under
+- Recipes go in the module's `recipes` override. Blockstates or models you prefer to generate go in a function
+  `(BlockModelGenerators, ItemModelGenerators)` in a `client` package next to the module (model classes are client-only),
+  listed in `core/datagen/client/Models.kt`. Every item gets a client item (`items/<id>.json`) showing `item/<id>` unless
+  such a function describes it or a hand-written one exists. Hand-written or converted JSON under
   `src/main/resources` is equally fine; use whichever is less work for the block at hand.
 - Creative tabs and JEI are sorted by `core/registry/TabOrder.kt`, which groups entries by id and class. When you add
   blocks or items, check where they land among their neighbours (an id such as `music_disc_sulfur_rain` can match

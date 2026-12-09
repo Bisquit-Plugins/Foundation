@@ -16,8 +16,6 @@ import host.bisquit.foundation.fixture.VacuumGlassBlock
 import host.bisquit.foundation.utility.ConcealedRedstoneBlock
 import host.bisquit.foundation.utility.ConcealedRepeaterBlock
 import host.bisquit.foundation.utility.PlayerDetectorBlock
-import net.minecraft.client.data.models.BlockModelGenerators
-import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.particles.ParticleTypes
@@ -162,6 +160,4 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
         output.decorationShapes(TIN_DECORATION_BLOCK_2, TIN_DECORATION_SLAB_2, TIN_DECORATION_STAIRS_2, TIN_DECORATION_WALL_2, crafting = false)
         output.decorationLadder(TIN_DECORATION_LADDER, TIN_DECORATION_BLOCK_1, TIN_DECORATION_BLOCK_2)
     }
-
-    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) = blocks.decorationLadder(TIN_DECORATION_LADDER)
 }

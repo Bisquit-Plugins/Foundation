@@ -1,6 +1,5 @@
 package host.bisquit.foundation.content.asteroids
 
-import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.beam.BeamMachineBlock
 import host.bisquit.foundation.beam.BeamNodeBlock
 import host.bisquit.foundation.content.core.blocks.CoreBlocks
@@ -33,8 +32,6 @@ import host.bisquit.foundation.rocket.RocketItem
 import host.bisquit.foundation.rocket.RocketTier
 import host.bisquit.foundation.tool.TitaniumAxeItem
 import host.bisquit.foundation.tool.TitaniumSwordItem
-import net.minecraft.client.data.models.BlockModelGenerators
-import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.util.valueproviders.UniformInt
 import net.minecraft.world.item.BlockItem
@@ -135,11 +132,6 @@ internal object AsteroidContent : ContentModule("asteroids") {
     override fun recipes(output: RecipeOutput) {
         output.decorationShapes(STEEL_DECORATION_BLOCK, CoreBlocks.STEEL_DECORATION_SLAB, STEEL_DECORATION_STAIRS, STEEL_DECORATION_WALL)
         output.decorationLadder(STEEL_DECORATION_LADDER, STEEL_DECORATION_BLOCK)
-    }
-
-    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {
-        blocks.decorationShapes(Foundation.id("block/asteroids/asteroid_deco_model"), STEEL_DECORATION_STAIRS, STEEL_DECORATION_WALL)
-        blocks.decorationLadder(STEEL_DECORATION_LADDER)
     }
 
     private fun space() = Item.Properties().rarity(SpaceRarity.SPACE)

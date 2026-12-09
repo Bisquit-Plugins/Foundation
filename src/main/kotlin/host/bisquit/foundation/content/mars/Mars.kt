@@ -16,11 +16,7 @@ import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.SpaceRarity
 import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.core.registry.ToolLevel
-import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.content.core.blocks.simpleBlock
 import net.minecraft.advancements.triggers.InventoryChangeTrigger
-import net.minecraft.client.data.models.BlockModelGenerators
-import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.data.recipes.RecipeOutput
@@ -83,16 +79,6 @@ object MarsTerrain : MarsBlockModule("mars_terrain") {
         }
         DESH_DECORATION_SHAPES.forEach { (base, shapes) -> output.decorationShapes(base, *shapes.toTypedArray()) }
         output.decorationLadder(DESH_DECORATION_LADDER, *DESH_DECORATION_BLOCKS.toTypedArray())
-    }
-
-    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {
-        DESH_DECORATION_SHAPES.forEach { (base, shapes) ->
-            val model = Foundation.id("block/${base.id.path}")
-            blocks.simpleBlock(base.get(), model)
-            blocks.registerSimpleItemModel(base.get(), model)
-            blocks.decorationShapes(model, *shapes.toTypedArray())
-        }
-        blocks.decorationLadder(DESH_DECORATION_LADDER)
     }
 }
 
