@@ -8,11 +8,14 @@ import host.bisquit.foundation.machine.*
 import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
 import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.access.ItemAccess
+import net.neoforged.neoforge.transfer.item.ItemResource
+import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper
 
 object GsUtility : MachineFamily() {
     val STORAGE = blockEntity("modern_storage_module", ::ModernStorageBlockEntity)
@@ -50,16 +53,17 @@ class EnergyPadBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
 
     fun chargeStanding(entity: LivingEntity): Boolean {
         if (entity !is Player || disabled || redstoneOff || energy.stored <= gj(200)) return false
-        var charged = chargeFirst(entity.armorSlots)
-        charged = chargeFirst(entity.inventory.items) || charged
+        val inventory = PlayerInventoryWrapper.of(entity)
+        var charged = chargeFirst(inventory.armorSlots)
+        charged = chargeFirst(inventory.mainSlots) || charged
         return charged
     }
 
-    private fun chargeFirst(stacks: Iterable<ItemStack>): Boolean {
-        for (stack in stacks) {
-            val receiver = stack.getCapability(Capabilities.EnergyStorage.ITEM) ?: continue
-            if (receiver.receiveEnergy(gj(350), true) <= 0) continue
-            receiver.receiveEnergy(gj(350), false)
+    private fun chargeFirst(slots: ResourceHandler<ItemResource>): Boolean {
+        for (index in 0 until slots.size()) {
+            if (slots.getResource(index).isEmpty) continue
+            val receiver = ItemAccess.forHandlerIndexStrict(slots, index).getCapability(Capabilities.Energy.ITEM) ?: continue
+            if (transact { receiver.insert(gj(350), it) } <= 0) continue
             energy.stored -= gj(200)
             return true
         }

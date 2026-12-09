@@ -9,7 +9,7 @@ import host.bisquit.foundation.rocket.RocketLeftAtmosphereEvent
 import host.bisquit.foundation.space.celestialBody
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.portal.DimensionTransition
+import net.minecraft.world.level.portal.TeleportTransition
 import net.minecraft.world.phys.Vec3
 
 /** Takes addressed rockets before travel's LOWEST listener removes uncrewed rockets or opens the map. */
@@ -48,14 +48,14 @@ internal object AutomatedFlight {
 
     private fun replace(rocket: RocketEntity, target: ServerLevel, position: Vec3, prepare: (RocketEntity) -> Unit) {
         val arrival = RocketItem.create(target, rocket.toItemStack()) ?: return rocket.discard()
-        arrival.moveTo(position.x, position.y, position.z, rocket.yRot, 0f)
+        arrival.snapTo(position.x, position.y, position.z, rocket.yRot, 0f)
         prepare(arrival)
         if (!target.addFreshEntity(arrival)) return rocket.discard()
         val passengers = rocket.passengers.toList()
         rocket.ejectPassengers()
         passengers.forEach { passenger ->
-            passenger.changeDimension(DimensionTransition(target, arrival.position(), Vec3.ZERO, passenger.yRot, passenger.xRot,
-                DimensionTransition.DO_NOTHING))?.startRiding(arrival, true)
+            passenger.teleport(TeleportTransition(target, arrival.position(), Vec3.ZERO, passenger.yRot, passenger.xRot,
+                TeleportTransition.DO_NOTHING))?.startRiding(arrival, true, true)
         }
         rocket.discard()
     }

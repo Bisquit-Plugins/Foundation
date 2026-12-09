@@ -1,11 +1,12 @@
 package host.bisquit.foundation.gsmachine
 
+import com.mojang.datafixers.util.Either
 import com.mojang.serialization.Codec
+import com.mojang.serialization.DataResult
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.foundation.machine.MachineFamily
 import host.bisquit.foundation.machine.MachineRecipe
-import net.minecraft.core.NonNullList
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
@@ -17,40 +18,53 @@ import net.minecraft.world.item.crafting.RecipeInput
 import net.minecraft.world.level.Level
 import net.neoforged.neoforge.common.util.RecipeMatcher
 import net.neoforged.neoforge.fluids.FluidStack
+import java.util.Optional
+import kotlin.jvm.optionals.getOrNull
 
 class MachineInput(val stacks: List<ItemStack>) : RecipeInput {
     override fun getItem(index: Int) = stacks[index]
     override fun size() = stacks.size
 }
 
-/** Assembly uses a 3x3 grid; rocket assembly matches its twelve occupied component positions shapelessly. */
-class AssemblyRecipe(val inputs: List<Ingredient>, val shaped: Boolean, result: ItemStack, val rocket: Boolean) :
+/**
+ * Assembly uses a 3x3 grid whose empty cells are `[]`; rocket assembly matches its twelve occupied component positions
+ * shapelessly.
+ */
+class AssemblyRecipe(val inputs: List<Optional<Ingredient>>, val shaped: Boolean, result: ItemStack, val rocket: Boolean) :
     MachineRecipe<MachineInput>(result) {
     override fun getType() = if (rocket) GsRecipes.ROCKET_ASSEMBLING.get() else GsRecipes.ASSEMBLING.get()
     override fun getSerializer() = if (rocket) GsRecipes.ROCKET_SERIALIZER.get() else GsRecipes.ASSEMBLY_SERIALIZER.get()
-    override fun getIngredients() = NonNullList.of(Ingredient.EMPTY, *inputs.toTypedArray())
+    override val ingredients = inputs.mapNotNull { it.getOrNull() }
 
     override fun matches(input: MachineInput, level: Level): Boolean {
         if (!shaped) {
             val stacks = input.stacks.filterNot(ItemStack::isEmpty)
-            return stacks.size == inputs.size && RecipeMatcher.findMatches(stacks, inputs) != null
+            return stacks.size == ingredients.size && RecipeMatcher.findMatches(stacks, ingredients) != null
         }
         if (input.size() != 9 || inputs.size != 9) return false
-        return inputs.indices.all { inputs[it].test(input.getItem(it)) } ||
-            inputs.indices.all { inputs[it / 3 * 3 + 2 - it % 3].test(input.getItem(it)) }
+        return inputs.indices.all { Ingredient.testOptionalIngredient(inputs[it], input.getItem(it)) } ||
+            inputs.indices.all { Ingredient.testOptionalIngredient(inputs[it / 3 * 3 + 2 - it % 3], input.getItem(it)) }
     }
 
     companion object {
+        private val EMPTY_CELL: Codec<List<String>> = Codec.STRING.listOf().validate { cell ->
+            if (cell.isEmpty()) DataResult.success(cell) else DataResult.error { "An empty assembling cell is written []" }
+        }
+        private val CELL: Codec<Optional<Ingredient>> = Codec.either(Ingredient.CODEC, EMPTY_CELL).xmap(
+            { it.left() },
+            { cell -> cell.map { Either.left<Ingredient, List<String>>(it) }.orElseGet { Either.right(emptyList()) } },
+        )
+
         fun codec(rocket: Boolean): MapCodec<AssemblyRecipe> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
-                Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(AssemblyRecipe::inputs),
+                CELL.listOf().fieldOf("ingredients").forGetter(AssemblyRecipe::inputs),
                 Codec.BOOL.optionalFieldOf("shaped", false).forGetter(AssemblyRecipe::shaped),
-                ItemStack.STRICT_CODEC.fieldOf("result").forGetter(AssemblyRecipe::result),
+                MachineRecipe.RESULT_CODEC.fieldOf("result").forGetter(AssemblyRecipe::result),
             ).apply(instance) { ingredients, shaped, result -> AssemblyRecipe(ingredients, shaped, result, rocket) }
         }
 
         fun streamCodec(rocket: Boolean): StreamCodec<RegistryFriendlyByteBuf, AssemblyRecipe> = StreamCodec.composite(
-            Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), AssemblyRecipe::inputs,
+            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), AssemblyRecipe::inputs,
             ByteBufCodecs.BOOL, AssemblyRecipe::shaped,
             ItemStack.STREAM_CODEC, AssemblyRecipe::result,
         ) { ingredients, shaped, result -> AssemblyRecipe(ingredients, shaped, result, rocket) }
@@ -61,7 +75,7 @@ data class RecyclingOutput(val stack: ItemStack, val chance: Int) {
     companion object {
         val CODEC: Codec<RecyclingOutput> = RecordCodecBuilder.create { instance ->
             instance.group(
-                ItemStack.STRICT_CODEC.fieldOf("stack").forGetter(RecyclingOutput::stack),
+                MachineRecipe.RESULT_CODEC.fieldOf("stack").forGetter(RecyclingOutput::stack),
                 Codec.intRange(0, 100).fieldOf("chance").forGetter(RecyclingOutput::chance),
             ).apply(instance, ::RecyclingOutput)
         }
@@ -90,14 +104,14 @@ data class RecyclingFluid(val id: String, val amount: Int) {
 class RecyclingRecipe(val input: Ingredient, val count: Int, val outputs: List<RecyclingOutput>, val fluid: RecyclingFluid) :
     MachineRecipe<MachineInput>(outputs.firstOrNull()?.stack ?: ItemStack.EMPTY) {
     override fun matches(input: MachineInput, level: Level) = input.size() == 1 && this.input.test(input.getItem(0)) && input.getItem(0).count >= count
-    override fun getIngredients() = NonNullList.of(Ingredient.EMPTY, input)
+    override val ingredients = listOf(input)
     override fun getType() = GsRecipes.RECYCLING.get()
     override fun getSerializer() = GsRecipes.RECYCLING_SERIALIZER.get()
 
     companion object {
         val CODEC: MapCodec<RecyclingRecipe> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
-                Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(RecyclingRecipe::input),
+                Ingredient.CODEC.fieldOf("ingredient").forGetter(RecyclingRecipe::input),
                 Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(RecyclingRecipe::count),
                 RecyclingOutput.CODEC.listOf().fieldOf("outputs").forGetter(RecyclingRecipe::outputs),
                 RecyclingFluid.CODEC.optionalFieldOf("fluid", RecyclingFluid.EMPTY).forGetter(RecyclingRecipe::fluid),

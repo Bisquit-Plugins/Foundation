@@ -1,8 +1,8 @@
 package host.bisquit.foundation.gsmachine
 
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.RecipeManager
-import net.minecraft.world.level.Level
 import net.neoforged.neoforge.fluids.FluidStack
 
 /**
@@ -18,9 +18,10 @@ internal class RecipeMemo<T : Any> {
     private var flag = false
     private var result: T? = null
 
-    fun get(level: Level, items: List<ItemStack>, fluids: List<FluidStack> = emptyList(), flag: Boolean = false, find: () -> T?): T? {
-        if (recipes !== level.recipeManager || flag != this.flag || !same(items, fluids)) {
-            recipes = level.recipeManager
+    fun get(level: ServerLevel, items: List<ItemStack>, fluids: List<FluidStack> = emptyList(), flag: Boolean = false, find: () -> T?): T? {
+        val manager = level.recipeAccess()
+        if (recipes !== manager || flag != this.flag || !same(items, fluids)) {
+            recipes = manager
             this.items = items
             this.fluids = fluids
             this.flag = flag

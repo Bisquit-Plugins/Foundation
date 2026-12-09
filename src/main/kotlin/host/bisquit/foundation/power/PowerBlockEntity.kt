@@ -23,7 +23,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.CustomData
 import net.minecraft.core.particles.DustParticleOptions
 import net.minecraft.world.level.Level
-import org.joml.Vector3f
+import net.minecraft.world.attribute.EnvironmentAttributes
 import net.minecraft.world.level.block.state.BlockState
 import kotlin.math.abs
 import kotlin.math.cos
@@ -81,7 +81,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         if (inventory != null) charge(0, gj(kind.maxOutput * if (tier > 1) 2.5f else 1f))
         val body = level.celestialBody
         val environment = body?.value()?.environment
-        val fraction = level.getTimeOfDay(1f)
+        val fraction = sunFraction(level, worldPosition)
         val station = body?.value()?.kind == CelestialBody.Kind.STATION
         val venus = body?.key() == CelestialBodies.VENUS
         val retrograde = environment?.retrograde == true
@@ -161,7 +161,7 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
             }
             else (0 until 100).all { distance ->
                 val pos = worldPosition.offset(x + (distance * -sin(radians)).toInt(), 3 + (distance * abs(cos(radians))).toInt(), z)
-                !level.hasChunkAt(pos) || !level.getBlockState(pos).isSolidRender(level, pos)
+                !level.hasChunkAt(pos) || !level.getBlockState(pos).isSolidRender
             }
             if (clear) samples++
         }
@@ -239,8 +239,8 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
     /** On the client, traces the border of the area [scanPanels] reads with red dust, half a block apart, while [showArea] is on. */
     internal fun clientTick(level: Level) {
         if (!showArea || level.gameTime % 10 != 0L) return
-        val forward = facing.normal
-        val side = facing.clockWise.normal
+        val forward = facing.unitVec3i
+        val side = facing.clockWise.unitVec3i
         fun dust(along: Double, across: Double) = level.addParticle(AREA_DUST,
             worldPosition.x + 0.5 + forward.x * along + side.x * across, worldPosition.y + 0.3,
             worldPosition.z + 0.5 + forward.z * along + side.z * across, 0.0, 0.0, 0.0)
@@ -255,12 +255,11 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
     }
 
     private fun wearFan() {
-        val stack = inventory?.get(1) ?: return
-        val wear = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("destroyedLvl")
-        if (wear >= FAN_DURABILITY[fan]) {
-            stack.shrink(1)
-        } else CustomData.update(DataComponents.CUSTOM_DATA, stack) { it.putInt("destroyedLvl", wear + 1) }
-        setChanged()
+        val inventory = inventory ?: return
+        val stack = inventory[1]
+        val wear = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getIntOr("destroyedLvl", 0)
+        inventory[1] = if (wear >= FAN_DURABILITY[fan]) stack.copyWithCount(stack.count - 1)
+            else stack.copy().also { worn -> CustomData.update(DataComponents.CUSTOM_DATA, worn) { it.putInt("destroyedLvl", wear + 1) } }
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = super.getUpdateTag(registries).apply {
@@ -297,10 +296,13 @@ class PowerBlockEntity(val kind: PowerKind, pos: BlockPos, state: BlockState) : 
         private var moduleRevision = 0
         const val SHOW_AREA_BUTTON = 1
         private const val PANEL_REACH = 20
-        private val AREA_DUST = DustParticleOptions(Vector3f(1f, 0.15f, 0.15f), 1f)
+        private val AREA_DUST = DustParticleOptions(0xFF2626, 1f)
         private val FANS = listOf("iron_fan", "steel_fan", "plastic_fan", "carbon_fan").map(Foundation::id)
         private val FAN_DURABILITY = listOf(600 * 3, 1800 * 3, 7200 * 3, 21600 * 3)
         private val GALACTICRAFT_BODIES = setOf(CelestialBodies.MOON, CelestialBodies.VENUS, CelestialBodies.ASTEROIDS)
         fun fanType(stack: ItemStack) = FANS.indexOf(BuiltInRegistries.ITEM.getKey(stack.item))
+
+        /** How far through its day the sky above [pos] is, 0 at noon, as the body's timeline sets the sun. */
+        fun sunFraction(level: Level, pos: BlockPos) = level.environmentAttributes().getValue(EnvironmentAttributes.SUN_ANGLE, pos) / 360f
     }
 }

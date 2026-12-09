@@ -4,8 +4,9 @@ import host.bisquit.foundation.content.core.blocks.MultiblockType
 import host.bisquit.foundation.content.venus.GeothermalBlock
 import host.bisquit.foundation.machine.MachineBlock
 import net.minecraft.core.BlockPos
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.ItemInteractionResult
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.BlockGetter
@@ -71,14 +72,14 @@ class PowerBlock(properties: Properties, val kind: PowerKind) : MachineBlock(pro
     }
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
-        hit: BlockHitResult): ItemInteractionResult {
-        if (isWrench(stack) && !PowerMultiblock.canPlace(level, pos, parts(pos, state.rotate(Rotation.CLOCKWISE_90)))) return ItemInteractionResult.FAIL
+        hit: BlockHitResult): InteractionResult {
+        if (isWrench(stack) && !PowerMultiblock.canPlace(level, pos, parts(pos, state.rotate(Rotation.CLOCKWISE_90)))) return InteractionResult.FAIL
         return super.useItemOn(stack, state, level, pos, player, hand, hit)
     }
 
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!state.`is`(newState.block) && !level.isClientSide) PowerMultiblock.clear(level, pos, parts(pos, state))
-        super.onRemove(state, level, pos, newState, moving)
+    override fun affectNeighborsAfterRemoval(state: BlockState, level: ServerLevel, pos: BlockPos, movedByPiston: Boolean) {
+        PowerMultiblock.clear(level, pos, parts(pos, state))
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston)
     }
 
     override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =

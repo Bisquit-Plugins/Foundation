@@ -6,7 +6,7 @@ import host.bisquit.foundation.machine.*
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -112,7 +112,7 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
                 }
                 if (progress % 100 == 0 && !inventory[8].isEmpty) {
                     progress = (progress + 2000).coerceAtMost(PROCESS_TIME - 1)
-                    inventory.extractItem(8, 1, false)
+                    inventory.take(8)
                 }
                 setProgress(index, progress)
             }
@@ -138,13 +138,12 @@ class HydroponicBaseBlockEntity(pos: BlockPos, state: BlockState) : MachineBlock
             inventory[9 + index] = if (secondary.isEmpty) ItemStack(crop.secondary, 1 + if (crop.randomSecondary) random.nextInt(2) else 0)
                 else secondary.copyWithCount(secondary.count + 1 + if (crop.randomSecondary) random.nextInt(2) else 0)
         }
-        inventory.extractItem(2 + index * 2, 1, false)
+        inventory.take(2 + index * 2)
     }
 
-
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        if (!tag.contains("Tank") && tag.contains("water")) water = tag.getInt("water")
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        if (input.read("Tank", FluidStack.OPTIONAL_CODEC).isEmpty) input.getInt("water").ifPresent { water = it }
     }
 
     companion object { const val PROCESS_TIME = 12000 }

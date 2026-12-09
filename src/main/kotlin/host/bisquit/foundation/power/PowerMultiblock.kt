@@ -1,11 +1,10 @@
 package host.bisquit.foundation.power
 
-import host.bisquit.foundation.machine.renderUpdatePacket
-
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.core.blocks.MultiblockPartBlock
 import host.bisquit.foundation.content.core.blocks.MultiblockType
 import host.bisquit.foundation.machine.MachineBlockEntity
+import host.bisquit.foundation.machine.renderUpdatePacket
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
@@ -15,7 +14,6 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.BlockGetter
@@ -26,12 +24,14 @@ import net.minecraft.world.level.block.EntityBlock
 import net.minecraft.world.level.block.RenderShape
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
 
 data class PowerPart(val pos: BlockPos, val type: MultiblockType)
 
-/** Shared fake-block placement. The main block calls [clear] from onRemove; parts forward use and destruction to it. */
+/** Shared fake-block placement. The main block calls [clear] once it is removed; parts forward use and destruction to it. */
 object PowerMultiblock {
     fun canPlace(level: LevelReader, main: BlockPos, parts: List<PowerPart>) = parts.all { part ->
         !level.isOutsideBuildHeight(part.pos) && level.hasChunkAt(part.pos) &&
@@ -63,7 +63,7 @@ object PowerMultiblock {
     }
 }
 
-/** A fake block of the multiblock whose controller is the [mainBlock] at [main]. */
+/** A fake block of the multiblock whose controller is the [mainBlock] at [main]. Breaking it breaks the controller. */
 class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(PowerMachines.PART.get(), pos, state) {
     var main: BlockPos? = null
     internal var mainBlock: Block? = null
@@ -102,24 +102,30 @@ class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
         }
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        saveMain(tag)
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        val main = owner
+        this.main = null
+        if (main != null) level?.destroyBlock(main, true)
+        super.preRemoveSideEffects(pos, state)
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        main = if (tag.contains("Main")) BlockPos.of(tag.getLong("Main")) else null
-        mainBlock = if (tag.contains("MainBlock")) BuiltInRegistries.BLOCK.getOptional(Identifier.parse(tag.getString("MainBlock"))).orElse(null)
-            else null
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        main?.let { output.putLong("Main", it.asLong()) }
+        mainBlock?.let { output.putString("MainBlock", BuiltInRegistries.BLOCK.getKey(it).toString()) }
     }
 
-    private fun saveMain(tag: CompoundTag) {
-        main?.let { tag.putLong("Main", it.asLong()) }
-        mainBlock?.let { tag.putString("MainBlock", BuiltInRegistries.BLOCK.getKey(it).toString()) }
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        main = input.getLong("Main").map(BlockPos::of).orElse(null)
+        mainBlock = input.getString("MainBlock").flatMap { BuiltInRegistries.BLOCK.getOptional(Identifier.parse(it)) }.orElse(null)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply(::saveMain)
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        main?.let { putLong("Main", it.asLong()) }
+        mainBlock?.let { putString("MainBlock", BuiltInRegistries.BLOCK.getKey(it).toString()) }
+    }
+
     override fun getUpdatePacket() = renderUpdatePacket()
 }
 
@@ -134,8 +140,8 @@ class PowerPartBlock(properties: Properties) : Block(properties), EntityBlock {
     override fun getRenderShape(state: BlockState) =
         if (state.getValue(MultiblockPartBlock.TYPE) in setOf(MultiblockType.ROCKET_PAD, MultiblockType.BUGGY_PAD)) RenderShape.MODEL
         else RenderShape.INVISIBLE
-    override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
-    override fun propagatesSkylightDown(state: BlockState, level: BlockGetter, pos: BlockPos) = true
+    override fun getLightDampening(state: BlockState) = 0
+    override fun propagatesSkylightDown(state: BlockState) = true
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) =
         if (state.getValue(MultiblockPartBlock.TYPE) in setOf(MultiblockType.SOLAR,
@@ -151,27 +157,16 @@ class PowerPartBlock(properties: Properties) : Block(properties), EntityBlock {
     }
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
-        hit: BlockHitResult): ItemInteractionResult {
-        val main = main(level, pos) ?: return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        hit: BlockHitResult): InteractionResult {
+        val main = main(level, pos) ?: return InteractionResult.TRY_WITH_EMPTY_HAND
         return level.getBlockState(main).useItemOn(stack, level, player, hand, hit.withPosition(main))
     }
 
-    @Suppress("OVERRIDE_DEPRECATION")
-    override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState): ItemStack =
-        main(level, pos)?.let { main -> level.getBlockState(main).block.getCloneItemStack(level, main, level.getBlockState(main)) } ?: ItemStack.EMPTY
+    override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState, includeData: Boolean): ItemStack =
+        main(level, pos)?.let { main -> level.getBlockState(main).getCloneItemStack(level, main, includeData) } ?: ItemStack.EMPTY
 
     override fun playerWillDestroy(level: Level, pos: BlockPos, state: BlockState, player: Player): BlockState {
         if (!level.isClientSide && player.isCreative) main(level, pos)?.let { level.destroyBlock(it, false, player) }
         return super.playerWillDestroy(level, pos, state, player)
-    }
-
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!state.`is`(newState.block) && !level.isClientSide) {
-            val entity = level.getBlockEntity(pos) as? PowerPartBlockEntity
-            val main = entity?.owner
-            entity?.main = null
-            if (main != null) level.destroyBlock(main, true)
-        }
-        super.onRemove(state, level, pos, newState, moving)
     }
 }
