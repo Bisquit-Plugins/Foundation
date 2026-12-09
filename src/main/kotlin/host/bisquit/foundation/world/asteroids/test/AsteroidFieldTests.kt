@@ -33,7 +33,7 @@ object AsteroidFieldTests {
         val holder = field(helper, "asteroids")
         val generator = AsteroidFieldGenerator(holder)
         val randomState = helper.level.chunkSource.randomState()
-        val chunk = ChunkPos(requireNotNull(nearestAsteroid(SEED, holder.value(), BlockPos(0, 128, 0), 1024)).position)
+        val chunk = ChunkPos.containing(requireNotNull(nearestAsteroid(SEED, holder.value(), BlockPos(0, 128, 0), 1024)).position)
         for (seed in listOf(SEED, SEED + 1, SEED)) {
             generator.createState(helper.level.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET), randomState, seed)
             val expected = AsteroidTerrain(holder.value(), seed).generate(chunk.x, chunk.z)
@@ -72,14 +72,14 @@ object AsteroidFieldTests {
             val field = generator.field.value()
             generator.createState(registries.lookupOrThrow(Registries.STRUCTURE_SET), level.chunkSource.randomState(), SEED)
             val center = requireNotNull(nearestAsteroid(SEED, field, BlockPos(0, 128, 0), 1024))
-            val start = ChunkPos(center.position)
+            val start = ChunkPos.containing(center.position)
             val allowed = field.palette.map { it.block }.toSet()
             var solid = 0
             var unexpected = 0
             for (cx in start.x - 2..start.x + 2) for (cz in start.z - 2..start.z + 2) {
                 val chunk = ProtoChunk(ChunkPos(cx, cz), UpgradeData.EMPTY, LevelHeightAccessor.create(0, 256),
-                    registries.registryOrThrow(Registries.BIOME), null)
-                generator.fillFromNoise(Blender.empty(), level.chunkSource.randomState(), level.structureManager(), chunk).join()
+                    level.palettedContainerFactory(), null)
+                generator.buildTerrain(chunk, Blender.empty(), level.chunkSource.randomState(), level.structureManager(), level.biomeManager, null, setOf()).join()
                 for (x in 0 until 16) for (z in 0 until 16) for (y in 0 until 256) {
                     val state = chunk.getBlockState(BlockPos(cx * 16 + x, y, cz * 16 + z))
                     if (!state.isAir) solid++
@@ -106,7 +106,7 @@ object AsteroidFieldTests {
         dimensions.forEach { name ->
             val field = field(helper, name).value()
             val center = requireNotNull(nearestAsteroid(SEED, field, BlockPos(0, 128, 0), 1024))
-            val chunk = ChunkPos(center.position)
+            val chunk = ChunkPos.containing(center.position)
             val terrain = AsteroidTerrain(field, SEED)
             val first = terrain.generate(chunk.x, chunk.z)
             helper.assertTrue(first.sameBlocks(AsteroidTerrain(field, SEED).generate(chunk.x, chunk.z)), "$name is not repeatable")
@@ -135,7 +135,7 @@ object AsteroidFieldTests {
         dimensions.forEach { name ->
             val field = field(helper, name).value()
             val near = requireNotNull(nearestAsteroid(SEED, field, BlockPos(0, 128, 0), 1024))
-            val chunk = ChunkPos(near.position)
+            val chunk = ChunkPos.containing(near.position)
             val terrain = AsteroidTerrain(field, SEED)
             var checked = 0
             for (cx in chunk.x - 2..chunk.x + 2) for (cz in chunk.z - 2..chunk.z + 2) {
@@ -184,5 +184,5 @@ object AsteroidFieldTests {
     }
 
     private fun field(helper: GameTestHelper, name: String): Holder.Reference<AsteroidField> =
-        helper.level.registryAccess().registryOrThrow(AsteroidFields.FIELDS).getHolderOrThrow(ResourceKey.create(AsteroidFields.FIELDS, Foundation.id(name)))
+        helper.level.registryAccess().lookupOrThrow(AsteroidFields.FIELDS).getOrThrow(ResourceKey.create(AsteroidFields.FIELDS, Foundation.id(name)))
 }

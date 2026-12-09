@@ -20,7 +20,9 @@ import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.entity.Entity
-import net.minecraft.world.entity.EntityType
+import net.minecraft.server.permissions.LevelBasedPermissionSet
+import net.minecraft.server.permissions.PermissionSet
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.level.block.Blocks
@@ -51,8 +53,8 @@ object GravityGameTests {
         close(helper, 0.04 * gravityMultiplier(moon, GravityKind.ITEM), 0.04 - 0.062 / 1.75, "Item acceleration")
         close(helper, 0.05 * gravityMultiplier(moon, GravityKind.ARROW), 0.005, "Arrow acceleration")
         close(helper, gravityMultiplier(moon, GravityKind.OTHER), 1.0, "Other entities must keep their gravity")
-        close(helper, fallDistance(20f, moon).toDouble(), 3.6, "Scale fall distance before subtracting safe distance")
-        helper.assertTrue(ceil(fallDistance(20f, moon) - 3f) == 1f, "A 20-block Moon fall must cause one damage before armor")
+        close(helper, fallDistance(20.0, moon), 3.6, "Scale fall distance before subtracting safe distance")
+        helper.assertTrue(ceil(fallDistance(20.0, moon) - 3.0) == 1.0, "A 20-block Moon fall must cause one damage before armor")
         helper.succeed()
     }
 
@@ -78,7 +80,7 @@ object GravityGameTests {
             close(helper, gravityMultiplier(overworld, kind), 1.0, "Overworld must preserve $kind gravity")
         }
         close(helper, gravityScale(helper.level), 1.0, "Public scale must use the Overworld multiplier")
-        close(helper, fallDistance(20f, null).toDouble(), 20.0, "No body must preserve fall distance")
+        close(helper, fallDistance(20.0, null), 20.0, "No body must preserve fall distance")
         close(helper, 0.04 * gravityMultiplier(moon.copy(gravity = 0f), GravityKind.ITEM), 0.002,
             "Nonzero-gravity dimensions retain the old item minimum")
         close(helper, 0.04 * gravityMultiplier(moon.copy(gravity = 2f), GravityKind.ITEM), 0.04 + 0.08 / 1.75,
@@ -104,10 +106,10 @@ object GravityGameTests {
     @JvmStatic
     fun gravityCommandSwitchesEarthGravity(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
-        val dispatcher = player.server.commands.dispatcher
-        fun run(command: String, permission: Int = 2) =
+        val dispatcher = player.level().server.commands.dispatcher
+        fun run(command: String, permission: PermissionSet = LevelBasedPermissionSet.GAMEMASTER) =
             dispatcher.execute(command, player.createCommandSourceStack().withPermission(permission).withSuppressedOutput())
-        val denied = try { run("gravity earth", permission = 0); false } catch (_: CommandSyntaxException) { true }
+        val denied = try { run("gravity earth", permission = PermissionSet.NO_PERMISSIONS); false } catch (_: CommandSyntaxException) { true }
         helper.assertTrue(denied && !player.getData(Physics.earthGravity), "Non-operators must not change their gravity")
         run("gravity earth")
         helper.assertTrue(player.getData(Physics.earthGravity), "/gravity earth must keep Overworld gravity")
@@ -119,7 +121,7 @@ object GravityGameTests {
     @GameTest
     @JvmStatic
     fun livingModifierUpdatesAndRemoves(helper: GameTestHelper) {
-        val zombie = helper.spawn(EntityType.ZOMBIE, 0, 1, 0)
+        val zombie = helper.spawn(EntityTypes.ZOMBIE, 0, 1, 0)
         val attribute = requireNotNull(zombie.getAttribute(Attributes.GRAVITY))
         val original = attribute.value
         close(helper, original, 0.08, "Zombie base gravity")
@@ -144,7 +146,7 @@ object GravityGameTests {
     @GameTest
     @JvmStatic
     fun gravityModuleOverridesZeroGravityWithoutResync(helper: GameTestHelper) {
-        val zombie = helper.spawn(EntityType.ZOMBIE, 0, 1, 0)
+        val zombie = helper.spawn(EntityTypes.ZOMBIE, 0, 1, 0)
         val attribute = requireNotNull(zombie.getAttribute(Attributes.GRAVITY))
         val weightless = moon.copy(gravity = 0f)
         applyGravity(zombie, weightless)
@@ -163,7 +165,7 @@ object GravityGameTests {
     @GameTest
     @JvmStatic
     fun chickenOxygenReachesThroughPermeableBlocks(helper: GameTestHelper) {
-        val chicken = helper.spawn(EntityType.CHICKEN, 8, 2, 8)
+        val chicken = helper.spawn(EntityTypes.CHICKEN, 8, 2, 8)
         helper.setBlock(BlockPos(8, 2, 8), Blocks.COBWEB)
         helper.setBlock(BlockPos(9, 2, 8), BuiltInRegistries.BLOCK.getValue(Foundation.id("breathable_air")))
         helper.assertTrue(chickenHasAir(chicken), "Oxygen must reach a chicken through its permeable block")
@@ -179,7 +181,7 @@ object GravityGameTests {
     fun itemGravityMixinIsApplied(helper: GameTestHelper) {
         helper.assertTrue(Entity::class.java.declaredMethods.any { it.name.endsWith("foundation\$gravity") },
             "Entity must contain the injected gravity handler")
-        val item = ItemEntity(EntityType.ITEM, helper.level)
+        val item = ItemEntity(EntityTypes.ITEM, helper.level)
         close(helper, item.gravity, 0.04, "The mixin must preserve vanilla item gravity in the Overworld")
         item.setNoGravity(true)
         close(helper, item.gravity, 0.0, "The mixin must preserve vanilla no-gravity entities")

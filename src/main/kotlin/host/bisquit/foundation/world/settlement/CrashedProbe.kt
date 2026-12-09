@@ -5,18 +5,15 @@ import host.bisquit.foundation.core.block.FacingBlock
 import host.bisquit.foundation.machine.holdsEnergy
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
 import net.minecraft.core.NonNullList
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
 import net.minecraft.util.RandomSource
 import net.minecraft.world.Container
 import net.minecraft.world.ContainerHelper
-import net.minecraft.world.Containers
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.SimpleContainer
 import net.minecraft.world.WorldlyContainer
@@ -26,11 +23,14 @@ import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.EntityBlock
 import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.MapColor
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.BlockHitResult
 
 class CrashedProbeBlock : FacingBlock(Properties.of().mapColor(MapColor.METAL).strength(4.5f, 0.5f)
@@ -38,18 +38,7 @@ class CrashedProbeBlock : FacingBlock(Properties.of().mapColor(MapColor.METAL).s
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = CrashedProbeBlockEntity(pos, state)
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? CrashedProbeBlockEntity)?.let(player::openMenu)
-        return InteractionResult.sidedSuccess(level.isClientSide)
-    }
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, replacement: BlockState, moving: Boolean) {
-        if (!state.`is`(replacement.block)) {
-            val probe = level.getBlockEntity(pos) as? CrashedProbeBlockEntity
-            if (probe != null) {
-                Containers.dropContents(level, pos, probe)
-                if (probe.dropCore && !level.isClientSide)
-                    popResource(level, pos, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("radioisotope_core"))))
-            }
-        }
-        super.onRemove(state, level, pos, replacement, moving)
+        return InteractionResult.SUCCESS
     }
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
         level.addParticle(ParticleTypes.SMOKE, pos.x + 0.65, pos.y + 1.0, pos.z + 0.9, 0.0, 0.0, 0.0)
@@ -69,16 +58,21 @@ class CrashedProbeBlockEntity(pos: BlockPos, state: BlockState) : RandomizableCo
     override fun getSlotsForFace(side: Direction) = intArrayOf()
     override fun canPlaceItemThroughFace(slot: Int, stack: ItemStack, side: Direction?) = false
     override fun canTakeItemThroughFace(slot: Int, stack: ItemStack, side: Direction) = false
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.putBoolean("DropCore", dropCore)
-        if (!trySaveLootTable(tag)) ContainerHelper.saveAllItems(tag, contents, registries)
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putBoolean("DropCore", dropCore)
+        if (!trySaveLootTable(output)) ContainerHelper.saveAllItems(output, contents)
     }
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        dropCore = tag.getBoolean("DropCore")
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        dropCore = input.getBooleanOr("DropCore", false)
         contents = NonNullList.withSize(6, ItemStack.EMPTY)
-        if (!tryLoadLootTable(tag)) ContainerHelper.loadAllItems(tag, contents, registries)
+        if (!tryLoadLootTable(input)) ContainerHelper.loadAllItems(input, contents)
+    }
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        super.preRemoveSideEffects(pos, state)
+        val world = level ?: return
+        if (dropCore) Block.popResource(world, pos, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("radioisotope_core"))))
     }
     companion object { val LOOT = ResourceKey.create(Registries.LOOT_TABLE, Foundation.id("chests/crashed_probe")) }
 }

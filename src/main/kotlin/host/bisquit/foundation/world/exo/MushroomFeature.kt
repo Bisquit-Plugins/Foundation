@@ -2,17 +2,14 @@ package host.bisquit.foundation.world.exo
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.util.RandomSource
+import net.minecraft.world.level.WorldGenLevel
 import net.minecraft.world.level.block.RotatedPillarBlock
-import net.minecraft.world.level.levelgen.feature.Feature
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
+import net.minecraft.world.level.chunk.ChunkGenerator
 
 /** Two leg arrangements and a four-layer acid-filled mushroom cap. */
-internal class MushroomFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
-    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
-        val level = context.level()
-        val origin = context.origin()
-        val random = context.random()
+internal class MushroomFeature : FixedFeature() {
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean {
         if (!level.onSoil(origin, setOf("proxima_b_rocky_surface")) || !level.isEmptyBlock(origin)) return false
         val log = exoState("proxima_b_mushroom_log")
         fun leg(pos: BlockPos, axis: Direction.Axis = Direction.Axis.Y) {

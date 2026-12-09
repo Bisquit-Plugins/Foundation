@@ -10,10 +10,13 @@ import net.minecraft.client.model.geom.PartPose
 import net.minecraft.client.model.geom.builders.CubeListBuilder
 import net.minecraft.client.model.geom.builders.LayerDefinition
 import net.minecraft.client.model.geom.builders.MeshDefinition
-import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
+import net.minecraft.client.renderer.entity.state.EntityRenderState
+import net.minecraft.client.renderer.rendertype.RenderType
+import net.minecraft.client.renderer.rendertype.RenderTypes
+import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
@@ -52,29 +55,39 @@ object MeteorClient {
         }
     }
 
-    private class MeteorRenderer(context: EntityRendererProvider.Context) : EntityRenderer<Meteor>(context) {
+    private class MeteorState : EntityRenderState() {
+        var yRot = 0f
+        var size = 1
+    }
+
+    private class MeteorRenderer(context: EntityRendererProvider.Context) : EntityRenderer<Meteor, MeteorState>(context) {
         private val model = context.bakeLayer(layer)
 
         private companion object {
-            val TEXTURE = Foundation.id("textures/model/meteor.png")
-            val RENDER_TYPE: RenderType = RenderType.entityCutout(TEXTURE)
+            val RENDER_TYPE: RenderType = RenderTypes.entityCutout(Foundation.id("textures/model/meteor.png"))
         }
 
         init {
             shadowRadius = 1f
         }
 
-        override fun getTextureLocation(entity: Meteor) = TEXTURE
+        override fun createRenderState() = MeteorState()
 
-        override fun render(entity: Meteor, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
+        override fun extractRenderState(entity: Meteor, state: MeteorState, partialTick: Float) {
+            super.extractRenderState(entity, state, partialTick)
+            state.yRot = entity.getYRot(partialTick)
+            state.size = entity.meteorSize
+        }
+
+        override fun submit(state: MeteorState, pose: PoseStack, collector: SubmitNodeCollector, camera: CameraRenderState) {
             pose.pushPose()
-            pose.mulPose(Axis.YP.rotationDegrees(yaw))
-            pose.mulPose(Axis.XP.rotationDegrees(yaw))
-            val scale = entity.meteorSize * 0.8f
+            pose.rotateDegrees(Axis.YP, state.yRot)
+            pose.rotateDegrees(Axis.XP, state.yRot)
+            val scale = state.size * 0.8f
             pose.scale(scale, scale, scale)
-            model.render(pose, buffers.getBuffer(RENDER_TYPE), light, OverlayTexture.NO_OVERLAY)
+            collector.submitModelPart(model, pose, RENDER_TYPE, state.lightCoords, OverlayTexture.NO_OVERLAY, null)
             pose.popPose()
-            super.render(entity, yaw, partialTick, pose, buffers, light)
+            super.submit(state, pose, collector, camera)
         }
     }
 }

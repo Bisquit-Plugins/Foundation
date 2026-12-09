@@ -9,7 +9,8 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.border.WorldBorder
-import net.minecraft.world.level.portal.DimensionTransition
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.level.portal.TeleportTransition
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.event.tick.EntityTickEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
@@ -57,11 +58,11 @@ internal object StationBounds {
     }
 
     private fun sendBorder(player: ServerPlayer, index: Int?) {
-        player.connection.send(ClientboundInitializeBorderPacket(index?.let(::border) ?: player.serverLevel().worldBorder))
+        player.connection.send(ClientboundInitializeBorderPacket(index?.let(::border) ?: player.level().worldBorder))
     }
 
     private fun mayStay(player: ServerPlayer, orbit: StationOrbit, index: Int?) =
-        index?.let { ServerStations.book(player.server).at(orbit, it) }?.admits(player) ?: player.server.playerList.isOp(player.gameProfile)
+        index?.let { ServerStations.book(player.level().server).at(orbit, it) }?.admits(player) ?: player.level().server.playerList.isOp(player.nameAndId())
 
     private fun keepInside(player: ServerPlayer, index: Int) {
         val center = StationGrid.center(index)
@@ -73,12 +74,12 @@ internal object StationBounds {
     }
 
     private fun dropToPlanet(entity: Entity, orbit: StationOrbit) {
-        val server = entity.server ?: return
-        val dimension = server.registryAccess().celestialBodies.get(orbit.planet)?.destination?.dimension ?: return
+        val server = (entity.level() as? ServerLevel)?.server ?: return
+        val dimension = server.registryAccess().celestialBodies.getValue(orbit.planet)?.destination?.dimension ?: return
         val level = server.getLevel(dimension) ?: return
         val landing = Arrivals.of(orbit.planet).landing(level, entity.position(), entity.random)
         if (entity is ServerPlayer) Journeys.travel(entity, RocketCargo(listOf(), 0), landing)
-        else entity.changeDimension(DimensionTransition(level, landing.position, entity.deltaMovement, entity.yRot, entity.xRot,
-            DimensionTransition.DO_NOTHING))
+        else entity.teleport(TeleportTransition(level, landing.position, entity.deltaMovement, entity.yRot, entity.xRot,
+            TeleportTransition.DO_NOTHING))
     }
 }

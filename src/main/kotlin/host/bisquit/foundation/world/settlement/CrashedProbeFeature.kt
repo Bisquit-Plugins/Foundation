@@ -3,20 +3,22 @@ package host.bisquit.foundation.world.settlement
 import com.mojang.serialization.MapCodec
 import net.minecraft.core.BlockPos
 import net.minecraft.util.RandomSource
+import net.minecraft.world.level.WorldGenLevel
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.feature.Feature
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 import net.minecraft.world.level.levelgen.placement.PlacementContext
 import net.minecraft.world.level.levelgen.placement.PlacementFilter
 import kotlin.math.min
 
-class CrashedProbeFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
-    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
-        val level = context.level()
-        val random = context.random()
-        var center = context.origin().offset(-8, 0, -8)
+object CrashedProbeFeature : Feature {
+    val CODEC: MapCodec<CrashedProbeFeature> = MapCodec.unit(this)
+
+    override fun codec() = CODEC
+
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean {
+        var center = origin.offset(-8, 0, -8)
         while (center.y > 5 && level.isEmptyBlock(center)) center = center.below()
         if (center.y <= 4) return false
         val rock = venusRock
@@ -50,8 +52,8 @@ class CrashedProbeFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfigu
         "venus_quartz_ore", "venus_silicon_ore", "venus_tin_ore", "lead_block", "venus_solar_ore").mapTo(HashSet(), ::settlementBlock) }
 }
 
-class CrashedProbeChance : PlacementFilter() {
-    override fun type() = Settlements.PROBE_CHANCE.get()
-    override fun shouldPlace(context: PlacementContext, random: RandomSource, pos: BlockPos) = random.nextInt(5) != 0 && random.nextInt(190) == 0
-    companion object { val CODEC: MapCodec<CrashedProbeChance> = MapCodec.unit(::CrashedProbeChance) }
+object CrashedProbeChance : PlacementFilter {
+    val CODEC: MapCodec<CrashedProbeChance> = MapCodec.unit(this)
+    override fun codec() = CODEC
+    override fun shouldPlace(context: PlacementContext, random: RandomSource, origin: BlockPos) = random.nextInt(5) != 0 && random.nextInt(190) == 0
 }

@@ -5,8 +5,8 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.NbtOps
 import net.minecraft.util.RandomSource
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.Mob
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.StructureManager
@@ -35,16 +35,17 @@ internal data class PieceData(
 ) {
     companion object {
         fun load(tag: CompoundTag) = PieceData(
-            BoundingBox.CODEC.parse(NbtOps.INSTANCE, tag.get("BB")).getOrThrow(),
-            Direction.from3DDataValue(tag.getCompound("Settlement").getInt("Direction")), tag.getInt("GD"), tag.getCompound("Settlement"),
+            tag.read("BB", BoundingBox.CODEC).orElseThrow(),
+            Direction.from3DDataValue(tag.getCompoundOrEmpty("Settlement").getIntOr("Direction", 0)), tag.getIntOr("GD", 0),
+            tag.getCompoundOrEmpty("Settlement"),
         )
     }
 }
 
 internal abstract class SettlementPiece(val kind: String, val data: PieceData) :
     StructurePiece(Settlements.pieceTypes.getValue(kind).get(), data.depth, data.box) {
-    var grounded = data.details.getBoolean("Grounded")
-    var villagersSpawned = data.details.getInt("Villagers")
+    var grounded = data.details.getBooleanOr("Grounded", false)
+    var villagersSpawned = data.details.getIntOr("Villagers", 0)
     val direction get() = data.direction
     init { orientation = direction }
 
@@ -73,7 +74,7 @@ internal abstract class SettlementPiece(val kind: String, val data: PieceData) :
     fun put(level: WorldGenLevel, state: BlockState, x: Int, y: Int, z: Int, bounds: BoundingBox) {
         placeBlock(level, state, x, y, z, bounds)
         val pos = getWorldPos(x, y, z)
-        if (state.block is StairBlock && bounds.isInside(pos)) level.getChunk(pos).markPosForPostprocessing(pos)
+        if (state.block is StairBlock && bounds.isInside(pos)) level.getChunk(pos).markPosForPostProcessing(pos)
     }
 
     /** How far above the mean ground of its footprint the piece's top sits, or null for a piece that keeps its layout height. */
@@ -131,7 +132,7 @@ internal class Placement(val level: WorldGenLevel, val random: RandomSource, val
     fun clearUp(x: Int, y: Int, z: Int) {
         var pos = piece.position(x, y, z)
         if (!bounds.isInside(pos)) return
-        while (pos.y < level.maxBuildHeight && !level.isEmptyBlock(pos)) {
+        while (pos.y <= level.maxY && !level.isEmptyBlock(pos)) {
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2)
             pos = pos.above()
         }
@@ -139,7 +140,7 @@ internal class Placement(val level: WorldGenLevel, val random: RandomSource, val
     fun fillDown(state: BlockState, x: Int, y: Int, z: Int) {
         var pos = piece.position(x, y, z)
         if (!bounds.isInside(pos)) return
-        while (pos.y > level.minBuildHeight + 1 && (level.isEmptyBlock(pos) || !level.getFluidState(pos).isEmpty)) {
+        while (pos.y > level.minY + 1 && (level.isEmptyBlock(pos) || !level.getFluidState(pos).isEmpty)) {
             level.setBlock(pos, state, 2)
             pos = pos.below()
         }
@@ -148,8 +149,8 @@ internal class Placement(val level: WorldGenLevel, val random: RandomSource, val
         while (piece.villagersSpawned < count) {
             val pos = piece.position(x + piece.villagersSpawned, y, z).offset(random.nextInt(3) - 1, 0, random.nextInt(3) - 1)
             if (!bounds.isInside(pos)) break
-            val entity = BuiltInRegistries.ENTITY_TYPE.getValue(Foundation.id("alien_villager")).create(level.level) ?: return
-            entity.moveTo(pos.x + 0.5, pos.y.toDouble(), pos.z + 0.5, 0f, 0f)
+            val entity = BuiltInRegistries.ENTITY_TYPE.getValue(Foundation.id("alien_villager")).create(level.level, EntitySpawnReason.STRUCTURE) ?: return
+            entity.snapTo(pos.x + 0.5, pos.y.toDouble(), pos.z + 0.5, 0f, 0f)
             if (entity is Mob) entity.setPersistenceRequired()
             level.addFreshEntity(entity)
             piece.villagersSpawned++

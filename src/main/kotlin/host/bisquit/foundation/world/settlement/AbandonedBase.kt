@@ -24,7 +24,7 @@ internal data class BaseConfiguration(val y: Int, val baseType: BaseType, val ha
     fun room(index: Int) = roomTypes[index % roomTypes.size]
     fun save() = CompoundTag().apply {
         putInt("Y", y); putInt("Type", baseType.ordinal); putBoolean("Hangar", hangar)
-        putInt("Depth", roomDepth); putInt("Rooms", roomsNo); putIntArray("RoomTypes", roomTypes.map { it.ordinal })
+        putInt("Depth", roomDepth); putInt("Rooms", roomsNo); putIntArray("RoomTypes", roomTypes.map { it.ordinal }.toIntArray())
     }
     companion object {
         fun random(y: Int, random: RandomSource): BaseConfiguration {
@@ -41,8 +41,8 @@ internal data class BaseConfiguration(val y: Int, val baseType: BaseType, val ha
             if (hangar && types.take(4).none { it == RoomType.STORE }) types[random.nextInt(4)] = RoomType.STORE
             return BaseConfiguration(height, type, hangar, depth, rooms, types)
         }
-        fun load(tag: CompoundTag) = BaseConfiguration(tag.getInt("Y"), BaseType.entries[tag.getInt("Type")],
-            tag.getBoolean("Hangar"), tag.getInt("Depth"), tag.getInt("Rooms"), tag.getIntArray("RoomTypes").map { RoomType.entries[it] })
+        fun load(tag: CompoundTag) = BaseConfiguration(tag.getIntOr("Y", 0), BaseType.entries[tag.getIntOr("Type", 0)], tag.getBooleanOr("Hangar", false),
+            tag.getIntOr("Depth", 0), tag.getIntOr("Rooms", 0), tag.getIntArray("RoomTypes").orElseGet { IntArray(0) }.map { RoomType.entries[it] })
     }
 }
 

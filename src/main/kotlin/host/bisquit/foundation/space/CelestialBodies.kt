@@ -29,7 +29,7 @@ object CelestialBodies {
 }
 
 /** Every celestial body loaded on this server or sent to this client. */
-val RegistryAccess.celestialBodies: Registry<CelestialBody> get() = registryOrThrow(CelestialBodies.REGISTRY)
+val RegistryAccess.celestialBodies: Registry<CelestialBody> get() = lookupOrThrow(CelestialBodies.REGISTRY)
 
 /** The body this level is the destination of, or null for dimensions outside space such as the Nether. */
 val Level.celestialBody: Holder.Reference<CelestialBody>? get() =
@@ -39,13 +39,13 @@ val Level.celestialBody: Holder.Reference<CelestialBody>? get() =
 private val levelBodies = ThreadLocal.withInitial { WeakHashMap<Level, Optional<Holder.Reference<CelestialBody>>>() }
 
 fun Registry<CelestialBody>.forDimension(dimension: ResourceKey<Level>): Holder.Reference<CelestialBody>? =
-    holders().filter { it.value().destination?.dimension == dimension }.findFirst().orElse(null)
+    listElements().filter { it.value().destination?.dimension == dimension }.findFirst().orElse(null)
 
 fun Registry<CelestialBody>.parentOf(body: CelestialBody): Holder.Reference<CelestialBody>? =
-    body.parent?.let { getHolder(it).orElse(null) }
+    body.parent?.let { get(it).orElse(null) }
 
 fun Registry<CelestialBody>.childrenOf(body: ResourceKey<CelestialBody>): List<Holder.Reference<CelestialBody>> =
-    holders().filter { it.value().parent == body }.toList()
+    listElements().filter { it.value().parent == body }.toList()
 
 /** Localized name, from `celestial_body.<namespace>.<path>`. */
-val ResourceKey<CelestialBody>.displayName: Component get() = Component.translatable(location().toLanguageKey("celestial_body"))
+val ResourceKey<CelestialBody>.displayName: Component get() = Component.translatable(identifier().toLanguageKey("celestial_body"))

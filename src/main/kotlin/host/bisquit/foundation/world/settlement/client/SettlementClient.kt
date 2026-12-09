@@ -3,8 +3,9 @@ package host.bisquit.foundation.world.settlement.client
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.world.settlement.CrashedProbeMenu
 import host.bisquit.foundation.world.settlement.Settlements
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 import net.neoforged.bus.api.IEventBus
@@ -17,17 +18,16 @@ object SettlementClient {
 }
 private val TEXTURE = Foundation.id("textures/gui/crashed_probe.png")
 
-private class ProbeScreen(menu: CrashedProbeMenu, inventory: Inventory, title: Component) : AbstractContainerScreen<CrashedProbeMenu>(menu, inventory, title) {
-    init { imageWidth = 176; imageHeight = 133; inventoryLabelY = 39 }
-    override fun renderBg(graphics: GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {
-        graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight)
+private class ProbeScreen(menu: CrashedProbeMenu, inventory: Inventory, title: Component) :
+    AbstractContainerScreen<CrashedProbeMenu>(menu, inventory, title, 176, 133) {
+    override fun init() {
+        super.init()
+        titleLabelX = (imageWidth - font.width(title)) / 2
+        titleLabelY = 7
+        inventoryLabelY = 39
     }
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        graphics.drawString(font, title, imageWidth / 2 - font.width(title) / 2, 7, 4210752, false)
-        graphics.drawString(font, playerInventoryTitle, 8, 39, 4210752, false)
-    }
-    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        super.render(graphics, mouseX, mouseY, partialTick)
-        renderTooltip(graphics, mouseX, mouseY)
+    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+        super.extractBackground(graphics, mouseX, mouseY, partialTick)
+        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos, 0f, 0f, imageWidth, imageHeight, 256, 256)
     }
 }

@@ -13,9 +13,7 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.LeavesBlock
 import net.minecraft.world.level.block.RotatedPillarBlock
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.level.levelgen.feature.Feature
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
+import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate
 import net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape
@@ -43,9 +41,9 @@ internal class MatrixTreeFeature(
     private val soils: Set<String>,
     private val jungle: Boolean = false,
     private val small: Boolean = false,
-) : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
-    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean =
-        grow(context.level(), context.random(), context.origin(), context.random().nextInt(3))
+) : FixedFeature() {
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean =
+        grow(level, random, origin, random.nextInt(3))
 
     fun grow(level: WorldGenLevel, random: RandomSource, origin: BlockPos, rotation: Int): Boolean {
         if (!level.onSoil(origin, soils) || origin.y + matrix.size > 256) return false
@@ -80,15 +78,14 @@ internal class MatrixTreeFeature(
 }
 
 /** Three ordered coordinate shapes for a frozen tree. */
-internal class FrozenTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
-    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
-        val level = context.level()
-        val pos = context.origin()
+internal class FrozenTreeFeature : FixedFeature() {
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean {
+        val pos = origin
         val ground = level.getBlockState(pos.below())
         val valid = BuiltInRegistries.BLOCK.getKey(ground.block).let { it.namespace == Foundation.ID && it.path in FROZEN_GROUND }
         val covered = (ground.`is`(Blocks.SNOW) || ground.canBeReplaced()) && FROZEN_GROUND.any { level.getBlockState(pos.below(2)).`is`(exoState(it).block) }
         if ((!valid && !covered) || !level.isEmptyBlock(pos)) return false
-        val shape = when (context.random().nextInt(3)) {
+        val shape = when (random.nextInt(3)) {
             0 -> TreeCoordinates.FROZEN_0
             1 -> TreeCoordinates.FROZEN_1
             else -> TreeCoordinates.FROZEN_2
@@ -155,11 +152,10 @@ private fun finishLeaves(level: WorldGenLevel, positions: List<BlockPos>) {
 }
 
 /** Roots and two crowns with an initial random clearance walk. */
-internal class JungleTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
-    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
-        val random = context.random()
+internal class JungleTreeFeature : FixedFeature() {
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean {
         val rare = random.nextInt(50) == 0
-        return grow(context.level(), random, context.origin(), if (rare) 2 else 1, if (rare) 1 else random.nextInt(2) + 1)
+        return grow(level, random, origin, if (rare) 2 else 1, if (rare) 1 else random.nextInt(2) + 1)
     }
 
     fun grow(level: WorldGenLevel, random: RandomSource, pos: BlockPos, type: Int, crown: Int): Boolean {
@@ -188,15 +184,14 @@ internal class JungleTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeature
 }
 
 /** The low, cross-shaped trees placed directly by Barnarda_C_Jungle.decorateBiome. */
-internal class JungleBushFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
-    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
-        val level = context.level()
-        var pos = context.origin()
+internal class JungleBushFeature : FixedFeature() {
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean {
+        var pos = origin
         if (!level.onSoil(pos, setOf("barnarda_c_grass")) || !level.isEmptyBlock(pos)) return false
         val wood = exoState("barnarda_c_test_log")
         val leaves = exoState("barnarda_c_leaves")
         level.setBlock(pos, wood, 3)
-        if (context.random().nextInt(10) == 0) {
+        if (random.nextInt(10) == 0) {
             pos = pos.above()
             level.setBlock(pos, wood, 3)
         }
@@ -211,11 +206,9 @@ internal class JungleBushFeature : Feature<NoneFeatureConfiguration>(NoneFeature
 }
 
 /** The violet sapling's two forest shapes and its eleven-by-nine-block clearance check. */
-internal class VioletTreeFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
-    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
-        val level = context.level()
-        val pos = context.origin()
-        val random = context.random()
+internal class VioletTreeFeature : FixedFeature() {
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean {
+        val pos = origin
         val rotation = random.nextInt(3)
         val rotation2 = random.nextInt(3)
         if (BlockPos.betweenClosed(pos.offset(-5, 2, -5), pos.offset(5, 10, 5)).any { !level.isEmptyBlock(it) }) return false

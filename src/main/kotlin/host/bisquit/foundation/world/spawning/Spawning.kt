@@ -12,9 +12,12 @@ import net.minecraft.core.Direction
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.util.random.Weighted
+import net.minecraft.util.valueproviders.ConstantInt
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.MobCategory
-import net.minecraft.world.entity.MobSpawnType
 import net.minecraft.world.level.biome.MobSpawnSettings
 import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
@@ -33,7 +36,7 @@ object Spawning : Feature {
     private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, Foundation.ID)
     val METEOR = entities.register("meteor") { ->
         EntityType.Builder.of(::Meteor, MobCategory.MISC).sized(1f, 1f).fireImmune()
-            .clientTrackingRange(16).updateInterval(1).build(Foundation.id("meteor").toString())
+            .clientTrackingRange(16).updateInterval(1).build(ResourceKey.create(Registries.ENTITY_TYPE, Foundation.id("meteor")))
     }
 
     override val gameTests = listOf(SpawningGameTests::class.java)
@@ -52,22 +55,22 @@ object Spawning : Feature {
     /** Under a side sun, natural monsters spawn only in the shade of something to their west. */
     private fun shadedMonsters(event: MobSpawnEvent.SpawnPlacementCheck) {
         if (event.entityType.category != MobCategory.MONSTER) return
-        if (event.spawnType != MobSpawnType.NATURAL && event.spawnType != MobSpawnType.CHUNK_GENERATION) return
+        if (event.spawnType != EntitySpawnReason.NATURAL && event.spawnType != EntitySpawnReason.CHUNK_GENERATION) return
         val level = event.level.level
         if (SideSun.shines(level) && SideSun.reaches(level, event.pos)) event.result = MobSpawnEvent.SpawnPlacementCheck.Result.FAIL
     }
 
     internal fun jungleSpawns(event: LevelEvent.PotentialSpawns) {
         if (event.mobCategory == MobCategory.CREATURE) {
-            event.spawnerDataList.filter { it.type == EntityType.OCELOT }.forEach(event::removeSpawnerData)
-        } else if (event.mobCategory == MobCategory.MONSTER && event.spawnerDataList.none { it.type == EntityType.OCELOT }) {
-            event.addSpawnerData(MobSpawnSettings.SpawnerData(EntityType.OCELOT, 2, 1, 1))
+            event.spawnerDataList.filter { it.value().type == EntityTypes.OCELOT }.forEach(event::removeSpawnerData)
+        } else if (event.mobCategory == MobCategory.MONSTER && event.spawnerDataList.none { it.value().type == EntityTypes.OCELOT }) {
+            event.addSpawnerData(Weighted(MobSpawnSettings.SpawnerData(EntityTypes.OCELOT, ConstantInt.of(1)), 2))
         }
     }
 
     private fun playerTick(event: PlayerTickEvent.Post) {
         val player = event.entity as? ServerPlayer ?: return
-        val level = player.serverLevel()
+        val level = player.level()
         val interval = meteorInterval(level.celestialBody?.value()?.environment?.meteorFrequency ?: 0f)
         if (interval == 0) return
         repeat(2) { roll ->

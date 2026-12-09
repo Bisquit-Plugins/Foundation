@@ -6,19 +6,44 @@ import net.minecraft.client.model.geom.PartPose
 import net.minecraft.client.model.geom.builders.CubeListBuilder
 import net.minecraft.client.model.geom.builders.LayerDefinition
 import net.minecraft.client.model.geom.builders.MeshDefinition
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart
+import net.minecraft.client.resources.model.ModelManager
+import net.minecraft.resources.Identifier
+import net.minecraft.util.RandomSource
 import net.minecraft.world.item.DyeColor
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
+import net.neoforged.neoforge.client.event.ModelEvent
+import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel
+import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey
 
 /** The 1.12 box models of the parachutes, and the OBJ models drawn standalone for balloons and pods. */
 internal object TravelModels {
     val BALLOON_CANOPY = ModelLayerLocation(Foundation.id("landing_balloons"), "canopy")
     val PARACHEST_CANOPY = ModelLayerLocation(Foundation.id("parachest"), "canopy")
 
-    val BALLOON = Foundation.id("travel/landing_balloon")
-    val POD = Foundation.id("travel/entry_pod")
-    val VENUS_POD = Foundation.id("travel/venus_entry_pod")
-    val POD_FLAME = Foundation.id("travel/entry_pod_flame")
-    val standalone = listOf(BALLOON, POD, VENUS_POD, POD_FLAME)
+    private val standalone = HashMap<StandaloneModelKey<BlockStateModel>, Identifier>()
+    val BALLOON = standalone("travel/landing_balloon")
+    val POD = standalone("travel/entry_pod")
+    val VENUS_POD = standalone("travel/venus_entry_pod")
+    val POD_FLAME = standalone("travel/entry_pod_flame")
+
+    private fun standalone(path: String): StandaloneModelKey<BlockStateModel> {
+        val id = Foundation.id(path)
+        return StandaloneModelKey<BlockStateModel> { id.toString() }.also { standalone[it] = id }
+    }
+
+    private val random = RandomSource.create()
+
+    /** The quads of a standalone model, nothing before models have loaded. Render thread only. */
+    fun parts(models: ModelManager, key: StandaloneModelKey<BlockStateModel>): List<BlockStateModelPart> {
+        val model = models.getStandaloneModel(key) ?: return emptyList()
+        random.setSeed(42L)
+        return ArrayList<BlockStateModelPart>().also { model.collectParts(random, it) }
+    }
+
+    fun registerStandalone(event: ModelEvent.RegisterStandalone) =
+        standalone.forEach { (key, id) -> event.register(key, SimpleUnbakedStandaloneModel.blockStateModel(id)) }
 
     val GRAY_CHUTE = Foundation.id("textures/model/parachute/gray.png")
 

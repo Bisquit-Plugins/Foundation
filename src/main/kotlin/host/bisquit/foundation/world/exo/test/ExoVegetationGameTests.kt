@@ -2,11 +2,10 @@ package host.bisquit.foundation.world.exo.test
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.gs.exo.Barnards
-import host.bisquit.foundation.core.test.CoreGameTests
+import host.bisquit.foundation.core.test.GameTest
 import host.bisquit.foundation.world.exo.exoState
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
-import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.ResourceKey
 import net.minecraft.util.RandomSource
@@ -40,8 +39,8 @@ object ExoVegetationGameTests {
         val pos = helper.absolutePos(BlockPos(0, 90, 0))
         val box = BlockPos.betweenClosed(pos.offset(-8, -1, -8), pos.offset(16, 34, 16)).map(BlockPos::immutable)
         for ((name, expected) in trees) {
-            val feature = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
-                .getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, Foundation.id(name)))
+            val feature = level.registryAccess().lookupOrThrow(Registries.FEATURE)
+                .getValueOrThrow(ResourceKey.create(Registries.FEATURE, Foundation.id(name)))
             box.forEach { level.setBlock(it, Blocks.AIR.defaultBlockState(), 2) }
             level.setBlock(pos.below(), Blocks.BEDROCK.defaultBlockState(), 2)
             val before = box.map(level::getBlockState)

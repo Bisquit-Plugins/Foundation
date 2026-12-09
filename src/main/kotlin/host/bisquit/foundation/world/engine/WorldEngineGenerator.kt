@@ -11,16 +11,17 @@ import net.minecraft.world.level.NoiseColumn
 import net.minecraft.world.level.StructureManager
 import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.level.biome.BiomeManager
+import net.minecraft.world.level.biome.BiomeResolver
 import net.minecraft.world.level.biome.BiomeSource
 import net.minecraft.world.level.biome.Climate
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.chunk.ChunkAccess
 import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState
-import net.minecraft.world.level.levelgen.GenerationStep
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext
 import net.minecraft.world.level.levelgen.structure.StructureSet
 import java.util.concurrent.CompletableFuture
 
@@ -40,10 +41,11 @@ class WorldEngineGenerator private constructor(val planet: Holder<Planet>, priva
         return super.createState(structureSets, randomState, seed)
     }
 
-    override fun fillFromNoise(blender: Blender, randomState: RandomState, structures: StructureManager, chunk: ChunkAccess): CompletableFuture<ChunkAccess> =
+    override fun buildTerrain(chunk: ChunkAccess, blender: Blender, randomState: RandomState, structures: StructureManager, biomeManager: BiomeManager,
+        carverBiomeRegion: WorldGenRegion?, possibleBiomes: Set<Holder<Biome>>): CompletableFuture<ChunkAccess> =
         fillChunkAsync(chunk) {
             val primer = terrain.generate(chunk.pos.x, chunk.pos.z)
-            for (y in maxOf(chunk.minBuildHeight, 0) until minOf(chunk.maxBuildHeight, Primer.HEIGHT)) {
+            for (y in maxOf(chunk.minY, 0)..minOf(chunk.maxY, Primer.HEIGHT - 1)) {
                 val section = chunk.getSection(chunk.getSectionIndex(y))
                 for (x in 0 until 16) for (z in 0 until 16) {
                     val state = primer[x, y, z]
@@ -63,8 +65,8 @@ class WorldEngineGenerator private constructor(val planet: Holder<Planet>, priva
     override fun getBaseColumn(x: Int, z: Int, level: LevelHeightAccessor, randomState: RandomState): NoiseColumn {
         val planet = planet.value()
         val ground = terrain.heightAt(x, z)
-        return NoiseColumn(level.minBuildHeight, Array(level.height) { i ->
-            val y = level.minBuildHeight + i
+        return NoiseColumn(level.minY, Array(level.height) { i ->
+            val y = level.minY + i
             when {
                 y == 0 -> planet.bedrock
                 y in 1..ground -> planet.stone
@@ -74,14 +76,9 @@ class WorldEngineGenerator private constructor(val planet: Holder<Planet>, priva
         })
     }
 
-    override fun applyCarvers(region: WorldGenRegion, seed: Long, randomState: RandomState, biomeManager: BiomeManager, structures: StructureManager,
-        chunk: ChunkAccess, step: GenerationStep.Carving) {}
-
-    override fun buildSurface(region: WorldGenRegion, structures: StructureManager, randomState: RandomState, chunk: ChunkAccess) {}
-
     override fun spawnOriginalMobs(region: WorldGenRegion) {}
 
-    override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos) {}
+    override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos, samplerContext: SamplerContext) {}
 
     override fun getGenDepth() = Primer.HEIGHT
 
@@ -106,8 +103,7 @@ class PlanetBiomeSource(val planet: Holder<Planet>) : BiomeSource() {
 
     override fun collectPossibleBiomes() = planet.value().biomes.stream().map(PlanetBiome::biome).distinct()
 
-    override fun getNoiseBiome(x: Int, y: Int, z: Int, sampler: Climate.Sampler): Holder<Biome> =
-        terrain.biomeAt((x shl 2) + 2, (z shl 2) + 2).biome
+    override fun createResolver(sampler: Climate.Sampler) = BiomeResolver { x, _, z -> terrain.biomeAt((x shl 2) + 2, (z shl 2) + 2).biome }
 
     companion object {
         val CODEC: MapCodec<PlanetBiomeSource> = Planet.HOLDER_CODEC.fieldOf("planet").xmap(::PlanetBiomeSource, PlanetBiomeSource::planet)

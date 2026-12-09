@@ -1,6 +1,7 @@
 package host.bisquit.foundation.world.engine
 
 import net.minecraft.core.registries.BuiltInRegistries
+import host.bisquit.foundation.world.terrain.LegacyMath
 import net.minecraft.util.Mth
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.FallingBlock
@@ -99,12 +100,12 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
         val branch = r.nextInt(length / 2) + length / 4
         val steep = r.nextInt(6) == 0
         while (step < length) {
-            val radius = 1.5 + Mth.sin(step * PI / length).toDouble() * width
+            val radius = 1.5 + LegacyMath.sin(step * PI / length).toDouble() * width
             val vRadius = radius * heightRatio
-            val cosPitch = Mth.cos(pitch)
-            x += Mth.cos(yaw).toDouble() * cosPitch
-            y += Mth.sin(pitch)
-            z += Mth.sin(yaw).toDouble() * cosPitch
+            val cosPitch = LegacyMath.cos(pitch)
+            x += LegacyMath.cos(yaw).toDouble() * cosPitch
+            y += LegacyMath.sin(pitch)
+            z += LegacyMath.sin(yaw).toDouble() * cosPitch
             pitch *= if (steep) 0.92f else 0.7f
             pitch += pitchChange * 0.1f
             yaw += yawChange * 0.1f
@@ -145,14 +146,14 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
             stretch[k] = factor * factor
         }
         for (step in 0 until length) {
-            var radius = 1.5 + Mth.sin(step * PI / length).toDouble() * width
+            var radius = 1.5 + LegacyMath.sin(step * PI / length).toDouble() * width
             var vRadius = radius * 3.0
             radius *= r.nextFloat() * 0.25 + 0.75
             vRadius *= r.nextFloat() * 0.25 + 0.75
-            val cosPitch = Mth.cos(pitch)
-            x += Mth.cos(yaw).toDouble() * cosPitch
-            y += Mth.sin(pitch)
-            z += Mth.sin(yaw).toDouble() * cosPitch
+            val cosPitch = LegacyMath.cos(pitch)
+            x += LegacyMath.cos(yaw).toDouble() * cosPitch
+            y += LegacyMath.sin(pitch)
+            z += LegacyMath.sin(yaw).toDouble() * cosPitch
             pitch *= 0.7f
             pitch += pitchChange * 0.05f
             yaw += yawChange * 0.05f

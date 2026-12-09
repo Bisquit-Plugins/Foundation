@@ -9,10 +9,9 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.DoublePlantBlock
 import net.minecraft.world.level.block.VineBlock
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf
+import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.feature.Feature
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 
 internal enum class BarnardaPlants(val id: String) {
     OCEAN("ocean"), PLAINS("plains"), FOREST("forest"), RIVER("river"), SWAMP("swamp"),
@@ -20,12 +19,10 @@ internal enum class BarnardaPlants(val id: String) {
 }
 
 /** The per-biome decorators of Barnarda C, in their original placement and random-call order. */
-internal class BarnardaPlantsFeature(private val kind: BarnardaPlants) : Feature<VegetationConfig>(VegetationConfig.CODEC) {
-    override fun place(context: FeaturePlaceContext<VegetationConfig>): Boolean {
-        val level = context.level()
-        val random = context.random()
-        val origin = context.origin()
-        val attempts = context.config()
+internal class BarnardaPlantsFeature(private val kind: BarnardaPlants, private val attempts: VegetationConfig) : Feature {
+    override fun codec() = CODECS.getValue(kind)
+
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean {
         val grass = setOf("barnarda_c_grass")
         fun plant(name: String) {
             val pos = surface(level, random, origin)
@@ -78,9 +75,9 @@ internal class BarnardaPlantsFeature(private val kind: BarnardaPlants) : Feature
                         if (pos.y < 67) circle(level, random, pos.below(), exoState("barnarda_c_sand"), exoState("barnarda_c_grass"), sandRadius)
                     }
                 }
-                if (kind == BarnardaPlants.SWAMP) swamp(context)
+                if (kind == BarnardaPlants.SWAMP) swamp(level, random, origin)
             }
-            BarnardaPlants.JUNGLE -> jungle(context)
+            BarnardaPlants.JUNGLE -> jungle(level, chunkGenerator, random, origin)
             BarnardaPlants.MOUNTAIN -> {
                 surface(level, random, origin)
                 if (random.nextInt(attempts["water_chance"]) == 0) {
@@ -122,14 +119,11 @@ internal class BarnardaPlantsFeature(private val kind: BarnardaPlants) : Feature
         return true
     }
 
-    private fun swamp(context: FeaturePlaceContext<VegetationConfig>) {
-        val level = context.level()
-        val random = context.random()
-        val origin = context.origin()
-        repeat(context.config()["trees"]) {
+    private fun swamp(level: WorldGenLevel, random: RandomSource, origin: BlockPos) {
+        repeat(attempts["trees"]) {
             var pos = surface(level, random, origin)
             val valid = flatGround(level, pos, "barnarda_c_test_log", true)
-            while (pos.y > level.minBuildHeight && !level.getBlockState(pos).isCollisionShapeFullBlock(level, pos)) pos = pos.below()
+            while (pos.y > level.minY && !level.getBlockState(pos).isCollisionShapeFullBlock(level, pos)) pos = pos.below()
             if (valid && level.onSoil(pos, barnardaSoil)) {
                 val tree = if (random.nextInt(2) == 0) ExoWorlds.swampTree else ExoWorlds.swampTree2
                 tree.grow(level, random, pos, random.nextInt(3))
@@ -141,10 +135,10 @@ internal class BarnardaPlantsFeature(private val kind: BarnardaPlants) : Feature
             val pos = BlockPos(wx, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, wx, wz) - 1, wz)
             if (level.getBlockState(pos).`is`(Blocks.WATER) && random.nextInt(2) == 0) level.setBlock(pos.above(), exoState("barnarda_c_water_grass"), 3)
         }
-        repeat(context.config()["shore_plants"]) {
+        repeat(attempts["shore_plants"]) {
             val pos = surface(level, random, origin)
             if (nearWater(level, pos) && level.onSoil(pos, setOf("barnarda_c_grass", "barnarda_c_dirt"))) {
-                if (random.nextInt(context.config()["reeds_chance"]) == 0) {
+                if (random.nextInt(attempts["reeds_chance"]) == 0) {
                     var size = 0
                     while (size < 2 + random.nextInt(2)) {
                         level.setBlock(pos.above(size), exoState("barnarda_c_reeds").setValue(ReedsBlock.FRUITS, !random.nextBoolean()), 3)
@@ -155,20 +149,15 @@ internal class BarnardaPlantsFeature(private val kind: BarnardaPlants) : Feature
         }
     }
 
-    private fun jungle(context: FeaturePlaceContext<VegetationConfig>) {
-        val level = context.level()
-        val random = context.random()
-        val origin = context.origin()
+    private fun jungle(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos) {
         surface(level, random, origin)
-        val attempts = context.config()
         repeat(attempts["trees"]) {
             val pos = surface(level, random, origin, offset = 0)
-            if (!level.isEmptyBlock(pos.below()) && pos.y >= 64) ExoWorlds.jungleTree.place(NoneFeatureConfiguration.INSTANCE, level,
-                context.chunkGenerator(), random, pos)
+            if (!level.isEmptyBlock(pos.below()) && pos.y >= 64) ExoWorlds.jungleTree.place(level, chunkGenerator, random, pos)
         }
         repeat(attempts["bushes"]) {
             val pos = surface(level, random, origin)
-            ExoWorlds.jungleBush.place(NoneFeatureConfiguration.INSTANCE, level, context.chunkGenerator(), random, pos)
+            ExoWorlds.jungleBush.place(level, chunkGenerator, random, pos)
         }
         repeat(attempts["small_trees"]) {
             val pos = surface(level, random, origin, offset = 12)
@@ -215,6 +204,10 @@ internal class BarnardaPlantsFeature(private val kind: BarnardaPlants) : Feature
                 }
             }
         }
+    }
+
+    companion object {
+        val CODECS = VegetationConfig.codecs(BarnardaPlants.entries, ::BarnardaPlantsFeature) { it.attempts }
     }
 }
 

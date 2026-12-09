@@ -1,15 +1,11 @@
 package host.bisquit.foundation.world.station.client
 
-import com.mojang.blaze3d.platform.GlStateManager
-import com.mojang.blaze3d.systems.RenderSystem
-import com.mojang.blaze3d.vertex.BufferUploader
-import com.mojang.blaze3d.vertex.DefaultVertexFormat
+import com.mojang.blaze3d.vertex.BufferBuilder
 import com.mojang.blaze3d.vertex.PoseStack
-import com.mojang.blaze3d.vertex.Tesselator
-import com.mojang.blaze3d.vertex.VertexBuffer
-import com.mojang.blaze3d.vertex.VertexFormat
 import com.mojang.math.Axis
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice
 import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.fluid.client.FluidClient
 import host.bisquit.foundation.sky.Angle
 import host.bisquit.foundation.sky.ColorCurve
@@ -22,19 +18,19 @@ import host.bisquit.foundation.sky.SkyProfile
 import host.bisquit.foundation.sky.SkyTransform
 import host.bisquit.foundation.sky.Stars
 import host.bisquit.foundation.sky.Sun
-import host.bisquit.foundation.sky.client.SkyGeometry
 import host.bisquit.foundation.sky.client.SkyState
 import host.bisquit.foundation.sky.client.SpaceSkyRenderer
 import host.bisquit.foundation.sky.rgb
-import net.minecraft.client.Camera
+import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.renderer.FogRenderer
-import net.minecraft.client.renderer.GameRenderer
+import net.minecraft.client.renderer.state.level.LevelRenderState
+import net.minecraft.client.renderer.state.level.SkyRenderState
 import net.minecraft.resources.Identifier
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.level.material.FogType
-import org.joml.Matrix4f
+import net.neoforged.neoforge.client.CustomSkyboxRenderer
+import org.joml.Matrix4fc
 import java.util.Random
 import kotlin.math.PI
 import kotlin.math.atan2
@@ -42,26 +38,19 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-internal sealed interface StationSky {
-    fun draw(level: ClientLevel, partialTick: Float, pose: PoseStack, camera: Camera, projection: Matrix4f, setupFog: Runnable)
+/** A station's sky, drawn in place of the vanilla one unless the camera is in fog, fluid, blindness or darkness, as the planet skies do. */
+internal sealed interface StationSky : CustomSkyboxRenderer {
+    fun draw(level: ClientLevel, sky: SkyRenderState, levelState: LevelRenderState, view: Matrix4fc, fog: GpuBufferSlice)
 
-    /** Draws the sky unless the camera is in fog, fluid, blindness or darkness, as the planet skies do. */
-    fun render(level: ClientLevel, partialTick: Float, modelView: Matrix4f, camera: Camera, projection: Matrix4f, foggy: Boolean, setupFog: Runnable) {
-        val entity = camera.entity
-        if (foggy || camera.fluidInCamera != FogType.NONE || FluidClient.submerged(camera) ||
-            entity is LivingEntity && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS))) return
-        val pose = PoseStack()
-        pose.mulPose(modelView)
-        try {
-            draw(level, partialTick, pose, camera, projection, setupFog)
-        } finally {
-            RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
-            RenderSystem.depthMask(true)
-            RenderSystem.enableCull()
-            RenderSystem.disableBlend()
-            RenderSystem.defaultBlendFunc()
-            setupFog.run()
-        }
+    override fun renderSky(levelRenderState: LevelRenderState, skyRenderState: SkyRenderState, modelViewMatrix: Matrix4fc, skyFog: GpuBufferSlice): Boolean {
+        val minecraft = Minecraft.getInstance()
+        val level = minecraft.level ?: return true
+        val camera = minecraft.gameRenderer.mainCamera()
+        val entity = camera.entity()
+        if (levelRenderState.cameraRenderState.fogType != FogType.NONE || FluidClient.submerged(camera) ||
+            entity is LivingEntity && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS))) return true
+        draw(level, skyRenderState, levelRenderState, modelViewMatrix, skyFog)
+        return true
     }
 }
 
@@ -72,66 +61,35 @@ internal object OrbitSky : StationSky {
     private val sun = Foundation.id("textures/gui/planets/orbitalsun.png")
     private val moon = Identifier.withDefaultNamespace("textures/environment/moon_phases.png")
     private val earth = SkyData.bodyTexture("overworld")
-    private val stars by lazy(::starField)
+    private val stars by lazy { SkyPainter.StarField(::starField) }
 
-    override fun draw(level: ClientLevel, partialTick: Float, pose: PoseStack, camera: Camera, projection: Matrix4f, setupFog: Runnable) {
-        RenderSystem.depthMask(false)
-        RenderSystem.disableCull()
-        FogRenderer.levelFogColor()
-        SkyGeometry.rectangle(pose.last().pose(), -384f, -384f, 448f, 448f, 16f, black)
-        FogRenderer.setupNoFog()
-        RenderSystem.enableBlend()
-        pose.pushPose()
-        pose.mulPose(Axis.YP.rotationDegrees(-90f))
-        RenderSystem.setShaderColor(.8f, .8f, .8f, .8f)
-        GameRenderer.getPositionShader()?.let { shader ->
-            stars.bind()
-            stars.drawWithShader(pose.last().pose(), projection, shader)
-            VertexBuffer.unbind()
+    override fun draw(level: ClientLevel, sky: SkyRenderState, levelState: LevelRenderState, view: Matrix4fc, fog: GpuBufferSlice) =
+        SkyPainter.paint(view) {
+            val pose = PoseStack()
+            rectangle(pose, -384f, -384f, 448f, 448f, 16f, black)
+            pose.pushPose()
+            pose.rotateDegrees(Axis.YP, -90f)
+            stars(pose, stars, .8f)
+
+            pose.pushPose()
+            pose.rotate(Axis.XP, sky.sunAngle)
+            rectangle(pose, -8f, -8f, 8f, 8f, 99.9f, black)
+            glow(pose, sun, 28f, 100f)
+            rectangle(pose, -11.3f, -11.3f, 11.3f, 11.3f, -99.9f, black)
+            glow(pose, moon, 40f, -100f, sky.moonPhase.index())
+            pose.popPose()
+
+            val lift = 400f + levelState.cameraRenderState.pos.y.toFloat() / 2f
+            val scale = (100f * (.3f - lift / 10000f)).coerceAtLeast(.2f)
+            pose.translate(0f, -lift / 10f, 0f)
+            pose.rotateDegrees(Axis.YP, 90f)
+            image(pose, earth, scale, tint = .5f, height = 0f)
+            pose.popPose()
         }
-        RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
-
-        pose.pushPose()
-        pose.mulPose(Axis.XP.rotationDegrees(level.getTimeOfDay(partialTick) * 360f))
-        val matrix = pose.last().pose()
-        RenderSystem.defaultBlendFunc()
-        SkyGeometry.rectangle(matrix, -8f, -8f, 8f, 8f, 99.9f, black)
-        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE)
-        quad(matrix, sun, 28f, 100f, 0f, 1f, 0f, 1f)
-        RenderSystem.defaultBlendFunc()
-        SkyGeometry.rectangle(matrix, -11.3f, -11.3f, 11.3f, 11.3f, -99.9f, black)
-        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE)
-        val phase = level.moonPhase
-        val column = phase % 4
-        val row = phase / 4 % 2
-        quad(matrix, moon, 40f, -100f, (column + 1) / 4f, column / 4f, row / 2f, (row + 1) / 2f)
-        pose.popPose()
-
-        RenderSystem.disableBlend()
-        val lift = 400f + camera.position.y.toFloat() / 2f
-        val scale = (100f * (.3f - lift / 10000f)).coerceAtLeast(.2f)
-        pose.translate(0f, -lift / 10f, 0f)
-        pose.mulPose(Axis.YP.rotationDegrees(90f))
-        SkyGeometry.image(pose.last().pose(), earth, scale, tint = .5f, height = 0f)
-        pose.popPose()
-    }
-
-    /** A textured square of half-width [size] at [height]; the u and v values belong to its -x, +x, -z and +z edges. */
-    private fun quad(matrix: Matrix4f, texture: Identifier, size: Float, height: Float, uWest: Float, uEast: Float, vNorth: Float, vSouth: Float) {
-        RenderSystem.setShader(GameRenderer::getPositionTexShader)
-        RenderSystem.setShaderTexture(0, texture)
-        val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX)
-        buffer.addVertex(matrix, -size, height, -size).setUv(uWest, vNorth)
-        buffer.addVertex(matrix, size, height, -size).setUv(uEast, vNorth)
-        buffer.addVertex(matrix, size, height, size).setUv(uEast, vSouth)
-        buffer.addVertex(matrix, -size, height, size).setUv(uWest, vSouth)
-        BufferUploader.drawWithShader(buffer.buildOrThrow())
-    }
 
     /** 1.12's orbit star field with its "more stars" default: 20000 small stars 75 to 125 blocks out. */
-    private fun starField(): VertexBuffer {
+    private fun starField(vertices: BufferBuilder) {
         val random = Random(10842L)
-        val vertices = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION)
         repeat(20000) {
             var x = (random.nextFloat() * 2f - 1f).toDouble()
             var y = (random.nextFloat() * 2f - 1f).toDouble()
@@ -163,11 +121,6 @@ internal object OrbitSky : StationSky {
                 )
             }
         }
-        return VertexBuffer(VertexBuffer.Usage.STATIC).also { buffer ->
-            buffer.bind()
-            buffer.upload(vertices.buildOrThrow())
-            VertexBuffer.unbind()
-        }
     }
 }
 
@@ -175,15 +128,13 @@ internal object OrbitSky : StationSky {
  * GalaxySpace's Mars and Venus station skies (`SkyProviderMarsSS`, `SkyProviderVenusSS`): AsmodeusCore's base sky of
  * [profile], then the planet below with its night side sweeping across it through the day.
  */
-internal class PlanetStationSky(val profile: SkyProfile, private val below: (PoseStack, SkyState) -> Unit) : StationSky {
+internal class PlanetStationSky(val profile: SkyProfile, private val below: SkyPainter.(PoseStack, SkyState) -> Unit) : StationSky {
     private val base = SpaceSkyRenderer(profile)
 
-    override fun draw(level: ClientLevel, partialTick: Float, pose: PoseStack, camera: Camera, projection: Matrix4f, setupFog: Runnable) {
-        base.render(level, partialTick, pose.last().pose(), camera, projection, false, setupFog)
-        RenderSystem.depthMask(false)
-        RenderSystem.disableCull()
-        FogRenderer.setupNoFog()
-        below(pose, SkyState(level, profile, partialTick, camera.position))
+    override fun draw(level: ClientLevel, sky: SkyRenderState, levelState: LevelRenderState, view: Matrix4fc, fog: GpuBufferSlice) {
+        base.renderSky(levelState, sky, view, fog)
+        val state = SkyState(level, profile, levelState.worldPartialTicks, levelState.cameraRenderState.pos)
+        SkyPainter.paint(view) { below(PoseStack(), state) }
     }
 
     companion object {
@@ -198,16 +149,13 @@ internal class PlanetStationSky(val profile: SkyProfile, private val below: (Pos
                 SkyImage(mars, 180f, listOf(), "mars", shadow = .4f),
             )),
         ) { pose, state ->
-            RenderSystem.enableBlend()
-            RenderSystem.defaultBlendFunc()
             pose.pushPose()
-            pose.mulPose(Axis.YP.rotationDegrees(90f))
+            pose.rotateDegrees(Axis.YP, 90f)
             nightSide(pose, state, .9f, 1764f) { k -> 150f - (k - 1440f) }
             pose.popPose()
             pose.pushPose()
-            pose.mulPose(Axis.YP.rotationDegrees(90f))
-            val light = 1f - state.stars
-            SkyGeometry.atmosphere(pose, 172f, rgb(120, 90, 90, light))
+            pose.rotateDegrees(Axis.YP, 90f)
+            atmosphere(pose, 172f, rgb(120, 90, 90, 1f - state.stars))
             pose.popPose()
         }
 
@@ -217,12 +165,8 @@ internal class PlanetStationSky(val profile: SkyProfile, private val below: (Pos
         ) { pose, state ->
             pose.pushPose()
             pose.scale(.8f, .8f, .8f)
-            RenderSystem.disableBlend()
-            SkyGeometry.image(pose.last().pose(), venus, 180f, tint = 1f - state.stars)
-            RenderSystem.enableBlend()
-            RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
-                GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.DST_ALPHA)
-            pose.mulPose(Axis.YP.rotationDegrees(90f))
+            image(pose, venus, 180f, tint = 1f - state.stars)
+            pose.rotateDegrees(Axis.YP, 90f)
             nightSide(pose, state, .8f, 1530f) { k -> 150f - (k - 1200f) }
             pose.popPose()
         }
@@ -231,8 +175,8 @@ internal class PlanetStationSky(val profile: SkyProfile, private val below: (Pos
          * The shadow GalaxySpace drew over the planet below, from k = day time / 8: it shrinks away over the first 360,
          * grows back from 1440 until [growEnd] with its edge at [edge], and covers everything after that.
          */
-        private fun nightSide(pose: PoseStack, state: SkyState, alpha: Float, growEnd: Float, edge: (Float) -> Float) {
-            val k = (state.level.dayTime % 24000L / 8L).toFloat()
+        private fun SkyPainter.nightSide(pose: PoseStack, state: SkyState, alpha: Float, growEnd: Float, edge: (Float) -> Float) {
+            val k = (state.level.defaultClockTime % 24000L / 8L).toFloat()
             val size = 180f
             val (near, far) = when {
                 k <= size * 2 -> -size to size - k
@@ -240,7 +184,13 @@ internal class PlanetStationSky(val profile: SkyProfile, private val below: (Pos
                 k > size * 8 -> -size to size
                 else -> return
             }
-            SkyGeometry.rectangle(pose.last().pose(), -size, near, size, far, -100f, black, alpha)
+            rectangle(pose, -size, near, size, far, -100f, black, alpha)
+        }
+
+        /** Eight faint layers of [color] under the planet, as AsmodeusCore hazed an atmosphere. */
+        private fun SkyPainter.atmosphere(pose: PoseStack, size: Float, color: SkyColor) {
+            if (!AdminConfig.enableRenderAtmosphere.get()) return
+            for (layer in 0..7) rectangle(pose, -size, -size, size, size, -75f - layer * 3.5f, color, .09f)
         }
 
         private fun rotate(angle: Angle, x: Float, y: Float, z: Float) = SkyTransform.Rotate(angle, x, y, z)

@@ -25,7 +25,7 @@ internal object TerrainParity {
         val registries = helper.level.registryAccess()
         output.bufferedWriter().use { writer ->
             writer.appendLine("body,x,z,height,stone,fluid,biome,radius,center_y,raw_height")
-            val planets = registries.registryOrThrow(WorldEngine.PLANETS)
+            val planets = registries.lookupOrThrow(WorldEngine.PLANETS)
             for (entry in planets.entrySet().sortedBy { it.key.identifier().path }) {
                 val name = entry.key.identifier().path
                 if (selected != null && name !in selected) continue
@@ -50,14 +50,14 @@ internal object TerrainParity {
                 writer.flush()
                 println("Terrain parity sampled $name")
             }
-            val terrains = registries.registryOrThrow(SurfaceWorlds.TERRAIN)
+            val terrains = registries.lookupOrThrow(SurfaceWorlds.TERRAIN)
             for (entry in terrains.entrySet().sortedBy { it.key.identifier().path }) {
                 val name = entry.key.identifier().path
                 if (selected != null && name !in selected) continue
                 val terrain = entry.value
                 val zooms = if (name in setOf("pluto", "miranda")) 5 else 4
-                val biomeRegistry = registries.registryOrThrow(Registries.BIOME)
-                val layout = ZoomedBiomeSource(terrain.biomes.map { biomeRegistry.getHolderOrThrow(it.biome) }, zooms)
+                val biomeRegistry = registries.lookupOrThrow(Registries.BIOME)
+                val layout = ZoomedBiomeSource(terrain.biomes.map { biomeRegistry.getOrThrow(it.biome) }, zooms)
                 val shape = terrain.shape.filler(SEED)
                 val bare = TerrainGenerator(terrain, SEED, { x, z -> layout.biomeAtBlock(SEED, x, z) }) { x, z -> layout.biomeAt(SEED, x, z) }
                 for ((cx, cz) in places) {
@@ -82,7 +82,7 @@ internal object TerrainParity {
                 writer.flush()
                 println("Terrain parity sampled $name")
             }
-            val fields = registries.registryOrThrow(AsteroidFields.FIELDS)
+            val fields = registries.lookupOrThrow(AsteroidFields.FIELDS)
             for (entry in fields.entrySet().sortedBy { it.key.identifier().path }) {
                 val name = entry.key.identifier().path
                 if (selected != null && name !in selected) continue

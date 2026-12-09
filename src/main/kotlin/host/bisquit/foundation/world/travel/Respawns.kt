@@ -7,12 +7,14 @@ import host.bisquit.foundation.world.station.ServerStations
 import host.bisquit.foundation.world.station.StationOrbit
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.AbstractBedBlock
 import net.minecraft.world.level.block.BedBlock
-import net.minecraft.world.level.portal.DimensionTransition
+import net.minecraft.world.level.portal.TeleportTransition
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
@@ -35,7 +37,8 @@ internal object Respawns {
         val player = event.entity as? ServerPlayer ?: return
         val level = player.level()
         val body = level.celestialBody?.value() ?: return
-        if (!inSpace(level) || level.getBlockState(event.pos).block !is BedBlock || body.environment?.atmosphere?.breathable != false) return
+        val bed = level.getBlockState(event.pos).block as? BedBlock ?: return
+        if (!inSpace(level) || body.environment?.atmosphere?.breathable != false) return
         if (!player.getData(Travel.bedWarning)) {
             player.sendSystemMessage(Component.translatableWithFallback("gui.bed_fail.message",
                 "Uh oh, what if the oxygen runs out when I am asleep?  I'll need a Cryogenic Chamber to sleep in space!"))
@@ -45,12 +48,12 @@ internal object Respawns {
             event.isCanceled = true
             return
         }
-        if (level.dimensionType().bedWorks()) remember(player, level, event.pos, bed = true)
+        if (bed.getBedRule(level, event.pos).canSetSpawn(level)) remember(player, level, event.pos, bed = true)
     }
 
     /** Only a cryogenic chamber lets a player sleep in space; a bed there still marks where they respawn. */
     fun onSleep(event: CanPlayerSleepEvent) {
-        if (inSpace(event.level) && event.state.block !is CryogenicBlock) event.problem = Player.BedSleepingProblem.NOT_POSSIBLE_HERE
+        if (inSpace(event.level) && event.state.block !is CryogenicBlock) event.problem = Player.BedSleepingProblem.OTHER_PROBLEM
     }
 
     private fun remember(player: ServerPlayer, level: Level, pos: BlockPos, bed: Boolean) {
@@ -76,7 +79,7 @@ internal object Respawns {
     fun onSetSpawn(event: PlayerSetSpawnEvent) {
         val player = event.entity as? ServerPlayer ?: return
         val pos = event.newSpawn ?: return
-        val level = player.server.getLevel(event.spawnLevel) ?: return
+        val level = player.level().server.getLevel(event.spawnLevel) ?: return
         if (!inSpace(level)) return
         if (level.getBlockState(pos).block !is CryogenicBlock) remember(player, level, pos, bed = !event.isForced)
         event.isCanceled = true
@@ -84,11 +87,11 @@ internal object Respawns {
 
     fun onRespawn(event: PlayerRespawnPositionEvent) {
         val player = event.entity as? ServerPlayer ?: return
-        val level = player.serverLevel()
+        val level = player.level()
         if (event.isFromEndFight || !inSpace(level)) return
         if (AdminConfig.forceOverworldRespawn.get()) {
-            if (event.dimensionTransition.newLevel().dimension() != Level.OVERWORLD)
-                event.dimensionTransition = DimensionTransition(player.server.overworld(), player, DimensionTransition.DO_NOTHING)
+            val overworld = level.server.overworld()
+            if (event.teleportTransition.newLevel() != overworld) event.teleportTransition = spawnOf(player, overworld)
             return
         }
         val orbit = StationOrbit.forDimension(level.dimension())
@@ -96,15 +99,21 @@ internal object Respawns {
         val remembered = spot?.let { pos ->
             val state = level.getBlockState(pos)
             if (level.dimension() in player.getData(Travel.bedSpawns)) {
-                if (state.block is BedBlock && level.dimensionType().bedWorks())
-                    BedBlock.findStandUpPosition(EntityType.PLAYER, level, pos, state.getValue(BedBlock.FACING), player.yRot).orElse(null)
+                val bed = state.block as? BedBlock
+                if (bed != null && bed.getBedRule(level, pos).canSetSpawn(level))
+                    AbstractBedBlock.findStandUpPosition(EntityTypes.PLAYER, level, pos, state.getValue(BedBlock.FACING), player.yRot).orElse(null)
                 else null
             } else if (state.block.isPossibleToRespawnInThis(state) && level.getBlockState(pos.above()).let { it.block.isPossibleToRespawnInThis(it) })
                 Vec3.atBottomCenterOf(pos)
             else null
         }
         val position = if (orbit == null) remembered else ServerStations.respawn(player, orbit, remembered) ?: return
-        event.dimensionTransition = if (position != null) DimensionTransition(level, position, Vec3.ZERO, player.yRot, 0f, DimensionTransition.DO_NOTHING)
-            else DimensionTransition(level, player, DimensionTransition.DO_NOTHING)
+        event.teleportTransition = if (position != null) TeleportTransition(level, position, Vec3.ZERO, player.yRot, 0f, TeleportTransition.DO_NOTHING)
+            else spawnOf(player, level)
     }
+
+    /** The world spawn, adjusted for [player], as it stands in [level]. */
+    private fun spawnOf(player: ServerPlayer, level: ServerLevel) =
+        TeleportTransition(level, Vec3.atBottomCenterOf(player.adjustSpawnLocation(level, level.respawnData.pos())), Vec3.ZERO, 0f, 0f,
+            TeleportTransition.DO_NOTHING)
 }

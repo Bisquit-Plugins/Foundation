@@ -10,7 +10,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent
 internal object GravityCommand {
     fun register(event: RegisterCommandsEvent) {
         event.dispatcher.register(
-            Commands.literal("gravity").requires { it.hasPermission(2) }
+            Commands.literal("gravity").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("earth").executes { set(it, true) })
                 .then(Commands.literal("default").executes { set(it, false) }),
         )

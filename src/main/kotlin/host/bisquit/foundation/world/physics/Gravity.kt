@@ -13,15 +13,16 @@ import host.bisquit.foundation.world.station.StationOrbit
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.ai.attributes.AttributeInstance
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.Attributes
-import net.minecraft.world.entity.animal.Chicken
+import net.minecraft.world.entity.animal.chicken.Chicken
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.entity.projectile.AbstractArrow
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow
 import net.minecraft.world.level.Level
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent
@@ -95,10 +96,7 @@ internal fun livingGravityMultiplier(
  */
 internal fun applyGravity(entity: LivingEntity, environment: Environment?, chickenHasAir: Boolean = false, area: Double? = null) {
     val attribute = entity.getAttribute(Attributes.GRAVITY) ?: return
-    val armorOverride = if (entity is Player && environment != null) entity.armorSlots.sumOf { stack ->
-        val armor = stack.item as? GravityArmor ?: return@sumOf 0
-        if (environment.gravity < 1f) armor.gravityOverrideIfLow(entity) else armor.gravityOverrideIfHigh(entity)
-    } else 0
+    val armorOverride = if (entity is Player && environment != null) gravityArmorOverride(entity, environment) else 0
     val scale = if (entity is Player && environment?.zeroGravity == true) 0.0 else livingGravityMultiplier(
         environment,
         antiGravity = entity is AntiGravity,
@@ -118,6 +116,14 @@ internal fun applyGravity(entity: LivingEntity, environment: Environment?, chick
     }, AttributeModifier.Operation.ADD_VALUE)
 }
 
+/** The percentage of the body's difference from Overworld gravity that [player]'s worn [GravityArmor] cancels. */
+internal fun gravityArmorOverride(player: Player, environment: Environment) = EquipmentSlot.entries
+    .filter { it.type == EquipmentSlot.Type.HUMANOID_ARMOR }
+    .sumOf { slot ->
+        val armor = player.getItemBySlot(slot).item as? GravityArmor ?: return@sumOf 0
+        if (environment.gravity < 1f) armor.gravityOverrideIfLow(player) else armor.gravityOverrideIfHigh(player)
+    }
+
 private fun AttributeInstance.setModifier(id: Identifier, amount: Double?, operation: AttributeModifier.Operation) {
     if (amount == null) removeModifier(id)
     else if (getModifier(id)?.let { it.amount() == amount && it.operation() == operation } != true) {
@@ -127,7 +133,7 @@ private fun AttributeInstance.setModifier(id: Identifier, amount: Double?, opera
 
 internal object GravityEvents {
     fun onJoin(event: EntityJoinLevelEvent) {
-        if (event.level.isClientSide) return
+        if (event.level.isClientSide()) return
         val entity = event.entity as? LivingEntity ?: return
         applyGravity(entity, entity.gravityEnvironment)
     }
@@ -138,7 +144,7 @@ internal object GravityEvents {
 
     fun onTick(event: EntityTickEvent.Pre) {
         val entity = event.entity as? LivingEntity ?: return
-        if (entity.level().isClientSide) return
+        if (entity.level().isClientSide()) return
         val environment = entity.gravityEnvironment
         val chickenHasAir = entity is Chicken && environment != null && chickenHasAir(entity)
         applyGravity(entity, environment, chickenHasAir, areaGravity(entity))
@@ -166,4 +172,4 @@ internal fun chickenHasAir(chicken: Chicken): Boolean {
         .any { contact(it, 0) }
 }
 
-internal fun fallDistance(distance: Float, environment: Environment?): Float = distance * (environment?.fallDamage ?: 1f)
+internal fun fallDistance(distance: Double, environment: Environment?): Double = distance * (environment?.fallDamage ?: 1f)

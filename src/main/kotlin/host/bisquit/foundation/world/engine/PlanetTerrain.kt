@@ -1,6 +1,7 @@
 package host.bisquit.foundation.world.engine
 
 import host.bisquit.foundation.world.terrain.GridCache
+import host.bisquit.foundation.world.terrain.LegacyMath
 import net.minecraft.util.Mth
 import net.minecraft.world.level.ChunkPos
 import java.util.Random
@@ -49,7 +50,7 @@ class PlanetTerrain(val planet: Planet, private val seed: Long) {
         val uniform = grid.all { it == grid[0] }
         val weights = IntArray(planet.biomes.size)
         val primer = Primer()
-        val random = Random(seed xor ChunkPos.asLong(chunkX, chunkZ) * 341873128712L)
+        val random = Random(seed xor ChunkPos.pack(chunkX, chunkZ) * 341873128712L)
 
         for (x in 0 until 16) for (z in 0 until 16) {
             val gx = x + margin
@@ -160,9 +161,9 @@ class PlanetTerrain(val planet: Planet, private val seed: Long) {
             val counts = LinkedHashMap<Long, Int>()
             for (degree in 0..360) for (r in 0..radius) {
                 val angle = degree.toFloat() * Math.PI.toFloat() / 180f
-                val ox = Mth.floor(ORIGIN + Mth.cos(angle) * r) - ORIGIN.toInt()
-                val oz = Mth.floor(ORIGIN + Mth.sin(angle) * r) - ORIGIN.toInt()
-                counts.merge(ChunkPos.asLong(ox, oz), 1, Int::plus)
+                val ox = Mth.floor(ORIGIN + LegacyMath.cos(angle) * r) - ORIGIN.toInt()
+                val oz = Mth.floor(ORIGIN + LegacyMath.sin(angle) * r) - ORIGIN.toInt()
+                counts.merge(ChunkPos.pack(ox, oz), 1, Int::plus)
             }
             dx = counts.keys.map(ChunkPos::getX).toIntArray()
             dz = counts.keys.map(ChunkPos::getZ).toIntArray()

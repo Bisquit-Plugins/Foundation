@@ -5,10 +5,9 @@ import net.minecraft.core.Direction
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.WorldGenLevel
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.feature.Feature
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 
 internal enum class ProximaPlants(val id: String) { ROCKY("rocky"), BURNT("burnt"), ICE("ice"), SURFACE("surface") }
 
@@ -28,12 +27,10 @@ internal fun flatGround(level: WorldGenLevel, pos: BlockPos, log: String? = null
 }
 
 /** The active anonymous Proxima biomes and the shared beach, mountain, ice and ocean decorator. */
-internal class ProximaPlantsFeature(private val kind: ProximaPlants) : Feature<VegetationConfig>(VegetationConfig.CODEC) {
-    override fun place(context: FeaturePlaceContext<VegetationConfig>): Boolean {
-        val level = context.level()
-        val random = context.random()
-        val origin = context.origin()
-        val attempts = context.config()
+internal class ProximaPlantsFeature(private val kind: ProximaPlants, private val attempts: VegetationConfig) : Feature {
+    override fun codec() = CODECS.getValue(kind)
+
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean {
         when (kind) {
             ProximaPlants.ROCKY -> {
                 repeat(attempts["grass"]) {
@@ -45,8 +42,7 @@ internal class ProximaPlantsFeature(private val kind: ProximaPlants) : Feature<V
                 }
                 if (random.nextInt(attempts["mushroom_chance"]) == 0) {
                     val pos = surface(level, random, origin)
-                    if (level.onSoil(pos, setOf("proxima_b_rocky_surface"))) ExoWorlds.mushroom.place(NoneFeatureConfiguration.INSTANCE, level,
-                        context.chunkGenerator(), random, pos)
+                    if (level.onSoil(pos, setOf("proxima_b_rocky_surface"))) ExoWorlds.mushroom.place(level, chunkGenerator, random, pos)
                 }
             }
             ProximaPlants.BURNT -> {
@@ -108,7 +104,8 @@ internal class ProximaPlantsFeature(private val kind: ProximaPlants) : Feature<V
         return true
     }
 
-    private companion object {
-        val HORIZONTAL = listOf(Direction.SOUTH, Direction.WEST, Direction.NORTH, Direction.EAST)
+    companion object {
+        val CODECS = VegetationConfig.codecs(ProximaPlants.entries, ::ProximaPlantsFeature) { it.attempts }
+        private val HORIZONTAL = listOf(Direction.SOUTH, Direction.WEST, Direction.NORTH, Direction.EAST)
     }
 }

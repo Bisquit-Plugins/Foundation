@@ -1,18 +1,17 @@
 package host.bisquit.foundation.world.station
 
-import com.mojang.authlib.GameProfile
 import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
+import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.map.Station
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
 import net.minecraft.core.UUIDUtil
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.NbtOps
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.server.players.NameAndId
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.level.saveddata.SavedData
+import net.minecraft.world.level.saveddata.SavedDataType
 import net.neoforged.neoforge.common.crafting.SizedIngredient
 import java.util.UUID
 import kotlin.math.roundToInt
@@ -54,7 +53,7 @@ data class StationRecord(
     fun admits(player: UUID) = !AdminConfig.spaceStationsRequirePermission.get() || openToAll || player == owner || player in invited
 
     /** Operators may visit every station. */
-    fun admits(player: ServerPlayer) = admits(player.uuid) || player.server.playerList.isOp(player.gameProfile)
+    fun admits(player: ServerPlayer) = admits(player.uuid) || player.level().server.playerList.isOp(player.nameAndId())
 
     val shown get() = Station(id, name, owner, ownerName)
 
@@ -75,7 +74,7 @@ data class StationRecord(
 }
 
 /**
- * Every station on the server, kept with the Overworld's saved data, and the rules for building, seeing and sharing
+ * Every station on the server, kept with the server's saved data, and the rules for building, seeing and sharing
  * them. A player owns at most one station per orbit.
  */
 class StationBook private constructor(private var nextId: Int, records: List<StationRecord>) : SavedData() {
@@ -109,11 +108,11 @@ class StationBook private constructor(private var nextId: Int, records: List<Sta
     fun build(player: ServerPlayer, orbit: StationOrbit): StationRecord? {
         val cost = cost(player, orbit) ?: return null
         if (!player.abilities.instabuild && !pay(player.inventory, cost)) return null
-        return open(orbit, player.gameProfile)
+        return open(orbit, player.nameAndId())
     }
 
     /** Opens a station for [owner] at the lowest grid index free in [orbit]. */
-    fun open(orbit: StationOrbit, owner: GameProfile): StationRecord {
+    fun open(orbit: StationOrbit, owner: NameAndId): StationRecord {
         val taken = records.values.filter { it.orbit == orbit }.mapTo(HashSet()) { it.index }
         val index = generateSequence(0) { it + 1 }.first { it !in taken }
         return StationRecord(nextId++, orbit, index, owner.id, owner.name, defaultName(owner.name)).also(::put)
@@ -127,7 +126,7 @@ class StationBook private constructor(private var nextId: Int, records: List<Sta
     }
 
     /** Lets [guest] onto every station [owner] has. False when they have none. */
-    fun invite(owner: UUID, guest: GameProfile) = updateOwned(owner) { it.copy(invited = it.invited + (guest.id to guest.name)) }
+    fun invite(owner: UUID, guest: NameAndId) = updateOwned(owner) { it.copy(invited = it.invited + (guest.id to guest.name)) }
 
     fun setOpenToAll(owner: UUID, open: Boolean) = updateOwned(owner) { it.copy(openToAll = open) }
 
@@ -139,7 +138,7 @@ class StationBook private constructor(private var nextId: Int, records: List<Sta
     }
 
     /** Gives station [id] to [owner], renaming it if it still had its owner's default name. Returns the station as it was. */
-    fun changeOwner(id: Int, owner: GameProfile): StationRecord? {
+    fun changeOwner(id: Int, owner: NameAndId): StationRecord? {
         val station = records[id] ?: return null
         val name = if (station.name == defaultName(station.ownerName)) defaultName(owner.name) else station.name
         put(station.copy(owner = owner.id, ownerName = owner.name, name = name, invited = station.invited - owner.id - station.owner))
@@ -158,20 +157,15 @@ class StationBook private constructor(private var nextId: Int, records: List<Sta
         setDirty()
     }
 
-    override fun save(tag: CompoundTag, registries: HolderLookup.Provider): CompoundTag {
-        tag.putInt("next_id", nextId)
-        tag.put("stations", StationRecord.CODEC.listOf().encodeStart(NbtOps.INSTANCE, records.values.toList()).getOrThrow())
-        return tag
-    }
-
     companion object {
-        const val NAME = "foundation_stations"
-        val FACTORY = Factory(::StationBook, ::load)
+        internal val CODEC: Codec<StationBook> = RecordCodecBuilder.create { i ->
+            i.group(
+                Codec.INT.optionalFieldOf("next_id", 1).forGetter(StationBook::nextId),
+                StationRecord.CODEC.listOf().optionalFieldOf("stations", listOf()).forGetter { it.records.values.toList() },
+            ).apply(i) { nextId, records -> StationBook(nextId.coerceAtLeast(1), records) }
+        }
 
-        fun load(tag: CompoundTag, registries: HolderLookup.Provider) = StationBook(
-            tag.getInt("next_id").coerceAtLeast(1),
-            tag.get("stations")?.let { StationRecord.CODEC.listOf().parse(NbtOps.INSTANCE, it).getOrThrow() } ?: listOf(),
-        )
+        val TYPE = SavedDataType(Foundation.id("stations"), { StationBook() }, CODEC)
 
         private fun defaultName(owner: String) = "Station: $owner"
     }

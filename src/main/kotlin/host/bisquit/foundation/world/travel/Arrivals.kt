@@ -139,7 +139,7 @@ internal class AsteroidLanding(private val level: ServerLevel, private val field
         return abs(top - centerY) <= 20
     }
 
-    private fun topOf(column: BlockPos, solid: (BlockPos) -> Boolean) = (level.maxBuildHeight - 1 downTo geometry.minY + 1).firstOrNull { y ->
+    private fun topOf(column: BlockPos, solid: (BlockPos) -> Boolean) = (level.maxY downTo geometry.minY + 1).firstOrNull { y ->
         footprint(column).any { solid(it.atY(y)) }
     }
 

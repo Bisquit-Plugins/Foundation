@@ -7,7 +7,7 @@ import net.minecraft.core.Registry
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.neoforged.bus.api.IEventBus
-import net.neoforged.neoforge.registries.DataPackRegistryEvent
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 
 /** The void dimensions filled with floating asteroids: Asteroids and the Kuiper Belt. */
@@ -18,7 +18,7 @@ object AsteroidFields : Feature {
     override fun register(modBus: IEventBus) {
         generators.register("asteroid_field") { -> AsteroidFieldGenerator.CODEC }
         generators.register(modBus)
-        modBus.addListener { event: DataPackRegistryEvent.NewRegistry -> event.dataPackRegistry(FIELDS, AsteroidField.CODEC) }
+        modBus.addListener { event: NewDatapackRegistryEvent -> event.worldRegistry(FIELDS, AsteroidField.CODEC) }
     }
 
     override val gameTests: List<Class<*>> get() = listOf(AsteroidFieldTests::class.java)

@@ -180,7 +180,7 @@ internal fun BaseRoom.contentState(x: Int, y: Int, z: Int, maxX: Int, maxZ: Int,
                         state = baseWall((if (z == 1) 3 else 2))
                     }
                 } else {
-                    state = Blocks.GRAY_CARPET.defaultBlockState()
+                    state = Blocks.CARPET.gray().defaultBlockState()
                 }
             } else if (y == 2) {
                 if (x == 2 || x == maxX - 1) {

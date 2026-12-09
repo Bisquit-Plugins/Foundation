@@ -2,8 +2,7 @@ package host.bisquit.foundation.world.structure.test
 
 import com.google.gson.JsonParser
 import com.mojang.serialization.JsonOps
-import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.core.test.CoreGameTests
+import host.bisquit.foundation.core.test.GameTest
 import host.bisquit.foundation.dungeon.DungeonChestBlockEntity
 import host.bisquit.foundation.dungeon.DungeonSpawnerBlockEntity
 import host.bisquit.foundation.dungeon.DungeonTier
@@ -17,14 +16,16 @@ import host.bisquit.foundation.world.structure.dungeon.DungeonRoom
 import host.bisquit.foundation.world.structure.dungeon.DungeonStructures
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.util.ProblemReporter
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.ChestBlock
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity
 import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext
+import net.minecraft.world.level.storage.TagValueInput
+import kotlin.jvm.optionals.getOrNull
 
 object DungeonStructureGameTests {
     @GameTest(skyAccess = true) @JvmStatic
@@ -102,7 +103,8 @@ object DungeonStructureGameTests {
         helper.assertTrue(chest?.blockState?.getValue(ChestBlock.FACING) == Direction.NORTH, "Treasure must face the entrance")
         helper.assertTrue(spawner?.chestPos == chest?.blockPos, "Placed treasure must match the saved boss link")
         val restoredSpawner = DungeonSpawnerBlockEntity(bossPiece.spawnerPosition, configuration.contents.spawner)
-        restoredSpawner.loadWithComponents(requireNotNull(spawner).saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
+        restoredSpawner.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, helper.level.registryAccess(),
+            requireNotNull(spawner).saveWithoutMetadata(helper.level.registryAccess())))
         helper.assertTrue(restoredSpawner.roomBounds == spawner.roomBounds && restoredSpawner.chestPos == treasure.center(1),
             "Bounds and chest link must survive a block entity reload")
 
@@ -122,7 +124,7 @@ object DungeonStructureGameTests {
         for (pos in spawnerPositions) {
             val mobSpawner = helper.level.getBlockEntity(pos) as? SpawnerBlockEntity
             val saved = mobSpawner?.saveWithoutMetadata(helper.level.registryAccess())
-            val mob = saved?.getCompound("SpawnData")?.getCompound("entity")?.getString("id")
+            val mob = saved?.getCompoundOrEmpty("SpawnData")?.getCompoundOrEmpty("entity")?.getString("id")?.getOrNull()
             helper.assertTrue(mob in configuration.contents.mobs.map { it.toString() }, "$tier vanilla spawner must contain a configured mob, found $mob")
         }
         helper.succeed()

@@ -31,15 +31,15 @@ enum class StationOrbit(
     private val extraCost: () -> List<SizedIngredient>,
 ) : StringRepresentable {
     OVERWORLD(CelestialBodies.OVERWORLD, CelestialBodies.OVERWORLD_STATION, 30, "tin_decoration_block_2", null, {
-        listOf(SizedIngredient.of(ingots("aluminum"), 16))
+        listOf(SizedIngredient(ingots("aluminum"), 16))
     }),
     MARS(CelestialBodies.MARS, CelestialBodies.MARS_STATION, 20, "copper_decoration_block_1", "vacuum_glass", {
-        listOf(SizedIngredient(CompoundIngredient.of(Ingredient.of(ingots("desh")),
+        listOf(SizedIngredient(CompoundIngredient.of(ingots("desh"),
             Ingredient.of(BuiltInRegistries.ITEM.getValue(Foundation.id("desh_ingot")))), 64),
             item("heavy_duty_plate_tier_4", 10), item("hematite", 10))
     }),
     VENUS(CelestialBodies.VENUS, CelestialBodies.VENUS_STATION, 30, "tin_decoration_block_2", null, {
-        listOf(SizedIngredient.of(ingots("copper"), 64), item("heavy_duty_plate_tier_4", 10), item("hematite", 10))
+        listOf(SizedIngredient(ingots("copper"), 64), item("heavy_duty_plate_tier_4", 10), item("hematite", 10))
     }),
     ;
 
@@ -49,7 +49,7 @@ enum class StationOrbit(
     val window: Block get() = windowId?.let { BuiltInRegistries.BLOCK.getValue(Foundation.id(it)) } ?: Blocks.GLASS_PANE
 
     val cost: List<SizedIngredient>
-        get() = listOf(SizedIngredient.of(ingots("tin"), 32), item("advanced_wafer", 1), SizedIngredient.of(Items.IRON_INGOT, 24)) + extraCost()
+        get() = listOf(SizedIngredient(ingots("tin"), 32), item("advanced_wafer", 1), SizedIngredient.of(Items.IRON_INGOT, 24)) + extraCost()
 
     override fun getSerializedName() = name.lowercase()
 
@@ -59,7 +59,8 @@ enum class StationOrbit(
         fun around(planet: ResourceKey<CelestialBody>) = entries.find { it.planet == planet }
         fun forDimension(dimension: ResourceKey<Level>) = entries.find { it.dimension == dimension }
 
-        private fun ingots(metal: String) = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "ingots/$metal"))
+        private fun ingots(metal: String): Ingredient =
+            Ingredient.of(BuiltInRegistries.ITEM.getOrThrow(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "ingots/$metal"))))
         private fun item(id: String, count: Int) = SizedIngredient.of(BuiltInRegistries.ITEM.getValue(Foundation.id(id)), count)
     }
 }

@@ -25,8 +25,8 @@ import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
 internal abstract class BasePiece(kind: String, data: PieceData) : SettlementPiece(kind, data) {
-    val configuration = BaseConfiguration.load(data.details.getCompound("Config"))
-    private val dimensions = data.details.getIntArray("Size")
+    val configuration = BaseConfiguration.load(data.details.getCompoundOrEmpty("Config"))
+    private val dimensions = data.details.getIntArray("Size").orElseGet { IntArray(3) }
     val sizeX = dimensions[0]
     val sizeY = dimensions[1]
     val sizeZ = dimensions[2]
@@ -49,9 +49,9 @@ internal abstract class BasePiece(kind: String, data: PieceData) : SettlementPie
 }
 
 internal open class BaseDeck(data: PieceData, kind: String = "base_deck") : BasePiece(kind, data) {
-    val deckTier = data.details.getInt("Tier")
-    val largeRoomPosA = data.details.getInt("LargeA")
-    val largeRoomPosB = data.details.getInt("LargeB")
+    val deckTier = data.details.getIntOr("Tier", 0)
+    val largeRoomPosA = data.details.getIntOr("LargeA", 0)
+    val largeRoomPosB = data.details.getIntOr("LargeB", 0)
     val roomsOnSide get() = configuration.roomsOnSide
     init { orientation = Direction.NORTH }
     override fun build(p: Placement) = buildDeck(p)
@@ -81,10 +81,10 @@ internal class BaseLinking(data: PieceData) : BasePiece("base_linking", data) {
 }
 
 internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
-    val roomType = RoomType.entries[data.details.getInt("Room")]
-    private val nearEnd = data.details.getBoolean("Near")
-    private val farEnd = data.details.getBoolean("Far")
-    val deckTier = data.details.getInt("Tier")
+    val roomType = RoomType.entries[data.details.getIntOr("Room", 0)]
+    private val nearEnd = data.details.getBooleanOr("Near", false)
+    private val farEnd = data.details.getBooleanOr("Far", false)
+    val deckTier = data.details.getIntOr("Tier", 0)
     override fun build(p: Placement) {
         val ew = direction.axis == Direction.Axis.X
         val maxX = if (ew) sizeZ else sizeX
@@ -128,7 +128,7 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
         }
         multiblocks(p, maxX, maxZ)
         if (roomType == RoomType.ENGINEERING) {
-            val spawned = data.details.getLongArray("Schematics").toMutableSet()
+            val spawned = data.details.getLongArray("Schematics").orElseGet { LongArray(0) }.toMutableSet()
             val y = if (configuration.roomHeight <= 4) 2 else 3
             for (x in listOf(3, 6)) if (x < maxX) {
                 val pos = position(x, y, maxZ - 1)

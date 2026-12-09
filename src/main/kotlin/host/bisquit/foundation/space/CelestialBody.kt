@@ -4,12 +4,12 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.DataResult
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
-import net.minecraft.Util
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.Identifier
 import net.minecraft.sounds.SoundEvent
+import net.minecraft.util.Util
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
@@ -155,7 +155,11 @@ data class Environment(
     /** Entities float as in orbit, regardless of [gravity]. */
     val zeroGravity: Boolean,
     val fallDamage: Float,
-    /** Ticks per day; 0 means the sun stands still. */
+    /**
+     * Ticks per day; 0 means the sun stands still. A body with a day has a world clock and a day timeline named after its
+     * dimension (vanilla's day stretched to this length), which its dimension type uses as `default_clock` and `timelines`,
+     * so sleeping and `/time` there move only that clock.
+     */
     val dayLength: Long,
     /** The sun rises in the west. */
     val retrograde: Boolean,

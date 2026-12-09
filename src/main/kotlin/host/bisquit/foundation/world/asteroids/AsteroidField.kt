@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.DataResult
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.Holder
-import net.minecraft.resources.RegistryFileCodec
+import net.minecraft.core.registries.codec.RegistryCodecs
 import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.level.block.state.BlockState
 import java.util.Random
@@ -47,7 +47,7 @@ data class AsteroidField(
                 DataResult.error { "Cores, shells and flowers must not be empty" }
             else DataResult.success(field)
         }
-        val HOLDER_CODEC: Codec<Holder<AsteroidField>> = RegistryFileCodec.create(AsteroidFields.FIELDS, CODEC)
+        val HOLDER_CODEC: Codec<Holder<AsteroidField>> = RegistryCodecs.holder(AsteroidFields.FIELDS, CODEC)
     }
 }
 

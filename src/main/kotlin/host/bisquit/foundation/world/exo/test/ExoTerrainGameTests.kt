@@ -3,17 +3,16 @@ package host.bisquit.foundation.world.exo.test
 import com.google.gson.JsonParser
 import com.mojang.serialization.JsonOps
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.core.test.CoreGameTests
+import host.bisquit.foundation.core.test.GameTest
 import host.bisquit.foundation.world.engine.Planet
 import host.bisquit.foundation.world.engine.PlanetTerrain
 import host.bisquit.foundation.world.engine.WorldEngine
 import host.bisquit.foundation.world.engine.WorldEngineGenerator
 import net.minecraft.core.registries.BuiltInRegistries
-import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.resources.Identifier
 import net.minecraft.resources.RegistryOps
 import net.minecraft.resources.ResourceKey
-import net.minecraft.resources.Identifier
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.dimension.LevelStem
 
@@ -122,7 +121,7 @@ object ExoTerrainGameTests {
     }
 
     private fun planet(helper: GameTestHelper, name: String): Planet =
-        helper.level.registryAccess().registryOrThrow(WorldEngine.PLANETS).getOrThrow(ResourceKey.create(WorldEngine.PLANETS, Foundation.id(name)))
+        helper.level.registryAccess().lookupOrThrow(WorldEngine.PLANETS).getValueOrThrow(ResourceKey.create(WorldEngine.PLANETS, Foundation.id(name)))
 
     private fun block(name: String) = BuiltInRegistries.BLOCK.getValue(Identifier.parse(if (':' in name) name else "${Foundation.ID}:$name"))
 }

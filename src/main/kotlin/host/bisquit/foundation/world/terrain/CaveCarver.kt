@@ -75,12 +75,12 @@ class CaveCarver(private val caves: Caves, private val worldSeed: Long) {
         val steep = random.nextInt(6) == 0
         val baseRadius = if (caves.tube != null) 0.5 else 1.5
         while (step < end) {
-            val radius = baseRadius + Mth.sin(step * 3.14f / end) * width
+            val radius = baseRadius + LegacyMath.sin(step * 3.14f / end) * width
             val radiusY = radius * yScale
-            val cosPitch = Mth.cos(pitch)
-            x += Mth.cos(yaw) * cosPitch
-            y += Mth.sin(pitch)
-            z += Mth.sin(yaw) * cosPitch
+            val cosPitch = LegacyMath.cos(pitch)
+            x += LegacyMath.cos(yaw) * cosPitch
+            y += LegacyMath.sin(pitch)
+            z += LegacyMath.sin(yaw) * cosPitch
             pitch *= if (steep) 0.92f else 0.7f
             pitch += pitchChange * 0.1f
             yaw += yawChange * 0.1f
