@@ -2,35 +2,56 @@ package host.bisquit.foundation.boss.client
 
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
-import net.minecraft.client.renderer.MultiBufferSource
+import net.minecraft.client.renderer.SubmitNodeCollector
+import net.minecraft.client.renderer.block.BlockModelRenderState
+import net.minecraft.client.renderer.block.model.BlockDisplayContext
 import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.entity.TntMinecartRenderer
+import net.minecraft.client.renderer.entity.state.EntityRenderState
+import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.world.entity.projectile.Projectile
-import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.level.block.Blocks
-import net.neoforged.neoforge.client.model.data.ModelData
 
-class BlockProjectileRenderer<T : Projectile>(context: EntityRendererProvider.Context, private val web: Boolean) : EntityRenderer<T>(context) {
-    private val blocks = context.blockRenderDispatcher
+class BlockProjectileRenderState : EntityRenderState() {
+    val block = BlockModelRenderState()
+    var flash = false
+}
+
+/** The queen's spinning cobweb ([web]) or the creeper boss's flashing TNT block. */
+class BlockProjectileRenderer<T : Projectile>(context: EntityRendererProvider.Context, private val web: Boolean) :
+    EntityRenderer<T, BlockProjectileRenderState>(context) {
+    private val blocks = context.blockModelResolver
+    private val display = BlockDisplayContext.create()
+
     init { shadowRadius = 0.5f }
-    override fun getTextureLocation(entity: T) = InventoryMenu.BLOCK_ATLAS
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
-    override fun render(entity: T, yaw: Float, partial: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
+
+    override fun createRenderState() = BlockProjectileRenderState()
+
+    override fun extractRenderState(entity: T, state: BlockProjectileRenderState, partialTicks: Float) {
+        super.extractRenderState(entity, state, partialTicks)
+        blocks.update(state.block, (if (web) Blocks.COBWEB else Blocks.TNT).defaultBlockState(), display)
+        state.flash = entity.tickCount % 2 == 0
+    }
+
+    override fun submit(state: BlockProjectileRenderState, pose: PoseStack, collector: SubmitNodeCollector, camera: CameraRenderState) {
         pose.pushPose()
         pose.translate(0f, 0.5f, 0f)
         if (web) {
-            pose.mulPose(Axis.YP.rotationDegrees((entity.tickCount + partial) * 50))
+            pose.rotateDegrees(Axis.YP, state.ageInTicks * 50)
             pose.scale(0.5f, 0.5f, 0.5f)
             pose.translate(-0.5f, -1f, -0.5f)
-            blocks.renderSingleBlock(Blocks.COBWEB.defaultBlockState(), pose, buffers, 15728880, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null)
+            state.block.submit(pose, collector, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor)
         } else {
             pose.translate(-0.5f, -0.5f, -0.5f)
-            TntMinecartRenderer.renderWhiteSolidBlock(blocks, Blocks.TNT.defaultBlockState(), pose, buffers, light, entity.tickCount % 2 == 0)
+            TntMinecartRenderer.submitWhiteSolidBlock(state.block, pose, collector, state.lightCoords, state.flash, state.outlineColor)
         }
         pose.popPose()
-        super.render(entity, yaw, partial, pose, buffers, light)
+        super.submit(state, pose, collector, camera)
+    }
+
+    private companion object {
+        const val FULL_BRIGHT = 15728880
     }
 }
-

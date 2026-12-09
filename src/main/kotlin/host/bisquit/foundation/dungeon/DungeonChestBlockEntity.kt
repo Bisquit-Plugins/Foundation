@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.world.entity.ContainerUser
 import net.minecraft.network.chat.Component
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
@@ -20,6 +21,8 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
 import java.util.Collections
 import java.util.UUID
@@ -42,7 +45,7 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
     override fun getDefaultName() = Component.translatable("container.foundation.treasure_chest")
     override fun canOpen(player: Player) = !locked && super.canOpen(player)
     override fun stillValid(player: Player) = !locked && super.stillValid(player)
-    override fun startOpen(player: Player) { if (!locked) super<ChestBlockEntity>.startOpen(player) }
+    override fun startOpen(user: ContainerUser) { if (!locked) super<ChestBlockEntity>.startOpen(user) }
     override fun removeItem(slot: Int, count: Int) = if (locked) ItemStack.EMPTY else super.removeItem(slot, count)
     override fun removeItemNoUpdate(slot: Int) = if (locked) ItemStack.EMPTY else super.removeItemNoUpdate(slot)
     override fun getSlotsForFace(side: Direction) = intArrayOf()
@@ -55,7 +58,7 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
             if (player.isSpectator || !key.`is`(tier.key)) {
                 val lastWarning = warningTime[player.uuid]
                 if (lastWarning == null || server.gameTime - lastWarning >= 100) {
-                    player.displayClientMessage(Component.translatable("dungeon.foundation.wrong_key", tier.number), true)
+                    player.sendOverlayMessage(Component.translatable("dungeon.foundation.wrong_key", tier.number))
                     warningTime[player.uuid] = server.gameTime
                 }
                 return false
@@ -110,18 +113,18 @@ class DungeonChestBlockEntity(pos: BlockPos, state: BlockState) : ChestBlockEnti
         level?.updateNeighbourForOutputSignal(worldPosition, blockState.block)
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.putBoolean("DungeonLocked", locked)
-        tag.putBoolean("LootPending", lootPending)
-        tag.putLong("DungeonLootSeed", lootSeed)
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putBoolean("DungeonLocked", locked)
+        output.putBoolean("LootPending", lootPending)
+        output.putLong("DungeonLootSeed", lootSeed)
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        locked = !tag.contains("DungeonLocked") || tag.getBoolean("DungeonLocked")
-        lootPending = tag.getBoolean("LootPending")
-        lootSeed = tag.getLong("DungeonLootSeed")
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        locked = input.getBooleanOr("DungeonLocked", true)
+        lootPending = input.getBooleanOr("LootPending", false)
+        lootSeed = input.getLongOr("DungeonLootSeed", 0)
     }
 
     override fun getUpdatePacket() = ClientboundBlockEntityDataPacket.create(this)

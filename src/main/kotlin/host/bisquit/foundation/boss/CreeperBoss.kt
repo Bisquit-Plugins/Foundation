@@ -2,7 +2,7 @@ package host.bisquit.foundation.boss
 
 import host.bisquit.foundation.core.registry.ModSounds
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.sounds.SoundEvent
+import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.DamageTypeTags
 import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
@@ -41,19 +41,16 @@ class CreeperBoss(type: EntityType<out CreeperBoss>, level: Level) :
 
     private fun isFireball(source: DamageSource) = source.`is`(DamageTypes.FIREBALL) || source.`is`(DamageTypes.UNATTRIBUTED_FIREBALL)
 
-    override fun isInvulnerableTo(source: DamageSource): Boolean {
+    override fun isInvulnerableTo(level: ServerLevel, source: DamageSource): Boolean {
         if (isFireball(source)) return isInvulnerable && !source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY)
-        return super.isInvulnerableTo(source)
+        return super.isInvulnerableTo(level, source)
     }
 
-    override fun hurt(source: DamageSource, amount: Float) =
-        (isFireball(source) || source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY)) && super.hurt(source, amount)
+    override fun hurtServer(level: ServerLevel, source: DamageSource, amount: Float) =
+        (isFireball(source) || source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY)) && super.hurtServer(level, source, amount)
     override fun getAmbientSound() = null
-    override fun getDeathSound() = null
-    override fun getHurtSound(source: DamageSource): SoundEvent? {
-        playSound(ModSounds.ENTITY_OUCH.get(), soundVolume, voicePitch - 0.15f)
-        return null
-    }
+    override fun getDeathSound() = SoundEvents.EMPTY
+    override fun playHurtSound(source: DamageSource) = playSound(ModSounds.ENTITY_OUCH.get(), soundVolume, voicePitch - 0.15f)
     override fun deathSoundTick() = 1
     override fun deathSoundPitch() = voicePitch - 0.1f
 
@@ -62,7 +59,7 @@ class CreeperBoss(type: EntityType<out CreeperBoss>, level: Level) :
         val origin = Vec3(x, y + 5.5, z)
         val aim = Vec3(target.x, target.y + target.eyeHeight * 0.5, target.z).subtract(origin)
         val projectile = TntProjectile(BossFeature.TNT.get(), level())
-        projectile.owner = this
+        projectile.setOwner(this)
         projectile.setPos(origin)
         projectile.launch(aim.scale(0.5))
         level().addFreshEntity(projectile)

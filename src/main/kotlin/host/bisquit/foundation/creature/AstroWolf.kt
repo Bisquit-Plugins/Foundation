@@ -7,7 +7,7 @@ import host.bisquit.foundation.space.Environment
 import host.bisquit.foundation.survival.HazardDamage
 import host.bisquit.foundation.survival.Protection
 import host.bisquit.foundation.survival.thermalModifier
-import net.minecraft.nbt.CompoundTag
+import net.minecraft.core.component.DataComponents
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
@@ -16,16 +16,19 @@ import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.AgeableMob
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.ai.attributes.Attributes
-import net.minecraft.world.entity.animal.Wolf
+import net.minecraft.world.entity.animal.wolf.Wolf
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import kotlin.math.abs
 
 class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, level), Breathless {
-    val gear = AstroWolfInventory().apply { addListener { syncGear() } }
+    val gear = AstroWolfInventory(::syncGear)
     val mask: ItemStack get() = if (level().isClientSide) entityData.get(MASK) else gear.getItem(0)
     val thermalSuit: ItemStack get() = if (level().isClientSide) entityData.get(SUIT) else gear.getItem(1)
     val tank: ItemStack get() = if (level().isClientSide) entityData.get(TANK) else gear.getItem(2)
@@ -57,7 +60,7 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
     internal fun tickSpaceGear(environment: Environment?, breathable: Boolean) {
         if (environment == null) return
         if (tickCount % 20 == 0 && abs(environment.thermalModifier(level())) >= 1f && thermalSuit.isEmpty) {
-            hurt(damageSources().source(HazardDamage.THERMAL), 0.2f)
+            (level() as? ServerLevel)?.let { hurtServer(it, damageSources().source(HazardDamage.THERMAL), 0.2f) }
         }
         if (tickCount % 40 == 0 && !breathable && canBreatheWithoutOxygen) {
             if (!tank.`is`(Protection.INFINITE_OXYGEN)) {
@@ -75,20 +78,20 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
     override fun mobInteract(player: Player, hand: InteractionHand): InteractionResult {
         if (isTame && player.isShiftKeyDown) {
             if (player is ServerPlayer && isOwnedBy(player)) CreatureMenu.open(player, this)
-            return InteractionResult.sidedSuccess(level().isClientSide)
+            return InteractionResult.SUCCESS
         }
         val stack = player.getItemInHand(hand)
         val slot = (0..2).firstOrNull { gear.canPlaceItem(it, stack) && listOf(mask, thermalSuit, tank)[it].isEmpty }
-        if (isTame && ownerUUID == player.uuid && slot != null) {
+        if (isTame && isOwnedBy(player) && slot != null) {
             if (!level().isClientSide) gear.setItem(slot, stack.consumeAndReturn(1, player))
-            return InteractionResult.sidedSuccess(level().isClientSide)
+            return InteractionResult.SUCCESS
         }
         if (isTame && isFood(stack) && health < 35f) {
             if (!level().isClientSide) {
-                heal(stack.getFoodProperties(this)?.nutrition()?.toFloat() ?: 0f)
+                heal(stack.get(DataComponents.FOOD)?.nutrition()?.toFloat() ?: 0f)
                 stack.consume(1, player)
             }
-            return InteractionResult.sidedSuccess(level().isClientSide)
+            return InteractionResult.SUCCESS
         }
         val wasTame = isTame
         return super.mobInteract(player, hand).also {
@@ -97,19 +100,19 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
     }
 
     override fun getBreedOffspring(level: ServerLevel, partner: AgeableMob): AstroWolf? =
-        CreatureFeature.astroWolf.get().create(level)?.apply {
-            ownerUUID = this@AstroWolf.ownerUUID
-            setTame(ownerUUID != null, true)
+        CreatureFeature.astroWolf.get().create(level, EntitySpawnReason.BREEDING)?.apply {
+            ownerReference = this@AstroWolf.ownerReference
+            setTame(ownerReference != null, true)
         }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        tag.put("SpaceGear", gear.save(registryAccess()))
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        gear.save(output.childrenList("SpaceGear"))
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        gear.load(tag.getList("SpaceGear", 10), registryAccess())
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        gear.load(input.childrenListOrEmpty("SpaceGear"))
         applyTamingSideEffects()
     }
 
@@ -117,7 +120,7 @@ class AstroWolf(type: EntityType<out AstroWolf>, level: Level) : Wolf(type, leve
         super.dropCustomDeathLoot(level, source, recentlyHit)
         for (slot in 0..2) {
             val stack = gear.removeItemNoUpdate(slot)
-            if (!stack.isEmpty) spawnAtLocation(stack)
+            if (!stack.isEmpty) spawnAtLocation(level, stack)
         }
     }
 

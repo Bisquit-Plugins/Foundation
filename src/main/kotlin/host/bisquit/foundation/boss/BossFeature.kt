@@ -8,6 +8,8 @@ import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.core.datagen.ExtraTags
 import net.minecraft.core.registries.Registries
 import net.minecraft.tags.EntityTypeTags
+import net.minecraft.resources.ResourceKey
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.entity.ai.attributes.Attributes
@@ -21,34 +23,37 @@ import net.neoforged.neoforge.registries.DeferredRegister
 object BossFeature : Feature {
     private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, Foundation.ID)
 
-    val SKELETON = entities.register("evolved_skeleton_boss") { ->
-        EntityType.Builder.of(::SkeletonBoss, MobCategory.MONSTER).sized(1.5f, 4f).fireImmune()
-            .clientTrackingRange(5).updateInterval(3).build("foundation:evolved_skeleton_boss")
+    val SKELETON = entity("evolved_skeleton_boss") {
+        EntityType.Builder.of(::SkeletonBoss, MobCategory.MONSTER).sized(1.5f, 4f).fireImmune().notInPeaceful()
+            .clientTrackingRange(5).updateInterval(3)
     }
-    val CREEPER = entities.register("evolved_creeper_boss") { ->
-        EntityType.Builder.of(::CreeperBoss, MobCategory.MONSTER).sized(2f, 7f).fireImmune()
-            .clientTrackingRange(5).updateInterval(3).build("foundation:evolved_creeper_boss")
+    val CREEPER = entity("evolved_creeper_boss") {
+        EntityType.Builder.of(::CreeperBoss, MobCategory.MONSTER).sized(2f, 7f).fireImmune().notInPeaceful()
+            .clientTrackingRange(5).updateInterval(3)
     }
-    val QUEEN = entities.register("spider_queen") { ->
-        EntityType.Builder.of(::SpiderQueen, MobCategory.MONSTER).sized(1.4f, 0.9f).eyeHeight(0.65f)
-            .clientTrackingRange(5).updateInterval(3).build("foundation:spider_queen")
+    val QUEEN = entity("spider_queen") {
+        EntityType.Builder.of(::SpiderQueen, MobCategory.MONSTER).sized(1.4f, 0.9f).eyeHeight(0.65f).notInPeaceful()
+            .clientTrackingRange(5).updateInterval(3)
     }
-    val BLAZE = entities.register("blaze_boss") { ->
-        EntityType.Builder.of(::BlazeBoss, MobCategory.MONSTER).sized(2f, 5f).fireImmune()
-            .clientTrackingRange(5).updateInterval(3).build("foundation:blaze_boss")
+    val BLAZE = entity("blaze_boss") {
+        EntityType.Builder.of(::BlazeBoss, MobCategory.MONSTER).sized(2f, 5f).fireImmune().notInPeaceful()
+            .clientTrackingRange(5).updateInterval(3)
     }
-    val GHAST = entities.register("ghast_boss") { ->
+    val GHAST = entity("ghast_boss") {
         EntityType.Builder.of(::GhastBoss, MobCategory.MONSTER).sized(4f, 3f).fireImmune()
-            .clientTrackingRange(5).updateInterval(3).build("foundation:ghast_boss")
+            .clientTrackingRange(5).updateInterval(3)
     }
-    val TNT = entities.register("tnt_projectile") { ->
+    val TNT = entity("tnt_projectile") {
         EntityType.Builder.of(::TntProjectile, MobCategory.MISC).sized(1f, 1f)
-            .clientTrackingRange(10).updateInterval(1).build("foundation:tnt_projectile")
+            .clientTrackingRange(10).updateInterval(1)
     }
-    val WEB = entities.register("web_shot") { ->
+    val WEB = entity("web_shot") {
         EntityType.Builder.of(::WebShot, MobCategory.MISC).sized(0.5f, 0.5f)
-            .clientTrackingRange(10).updateInterval(1).build("foundation:web_shot")
+            .clientTrackingRange(10).updateInterval(1)
     }
+
+    private fun <T : Entity> entity(id: String, builder: () -> EntityType.Builder<T>) =
+        entities.register(id) { key -> builder().build(ResourceKey.create(Registries.ENTITY_TYPE, key)) }
 
     override val gameTests = listOf(BossGameTests::class.java)
 

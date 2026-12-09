@@ -1,16 +1,20 @@
 package host.bisquit.foundation.boss.client
 
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.boss.BossEggs
+import host.bisquit.foundation.boss.BlazeBoss
 import host.bisquit.foundation.boss.BossFeature
-import net.minecraft.client.model.BlazeModel
-import net.minecraft.client.model.GhastModel
+import host.bisquit.foundation.boss.GhastBoss
+import host.bisquit.foundation.boss.TntProjectile
+import host.bisquit.foundation.boss.WebShot
 import net.minecraft.client.model.geom.ModelLayerLocation
-import net.minecraft.world.entity.Entity
+import net.minecraft.client.model.geom.builders.MeshTransformer
+import net.minecraft.client.model.monster.blaze.BlazeModel
+import net.minecraft.client.model.monster.ghast.GhastModel
+import net.minecraft.client.renderer.entity.state.GhastRenderState
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.ModelEvent
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent
 
 object BossClient {
     val SKELETON = ModelLayerLocation(Foundation.id("evolved_skeleton_boss"), "main")
@@ -24,30 +28,25 @@ object BossClient {
             event.registerLayerDefinition(SKELETON, BossGeometry::skeleton)
             event.registerLayerDefinition(CREEPER, BossGeometry::creeper)
             event.registerLayerDefinition(QUEEN, BossGeometry::queen)
-            event.registerLayerDefinition(BLAZE, BlazeModel<Entity>::createBodyLayer)
-            event.registerLayerDefinition(GHAST, GhastModel<Entity>::createBodyLayer)
+            event.registerLayerDefinition(BLAZE, BlazeModel::createBodyLayer)
+            // Vanilla bakes the ghast's 4.5x scale into its layer; the boss renderer applies its own size.
+            event.registerLayerDefinition(GHAST) { GhastModel.createBodyLayer().apply(MeshTransformer.scaling(1 / 4.5f)) }
         }
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
             event.registerEntityRenderer(BossFeature.SKELETON.get(), ::SkeletonBossRenderer)
-            event.registerEntityRenderer(BossFeature.CREEPER.get()) { context ->
-                BossRenderer(context, CreeperBossModel(context.bakeLayer(CREEPER)), "creeper", 4f, 1f)
-            }
+            event.registerEntityRenderer(BossFeature.CREEPER.get(), ::CreeperBossRenderer)
             event.registerEntityRenderer(BossFeature.QUEEN.get(), ::SpiderQueenRenderer)
             event.registerEntityRenderer(BossFeature.BLAZE.get()) { context ->
-                BossRenderer(context, BlazeModel(context.bakeLayer(BLAZE)), "boss_blaze", 4f, 4f)
+                BossRenderer<BlazeBoss, LivingEntityRenderState, BlazeModel>(context, BlazeModel(context.bakeLayer(BLAZE)), "boss_blaze", 4f, 4f,
+                    ::LivingEntityRenderState)
             }
             event.registerEntityRenderer(BossFeature.GHAST.get()) { context ->
-                BossRenderer(context, GhastModel(context.bakeLayer(GHAST)), "boss_ghast", 4f, 3f)
+                BossRenderer<GhastBoss, GhastRenderState, GhastModel>(context, GhastModel(context.bakeLayer(GHAST)), "boss_ghast", 4f, 3f,
+                    ::GhastRenderState)
             }
-            event.registerEntityRenderer(BossFeature.TNT.get()) { BlockProjectileRenderer(it, false) }
-            event.registerEntityRenderer(BossFeature.WEB.get()) { BlockProjectileRenderer(it, true) }
+            event.registerEntityRenderer(BossFeature.TNT.get()) { BlockProjectileRenderer<TntProjectile>(it, false) }
+            event.registerEntityRenderer(BossFeature.WEB.get()) { BlockProjectileRenderer<WebShot>(it, true) }
         }
-        bus.addListener { event: RegisterColorHandlersEvent.Item ->
-            for (entry in listOf(BossEggs.SKELETON, BossEggs.CREEPER, BossEggs.QUEEN, BossEggs.BLAZE, BossEggs.GHAST)) {
-                val egg = entry.get()
-                event.register({ _, tint -> egg.getColor(tint) or (0xff shl 24) }, egg)
-            }
-        }
-        bus.addListener { _: ModelEvent.BakingCompleted -> QueenWeb.reload() }
+        bus.addListener { event: ModelEvent.RegisterStandalone -> event.register(QueenWeb.KEY, QueenWeb.unbaked) }
     }
 }

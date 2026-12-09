@@ -1,46 +1,56 @@
 package host.bisquit.foundation.creature.client
 
-import host.bisquit.foundation.creature.AstroWolf
-import net.minecraft.client.model.HierarchicalModel
-import net.minecraft.client.model.WolfModel
+import net.minecraft.client.model.BabyModelTransform
+import net.minecraft.client.model.EntityModel
+import net.minecraft.client.model.animal.wolf.AdultWolfModel
 import net.minecraft.client.model.geom.ModelPart
 import net.minecraft.client.model.geom.PartPose
 import net.minecraft.client.model.geom.builders.CubeDeformation
 import net.minecraft.client.model.geom.builders.CubeListBuilder
 import net.minecraft.client.model.geom.builders.LayerDefinition
 import net.minecraft.client.model.geom.builders.MeshDefinition
+import net.minecraft.client.renderer.entity.state.WolfRenderState
 import net.minecraft.util.Mth
 
-internal class AstroWolfModel(root: ModelPart) : WolfModel<AstroWolf>(root) {
-    companion object {
-        fun layer() = LayerDefinition.create(createMeshDefinition(CubeDeformation.NONE), 128, 64)
-    }
+internal class AstroWolfRenderState : WolfRenderState() {
+    var tame = false
+    var hasMask = false
+    var hasThermalSuit = false
+    var hasTank = false
 }
 
-internal class AstroWolfGearModel(private val root: ModelPart) : HierarchicalModel<AstroWolf>() {
-    override fun root() = root
-    override fun setupAnim(entity: AstroWolf, swing: Float, amount: Float, age: Float, yaw: Float, pitch: Float) {
-        val helmet = root.getChild("helmet")
-        helmet.visible = !entity.mask.isEmpty
-        helmet.xRot = pitch * Mth.DEG_TO_RAD
-        helmet.yRot = yaw * Mth.DEG_TO_RAD
-        helmet.zRot = entity.getHeadRollAngle(0f) + entity.getBodyRollAngle(0f, 0f)
-        val tank = root.getChild("tank")
-        tank.visible = !entity.tank.isEmpty
-        tank.xRot = if (entity.isInSittingPose) 14.95f else 0f
-        tank.yRot = if (entity.isInSittingPose) 0f else 3.15f
-        tank.x = if (entity.isInSittingPose) -1f else 1.08f
-        tank.y = if (entity.isInSittingPose) 17.8f else 9f
-        tank.z = if (entity.isInSittingPose) 4f else 6.4f
-        TUBES.forEachIndexed { index, name ->
-            val tube = root.getChild(name)
-            tube.visible = !entity.mask.isEmpty
+internal object AstroWolfModel {
+    fun layer(): LayerDefinition = LayerDefinition.create(AdultWolfModel.createBodyLayer(CubeDeformation.NONE), 128, 64)
+
+    /** 1.12 drew pups with the adult model: half size, the head lifted and pushed forward. */
+    fun babyLayer(): LayerDefinition = layer().apply(BabyModelTransform(setOf("head")))
+}
+
+internal class AstroWolfGearModel(root: ModelPart) : EntityModel<AstroWolfRenderState>(root) {
+    private val helmet = root.getChild("helmet")
+    private val tank = root.getChild("tank")
+    private val tubes = TUBES.map(root::getChild)
+
+    override fun setupAnim(state: AstroWolfRenderState) {
+        super.setupAnim(state)
+        helmet.visible = state.hasMask
+        helmet.xRot = state.xRot * Mth.DEG_TO_RAD
+        helmet.yRot = state.yRot * Mth.DEG_TO_RAD
+        helmet.zRot = state.headRollAngle + state.getBodyRollAngle(0f)
+        tank.visible = state.hasTank
+        tank.xRot = if (state.isSitting) 14.95f else 0f
+        tank.yRot = if (state.isSitting) 0f else 3.15f
+        tank.x = if (state.isSitting) -1f else 1.08f
+        tank.y = if (state.isSitting) 17.8f else 9f
+        tank.z = if (state.isSitting) 4f else 6.4f
+        tubes.forEachIndexed { index, tube ->
+            tube.visible = state.hasMask
             val base = when (index) { 0 -> 9f; 1 -> 9.3f; 2 -> 10.1f; else -> 9f }
-            tube.y = base + if (entity.isInSittingPose) SITTING_TUBE_OFFSETS[index] else 0f
-            tube.z = when (index) { 0 -> -6f; 1 -> if (entity.isInSittingPose) -0.02f else -0.5f; 2 -> 0.5f; else -> index - 8f }
+            tube.y = base + if (state.isSitting) SITTING_TUBE_OFFSETS[index] else 0f
+            tube.z = when (index) { 0 -> -6f; 1 -> if (state.isSitting) -0.02f else -0.5f; 2 -> 0.5f; else -> index - 8f }
         }
-        root.y = if (entity.isBaby) 12f else 0f
-        root.xScale = if (entity.isBaby) 0.5f else 1f
+        root.y = if (state.isBaby) 12f else 0f
+        root.xScale = if (state.isBaby) 0.5f else 1f
         root.yScale = root.xScale
         root.zScale = root.xScale
     }

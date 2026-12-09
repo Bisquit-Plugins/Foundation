@@ -1,7 +1,7 @@
 package host.bisquit.foundation.mob.client
 
 import net.minecraft.client.model.HumanoidModel
-import net.minecraft.client.model.VillagerModel
+import net.minecraft.client.model.npc.VillagerModel
 import net.minecraft.client.model.geom.PartPose
 import net.minecraft.client.model.geom.builders.*
 
@@ -9,7 +9,6 @@ internal object MobGeometry {
     fun zombie(inflate: Float = 0f): LayerDefinition {
         val mesh = HumanoidModel.createMesh(CubeDeformation.NONE, 0f)
         val root = mesh.root
-        root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO)
         root.addOrReplaceChild("leftOxygenTank",
             CubeListBuilder.create().texOffs(56, 20).addBox(-1.5f, 0f, -1.5f, 3f, 7f, 3f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(2f, 2f, 3.8f, 0f, 0f, 0f))
@@ -61,12 +60,13 @@ internal object MobGeometry {
         root.addOrReplaceChild("tubeLeft8",
             CubeListBuilder.create().texOffs(56, 30).addBox(0f, 0f, 0f, 1f, 1f, 1f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, -5f, 0f, 0f, 0f, 0f))
-        root.addOrReplaceChild("oxygenMask",
-            CubeListBuilder.create().texOffs(56, 0).addBox(-5f, -9f, -5f, 10f, 10f, 10f, CubeDeformation(inflate)),
-            PartPose.offsetAndRotation(0f, 0f, 0f, 0f, 0f, 0f))
-        root.addOrReplaceChild("head",
+        val head = root.addOrReplaceChild("head",
             CubeListBuilder.create().texOffs(0, 0).addBox(-4f, -8f, -4f, 8f, 8f, 8f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, 0f, 0f, 0f, 0f, 0f))
+        head.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO)
+        head.addOrReplaceChild("oxygenMask",
+            CubeListBuilder.create().texOffs(56, 0).addBox(-5f, -9f, -5f, 10f, 10f, 10f, CubeDeformation(inflate)),
+            PartPose.ZERO)
         root.addOrReplaceChild("body",
             CubeListBuilder.create().texOffs(16, 16).addBox(-4f, 0f, -2f, 8f, 12f, 4f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, 0f, 0f, 0f, 0f, 0f))
@@ -88,7 +88,6 @@ internal object MobGeometry {
     fun skeleton(inflate: Float = 0f): LayerDefinition {
         val mesh = HumanoidModel.createMesh(CubeDeformation.NONE, 0f)
         val root = mesh.root
-        root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO)
         root.addOrReplaceChild("leftOxygenTank",
             CubeListBuilder.create().texOffs(48, 20).addBox(-1.5f, 0f, -1.5f, 3f, 7f, 3f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(2f, 2f, 3.8f, 0f, 0f, 0f))
@@ -137,12 +136,13 @@ internal object MobGeometry {
         root.addOrReplaceChild("tubeRight6",
             CubeListBuilder.create().texOffs(48, 30).addBox(-0.5f, -0.5f, -0.5f, 1f, 1f, 1f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(-2f, -2f, 5.8f, 0f, 0f, 0f))
-        root.addOrReplaceChild("oxygenMask",
-            CubeListBuilder.create().texOffs(48, 0).addBox(-5f, -9f, -5f, 10f, 10f, 10f, CubeDeformation(inflate)),
-            PartPose.offsetAndRotation(0f, 0f, 0f, 0f, 0f, 0f))
-        root.addOrReplaceChild("head",
+        val head = root.addOrReplaceChild("head",
             CubeListBuilder.create().texOffs(0, 0).addBox(-4f, -8f, -4f, 8f, 8f, 8f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, 0f, 0f, 0f, 0f, 0f))
+        head.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO)
+        head.addOrReplaceChild("oxygenMask",
+            CubeListBuilder.create().texOffs(48, 0).addBox(-5f, -9f, -5f, 10f, 10f, 10f, CubeDeformation(inflate)),
+            PartPose.ZERO)
         root.addOrReplaceChild("body",
             CubeListBuilder.create().texOffs(16, 16).addBox(-4f, 0f, -2f, 8f, 12f, 4f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, 0f, 0f, 0f, 0f, 0f))
@@ -215,15 +215,12 @@ internal object MobGeometry {
         root.addOrReplaceChild("tubeLeft8",
             CubeListBuilder.create().texOffs(40, 30).addBox(0f, 0f, 0f, 1f, 1f, 1f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, -2f, 0f, 0f, 0f, 0f))
-        root.addOrReplaceChild("oxygenMask",
-            CubeListBuilder.create().texOffs(40, 0).addBox(-5f, -9f, -5f, 10f, 10f, 10f, CubeDeformation(inflate)),
-            PartPose.offsetAndRotation(0f, 4f, 0f, 0f, 0f, 0f))
-        root.addOrReplaceChild("head",
+        val head = root.addOrReplaceChild("head",
             CubeListBuilder.create().texOffs(0, 0).addBox(-4f, -8f, -4f, 8f, 8f, 8f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, 4f, 0f, 0f, 0f, 0f))
-        root.addOrReplaceChild("field_78133_b",
-            CubeListBuilder.create().texOffs(32, 0).addBox(-4f, -8f, -4f, 8f, 8f, 8f, CubeDeformation(inflate + 0.5f)),
-            PartPose.offsetAndRotation(0f, 4f, 0f, 0f, 0f, 0f))
+        head.addOrReplaceChild("oxygenMask",
+            CubeListBuilder.create().texOffs(40, 0).addBox(-5f, -9f, -5f, 10f, 10f, 10f, CubeDeformation(inflate)),
+            PartPose.ZERO)
         root.addOrReplaceChild("body",
             CubeListBuilder.create().texOffs(16, 16).addBox(-4f, 0f, -2f, 8f, 12f, 4f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, 4f, 0f, 0f, 0f, 0f))
@@ -275,12 +272,12 @@ internal object MobGeometry {
         root.addOrReplaceChild("leg1",
             CubeListBuilder.create().texOffs(18, 0).addBox(-15f, -1f, -1f, 16f, 2f, 2f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(-4f, 15f, 2f, 0f, 0.5759587f, -0.1919862f))
-        root.addOrReplaceChild("head",
+        val head = root.addOrReplaceChild("head",
             CubeListBuilder.create().texOffs(32, 4).addBox(-4f, -4f, -8f, 8f, 8f, 8f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, 15f, -3f, 0f, 0f, 0f))
-        root.addOrReplaceChild("oxygenMask",
+        head.addOrReplaceChild("oxygenMask",
             CubeListBuilder.create().texOffs(0, 32).addBox(-5f, -5f, -9f, 10f, 10f, 10f, CubeDeformation(inflate)),
-            PartPose.offsetAndRotation(0f, 15f, -3f, 0f, 0f, 0f))
+            PartPose.ZERO)
         root.addOrReplaceChild("tank1",
             CubeListBuilder.create().texOffs(40, 34).addBox(1f, -3f, 0f, 3f, 3f, 7f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, 11f, 4f, 0f, 0f, 0f))
@@ -347,9 +344,14 @@ internal object MobGeometry {
     fun enderman(inflate: Float = 0f): LayerDefinition {
         val mesh = HumanoidModel.createMesh(CubeDeformation.NONE, -14f)
         val root = mesh.root
-        root.addOrReplaceChild("hat",
+        val head = root.addOrReplaceChild("head",
+            CubeListBuilder.create().texOffs(0, 0).addBox(-4f, -8f, -4f, 8f, 8f, 8f), PartPose.offset(0f, -13f, 0f))
+        head.addOrReplaceChild("hat",
             CubeListBuilder.create().texOffs(0, 16).addBox(-4f, -8f, -4f, 8f, 8f, 8f, CubeDeformation(inflate - 0.5f)),
-            PartPose.offsetAndRotation(0f, -14f, 0f, 0f, 0f, 0f))
+            PartPose.ZERO)
+        head.addOrReplaceChild("oxygenMask",
+            CubeListBuilder.create().texOffs(0, 44).addBox(-5f, -9f, -5f, 10f, 10f, 10f, CubeDeformation(inflate)),
+            PartPose.ZERO)
         root.addOrReplaceChild("body",
             CubeListBuilder.create().texOffs(32, 16).addBox(-4f, 0f, -2f, 8f, 12f, 4f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, -14f, 0f, 0f, 0f, 0f))
@@ -361,13 +363,10 @@ internal object MobGeometry {
             PartPose.offsetAndRotation(5f, -12f, 0f, 0f, 0f, 0f))
         root.addOrReplaceChild("right_leg",
             CubeListBuilder.create().texOffs(56, 0).addBox(-1f, 0f, -1f, 2f, 30f, 2f, CubeDeformation(inflate)),
-            PartPose.offsetAndRotation(-2f, -2f, 0f, 0f, 0f, 0f))
+            PartPose.offsetAndRotation(-2f, -5f, 0f, 0f, 0f, 0f))
         root.addOrReplaceChild("left_leg",
             CubeListBuilder.create().texOffs(56, 0).mirror().addBox(-1f, 0f, -1f, 2f, 30f, 2f, CubeDeformation(inflate)),
-            PartPose.offsetAndRotation(2f, -2f, 0f, 0f, 0f, 0f))
-        root.addOrReplaceChild("oxygenMask",
-            CubeListBuilder.create().texOffs(0, 44).addBox(-5f, -9f, -5f, 10f, 10f, 10f, CubeDeformation(inflate)),
-            PartPose.offsetAndRotation(0f, -14f, 0f, 0f, 0f, 0f))
+            PartPose.offsetAndRotation(2f, -5f, 0f, 0f, 0f, 0f))
         root.addOrReplaceChild("tank1",
             CubeListBuilder.create().texOffs(52, 54).addBox(0f, 0f, 0f, 3f, 7f, 3f, CubeDeformation(inflate)),
             PartPose.offsetAndRotation(0f, -11f, 2f, 0f, 0f, 0f))

@@ -1,6 +1,7 @@
 package host.bisquit.foundation.mob
 
 import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.EntityType
@@ -33,7 +34,8 @@ class EvolvedColdBlaze(type: EntityType<out EvolvedColdBlaze>, level: Level) : M
     override fun getAmbientSound() = SoundEvents.BLAZE_AMBIENT
     override fun getHurtSound(source: DamageSource) = SoundEvents.BLAZE_HURT
     override fun getDeathSound() = SoundEvents.BLAZE_DEATH
-    override fun causeFallDamage(distance: Float, multiplier: Float, source: DamageSource) = false
+    override fun causeFallDamage(distance: Double, multiplier: Float, source: DamageSource) = false
+    override fun isSensitiveToWater() = true
 
     override fun aiStep() {
         if (!onGround() && deltaMovement.y < 0) deltaMovement = deltaMovement.multiply(1.0, 0.6, 1.0)
@@ -44,8 +46,7 @@ class EvolvedColdBlaze(type: EntityType<out EvolvedColdBlaze>, level: Level) : M
         super.aiStep()
     }
 
-    override fun customServerAiStep() {
-        if (isInWaterRainOrBubble) hurt(damageSources().drown(), 1f)
+    override fun customServerAiStep(level: ServerLevel) {
         if (--heightOffsetTicks <= 0) {
             heightOffsetTicks = 100
             heightOffset = 0.5f + random.nextGaussian().toFloat() * 3f
@@ -53,10 +54,10 @@ class EvolvedColdBlaze(type: EntityType<out EvolvedColdBlaze>, level: Level) : M
         target?.let {
             if (it.eyeY > eyeY + heightOffset) {
                 deltaMovement = deltaMovement.add(0.0, (0.3f - deltaMovement.y) * 0.3f, 0.0)
-                hasImpulse = true
+                needsSync = true
             }
         }
-        super.customServerAiStep()
+        super.customServerAiStep(level)
     }
 
     companion object {
@@ -83,7 +84,7 @@ private class IceSpikeAttackGoal(private val blaze: EvolvedColdBlaze) : Goal() {
         if (distance < 4) {
             if (attackTime <= 0) {
                 attackTime = 20
-                blaze.doHurtTarget(target)
+                blaze.doHurtTarget(getServerLevel(blaze), target)
             }
             blaze.moveControl.setWantedPosition(target.x, target.y, target.z, 1.0)
         } else if (distance < blaze.getAttributeValue(Attributes.FOLLOW_RANGE).let { it * it }) {
@@ -97,7 +98,7 @@ private class IceSpikeAttackGoal(private val blaze: EvolvedColdBlaze) : Goal() {
                 if (attackStep > 1) {
                     blaze.level().levelEvent(null, 1018, blaze.blockPosition(), 0)
                     val spike = IceSpike(MobEntities.ICE_SPIKE.get(), blaze.level())
-                    spike.owner = blaze
+                    spike.setOwner(blaze)
                     spike.setPos(blaze.x, blaze.y + blaze.bbHeight / 2 + 1.2, blaze.z)
                     spike.shootFromRotation(blaze, blaze.xRot, blaze.yHeadRot, 0f, 0.8f, 1f)
                     blaze.level().addFreshEntity(spike)

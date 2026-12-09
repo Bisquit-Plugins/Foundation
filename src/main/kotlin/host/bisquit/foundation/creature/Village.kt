@@ -86,7 +86,7 @@ internal class MoveIndoorsGoal(private val villager: AlienVillager) : Goal() {
 
     override fun canUse(): Boolean {
         val level = villager.level()
-        if (level.isDay || !level.dimensionType().hasSkyLight() || villager.random.nextInt(50) != 0) return false
+        if (level.isBrightOutside || !level.dimensionType().hasSkyLight() || villager.random.nextInt(50) != 0) return false
         if (reached?.let { villager.distanceToSqr(it.x.toDouble(), villager.y, it.z.toDouble()) < 4.0 } == true) return false
         val pos = villager.blockPosition()
         door = villager.village?.takeIf { it.near(pos, 14) }?.passableDoor(level, pos)
@@ -114,13 +114,13 @@ internal class RestrictOpenDoorGoal(private val villager: AlienVillager) : Goal(
     private var door: VillageDoor? = null
 
     override fun canUse(): Boolean {
-        if (villager.level().isDay) return false
+        if (villager.level().isBrightOutside) return false
         val pos = villager.blockPosition()
         door = villager.village?.takeIf { it.near(pos, 16) }?.nearestDoor(pos)
         return door?.let { it.insidePos.distSqr(pos) < 2.25 } == true
     }
 
-    override fun canContinueToUse() = !villager.level().isDay &&
+    override fun canContinueToUse() = !villager.level().isBrightOutside &&
         door?.let { villager.village?.doors?.contains(it) == true && it.isInside(villager.blockX, villager.blockZ) } == true
 
     override fun start() = useDoors(false)
@@ -133,6 +133,6 @@ internal class RestrictOpenDoorGoal(private val villager: AlienVillager) : Goal(
     private fun useDoors(allowed: Boolean) {
         val navigation = villager.navigation as? GroundPathNavigation ?: return
         navigation.setCanOpenDoors(allowed)
-        navigation.setCanPassDoors(allowed)
+        navigation.nodeEvaluator.setCanPassDoors(allowed)
     }
 }

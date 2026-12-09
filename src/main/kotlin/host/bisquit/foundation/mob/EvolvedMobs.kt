@@ -2,7 +2,6 @@ package host.bisquit.foundation.mob
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.space.celestialBody
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
@@ -10,18 +9,27 @@ import net.minecraft.world.Difficulty
 import net.minecraft.world.DifficultyInstance
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.MobSpawnType
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.SpawnGroupData
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.goal.*
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
-import net.minecraft.world.entity.animal.Ocelot
-import net.minecraft.world.entity.monster.*
+import net.minecraft.world.entity.animal.feline.Ocelot
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.entity.monster.Creeper
+import net.minecraft.world.entity.monster.Enderman
+import net.minecraft.world.entity.monster.Witch
+import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton
+import net.minecraft.world.entity.monster.skeleton.Skeleton
+import net.minecraft.world.entity.monster.spider.Spider
+import net.minecraft.world.entity.monster.zombie.Zombie
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.ServerLevelAccessor
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import kotlin.math.sqrt
 
 internal val Level.mobDifficulty: Int
@@ -76,15 +84,15 @@ class EvolvedSpider(type: EntityType<out EvolvedSpider>, level: Level) : Spider(
         getAttribute(Attributes.ATTACK_DAMAGE)?.baseValue = 2.0 + difficulty
     }
 
-    override fun finalizeSpawn(level: ServerLevelAccessor, difficulty: DifficultyInstance, reason: MobSpawnType, data: SpawnGroupData?): SpawnGroupData? {
+    override fun finalizeSpawn(level: ServerLevelAccessor, difficulty: DifficultyInstance, reason: EntitySpawnReason, data: SpawnGroupData?): SpawnGroupData? {
         val group = super.finalizeSpawn(level, difficulty, reason, data)
         passengers.toList().forEach {
             it.stopRiding()
             it.discard()
         }
         if (random.nextInt(100) == 0) {
-            MobEntities.EVOLVED_SKELETON.get().create(level.level)?.let { skeleton ->
-                skeleton.moveTo(x, y, z, yRot, 0f)
+            MobEntities.EVOLVED_SKELETON.get().create(level.level, reason)?.let { skeleton ->
+                skeleton.snapTo(x, y, z, yRot, 0f)
                 skeleton.finalizeSpawn(level, difficulty, reason, null)
                 skeleton.startRiding(this)
             }
@@ -136,16 +144,17 @@ class EvolvedCreeper(type: EntityType<out EvolvedCreeper>, level: Level) : Creep
         if (key == BABY) refreshDimensions()
     }
 
-    override fun getBaseExperienceReward() = if (isBaby) super.getBaseExperienceReward() * 5 / 2 else super.getBaseExperienceReward()
+    override fun getBaseExperienceReward(level: ServerLevel) =
+        super.getBaseExperienceReward(level).let { if (isBaby) it * 5 / 2 else it }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        tag.putBoolean("IsBaby", isBaby)
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        output.putBoolean("IsBaby", isBaby)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        isBaby = tag.getBoolean("IsBaby")
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        isBaby = input.getBooleanOr("IsBaby", false)
     }
 
     companion object {
@@ -155,7 +164,7 @@ class EvolvedCreeper(type: EntityType<out EvolvedCreeper>, level: Level) : Creep
     }
 }
 
-class EvolvedEnderman(type: EntityType<out EvolvedEnderman>, level: Level) : EnderMan(type, level), Breathless {
+class EvolvedEnderman(type: EntityType<out EvolvedEnderman>, level: Level) : Enderman(type, level), Breathless {
     override val canBreatheWithoutOxygen = true
 }
 

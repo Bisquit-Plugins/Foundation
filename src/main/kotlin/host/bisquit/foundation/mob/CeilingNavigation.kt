@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.pathfinder.*
 import net.minecraft.world.phys.Vec3
 
-internal class CeilingMoveControl(mob: Mob) : MoveControl(mob) {
+internal class CeilingMoveControl(mob: Mob) : MoveControl<Mob>(mob) {
     override fun tick() {
         mob.setZza(0f)
         if (operation != Operation.MOVE_TO) return
@@ -32,6 +32,7 @@ internal class CeilingNavigation(mob: Juicer, level: Level) : PathNavigation(mob
     }
 
     override fun canUpdatePath() = mob.onGround()
+    override fun canNavigateGround() = true
     override fun getTempMobPos() = Vec3(mob.x, Mth.floor(mob.boundingBox.minY + 0.5).toDouble(), mob.z)
     override fun getGroundY(position: Vec3) = position.y
     override fun isStableDestination(pos: BlockPos) = if ((mob as? Juicer)?.hanging == true) {

@@ -11,7 +11,7 @@ import host.bisquit.foundation.player.PlayerFeature
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.nbt.CompoundTag
+
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
@@ -26,13 +26,13 @@ import net.minecraft.world.entity.ExperienceOrb
 import net.minecraft.world.entity.LightningBolt
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob
-import net.minecraft.world.entity.MobSpawnType
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.ai.goal.*
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation
 import net.minecraft.world.entity.item.ItemEntity
-import net.minecraft.world.entity.monster.Zombie
-import net.minecraft.world.entity.npc.AbstractVillager
+import net.minecraft.world.entity.monster.zombie.Zombie
 import net.minecraft.world.entity.npc.InventoryCarrier
+import net.minecraft.world.entity.npc.villager.AbstractVillager
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -40,6 +40,8 @@ import net.minecraft.world.item.SpawnEggItem
 import net.minecraft.world.item.trading.ItemCost
 import net.minecraft.world.item.trading.MerchantOffer
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.SimpleFluidContent
 import java.util.Optional
@@ -88,10 +90,10 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
             tradingPlayer = player
             openTradingScreen(player, displayName, 1)
         }
-        return InteractionResult.sidedSuccess(level().isClientSide)
+        return InteractionResult.SUCCESS
     }
 
-    override fun updateTrades() {
+    override fun updateTrades(level: ServerLevel) {
         val trades = offers ?: return
         fun item(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
         fun price(min: Int, max: Int) = min + random.nextInt(max - min + 1)
@@ -140,13 +142,13 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         if (offer.shouldRewardExp()) level().addFreshEntity(ExperienceOrb(level(), x, y + 0.5, z, experience))
     }
 
-    override fun customServerAiStep() {
+    override fun customServerAiStep(level: ServerLevel) {
         if (--villageCheck <= 0) {
             villageCheck = 70 + random.nextInt(50)
-            village = Village.around(level(), blockPosition(), village)
-            village?.let { restrictTo(it.center, it.radius) } ?: clearRestriction()
+            village = Village.around(level, blockPosition(), village)
+            village?.let { setHomeTo(it.center, it.radius) } ?: clearHome()
         }
-        super.customServerAiStep()
+        super.customServerAiStep(level)
     }
 
     override fun setLastHurtByMob(attacker: LivingEntity?) {
@@ -176,9 +178,9 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
 
     override fun thunderHit(level: ServerLevel, lightning: LightningBolt) {
         if (!isAlive) return
-        val witch = MobEntities.EVOLVED_WITCH.get().create(level) ?: return
-        witch.moveTo(x, y, z, yRot, xRot)
-        witch.finalizeSpawn(level, level.getCurrentDifficultyAt(blockPosition()), MobSpawnType.CONVERSION, null)
+        val witch = MobEntities.EVOLVED_WITCH.get().create(level, EntitySpawnReason.CONVERSION) ?: return
+        witch.snapTo(x, y, z, yRot, xRot)
+        witch.finalizeSpawn(level, level.getCurrentDifficultyAt(blockPosition()), EntitySpawnReason.CONVERSION, null)
         witch.isNoAi = isNoAi
         witch.customName = customName
         witch.isCustomNameVisible = isCustomNameVisible
@@ -186,19 +188,21 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
         discard()
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        tag.putInt("RestockDelay", restockDelay)
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        output.putInt("RestockDelay", restockDelay)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        restockDelay = tag.getInt("RestockDelay")
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        restockDelay = input.getIntOr("RestockDelay", 0)
     }
 
-    override fun getBreedOffspring(level: ServerLevel, partner: AgeableMob) = CreatureFeature.alienVillager.get().create(level)
-    override fun wantsToPickUp(stack: ItemStack) = stack.item in listOf(Items.BREAD, Items.POTATO, Items.CARROT, Items.WHEAT, Items.WHEAT_SEEDS)
-    override fun pickUpItem(entity: ItemEntity) = InventoryCarrier.pickUpItem(this, this, entity)
+    override fun getBreedOffspring(level: ServerLevel, partner: AgeableMob) =
+        CreatureFeature.alienVillager.get().create(level, EntitySpawnReason.BREEDING)
+    override fun wantsToPickUp(level: ServerLevel, stack: ItemStack) =
+        stack.item in listOf(Items.BREAD, Items.POTATO, Items.CARROT, Items.WHEAT, Items.WHEAT_SEEDS)
+    override fun pickUpItem(level: ServerLevel, entity: ItemEntity) = InventoryCarrier.pickUpItem(level, this, this, entity)
     override fun showProgressBar() = false
     override fun removeWhenFarAway(distance: Double) = false
     override fun getVoicePitch() = (random.nextFloat() - random.nextFloat()) * 0.2f + 0.5f
