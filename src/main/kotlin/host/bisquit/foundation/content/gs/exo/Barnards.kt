@@ -3,6 +3,7 @@ package host.bisquit.foundation.content.gs.exo
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.core.blocks.ContentLoot
 import host.bisquit.foundation.content.core.blocks.mineralDrop
+import host.bisquit.foundation.content.burnTime
 import host.bisquit.foundation.content.core.items.dropsRaw
 import host.bisquit.foundation.core.registry.BlockEntry
 import host.bisquit.foundation.core.registry.ContentModule
@@ -15,16 +16,22 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.BlockTags
 import net.minecraft.tags.ItemTags
 import net.minecraft.util.ColorRGBA
+import net.minecraft.util.random.WeightedList
+import net.minecraft.client.data.models.BlockModelGenerators
+import net.minecraft.client.data.models.ItemModelGenerators
+import net.minecraft.client.data.models.model.ModelTemplate
+import net.minecraft.client.data.models.model.ModelTemplates
+import net.minecraft.client.data.models.model.TextureMapping
+import net.minecraft.client.data.models.model.TextureSlot
+import net.minecraft.client.resources.model.sprite.Material
 import net.minecraft.world.food.FoodProperties
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.DoubleHighBlockItem
 import net.minecraft.world.item.Item
-import net.minecraft.world.item.ItemNameBlockItem
-import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.PlaceOnWaterBlockItem
-import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.FarmlandBlock
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.ColoredFallingBlock
 import net.minecraft.world.level.block.DoorBlock
@@ -37,11 +44,7 @@ import net.minecraft.world.level.block.state.properties.BlockSetType
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider
-import net.neoforged.neoforge.client.model.generators.ItemModelProvider
-import net.neoforged.neoforge.client.model.generators.ModelFile
 import net.neoforged.neoforge.common.Tags
-import java.util.Optional
 
 val yellowFruitFood: FoodProperties = FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).build()
 
@@ -61,14 +64,14 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val STONE = block("barnarda_c_stone", rock()).pickaxe().drops(mineralDrop(COBBLESTONE))
     val SANDSTONE = block("barnarda_c_sandstone", rock(), Tab.WIP).pickaxe()
     val STONE_BRICKS = block("barnarda_c_stone_bricks", rock()).pickaxe()
-    val PLANKS = block("barnarda_c_oak_planks", blockItem = { block, properties -> FuelBlockItem(block, properties, 180) }) {
+    val PLANKS = block("barnarda_c_oak_planks", blockItem = { block, properties -> BlockItem(block, properties.burnTime(180)) }) {
         Block(Properties.of().mapColor(MapColor.WOOD).strength(1.5f,
             0f).sound(SoundType.WOOD).instrument(NoteBlockInstrument.BASS).requiresCorrectToolForDrops())
     }.axe().tag(BlockTags.PLANKS).itemTag(ItemTags.PLANKS)
     val SAND = block("barnarda_c_sand") { ColoredFallingBlock(ColorRGBA(0x71794a),
         Properties.of().mapColor(MapColor.SAND).strength(0.5f).sound(SoundType.SAND)) }
         .shovel(ToolLevel.STONE).tag(BlockTags.SAND).itemTag(ItemTags.SAND)
-    val FARMLAND: BlockEntry<ExoFarmlandBlock> = block("barnarda_c_farmland") { ExoFarmlandBlock(DIRT,
+    val FARMLAND: BlockEntry<FarmlandBlock> = block("barnarda_c_farmland") { FarmlandBlock(DIRT.get(),
         Properties.ofFullCopy(Blocks.FARMLAND).strength(0.6f)) }.shovel(ToolLevel.STONE).dropsOther(DIRT)
 
     private val soil = soilOf(GRASS, DIRT)
@@ -78,12 +81,9 @@ object Barnards : ContentModule("gs_exo_barnards") {
         .log(ToolLevel.STONE)
     val BIRCH_LOG = block("barnarda_c_birch_log", Tab.WIP) { RotatedPillarBlock(logProperties()) }.log(ToolLevel.STONE).dropsOther(VIOLET_LOG)
 
-    private val violetTree = TreeGrower(
-        "${Foundation.ID}:barnarda_c_violet",
-        Optional.empty(),
-        Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, Foundation.id("barnarda_c_violet_tree"))),
-        Optional.empty(),
-    )
+    private val violetTreeFeature = ResourceKey.create(Registries.FEATURE, Foundation.id("barnarda_c_violet_tree"))
+    private val violetTree = TreeGrower("${Foundation.ID}:barnarda_c_violet", WeightedList.of(violetTreeFeature), WeightedList.of(), WeightedList.of(),
+        violetTreeFeature)
     val SAPLING = block("barnarda_c_violet_sapling") { ExoSaplingBlock(violetTree, soil, Properties.ofFullCopy(Blocks.OAK_SAPLING).mapColor(MapColor.DIRT)) }
         .dropsNothing()
     val LEAVES = block("barnarda_c_leaves") { ExoLeavesBlock(Properties.ofFullCopy(Blocks.OAK_LEAVES).strength(0.5f)) }
@@ -105,13 +105,13 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val YELLOW_GRASS = block("barnarda_c_yellow_grass", blockItem = ::DoubleHighBlockItem) { ExoDoublePlantBlock(soil,
         plantProperties().replaceable()) }.dropsNothing()
 
-    val VIOLET_REEDS: ItemEntry<ItemNameBlockItem> = item("barnarda_c_violet_reeds", Tab.BLOCKS) { ItemNameBlockItem(REEDS.get(), Item.Properties()) }
+    val VIOLET_REEDS: ItemEntry<BlockItem> = item("barnarda_c_violet_reeds", Tab.BLOCKS) { BlockItem(REEDS.get(), Item.Properties()) }
     val REEDS: BlockEntry<ReedsBlock> = block("barnarda_c_reeds", tab = null, blockItem = null) { ReedsBlock(soil, YELLOW_FRUITS, VIOLET_REEDS,
         plantProperties().randomTicks()) }
         .dropsOther(VIOLET_REEDS)
     val WATER_GRASS = block("barnarda_c_water_grass", Tab.BLOCKS, ::PlaceOnWaterBlockItem) {
-        WaterGrassBlock(Properties.of().mapColor(MapColor.PLANT).instabreak().sound(SoundType.GRASS).noCollission().noOcclusion()
-            .pushReaction(PushReaction.DESTROY))
+        WaterGrassBlock(Properties.of().mapColor(MapColor.PLANT).instabreak().sound(SoundType.GRASS).noCollision().noOcclusion()
+            .pushReaction(PushReaction.POPPED))
     }.dropsNothing()
 
     val VIOLET_DOOR = block("barnarda_c_violet_door", blockItem = ::DoubleHighBlockItem) { DoorBlock(BlockSetType.OAK, Properties.ofFullCopy(Blocks.OAK_DOOR)) }
@@ -123,14 +123,14 @@ object Barnards : ContentModule("gs_exo_barnards") {
     val IRON_ORE = ore("iron", ToolLevel.STONE).dropsRaw()
     val GOLD_ORE = ore("gold", ToolLevel.IRON).dropsRaw()
     val REDSTONE_ORE = ore("redstone", ToolLevel.IRON).drops(Drops.WithLookup { block, lookup ->
-        ContentLoot(lookup).bonusOre(block, Items.REDSTONE, 2f)
+        ContentLoot(lookup).bonusOre(block, Items.REDSTONE, 2)
     })
     val LAPIS_ORE = ore("lapis", ToolLevel.STONE).drops(Drops.WithLookup { block, lookup ->
-        ContentLoot(lookup).bonusOre(block, Items.LAPIS_LAZULI, 2f)
+        ContentLoot(lookup).bonusOre(block, Items.LAPIS_LAZULI, 2)
     })
     val DIAMOND_ORE = ore("diamond", ToolLevel.IRON).dropsOre({ Items.DIAMOND })
     val SILICON_ORE = ore("silicon", ToolLevel.IRON).drops(Drops.WithLookup { block, lookup ->
-        ContentLoot(lookup).bonusOre(block, RAW_SILICON.get(), 1f)
+        ContentLoot(lookup).bonusOre(block, RAW_SILICON.get(), 1)
     })
     val COPPER_ORE = ore("copper", ToolLevel.STONE).dropsRaw()
     val TIN_ORE = ore("tin", ToolLevel.STONE).dropsRaw()
@@ -161,21 +161,26 @@ object Barnards : ContentModule("gs_exo_barnards") {
 
     private fun ore(name: String, level: ToolLevel) = block("barnarda_c_${name}_ore", rock()).pickaxe(level)
 
-    override fun blockStates(provider: BlockStateProvider) {
-        val textures = "block/barnardssystem/barnarda_c"
-        provider.doorBlockWithRenderType(
-            VIOLET_DOOR.get(), provider.modLoc("$textures/violet_door_lower"), provider.modLoc("$textures/violet_door_upper"), "cutout",
-        )
-        provider.trapdoorBlockWithRenderType(VIOLET_TRAPDOOR.get(), provider.modLoc("$textures/violet_trapdoor"), false, "cutout")
-    }
+    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {
+        fun texture(name: String) = Material(Foundation.id("block/barnardssystem/barnarda_c/$name"))
+        val door = VIOLET_DOOR.get()
+        val doorTextures = TextureMapping().put(TextureSlot.TOP, texture("violet_door_upper")).put(TextureSlot.BOTTOM, texture("violet_door_lower"))
+        fun doorModel(template: ModelTemplate) =
+            BlockModelGenerators.plainVariant(template.create(door, doorTextures, blocks.modelOutput))
+        blocks.blockStateOutput.accept(BlockModelGenerators.createDoor(door,
+            doorModel(ModelTemplates.DOOR_BOTTOM_LEFT), doorModel(ModelTemplates.DOOR_BOTTOM_LEFT_OPEN),
+            doorModel(ModelTemplates.DOOR_BOTTOM_RIGHT), doorModel(ModelTemplates.DOOR_BOTTOM_RIGHT_OPEN),
+            doorModel(ModelTemplates.DOOR_TOP_LEFT), doorModel(ModelTemplates.DOOR_TOP_LEFT_OPEN),
+            doorModel(ModelTemplates.DOOR_TOP_RIGHT), doorModel(ModelTemplates.DOOR_TOP_RIGHT_OPEN)))
+        items.generateFlatItem(door.asItem(), Foundation.id("item/barnarda/violet_door"), ModelTemplates.FLAT_ITEM)
 
-    override fun itemModels(provider: ItemModelProvider) {
-        provider.withExistingParent(VIOLET_DOOR.id.path, "item/generated").texture("layer0", provider.modLoc("item/barnarda/violet_door"))
-        provider.getBuilder(VIOLET_TRAPDOOR.id.path).parent(ModelFile.UncheckedModelFile(provider.modLoc("block/${VIOLET_TRAPDOOR.id.path}_bottom")))
+        val trapdoor = VIOLET_TRAPDOOR.get()
+        val trapdoorTexture = TextureMapping.defaultTexture(texture("violet_trapdoor"))
+        val bottom = ModelTemplates.TRAPDOOR_BOTTOM.create(trapdoor, trapdoorTexture, blocks.modelOutput)
+        blocks.blockStateOutput.accept(BlockModelGenerators.createTrapdoor(trapdoor,
+            BlockModelGenerators.plainVariant(ModelTemplates.TRAPDOOR_TOP.create(trapdoor, trapdoorTexture, blocks.modelOutput)),
+            BlockModelGenerators.plainVariant(bottom),
+            BlockModelGenerators.plainVariant(ModelTemplates.TRAPDOOR_OPEN.create(trapdoor, trapdoorTexture, blocks.modelOutput))))
+        blocks.registerSimpleItemModel(trapdoor, bottom)
     }
-}
-
-/** A block item that burns in a furnace for [burnTime] ticks. */
-class FuelBlockItem(block: Block, properties: Item.Properties, private val burnTime: Int) : BlockItem(block, properties) {
-    override fun getBurnTime(stack: ItemStack, recipeType: RecipeType<*>?) = burnTime
 }

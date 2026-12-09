@@ -30,16 +30,9 @@ import net.minecraft.world.level.block.DropExperienceBlock
 import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
-import net.neoforged.neoforge.event.RegisterGameTestsEvent
 import java.util.function.Supplier
-import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
 
 internal object VenusContent : ContentModule("venus") {
-    init {
-        MOD_BUS.addListener { event: RegisterGameTestsEvent ->
-            event.register(VenusGameTests::class.java)
-        }
-    }
     val VENUS_SOFT_ROCK = rareBlock("venus_soft_rock", Properties.of().mapColor(MapColor.STONE).strength(0.9f,
         0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.STONE)
     val VENUS_HARD_ROCK = rareBlock("venus_hard_rock", Properties.of().mapColor(MapColor.STONE).strength(1.5f,
@@ -71,9 +64,9 @@ internal object VenusContent : ContentModule("venus") {
         0.5f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.STONE).dropsOther(VENUS_SOFT_ROCK)
     val VENUS_BOSS_SPAWNER = rareBlock("venus_boss_spawner", null) { DungeonSpawnerBlock(DungeonTier.VENUS) }.dropsNothing()
     val TIER_3_TREASURE_CHEST = rareBlock("tier_3_treasure_chest", Tab.BLOCKS) { DungeonChestBlock(DungeonTier.VENUS) }.pickaxe()
-    val VENUS_WEB_STRING = rareBlock("venus_web_string") { VenusWebBlock(Properties.of().mapColor(MapColor.NONE).noCollission().instabreak()
+    val VENUS_WEB_STRING = rareBlock("venus_web_string") { VenusWebBlock(Properties.of().mapColor(MapColor.NONE).noCollision().instabreak()
         .lightLevel { 0 }, false) }.drops(Drops.WithLookup { block, lookup -> VenusLoot(lookup).web(block) })
-    val VENUS_GLOWING_WEB_STRING = rareBlock("venus_glowing_web_string") { VenusWebBlock(Properties.of().mapColor(MapColor.NONE).noCollission()
+    val VENUS_GLOWING_WEB_STRING = rareBlock("venus_glowing_web_string") { VenusWebBlock(Properties.of().mapColor(MapColor.NONE).noCollision()
         .instabreak().lightLevel { 15 }, true) }.drops(Drops.WithLookup { block, lookup -> VenusLoot(lookup).web(block) })
     val GEOTHERMAL_GENERATOR = rareBlock("geothermal_generator",
         Tab.MACHINES) { PowerBlock(Properties.of().mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops(),
@@ -101,8 +94,9 @@ internal object VenusContent : ContentModule("venus") {
     val ISOTHERMAL_CHESTPLATE = item("isothermal_chestplate", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("tier2"), Tab.GEAR)
     val ISOTHERMAL_LEGGINGS = item("isothermal_leggings", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("tier2"), Tab.GEAR)
     val ISOTHERMAL_BOOTS = item("isothermal_boots", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1).description("tier2"), Tab.GEAR)
-    val VOLCANIC_PICKAXE = item("volcanic_pickaxe", Tab.GEAR) { VolcanicPickaxeItem(VolcanicTier,
-        Item.Properties().rarity(SpaceRarity.SPACE).attributes(DiggerItem.createAttributes(VolcanicTier, 1f, -2.8f))) }
+    val VOLCANIC_PICKAXE = item("volcanic_pickaxe", Tab.GEAR) {
+        VolcanicPickaxeItem(Item.Properties().rarity(SpaceRarity.SPACE).pickaxe(volcanicTools, 1f, -2.8f))
+    }
     val TIER_3_DUNGEON_KEY = item("tier_3_dungeon_key", Item.Properties().rarity(SpaceRarity.SPACE).stacksTo(1), Tab.ITEMS)
     val ATOMIC_BATTERY = item("atomic_battery", Tab.ITEMS) { AtomicBatteryItem(Item.Properties().rarity(SpaceRarity.SPACE)) }
     val SULPHURIC_ACID_BUCKET = item("sulphuric_acid_bucket", Tab.ITEMS) { BucketItem(SpaceFluids.SULPHURIC_ACID.source.get(),

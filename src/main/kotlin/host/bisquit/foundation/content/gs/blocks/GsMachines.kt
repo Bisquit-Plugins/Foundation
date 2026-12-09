@@ -1,5 +1,8 @@
 package host.bisquit.foundation.content.gs.blocks
 
+import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.core.blocks.horizontalBlock
+import host.bisquit.foundation.content.core.blocks.simpleBlock
 import host.bisquit.foundation.core.block.FacingBlock
 import host.bisquit.foundation.core.registry.BlockEntry
 import host.bisquit.foundation.core.registry.ContentModule
@@ -23,7 +26,20 @@ import host.bisquit.foundation.power.PowerKind
 import host.bisquit.foundation.rocket.LandingPadBlock
 import host.bisquit.foundation.rocket.LandingPadFullBlock
 import host.bisquit.foundation.rocket.PadKind
+import net.minecraft.client.data.models.BlockModelGenerators
+import net.minecraft.client.data.models.BlockModelGenerators.ROTATION_HORIZONTAL_FACING
+import net.minecraft.client.data.models.BlockModelGenerators.createBooleanModelDispatch
+import net.minecraft.client.data.models.BlockModelGenerators.plainVariant
+import net.minecraft.client.data.models.ItemModelGenerators
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator
+import net.minecraft.client.data.models.blockstates.PropertyDispatch
+import net.minecraft.client.data.models.model.ModelLocationUtils
+import net.minecraft.client.data.models.model.ModelTemplate
+import net.minecraft.client.data.models.model.TextureMapping
+import net.minecraft.client.data.models.model.TextureSlot
+import net.minecraft.client.resources.model.sprite.Material
 import net.minecraft.world.level.block.SoundType
+import java.util.Optional
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.storage.loot.LootPool
@@ -31,10 +47,7 @@ import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.entries.LootItem
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel
-import net.neoforged.neoforge.client.model.generators.ItemModelProvider
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders
 
 /** GalaxySpace machines, generators, storage clusters, pads and the advanced landing pad. */
 object GsMachines : ContentModule("gs_machines") {
@@ -104,8 +117,8 @@ object GsMachines : ContentModule("gs_machines") {
         LandingPadFullBlock(PadKind.ADVANCED, metal().mapColor(MapColor.STONE).strength(1f, 6f))
     }.pickaxe().drops(Drops.Custom {
         LootTable.lootTable().withPool(
-            LootPool.lootPool().setRolls(ConstantValue.exactly(1f)).`when`(ExplosionCondition.survivesExplosion())
-                .add(LootItem.lootTableItem(ADVANCED_LANDING_PAD).apply(SetItemCountFunction.setCount(ConstantValue.exactly(25f)))),
+            LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).`when`(ExplosionCondition.survivesExplosion())
+                .add(LootItem.lootTableItem(ADVANCED_LANDING_PAD).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(25)))),
         )
     })
 
@@ -113,40 +126,41 @@ object GsMachines : ContentModule("gs_machines") {
         LandingPadPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 1288490200f).sound(SoundType.METAL))
     }.pickaxe().dropsNothing()
 
-    override fun blockStates(provider: BlockStateProvider): Unit = with(provider) {
-        fun model(name: String) = models().getExistingFile(modLoc("block/$name"))
+    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {
+        fun model(name: String) = Foundation.id("block/$name")
 
-        facingMachines.forEach { horizontalBlock(it.get(), model(it.id.path)) }
+        facingMachines.forEach { blocks.horizontalBlock(it.get(), model(it.id.path)) }
         listOf(HYDROPONIC_FARM, SINGLE_SOLAR_PANEL, MODERN_SINGLE_SOLAR_PANEL, ADVANCED_LANDING_PAD, ADVANCED_LANDING_PAD_FULL)
-            .forEach { simpleBlock(it.get(), model(it.id.path)) }
+            .forEach { blocks.simpleBlock(it.get(), model(it.id.path)) }
 
         listOf(GRAVITATION_MODULE, ENERGY_PAD).forEach { pad ->
-            val off = model(pad.id.path)
-            val on = model("${pad.id.path}_on")
-            getVariantBuilder(pad.get()).forAllStates { arrayOf(ConfiguredModel(if (it.getValue(ActivePadBlock.ACTIVE)) on else off)) }
+            blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(pad.get()).with(createBooleanModelDispatch(ActivePadBlock.ACTIVE,
+                plainVariant(model("${pad.id.path}_on")), plainVariant(model(pad.id.path)))))
         }
 
         mapOf(MODERN_STORAGE_MODULE to "module_t3", ADVANCED_OXYGEN_STORAGE_MODULE to "oxmodule_t2").forEach { (module, texture) ->
-            val id = module.id.path
-            val levels = (0..16).map { fill ->
-                val front = modLoc("block/overworld/storage_module/${texture}_$fill")
-                models().withExistingParent("${id}_$fill", modLoc("block/${id}_base")).texture("north", front).texture("south", front)
+            val front = ModelTemplate(Optional.of(model("${module.id.path}_base")), Optional.empty(), TextureSlot.NORTH, TextureSlot.SOUTH)
+            val levels = PropertyDispatch.initial(StorageModuleBlock.FILL).generate { fill ->
+                val face = Material(model("overworld/storage_module/${texture}_$fill"))
+                plainVariant(front.createWithSuffix(module.get(), "_$fill", TextureMapping().put(TextureSlot.NORTH, face).put(TextureSlot.SOUTH, face),
+                    blocks.modelOutput))
             }
-            horizontalBlock(module.get()) { levels[it.getValue(StorageModuleBlock.FILL)] }
+            blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(module.get()).with(levels).with(ROTATION_HORIZONTAL_FACING))
         }
 
-        val inner = model("advanced_landing_pad")
-        val edge = model("advanced_landing_pad_part_edge")
-        getVariantBuilder(ADVANCED_LANDING_PAD_PART.get()).forAllStates { arrayOf(ConfiguredModel(if (it.getValue(LandingPadPartBlock.EDGE)) edge else inner)) }
-    }
+        blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(ADVANCED_LANDING_PAD_PART.get()).with(createBooleanModelDispatch(
+            LandingPadPartBlock.EDGE, plainVariant(model("advanced_landing_pad_part_edge")), plainVariant(model("advanced_landing_pad")))))
 
-    override fun itemModels(provider: ItemModelProvider) {
         val full = setOf<BlockEntry<*>>(MODERN_STORAGE_MODULE, ADVANCED_OXYGEN_STORAGE_MODULE)
         val panelTops = mapOf<BlockEntry<*>, String>(MODERN_SOLAR_PANEL to "modern_solarpanel_top", SOLAR_WIND_PANEL to "solarwind_top")
-        blocks.filter { it.item != null }.forEach { entry ->
+        this.blocks.filter { it.item != null }.forEach { entry ->
             val id = entry.id.path
-            val model = provider.withExistingParent(id, provider.modLoc(if (entry in full) "block/${id}_16" else "block/$id"))
-            panelTops[entry]?.let { model.texture("up", provider.modLoc("block/overworld/$it")) }
+            val parent = model(if (entry in full) "${id}_16" else id)
+            val item = panelTops[entry]?.let { top ->
+                ModelTemplate(Optional.of(parent), Optional.empty(), TextureSlot.UP).create(ModelLocationUtils.getModelLocation(entry.asItem()),
+                    TextureMapping().put(TextureSlot.UP, Material(model("overworld/$top"))), blocks.modelOutput)
+            } ?: parent
+            blocks.registerSimpleItemModel(entry.get(), item)
         }
     }
 }

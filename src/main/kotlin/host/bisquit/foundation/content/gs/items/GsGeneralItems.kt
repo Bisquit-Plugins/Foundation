@@ -1,9 +1,12 @@
 package host.bisquit.foundation.content.gs.items
 
-import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.admin.ConfiguredOxygenTank
+import host.bisquit.foundation.content.armorMaterial
+import host.bisquit.foundation.content.burnTime
 import host.bisquit.foundation.content.description
+import host.bisquit.foundation.content.repairsArmor
+import host.bisquit.foundation.content.toolMaterial
 import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.SpaceRarity
 import host.bisquit.foundation.core.registry.Tab
@@ -28,35 +31,15 @@ import host.bisquit.foundation.suit.PlasmaSwordItem
 import host.bisquit.foundation.suit.ShieldControllerItem
 import host.bisquit.foundation.suit.SpaceSuitItem
 import host.bisquit.foundation.suit.TabletsItem
-import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.core.registries.Registries
-import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.BlockTags
-import net.minecraft.world.item.*
-import net.minecraft.world.item.crafting.Ingredient
-import net.minecraft.world.item.crafting.RecipeType
-import net.neoforged.neoforge.common.SimpleTier
-import java.util.function.Supplier
+import net.minecraft.world.entity.EquipmentSlot
+import net.minecraft.world.item.BoneMealItem
+import net.minecraft.world.item.Item
+import net.minecraft.world.item.equipment.ArmorType
 
 object GsGeneralItems : ContentModule("gs_general_items") {
-    private val armorMaterials = registry(Registries.ARMOR_MATERIAL)
-    private val suit = armorMaterials.register("space_suit", Supplier { armorMaterial(6, 13, 11, 6, 0) })
-    private val light = armorMaterials.register("space_suit_light", Supplier { armorMaterial(3, 6, 7, 3, 0) })
-    private val armorCobalt = armorMaterials.register("cobalt", Supplier {
-        armorMaterial(2, 5, 6, 2, 9, listOf(ArmorMaterial.Layer(Foundation.id("cobalt")))) {
-            Ingredient.of(BuiltInRegistries.ITEM.getValue(Foundation.id("compressed_steel")))
-        }
-    })
-    private val cobaltTier = SimpleTier(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6f, 2f, 14) { Ingredient.EMPTY }
-    private val plasmaTier = SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1500, 8f, 8f, 0) { Ingredient.EMPTY }
-
-    private fun armorMaterial(
-        boots: Int, legs: Int, chest: Int, head: Int, enchantment: Int,
-        layers: List<ArmorMaterial.Layer> = emptyList(), repair: () -> Ingredient = { Ingredient.EMPTY },
-    ) = ArmorMaterial(
-        mapOf(ArmorItem.Type.BOOTS to boots, ArmorItem.Type.LEGGINGS to legs, ArmorItem.Type.CHESTPLATE to chest, ArmorItem.Type.HELMET to head),
-        enchantment, SoundEvents.ARMOR_EQUIP_IRON, repair, layers, 0f, 0f,
-    )
+    private val cobaltArmor = armorMaterial("cobalt", 13, listOf(2, 6, 5, 2), 9, repair = repairsArmor("cobalt"))
+    private val cobaltTools = toolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6f, 2f, 14)
 
     val MODULE_SMALLCANISTER = item("module_smallcanister")
     val PART_SOLARFLARES = item("part_solarflares")
@@ -70,11 +53,7 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val ANTIRADIATION_TABLETS = item("antiradiation_tablets") { TabletsItem() }
     val SCHEMATIC_BOX = item("schematic_box") { KitItem(Kit.SCHEMATICS) }
     val MODULE_BASE = item("module_base")
-    val VOLCANIC_STONE = item("volcanic_stone") {
-        object : Item(Item.Properties()) {
-            override fun getBurnTime(stack: ItemStack, recipeType: RecipeType<*>?) = 128000
-        }
-    }
+    val VOLCANIC_STONE = item("volcanic_stone", Item.Properties().burnTime(128000))
     val METEORIC_IRON_FRAGMENTS = item("meteoric_iron_fragments")
     val BLANK_SCHEMATIC = item("blank_schematic")
     val URANIUM_FRAGMENTS = item("uranium_fragments", tab = Tab.WIP)
@@ -175,13 +154,13 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     val HELIUM_CANISTER = item("helium_canister") { CanisterItem(SpaceFluids.HELIUM_3, Item.Properties()) }
     val HH_CANISTER = item("hh_canister") { CanisterItem(SpaceFluids.HELIUM_HYDROGEN, Item.Properties()) }
     val NATUREGAS_CANISTER = item("naturegas_canister") { CanisterItem(SpaceFluids.NATURAL_GAS, Item.Properties()) }
-    val OXYGEN_TANK_4 = item("oxygen_tank_4", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(3500).setNoRepair(),
+    val OXYGEN_TANK_4 = item("oxygen_tank_4", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(3500).setNoCombineRepair(),
         AdminConfig.storageOxygenTankTier4) }
-    val OXYGEN_TANK_5 = item("oxygen_tank_5", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(4000).setNoRepair(),
+    val OXYGEN_TANK_5 = item("oxygen_tank_5", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(4000).setNoCombineRepair(),
         AdminConfig.storageOxygenTankTier5) }
-    val OXYGEN_TANK_6 = item("oxygen_tank_6", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(4500).setNoRepair(),
+    val OXYGEN_TANK_6 = item("oxygen_tank_6", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(4500).setNoCombineRepair(),
         AdminConfig.storageOxygenTankTier6) }
-    val OXYGEN_TANK_EPP_1 = item("oxygen_tank_epp_1", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(2500).setNoRepair(),
+    val OXYGEN_TANK_EPP_1 = item("oxygen_tank_epp_1", Tab.GEAR) { ConfiguredOxygenTank(Item.Properties().rarity(SpaceRarity.SPACE).durability(2500).setNoCombineRepair(),
         AdminConfig.storageOxygenTankTierEPP) }
     val GEO_SCANNER = item("geo_scanner") { GeologicalScannerItem() }
     val GAS_EXTRACTOR = item("gas_extractor") { GasExtractorItem() }
@@ -200,29 +179,25 @@ object GsGeneralItems : ContentModule("gs_general_items") {
         properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
     val ROCKET_TIER_6_PREFUELED = item("rocket_tier_6_prefueled", Tab.GEAR) { RocketItem(RocketTier.TIER_6, prefueled = true,
         properties = Item.Properties().rarity(SpaceRarity.SPACE)) }
-    val COBALT_SWORD = item("cobalt_sword", Tab.GEAR) { SwordItem(cobaltTier, Item.Properties().attributes(SwordItem.createAttributes(cobaltTier, 3, -2.4f))) }
-    val COBALT_AXE = item("cobalt_axe", Tab.GEAR) { AxeItem(cobaltTier, Item.Properties().attributes(AxeItem.createAttributes(cobaltTier, 2f, -3f))) }
-    val COBALT_SPADE = item("cobalt_spade", Tab.GEAR) { ShovelItem(cobaltTier, Item.Properties().attributes(ShovelItem.createAttributes(cobaltTier, 1.5f,
-        -3f))) }
-    val COBALT_HOE = item("cobalt_hoe", Tab.GEAR) { HoeItem(cobaltTier, Item.Properties().attributes(HoeItem.createAttributes(cobaltTier, -2f, -1f))) }
-    val COBALT_PICKAXE = item("cobalt_pickaxe", Tab.GEAR) { PickaxeItem(cobaltTier, Item.Properties().attributes(PickaxeItem.createAttributes(cobaltTier,
-        1f, -2.8f))) }
-    val PLASMA_SWORD = item("plasma_sword", Tab.WIP) { PlasmaSwordItem(plasmaTier, Item.Properties().attributes(SwordItem.createAttributes(plasmaTier, 3,
-        -2.4f))) }
-    val PLASMA_AXE = item("plasma_axe", Tab.WIP) { PlasmaAxeItem(plasmaTier, Item.Properties().attributes(AxeItem.createAttributes(plasmaTier, 0f, -3f))) }
-    val PLASMA_PICKAXE = item("plasma_pickaxe", Tab.WIP) { PlasmaPickaxeItem(plasmaTier,
-        Item.Properties().attributes(PickaxeItem.createAttributes(plasmaTier, 1f, -2.8f))) }
-    val SPACE_SUIT_HEAD = item("space_suit_head", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.HELMET) }
-    val SPACE_SUIT_CHESTPLATE = item("space_suit_chestplate", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.CHESTPLATE) }
-    val SPACE_SUIT_LEGGINGS = item("space_suit_leggings", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.LEGGINGS) }
-    val SPACE_SUIT_FEET = item("space_suit_feet", Tab.GEAR) { SpaceSuitItem(suit, ArmorItem.Type.BOOTS) }
-    val SPACE_SUIT_LIGHT_HEAD = item("space_suit_light_head", Tab.GEAR) { SpaceSuitItem(light, ArmorItem.Type.HELMET, true) }
-    val SPACE_SUIT_LIGHT_CHESTPLATE = item("space_suit_light_chestplate", Tab.GEAR) { SpaceSuitItem(light, ArmorItem.Type.CHESTPLATE, true) }
-    val SPACE_SUIT_LIGHT_LEGGINGS = item("space_suit_light_leggings", Tab.GEAR) { SpaceSuitItem(light, ArmorItem.Type.LEGGINGS, true) }
-    val SPACE_SUIT_LIGHT_FEET = item("space_suit_light_feet", Tab.GEAR) { SpaceSuitItem(light, ArmorItem.Type.BOOTS, true) }
-    val COBALT_HELMET = item("cobalt_helmet", Tab.GEAR) { ArmorItem(armorCobalt, ArmorItem.Type.HELMET, Item.Properties().durability(143)) }
-    val COBALT_CHESTPLATE = item("cobalt_chestplate", Tab.GEAR) { ArmorItem(armorCobalt, ArmorItem.Type.CHESTPLATE, Item.Properties().durability(208)) }
-    val COBALT_LEGGINGS = item("cobalt_leggings", Tab.GEAR) { ArmorItem(armorCobalt, ArmorItem.Type.LEGGINGS, Item.Properties().durability(195)) }
-    val COBALT_BOOTS = item("cobalt_boots", Tab.GEAR) { ArmorItem(armorCobalt, ArmorItem.Type.BOOTS, Item.Properties().durability(169)) }
-    val JETPACK = item("jetpack", Tab.GEAR) { JetpackItem(suit) }
+    val COBALT_SWORD = item("cobalt_sword", Item.Properties().sword(cobaltTools, 3f, -2.4f), Tab.GEAR)
+    val COBALT_AXE = item("cobalt_axe", Item.Properties().axe(cobaltTools, 2f, -3f), Tab.GEAR)
+    val COBALT_SPADE = item("cobalt_spade", Item.Properties().shovel(cobaltTools, 1.5f, -3f), Tab.GEAR)
+    val COBALT_HOE = item("cobalt_hoe", Item.Properties().hoe(cobaltTools, -2f, -1f), Tab.GEAR)
+    val COBALT_PICKAXE = item("cobalt_pickaxe", Item.Properties().pickaxe(cobaltTools, 1f, -2.8f), Tab.GEAR)
+    val PLASMA_SWORD = item("plasma_sword", Tab.WIP) { PlasmaSwordItem() }
+    val PLASMA_AXE = item("plasma_axe", Tab.WIP) { PlasmaAxeItem() }
+    val PLASMA_PICKAXE = item("plasma_pickaxe", Tab.WIP) { PlasmaPickaxeItem() }
+    val SPACE_SUIT_HEAD = item("space_suit_head", Tab.GEAR) { SpaceSuitItem(EquipmentSlot.HEAD) }
+    val SPACE_SUIT_CHESTPLATE = item("space_suit_chestplate", Tab.GEAR) { SpaceSuitItem(EquipmentSlot.CHEST) }
+    val SPACE_SUIT_LEGGINGS = item("space_suit_leggings", Tab.GEAR) { SpaceSuitItem(EquipmentSlot.LEGS) }
+    val SPACE_SUIT_FEET = item("space_suit_feet", Tab.GEAR) { SpaceSuitItem(EquipmentSlot.FEET) }
+    val SPACE_SUIT_LIGHT_HEAD = item("space_suit_light_head", Tab.GEAR) { SpaceSuitItem(EquipmentSlot.HEAD, light = true) }
+    val SPACE_SUIT_LIGHT_CHESTPLATE = item("space_suit_light_chestplate", Tab.GEAR) { SpaceSuitItem(EquipmentSlot.CHEST, light = true) }
+    val SPACE_SUIT_LIGHT_LEGGINGS = item("space_suit_light_leggings", Tab.GEAR) { SpaceSuitItem(EquipmentSlot.LEGS, light = true) }
+    val SPACE_SUIT_LIGHT_FEET = item("space_suit_light_feet", Tab.GEAR) { SpaceSuitItem(EquipmentSlot.FEET, light = true) }
+    val COBALT_HELMET = item("cobalt_helmet", Item.Properties().humanoidArmor(cobaltArmor, ArmorType.HELMET), Tab.GEAR)
+    val COBALT_CHESTPLATE = item("cobalt_chestplate", Item.Properties().humanoidArmor(cobaltArmor, ArmorType.CHESTPLATE), Tab.GEAR)
+    val COBALT_LEGGINGS = item("cobalt_leggings", Item.Properties().humanoidArmor(cobaltArmor, ArmorType.LEGGINGS), Tab.GEAR)
+    val COBALT_BOOTS = item("cobalt_boots", Item.Properties().humanoidArmor(cobaltArmor, ArmorType.BOOTS), Tab.GEAR)
+    val JETPACK = item("jetpack", Tab.GEAR) { JetpackItem() }
 }

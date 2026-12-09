@@ -16,7 +16,11 @@ import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.SpaceRarity
 import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.core.registry.ToolLevel
-import net.minecraft.advancements.critereon.InventoryChangeTrigger
+import host.bisquit.foundation.Foundation
+import host.bisquit.foundation.content.core.blocks.simpleBlock
+import net.minecraft.advancements.triggers.InventoryChangeTrigger
+import net.minecraft.client.data.models.BlockModelGenerators
+import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.data.recipes.RecipeOutput
@@ -28,7 +32,6 @@ import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider
 import net.neoforged.neoforge.common.Tags
 
 abstract class MarsBlockModule(name: String) : ContentModule(name) {
@@ -73,7 +76,7 @@ object MarsTerrain : MarsBlockModule("mars_terrain") {
 
     override fun recipes(output: RecipeOutput) {
         DESH_DECORATION_BLOCKS.zip(deshRecipePatterns).forEach { (base, pattern) ->
-            ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, base, 4)
+            ShapedRecipeBuilder.shaped(output.lookup(Registries.ITEM), RecipeCategory.BUILDING_BLOCKS, base, 4)
                 .define('X', Tags.Items.STONES).define('Y', TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "plates/desh")))
                 .apply { pattern.forEach(::pattern) }
                 .unlockedBy("has_desh", InventoryChangeTrigger.TriggerInstance.hasItems(MarsItems.COMPRESSED_DESH)).save(output)
@@ -82,12 +85,14 @@ object MarsTerrain : MarsBlockModule("mars_terrain") {
         output.decorationLadder(DESH_DECORATION_LADDER, *DESH_DECORATION_BLOCKS.toTypedArray())
     }
 
-    override fun blockStates(provider: BlockStateProvider) {
+    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {
         DESH_DECORATION_SHAPES.forEach { (base, shapes) ->
-            provider.simpleBlockWithItem(base.get(), provider.models().getExistingFile(provider.modLoc("block/${base.id.path}")))
-            provider.decorationShapes(provider.modLoc("block/${base.id.path}"), *shapes.toTypedArray())
+            val model = Foundation.id("block/${base.id.path}")
+            blocks.simpleBlock(base.get(), model)
+            blocks.registerSimpleItemModel(base.get(), model)
+            blocks.decorationShapes(model, *shapes.toTypedArray())
         }
-        provider.decorationLadder(DESH_DECORATION_LADDER)
+        blocks.decorationLadder(DESH_DECORATION_LADDER)
     }
 }
 

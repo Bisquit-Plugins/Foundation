@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.NbtOps
 import net.minecraft.nbt.NbtUtils
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
@@ -27,10 +28,10 @@ object CoreBlockTests {
         helper.assertTrue(oldId !in BuiltInRegistries.BLOCK.keySet(), "Duplicate copper block must not remain registered")
         helper.assertTrue(oldId !in BuiltInRegistries.ITEM.keySet(), "Duplicate copper item must not remain registered")
         val blockTag = CompoundTag().also { it.putString("Name", oldId.toString()) }
-        val state = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), blockTag)
+        val state = NbtUtils.readBlockState(BuiltInRegistries.BLOCK, blockTag)
         helper.assertTrue(state.`is`(Blocks.COPPER_ORE), "Saved copper blocks must load as vanilla copper")
         val itemTag = CompoundTag().also { it.putString("id", oldId.toString()); it.putInt("count", 3) }
-        val stack = ItemStack.parseOptional(helper.level.registryAccess(), itemTag)
+        val stack = ItemStack.OPTIONAL_CODEC.parse(helper.level.registryAccess().createSerializationContext(NbtOps.INSTANCE), itemTag).getOrThrow()
         helper.assertTrue(stack.`is`(Items.COPPER_ORE) && stack.count == 3, "Saved copper stacks must retain their count")
         helper.succeed()
     }
@@ -39,8 +40,8 @@ object CoreBlockTests {
     @JvmStatic
     fun oreCountsRespectTheirIndividualFortuneRules(helper: GameTestHelper) {
         var tool = ItemStack(Items.DIAMOND_PICKAXE)
-        val enchantments = helper.level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-        tool.enchant(enchantments.getHolderOrThrow(Enchantments.FORTUNE), 5)
+        val enchantments = helper.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+        tool.enchant(enchantments.getOrThrow(Enchantments.FORTUNE), 5)
         fun drops(block: Block) = block.defaultBlockState().getDrops(
             LootParams.Builder(helper.level)
                 .withParameter(LootContextParams.TOOL, tool)
@@ -52,7 +53,7 @@ object CoreBlockTests {
             helper.assertTrue(drops(MoonBlocks.MOON_SAPPHIRE_ORE.get()).single().count == 1, "Fortune does not multiply lunar sapphire")
             helper.assertTrue(drops(CoreBlocks.FALLEN_METEOR.get()).single().count in 1..2, "Fortune does not multiply meteor drops")
         }
-        tool = ItemStack(Items.DIAMOND_PICKAXE).also { it.enchant(enchantments.getHolderOrThrow(Enchantments.SILK_TOUCH), 1) }
+        tool = ItemStack(Items.DIAMOND_PICKAXE).also { it.enchant(enchantments.getOrThrow(Enchantments.SILK_TOUCH), 1) }
         for (block in listOf(MoonBlocks.MOON_CHEESE_ORE.get(), MoonBlocks.MOON_SAPPHIRE_ORE.get(), CoreBlocks.FALLEN_METEOR.get())) {
             helper.assertTrue(drops(block).single().`is`(block.asItem()), "Silk Touch must preserve the block")
         }

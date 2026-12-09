@@ -6,14 +6,19 @@ import host.bisquit.foundation.energy.wire.WireTier
 import host.bisquit.foundation.fixture.EnclosedWireBlock
 import host.bisquit.foundation.fluid.pipe.FluidPipeBlock
 import host.bisquit.foundation.oxygen.SealableBlocks
-import net.minecraft.advancements.critereon.InventoryChangeTrigger
+import net.minecraft.advancements.triggers.InventoryChangeTrigger
+import net.minecraft.client.data.models.BlockModelGenerators
+import net.minecraft.client.data.models.ItemModelGenerators
+import net.minecraft.client.data.models.model.ModelTemplates
+import net.minecraft.client.data.models.model.TextureMapping
+import net.minecraft.client.resources.model.sprite.Material
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
 import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.recipes.ShapedRecipeBuilder
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.material.MapColor
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider
 
 /** The plain decoration blocks that sealable wires and pipes can be dressed in; tin decoration block 2 has the original three. */
 private val sealableBases = listOf("steel_decoration_block", "desh_decoration_block_2") +
@@ -49,12 +54,14 @@ object DecorationSealables : GalacticraftBlocks("decoration_sealables") {
 
     override fun recipes(output: RecipeOutput) = entries.forEach { (base, conduit, entry) ->
         val decoration = BuiltInRegistries.ITEM.getValue(Foundation.id(base))
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, entry).pattern("XYX")
+        ShapedRecipeBuilder.shaped(output.lookup(Registries.ITEM), RecipeCategory.MISC, entry).pattern("XYX")
             .define('X', decoration).define('Y', BuiltInRegistries.ITEM.getValue(Foundation.id(conduit.core)))
             .unlockedBy("has_$base", InventoryChangeTrigger.TriggerInstance.hasItems(decoration)).save(output)
     }
 
-    override fun blockStates(provider: BlockStateProvider) = entries.forEach { (_, _, entry) ->
-        provider.simpleBlockWithItem(entry.get(), provider.models().cubeAll(entry.id.path, Foundation.id("block/sealable/${entry.id.path}")))
+    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) = entries.forEach { (_, _, entry) ->
+        val model = ModelTemplates.CUBE_ALL.create(entry.get(), TextureMapping.cube(Material(Foundation.id("block/sealable/${entry.id.path}"))), blocks.modelOutput)
+        blocks.simpleBlock(entry.get(), model)
+        blocks.registerSimpleItemModel(entry.get(), model)
     }
 }

@@ -57,7 +57,8 @@ object RawOreTests {
         helper.succeed()
     }
 
-    private fun <T : AbstractCookingRecipe> smelt(helper: GameTestHelper, type: RecipeType<T>, stack: ItemStack) =
-        helper.level.recipeManager.getRecipeFor(type, SingleRecipeInput(stack), helper.level)
-            .map { it.value().getResultItem(helper.level.registryAccess()) }.orElse(ItemStack.EMPTY)
+    private fun <T : AbstractCookingRecipe> smelt(helper: GameTestHelper, type: RecipeType<T>, stack: ItemStack): ItemStack {
+        val input = SingleRecipeInput(stack)
+        return helper.level.recipeAccess().getRecipeFor(type, input, helper.level).map { it.value().assemble(input) }.orElse(ItemStack.EMPTY)
+    }
 }

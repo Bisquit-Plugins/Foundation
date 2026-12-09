@@ -18,7 +18,7 @@ object SolarGameTests {
     @JvmStatic
     fun oreBonusesAndSilkTouch(helper: GameTestHelper) {
         var tool = ItemStack(Items.DIAMOND_PICKAXE)
-        val enchantments = helper.level.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+        val enchantments = helper.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
         fun drops(block: Block) = block.defaultBlockState().getDrops(
             LootParams.Builder(helper.level)
                 .withParameter(LootContextParams.TOOL, tool)
@@ -33,7 +33,7 @@ object SolarGameTests {
         repeat(32) {
             helper.assertTrue(drops(EnceladusContent.ENCELADUS_COAL_ORE.get()).single().count in 5..6, "Enceladus coal must drop five or six")
         }
-        tool.enchant(enchantments.getHolderOrThrow(Enchantments.FORTUNE), 3)
+        tool.enchant(enchantments.getOrThrow(Enchantments.FORTUNE), 3)
         repeat(32) {
             helper.assertTrue(drops(MarsContent.MARS_REDSTONE_ORE.get()).single().count in 5..8,
                 "Fortune must multiply the base drop before adding the fixed bonus")
@@ -42,7 +42,7 @@ object SolarGameTests {
             helper.assertTrue(drops(EnceladusContent.ENCELADUS_COAL_ORE.get()).single().count in 5..6, "Fortune must not multiply Enceladus coal")
         }
         val silkTool = ItemStack(Items.DIAMOND_PICKAXE)
-        silkTool.enchant(enchantments.getHolderOrThrow(Enchantments.SILK_TOUCH), 1)
+        silkTool.enchant(enchantments.getOrThrow(Enchantments.SILK_TOUCH), 1)
         tool = silkTool
         helper.assertTrue(drops(MarsContent.MARS_REDSTONE_ORE.get()).single().`is`(MarsContent.MARS_REDSTONE_ORE.asItem()), "Silk Touch must preserve the ore")
         helper.assertTrue(drops(HaumeaContent.HAUMEA_STONE.get()).single().`is`(HaumeaContent.HAUMEA_STONE.asItem()), "Silk Touch must preserve Haumea stone")

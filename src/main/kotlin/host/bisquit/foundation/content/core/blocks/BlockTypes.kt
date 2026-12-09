@@ -1,19 +1,22 @@
 package host.bisquit.foundation.content.core.blocks
 
-import com.mojang.serialization.MapCodec
-import net.minecraft.advancements.critereon.StatePropertiesPredicate
+import net.minecraft.advancements.predicates.StatePropertiesPredicate
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.registries.Registries
+import net.minecraft.data.loot.LootTableSubProvider
+import net.minecraft.util.RandomSource
 import net.minecraft.util.StringRepresentable
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.ItemInteractionResult
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.LevelAccessor
+import net.minecraft.world.level.LevelReader
+import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.CakeBlock
 import net.minecraft.world.level.block.Rotation
@@ -29,8 +32,8 @@ import net.minecraft.world.level.storage.loot.entries.LootItem
 import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
@@ -48,20 +51,20 @@ fun horizontalShapes(x1: Double, y1: Double, z1: Double, x2: Double, y2: Double,
     }
 
 /** Loot for a slab: one, or two from a double slab. */
-fun slabLoot(block: Block): LootTable.Builder = countLoot(
+fun slabLoot(block: Block, context: LootTableSubProvider.Context): LootTable.Builder = countLoot(
     block,
-    SetItemCountFunction.setCount(ConstantValue.exactly(2f)).`when`(
-        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SlabBlock.TYPE, SlabType.DOUBLE)),
+    SetItemCountFunction.setCount(ContextIntProviders.exactly(2)).`when`(
+        MatchBlock.blockMatches(context.lookup(Registries.BLOCK), block,
+            StatePropertiesPredicate.Builder.properties().hasProperty(SlabBlock.TYPE, SlabType.DOUBLE)),
     ),
 )
 
 /** Loot of [count] times [item]. */
-fun fixedLoot(item: Supplier<out ItemLike>, count: Float): LootTable.Builder =
-    countLoot(item.get(), SetItemCountFunction.setCount(ConstantValue.exactly(count)))
+fun fixedLoot(item: Supplier<out ItemLike>, count: Int): LootTable.Builder =
+    countLoot(item.get(), SetItemCountFunction.setCount(ContextIntProviders.exactly(count)))
 
 private fun countLoot(item: ItemLike, count: LootItemFunction.Builder): LootTable.Builder = LootTable.lootTable().withPool(
-    LootPool.lootPool().setRolls(ConstantValue.exactly(1f))
+    LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
         .add(LootItem.lootTableItem(item).apply(count).apply(ApplyExplosionDecay.explosionDecay())),
 )
 
@@ -95,7 +98,7 @@ class SpaceGlassBlock(properties: Properties) : Block(properties) {
     override fun skipRendering(state: BlockState, adjacent: BlockState, side: Direction): Boolean =
         adjacent.`is`(this) || super.skipRendering(state, adjacent, side)
 
-    override fun propagatesSkylightDown(state: BlockState, level: BlockGetter, pos: BlockPos) = true
+    override fun propagatesSkylightDown(state: BlockState) = true
 
     override fun getShadeBrightness(state: BlockState, level: BlockGetter, pos: BlockPos) = 1f
 
@@ -108,11 +111,9 @@ class SpaceGlassBlock(properties: Properties) : Block(properties) {
 
 /** Eaten slice by slice like cake, without the cake's candles. */
 class CheeseBlock(properties: Properties) : CakeBlock(properties) {
-    override fun codec(): MapCodec<CakeBlock> = simpleCodec(::CheeseBlock)
-
     override fun useItemOn(
         stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult,
-    ): ItemInteractionResult = ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+    ): InteractionResult = InteractionResult.TRY_WITH_EMPTY_HAND
 }
 
 /** A fluid tank that joins with tanks stacked above and below. */
@@ -130,7 +131,8 @@ class FluidTankBlock(properties: Properties) : ShapedBlock(properties, box(0.8, 
         .setValue(DOWN, context.level.getBlockState(context.clickedPos.below()).`is`(this))
 
     override fun updateShape(
-        state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos,
+        state: BlockState, level: LevelReader, ticks: ScheduledTickAccess, pos: BlockPos, side: Direction, neighborPos: BlockPos,
+        neighbor: BlockState, random: RandomSource,
     ): BlockState = when (side) {
         Direction.UP -> state.setValue(UP, neighbor.`is`(this))
         Direction.DOWN -> state.setValue(DOWN, neighbor.`is`(this))
