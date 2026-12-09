@@ -16,7 +16,7 @@ import java.util.WeakHashMap
 object MinerCounts {
     private val attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Foundation.ID)
     private val adjustment = attachments.register("miner_count_adjustment") { ->
-        AttachmentType.builder { -> 0 }.serialize(Codec.INT).copyOnDeath().build()
+        AttachmentType.builder { -> 0 }.serialize(Codec.INT.fieldOf("value")).copyOnDeath().build()
     }
     private val owners = WeakHashMap<MinerOwnerData, Int>()
 

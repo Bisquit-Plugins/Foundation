@@ -9,6 +9,7 @@ import host.bisquit.foundation.fixture.GratingBlock
 import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.gsmachine.FluidGeneratorBlockEntity
 import host.bisquit.foundation.machine.compressor.ShapelessCompressingRecipe
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.map.CelestialMap
 import host.bisquit.foundation.oxygen.Air
 import host.bisquit.foundation.oxygen.test.testEnvironment
@@ -27,7 +28,6 @@ import host.bisquit.foundation.world.zerog.Body
 import host.bisquit.foundation.world.zerog.Controls
 import host.bisquit.foundation.world.zerog.Freefall
 import net.minecraft.core.BlockPos
-import net.minecraft.core.NonNullList
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import host.bisquit.foundation.core.test.GameTest
@@ -45,8 +45,7 @@ import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
+import net.neoforged.neoforge.transfer.fluid.FluidResource
 import java.util.UUID
 import kotlin.math.abs
 
@@ -87,8 +86,8 @@ object ConfigGameTests {
         val overworld = AdminConfig.disableRocketsToOverworld.get()
         val player = AdminGameTests.mockPlayer(helper)
         val rocket = requireNotNull(RocketItem.create(helper.level, stack("tier_1_rocket")))
-        rocket.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
-        rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), 100), IFluidHandler.FluidAction.EXECUTE)
+        rocket.snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+        transact { rocket.fuelTank.insert(FluidResource.of(SpaceFluids.FUEL.source.get()), 100, it) }
         PlayerGear.inventory(player)[GearSlot.PARACHUTE] = stack("parachute")
         try {
             AdminConfig.disableRocketLaunchDimensions.set(listOf(helper.level.dimension().identifier().toString()))
@@ -116,7 +115,7 @@ object ConfigGameTests {
         val creation = AdminConfig.disableSpaceStationCreation.get()
         val player = AdminGameTests.mockPlayer(helper)
         val book = StationBook()
-        val station = book.open(StationOrbit.OVERWORLD, player.gameProfile)
+        val station = book.open(StationOrbit.OVERWORLD, player.nameAndId())
         val guest = UUID.randomUUID()
         try {
             helper.assertTrue(!station.admits(guest), "Private stations must reject strangers by default")
@@ -178,13 +177,13 @@ object ConfigGameTests {
             helper.assertTrue(PowerFormula.wind(1f, 120, true, 0, false) == 450, "Wind output must retain its 450 gJ cap")
             AdminConfig.coefficientGasGenerator.set(0.0)
             helper.setBlock(pos, GsMachines.GAS_GENERATOR.get())
-            val gasMachine = helper.getBlockEntity<FluidGeneratorBlockEntity>(pos)
+            val gasMachine = helper.getBlockEntity(pos, FluidGeneratorBlockEntity::class.java)
             gasMachine.inventory[0] = stack("methane_canister")
             repeat(5) { gasMachine.serverTick() }
             helper.assertTrue(gasMachine.generating == 0 && gasMachine.energy.stored == 0, "Zero gas coefficient must stop gas power generation")
             AdminConfig.coefficientFuelGenerator.set(0.0)
             helper.setBlock(pos, GsMachines.FUEL_GENERATOR.get())
-            val fuelMachine = helper.getBlockEntity<FluidGeneratorBlockEntity>(pos)
+            val fuelMachine = helper.getBlockEntity(pos, FluidGeneratorBlockEntity::class.java)
             fuelMachine.inventory[0] = ItemStack(Items.LAVA_BUCKET)
             repeat(5) { fuelMachine.serverTick() }
             helper.assertTrue(fuelMachine.generating == 0 && fuelMachine.energy.stored == 0, "Zero fuel coefficient must stop liquid-fuel power generation")
@@ -207,11 +206,11 @@ object ConfigGameTests {
         val flags = AdminConfig.challengeFlags.get()
         try {
             AdminConfig.quickMode.set(true)
-            val recipe = ShapelessCompressingRecipe(NonNullList.of(Ingredient.EMPTY, Ingredient.of(Items.IRON_INGOT)), stack("compressed_iron"))
+            val recipe = ShapelessCompressingRecipe(listOf(Ingredient.of(Items.IRON_INGOT)), stack("compressed_iron"))
             val input = CraftingInput.of(1, 1, listOf(ItemStack(Items.IRON_INGOT)))
-            helper.assertTrue(recipe.assemble(input, helper.level.registryAccess()).count == 2, "Quick mode must double compressed output")
+            helper.assertTrue(recipe.assemble(input).count == 2, "Quick mode must double compressed output")
             AdminConfig.hardMode.set(true)
-            val player = helper.makeMockPlayer(GameType.SURVIVAL).apply { moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5))) }
+            val player = helper.makeMockPlayer(GameType.SURVIVAL).apply { snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5))) }
             val first = OxygenRules.tick(player, testEnvironment(), Air.NONE, SurvivalState())
             player.invulnerableTime = 0
             val before = player.health

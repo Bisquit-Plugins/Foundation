@@ -3,7 +3,7 @@ package host.bisquit.foundation.admin
 import net.minecraft.resources.Identifier
 import net.neoforged.neoforge.common.ModConfigSpec
 
-/** Gameplay values sync with the server; generation policy loads through COMMON before worlds are generated. */
+/** Gameplay values sync from the server; generation policy is a LOCAL config, loaded before worlds are generated. */
 object AdminConfig {
     private val server = ModConfigSpec.Builder()
     val disableRocketExplosion = server.comment("Spaceships will not explode on contact if set to true.")

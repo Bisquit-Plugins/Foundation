@@ -1,6 +1,6 @@
 package host.bisquit.foundation.core.test
 
-import com.mojang.authlib.GameProfile
+import com.mojang.serialization.Codec
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.GearSaves
 import host.bisquit.foundation.admin.MinerCounts
@@ -35,12 +35,15 @@ import host.bisquit.foundation.logistics.ControllerDirectory
 import host.bisquit.foundation.logistics.LaunchController
 import host.bisquit.foundation.machine.MachineBlockEntity
 import host.bisquit.foundation.machine.MachineField
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.miner.*
 import host.bisquit.foundation.oxygen.AirLockController
 import host.bisquit.foundation.oxygen.AirLockFrameBlock
 import host.bisquit.foundation.refining.Terraformer
 import host.bisquit.foundation.mob.EvolvedCreeper
 import host.bisquit.foundation.mob.Juicer
+import host.bisquit.foundation.mob.test.loadTag
+import host.bisquit.foundation.mob.test.savedTag
 import host.bisquit.foundation.player.*
 import host.bisquit.foundation.power.PowerPartBlockEntity
 import host.bisquit.foundation.race.RaceData
@@ -61,17 +64,20 @@ import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.travel.*
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.UUIDUtil
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTestGenerator
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.gametest.framework.TestFunction
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
-import net.minecraft.nbt.NbtUtils
+import net.minecraft.nbt.NbtOps
 import net.minecraft.network.chat.Component
+import net.minecraft.server.players.NameAndId
+import net.minecraft.util.ProblemReporter
 import net.minecraft.world.Container
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntityReference
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.projectile.Projectile
@@ -81,24 +87,22 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.saveddata.SavedData
+import net.minecraft.world.level.storage.TagValueOutput
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.SimpleFluidContent
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import host.bisquit.foundation.space.SpaceFeature
+import net.neoforged.neoforge.transfer.fluid.FluidResource
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import java.lang.reflect.Modifier
 import java.util.UUID
 
 /** Registry-generated tests keep new registrations in the audit, including types sharing an implementation. */
-object PersistenceGameTests {
-    @GameTestGenerator
-    @JvmStatic
-    fun registeredTypes(): Collection<TestFunction> = buildList {
+object PersistenceGameTests : GameTestGenerator {
+    override fun tests() = buildList {
         BuiltInRegistries.BLOCK_ENTITY_TYPE.entrySet().filter { it.key.identifier().namespace == Foundation.ID }.forEach { (key, type) ->
-            add(TestFunction("persistence", "persistence.block.${key.identifier().path}", "foundation:empty", 100, 0, true) { helper ->
+            add(DynamicTest("persistence.block.${key.identifier().path}", "persistence") { helper ->
                 val default = type.validBlocks.sortedBy { BuiltInRegistries.BLOCK.getKey(it).toString() }.first().defaultBlockState()
                 val state = if (key.identifier().path == "beam_receiver") default.setValue(BeamNodeBlock.ATTACHED, Direction.WEST) else default
                 val firstPos = helper.absolutePos(BlockPos(4, 2, 4))
@@ -112,11 +116,11 @@ object PersistenceGameTests {
                 helper.level.setBlock(secondPos, state, 2)
                 val second = requireNotNull(type.create(secondPos, state))
                 helper.level.setBlockEntity(second)
-                second.loadWithComponents(saved.copy(), registries)
+                second.loadTag(saved.copy(), registries)
                 helper.assertTrue(saved == second.saveWithoutMetadata(registries),
                     "${key.identifier()} lost state: $saved -> ${second.saveWithoutMetadata(registries)}")
                 if (first is MachineBlockEntity && second is MachineBlockEntity) {
-                    helper.assertTrue(saved.getLong("Ticks") > 0, "A machine's fuel and work phase must be serialized")
+                    helper.assertTrue(saved.getLongOr("Ticks", 0L) > 0, "A machine's fuel and work phase must be serialized")
                     helper.assertTrue(first.energy?.poweredByTier == second.energy?.poweredByTier, "Stored power must retain its supplied tier")
                 }
                 inventory("block", key.identifier().path, first.javaClass)
@@ -124,13 +128,13 @@ object PersistenceGameTests {
             })
         }
         BuiltInRegistries.ENTITY_TYPE.entrySet().filter { it.key.identifier().namespace == Foundation.ID }.forEach { (key, type) ->
-            add(TestFunction("persistence", "persistence.entity.${key.identifier().path}", "foundation:empty", 100, 0, true) { helper ->
-                val first = requireNotNull(type.create(helper.level))
-                first.moveTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
+            add(DynamicTest("persistence.entity.${key.identifier().path}", "persistence") { helper ->
+                val first = requireNotNull(type.create(helper.level, EntitySpawnReason.LOAD))
+                first.snapTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
                 seedEntity(helper, first)
                 val saved = savedEntity(first)
-                val second = requireNotNull(type.create(helper.level))
-                second.load(saved.copy())
+                val second = requireNotNull(type.create(helper.level, EntitySpawnReason.LOAD))
+                second.loadTag(saved.copy())
                 helper.assertTrue(saved == savedEntity(second), "${key.identifier()} lost state: $saved -> ${savedEntity(second)}")
                 if (first is ArrivalVehicle) helper.assertTrue(first.tickCount == second.tickCount, "Arrival descent must resume at its saved flight age")
                 if (first is EntryPod && second is EntryPod) helper.assertTrue(first.groundY == second.groundY, "The pod's braking altitude must survive")
@@ -138,7 +142,7 @@ object PersistenceGameTests {
                     helper.assertTrue(first.cargoLaunchDelay == second.cargoLaunchDelay && first.cargoLaunchStatus == second.cargoLaunchStatus,
                         "The accepted cargo launch request must survive")
                 }
-                if (first is Flag) helper.assertTrue(saved.getFloat("Damage") == 10f, "Accumulated flag damage must be saved")
+                if (first is Flag) helper.assertTrue(saved.getFloatOr("Damage", 0f) == 10f, "Accumulated flag damage must be saved")
                 inventory("entity", key.identifier().path, first.javaClass)
                 helper.succeed()
             })
@@ -154,16 +158,16 @@ object PersistenceGameTests {
 
     private fun seedBlock(helper: GameTestHelper, entity: BlockEntity) {
         if (entity is MachineBlockEntity) {
-            entity.energy?.let { it.stored = it.capacity / 3; it.receiveTiered(100, false, 2) }
+            entity.energy?.let { energy -> energy.stored = energy.capacity / 3; transact { energy.insertTiered(100, 2, it) } }
             entity.inventory?.let { inventory ->
-                inventory.rules.indices.forEach { slot ->
-                    val candidate = BuiltInRegistries.ITEM.firstOrNull { it !== Items.AIR && inventory.isItemValid(slot, ItemStack(it)) }
-                    if (candidate != null) inventory[slot] = ItemStack(candidate, minOf(slot + 1, inventory.getSlotLimit(slot), candidate.defaultMaxStackSize))
+                inventory.rules.forEachIndexed { slot, rule ->
+                    val candidate = BuiltInRegistries.ITEM.firstOrNull { it !== Items.AIR && rule.mayPlace(ItemStack(it)) }
+                    if (candidate != null) inventory[slot] = ItemStack(candidate, minOf(slot + 1, rule.limit, candidate.defaultMaxStackSize))
                 }
             }
             entity.fluidPorts.forEach { port ->
-                val fluid = BuiltInRegistries.FLUID.firstOrNull { it.isSource(it.defaultFluidState()) && port.tank.isFluidValid(FluidStack(it, 1)) }
-                if (fluid != null) port.tank.fill(FluidStack(fluid, minOf(731, port.tank.capacity)), FluidAction.EXECUTE)
+                val fluid = BuiltInRegistries.FLUID.firstOrNull { it.isSource(it.defaultFluidState()) && port.tank.isValid(0, FluidResource.of(it)) }
+                if (fluid != null) port.tank.fill(FluidStack(fluid, minOf(731, port.tank.capacity)))
             }
             entity.serverTick()
             entity.fields.forEach { field ->
@@ -179,8 +183,8 @@ object PersistenceGameTests {
             entity.setItem(entity.containerSize - 1, ItemStack(Items.DIAMOND, 7))
         }
         when (entity) {
-            is FluidPipeBlockEntity -> entity.handler.fill(FluidStack(Fluids.WATER, 137), FluidAction.EXECUTE)
-            is FluidTankBlockEntity -> entity.fill(FluidStack(Fluids.WATER, 9731), FluidAction.EXECUTE)
+            is FluidPipeBlockEntity -> transact { entity.handler.insert(FluidResource.of(Fluids.WATER), 137, it) }
+            is FluidTankBlockEntity -> transact { entity.insert(FluidResource.of(Fluids.WATER), 9731, it) }
             is BeamNode -> {
                 helper.level.setBlock(entity.blockPos.relative(entity.attachment), block("energy_storage_module").defaultBlockState(), 2)
                 val target = entity.blockPos.east(2)
@@ -213,7 +217,7 @@ object PersistenceGameTests {
                 repeat(5) { entity.serverTick() }
             }
             is MinerBase -> {
-                entity.link(requireNotNull(MinerFeature.MINER.get().create(helper.level)))
+                entity.link(requireNotNull(MinerFeature.MINER.get().create(helper.level, EntitySpawnReason.LOAD)))
                 entity.findTargetPoints()
                 entity.nextTarget()
             }
@@ -230,12 +234,12 @@ object PersistenceGameTests {
             is MagneticCraftingBlockEntity -> {
                 entity.grid.setItem(4, ItemStack(Items.OAK_LOG, 2))
                 helper.assertTrue(entity.consume(), "Crafting setup must remember a recipe")
-                entity.automation.extractItem(9, 1, false)
+                transact { entity.automation.extract(9, entity.automation.getResource(9), 1, it) }
             }
             is CrashedProbeBlockEntity -> entity.dropCore = true
             is LiquidSeparatorBlockEntity -> {
-                entity.firstTank.fill(FluidStack(Fluids.WATER, 731), FluidAction.EXECUTE)
-                entity.secondTank.fill(FluidStack(Fluids.LAVA, 1371), FluidAction.EXECUTE)
+                entity.firstTank.fill(FluidStack(Fluids.WATER, 731))
+                entity.secondTank.fill(FluidStack(Fluids.LAVA, 1371))
             }
         }
     }
@@ -249,8 +253,8 @@ object PersistenceGameTests {
     }
 
     /** Entity data with its attributes in a fixed order; the attribute map saves them in identity-hash order. */
-    private fun savedEntity(entity: Entity) = entity.saveWithoutId(CompoundTag()).apply {
-        if (contains("attributes")) put("attributes", ListTag().apply { addAll(getList("attributes", 10).sortedBy { (it as CompoundTag).getString("id") }) })
+    private fun savedEntity(entity: Entity) = entity.savedTag().apply {
+        if (contains("attributes")) put("attributes", ListTag().apply { addAll(getListOrEmpty("attributes").sortedBy { (it as? CompoundTag)?.getStringOr("id", "") }) })
     }
 
     private fun seedEntity(helper: GameTestHelper, entity: Entity) {
@@ -260,7 +264,7 @@ object PersistenceGameTests {
         if (entity is Mob) entity.setPersistenceRequired()
         if (entity is Projectile) entity.owner = AdminGameTests.mockPlayer(helper)
         if (entity is SkeletonBoss) {
-            AdminGameTests.mockPlayer(helper).startRiding(entity, true)
+            AdminGameTests.mockPlayer(helper).startRiding(entity, true, true)
             entity.aiStep()
         }
         if (entity is BlazeBoss) entity.aiStep()
@@ -268,7 +272,7 @@ object PersistenceGameTests {
             is RocketEntity -> {
                 val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.cargoOnly }
                 entity.load(ItemStack(item))
-                entity.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, 1371), FluidAction.EXECUTE)
+                transact { entity.fuelTank.insert(FluidResource.of(SpaceFluids.FUEL.source.get()), 1371, it) }
                 entity.cargo.setItem(2, ItemStack(Items.DIAMOND, 7))
                 entity.cargo.setItem(entity.cargo.containerSize - 1, ItemStack(Items.GOLD_INGOT, 13))
                 entity.configureAutomation(RocketDestination(71, Level.OVERWORLD, helper.absolutePos(BlockPos(11, 2, 11))),
@@ -294,13 +298,13 @@ object PersistenceGameTests {
                 entity.timeInCurrentState = 111
             }
             is GroundVehicle -> {
-                entity.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, 731), FluidAction.EXECUTE)
+                transact { entity.fuelTank.insert(FluidResource.of(SpaceFluids.FUEL.source.get()), 731, it) }
                 if (entity.cargo.containerSize > 0) entity.cargo.setItem(entity.cargo.containerSize - 1, ItemStack(Items.DIAMOND, 17))
             }
             is ArrivalVehicle -> { seedHold(entity.hold); entity.tickCount = 131 }
             is Parachest -> { seedHold(entity.hold); entity.color = net.minecraft.world.item.DyeColor.PURPLE }
             is AstroWolf -> {
-                entity.ownerUUID = UUID.randomUUID()
+                entity.setOwnerReference(EntityReference.of(UUID.randomUUID()))
                 entity.setTame(true, true)
                 entity.gear.setItem(0, stack("oxygen_mask"))
                 entity.gear.setItem(1, stack("wolf_thermal_suit"))
@@ -331,26 +335,26 @@ object PersistenceGameTests {
     fun machinesDirtyExternalChangesAndKeepOptionsOnLoad(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)
         helper.setBlock(pos, block("terraformer"))
-        val machine = helper.getBlockEntity<Terraformer>(pos)
+        val machine = helper.getBlockEntity(pos, Terraformer::class.java)
         val chunk = helper.level.getChunkAt(machine.blockPos)
-        chunk.isUnsaved = false
+        chunk.tryMarkSaved()
         machine.treesDisabled = true
         helper.assertTrue(chunk.isUnsaved, "Options must be dirty before the next machine tick")
-        chunk.isUnsaved = false
-        machine.energy.receiveEnergy(731, false)
+        chunk.tryMarkSaved()
+        transact { machine.energy.insert(731, it) }
         helper.assertTrue(chunk.isUnsaved, "An external energy transfer must be dirty before the next machine tick")
         machine.grassDisabled = true
         val tag = machine.saveWithoutMetadata(helper.level.registryAccess())
         val restored = Terraformer(helper.absolutePos(pos.east(3)), machine.blockState)
-        restored.loadWithComponents(tag, helper.level.registryAccess())
+        restored.loadTag(tag, helper.level.registryAccess())
         restored.setLevel(helper.level)
         restored.onLoad()
         helper.assertTrue(restored.treesDisabled && restored.grassDisabled, "onLoad must retain saved user options")
         helper.setBlock(pos.west(3), block("parachest"))
-        val chest = helper.getBlockEntity<ParachestBlockEntity>(pos.west(3))
+        val chest = helper.getBlockEntity(pos.west(3), ParachestBlockEntity::class.java)
         val chestChunk = helper.level.getChunkAt(chest.blockPos)
-        chestChunk.isUnsaved = false
-        chest.hold.fuel.fill(FluidStack(SpaceFluids.FUEL.source, 731), FluidAction.EXECUTE)
+        chestChunk.tryMarkSaved()
+        chest.hold.fuel.set(0, FluidResource.of(SpaceFluids.FUEL.source.get()), 731)
         helper.assertTrue(chestChunk.isUnsaved, "Changing parachest fuel without changing items must mark the chunk dirty")
         helper.succeed()
     }
@@ -363,10 +367,11 @@ object PersistenceGameTests {
         val state = block("fluid_pipe").defaultBlockState()
         helper.setBlock(firstPos, state.setValue(FluidPipeBlock.COLOR, PipeColor.RED))
         helper.setBlock(secondPos, state.setValue(FluidPipeBlock.COLOR, PipeColor.BLUE))
-        val first = helper.getBlockEntity<FluidPipeBlockEntity>(firstPos)
-        val second = helper.getBlockEntity<FluidPipeBlockEntity>(secondPos)
-        first.handler.fill(FluidStack(Fluids.WATER, 137), FluidAction.EXECUTE)
-        second.handler.fill(FluidStack(Fluids.WATER, 173), FluidAction.EXECUTE)
+        val first = helper.getBlockEntity(firstPos, FluidPipeBlockEntity::class.java)
+        val second = helper.getBlockEntity(secondPos, FluidPipeBlockEntity::class.java)
+        val water = FluidResource.of(Fluids.WATER)
+        transact { first.handler.insert(water, 137, it) }
+        transact { second.handler.insert(water, 173, it) }
         helper.setBlock(secondPos, state.setValue(FluidPipeBlock.COLOR, PipeColor.RED))
         first.topologyChanged()
         second.topologyChanged()
@@ -377,7 +382,7 @@ object PersistenceGameTests {
         second.setRemoved()
         helper.assertTrue(first.cachedNetwork == null && second.cachedNetwork == null, "Unloading must release every network membership reference")
         val reloaded = FluidPipeBlockEntity(second.blockPos, second.blockState)
-        reloaded.loadWithComponents(saved, helper.level.registryAccess())
+        reloaded.loadTag(saved, helper.level.registryAccess())
         helper.level.setBlockEntity(reloaded)
         reloaded.onLoad()
         helper.assertTrue(first.network === reloaded.network && first.network.contents.amount == 310,
@@ -391,8 +396,8 @@ object PersistenceGameTests {
     fun addressedCargoWaitsForAnUnloadedDestination(helper: GameTestHelper) {
         val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.cargoOnly }
         val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item)))
-        rocket.moveTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
-        rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, 731), FluidAction.EXECUTE)
+        rocket.snapTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
+        transact { rocket.fuelTank.insert(FluidResource.of(SpaceFluids.FUEL.source.get()), 731, it) }
         rocket.cargo.setItem(7, ItemStack(Items.DIAMOND, 13))
         val address = BlockPos(2000000, 80, 2000000)
         val frequency = helper.absolutePos(BlockPos(7, 2, 7)).hashCode() and Int.MAX_VALUE
@@ -414,27 +419,27 @@ object PersistenceGameTests {
     fun dungeonRewardsWaitAndSurviveAnotherSave(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
         helper.setBlock(pos, block("boss_spawner"))
-        val spawner = helper.getBlockEntity<DungeonSpawnerBlockEntity>(pos)
+        val spawner = helper.getBlockEntity(pos, DungeonSpawnerBlockEntity::class.java)
         spawner.setRoom(AABB(helper.absoluteVec(Vec3(6.0, 4.0, 6.0)), helper.absoluteVec(Vec3(8.0, 6.0, 8.0))))
         val unloaded = BlockPos(2000000, 80, 2000000)
         spawner.linkChest(unloaded)
-        val boss = requireNotNull(BossFeature.SKELETON.get().create(helper.level))
+        val boss = requireNotNull(BossFeature.SKELETON.get().create(helper.level, EntitySpawnReason.LOAD))
         val registries = helper.level.registryAccess()
-        val active = spawner.saveWithoutMetadata(registries).apply { putUUID("Boss", boss.uuid) }
-        spawner.loadWithComponents(active, registries)
+        val active = spawner.saveWithoutMetadata(registries).apply { store("Boss", UUIDUtil.CODEC, boss.uuid) }
+        spawner.loadTag(active, registries)
         spawner.bossDefeated(boss, ItemStack(Items.DIAMOND, 7))
         val saved = spawner.saveWithoutMetadata(registries)
         helper.assertTrue(saved.contains("PendingTreasure") && !helper.level.hasChunkAt(unloaded),
             "Victory must save pending treasure without loading its chest chunk")
         val restored = DungeonSpawnerBlockEntity(helper.absolutePos(pos.east(7)), spawner.blockState)
-        restored.loadWithComponents(saved, registries)
+        restored.loadTag(saved, registries)
         restored.setLevel(helper.level)
         helper.assertTrue(saved == restored.saveWithoutMetadata(registries), "Pending treasure must survive another save")
         val chestPos = BlockPos(9, 2, 4)
         helper.setBlock(chestPos, block("tier_1_treasure_chest"))
         restored.linkChest(helper.absolutePos(chestPos))
         restored.serverTick()
-        val chest = helper.getBlockEntity<DungeonChestBlockEntity>(chestPos)
+        val chest = helper.getBlockEntity(chestPos, DungeonChestBlockEntity::class.java)
         helper.assertTrue((0 until chest.containerSize).any { chest.getItem(it).`is`(Items.DIAMOND) && chest.getItem(it).count == 7 },
             "The restored pending reward must reach the loaded chest")
         helper.assertFalse(restored.saveWithoutMetadata(registries).contains("PendingTreasure"), "Delivered treasure must not be delivered twice")
@@ -446,28 +451,28 @@ object PersistenceGameTests {
     fun queenDistinguishesUnloadedMinionsFromDefeatedMinions(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)
         helper.setBlock(pos, block("venus_boss_spawner"))
-        val spawner = helper.getBlockEntity<DungeonSpawnerBlockEntity>(pos)
+        val spawner = helper.getBlockEntity(pos, DungeonSpawnerBlockEntity::class.java)
         spawner.setRoom(AABB(helper.absoluteVec(Vec3(5.0, 2.0, 5.0)), helper.absoluteVec(Vec3(10.0, 8.0, 10.0))))
-        val queen = requireNotNull(BossFeature.QUEEN.get().create(helper.level))
-        queen.moveTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
+        val queen = requireNotNull(BossFeature.QUEEN.get().create(helper.level, EntitySpawnReason.LOAD))
+        queen.snapTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
         queen.linkSpawner(spawner.blockPos)
         queen.hurt(queen.damageSources().generic(), 51f)
         val children = List(6) { UUID.randomUUID() }
         val child = children.first()
-        val saved = queen.saveWithoutId(CompoundTag()).apply {
-            put("Children", ListTag().apply { children.forEach { add(NbtUtils.createUUID(it)) } })
+        val saved = queen.savedTag().apply {
+            store("Children", UUIDUtil.CODEC.listOf(), children)
             put("ChildPositions", CompoundTag().apply {
                 children.forEach { putLong(it.toString(), helper.absolutePos(BlockPos(9, 3, 9)).asLong()) }
                 putLong(child.toString(), BlockPos(2000000, 80, 2000000).asLong())
             })
         }
-        queen.load(saved)
+        queen.loadTag(saved)
         queen.tick()
         helper.assertTrue(queen.shouldEvade, "An unloaded minion must keep the queen's fight phase")
-        val reloaded = queen.saveWithoutId(CompoundTag()).apply {
-            getCompound("ChildPositions").putLong(child.toString(), helper.absolutePos(BlockPos(9, 3, 9)).asLong())
+        val reloaded = queen.savedTag().apply {
+            getCompoundOrEmpty("ChildPositions").putLong(child.toString(), helper.absolutePos(BlockPos(9, 3, 9)).asLong())
         }
-        queen.load(reloaded)
+        queen.loadTag(reloaded)
         queen.tick()
         helper.assertFalse(queen.shouldEvade, "Missing minions in fully loaded entity chunks must not leave the queen stuck after restart")
         helper.succeed()
@@ -476,8 +481,8 @@ object PersistenceGameTests {
     @GameTest
     @JvmStatic
     fun savedDataFactoriesKeepEveryRecord(helper: GameTestHelper) {
-        val owner = GameProfile(UUID.randomUUID(), "persistence")
-        val guest = GameProfile(UUID.randomUUID(), "guest")
+        val owner = NameAndId(UUID.randomUUID(), "persistence")
+        val guest = NameAndId(UUID.randomUUID(), "guest")
         val book = StationBook().apply {
             val station = open(StationOrbit.OVERWORLD, owner)
             open(StationOrbit.MARS, owner)
@@ -485,19 +490,19 @@ object PersistenceGameTests {
             invite(owner.id, guest)
             setOpenToAll(owner.id, true)
         }
-        roundTrip(helper, book, StationBook.FACTORY)
+        roundTrip(helper, book, StationBook.CODEC)
         val weather = WeatherState().apply { WeatherKind.entries.forEach { this[it] = StormState(true, 731, 1371, 0.3f, 0.5f, 71) } }
-        roundTrip(helper, weather, WeatherState.FACTORY)
+        roundTrip(helper, weather, WeatherState.CODEC)
         val pads = TelepadAddresses().apply {
             claim(731, BlockPos(3, 4, 5), true)
             claim(1371, BlockPos(-31, 37, 117), false, Foundation.id("mars"))
         }
-        roundTrip(helper, pads, TelepadAddresses.FACTORY)
+        roundTrip(helper, pads, TelepadAddresses.CODEC)
         val controllers = ControllerDirectory().apply {
             claim(731, BlockPos(3, 4, 5), BlockPos(7, 4, 5))
             claim(1371, BlockPos(30, 4, 50), null)
         }
-        roundTrip(helper, controllers, ControllerDirectory.FACTORY)
+        roundTrip(helper, controllers, ControllerDirectory.CODEC)
         val races = RaceData().apply {
             val team = personal(owner.id, owner.name)
             invite(owner.id, team.id, guest.id)
@@ -508,22 +513,22 @@ object PersistenceGameTests {
             arrive(owner.id, Foundation.id("mars"))
             markWelcomeSeen(owner.id)
         }
-        roundTrip(helper, races, RaceData.FACTORY)
+        roundTrip(helper, races, RaceData.CODEC)
         val gear = GearSaves().apply {
             inventories[owner.name] = CompoundTag().apply { putInt("sentinel", 731) }
             held.add(owner.name)
             setDirty()
         }
-        roundTrip(helper, gear, GearSaves.factory)
+        roundTrip(helper, gear, GearSaves.CODEC)
         helper.succeed()
     }
 
-    private fun <T : SavedData> roundTrip(helper: GameTestHelper, data: T, factory: SavedData.Factory<T>) {
-        val registries = helper.level.registryAccess()
+    private fun <T : SavedData> roundTrip(helper: GameTestHelper, data: T, codec: Codec<T>) {
+        val ops = helper.level.registryAccess().createSerializationContext(NbtOps.INSTANCE)
         helper.assertTrue(data.isDirty, "${data.javaClass.simpleName} mutations must mark data dirty")
-        val saved = data.save(CompoundTag(), registries)
-        val restored = factory.deserializer().apply(saved.copy(), registries)
-        helper.assertTrue(saved == restored.save(CompoundTag(), registries), "${data.javaClass.simpleName} lost records")
+        val saved = codec.encodeStart(ops, data).orThrow
+        val restored = codec.parse(ops, saved.copy()).orThrow
+        helper.assertTrue(saved == codec.encodeStart(ops, restored).orThrow, "${data.javaClass.simpleName} lost records")
         if (data is GearSaves && restored is GearSaves) helper.assertTrue(data.held == restored.held, "Held gear must stay held after restart")
         inventory("saved_data", data.javaClass.simpleName, data.javaClass)
     }
@@ -547,15 +552,15 @@ object PersistenceGameTests {
         player.setData(Travel.bedWarning, true)
         player.setData(Travel.justLanded, true)
         player.setData(Physics.earthGravity, true)
-        val saved = requireNotNull(player.serializeAttachments(player.registryAccess()))
+        val saved = attachments(player)
         val restored = AdminGameTests.mockPlayer(helper)
-        restored.load(player.saveWithoutId(CompoundTag()))
-        helper.assertTrue(saved == restored.serializeAttachments(restored.registryAccess()), "Player attachments must survive a save")
+        restored.loadTag(player.savedTag())
+        helper.assertTrue(saved == attachments(restored), "Player attachments must survive a save")
         helper.assertTrue(restored.getData(SurvivalFeature.state).suffocationHits == 7, "Suffocation damage must survive reconnects")
         helper.assertFalse(restored.getData(Travel.justLanded), "The one-tick arrival flag must not survive reconnects")
         val clone = AdminGameTests.mockPlayer(helper)
         clone.copyAttachmentsFrom(player, false)
-        helper.assertTrue(saved == clone.serializeAttachments(clone.registryAccess()), "Serializable attachments must survive dimension clones")
+        helper.assertTrue(saved == attachments(clone), "Serializable attachments must survive dimension clones")
         val dead = AdminGameTests.mockPlayer(helper)
         dead.copyAttachmentsFrom(player, true)
         val expectedOnDeath = saved.copy().apply {
@@ -563,13 +568,13 @@ object PersistenceGameTests {
             remove("foundation:survival")
             remove("foundation:parachute")
         }
-        helper.assertTrue(expectedOnDeath == dead.serializeAttachments(dead.registryAccess()), "Every attachment must follow its death-copy policy")
+        helper.assertTrue(expectedOnDeath == attachments(dead), "Every attachment must follow its death-copy policy")
         helper.assertTrue(dead.getData(PlayerFeature.glassPalette) == player.getData(PlayerFeature.glassPalette), "Palette survives death")
         helper.assertTrue(dead.getData(CraftingFeature.schematics) == player.getData(CraftingFeature.schematics), "Schematics survive death")
         helper.assertTrue(dead.getData(MinerOwners.DATA).miners == player.getData(MinerOwners.DATA).miners, "Owned miners survive death")
         helper.assertTrue(dead.getData(SurvivalFeature.state) == SurvivalState(), "Environmental damage resets on death")
         helper.assertTrue(dead.getData(PlayerFeature.gear).isEmpty, "Gear follows the separate keepInventory/drop handlers")
-        val registered = NeoForgeRegistries.ATTACHMENT_TYPES.keySet().filter { it.namespace == Foundation.ID && it != SpaceFeature.dayTime.id }
+        val registered = NeoForgeRegistries.ATTACHMENT_TYPES.keySet().filter { it.namespace == Foundation.ID }
         helper.assertTrue(registered.size == saved.size() + 1, "Every attachment must be exercised, including the transient arrival flag: $registered")
         registered.forEach { Foundation.LOGGER.info("PERSISTENCE INVENTORY attachment {}", it.path) }
         helper.succeed()
@@ -585,15 +590,19 @@ object PersistenceGameTests {
             set(SurvivalFeature.shieldTime, 137)
             set(SuitFeature.ENABLED, true)
             set(GsModification.MODULES, listOf("speed", "epp"))
-            set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(SpaceFluids.FUEL.source, 731)))
+            set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(SpaceFluids.FUEL.source.get(), 731)))
         }
-        val restored = ItemStack.parse(helper.level.registryAccess(), original.save(helper.level.registryAccess())).orElseThrow()
+        val ops = helper.level.registryAccess().createSerializationContext(NbtOps.INSTANCE)
+        val restored = ItemStack.CODEC.parse(ops, ItemStack.CODEC.encodeStart(ops, original).orThrow).orThrow
         helper.assertTrue(ItemStack.matches(original, restored), "Every item component must survive stack serialization")
         val registered = BuiltInRegistries.DATA_COMPONENT_TYPE.keySet().filter { it.namespace == Foundation.ID }
         helper.assertTrue(registered.size == 7, "New item components need non-default persistence coverage: $registered")
         registered.forEach { Foundation.LOGGER.info("PERSISTENCE INVENTORY component {}", it.path) }
         helper.succeed()
     }
+
+    private fun attachments(entity: Entity): CompoundTag =
+        TagValueOutput.createWithContext(ProblemReporter.DISCARDING, entity.registryAccess()).also(entity::serializeAttachments).buildResult()
 
     private fun block(id: String) = BuiltInRegistries.BLOCK.getValue(Foundation.id(id))
     private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))

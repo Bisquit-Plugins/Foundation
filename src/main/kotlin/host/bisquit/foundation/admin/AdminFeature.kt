@@ -12,9 +12,9 @@ import net.neoforged.neoforge.common.NeoForge
 object AdminFeature : Feature {
     override fun register(modBus: IEventBus) {
         val container = ModLoadingContext.get().activeContainer
-        container.registerConfig(ModConfig.Type.SERVER, AdminConfig.SERVER_SPEC)
+        container.registerConfig(ModConfig.Type.SYNCED, AdminConfig.SERVER_SPEC)
         container.registerConfig(ModConfig.Type.CLIENT, AdminConfig.CLIENT_SPEC)
-        container.registerConfig(ModConfig.Type.COMMON, AdminConfig.COMMON_SPEC)
+        container.registerConfig(ModConfig.Type.LOCAL, AdminConfig.COMMON_SPEC)
         MinerCounts.register(modBus)
         QuickCraftingRecipe.register.register(modBus)
         ConfigIngredient.register.register(modBus)
