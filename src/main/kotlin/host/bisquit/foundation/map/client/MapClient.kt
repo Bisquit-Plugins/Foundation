@@ -1,5 +1,6 @@
 package host.bisquit.foundation.map.client
 
+import host.bisquit.foundation.player.client.FoundationKeys
 import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.map.OpenMapPayload
@@ -14,7 +15,7 @@ import net.neoforged.neoforge.common.NeoForge
 internal object MapClient {
     private val openKey = KeyMapping(
         "key.foundation.celestial_map", KeyConflictContext.IN_GAME, InputConstants.Type.KEYBOARD,
-        InputConstants.KEY_M, KeyMapping.Category(Foundation.id("foundation")),
+        InputConstants.KEY_M, FoundationKeys.CATEGORY,
     )
 
     fun register(modBus: IEventBus) {

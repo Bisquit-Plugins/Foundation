@@ -1,5 +1,6 @@
 package host.bisquit.foundation.tool.client
 
+import host.bisquit.foundation.player.client.FoundationKeys
 import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.registry.ModSounds
@@ -61,7 +62,7 @@ internal object ToolClient {
     private var dimension: Identifier? = null
     private val sensorKey = KeyMapping(
         "key.foundation.sensor_toggle", KeyConflictContext.IN_GAME,
-        InputConstants.Type.KEYBOARD, InputConstants.KEY_K, KeyMapping.Category(Foundation.id("foundation")),
+        InputConstants.Type.KEYBOARD, InputConstants.KEY_K, FoundationKeys.CATEGORY,
     )
     private var advancedSensor = false
     /** Recipes the server syncs for the guide book's recipe grids. */
