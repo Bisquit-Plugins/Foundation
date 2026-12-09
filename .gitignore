@@ -21,3 +21,4 @@ __pycache__/
 # Decompiled Minecraft + NeoForge sources for API lookup
 /mc-sources/
 /mc-sources-26.3/
+/.claude/worktrees/
