@@ -44,7 +44,7 @@ object FluidClient {
     fun register(bus: IEventBus) {
         bus.addListener(::extensions)
         bus.addListener(::models)
-        bus.addListener { event: RegisterRangeSelectItemModelPropertyEvent -> event.register(Foundation.id("canister_fill"), CanisterFill.CODEC) }
+        bus.addListener { event: RegisterRangeSelectItemModelPropertyEvent -> event.register(Foundation.id("fill"), CanisterFill.CODEC) }
     }
 
     /** Whether [camera] is inside a liquid with its own fog, which then replaces the sky's fog and the sky itself. */
@@ -90,7 +90,7 @@ object FluidClient {
         }
     }
 
-    /** How full a canister is, from 0 to 1, for its item model's `range_dispatch` as `foundation:canister_fill`. */
+    /** How full a canister is, from 0 to 1, for its item model's `range_dispatch` as `foundation:fill`. */
     private object CanisterFill : RangeSelectItemModelProperty {
         val CODEC: MapCodec<CanisterFill> = MapCodec.unit(this)
 

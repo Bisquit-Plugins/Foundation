@@ -171,7 +171,7 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
             is Telepad -> if (!machine.canConfigure(player)) return false
             is LaserTurret -> if (!machine.canConfigure(player)) return false
             is LaunchController -> if (!machine.canConfigure(player)) return false
-            is AirLockController -> if (machine.owner.isNotEmpty() && machine.owner != player.gameProfile.name) return false
+            is AirLockController -> if (machine.owner.isNotEmpty() && machine.owner != player.plainTextName) return false
         }
         machine.toggleDisabled()
         return true

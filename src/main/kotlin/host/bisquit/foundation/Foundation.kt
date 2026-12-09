@@ -1,5 +1,6 @@
 package host.bisquit.foundation
 
+import host.bisquit.foundation.compat.jei.JeiRecipes
 import host.bisquit.foundation.compat.jei.RecipeCoverageGameTests
 import host.bisquit.foundation.content.Modules
 import host.bisquit.foundation.core.Features
@@ -27,11 +28,12 @@ object Foundation {
         CreativeTabs.register(MOD_BUS)
         ModSounds.register(MOD_BUS)
         Features.all.forEach { it.register(MOD_BUS) }
+        JeiRecipes.register()
         if (FMLEnvironment.getDist().isClient) DataGen.register(MOD_BUS)
         GameTests.register(
             MOD_BUS,
             listOf(CoreGameTests::class.java, GapsGameTests::class.java, PersistenceGameTests::class.java, RecipeCoverageGameTests::class.java) +
-                Features.all.flatMap { it.gameTests },
+                Modules.gameTests + Features.all.flatMap { it.gameTests },
         )
     }
 
