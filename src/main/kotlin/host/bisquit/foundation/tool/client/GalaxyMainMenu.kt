@@ -18,6 +18,8 @@ import net.neoforged.neoforge.common.ModConfigSpec
 internal object ToolClientConfig {
     private val builder = ModConfigSpec.Builder()
     val newMenu = builder.translation("tool.foundation.gc.configgui.enableNewMenu").define("enableNewMenu", true)
+    val lastMultiplayer = builder.comment("Whether Multiplayer, not Singleplayer, was the last world list opened from the menu")
+        .define("lastMultiplayer", false)
     val SPEC: ModConfigSpec = builder.build()
 }
 
@@ -55,9 +57,11 @@ internal class GalaxyMainMenu : TitleScreen() {
         val dockWidth = widthOf(padding, mark)
         dock = Dock((width - dockWidth) / 2, height - FOOTER - 14 - DOCK_HEIGHT, dockWidth, mark)
         var x = dock.x + 8 + mark
-        ordered.forEachIndexed { index, button ->
+        val last = if (ToolClientConfig.lastMultiplayer.get()) MULTIPLAYER else SINGLEPLAYER
+        ORDER.filter(buttons::containsKey).forEach { key ->
+            val button = buttons.getValue(key)
             val buttonWidth = font.width(button.message) + 2 * padding
-            addRenderableWidget(DockButton(button, x, dock.y + 7, buttonWidth, primary = index == 0))
+            addRenderableWidget(DockButton(button, key, x, dock.y + 7, buttonWidth, primary = key == last))
             x += buttonWidth + GAP
         }
     }
@@ -76,15 +80,21 @@ internal class GalaxyMainMenu : TitleScreen() {
         graphics.fill(0, height - FOOTER, width, height, 0xE6040A14.toInt())
     }
 
-    /** Draws a vanilla title screen [target] as a flat dock button and presses it. */
-    private class DockButton(private val target: Button, x: Int, y: Int, width: Int, private val primary: Boolean) :
+    /** Draws a vanilla title screen [target], keyed by its translation [key], as a flat dock button and presses it. */
+    private class DockButton(private val target: Button, private val key: String, x: Int, y: Int, width: Int, private val primary: Boolean) :
         AbstractButton(x, y, width, 24, target.message) {
         init {
             active = target.active
             tooltip = target.tooltip
         }
 
-        override fun onPress() = target.onPress()
+        override fun onPress() {
+            if (key == SINGLEPLAYER || key == MULTIPLAYER) with(ToolClientConfig.lastMultiplayer) {
+                set(key == MULTIPLAYER)
+                save()
+            }
+            target.onPress()
+        }
 
         override fun renderWidget(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
             val lit = active && isHoveredOrFocused
@@ -114,6 +124,8 @@ internal class GalaxyMainMenu : TitleScreen() {
         const val DOCK_HEIGHT = 38
         const val FOOTER = 24
         const val GAP = 5
-        val ORDER = listOf("menu.singleplayer", "menu.multiplayer", "fml.menu.mods", "menu.options", "menu.quit")
+        const val SINGLEPLAYER = "menu.singleplayer"
+        const val MULTIPLAYER = "menu.multiplayer"
+        val ORDER = listOf(SINGLEPLAYER, MULTIPLAYER, "fml.menu.mods", "menu.options", "menu.quit")
     }
 }
