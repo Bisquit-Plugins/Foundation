@@ -164,7 +164,7 @@ object RoomSealing {
     fun chunkChanged(level: LevelAccessor, chunk: ChunkPos) {
         if (level !is ServerLevel) return
         val state = levels[level] ?: return
-        state.chunkRooms[chunk.toLong()]?.filter { !it.retired }?.forEach { room ->
+        state.chunkRooms[chunk.pack()]?.filter { !it.retired }?.forEach { room ->
             room.job?.cancelled = true
             room.job = null
             state.dirty.add(room)
@@ -211,7 +211,7 @@ object RoomSealing {
 
     private fun index(state: Rooms, room: SealedRoom) {
         room.observed.forEach { state.index.getOrPut(it, ::linkedSetOf).add(room) }
-        room.chunks = room.observed.mapTo(LongOpenHashSet()) { ChunkPos.asLong(it) }.toLongArray()
+        room.chunks = room.observed.mapTo(LongOpenHashSet()) { ChunkPos.pack(it) }.toLongArray()
         room.chunks.forEach { state.chunkRooms.computeIfAbsent(it) { linkedSetOf() }.add(room) }
         state.charge(room.observed.size)
     }

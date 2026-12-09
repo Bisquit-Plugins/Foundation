@@ -12,13 +12,14 @@ import host.bisquit.foundation.machine.gui
 import host.bisquit.foundation.machine.client.guiTexture
 import net.minecraft.ChatFormatting
 import host.bisquit.foundation.beam.TelepadStatus
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.EditBox
+import net.minecraft.client.input.KeyEvent
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
-import net.neoforged.neoforge.network.PacketDistributor
-import org.lwjgl.glfw.GLFW
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
+import com.mojang.blaze3d.platform.InputConstants
 
 internal class TelepadScreen(menu: MachineMenu<Telepad>, inventory: Inventory, title: Component) :
     MachineScreen<Telepad>(menu, inventory, title, guiTexture("short_range_telepad"), 209) {
@@ -42,16 +43,17 @@ internal class TelepadScreen(menu: MachineMenu<Telepad>, inventory: Inventory, t
     private fun address(x: Int, y: Int, initial: Int, action: BeamAction) {
         addRenderableWidget(EditBox(font, leftPos + x, topPos + y, 48, 20, beamText("address")).apply {
             setMaxLength(6)
-            setFilter { it.isEmpty() || it.all(Char::isDigit) }
             value = initial.takeIf { it >= 0 }?.toString() ?: ""
             setEditable(machine.canConfigure(menu.playerInventory.player))
-            setResponder { value ->
-                PacketDistributor.sendToServer(BeamActionPayload(machine.blockPos, action, value.ifEmpty { "-1" }))
+            setResponder { typed ->
+                val digits = typed.filter(Char::isDigit)
+                if (digits != typed) value = digits
+                else ClientPacketDistributor.sendToServer(BeamActionPayload(machine.blockPos, action, digits.ifEmpty { "-1" }))
             }
         })
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
         graphics.centered(title, imageWidth / 2, 5)
         graphics.text(playerInventoryTitle, 8, inventoryLabelY)
         graphics.text(beamText("address").copy().append(":"), 7, 22)
@@ -73,13 +75,13 @@ internal class TelepadScreen(menu: MachineMenu<Telepad>, inventory: Inventory, t
         return text.copy().withStyle(color)
     }
 
-    override fun keyPressed(key: Int, scan: Int, modifiers: Int): Boolean {
+    override fun keyPressed(event: KeyEvent): Boolean {
         val field = focused as? EditBox
-        if (field != null && key != GLFW.GLFW_KEY_ESCAPE && key != GLFW.GLFW_KEY_TAB) {
-            field.keyPressed(key, scan, modifiers)
+        if (field != null && event.key() != InputConstants.KEY_ESCAPE && event.key() != InputConstants.KEY_TAB) {
+            field.keyPressed(event)
             return true
         }
-        return super.keyPressed(key, scan, modifiers)
+        return super.keyPressed(event)
     }
 }
 
@@ -101,7 +103,7 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
         titleLabelY = 7
     }
 
-    private fun send(action: BeamAction, value: String = "") = PacketDistributor.sendToServer(BeamActionPayload(machine.blockPos, action, value))
+    private fun send(action: BeamAction, value: String = "") = ClientPacketDistributor.sendToServer(BeamActionPayload(machine.blockPos, action, value))
 
     private fun button(x: Int, y: Int, width: Int, label: () -> Component, action: () -> Unit) {
         val button = addRenderableWidget(Button.builder(label()) { action() }.bounds(leftPos + x, topPos + y, width, 20).build())
@@ -120,7 +122,7 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
         super.init()
         titleLabelX = (imageWidth - font.width(title)) / 2
         button(7, 100, 72, { beamText(if (machine.disabled) "enable" else "disable") }) {
-            minecraft?.gameMode?.handleInventoryButtonClick(menu.containerId, MachineMenu.DISABLE_BUTTON)
+            minecraft.gameMode?.handleInventoryButtonClick(menu.containerId, MachineMenu.DISABLE_BUTTON)
         }
         when (page) {
             Page.MAIN -> {
@@ -160,22 +162,22 @@ internal class TurretScreen(menu: MachineMenu<LaserTurret>, inventory: Inventory
 
     private fun listed(index: Int) = if (page == Page.PLAYERS) machine.players.elementAtOrNull(index) else machine.entities.elementAtOrNull(index)?.toString()
 
-    override fun keyPressed(key: Int, scan: Int, modifiers: Int): Boolean {
+    override fun keyPressed(event: KeyEvent): Boolean {
         val field = focused as? EditBox
-        if (field != null && key != GLFW.GLFW_KEY_ESCAPE && key != GLFW.GLFW_KEY_TAB) {
-            field.keyPressed(key, scan, modifiers)
+        if (field != null && event.key() != InputConstants.KEY_ESCAPE && event.key() != InputConstants.KEY_TAB) {
+            field.keyPressed(event)
             return true
         }
-        return super.keyPressed(key, scan, modifiers)
+        return super.keyPressed(event)
     }
 
-    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         labels.forEach { (button, label) -> button.message = label() }
-        super.render(graphics, mouseX, mouseY, partialTick)
+        super.extractRenderState(graphics, mouseX, mouseY, a)
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+        super.extractLabels(graphics, mouseX, mouseY)
         graphics.centered(gui("status").append(": ").append(beamText(when {
             machine.disabled -> "disabled"
             machine.energy.stored <= LaserTurret.SHOT_COST -> "no_energy"

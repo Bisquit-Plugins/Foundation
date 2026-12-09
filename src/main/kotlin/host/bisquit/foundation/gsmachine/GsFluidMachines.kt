@@ -6,18 +6,20 @@ import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.fluid.SpaceFluidType
 import host.bisquit.foundation.fluid.SpaceFluids
+import host.bisquit.foundation.fluid.fluidHandler
 import host.bisquit.foundation.machine.*
 import host.bisquit.foundation.oxygen.Breathability
-import host.bisquit.foundation.recipe.recipesOf
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.Recipe
+import net.minecraft.world.item.crafting.RecipeInput
 import net.minecraft.world.item.crafting.RecipeManager
+import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.level.block.BaseFireBlock
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
@@ -26,13 +28,10 @@ import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache
-import net.neoforged.neoforge.capabilities.Capabilities
-import net.neoforged.neoforge.energy.IEnergyStorage
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.FluidUtil
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.*
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil
+import net.neoforged.neoforge.transfer.fluid.FluidResource
 
 object GsFluidMachines : MachineFamily() {
     val FUEL = blockEntity("fuel_generator", { pos, state -> FluidGeneratorBlockEntity(pos, state, false) })
@@ -58,45 +57,41 @@ object GsFluidMachines : MachineFamily() {
         slot(0, 79, 91); slot(1, 10, 19); slot(2, 79, 19); slot(3, 145, 19)
         repeat(4) { slot(4 + it, 179, 18 + 21 * it) }
         playerInventory(137)
-        machine.outputSync.forEach { sync -> track(sync::fluidId); track(sync::amount) }
     }
 }
 
 internal fun FluidStack.isGas() = (fluid.fluidType as? SpaceFluidType)?.gaseous == true
 
-internal fun containerSlot() = MachineSlot({ it.`is`(Items.BUCKET) || FluidUtil.getFluidHandler(it).isPresent }, extract = true)
+internal fun containerSlot() = MachineSlot({ it.`is`(Items.BUCKET) || it.fluidHandler != null }, extract = true)
 
-/** FluidUtil operates on a copy and returns the changed canister or bucket, including its data components. */
-internal fun MachineInventory.transferContainer(slot: Int, tank: IFluidHandler, intoTank: Boolean) {
+/** Every recipe of [type], in the recipe manager's order. */
+internal fun <I : RecipeInput, T : Recipe<I>> ServerLevel.recipes(type: RecipeType<T>): List<T> =
+    recipeAccess().recipeMap().byType(type).map { it.value() }
+
+/** Fills [tank] from, or empties it into, the single canister or bucket in [slot]; the changed container stays in the slot. */
+internal fun MachineInventory.transferContainer(slot: Int, tank: MachineTank, intoTank: Boolean) {
     val stack = this[slot]
     if (stack.isEmpty || stack.count != 1) return
-    if (!intoTank && stack.item is CanisterItem && tank.getFluidInTank(0).fluid === SpaceFluids.OXYGEN.source.get()) {
-        fillOxygenCanister(slot, tank)
-        return
-    }
-    val result = if (intoTank) FluidUtil.tryEmptyContainer(stack, tank, Int.MAX_VALUE, null, true)
-        else FluidUtil.tryFillContainer(stack, tank, Int.MAX_VALUE, null, true)
-    if (result.isSuccess) this[slot] = result.result
+    val container = fluidAt(slot) ?: return
+    if (intoTank) ResourceHandlerUtil.move(container, tank, { true }, Int.MAX_VALUE, null)
+    else if (stack.item is CanisterItem && tank.fluid.fluid === SpaceFluids.OXYGEN.source.get()) fillOxygenCanister(container, tank)
+    else ResourceHandlerUtil.move(tank, container, { true }, Int.MAX_VALUE, null)
 }
 
 /** GSUtils packs gaseous oxygen into the LOX canister at one mB per canister unit. */
-private fun MachineInventory.fillOxygenCanister(slot: Int, tank: IFluidHandler) {
-    val handler = FluidUtil.getFluidHandler(this[slot].copy()).orElse(null) ?: return
-    val offered = tank.drain(Int.MAX_VALUE, SIMULATE)
-    val liquid = FluidStack(SpaceFluids.LIQUID_OXYGEN.source, offered.amount, offered.componentsPatch)
-    val accepted = handler.fill(liquid, SIMULATE)
-    if (accepted <= 0) return
-    val drained = tank.drain(offered.copyWithAmount(accepted), EXECUTE)
-    handler.fill(FluidStack(SpaceFluids.LIQUID_OXYGEN.source, drained.amount, drained.componentsPatch), EXECUTE)
-    this[slot] = handler.container
+private fun fillOxygenCanister(container: ResourceHandler<FluidResource>, tank: MachineTank) {
+    val offered = tank.fluid
+    val liquid = FluidResource.of(SpaceFluids.LIQUID_OXYGEN.source.get(), offered.componentsPatch)
+    transact { tx -> tank.extract(FluidResource.of(offered), container.insert(liquid, offered.amount, tx), tx) }
 }
 
-/** Generates at the recipe's rate; liquids warm up, gases generate immediately. */
+/** Generates at the recipe's rate; liquids warm up, gases generate immediately. Power leaves on the right at [outputRate]. */
 class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boolean) :
     MachineBlockEntity(if (gas) GsFluidMachines.GAS.get() else GsFluidMachines.FUEL.get(), pos, state) {
-    override val energy = EnergyBuffer(gj(16000), Int.MAX_VALUE, 0)
+    override val energy = EnergyBuffer(gj(16000), gj(if (gas) 179 else 80), 0)
+    override val energyOutput = Face.RIGHT
     override val redstoneControl = false
-    override val fluidTank = tank(if (gas) 5000 else 4000) { stack -> fuel(stack) != null }
+    override val fluidTank = tank(if (gas) 5000 else 4000) { stack -> level !is ServerLevel || fuel(stack) != null }
     override val fluidInputs = setOf(Face.LEFT)
     override val inventory = slots(containerSlot())
     override val menuType = if (gas) GsFluidMachines.GAS_MENU else GsFluidMachines.FUEL_MENU
@@ -104,60 +99,36 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
     var fuelTicks by saved(0)
     var outputRate by saved(gj(if (gas) 179 else 80))
     private var fuelMultiplier by saved(1f)
-    private var extracted = 0
     val generating get() = gj(if (gas) heat else (heat - 1).coerceAtLeast(0f))
 
-    private var receiver: BlockCapabilityCache<IEnergyStorage, Direction?>? = null
     private var fuelRecipes: RecipeManager? = null
     private var fuelFluid = FluidStack.EMPTY
     private var fuelRecipe: GeneratorFuelRecipe? = null
 
     /** Fuel matches by fluid and components alone, so the last answer holds until the fluid changes or recipes reload. */
     private fun fuel(stack: FluidStack): GeneratorFuelRecipe? {
-        val level = level ?: return null
-        if (fuelRecipes !== level.recipeManager || !FluidStack.isSameFluidSameComponents(fuelFluid, stack) || fuelFluid.isEmpty != stack.isEmpty) {
-            fuelRecipes = level.recipeManager
+        val level = level as? ServerLevel ?: return null
+        val manager = level.recipeAccess()
+        if (fuelRecipes !== manager || !FluidStack.isSameFluidSameComponents(fuelFluid, stack) || fuelFluid.isEmpty != stack.isEmpty) {
+            fuelRecipes = manager
             fuelFluid = stack.copyWithAmount(1)
-            fuelRecipe = level.recipeManager.recipesOf(GsFluidRecipes.GENERATOR_FUEL.get())
-                .firstOrNull { it.value.gas == gas && it.value.matches(FluidMachineInput(stack), level) }?.value
+            fuelRecipe = level.recipes(GsFluidRecipes.GENERATOR_FUEL.get()).firstOrNull { it.gas == gas && it.matches(FluidMachineInput(stack), level) }
         }
         return fuelRecipe
     }
 
-    val powerOutput: IEnergyStorage = object : IEnergyStorage by energy.output {
-        override fun extractEnergy(toExtract: Int, simulate: Boolean): Int {
-            val amount = energy.extractEnergy(minOf(toExtract, (outputRate - extracted).coerceAtLeast(0)), simulate)
-            if (!simulate) extracted += amount
-            return amount
-        }
-    }
-
-    fun sidedPower(side: Direction?) = when (side) { null, Face.RIGHT.of(facing) -> powerOutput; else -> null }
-
-    override fun setRemoved() {
-        receiver = null
-        super.setRemoved()
-    }
-
     override fun tick() {
-        extracted = 0
+        if (energy.maxExtract != outputRate) {
+            energy.maxExtract = outputRate
+            energy.maxReceive = 0
+        }
         energy.stored += generating
         inventory.transferContainer(0, fluidTank, true)
-        if (!gas && level?.random?.nextInt(20) == 0) {
-            val world = level ?: return
-            if (BuiltInRegistries.BLOCK.getKey(world.getBlockState(worldPosition.below()).block).path == "io_lava_geyser" &&
-                world.getFluidState(worldPosition.below(2)).let { it.isSource && it.type === Fluids.LAVA }) {
-                fluidTank.fill(FluidStack(Fluids.LAVA, 1), EXECUTE)
-            }
-        }
-        val world = level as? ServerLevel ?: return
-        val side = Face.RIGHT.of(facing)
-        val target = worldPosition.relative(side)
-        val offered = powerOutput.extractEnergy(outputRate, true)
-        if (offered > 0 && world.hasChunkAt(target)) {
-            val cache = receiver?.takeIf { it.pos() == target && it.context() == side.opposite }
-                ?: BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, world, target, side.opposite).also { receiver = it }
-            cache.capability?.let { powerOutput.extractEnergy(it.receiveEnergy(offered, false), false) }
+        val world = level ?: return
+        if (!gas && world.random.nextInt(20) == 0 &&
+            BuiltInRegistries.BLOCK.getKey(world.getBlockState(worldPosition.below()).block).path == "io_lava_geyser" &&
+            world.getFluidState(worldPosition.below(2)).let { it.isSource && it.type === Fluids.LAVA }) {
+            fluidTank.fill(FluidStack(Fluids.LAVA, 1))
         }
         val recipe = fuel(fluidTank.fluid)
         if (recipe == null || fluidTank.fluidAmount <= if (gas) recipe.fuel.amount else 0) {
@@ -166,7 +137,7 @@ class FluidGeneratorBlockEntity(pos: BlockPos, state: BlockState, val gas: Boole
         } else if (energy.space > 0) {
             fuelTicks = (ticks % recipe.duration).toInt()
             if (fuelTicks == 0) {
-                fluidTank.drain(recipe.fuel.amount, EXECUTE)
+                fluidTank.drain(recipe.fuel.amount)
                 fuelMultiplier = recipe.multiplier
             }
             val factor = (if (gas) AdminConfig.coefficientGasGenerator else AdminConfig.coefficientFuelGenerator).get().toFloat()
@@ -188,11 +159,12 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
     var progress by saved(0)
     var active by saved(false)
     var visible by saved(false)
+    /** Half the side of the scanned cube, set from the expanders and synced so clients outline the same cube. */
+    var radius by saved(2)
+        private set
     private var drainX by saved(-2)
     private var drainY by saved(0)
     private var drainZ by saved(-2)
-    private var renderRadius = 2
-    val radius get() = if (level?.isClientSide == true) renderRadius else 2 + 2 * (3..6).count { inventory[it].isItem("module_expander") }
     private val speed get() = (3..6).count { inventory[it].isItem("module_speed") }
     override val energyUsage get(): Int {
         val efficiency = (3..6).count { inventory[it].isItem("module_energy") }
@@ -200,7 +172,7 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
     }
 
     private fun canCollect() = !disabled && !inventory[2].isEmpty &&
-        level?.getBlockState(worldPosition.above())?.isSolidRender(checkNotNull(level), worldPosition.above()) == false &&
+        level?.getBlockState(worldPosition.above())?.isSolidRender == false &&
         fluidTank.space >= 1000
     override fun shouldUseEnergy() = canCollect()
 
@@ -220,8 +192,8 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
         val source = state.fluidState
         if (state.block !is LiquidBlock || !source.isSource) return
         val fluid = FluidStack(source.type, 1000)
-        if (fluid.isGas() && fluidTank.fill(fluid, SIMULATE) == fluid.amount) {
-            fluidTank.fill(fluid, EXECUTE)
+        if (fluid.isGas() && fluidTank.room(fluid) == fluid.amount) {
+            fluidTank.fill(fluid)
             world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())
         }
     }
@@ -241,14 +213,12 @@ class GasCollectorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEn
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
         putBoolean("active", active)
         putBoolean("visible", visible)
-        putInt("RenderRadius", radius)
-    }
-    override fun handleUpdateTag(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.handleUpdateTag(tag, registries)
-        if (tag.contains("RenderRadius")) renderRadius = tag.getInt("RenderRadius")
+        putInt("radius", radius)
     }
     override fun inventoryChanged(slot: Int) {
-        if (slot in 3..6) syncBlock()
+        if (slot !in 3..6) return
+        radius = 2 + 2 * (3..6).count { inventory[it].isItem("module_expander") }
+        syncBlock()
     }
 }
 
@@ -279,7 +249,7 @@ class GasBurnerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
         if (Breathability.isBreathable(world, Vec3.atCenterOf(above)) && BaseFireBlock.canBePlacedAt(world, above, Direction.UP)) {
             world.setBlockAndUpdate(above, BaseFireBlock.getState(world, above))
         }
-        fluidTank.drain(100, EXECUTE)
+        fluidTank.drain(100)
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putBoolean("active", active) }
@@ -320,25 +290,21 @@ class LiquidExtractorBlockEntity(pos: BlockPos, state: BlockState) : MachineBloc
     }
 
     private fun pump(pos: BlockPos): Boolean {
-        val world = level ?: return false
+        val world = level as? ServerLevel ?: return false
         if (!world.hasChunkAt(pos)) return false
         val state = world.getBlockState(pos)
-        val recipe = world.recipeManager.recipesOf(GsFluidRecipes.LIQUID_EXTRACTING.get())
-            .firstOrNull { it.value.matches(FluidMachineInput(block = state), world) }?.value
-        if (recipe != null) {
-            return fluidTank.fill(recipe.fluid, EXECUTE) > 0
-        }
+        val recipe = world.recipes(GsFluidRecipes.LIQUID_EXTRACTING.get()).firstOrNull { it.matches(FluidMachineInput(block = state), world) }
+        if (recipe != null) return fluidTank.fill(recipe.fluid) > 0
         val source = state.fluidState
-        if (!source.isSource || source.isEmpty || source.type.fluidType.let { (it as? SpaceFluidType)?.gaseous == true }) return false
+        if (!source.isSource || source.isEmpty || (source.type.fluidType as? SpaceFluidType)?.gaseous == true) return false
         val stack = FluidStack(source.type, 1000)
-        if (fluidTank.fill(stack, SIMULATE) < stack.amount) return false
+        if (fluidTank.room(stack) < stack.amount) return false
         val block = state.block
         if (block is BucketPickup) {
-            val pickedUp = block.pickupBlock(null, world, pos, state)
-            if (pickedUp.isEmpty) return false
-        } else if (state.block is LiquidBlock) world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())
+            if (block.pickupBlock(null, world, pos, state).isEmpty) return false
+        } else if (block is LiquidBlock) world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())
         else return false
-        fluidTank.fill(stack, EXECUTE)
+        fluidTank.fill(stack)
         return true
     }
 }

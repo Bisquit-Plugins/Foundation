@@ -16,6 +16,8 @@ import host.bisquit.foundation.fixture.VacuumGlassBlock
 import host.bisquit.foundation.utility.ConcealedRedstoneBlock
 import host.bisquit.foundation.utility.ConcealedRepeaterBlock
 import host.bisquit.foundation.utility.PlayerDetectorBlock
+import net.minecraft.client.data.models.BlockModelGenerators
+import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.particles.ParticleTypes
@@ -39,7 +41,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.MapColor
 import net.minecraft.world.level.material.PushReaction
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider
 import java.util.function.Supplier
 
 val coreBlockModules: List<ContentModule> = listOf(CoreBlocks, MoonBlocks, CoreMachines, CoreTechnical, DecorationSealables)
@@ -70,12 +71,12 @@ internal fun metal(hardness: Float, resistance: Float): Properties =
 private fun vacuumGlass(hardness: Float, resistance: Float): Properties = Properties.of()
     .strength(hardness, resistance).sound(SoundType.GLASS).noOcclusion()
     .isValidSpawn { _, _, _, _ -> false }.isRedstoneConductor { _, _, _ -> false }
-    .isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _ -> false }
+    .isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _, _ -> false }
 
 private fun lightingPanel(light: Int): Properties = metal(1f, 1f).lightLevel { light }
 
-private fun glowstoneTorch(): Properties = Properties.of().noCollission().instabreak().sound(SoundType.WOOD)
-    .lightLevel { 12 }.pushReaction(PushReaction.DESTROY)
+private fun glowstoneTorch(): Properties = Properties.of().noCollision().instabreak().sound(SoundType.WOOD)
+    .lightLevel { 12 }.pushReaction(PushReaction.POPPED)
 
 object CoreBlocks : GalacticraftBlocks("core_blocks") {
     val TIN_DECORATION_BLOCK_1 = spaceBlock("tin_decoration_block_1", rock(1f, 2f)).pickaxe()
@@ -149,7 +150,7 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
     }.dropsOther(Supplier { GLOWSTONE_TORCH.get() })
     val GLOWSTONE_TORCH: BlockEntry<TorchBlock> = spaceBlock(
         "glowstone_torch",
-        blockItem = { block, properties -> StandingAndWallBlockItem(block, GLOWSTONE_WALL_TORCH.get(), properties, Direction.DOWN) },
+        blockItem = { block, properties -> StandingAndWallBlockItem(block, GLOWSTONE_WALL_TORCH.get(), Direction.DOWN, properties) },
     ) {
         object : TorchBlock(ParticleTypes.FLAME, glowstoneTorch()) {
             override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {}
@@ -162,5 +163,5 @@ object CoreBlocks : GalacticraftBlocks("core_blocks") {
         output.decorationLadder(TIN_DECORATION_LADDER, TIN_DECORATION_BLOCK_1, TIN_DECORATION_BLOCK_2)
     }
 
-    override fun blockStates(provider: BlockStateProvider) = provider.decorationLadder(TIN_DECORATION_LADDER)
+    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) = blocks.decorationLadder(TIN_DECORATION_LADDER)
 }

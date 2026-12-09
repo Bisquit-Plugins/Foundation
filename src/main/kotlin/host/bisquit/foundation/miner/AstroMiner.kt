@@ -1,16 +1,22 @@
 package host.bisquit.foundation.miner
 
+import com.mojang.serialization.Codec
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.energy.FE_PER_GJ
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.machine.MachineInventory
 import host.bisquit.foundation.machine.MachineSlot
+import host.bisquit.foundation.machine.transact
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.PositionAndRotation
+import net.minecraft.core.UUIDUtil
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
+import net.minecraft.network.codec.ByteBufCodecs
+import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.syncher.EntityDataAccessor
+import net.minecraft.network.syncher.EntityDataSerializer
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
@@ -21,18 +27,23 @@ import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.damagesource.DamageTypes
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.InterpolationHandler
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.PositionPath
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.LiquidBlock
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.event.level.BlockEvent
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent
 import java.util.UUID
+import kotlin.jvm.optionals.getOrNull
 import kotlin.math.abs
 
 enum class MinerState(val id: Int) {
@@ -40,6 +51,18 @@ enum class MinerState(val id: Int) {
 
     companion object {
         fun of(id: Int) = entries.firstOrNull { it.id == id } ?: STUCK
+    }
+}
+
+/** The blocks the mining head took in one tick, numbered so that the client sees every batch as a change. */
+data class MinedBlocks(val sequence: Int, val blocks: List<BlockPos>) {
+    companion object {
+        val NONE = MinedBlocks(0, emptyList())
+        val SERIALIZER: EntityDataSerializer<MinedBlocks> = EntityDataSerializer.forValueType(StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, MinedBlocks::sequence,
+            BlockPos.STREAM_CODEC.apply(ByteBufCodecs.list()), MinedBlocks::blocks,
+            ::MinedBlocks,
+        ))
     }
 }
 
@@ -109,7 +132,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         builder.define(TARGET_PITCH, 0f)
         builder.define(MINED, 0)
         builder.define(BASE, BlockPos.ZERO)
-        builder.define(LASERS, CompoundTag())
+        builder.define(LASERS, MinedBlocks.NONE)
     }
 
     fun serverLevel() = level() as ServerLevel
@@ -174,10 +197,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     private fun sync() {
         entityData.set(STATE, aiState.id)
         if (minedThisTick.isNotEmpty()) {
-            entityData.set(LASERS, CompoundTag().apply {
-                putInt("Sequence", ++laserSequence)
-                putLongArray("Blocks", minedThisTick.map(BlockPos::asLong))
-            })
+            entityData.set(LASERS, MinedBlocks(++laserSequence, minedThisTick.toList()))
             minedThisTick.clear()
         }
     }
@@ -192,9 +212,22 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         while (laserBlocks.firstOrNull()?.second?.let { it < tickCount - 19 } == true) laserBlocks.removeFirst()
     }
 
-    override fun lerpTo(x: Double, y: Double, z: Double, yaw: Float, pitch: Float, steps: Int) {
-        lerpPosition = Vec3(x, y, z)
-        lerpSteps = steps
+    /** Glides toward server positions over a few ticks and ignores server rotations, which the client turns toward itself. */
+    override fun createInterpolationHandler(): InterpolationHandler = object : InterpolationHandler {
+        override fun target(): PositionAndRotation? = null
+        override fun interpolateTo(position: PositionPath?, yRot: Float, xRot: Float, hasRotation: Boolean): Boolean {
+            if (position != null) lerpTo(position.endPosition())
+            return true
+        }
+        override fun interpolate() {}
+        override fun applyPredictedMovement(delta: Vec3) {}
+        override fun hasActiveInterpolation() = false
+        override fun cancel() {}
+    }
+
+    private fun lerpTo(target: Vec3) {
+        lerpPosition = target
+        lerpSteps = LERP_STEPS
         if (displayState.id <= MinerState.ATBASE.id || position().distanceToSqr(lerpPosition) > 1.0) {
             setPos(lerpPosition)
             lerpSteps = 0
@@ -203,9 +236,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
 
     override fun onSyncedDataUpdated(accessor: EntityDataAccessor<*>) {
         super.onSyncedDataUpdated(accessor)
-        if (accessor == LASERS && level().isClientSide) {
-            entityData.get(LASERS).getLongArray("Blocks").forEach { laserBlocks.addLast(BlockPos.of(it) to tickCount) }
-        }
+        if (accessor == LASERS && level().isClientSide) entityData.get(LASERS).blocks.forEach { laserBlocks.addLast(it to tickCount) }
     }
 
     fun goOffline() {
@@ -238,7 +269,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
 
     private fun fail(reason: Int) {
         if (givenFailMessage and (1 shl reason) != 0) return
-        owner()?.displayClientMessage(Component.translatable("miner.foundation.fail$reason"), false)
+        owner()?.sendSystemMessage(Component.translatable("miner.foundation.fail$reason"))
         givenFailMessage = givenFailMessage or (1 shl reason)
     }
 
@@ -258,7 +289,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         inventoryDrops = 0
         if (dock.hasEnoughEnergyToRun && energyLevel < MAX_ENERGY) {
             energyLevel += gj(16)
-            dock.energy.extractEnergy(dock.energy.maxExtract, false)
+            transact { dock.energy.extract(dock.energy.maxExtract, it) }
         }
         if (energyLevel >= MAX_ENERGY && !transferred && hasHoldSpace()) {
             if (findNextTarget(dock)) {
@@ -416,7 +447,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         for (offsetPos in headOffsets(facingAI)) if (tryMineBlock(front.offset(offsetPos))) blocked = true
         if (blocked) {
             blockingBlock?.let {
-                owner()?.displayClientMessage(Component.translatable("miner.foundation.obstructed").append(" ").append(it.name), false)
+                owner()?.sendSystemMessage(Component.translatable("miner.foundation.obstructed").append(" ").append(it.name))
             }
             deltaMovement = Vec3.ZERO
             tryBlockLimit = 0
@@ -445,7 +476,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         if (state.block is LiquidBlock || !state.fluidState.isEmpty && !state.isSolid) return false
         if (tryBlockLimit == 0) return false
         val player = owner() ?: return true
-        if (!world.mayInteract(player, pos) || NeoForge.EVENT_BUS.post(BlockEvent.BreakEvent(world, pos, state, player)).isCanceled) {
+        if (!world.mayInteract(player, pos) || NeoForge.EVENT_BUS.post(BreakBlockEvent(world, pos, state, player)).isCanceled) {
             blockingBlock = Blocks.STONE
             return true
         }
@@ -527,11 +558,8 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
 
     override fun isPickable() = !isRemoved
     override fun isPushable() = false
-    override fun canBeCollidedWith() = !isRemoved
+    override fun canBeCollidedWith(other: Entity?) = !isRemoved
     override fun canCollideWith(other: Entity) = false
-
-    /** Covers the hull plus the scan fans and the lasers to blocks the head just mined. */
-    override fun getBoundingBoxForCulling(): AABB = boundingBox.inflate(5.0)
 
     override fun shouldRenderAtSqrDistance(distance: Double): Boolean {
         val edge = boundingBox.size.takeUnless(Double::isNaN) ?: 1.0
@@ -539,15 +567,16 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         return distance < range * range
     }
 
-    override fun hurt(source: DamageSource, amount: Float): Boolean {
+    override fun hurtClient(source: DamageSource) = true
+
+    override fun hurtServer(level: ServerLevel, source: DamageSource, amount: Float): Boolean {
         if (isRemoved || source.`is`(DamageTypes.CACTUS) || source.`is`(DamageTypeTags.IS_FIRE)) return true
-        if (level().isClientSide) return true
         val attacker = source.entity
         if (attacker is Player && attacker.isCreative) { discard(); return true }
-        if (owner() == null || attacker is LivingEntity && attacker !is Player || isInvulnerableTo(source)) return false
+        if (owner() == null || attacker is LivingEntity && attacker !is Player || isInvulnerableToBase(source)) return false
         shipDamage += amount * if (attacker is Player) 31 else 10
         if (shipDamage > 90) {
-            spawnAtLocation(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("astro_miner"))))
+            spawnAtLocation(level, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("astro_miner"))))
             dropCargo()
             discard()
         }
@@ -555,8 +584,9 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     }
 
     fun dropCargo() {
+        val level = level() as? ServerLevel ?: return
         for (slot in inventory.rules.indices) {
-            if (!inventory[slot].isEmpty) spawnAtLocation(inventory[slot])
+            if (!inventory[slot].isEmpty) spawnAtLocation(level, inventory[slot])
             inventory[slot] = ItemStack.EMPTY
         }
     }
@@ -573,63 +603,63 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         super.remove(reason)
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        tag.put("Items", inventory.serializeNBT(registryAccess()))
-        tag.putInt("sindex", serverIndex)
-        tag.putInt("Energy", energyLevel)
-        tag.putFloat("EnergyDebt", energyDebt)
-        tag.putLong("Base", posBase.asLong())
-        posTarget?.let { tag.putLong("Target", it.asLong()) }
-        waypointBase?.let { tag.putLong("WBase", it.asLong()) }
-        tag.putInt("BaseFacing", baseFacing.get3DDataValue())
-        tag.putInt("AIState", aiState.id)
-        tag.putInt("ResumeState", resumeState.id)
-        tag.putInt("Facing", facingAI.get3DDataValue())
-        tag.putLongArray("WayPoints", wayPoints.map(BlockPos::asLong))
-        tag.putLongArray("MinePoints", minePoints.map(BlockPos::asLong))
-        minePointCurrent?.let { tag.putLong("MinePointCurrent", it.asLong()) }
-        ownerId?.let { tag.putUUID("Owner", it) }
-        tag.putDouble("speedup", speedup)
-        tag.putInt("pathBlockedCount", pathBlockedCount)
-        tag.putBoolean("spawnedInCreative", spawnedInCreative)
-        tag.putInt("MineCount", mineCount)
-        tag.putInt("InventoryDrops", inventoryDrops)
-        tag.putInt("FailMessages", givenFailMessage)
-        tag.putFloat("TargetYaw", targetYaw)
-        tag.putFloat("TargetPitch", targetPitch)
-        tag.putInt("StateTime", timeInCurrentState)
-        tag.putFloat("ShipDamage", shipDamage)
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        output.putChild("Items", inventory)
+        output.putInt("sindex", serverIndex)
+        output.putInt("Energy", energyLevel)
+        output.putFloat("EnergyDebt", energyDebt)
+        output.putLong("Base", posBase.asLong())
+        posTarget?.let { output.putLong("Target", it.asLong()) }
+        waypointBase?.let { output.putLong("WBase", it.asLong()) }
+        output.putInt("BaseFacing", baseFacing.get3DDataValue())
+        output.putInt("AIState", aiState.id)
+        output.putInt("ResumeState", resumeState.id)
+        output.putInt("Facing", facingAI.get3DDataValue())
+        output.store("WayPoints", POSITIONS, wayPoints.toList())
+        output.store("MinePoints", POSITIONS, minePoints.toList())
+        minePointCurrent?.let { output.putLong("MinePointCurrent", it.asLong()) }
+        output.storeNullable("Owner", UUIDUtil.CODEC, ownerId)
+        output.putDouble("speedup", speedup)
+        output.putInt("pathBlockedCount", pathBlockedCount)
+        output.putBoolean("spawnedInCreative", spawnedInCreative)
+        output.putInt("MineCount", mineCount)
+        output.putInt("InventoryDrops", inventoryDrops)
+        output.putInt("FailMessages", givenFailMessage)
+        output.putFloat("TargetYaw", targetYaw)
+        output.putFloat("TargetPitch", targetPitch)
+        output.putInt("StateTime", timeInCurrentState)
+        output.putFloat("ShipDamage", shipDamage)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        inventory.deserializeNBT(registryAccess(), tag.getCompound("Items"))
-        serverIndex = tag.getInt("sindex")
-        energyLevel = tag.getInt("Energy")
-        energyDebt = tag.getFloat("EnergyDebt")
-        posBase = BlockPos.of(tag.getLong("Base"))
-        posTarget = if (tag.contains("Target")) BlockPos.of(tag.getLong("Target")) else null
-        waypointBase = if (tag.contains("WBase")) BlockPos.of(tag.getLong("WBase")) else null
-        baseFacing = Direction.from3DDataValue(tag.getInt("BaseFacing"))
-        aiState = MinerState.of(tag.getInt("AIState"))
-        resumeState = MinerState.of(tag.getInt("ResumeState"))
-        facingAI = Direction.from3DDataValue(tag.getInt("Facing"))
+    override fun readAdditionalSaveData(input: ValueInput) {
+        input.readChild("Items", inventory)
+        serverIndex = input.getIntOr("sindex", 0)
+        energyLevel = input.getIntOr("Energy", 0)
+        energyDebt = input.getFloatOr("EnergyDebt", 0f)
+        posBase = BlockPos.of(input.getLongOr("Base", 0L))
+        posTarget = input.getLong("Target").map(BlockPos::of).getOrNull()
+        waypointBase = input.getLong("WBase").map(BlockPos::of).getOrNull()
+        baseFacing = Direction.from3DDataValue(input.getIntOr("BaseFacing", 0))
+        aiState = MinerState.of(input.getIntOr("AIState", 0))
+        resumeState = MinerState.of(input.getIntOr("ResumeState", 0))
+        facingAI = Direction.from3DDataValue(input.getIntOr("Facing", 0))
         lastFacing = null
         wayPoints.clear()
-        wayPoints.addAll(tag.getLongArray("WayPoints").map(BlockPos::of))
+        wayPoints.addAll(input.read("WayPoints", POSITIONS).orElse(emptyList()))
         minePoints.clear()
-        minePoints.addAll(tag.getLongArray("MinePoints").map(BlockPos::of))
-        minePointCurrent = if (tag.contains("MinePointCurrent")) BlockPos.of(tag.getLong("MinePointCurrent")) else null
-        ownerId = if (tag.hasUUID("Owner")) tag.getUUID("Owner") else null
-        speedup = if (tag.contains("speedup")) tag.getDouble("speedup") else if (inAsteroids) SPEEDUP * 1.6 else SPEEDUP
-        pathBlockedCount = tag.getInt("pathBlockedCount")
-        spawnedInCreative = tag.getBoolean("spawnedInCreative")
-        mineCount = tag.getInt("MineCount")
-        inventoryDrops = tag.getInt("InventoryDrops")
-        givenFailMessage = tag.getInt("FailMessages")
-        targetYaw = tag.getFloat("TargetYaw")
-        targetPitch = tag.getFloat("TargetPitch")
-        timeInCurrentState = tag.getInt("StateTime")
-        shipDamage = tag.getFloat("ShipDamage")
+        minePoints.addAll(input.read("MinePoints", POSITIONS).orElse(emptyList()))
+        minePointCurrent = input.getLong("MinePointCurrent").map(BlockPos::of).getOrNull()
+        ownerId = input.read("Owner", UUIDUtil.CODEC).getOrNull()
+        speedup = input.getDoubleOr("speedup", if (inAsteroids) SPEEDUP * 1.6 else SPEEDUP)
+        pathBlockedCount = input.getIntOr("pathBlockedCount", 0)
+        spawnedInCreative = input.getBooleanOr("spawnedInCreative", false)
+        mineCount = input.getIntOr("MineCount", 0)
+        inventoryDrops = input.getIntOr("InventoryDrops", 0)
+        givenFailMessage = input.getIntOr("FailMessages", 0)
+        targetYaw = input.getFloatOr("TargetYaw", 0f)
+        targetPitch = input.getFloatOr("TargetPitch", 0f)
+        timeInCurrentState = input.getIntOr("StateTime", 0)
+        shipDamage = input.getFloatOr("ShipDamage", 0f)
         entityData.set(STATE, aiState.id)
     }
 
@@ -645,7 +675,12 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         private val TARGET_PITCH = SynchedEntityData.defineId(AstroMiner::class.java, EntityDataSerializers.FLOAT)
         private val MINED = SynchedEntityData.defineId(AstroMiner::class.java, EntityDataSerializers.INT)
         private val BASE = SynchedEntityData.defineId(AstroMiner::class.java, EntityDataSerializers.BLOCK_POS)
-        private val LASERS = SynchedEntityData.defineId(AstroMiner::class.java, EntityDataSerializers.COMPOUND_TAG)
+        private val LASERS = SynchedEntityData.defineId(AstroMiner::class.java, MinedBlocks.SERIALIZER)
+        private const val LERP_STEPS = 3
+
+        /** Block positions saved as one long array. */
+        internal val POSITIONS: Codec<List<BlockPos>> =
+            Codec.LONG_STREAM.xmap({ it.mapToObj(BlockPos::of).toList() }, { it.stream().mapToLong(BlockPos::asLong) })
 
         fun docked(base: MinerBase, player: ServerPlayer) = AstroMiner(MinerFeature.MINER.get(), player.level()).apply {
             controllingPlayer = player

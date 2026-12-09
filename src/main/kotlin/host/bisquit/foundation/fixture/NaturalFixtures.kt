@@ -1,6 +1,5 @@
 package host.bisquit.foundation.fixture
 
-import com.mojang.serialization.MapCodec
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.machine.renderUpdatePacket
 import host.bisquit.foundation.mob.MobEntities
@@ -11,14 +10,18 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
+import net.minecraft.tags.BlockTags
 import net.minecraft.tags.EnchantmentTags
 import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.attribute.EnvironmentAttributes
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntitySpawnReason
+import net.minecraft.world.entity.InsideBlockEffectApplier
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -31,6 +34,9 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.material.MapColor
+import net.minecraft.world.level.redstone.Orientation
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
@@ -42,7 +48,7 @@ class FallenMeteorBlock(properties: Properties) : Block(properties), EntityBlock
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = SHAPE
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) { level.scheduleTick(pos, this, 10) }
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos,
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?,
         moving: Boolean) { level.scheduleTick(pos, this, 10) }
     override fun setPlacedBy(level: Level, pos: BlockPos, state: BlockState, placer: LivingEntity?, stack: ItemStack) {
         (level.getBlockEntity(pos) as? MeteorBlockEntity)?.setHeat(0)
@@ -52,9 +58,9 @@ class FallenMeteorBlock(properties: Properties) : Block(properties), EntityBlock
         if (!canFallThrough(level.getBlockState(pos.below()))) return
         val heat = (level.getBlockEntity(pos) as? MeteorBlockEntity)?.heat ?: return
         var landing = pos.below()
-        while (landing.y > level.minBuildHeight && canFallThrough(level.getBlockState(landing))) landing = landing.below()
+        while (landing.y > level.minY && canFallThrough(level.getBlockState(landing))) landing = landing.below()
         level.removeBlock(pos, false)
-        if (landing.y >= level.minBuildHeight) {
+        if (landing.y >= level.minY) {
             level.setBlockAndUpdate(landing.above(), state)
             (level.getBlockEntity(landing.above()) as? MeteorBlockEntity)?.setHeat(heat)
         }
@@ -66,14 +72,14 @@ class FallenMeteorBlock(properties: Properties) : Block(properties), EntityBlock
         val hardness = state.getDestroySpeed(level, pos)
         if (hardness < 0f) return 0f
         val power = if (BuiltInRegistries.ITEM.getKey(player.mainHandItem.item) == Foundation.id("titanium_pickaxe")) 2 else 1
-        return power * player.getDigSpeed(state, null) / hardness / 30f
+        return power * player.getDestroySpeed(state, pos) / hardness / 30f
     }
 
-    override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity) {
+    override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity, effects: InsideBlockEffectApplier, precise: Boolean) {
         if (level.isClientSide || entity !is LivingEntity || (level.getBlockEntity(pos) as? MeteorBlockEntity)?.heat?.let { it > 0 } != true) return
         level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.5f, 2.6f + (level.random.nextFloat() - level.random.nextFloat()) * 0.8f)
         if (!entity.isOnFire) entity.igniteForSeconds(2f)
-        entity.knockback(1.0, pos.x + 0.5 - entity.x, entity.z - pos.z)
+        entity.knockback(1.0, pos.x + 0.5 - entity.x, entity.z - pos.z, level.damageSources().inFire(), 0f)
         (level as? ServerLevel)?.sendParticles(ParticleTypes.LARGE_SMOKE, pos.x + 0.5, pos.y + 0.7, pos.z + 0.5, 8, 0.5, 0.5, 0.5, 0.0)
     }
 
@@ -104,13 +110,18 @@ class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureE
         val world = level ?: return
         if (world.isClientSide || heat <= 0) return
         heat--
-        world.getChunkAt(blockPos).isUnsaved = true
+        world.getChunkAt(blockPos).markUnsaved()
         if (heat % 100 == 0) world.sendBlockUpdated(blockPos, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.saveAdditional(tag, registries); tag.putInt("Heat", heat) }
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) { super.loadAdditional(tag,
-        registries); heat = tag.getInt("Heat").coerceIn(0, MAX_HEAT) }
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putInt("Heat", heat)
+    }
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        heat = input.getIntOr("Heat", 0).coerceIn(0, MAX_HEAT)
+    }
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putInt("Heat", heat) }
     override fun getUpdatePacket() = renderUpdatePacket()
     companion object { const val MAX_HEAT = 5000 }
@@ -122,44 +133,41 @@ class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureE
  */
 class DenseIceBlock(properties: Properties) : HalfTransparentBlock(properties.randomTicks()) {
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
-        if (level.getBrightness(LightLayer.BLOCK, pos) <= 13 - state.getLightBlock(level, pos)) return
+        if (level.getBrightness(LightLayer.BLOCK, pos) <= 13 - state.lightDampening) return
         val brightAir = BuiltInRegistries.BLOCK.getValue(Foundation.id("bright_air"))
-        if (BlockPos.withinManhattan(pos, 2, 2, 2).none { level.getBlockState(it).`is`(brightAir) }) melt(level, pos)
+        if (BlockPos.withinBoxByManhattanDistance(pos, 2, 2, 2).none { level.getBlockState(it).`is`(brightAir) }) melt(level, pos)
     }
 
-    override fun playerDestroy(level: Level, player: Player, pos: BlockPos, state: BlockState, entity: BlockEntity?, tool: ItemStack) {
+    override fun playerDestroy(level: ServerLevel, player: ServerPlayer, pos: BlockPos, state: BlockState, entity: BlockEntity?, tool: ItemStack) {
         super.playerDestroy(level, player, pos, state, entity, tool)
         player.causeFoodExhaustion(0.02f)
         if (EnchantmentHelper.hasTag(tool, EnchantmentTags.PREVENTS_ICE_MELTING)) return
         val below = level.getBlockState(pos.below())
-        if (evaporates(level)) level.removeBlock(pos, false)
-        else if (below.blocksMotion() || below.liquid()) level.setBlockAndUpdate(pos, Blocks.WATER.defaultBlockState())
+        if (evaporates(level, pos)) level.removeBlock(pos, false)
+        else if (below.`is`(BlockTags.ICE_MELTS_WHEN_DESTROYED_ABOVE) || below.liquid()) level.setBlockAndUpdate(pos, Blocks.WATER.defaultBlockState())
     }
 
     private fun melt(level: Level, pos: BlockPos) {
-        if (evaporates(level)) level.removeBlock(pos, false) else level.setBlockAndUpdate(pos, Blocks.WATER.defaultBlockState())
+        if (evaporates(level, pos)) level.removeBlock(pos, false) else level.setBlockAndUpdate(pos, Blocks.WATER.defaultBlockState())
     }
-    private fun evaporates(level: Level) = level.dimension() == Level.NETHER || level.dimension() != Level.OVERWORLD && level.celestialBody != null
+    private fun evaporates(level: Level, pos: BlockPos) = level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) ||
+        level.dimension() != Level.OVERWORLD && level.celestialBody != null
 }
 
 class CreeperEggBlock : DragonEggBlock(Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3f, 9f).noOcclusion()) {
-    override fun codec(): MapCodec<DragonEggBlock> = simpleCodec { CreeperEggBlock() }
     override fun attack(state: BlockState, level: Level, pos: BlockPos, player: Player) {}
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult) = InteractionResult.PASS
-    @Suppress("OVERRIDE_DEPRECATION")
-    override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState) = ItemStack.EMPTY
+    override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState, includeData: Boolean, player: Player): ItemStack = ItemStack.EMPTY
     override fun canHarvestBlock(state: BlockState, level: BlockGetter, pos: BlockPos, player: Player) =
         if (player.mainHandItem.isEmpty) player.hasCorrectToolForDrops(state) else sticky(player.mainHandItem)
     override fun getDestroyProgress(state: BlockState, player: Player, level: BlockGetter, pos: BlockPos) =
         if (sticky(player.mainHandItem)) 0.2f else super.getDestroyProgress(state, player, level, pos)
     override fun canDropFromExplosion(state: BlockState, level: BlockGetter, pos: BlockPos, explosion: Explosion) = false
-    override fun onBlockExploded(state: BlockState, level: Level, pos: BlockPos, explosion: Explosion) {
-        if (!level.isClientSide) {
-            MobEntities.EVOLVED_CREEPER.get().create(level)?.let { creeper ->
-                creeper.moveTo(pos.x + 0.5, pos.y + 3.0, pos.z + 0.5)
-                creeper.isBaby = true
-                level.addFreshEntity(creeper)
-            }
+    override fun onBlockExploded(state: BlockState, level: ServerLevel, pos: BlockPos, explosion: Explosion) {
+        MobEntities.EVOLVED_CREEPER.get().create(level, EntitySpawnReason.TRIGGERED)?.let { creeper ->
+            creeper.snapTo(pos.x + 0.5, pos.y + 3.0, pos.z + 0.5)
+            creeper.isBaby = true
+            level.addFreshEntity(creeper)
         }
         level.removeBlock(pos, false)
     }
@@ -174,8 +182,8 @@ class VenusWebBlock(properties: Properties, private val glowing: Boolean) : Bloc
         return above.isSolid || (above.block as? VenusWebBlock)?.glowing == false
     }
     override fun getStateForPlacement(context: BlockPlaceContext) = defaultBlockState().takeIf { it.canSurvive(context.level, context.clickedPos) }
-    override fun updateShape(state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos) =
-        if (state.canSurvive(level, pos)) state else Blocks.AIR.defaultBlockState()
+    override fun updateShape(state: BlockState, level: LevelReader, ticks: ScheduledTickAccess, pos: BlockPos, side: Direction, neighborPos: BlockPos,
+        neighbor: BlockState, random: RandomSource): BlockState = if (state.canSurvive(level, pos)) state else Blocks.AIR.defaultBlockState()
 }
 
 class ScorchedRockBlock(properties: Properties) : Block(properties) {

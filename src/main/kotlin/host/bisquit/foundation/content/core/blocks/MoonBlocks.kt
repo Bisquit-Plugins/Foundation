@@ -37,6 +37,6 @@ object MoonBlocks : GalacticraftBlocks("moon_blocks") {
     val MOON_DUNGEON_BRICK_WALL = spaceBlock("moon_dungeon_brick_wall") { WallBlock(rock(1.5f, 1.5f)) }.pickaxe(ToolLevel.DIAMOND).wall()
 
     val CHEESE_BLOCK = spaceBlock("cheese_block") {
-        CheeseBlock(Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.5f).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY))
+        CheeseBlock(Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.5f).sound(SoundType.WOOL).pushReaction(PushReaction.POPPED))
     }.dropsNothing()
 }

@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.DataSlot
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.phys.Vec3
 
 /** The oxygen detector's screen: whether it senses air and whether its signal is inverted, toggled by button 0. */
 class OxygenDetectorMenu(id: Int, inventory: Inventory, val pos: BlockPos) : AbstractContainerMenu(OxygenFeature.detectorMenu.get(), id) {
@@ -44,7 +45,7 @@ class OxygenDetectorMenu(id: Int, inventory: Inventory, val pos: BlockPos) : Abs
     }
 
     override fun stillValid(player: Player) =
-        level.getBlockState(pos).block is OxygenDetectorBlock && player.distanceToSqr(pos.center) <= 64.0
+        level.getBlockState(pos).block is OxygenDetectorBlock && player.distanceToSqr(Vec3.atCenterOf(pos)) <= 64.0
 
     override fun quickMoveStack(player: Player, index: Int): ItemStack = ItemStack.EMPTY
 

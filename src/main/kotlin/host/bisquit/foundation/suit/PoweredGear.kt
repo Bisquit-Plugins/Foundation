@@ -6,19 +6,22 @@ import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.gsmachine.SuitModule
 import host.bisquit.foundation.gsmachine.installedModules
 import host.bisquit.foundation.world.physics.GravityArmor
-import net.minecraft.core.Holder
+import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.item.ArmorItem
-import net.minecraft.world.item.ArmorMaterial
+import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
-import net.minecraft.world.item.component.ItemAttributeModifiers
-import net.neoforged.neoforge.energy.IEnergyStorage
+import net.minecraft.world.item.component.TooltipDisplay
+import net.minecraft.world.item.equipment.Equippable
+import net.neoforged.neoforge.transfer.access.ItemAccess
+import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler
+import net.neoforged.neoforge.transfer.transaction.TransactionContext
 import java.util.concurrent.ConcurrentHashMap
+import java.util.function.Consumer
 import kotlin.math.roundToInt
 
 interface PoweredGear {
@@ -57,27 +60,18 @@ fun modules(stack: ItemStack): List<SuitModule> {
     }
 }
 
-internal class GearEnergy(private val stack: ItemStack, private val item: PoweredGear) : IEnergyStorage {
-    override fun getEnergyStored() = energy(stack).coerceIn(0, maxEnergyStored)
-    override fun getMaxEnergyStored() = item.capacity(stack)
-    override fun canExtract() = true
-    override fun canReceive() = true
-    override fun receiveEnergy(amount: Int, simulate: Boolean): Int {
-        if (stack.count != 1) return 0
-        val moved = minOf(amount, gj(200), maxEnergyStored - energyStored).coerceAtLeast(0)
-        if (!simulate && moved > 0) stack.set(EnergyFeature.ENERGY, energyStored + moved)
-        return moved
-    }
-    override fun extractEnergy(amount: Int, simulate: Boolean): Int {
-        if (stack.count != 1) return 0
-        val moved = minOf(amount, gj(200), energyStored).coerceAtLeast(0)
-        if (!simulate && moved > 0) stack.set(EnergyFeature.ENERGY, energyStored - moved)
-        return moved
-    }
+/** The FE capability of a suit piece or tool: at most 200 gJ per transfer, and only for a single item. */
+internal class GearEnergy(access: ItemAccess, capacity: Int) : ItemAccessEnergyHandler(access, EnergyFeature.ENERGY.get(), capacity, gj(200)) {
+    override fun insert(amount: Int, transaction: TransactionContext) = if (itemAccess.amount == 1) super.insert(amount, transaction) else 0
+
+    override fun extract(amount: Int, transaction: TransactionContext) = if (itemAccess.amount == 1) super.extract(amount, transaction) else 0
 }
 
-class SpaceSuitItem(material: Holder<ArmorMaterial>, type: Type, val light: Boolean = false) :
-    ArmorItem(material, type, Properties().stacksTo(1)), PoweredGear, GravityArmor {
+private fun armor(slot: EquipmentSlot) =
+    Item.Properties().stacksTo(1).component(DataComponents.EQUIPPABLE, Equippable.builder(slot).setEquipSound(SoundEvents.ARMOR_EQUIP_IRON).build())
+
+/** A space suit piece worn in [slot]. It gives no armor points; [SuitFeature] absorbs damage while it holds energy. */
+class SpaceSuitItem(slot: EquipmentSlot, val light: Boolean = false) : Item(armor(slot)), PoweredGear, GravityArmor {
     override fun capacity(stack: ItemStack): Int {
         val expanded = SuitModule.ENERGY in modules(stack)
         return gj(if (light) {
@@ -85,20 +79,16 @@ class SpaceSuitItem(material: Holder<ArmorMaterial>, type: Type, val light: Bool
         } else if (expanded) 180000 else 90000)
     }
 
-    override fun getDefaultAttributeModifiers(): ItemAttributeModifiers = ItemAttributeModifiers.EMPTY
     override fun isBarVisible(stack: ItemStack) = true
     override fun getBarWidth(stack: ItemStack) = (13f * energy(stack) / capacity(stack)).roundToInt().coerceIn(0, 13)
     override fun getBarColor(stack: ItemStack) = 0x2ed8db
-    override fun isEnchantable(stack: ItemStack) = false
-    override fun isBookEnchantable(stack: ItemStack, book: ItemStack) = false
-    override fun isValidRepairItem(stack: ItemStack, ingredient: ItemStack) = false
 
-    override fun appendHoverText(stack: ItemStack, context: Item.TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
-        tooltip += suitText("spacesuit.type").append(" ").append(suitText(if (light) "spacesuit.type.1" else "spacesuit.type.2"))
-        tooltip += suitText(if (light) "spacesuit.desc.light" else "spacesuit.desc.heavy")
-        tooltip += suitText("module.available_modules").append(" ${SuitModule.sockets(stack)}")
-        modules(stack).forEach { tooltip += suitText("module.${it.key}") }
-        tooltip += Component.literal("${formatEnergy(energy(stack))}/${formatEnergy(capacity(stack))}")
+    override fun appendHoverText(stack: ItemStack, context: TooltipContext, display: TooltipDisplay, tooltip: Consumer<Component>, flag: TooltipFlag) {
+        tooltip.accept(suitText("spacesuit.type").append(" ").append(suitText(if (light) "spacesuit.type.1" else "spacesuit.type.2")))
+        tooltip.accept(suitText(if (light) "spacesuit.desc.light" else "spacesuit.desc.heavy"))
+        tooltip.accept(suitText("module.available_modules").append(" ${SuitModule.sockets(stack)}"))
+        modules(stack).forEach { tooltip.accept(suitText("module.${it.key}")) }
+        tooltip.accept(Component.literal("${formatEnergy(energy(stack))}/${formatEnergy(capacity(stack))}"))
     }
 
     override fun gravityOverrideIfLow(player: Player): Int {
@@ -108,16 +98,13 @@ class SpaceSuitItem(material: Holder<ArmorMaterial>, type: Type, val light: Bool
     override fun gravityOverrideIfHigh(player: Player) = 0
 }
 
-class JetpackItem(material: Holder<ArmorMaterial>) : ArmorItem(material, Type.CHESTPLATE, Properties().stacksTo(1)), PoweredGear {
+class JetpackItem : Item(armor(EquipmentSlot.CHEST)), PoweredGear {
     override fun capacity(stack: ItemStack) = gj(100000)
-    override fun getDefaultAttributeModifiers(): ItemAttributeModifiers = ItemAttributeModifiers.EMPTY
     override fun isBarVisible(stack: ItemStack) = true
     override fun getBarWidth(stack: ItemStack) = (13f * energy(stack) / capacity(stack)).roundToInt().coerceIn(0, 13)
     override fun getBarColor(stack: ItemStack) = 0x2ed8db
-    override fun isEnchantable(stack: ItemStack) = false
-    override fun isBookEnchantable(stack: ItemStack, book: ItemStack) = false
-    override fun appendHoverText(stack: ItemStack, context: Item.TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
-        tooltip += Component.literal("${formatEnergy(energy(stack))}/${formatEnergy(capacity(stack))}")
+    override fun appendHoverText(stack: ItemStack, context: TooltipContext, display: TooltipDisplay, tooltip: Consumer<Component>, flag: TooltipFlag) {
+        tooltip.accept(Component.literal("${formatEnergy(energy(stack))}/${formatEnergy(capacity(stack))}"))
     }
 }
 

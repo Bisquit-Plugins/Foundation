@@ -1,6 +1,5 @@
 package host.bisquit.foundation.oxygen
 
-import com.mojang.serialization.MapCodec
 import host.bisquit.foundation.content.gs.blocks.StorageModuleBlock
 import host.bisquit.foundation.machine.MachineBlock
 import host.bisquit.foundation.machine.MachineBlockEntity
@@ -13,7 +12,8 @@ import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.LevelAccessor
+import net.minecraft.world.level.LevelReader
+import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.block.AirBlock
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.level.block.state.properties.IntegerProperty
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.Vec3
 import java.util.function.Supplier
 
 class OxygenStorageBlock(properties: Properties, entity: Supplier<out BlockEntityType<out MachineBlockEntity>>) : MachineBlock(properties, entity) {
@@ -38,14 +39,10 @@ class OxygenStorageBlock(properties: Properties, entity: Supplier<out BlockEntit
 
 class OxygenAirBlock(properties: Properties) : AirBlock(properties) {
     init { registerDefaultState(defaultBlockState().setValue(THERMAL, false)) }
-    override fun codec(): MapCodec<AirBlock> = simpleCodec(::OxygenAirBlock)
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(THERMAL) }
 
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos, moving: Boolean) {
-        RoomSealing.changed(level, fromPos)
-    }
-
-    override fun updateShape(state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos): BlockState {
+    override fun updateShape(state: BlockState, level: LevelReader, ticks: ScheduledTickAccess, pos: BlockPos, side: Direction, neighborPos: BlockPos,
+        neighbor: BlockState, random: RandomSource): BlockState {
         if (level is Level) RoomSealing.changed(level, neighborPos)
         return state
     }
@@ -63,7 +60,7 @@ class OxygenDetectorBlock(properties: Properties) : Block(properties) {
 
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (player is ServerPlayer) OxygenDetectorMenu.open(player, pos, name)
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
@@ -75,7 +72,7 @@ class OxygenDetectorBlock(properties: Properties) : Block(properties) {
             Breathability.sourcedAir(level, AABB(pos).inflate(.6)) != Air.NONE
         } else Direction.entries.any { side ->
             val adjacent = pos.relative(side)
-            level.hasChunkAt(adjacent) && !SealableBlocks.seals(level, adjacent, side.opposite) && Breathability.isBreathable(level, adjacent.center)
+            level.hasChunkAt(adjacent) && !SealableBlocks.seals(level, adjacent, side.opposite) && Breathability.isBreathable(level, Vec3.atCenterOf(adjacent))
         }
         if (state.getValue(ACTIVE) != active) level.setBlockAndUpdate(pos, state.setValue(ACTIVE, active))
         level.scheduleTick(pos, this, 50)

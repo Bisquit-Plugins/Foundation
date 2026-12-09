@@ -43,7 +43,7 @@ internal class MachineCategories(gui: IGuiHelper) {
                 if (recipe !is ShapedCompressingRecipe) builder.setShapeless()
                 builder.addOutputSlot(120, 21).addItemStack(recipe.result)
             },
-            extras = { graphics, _ -> arrow.draw(graphics, 59, 19) }, recipeId = RecipeHolder<CompressingRecipe>::id,
+            extras = { graphics, _ -> arrow.draw(graphics, 59, 19) }, recipeId = holderId,
         )
     }
 
@@ -56,7 +56,7 @@ internal class MachineCategories(gui: IGuiHelper) {
             layout = { builder, holder ->
                 positions.forEachIndexed { index, (x, y) -> builder.addInputSlot(x, y).addIngredients(holder.value.inputs[index]) }
                 builder.addOutputSlot(149, 82).addItemStack(holder.value.result)
-            }, extras = { graphics, _ -> arrow.draw(graphics, 85, 16) }, recipeId = RecipeHolder<CircuitFabricatingRecipe>::id,
+            }, extras = { graphics, _ -> arrow.draw(graphics, 85, 16) }, recipeId = holderId,
         )
     }
 
@@ -74,7 +74,7 @@ internal class MachineCategories(gui: IGuiHelper) {
                 builder.addOutputSlot(140, 40).setStandardSlotBackground().addItemStack(holder.value.result)
                 if (!holder.value.shaped) builder.setShapeless()
             }, extras = { graphics, _ -> blank.draw(graphics, 85, 39); arrow.draw(graphics, 85, 38) },
-            recipeId = RecipeHolder<AssemblyRecipe>::id,
+            recipeId = holderId,
         )
     }
 
@@ -96,7 +96,7 @@ internal class MachineCategories(gui: IGuiHelper) {
                 builder.addOutputSlot(135, 70).setBackground(result, -9, -9).addItemStack(holder.value.result)
                 builder.setShapeless(85, 125)
             }, extras = { graphics, _ -> blank.draw(graphics, 106, 105); arrow.draw(graphics, 107, 105) },
-            recipeId = RecipeHolder<AssemblyRecipe>::id,
+            recipeId = holderId,
         )
     }
 
@@ -112,7 +112,7 @@ internal class MachineCategories(gui: IGuiHelper) {
             layout = { builder, holder ->
                 val recipe = holder.value
                 builder.addInputSlot(21, 36).setStandardSlotBackground()
-                    .addItemStacks(recipe.input.items.map { it.copyWithCount(recipe.count) })
+                    .addItemStacks(recipe.input.items().map { ItemStack(it, recipe.count) }.toList())
                 recipe.outputs.forEachIndexed { index, output ->
                     builder.addOutputSlot(91 + index * 22, 36).setStandardSlotBackground().addItemStack(output.stack)
                         .addRichTooltipCallback { _, tooltip -> tooltip.add(jeiText("chance").append(": ${output.chance}%")) }
@@ -120,7 +120,7 @@ internal class MachineCategories(gui: IGuiHelper) {
                 if (recipe.fluid.amount > 0) builder.fluid(OUTPUT, 147, 24, recipe.fluid.stack(), machine.fluidTank.capacity)
                     .setBackground(tank, -1, -1).setOverlay(overlay, 0, -1)
             }, extras = { graphics, _ -> blank.draw(graphics, 45, 39); arrow.draw(graphics, 45, 38) },
-            recipeId = RecipeHolder<RecyclingRecipe>::id,
+            recipeId = holderId,
         )
     }
 
@@ -137,9 +137,9 @@ internal class MachineCategories(gui: IGuiHelper) {
             }, extras = { graphics, holder ->
                 arrow.draw(graphics, 45, 40)
                 val font = Minecraft.getInstance().font
-                graphics.drawString(font, Component.literal("${holder.value.duration} t"), 86, 20, 0xFFFFFF, false)
-                graphics.drawString(font, Component.literal("×${holder.value.multiplier}"), 86, 57, 0xFFFFFF, false)
-            }, recipeId = RecipeHolder<GeneratorFuelRecipe>::id,
+                graphics.text(font, Component.literal("${holder.value.duration} t"), 86, 20, -1, false)
+                graphics.text(font, Component.literal("×${holder.value.multiplier}"), 86, 57, -1, false)
+            }, recipeId = holderId,
         )
     }
 
@@ -151,7 +151,7 @@ internal class MachineCategories(gui: IGuiHelper) {
             layout = { builder, holder ->
                 builder.addInputSlot(21, 36).setStandardSlotBackground().addItemStacks(holder.value.blocks.map(::ItemStack))
                 builder.modernFluid(gui, OUTPUT, 125, 24, listOf(holder.value.fluid))
-            }, extras = { graphics, _ -> arrow.draw(graphics, 65, 38) }, recipeId = RecipeHolder<LiquidExtractingRecipe>::id,
+            }, extras = { graphics, _ -> arrow.draw(graphics, 65, 38) }, recipeId = holderId,
         )
     }
 
@@ -173,7 +173,7 @@ internal class MachineCategories(gui: IGuiHelper) {
             }, extras = { graphics, _ ->
                 (if (reverse) left else right).draw(graphics, 100, 35)
                 (if (reverse) right else left).draw(graphics, 35, 35)
-            }, recipeId = RecipeHolder<LiquidSeparatingRecipe>::id,
+            }, recipeId = holderId,
         )
     }
 

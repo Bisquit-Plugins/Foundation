@@ -2,8 +2,10 @@ package host.bisquit.foundation.refining
 
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.fluid.SpaceFluids
+import host.bisquit.foundation.fluid.fluidHandler
 import host.bisquit.foundation.machine.Face
 import host.bisquit.foundation.machine.MachineFluidPort
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.oxygen.OxygenAirBlock
 import host.bisquit.foundation.space.Atmosphere
 import host.bisquit.foundation.space.celestialBody
@@ -12,9 +14,9 @@ import net.minecraft.core.Direction
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
-import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.fluid.FluidUtil
 
 class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.LIQUEFIER.get(), pos, state, if (AdminConfig.hardMode.get()) 90 else 60) {
     override val tier = 2
@@ -37,10 +39,9 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
 
     override fun insertionOrder(stack: ItemStack): List<Int> {
         if (isValve(stack)) return listOf(1)
-        val handler = stack.getCapability(Capabilities.FluidHandler.ITEM) ?: return super.insertionOrder(stack)
-        val contained = handler.getFluidInTank(0)
-        return if (contained.isEmpty || contained.amount < handler.getTankCapacity(0) && FluidStack.isSameFluidSameComponents(contained,
-            liquidTank.fluid)) listOf(2)
+        val handler = stack.fluidHandler ?: return super.insertionOrder(stack)
+        val contained = FluidUtil.getStack(handler, 0)
+        return if (contained.isEmpty || !handler.full && FluidStack.isSameFluidSameComponents(contained, liquidTank.fluid)) listOf(2)
             else listOf(1)
     }
 
@@ -84,7 +85,7 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
             if (gasTank.space > 0 && airProducts().any { it >= 0 }) {
                 val above = level?.getBlockState(worldPosition.above())
                 if (above?.isAir == true && above.block !is OxygenAirBlock) {
-                    gasTank.fill(FluidStack(SpaceFluids.ATMOSPHERIC_GASES.source, ATMOSPHERIC_INPUT), FluidAction.EXECUTE)
+                    gasTank.fill(FluidStack(SpaceFluids.ATMOSPHERIC_GASES.source, ATMOSPHERIC_INPUT))
                 }
             }
         } else supplyGas()
@@ -94,9 +95,8 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
 
     private fun supplyGas() {
         if (inventory[1].isEmpty || gasTank.space <= 0) return
-        val item = inventory[1].copyWithCount(1)
-        val handler = item.getCapability(Capabilities.FluidHandler.ITEM) ?: return
-        val contained = handler.getFluidInTank(0)
+        val handler = inventory.fluidAt(1) ?: return
+        val contained = FluidUtil.getStack(handler, 0)
         val conversion = liquidGas(contained)
         if (conversion == null) {
             emptyContainer(1, gasTank)
@@ -104,10 +104,9 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
         }
         val amount = minOf(contained.amount, gasTank.space / LIQUID_TO_GAS_RATIO)
         val offer = FluidStack(conversion.source, amount * LIQUID_TO_GAS_RATIO)
-        if (amount <= 0 || gasTank.fill(offer, FluidAction.SIMULATE) != offer.amount) return
-        val drained = handler.drain(contained.copyWithAmount(amount), FluidAction.EXECUTE)
-        gasTank.fill(FluidStack(conversion.source, drained.amount * LIQUID_TO_GAS_RATIO), FluidAction.EXECUTE)
-        inventory[1] = handler.container
+        if (amount <= 0 || gasTank.room(offer) != offer.amount) return
+        val drained = transact { handler.extract(FluidResource.of(contained), amount, it) }
+        gasTank.fill(FluidStack(conversion.source, drained * LIQUID_TO_GAS_RATIO))
     }
 
     private fun liquefy() {
@@ -128,8 +127,8 @@ class GasLiquefier(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMach
 
     private fun addLiquid(product: Int, amount: Int, ratio: Int) {
         val tank = destination(product) ?: return
-        val filled = tank.fill(FluidStack(products[product].source, amount), FluidAction.EXECUTE)
-        gasTank.drain(filled * ratio, FluidAction.EXECUTE)
+        val filled = tank.fill(FluidStack(products[product].source, amount))
+        gasTank.drain(filled * ratio)
     }
 
     fun liquefyingStatus() = fluidStatus(working = "liquefying")

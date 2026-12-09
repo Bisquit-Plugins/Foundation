@@ -3,39 +3,43 @@ package host.bisquit.foundation.vehicle.client
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.vehicle.VehicleMenu
 import net.minecraft.ChatFormatting
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 
-internal class VehicleScreen(menu: VehicleMenu, inventory: Inventory, title: Component) : AbstractContainerScreen<VehicleMenu>(menu, inventory, title) {
+internal class VehicleScreen(menu: VehicleMenu, inventory: Inventory, title: Component) :
+    AbstractContainerScreen<VehicleMenu>(menu, inventory, title, 176, 145 + menu.cargoSlots * 2) {
     private val texture = Foundation.id("textures/gui/buggy_${menu.cargoSlots}.png")
 
-    init { imageHeight = 145 + menu.cargoSlots * 2 }
-
-    override fun renderBg(graphics: GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {
-        graphics.blit(texture, leftPos, topPos, 0, 0, 176, imageHeight)
+    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+        super.extractBackground(graphics, mouseX, mouseY, partialTick)
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos, topPos, 0f, 0f, 176, imageHeight, 256, 256)
         val fuel = menu.fuelAmount * 38 / menu.capacity
-        graphics.blit(texture, leftPos + 72, topPos + 45 - fuel, 176, 38 - fuel, 42, fuel)
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos + 72, topPos + 45 - fuel, 176f, 38f - fuel, 42, fuel, 256, 256)
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
         val fuel = Component.translatable("vehicle.foundation.fuel")
-        graphics.drawString(font, fuel, 8, 5, 4210752, false)
-        graphics.drawString(font, playerInventoryTitle, 8, if (menu.cargoSlots == 0) 50 else 39, 4210752, false)
-        graphics.drawString(font, fuel.copy().append(":"), 125, 18, 4210752, false)
+        graphics.text(font, fuel, 8, 5, DARK, false)
+        graphics.text(font, playerInventoryTitle, 8, if (menu.cargoSlots == 0) 50 else 39, DARK, false)
+        graphics.text(font, fuel.copy().append(":"), 125, 18, DARK, false)
         val percentage = menu.fuelAmount * 100 / menu.capacity
         val color = if (percentage > 80) ChatFormatting.GREEN else if (percentage > 40) ChatFormatting.GOLD else ChatFormatting.RED
         val label = Component.literal("$percentage.0% ").append(Component.translatable("vehicle.foundation.full")).withStyle(color)
-        graphics.drawString(font, label, 117 - label.string.length / 2, 28, 4210752, false)
+        graphics.text(font, label, 117 - label.string.length / 2, 28, DARK, false)
     }
 
-    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        super.render(graphics, mouseX, mouseY, partialTick)
-        renderTooltip(graphics, mouseX, mouseY)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick)
         if (mouseX in leftPos + 71 until leftPos + 107 && mouseY in topPos + 6 until topPos + 46) {
-            graphics.renderComponentTooltip(font, listOf(Component.translatable("vehicle.foundation.fuel_tank.0"),
+            graphics.setComponentTooltipForNextFrame(font, listOf(Component.translatable("vehicle.foundation.fuel_tank.0"),
                 Component.translatable("vehicle.foundation.fuel_tank.1")), mouseX, mouseY)
         }
+    }
+
+    private companion object {
+        const val DARK = 0xFF404040.toInt()
     }
 }

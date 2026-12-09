@@ -4,11 +4,15 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.creature.CreatureFeature
 import host.bisquit.foundation.energy.EnergyFeature
+import host.bisquit.foundation.energy.energyHandler
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.fluid.SpaceFluids
+import host.bisquit.foundation.fluid.fluidHandler
 import host.bisquit.foundation.gsmachine.GsModification
 import host.bisquit.foundation.gsmachine.SuitModule
+import host.bisquit.foundation.machine.simulate
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.oxygen.test.testEnvironment
 import host.bisquit.foundation.suit.*
 import host.bisquit.foundation.survival.*
@@ -20,21 +24,21 @@ import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
-import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EquipmentSlot
-import net.minecraft.world.entity.animal.Cow
+import net.minecraft.world.entity.EntityTypes
+import net.minecraft.world.entity.animal.cow.Cow
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 
 object SuitGameTests {
@@ -43,17 +47,17 @@ object SuitGameTests {
 
     private fun battery(helper: GameTestHelper, id: String, capacity: Int) {
         val stack = stack(id)
-        val storage = requireNotNull(stack.getCapability(Capabilities.EnergyStorage.ITEM))
-        helper.assertTrue(storage.maxEnergyStored == gj(capacity), "$id must store $capacity gJ")
+        val storage = requireNotNull(stack.energyHandler)
+        helper.assertTrue(storage.capacityAsInt == gj(capacity), "$id must store $capacity gJ")
         helper.assertTrue(!stack.isDamageableItem, "Battery charge must not use durability")
-        helper.assertTrue(storage.receiveEnergy(Int.MAX_VALUE, true) == gj(200) && storage.energyStored == 0,
+        helper.assertTrue(simulate { storage.insert(Int.MAX_VALUE, it) } == gj(200) && storage.amountAsInt == 0,
             "Simulation must respect the old transfer rate without changing charge")
-        repeat(capacity / 200 + 1) { storage.receiveEnergy(Int.MAX_VALUE, false) }
-        helper.assertTrue(storage.energyStored == gj(capacity), "The battery must charge to capacity")
-        helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, true) == gj(200) && storage.energyStored == gj(capacity),
+        repeat(capacity / 200 + 1) { transact { tx -> storage.insert(Int.MAX_VALUE, tx) } }
+        helper.assertTrue(storage.amountAsInt == gj(capacity), "The battery must charge to capacity")
+        helper.assertTrue(simulate { storage.extract(Int.MAX_VALUE, it) } == gj(200) && storage.amountAsInt == gj(capacity),
             "Simulated extraction must preserve charge")
-        repeat(capacity / 200 + 1) { storage.extractEnergy(Int.MAX_VALUE, false) }
-        helper.assertTrue(storage.energyStored == 0 && storage.extractEnergy(1, false) == 0, "The battery must discharge without going below zero")
+        repeat(capacity / 200 + 1) { transact { tx -> storage.extract(Int.MAX_VALUE, tx) } }
+        helper.assertTrue(storage.amountAsInt == 0 && transact { storage.extract(1, it) } == 0, "The battery must discharge without going below zero")
         helper.succeed()
     }
 
@@ -81,7 +85,7 @@ object SuitGameTests {
         helper.assertFalse(SuitModule.SPEED in modules(helmet), "Leg modules must never run in a helmet")
         val expanded = module("space_suit_chestplate", "energy", "protection")
         helper.assertTrue(modules(expanded).size == 1, "Energy and protection must conflict")
-        helper.assertTrue(requireNotNull(expanded.getCapability(Capabilities.EnergyStorage.ITEM)).maxEnergyStored == gj(180000),
+        helper.assertTrue(requireNotNull(expanded.energyHandler).capacityAsInt == gj(180000),
             "The energy module must expand heavy suit capacity")
         helper.succeed()
     }
@@ -132,7 +136,7 @@ object SuitGameTests {
         tablets.item.use(helper.level, player, InteractionHand.MAIN_HAND)
         helper.assertTrue(player.hasEffect(SurvivalFeature.radiation), "Tablets must leave sickness until radiation protection clears it")
         helper.assertTrue(tablets.isEmpty && player.hasEffect(SuitFeature.ANTIRADIATION), "A tablet must provide ten seconds of treatment")
-        SuitFeature.ANTIRADIATION.get().applyEffectTick(player, 0)
+        SuitFeature.ANTIRADIATION.get().applyEffectTick(helper.level, player, 0)
         helper.assertTrue(player.getData(SurvivalFeature.state).radiation == 57, "Treatment must remove one radiation level each second")
         helper.assertTrue(player.hasEffect(SurvivalFeature.radiation), "Treatment must not remove sickness while radiation is still high")
         helper.succeed()
@@ -163,7 +167,7 @@ object SuitGameTests {
             box.item.use(helper.level, player, InteractionHand.MAIN_HAND)
             helper.assertTrue(box.isEmpty, "$id must be consumed")
             kit.contents.groupingBy { it }.eachCount().forEach { (content, count) ->
-                helper.assertTrue(player.inventory.items.filter { it.`is`(item(content)) }.sumOf { it.count } == count, "$id must contain $count $content")
+                helper.assertTrue(player.inventory.nonEquipmentItems.filter { it.`is`(item(content)) }.sumOf { it.count } == count, "$id must contain $count $content")
             }
         }
         helper.succeed()
@@ -173,14 +177,14 @@ object SuitGameTests {
     fun cagePreservesAndReleasesAnAnimal(helper: GameTestHelper) {
         val player = player(helper)
         val cage = stack("animal_cage")
-        val animal = helper.spawnWithNoFreeWill(EntityType.COW, BlockPos(6, 2, 6))
+        val animal = helper.spawnWithNoFreeWill(EntityTypes.COW, BlockPos(6, 2, 6))
         animal.customName = Component.literal("Passenger")
         player.setItemInHand(InteractionHand.MAIN_HAND, cage)
         cage.item.interactLivingEntity(cage, player, animal, InteractionHand.MAIN_HAND)
         helper.assertTrue(animal.isRemoved && data(cage).contains("entityData"), "The cage must capture the animal's data")
         val tooltip = mutableListOf<Component>()
-        cage.item.appendHoverText(cage, Item.TooltipContext.of(helper.level), tooltip, TooltipFlag.NORMAL)
-        helper.assertTrue(tooltip.any { it.string.contains(EntityType.COW.description.string) && it.string.contains("Passenger") },
+        cage.item.appendHoverText(cage, Item.TooltipContext.of(helper.level), TooltipDisplay.DEFAULT, tooltip::add, TooltipFlag.NORMAL)
+        helper.assertTrue(tooltip.any { it.string.contains(EntityTypes.COW.description.string) && it.string.contains("Passenger") },
             "The tooltip must name the stored animal")
         val pos = helper.absolutePos(BlockPos(7, 1, 7))
         cage.item.useOn(UseOnContext(player, InteractionHand.MAIN_HAND, BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false)))
@@ -196,10 +200,10 @@ object SuitGameTests {
         val player = helper.makeMockPlayer(GameType.CREATIVE)
         val cage = stack("animal_cage")
         player.setItemInHand(InteractionHand.MAIN_HAND, cage)
-        val first = helper.spawnWithNoFreeWill(EntityType.CAT, BlockPos(6, 2, 6))
-        val second = helper.spawnWithNoFreeWill(EntityType.CAT, BlockPos(8, 2, 8))
-        player.interactOn(first, InteractionHand.MAIN_HAND)
-        player.interactOn(second, InteractionHand.MAIN_HAND)
+        val first = helper.spawnWithNoFreeWill(EntityTypes.CAT, BlockPos(6, 2, 6))
+        val second = helper.spawnWithNoFreeWill(EntityTypes.CAT, BlockPos(8, 2, 8))
+        player.interactOn(first, InteractionHand.MAIN_HAND, first.position())
+        player.interactOn(second, InteractionHand.MAIN_HAND, second.position())
         helper.assertTrue(first.isRemoved && data(player.mainHandItem).contains("entityData"), "A creative player's cage must hold the animal it took")
         helper.assertTrue(!second.isRemoved, "A full cage must leave other animals alone")
         helper.succeed()
@@ -214,8 +218,7 @@ object SuitGameTests {
         val pos = BlockPos(6, 2, 6)
         helper.setBlock(pos, requireNotNull(SpaceFluids.NATURAL_GAS.block).get())
         helper.assertTrue((extractor.item as GasExtractorItem).extract(player, extractor, helper.absolutePos(pos)), "The extractor must collect natural gas")
-        val handler = CanisterItem.Handler(player.inventory.getItem(1))
-        helper.assertTrue(handler.getFluidInTank(0).amount == 200, "The canister must receive 200 mB")
+        helper.assertTrue(player.inventory.getItem(1).fluidHandler?.getAmountAsInt(0) == 200, "The canister must receive 200 mB")
         helper.assertTrue(helper.getBlockState(pos).isAir && energy(extractor) == 0, "Extraction must remove gas and spend 100 gJ")
         helper.succeed()
     }
@@ -248,7 +251,7 @@ object SuitGameTests {
         val event = PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, pos, BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false))
         fillIceBucket(event)
         helper.assertTrue(event.isCanceled && helper.level.getBlockState(pos).isAir, "A bucket must collect the ice block")
-        helper.assertTrue(player.inventory.items.any { it.`is`(item("ice_bucket")) }, "Collecting ice must return an ice bucket")
+        helper.assertTrue(player.inventory.nonEquipmentItems.any { it.`is`(item("ice_bucket")) }, "Collecting ice must return an ice bucket")
         helper.succeed()
     }
 
@@ -261,9 +264,9 @@ object SuitGameTests {
         pickaxe.damageValue = pickaxe.maxDamage - 10
         player.inventory.setItem(1, stack("filled_plasma_cell"))
         player.tickCount = 20
-        tickPlasma(pickaxe, helper.level, player)
+        tickPlasma(pickaxe, player)
         helper.assertTrue(plasmaHeat(pickaxe) < 20f && pickaxe.damageValue == 0, "The tool must cool and refill from a plasma cell")
-        helper.assertTrue(player.inventory.items.any { it.`is`(item("empty_plasma_cell")) }, "Refilling must return an empty cell")
+        helper.assertTrue(player.inventory.nonEquipmentItems.any { it.`is`(item("empty_plasma_cell")) }, "Refilling must return an empty cell")
         helper.succeed()
     }
 
@@ -285,7 +288,7 @@ object SuitGameTests {
     }
 
     private fun player(helper: GameTestHelper): Player = helper.makeMockPlayer(GameType.SURVIVAL).apply {
-        moveTo(Vec3.atBottomCenterOf(helper.absolutePos(BlockPos(4, 2, 4))))
+        snapTo(Vec3.atBottomCenterOf(helper.absolutePos(BlockPos(4, 2, 4))))
     }
 
     private fun module(id: String, vararg modules: String) = stack(id).apply {

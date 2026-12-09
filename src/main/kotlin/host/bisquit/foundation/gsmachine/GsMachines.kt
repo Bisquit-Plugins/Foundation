@@ -8,6 +8,7 @@ import host.bisquit.foundation.machine.*
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.inventory.Slot
@@ -15,10 +16,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.RecipeManager
-import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.items.IItemHandler
 import java.util.concurrent.ConcurrentHashMap
 
 private val items = ConcurrentHashMap<String, Item>()
@@ -39,13 +37,12 @@ internal fun MachineMenu<*>.hotbarAt(y: Int) {
     }
 }
 
-/** Hides slots excluded from automation, without changing the menu's slot numbers. */
-internal fun MachineInventory.onSide(allowed: Set<Int>): IItemHandler = object : IItemHandler by automation {
-    override fun isItemValid(slot: Int, stack: ItemStack) = slot in allowed && automation.isItemValid(slot, stack)
-    override fun insertItem(slot: Int, stack: ItemStack, simulate: Boolean) =
-        if (slot in allowed) automation.insertItem(slot, stack, simulate) else stack
-    override fun extractItem(slot: Int, amount: Int, simulate: Boolean) =
-        if (slot in allowed) automation.extractItem(slot, amount, simulate) else ItemStack.EMPTY
+/** Uses up one item of [slot], leaving its crafting remainder (an empty bucket, a bottle) when it was the last. */
+internal fun MachineInventory.consumeOne(slot: Int) {
+    val stack = this[slot]
+    if (stack.isEmpty) return
+    val remainder = stack.craftingRemainder
+    this[slot] = if (stack.count == 1 && remainder != null) remainder.create() else stack.copyWithCount(stack.count - 1)
 }
 
 object GsProcessing : MachineFamily() {
@@ -109,14 +106,14 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
     private val memo = RecipeMemo<AssemblyRecipe>()
 
     fun recipe(): AssemblyRecipe? {
-        val level = level ?: return null
+        val level = level as? ServerLevel ?: return null
         val inputs = inputSlots.map { inventory[it] }
         return memo.get(level, inputs) { match(level, inputs) }
     }
 
-    private fun match(level: Level, inputs: List<ItemStack>): AssemblyRecipe? {
+    private fun match(level: ServerLevel, inputs: List<ItemStack>): AssemblyRecipe? {
         val pair = inputs.filterNot(ItemStack::isEmpty)
-        if (!rocket && pair.size == 2 && pair.all { it.count == 1 && it.isRepairable } && ItemStack.isSameItem(pair[0], pair[1])) {
+        if (!rocket && pair.size == 2 && pair.all { it.count == 1 && it.isDamageableItem } && ItemStack.isSameItem(pair[0], pair[1])) {
             val first = pair[0]
             val remaining = first.maxDamage - first.damageValue + pair[1].maxDamage - pair[1].damageValue + first.maxDamage * 5 / 100
             val repaired = ItemStack(first.item).apply { damageValue = (maxDamage - remaining).coerceAtLeast(0) }
@@ -124,7 +121,7 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
         }
         return recipes.getRecipeFor(MachineInput(inputs), level).orElse(null)?.value()
     }
-    private fun canProcess() = !disabled && recipe()?.let { inventory.fits(listOf(1), it.result) } == true
+    private fun canProcess() = !disabled && recipe()?.let { inventory.fits(OUTPUT, it.result) } == true
     override fun shouldUseEnergy() = progress > 0 && canProcess()
 
     override fun tick() {
@@ -138,20 +135,14 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
         progress += (if (rocket) 5 else 1) * (1 + speed)
         if (progress < processTime) return
         val recipe = recipe() ?: return
-        inventory.output(listOf(1), recipe.result)
-        inputSlots.forEach { slot ->
-            val stack = inventory[slot]
-            if (!stack.isEmpty) {
-                val remainder = stack.craftingRemainingItem
-                inventory[slot] = if (stack.count == 1 && !remainder.isEmpty) remainder else stack.copyWithCount(stack.count - 1)
-            }
-        }
+        inventory.output(OUTPUT, recipe.result)
+        inputSlots.forEach(inventory::consumeOne)
         progress = 0
         level?.let { it.playSound(null, worldPosition, if (rocket) SoundEvents.METAL_PLACE else SoundEvents.ANVIL_LAND,
             SoundSource.BLOCKS, 0.3f, it.random.nextFloat() * 0.1f + 0.9f) }
     }
 
-    fun sidedItems(side: Direction?) = inventory.onSide(if (side == Direction.DOWN) setOf(1) else setOf(0) + if (rocket) 9..10 else 6..10)
+    override fun automationSlots(side: Direction?) = if (side == Direction.DOWN) OUTPUT else if (rocket) ROCKET_INPUTS else ASSEMBLER_INPUTS
 
     private fun rocketSlot(index: Int) = MachineSlot({ stack ->
         when (index) {
@@ -163,6 +154,12 @@ class AssemblyBlockEntity(pos: BlockPos, state: BlockState, val rocket: Boolean)
             else -> stack.`is`(Items.CHEST)
         }
     }, limit = 1)
+
+    private companion object {
+        val OUTPUT = listOf(1)
+        val ASSEMBLER_INPUTS = listOf(0) + (6..10)
+        val ROCKET_INPUTS = listOf(0, 9, 10)
+    }
 }
 
 class RecyclerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(GsProcessing.RECYCLER.get(), pos, state) {
@@ -184,13 +181,13 @@ class RecyclerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity
     private val memo = RecipeMemo<RecyclingRecipe>()
 
     fun recipe(): RecyclingRecipe? {
-        val level = level ?: return null
+        val level = level as? ServerLevel ?: return null
         val inputs = listOf(inventory[1])
         return memo.get(level, inputs) { recipes.getRecipeFor(MachineInput(inputs), level).orElse(null)?.value() }
     }
     private fun canProcess() = !disabled && recipe()?.let { recipe ->
         recipe.outputs.withIndex().all { (i, output) -> inventory.fits(listOf(3 + i), output.stack) } &&
-            (recipe.fluid.amount <= 0 || fluidTank.fill(recipe.fluid.stack(), FluidAction.SIMULATE) == recipe.fluid.amount)
+            (recipe.fluid.amount <= 0 || fluidTank.room(recipe.fluid.stack()) == recipe.fluid.amount)
     } == true
     override fun shouldUseEnergy() = canProcess()
 
@@ -212,10 +209,14 @@ class RecyclerBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity
             if (produced) inventory.output(listOf(3 + index), output.stack)
             if (index == 0) primaryProduced = produced
         }
-        inventory.extractItem(1, recipe.count, false)
-        if (recipe.fluid.amount > 0) fluidTank.fill(recipe.fluid.stack(), FluidAction.EXECUTE)
+        inventory.take(1, recipe.count)
+        if (recipe.fluid.amount > 0) fluidTank.fill(recipe.fluid.stack())
         progress = 0
     }
 
-    fun sidedItems(side: Direction?) = inventory.onSide(setOf(0, 1, 3, 4))
+    override fun automationSlots(side: Direction?) = AUTOMATION
+
+    private companion object {
+        val AUTOMATION = listOf(0, 1, 3, 4)
+    }
 }

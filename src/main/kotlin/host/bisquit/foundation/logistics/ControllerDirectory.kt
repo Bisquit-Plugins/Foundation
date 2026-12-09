@@ -1,11 +1,15 @@
 package host.bisquit.foundation.logistics
 
+import com.mojang.serialization.Codec
+import com.mojang.serialization.codecs.RecordCodecBuilder
+import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.rocket.RocketDestination
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.saveddata.SavedData
+import net.minecraft.world.level.saveddata.SavedDataType
+import java.util.Optional
+import kotlin.jvm.optionals.getOrNull
 
 /** Per-level frequency ownership and pad addresses survive chunk unloading; lookups never load a chunk. */
 class ControllerDirectory : SavedData() {
@@ -54,37 +58,41 @@ class ControllerDirectory : SavedData() {
         super.setDirty()
     }
 
-    override fun save(tag: CompoundTag, registries: HolderLookup.Provider): CompoundTag {
-        frequencies.forEach { (frequency, address) ->
-            tag.put(frequency.toString(), CompoundTag().apply {
-                putLong("Controller", address.controller.asLong())
-                address.pad?.let { putLong("Pad", it.asLong()) }
-            })
-        }
-        tag.put("Claims", CompoundTag().apply { claims.forEach { (pos, frequency) -> putInt(pos.asLong().toString(), frequency) } })
-        return tag
-    }
+    /** One saved frequency: who owns it and, for an address, the pad it names. */
+    private data class Entry(val frequency: Int, val controller: BlockPos, val pad: Optional<BlockPos> = Optional.empty())
 
     companion object {
         /** Counts every change to any level's directory, so controllers recompute validity and destinations only after one. */
         var changes = 0
             private set
 
-        internal val FACTORY = Factory(::ControllerDirectory, { tag, _ ->
-            ControllerDirectory().apply {
-                tag.allKeys.forEach { key ->
-                    val frequency = key.toIntOrNull() ?: return@forEach
-                    val address = tag.getCompound(key)
-                    frequencies[frequency] = Address(BlockPos.of(address.getLong("Controller")),
-                        if (address.contains("Pad")) BlockPos.of(address.getLong("Pad")) else null)
-                    putClaim(BlockPos.of(address.getLong("Controller")), frequency)
-                }
-                val savedClaims = tag.getCompound("Claims")
-                savedClaims.allKeys.forEach { key -> key.toLongOrNull()?.let { putClaim(BlockPos.of(it), savedClaims.getInt(key)) } }
-            }
-        })
+        private val ENTRY: Codec<Entry> = RecordCodecBuilder.create { i ->
+            i.group(
+                Codec.INT.fieldOf("frequency").forGetter(Entry::frequency),
+                BlockPos.CODEC.fieldOf("controller").forGetter(Entry::controller),
+                BlockPos.CODEC.optionalFieldOf("pad").forGetter(Entry::pad),
+            ).apply(i, ::Entry)
+        }
 
-        fun of(level: ServerLevel): ControllerDirectory = level.dataStorage.computeIfAbsent(FACTORY, "foundation_launch_controllers")
+        internal val CODEC: Codec<ControllerDirectory> = RecordCodecBuilder.create { i ->
+            i.group(
+                ENTRY.listOf().optionalFieldOf("addresses", listOf()).forGetter { directory ->
+                    directory.frequencies.map { (frequency, address) -> Entry(frequency, address.controller, Optional.ofNullable(address.pad)) }
+                },
+                ENTRY.listOf().optionalFieldOf("claims", listOf()).forGetter { directory ->
+                    directory.claims.map { (controller, frequency) -> Entry(frequency, controller) }
+                },
+            ).apply(i) { addresses, claims ->
+                ControllerDirectory().apply {
+                    addresses.forEach { frequencies[it.frequency] = Address(it.controller, it.pad.getOrNull()); putClaim(it.controller, it.frequency) }
+                    claims.forEach { putClaim(it.controller, it.frequency) }
+                }
+            }
+        }
+
+        internal val TYPE = SavedDataType(Foundation.id("launch_controllers"), ::ControllerDirectory, CODEC)
+
+        fun of(level: ServerLevel): ControllerDirectory = level.dataStorage.computeIfAbsent(TYPE)
 
         fun valid(level: ServerLevel, frequency: Int, source: BlockPos): Boolean = frequency >= 0 &&
             level.server.allLevels.none { world -> of(world).claimants[frequency]?.any { world !== level || it != source } == true }

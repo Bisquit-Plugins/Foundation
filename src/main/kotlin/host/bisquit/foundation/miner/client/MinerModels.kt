@@ -1,66 +1,99 @@
 package host.bisquit.foundation.miner.client
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.PoseStack
-import com.mojang.blaze3d.vertex.VertexFormat
+import com.mojang.renderpearl.api.pipeline.BlendFunction
+import com.mojang.renderpearl.api.pipeline.ColorTargetState
+import com.mojang.renderpearl.api.pipeline.CompareOp
+import com.mojang.renderpearl.api.pipeline.DepthStencilState
+import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import host.bisquit.foundation.Foundation
-import it.unimi.dsi.fastutil.objects.Object2BooleanOpenHashMap
-import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderStateShard
-import net.minecraft.client.renderer.RenderType
-import net.minecraft.client.renderer.block.model.BakedQuad
-import net.minecraft.client.renderer.block.model.ItemOverrides
+import net.minecraft.client.Minecraft
+import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.SubmitNodeCollector
+import net.minecraft.client.renderer.rendertype.RenderSetup
+import net.minecraft.client.renderer.rendertype.RenderType
+import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.OverlayTexture
-import net.minecraft.client.resources.model.BlockModelRotation
 import net.minecraft.resources.Identifier
-import net.minecraft.util.RandomSource
-import net.neoforged.neoforge.client.model.data.ModelData
-import net.neoforged.neoforge.client.model.geometry.StandaloneGeometryBakingContext
-import net.neoforged.neoforge.client.model.obj.ObjLoader
-import net.neoforged.neoforge.client.model.obj.ObjModel
-import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite
+import net.minecraft.util.ARGB
 
+/**
+ * The miner and dock OBJ models, read once per resource reload into quads per object group. Their textures are whole
+ * images, so they are drawn directly rather than baked into an atlas.
+ */
 internal object MinerModels {
-    private class Part(val quads: List<BakedQuad>, val type: RenderType)
-    private val parts = mutableMapOf<String, MutableMap<String, Part>>()
+    private class Vertex(val x: Float, val y: Float, val z: Float, val u: Float, val v: Float, val nx: Float, val ny: Float, val nz: Float)
+    private class Part(val quads: List<Vertex>, val type: RenderType)
+
+    /** The miner's glow, scan fans and lasers: unlit and added onto what lies behind, seen from both sides. */
+    val EFFECT_PIPELINE: RenderPipeline = RenderPipeline.builder(RenderPipelines.ENTITY_NO_LIGHTMAP_SNIPPET, RenderPipelines.EYES_SNIPPET)
+        .withLocation(Foundation.id("pipeline/astro_miner_effect"))
+        .withColorTargetState(ColorTargetState(BlendFunction.LIGHTNING))
+        .withDepthStencilState(DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+        .withCull(false)
+        .build()
+
+    private val parts = mutableMapOf<String, Map<String, Part>>()
     private val effects = mutableMapOf<Identifier, RenderType>()
-    fun clear() { parts.clear(); effects.clear() }
+    fun clear() { parts.clear() }
 
-    @Suppress("INFERRED_INVISIBLE_RETURN_TYPE_WARNING")
     fun effect(texture: Identifier): RenderType = effects.getOrPut(texture) {
-        RenderType.create("astro_miner_effect", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, RenderType.TRANSIENT_BUFFER_SIZE, false, true,
-            RenderType.CompositeState.builder()
-                .setShaderState(RenderStateShard.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
-                .setTextureState(RenderStateShard.TextureStateShard(texture, true, false))
-                .setTransparencyState(RenderStateShard.LIGHTNING_TRANSPARENCY)
-                .setCullState(RenderStateShard.NO_CULL)
-                .setWriteMaskState(RenderStateShard.COLOR_WRITE)
-                .createCompositeState(false))
+        RenderType.create("astro_miner_effect", RenderSetup.builder(EFFECT_PIPELINE).withTexture("Sampler0", texture).sortOnUpload().createRenderSetup())
     }
 
-    fun draw(model: String, group: String, pose: PoseStack, buffers: MultiBufferSource, light: Int, brightness: Float = 1f, alpha: Float = 1f) {
-        val part = parts.getOrPut(model, ::mutableMapOf).getOrPut(group) {
-            val texture = Foundation.id("textures/block/${when {
-                model == "minerbase0" -> "minerbase"
-                group == "Glow" -> "astro_miner_fx"
-                model.endsWith("_off") -> "astro_miner_off"
-                else -> "astro_miner"
-            }}.png")
-            Part(bake(model, group), if (group == "Glow") effect(texture) else RenderType.entityCutoutNoCull(texture))
+    fun draw(model: String, group: String, pose: PoseStack, collector: SubmitNodeCollector, light: Int, brightness: Float = 1f, alpha: Float = 1f) {
+        val part = parts.getOrPut(model) { load(model) }[group] ?: error("Missing OBJ group $group in $model")
+        val color = ARGB.colorFromFloat(alpha, brightness, brightness, brightness)
+        collector.submitCustomGeometry(pose, part.type) { last, buffer ->
+            for (vertex in part.quads) {
+                buffer.addVertex(last, vertex.x, vertex.y, vertex.z).setColor(color).setUv(vertex.u, vertex.v)
+                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(last, vertex.nx, vertex.ny, vertex.nz)
+            }
         }
-        val consumer = buffers.getBuffer(part.type)
-        for (quad in part.quads) consumer.putBulkData(pose.last(), quad, brightness, brightness, brightness, alpha, light, OverlayTexture.NO_OVERLAY)
     }
 
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
-    private fun bake(name: String, group: String): List<BakedQuad> {
-        val location = Foundation.id("models/obj/$name.obj")
-        val model = ObjLoader.INSTANCE.loadModel(ObjModel.ModelSettings(location, false, false, true, false, null))
-        require(group in model.configurableComponentNames) { "Missing OBJ group $group in $location" }
-        val visible = Object2BooleanOpenHashMap<String>()
-        model.configurableComponentNames.forEach { visible.put(it, it == group) }
-        val context = StandaloneGeometryBakingContext.builder().withVisibleComponents(visible).build(location)
-        return model.bake(context, null, { UnitTextureAtlasSprite.INSTANCE }, BlockModelRotation.X0_Y0, ItemOverrides.EMPTY)
-            .getQuads(null, null, RandomSource.create(0), ModelData.EMPTY, null)
+    private fun texture(model: String, group: String) = Foundation.id("textures/block/${when {
+        model == "minerbase0" -> "minerbase"
+        group == "Glow" -> "astro_miner_fx"
+        model.endsWith("_off") -> "astro_miner_off"
+        else -> "astro_miner"
+    }}.png")
+
+    /**
+     * Reads `v`, `vt`, `vn`, `o` and `f` lines into quads per object; a triangle repeats its last corner. Texture
+     * coordinates are flipped vertically as the OBJ loader did.
+     */
+    private fun load(model: String): Map<String, Part> {
+        val positions = mutableListOf<FloatArray>()
+        val uvs = mutableListOf<FloatArray>()
+        val normals = mutableListOf<FloatArray>()
+        val groups = linkedMapOf<String, MutableList<Vertex>>()
+        var current = groups.getOrPut("") { mutableListOf() }
+        val resource = Minecraft.getInstance().resourceManager.getResourceOrThrow(Foundation.id("models/obj/$model.obj"))
+        resource.openAsReader().useLines { lines ->
+            for (line in lines) {
+                val words = line.trim().split(Regex("\\s+"))
+                when (words[0]) {
+                    "v" -> positions += FloatArray(3) { words[it + 1].toFloat() }
+                    "vn" -> normals += FloatArray(3) { words[it + 1].toFloat() }
+                    "vt" -> uvs += floatArrayOf(words[1].toFloat(), 1f - words[2].toFloat())
+                    "o", "g" -> current = groups.getOrPut(words.getOrElse(1) { "" }) { mutableListOf() }
+                    "f" -> {
+                        val corners = words.drop(1).map { token ->
+                            val indices = token.split('/').map { it.toIntOrNull()?.minus(1) }
+                            val p = positions[checkNotNull(indices[0])]
+                            val t = indices.getOrNull(1)?.let(uvs::get) ?: floatArrayOf(0f, 0f)
+                            val n = indices.getOrNull(2)?.let(normals::get) ?: floatArrayOf(0f, 1f, 0f)
+                            Vertex(p[0], p[1], p[2], t[0], t[1], n[0], n[1], n[2])
+                        }
+                        for (corner in 0..3) current += corners[minOf(corner, corners.lastIndex)]
+                    }
+                }
+            }
+        }
+        return groups.mapValues { (group, quads) ->
+            val texture = texture(model, group)
+            Part(quads, if (group == "Glow") effect(texture) else RenderTypes.entityCutout(texture))
+        }
     }
 }

@@ -4,8 +4,8 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.crafting.RocketAssemblerRecipe
 import host.bisquit.foundation.crafting.SchematicPage
 import host.bisquit.foundation.crafting.SchematicPages
+import host.bisquit.foundation.machine.client.blitGui
 import mezz.jei.api.helpers.IGuiHelper
-import net.minecraft.world.item.crafting.RecipeHolder
 
 internal class WorkbenchCategory(gui: IGuiHelper, val page: SchematicPage) {
     private val tallRocket = page.name in setOf("tier_2_rocket_gc", "tier_3_rocket_gc")
@@ -52,9 +52,9 @@ internal class WorkbenchCategory(gui: IGuiHelper, val page: SchematicPage) {
             }
         }, extras = { graphics, _ ->
             page.decoration?.let { sprite ->
-                graphics.blit(texture("schematics/schematic_parts"), sprite.x - 3, sprite.y - 4, sprite.u, sprite.v, sprite.width, sprite.height)
+                graphics.blitGui(texture("schematics/schematic_parts"), sprite.x - 3, sprite.y - 4, sprite.u, sprite.v, sprite.width, sprite.height)
             }
-        }, recipeId = RecipeHolder<RocketAssemblerRecipe>::id,
+        }, recipeId = holderId,
     )
 }
 

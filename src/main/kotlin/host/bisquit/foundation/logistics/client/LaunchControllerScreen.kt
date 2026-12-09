@@ -10,13 +10,13 @@ import host.bisquit.foundation.machine.MachineMenu
 import host.bisquit.foundation.machine.client.GcCheckbox
 import host.bisquit.foundation.machine.client.MachineScreen
 import host.bisquit.foundation.machine.gui
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.CycleButton
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
-import net.neoforged.neoforge.network.PacketDistributor
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
 
 /** The controller's basic frequency page and advanced scheduling page share the original texture and inventory. */
 internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inventory: Inventory, title: Component) :
@@ -50,8 +50,9 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
                 .bounds(leftPos + 5, topPos + 5, 20, 20).build())
             checkbox("remove_pad", 27, 20, { !machine.padRemovalDisabled }, ControllerSetting.REMOVE_PAD)
             checkbox("launch_when", 27, 38, { machine.schedulingEnabled }, ControllerSetting.SCHEDULING)
-            addRenderableWidget(CycleButton.builder<AutoLaunch> { logisticsGui(it.key) }.withValues(AutoLaunch.entries)
-                .withInitialValue(AutoLaunch.entries.getOrElse(machine.launchSelection) { AutoLaunch.CARGO_IS_UNLOADED }).displayOnlyValue()
+            val initial = AutoLaunch.entries.getOrElse(machine.launchSelection) { AutoLaunch.CARGO_IS_UNLOADED }
+            addRenderableWidget(CycleButton.builder({ condition: AutoLaunch -> logisticsGui(condition.key) }, initial)
+                .withValues(AutoLaunch.entries).displayOnlyValue()
                 .create(leftPos + 52, topPos + 52, 99, 20, logisticsGui("launch_when")) { _, condition -> send(ControllerSetting.CONDITION,
                     condition.ordinal) }).active = owner
             return
@@ -75,11 +76,9 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
     }
 
     private fun frequencyField(x: Int, y: Int, setting: ControllerSetting, initial: Int) =
-        addRenderableWidget(EditBox(font, leftPos + x, topPos + y, 48, 20,
-            logisticsGui(if (setting == ControllerSetting.FREQUENCY) "frequency" else "dest_frequency")).apply {
+        addRenderableWidget(DigitBox(leftPos + x, topPos + y, logisticsGui(if (setting == ControllerSetting.FREQUENCY) "frequency" else "dest_frequency")).apply {
             setMaxLength(6)
             setEditable(owner)
-            setFilter { value -> value.isEmpty() || value.all(Char::isDigit) }
             value = initial.takeIf { it >= 0 }?.toString().orEmpty()
             setResponder { send(setting, it.toIntOrNull() ?: -1) }
         })
@@ -98,19 +97,27 @@ internal class LaunchControllerScreen(menu: MachineMenu<LaunchController>, inven
         enableButton?.active = owner
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
         graphics.text(playerInventoryTitle, 8, 115)
         if (!advanced) {
             graphics.centered(title, imageWidth / 2, 5)
             graphics.text(logisticsGui("frequency"), 7, 22)
             graphics.text(logisticsGui("dest_frequency"), 7, 44)
             graphics.centered(machine.statusText(), imageWidth / 2, 86)
-            graphics.drawString(font, if (machine.frequencyValid) "✓" else "×", 115, 22, if (machine.frequencyValid) 0x00aa00 else 0xaa0000, false)
-            graphics.drawString(font, if (machine.destinationValid) "✓" else "×", 138, 44, if (machine.destinationValid) 0x00aa00 else 0xaa0000, false)
+            graphics.mark(machine.frequencyValid, 115, 22)
+            graphics.mark(machine.destinationValid, 138, 44)
         }
+    }
+
+    private fun GuiGraphicsExtractor.mark(valid: Boolean, x: Int, y: Int) =
+        text(font, if (valid) "✓" else "×", x, y, if (valid) 0xFF00AA00.toInt() else 0xFFAA0000.toInt(), false)
+
+    /** A frequency field: typed or pasted text keeps only its digits. */
+    private inner class DigitBox(x: Int, y: Int, label: Component) : EditBox(font, x, y, 48, 20, label) {
+        override fun insertText(input: String) = super.insertText(input.filter(Char::isDigit))
     }
 
     private fun hideLabel() = logisticsGui(if (machine.hideDestination) "unhide_dest" else "hide_dest")
     private val owner get() = machine.canConfigure(menu.playerInventory.player)
-    private fun send(setting: ControllerSetting, value: Int) = PacketDistributor.sendToServer(ControllerSettingPayload(menu.containerId, setting, value))
+    private fun send(setting: ControllerSetting, value: Int) = ClientPacketDistributor.sendToServer(ControllerSettingPayload(menu.containerId, setting, value))
 }

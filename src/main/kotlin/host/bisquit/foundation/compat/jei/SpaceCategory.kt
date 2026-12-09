@@ -11,9 +11,12 @@ import mezz.jei.api.recipe.IFocusGroup
 import mezz.jei.api.recipe.RecipeIngredientRole
 import mezz.jei.api.recipe.RecipeType
 import mezz.jei.api.recipe.category.IRecipeCategory
-import net.minecraft.client.gui.GuiGraphics
+import host.bisquit.foundation.machine.client.blitGui
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
+import net.minecraft.world.item.crafting.RecipeHolder
 import net.neoforged.neoforge.fluids.FluidStack
 
 internal class SpaceCategory<T : Any>(
@@ -22,7 +25,7 @@ internal class SpaceCategory<T : Any>(
     private val background: IDrawable,
     private val icon: IDrawable,
     private val layout: (IRecipeLayoutBuilder, T) -> Unit,
-    private val extras: (GuiGraphics, T) -> Unit = { _, _ -> },
+    private val extras: (GuiGraphicsExtractor, T) -> Unit = { _, _ -> },
     private val recipeId: (T) -> Identifier? = { null },
 ) : IRecipeCategory<T> {
     override fun getRecipeType() = type
@@ -31,13 +34,16 @@ internal class SpaceCategory<T : Any>(
     override fun getHeight() = background.height
     override fun getIcon() = icon
     override fun setRecipe(builder: IRecipeLayoutBuilder, recipe: T, focuses: IFocusGroup) = layout(builder, recipe)
-    override fun draw(recipe: T, slots: IRecipeSlotsView, graphics: GuiGraphics, mouseX: Double, mouseY: Double) {
+    override fun draw(recipe: T, slots: IRecipeSlotsView, graphics: GuiGraphicsExtractor, mouseX: Double, mouseY: Double) {
         background.draw(graphics)
         extras(graphics, recipe)
     }
     override fun getRegistryName(recipe: T) = recipeId(recipe)
     override fun getSourceRecipeIds(recipe: T) = listOfNotNull(recipeId(recipe))
 }
+
+/** The id a recipe holder category reports for each of its recipes. */
+internal val holderId: (RecipeHolder<*>) -> Identifier = { it.id().identifier() }
 
 internal fun jeiText(key: String) = Component.translatable("jei.foundation.$key")
 internal fun texture(name: String) = Foundation.id("textures/gui/$name.png")
@@ -53,11 +59,11 @@ internal fun IGuiHelper.animation(name: String, u: Int, v: Int, width: Int, heig
 internal fun modernBackground(height: Int = 92) = object : IDrawable {
     override fun getWidth() = 176
     override fun getHeight() = height
-    override fun draw(graphics: GuiGraphics, x: Int, y: Int) {
+    override fun draw(graphics: GuiGraphicsExtractor, x: Int, y: Int) {
         val atlas = texture("modern_gui")
-        graphics.blit(atlas, x, y, 0, 0, 176, 12)
-        graphics.blit(atlas, x, y + 12, 176, height - 25, 0f, 12f, 176, 12, 256, 256)
-        graphics.blit(atlas, x, y + height - 13, 0, 48, 176, 13)
+        graphics.blitGui(atlas, x, y, 0, 0, 176, 12)
+        graphics.blit(RenderPipelines.GUI_TEXTURED, atlas, x, y + 12, 0f, 12f, 176, height - 25, 176, 12, 256, 256)
+        graphics.blitGui(atlas, x, y + height - 13, 0, 48, 176, 13)
     }
 }
 

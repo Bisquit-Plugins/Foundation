@@ -20,7 +20,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.item.ArmorItem
+import net.minecraft.util.Prediction
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.alchemy.PotionContents
@@ -94,9 +94,9 @@ enum class SuitModule(val key: String, private val ingredient: String, private v
             else -> false
         }
         if (this == EPP || this == ION_ENGINE || this == SUBLIGHT_ENGINE) return false
-        val armor = suit.item as? ArmorItem ?: return false
+        val equipped = suit.get(DataComponents.EQUIPPABLE)?.slot() ?: return false
         if (path.namespace != Foundation.ID || !path.path.startsWith("space_suit_")) return false
-        return (if ("light" in path.path) light else heavy) && (slot == null || slot == armor.equipmentSlot)
+        return (if ("light" in path.path) light else heavy) && (slot == null || slot == equipped)
     }
 
     companion object {
@@ -104,7 +104,7 @@ enum class SuitModule(val key: String, private val ingredient: String, private v
 
         /** The modules an item accepts, by key; availability depends on the item alone. */
         fun forSuit(stack: ItemStack): List<SuitModule> = bySuit.computeIfAbsent(stack.item) { entries.filter { it.available(stack) }.sortedBy { it.key } }
-        fun sockets(stack: ItemStack) = if (stack.item !is ArmorItem ||
+        fun sockets(stack: ItemStack) = if (!stack.has(DataComponents.EQUIPPABLE) ||
             BuiltInRegistries.ITEM.getKey(stack.item).path.startsWith("space_suit_light_")) 1 else 2
     }
 }
@@ -124,9 +124,9 @@ class ModificationTableBlockEntity(pos: BlockPos, state: BlockState) : MachineBl
                 it.key in installed && (it in module.forbidden || module in it.forbidden)
             }) return false
             if (!player.isCreative) {
-                if (player.inventory.items.filter(module::accepts).sumOf { it.count } < materials.count) return false
+                if (player.inventory.nonEquipmentItems.filter(module::accepts).sumOf { it.count } < materials.count) return false
                 var remaining = materials.count
-                for (stack in player.inventory.items) {
+                for (stack in player.inventory.nonEquipmentItems) {
                     if (!module.accepts(stack)) continue
                     val consumed = minOf(remaining, stack.count)
                     stack.shrink(consumed)
@@ -135,7 +135,7 @@ class ModificationTableBlockEntity(pos: BlockPos, state: BlockState) : MachineBl
                 }
             }
         } else if (!player.isCreative) {
-            if (!player.inventory.add(materials)) player.drop(materials, false)
+            if (!player.inventory.add(materials)) player.drop(materials, false, Prediction.SERVER_ONLY)
         }
         inventory[0] = suit.copy().apply {
             set(GsModification.MODULES.get(), if (removing) installed - module.key else installed + module.key)

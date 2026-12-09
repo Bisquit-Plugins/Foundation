@@ -17,7 +17,7 @@ object BeamFeature : Feature {
         BeamMachines.register(modBus)
         modBus.addListener { event: RegisterCapabilitiesEvent ->
             BeamMachines.registerCapabilities(event)
-            event.registerBlock(Capabilities.EnergyStorage.BLOCK, { level, pos, _, entity, side ->
+            event.registerBlock(Capabilities.Energy.BLOCK, { level, pos, _, entity, side ->
                 val main = (entity as? PowerPartBlockEntity)?.main
                 val pad = main?.takeIf { level.hasChunkAt(it) }?.let { level.getBlockEntity(it) as? Telepad }
                 if (pad != null && pos == main.above(2) && side == Direction.UP) pad.energy.input else null

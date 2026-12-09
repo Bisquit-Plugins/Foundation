@@ -8,11 +8,11 @@ import net.neoforged.neoforge.common.world.chunk.TicketController
 import java.util.UUID
 import java.util.WeakHashMap
 
-/** NeoForge saves these entity tickets in chunks.dat and reinstates them before entities load. */
+/** NeoForge saves these entity tickets with the level's chunk tickets and reinstates them before entities load. */
 object MinerTickets {
     private val loaded = WeakHashMap<ServerLevel, MutableMap<UUID, Set<Long>>>()
     val controller = TicketController(Foundation.id("astro_miner")) { level, helper ->
-        loaded[level] = helper.entityTickets.mapValues { (_, tickets) -> tickets.ticking().toSet() }.toMutableMap()
+        loaded[level] = helper.entityTickets.mapValues { (_, tickets) -> tickets.normal().toSet() }.toMutableMap()
     }
 
     fun chunks(level: ServerLevel, id: UUID) = loaded[level]?.get(id).orEmpty()
@@ -22,9 +22,8 @@ object MinerTickets {
     fun update(miner: AstroMiner, active: Boolean) {
         val level = miner.level() as? ServerLevel ?: return
         val desired = if (active) {
-            val current = miner.chunkPosition()
-            val next = ChunkPos(BlockPos.containing(miner.x + miner.facingAI.stepX * 16, miner.y, miner.z + miner.facingAI.stepZ * 16))
-            setOf(current.toLong(), next.toLong())
+            val next = ChunkPos.containing(BlockPos.containing(miner.x + miner.facingAI.stepX * 16, miner.y, miner.z + miner.facingAI.stepZ * 16))
+            setOf(miner.chunkPosition().pack(), next.pack())
         } else emptySet()
         val previous = chunks(level, miner.uuid)
         if (desired == previous) return
@@ -37,8 +36,8 @@ object MinerTickets {
     }
 
     private fun force(level: ServerLevel, id: UUID, packed: Long, add: Boolean) {
-        val chunk = ChunkPos(packed)
-        controller.forceChunk(level, id, chunk.x, chunk.z, add, true)
+        val chunk = ChunkPos.unpack(packed)
+        controller.forceChunk(level, id, chunk.x, chunk.z, add, false)
         val owners = loaded.getOrPut(level, ::mutableMapOf)
         val chunks = owners[id].orEmpty()
         val updated = if (add) chunks + packed else chunks - packed

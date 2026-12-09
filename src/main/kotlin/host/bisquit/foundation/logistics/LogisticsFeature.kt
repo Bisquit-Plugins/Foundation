@@ -17,7 +17,7 @@ object LogisticsFeature : Feature {
         helper.blockTickets.forEach { (pos, savedTickets) ->
             val controller = level.getBlockEntity(pos) as? LaunchController
             if (controller == null) helper.removeAllTickets(pos)
-            else controller.restoreTickets(savedTickets.ticking())
+            else controller.restoreTickets(savedTickets.naturalSpawning())
         }
     }
 

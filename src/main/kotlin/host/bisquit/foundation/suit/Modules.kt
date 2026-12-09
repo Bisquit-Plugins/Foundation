@@ -7,6 +7,7 @@ import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.player.PlayerFeature
 import host.bisquit.foundation.survival.Protection
 import net.minecraft.core.Direction
+import net.minecraft.core.component.DataComponents
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.ai.attributes.AttributeInstance
@@ -28,8 +29,8 @@ internal object Autofeeding : ModuleEffect {
     override fun tick(context: ModuleTick, active: Boolean) {
         val player = context.player
         if (!active || !player.foodData.needsFood()) return
-        val food = player.inventory.items.firstOrNull { it.getFoodProperties(player) != null } ?: return
-        player.foodData.eat(requireNotNull(food.getFoodProperties(player)))
+        val food = player.inventory.nonEquipmentItems.firstOrNull { it.has(DataComponents.FOOD) } ?: return
+        player.foodData.eat(food.get(DataComponents.FOOD) ?: return)
         food.shrink(1)
     }
 }
@@ -60,7 +61,7 @@ internal object Speed : ModuleEffect {
         val player = context.player
         if (active && context.input.forward && player.onGround() && !player.isInWater) {
             player.moveRelative(0.12f, Vec3(0.0, 0.0, 1.0))
-            player.hurtMarked = true
+            player.syncVelocity = true
         }
     }
 }
@@ -75,10 +76,10 @@ internal object Jump : ModuleEffect {
         }
         if (player.onGround()) state.jumpCharge = 1f
         if (player.deltaMovement.y >= 0 && state.jumpCharge > 0f && !player.isInWater && consume(context.stack, 5)) {
-            player.fallDistance = 0.3f
+            player.fallDistance = 0.3
             player.deltaMovement = player.deltaMovement.add(0.0, (state.jumpCharge * 0.25f).toDouble(), 0.0)
             state.jumpCharge *= 0.75f
-            player.hurtMarked = true
+            player.syncVelocity = true
         }
     }
 }
@@ -135,8 +136,8 @@ internal fun tickFlight(player: Player, stack: ItemStack, thrust: Boolean): Bool
     if (power <= 0) return false
     if (!player.onGround() && !consume(stack, 1)) return false
     player.deltaMovement = player.deltaMovement.with(Direction.Axis.Y, minOf(player.deltaMovement.y + power * 0.15f, 0.6000000238418579))
-    player.fallDistance = 0f
-    player.hurtMarked = true
+    player.fallDistance = 0.0
+    player.syncVelocity = true
     return true
 }
 

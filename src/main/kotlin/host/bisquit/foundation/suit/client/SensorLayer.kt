@@ -2,47 +2,43 @@ package host.bisquit.foundation.suit.client
 
 import com.mojang.blaze3d.vertex.PoseStack
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.energy.gj
-import host.bisquit.foundation.gsmachine.SuitModule
-import host.bisquit.foundation.suit.enabled
-import host.bisquit.foundation.suit.energy
-import host.bisquit.foundation.suit.modules
-import net.minecraft.client.Minecraft
 import net.minecraft.client.model.EntityModel
-import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.LivingEntityRenderer
 import net.minecraft.client.renderer.entity.RenderLayerParent
 import net.minecraft.client.renderer.entity.layers.RenderLayer
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState
+import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.OverlayTexture
+import net.minecraft.util.LightCoordsUtil
 import net.minecraft.world.entity.Entity
-import net.minecraft.world.entity.EquipmentSlot
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.player.Player
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 
-/** Sensor glasses illuminate visible mobs using their original full-bright overlay texture. */
-private class SensorLayer<T : LivingEntity, M : EntityModel<T>>(parent: RenderLayerParent<T, M>) : RenderLayer<T, M>(parent) {
-    override fun render(pose: PoseStack, buffers: MultiBufferSource, light: Int, entity: T,
-        limbSwing: Float, limbAmount: Float, partialTick: Float, age: Float, yaw: Float, pitch: Float) {
-        if (!SuitClient.sensorActive || entity is Player || entity.isInvisible) return
+private val SENSOR_TYPE = RenderTypes.entityTranslucent(Foundation.id("textures/block/sensor_mobs.png"))
+
+/** A working suit sensor module illuminates visible mobs using their original full-bright overlay texture. */
+private class SensorLayer<S : LivingEntityRenderState, M : EntityModel<in S>>(parent: RenderLayerParent<S, M>) : RenderLayer<S, M>(parent) {
+    override fun submit(pose: PoseStack, collector: SubmitNodeCollector, light: Int, state: S, yRot: Float, xRot: Float) {
+        if (!SuitClient.sensorActive || state.entityType == EntityTypes.PLAYER || state.isInvisible) return
         pose.pushPose()
         pose.translate(0f, 0.045f, 0f)
         pose.scale(1.07f, 1.035f, 1.07f)
-        parentModel.renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(Foundation.id("textures/block/sensor_mobs.png"))), 15728880,
-            OverlayTexture.NO_OVERLAY, -1)
+        collector.order(1).submitModel(parentModel, state, pose, SENSOR_TYPE, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1,
+            null, state.outlineColor)
         pose.popPose()
     }
 }
 
 internal fun sensorLayers(event: EntityRenderersEvent.AddLayers) {
     for (type in event.entityTypes) {
-        val renderer = event.getRenderer<Entity, EntityRenderer<Entity>>(type)
-        if (renderer is LivingEntityRenderer<*, *>) addSensorLayer(renderer)
+        val renderer = event.getRenderer<Entity, EntityRenderer<Entity, *>>(type)
+        if (renderer is LivingEntityRenderer<*, *, *>) addSensorLayer(renderer)
     }
 }
 
-private fun <T : LivingEntity, M : EntityModel<T>> addSensorLayer(renderer: LivingEntityRenderer<T, M>) {
+private fun <T : LivingEntity, S : LivingEntityRenderState, M : EntityModel<in S>> addSensorLayer(renderer: LivingEntityRenderer<T, S, M>) {
     renderer.addLayer(SensorLayer(renderer))
 }

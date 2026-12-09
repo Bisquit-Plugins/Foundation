@@ -9,7 +9,8 @@ import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.RandomSource
 import net.minecraft.util.StringRepresentable
-import net.minecraft.world.entity.player.Player
+import net.minecraft.world.attribute.EnvironmentAttributes
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.BlockPlaceContext
@@ -34,7 +35,8 @@ enum class GratingLiquid : StringRepresentable {
         else -> requireNotNull(entry).source.get()
     }
     val light get() = if (this == LAVA) 15 else entry?.blockLight ?: 0
-    fun dropOff(level: Level) = if (this == LAVA && !level.dimensionType().ultraWarm()) 2 else entry?.dropOff ?: 1
+    fun dropOff(level: Level) =
+        if (this == LAVA && !level.environmentAttributes().getDimensionValue(EnvironmentAttributes.FAST_LAVA)) 2 else entry?.dropOff ?: 1
 
     companion object {
         fun of(fluid: Fluid) = entries.firstOrNull { it != EMPTY && it.fluid.isSame(fluid) } ?: EMPTY
@@ -42,15 +44,15 @@ enum class GratingLiquid : StringRepresentable {
 }
 
 /** A porous floor whose contained fluid retains its flowing level. */
-class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pushReaction(PushReaction.BLOCK).lightLevel { it.getValue(LIQUID).light }),
+class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pushReaction(PushReaction.IMMOVEABLE).lightLevel { it.getValue(LIQUID).light }),
     LiquidBlockContainer, BucketPickup {
     init { registerDefaultState(stateDefinition.any().setValue(LIQUID, GratingLiquid.EMPTY).setValue(LEVEL, 0)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(LIQUID, LEVEL) }
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = SHAPE
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = SHAPE
-    override fun getOcclusionShape(state: BlockState, level: BlockGetter, pos: BlockPos) = Shapes.empty()
+    override fun getOcclusionShape(state: BlockState) = Shapes.empty()
     override fun getBlockSupportShape(state: BlockState, level: BlockGetter, pos: BlockPos) = Shapes.empty()
-    override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
+    override fun getLightDampening(state: BlockState) = 0
 
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState {
         if (!AdminConfig.allowLiquidGratings.get()) return defaultBlockState()
@@ -70,7 +72,7 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
         return if (depth == 0) liquid.fluid.getSource(false) else liquid.fluid.getFlowing(if (depth >= 8) 8 else 8 - depth, depth >= 8)
     }
 
-    override fun canPlaceLiquid(player: Player?, level: BlockGetter, pos: BlockPos, state: BlockState, fluid: Fluid) =
+    override fun canPlaceLiquid(user: LivingEntity?, level: BlockGetter, pos: BlockPos, state: BlockState, fluid: Fluid) =
         AdminConfig.allowLiquidGratings.get() && GratingLiquid.of(fluid) != GratingLiquid.EMPTY && (state.getValue(LIQUID) == GratingLiquid.EMPTY ||
             !state.fluidState.isSource && state.fluidState.type.isSame(fluid))
 
@@ -83,7 +85,7 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
         return true
     }
 
-    override fun pickupBlock(player: Player?, level: LevelAccessor, pos: BlockPos, state: BlockState): ItemStack {
+    override fun pickupBlock(user: LivingEntity?, level: LevelAccessor, pos: BlockPos, state: BlockState): ItemStack {
         if (state.getValue(LIQUID) == GratingLiquid.EMPTY || !state.fluidState.isSource) return ItemStack.EMPTY
         val bucket = state.getValue(LIQUID).fluid.bucket
         if (bucket == Items.AIR) return ItemStack.EMPTY
@@ -93,13 +95,15 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
     @Suppress("OVERRIDE_DEPRECATION")
     override fun getPickupSound(): Optional<SoundEvent> = Optional.of(SoundEvents.BUCKET_FILL)
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) { schedule(state, level, pos) }
-    override fun updateShape(state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos, neighborPos: BlockPos): BlockState {
-        schedule(state, level, pos)
+    override fun updateShape(state: BlockState, level: LevelReader, ticks: ScheduledTickAccess, pos: BlockPos, side: Direction, neighborPos: BlockPos,
+        neighbor: BlockState, random: RandomSource): BlockState {
+        schedule(state, level, ticks, pos)
         return state
     }
-    private fun schedule(state: BlockState, level: LevelAccessor, pos: BlockPos) {
+    private fun schedule(state: BlockState, level: Level, pos: BlockPos) = schedule(state, level, level, pos)
+    private fun schedule(state: BlockState, level: LevelReader, ticks: ScheduledTickAccess, pos: BlockPos) {
         val liquid = state.getValue(LIQUID)
-        level.scheduleTick(pos, this, if (liquid == GratingLiquid.EMPTY) 1 else liquid.fluid.getTickDelay(level))
+        ticks.scheduleTick(pos, this, if (liquid == GratingLiquid.EMPTY) 1 else liquid.fluid.getTickDelay(level))
     }
 
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
@@ -124,7 +128,7 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
             val neighbors = Direction.Plane.HORIZONTAL.map { level.getFluidState(pos.relative(it)) }.filter { it.type.isSame(fluid) }
             val amount = (neighbors.maxOfOrNull { it.amount } ?: 0) - drop
             val source = fluid == Fluids.WATER && neighbors.count { it.isSource } >= 2 && (level.getBlockState(pos.below())
-                .blocksMotion() || level.getFluidState(pos.below()).isSource)
+                .isSolid || level.getFluidState(pos.below()).isSource)
             current = when {
                 source -> contained(state, fluid.getSource(false))
                 above.type.isSame(fluid) -> contained(state, fluid.getFlowing(8, true))
@@ -135,7 +139,7 @@ class GratingBlock(properties: Properties) : Block(properties.dynamicShape().pus
             if (current.getValue(LIQUID) == GratingLiquid.EMPTY) return
         }
         if (current.fluidState.isSource) {
-            fluid.tick(level, pos, current.fluidState)
+            fluid.tick(level, pos, current, current.fluidState)
             return
         }
         var changed = current != state

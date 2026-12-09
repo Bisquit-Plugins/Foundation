@@ -8,7 +8,6 @@ import net.minecraft.core.particles.SimpleParticleType
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.codec.ByteBufCodecs
-import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.neoforged.bus.api.IEventBus
@@ -23,19 +22,17 @@ import net.neoforged.neoforge.registries.DeferredRegister
 import com.mojang.serialization.Codec
 
 object RocketFeature : Feature {
-    private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, Foundation.ID)
+    private val entities = DeferredRegister.createEntities(Foundation.ID)
     private val blockEntities = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Foundation.ID)
     private val menus = DeferredRegister.create(Registries.MENU, Foundation.ID)
     private val components = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Foundation.ID)
     private val particles = DeferredRegister.create(Registries.PARTICLE_TYPE, Foundation.ID)
 
-    val rocket = entities.register("rocket") { ->
-        EntityType.Builder.of(::RocketEntity, MobCategory.MISC).sized(1.2f, 3.5f).fireImmune()
-            .clientTrackingRange(16).updateInterval(1).build("foundation:rocket")
+    val rocket = entities.registerEntityType("rocket", ::RocketEntity, MobCategory.MISC) {
+        it.sized(1.2f, 3.5f).fireImmune().clientTrackingRange(16).updateInterval(1)
     }
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val landingPad = blockEntities.register("landing_pad") { ->
-        BlockEntityType.Builder.of(::LandingPadBlockEntity, *PadKind.entries.map { it.full }.toTypedArray()).build(null)
+        BlockEntityType(::LandingPadBlockEntity, *PadKind.entries.map { it.full }.toTypedArray())
     }
     val menu = menus.register("rocket") { ->
         IMenuTypeExtension.create { id, inventory, buffer ->
@@ -75,9 +72,9 @@ object RocketFeature : Feature {
 
     /** The full pad and its parts hand the docked rocket's fuel tank to whatever fills them. */
     private fun registerCapabilities(event: RegisterCapabilitiesEvent) {
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, landingPad.get()) { pad, _ -> pad.fuel }
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, landingPad.get()) { pad, _ -> pad.fuel }
         val parts = listOf("multiblock_part", "advanced_landing_pad_part").map { BuiltInRegistries.BLOCK.getValue(Foundation.id(it)) }
-        event.registerBlock(Capabilities.FluidHandler.BLOCK, { level, pos, state, _, _ ->
+        event.registerBlock(Capabilities.Fluid.BLOCK, { level, pos, state, _, _ ->
             PadKind.entries.firstOrNull { it.isPart(state) }?.centerOf(level, pos)?.let { (level.getBlockEntity(it) as? LandingPadBlockEntity)?.fuel }
         }, *parts.toTypedArray())
     }

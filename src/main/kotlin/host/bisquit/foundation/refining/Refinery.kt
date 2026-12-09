@@ -6,17 +6,18 @@ import host.bisquit.foundation.machine.Face
 import host.bisquit.foundation.machine.MachineFluidPort
 import host.bisquit.foundation.machine.MachineTank
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.transaction.TransactionContext
 
 class Refinery(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.REFINERY.get(), pos, state, if (AdminConfig.hardMode.get()) 90 else 60) {
     override val energyInput = Face.TOP
+    /** Both oil aliases arrive as one oil, so they share the tank. */
     override val fluidTank: MachineTank = object : MachineTank(24000, ::isOil, ::setChanged) {
-        override fun fill(resource: FluidStack, action: FluidAction) =
-            super.fill(if (isOil(resource)) FluidStack(SpaceFluids.OIL.source, resource.amount, resource.componentsPatch) else resource, action)
+        override fun insert(index: Int, resource: FluidResource, amount: Int, transaction: TransactionContext) = super.insert(index,
+            if (resource.test(::isOil)) FluidResource.of(SpaceFluids.OIL.source, resource.componentsPatch) else resource, amount, transaction)
     }
     val oilTank get() = fluidTank
     val fuelTank = tank(24000, ::isFuel)
@@ -27,8 +28,8 @@ class Refinery(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines
     override val inventory = slots(processingBatterySlot(full = true), fluidContainer(::isOil), fluidContainer(::isFuel, output = true))
     override val menuType = RefiningMachines.REFINERY_MENU
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
         if (isOil(oilTank.fluid)) oilTank.fluid = FluidStack(SpaceFluids.OIL.source, oilTank.fluidAmount, oilTank.fluid.componentsPatch)
         if (isFuel(fuelTank.fluid)) fuelTank.fluid = FluidStack(SpaceFluids.FUEL.source, fuelTank.fluidAmount, fuelTank.fluid.componentsPatch)
     }
@@ -39,8 +40,8 @@ class Refinery(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines
         emptyContainer(1, oilTank)
         fillContainer(2, fuelTank)
         process(cycleTicks(energy.poweredByTier)) {
-            oilTank.drain(OIL_INPUT, FluidAction.EXECUTE)
-            fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, FUEL_OUTPUT), FluidAction.EXECUTE)
+            oilTank.drain(OIL_INPUT)
+            fuelTank.fill(FluidStack(SpaceFluids.FUEL.source, FUEL_OUTPUT))
         }
     }
 

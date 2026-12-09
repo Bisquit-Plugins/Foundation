@@ -7,12 +7,15 @@ import host.bisquit.foundation.machine.MachineBlockEntity
 import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.batterySlot
 import host.bisquit.foundation.machine.gui
+import host.bisquit.foundation.machine.simulate
+import host.bisquit.foundation.machine.transact
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
-import net.neoforged.neoforge.items.ItemHandlerHelper
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil
+import net.neoforged.neoforge.transfer.item.ItemResource
 
 /** Moves one cargo item every 15 ticks, or 9 on tier 2 power. Slot zero is the battery. */
 class CargoMachine(pos: BlockPos, state: BlockState, val unloading: Boolean) :
@@ -62,12 +65,10 @@ class CargoMachine(pos: BlockPos, state: BlockState, val unloading: Boolean) :
 
     private fun load(target: CargoVehicle): CargoState {
         val slot = (1..14).firstOrNull { !inventory[it].isEmpty } ?: return if (target.cargoFull) CargoState.TARGET_FULL else CargoState.NO_ITEMS
-        val offer = inventory[slot].copyWithCount(1)
+        val offer = ItemResource.of(inventory[slot])
         val handler = target.handler
-        if (!ItemHandlerHelper.insertItemStacked(handler, offer, true).isEmpty) return CargoState.TARGET_FULL
-        if (transferNow) {
-            ItemHandlerHelper.insertItemStacked(handler, inventory.extractItem(slot, 1, false), false)
-        }
+        if (simulate { ResourceHandlerUtil.insertStacking(handler, offer, 1, it) } < 1) return CargoState.TARGET_FULL
+        if (transferNow) transact { tx -> inventory.extract(slot, offer, ResourceHandlerUtil.insertStacking(handler, offer, 1, tx), tx) }
         return if (target.cargoFull) CargoState.TARGET_FULL else CargoState.ACTIVE
     }
 

@@ -52,7 +52,7 @@ object SuitFeature : Feature {
         modBus.addListener(ScanResult::register)
         modBus.addListener { event: RegisterCapabilitiesEvent ->
             BuiltInRegistries.ITEM.forEach { item ->
-                if (item is PoweredGear) event.registerItem(Capabilities.EnergyStorage.ITEM, { stack, _ -> GearEnergy(stack, item) }, item)
+                if (item is PoweredGear) event.registerItem(Capabilities.Energy.ITEM, { stack, access -> GearEnergy(access, item.capacity(stack)) }, item)
             }
         }
         NeoForge.EVENT_BUS.addListener { event: PlayerTickEvent.Post ->
@@ -132,7 +132,7 @@ object SuitFeature : Feature {
 
     private fun protectionDamage(event: LivingDamageEvent.Pre) {
         val player = event.entity as? Player ?: return
-        val protected = player.armorSlots.count { it.item is SpaceSuitItem && energy(it) > gj(5) && SuitModule.PROTECTION in modules(it) }
+        val protected = suitSlots.map(player::getItemBySlot).count { it.item is SpaceSuitItem && energy(it) > gj(5) && SuitModule.PROTECTION in modules(it) }
         event.newDamage *= 1f - protected * 0.1f
     }
 

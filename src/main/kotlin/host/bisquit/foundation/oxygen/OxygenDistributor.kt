@@ -40,7 +40,7 @@ object OxygenBubbles {
     }
 
     fun contains(level: Level, pos: Vec3) = !level.isClientSide &&
-        levels[level]?.chunks?.get(ChunkPos.asLong(Mth.floor(pos.x) shr 4, Mth.floor(pos.z) shr 4))?.any {
+        levels[level]?.chunks?.get(ChunkPos.pack(Mth.floor(pos.x) shr 4, Mth.floor(pos.z) shr 4))?.any {
             !it.isRemoved && it.radius > 0 && it.blockPos.distToCenterSqr(pos) < it.radius * it.radius
         } == true
 
@@ -50,7 +50,7 @@ object OxygenBubbles {
         val reach = OxygenDistributor.MAX_RADIUS.toInt() + 1
         val pos = distributor.blockPos
         return ((pos.x - reach shr 4)..(pos.x + reach shr 4)).flatMap { x ->
-            ((pos.z - reach shr 4)..(pos.z + reach shr 4)).map { z -> ChunkPos.asLong(x, z) }
+            ((pos.z - reach shr 4)..(pos.z + reach shr 4)).map { z -> ChunkPos.pack(x, z) }
         }
     }
 }

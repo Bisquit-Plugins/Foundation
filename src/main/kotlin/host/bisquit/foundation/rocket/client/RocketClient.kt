@@ -3,6 +3,7 @@ package host.bisquit.foundation.rocket.client
 import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
+import host.bisquit.foundation.player.client.FoundationKeys
 import host.bisquit.foundation.rocket.IgniteRocketPayload
 import host.bisquit.foundation.rocket.OpenRocketInventoryPayload
 import host.bisquit.foundation.rocket.RocketEntity
@@ -20,17 +21,16 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.network.PacketDistributor
-import org.lwjgl.glfw.GLFW
 
 /**
  * Rocket controls as in 1.12: jump launches, strafe keys turn, forward and back pitch once in flight, and the
  * rocket inventory key (F) opens cargo and fuel. Riding switches to a far third-person camera.
  */
 internal object RocketClient {
-    private val inventoryKey = KeyMapping("key.foundation.rocket_inventory", RidingContext(RocketEntity::class.java), InputConstants.Type.KEYSYM,
-        GLFW.GLFW_KEY_F, "key.categories.foundation")
+    private val inventoryKey = KeyMapping("key.foundation.rocket_inventory", RidingContext(RocketEntity::class.java), InputConstants.Type.KEYBOARD,
+        InputConstants.KEY_F, FoundationKeys.CATEGORY)
     private val sounds = HashMap<RocketEntity, RocketSound>()
     private var riding: RocketEntity? = null
     private var cameraBefore = CameraType.FIRST_PERSON
@@ -76,10 +76,10 @@ internal object RocketClient {
             riding = rocket
         }
         val jumping = client.options.keyJump.isDown
-        if (rocket != null && jumping && !jumpWasDown) PacketDistributor.sendToServer(IgniteRocketPayload)
+        if (rocket != null && jumping && !jumpWasDown) ClientPacketDistributor.sendToServer(IgniteRocketPayload)
         jumpWasDown = jumping
-        while (inventoryKey.consumeClick()) if (rocket != null) PacketDistributor.sendToServer(OpenRocketInventoryPayload)
-        if (rocket == null || client.screen != null) return
+        while (inventoryKey.consumeClick()) if (rocket != null) ClientPacketDistributor.sendToServer(OpenRocketInventoryPayload)
+        if (rocket == null || client.gui.screen() != null) return
 
         val options = client.options
         var yaw = 0f
@@ -90,7 +90,7 @@ internal object RocketClient {
         if (rocket.launched && options.keyDown.isDown) pitch += 0.7f
         if (yaw != 0f || pitch != 0f) {
             rocket.steer(rocket.yRot + yaw, rocket.xRot + pitch)
-            PacketDistributor.sendToServer(SteerRocketPayload(rocket.yRot, rocket.xRot))
+            ClientPacketDistributor.sendToServer(SteerRocketPayload(rocket.yRot, rocket.xRot))
         }
     }
 
@@ -98,7 +98,7 @@ internal object RocketClient {
         val client = Minecraft.getInstance()
         val options = client.options
         fun line(keys: String, action: String) =
-            client.player?.displayClientMessage(Component.literal("$keys  - ").append(Component.translatable(action)), false)
+            client.player?.sendSystemMessage(Component.literal("$keys  - ").append(Component.translatable(action)))
         line(options.keyJump.translatedKeyMessage.string, "gui.foundation.rocket.launch")
         line("${options.keyLeft.translatedKeyMessage.string} / ${options.keyRight.translatedKeyMessage.string}", "gui.foundation.rocket.turn")
         line("${options.keyUp.translatedKeyMessage.string} / ${options.keyDown.translatedKeyMessage.string}", "gui.foundation.rocket.up_down")

@@ -11,6 +11,7 @@ import net.minecraft.util.valueproviders.UniformInt
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.InsideBlockEffectApplier
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -20,7 +21,7 @@ import net.minecraft.world.item.enchantment.Enchantment
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.LevelAccessor
+import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
@@ -57,7 +58,7 @@ class MarsStoneBlock(properties: Properties) : Block(properties) {
         }
 }
 
-class CavernousVineBlock : Block(Properties.of().mapColor(MapColor.PLANT).strength(0.1f).sound(SoundType.GRASS).noCollission().noOcclusion().randomTicks()
+class CavernousVineBlock : Block(Properties.of().mapColor(MapColor.PLANT).strength(0.1f).sound(SoundType.GRASS).noCollision().noOcclusion().randomTicks()
     .lightLevel { 15 }) {
     init {
         registerDefaultState(stateDefinition.any().setValue(SEGMENT, 0))
@@ -75,8 +76,8 @@ class CavernousVineBlock : Block(Properties.of().mapColor(MapColor.PLANT).streng
         return above.`is`(this) || above.isSolid
     }
 
-    override fun updateShape(state: BlockState, direction: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos,
-        neighborPos: BlockPos): BlockState =
+    override fun updateShape(state: BlockState, level: LevelReader, ticks: ScheduledTickAccess, pos: BlockPos, direction: Direction,
+        neighborPos: BlockPos, neighbor: BlockState, random: RandomSource): BlockState =
         if (direction == Direction.UP && !canSurvive(state, level, pos)) Blocks.AIR.defaultBlockState() else state
 
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
@@ -100,7 +101,7 @@ class CavernousVineBlock : Block(Properties.of().mapColor(MapColor.PLANT).streng
         return (19 - length * 4).coerceAtLeast(0)
     }
 
-    override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity) {
+    override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity, effects: InsideBlockEffectApplier, isPrecise: Boolean) {
         if (entity !is LivingEntity || entity is Player && entity.abilities.flying) return
         entity.deltaMovement = entity.deltaMovement.multiply(1.0, 0.0, 1.0).add(0.0, 0.06, 0.0)
         entity.yRot += 0.4f

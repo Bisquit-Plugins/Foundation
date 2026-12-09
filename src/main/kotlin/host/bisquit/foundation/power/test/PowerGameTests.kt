@@ -1,8 +1,9 @@
 package host.bisquit.foundation.power.test
 
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.core.test.CoreGameTests
+import host.bisquit.foundation.energy.energyHandler
 import host.bisquit.foundation.energy.gj
+import host.bisquit.foundation.machine.simulate
 import host.bisquit.foundation.power.PowerBlock
 import host.bisquit.foundation.power.PowerBlockEntity
 import host.bisquit.foundation.power.PowerFormula
@@ -18,7 +19,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
-import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.transfer.item.ItemResource
 
 object PowerGameTests {
     @GameTest
@@ -100,8 +101,8 @@ object PowerGameTests {
         helper.setBlock(invalid.below(), Blocks.STONE)
         helper.setBlock(valid, block(PowerKind.GEOTHERMAL.id))
         helper.setBlock(invalid, block(PowerKind.GEOTHERMAL.id))
-        val generator = helper.getBlockEntity<PowerBlockEntity>(valid)
-        val cold = helper.getBlockEntity<PowerBlockEntity>(invalid)
+        val generator = helper.getBlockEntity(valid, PowerBlockEntity::class.java)
+        val cold = helper.getBlockEntity(invalid, PowerBlockEntity::class.java)
         helper.succeedWhen {
             helper.assertTrue(generator.validSpout && generator.generateWatts > 0 && (generator.energy?.stored ?: 0) > 0,
                 "a Venus spout over acid must power geothermal")
@@ -113,12 +114,12 @@ object PowerGameTests {
     @GameTest
     @JvmStatic
     fun threeLitArrayModulesTripleTheOutput(helper: GameTestHelper) {
-        helper.setDayTime(6000)
-        helper.level.setWeatherParameters(6000, 0, false, false)
+        setTime(helper, 6000)
+        helper.level.server.setWeatherParameters(6000, 0, false, false)
         val pos = BlockPos(8, 1, 8)
         helper.setBlock(pos, block(PowerKind.ARRAY_CONTROLLER.id))
         for (distance in 1..3) helper.setBlock(pos.west(distance), block(PowerKind.ARRAY_MODULE.id))
-        val controller = helper.getBlockEntity<PowerBlockEntity>(pos)
+        val controller = helper.getBlockEntity(pos, PowerBlockEntity::class.java)
         helper.succeedWhen {
             helper.assertTrue(controller.connected == 3 && controller.solarStrength == 3, "all three connected modules must see the sun")
             helper.assertTrue(controller.generateWatts == 3 * PowerFormula.array(1, 1f, true, false), "three lit modules must report three times one module")
@@ -128,12 +129,12 @@ object PowerGameTests {
     @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun arrayControllerFollowsPlacedAndRemovedModules(helper: GameTestHelper) {
-        helper.setDayTime(6000)
-        helper.level.setWeatherParameters(6000, 0, false, false)
+        setTime(helper, 6000)
+        helper.level.server.setWeatherParameters(6000, 0, false, false)
         val pos = BlockPos(8, 1, 8)
         helper.setBlock(pos, block(PowerKind.ARRAY_CONTROLLER.id))
         for (distance in 1..2) helper.setBlock(pos.west(distance), block(PowerKind.ARRAY_MODULE.id))
-        val controller = helper.getBlockEntity<PowerBlockEntity>(pos)
+        val controller = helper.getBlockEntity(pos, PowerBlockEntity::class.java)
         helper.startSequence()
             .thenWaitUntil { helper.assertTrue(controller.connected == 2, "two modules must be connected") }
             .thenExecute { helper.setBlock(pos.west(3), block(PowerKind.ARRAY_MODULE.id)) }
@@ -146,12 +147,12 @@ object PowerGameTests {
     @GameTest
     @JvmStatic
     fun panelControllerCollectsSinglesAndModernSingles(helper: GameTestHelper) {
-        helper.setDayTime(6000)
+        setTime(helper, 6000)
         val pos = BlockPos(7, 1, 8)
         helper.setBlock(pos, block(PowerKind.PANEL_CONTROLLER.id))
         helper.setBlock(pos.north(), block(PowerKind.SINGLE_SOLAR.id))
         helper.setBlock(pos.north(2), block(PowerKind.MODERN_SINGLE_SOLAR.id))
-        val controller = helper.getBlockEntity<PowerBlockEntity>(pos)
+        val controller = helper.getBlockEntity(pos, PowerBlockEntity::class.java)
         helper.succeedWhen {
             helper.assertTrue(controller.connected == 2 && controller.solarStrength == 1, "the controller must count both collector tiers")
             helper.assertTrue(controller.generateWatts == PowerFormula.controller(2, 1, 1f, true, false), "collector tiers must feed the controller formula")
@@ -161,12 +162,12 @@ object PowerGameTests {
     @GameTest(batch = "night")
     @JvmStatic
     fun panelControllerMenuShowsPanelsAtNight(helper: GameTestHelper) {
-        helper.setDayTime(18000)
+        setTime(helper, 18000)
         val pos = BlockPos(7, 1, 8)
         helper.setBlock(pos, block(PowerKind.PANEL_CONTROLLER.id))
         for (distance in 1..3) helper.setBlock(pos.north(distance), block(PowerKind.SINGLE_SOLAR.id))
         helper.setBlock(pos.east(2), block(PowerKind.SINGLE_SOLAR.id))
-        val controller = helper.getBlockEntity<PowerBlockEntity>(pos)
+        val controller = helper.getBlockEntity(pos, PowerBlockEntity::class.java)
         val menu = PowerMachines.menus.getValue(PowerKind.PANEL_CONTROLLER).open(0, helper.makeMockPlayer(GameType.SURVIVAL).inventory, controller)
         helper.assertTrue(menu.slots.size == 37, "the panel controller menu needs a battery slot and the player inventory")
         helper.assertTrue(!controller.showArea, "the panel area must be hidden by default")
@@ -186,24 +187,28 @@ object PowerGameTests {
     fun menusChargeBatteriesAndRestrictFanSlots(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
         helper.setBlock(pos, block(PowerKind.WIND.id))
-        val machine = helper.getBlockEntity<PowerBlockEntity>(pos)
+        val machine = helper.getBlockEntity(pos, PowerBlockEntity::class.java)
         val iron = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("iron_fan")))
         val inventory = requireNotNull(machine.inventory)
-        helper.assertTrue(inventory.isItemValid(1, iron) && !inventory.isItemValid(1, ItemStack(Blocks.STONE)), "only fan items belong in the turbine slot")
-        helper.assertTrue(inventory.automation.insertItem(1, iron, true).count == 1 && inventory.automation.extractItem(1, 1, true).isEmpty,
+        helper.assertTrue(inventory.rules[1].mayPlace(iron) && !inventory.rules[1].mayPlace(ItemStack(Blocks.STONE)), "only fan items belong in the turbine slot")
+        helper.assertTrue(simulate { inventory.automation.insert(1, ItemResource.of(iron), 1, it) } == 0 &&
+            simulate { inventory.automation.extract(1, ItemResource.of(iron), 1, it) } == 0,
             "Turbine fans must not be accessible to automation")
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val menu = PowerMachines.menus.getValue(PowerKind.WIND).open(0, player.inventory, machine)
         helper.assertTrue(menu.slots.size == 38, "wind menus need a battery, a fan, and the player inventory")
-        val battery = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("battery")))
-        inventory[0] = battery
+        inventory[0] = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("battery")))
         requireNotNull(machine.energy).stored = gj(200)
         helper.succeedWhen {
-            helper.assertTrue((battery.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored ?: 0) > 0,
+            helper.assertTrue((inventory[0].energyHandler?.amountAsInt ?: 0) > 0,
                 "a generator must charge the battery in its output slot")
             helper.assertTrue(helper.level.canSeeSky(helper.absolutePos(pos.above())), "a turbine's own parts must not block its sky sample")
         }
     }
 
     private fun block(id: String): Block = BuiltInRegistries.BLOCK.getValue(Foundation.id(id))
+
+    /** Sets the test level's own clock, which drives its sun. */
+    private fun setTime(helper: GameTestHelper, ticks: Long) =
+        helper.level.dimensionType().defaultClock().ifPresent { helper.level.clockManager().setTotalTicks(it, ticks) }
 }

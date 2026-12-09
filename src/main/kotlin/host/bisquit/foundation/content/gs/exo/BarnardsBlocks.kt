@@ -2,6 +2,7 @@ package host.bisquit.foundation.content.gs.exo
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.component.DataComponents
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
@@ -9,48 +10,48 @@ import net.minecraft.tags.FluidTags
 import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.InsideBlockEffectApplier
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.component.BlockTransformers
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.LevelReader
+import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.CactusBlock
 import net.minecraft.world.level.block.LeavesBlock
+import net.minecraft.world.level.block.LilyPadBlock
 import net.minecraft.world.level.block.RotatedPillarBlock
 import net.minecraft.world.level.block.SaplingBlock
-import net.minecraft.world.level.block.WaterlilyBlock
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer
 import net.minecraft.world.level.block.grower.TreeGrower
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.phys.BlockHitResult
-import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.shapes.CollisionContext
-import net.neoforged.neoforge.common.ItemAbilities
-import net.neoforged.neoforge.common.util.TriState
+import net.minecraft.util.TriState
 import java.util.function.Supplier
 
 /** The glowing violet log: an axe cuts it into a plain [log] and knocks out some [juice]. */
 class GlowingLogBlock(private val log: Supplier<out Block>, private val juice: ItemLike, properties: Properties) : RotatedPillarBlock(properties) {
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
-        hitResult: BlockHitResult): ItemInteractionResult {
-        if (!stack.canPerformAction(ItemAbilities.AXE_STRIP)) return super.useItemOn(stack, state, level, pos, player, hand, hitResult)
-        level.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1f, 1f)
+        hitResult: BlockHitResult): InteractionResult {
+        if (stack.get(DataComponents.BLOCK_TRANSFORMER)?.`is`(BlockTransformers.AXE) != true) return super.useItemOn(stack, state, level, pos, player, hand, hitResult)
+        level.playSound(player, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 1f, 1f)
         if (!level.isClientSide) {
             level.setBlock(pos, log.get().defaultBlockState().setValue(AXIS, state.getValue(AXIS)), UPDATE_ALL_IMMEDIATE)
             popResourceFromFace(level, pos, hitResult.direction, ItemStack(juice))
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 }
 
@@ -78,8 +79,8 @@ class ReedsBlock(private val soil: Soil, private val fruit: ItemLike, private va
         return defaultBlockState().takeIf { nearWater && soil(context.level.getBlockState(ground)) }
     }
 
-    override fun updateShape(state: BlockState, direction: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos,
-        neighborPos: BlockPos): BlockState =
+    override fun updateShape(state: BlockState, level: LevelReader, ticks: ScheduledTickAccess, pos: BlockPos, direction: Direction,
+        neighborPos: BlockPos, neighbor: BlockState, random: RandomSource): BlockState =
         if (state.canSurvive(level, pos)) state else AIR_STATE
 
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
@@ -94,10 +95,10 @@ class ReedsBlock(private val soil: Soil, private val fruit: ItemLike, private va
             popResource(level, pos, ItemStack(fruit))
             level.setBlockAndUpdate(pos, state.setValue(FRUITS, false))
         }
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
-    override fun getCloneItemStack(state: BlockState, target: HitResult, level: LevelReader, pos: BlockPos, player: Player) = ItemStack(seed)
+    override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState, includeData: Boolean) = ItemStack(seed)
 
     companion object {
         val FRUITS: BooleanProperty = BooleanProperty.create("fruits")
@@ -108,12 +109,12 @@ class ReedsBlock(private val soil: Soil, private val fruit: ItemLike, private va
 }
 
 /** Barnarda C lichen: floats on still water like a lily pad and slows down whatever wades through it. */
-class WaterGrassBlock(properties: Properties) : WaterlilyBlock(properties) {
-    override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity) {
-        super.entityInside(state, level, pos, entity)
+class WaterGrassBlock(properties: Properties) : LilyPadBlock(properties) {
+    override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity, effects: InsideBlockEffectApplier, isPrecise: Boolean) {
+        super.entityInside(state, level, pos, entity, effects, isPrecise)
         if (level.isClientSide || entity !is LivingEntity) return
-        val slowness = entity.getEffect(MobEffects.MOVEMENT_SLOWDOWN)
-        if (slowness == null || slowness.amplifier < 3 || slowness.duration <= 5) entity.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 3))
+        val slowness = entity.getEffect(MobEffects.SLOWNESS)
+        if (slowness == null || slowness.amplifier < 3 || slowness.duration <= 5) entity.addEffect(MobEffectInstance(MobEffects.SLOWNESS, 10, 3))
     }
 }
 
@@ -138,8 +139,8 @@ class IcicleBlock(private val anchor: Soil, properties: Properties) : Block(prop
             .takeIf { anchored && context.clickedFace.axis == Direction.Axis.Y }
     }
 
-    override fun updateShape(state: BlockState, direction: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos,
-        neighborPos: BlockPos): BlockState {
+    override fun updateShape(state: BlockState, level: LevelReader, ticks: ScheduledTickAccess, pos: BlockPos, direction: Direction,
+        neighborPos: BlockPos, neighbor: BlockState, random: RandomSource): BlockState {
         val holder = if (state.getValue(HANGING)) Direction.UP else Direction.DOWN
         return if (direction == holder && neighbor.isAir) neighbor else state
     }
@@ -155,7 +156,7 @@ class ExoCactusBlock(properties: Properties) : CactusBlock(properties) {
         if (plant.`is`(this)) TriState.TRUE else TriState.DEFAULT
 }
 
-class ExoLeavesBlock(properties: Properties) : LeavesBlock(properties) {
+class ExoLeavesBlock(properties: Properties) : LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties) {
     override fun getFlammability(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) = 60
 
     override fun getFireSpreadSpeed(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction) = 30

@@ -54,7 +54,7 @@ object OxygenNetwork {
             if (player.getItemBySlot(EquipmentSlot.HEAD).item !is SensorGlassesItem) continue
             val nearest = sealers.asSequence().filter { !it.isRemoved && it.blockPos.distToCenterSqr(player.position()) < TRACE_RANGE * TRACE_RANGE }
                 .minByOrNull { it.blockPos.distToCenterSqr(player.position()) }
-                ?.takeIf { player in level.chunkSource.chunkMap.getPlayers(ChunkPos(it.blockPos), false) }
+                ?.takeIf { player in level.chunkSource.chunkMap.getPlayers(ChunkPos.containing(it.blockPos), false) }
             val payload = if (nearest != null) LeakTracePayload(nearest.blockPos, if (nearest.sealed) emptyList() else nearest.leakTrace.take(MAX_ROUTE))
                 else sentTraces[player]?.second?.copy(route = emptyList()) ?: continue
             val snapshot = level.dimension().identifier() to payload

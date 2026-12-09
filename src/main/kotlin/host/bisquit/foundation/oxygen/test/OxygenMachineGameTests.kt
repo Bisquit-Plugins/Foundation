@@ -12,6 +12,8 @@ import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.machine.Face
 import host.bisquit.foundation.machine.MachineTank
+import host.bisquit.foundation.machine.simulate
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.machine.test.MachineGameTests
 import host.bisquit.foundation.oxygen.AirLockController
 import host.bisquit.foundation.oxygen.AirLockSealBlock
@@ -34,7 +36,6 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Block
@@ -43,9 +44,12 @@ import net.minecraft.world.level.block.LeavesBlock
 import net.minecraft.world.level.block.SlabBlock
 import net.minecraft.world.level.block.state.properties.SlabType
 import net.minecraft.world.phys.Vec3
+import net.minecraft.util.ProblemReporter
+import net.minecraft.world.level.storage.TagValueInput
+import net.minecraft.world.level.storage.TagValueOutput
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.fluid.FluidResource
 
 object OxygenMachineGameTests {
     @GameTest
@@ -54,9 +58,9 @@ object OxygenMachineGameTests {
         val pos = BlockPos(7, 2, 7)
         helper.setBlock(pos, CoreMachines.OXYGEN_STORAGE_MODULE.get())
         helper.setBlock(pos.west(), CoreMachines.OXYGEN_STORAGE_MODULE.get())
-        val source = helper.getBlockEntity<OxygenStorage>(pos)
-        val old = helper.getBlockEntity<OxygenStorage>(pos.west())
-        source.fluidTank.fill(oxygen(5000), FluidAction.EXECUTE)
+        val source = helper.getBlockEntity(pos, OxygenStorage::class.java)
+        val old = helper.getBlockEntity(pos.west(), OxygenStorage::class.java)
+        source.fluidTank.fill(oxygen(5000))
         var oldAmount = 0
         var replacement: OxygenStorage? = null
         helper.startSequence()
@@ -65,8 +69,8 @@ object OxygenMachineGameTests {
                 oldAmount = old.oxygen
                 helper.setBlock(pos.west(), Blocks.AIR)
                 helper.setBlock(pos.west(), CoreMachines.OXYGEN_STORAGE_MODULE.get())
-                replacement = helper.getBlockEntity(pos.west())
-                source.fluidTank.fill(oxygen(5000), FluidAction.EXECUTE)
+                replacement = helper.getBlockEntity(pos.west(), OxygenStorage::class.java)
+                source.fluidTank.fill(oxygen(5000))
             }
             .thenExecuteAfter(3) {
                 helper.assertTrue((replacement?.oxygen ?: 0) > 0, "Fluid output must find the replacement capability")
@@ -80,7 +84,7 @@ object OxygenMachineGameTests {
     fun collectorRescansChangedSectionPalette(helper: GameTestHelper) {
         val pos = BlockPos(7, 7, 7)
         helper.setBlock(pos, CoreMachines.OXYGEN_COLLECTOR.get())
-        val collector = helper.getBlockEntity<OxygenCollector>(pos)
+        val collector = helper.getBlockEntity(pos, OxygenCollector::class.java)
         helper.assertTrue(collector.plantOxygen() == 0, "An empty section must have no plant oxygen")
         helper.setBlock(pos.east(), Blocks.OAK_LEAVES)
         helper.setBlock(pos.west(), Blocks.OAK_LEAVES)
@@ -96,7 +100,7 @@ object OxygenMachineGameTests {
     fun airLockRejectsForgedValuesAndSpectators(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
         helper.setBlock(pos, CoreMachines.AIR_LOCK_CONTROLLER.get())
-        val lock = helper.getBlockEntity<AirLockController>(pos)
+        val lock = helper.getBlockEntity(pos, AirLockController::class.java)
         val player = AdminGameTests.mockPlayer(helper)
         val menu = OxygenMachines.AIR_LOCK_MENU.open(1, player.inventory, lock)
         player.containerMenu = menu
@@ -119,7 +123,7 @@ object OxygenMachineGameTests {
     fun collectorAreaTogglesFromItsMenu(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
         helper.setBlock(pos, CoreMachines.OXYGEN_COLLECTOR.get())
-        val collector = helper.getBlockEntity<OxygenCollector>(pos)
+        val collector = helper.getBlockEntity(pos, OxygenCollector::class.java)
         helper.assertFalse(collector.areaVisible, "The collector area must start hidden")
         val player = AdminGameTests.mockPlayer(helper)
         val menu = OxygenMachines.COLLECTOR_MENU.open(1, player.inventory, collector)
@@ -137,7 +141,7 @@ object OxygenMachineGameTests {
     @JvmStatic
     fun porousBlocksNeverSeal(helper: GameTestHelper) {
         val pos = BlockPos(3, 2, 3)
-        for (block in listOf(Blocks.GRAVEL, Blocks.WHITE_WOOL, Blocks.SPONGE, Blocks.WET_SPONGE)) {
+        for (block in listOf(Blocks.GRAVEL, Blocks.WOOL.white(), Blocks.SPONGE, Blocks.WET_SPONGE)) {
             helper.setBlock(pos, block)
             helper.assertTrue(Direction.entries.none { SealableBlocks.seals(helper.level, helper.absolutePos(pos), it) },
                 "${block.descriptionId} must pass oxygen on every side")
@@ -150,12 +154,13 @@ object OxygenMachineGameTests {
     fun compressorAutomationWaitsForCompletedTank(helper: GameTestHelper) {
         val pos = BlockPos(3, 2, 3)
         helper.setBlock(pos, CoreMachines.OXYGEN_COMPRESSOR.get())
-        val compressor = helper.getBlockEntity<OxygenProcessor>(pos)
+        val compressor = helper.getBlockEntity(pos, OxygenProcessor::class.java)
         val tank = ItemStack(CoreItems.LIGHT_OXYGEN_TANK.get()).apply { damageValue = 5 }
         compressor.inventory[0] = tank
-        helper.assertTrue(compressor.inventory.automation.extractItem(0, 1, true).isEmpty, "Automation must leave unfinished oxygen tanks in the compressor")
-        tank.damageValue = 0
-        helper.assertTrue(!compressor.inventory.automation.extractItem(0, 1, true).isEmpty, "Automation must extract full oxygen tanks")
+        fun extractable() = simulate { compressor.inventory.automation.extract(0, compressor.inventory.getResource(0), 1, it) }
+        helper.assertTrue(extractable() == 0, "Automation must leave unfinished oxygen tanks in the compressor")
+        compressor.inventory[0] = tank.copy().apply { damageValue = 0 }
+        helper.assertTrue(extractable() == 1, "Automation must extract full oxygen tanks")
         helper.succeed()
     }
 
@@ -169,7 +174,7 @@ object OxygenMachineGameTests {
         helper.setBlock(pos.east(6), Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true))
         helper.setBlock(pos.south().below(), Blocks.FARMLAND)
         helper.setBlock(pos.south(), Blocks.WHEAT)
-        val collector = helper.getBlockEntity<OxygenCollector>(pos)
+        val collector = helper.getBlockEntity(pos, OxygenCollector::class.java)
         helper.assertTrue(collector.plantOxygen() == 2, "Two leaves and one crop must produce floor(3 * .75), excluding plants more than five blocks away")
         collector.energy.stored = collector.energy.capacity
         helper.succeedWhen {
@@ -185,10 +190,10 @@ object OxygenMachineGameTests {
         val decompressorPos = BlockPos(5, 2, 2)
         helper.setBlock(compressorPos, CoreMachines.OXYGEN_COMPRESSOR.get())
         helper.setBlock(decompressorPos, CoreMachines.OXYGEN_DECOMPRESSOR.get())
-        val compressor = helper.getBlockEntity<OxygenProcessor>(compressorPos)
-        val decompressor = helper.getBlockEntity<OxygenProcessor>(decompressorPos)
+        val compressor = helper.getBlockEntity(compressorPos, OxygenProcessor::class.java)
+        val decompressor = helper.getBlockEntity(decompressorPos, OxygenProcessor::class.java)
         compressor.energy.stored = compressor.energy.capacity
-        compressor.fluidTank.fill(oxygen(20), FluidAction.EXECUTE)
+        compressor.fluidTank.fill(oxygen(20))
         compressor.inventory[0] = ItemStack(CoreItems.LIGHT_OXYGEN_TANK.get()).apply { damageValue = 20 }
         helper.startSequence().thenWaitUntil {
             helper.assertTrue(compressor.inventory[0].damageValue == 0, "Compressor must fill the tank")
@@ -209,25 +214,28 @@ object OxygenMachineGameTests {
     fun machineTanksPersistAndRestrictSides(helper: GameTestHelper) {
         val pos = BlockPos(3, 2, 3)
         helper.setBlock(pos, CoreMachines.OXYGEN_STORAGE_MODULE.get())
-        val storage = helper.getBlockEntity<OxygenStorage>(pos)
-        fun side(face: Face) = helper.level.getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), face.of(storage.facing))
+        val storage = helper.getBlockEntity(pos, OxygenStorage::class.java)
+        fun side(face: Face) = helper.level.getCapability(Capabilities.Fluid.BLOCK, helper.absolutePos(pos), face.of(storage.facing))
         val input = requireNotNull(side(Face.LEFT))
         val output = requireNotNull(side(Face.RIGHT))
-        helper.assertTrue(input.fill(oxygen(300), FluidAction.SIMULATE) == 300 && storage.oxygen == 0, "Simulation must not change a tank")
-        helper.assertTrue(input.fill(oxygen(300), FluidAction.EXECUTE) == 300, "Input side must accept oxygen")
-        helper.assertTrue(input.drain(10, FluidAction.EXECUTE).isEmpty, "Input side must not drain")
-        helper.assertTrue(output.fill(oxygen(10), FluidAction.EXECUTE) == 0, "Output side must not fill")
-        helper.assertTrue(output.drain(10, FluidAction.EXECUTE).amount == 10, "Output side must drain")
+        val oxygen = FluidResource.of(SpaceFluids.OXYGEN.source)
+        helper.assertTrue(simulate { input.insert(oxygen, 300, it) } == 300 && storage.oxygen == 0, "Simulation must not change a tank")
+        helper.assertTrue(transact { input.insert(oxygen, 300, it) } == 300, "Input side must accept oxygen")
+        helper.assertTrue(transact { input.extract(oxygen, 10, it) } == 0, "Input side must not drain")
+        helper.assertTrue(transact { output.insert(oxygen, 10, it) } == 0, "Output side must not fill")
+        helper.assertTrue(transact { output.extract(oxygen, 10, it) } == 10, "Output side must drain")
         helper.assertTrue(side(Face.FRONT) == null, "Other sides must not expose the tank")
-        helper.assertTrue(input.fill(FluidStack(SpaceFluids.FUEL.source, 10), FluidAction.EXECUTE) == 0, "Oxygen machines must reject fuel")
-        val saved = storage.saveWithoutMetadata(helper.level.registryAccess())
+        helper.assertTrue(transact { input.insert(FluidResource.of(SpaceFluids.FUEL.source), 10, it) } == 0, "Oxygen machines must reject fuel")
+        val registries = helper.level.registryAccess()
+        val saved = storage.saveWithoutMetadata(registries)
         storage.fluidTank.fluid = FluidStack.EMPTY
-        storage.loadWithComponents(saved, helper.level.registryAccess())
+        storage.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, registries, saved))
         helper.assertTrue(storage.oxygen == 290, "Machine tank contents must survive save and load")
         val fuel = MachineTank(1000, { true }) {}
-        fuel.fill(FluidStack(SpaceFluids.FUEL.source, 600), FluidAction.EXECUTE)
+        fuel.fill(FluidStack(SpaceFluids.FUEL.source, 600))
+        val written = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries).also(fuel::serialize).buildResult()
         val restored = MachineTank(1000, { true }) {}
-        restored.readFromNBT(helper.level.registryAccess(), fuel.writeToNBT(helper.level.registryAccess(), CompoundTag()))
+        restored.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, registries, written))
         helper.assertTrue(restored.fluidAmount == 600 && restored.fluid.fluid.isSame(SpaceFluids.FUEL.source.get()),
             "Kit tanks must also save arbitrary fluids")
         helper.succeed()
@@ -239,10 +247,10 @@ object OxygenMachineGameTests {
         helper.setBlock(3, 2, 3, CoreMachines.OXYGEN_STORAGE_MODULE.get())
         helper.setBlock(2, 2, 3, CoreMachines.FLUID_PIPE.get())
         helper.setBlock(1, 2, 3, CoreMachines.OXYGEN_COMPRESSOR.get().defaultBlockState().setValue(FacingBlock.FACING, Direction.SOUTH))
-        val storage = helper.getBlockEntity<OxygenStorage>(BlockPos(3, 2, 3))
-        val compressor = helper.getBlockEntity<OxygenProcessor>(BlockPos(1, 2, 3))
+        val storage = helper.getBlockEntity(BlockPos(3, 2, 3), OxygenStorage::class.java)
+        val compressor = helper.getBlockEntity(BlockPos(1, 2, 3), OxygenProcessor::class.java)
         helper.assertTrue(storage.fluidTank.capacity == 60000, "Core oxygen capacity must match the original")
-        storage.fluidTank.fill(oxygen(2000), FluidAction.EXECUTE)
+        storage.fluidTank.fill(oxygen(2000))
         helper.succeedWhen { helper.assertTrue(compressor.oxygen > 0 && storage.oxygen < 2000, "Storage must supply an oxygen machine through a fluid pipe") }
     }
 
@@ -251,10 +259,10 @@ object OxygenMachineGameTests {
     fun advancedStorageShowsFill(helper: GameTestHelper) {
         val pos = BlockPos(3, 2, 3)
         helper.setBlock(pos, GsMachines.ADVANCED_OXYGEN_STORAGE_MODULE.get())
-        val storage = helper.getBlockEntity<OxygenStorage>(pos)
+        val storage = helper.getBlockEntity(pos, OxygenStorage::class.java)
         helper.assertTrue(storage.fluidTank.capacity == 240000 && storage.fluidOutputRate == 600,
             "Advanced oxygen storage must keep GalaxySpace capacity and output")
-        storage.fluidTank.fill(oxygen(240000), FluidAction.EXECUTE)
+        storage.fluidTank.fill(oxygen(240000))
         helper.succeedWhen { helper.assertTrue(helper.getBlockState(pos).getValue(OxygenStorageBlock.FILL) == 16,
             "Full advanced storage must display its full texture") }
     }
@@ -264,9 +272,9 @@ object OxygenMachineGameTests {
     fun distributorBubbleProvidesOnlyItsSphere(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)
         helper.setBlock(pos, CoreMachines.OXYGEN_DISTRIBUTOR.get())
-        val distributor = helper.getBlockEntity<OxygenDistributor>(pos)
+        val distributor = helper.getBlockEntity(pos, OxygenDistributor::class.java)
         distributor.energy.stored = distributor.energy.capacity
-        distributor.fluidTank.fill(oxygen(6000), FluidAction.EXECUTE)
+        distributor.fluidTank.fill(oxygen(6000))
         val inside = helper.absoluteVec(Vec3(8.5, 2.5, 7.5))
         val outside = helper.absoluteVec(Vec3(14.5, 14.5, 14.5))
         helper.startSequence().thenWaitUntil {
@@ -291,7 +299,7 @@ object OxygenMachineGameTests {
         helper.startSequence().thenWaitUntil {
             helper.assertTrue(sealer.sealed && helper.getBlockState(inside).block is OxygenAirBlock, "Closed room must fill with breathable air")
             helper.assertTrue(sealer.leakTrace.isEmpty(), "A sealed room must not have a leak route")
-            helper.assertTrue(Breathability.isBreathable(helper.level, helper.absolutePos(inside).center, testEnvironment()),
+            helper.assertTrue(Breathability.isBreathable(helper.level, Vec3.atCenterOf(helper.absolutePos(inside)), testEnvironment()),
                 "Room pressure must provide breathable air in vacuum")
             helper.assertTrue(helper.getBlockState(inside.above()).`is`(CoreTechnical.BRIGHT_BREATHABLE_AIR.get()), "Sealing must preserve bright air")
         }.thenExecute { helper.setBlock(wall, Blocks.AIR) }.thenWaitUntil {
@@ -373,7 +381,7 @@ object OxygenMachineGameTests {
         helper.room(BlockPos(2, 1, 2), BlockPos(6, 5, 6))
         val pos = BlockPos(4, 1, 4)
         helper.setBlock(pos, CoreMachines.OXYGEN_SEALER.get())
-        val sealer = helper.getBlockEntity<OxygenSealer>(pos)
+        val sealer = helper.getBlockEntity(pos, OxygenSealer::class.java)
         sealer.sealed = true
         for (air in BlockPos.betweenClosed(BlockPos(3, 2, 3), BlockPos(5, 4, 5))) {
             helper.level.setBlock(helper.absolutePos(air), CoreTechnical.BREATHABLE_AIR.get().defaultBlockState(),
@@ -417,9 +425,9 @@ object OxygenMachineGameTests {
         helper.assertTrue(menu.clickMenuButton(player, OxygenDetectorMenu.INVERT_BUTTON), "The invert button must be accepted")
         menu.broadcastChanges()
         helper.assertTrue(signal() == 15 && menu.inverted && menu.powered, "An inverted detector without air must power redstone")
-        player.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)).add(0.0, 0.0, 20.0))
+        player.snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)).add(0.0, 0.0, 20.0))
         helper.assertFalse(menu.clickMenuButton(player, OxygenDetectorMenu.INVERT_BUTTON), "A distant player must not toggle the detector")
-        player.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+        player.snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
         menu.clickMenuButton(player, OxygenDetectorMenu.INVERT_BUTTON)
         helper.assertTrue(signal() == 0, "Toggling again must restore the plain signal")
         helper.succeed()
@@ -431,7 +439,7 @@ object OxygenMachineGameTests {
         for (x in 3..7) for (y in 2..6) if (x == 3 || x == 7 || y == 2 || y == 6) helper.setBlock(x, y, 5, CoreMachines.AIR_LOCK_FRAME.get())
         val controllerPos = BlockPos(3, 3, 5)
         helper.setBlock(controllerPos, CoreMachines.AIR_LOCK_CONTROLLER.get())
-        val controller = helper.getBlockEntity<AirLockController>(controllerPos)
+        val controller = helper.getBlockEntity(controllerPos, AirLockController::class.java)
         controller.redstoneActivation = true
         controller.playerDistanceActivation = false
         controller.invertSelection = true
@@ -451,7 +459,7 @@ object OxygenMachineGameTests {
         for (x in 3..7) for (y in 2..6) if (x == 3 || x == 7 || y == 2 || y == 6) helper.setBlock(x, y, 5, CoreMachines.AIR_LOCK_FRAME.get())
         val controllerPos = BlockPos(3, 3, 5)
         helper.setBlock(controllerPos, CoreMachines.AIR_LOCK_CONTROLLER.get())
-        helper.getBlockEntity<AirLockController>(controllerPos).playerDistanceActivation = false
+        helper.getBlockEntity(controllerPos, AirLockController::class.java).playerDistanceActivation = false
         val center = BlockPos(5, 4, 5)
         helper.startSequence().thenWaitUntil {
             helper.assertTrue(helper.getBlockState(center).block is AirLockSealBlock, "A complete frame must close")
@@ -466,7 +474,7 @@ object OxygenMachineGameTests {
         for (x in 3..7) for (z in 3..7) if (x == 3 || x == 7 || z == 3 || z == 7) helper.setBlock(x, 3, z, CoreMachines.AIR_LOCK_FRAME.get())
         val pos = BlockPos(3, 3, 5)
         helper.setBlock(pos, CoreMachines.AIR_LOCK_CONTROLLER.get())
-        val controller = helper.getBlockEntity<AirLockController>(pos)
+        val controller = helper.getBlockEntity(pos, AirLockController::class.java)
         controller.playerDistanceActivation = false
         val center = BlockPos(5, 3, 5)
         helper.startSequence().thenWaitUntil {
@@ -474,7 +482,7 @@ object OxygenMachineGameTests {
             helper.assertTrue(helper.getBlockState(center).getValue(AirLockSealBlock.CONNECTION) == SealConnection.FLAT, "A flat frame must seal flat")
         }.thenExecute {
             val saved = controller.saveWithoutMetadata(helper.level.registryAccess())
-            controller.loadWithComponents(saved, helper.level.registryAccess())
+            controller.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, helper.level.registryAccess(), saved))
             helper.setBlock(pos, Blocks.AIR)
         }.thenWaitUntil {
             helper.assertTrue(helper.getBlockState(center).isAir, "Breaking a restored controller must remove its seals")
@@ -485,9 +493,9 @@ object OxygenMachineGameTests {
 
     private fun GameTestHelper.sealer(pos: BlockPos): OxygenSealer {
         setBlock(pos, CoreMachines.OXYGEN_SEALER.get())
-        return getBlockEntity<OxygenSealer>(pos).apply {
+        return getBlockEntity(pos, OxygenSealer::class.java).apply {
             energy.stored = energy.capacity
-            fluidTank.fill(oxygen(fluidTank.capacity), FluidAction.EXECUTE)
+            fluidTank.fill(oxygen(fluidTank.capacity))
         }
     }
 

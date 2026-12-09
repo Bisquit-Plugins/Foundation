@@ -6,6 +6,8 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.CraftingInput
+import net.minecraft.world.item.crafting.CraftingRecipe
+import net.minecraft.world.item.crafting.RecipeHolder
 import net.minecraft.world.level.Level
 
 internal data class OxygenCompression(val empty: ItemStack, val full: ItemStack)
@@ -15,15 +17,16 @@ internal data class OxygenRefill(val id: Identifier, val supply: ItemStack, val 
 internal object OxygenRecipes {
     fun compression() = tanks().map { full -> OxygenCompression(full.copy().apply { damageValue = maxDamage }, full) }
 
-    fun refill(level: Level): List<OxygenRefill> {
+    /** One display per supply and empty tank that the oxygen refill recipes among [crafting] accept. */
+    fun refill(crafting: Collection<RecipeHolder<CraftingRecipe>>, level: Level): List<OxygenRefill> {
         val supplies = BuiltInRegistries.ITEM.map { it.defaultInstance }.filter(OxygenMachine::isSupply)
         val tanks = tanks().map { it.copy().apply { damageValue = maxDamage } }
-        return level.recipeManager.recipes.flatMap { holder ->
-            val recipe = holder.value as? OxygenRefillRecipe ?: return@flatMap emptyList()
+        return crafting.filter { it.value() is OxygenRefillRecipe }.flatMap { holder ->
+            val recipe = holder.value()
             supplies.flatMap { supply -> tanks.mapNotNull { tank ->
                 val input = CraftingInput.of(2, 1, listOf(supply, tank))
                 if (!recipe.matches(input, level)) return@mapNotNull null
-                OxygenRefill(holder.id, supply, tank, recipe.assemble(input, level.registryAccess()), recipe.getRemainingItems(input)[0])
+                OxygenRefill(holder.id().identifier(), supply, tank, recipe.assemble(input), recipe.getRemainingItems(input)[0])
             } }
         }
     }

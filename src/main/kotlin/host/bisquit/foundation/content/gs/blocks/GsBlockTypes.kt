@@ -70,7 +70,7 @@ class LandingPadPartBlock(properties: Properties) : SlabShapedBlock(properties, 
     }
 
     /** Inner parts are drawn a pixel taller than the edge ring, so their sides show above the edge. */
-    override fun getOcclusionShape(state: BlockState, level: BlockGetter, pos: BlockPos): VoxelShape =
+    override fun getOcclusionShape(state: BlockState): VoxelShape =
         if (state.getValue(EDGE)) EDGE_SHAPE else INNER_SHAPE
 
     companion object {
@@ -88,7 +88,7 @@ class DryLeavesBlock(properties: Properties) : Block(properties) {
         return if (tool.getEnchantmentLevel(silk) > 0) mutableListOf(ItemStack(this)) else super.getDrops(state, params)
     }
 
-    override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 1
+    override fun getLightDampening(state: BlockState) = 1
 
     override fun skipRendering(state: BlockState, adjacent: BlockState, direction: Direction) = adjacent.`is`(this)
 

@@ -2,9 +2,11 @@ package host.bisquit.foundation.content.asteroids
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.util.RandomSource
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
-import net.minecraft.world.level.LevelAccessor
+import net.minecraft.world.level.LevelReader
+import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Mirror
 import net.minecraft.world.level.block.NetherWartBlock
@@ -30,8 +32,8 @@ internal class WalkwayBlock(properties: Properties, private val connectsDown: Bo
         DIRECTIONS.zip(CONNECTIONS).fold(defaultBlockState()) { state, (direction, property) ->
             state.setValue(property, connected(context.level, context.clickedPos, direction))
         }
-    override fun updateShape(state: BlockState, direction: Direction, neighborState: BlockState, level: LevelAccessor, pos: BlockPos,
-        neighborPos: BlockPos): BlockState {
+    override fun updateShape(state: BlockState, level: LevelReader, ticks: ScheduledTickAccess, pos: BlockPos, direction: Direction,
+        neighborPos: BlockPos, neighborState: BlockState, random: RandomSource): BlockState {
         val index = DIRECTIONS.indexOf(direction)
         return if (index < 0) state else state.setValue(CONNECTIONS[index], connected(level, pos, direction))
     }

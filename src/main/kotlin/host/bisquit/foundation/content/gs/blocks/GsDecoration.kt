@@ -7,6 +7,7 @@ import host.bisquit.foundation.content.core.blocks.ladder
 import host.bisquit.foundation.content.core.blocks.ladderOf
 import host.bisquit.foundation.content.core.blocks.mineralDrop
 import host.bisquit.foundation.content.core.blocks.shapeId
+import host.bisquit.foundation.content.core.blocks.simpleBlock
 import host.bisquit.foundation.content.core.blocks.slab
 import host.bisquit.foundation.content.core.blocks.slabOf
 import host.bisquit.foundation.content.core.blocks.stairs
@@ -18,6 +19,8 @@ import host.bisquit.foundation.core.registry.ContentModule
 import host.bisquit.foundation.core.registry.Drops
 import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.core.registry.ToolLevel
+import net.minecraft.client.data.models.BlockModelGenerators
+import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.resources.Identifier
@@ -36,10 +39,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider
-import net.neoforged.neoforge.client.model.generators.ItemModelProvider
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders
 import net.neoforged.neoforge.common.Tags
 import java.util.function.Supplier
 
@@ -99,7 +99,7 @@ object GsDecoration : ContentModule("gs_decoration") {
         TransparentBlock(
             Properties.of().instrument(NoteBlockInstrument.HAT).strength(0.2f, resistance).sound(SoundType.GLASS).noOcclusion()
                 .isValidSpawn { _, _, _, _ -> false }.isRedstoneConductor { _, _, _ -> false }
-                .isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _ -> false },
+                .isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _, _ -> false },
         )
     }.dropsWithSilkTouch().tag(Tags.Blocks.GLASS_BLOCKS).itemTag(Tags.Items.GLASS_BLOCKS)
 
@@ -113,13 +113,13 @@ object GsDecoration : ContentModule("gs_decoration") {
     val DRY_LEAVES = block("dry_leaves") {
         DryLeavesBlock(
             Properties.of().mapColor(MapColor.WOOD).strength(0.2f).sound(SoundType.GRASS).noOcclusion().ignitedByLava()
-                .isValidSpawn { _, _, _, _ -> false }.isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _ -> false },
+                .isValidSpawn { _, _, _, _ -> false }.isSuffocating { _, _, _ -> false }.isViewBlocking { _, _, _, _ -> false },
         )
     }.axe().drops(Drops.Custom {
         LootTable.lootTable().withPool(
-            LootPool.lootPool().setRolls(ConstantValue.exactly(1f))
+            LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .`when`(LootItemRandomChanceCondition.randomChance(0.05f)).`when`(ExplosionCondition.survivesExplosion())
-                .add(LootItem.lootTableItem(Items.STICK).apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)))),
+                .add(LootItem.lootTableItem(Items.STICK).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))),
         )
     })
 
@@ -130,12 +130,13 @@ object GsDecoration : ContentModule("gs_decoration") {
         DECORATION_LADDERS.forEach { (ladder, bases) -> output.decorationLadder(ladder, *bases.toTypedArray()) }
     }
 
-    override fun blockStates(provider: BlockStateProvider) {
-        fullBlocks.forEach { provider.simpleBlock(it.get(), provider.models().getExistingFile(provider.modLoc("block/${it.id.path}"))) }
-        DECORATION_SHAPES.forEach { (base, shapes) -> provider.decorationShapes(provider.modLoc("block/${base.id.path}"), *shapes.toTypedArray()) }
-        DECORATION_LADDERS.keys.forEach(provider::decorationLadder)
+    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {
+        fullBlocks.forEach { entry ->
+            val model = Foundation.id("block/${entry.id.path}")
+            blocks.simpleBlock(entry.get(), model)
+            blocks.registerSimpleItemModel(entry.get(), model)
+        }
+        DECORATION_SHAPES.forEach { (base, shapes) -> blocks.decorationShapes(Foundation.id("block/${base.id.path}"), *shapes.toTypedArray()) }
+        DECORATION_LADDERS.keys.forEach(blocks::decorationLadder)
     }
-
-    override fun itemModels(provider: ItemModelProvider) =
-        fullBlocks.forEach { provider.withExistingParent(it.id.path, provider.modLoc("block/${it.id.path}")) }
 }

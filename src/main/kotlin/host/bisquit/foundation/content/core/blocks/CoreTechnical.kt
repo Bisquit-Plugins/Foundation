@@ -24,10 +24,10 @@ import net.minecraft.world.level.material.PushReaction
 import java.util.function.Supplier
 
 private fun gas(light: Int = 0): Properties =
-    Properties.of().strength(0f, 600f).replaceable().noCollission().noLootTable().air().pushReaction(PushReaction.DESTROY).lightLevel { light }
+    Properties.of().strength(0f, 600f).replaceable().noCollision().noLootTable().air().pushReaction(PushReaction.POPPED).lightLevel { light }
 
 private fun torch(light: Int): Properties =
-    Properties.of().noCollission().instabreak().sound(SoundType.WOOD).lightLevel { light }.pushReaction(PushReaction.DESTROY)
+    Properties.of().noCollision().instabreak().sound(SoundType.WOOD).lightLevel { light }.pushReaction(PushReaction.POPPED)
 
 private fun unbreakable(): Properties = Properties.of().strength(-1f, 0f)
 
@@ -44,20 +44,20 @@ object CoreTechnical : GalacticraftBlocks("core_technical") {
     val UNLIT_TORCH = spaceBlock(
         "unlit_torch",
         tab = null,
-        blockItem = { block, properties -> StandingAndWallBlockItem(block, UNLIT_WALL_TORCH.get(), properties, Direction.DOWN) },
+        blockItem = { block, properties -> StandingAndWallBlockItem(block, UNLIT_WALL_TORCH.get(), Direction.DOWN, properties) },
     ) { OxygenTorchBlock(false, torch(3)) }.dropsOther(Supplier { UNLIT_TORCH_LIT.get() })
     val UNLIT_TORCH_LIT: BlockEntry<TorchBlock> = spaceBlock(
         "unlit_torch_lit",
         tab = null,
-        blockItem = { block, properties -> StandingAndWallBlockItem(block, UNLIT_WALL_TORCH_LIT.get(), properties, Direction.DOWN) },
+        blockItem = { block, properties -> StandingAndWallBlockItem(block, UNLIT_WALL_TORCH_LIT.get(), Direction.DOWN, properties) },
     ) { OxygenTorchBlock(true, torch(14)) }
 
     val LANDING_PAD_FULL = spaceBlock("landing_pad_full", tab = null, blockItem = null) {
         LandingPadFullBlock(PadKind.STANDARD, metal(1f, 6f).noOcclusion())
-    }.pickaxe().drops(Drops.Custom { fixedLoot(CoreMachines.LANDING_PAD, 9f) })
+    }.pickaxe().drops(Drops.Custom { fixedLoot(CoreMachines.LANDING_PAD, 9) })
     val BUGGY_FUELING_PAD_FULL = spaceBlock("buggy_fueling_pad_full", tab = null, blockItem = null) {
         ShapedBlock(metal(1f, 6f).noOcclusion(), Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0))
-    }.pickaxe().drops(Drops.Custom { fixedLoot(CoreMachines.BUGGY_FUELING_PAD, 9f) })
+    }.pickaxe().drops(Drops.Custom { fixedLoot(CoreMachines.BUGGY_FUELING_PAD, 9) })
 
     val MULTIBLOCK_PART = spaceBlock("multiblock_part", tab = null, blockItem = null) {
         PowerPartBlock(Properties.of().mapColor(MapColor.METAL).strength(1f, 600000000000000f).sound(SoundType.METAL).noOcclusion())

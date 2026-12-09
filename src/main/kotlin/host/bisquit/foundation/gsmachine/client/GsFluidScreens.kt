@@ -5,11 +5,11 @@ import host.bisquit.foundation.gsmachine.*
 import host.bisquit.foundation.machine.MachineBlockEntity
 import host.bisquit.foundation.machine.MachineMenu
 import host.bisquit.foundation.machine.MachineTank
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
-import net.neoforged.neoforge.network.PacketDistributor
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
 
 internal fun fluidText(key: String) = Component.translatable("gsfluid.$key")
 
@@ -30,15 +30,15 @@ class FluidGeneratorScreen(menu: MachineMenu<FluidGeneratorBlockEntity>, invento
         info(72, 22, 100, 58) { energyTooltip(machine.energy) }
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+        super.extractLabels(graphics, mouseX, mouseY)
         val key = when {
             machine.fluidTank.isEmpty -> "gui.status.nofuelgenerator.name"
             machine.energy.space == 0 -> "gui.status.energy_storage_is_full.name"
             machine.generating > 0 -> "gui.status.generating.name"
             else -> "gui.status.not_generating.name"
         }
-        graphics.drawWordWrap(font, fluidText(key).append(if (machine.generating > 0) " ${formatEnergy(machine.generating)}/t" else ""), 72, 22, 100, 0xFFFFFF)
+        graphics.textWithWordWrap(font, fluidText(key).append(if (machine.generating > 0) " ${formatEnergy(machine.generating)}/t" else ""), 72, 22, 100, WHITE, false)
         graphics.centered(fluidText("gui.max_output.desc").append(": ${formatEnergy(machine.outputRate)}/t"), 116, 72)
     }
 }
@@ -52,8 +52,8 @@ class GasCollectorScreen(menu: MachineMenu<GasCollectorBlockEntity>, inventory: 
         info(5, 17, 18, 18) { listOf(fluidText("gui.atmospheric_value_work.desc")) }
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+        super.extractLabels(graphics, mouseX, mouseY)
         graphics.status(running(machine.active), 128, 104)
     }
 }
@@ -67,8 +67,8 @@ class LiquidExtractorScreen(menu: MachineMenu<LiquidExtractorBlockEntity>, inven
         for (x in listOf(45, 105)) for (y in listOf(36, 56)) sprite(x, y, 221, 87, 22, 22) { true }
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+        super.extractLabels(graphics, mouseX, mouseY)
         graphics.status(running(machine.progress > 0), 135, 84)
     }
 }
@@ -94,12 +94,12 @@ class LiquidSeparatorScreen(menu: MachineMenu<LiquidSeparatorBlockEntity>, inven
     override fun init() {
         super.init()
         reverseButton = addRenderableWidget(Button.builder(Component.literal(if (machine.reverse) "R-" else "R+")) {
-            PacketDistributor.sendToServer(MachineAction(machine.blockPos, 0))
+            ClientPacketDistributor.sendToServer(MachineAction(machine.blockPos, 0))
         }.bounds(leftPos + 110, topPos + 65, 20, 20).build())
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+        super.extractLabels(graphics, mouseX, mouseY)
         reverseButton?.message = Component.literal(if (machine.reverse) "R-" else "R+")
         graphics.status(running(machine.progress > 0), 128, 95)
     }
@@ -109,8 +109,8 @@ class GasBurnerScreen(menu: MachineMenu<GasBurnerBlockEntity>, inventory: Invent
     GsFluidScreen<GasBurnerBlockEntity>(menu, inventory, title, 205) {
     init { fluid(68, 38); power(6, 95); batteryInfo(79, 91) }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+        super.extractLabels(graphics, mouseX, mouseY)
         graphics.status(running(machine.active), 128, 95)
     }
 }

@@ -11,8 +11,9 @@ import host.bisquit.foundation.machine.gui
 import host.bisquit.foundation.rocket.LandingPadFullBlock
 import host.bisquit.foundation.rocket.RocketDestination
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
+import net.minecraft.core.UUIDUtil
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
@@ -30,10 +31,6 @@ class LaunchControllerBlock(properties: Properties) : MachineBlock(properties, L
         controller.ownerName = (placer as? Player)?.gameProfile?.name.orEmpty()
         controller.setChanged()
         level.sendBlockUpdated(pos, state, state, UPDATE_ALL)
-    }
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!state.`is`(newState.block)) (level.getBlockEntity(pos) as? LaunchController)?.removeController()
-        super.onRemove(state, level, pos, newState, moving)
     }
 }
 
@@ -75,16 +72,21 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
 
     fun canConfigure(player: Player) = owner?.equals(player.uuid) ?: (player.gameProfile.name == ownerName)
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        owner?.let { tag.putUUID("Owner", it) }
-        tag.putString("OwnerName", ownerName)
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        owner?.let { output.store("Owner", UUIDUtil.CODEC, it) }
+        output.putString("OwnerName", ownerName)
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        if (tag.hasUUID("Owner")) owner = tag.getUUID("Owner")
-        ownerName = tag.getString("OwnerName")
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        input.read("Owner", UUIDUtil.CODEC).ifPresent { owner = it }
+        ownerName = input.getStringOr("OwnerName", "")
+    }
+
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        removeController()
+        super.preRemoveSideEffects(pos, state)
     }
 
     private fun followOwner(world: ServerLevel) {
@@ -98,7 +100,7 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
     }
 
     internal fun restoreTickets(chunks: Iterable<Long>) {
-        forced = chunks.map(::ChunkPos).toSet()
+        forced = chunks.map(ChunkPos::unpack).toSet()
         ticketsFor = null
     }
 
@@ -137,10 +139,10 @@ class LaunchController(pos: BlockPos, state: BlockState) : MachineBlockEntity(Lo
         if (tickets == ticketsFor) return
         ticketsFor = tickets
         updateTickets(world, if (!tickets.first) emptySet() else buildSet {
-            add(ChunkPos(blockPos))
+            add(ChunkPos.containing(blockPos))
             pad?.let { dock ->
                 val kind = (dock.blockState.block as LandingPadFullBlock).kind
-                kind.area(dock.blockPos).forEach { add(ChunkPos(it)) }
+                kind.area(dock.blockPos).forEach { add(ChunkPos.containing(it)) }
             }
         })
     }

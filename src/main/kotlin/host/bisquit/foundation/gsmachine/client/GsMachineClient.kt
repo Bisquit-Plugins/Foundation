@@ -3,12 +3,12 @@ package host.bisquit.foundation.gsmachine.client
 import host.bisquit.foundation.gsmachine.*
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.neoforge.client.event.ModelEvent
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 
 internal object GsMachineClient {
     fun register(bus: IEventBus) {
-        bus.addListener { event: ModelEvent.RegisterAdditional -> event.register(AreaRenderer.MODEL) }
+        bus.addListener { event: ModelEvent.RegisterStandalone -> event.register(AreaRenderer.MODEL, AreaRenderer.UNBAKED) }
         bus.addListener { event: RegisterMenuScreensEvent ->
             event.register(GsFluidMachines.FUEL_MENU.get(), ::FluidGeneratorScreen)
             event.register(GsFluidMachines.GAS_MENU.get(), ::FluidGeneratorScreen)
@@ -27,8 +27,8 @@ internal object GsMachineClient {
             event.register(GsModification.MENU.get(), ::ModificationScreen)
         }
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
-            event.registerBlockEntityRenderer(GsFluidMachines.COLLECTOR.get()) { GsGasEffects() }
-            event.registerBlockEntityRenderer(GsFluidMachines.BURNER.get()) { GsGasEffects() }
+            event.registerBlockEntityRenderer(GsFluidMachines.COLLECTOR.get()) { GsGasEffects<GasCollectorBlockEntity>() }
+            event.registerBlockEntityRenderer(GsFluidMachines.BURNER.get()) { GsGasEffects<GasBurnerBlockEntity>() }
             event.registerBlockEntityRenderer(GsHydroponics.FARM.get(), ::HydroponicRenderer)
             event.registerBlockEntityRenderer(GsAreas.RADIATION.get()) { AreaRenderer() }
             event.registerBlockEntityRenderer(GsAreas.SHIELD.get()) { AreaRenderer() }

@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.Container
 import net.minecraft.world.level.Level
-import net.neoforged.neoforge.items.wrapper.InvWrapper
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper
 import kotlin.math.abs
 
 /** A docked vehicle's cargo bay, shared by rockets and adapters for ground vehicles. */
@@ -57,7 +57,7 @@ internal fun adjacentCargo(level: Level, pos: BlockPos, pads: AdjacentPad): Carg
     return object : CargoVehicle { override val cargo get() = vehicle.cargo }
 }
 
-internal val CargoVehicle.handler get() = InvWrapper(cargo)
+internal val CargoVehicle.handler get() = VanillaContainerWrapper.of(cargo)
 internal val CargoVehicle.cargoFull get() = (0 until cargo.containerSize).all {
     val stack = cargo.getItem(it)
     !stack.isEmpty && stack.count >= minOf(stack.maxStackSize, cargo.maxStackSize)

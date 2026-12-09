@@ -35,6 +35,7 @@ import mezz.jei.api.gui.handlers.IGuiContainerHandler
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter
 import mezz.jei.api.ingredients.subtypes.UidContext
 import mezz.jei.api.recipe.RecipeType
+import net.minecraft.world.item.crafting.RecipeType as VanillaRecipeType
 import mezz.jei.api.recipe.transfer.IRecipeTransferInfo
 import mezz.jei.api.registration.*
 import mezz.jei.api.runtime.IJeiRuntime
@@ -46,6 +47,10 @@ import net.minecraft.world.inventory.CraftingMenu
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.RecipeHolder
+import net.minecraft.world.item.crafting.RecipeMap
+import net.neoforged.bus.api.EventPriority
+import net.neoforged.neoforge.client.event.RecipesReceivedEvent
+import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.fml.ModList
 import net.neoforged.neoforge.fluids.SimpleFluidContent
 import java.util.Optional
@@ -56,6 +61,10 @@ class FoundationJeiPlugin : IModPlugin {
     private lateinit var oxygen: OxygenCategories
     private lateinit var refining: RefiningCategories
     private var workbenches = emptyList<WorkbenchCategory>()
+
+    init {
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST) { event: RecipesReceivedEvent -> received = event.recipeMap }
+    }
 
     override fun getPluginUid(): Identifier = Identifier.fromNamespaceAndPath(Foundation.ID, "jei")
 
@@ -87,25 +96,25 @@ class FoundationJeiPlugin : IModPlugin {
 
     override fun registerRecipes(registration: IRecipeRegistration) {
         val level = checkNotNull(Minecraft.getInstance().level) { "JEI recipes require a client level" }
-        val manager = level.recipeManager
-        registration.addRecipes(machines.compressing.recipeType, manager.getAllRecipesFor(Compressors.COMPRESSING.get()))
-        registration.addRecipes(machines.fabricating.recipeType, manager.getAllRecipesFor(Fabricators.RECIPES.get()))
-        registration.addRecipes(machines.assembling.recipeType, manager.getAllRecipesFor(GsRecipes.ASSEMBLING.get()))
-        registration.addRecipes(machines.rocketAssembling.recipeType, manager.getAllRecipesFor(GsRecipes.ROCKET_ASSEMBLING.get()))
-        registration.addRecipes(machines.recycling.recipeType, manager.getAllRecipesFor(GsRecipes.RECYCLING.get()))
-        registration.addRecipes(machines.generatorFuel.recipeType, manager.getAllRecipesFor(GsFluidRecipes.GENERATOR_FUEL.get()))
-        registration.addRecipes(machines.extracting.recipeType, manager.getAllRecipesFor(GsFluidRecipes.LIQUID_EXTRACTING.get()))
-        val separating = manager.getAllRecipesFor(GsFluidRecipes.LIQUID_SEPARATING.get())
+        val recipes = Minecraft.getInstance().singleplayerServer?.recipeManager?.recipeMap() ?: received
+        registration.addRecipes(machines.compressing.recipeType, recipes.byType(Compressors.COMPRESSING.get()).toList())
+        registration.addRecipes(machines.fabricating.recipeType, recipes.byType(Fabricators.RECIPES.get()).toList())
+        registration.addRecipes(machines.assembling.recipeType, recipes.byType(GsRecipes.ASSEMBLING.get()).toList())
+        registration.addRecipes(machines.rocketAssembling.recipeType, recipes.byType(GsRecipes.ROCKET_ASSEMBLING.get()).toList())
+        registration.addRecipes(machines.recycling.recipeType, recipes.byType(GsRecipes.RECYCLING.get()).toList())
+        registration.addRecipes(machines.generatorFuel.recipeType, recipes.byType(GsFluidRecipes.GENERATOR_FUEL.get()).toList())
+        registration.addRecipes(machines.extracting.recipeType, recipes.byType(GsFluidRecipes.LIQUID_EXTRACTING.get()).toList())
+        val separating = recipes.byType(GsFluidRecipes.LIQUID_SEPARATING.get()).toList()
         registration.addRecipes(machines.separating.recipeType, separating)
         registration.addRecipes(machines.combining.recipeType, separating)
-        val nasaRecipes = manager.getAllRecipesFor(Workbenches.RECIPES.get())
+        val nasaRecipes = recipes.byType(Workbenches.RECIPES.get())
         workbenches.forEach { category ->
-            registration.addRecipes(category.category.recipeType, nasaRecipes.filter { it.value.page == category.page.id })
+            registration.addRecipes(category.category.recipeType, nasaRecipes.filter { it.value().page == category.page.id })
         }
         val compression = OxygenRecipes.compression()
         registration.addRecipes(oxygen.compressing.recipeType, compression)
         registration.addRecipes(oxygen.decompressing.recipeType, compression)
-        registration.addRecipes(oxygen.refill.recipeType, OxygenRecipes.refill(level))
+        registration.addRecipes(oxygen.refill.recipeType, OxygenRecipes.refill(recipes.byType(VanillaRecipeType.CRAFTING), level))
         registration.addRecipes(refining.refinery.recipeType, RefiningRecipes.refining())
         registration.addRecipes(refining.liquefier.recipeType, RefiningRecipes.liquefying())
         registration.addRecipes(refining.synthesizer.recipeType, RefiningRecipes.synthesizing())
@@ -192,6 +201,9 @@ class FoundationJeiPlugin : IModPlugin {
     }
 
     private companion object {
+        /** The recipes the server last sent, for when the client is not also running the server. */
+        var received: RecipeMap = RecipeMap.EMPTY
+
         val infoItems = mapOf(
             "fluid_pipe" to "fluid_pipe", "fuel_loader" to "fuel_loader", "oxygen_collector" to "oxygen_collector",
             "oxygen_distributor" to "oxygen_distributor", "oxygen_sealer" to "oxygen_sealer", "electric_compressor" to "electric_compressor",
@@ -202,8 +214,6 @@ class FoundationJeiPlugin : IModPlugin {
 
 private object TankSubtype : ISubtypeInterpreter<ItemStack> {
     override fun getSubtypeData(ingredient: ItemStack, context: UidContext) = if (ingredient.damageValue > 0) "needs_oxygen" else "full"
-    @Deprecated("Required by JEI's legacy subtype API")
-    override fun getLegacyStringSubtypeInfo(ingredient: ItemStack, context: UidContext) = getSubtypeData(ingredient, context)
 }
 
 private object CanisterSubtype : ISubtypeInterpreter<ItemStack> {
@@ -211,8 +221,6 @@ private object CanisterSubtype : ISubtypeInterpreter<ItemStack> {
         val contents = ingredient.getOrDefault(CanisterItem.CONTENTS, SimpleFluidContent.EMPTY)
         return "${BuiltInRegistries.FLUID.getKey(contents.fluid)}:${contents.amount}"
     }
-    @Deprecated("Required by JEI's legacy subtype API")
-    override fun getLegacyStringSubtypeInfo(ingredient: ItemStack, context: UidContext) = getSubtypeData(ingredient, context)
 }
 
 /** MachineMenu is shared by all machines, so a universal class registration must also check the actual menu type. */
@@ -231,7 +239,7 @@ private class WorkbenchTransfer(private val category: WorkbenchCategory) : IReci
     override fun getContainerClass() = WorkbenchMenu::class.java
     override fun getMenuType() = Optional.of(CraftingFeature.workbenchMenu.get())
     override fun getRecipeType() = category.category.recipeType
-    override fun canHandle(menu: WorkbenchMenu, recipe: RecipeHolder<RocketAssemblerRecipe>) = menu.page.id == recipe.value.page
+    override fun canHandle(menu: WorkbenchMenu, recipe: RecipeHolder<RocketAssemblerRecipe>) = menu.page.id == recipe.value().page
     override fun getRecipeSlots(menu: WorkbenchMenu, recipe: RecipeHolder<RocketAssemblerRecipe>) = menu.slots.subList(1, 1 + menu.page.slots.size)
     override fun getInventorySlots(menu: WorkbenchMenu, recipe: RecipeHolder<RocketAssemblerRecipe>) = menu.slots.takeLast(36)
 }

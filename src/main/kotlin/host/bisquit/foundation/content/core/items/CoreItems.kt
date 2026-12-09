@@ -1,11 +1,13 @@
 package host.bisquit.foundation.content.core.items
 
-import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.OxygenTankItem
+import host.bisquit.foundation.content.armorMaterial
 import host.bisquit.foundation.content.description
+import host.bisquit.foundation.content.equipmentAsset
+import host.bisquit.foundation.content.repairsArmor
+import host.bisquit.foundation.content.toolMaterial
 import host.bisquit.foundation.content.gs.exo.yellowFruitFood
 import host.bisquit.foundation.core.registry.ContentModule
-import host.bisquit.foundation.core.registry.ItemEntry
 import host.bisquit.foundation.core.registry.SpaceRarity
 import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.energy.BatteryItem
@@ -25,54 +27,34 @@ import host.bisquit.foundation.utility.EmergencyKitItem
 import host.bisquit.foundation.vehicle.VehicleItem
 import host.bisquit.foundation.vehicle.VehicleKind
 import net.minecraft.ChatFormatting
+import net.minecraft.client.data.models.BlockModelGenerators
+import net.minecraft.client.data.models.ItemModelGenerators
+import net.minecraft.client.data.models.model.ModelTemplates
 import net.minecraft.core.component.DataComponents
-import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.BlockTags
 import net.minecraft.world.food.FoodProperties
 import net.minecraft.world.food.Foods
-import net.minecraft.world.item.ArmorItem
-import net.minecraft.world.item.ArmorMaterial
-import net.minecraft.world.item.AxeItem
 import net.minecraft.world.item.BucketItem
-import net.minecraft.world.item.DiggerItem
-import net.minecraft.world.item.HoeItem
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemInstance
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.ItemStackTemplate
 import net.minecraft.world.item.Items
-import net.minecraft.world.item.PickaxeItem
-import net.minecraft.world.item.ShovelItem
-import net.minecraft.world.item.SwordItem
 import net.minecraft.world.item.TooltipFlag
-import net.minecraft.world.item.crafting.Ingredient
-import net.neoforged.neoforge.client.model.generators.ItemModelProvider
-import net.neoforged.neoforge.common.SimpleTier
-import java.util.Optional
+import net.minecraft.world.item.component.Consumable
+import net.minecraft.world.item.component.Consumables
+import net.minecraft.world.item.component.TooltipDisplay
+import net.minecraft.world.item.equipment.ArmorType
+import net.minecraft.world.item.equipment.Equippable
+import java.util.function.Consumer
 
 val coreItemModules: List<ContentModule> = listOf(CoreItems, RawOres, MusicDiscs)
 
 object CoreItems : ContentModule("core_items") {
-    private val armorMaterials = registry(Registries.ARMOR_MATERIAL)
-    private val steelArmor = armorMaterials.register("steel") { ->
-        ArmorMaterial(
-            mapOf(
-                ArmorItem.Type.BOOTS to 3,
-                ArmorItem.Type.LEGGINGS to 6,
-                ArmorItem.Type.CHESTPLATE to 8,
-                ArmorItem.Type.HELMET to 3,
-            ),
-            9, SoundEvents.ARMOR_EQUIP_IRON, { Ingredient.of(COMPRESSED_STEEL) },
-            listOf(ArmorMaterial.Layer(Foundation.id("steel"))), 1f, 0f,
-        )
-    }
-    private val sensorArmor = armorMaterials.register("sensor_glasses") { ->
-        ArmorMaterial(
-            mapOf(ArmorItem.Type.HELMET to 0), 0, SoundEvents.ARMOR_EQUIP_IRON,
-            { Ingredient.EMPTY }, listOf(ArmorMaterial.Layer(Foundation.id("sensor_glasses"))), 0f, 0f,
-        )
-    }
-    private val steelTier = SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 768, 5f, 2f, 8) { Ingredient.EMPTY }
+    private val steelArmor = armorMaterial("steel", 30, listOf(3, 8, 6, 3), 9, toughness = 1f, repair = repairsArmor("steel"))
+    private val steelTools = toolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 768, 5f, 2f, 8)
 
     val SINGLE_SOLAR_MODULE = item("single_solar_module", properties())
     val FULL_SOLAR_PANEL = item("full_solar_panel", properties())
@@ -83,7 +65,7 @@ object CoreItems : ContentModule("core_items") {
     val COMPRESSED_COPPER = item("compressed_copper", properties())
     val COMPRESSED_TIN = item("compressed_tin", properties())
     val COMPRESSED_ALUMINUM = item("compressed_aluminum", properties())
-    val COMPRESSED_STEEL = item("compressed_steel", properties())
+    val COMPRESSED_STEEL = item("compressed_steel", properties()).tag(repairsArmor("steel"), repairsArmor("cobalt"))
     val COMPRESSED_BRONZE = item("compressed_bronze", properties())
     val COMPRESSED_IRON = item("compressed_iron", properties())
     val SOLAR_WAFER = item("solar_wafer", properties())
@@ -113,69 +95,65 @@ object CoreItems : ContentModule("core_items") {
     val BUGGY_SEAT = item("buggy_seat", properties().stacksTo(1))
     val BUGGY_STORAGE = item("buggy_storage", properties().stacksTo(1))
 
-    val DEHYDRATED_APPLE = food("dehydrated_apple", 8, 0.3f, canned = true)
-    val DEHYDRATED_CARROT = food("dehydrated_carrot", 8, 0.6f, canned = true)
-    val DEHYDRATED_MELON = food("dehydrated_melon", 4, 0.3f, canned = true)
-    val DEHYDRATED_POTATO = food("dehydrated_potato", 2, 0.3f, canned = true)
-    val CHEESE_SLICE = food("cheese_slice", 2, 0.1f)
-    val BURGER_BUN = food("burger_bun", 4, 0.8f)
-    val RAW_BEEF_PATTY = food("raw_beef_patty", 2, 0.3f)
-    val COOKED_BEEF_PATTY = food("cooked_beef_patty", 4, 0.6f)
-    val CHEESEBURGER = food("cheeseburger", 14, 1f)
-    val CANNED_BEEF = food("canned_beef", 8, 0.6f, canned = true)
-    val CHEESE_CURD = food("cheese_curd", 1, 0.1f)
+    private val cheeseSlice = food(2, 0.1f)
+    private val burgerBun = food(4, 0.8f)
+    private val cookedBeefPatty = food(4, 0.6f)
+    private val cheeseburger = food(14, 1f)
+    private val cheeseCurd = food(1, 0.1f)
 
+    val DEHYDRATED_APPLE = food("dehydrated_apple", food(8, 0.3f), canned = true)
+    val DEHYDRATED_CARROT = food("dehydrated_carrot", food(8, 0.6f), canned = true)
+    val DEHYDRATED_MELON = food("dehydrated_melon", food(4, 0.3f), canned = true)
+    val DEHYDRATED_POTATO = food("dehydrated_potato", food(2, 0.3f), canned = true)
+    val CHEESE_SLICE = food("cheese_slice", cheeseSlice)
+    val BURGER_BUN = food("burger_bun", burgerBun)
+    val RAW_BEEF_PATTY = food("raw_beef_patty", food(2, 0.3f))
+    val COOKED_BEEF_PATTY = food("cooked_beef_patty", cookedBeefPatty)
+    val CHEESEBURGER = food("cheeseburger", cheeseburger)
+    val CANNED_BEEF = food("canned_beef", food(8, 0.6f), canned = true)
+    val CHEESE_CURD = food("cheese_curd", cheeseCurd)
+
+    /** Canned vanilla and space foods: twice as filling as the food inside, with the same effects, leaving a tin canister. */
     val CANNED_FOODS = listOf(
-        "mushroom_stew" to { Foods.MUSHROOM_STEW }, "bread" to { Foods.BREAD },
-        "porkchop" to { Foods.PORKCHOP }, "cooked_porkchop" to { Foods.COOKED_PORKCHOP },
-        "golden_apple" to { Foods.GOLDEN_APPLE }, "enchanted_golden_apple" to { Foods.ENCHANTED_GOLDEN_APPLE },
-        "cod" to { Foods.COD }, "cooked_cod" to { Foods.COOKED_COD },
-        "salmon" to { Foods.SALMON }, "cooked_salmon" to { Foods.COOKED_SALMON },
-        "tropical_fish" to { Foods.TROPICAL_FISH }, "pufferfish" to { Foods.PUFFERFISH },
-        "cookie" to { Foods.COOKIE }, "dried_kelp" to { Foods.DRIED_KELP }, "cooked_beef" to { Foods.COOKED_BEEF },
-        "chicken" to { Foods.CHICKEN }, "cooked_chicken" to { Foods.COOKED_CHICKEN },
-        "rotten_flesh" to { Foods.ROTTEN_FLESH }, "spider_eye" to { Foods.SPIDER_EYE },
-        "baked_potato" to { Foods.BAKED_POTATO }, "poisonous_potato" to { Foods.POISONOUS_POTATO },
-        "golden_carrot" to { Foods.GOLDEN_CARROT }, "pumpkin_pie" to { Foods.PUMPKIN_PIE },
-        "rabbit" to { Foods.RABBIT }, "cooked_rabbit" to { Foods.COOKED_RABBIT }, "rabbit_stew" to { Foods.RABBIT_STEW },
-        "mutton" to { Foods.MUTTON }, "cooked_mutton" to { Foods.COOKED_MUTTON },
-        "beetroot" to { Foods.BEETROOT }, "beetroot_soup" to { Foods.BEETROOT_SOUP },
-        "sweet_berries" to { Foods.SWEET_BERRIES }, "glow_berries" to { Foods.GLOW_BERRIES },
-        "honey_bottle" to { Foods.HONEY_BOTTLE },
-        "cheese_slice" to { CHEESE_SLICE.food() }, "cheese_curd" to { CHEESE_CURD.food() },
-        "burger_bun" to { BURGER_BUN.food() }, "cooked_beef_patty" to { COOKED_BEEF_PATTY.food() },
-        "cheeseburger" to { CHEESEBURGER.food() }, "barnarda_c_yellow_fruits" to { yellowFruitFood },
-    ).map { (food, base) -> canned("canned_$food", glint = food == "enchanted_golden_apple", base) }
+        Triple("mushroom_stew", Foods.MUSHROOM_STEW, Consumables.DEFAULT_FOOD), Triple("bread", Foods.BREAD, Consumables.DEFAULT_FOOD),
+        Triple("porkchop", Foods.PORKCHOP, Consumables.DEFAULT_FOOD), Triple("cooked_porkchop", Foods.COOKED_PORKCHOP, Consumables.DEFAULT_FOOD),
+        Triple("golden_apple", Foods.GOLDEN_APPLE, Consumables.GOLDEN_APPLE),
+        Triple("enchanted_golden_apple", Foods.ENCHANTED_GOLDEN_APPLE, Consumables.ENCHANTED_GOLDEN_APPLE),
+        Triple("cod", Foods.COD, Consumables.DEFAULT_FOOD), Triple("cooked_cod", Foods.COOKED_COD, Consumables.DEFAULT_FOOD),
+        Triple("salmon", Foods.SALMON, Consumables.DEFAULT_FOOD), Triple("cooked_salmon", Foods.COOKED_SALMON, Consumables.DEFAULT_FOOD),
+        Triple("tropical_fish", Foods.TROPICAL_FISH, Consumables.DEFAULT_FOOD), Triple("pufferfish", Foods.PUFFERFISH, Consumables.PUFFERFISH),
+        Triple("cookie", Foods.COOKIE, Consumables.DEFAULT_FOOD), Triple("dried_kelp", Foods.DRIED_KELP, Consumables.DRIED_KELP),
+        Triple("cooked_beef", Foods.COOKED_BEEF, Consumables.DEFAULT_FOOD),
+        Triple("chicken", Foods.CHICKEN, Consumables.CHICKEN), Triple("cooked_chicken", Foods.COOKED_CHICKEN, Consumables.DEFAULT_FOOD),
+        Triple("rotten_flesh", Foods.ROTTEN_FLESH, Consumables.ROTTEN_FLESH), Triple("spider_eye", Foods.SPIDER_EYE, Consumables.SPIDER_EYE),
+        Triple("baked_potato", Foods.BAKED_POTATO, Consumables.DEFAULT_FOOD),
+        Triple("poisonous_potato", Foods.POISONOUS_POTATO, Consumables.POISONOUS_POTATO),
+        Triple("golden_carrot", Foods.GOLDEN_CARROT, Consumables.DEFAULT_FOOD), Triple("pumpkin_pie", Foods.PUMPKIN_PIE, Consumables.DEFAULT_FOOD),
+        Triple("rabbit", Foods.RABBIT, Consumables.DEFAULT_FOOD), Triple("cooked_rabbit", Foods.COOKED_RABBIT, Consumables.DEFAULT_FOOD),
+        Triple("rabbit_stew", Foods.RABBIT_STEW, Consumables.DEFAULT_FOOD),
+        Triple("mutton", Foods.MUTTON, Consumables.DEFAULT_FOOD), Triple("cooked_mutton", Foods.COOKED_MUTTON, Consumables.DEFAULT_FOOD),
+        Triple("beetroot", Foods.BEETROOT, Consumables.DEFAULT_FOOD), Triple("beetroot_soup", Foods.BEETROOT_SOUP, Consumables.DEFAULT_FOOD),
+        Triple("sweet_berries", Foods.SWEET_BERRIES, Consumables.DEFAULT_FOOD), Triple("glow_berries", Foods.GLOW_BERRIES, Consumables.DEFAULT_FOOD),
+        Triple("honey_bottle", Foods.HONEY_BOTTLE, Consumables.HONEY_BOTTLE),
+        Triple("cheese_slice", cheeseSlice, Consumables.DEFAULT_FOOD), Triple("cheese_curd", cheeseCurd, Consumables.DEFAULT_FOOD),
+        Triple("burger_bun", burgerBun, Consumables.DEFAULT_FOOD), Triple("cooked_beef_patty", cookedBeefPatty, Consumables.DEFAULT_FOOD),
+        Triple("cheeseburger", cheeseburger, Consumables.DEFAULT_FOOD), Triple("barnarda_c_yellow_fruits", yellowFruitFood, Consumables.DEFAULT_FOOD),
+    ).map { (food, base, consumable) -> canned("canned_$food", glint = food == "enchanted_golden_apple", base, consumable) }
 
-    val STEEL_PICKAXE = item("steel_pickaxe", Tab.GEAR) {
-        PickaxeItem(steelTier, properties().attributes(DiggerItem.createAttributes(steelTier, 1f, -2.8f)))
-    }
-    val STEEL_AXE = item("steel_axe", Tab.GEAR) {
-        AxeItem(steelTier, properties().attributes(DiggerItem.createAttributes(steelTier, 4f, -3f)))
-    }
-    val STEEL_SHOVEL = item("steel_shovel", Tab.GEAR) {
-        ShovelItem(steelTier, properties().attributes(DiggerItem.createAttributes(steelTier, 1.5f, -3f)))
-    }
-    val STEEL_HOE = item("steel_hoe", Tab.GEAR) {
-        HoeItem(steelTier, properties().attributes(DiggerItem.createAttributes(steelTier, -2f, 0f)))
-    }
-    val STEEL_SWORD = item("steel_sword", Tab.GEAR) {
-        SwordItem(steelTier, properties().attributes(SwordItem.createAttributes(steelTier, 3, -2.4f)))
-    }
-    val STEEL_HELMET = item("steel_helmet", Tab.GEAR) {
-        CoreArmorItem(steelArmor, ArmorItem.Type.HELMET, properties().durability(330), "steel_1")
-    }
-    val STEEL_CHESTPLATE = item("steel_chestplate", Tab.GEAR) {
-        CoreArmorItem(steelArmor, ArmorItem.Type.CHESTPLATE, properties().durability(480), "steel_2")
-    }
-    val STEEL_LEGGINGS = item("steel_leggings", Tab.GEAR) {
-        CoreArmorItem(steelArmor, ArmorItem.Type.LEGGINGS, properties().durability(450), "steel_3")
-    }
-    val STEEL_BOOTS = item("steel_boots", Tab.GEAR) {
-        CoreArmorItem(steelArmor, ArmorItem.Type.BOOTS, properties().durability(390), "steel_2")
-    }
+    val STEEL_PICKAXE = item("steel_pickaxe", properties().pickaxe(steelTools, 1f, -2.8f), Tab.GEAR)
+    val STEEL_AXE = item("steel_axe", properties().axe(steelTools, 4f, -3f), Tab.GEAR)
+    val STEEL_SHOVEL = item("steel_shovel", properties().shovel(steelTools, 1.5f, -3f), Tab.GEAR)
+    val STEEL_HOE = item("steel_hoe", properties().hoe(steelTools, -2f, 0f), Tab.GEAR)
+    val STEEL_SWORD = item("steel_sword", properties().sword(steelTools, 3f, -2.4f), Tab.GEAR)
+    val STEEL_HELMET = item("steel_helmet", properties().humanoidArmor(steelArmor, ArmorType.HELMET), Tab.GEAR)
+    val STEEL_CHESTPLATE = item("steel_chestplate", properties().humanoidArmor(steelArmor, ArmorType.CHESTPLATE), Tab.GEAR)
+    val STEEL_LEGGINGS = item("steel_leggings", properties().humanoidArmor(steelArmor, ArmorType.LEGGINGS), Tab.GEAR)
+    val STEEL_BOOTS = item("steel_boots", properties().humanoidArmor(steelArmor, ArmorType.BOOTS), Tab.GEAR)
+
+    /** A helmet without armor points that is never enchanted or repaired. */
     val SENSOR_GLASSES = item("sensor_glasses", Tab.GEAR) {
-        SensorGlassesItem(sensorArmor, properties().durability(2200))
+        SensorGlassesItem(properties().durability(2200).component(DataComponents.EQUIPPABLE, Equippable.builder(ArmorType.HELMET.slot)
+            .setEquipSound(SoundEvents.ARMOR_EQUIP_IRON).setAsset(equipmentAsset("sensor_glasses")).build()))
     }
 
     val OXYGEN_MASK = item("oxygen_mask", properties(), Tab.GEAR)
@@ -184,14 +162,13 @@ object CoreItems : ContentModule("core_items") {
     val MEDIUM_OXYGEN_TANK = item("medium_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().durability(1800)) }
     val HEAVY_OXYGEN_TANK = item("heavy_oxygen_tank", Tab.GEAR) { OxygenTankItem(properties().durability(2700)) }
     val INFINITE_OXYGEN = item("infinite_oxygen", Tab.GEAR) {
-        object : Item(properties().durability(1001).setNoRepair()
+        object : Item(properties().durability(1001).setNoCombineRepair()
             .description("infinite", color = ChatFormatting.DARK_GREEN)
             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)) {
-            override fun isEnchantable(stack: ItemStack) = false
-            override fun hasCraftingRemainingItem(stack: ItemStack) = true
-            override fun getCraftingRemainingItem(stack: ItemStack) = ItemStack(OIL_CANISTER.get())
-            override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
-                tooltip += Component.translatable("gui.foundation.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC)
+            override fun getCraftingRemainder(instance: ItemInstance) = ItemStackTemplate(OIL_CANISTER.get())
+            override fun appendHoverText(stack: ItemStack, context: TooltipContext, display: TooltipDisplay, tooltip: Consumer<Component>,
+                flag: TooltipFlag) {
+                tooltip.accept(Component.translatable("gui.foundation.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC))
             }
         }
     }
@@ -235,24 +212,22 @@ object CoreItems : ContentModule("core_items") {
 
     private fun properties() = Item.Properties().rarity(SpaceRarity.SPACE)
 
-    private fun ItemEntry<Item>.food() = requireNotNull(get().components().get(DataComponents.FOOD))
+    private fun food(nutrition: Int, saturation: Float) = FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()
 
-    private fun canned(id: String, glint: Boolean, base: () -> FoodProperties) = item(id) {
-        val food = base()
-        val properties = properties().food(FoodProperties(food.nutrition * 2, food.saturation * 2, food.canAlwaysEat,
-            food.eatSeconds, Optional.of(ItemStack(TIN_CANISTER)), food.effects))
+    private fun canned(id: String, glint: Boolean, base: FoodProperties, consumable: Consumable) = item(id) {
+        val properties = properties().food(FoodProperties(base.nutrition * 2, base.saturation * 2, base.canAlwaysEat), consumable)
+            .usingConvertsTo(TIN_CANISTER.get())
         Item(if (glint) properties.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true) else properties)
     }
 
-    override fun itemModels(provider: ItemModelProvider) {
-        CANNED_FOODS.forEach { provider.basicItem(it.get()) }
+    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {
+        CANNED_FOODS.forEach { items.generateFlatItem(it.get(), ModelTemplates.FLAT_ITEM) }
     }
 
-    private fun food(id: String, nutrition: Int, saturation: Float, canned: Boolean = false) = item(id) {
-        val food = FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation)
-        if (canned) food.usingConvertsTo(TIN_CANISTER)
-        Item(properties().food(food.build()).apply {
+    private fun food(id: String, food: FoodProperties, canned: Boolean = false) = item(id) {
+        val properties = properties().food(food).apply {
             if (id.startsWith("dehydrated_") || id == "cheeseburger") description(id, color = ChatFormatting.GREEN)
-        })
+        }
+        Item(if (canned) properties.usingConvertsTo(TIN_CANISTER.get()) else properties)
     }
 }

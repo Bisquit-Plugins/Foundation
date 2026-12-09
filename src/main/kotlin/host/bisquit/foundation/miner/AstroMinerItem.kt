@@ -19,7 +19,7 @@ class AstroMinerItem(properties: Properties) : Item(properties) {
         if (level.isClientSide) return InteractionResult.SUCCESS
         val player = context.player as? ServerPlayer ?: return InteractionResult.FAIL
         fun fail(key: String): InteractionResult {
-            player.displayClientMessage(Component.translatable("miner.foundation.$key"), false)
+            player.sendSystemMessage(Component.translatable("miner.foundation.$key"))
             return InteractionResult.FAIL
         }
         if (level.celestialBody?.value()?.kind == CelestialBody.Kind.STATION) return fail("station")

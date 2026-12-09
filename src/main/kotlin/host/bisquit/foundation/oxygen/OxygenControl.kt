@@ -47,7 +47,7 @@ data class OxygenControl(val menu: Int, val option: OxygenOption, val value: Int
                         machine.level?.sendBlockUpdated(machine.blockPos, machine.blockState, machine.blockState, 2)
                     }
                     is AirLockController -> {
-                        if (machine.owner.isNotEmpty() && machine.owner != player.gameProfile.name) return@playToServer
+                        if (machine.owner.isNotEmpty() && machine.owner != player.plainTextName) return@playToServer
                         when (payload.option) {
                             OxygenOption.REDSTONE -> machine.redstoneActivation = payload.value != 0
                             OxygenOption.DISTANCE -> machine.playerDistanceActivation = payload.value != 0
