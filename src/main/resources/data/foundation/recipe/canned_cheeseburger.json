@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "foundation:cheeseburger"
-    },
-    {
-      "item": "foundation:cheeseburger"
-    }
+    "foundation:tin_canister",
+    "foundation:cheeseburger",
+    "foundation:cheeseburger"
   ]
 }

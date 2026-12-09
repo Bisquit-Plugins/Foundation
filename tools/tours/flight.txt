@@ -1,8 +1,8 @@
 # A tier 1 rocket from the overworld: pad, countdown, ignition, launch, climb out of the atmosphere, the travel map.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
+server gamerule advance_time false
+server gamerule spawn_mobs false
 server time set 5000
 server forceload add -16 -16 15 15
 wait 20

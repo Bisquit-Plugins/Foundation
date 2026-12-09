@@ -11,17 +11,9 @@
     "XXX"
   ],
   "key": {
-    "W": {
-      "item": "foundation:beam_core"
-    },
-    "X": {
-      "item": "foundation:compressed_titanium"
-    },
-    "Y": {
-      "item": "minecraft:redstone"
-    },
-    "Z": {
-      "item": "minecraft:ender_pearl"
-    }
+    "W": "foundation:beam_core",
+    "X": "foundation:compressed_titanium",
+    "Y": "minecraft:redstone",
+    "Z": "minecraft:ender_pearl"
   }
 }

@@ -11,20 +11,10 @@
     "VZV"
   ],
   "key": {
-    "V": {
-      "item": "foundation:aluminum_wire"
-    },
-    "W": {
-      "tag": "c:plates/steel"
-    },
-    "X": {
-      "item": "minecraft:anvil"
-    },
-    "Y": {
-      "tag": "c:plates/bronze"
-    },
-    "Z": {
-      "tag": "foundation:wafer_advanced"
-    }
+    "V": "foundation:aluminum_wire",
+    "W": "#c:plates/steel",
+    "X": "minecraft:anvil",
+    "Y": "#c:plates/bronze",
+    "Z": "#foundation:wafer_advanced"
   }
 }

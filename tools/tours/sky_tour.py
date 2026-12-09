@@ -74,8 +74,8 @@ def world(name):
 def main():
     here = Path(__file__).parent
     for group, names in GROUPS.items():
-        lines = ["guiscale 4", "hud off", "server gamemode creative", "server gamerule doDaylightCycle false",
-                 "server gamerule doWeatherCycle false", "wait 40", "close", "chat clear"]
+        lines = ["guiscale 4", "hud off", "server gamemode creative", "server gamerule advance_time false",
+                 "server gamerule advance_weather false", "wait 40", "close", "chat clear"]
         for name in names:
             lines += world(name)
         lines.append("quit")

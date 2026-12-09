@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:baked_potato"
-    },
-    {
-      "item": "minecraft:baked_potato"
-    }
+    "foundation:tin_canister",
+    "minecraft:baked_potato",
+    "minecraft:baked_potato"
   ]
 }

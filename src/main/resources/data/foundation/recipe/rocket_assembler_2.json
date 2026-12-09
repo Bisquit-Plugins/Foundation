@@ -6,8 +6,6 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:compact_rocket_assembler"
-    }
+    "foundation:compact_rocket_assembler"
   ]
 }

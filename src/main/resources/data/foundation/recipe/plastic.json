@@ -5,9 +5,7 @@
     "id": "foundation:plastic",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:raw_plastic"
-  },
+  "ingredient": "foundation:raw_plastic",
   "experience": 0.0,
   "cookingtime": 200
 }

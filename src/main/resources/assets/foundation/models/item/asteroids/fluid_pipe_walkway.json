@@ -1,5 +1,4 @@
 {
   "parent": "foundation:block/asteroids/fluid_pipe_walkway_neswd",
-  "display": {},
-  "render_type": "minecraft:cutout"
+  "display": {}
 }

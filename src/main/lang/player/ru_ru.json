@@ -1,7 +1,7 @@
 {
   "container.foundation.player_gear": "Космическое снаряжение",
   "key.foundation.player_gear": "Открыть инвентарь космического снаряжения",
-  "key.categories.foundation": "Foundation",
+  "key.category.foundation.main": "Foundation",
   "tab.foundation.inventory": "Инвентарь",
   "tab.foundation.player_gear": "Космическое снаряжение"
 }

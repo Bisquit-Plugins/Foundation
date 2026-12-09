@@ -1,6 +1,5 @@
 {
   "parent": "minecraft:block/block",
-  "render_type": "minecraft:translucent",
   "elements": [
     {
       "name": "base",
@@ -469,7 +468,8 @@
             0.0,
             16.0,
             16.0
-          ]
+          ],
+          "tintindex": 0
         },
         "west": {
           "texture": "#0",
@@ -478,7 +478,8 @@
             0.0,
             0.0,
             16.0
-          ]
+          ],
+          "tintindex": 0
         }
       }
     },
@@ -503,7 +504,8 @@
             0.0,
             16.0,
             16.0
-          ]
+          ],
+          "tintindex": 0
         },
         "west": {
           "texture": "#0",
@@ -512,7 +514,8 @@
             0.0,
             0.0,
             16.0
-          ]
+          ],
+          "tintindex": 0
         }
       }
     }

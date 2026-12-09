@@ -11,11 +11,7 @@
     "YXY"
   ],
   "key": {
-    "X": {
-      "item": "foundation:vacuum_glass"
-    },
-    "Y": {
-      "item": "foundation:tin_decoration_block_2"
-    }
+    "X": "foundation:vacuum_glass",
+    "Y": "foundation:tin_decoration_block_2"
   }
 }

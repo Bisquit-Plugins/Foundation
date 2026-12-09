@@ -14,20 +14,14 @@
     "TCT"
   ],
   "key": {
-    "T": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
+    "T": "foundation:heavy_duty_plate_tier_4",
     "R": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:modern_battery",
       "components": {},
       "strict": true
     },
-    "C": {
-      "item": "minecraft:redstone"
-    },
-    "Y": {
-      "item": "foundation:sulfur"
-    }
+    "C": "minecraft:redstone",
+    "Y": "foundation:sulfur"
   }
 }

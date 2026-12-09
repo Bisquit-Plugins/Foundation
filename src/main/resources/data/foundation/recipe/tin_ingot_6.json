@@ -5,9 +5,7 @@
     "id": "foundation:tin_ingot",
     "count": 3
   },
-  "ingredient": {
-    "item": "foundation:tin_canister"
-  },
+  "ingredient": "foundation:tin_canister",
   "experience": 1.0,
   "cookingtime": 200
 }

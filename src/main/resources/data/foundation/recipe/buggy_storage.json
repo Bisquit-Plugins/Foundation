@@ -11,14 +11,8 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "tag": "c:plates/iron"
-    },
-    "Z": {
-      "item": "minecraft:chest"
-    }
+    "X": "#c:plates/steel",
+    "Y": "#c:plates/iron",
+    "Z": "minecraft:chest"
   }
 }

@@ -11,17 +11,9 @@
     "XYX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:magnesium_ingot"
-    },
-    "Y": {
-      "item": "foundation:energy_storage_cluster"
-    },
-    "W": {
-      "item": "foundation:wafer_modern"
-    },
-    "V": {
-      "item": "foundation:modern_machine_frame"
-    }
+    "X": "foundation:magnesium_ingot",
+    "Y": "foundation:energy_storage_cluster",
+    "W": "foundation:wafer_modern",
+    "V": "foundation:modern_machine_frame"
   }
 }

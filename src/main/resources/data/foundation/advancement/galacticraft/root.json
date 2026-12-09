@@ -15,7 +15,7 @@
     "show_toast": false,
     "announce_to_chat": false,
     "hidden": false,
-    "background": "foundation:textures/gui/galacticraft_background.png"
+    "background": "foundation:gui/galacticraft_background"
   },
   "criteria": {
     "tick": {

@@ -1,0 +1,467 @@
+{
+  "clock": "foundation:moon",
+  "period_ticks": 192000,
+  "time_markers": {
+    "minecraft:wake_up_from_sleep": 0,
+    "minecraft:day": {
+      "show_in_commands": true,
+      "ticks": 8000
+    },
+    "minecraft:noon": {
+      "show_in_commands": true,
+      "ticks": 48000
+    },
+    "minecraft:night": {
+      "show_in_commands": true,
+      "ticks": 104000
+    },
+    "minecraft:midnight": {
+      "show_in_commands": true,
+      "ticks": 144000
+    }
+  },
+  "tracks": {
+    "minecraft:audio/firefly_bush_sounds": {
+      "keyframes": [
+        {
+          "ticks": 100800,
+          "value": true
+        },
+        {
+          "ticks": 187208,
+          "value": false
+        }
+      ],
+      "modifier": "or"
+    },
+    "minecraft:gameplay/bees_stay_in_hive": {
+      "keyframes": [
+        {
+          "ticks": 100336,
+          "value": true
+        },
+        {
+          "ticks": 187680,
+          "value": false
+        }
+      ],
+      "modifier": "or"
+    },
+    "minecraft:gameplay/cat_waking_up_gift_chance": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 2896,
+          "value": 0.0
+        },
+        {
+          "ticks": 189336,
+          "value": 0.7
+        }
+      ],
+      "modifier": "maximum"
+    },
+    "minecraft:gameplay/creaking_active": {
+      "keyframes": [
+        {
+          "ticks": 100800,
+          "value": true
+        },
+        {
+          "ticks": 187208,
+          "value": false
+        }
+      ],
+      "modifier": "or"
+    },
+    "minecraft:gameplay/eyeblossom_open": {
+      "keyframes": [
+        {
+          "ticks": 100800,
+          "value": true
+        },
+        {
+          "ticks": 187208,
+          "value": false
+        }
+      ]
+    },
+    "minecraft:gameplay/monsters_burn": {
+      "keyframes": [
+        {
+          "ticks": 100336,
+          "value": false
+        },
+        {
+          "ticks": 187680,
+          "value": true
+        }
+      ],
+      "modifier": "or"
+    },
+    "minecraft:gameplay/sky_light_level": {
+      "keyframes": [
+        {
+          "ticks": 1064,
+          "value": 1.0
+        },
+        {
+          "ticks": 94936,
+          "value": 1.0
+        },
+        {
+          "ticks": 109360,
+          "value": 0.26666668
+        },
+        {
+          "ticks": 178640,
+          "value": 0.26666668
+        }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:gameplay/turtle_egg_hatch_chance": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 168496,
+          "value": 1.0
+        },
+        {
+          "ticks": 175240,
+          "value": 0.002
+        }
+      ],
+      "modifier": "maximum"
+    },
+    "minecraft:visual/cloud_color": {
+      "keyframes": [
+        {
+          "ticks": 1064,
+          "value": "#ffffffff"
+        },
+        {
+          "ticks": 94936,
+          "value": "#ffffffff"
+        },
+        {
+          "ticks": 109360,
+          "value": "#ff191926"
+        },
+        {
+          "ticks": 178640,
+          "value": "#ff191926"
+        }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:visual/moon_angle": {
+      "ease": {
+        "cubic_bezier": [
+          0.362,
+          0.241,
+          0.638,
+          0.759
+        ]
+      },
+      "keyframes": [
+        {
+          "ticks": 48000,
+          "value": 540.0
+        },
+        {
+          "ticks": 48000,
+          "value": 180.0
+        }
+      ]
+    },
+    "minecraft:visual/sky_color": {
+      "keyframes": [
+        {
+          "ticks": 1064,
+          "value": "#ffffff"
+        },
+        {
+          "ticks": 94936,
+          "value": "#ffffff"
+        },
+        {
+          "ticks": 109360,
+          "value": "#000000"
+        },
+        {
+          "ticks": 178640,
+          "value": "#000000"
+        }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:visual/sky_light_color": {
+      "keyframes": [
+        {
+          "ticks": 5840,
+          "value": "#ffffff"
+        },
+        {
+          "ticks": 90160,
+          "value": "#ffffff"
+        },
+        {
+          "ticks": 105120,
+          "value": "#7a7aff"
+        },
+        {
+          "ticks": 182880,
+          "value": "#7a7aff"
+        }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:visual/sky_light_factor": {
+      "keyframes": [
+        {
+          "ticks": 5840,
+          "value": 1.0
+        },
+        {
+          "ticks": 90160,
+          "value": 1.0
+        },
+        {
+          "ticks": 105120,
+          "value": 0.24
+        },
+        {
+          "ticks": 182880,
+          "value": 0.24
+        }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:visual/star_angle": {
+      "ease": {
+        "cubic_bezier": [
+          0.362,
+          0.241,
+          0.638,
+          0.759
+        ]
+      },
+      "keyframes": [
+        {
+          "ticks": 48000,
+          "value": 360.0
+        },
+        {
+          "ticks": 48000,
+          "value": 0.0
+        }
+      ]
+    },
+    "minecraft:visual/star_brightness": {
+      "keyframes": [
+        {
+          "ticks": 736,
+          "value": 0.037
+        },
+        {
+          "ticks": 5016,
+          "value": 0.0
+        },
+        {
+          "ticks": 90984,
+          "value": 0.0
+        },
+        {
+          "ticks": 93856,
+          "value": 0.016
+        },
+        {
+          "ticks": 95672,
+          "value": 0.044
+        },
+        {
+          "ticks": 99192,
+          "value": 0.143
+        },
+        {
+          "ticks": 101832,
+          "value": 0.258
+        },
+        {
+          "ticks": 105824,
+          "value": 0.5
+        },
+        {
+          "ticks": 182176,
+          "value": 0.5
+        },
+        {
+          "ticks": 184256,
+          "value": 0.364
+        },
+        {
+          "ticks": 186848,
+          "value": 0.225
+        },
+        {
+          "ticks": 190064,
+          "value": 0.101
+        }
+      ],
+      "modifier": "maximum"
+    },
+    "minecraft:visual/sun_angle": {
+      "ease": {
+        "cubic_bezier": [
+          0.362,
+          0.241,
+          0.638,
+          0.759
+        ]
+      },
+      "keyframes": [
+        {
+          "ticks": 48000,
+          "value": 360.0
+        },
+        {
+          "ticks": 48000,
+          "value": 0.0
+        }
+      ]
+    },
+    "minecraft:visual/sunrise_sunset_color": {
+      "keyframes": [
+        {
+          "ticks": 568,
+          "value": "#5fefa333"
+        },
+        {
+          "ticks": 2480,
+          "value": "#29f5ba33"
+        },
+        {
+          "ticks": 4520,
+          "value": "#06fbd433"
+        },
+        {
+          "ticks": 5840,
+          "value": "#00ffe533"
+        },
+        {
+          "ticks": 90160,
+          "value": "#00ffe533"
+        },
+        {
+          "ticks": 91176,
+          "value": "#04fcd833"
+        },
+        {
+          "ticks": 92176,
+          "value": "#0ff9cb33"
+        },
+        {
+          "ticks": 93520,
+          "value": "#29f5ba33"
+        },
+        {
+          "ticks": 95432,
+          "value": "#5fefa333"
+        },
+        {
+          "ticks": 97944,
+          "value": "#b1e78733"
+        },
+        {
+          "ticks": 98864,
+          "value": "#cce47e33"
+        },
+        {
+          "ticks": 100096,
+          "value": "#e9e07233"
+        },
+        {
+          "ticks": 100904,
+          "value": "#f6dd6b33"
+        },
+        {
+          "ticks": 101856,
+          "value": "#feda6333"
+        },
+        {
+          "ticks": 102728,
+          "value": "#fed75c33"
+        },
+        {
+          "ticks": 104280,
+          "value": "#ecd25133"
+        },
+        {
+          "ticks": 106016,
+          "value": "#c1cc4733"
+        },
+        {
+          "ticks": 110200,
+          "value": "#36be3733"
+        },
+        {
+          "ticks": 111104,
+          "value": "#1fbb3533"
+        },
+        {
+          "ticks": 112312,
+          "value": "#09b73333"
+        },
+        {
+          "ticks": 113536,
+          "value": "#00b33333"
+        },
+        {
+          "ticks": 174456,
+          "value": "#00b23333"
+        },
+        {
+          "ticks": 175688,
+          "value": "#09b73333"
+        },
+        {
+          "ticks": 176896,
+          "value": "#1fbb3533"
+        },
+        {
+          "ticks": 177800,
+          "value": "#36be3733"
+        },
+        {
+          "ticks": 181984,
+          "value": "#c1cc4733"
+        },
+        {
+          "ticks": 183720,
+          "value": "#ecd25133"
+        },
+        {
+          "ticks": 185272,
+          "value": "#fed75c33"
+        },
+        {
+          "ticks": 186176,
+          "value": "#feda6333"
+        },
+        {
+          "ticks": 187904,
+          "value": "#e9e07233"
+        },
+        {
+          "ticks": 189136,
+          "value": "#cce47e33"
+        },
+        {
+          "ticks": 190056,
+          "value": "#b1e78733"
+        }
+      ]
+    }
+  }
+}

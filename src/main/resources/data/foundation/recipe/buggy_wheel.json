@@ -11,11 +11,7 @@
     " W "
   ],
   "key": {
-    "W": {
-      "tag": "c:leathers"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    }
+    "W": "#c:leathers",
+    "X": "#c:plates/steel"
   }
 }

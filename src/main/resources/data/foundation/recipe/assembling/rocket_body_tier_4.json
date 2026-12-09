@@ -2,37 +2,19 @@
   "type": "foundation:assembling",
   "ingredients": [
     {
-      "type": "foundation:config",
+      "neoforge:ingredient_type": "foundation:config",
       "option": "advanced_rocket_craft",
       "value": false,
-      "ingredient": {
-        "item": "foundation:heavy_duty_plate_tier_4"
-      }
+      "ingredient": "foundation:heavy_duty_plate_tier_4"
     },
-    {
-      "item": "foundation:ambient_thermal_controller"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    {
-      "item": "foundation:oxygen_concentrator"
-    },
-    {
-      "item": "foundation:module_small_fuelcanister"
-    },
-    {
-      "item": "foundation:advanced_wafer"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    {
-      "item": "foundation:tier_3_rocket_engine"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    }
+    "foundation:ambient_thermal_controller",
+    "foundation:heavy_duty_plate_tier_4",
+    "foundation:oxygen_concentrator",
+    "foundation:module_small_fuelcanister",
+    "foundation:advanced_wafer",
+    "foundation:heavy_duty_plate_tier_4",
+    "foundation:tier_3_rocket_engine",
+    "foundation:heavy_duty_plate_tier_4"
   ],
   "shaped": true,
   "result": {

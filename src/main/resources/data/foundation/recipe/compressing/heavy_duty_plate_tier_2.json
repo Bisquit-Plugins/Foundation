@@ -1,12 +1,8 @@
 {
   "type": "foundation:compressing_shapeless",
   "ingredients": [
-    {
-      "item": "foundation:heavy_plating"
-    },
-    {
-      "item": "foundation:compressed_meteoric_iron"
-    }
+    "foundation:heavy_plating",
+    "foundation:compressed_meteoric_iron"
   ],
   "result": {
     "id": "foundation:heavy_duty_plate_tier_2",

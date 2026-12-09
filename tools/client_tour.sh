@@ -37,7 +37,7 @@ fi
 
 # Skip the first-run screens and keep ticking when the window loses focus.
 cat >run/options.txt <<OPTIONS
-version:3955
+version:5023
 onboardAccessibility:false
 tutorialStep:none
 skipMultiplayerWarning:true

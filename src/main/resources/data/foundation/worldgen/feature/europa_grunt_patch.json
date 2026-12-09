@@ -1,0 +1,16 @@
+{
+  "type": "foundation:vein_ore",
+  "discard_chance_on_air_exposure": 0,
+  "size": 25,
+  "targets": [
+    {
+      "state": {
+        "Name": "foundation:europa_grunt"
+      },
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "foundation:europa_surface_ice_2"
+      }
+    }
+  ]
+}

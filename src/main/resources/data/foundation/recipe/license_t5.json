@@ -11,16 +11,10 @@
     "   "
   ],
   "key": {
-    "X": {
-      "item": "foundation:blank_schematic"
-    },
+    "X": "foundation:blank_schematic",
     "Y": [
-      {
-        "item": "foundation:rocket_tier_4"
-      },
-      {
-        "item": "foundation:rocket_tier_4_prefueled"
-      }
+      "foundation:rocket_tier_4",
+      "foundation:rocket_tier_4_prefueled"
     ]
   }
 }

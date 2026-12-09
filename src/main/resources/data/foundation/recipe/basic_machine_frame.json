@@ -11,17 +11,9 @@
     "XYX"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "item": "foundation:basic_wafer"
-    },
-    "W": {
-      "item": "foundation:aluminum_wire"
-    },
-    "V": {
-      "item": "minecraft:redstone_block"
-    }
+    "X": "#c:plates/steel",
+    "Y": "foundation:basic_wafer",
+    "W": "foundation:aluminum_wire",
+    "V": "minecraft:redstone_block"
   }
 }

@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:rabbit_stew"
-    },
-    {
-      "item": "minecraft:rabbit_stew"
-    }
+    "foundation:tin_canister",
+    "minecraft:rabbit_stew",
+    "minecraft:rabbit_stew"
   ]
 }

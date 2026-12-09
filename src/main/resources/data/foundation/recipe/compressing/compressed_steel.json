@@ -1,19 +1,17 @@
 {
   "neoforge:conditions": [
-    {"type": "neoforge:not", "value": {"type": "neoforge:tag_empty", "tag": "c:ingots/steel"}}
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/steel"
+      }
+    }
   ],
   "type": "foundation:compressing_shapeless",
   "ingredients": [
-    [
-      {
-        "tag": "c:ingots/steel"
-      }
-    ],
-    [
-      {
-        "tag": "c:ingots/steel"
-      }
-    ]
+    "#c:ingots/steel",
+    "#c:ingots/steel"
   ],
   "result": {
     "id": "foundation:compressed_steel",

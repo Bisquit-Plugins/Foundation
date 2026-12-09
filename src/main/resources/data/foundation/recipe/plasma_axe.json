@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "X": {
-      "tag": "c:plates/cobalt"
-    },
-    "Z": {
-      "item": "foundation:aluminum_wire"
-    },
-    "V": {
-      "item": "foundation:battery"
-    },
-    "Y": {
-      "item": "foundation:steel_pole"
-    }
+    "X": "#c:plates/cobalt",
+    "Z": "foundation:aluminum_wire",
+    "V": "foundation:battery",
+    "Y": "foundation:steel_pole"
   },
   "pattern": [
     "XX ",

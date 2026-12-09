@@ -1,33 +1,15 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
-    {
-      "item": "foundation:plastic"
-    },
-    {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    {
-      "item": "foundation:plastic"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    {
-      "item": "foundation:wafer_modern"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    {
-      "item": "foundation:plastic"
-    },
-    {
-      "item": "minecraft:redstone"
-    },
-    {
-      "item": "foundation:plastic"
-    }
+    "foundation:plastic",
+    "foundation:heavy_aluminum_wire",
+    "foundation:plastic",
+    "foundation:heavy_duty_plate_tier_4",
+    "foundation:wafer_modern",
+    "foundation:heavy_duty_plate_tier_4",
+    "foundation:plastic",
+    "minecraft:redstone",
+    "foundation:plastic"
   ],
   "shaped": true,
   "result": {

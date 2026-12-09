@@ -11,17 +11,9 @@
     "XWX"
   ],
   "key": {
-    "W": {
-      "item": "minecraft:hopper"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "tag": "c:plates/aluminum"
-    },
-    "Z": {
-      "item": "minecraft:chest"
-    }
+    "W": "minecraft:hopper",
+    "X": "#c:plates/steel",
+    "Y": "#c:plates/aluminum",
+    "Z": "minecraft:chest"
   }
 }

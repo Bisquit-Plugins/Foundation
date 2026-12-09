@@ -11,11 +11,7 @@
     "   "
   ],
   "key": {
-    "X": {
-      "item": "foundation:tin_decoration_block_2"
-    },
-    "Y": {
-      "item": "minecraft:repeater"
-    }
+    "X": "foundation:tin_decoration_block_2",
+    "Y": "minecraft:repeater"
   }
 }

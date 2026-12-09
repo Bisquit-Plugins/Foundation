@@ -5,9 +5,7 @@
     "id": "minecraft:diamond",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:miranda_diamond_ore"
-  },
+  "ingredient": "foundation:miranda_diamond_ore",
   "experience": 1.0,
   "cookingtime": 100
 }

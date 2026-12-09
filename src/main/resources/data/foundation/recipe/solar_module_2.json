@@ -11,14 +11,8 @@
     "ZZZ"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:glass"
-    },
-    "Y": {
-      "tag": "foundation:wafer_solar_thin"
-    },
-    "Z": {
-      "item": "foundation:aluminum_wire"
-    }
+    "X": "minecraft:glass",
+    "Y": "#foundation:wafer_solar_thin",
+    "Z": "foundation:aluminum_wire"
   }
 }

@@ -2,8 +2,8 @@
 # then the survival HUD on the Moon: tanks, thermal, oxygen warning without a mask.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
+server gamerule advance_time false
+server gamerule spawn_mobs false
 server time set 5000
 server forceload add -16 -16 15 15
 wait 20

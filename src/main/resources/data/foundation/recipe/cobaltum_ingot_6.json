@@ -11,8 +11,6 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:cobaltum_nugget"
-    }
+    "X": "foundation:cobaltum_nugget"
   }
 }

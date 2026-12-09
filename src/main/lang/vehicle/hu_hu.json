@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Rover",
   "entity.foundation.mars_rover": "Marsjáró",
   "key.foundation.vehicle_inventory": "Űrjármű felszerelésének megnyitása",
-  "key.categories.foundation.vehicle": "Galacticraft Eszközök",
+  "key.category.foundation.vehicle": "Galacticraft Eszközök",
   "vehicle.foundation.accelerate": "Gyorsítás",
   "vehicle.foundation.decelerate": "Lassítás",
   "vehicle.foundation.fuel": "Üzemanyag",

@@ -11,32 +11,14 @@
     "FGH"
   ],
   "key": {
-    "A": {
-      "tag": "c:ores/diamond"
-    },
-    "B": {
-      "tag": "c:ores/lapis"
-    },
-    "C": {
-      "tag": "c:ores/gold"
-    },
-    "D": {
-      "tag": "c:ores/redstone"
-    },
-    "E": {
-      "tag": "c:ores/coal"
-    },
-    "F": {
-      "tag": "c:ores/cheese"
-    },
-    "G": {
-      "tag": "c:ores/desh"
-    },
-    "H": {
-      "tag": "c:ores/ilmenite"
-    },
-    "O": {
-      "item": "foundation:beam_core"
-    }
+    "A": "#c:ores/diamond",
+    "B": "#c:ores/lapis",
+    "C": "#c:ores/gold",
+    "D": "#c:ores/redstone",
+    "E": "#c:ores/coal",
+    "F": "#c:ores/cheese",
+    "G": "#c:ores/desh",
+    "H": "#c:ores/ilmenite",
+    "O": "foundation:beam_core"
   }
 }

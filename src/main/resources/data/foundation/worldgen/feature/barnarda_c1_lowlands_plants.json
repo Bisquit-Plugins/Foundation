@@ -1,0 +1,9 @@
+{
+  "type": "foundation:barnarda_c1_lowlands_plants",
+  "attempts": {
+    "water_lake_chance": 4,
+    "lava_lake_chance": 14,
+    "snow": 0,
+    "dripstone": 20
+  }
+}

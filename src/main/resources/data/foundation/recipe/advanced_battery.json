@@ -14,17 +14,13 @@
     "TCT"
   ],
   "key": {
-    "T": {
-      "tag": "c:plates/nickel"
-    },
+    "T": "#c:plates/nickel",
     "R": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:battery",
       "components": {},
       "strict": true
     },
-    "C": {
-      "item": "minecraft:redstone"
-    }
+    "C": "minecraft:redstone"
   }
 }

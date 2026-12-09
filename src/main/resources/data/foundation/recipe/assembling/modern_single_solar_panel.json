@@ -1,24 +1,12 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
-    {
-      "item": "foundation:dolomite_meal"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    },
-    {
-      "item": "foundation:dolomite_meal"
-    },
-    {
-      "item": "foundation:compressed_cobaltum"
-    },
-    {
-      "item": "foundation:single_solar_panel"
-    },
-    {
-      "item": "foundation:compressed_cobaltum"
-    }
+    "foundation:dolomite_meal",
+    "minecraft:gold_ingot",
+    "foundation:dolomite_meal",
+    "foundation:compressed_cobaltum",
+    "foundation:single_solar_panel",
+    "foundation:compressed_cobaltum"
   ],
   "shaped": false,
   "result": {

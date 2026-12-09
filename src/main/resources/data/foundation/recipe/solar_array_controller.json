@@ -11,14 +11,8 @@
     "XYX"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "Z": {
-      "tag": "foundation:wafer_advanced"
-    }
+    "X": "#c:plates/steel",
+    "Y": "foundation:heavy_aluminum_wire",
+    "Z": "#foundation:wafer_advanced"
   }
 }

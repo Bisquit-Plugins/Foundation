@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:melon_slice"
-    },
-    {
-      "item": "minecraft:melon_slice"
-    }
+    "foundation:tin_canister",
+    "minecraft:melon_slice",
+    "minecraft:melon_slice"
   ]
 }

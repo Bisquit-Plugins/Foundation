@@ -6,12 +6,8 @@
     "count": 1
   },
   "ingredient": [
-    {
-      "item": "foundation:aluminum_ore"
-    },
-    {
-      "item": "foundation:deepslate_aluminum_ore"
-    }
+    "foundation:aluminum_ore",
+    "foundation:deepslate_aluminum_ore"
   ],
   "experience": 0.5,
   "cookingtime": 100

@@ -11,17 +11,9 @@
     "WXW"
   ],
   "key": {
-    "W": {
-      "tag": "c:plates/steel"
-    },
-    "X": {
-      "item": "foundation:oxygen_fan"
-    },
-    "Y": {
-      "item": "foundation:oxygen_vent"
-    },
-    "Z": {
-      "tag": "c:plates/aluminum"
-    }
+    "W": "#c:plates/steel",
+    "X": "foundation:oxygen_fan",
+    "Y": "foundation:oxygen_vent",
+    "Z": "#c:plates/aluminum"
   }
 }

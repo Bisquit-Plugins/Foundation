@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Mondrover",
   "entity.foundation.mars_rover": "Marsrover",
   "key.foundation.vehicle_inventory": "Öffne Raumschiff-Inventar",
-  "key.categories.foundation.vehicle": "Galacticraft: Items",
+  "key.category.foundation.vehicle": "Galacticraft: Items",
   "vehicle.foundation.accelerate": "Beschleunigen",
   "vehicle.foundation.decelerate": "Verlangsamen",
   "vehicle.foundation.fuel": "Treibstoff",

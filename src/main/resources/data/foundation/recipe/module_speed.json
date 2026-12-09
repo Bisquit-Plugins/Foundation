@@ -11,14 +11,10 @@
     "BCB"
   ],
   "key": {
-    "X": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "Y": {
-      "item": "foundation:module_base"
-    },
+    "X": "foundation:heavy_aluminum_wire",
+    "Y": "foundation:module_base",
     "Z": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:liquid_nitrogen_canister",
       "components": {
         "foundation:canister_contents": {
@@ -28,11 +24,7 @@
       },
       "strict": false
     },
-    "C": {
-      "item": "foundation:wafer_modern"
-    },
-    "B": {
-      "tag": "c:ingots/nickel"
-    }
+    "C": "foundation:wafer_modern",
+    "B": "#c:ingots/nickel"
   }
 }

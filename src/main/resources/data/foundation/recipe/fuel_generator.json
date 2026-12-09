@@ -11,17 +11,9 @@
     "XXX"
   ],
   "key": {
-    "W": {
-      "item": "foundation:copper_canister"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "item": "minecraft:glass_pane"
-    },
-    "Z": {
-      "item": "foundation:coal_generator"
-    }
+    "W": "foundation:copper_canister",
+    "X": "#c:plates/steel",
+    "Y": "minecraft:glass_pane",
+    "Z": "foundation:coal_generator"
   }
 }

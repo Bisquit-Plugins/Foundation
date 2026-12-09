@@ -11,8 +11,6 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "tag": "foundation:item_silicon"
-    }
+    "X": "#foundation:item_silicon"
   }
 }

@@ -11,17 +11,9 @@
     "WYW"
   ],
   "key": {
-    "W": {
-      "item": "foundation:meteoric_iron_ingot"
-    },
-    "X": {
-      "item": "foundation:heavy_plating"
-    },
-    "Y": {
-      "tag": "foundation:wafer_advanced"
-    },
-    "Z": {
-      "item": "foundation:electric_furnace"
-    }
+    "W": "foundation:meteoric_iron_ingot",
+    "X": "foundation:heavy_plating",
+    "Y": "#foundation:wafer_advanced",
+    "Z": "foundation:electric_furnace"
   }
 }

@@ -5,9 +5,7 @@
     "id": "foundation:cobaltum_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:miranda_cobalt_ore"
-  },
+  "ingredient": "foundation:miranda_cobalt_ore",
   "experience": 1.0,
   "cookingtime": 100
 }

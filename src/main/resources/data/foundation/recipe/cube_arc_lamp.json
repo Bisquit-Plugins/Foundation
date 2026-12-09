@@ -11,14 +11,8 @@
     "XGX"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:iron_ingot"
-    },
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "A": {
-      "item": "foundation:arc_lamp"
-    }
+    "X": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "A": "foundation:arc_lamp"
   }
 }

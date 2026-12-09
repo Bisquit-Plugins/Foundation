@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:golden_apple"
-    },
-    {
-      "item": "minecraft:golden_apple"
-    }
+    "foundation:tin_canister",
+    "minecraft:golden_apple",
+    "minecraft:golden_apple"
   ]
 }

@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "バギー",
   "entity.foundation.mars_rover": "火星探査車",
   "key.foundation.vehicle_inventory": "スペースシップのインベントリの開閉",
-  "key.categories.foundation.vehicle": "Galacticraftのアイテム",
+  "key.category.foundation.vehicle": "Galacticraftのアイテム",
   "vehicle.foundation.accelerate": "加速する",
   "vehicle.foundation.decelerate": "減速する",
   "vehicle.foundation.fuel": "燃料",

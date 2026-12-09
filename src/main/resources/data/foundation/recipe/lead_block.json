@@ -11,8 +11,6 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:lead_ingot"
-    }
+    "X": "foundation:lead_ingot"
   }
 }

@@ -11,32 +11,14 @@
     "GHI"
   ],
   "key": {
-    "A": {
-      "item": "foundation:oxygen_distributor"
-    },
-    "B": {
-      "item": "foundation:oxygen_collector"
-    },
-    "C": {
-      "item": "foundation:oxygen_compressor"
-    },
-    "D": {
-      "item": "foundation:advanced_solar_panel"
-    },
-    "E": {
-      "item": "foundation:advanced_emergency_kit"
-    },
-    "F": {
-      "item": "foundation:advanced_solar_panel"
-    },
-    "G": {
-      "item": "foundation:energy_storage_module"
-    },
-    "H": {
-      "item": "foundation:terraformer"
-    },
-    "I": {
-      "item": "foundation:oxygen_storage_module"
-    }
+    "A": "foundation:oxygen_distributor",
+    "B": "foundation:oxygen_collector",
+    "C": "foundation:oxygen_compressor",
+    "D": "foundation:advanced_solar_panel",
+    "E": "foundation:advanced_emergency_kit",
+    "F": "foundation:advanced_solar_panel",
+    "G": "foundation:energy_storage_module",
+    "H": "foundation:terraformer",
+    "I": "foundation:oxygen_storage_module"
   }
 }

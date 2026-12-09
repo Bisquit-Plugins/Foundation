@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:beetroot"
-    },
-    {
-      "item": "minecraft:beetroot"
-    }
+    "foundation:tin_canister",
+    "minecraft:beetroot",
+    "minecraft:beetroot"
   ]
 }

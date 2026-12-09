@@ -2,8 +2,5 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "foundation:item/grapple"
-  },
-  "overrides": [
-    {"predicate": {"foundation:aiming": 1}, "model": "foundation:item/grapple_aiming"}
-  ]
+  }
 }

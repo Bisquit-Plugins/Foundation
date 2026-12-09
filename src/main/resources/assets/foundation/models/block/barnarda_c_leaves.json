@@ -2,6 +2,5 @@
   "parent": "block/leaves",
   "textures": {
     "all": "foundation:block/barnardssystem/barnarda_c/pink_leaves"
-  },
-  "render_type": "minecraft:cutout_mipped"
+  }
 }

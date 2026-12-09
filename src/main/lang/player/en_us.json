@@ -1,7 +1,7 @@
 {
   "container.foundation.player_gear": "Space gear",
   "key.foundation.player_gear": "Open space gear inventory",
-  "key.categories.foundation": "Foundation",
+  "key.category.foundation.main": "Foundation",
   "tab.foundation.inventory": "Inventory",
   "tab.foundation.player_gear": "Space gear"
 }

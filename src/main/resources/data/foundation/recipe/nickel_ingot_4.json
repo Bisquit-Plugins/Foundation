@@ -5,9 +5,7 @@
     "id": "foundation:nickel_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:miranda_nickel_ore"
-  },
+  "ingredient": "foundation:miranda_nickel_ore",
   "experience": 1.0,
   "cookingtime": 100
 }

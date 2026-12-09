@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "build/terrain_parity"
 DATA = ROOT / "src/main/resources/data/foundation/foundation"
 SEED = 20261111
-JDK = Path(os.environ.get("JAVA_HOME_21", "/Users/yolki/Library/Java/JavaVirtualMachines/temurin-21.0.11/Contents/Home"))
+JDK = Path(os.environ.get("JAVA_HOME_25", "/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home"))
 
 
 def bodies():

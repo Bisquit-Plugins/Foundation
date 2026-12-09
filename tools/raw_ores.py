@@ -7,14 +7,10 @@ map onto the ingot's brightness levels. Iron, copper and gold ores drop the vani
 """
 import json
 import sys
-import zipfile
-from io import BytesIO
 
 from PIL import Image
 
-from assetlib import ASSETS, ROOT
-
-VANILLA = ROOT / "build/moddev/artifacts/neoforge-21.1.265-client-extra-aka-minecraft-resources.jar"
+from assetlib import ASSETS, ROOT, VANILLA
 
 # Metal -> (ingot item, ingot texture, vanilla silhouette). Must match METALS in content/core/items/RawOres.kt.
 METALS = {
@@ -53,9 +49,8 @@ def draw(shape, ingot):
 
 
 def main():
-    with zipfile.ZipFile(VANILLA) as jar:
-        shapes = {name: Image.open(BytesIO(jar.read(f"assets/minecraft/textures/item/{name}.png"))).convert("RGBA")
-                  for name in {shape for _, _, shape in METALS.values()}}
+    shapes = {name: Image.open(VANILLA / f"assets/minecraft/textures/item/{name}.png").convert("RGBA")
+              for name in {shape for _, _, shape in METALS.values()}}
     sheet = Image.new("RGBA", (72 * 2, len(METALS) * 72), (48, 48, 48, 255)) if "--sheet" in sys.argv else None
     recipes = ROOT / "src/main/resources/data/foundation/recipe"
     for row, (metal, (ingot, texture, shape)) in enumerate(METALS.items()):
@@ -67,7 +62,7 @@ def main():
         (ASSETS / "models/item" / f"{item}.json").write_text(json.dumps(model, indent=2) + "\n")
         for kind, time in (("smelting", 200), ("blasting", 100)):
             recipe = {"type": f"minecraft:{kind}", "category": "misc", "cookingtime": time, "experience": 0.7,
-                      "ingredient": {"item": f"foundation:{item}"}, "result": {"count": 1, "id": f"foundation:{ingot}"}}
+                      "ingredient": f"foundation:{item}", "result": {"count": 1, "id": f"foundation:{ingot}"}}
             (recipes / f"{ingot}_from_{kind}_{item}.json").write_text(json.dumps(recipe, indent=2) + "\n")
         if sheet:
             sheet.alpha_composite(ingot_image.crop((0, 0, 16, 16)).resize((64, 64), Image.NEAREST), (4, row * 72 + 4))

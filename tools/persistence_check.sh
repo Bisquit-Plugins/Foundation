@@ -50,7 +50,7 @@ def power_setup(base, end):
 
 def setup():
     commands = [
-        'gamerule doMobSpawning false', 'gamerule doDaylightCycle false',
+        'gamerule spawn_mobs false', 'gamerule advance_time false',
         f'forceload add {main} {z} {main+95} {z+63}',
         f'forceload add {remote} {z} {remote+79} {z+15}', 'sleep 3',
         f'fill {main} {y-1} {z} {main+95} {y-1} {z+63} minecraft:stone',

@@ -6,11 +6,7 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:walkway"
-    },
-    {
-      "item": "foundation:fluid_pipe"
-    }
+    "foundation:walkway",
+    "foundation:fluid_pipe"
   ]
 }

@@ -9,11 +9,7 @@
     "XYX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:tin_decoration_block_2"
-    },
-    "Y": {
-      "item": "foundation:fluid_pipe"
-    }
+    "X": "foundation:tin_decoration_block_2",
+    "Y": "foundation:fluid_pipe"
   }
 }

@@ -14,20 +14,10 @@
     "ZZZ"
   ],
   "key": {
-    "X": {
-      "item": "foundation:oxygen_vent"
-    },
-    "Y": {
-      "item": "foundation:fluid_pipe"
-    },
-    "C": {
-      "item": "foundation:oxygen_tank_5"
-    },
-    "Z": {
-      "item": "foundation:compressed_titanium"
-    },
-    "A": {
-      "item": "foundation:oxygen_concentrator"
-    }
+    "X": "foundation:oxygen_vent",
+    "Y": "foundation:fluid_pipe",
+    "C": "foundation:oxygen_tank_5",
+    "Z": "foundation:compressed_titanium",
+    "A": "foundation:oxygen_concentrator"
   }
 }

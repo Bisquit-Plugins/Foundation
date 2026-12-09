@@ -11,8 +11,6 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:glass_pane"
-    }
+    "X": "minecraft:glass_pane"
   }
 }

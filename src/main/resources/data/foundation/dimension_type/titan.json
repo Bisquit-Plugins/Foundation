@@ -1,10 +1,28 @@
 {
   "ambient_light": 0.0,
-  "bed_works": false,
+  "attributes": {
+    "minecraft:gameplay/bed_rule": {
+      "can_sleep": "never",
+      "can_set_spawn": "never",
+      "destroy_on_use": true
+    },
+    "minecraft:gameplay/can_start_raid": false,
+    "minecraft:gameplay/straw_bed_rule": {
+      "can_sleep": "never",
+      "can_set_spawn": "never",
+      "destroy_on_use": true
+    },
+    "minecraft:visual/ambient_light_color": "#0a0a0a",
+    "minecraft:visual/cloud_color": "#ccffffff",
+    "minecraft:visual/cloud_height": 180.0,
+    "neoforge:custom_clouds": "foundation:titan",
+    "neoforge:custom_skybox": "foundation:titan",
+    "neoforge:custom_weather_effects": "foundation:titan"
+  },
   "coordinate_scale": 1.0,
-  "effects": "foundation:titan",
+  "default_clock": "foundation:titan",
   "has_ceiling": false,
-  "has_raids": false,
+  "has_ender_dragon_fight": false,
   "has_skylight": true,
   "height": 256,
   "infiniburn": "#minecraft:infiniburn_overworld",
@@ -16,8 +34,7 @@
     "min_inclusive": 0,
     "max_inclusive": 7
   },
-  "natural": false,
-  "piglin_safe": false,
-  "respawn_anchor_works": false,
-  "ultrawarm": false
+  "timelines": [
+    "foundation:titan"
+  ]
 }

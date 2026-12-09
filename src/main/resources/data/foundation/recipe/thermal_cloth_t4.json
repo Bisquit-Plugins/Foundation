@@ -11,17 +11,9 @@
     "XZX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:solar_dust"
-    },
-    "Y": {
-      "item": "foundation:ice_bucket"
-    },
-    "Z": {
-      "item": "foundation:unknow_crystal"
-    },
-    "C": {
-      "item": "foundation:thermal_cloth_t3"
-    }
+    "X": "foundation:solar_dust",
+    "Y": "foundation:ice_bucket",
+    "Z": "foundation:unknow_crystal",
+    "C": "foundation:thermal_cloth_t3"
   }
 }

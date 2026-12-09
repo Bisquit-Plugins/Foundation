@@ -1,18 +1,15 @@
 {
-  "has_precipitation": true,
-  "temperature": 0.5,
+  "attributes": {
+    "minecraft:visual/fog_color": "#a0a7be",
+    "minecraft:visual/sky_color": "#a192af"
+  },
+  "carvers": [],
   "downfall": 0.5,
   "effects": {
-    "sky_color": 10588847,
-    "fog_color": 10528702,
-    "water_color": 16777215,
-    "water_fog_color": 329011,
-    "grass_color": 52224,
-    "foliage_color": 52224
+    "foliage_color": "#00cc00",
+    "grass_color": "#00cc00",
+    "water_color": "#ffffff"
   },
-  "spawners": {},
-  "spawn_costs": {},
-  "carvers": {},
   "features": [
     [],
     [],
@@ -35,5 +32,7 @@
       "foundation:barnarda_c1_hills_plants"
     ],
     []
-  ]
+  ],
+  "has_precipitation": true,
+  "temperature": 0.5
 }

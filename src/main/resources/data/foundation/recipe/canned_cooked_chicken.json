@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:cooked_chicken"
-    },
-    {
-      "item": "minecraft:cooked_chicken"
-    }
+    "foundation:tin_canister",
+    "minecraft:cooked_chicken",
+    "minecraft:cooked_chicken"
   ]
 }

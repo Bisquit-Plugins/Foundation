@@ -5,9 +5,7 @@
     "id": "foundation:haumea_stone",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:haumea_cobblestone"
-  },
+  "ingredient": "foundation:haumea_cobblestone",
   "experience": 1.0,
   "cookingtime": 200
 }

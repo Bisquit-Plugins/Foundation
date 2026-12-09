@@ -9,8 +9,6 @@
     "X"
   ],
   "key": {
-    "X": {
-      "item": "foundation:meteoric_iron_block"
-    }
+    "X": "foundation:meteoric_iron_block"
   }
 }

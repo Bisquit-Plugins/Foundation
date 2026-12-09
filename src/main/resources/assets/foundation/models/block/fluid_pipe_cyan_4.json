@@ -1,6 +1,5 @@
 {
   "parent": "foundation:block/gc/fluid_pipe_nud",
-  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "foundation:gc5/block/cyan_glass_fluid_pipe",
     "pipeTex": "foundation:gc5/block/cyan_glass_fluid_pipe"

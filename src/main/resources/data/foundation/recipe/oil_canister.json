@@ -14,17 +14,9 @@
     "WZW"
   ],
   "key": {
-    "W": {
-      "tag": "c:plates/tin"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "item": "minecraft:glass"
-    },
-    "Z": {
-      "item": "foundation:tin_canister"
-    }
+    "W": "#c:plates/tin",
+    "X": "#c:plates/steel",
+    "Y": "minecraft:glass",
+    "Z": "foundation:tin_canister"
   }
 }

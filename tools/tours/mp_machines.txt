@@ -2,8 +2,8 @@
 # progress bars moving; a coal generator feeding an electric furnace through aluminium wire; fluid tanks and pipes.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
+server gamerule advance_time false
+server gamerule spawn_mobs false
 server time set 6000
 server forceload add 0 0 47 31
 wait 20

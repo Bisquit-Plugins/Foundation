@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:mars_cobblestone"
-  },
+  "ingredient": "foundation:mars_cobblestone",
   "count": 1,
   "outputs": [
     {

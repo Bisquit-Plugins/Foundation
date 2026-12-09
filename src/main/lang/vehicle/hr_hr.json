@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Rover",
   "entity.foundation.mars_rover": "Marsov rover",
   "key.foundation.vehicle_inventory": "Otvori Raketski Inventar",
-  "key.categories.foundation.vehicle": "Galacticraft Stvari",
+  "key.category.foundation.vehicle": "Galacticraft Stvari",
   "vehicle.foundation.accelerate": "Ubrzanje",
   "vehicle.foundation.decelerate": "Usporavanje",
   "vehicle.foundation.fuel": "Gorivo",

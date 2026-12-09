@@ -14,20 +14,14 @@
     "TCT"
   ],
   "key": {
-    "T": {
-      "tag": "c:plates/titanium"
-    },
+    "T": "#c:plates/titanium",
     "R": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:advanced_battery",
       "components": {},
       "strict": true
     },
-    "C": {
-      "item": "minecraft:redstone"
-    },
-    "Y": {
-      "item": "foundation:sulfur"
-    }
+    "C": "minecraft:redstone",
+    "Y": "foundation:sulfur"
   }
 }

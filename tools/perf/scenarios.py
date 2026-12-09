@@ -133,10 +133,10 @@ def main(label):
             time.sleep(1)
         if connection is None:
             raise RuntimeError("Server did not start")
-        command("gamerule doMobSpawning false")
-        command("gamerule commandModificationBlockLimit 65536")
-        command("gamerule doWeatherCycle false")
-        command("gamerule doDaylightCycle false")
+        command("gamerule spawn_mobs false")
+        command("gamerule max_block_modifications 65536")
+        command("gamerule advance_weather false")
+        command("gamerule advance_time false")
         command("time set 1000")
         command("weather clear")
         for name in (() if small_run or machines_only else ("mars", "venus", "barnarda_c", "asteroids")):

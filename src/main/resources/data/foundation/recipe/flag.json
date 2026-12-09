@@ -11,11 +11,7 @@
     "X  "
   ],
   "key": {
-    "X": {
-      "item": "foundation:steel_pole"
-    },
-    "Y": {
-      "item": "foundation:canvas"
-    }
+    "X": "foundation:steel_pole",
+    "Y": "foundation:canvas"
   }
 }

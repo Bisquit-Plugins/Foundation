@@ -11,17 +11,9 @@
     "WYW"
   ],
   "key": {
-    "W": {
-      "tag": "c:plates/tin"
-    },
-    "X": {
-      "tag": "c:plates/copper"
-    },
-    "Y": {
-      "tag": "foundation:wafer_basic"
-    },
-    "Z": {
-      "item": "foundation:tin_canister"
-    }
+    "W": "#c:plates/tin",
+    "X": "#c:plates/copper",
+    "Y": "#foundation:wafer_basic",
+    "Z": "foundation:tin_canister"
   }
 }

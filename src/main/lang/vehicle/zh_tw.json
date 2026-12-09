@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "星球車",
   "entity.foundation.mars_rover": "火星車",
   "key.foundation.vehicle_inventory": "打開飛船倉庫",
-  "key.categories.foundation.vehicle": "星系——物品",
+  "key.category.foundation.vehicle": "星系——物品",
   "vehicle.foundation.accelerate": "加速",
   "vehicle.foundation.decelerate": "減速",
   "vehicle.foundation.fuel": "燃料",

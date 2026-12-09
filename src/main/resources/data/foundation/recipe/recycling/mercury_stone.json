@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:mercury_stone"
-  },
+  "ingredient": "foundation:mercury_stone",
   "count": 1,
   "outputs": [
     {

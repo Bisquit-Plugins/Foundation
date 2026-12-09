@@ -2,8 +2,8 @@
 # inventories with their HUDs, astro wolf screen, alien villager trades.
 guiscale 6
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
+server gamerule advance_time false
+server gamerule spawn_mobs false
 server execute in foundation:moon run forceload add 0 0 15 15
 wait 20
 server execute in foundation:moon run fill 0 150 0 15 150 15 minecraft:smooth_stone

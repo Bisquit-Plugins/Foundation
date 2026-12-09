@@ -11,17 +11,9 @@
     "XYX"
   ],
   "key": {
-    "W": {
-      "tag": "c:gems/diamond"
-    },
-    "X": {
-      "item": "foundation:sensor_lens"
-    },
-    "Y": {
-      "item": "foundation:meteoric_iron_ingot"
-    },
-    "Z": {
-      "tag": "c:strings"
-    }
+    "W": "#c:gems/diamond",
+    "X": "foundation:sensor_lens",
+    "Y": "foundation:meteoric_iron_ingot",
+    "Z": "#c:strings"
   }
 }

@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [{"texture": "foundation:desh"}],
+    "humanoid_leggings": [{"texture": "foundation:desh"}]
+  }
+}

@@ -5,9 +5,7 @@
     "id": "minecraft:iron_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:miranda_iron_ore"
-  },
+  "ingredient": "foundation:miranda_iron_ore",
   "experience": 1.0,
   "cookingtime": 200
 }

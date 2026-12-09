@@ -6,11 +6,7 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "minecraft:crafting_table"
-    },
-    {
-      "tag": "c:plates/iron"
-    }
+    "minecraft:crafting_table",
+    "#c:plates/iron"
   ]
 }

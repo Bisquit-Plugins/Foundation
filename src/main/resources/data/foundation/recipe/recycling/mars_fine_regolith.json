@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:mars_fine_regolith"
-  },
+  "ingredient": "foundation:mars_fine_regolith",
   "count": 20,
   "outputs": [
     {

@@ -3,9 +3,9 @@
 # arrival by parachute.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
-server gamerule doWeatherCycle false
+server gamerule advance_time false
+server gamerule spawn_mobs false
+server gamerule advance_weather false
 server weather clear
 server time set 6000
 server forceload add 0 0 31 31

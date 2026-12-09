@@ -11,8 +11,6 @@
     "X"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/steel"
-    }
+    "X": "#c:plates/steel"
   }
 }

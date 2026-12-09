@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:mercury_surface"
-  },
+  "ingredient": "foundation:mercury_surface",
   "count": 1,
   "outputs": [],
   "fluid": {

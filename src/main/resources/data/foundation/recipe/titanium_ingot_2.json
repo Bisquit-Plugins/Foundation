@@ -5,9 +5,7 @@
     "id": "foundation:titanium_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:asteroid_ilmenite_ore"
-  },
+  "ingredient": "foundation:asteroid_ilmenite_ore",
   "experience": 0.5,
   "cookingtime": 200
 }

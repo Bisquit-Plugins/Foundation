@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "월면차",
   "entity.foundation.mars_rover": "화성 탐사차",
   "key.foundation.vehicle_inventory": "우주선 인벤토리 열기",
-  "key.categories.foundation.vehicle": "갤럭티크래프트 아이템",
+  "key.category.foundation.vehicle": "갤럭티크래프트 아이템",
   "vehicle.foundation.accelerate": "가속",
   "vehicle.foundation.decelerate": "감속",
   "vehicle.foundation.fuel": "연료",

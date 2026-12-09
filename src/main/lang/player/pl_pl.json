@@ -1,7 +1,7 @@
 {
   "container.foundation.player_gear": "Wyposażenie kosmiczne",
   "key.foundation.player_gear": "Otwórz ekwipunek kosmiczny",
-  "key.categories.foundation": "Foundation",
+  "key.category.foundation.main": "Foundation",
   "tab.foundation.inventory": "Ekwipunek",
   "tab.foundation.player_gear": "Wyposażenie kosmiczne"
 }

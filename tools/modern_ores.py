@@ -10,8 +10,6 @@ Writes textures/block/ore/<id>.png and points each ore's block model at it.
 """
 import argparse
 import json
-import zipfile
-from io import BytesIO
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +17,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/foundation"
-VANILLA = ROOT / "build/moddev/artifacts/neoforge-21.1.265-client-extra-aka-minecraft-resources.jar"
+VANILLA = Path("/Users/yolki/IdeaProjects/BisquitSpace/mc-sources-26.3")
 
 # Mineral: vanilla pattern and, for non-vanilla minerals, a palette from dark to light.
 MINERALS = {
@@ -163,12 +161,9 @@ def saturation(a):
 
 
 class Vanilla:
-    def __init__(self):
-        self.jar = zipfile.ZipFile(VANILLA)
-
     def texture(self, name):
-        data = self.jar.read(f"assets/minecraft/textures/block/{name}.png")
-        return np.array(Image.open(BytesIO(data)).convert("RGB").crop((0, 0, 16, 16)), float)
+        image = Image.open(VANILLA / f"assets/minecraft/textures/block/{name}.png")
+        return np.array(image.convert("RGB").crop((0, 0, 16, 16)), float)
 
     def pattern(self, name):
         base = self.texture("netherrack" if name == "nether_quartz" else "stone")

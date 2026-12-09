@@ -1,6 +1,6 @@
 #!/bin/sh
 # Plays a tour in a production client, installed the way a player installs the mod: the Prism Launcher instance
-# "Foundation Test" (Minecraft 1.21.1, NeoForge 21.1.265) with the mod jar from build/libs, KotlinForForge and JEI
+# "Foundation Test" (Minecraft 26.3, NeoForge 26.3.0.119) with the mod jar from build/libs, KotlinForForge and JEI
 # in mods/. (Re)creates the instance, launches it offline as the player Tour, waits for the game to quit (the tour
 # ends with `quit`; after PRISM_TIMEOUT seconds, default 900, it is killed) and prints crashes and errors from the
 # instance's log. Touches nothing in Prism outside the instance directory, and refuses to run while Prism is open,
@@ -18,9 +18,11 @@ PRISM="/Applications/Prism Launcher.app/Contents/MacOS/prismlauncher"
 NAME="Foundation Test"
 INST="$HOME/Library/Application Support/PrismLauncher/instances/$NAME"
 GAME="$INST/minecraft"
-JAVA="${JAVA_HOME_21:-/Users/yolki/Library/Java/JavaVirtualMachines/temurin-21.0.11/Contents/Home}/bin/java"
-KFF=build/prodserver/cache/kotlinforforge-5.12.0-all.jar
-JEI=$(ls "$HOME"/.gradle/caches/modules-2/files-2.1/mezz.jei/jei-1.21.1-neoforge/19.70.0.469/*/jei-1.21.1-neoforge-19.70.0.469.jar 2>/dev/null | head -1)
+JAVA="${JAVA_HOME_25:-/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home}/bin/java"
+NEO=26.3.0.119
+KFF=build/prodserver/cache/kotlinforforge-6.5.0-all.jar
+JEI_VERSION=31.25.0.136
+JEI=$(ls "$HOME"/.gradle/caches/modules-2/files-2.1/mezz.jei/jei-26.3-neoforge/$JEI_VERSION/*/jei-26.3-neoforge-$JEI_VERSION.jar 2>/dev/null | head -1)
 TEMPLATE=build/prism/world
 
 SERVER="" JEI_ON=1 TOUR_ON=1
@@ -44,7 +46,7 @@ JAR=$(ls build/libs/foundation-*.jar 2>/dev/null | grep -v -- "-sources" | head 
 [ -n "$JAR" ] || { echo "no mod jar in build/libs"; exit 1; }
 [ -f "$KFF" ] || PROD_NO_BUILD=1 tools/prod_server.sh >/dev/null 2>&1
 [ -f "$KFF" ] || { echo "no KotlinForForge in $KFF"; exit 1; }
-[ -z "$JEI_ON" ] || [ -f "$JEI" ] || { echo "no JEI 19.70.0.469 in the Gradle cache"; exit 1; }
+[ -z "$JEI_ON" ] || [ -f "$JEI" ] || { echo "no JEI $JEI_VERSION in the Gradle cache (a development run downloads it)"; exit 1; }
 
 # A fresh world for singleplayer: one made by the production server, kept as a template.
 if [ -z "$SERVER" ] && [ ! -d "$TEMPLATE" ]; then
@@ -91,11 +93,11 @@ CFG
 cat >"$INST/mmc-pack.json" <<'PACK'
 {
     "components": [
-        {"uid": "org.lwjgl3", "version": "3.3.3", "cachedName": "LWJGL 3", "cachedVersion": "3.3.3", "cachedVolatile": true, "dependencyOnly": true},
-        {"uid": "net.minecraft", "version": "1.21.1", "cachedName": "Minecraft", "cachedVersion": "1.21.1", "important": true,
-            "cachedRequires": [{"suggests": "3.3.3", "uid": "org.lwjgl3"}]},
-        {"uid": "net.neoforged", "version": "21.1.265", "cachedName": "NeoForge", "cachedVersion": "21.1.265",
-            "cachedRequires": [{"equals": "1.21.1", "uid": "net.minecraft"}]}
+        {"uid": "org.lwjgl3", "version": "3.4.3", "cachedName": "LWJGL 3", "cachedVersion": "3.4.3", "cachedVolatile": true, "dependencyOnly": true},
+        {"uid": "net.minecraft", "version": "26.3", "cachedName": "Minecraft", "cachedVersion": "26.3", "important": true,
+            "cachedRequires": [{"suggests": "3.4.3", "uid": "org.lwjgl3"}]},
+        {"uid": "net.neoforged", "version": "26.3.0.119", "cachedName": "NeoForge", "cachedVersion": "26.3.0.119",
+            "cachedRequires": [{"equals": "26.3", "uid": "net.minecraft"}]}
     ],
     "formatVersion": 1
 }
@@ -103,7 +105,7 @@ PACK
 cp "$JAR" "$KFF" "$GAME/mods/"
 [ -n "$JEI_ON" ] && cp "$JEI" "$GAME/mods/"
 cat >"$GAME/options.txt" <<OPTIONS
-version:3955
+version:5023
 onboardAccessibility:false
 tutorialStep:none
 skipMultiplayerWarning:true
@@ -129,8 +131,8 @@ fi
 # Offline launches also skip library downloads, so the first launch with this NeoForge is never offline.
 AS=""
 [ -n "$SERVER" ] && AS="--offline Tour"
-[ -d "$HOME/Library/Application Support/PrismLauncher/libraries/net/neoforged/neoforge/21.1.265" ] || {
-    echo "NeoForge 21.1.265 not installed in Prism yet: this launch uses the default account so Prism downloads it"; AS=""; }
+[ -d "$HOME/Library/Application Support/PrismLauncher/libraries/net/neoforged/neoforge/$NEO" ] || {
+    echo "NeoForge $NEO not installed in Prism yet: this launch uses the default account so Prism downloads it"; AS=""; }
 "$PRISM" --launch "$NAME" $AS $PLAY >build/prism-launcher.log 2>&1 &
 prism=$!
 game() { pgrep -f "instances/$NAME/natives" ; }

@@ -11,17 +11,9 @@
     "VBV"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:glass"
-    },
-    "B": {
-      "item": "foundation:basic_machine_frame"
-    },
-    "C": {
-      "tag": "minecraft:dirt"
-    },
-    "V": {
-      "item": "foundation:heavy_aluminum_wire"
-    }
+    "X": "minecraft:glass",
+    "B": "foundation:basic_machine_frame",
+    "C": "#minecraft:dirt",
+    "V": "foundation:heavy_aluminum_wire"
   }
 }

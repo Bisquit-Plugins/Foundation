@@ -1,33 +1,15 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
-    {
-      "tag": "c:plates/meteoric_iron"
-    },
-    {
-      "item": "minecraft:ink_sac"
-    },
-    {
-      "tag": "c:plates/meteoric_iron"
-    },
-    {
-      "item": "minecraft:purple_dye"
-    },
-    {
-      "item": "minecraft:paper"
-    },
-    {
-      "item": "minecraft:purple_dye"
-    },
-    {
-      "tag": "c:plates/meteoric_iron"
-    },
-    {
-      "item": "minecraft:ink_sac"
-    },
-    {
-      "tag": "c:plates/meteoric_iron"
-    }
+    "#c:plates/meteoric_iron",
+    "minecraft:ink_sac",
+    "#c:plates/meteoric_iron",
+    "minecraft:purple_dye",
+    "minecraft:paper",
+    "minecraft:purple_dye",
+    "#c:plates/meteoric_iron",
+    "minecraft:ink_sac",
+    "#c:plates/meteoric_iron"
   ],
   "shaped": false,
   "result": {

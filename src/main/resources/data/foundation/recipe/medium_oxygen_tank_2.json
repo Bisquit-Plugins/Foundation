@@ -10,7 +10,7 @@
   },
   "ingredients": [
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:liquid_oxygen_canister",
       "components": {
         "foundation:canister_contents": {
@@ -21,7 +21,7 @@
       "strict": false
     },
     {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:medium_oxygen_tank",
       "components": {
         "minecraft:damage": 1800

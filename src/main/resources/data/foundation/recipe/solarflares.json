@@ -11,11 +11,7 @@
     "YXY"
   ],
   "key": {
-    "X": {
-      "item": "foundation:part_solarflares"
-    },
-    "Y": {
-      "item": "foundation:steel_pole"
-    }
+    "X": "foundation:part_solarflares",
+    "Y": "foundation:steel_pole"
   }
 }

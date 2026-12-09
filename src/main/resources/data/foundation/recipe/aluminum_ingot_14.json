@@ -5,9 +5,7 @@
     "id": "foundation:aluminum_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:mars_aluminum_ore"
-  },
+  "ingredient": "foundation:mars_aluminum_ore",
   "experience": 1.0,
   "cookingtime": 200
 }

@@ -9,8 +9,6 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:mars_dungeon_brick"
-    }
+    "X": "foundation:mars_dungeon_brick"
   }
 }

@@ -14,13 +14,13 @@ import json
 import math
 import re
 import sys
-import zipfile
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = Path('/Users/yolki/IdeaProjects/BisquitSpace')
+VANILLA = REFERENCE / 'mc-sources-26.3'
 KOTLIN = ROOT / 'src/main/kotlin/host/bisquit/foundation'
 MOD = 'foundation:'
 
@@ -69,13 +69,9 @@ class Audit:
         self.load()
 
     def load(self):
-        jar = ROOT / 'build/moddev/artifacts/neoforge-21.1.265-client-extra-aka-minecraft-resources.jar'
-        jars = [jar, ROOT / 'build/moddev/artifacts/neoforge-21.1.265.jar']
-        for jar in jars:
-            with zipfile.ZipFile(jar) as archive:
-                for name in sorted(archive.namelist()):
-                    if name.startswith('data/') and name.endswith('.json'):
-                        self.add_data(name[5:], json.loads(archive.read(name)), str(jar.relative_to(ROOT)) + '!/' + name)
+        # Vanilla and NeoForge data (the c: and neoforge: tags) as Minecraft 26.3 ships them.
+        for path in sorted((VANILLA / 'data').rglob('*.json')):
+            self.add_data(str(path.relative_to(VANILLA / 'data')), json.loads(path.read_text()), str(path))
         for directory in ('src/generated/resources/data', 'src/main/resources/data'):
             for path in sorted((ROOT / directory).rglob('*.json')):
                 self.add_data(str(path.relative_to(ROOT / directory)), json.loads(path.read_text()), str(path.relative_to(ROOT)))
@@ -105,17 +101,11 @@ class Audit:
                         for entry in entries:
                             if isinstance(entry, dict) and 'id' in entry:
                                 self.sources.setdefault(ident(entry['id']), entry)
-        # The vanilla jar's item models provide the requested vanilla item list.
-        with zipfile.ZipFile(jars[0]) as archive:
-            vanilla = {f'minecraft:{Path(name).stem}' for name in archive.namelist()
-                       if name.startswith('assets/minecraft/models/item/') and name.endswith('.json')}
-        # Bow pulling and other model variants are not registered items.
-        declarations = (REFERENCE / 'mc-sources/net/minecraft/world/item/Items.java').read_text()
-        registered = {'minecraft:' + name.lower() for name in re.findall(r'public static final Item ([A-Z_0-9]+)\s*=', declarations)}
-        vanilla &= registered
-        self.vanilla = vanilla
-        for item in sorted(vanilla):
-            self.known[item] = {'step': 0, 'kind': 'vanilla_seed', 'source': str(jars[0].relative_to(ROOT))}
+        # Every registered vanilla item has a client item, so these provide the requested vanilla item list.
+        items = VANILLA / 'assets/minecraft/items'
+        self.vanilla = {f'minecraft:{path.stem}' for path in items.glob('*.json')}
+        for item in sorted(self.vanilla):
+            self.known[item] = {'step': 0, 'kind': 'vanilla_seed', 'source': str(items)}
         self.known['body:minecraft:overworld'] = {'step': 0, 'kind': 'start', 'source': 'Overworld player'}
         for fluid in ('water', 'lava'):
             self.known['fluid:minecraft:' + fluid] = {'step': 0, 'kind': 'vanilla_seed', 'source': 'vanilla world'}
@@ -167,13 +157,12 @@ class Audit:
             return self.tag(registry, value[1:]) if value.startswith('#') else {value}
         if isinstance(value, list):
             return set().union(*(self.group(v, registry) for v in value))
-        if 'item' in value:
-            return {value['item']}
-        if 'tag' in value:
-            return self.tag(registry, value['tag'])
-        if value.get('type') == 'neoforge:components':
+        kind = value.get('neoforge:ingredient_type')
+        if kind == 'neoforge:components':
             return self.group(value['items'], registry)
-        if value.get('type') == 'foundation:config':
+        if kind == 'neoforge:compound':
+            return self.group(value['children'], registry)
+        if kind == 'foundation:config':
             return self.group(value['ingredient'], registry)
         raise ValueError(f'Unsupported ingredient: {value}')
 
@@ -241,7 +230,8 @@ class Audit:
                 for features in data.get('features', []):
                     for feature in features:
                         self.feature(feature, body)
-                for category in data.get('spawners', {}).values():
+                spawns = data.get('attributes', {}).get('minecraft:gameplay/natural_mob_spawns', {})
+                for category in spawns.get('spawns_by_category', {}).values():
                     for spawn in category:
                         self.edge('entity:' + spawn['type'], ['body:' + body], source, 'spawn')
         for _, modifier, source in self.entries('neoforge/biome_modifier'):
@@ -252,7 +242,8 @@ class Audit:
                     for feature in modifier['features']:
                         self.feature(feature, body)
                 elif modifier['type'] == 'neoforge:add_spawns':
-                    for spawn in modifier['spawners']:
+                    spawners = modifier['spawners']
+                    for spawn in spawners if isinstance(spawners, list) else [spawners]:
                         self.edge('entity:' + spawn['type'], ['body:' + body], source, 'spawn')
         self.structures()
 
@@ -263,8 +254,8 @@ class Audit:
             return
         config = data['feature']
         if isinstance(config, str):
-            config, source = self.get('worldgen/configured_feature', config)
-        for block in self.states(config.get('config', {})):
+            config, source = self.get('worldgen/feature', config)
+        for block in self.states(config):
             self.block(block, body, source)
         # Code-generated decorations, from the named source files.
         outputs = {
@@ -367,11 +358,12 @@ class Audit:
             return
         if not isinstance(data, dict):
             return
-        for condition in data.get('conditions', []):
-            if condition.get('condition') == 'foundation:advanced_rocket_craft':
+        condition = data.get('condition', {})
+        for condition in condition.get('terms', []) if condition.get('type') == 'minecraft:all_of' else [condition]:
+            if condition.get('type') == 'foundation:advanced_rocket_craft':
                 if condition.get('enabled', True) is False:
                     return
-            if condition.get('condition') == 'minecraft:random_chance' and condition['chance'] <= 0:
+            if condition.get('type') == 'minecraft:random_chance' and condition['chance'] <= 0:
                 return
         if data.get('type') == 'minecraft:item' and data.get('weight', 1) > 0:
             self.edge(data['name'], needs, source, 'loot')
@@ -435,6 +427,8 @@ class Audit:
                     needs.append('energy')
             elif kind in ('smelting', 'blasting'):
                 needs.extend(['minecraft:furnace', 'minecraft:coal'])
+            elif kind == 'stonecutting':
+                needs.append('minecraft:stonecutter')
             elif kind == 'generator_fuel':
                 fuel = recipe['fuel']['id']
                 self.edge('energy', [{ident('gas_generator') if recipe['gas'] else ident('fuel_generator')},
@@ -676,7 +670,7 @@ class Audit:
         custom = {'foundation:launch_rocket': ['body:foundation:moon'],
                   'foundation:create_space_station': ['body:foundation:overworld_station'],
                   'foundation:boss_moon': ['entity:foundation:evolved_skeleton_boss']}
-        trigger_source = REFERENCE / 'mc-sources/net/minecraft/advancements/CriteriaTriggers.java'
+        trigger_source = VANILLA / 'net/minecraft/advancements/triggers/CriteriaTriggers.java'
         vanilla_triggers = {'minecraft:' + name for name in re.findall(r'register\("([^"]+)"', trigger_source.read_text())}
         for name, data, source in self.entries('advancement'):
             self.advancements[name] = data
@@ -707,10 +701,10 @@ class Audit:
                                 self.errors.append(source + ': unknown dimension ' + dimension)
                             needs.append('body:' + dimension)
                 elif trigger == 'minecraft:enter_block':
-                    block = conditions['block']
-                    if block not in self.blocks:
-                        self.errors.append(source + ': unknown block ' + block)
-                    needs.append('block:' + block)
+                    blocks = self.group(conditions['blocks'], 'block')
+                    if not blocks or blocks - self.blocks.keys():
+                        self.errors.append(source + ': unknown blocks ' + str(conditions['blocks']))
+                    needs.append({'block:' + block for block in blocks})
                 self.edge('criterion:' + name + '/' + criterion, needs, source, 'advancement_criterion')
             requirements = data.get('requirements', [[criterion] for criterion in data['criteria']])
             for group in requirements:

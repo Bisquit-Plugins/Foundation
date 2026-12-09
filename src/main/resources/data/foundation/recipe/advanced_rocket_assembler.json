@@ -11,26 +11,12 @@
     "BNB"
   ],
   "key": {
-    "V": {
-      "item": "foundation:advanced_wafer"
-    },
-    "W": {
-      "item": "foundation:rocket_assembler"
-    },
-    "X": {
-      "item": "foundation:electric_compressor"
-    },
-    "Y": {
-      "item": "foundation:basic_machine_frame"
-    },
-    "Z": {
-      "item": "foundation:circuit_fabricator"
-    },
-    "B": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "N": {
-      "item": "foundation:assembly_machine"
-    }
+    "V": "foundation:advanced_wafer",
+    "W": "foundation:rocket_assembler",
+    "X": "foundation:electric_compressor",
+    "Y": "foundation:basic_machine_frame",
+    "Z": "foundation:circuit_fabricator",
+    "B": "foundation:heavy_aluminum_wire",
+    "N": "foundation:assembly_machine"
   }
 }

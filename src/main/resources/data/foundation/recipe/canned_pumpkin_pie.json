@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:pumpkin_pie"
-    },
-    {
-      "item": "minecraft:pumpkin_pie"
-    }
+    "foundation:tin_canister",
+    "minecraft:pumpkin_pie",
+    "minecraft:pumpkin_pie"
   ]
 }

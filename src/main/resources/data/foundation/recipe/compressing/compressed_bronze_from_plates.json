@@ -1,12 +1,8 @@
 {
   "type": "foundation:compressing_shapeless",
   "ingredients": [
-    {
-      "item": "foundation:compressed_copper"
-    },
-    {
-      "item": "foundation:compressed_tin"
-    }
+    "foundation:compressed_copper",
+    "foundation:compressed_tin"
   ],
   "result": {
     "id": "foundation:compressed_bronze",

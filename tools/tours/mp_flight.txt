@@ -2,8 +2,8 @@
 # walking on the Moon with the survival HUD, then a rocket back to the Overworld.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
+server gamerule advance_time false
+server gamerule spawn_mobs false
 server time set 5000
 server forceload add -16 -16 15 15
 wait 20

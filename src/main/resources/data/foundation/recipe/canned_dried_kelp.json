@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:dried_kelp"
-    },
-    {
-      "item": "minecraft:dried_kelp"
-    }
+    "foundation:tin_canister",
+    "minecraft:dried_kelp",
+    "minecraft:dried_kelp"
   ]
 }

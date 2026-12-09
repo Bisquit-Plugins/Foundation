@@ -1,0 +1,54 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "foundation:fill",
+    "entries": [
+      {
+        "threshold": 0.001,
+        "model": {
+          "type": "minecraft:model",
+          "model": "foundation:item/fluid/fuel_canister_1"
+        }
+      },
+      {
+        "threshold": 0.167,
+        "model": {
+          "type": "minecraft:model",
+          "model": "foundation:item/fluid/fuel_canister_2"
+        }
+      },
+      {
+        "threshold": 0.334,
+        "model": {
+          "type": "minecraft:model",
+          "model": "foundation:item/fluid/fuel_canister_3"
+        }
+      },
+      {
+        "threshold": 0.501,
+        "model": {
+          "type": "minecraft:model",
+          "model": "foundation:item/fluid/fuel_canister_4"
+        }
+      },
+      {
+        "threshold": 0.668,
+        "model": {
+          "type": "minecraft:model",
+          "model": "foundation:item/fluid/fuel_canister_5"
+        }
+      },
+      {
+        "threshold": 0.835,
+        "model": {
+          "type": "minecraft:model",
+          "model": "foundation:item/fluid/fuel_canister_6"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "foundation:item/fuel_canister"
+    }
+  }
+}

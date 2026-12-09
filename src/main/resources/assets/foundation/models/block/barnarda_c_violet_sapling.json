@@ -2,6 +2,5 @@
   "parent": "block/tinted_cross",
   "textures": {
     "cross": "foundation:block/barnardssystem/barnarda_c/violet_sapling"
-  },
-  "render_type": "minecraft:cutout"
+  }
 }

@@ -5,9 +5,7 @@
     "id": "minecraft:quartz",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:miranda_quartz_ore"
-  },
+  "ingredient": "foundation:miranda_quartz_ore",
   "experience": 1.0,
   "cookingtime": 200
 }

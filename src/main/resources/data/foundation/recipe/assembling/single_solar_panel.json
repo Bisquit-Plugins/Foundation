@@ -1,33 +1,15 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
-    {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "tag": "c:glass_blocks"
-    },
-    {
-      "item": "foundation:single_solar_module"
-    },
-    {
-      "item": "foundation:single_solar_module"
-    },
-    {
-      "item": "foundation:single_solar_module"
-    },
-    {
-      "item": "foundation:compressed_desh"
-    },
-    {
-      "item": "foundation:wafer_modern"
-    },
-    {
-      "item": "foundation:compressed_desh"
-    }
+    "#c:glass_blocks",
+    "#c:glass_blocks",
+    "#c:glass_blocks",
+    "foundation:single_solar_module",
+    "foundation:single_solar_module",
+    "foundation:single_solar_module",
+    "foundation:compressed_desh",
+    "foundation:wafer_modern",
+    "foundation:compressed_desh"
   ],
   "shaped": false,
   "result": {

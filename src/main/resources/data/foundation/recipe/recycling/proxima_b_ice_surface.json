@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:proxima_b_ice_surface"
-  },
+  "ingredient": "foundation:proxima_b_ice_surface",
   "count": 1,
   "outputs": [
     {

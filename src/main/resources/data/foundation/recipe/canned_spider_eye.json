@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:spider_eye"
-    },
-    {
-      "item": "minecraft:spider_eye"
-    }
+    "foundation:tin_canister",
+    "minecraft:spider_eye",
+    "minecraft:spider_eye"
   ]
 }

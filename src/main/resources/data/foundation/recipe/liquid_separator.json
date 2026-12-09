@@ -11,20 +11,10 @@
     "VBV"
   ],
   "key": {
-    "X": {
-      "item": "foundation:fluid_manipulator"
-    },
-    "Z": {
-      "item": "foundation:fluid_tank"
-    },
-    "C": {
-      "item": "foundation:basic_machine_frame"
-    },
-    "V": {
-      "item": "foundation:wafer_modern"
-    },
-    "B": {
-      "item": "foundation:heavy_aluminum_wire"
-    }
+    "X": "foundation:fluid_manipulator",
+    "Z": "foundation:fluid_tank",
+    "C": "foundation:basic_machine_frame",
+    "V": "foundation:wafer_modern",
+    "B": "foundation:heavy_aluminum_wire"
   }
 }

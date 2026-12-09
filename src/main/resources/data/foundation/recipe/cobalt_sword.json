@@ -11,11 +11,7 @@
     " Y "
   ],
   "key": {
-    "X": {
-      "tag": "c:ingots/cobalt"
-    },
-    "Y": {
-      "tag": "c:rods/wooden"
-    }
+    "X": "#c:ingots/cobalt",
+    "Y": "#c:rods/wooden"
   }
 }

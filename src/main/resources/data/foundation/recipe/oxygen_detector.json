@@ -11,20 +11,10 @@
     "ZUZ"
   ],
   "key": {
-    "U": {
-      "tag": "c:plates/aluminum"
-    },
-    "V": {
-      "tag": "foundation:wafer_basic"
-    },
-    "W": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "item": "foundation:oxygen_vent"
-    },
-    "Z": {
-      "tag": "c:dusts/redstone"
-    }
+    "U": "#c:plates/aluminum",
+    "V": "#foundation:wafer_basic",
+    "W": "#c:plates/steel",
+    "Y": "foundation:oxygen_vent",
+    "Z": "#c:dusts/redstone"
   }
 }

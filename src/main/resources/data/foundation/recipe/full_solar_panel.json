@@ -11,11 +11,7 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:single_solar_module"
-    },
-    "Y": {
-      "item": "foundation:aluminum_wire"
-    }
+    "X": "foundation:single_solar_module",
+    "Y": "foundation:aluminum_wire"
   }
 }

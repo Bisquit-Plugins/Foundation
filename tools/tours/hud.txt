@@ -2,8 +2,8 @@
 # velocity; then the last round's fixes: lander and spider queen legs, rover and flag in hand, vacuum glass.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
+server gamerule advance_time false
+server gamerule spawn_mobs false
 server time set 6000
 server execute in foundation:moon run forceload add 0 0 31 31
 wait 10

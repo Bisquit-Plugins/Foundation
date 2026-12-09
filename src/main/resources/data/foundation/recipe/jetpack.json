@@ -14,20 +14,12 @@
     "EFE"
   ],
   "key": {
-    "A": {
-      "item": "foundation:fluid_pipe"
-    },
-    "B": {
-      "item": "foundation:battery"
-    },
-    "C": {
-      "tag": "c:plates/steel"
-    },
-    "D": {
-      "item": "foundation:steel_chestplate"
-    },
+    "A": "foundation:fluid_pipe",
+    "B": "foundation:battery",
+    "C": "#c:plates/steel",
+    "D": "foundation:steel_chestplate",
     "E": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:fuel_canister",
       "components": {
         "foundation:canister_contents": {
@@ -37,8 +29,6 @@
       },
       "strict": false
     },
-    "F": {
-      "item": "foundation:heavy_aluminum_wire"
-    }
+    "F": "foundation:heavy_aluminum_wire"
   }
 }

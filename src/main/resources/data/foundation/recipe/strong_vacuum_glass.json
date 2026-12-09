@@ -11,11 +11,7 @@
     "YXY"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:glass"
-    },
-    "Y": {
-      "tag": "c:plates/aluminum"
-    }
+    "X": "minecraft:glass",
+    "Y": "#c:plates/aluminum"
   }
 }

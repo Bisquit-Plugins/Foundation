@@ -2,20 +2,12 @@
   "type": "foundation:rocket_assembler",
   "page": "foundation:rocket_booster",
   "ingredients": {
-    "1": {
-      "item": "foundation:tier_3_heavy_duty_plate"
-    },
-    "2": {
-      "item": "foundation:tier_3_heavy_duty_plate"
-    },
-    "3": {
-      "item": "foundation:tier_3_heavy_duty_plate"
-    },
-    "4": {
-      "item": "foundation:tier_3_heavy_duty_plate"
-    },
+    "1": "foundation:tier_3_heavy_duty_plate",
+    "2": "foundation:tier_3_heavy_duty_plate",
+    "3": "foundation:tier_3_heavy_duty_plate",
+    "4": "foundation:tier_3_heavy_duty_plate",
     "5": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:fuel_canister",
       "components": {
         "foundation:canister_contents": {
@@ -25,21 +17,11 @@
       },
       "strict": false
     },
-    "6": {
-      "item": "foundation:fluid_pipe"
-    },
-    "7": {
-      "item": "foundation:tier_3_rocket_engine"
-    },
-    "8": {
-      "item": "foundation:tier_3_heavy_duty_plate"
-    },
-    "9": {
-      "item": "foundation:tier_3_heavy_duty_plate"
-    },
-    "10": {
-      "item": "foundation:tier_3_heavy_duty_plate"
-    }
+    "6": "foundation:fluid_pipe",
+    "7": "foundation:tier_3_rocket_engine",
+    "8": "foundation:tier_3_heavy_duty_plate",
+    "9": "foundation:tier_3_heavy_duty_plate",
+    "10": "foundation:tier_3_heavy_duty_plate"
   },
   "result": {
     "id": "foundation:rocket_booster_tier_3",

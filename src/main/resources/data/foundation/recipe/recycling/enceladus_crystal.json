@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:enceladus_crystal"
-  },
+  "ingredient": "foundation:enceladus_crystal",
   "count": 1,
   "outputs": [
     {

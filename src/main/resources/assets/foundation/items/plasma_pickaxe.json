@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "foundation:heat",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "foundation:item/plasma_pickaxe_heat"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "foundation:item/plasma_pickaxe"
+    }
+  }
+}

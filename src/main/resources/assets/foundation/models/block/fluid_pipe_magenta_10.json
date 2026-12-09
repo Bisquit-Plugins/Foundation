@@ -1,6 +1,5 @@
 {
   "parent": "foundation:block/gc/fluid_pipe_nesd",
-  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "foundation:gc5/block/magenta_glass_fluid_pipe",
     "pipeTex": "foundation:gc5/block/magenta_glass_fluid_pipe"

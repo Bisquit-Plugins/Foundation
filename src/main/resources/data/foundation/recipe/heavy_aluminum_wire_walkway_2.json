@@ -6,11 +6,7 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:walkway"
-    },
-    {
-      "item": "foundation:heavy_aluminum_wire"
-    }
+    "foundation:walkway",
+    "foundation:heavy_aluminum_wire"
   ]
 }

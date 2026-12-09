@@ -11,20 +11,10 @@
     "ZWZ"
   ],
   "key": {
-    "V": {
-      "item": "foundation:frequency_module"
-    },
-    "W": {
-      "item": "foundation:aluminum_wire"
-    },
-    "X": {
-      "item": "foundation:advanced_wafer"
-    },
-    "Y": {
-      "item": "foundation:compressed_desh"
-    },
-    "Z": {
-      "item": "foundation:desh_ingot"
-    }
+    "V": "foundation:frequency_module",
+    "W": "foundation:aluminum_wire",
+    "X": "foundation:advanced_wafer",
+    "Y": "foundation:compressed_desh",
+    "Z": "foundation:desh_ingot"
   }
 }

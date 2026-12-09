@@ -11,20 +11,10 @@
     "XZX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:oxygen_storage_module"
-    },
-    "Y": {
-      "item": "foundation:oxygen_concentrator"
-    },
-    "W": {
-      "item": "foundation:fluid_pipe"
-    },
-    "V": {
-      "item": "foundation:advanced_machine_frame"
-    },
-    "Z": {
-      "item": "foundation:wafer_modern"
-    }
+    "X": "foundation:oxygen_storage_module",
+    "Y": "foundation:oxygen_concentrator",
+    "W": "foundation:fluid_pipe",
+    "V": "foundation:advanced_machine_frame",
+    "Z": "foundation:wafer_modern"
   }
 }

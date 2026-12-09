@@ -1,25 +1,15 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
-    {
-      "item": "foundation:heavy_duty_plate_tier_6"
-    },
+    "foundation:heavy_duty_plate_tier_6",
     [],
-    {
-      "item": "foundation:heavy_duty_plate_tier_6"
-    },
+    "foundation:heavy_duty_plate_tier_6",
     [],
-    {
-      "item": "foundation:plastic_fan"
-    },
+    "foundation:plastic_fan",
     [],
-    {
-      "item": "foundation:heavy_duty_plate_tier_6"
-    },
+    "foundation:heavy_duty_plate_tier_6",
     [],
-    {
-      "item": "foundation:heavy_duty_plate_tier_6"
-    }
+    "foundation:heavy_duty_plate_tier_6"
   ],
   "shaped": true,
   "result": {

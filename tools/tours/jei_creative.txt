@@ -1,7 +1,7 @@
 # Every JEI category of the mod's plugin, then every page of the mod's creative tabs.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
+server gamerule advance_time false
 server time set 6000
 wait 40
 close

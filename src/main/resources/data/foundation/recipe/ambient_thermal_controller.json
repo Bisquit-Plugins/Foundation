@@ -11,20 +11,10 @@
     "YZY"
   ],
   "key": {
-    "V": {
-      "item": "foundation:oxygen_vent"
-    },
-    "W": {
-      "tag": "c:dusts/redstone"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "tag": "c:plates/bronze"
-    },
-    "Z": {
-      "tag": "foundation:wafer_basic"
-    }
+    "V": "foundation:oxygen_vent",
+    "W": "#c:dusts/redstone",
+    "X": "#c:plates/steel",
+    "Y": "#c:plates/bronze",
+    "Z": "#foundation:wafer_basic"
   }
 }

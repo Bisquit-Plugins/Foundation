@@ -1,0 +1,7 @@
+{
+  "type": "foundation:proxima_b_rocky_plants",
+  "attempts": {
+    "grass": 80,
+    "mushroom_chance": 2
+  }
+}

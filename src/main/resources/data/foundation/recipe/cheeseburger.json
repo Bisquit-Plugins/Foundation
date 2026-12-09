@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:cheese_slice"
-    },
-    {
-      "item": "foundation:cooked_beef_patty"
-    },
-    {
-      "item": "foundation:burger_bun"
-    }
+    "foundation:cheese_slice",
+    "foundation:cooked_beef_patty",
+    "foundation:burger_bun"
   ]
 }

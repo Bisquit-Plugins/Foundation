@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:sulfur"
-  },
+  "ingredient": "foundation:sulfur",
   "count": 1,
   "outputs": [
     {

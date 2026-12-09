@@ -5,38 +5,56 @@
     {
       "type": "minecraft:cow",
       "weight": 10,
-      "minCount": 1,
-      "maxCount": 4
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 4
+      }
     },
     {
       "type": "minecraft:polar_bear",
       "weight": 10,
-      "minCount": 1,
-      "maxCount": 3
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 3
+      }
     },
     {
       "type": "minecraft:zombie",
       "weight": 10,
-      "minCount": 1,
-      "maxCount": 4
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 4
+      }
     },
     {
       "type": "minecraft:spider",
       "weight": 10,
-      "minCount": 1,
-      "maxCount": 4
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 4
+      }
     },
     {
       "type": "minecraft:skeleton",
       "weight": 10,
-      "minCount": 1,
-      "maxCount": 4
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 4
+      }
     },
     {
       "type": "minecraft:enderman",
       "weight": 10,
-      "minCount": 1,
-      "maxCount": 4
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 4
+      }
     }
   ]
 }

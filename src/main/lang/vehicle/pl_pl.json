@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Buggy",
   "entity.foundation.mars_rover": "Łazik marsjański",
   "key.foundation.vehicle_inventory": "Otwórz ekwipunek statku kosmicznego",
-  "key.categories.foundation.vehicle": "Galacticraft (Przedmioty)",
+  "key.category.foundation.vehicle": "Galacticraft (Przedmioty)",
   "vehicle.foundation.accelerate": "Przyspiesz",
   "vehicle.foundation.decelerate": "Zwolnij",
   "vehicle.foundation.fuel": "Paliwo",

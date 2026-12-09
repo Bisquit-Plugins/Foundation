@@ -2,29 +2,15 @@
   "type": "foundation:rocket_assembler",
   "page": "foundation:rocket_engine",
   "ingredients": {
-    "1": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "2": {
-      "item": "foundation:fluid_pipe"
-    },
-    "3": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "4": {
-      "item": "foundation:fluid_pipe"
-    },
-    "5": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "6": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "7": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
+    "1": "foundation:heavy_duty_plate_tier_5",
+    "2": "foundation:fluid_pipe",
+    "3": "foundation:heavy_duty_plate_tier_5",
+    "4": "foundation:fluid_pipe",
+    "5": "foundation:heavy_duty_plate_tier_5",
+    "6": "foundation:heavy_duty_plate_tier_5",
+    "7": "foundation:heavy_duty_plate_tier_5",
     "8": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:fuel_canister",
       "components": {
         "foundation:canister_contents": {
@@ -35,7 +21,7 @@
       "strict": false
     },
     "9": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:fuel_canister",
       "components": {
         "foundation:canister_contents": {
@@ -45,33 +31,15 @@
       },
       "strict": false
     },
-    "10": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "11": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "12": {
-      "item": "foundation:rocket_booster_tier_5"
-    },
-    "13": {
-      "item": "foundation:fluid_pipe"
-    },
-    "14": {
-      "item": "foundation:tier_3_rocket_engine"
-    },
-    "15": {
-      "item": "foundation:fluid_pipe"
-    },
-    "16": {
-      "item": "foundation:rocket_booster_tier_5"
-    },
-    "17": {
-      "item": "foundation:rocket_booster_tier_5"
-    },
-    "18": {
-      "item": "foundation:rocket_booster_tier_5"
-    }
+    "10": "foundation:heavy_duty_plate_tier_5",
+    "11": "foundation:heavy_duty_plate_tier_5",
+    "12": "foundation:rocket_booster_tier_5",
+    "13": "foundation:fluid_pipe",
+    "14": "foundation:tier_3_rocket_engine",
+    "15": "foundation:fluid_pipe",
+    "16": "foundation:rocket_booster_tier_5",
+    "17": "foundation:rocket_booster_tier_5",
+    "18": "foundation:rocket_booster_tier_5"
   },
   "result": {
     "id": "foundation:rocket_engine_tier_5",

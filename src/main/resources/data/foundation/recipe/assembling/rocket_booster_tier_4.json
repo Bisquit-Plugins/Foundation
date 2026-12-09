@@ -2,24 +2,16 @@
   "type": "foundation:assembling",
   "ingredients": [
     {
-      "type": "foundation:config",
+      "neoforge:ingredient_type": "foundation:config",
       "option": "advanced_rocket_craft",
       "value": false,
-      "ingredient": {
-        "item": "foundation:heavy_duty_plate_tier_4"
-      }
+      "ingredient": "foundation:heavy_duty_plate_tier_4"
     },
+    "foundation:fluid_pipe",
+    "foundation:heavy_duty_plate_tier_4",
+    "foundation:heavy_duty_plate_tier_4",
     {
-      "item": "foundation:fluid_pipe"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:fuel_canister",
       "components": {
         "foundation:canister_contents": {
@@ -29,13 +21,9 @@
       },
       "strict": false
     },
-    {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
+    "foundation:heavy_duty_plate_tier_4",
     [],
-    {
-      "item": "foundation:tier_3_rocket_engine"
-    },
+    "foundation:tier_3_rocket_engine",
     []
   ],
   "shaped": true,

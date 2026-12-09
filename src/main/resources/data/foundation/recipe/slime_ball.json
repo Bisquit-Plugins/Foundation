@@ -11,14 +11,8 @@
     "XFX"
   ],
   "key": {
-    "E": {
-      "item": "foundation:cheese_curd"
-    },
-    "F": {
-      "item": "minecraft:sugar"
-    },
-    "X": {
-      "item": "minecraft:green_dye"
-    }
+    "E": "foundation:cheese_curd",
+    "F": "minecraft:sugar",
+    "X": "minecraft:green_dye"
   }
 }

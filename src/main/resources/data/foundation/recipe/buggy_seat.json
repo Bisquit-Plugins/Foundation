@@ -11,14 +11,8 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "tag": "c:plates/steel"
-    },
-    "Z": {
-      "tag": "c:plates/iron"
-    }
+    "X": "#c:plates/steel",
+    "Y": "#c:plates/steel",
+    "Z": "#c:plates/iron"
   }
 }

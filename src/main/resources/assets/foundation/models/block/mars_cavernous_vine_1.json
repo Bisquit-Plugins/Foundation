@@ -2,6 +2,5 @@
   "parent": "foundation:block/mars_vine_model",
   "textures": {
     "cross": "foundation:block/vine_1"
-  },
-  "render_type": "minecraft:cutout"
+  }
 }

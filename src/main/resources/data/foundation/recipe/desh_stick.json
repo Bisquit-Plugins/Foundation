@@ -10,8 +10,6 @@
     "X"
   ],
   "key": {
-    "X": {
-      "item": "foundation:desh_ingot"
-    }
+    "X": "foundation:desh_ingot"
   }
 }

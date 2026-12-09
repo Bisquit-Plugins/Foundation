@@ -11,23 +11,11 @@
     "UVU"
   ],
   "key": {
-    "U": {
-      "tag": "c:plates/aluminum"
-    },
-    "V": {
-      "item": "foundation:oxygen_concentrator"
-    },
-    "W": {
-      "tag": "c:plates/steel"
-    },
-    "X": {
-      "item": "foundation:tin_canister"
-    },
-    "Y": {
-      "item": "foundation:oxygen_fan"
-    },
-    "Z": {
-      "item": "foundation:oxygen_vent"
-    }
+    "U": "#c:plates/aluminum",
+    "V": "foundation:oxygen_concentrator",
+    "W": "#c:plates/steel",
+    "X": "foundation:tin_canister",
+    "Y": "foundation:oxygen_fan",
+    "Z": "foundation:oxygen_vent"
   }
 }

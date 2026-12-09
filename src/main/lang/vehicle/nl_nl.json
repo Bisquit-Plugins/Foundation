@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Maanwagen",
   "entity.foundation.mars_rover": "Marsrover",
   "key.foundation.vehicle_inventory": "Open Raket Inventaris",
-  "key.categories.foundation.vehicle": "Galacticraft Items",
+  "key.category.foundation.vehicle": "Galacticraft Items",
   "vehicle.foundation.accelerate": "Acceleratie",
   "vehicle.foundation.decelerate": "Deceleratie",
   "vehicle.foundation.fuel": "Brandstof",

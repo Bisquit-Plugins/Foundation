@@ -1,0 +1,43 @@
+{
+  "type": "foundation:vein_ore",
+  "discard_chance_on_air_exposure": 0,
+  "size": 25,
+  "targets": [
+    {
+      "state": {
+        "Name": "foundation:barnarda_c_stone"
+      },
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "foundation:barnarda_c_grass"
+      }
+    },
+    {
+      "state": {
+        "Name": "foundation:barnarda_c_stone"
+      },
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "foundation:barnarda_c_dirt"
+      }
+    },
+    {
+      "state": {
+        "Name": "foundation:barnarda_c_stone"
+      },
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "foundation:barnarda_c_dirt_1"
+      }
+    },
+    {
+      "state": {
+        "Name": "foundation:barnarda_c_stone"
+      },
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "foundation:barnarda_c_stone"
+      }
+    }
+  ]
+}

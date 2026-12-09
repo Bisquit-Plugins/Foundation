@@ -11,23 +11,11 @@
     "ZWZ"
   ],
   "key": {
-    "W": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "Z": {
-      "item": "foundation:compressed_desh"
-    },
-    "C": {
-      "item": "foundation:wafer_modern"
-    },
-    "X": {
-      "item": "foundation:futuristic_glass"
-    },
-    "Y": {
-      "item": "foundation:hydraulic_platform"
-    },
-    "V": {
-      "item": "minecraft:redstone"
-    }
+    "W": "foundation:heavy_aluminum_wire",
+    "Z": "foundation:compressed_desh",
+    "C": "foundation:wafer_modern",
+    "X": "foundation:futuristic_glass",
+    "Y": "foundation:hydraulic_platform",
+    "V": "minecraft:redstone"
   }
 }

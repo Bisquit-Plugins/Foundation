@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Buggy",
   "entity.foundation.mars_rover": "Rover martien",
   "key.foundation.vehicle_inventory": "Open Spaceship Inventory",
-  "key.categories.foundation.vehicle": "Galacticraft Items ##NEEDS TRANSLATE##",
+  "key.category.foundation.vehicle": "Galacticraft Items ##NEEDS TRANSLATE##",
   "vehicle.foundation.accelerate": "Accelerate",
   "vehicle.foundation.decelerate": "Decelerate",
   "vehicle.foundation.fuel": "Fuel",

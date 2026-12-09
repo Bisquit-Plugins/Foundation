@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:cooked_cod"
-    },
-    {
-      "item": "minecraft:cooked_cod"
-    }
+    "foundation:tin_canister",
+    "minecraft:cooked_cod",
+    "minecraft:cooked_cod"
   ]
 }

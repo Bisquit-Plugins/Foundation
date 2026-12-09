@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Lists references to client-only classes from compiled common code, the classes a dedicated server loads.
 Walks build/classes/{kotlin,java}/main; skips classes in a `client` package, devtour/ and compat/jei/. Any reference
-to net/minecraft/client/, com/mojang/blaze3d/ or a `client` package of this mod is reported. References in the
-allow list below are known to be safe and only printed; any other fails with exit status 1. Allowed references
-still need a dist check at the call site: the scan sees which classes are named, not where.
+to net/minecraft/client/, com/mojang/blaze3d/, net/neoforged/neoforge/client/ or a `client` package of this mod is
+reported. References in the allow list below are known to be safe and only printed; any other fails with exit status
+1. Allowed references still need a dist check at the call site: the scan sees which classes are named, not where.
 usage: tools/dist_scan.py   (after tools/gradle.sh compileKotlin compileJava)"""
 import re
 import struct
@@ -12,10 +12,11 @@ from pathlib import Path
 
 ROOTS = [Path("build/classes/kotlin/main"), Path("build/classes/java/main")]
 SKIP = re.compile(r"(^|/)client/|^host/bisquit/foundation/devtour/|^host/bisquit/foundation/compat/jei/")
-CLIENT = re.compile(r"net/minecraft/client/[\w/$]+|com/mojang/blaze3d/[\w/$]+|host/bisquit/foundation/(?:[\w$]+/)*client/[\w/$]+")
+CLIENT = re.compile(r"net/minecraft/client/[\w/$]+|com/mojang/blaze3d/[\w/$]+|net/neoforged/neoforge/client/[\w/$]+|"
+                    r"host/bisquit/foundation/(?:[\w$]+/)*client/[\w/$]+")
 
-SETUP = "calls its client setup from register() behind FMLEnvironment.dist.isClient"
-HANDLER = "client-bound payload handler lambda; NeoForge only runs it on the client, and it is guarded by dist.isClient"
+SETUP = "calls its client setup from register() behind FMLEnvironment.getDist().isClient"
+HANDLER = "client-bound payload handler lambda; NeoForge only runs it on the client, and it is guarded by getDist().isClient"
 CLIENT_MIXIN = "listed under \"client\" in foundation.mixins.json"
 
 # class -> (why its client references never load on a dedicated server, the client classes it may name)

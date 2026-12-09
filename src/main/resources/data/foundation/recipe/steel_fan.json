@@ -11,17 +11,9 @@
     " W "
   ],
   "key": {
-    "X": {
-      "item": "foundation:advanced_wafer"
-    },
-    "Y": {
-      "item": "foundation:heavy_duty_plate_tier_2"
-    },
-    "Z": {
-      "item": "foundation:oxygen_fan"
-    },
-    "W": {
-      "item": "minecraft:redstone"
-    }
+    "X": "foundation:advanced_wafer",
+    "Y": "foundation:heavy_duty_plate_tier_2",
+    "Z": "foundation:oxygen_fan",
+    "W": "minecraft:redstone"
   }
 }

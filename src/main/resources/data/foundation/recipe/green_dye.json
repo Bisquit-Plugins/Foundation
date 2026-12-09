@@ -6,11 +6,7 @@
     "count": 2
   },
   "ingredients": [
-    {
-      "item": "minecraft:yellow_dye"
-    },
-    {
-      "item": "minecraft:lapis_lazuli"
-    }
+    "minecraft:yellow_dye",
+    "minecraft:lapis_lazuli"
   ]
 }

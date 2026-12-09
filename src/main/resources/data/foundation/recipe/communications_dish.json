@@ -11,17 +11,9 @@
     "WYW"
   ],
   "key": {
-    "F": {
-      "item": "foundation:frequency_module"
-    },
-    "W": {
-      "tag": "foundation:wafer_advanced"
-    },
-    "X": {
-      "tag": "c:plates/aluminum"
-    },
-    "Y": {
-      "tag": "c:storage_blocks/iron"
-    }
+    "F": "foundation:frequency_module",
+    "W": "#foundation:wafer_advanced",
+    "X": "#c:plates/aluminum",
+    "Y": "#c:storage_blocks/iron"
   }
 }

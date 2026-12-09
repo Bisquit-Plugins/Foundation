@@ -14,20 +14,10 @@
     " CV"
   ],
   "key": {
-    "X": {
-      "item": "foundation:fluid_pipe"
-    },
-    "Y": {
-      "tag": "c:dyes/cyan"
-    },
-    "Z": {
-      "item": "foundation:oxygen_vent"
-    },
-    "C": {
-      "tag": "c:plates/steel"
-    },
-    "V": {
-      "item": "foundation:advanced_wafer"
-    }
+    "X": "foundation:fluid_pipe",
+    "Y": "#c:dyes/cyan",
+    "Z": "foundation:oxygen_vent",
+    "C": "#c:plates/steel",
+    "V": "foundation:advanced_wafer"
   }
 }

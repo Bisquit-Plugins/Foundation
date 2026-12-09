@@ -1,8 +1,8 @@
 # The Mars rover from all sides by day and night, driving and steering from the riding camera, and its item looks.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
+server gamerule advance_time false
+server gamerule spawn_mobs false
 server time set 6000
 server execute in foundation:mars run forceload add 0 0 63 63
 wait 20

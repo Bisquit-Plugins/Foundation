@@ -11,20 +11,10 @@
     "BCB"
   ],
   "key": {
-    "X": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "Y": {
-      "item": "foundation:module_base"
-    },
-    "Z": {
-      "item": "foundation:dolomite_crystal"
-    },
-    "C": {
-      "item": "foundation:volcanic_stone"
-    },
-    "B": {
-      "tag": "c:ingots/cobalt"
-    }
+    "X": "foundation:heavy_aluminum_wire",
+    "Y": "foundation:module_base",
+    "Z": "foundation:dolomite_crystal",
+    "C": "foundation:volcanic_stone",
+    "B": "#c:ingots/cobalt"
   }
 }

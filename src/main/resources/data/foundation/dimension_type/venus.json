@@ -1,10 +1,18 @@
 {
   "ambient_light": 0.0,
-  "bed_works": true,
+  "attributes": {
+    "minecraft:gameplay/can_start_raid": false,
+    "minecraft:visual/ambient_light_color": "#0a0a0a",
+    "minecraft:visual/cloud_color": "#ccffffff",
+    "minecraft:visual/cloud_height": 128.0,
+    "neoforge:custom_clouds": "foundation:venus",
+    "neoforge:custom_skybox": "foundation:venus",
+    "neoforge:custom_weather_effects": "foundation:venus"
+  },
   "coordinate_scale": 1.0,
-  "effects": "foundation:venus",
+  "default_clock": "foundation:venus",
   "has_ceiling": false,
-  "has_raids": false,
+  "has_ender_dragon_fight": false,
   "has_skylight": true,
   "height": 256,
   "infiniburn": "#minecraft:infiniburn_overworld",
@@ -16,8 +24,7 @@
     "min_inclusive": 0,
     "max_inclusive": 7
   },
-  "natural": false,
-  "piglin_safe": false,
-  "respawn_anchor_works": false,
-  "ultrawarm": false
+  "timelines": [
+    "foundation:venus"
+  ]
 }

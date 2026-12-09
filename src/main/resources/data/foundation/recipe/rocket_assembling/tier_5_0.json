@@ -1,33 +1,15 @@
 {
   "type": "foundation:rocket_assembling",
   "ingredients": [
-    {
-      "item": "foundation:rocket_cone_tier_5"
-    },
-    {
-      "item": "foundation:rocket_body_tier_5"
-    },
-    {
-      "item": "foundation:rocket_body_tier_5"
-    },
-    {
-      "item": "foundation:rocket_engine_tier_5"
-    },
-    {
-      "item": "foundation:rocket_booster_tier_5"
-    },
-    {
-      "item": "foundation:rocket_booster_tier_5"
-    },
-    {
-      "item": "foundation:rocket_stabiliser_tier_5"
-    },
-    {
-      "item": "foundation:rocket_stabiliser_tier_5"
-    },
-    {
-      "item": "foundation:license_t5"
-    }
+    "foundation:rocket_cone_tier_5",
+    "foundation:rocket_body_tier_5",
+    "foundation:rocket_body_tier_5",
+    "foundation:rocket_engine_tier_5",
+    "foundation:rocket_booster_tier_5",
+    "foundation:rocket_booster_tier_5",
+    "foundation:rocket_stabiliser_tier_5",
+    "foundation:rocket_stabiliser_tier_5",
+    "foundation:license_t5"
   ],
   "result": {
     "id": "foundation:rocket_tier_5",

@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:mars_stone"
-  },
+  "ingredient": "foundation:mars_stone",
   "count": 1,
   "outputs": [
     {

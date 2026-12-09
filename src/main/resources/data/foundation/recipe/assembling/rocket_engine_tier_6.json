@@ -2,37 +2,19 @@
   "type": "foundation:assembling",
   "ingredients": [
     {
-      "type": "foundation:config",
+      "neoforge:ingredient_type": "foundation:config",
       "option": "advanced_rocket_craft",
       "value": false,
-      "ingredient": {
-        "item": "foundation:heavy_duty_plate_tier_6"
-      }
+      "ingredient": "foundation:heavy_duty_plate_tier_6"
     },
-    {
-      "item": "minecraft:flint_and_steel"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_6"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_6"
-    },
-    {
-      "item": "foundation:module_small_fuelcanister"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_6"
-    },
-    {
-      "item": "foundation:fluid_pipe"
-    },
-    {
-      "item": "foundation:rocket_booster_tier_4"
-    },
-    {
-      "item": "foundation:fluid_pipe"
-    }
+    "minecraft:flint_and_steel",
+    "foundation:heavy_duty_plate_tier_6",
+    "foundation:heavy_duty_plate_tier_6",
+    "foundation:module_small_fuelcanister",
+    "foundation:heavy_duty_plate_tier_6",
+    "foundation:fluid_pipe",
+    "foundation:rocket_booster_tier_4",
+    "foundation:fluid_pipe"
   ],
   "shaped": true,
   "result": {

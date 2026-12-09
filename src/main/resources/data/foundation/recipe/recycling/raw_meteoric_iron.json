@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:raw_meteoric_iron"
-  },
+  "ingredient": "foundation:raw_meteoric_iron",
   "count": 2,
   "outputs": [
     {

@@ -6,8 +6,6 @@
     "count": 6
   },
   "ingredients": [
-    {
-      "item": "foundation:cheese_block"
-    }
+    "foundation:cheese_block"
   ]
 }

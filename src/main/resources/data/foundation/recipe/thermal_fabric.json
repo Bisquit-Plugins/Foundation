@@ -11,11 +11,7 @@
     "   "
   ],
   "key": {
-    "X": {
-      "item": "foundation:thermal_cloth"
-    },
-    "Y": {
-      "item": "foundation:desh_ingot"
-    }
+    "X": "foundation:thermal_cloth",
+    "Y": "foundation:desh_ingot"
   }
 }

@@ -6,11 +6,7 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "minecraft:bone_meal"
-    },
-    {
-      "item": "foundation:parachute"
-    }
+    "minecraft:bone_meal",
+    "foundation:parachute"
   ]
 }

@@ -11,23 +11,11 @@
     "CZC"
   ],
   "key": {
-    "X": {
-      "tag": "c:ingots/aluminum"
-    },
-    "Y": {
-      "item": "foundation:oxygen_fan"
-    },
-    "V": {
-      "item": "foundation:steel_pole"
-    },
-    "M": {
-      "item": "foundation:aluminum_wire"
-    },
-    "Z": {
-      "item": "foundation:basic_machine_frame"
-    },
-    "C": {
-      "tag": "c:plates/meteoric_iron"
-    }
+    "X": "#c:ingots/aluminum",
+    "Y": "foundation:oxygen_fan",
+    "V": "foundation:steel_pole",
+    "M": "foundation:aluminum_wire",
+    "Z": "foundation:basic_machine_frame",
+    "C": "#c:plates/meteoric_iron"
   }
 }

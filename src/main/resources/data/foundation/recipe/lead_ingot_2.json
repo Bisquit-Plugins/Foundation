@@ -5,9 +5,7 @@
     "id": "foundation:lead_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:venus_galena_ore"
-  },
+  "ingredient": "foundation:venus_galena_ore",
   "experience": 1.0,
   "cookingtime": 200
 }

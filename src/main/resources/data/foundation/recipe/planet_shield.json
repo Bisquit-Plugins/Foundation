@@ -11,20 +11,10 @@
     "ZZZ"
   ],
   "key": {
-    "V": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "X": {
-      "item": "foundation:fluid_manipulator"
-    },
-    "C": {
-      "item": "foundation:modern_machine_frame"
-    },
-    "Z": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "Y": {
-      "item": "foundation:gravitation_module"
-    }
+    "V": "foundation:heavy_aluminum_wire",
+    "X": "foundation:fluid_manipulator",
+    "C": "foundation:modern_machine_frame",
+    "Z": "foundation:heavy_duty_plate_tier_4",
+    "Y": "foundation:gravitation_module"
   }
 }

@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:glow_berries"
-    },
-    {
-      "item": "minecraft:glow_berries"
-    }
+    "foundation:tin_canister",
+    "minecraft:glow_berries",
+    "minecraft:glow_berries"
   ]
 }

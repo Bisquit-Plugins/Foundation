@@ -10,14 +10,8 @@
     "YZY"
   ],
   "key": {
-    "X": {
-      "item": "foundation:solar_module_2"
-    },
-    "Y": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "Z": {
-      "tag": "foundation:wafer_advanced"
-    }
+    "X": "foundation:solar_module_2",
+    "Y": "foundation:heavy_aluminum_wire",
+    "Z": "#foundation:wafer_advanced"
   }
 }

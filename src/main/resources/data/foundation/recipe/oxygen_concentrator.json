@@ -11,17 +11,9 @@
     "ZXZ"
   ],
   "key": {
-    "W": {
-      "tag": "c:plates/tin"
-    },
-    "X": {
-      "item": "foundation:oxygen_vent"
-    },
-    "Y": {
-      "item": "foundation:tin_canister"
-    },
-    "Z": {
-      "tag": "c:plates/steel"
-    }
+    "W": "#c:plates/tin",
+    "X": "foundation:oxygen_vent",
+    "Y": "foundation:tin_canister",
+    "Z": "#c:plates/steel"
   }
 }

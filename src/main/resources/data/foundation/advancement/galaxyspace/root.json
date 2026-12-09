@@ -15,7 +15,7 @@
     "show_toast": false,
     "announce_to_chat": false,
     "hidden": false,
-    "background": "foundation:textures/block/solarsystem/ceres/ceres_dungeon_floor.png"
+    "background": "foundation:block/solarsystem/ceres/ceres_dungeon_floor"
   },
   "criteria": {
     "tick": {

@@ -11,20 +11,10 @@
     "VWV"
   ],
   "key": {
-    "V": {
-      "item": "foundation:aluminum_wire"
-    },
-    "W": {
-      "tag": "foundation:wafer_basic"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "item": "foundation:full_solar_panel"
-    },
-    "Z": {
-      "item": "foundation:steel_pole"
-    }
+    "V": "foundation:aluminum_wire",
+    "W": "#foundation:wafer_basic",
+    "X": "#c:plates/steel",
+    "Y": "foundation:full_solar_panel",
+    "Z": "foundation:steel_pole"
   }
 }

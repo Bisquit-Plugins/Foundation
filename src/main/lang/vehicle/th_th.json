@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "บั๊กกี้",
   "entity.foundation.mars_rover": "รถสำรวจดาวอังคาร",
   "key.foundation.vehicle_inventory": "เปิดช่องเก็บของยานอวกาศ",
-  "key.categories.foundation.vehicle": "ไอเท็มกาแลคติคคราฟต์",
+  "key.category.foundation.vehicle": "ไอเท็มกาแลคติคคราฟต์",
   "vehicle.foundation.accelerate": "เพิ่มความเร็ว",
   "vehicle.foundation.decelerate": "ลดความเร็ว",
   "vehicle.foundation.fuel": "เชื้อเพลิง",

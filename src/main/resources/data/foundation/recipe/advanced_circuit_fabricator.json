@@ -11,20 +11,10 @@
     "XBX"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/desh"
-    },
-    "B": {
-      "item": "foundation:wafer_modern"
-    },
-    "C": {
-      "item": "foundation:advanced_machine_frame"
-    },
-    "Z": {
-      "item": "foundation:dolomite_crystal"
-    },
-    "Y": {
-      "item": "foundation:circuit_fabricator"
-    }
+    "X": "#c:plates/desh",
+    "B": "foundation:wafer_modern",
+    "C": "foundation:advanced_machine_frame",
+    "Z": "foundation:dolomite_crystal",
+    "Y": "foundation:circuit_fabricator"
   }
 }

@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:cooked_porkchop"
-    },
-    {
-      "item": "minecraft:cooked_porkchop"
-    }
+    "foundation:tin_canister",
+    "minecraft:cooked_porkchop",
+    "minecraft:cooked_porkchop"
   ]
 }

@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:proxima_b_log_1"
-  },
+  "ingredient": "foundation:proxima_b_log_1",
   "count": 1,
   "outputs": [
     {

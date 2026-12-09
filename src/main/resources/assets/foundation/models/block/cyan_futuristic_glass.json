@@ -2,6 +2,5 @@
   "parent": "block/cube_all",
   "textures": {
     "all": "foundation:block/overworld/blockfutureglass/futureglass_cyan"
-  },
-  "render_type": "minecraft:translucent"
+  }
 }

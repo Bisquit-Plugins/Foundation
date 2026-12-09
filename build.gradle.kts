@@ -108,8 +108,8 @@ val mergeLang by tasks.registering {
 }
 sourceSets.main { resources.srcDir(mergeLang) }
 
-// The block atlas only stitches textures/block and textures/item. Models that use a texture from
-// elsewhere (chests and OBJ models use textures/model) need it listed in the atlas, so collect those.
+// The block atlas stitches textures/block and the item atlas textures/item. Models that use a texture from
+// elsewhere (chests and OBJ models use textures/model) need it listed in the block atlas, so collect those.
 val blockAtlas by tasks.registering {
     val assets = layout.projectDirectory.dir("src/main/resources/assets/$modId")
     val output = layout.buildDirectory.dir("generated/atlas")
@@ -128,7 +128,10 @@ val blockAtlas by tasks.registering {
         assets.dir("models").asFile.walkTopDown().filter { it.isFile }.forEach { file ->
             when (file.extension) {
                 "mtl" -> mtlTexture.findAll(file.readText()).forEach { consider(it.groupValues[1]) }
-                "json" -> ((JsonSlurper().parse(file) as? Map<*, *>)?.get("textures") as? Map<*, *>)?.values?.forEach { consider(it.toString()) }
+                // A texture is a sprite id, or {"sprite": id, "force_translucent": true}.
+                "json" -> ((JsonSlurper().parse(file) as? Map<*, *>)?.get("textures") as? Map<*, *>)?.values?.forEach {
+                    consider(((it as? Map<*, *>)?.get("sprite") ?: it).toString())
+                }
             }
         }
         val sources = textures.map { mapOf("type" to "single", "resource" to "$modId:$it") }

@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "foundation:burger_bun"
-    },
-    {
-      "item": "foundation:burger_bun"
-    }
+    "foundation:tin_canister",
+    "foundation:burger_bun",
+    "foundation:burger_bun"
   ]
 }

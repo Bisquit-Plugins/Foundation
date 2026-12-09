@@ -11,11 +11,7 @@
     }
   },
   "ingredients": [
-    {
-      "item": "foundation:emergency_post"
-    },
-    {
-      "item": "foundation:emergency_kit"
-    }
+    "foundation:emergency_post",
+    "foundation:emergency_kit"
   ]
 }

@@ -1,33 +1,15 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
-    {
-      "tag": "c:plates/titanium"
-    },
-    {
-      "tag": "c:plates/titanium"
-    },
-    {
-      "tag": "c:plates/titanium"
-    },
-    {
-      "item": "foundation:compressed_sdhd120"
-    },
-    {
-      "item": "foundation:compressed_sdhd120"
-    },
-    {
-      "item": "foundation:compressed_sdhd120"
-    },
-    {
-      "item": "foundation:meteoric_iron_block"
-    },
-    {
-      "item": "foundation:meteoric_iron_block"
-    },
-    {
-      "item": "foundation:meteoric_iron_block"
-    }
+    "#c:plates/titanium",
+    "#c:plates/titanium",
+    "#c:plates/titanium",
+    "foundation:compressed_sdhd120",
+    "foundation:compressed_sdhd120",
+    "foundation:compressed_sdhd120",
+    "foundation:meteoric_iron_block",
+    "foundation:meteoric_iron_block",
+    "foundation:meteoric_iron_block"
   ],
   "shaped": false,
   "result": {

@@ -2,48 +2,20 @@
   "type": "foundation:rocket_assembler",
   "page": "foundation:tier_1_rocket",
   "ingredients": {
-    "1": {
-      "item": "foundation:nose_cone"
-    },
-    "2": {
-      "item": "foundation:heavy_plating"
-    },
-    "3": {
-      "item": "foundation:heavy_plating"
-    },
-    "4": {
-      "item": "foundation:heavy_plating"
-    },
-    "5": {
-      "item": "foundation:heavy_plating"
-    },
-    "6": {
-      "item": "foundation:heavy_plating"
-    },
-    "7": {
-      "item": "foundation:heavy_plating"
-    },
-    "8": {
-      "item": "foundation:heavy_plating"
-    },
-    "9": {
-      "item": "foundation:heavy_plating"
-    },
-    "10": {
-      "item": "foundation:rocket_fins"
-    },
-    "11": {
-      "item": "foundation:rocket_fins"
-    },
-    "12": {
-      "item": "foundation:tier_1_rocket_engine"
-    },
-    "13": {
-      "item": "foundation:rocket_fins"
-    },
-    "14": {
-      "item": "foundation:rocket_fins"
-    }
+    "1": "foundation:nose_cone",
+    "2": "foundation:heavy_plating",
+    "3": "foundation:heavy_plating",
+    "4": "foundation:heavy_plating",
+    "5": "foundation:heavy_plating",
+    "6": "foundation:heavy_plating",
+    "7": "foundation:heavy_plating",
+    "8": "foundation:heavy_plating",
+    "9": "foundation:heavy_plating",
+    "10": "foundation:rocket_fins",
+    "11": "foundation:rocket_fins",
+    "12": "foundation:tier_1_rocket_engine",
+    "13": "foundation:rocket_fins",
+    "14": "foundation:rocket_fins"
   },
   "result": {
     "id": "foundation:tier_1_rocket",

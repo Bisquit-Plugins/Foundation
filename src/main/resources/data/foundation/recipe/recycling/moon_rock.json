@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:moon_rock"
-  },
+  "ingredient": "foundation:moon_rock",
   "count": 1,
   "outputs": [
     {

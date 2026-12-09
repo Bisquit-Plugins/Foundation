@@ -1,0 +1,7 @@
+{
+  "type": "foundation:proxima_b_surface_plants",
+  "attempts": {
+    "dead_bushes": 3,
+    "oil_chance": 50
+  }
+}

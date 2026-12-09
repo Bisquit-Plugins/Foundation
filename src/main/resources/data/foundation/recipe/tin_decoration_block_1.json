@@ -11,11 +11,7 @@
     "   "
   ],
   "key": {
-    "X": {
-      "tag": "c:stones"
-    },
-    "Y": {
-      "tag": "c:plates/tin"
-    }
+    "X": "#c:stones",
+    "Y": "#c:plates/tin"
   }
 }

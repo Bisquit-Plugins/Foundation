@@ -11,23 +11,11 @@
     "CVC"
   ],
   "key": {
-    "X": {
-      "tag": "c:ingots/cobalt"
-    },
-    "Y": {
-      "item": "foundation:fluid_tank"
-    },
-    "V": {
-      "item": "foundation:electric_furnace"
-    },
-    "C": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "Z": {
-      "item": "foundation:basic_machine_frame"
-    },
-    "M": {
-      "item": "foundation:wafer_modern"
-    }
+    "X": "#c:ingots/cobalt",
+    "Y": "foundation:fluid_tank",
+    "V": "foundation:electric_furnace",
+    "C": "foundation:heavy_aluminum_wire",
+    "Z": "foundation:basic_machine_frame",
+    "M": "foundation:wafer_modern"
   }
 }

@@ -11,11 +11,7 @@
     "YYY"
   ],
   "key": {
-    "X": {
-      "item": "foundation:compressed_titanium"
-    },
-    "Y": {
-      "item": "foundation:fluid_pipe"
-    }
+    "X": "foundation:compressed_titanium",
+    "Y": "foundation:fluid_pipe"
   }
 }

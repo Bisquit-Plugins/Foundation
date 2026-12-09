@@ -7,5 +7,10 @@
   "gas": false,
   "duration": 10,
   "multiplier": 0.8,
-  "alternatives": [{"id": "foundation:oil_gc", "amount": 1}]
+  "alternatives": [
+    {
+      "id": "foundation:oil_gc",
+      "amount": 1
+    }
+  ]
 }
