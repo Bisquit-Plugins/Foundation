@@ -11,8 +11,9 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache
 import net.neoforged.neoforge.capabilities.Capabilities
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil
+import net.neoforged.neoforge.transfer.fluid.FluidResource
 
 class FuelLoader(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.FUEL_LOADER.get(), pos, state, 30) {
     private var sideConfiguration by saved(0)
@@ -23,7 +24,7 @@ class FuelLoader(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachin
     override val menuType = RefiningMachines.LOADER_MENU
     var loadedFuel by saved(false)
     private var attached: BlockPos? = null
-    private var receiverCache: BlockCapabilityCache<IFluidHandler, Direction?>? = null
+    private var receiverCache: BlockCapabilityCache<ResourceHandler<FluidResource>, Direction?>? = null
 
     override fun setRemoved() {
         receiverCache = null
@@ -36,11 +37,11 @@ class FuelLoader(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachin
         level?.sendBlockUpdated(blockPos, blockState, blockState, 2)
     }
 
-    private fun receiver(): IFluidHandler? {
+    private fun receiver(): ResourceHandler<FluidResource>? {
         val world = level as? ServerLevel ?: return null
         val target = attached ?: return null
         val cache = receiverCache?.takeIf { it.pos() == target }
-            ?: BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, world, target, null).also { receiverCache = it }
+            ?: BlockCapabilityCache.create(Capabilities.Fluid.BLOCK, world, target, null).also { receiverCache = it }
         return cache.capability
     }
 
@@ -50,7 +51,7 @@ class FuelLoader(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachin
             val pos = worldPosition.relative(side)
             if (!world.hasChunkAt(pos)) continue
             val pad = PadKind.padAt(world, pos)?.second ?: pos.takeIf { world.getBlockState(it).block is BuggyFuelingPad } ?: continue
-            if (world.getCapability(Capabilities.FluidHandler.BLOCK, pad, side.opposite) == null) continue
+            if (world.getCapability(Capabilities.Fluid.BLOCK, pad, side.opposite) == null) continue
             return pad
         }
         return null
@@ -65,9 +66,7 @@ class FuelLoader(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachin
         loadedFuel = false
         if (disabled || !hasEnoughEnergyToRun || fluidTank.isEmpty) return
         val handler = receiver() ?: return
-        val filled = handler.fill(fluidTank.drain(2, FluidAction.SIMULATE), FluidAction.EXECUTE)
-        fluidTank.drain(filled, FluidAction.EXECUTE)
-        loadedFuel = filled > 0
+        loadedFuel = ResourceHandlerUtil.move(fluidTank, handler, { true }, 2, null) > 0
     }
 
     fun loadingStatus() = status(gui("status.active"), if (fluidTank.isEmpty) gui("refining.no_fuel") else null)

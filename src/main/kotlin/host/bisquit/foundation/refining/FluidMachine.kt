@@ -2,7 +2,9 @@ package host.bisquit.foundation.refining
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.energy.EnergyBuffer
+import host.bisquit.foundation.energy.energyHandler
 import host.bisquit.foundation.energy.gj
+import host.bisquit.foundation.fluid.fluidHandler
 import host.bisquit.foundation.machine.MachineBlockEntity
 import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.MachineTank
@@ -13,10 +15,12 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
-import net.neoforged.neoforge.capabilities.Capabilities
+import net.minecraft.world.level.material.Fluids
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.FluidUtil
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.fluid.FluidUtil
 
 abstract class FluidMachine(type: BlockEntityType<*>, pos: BlockPos, state: BlockState, draw: Int) : MachineBlockEntity(type, pos, state) {
     final override val energy = EnergyBuffer(gj(16000), gj(draw))
@@ -35,8 +39,8 @@ abstract class FluidMachine(type: BlockEntityType<*>, pos: BlockPos, state: Bloc
     }
 
     protected fun processingBatterySlot(full: Boolean = false) = MachineSlot(::holdsEnergy,
-        insert = { (it.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored ?: 0) > 0 }, extract = true,
-        canExtract = { it.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored == 0 || full && energy.space == 0 })
+        insert = { (it.energyHandler?.amountAsInt ?: 0) > 0 }, extract = true,
+        canExtract = { it.energyHandler?.amountAsInt == 0 || full && energy.space == 0 })
 
     protected fun process(time: Int, idle: Int = 0, work: () -> Unit) {
         active = canProcess() && hasEnoughEnergyToRun
@@ -65,20 +69,18 @@ abstract class FluidMachine(type: BlockEntityType<*>, pos: BlockPos, state: Bloc
         val inventory = inventory ?: return
         val stack = inventory[slot]
         if (stack.isEmpty || tank.space <= 0 || isBlocked(slot, tank, stack)) return
-        val result = FluidUtil.tryEmptyContainer(stack, tank, tank.space, null, true)
-        if (result.isSuccess) inventory[slot] = result.result else blocked = Blocked(slot, stack.copy(), tank, tank.fluid.copy())
+        if (ResourceHandlerUtil.move(inventory.fluidAt(slot), tank, { true }, tank.space, null) == 0) blocked = Blocked(slot, stack.copy(), tank, tank.fluid.copy())
     }
 
     protected fun fillContainer(slot: Int, tank: MachineTank) {
         val inventory = inventory ?: return
         val stack = inventory[slot]
         if (isValve(stack)) {
-            tank.drain(4, FluidAction.EXECUTE)
+            tank.drain(4)
             return
         }
         if (stack.isEmpty || tank.isEmpty || isBlocked(slot, tank, stack)) return
-        val result = FluidUtil.tryFillContainer(stack, tank, tank.fluidAmount, null, true)
-        if (result.isSuccess) inventory[slot] = result.result else blocked = Blocked(slot, stack.copy(), tank, tank.fluid.copy())
+        if (ResourceHandlerUtil.move(tank, inventory.fluidAt(slot), { true }, tank.fluidAmount, null) == 0) blocked = Blocked(slot, stack.copy(), tank, tank.fluid.copy())
     }
 
     protected fun fluidStatus(input: String = "no_gas", working: String = "processing", missing: String? = null) =
@@ -93,22 +95,21 @@ abstract class FluidMachine(type: BlockEntityType<*>, pos: BlockPos, state: Bloc
 internal fun fluidContainer(accepts: (FluidStack) -> Boolean, output: Boolean = false, valve: Boolean = false,
     automationAccepts: (FluidStack) -> Boolean = accepts) = MachineSlot(
     mayPlace = { stack ->
-        if (valve && isValve(stack)) true else {
-            val handler = stack.getCapability(Capabilities.FluidHandler.ITEM)
-            handler != null && (output || handler.getFluidInTank(0).isEmpty || accepts(handler.getFluidInTank(0)))
-        }
+        valve && isValve(stack) || stack.fluidHandler?.let { output || FluidUtil.getStack(it, 0).let { fluid -> fluid.isEmpty || accepts(fluid) } } == true
     },
-    insert = { stack -> stack.getCapability(Capabilities.FluidHandler.ITEM)?.let { handler ->
-        val fluid = handler.getFluidInTank(0)
-        if (output) fluid.amount < handler.getTankCapacity(0) && (fluid.isEmpty || accepts(fluid)) else !fluid.isEmpty && automationAccepts(fluid)
+    insert = { stack -> stack.fluidHandler?.let { handler ->
+        val fluid = FluidUtil.getStack(handler, 0)
+        if (output) !handler.full && (fluid.isEmpty || accepts(fluid)) else !fluid.isEmpty && automationAccepts(fluid)
     } == true },
     extract = true, limit = 1,
-    canExtract = { stack -> stack.getCapability(Capabilities.FluidHandler.ITEM)?.let { handler ->
-        if (output) handler.getFluidInTank(0).amount == handler.getTankCapacity(0) else handler.getFluidInTank(0).isEmpty
-    } == true },
+    canExtract = { stack -> stack.fluidHandler?.let { if (output) it.full else it.getResource(0).isEmpty } == true },
 )
+
+/** Whether a container's first tank holds as much as it can. */
+internal val ResourceHandler<FluidResource>.full get() = getAmountAsInt(0) >= getCapacityAsInt(0, getResource(0))
 
 private val VALVE by lazy { refiningItem("atmospheric_valve") }
 
 internal fun isValve(stack: ItemStack) = stack.`is`(VALVE)
 internal fun refiningItem(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
+internal fun isWater(stack: FluidStack) = stack.fluid.isSame(Fluids.WATER)

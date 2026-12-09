@@ -2,11 +2,7 @@ package host.bisquit.foundation.oxygen.client
 
 import host.bisquit.foundation.oxygen.OxygenFeature
 import host.bisquit.foundation.oxygen.OxygenMachines
-import host.bisquit.foundation.oxygen.oxygenBlock
-import net.minecraft.client.renderer.ItemBlockRenderTypes
-import net.minecraft.client.renderer.RenderType
 import net.neoforged.bus.api.IEventBus
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 
@@ -29,12 +25,6 @@ object OxygenClient {
                 BubbleRenderer(0x6EAAFF) { if (it.bubbleVisible) it.radius else 0f }
             }
             event.registerBlockEntityRenderer(OxygenMachines.COLLECTOR.get()) { CollectorAreaRenderer }
-        }
-        bus.addListener { event: FMLClientSetupEvent ->
-            event.enqueueWork {
-                listOf("unlit_torch", "unlit_torch_lit", "unlit_wall_torch", "unlit_wall_torch_lit")
-                    .forEach { ItemBlockRenderTypes.setRenderLayer(oxygenBlock(it), RenderType.cutout()) }
-            }
         }
     }
 }

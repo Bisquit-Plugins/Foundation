@@ -14,7 +14,7 @@ import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.EnchantingTableBlock
-import net.minecraft.world.level.block.FarmBlock
+import net.minecraft.world.level.block.FarmlandBlock
 import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.level.block.SlabBlock
 import net.minecraft.world.level.block.piston.PistonBaseBlock
@@ -68,7 +68,7 @@ object SealableBlocks {
             SlabType.TOP -> face == Direction.UP
             SlabType.BOTTOM -> face == Direction.DOWN
         }
-        if (block is FarmBlock || block is EnchantingTableBlock || block is LiquidBlock) return face == Direction.DOWN
+        if (block is FarmlandBlock || block is EnchantingTableBlock || block is LiquidBlock) return face == Direction.DOWN
         if (block is PistonBaseBlock) return !state.getValue(PistonBaseBlock.EXTENDED) || face == state.getValue(PistonBaseBlock.FACING).opposite
         return state.isFaceSturdy(level, pos, face)
     }

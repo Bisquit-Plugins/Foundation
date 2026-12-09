@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.phys.Vec3
 import kotlin.math.floor
 
 internal object OxygenTorches {
@@ -21,8 +22,8 @@ internal object OxygenTorches {
         if (level.isClientSide || known != null && !isTorch(known) || !level.hasChunkAt(pos)) return
         val state = known ?: level.getBlockState(pos)
         if (!isTorch(state)) return
-        val atmospheric = Breathability.atmosphereBreathable(level, pos.center)
-        val breathable = atmospheric || OxygenBubbles.contains(level, pos.center.add(0.0, .1, 0.0)) || contact(level, pos)
+        val atmospheric = Breathability.atmosphereBreathable(level, Vec3.atCenterOf(pos))
+        val breathable = atmospheric || OxygenBubbles.contains(level, Vec3.atCenterOf(pos).add(0.0, .1, 0.0)) || contact(level, pos)
         val id = BuiltInRegistries.BLOCK.getKey(state.block)
         val wall = state.`is`(Blocks.WALL_TORCH) || "wall" in id.path
         val block = if (atmospheric) {

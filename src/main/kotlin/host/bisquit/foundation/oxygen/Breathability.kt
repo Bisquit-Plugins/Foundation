@@ -61,7 +61,7 @@ object Breathability {
             BlockPos(floor(bounds.maxX - .001).toInt(), floor(bounds.maxY - .001).toInt(), floor(bounds.maxZ - .001).toInt()),
         )) {
             if (pos == centerBlock) continue
-            air = maxOf(air, RoomSealing.airAt(level, pos.center))
+            air = maxOf(air, RoomSealing.airAt(level, Vec3.atCenterOf(pos)))
             if (air == Air.CONDITIONED) return air
         }
         return air
