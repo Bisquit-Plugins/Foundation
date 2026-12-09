@@ -1,5 +1,6 @@
 package host.bisquit.foundation.miner.client
 
+import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.miner.AstroMiner
 import host.bisquit.foundation.miner.MinerFeature
 import host.bisquit.foundation.miner.MinerMachines
@@ -7,10 +8,11 @@ import host.bisquit.foundation.miner.MinerState
 import net.minecraft.client.Minecraft
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
+import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent
@@ -26,9 +28,10 @@ internal object MinerClient {
             event.registerEntityRenderer(MinerFeature.MINER.get(), ::MinerRenderer)
             event.registerBlockEntityRenderer(MinerMachines.BASE.get()) { MinerBaseRenderer() }
         }
-        bus.addListener { event: RegisterClientReloadListenersEvent ->
-            event.registerReloadListener(ResourceManagerReloadListener { MinerModels.clear() })
+        bus.addListener { event: AddClientReloadListenersEvent ->
+            event.addListener(Foundation.id("miner_models"), ResourceManagerReloadListener { MinerModels.clear() })
         }
+        bus.addListener { event: RegisterRenderPipelinesEvent -> event.registerPipeline(MinerModels.EFFECT_PIPELINE) }
         NeoForge.EVENT_BUS.addListener(::tick)
         NeoForge.EVENT_BUS.addListener { event: EntityJoinLevelEvent ->
             val miner = event.entity

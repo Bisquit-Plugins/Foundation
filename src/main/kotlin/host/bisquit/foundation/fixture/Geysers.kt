@@ -80,7 +80,7 @@ class GeyserBlock(properties: Properties, val kind: GeyserKind) : Block(properti
         val below = level.getBlockState(pos.below())
         val above = level.getBlockState(pos.above())
         return when (kind) {
-            GeyserKind.IO_LAVA -> below.fluidState.type.isSame(Fluids.LAVA) && !above.isSolidRender(level, pos.above())
+            GeyserKind.IO_LAVA -> below.fluidState.type.isSame(Fluids.LAVA) && !above.isSolidRender
             GeyserKind.IO_SULFUR -> above.isAir && (0 until 15).any { acid(level.getBlockState(pos.below(it))) }
             GeyserKind.EUROPA, GeyserKind.EUROPA_UNDERWATER -> below.`is`(Blocks.WATER) && (above.isAir || above.`is`(Blocks.SNOW) || above.`is`(Blocks.WATER))
             GeyserKind.TRITON, GeyserKind.TRITON_JET -> above.isAir && (below.`is`(Blocks.WATER) || below.block is IceBlock)

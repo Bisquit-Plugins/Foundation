@@ -11,7 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.ItemInteractionResult
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
@@ -48,19 +48,14 @@ class MinerBaseBlock(properties: Properties) : MachineBlock(properties, MinerMac
         else super.getDrops(state, builder)
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
-        hit: BlockHitResult): ItemInteractionResult {
-        if (stack.item is AstroMinerItem) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION
-        if (isWrench(stack) && (level.getBlockEntity(pos) as? MinerBase)?.linkedMinerId != null)
-            return ItemInteractionResult.sidedSuccess(level.isClientSide)
+        hit: BlockHitResult): InteractionResult {
+        if (stack.item is AstroMinerItem) return InteractionResult.PASS
+        if (isWrench(stack) && (level.getBlockEntity(pos) as? MinerBase)?.linkedMinerId != null) return InteractionResult.SUCCESS
         return super.useItemOn(stack, state, level, pos, player, hand, hit)
     }
 
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!state.`is`(newState.block) && !level.isClientSide) {
-            PowerMultiblock.clear(level, pos, parts(pos))
-        }
-        super.onRemove(state, level, pos, newState, moving)
-    }
+    override fun affectNeighborsAfterRemoval(state: BlockState, level: ServerLevel, pos: BlockPos, moving: Boolean) =
+        PowerMultiblock.clear(level, pos, parts(pos))
 
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
         super.onPlace(state, level, pos, oldState, moving)

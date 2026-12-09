@@ -6,32 +6,56 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.block.FacingBlock
 import host.bisquit.foundation.fixture.*
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.SubmitNodeCollector
+import net.minecraft.client.renderer.block.BlockModelRenderState
+import net.minecraft.client.renderer.block.BlockModelResolver
+import net.minecraft.client.renderer.block.model.BlockDisplayContext
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer
+import net.minecraft.client.renderer.rendertype.RenderTypes
+import net.minecraft.client.renderer.state.level.CameraRenderState
+import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.Identifier
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
 import org.joml.Vector2f
 import org.joml.Vector3f
 import kotlin.math.sin
-import net.neoforged.neoforge.client.model.data.ModelData
 
-internal class PanelRenderer : BlockEntityRenderer<LightingPanelEntity> {
+internal class PanelRenderState : BlockEntityRenderState() {
+    val base = BlockModelRenderState()
+    var color = 0
+    var corners = FloatArray(0)
+}
+
+internal class PanelRenderer(context: BlockEntityRendererProvider.Context) : BlockEntityRenderer<LightingPanelEntity, PanelRenderState> {
+    private val blocks: BlockModelResolver = context.blockModelResolver()
+
     /** Block-space corners of each state's light rectangles, four vertices of three floats per rectangle. */
     private val geometry = HashMap<BlockState, FloatArray>()
 
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
-    override fun render(entity: LightingPanelEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
-        Minecraft.getInstance().blockRenderer.renderSingleBlock(entity.base, pose, buffers, light, overlay, ModelData.EMPTY, null)
-        val state = entity.blockState
-        val color = if (state.getValue(LightingPanelBlock.POWERED)) 0xFF181818.toInt() else entity.color or 0xFF000000.toInt()
-        val buffer = buffers.getBuffer(RenderType.debugQuads())
-        val matrix = pose.last().pose()
-        val corners = geometry.getOrPut(state) { geometry(state) }
-        for (i in corners.indices step 3) buffer.addVertex(matrix, corners[i], corners[i + 1], corners[i + 2]).setColor(color)
+    override fun createRenderState() = PanelRenderState()
+
+    override fun extractRenderState(entity: LightingPanelEntity, state: PanelRenderState, partialTicks: Float, camera: Vec3,
+        breakProgress: ModelFeatureRenderer.CrumblingOverlay?) {
+        super.extractRenderState(entity, state, partialTicks, camera, breakProgress)
+        blocks.update(state.base, entity.base, DISPLAY)
+        val block = entity.blockState
+        state.color = if (block.getValue(LightingPanelBlock.POWERED)) 0xFF181818.toInt() else entity.color or 0xFF000000.toInt()
+        state.corners = geometry.getOrPut(block) { geometry(block) }
+    }
+
+    override fun submit(state: PanelRenderState, pose: PoseStack, collector: SubmitNodeCollector, camera: CameraRenderState) {
+        state.base.submitMultiLayer(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0)
+        val corners = state.corners
+        collector.submitCustomGeometry(pose, RenderTypes.debugQuads()) { last, buffer ->
+            for (i in corners.indices step 3) buffer.addVertex(last, corners[i], corners[i + 1], corners[i + 2]).setColor(state.color)
+        }
     }
 
     private fun geometry(state: BlockState): FloatArray {
@@ -41,14 +65,14 @@ internal class PanelRenderer : BlockEntityRenderer<LightingPanelEntity> {
         pose.translate(0.5, 0.5, 0.5)
         when (facing) {
             Direction.UP -> Unit
-            Direction.DOWN -> pose.mulPose(Axis.XP.rotationDegrees(180f))
-            Direction.SOUTH -> pose.mulPose(Axis.XP.rotationDegrees(90f))
-            Direction.NORTH -> pose.mulPose(Axis.XN.rotationDegrees(90f))
-            Direction.EAST -> pose.mulPose(Axis.ZN.rotationDegrees(90f))
-            Direction.WEST -> pose.mulPose(Axis.ZP.rotationDegrees(90f))
+            Direction.DOWN -> pose.rotateDegrees(Axis.XP, 180f)
+            Direction.SOUTH -> pose.rotateDegrees(Axis.XP, 90f)
+            Direction.NORTH -> pose.rotateDegrees(Axis.XN, 90f)
+            Direction.EAST -> pose.rotateDegrees(Axis.ZN, 90f)
+            Direction.WEST -> pose.rotateDegrees(Axis.ZP, 90f)
         }
         val turn = state.getValue(LightingPanelBlock.TURN) + if (facing.axis == Direction.Axis.X) 1 else 0
-        pose.mulPose(Axis.YP.rotationDegrees(90f * turn + if (id == "dark_diagonal_lighting_panel") 45f else 0f))
+        pose.rotateDegrees(Axis.YP, 90f * turn + if (id == "dark_diagonal_lighting_panel") 45f else 0f)
         pose.translate(-0.5, -0.5, -0.5)
         val corners = ArrayList<Float>()
         fun rect(a: Float, b: Float, c: Float, d: Float) {
@@ -78,44 +102,74 @@ internal class PanelRenderer : BlockEntityRenderer<LightingPanelEntity> {
         }
         return corners.toFloatArray()
     }
+
+    private companion object {
+        val DISPLAY: BlockDisplayContext = BlockDisplayContext.create()
+    }
 }
 
-internal class CrystalRenderer : BlockEntityRenderer<CrystalBlockEntity> {
+internal class CrystalRenderState : BlockEntityRenderState() {
+    var facing = 0
+    var hanging = false
+}
+
+internal class CrystalRenderer : BlockEntityRenderer<CrystalBlockEntity, CrystalRenderState> {
     private val model = CrystalModel.create()
-    private val texture = Foundation.id("textures/model/enceladus_crystal.png")
-    override fun render(entity: CrystalBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
+    private val type = RenderTypes.entityTranslucent(Foundation.id("textures/model/enceladus_crystal.png"))
+
+    override fun createRenderState() = CrystalRenderState()
+
+    override fun extractRenderState(entity: CrystalBlockEntity, state: CrystalRenderState, partialTicks: Float, camera: Vec3,
+        breakProgress: ModelFeatureRenderer.CrumblingOverlay?) {
+        super.extractRenderState(entity, state, partialTicks, camera, breakProgress)
+        state.facing = entity.blockState.getValue(FacingBlock.FACING).get2DDataValue()
+        state.hanging = entity.level?.getBlockState(entity.blockPos.above())?.isSolidRender == true
+    }
+
+    override fun submit(state: CrystalRenderState, pose: PoseStack, collector: SubmitNodeCollector, camera: CameraRenderState) {
         pose.pushPose()
         pose.translate(0.5, 1.8, 0.5)
         pose.scale(1.2f, 1.2f, 1.2f)
-        val world = entity.level
-        if (world != null && world.getBlockState(entity.blockPos.above()).isSolidRender(world, entity.blockPos.above())) pose.translate(0.0, -2.15, 0.0)
-        else pose.mulPose(Axis.ZP.rotationDegrees(180f))
-        pose.mulPose(Axis.YP.rotationDegrees(90f * entity.blockState.getValue(FacingBlock.FACING).get2DDataValue()))
-        model.render(pose, buffers.getBuffer(RenderType.entityTranslucent(texture)), 220, overlay, 0xCCFFFFFF.toInt())
+        if (state.hanging) pose.translate(0.0, -2.15, 0.0) else pose.rotateDegrees(Axis.ZP, 180f)
+        pose.rotateDegrees(Axis.YP, 90f * state.facing)
+        collector.submitModelPart(model, pose, type, 220, OverlayTexture.NO_OVERLAY, null, 0xCCFFFFFF.toInt())
         pose.popPose()
     }
 }
 
-internal class DishRenderer : BlockEntityRenderer<DishBlockEntity> {
-    override fun render(entity: DishBlockEntity, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
-        val ticks = entity.rotationTicks + partialTick
-        val hour = ticks / 12f % 360f
-        val elevation = (sin(ticks / 12f / 40f) + 1f) * 22.5f
+internal class DishRenderState : BlockEntityRenderState() {
+    var ticks = 0f
+}
+
+internal class DishRenderer : BlockEntityRenderer<DishBlockEntity, DishRenderState> {
+    override fun createRenderState() = DishRenderState()
+
+    override fun extractRenderState(entity: DishBlockEntity, state: DishRenderState, partialTicks: Float, camera: Vec3,
+        breakProgress: ModelFeatureRenderer.CrumblingOverlay?) {
+        super.extractRenderState(entity, state, partialTicks, camera, breakProgress)
+        state.ticks = entity.rotationTicks + partialTicks
+    }
+
+    override fun submit(state: DishRenderState, pose: PoseStack, collector: SubmitNodeCollector, camera: CameraRenderState) {
+        val hour = state.ticks / 12f % 360f
+        val elevation = (sin(state.ticks / 12f / 40f) + 1f) * 22.5f
+        val light = state.lightCoords
         pose.pushPose()
         pose.translate(0.5, 1.0, 0.5)
-        DishMeshes.draw("telesupport", pose, buffers, light, overlay)
-        pose.mulPose(Axis.YN.rotationDegrees(hour))
+        DishMeshes.draw("telesupport", pose, collector, light)
+        pose.rotateDegrees(Axis.YN, hour)
         pose.translate(0.0, STAND_HEIGHT - FORK_BOTTOM * DISH_SCALE, 0.0)
         pose.scale(DISH_SCALE, DISH_SCALE, DISH_SCALE)
-        DishMeshes.draw("telefork", pose, buffers, light, overlay)
+        DishMeshes.draw("telefork", pose, collector, light)
         pose.translate(0.0, 2.3, 0.0)
-        pose.mulPose(Axis.XP.rotationDegrees(elevation))
+        pose.rotateDegrees(Axis.XP, elevation)
         pose.translate(0.0, -2.3, 0.0)
-        DishMeshes.draw("teledish", pose, buffers, light, overlay)
+        DishMeshes.draw("teledish", pose, collector, light)
         pose.popPose()
     }
+
     override fun getRenderBoundingBox(entity: DishBlockEntity) = AABB(entity.blockPos).inflate(3.0, 0.0, 3.0).expandTowards(0.0, 5.0, 0.0)
-    override fun shouldRenderOffScreen(entity: DishBlockEntity) = true
+    override fun shouldRenderOffScreen() = true
 
     private companion object {
         /** Height of the telesupport pedestal above the base block, in blocks. */
@@ -129,17 +183,20 @@ internal class DishRenderer : BlockEntityRenderer<DishBlockEntity> {
 /** The dish OBJs have no material library. Their UVs refer directly to their individual model textures. */
 internal object DishMeshes {
     private data class Vertex(val position: Vector3f, val uv: Vector2f, val normal: Vector3f)
-    private class Mesh(val texture: Identifier, val vertices: List<Vertex>)
+    private class Mesh(texture: Identifier, val vertices: List<Vertex>) {
+        val type = RenderTypes.entityCutout(texture)
+    }
     private val meshes = mutableMapOf<String, Mesh>()
     fun clear() = meshes.clear()
 
-    fun draw(name: String, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
+    fun draw(name: String, pose: PoseStack, collector: SubmitNodeCollector, light: Int) {
         val mesh = meshes.getOrPut(name) { Mesh(Foundation.id("textures/model/$name.png"), load(name)) }
-        val consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(mesh.texture))
-        for (vertex in mesh.vertices) {
-            consumer.addVertex(pose.last().pose(), vertex.position.x, vertex.position.y, vertex.position.z).setColor(-1)
-                .setUv(vertex.uv.x, 1f - vertex.uv.y).setOverlay(overlay).setLight(light).setNormal(pose.last(), vertex.normal.x, vertex.normal.y,
-                    vertex.normal.z)
+        collector.submitCustomGeometry(pose, mesh.type) { last, buffer ->
+            for (vertex in mesh.vertices) {
+                buffer.addVertex(last, vertex.position.x, vertex.position.y, vertex.position.z).setColor(-1)
+                    .setUv(vertex.uv.x, 1f - vertex.uv.y).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light)
+                    .setNormal(last, vertex.normal.x, vertex.normal.y, vertex.normal.z)
+            }
         }
     }
 
@@ -148,7 +205,7 @@ internal object DishMeshes {
         val uvs = mutableListOf<Vector2f>()
         val normals = mutableListOf<Vector3f>()
         val vertices = mutableListOf<Vertex>()
-        Minecraft.getInstance().resourceManager.getResourceOrThrow(Foundation.id("models/obj/$name.obj")).open().bufferedReader().useLines { lines ->
+        Minecraft.getInstance().resourceManager.getResourceOrThrow(Foundation.id("models/obj/$name.obj")).openAsReader().useLines { lines ->
             lines.forEach { line ->
                 val words = line.trim().split(Regex("\\s+"))
                 when (words.first()) {

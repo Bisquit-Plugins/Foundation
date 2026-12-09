@@ -11,8 +11,9 @@ import host.bisquit.foundation.power.PowerMultiblock
 import host.bisquit.foundation.power.PowerPart
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.ItemInteractionResult
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.BlockGetter
@@ -28,8 +29,7 @@ import kotlin.math.abs
 class DishBlock(properties: Properties) : MachineBlock(properties, FixtureMachines.DISH), PartialSealableBlock {
     override fun isSealed(level: BlockGetter, pos: BlockPos, state: BlockState, face: Direction) = true
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult) =
-        if (MachineBlock.isWrench(stack)) ItemInteractionResult.sidedSuccess(level.isClientSide) else super.useItemOn(stack, state, level, pos, player,
-            hand, hit)
+        if (isWrench(stack)) InteractionResult.SUCCESS else super.useItemOn(stack, state, level, pos, player, hand, hit)
     override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =
         if (!level.isClientSide) super.getTicker(level, state, type)
         else if (type == FixtureMachines.DISH.get()) BlockEntityTicker { _, _, _, entity -> (entity as? DishBlockEntity)?.clientTick() } else null
@@ -41,10 +41,8 @@ class DishBlock(properties: Properties) : MachineBlock(properties, FixtureMachin
             dishParts(pos))
     }
 
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!level.isClientSide && !newState.`is`(this)) PowerMultiblock.clear(level, pos, dishParts(pos))
-        super.onRemove(state, level, pos, newState, moving)
-    }
+    override fun affectNeighborsAfterRemoval(state: BlockState, level: ServerLevel, pos: BlockPos, moving: Boolean) =
+        PowerMultiblock.clear(level, pos, dishParts(pos))
 }
 
 fun dishParts(pos: BlockPos) = buildList {

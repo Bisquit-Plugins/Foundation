@@ -2,11 +2,13 @@ package host.bisquit.foundation.fixture
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.util.RandomSource
 import net.minecraft.util.StringRepresentable
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.LevelAccessor
+import net.minecraft.world.level.LevelReader
+import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
@@ -35,9 +37,9 @@ class VacuumGlassBlock(properties: Properties) : Block(properties.dynamicShape()
         val next = connected(level, pos)
         if (next != state) level.setBlockAndUpdate(pos, next)
     }
-    override fun updateShape(state: BlockState, side: Direction, neighbor: BlockState, level: LevelAccessor, pos: BlockPos,
-        neighborPos: BlockPos) = connected(level, pos)
-    override fun propagatesSkylightDown(state: BlockState, level: BlockGetter, pos: BlockPos) = true
+    override fun updateShape(state: BlockState, level: LevelReader, ticks: ScheduledTickAccess, pos: BlockPos, side: Direction, neighborPos: BlockPos,
+        neighbor: BlockState, random: RandomSource) = connected(level, pos)
+    override fun propagatesSkylightDown(state: BlockState) = true
     override fun getShadeBrightness(state: BlockState, level: BlockGetter, pos: BlockPos) = 1f
 
     fun connections(level: BlockGetter, pos: BlockPos) = Direction.Plane.HORIZONTAL.filter { level.getBlockState(pos.relative(it)).`is`(this) }.toSet()

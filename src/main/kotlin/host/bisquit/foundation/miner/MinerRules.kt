@@ -13,14 +13,14 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.block.Block
-import net.minecraft.world.level.block.BushBlock
 import net.minecraft.world.level.block.CactusBlock
-import net.minecraft.world.level.block.DeadBushBlock
 import net.minecraft.world.level.block.DoublePlantBlock
+import net.minecraft.world.level.block.DryVegetationBlock
 import net.minecraft.world.level.block.FlowerBlock
+import net.minecraft.world.level.block.LilyPadBlock
 import net.minecraft.world.level.block.LiquidBlock
 import net.minecraft.world.level.block.TallGrassBlock
-import net.minecraft.world.level.block.WaterlilyBlock
+import net.minecraft.world.level.block.VegetationBlock
 import net.minecraft.world.level.block.state.BlockState
 
 object MinerRules {
@@ -41,15 +41,15 @@ object MinerRules {
         if (!state.fluidState.isEmpty && !state.isSolid) return false
         if (BuiltInRegistries.BLOCK.getKey(state.block) == Foundation.id("fallen_meteor")) return false
         val block = state.block
-        val protectedPlant = block is CactusBlock || block is BushBlock && block !is TallGrassBlock && block !is DeadBushBlock &&
-            block !is DoublePlantBlock && block !is WaterlilyBlock && block !is FlowerBlock
+        val protectedPlant = block is CactusBlock || block is VegetationBlock && block !is TallGrassBlock && block !is DryVegetationBlock &&
+            block !is DoublePlantBlock && block !is LilyPadBlock && block !is FlowerBlock
         return protectedPlant || state.getDestroySpeed(miner.level(), pos) < 0 || state.hasBlockEntity()
     }
 
     fun drops(miner: AstroMiner, pos: BlockPos, state: BlockState): List<ItemStack> {
         val id = BuiltInRegistries.BLOCK.getKey(state.block)
         if (id == Foundation.id("fallen_meteor")) return listOf(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("raw_meteoric_iron"))))
-        if (state.`is`(BlockTags.LEAVES) || state.block is BushBlock) return emptyList()
+        if (state.`is`(BlockTags.LEAVES) || state.block is VegetationBlock) return emptyList()
         if (state.block is SpaceGlassBlock) return Block.getDrops(state, miner.serverLevel(), pos, null)
         return Block.getDrops(state, miner.serverLevel(), pos, null, miner, tool(miner))
     }
