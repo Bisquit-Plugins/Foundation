@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.BucketItem
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockBehaviour
@@ -21,6 +22,10 @@ import net.neoforged.neoforge.fluids.FluidType
 import net.neoforged.neoforge.registries.DeferredHolder
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
+import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.access.ItemAccess
+import net.neoforged.neoforge.transfer.fluid.FluidResource
 
 class SpaceFluidType(properties: Properties, val gaseous: Boolean) : FluidType(properties) {
     companion object {
@@ -75,14 +80,13 @@ object SpaceFluids {
         val flowing: DeferredHolder<Fluid, BaseFlowingFluid> = fluids.register("flowing_$id") { ->
             if (gaseous) GasFluid(properties(dropOff), false, gasQuanta, finite) else FluidFlowing(properties(dropOff))
         }
-        val block = if (hasBlock) blocks.register(id) { ->
-            SpaceLiquidBlock(source.get(), this, BlockBehaviour.Properties.of().mapColor(MapColor.WATER)
-                .replaceable().noCollission().strength(100f).pushReaction(PushReaction.DESTROY)
-                .noLootTable().liquid().sound(SoundType.EMPTY).lightLevel { blockLight })
-        } else null
-        val bucket = if (ownBucket) buckets.register(requireNotNull(bucketId)) { ->
-            BucketItem(source.get(), Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET))
-        } else null
+        val block = if (hasBlock) blocks.registerBlock(id, { properties: BlockBehaviour.Properties ->
+            SpaceLiquidBlock(source.get(), this, properties.mapColor(MapColor.WATER).replaceable().noCollision().strength(100f)
+                .pushReaction(PushReaction.POPPED).noLootTable().liquid().sound(SoundType.EMPTY).lightLevel { blockLight })
+        }) else null
+        val bucket = if (ownBucket) buckets.registerItem(requireNotNull(bucketId), { properties: Item.Properties ->
+            BucketItem(source.get(), properties.stacksTo(1).craftRemainder(Items.BUCKET))
+        }) else null
 
         private fun properties(dropOff: Int) = BaseFlowingFluid.Properties(type, { source.get() }, { flowing.get() })
             .levelDecreasePerBlock(dropOff).tickRate(5).apply {
@@ -144,3 +148,10 @@ object SpaceFluids {
         buckets.register(bus)
     }
 }
+
+/**
+ * The fluid handler of this stack on its own, for reading what it holds or testing what it is. To fill or drain an item
+ * that sits in an inventory, get the handler through that inventory instead (see `MachineInventory.fluidAt`).
+ */
+val ItemStack.fluidHandler: ResourceHandler<FluidResource>?
+    get() = if (isEmpty) null else ItemAccess.forStack(this).getCapability(Capabilities.Fluid.ITEM)

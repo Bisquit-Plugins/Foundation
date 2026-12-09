@@ -12,11 +12,10 @@ import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.batterySlot
 import host.bisquit.foundation.machine.inputSlot
 import host.bisquit.foundation.machine.outputSlot
-import host.bisquit.foundation.recipe.recipesOf
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
+import net.minecraft.core.component.DataComponents
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.item.Item
@@ -24,8 +23,8 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.RecipeManager
-import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
 
 object Compressors : MachineFamily() {
     val COMPRESSING = recipeType<CompressingRecipe>("compressing")
@@ -59,6 +58,7 @@ class CompressingGrid(private val machine: MachineBlockEntity, private val first
     val slots = first until first + 9
     private val inventory: MachineInventory get() = checkNotNull(machine.inventory)
     private val recipes = RecipeManager.createCheck(Compressors.COMPRESSING.get())
+    private val manager get() = (machine.level as? ServerLevel)?.recipeAccess()
     private var cached: ItemStack? = null
     private var cachedRecipes: RecipeManager? = null
     private var automation: List<Int>? = null
@@ -100,7 +100,7 @@ class CompressingGrid(private val machine: MachineBlockEntity, private val first
 
     /** What the grid makes now, or empty. */
     fun result(): ItemStack {
-        val manager = machine.level?.recipeManager
+        val manager = manager
         if (manager !== cachedRecipes) {
             cachedRecipes = manager
             cached = null
@@ -113,23 +113,23 @@ class CompressingGrid(private val machine: MachineBlockEntity, private val first
         for (slot in slots) {
             val stack = inventory[slot]
             if (stack.isEmpty) continue
-            val remainder = stack.craftingRemainingItem
-            inventory[slot] = if (stack.count == 1 && !remainder.isEmpty) remainder else stack.copyWithCount(stack.count - 1)
+            val remainder = stack.craftingRemainder
+            inventory[slot] = if (stack.count == 1 && remainder != null) remainder.create() else stack.copyWithCount(stack.count - 1)
         }
     }
 
     private fun find(): ItemStack {
-        val level = machine.level ?: return ItemStack.EMPTY
+        val level = machine.level as? ServerLevel ?: return ItemStack.EMPTY
         val input = CraftingInput.of(3, 3, slots.map { inventory[it] })
         ChallengeRecipes.find(input, level).takeUnless(ItemStack::isEmpty)?.let { return it }
-        return recipes.getRecipeFor(input, level).map { it.value().assemble(input, level.registryAccess()) }.orElse(ItemStack.EMPTY)
+        return recipes.getRecipeFor(input, level).map { it.value().assemble(input) }.orElse(ItemStack.EMPTY)
     }
 
     private fun accepts(slot: Int, stack: ItemStack): Boolean {
         if (!result().isEmpty) return ItemStack.isSameItemSameComponents(inventory[slot], stack)
-        val manager = machine.level?.recipeManager ?: return false
+        val manager = manager ?: return false
         val known = ingredients?.takeIf { it.recipes === manager }
-            ?: Ingredients(manager, manager.recipesOf(Compressors.COMPRESSING.get()).flatMap { it.value().ingredients }).also { ingredients = it }
+            ?: Ingredients(manager, manager.recipeMap().byType(Compressors.COMPRESSING.get()).flatMap { it.value().ingredients }).also { ingredients = it }
         val simple = stack.componentsPatch.isEmpty
         if (simple) known.byItem[stack.item]?.let { return it }
         return known.all.any { it.test(stack) }.also { if (simple) known.byItem[stack.item] = it }
@@ -139,7 +139,7 @@ class CompressingGrid(private val machine: MachineBlockEntity, private val first
 /** The fuel compressor: burns furnace fuel and makes one result every 10 seconds. */
 class CompressorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(Compressors.COMPRESSOR.get(), pos, state) {
     private val grid = CompressingGrid(this, 2)
-    override val inventory = slots(inputSlot { it.getBurnTime(RecipeType.SMELTING) > 0 }, outputSlot(), *grid.slotRules().toTypedArray())
+    override val inventory = slots(inputSlot { it.has(DataComponents.COOKING_FUEL) }, outputSlot(), *grid.slotRules().toTypedArray())
     override val menuType = Compressors.COMPRESSOR_MENU
 
     override fun automationSlots(side: Direction?) = if (side == Direction.DOWN) OUTPUT else grid.automationSlots(electric = false)
@@ -150,8 +150,8 @@ class CompressorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEnti
 
     override fun inventoryChanged(slot: Int) = grid.changed(slot)
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
         grid.changed(grid.slots.first)
     }
 
@@ -176,12 +176,12 @@ class CompressorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEnti
 
     private fun burnFuel() {
         val fuel = inventory[0]
-        val time = fuel.getBurnTime(RecipeType.SMELTING)
+        val time = fuelTime(fuel)
         if (time <= 0) return
         burnTime = time
         burnDuration = time
-        val remainder = fuel.craftingRemainingItem
-        inventory[0] = if (fuel.count == 1 && !remainder.isEmpty) remainder else fuel.copyWithCount(fuel.count - 1)
+        val remainder = fuel.craftingRemainder
+        inventory[0] = if (fuel.count == 1 && remainder != null) remainder.create() else fuel.copyWithCount(fuel.count - 1)
     }
 
     private fun canCompress() = grid.result().let { !it.isEmpty && inventory.fits(OUTPUT, it) }
@@ -212,8 +212,8 @@ class ElectricCompressorBlockEntity(pos: BlockPos, state: BlockState) : MachineB
 
     override fun inventoryChanged(slot: Int) = grid.changed(slot)
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
         grid.changed(grid.slots.first)
     }
 

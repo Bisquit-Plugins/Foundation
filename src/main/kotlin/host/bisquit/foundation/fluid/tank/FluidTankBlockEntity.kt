@@ -1,19 +1,28 @@
 package host.bisquit.foundation.fluid.tank
 
 import host.bisquit.foundation.fluid.SpaceFluidType
-import host.bisquit.foundation.machine.renderUpdatePacket
 import host.bisquit.foundation.fluid.pipe.FluidPipes
+import host.bisquit.foundation.machine.renderUpdatePacket
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+import net.minecraft.nbt.NbtOps
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.TransferPreconditions
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal
+import net.neoforged.neoforge.transfer.transaction.TransactionContext
 
-class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FluidPipes.TANK.get(), pos, state), IFluidHandler {
+/**
+ * A fluid tank. A stack of tanks is one handler of a single index: fluid poured in fills the lowest tanks first and is
+ * drained from the bottom one, which the tanks above refill each tick.
+ */
+class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FluidPipes.TANK.get(), pos, state), ResourceHandler<FluidResource> {
     var contents: FluidStack = FluidStack.EMPTY
         private set
 
@@ -23,6 +32,15 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
     }
 
     private var cachedColumn: Column? = null
+
+    private val journal = object : SnapshotJournal<FluidStack>() {
+        override fun createSnapshot() = contents
+        override fun revertToSnapshot(snapshot: FluidStack) {
+            contents = snapshot
+        }
+
+        override fun onRootCommit(originalState: FluidStack) = changed(originalState)
+    }
 
     private fun column(): List<FluidTankBlockEntity> {
         cachedColumn?.takeIf { it.valid }?.let { return it.tanks }
@@ -64,6 +82,11 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         super.setRemoved()
     }
 
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        val world = level ?: return
+        if (contents.amount > 1000) TankSpills.add(world, pos, contents.fluid.defaultFluidState().createLegacyBlock())
+    }
+
     private fun fluid(tanks: List<FluidTankBlockEntity>): FluidStack {
         val sample = tanks.first().contents
         if (sample.isEmpty) return FluidStack.EMPTY
@@ -71,15 +94,26 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
             sample) }.sumOf { it.contents.amount })
     }
 
+    /** Sets the contents outside a transaction, as the tick does. */
     private fun storeLocal(fluid: FluidStack) {
         if (FluidStack.matches(contents, fluid)) return
-        val light = light(contents)
+        val previous = contents
         contents = fluid
+        changed(previous)
+    }
+
+    private fun store(fluid: FluidStack, transaction: TransactionContext) {
+        journal.updateSnapshots(transaction)
+        contents = fluid
+    }
+
+    private fun changed(previous: FluidStack) {
+        if (FluidStack.matches(previous, contents)) return
         setChanged()
         val world = level ?: return
         if (!world.isClientSide) {
             world.sendBlockUpdated(blockPos, blockState, blockState, 2)
-            if (light(fluid) != light) world.lightEngine.checkBlock(blockPos)
+            if (light(contents) != light(previous)) world.lightEngine.checkBlock(blockPos)
         }
     }
 
@@ -97,59 +131,60 @@ class FluidTankBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         }
     }
 
-    override fun getTanks() = 1
-    override fun getTankCapacity(tank: Int): Int {
-        if (tank != 0) return 0
+    override fun size() = 1
+    override fun getResource(index: Int): FluidResource = if (index == 0) FluidResource.of(fluid(column())) else FluidResource.EMPTY
+    override fun getAmountAsLong(index: Int) = if (index == 0) fluid(column()).amount.toLong() else 0L
+    override fun isValid(index: Int, resource: FluidResource) = index == 0
+
+    override fun getCapacityAsLong(index: Int, resource: FluidResource): Long {
+        if (index != 0) return 0L
         val tanks = column()
         val sample = tanks.first().contents
-        return if (sample.isEmpty) CAPACITY else tanks.takeWhile { it.contents.isEmpty || FluidStack.isSameFluidSameComponents(it.contents,
-            sample) }.size * CAPACITY
+        return if (sample.isEmpty) CAPACITY.toLong() else tanks.takeWhile { it.contents.isEmpty || FluidStack.isSameFluidSameComponents(it.contents,
+            sample) }.size * CAPACITY.toLong()
     }
-    override fun getFluidInTank(tank: Int) = if (tank == 0) fluid(column()) else FluidStack.EMPTY
-    override fun isFluidValid(tank: Int, stack: FluidStack) = tank == 0
 
-    override fun fill(resource: FluidStack, action: FluidAction): Int {
-        if (resource.isEmpty || isRemoved) return 0
+    override fun insert(index: Int, resource: FluidResource, amount: Int, transaction: TransactionContext): Int {
+        TransferPreconditions.checkNonEmptyNonNegative(resource, amount)
+        if (index != 0 || isRemoved) return 0
         val tanks = column()
-        if (!tanks.first().contents.isEmpty && !FluidStack.isSameFluidSameComponents(tanks.first().contents, resource)) return 0
-        var remaining = resource.amount
+        if (!tanks.first().contents.isEmpty && !resource.matches(tanks.first().contents)) return 0
+        var remaining = amount
         for (tank in tanks) {
-            if (!tank.contents.isEmpty && !FluidStack.isSameFluidSameComponents(tank.contents, resource)) continue
+            if (!tank.contents.isEmpty && !resource.matches(tank.contents)) continue
             val accepted = minOf(remaining, CAPACITY - tank.contents.amount)
-            if (action.execute() && accepted > 0) tank.storeLocal(resource.copyWithAmount(tank.contents.amount + accepted))
+            if (accepted > 0) tank.store(resource.toStack(tank.contents.amount + accepted), transaction)
             remaining -= accepted
             if (remaining == 0) break
         }
-        return resource.amount - remaining
+        return amount - remaining
     }
 
-    override fun drain(resource: FluidStack, action: FluidAction): FluidStack {
-        if (!FluidStack.isSameFluidSameComponents(getFluidInTank(0), resource)) return FluidStack.EMPTY
-        return drain(resource.amount, action)
-    }
-
-    override fun drain(maxDrain: Int, action: FluidAction): FluidStack {
-        if (maxDrain <= 0 || isRemoved) return FluidStack.EMPTY
+    override fun extract(index: Int, resource: FluidResource, amount: Int, transaction: TransactionContext): Int {
+        TransferPreconditions.checkNonEmptyNonNegative(resource, amount)
+        if (index != 0 || isRemoved) return 0
         val bottom = column().first()
         val stored = bottom.contents
-        val amount = minOf(maxDrain, stored.amount)
-        if (action.execute() && amount > 0) {
-            bottom.storeLocal(stored.copyWithAmount(stored.amount - amount))
-        }
-        return stored.copyWithAmount(amount)
+        if (!resource.matches(stored)) return 0
+        val drained = minOf(amount, stored.amount)
+        if (drained > 0) bottom.store(stored.copyWithAmount(stored.amount - drained), transaction)
+        return drained
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.put("Fluid", contents.saveOptional(registries))
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.store("Fluid", FluidStack.OPTIONAL_CODEC, contents)
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        contents = FluidStack.parseOptional(registries, tag.getCompound("Fluid"))
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        contents = input.read("Fluid", FluidStack.OPTIONAL_CODEC).orElse(FluidStack.EMPTY)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { put("Fluid", contents.saveOptional(registries)) }
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        store("Fluid", FluidStack.OPTIONAL_CODEC, registries.createSerializationContext(NbtOps.INSTANCE), contents)
+    }
+
     override fun getUpdatePacket() = renderUpdatePacket()
 
     companion object {

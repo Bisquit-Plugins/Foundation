@@ -2,15 +2,19 @@ package host.bisquit.foundation.fluid
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.tags.BlockTags
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.LiquidBlockContainer
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.material.Fluid
 import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.Vec3
+import net.minecraft.world.phys.shapes.Shapes
 import net.neoforged.neoforge.fluids.BaseFlowingFluid
 
 class FluidSource(properties: BaseFlowingFluid.Properties) : BaseFlowingFluid.Source(properties) {
@@ -32,27 +36,37 @@ class GasFluid(properties: Properties, private val sourceState: Boolean, private
 
     override fun isSource(state: FluidState) = sourceState
     override fun getAmount(state: FluidState) = if (sourceState) 8 else state.getValue(LEVEL)
-    override fun canConvertToSource(state: FluidState, level: Level, pos: BlockPos) = false
+    override fun canConvertToSource(state: FluidState, level: ServerLevel, pos: BlockPos) = false
     override fun canBeReplacedWith(state: FluidState, level: BlockGetter, pos: BlockPos, fluid: Fluid, direction: Direction) =
         !state.isSource && isSame(fluid)
 
     override fun getFlow(level: BlockGetter, pos: BlockPos, state: FluidState): Vec3 = Vec3.ZERO
 
-    override fun tick(level: Level, pos: BlockPos, state: FluidState) {
+    override fun tick(level: ServerLevel, pos: BlockPos, blockState: BlockState, state: FluidState) {
         if (quanta == 0) return
-        if (finite) moveFinite(level, pos, state) else tickClassic(level, pos, state)
+        if (finite) moveFinite(level, pos, state) else tickClassic(level, pos, blockState, state)
     }
 
-    internal fun tickClassic(level: Level, pos: BlockPos, state: FluidState) = super.tick(level, pos, state)
+    internal fun tickClassic(level: ServerLevel, pos: BlockPos, blockState: BlockState, state: FluidState) = super.tick(level, pos, blockState, state)
 
+    /** Whether this gas may move from [pos] into its neighbor on [direction]. */
     private fun passage(level: Level, pos: BlockPos, direction: Direction): Boolean {
         val next = pos.relative(direction)
         if (level.isOutsideBuildHeight(next) || !level.hasChunkAt(pos) || !level.hasChunkAt(next)) return false
+        val source = level.getBlockState(pos)
         val target = level.getBlockState(next)
-        return canSpreadTo(level, pos, level.getBlockState(pos), direction, next, target, target.fluidState, flowing)
+        val holds = (target.block as? LiquidBlockContainer)?.canPlaceLiquid(null, level, next, target, flowing) ?: target.`is`(BlockTags.WASHED_AWAY_BY_FLUIDS)
+        return target.fluidState.canBeReplacedWith(level, next, flowing, direction) && holds && opensInto(level, pos, source, next, target, direction)
     }
 
-    override fun getNewLiquid(level: Level, pos: BlockPos, state: BlockState): FluidState {
+    private fun opensInto(level: Level, pos: BlockPos, source: BlockState, next: BlockPos, target: BlockState, direction: Direction): Boolean {
+        val targetShape = target.getCollisionShape(level, next)
+        val sourceShape = source.getCollisionShape(level, pos)
+        if (targetShape === Shapes.block() || sourceShape === Shapes.block()) return false
+        return sourceShape.isEmpty && targetShape.isEmpty || !Shapes.mergedFaceOccludes(sourceShape, targetShape, direction)
+    }
+
+    override fun getNewLiquid(level: ServerLevel, pos: BlockPos, state: BlockState): FluidState {
         if (quanta == 0) return Fluids.EMPTY.defaultFluidState()
         val below = pos.below()
         if (level.hasChunkAt(below) && isSame(level.getFluidState(below).type) && passage(level, below, Direction.UP)) return getFlowing(8, true)
@@ -61,7 +75,7 @@ class GasFluid(properties: Properties, private val sourceState: Boolean, private
         return if (amount > 1) getFlowing(amount - 1, false) else Fluids.EMPTY.defaultFluidState()
     }
 
-    override fun spread(level: Level, pos: BlockPos, state: FluidState) {
+    override fun spread(level: ServerLevel, pos: BlockPos, blockState: BlockState, state: FluidState) {
         if (state.isEmpty || quanta == 0) return
         if (passage(level, pos, Direction.UP)) {
             val next = pos.above()
@@ -79,7 +93,7 @@ class GasFluid(properties: Properties, private val sourceState: Boolean, private
         }
     }
 
-    private fun write(level: Level, pos: BlockPos, amount: Int) {
+    private fun write(level: ServerLevel, pos: BlockPos, amount: Int) {
         val state = when (amount) {
             0 -> Fluids.EMPTY.defaultFluidState()
             quanta -> getSource(false)
@@ -95,7 +109,7 @@ class GasFluid(properties: Properties, private val sourceState: Boolean, private
         }
     }
 
-    private fun moveFinite(level: Level, pos: BlockPos, state: FluidState) {
+    private fun moveFinite(level: ServerLevel, pos: BlockPos, state: FluidState) {
         var amount = state.amount
         if (level.isOutsideBuildHeight(pos.above())) {
             write(level, pos, 0)

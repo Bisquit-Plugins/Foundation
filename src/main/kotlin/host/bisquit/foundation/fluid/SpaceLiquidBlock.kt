@@ -19,8 +19,11 @@ import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntitySpawnReason
+import net.minecraft.world.entity.InsideBlockEffectApplier
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Explosion
 import net.minecraft.world.level.Level
@@ -33,18 +36,19 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.IntegerProperty
 import net.minecraft.world.level.material.FlowingFluid
+import net.minecraft.world.level.redstone.Orientation
 import net.minecraft.world.phys.AABB
 
 enum class FluidEffect { NONE, OIL, FUEL, SLUDGE, ACID, CRYOGENIC, NATURAL_GAS }
 
 class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry, properties: BlockBehaviour.Properties) : LiquidBlock(fluid, properties) {
-    override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity) {
-        if (level.isClientSide) return
+    override fun entityInside(state: BlockState, level: Level, pos: BlockPos, entity: Entity, effects: InsideBlockEffectApplier, precise: Boolean) {
+        if (level !is ServerLevel) return
         when (entry.effect) {
             FluidEffect.ACID -> if (entity is LivingEntity && entity.tickCount % 20 == 1 && entity.boundingBox.deflate(0.1, 0.4, 0.1).intersects(AABB(pos))) {
-                entity.hurt(DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ACID_DAMAGE)), 3f)
+                entity.hurtServer(level, DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(ACID_DAMAGE)), 3f)
             }
-            FluidEffect.CRYOGENIC -> if (entity is LivingEntity) entity.hurt(level.damageSources().generic(), 0.5f)
+            FluidEffect.CRYOGENIC -> if (entity is LivingEntity) entity.hurtServer(level, level.damageSources().generic(), 0.5f)
             FluidEffect.NATURAL_GAS -> if (entity is Player && !entity.isCreative) {
                 if (!entity.hasEffect(MobEffects.BLINDNESS)) entity.addEffect(MobEffectInstance(MobEffects.BLINDNESS, 100, 4))
                 val gear = entity.getData(PlayerFeature.gear)
@@ -70,7 +74,7 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
         val sludgelings = mutableListOf<Entity>()
         level.getEntities(type, nearby, { true }, sludgelings, 3)
         if (sludgelings.size >= 3) return
-        val sludgeling = type.create(level) ?: return
+        val sludgeling = type.create(level, EntitySpawnReason.MOB_SUMMONED) ?: return
         sludgeling.setPos((pos.x + level.random.nextInt(5) - 2).toDouble(), pos.y.toDouble(), (pos.z + level.random.nextInt(5) - 2).toDouble())
         level.addFreshEntity(sludgeling)
     }
@@ -89,8 +93,9 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
     override fun getExplosionResistance(state: BlockState, level: BlockGetter, pos: BlockPos, explosion: Explosion) =
         if (entry.effect == FluidEffect.FUEL) 0f else super.getExplosionResistance(state, level, pos, explosion)
 
-    override fun onCaughtFire(state: BlockState, level: Level, pos: BlockPos, direction: Direction?, igniter: LivingEntity?) {
+    override fun onCaughtFire(state: BlockState, level: Level, pos: BlockPos, direction: Direction?, igniter: LivingEntity?, ignitionItem: ItemStack): Boolean {
         if (!level.isClientSide && entry.effect == FluidEffect.FUEL) explode(level, pos, 6f)
+        return true
     }
 
     private fun explode(level: Level, pos: BlockPos, radius: Float) {
@@ -109,12 +114,13 @@ class SpaceLiquidBlock(fluid: FlowingFluid, private val entry: SpaceFluids.Entry
         if (Direction.entries.any { level.getBlockState(pos.relative(it)).block is BaseFireBlock }) ignite(level, pos, state)
     }
 
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos, isMoving: Boolean) {
-        super.neighborChanged(state, level, pos, block, fromPos, isMoving)
-        if (level.getBlockState(fromPos).block is BaseFireBlock) ignite(level, pos, state)
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?, isMoving: Boolean) {
+        super.neighborChanged(state, level, pos, block, orientation, isMoving)
+        if (Direction.entries.any { level.getBlockState(pos.relative(it)).block is BaseFireBlock }) ignite(level, pos, state)
     }
 
     override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
+        super.tick(state, level, pos, random)
         when (entry.effect) {
             FluidEffect.OIL -> burn(state, level, pos)
             FluidEffect.NATURAL_GAS -> {

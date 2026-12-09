@@ -8,13 +8,12 @@ import host.bisquit.foundation.recipe.test.RecipeGameTests
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
-import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.registries.DeferredRegister
 
 object RecipeFeature : Feature {
     private val serializers = DeferredRegister.create(Registries.RECIPE_SERIALIZER, Foundation.ID)
-    val OXYGEN_REFILL = serializers.register("oxygen_refill") { -> SimpleCraftingRecipeSerializer(::OxygenRefillRecipe) }
+    val OXYGEN_REFILL = serializers.register("oxygen_refill") { -> OxygenRefillRecipe.SERIALIZER }
     override val gameTests = listOf(RecipeGameTests::class.java)
 
     override fun register(modBus: IEventBus) {

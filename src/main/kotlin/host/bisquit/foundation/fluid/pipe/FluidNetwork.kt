@@ -1,12 +1,16 @@
 package host.bisquit.foundation.fluid.pipe
 
+import host.bisquit.foundation.machine.simulate
+import host.bisquit.foundation.machine.transact
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.Level
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal
+import net.neoforged.neoforge.transfer.transaction.TransactionContext
 import java.util.WeakHashMap
 
 /**
@@ -20,6 +24,8 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>, en
         val handler get() = pipe.neighborFluid(side)
     }
 
+    private class State(val stored: FluidStack, val unsaved: Boolean)
+
     var valid = true
         private set
     private var lastTick = Long.MIN_VALUE
@@ -28,9 +34,17 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>, en
     private var unsaved = false
     private val sources = endpoints.filter { it.pipe.pull }
     private val outputs = endpoints.filterNot { it.pipe.pull }.groupBy { it.pos }.values.toList()
-    private val chunkPipes = pipes.distinctBy { ChunkPos.asLong(it.blockPos) }
+    private val chunkPipes = pipes.distinctBy { ChunkPos.pack(it.blockPos) }
     val capacity = pipes.size * PIPE_CAPACITY
     val contents: FluidStack get() = stored.copy()
+
+    private val journal = object : SnapshotJournal<State>() {
+        override fun createSnapshot() = State(stored, unsaved)
+        override fun revertToSnapshot(snapshot: State) {
+            stored = snapshot.stored
+            unsaved = snapshot.unsaved
+        }
+    }
 
     internal fun shareOf(pipe: FluidPipeBlockEntity) = share(stored, pipe.networkIndex, pipes.size)
 
@@ -44,12 +58,13 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>, en
         if (unsaved) markChunks()
     }
 
-    fun fill(resource: FluidStack, action: FluidAction): Int {
-        if (resource.isEmpty) return 0
-        if (!stored.isEmpty && !FluidStack.isSameFluidSameComponents(stored, resource)) return 0
-        val accepted = resource.amount.coerceAtMost((capacity - stored.amount).coerceAtLeast(0))
-        if (action.execute() && accepted > 0) {
-            stored = resource.copyWithAmount(stored.amount + accepted)
+    /** Takes up to [amount] of [resource] into the network's buffer; the network holds one fluid at a time. */
+    fun fill(resource: FluidResource, amount: Int, transaction: TransactionContext): Int {
+        if (!stored.isEmpty && !resource.matches(stored)) return 0
+        val accepted = amount.coerceAtMost((capacity - stored.amount).coerceAtLeast(0))
+        if (accepted > 0) {
+            journal.updateSnapshots(transaction)
+            stored = resource.toStack(stored.amount + accepted)
             unsaved = true
         }
         return accepted
@@ -68,12 +83,7 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>, en
         if (lastTick == level.gameTime || pipes.any { it.lastNetworkTick == level.gameTime }) return
         lastTick = level.gameTime
         pipes.forEach { it.lastNetworkTick = level.gameTime }
-        for (endpoint in sources) {
-            val source = endpoint.handler ?: continue
-            val offered = source.drain(PULL_RATE, FluidAction.SIMULATE)
-            val accepted = fill(offered, FluidAction.SIMULATE)
-            if (accepted > 0) fill(source.drain(offered.copyWithAmount(accepted), FluidAction.EXECUTE), FluidAction.EXECUTE)
-        }
+        for (endpoint in sources) ResourceHandlerUtil.move(endpoint.handler ?: continue, endpoint.pipe.handler, { true }, PULL_RATE, null)
         pending.getOrPut(level, ::linkedSetOf).add(this)
     }
 
@@ -81,14 +91,17 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>, en
         val fluid = stored
         var transferred = 0
         if (!fluid.isEmpty) {
+            val resource = FluidResource.of(fluid)
             val targets = outputs.mapNotNull { group ->
-                group.mapNotNull { endpoint -> endpoint.handler?.takeIf { it.fill(fluid, FluidAction.SIMULATE) > 0 } }.ifEmpty { null }
+                group.mapNotNull { endpoint ->
+                    endpoint.handler?.takeIf { handler -> simulate { handler.insert(resource, fluid.amount, it) } > 0 }
+                }.ifEmpty { null }
             }
             var sent = 0
             for (index in targets.indices) {
                 val share = fluid.amount / targets.size + if (index < fluid.amount % targets.size) 1 else 0
                 for (handler in targets[(index + outputOffset) % targets.size]) {
-                    val used = handler.fill(fluid.copyWithAmount(share), FluidAction.EXECUTE)
+                    val used = transact { handler.insert(resource, share, it) }
                     if (used > 0) {
                         sent += used
                         break
@@ -159,7 +172,7 @@ class FluidNetwork private constructor(val pipes: List<FluidPipeBlockEntity>, en
                     pipe.networkIndex = index
                     pipe.store(share(network.stored, index, found.size), mark = false)
                 }
-                changed.distinctBy { ChunkPos.asLong(it.blockPos) }.forEach { level.blockEntityChanged(it.blockPos) }
+                changed.distinctBy { ChunkPos.pack(it.blockPos) }.forEach { level.blockEntityChanged(it.blockPos) }
             }
         }
     }

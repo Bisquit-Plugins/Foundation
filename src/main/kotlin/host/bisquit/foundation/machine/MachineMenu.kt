@@ -1,29 +1,29 @@
 package host.bisquit.foundation.machine
 
-import net.minecraft.network.RegistryFriendlyByteBuf
+import com.mojang.serialization.Codec
+import host.bisquit.foundation.beam.LaserTurret
+import host.bisquit.foundation.beam.Telepad
+import host.bisquit.foundation.logistics.LaunchController
+import host.bisquit.foundation.oxygen.AirLockController
+import net.minecraft.core.UUIDUtil
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.ListTag
-import net.minecraft.nbt.StringTag
+import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.Container
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
-import net.minecraft.world.inventory.ClickType
+import net.minecraft.world.inventory.ContainerInput
 import net.minecraft.world.inventory.DataSlot
 import net.minecraft.world.inventory.MenuType
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.items.SlotItemHandler
 import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.registries.DeferredHolder
+import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot
 import kotlin.reflect.KMutableProperty0
-import host.bisquit.foundation.beam.LaserTurret
-import host.bisquit.foundation.beam.Telepad
-import host.bisquit.foundation.logistics.LaunchController
-import host.bisquit.foundation.oxygen.AirLockController
 
 /** A menu type for machines of class [T], with the slot [layout] its screen shows. Made by [MachineFamily.menu]. */
 class MachineMenuType<T : MachineBlockEntity>(private val machineClass: Class<T>, internal val layout: MachineMenu<T>.() -> Unit) {
@@ -62,10 +62,9 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
     fun slot(index: Int, x: Int, y: Int, taken: ((Player, ItemStack) -> Unit)? = null) {
         machineSlots += slots.size
         val inventory = checkNotNull(machine.inventory) { "${machine.javaClass.simpleName} has no inventory" }
-        addSlot(object : SlotItemHandler(inventory, index, x, y) {
-            override fun setChanged() = inventory.onContentsChanged(index)
-            override fun mayPlace(stack: ItemStack) = !machine.isSlotLocked(index) && super.mayPlace(stack)
-            override fun mayPickup(player: Player) = !machine.isSlotLocked(index) && super.mayPickup(player)
+        addSlot(object : ResourceHandlerSlot(inventory, { slot, resource, amount -> inventory.set(slot, resource, amount) }, index, x, y) {
+            override fun mayPlace(stack: ItemStack) = !machine.isSlotLocked(index) && inventory.rules[index].mayPlace(stack)
+            override fun mayPickup(player: Player) = !machine.isSlotLocked(index) && !item.isEmpty
 
             override fun onTake(player: Player, stack: ItemStack) {
                 taken?.invoke(player, stack)
@@ -131,14 +130,14 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
             }
         }
         if (stack.count == original.count) return ItemStack.EMPTY
-        if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
+        if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.set(stack)
         slot.onTake(player, original.copyWithCount(original.count - stack.count))
         return original
     }
 
-    override fun clicked(slotId: Int, button: Int, clickType: ClickType, player: Player) {
+    override fun clicked(slotId: Int, button: Int, input: ContainerInput, player: Player) {
         if (slotId in machineSlots && machine.isSlotLocked(slots[slotId].slotIndex)) return
-        super.clicked(slotId, button, clickType, player)
+        super.clicked(slotId, button, input, player)
     }
 
     override fun stillValid(player: Player) = player.isAlive && machine.level === player.level() &&
@@ -183,15 +182,16 @@ class MachineMenu<T : MachineBlockEntity>(type: MachineMenuType<T>, id: Int, val
     }
 }
 
-/** Non-numeric configuration is only needed by the player viewing this machine's menu. */
+/** Non-numeric configuration is only needed by the player viewing this machine's menu. An empty int array clears an owner. */
 internal fun MachineBlockEntity.menuConfigurationTag() = CompoundTag().apply {
+    fun owner(owner: java.util.UUID?) = owner?.let { store("Owner", UUIDUtil.CODEC, it) } ?: putIntArray("Owner", intArrayOf())
     when (val machine = this@menuConfigurationTag) {
-        is Telepad -> if (machine.owner != null) putUUID("Owner", requireNotNull(machine.owner)) else putIntArray("Owner", intArrayOf())
+        is Telepad -> owner(machine.owner)
         is LaserTurret -> {
-            if (machine.owner != null) putUUID("Owner", requireNotNull(machine.owner)) else putIntArray("Owner", intArrayOf())
+            owner(machine.owner)
             putString("OwnerName", machine.ownerName)
-            put("Players", ListTag().apply { machine.players.forEach { add(StringTag.valueOf(it)) } })
-            put("Entities", ListTag().apply { machine.entities.forEach { add(StringTag.valueOf(it.toString())) } })
+            store("Players", Codec.STRING.listOf(), machine.players.toList())
+            store("Entities", Codec.STRING.listOf(), machine.entities.map { it.toString() })
         }
         is LaunchController -> putString("OwnerName", machine.ownerName)
         is AirLockController -> {

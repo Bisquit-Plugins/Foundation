@@ -49,7 +49,7 @@ class CoalGeneratorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
             val fuel = burnTime(inventory[0])
             if (fuel > 0) {
                 burnTime = fuel
-                inventory.extractItem(0, 1, false)
+                inventory.take(0)
             }
         }
         if (burnTime <= 0) heat = maxOf(heat - ACCELERATION, 0f)

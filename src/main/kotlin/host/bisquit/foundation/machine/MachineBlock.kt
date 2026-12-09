@@ -9,8 +9,6 @@ import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.ItemInteractionResult
-import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
@@ -40,28 +38,23 @@ open class MachineBlock(properties: Properties, private val entity: Supplier<out
         val machine = level.getBlockEntity(pos) as? MachineBlockEntity
         if (machine?.menuType == null) return InteractionResult.PASS
         if (!level.isClientSide) player.openMenu(machine, pos)
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     override fun useItemOn(
         stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hit: BlockHitResult,
-    ): ItemInteractionResult {
-        if (!isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+    ): InteractionResult {
+        if (!isWrench(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND
         if (!level.isClientSide) {
             if (player.isShiftKeyDown) (level.getBlockEntity(pos) as? MachineBlockEntity)?.cyclePowerSides()
             else level.setBlockAndUpdate(pos, state.rotate(Rotation.CLOCKWISE_90))
-            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand))
+            stack.hurtAndBreak(1, player, hand)
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
         if (oldState.`is`(this) && oldState.getValue(FACING) != state.getValue(FACING)) level.invalidateCapabilities(pos)
-    }
-
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!state.`is`(newState.block)) (level.getBlockEntity(pos) as? MachineBlockEntity)?.dropInventory(level, pos)
-        super.onRemove(state, level, pos, newState, moving)
     }
 
     companion object {

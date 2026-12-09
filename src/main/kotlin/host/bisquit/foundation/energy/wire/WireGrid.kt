@@ -47,18 +47,18 @@ class WireGrid private constructor(private val level: ServerLevel) {
         var tier = WireTier.entries.last()
         while (queue.isNotEmpty()) {
             val pos = queue.removeFirst()
-            chunks += ChunkPos.asLong(pos)
+            chunks += ChunkPos.pack(pos)
             (level.getBlockState(pos).block as? WireBlock)?.let { tier = minOf(tier, it.tier) }
             for (side in Direction.entries) {
                 val next = pos.relative(side)
                 when {
                     next in wires -> {}
-                    !level.isLoaded(next) -> chunks += ChunkPos.asLong(next)
+                    !level.isLoaded(next) -> chunks += ChunkPos.pack(next)
                     WireBlock.conducts(level.getBlockState(next)) -> {
                         wires += next
                         queue += next
                     }
-                    else -> edges += WireNetwork.Edge(next, BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, level, next, side.opposite))
+                    else -> edges += WireNetwork.Edge(next, BlockCapabilityCache.create(Capabilities.Energy.BLOCK, level, next, side.opposite))
                 }
             }
         }
@@ -75,7 +75,7 @@ class WireGrid private constructor(private val level: ServerLevel) {
 
         fun onChunk(level: LevelAccessor, chunk: ChunkPos) {
             if (level !is ServerLevel) return
-            val pos = chunk.toLong()
+            val pos = chunk.pack()
             level.server.execute { grids[level]?.chunkChanged(pos) }
         }
 

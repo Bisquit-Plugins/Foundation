@@ -9,7 +9,7 @@ import host.bisquit.foundation.machine.compressor.Compressors
 import host.bisquit.foundation.machine.compressor.ElectricCompressorBlockEntity
 import host.bisquit.foundation.machine.gui
 import net.minecraft.ChatFormatting
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 
@@ -32,8 +32,8 @@ class CompressorScreen(menu: MachineMenu<CompressorBlockEntity>, inventory: Inve
         titleLabelX = 10
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+        super.extractLabels(graphics, mouseX, mouseY)
         val fuel = gui("fuel").append(":")
         graphics.text(fuel, 50 - font.width(fuel), 79)
         graphics.centered(gui("status").append(":"), 120, 70)
@@ -57,8 +57,8 @@ class ElectricCompressorScreen(menu: MachineMenu<ElectricCompressorBlockEntity>,
         titleLabelX = 10
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+        super.extractLabels(graphics, mouseX, mouseY)
         val status = machine.status(null, activity(machine.progress > 0, "status.running"), short = true)
         graphics.centered(gui("status").append(": ").append(status), 120, 75)
     }

@@ -5,7 +5,7 @@ import host.bisquit.foundation.core.block.FacingBlock
 import host.bisquit.foundation.energy.EnergyBuffer
 import host.bisquit.foundation.energy.TieredSource
 import host.bisquit.foundation.energy.gj
-import host.bisquit.foundation.energy.receive
+import host.bisquit.foundation.energy.insert
 import net.minecraft.ChatFormatting
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -17,23 +17,40 @@ import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.util.ExtraCodecs
+import net.minecraft.util.ProblemReporter
 import net.minecraft.world.MenuProvider
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.level.Level
 import net.minecraft.world.level.ChunkPos
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.TagValueInput
+import net.minecraft.world.level.storage.TagValueOutput
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache
 import net.neoforged.neoforge.capabilities.Capabilities
-import net.neoforged.neoforge.energy.IEnergyStorage
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.items.IItemHandler
+import net.neoforged.neoforge.transfer.CombinedResourceHandler
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil
+import net.neoforged.neoforge.transfer.energy.EnergyHandler
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.item.ItemResource
+import net.minecraft.core.component.DataComponents
+import net.minecraft.world.entity.SlotProvider
+import net.minecraft.world.level.storage.loot.LootContext
+import net.minecraft.world.level.storage.loot.LootParams
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams
+import net.minecraft.world.phys.Vec3
+import net.neoforged.neoforge.common.loot.NeoForgeLootContextParams
+import java.util.Optional
 import kotlin.properties.PropertyDelegateProvider
 
 /** A side of a machine relative to where it faces. */
@@ -67,6 +84,9 @@ enum class Face {
  * - a fluid machine sets `override val fluidTank = tank(capacity) { accepts(it) }`, [fluidInputs] and [fluidOutputs].
  *   The tank is saved and synced to menus. [fluidOutputRate] optionally pushes fluid into adjacent handlers each tick.
  *   Machines with several tanks override [fluidPorts], listing each [MachineFluidPort] in a stable order.
+ *
+ * Every [MachineFamily] block entity exposes [energyFor], [itemsFor] and (for [MachineBlock]s) [fluidsFor] as its
+ * `Capabilities.Energy.BLOCK`, `Capabilities.Item.BLOCK` and `Capabilities.Fluid.BLOCK`.
  */
 abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) : BlockEntity(type, pos, state), MenuProvider {
     open val inventory: MachineInventory? = null
@@ -112,8 +132,8 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     /** Counts [setChanged] calls, so open menus can tell when configuration may have changed. */
     internal var revision = 0
         private set
-    private var output: BlockCapabilityCache<IEnergyStorage, *>? = null
-    private val fluidReceivers = arrayOfNulls<BlockCapabilityCache<IFluidHandler, *>>(Direction.entries.size)
+    private var output: BlockCapabilityCache<EnergyHandler, Direction?>? = null
+    private val fluidReceivers = arrayOfNulls<BlockCapabilityCache<ResourceHandler<FluidResource>, Direction?>>(Direction.entries.size)
 
     val facing: Direction get() = blockState.getValue(FacingBlock.FACING)
     val redstoneOff get() = redstoneControl && level?.hasNeighborSignal(worldPosition) == true
@@ -153,6 +173,10 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         super.setRemoved()
     }
 
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        level?.let { dropInventory(it, pos) }
+    }
+
     /** The inventory to assign to [inventory]; [inventoryChanged] hears about every change. */
     protected fun slots(vararg slots: MachineSlot) = MachineInventory(slots.toList()) { slot ->
         setChanged()
@@ -167,7 +191,8 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     protected fun tank(capacity: Int, accepts: (FluidStack) -> Boolean = { true }) =
         MachineTank(capacity, accepts, ::setChanged)
 
-    fun fluidsFor(side: Direction?): IFluidHandler? {
+    /** The fluid capability on [side]: the side views of the tanks with a port there, every tank with no side. */
+    fun fluidsFor(side: Direction?): ResourceHandler<FluidResource>? {
         val views = fluidPorts.mapNotNull { port ->
             if (side == null) port.tank else {
                 val input = port.inputs.any { it.of(facing) == side }
@@ -178,7 +203,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         return when (views.size) {
             0 -> null
             1 -> views.single()
-            else -> MachineFluidHandler(views)
+            else -> CombinedResourceHandler(*views.toTypedArray())
         }
     }
 
@@ -190,7 +215,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     /** Retains the original visual update interval and only queues a block update when viewers would see a change. */
     internal fun syncIfChanged(): Boolean {
         val world = level as? ServerLevel ?: return false
-        if (world.chunkSource.chunkMap.getPlayers(ChunkPos(worldPosition), false).isEmpty()) {
+        if (world.chunkSource.chunkMap.getPlayers(ChunkPos.containing(worldPosition), false).isEmpty()) {
             lastRenderTags.remove(this)
             return false
         }
@@ -234,27 +259,25 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         val side = powerOutputFace?.of(facing) ?: return
         val target = worldPosition.relative(side)
         val cache = output?.takeIf { it.pos() == target }
-            ?: BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, level, target, side.opposite).also { output = it }
+            ?: BlockCapabilityCache.create(Capabilities.Energy.BLOCK, level, target, side.opposite).also { output = it }
         val receiver = cache.capability ?: return
-        val offer = buffer.extractEnergy(buffer.maxExtract, true)
-        if (offer > 0) buffer.extractEnergy(receiver.receive(offer, tier), false)
+        transact { transaction ->
+            val offer = simulate(transaction) { buffer.extract(buffer.maxExtract, it) }
+            if (offer > 0) buffer.extract(receiver.insert(offer, tier, transaction), transaction)
+        }
     }
 
     private fun pushFluid() {
         val world = level as? ServerLevel ?: return
         for (port in fluidPorts) {
-            val tank = port.tank
-            if (port.outputRate <= 0 || tank.isEmpty) continue
+            if (port.outputRate <= 0 || port.tank.isEmpty) continue
             for (face in port.outputs) {
                 val side = face.of(facing)
                 val pos = worldPosition.relative(side)
                 if (!world.hasChunkAt(pos)) continue
-                val cache = fluidReceivers[side.ordinal] ?: BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, world, pos, side.opposite)
+                val cache = fluidReceivers[side.ordinal] ?: BlockCapabilityCache.create(Capabilities.Fluid.BLOCK, world, pos, side.opposite)
                     .also { fluidReceivers[side.ordinal] = it }
-                val receiver = cache.capability ?: continue
-                val offer = tank.drain(port.outputRate, FluidAction.SIMULATE)
-                val accepted = receiver.fill(offer, FluidAction.EXECUTE)
-                tank.drain(accepted, FluidAction.EXECUTE)
+                ResourceHandlerUtil.move(port.tank, cache.capability ?: continue, { true }, port.outputRate, null)
             }
         }
     }
@@ -262,19 +285,33 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     /** Moves energy from the item in [slot] into this machine. */
     protected fun discharge(slot: Int) {
         val buffer = energy ?: return
-        val item = inventory?.get(slot)?.getCapability(Capabilities.EnergyStorage.ITEM) ?: return
-        val received = buffer.receiveTiered(item.extractEnergy(buffer.receiveEnergy(buffer.maxReceive, true), false), false,
-            (item as? TieredSource)?.energyTier ?: 1)
-        if (received > 0) setChanged()
+        val item = inventory?.energyAt(slot) ?: return
+        val tier = (item as? TieredSource)?.energyTier ?: 1
+        transact { transaction -> buffer.insertTiered(item.extract(minOf(buffer.space, buffer.maxReceive), transaction), tier, transaction) }
     }
 
     /** Moves up to [rate] FE from this machine into the item in [slot]. */
     protected fun charge(slot: Int, rate: Int) {
         val buffer = energy ?: return
-        val item = inventory?.get(slot)?.getCapability(Capabilities.EnergyStorage.ITEM) ?: return
-        val charged = item.receiveEnergy(minOf(rate, buffer.stored), false)
-        buffer.stored -= charged
-        if (charged > 0) setChanged()
+        val item = inventory?.energyAt(slot) ?: return
+        buffer.stored -= transact { item.insert(minOf(rate, buffer.stored), it) }
+    }
+
+    /**
+     * Ticks one item of [stack] burns for as furnace fuel in this machine, or 0 if it is no fuel. Fuel values are data
+     * driven and known only on the server; the client sees 0, so slot rules test `stack.has(DataComponents.COOKING_FUEL)`.
+     */
+    fun fuelTime(stack: ItemStack): Int {
+        val level = level as? ServerLevel ?: return 0
+        val fuel = stack.get(DataComponents.COOKING_FUEL) ?: return 0
+        val params = LootParams.Builder(level)
+            .withParameter(LootContextParams.BLOCK_STATE, blockState)
+            .withParameter(LootContextParams.BLOCK_ENTITY, this)
+            .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition))
+            .withParameter(LootContextParams.CONTAINER, SlotProvider { null })
+            .withOptionalParameter(NeoForgeLootContextParams.QUERIED_STACK, stack)
+            .create(LootContextParamSets.CONTAINER_PROCESS)
+        return fuel.burnTime().get(LootContext.Builder(params).create(Optional.empty()), 0)
     }
 
     /** Handles a menu button other than [MachineMenu.DISABLE_BUTTON]; returns whether [id] belongs to this machine. */
@@ -305,7 +342,7 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
     }
 
     /** The FE capability on [side]: the input or output view on the power sides, the whole buffer with no side. */
-    fun energyFor(side: Direction?): IEnergyStorage? {
+    fun energyFor(side: Direction?): EnergyHandler? {
         val buffer = energy ?: return null
         return when (side) {
             null -> buffer
@@ -325,7 +362,8 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         inventory?.dropAll(level, pos)
     }
 
-    fun itemsFor(side: Direction?): IItemHandler? =
+    /** The item capability on [side]: the [automationSlots] of that side under the slots' automation rules. */
+    fun itemsFor(side: Direction?): ResourceHandler<ItemResource>? =
         inventory?.takeIf { it.automatable }?.automation { automationSlots(side) }
 
     /**
@@ -354,49 +392,58 @@ abstract class MachineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
      * World and menu configuration packets are partial. One holding only saved fields and energy is applied directly;
      * anything else is merged over the current state so slots already synchronized by an open menu are kept.
      */
-    override fun handleUpdateTag(tag: CompoundTag, registries: HolderLookup.Provider) {
-        if (tag.allKeys.all { key -> key == "Energy" || fields.any { it.name == key } }) {
-            fields.forEach { it.load(tag) }
-            energy?.let { if (tag.contains("Energy")) it.stored = tag.getInt("Energy") }
-        } else loadWithComponents(saveWithoutMetadata(registries).merge(tag), registries)
+    override fun handleUpdateTag(input: ValueInput) {
+        val keys = input.keySet()
+        if (keys.all { key -> key == "Energy" || fields.any { it.name == key } }) {
+            fields.forEach { it.load(input) }
+            energy?.let { buffer -> input.getInt("Energy").ifPresent { buffer.stored = it } }
+            return
+        }
+        val registries = level?.registryAccess() ?: return loadWithComponents(input)
+        val update = CompoundTag().apply { keys.forEach { key -> input.read(key, ExtraCodecs.NBT).ifPresent { put(key, it) } } }
+        loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, registries, saveWithoutMetadata(registries).merge(update)))
     }
 
-    override fun onDataPacket(connection: Connection, packet: ClientboundBlockEntityDataPacket, registries: HolderLookup.Provider) =
-        handleUpdateTag(packet.tag, registries)
+    override fun onDataPacket(connection: Connection, input: ValueInput) = handleUpdateTag(input)
 
     override fun createMenu(id: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu? {
         val type = menuType ?: return null
         if (player is ServerPlayer) {
-            val tag = menuConfigurationTag().apply {
+            val tag = menuConfigurationTag().merge(TagValueOutput.createWithContext(ProblemReporter.DISCARDING, player.level().registryAccess()).apply {
                 fields.forEach { it.save(this) }
                 energy?.let { putInt("Energy", it.stored) }
-            }
+            }.buildResult())
             player.connection.send(ClientboundBlockEntityDataPacket.create(this) { _, _ -> tag })
         }
         return type.open(id, playerInventory, this)
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.putLong("Ticks", ticks)
-        inventory?.let { tag.put("Items", it.serializeNBT(registries)) }
-        energy?.let { tag.putInt("Energy", it.stored); tag.putInt("EnergyTier", it.poweredByTier) }
-        fluidPorts.forEachIndexed { index, port -> tag.put(if (index == 0) "Tank" else "Tank$index", port.tank.writeToNBT(registries, CompoundTag())) }
-        fields.forEach { it.save(tag) }
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putLong("Ticks", ticks)
+        inventory?.let { output.putChild("Items", it) }
+        energy?.let { output.putInt("Energy", it.stored); output.putInt("EnergyTier", it.poweredByTier) }
+        fluidPorts.forEachIndexed { index, port -> output.store(tankKey(index), FluidStack.OPTIONAL_CODEC, port.tank.fluid) }
+        fields.forEach { it.save(output) }
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        ticks = tag.getLong("Ticks")
-        inventory?.deserializeNBT(registries, tag.getCompound("Items"))
-        fluidPorts.forEachIndexed { index, port -> port.tank.readFromNBT(registries, tag.getCompound(if (index == 0) "Tank" else "Tank$index")) }
-        energy?.let {
-            it.stored = tag.getInt("Energy")
-            it.poweredByTier = if (tag.contains("EnergyTier")) tag.getInt("EnergyTier").coerceIn(1, 6) else 1
-            lastEnergy = it.stored
+    /** Reads only what [input] holds, so a partial update leaves the rest of the machine as it is. */
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        input.getLong("Ticks").ifPresent { ticks = it }
+        inventory?.let { input.readChild("Items", it) }
+        fluidPorts.forEachIndexed { index, port -> input.read(tankKey(index), FluidStack.OPTIONAL_CODEC).ifPresent(port.tank::load) }
+        energy?.let { buffer ->
+            input.getInt("Energy").ifPresent {
+                buffer.stored = it
+                lastEnergy = it
+            }
+            input.getInt("EnergyTier").ifPresent { buffer.poweredByTier = it.coerceIn(1, 6) }
         }
-        fields.forEach { it.load(tag) }
+        fields.forEach { it.load(input) }
     }
+
+    private fun tankKey(index: Int) = if (index == 0) "Tank" else "Tank$index"
 
     companion object {
         private val SLOW_DISCHARGE = gj(5)

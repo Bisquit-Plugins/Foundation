@@ -7,7 +7,13 @@ import net.minecraft.util.Mth
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
-import net.neoforged.neoforge.energy.IEnergyStorage
+import net.minecraft.world.item.component.TooltipDisplay
+import net.neoforged.neoforge.transfer.access.ItemAccess
+import net.neoforged.neoforge.transfer.energy.EnergyHandler
+import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler
+import net.neoforged.neoforge.transfer.item.ItemResource
+import net.neoforged.neoforge.transfer.transaction.TransactionContext
+import java.util.function.Consumer
 import kotlin.math.roundToInt
 
 /**
@@ -17,7 +23,7 @@ import kotlin.math.roundToInt
 class BatteryItem(properties: Properties, val capacity: Int = gj(15000), val transfer: Int = gj(200)) : Item(properties) {
     fun energy(stack: ItemStack) = stack.getOrDefault(EnergyFeature.ENERGY, 0)
 
-    fun storage(stack: ItemStack): IEnergyStorage = Storage(stack)
+    fun storage(access: ItemAccess): EnergyHandler = Storage(access)
 
     override fun isBarVisible(stack: ItemStack) = energy(stack) < capacity
 
@@ -25,41 +31,22 @@ class BatteryItem(properties: Properties, val capacity: Int = gj(15000), val tra
 
     override fun getBarColor(stack: ItemStack) = Mth.hsvToRgb(energy(stack).toFloat() / capacity / 3f, 1f, 1f)
 
-    override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
+    override fun appendHoverText(stack: ItemStack, context: TooltipContext, display: TooltipDisplay, tooltip: Consumer<Component>, flag: TooltipFlag) {
         val energy = energy(stack)
         val color = when {
             energy <= capacity / 3 -> ChatFormatting.DARK_RED
             energy > capacity * 2 / 3 -> ChatFormatting.DARK_GREEN
             else -> ChatFormatting.GOLD
         }
-        tooltip += Component.literal("${formatEnergy(energy)}/${formatEnergy(capacity)}").withStyle(color)
+        tooltip.accept(Component.literal("${formatEnergy(energy)}/${formatEnergy(capacity)}").withStyle(color))
     }
 
-    private inner class Storage(private val stack: ItemStack) : IEnergyStorage {
-        private var energy: Int
-            get() = energy(stack)
-            set(value) {
-                stack.set(EnergyFeature.ENERGY, value)
-                stack.set(DataComponents.MAX_STACK_SIZE, 1)
-            }
+    private inner class Storage(access: ItemAccess) : ItemAccessEnergyHandler(access, EnergyFeature.ENERGY.get(), capacity, transfer) {
+        override fun update(accessResource: ItemResource, newAmount: Int): ItemResource =
+            accessResource.with(EnergyFeature.ENERGY, newAmount).with(DataComponents.MAX_STACK_SIZE, 1)
 
-        override fun receiveEnergy(toReceive: Int, simulate: Boolean): Int {
-            if (stack.count != 1) return 0
-            val received = minOf(capacity - energy, transfer, toReceive).coerceAtLeast(0)
-            if (!simulate && received > 0) energy += received
-            return received
-        }
+        override fun insert(amount: Int, transaction: TransactionContext) = if (itemAccess.amount == 1) super.insert(amount, transaction) else 0
 
-        override fun extractEnergy(toExtract: Int, simulate: Boolean): Int {
-            if (stack.count != 1) return 0
-            val extracted = minOf(energy, transfer, toExtract).coerceAtLeast(0)
-            if (!simulate && extracted > 0) energy -= extracted
-            return extracted
-        }
-
-        override fun getEnergyStored() = energy
-        override fun getMaxEnergyStored() = capacity
-        override fun canExtract() = true
-        override fun canReceive() = true
+        override fun extract(amount: Int, transaction: TransactionContext) = if (itemAccess.amount == 1) super.extract(amount, transaction) else 0
     }
 }

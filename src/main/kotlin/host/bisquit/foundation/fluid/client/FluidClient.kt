@@ -1,26 +1,30 @@
 package host.bisquit.foundation.fluid.client
 
-import com.mojang.blaze3d.shaders.FogShape
-import com.mojang.blaze3d.systems.RenderSystem
+import com.mojang.serialization.MapCodec
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.fluid.SpaceFluids
 import net.minecraft.client.Camera
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.renderer.FogRenderer
 import net.minecraft.client.renderer.GameRenderer
-import net.minecraft.client.renderer.ItemBlockRenderTypes
-import net.minecraft.client.renderer.RenderType
-import net.minecraft.client.renderer.item.ItemProperties
-import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.client.renderer.block.FluidModel
+import net.minecraft.client.renderer.fog.FogData
+import net.minecraft.client.renderer.fog.environment.FogEnvironment
+import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty
+import net.minecraft.client.renderer.texture.TextureAtlasSprite
+import net.minecraft.client.resources.model.sprite.Material
 import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.ItemOwner
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.item.ItemStack
 import net.neoforged.bus.api.IEventBus
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
+import net.neoforged.neoforge.fluids.FluidStack
+import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent
+import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent
-import org.joml.Vector3f
+import org.joml.Vector4f
 
 object FluidClient {
     /** The view from inside a liquid: its texture's average [color], closing in fully [distance] blocks away. */
@@ -39,55 +43,58 @@ object FluidClient {
 
     fun register(bus: IEventBus) {
         bus.addListener(::extensions)
-        bus.addListener(::setup)
+        bus.addListener(::models)
+        bus.addListener { event: RegisterRangeSelectItemModelPropertyEvent -> event.register(Foundation.id("canister_fill"), CanisterFill.CODEC) }
     }
 
     /** Whether [camera] is inside a liquid with its own fog, which then replaces the sky's fog and the sky itself. */
     fun submerged(camera: Camera): Boolean {
         val level = Minecraft.getInstance().level ?: return false
-        val pos = camera.blockPosition
+        val pos = camera.blockPosition()
         val state = level.getFluidState(pos)
-        return camera.position.y < pos.y + state.getHeight(level, pos) && fogs.keys.any { it.type.get() == state.fluidType }
+        return camera.position().y < pos.y + state.getHeight(level, pos) && fogs.keys.any { it.type.get() == state.fluidType }
+    }
+
+    /** The still sprite of [fluid] and its ARGB tint, as the fluid's model shows it in the world. */
+    fun still(fluid: FluidStack): Pair<TextureAtlasSprite, Int> {
+        val model = Minecraft.getInstance().modelManager.fluidStateModelSet.get(fluid.fluid.defaultFluidState())
+        return model.stillMaterial().sprite() to (model.fluidTintSource()?.colorAsStack(fluid) ?: -1)
+    }
+
+    /** Every fluid shows its own textures, always translucent, untinted. */
+    private fun models(event: RegisterFluidModelsEvent) {
+        SpaceFluids.all.forEach { fluid ->
+            val model = FluidModel.Unbaked(Material(Foundation.id(fluid.still), true), Material(Foundation.id(fluid.flowingTexture), true), null, null)
+            event.register(model, fluid.source, fluid.flowing)
+        }
     }
 
     private fun extensions(event: RegisterClientExtensionsEvent) {
-        SpaceFluids.all.forEach { fluid ->
-            val fog = fogs[fluid]
-            val still = Foundation.id(fluid.still)
-            val flowing = Foundation.id(fluid.flowingTexture)
+        fogs.forEach { (fluid, fog) ->
             event.registerFluidType(object : IClientFluidTypeExtensions {
-                override fun getStillTexture() = still
-                override fun getFlowingTexture() = flowing
-                override fun getTintColor() = -1
-
                 override fun modifyFogColor(camera: Camera, partialTick: Float, level: ClientLevel, renderDistance: Int, darkenWorldAmount: Float,
-                    fluidFogColor: Vector3f) =
-                    fog?.run { Vector3f((color shr 16 and 255) / 255f, (color shr 8 and 255) / 255f, (color and 255) / 255f) } ?: fluidFogColor
+                    fluidFogColor: Vector4f) {
+                    fluidFogColor.set((fog.color shr 16 and 255) / 255f, (fog.color shr 8 and 255) / 255f, (fog.color and 255) / 255f, fluidFogColor.w)
+                }
 
-                override fun modifyFogRender(camera: Camera, mode: FogRenderer.FogMode, renderDistance: Float, partialTick: Float,
-                    nearDistance: Float, farDistance: Float, shape: FogShape) {
-                    val distance = fog?.distance ?: return
-                    val entity = camera.entity
+                override fun modifyFogRender(camera: Camera, environment: FogEnvironment?, renderDistance: Float, partialTick: Float, fogData: FogData) {
+                    val entity = camera.entity()
                     val vision = if (entity is LivingEntity && entity.hasEffect(MobEffects.NIGHT_VISION))
-                        GameRenderer.getNightVisionScale(entity, partialTick) else 0f
-                    RenderSystem.setShaderFogStart(0f)
-                    RenderSystem.setShaderFogEnd(distance * (1f + 2f * vision))
-                    RenderSystem.setShaderFogShape(FogShape.SPHERE)
+                        GameRenderer.nightVisionScale(entity, partialTick) else 0f
+                    fogData.environmentalStart = 0f
+                    fogData.environmentalEnd = fog.distance * (1f + 2f * vision)
+                    fogData.skyEnd = fogData.environmentalEnd
+                    fogData.cloudEnd = fogData.environmentalEnd
                 }
             }, fluid.type.get())
         }
     }
 
-    private fun setup(event: FMLClientSetupEvent) {
-        event.enqueueWork {
-            SpaceFluids.all.forEach { fluid ->
-                ItemBlockRenderTypes.setRenderLayer(fluid.source.get(), RenderType.translucent())
-                ItemBlockRenderTypes.setRenderLayer(fluid.flowing.get(), RenderType.translucent())
-                fluid.canisterId?.let { id ->
-                    ItemProperties.register(BuiltInRegistries.ITEM.getValue(Foundation.id(id)), Foundation.id("fill")) { stack, _, _,
-                        _ -> CanisterItem.fillFraction(stack) }
-                }
-            }
-        }
+    /** How full a canister is, from 0 to 1, for its item model's `range_dispatch` as `foundation:canister_fill`. */
+    private object CanisterFill : RangeSelectItemModelProperty {
+        val CODEC: MapCodec<CanisterFill> = MapCodec.unit(this)
+
+        override fun get(stack: ItemStack, level: ClientLevel?, owner: ItemOwner?, seed: Int) = CanisterItem.fillFraction(stack)
+        override fun type() = CODEC
     }
 }

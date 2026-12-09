@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(LivingEntity.class)
 abstract class LivingEntityGasJumpMixin {
     @ModifyExpressionValue(method = "aiStep", at = @At(value = "INVOKE",
-        target = "Lnet/minecraft/world/entity/LivingEntity;getMaxHeightFluidType()Lnet/neoforged/neoforge/fluids/FluidType;"))
+        target = "Lnet/minecraft/world/entity/EntityFluidInteraction;getMaxHeightFluidType()Lnet/neoforged/neoforge/fluids/FluidType;"))
     private FluidType foundation$jumpFluid(FluidType type) {
         return SpaceFluidType.jumpFluid((LivingEntity) (Object) this, type);
     }

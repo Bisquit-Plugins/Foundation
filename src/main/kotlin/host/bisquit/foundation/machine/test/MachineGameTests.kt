@@ -32,7 +32,13 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.capabilities.Capabilities
+import host.bisquit.foundation.energy.energyHandler
+import host.bisquit.foundation.machine.simulate
+import host.bisquit.foundation.machine.transact
+import net.minecraft.util.ProblemReporter
+import net.minecraft.world.level.storage.TagValueInput
+import net.neoforged.neoforge.transfer.energy.EnergyHandler
+import net.neoforged.neoforge.transfer.item.ItemResource
 import net.neoforged.neoforge.common.util.FakePlayer
 import net.neoforged.neoforge.network.registration.ChannelAttributes
 import net.neoforged.neoforge.network.registration.NetworkChannel
@@ -46,7 +52,7 @@ object MachineGameTests {
     @JvmStatic
     fun worldUpdatesExcludeInventoryAndEnergy(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
-        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        val furnace = helper.getBlockEntity(ORIGIN, ElectricFurnaceBlockEntity::class.java)
         helper.assertTrue(furnace.getUpdateTag(helper.level.registryAccess()).isEmpty, "The furnace renders entirely from its block state")
         helper.assertTrue(furnace.updatePacketIfChanged() == null, "An unchanged machine must not resend its state")
         furnace.inventory[1] = ItemStack(Items.RAW_IRON, 2)
@@ -63,18 +69,18 @@ object MachineGameTests {
     @JvmStatic
     fun bubbleUpdatesContainOnlyChangedRenderState(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.OXYGEN_DISTRIBUTOR.get())
-        val machine = helper.getBlockEntity<OxygenDistributor>(ORIGIN)
+        val machine = helper.getBlockEntity(ORIGIN, OxygenDistributor::class.java)
         machine.inventory[0] = ItemStack(Items.DIAMOND, 3)
         for (radius in listOf(1f, 2f)) {
             machine.radius = radius
             val tag = machine.getUpdatePacket()?.tag
-            helper.assertTrue(tag?.getFloat("radius") == radius && tag.getBoolean("bubbleVisible"), "The bubble must include radius and visibility")
-            helper.assertTrue(tag?.allKeys == setOf("radius", "bubbleVisible"), "Slots, oxygen and energy must stay on the server")
+            helper.assertTrue(tag?.getFloatOr("radius", 0f) == radius && tag.getBooleanOr("bubbleVisible", false), "The bubble must include radius and visibility")
+            helper.assertTrue(tag?.keySet() == setOf("radius", "bubbleVisible"), "Slots, oxygen and energy must stay on the server")
             machine.inventory[0].shrink(1)
             machine.energy.stored += 100
             helper.assertTrue(machine.getUpdatePacket() == null, "Only a changed visual payload must be sent")
         }
-        machine.handleUpdateTag(CompoundTag().apply { putFloat("radius", 3f) }, helper.level.registryAccess())
+        machine.handleUpdateTag(helper.input(CompoundTag().apply { putFloat("radius", 3f) }))
         helper.assertTrue(machine.inventory[0].count == 1, "A visual update must preserve slots synchronized by an open menu")
         helper.succeed()
     }
@@ -155,10 +161,10 @@ object MachineGameTests {
             found++
             entity.setLevel(helper.level)
             val inventory = (entity as? MachineBlockEntity)?.inventory
-            if (inventory != null && inventory.slots > 0) inventory[0] = ItemStack(Items.DIAMOND, 7)
+            if (inventory != null && inventory.size() > 0) inventory[0] = ItemStack(Items.DIAMOND, 7)
             val tag = entity.getUpdateTag(helper.level.registryAccess())
-            helper.assertTrue((allowEmpty && tag.isEmpty || tag.allKeys.containsAll(required)) && tag.allKeys.all { it in required || it in optional },
-                "$family must synchronize only its rendered state: ${tag.allKeys}")
+            helper.assertTrue((allowEmpty && tag.isEmpty || tag.keySet().containsAll(required)) && tag.keySet().all { it in required || it in optional },
+                "$family must synchronize only its rendered state: ${tag.keySet()}")
             helper.assertTrue(!tag.contains("Items"), "$family must keep its inventory out of chunk updates")
         }
         helper.assertTrue(found > 0, "$family must be registered")
@@ -178,18 +184,18 @@ object MachineGameTests {
     @JvmStatic
     fun forgedMachineButtonsAndIndexesDoNothing(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
-        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        val furnace = helper.getBlockEntity(ORIGIN, ElectricFurnaceBlockEntity::class.java)
         val player = AdminGameTests.mockPlayer(helper)
         val menu = Furnaces.ELECTRIC_FURNACE_MENU.open(1, player.inventory, furnace)
         furnace.inventory[1] = ItemStack(Items.RAW_IRON, 3)
         helper.assertFalse(menu.clickMenuButton(player, 0), "An unopened menu must reject buttons")
         player.containerMenu = menu
-        player.moveTo(helper.absoluteVec(Vec3(14.5, 2.0, 14.5)))
+        player.snapTo(helper.absoluteVec(Vec3(14.5, 2.0, 14.5)))
         helper.assertFalse(menu.clickMenuButton(player, 0), "A distant menu must reject buttons")
         helper.assertTrue(menu.quickMoveStack(player, -1).isEmpty && menu.quickMoveStack(player, Int.MAX_VALUE).isEmpty,
             "Invalid slot indexes must return empty")
         helper.assertTrue(!furnace.disabled && furnace.inventory[1].count == 3, "Forged input must preserve the machine and items")
-        player.moveTo(helper.absoluteVec(Vec3(1.5, 2.0, 1.5)))
+        player.snapTo(helper.absoluteVec(Vec3(1.5, 2.0, 1.5)))
         helper.assertTrue(menu.clickMenuButton(player, 0) && furnace.disabled, "A valid button must still work")
         helper.succeed()
     }
@@ -198,10 +204,10 @@ object MachineGameTests {
     @JvmStatic
     fun storageShiftClickDrainsChargedBatteries(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ENERGY_STORAGE_MODULE.get())
-        val storage = helper.getBlockEntity<EnergyStorageBlockEntity>(ORIGIN)
+        val storage = helper.getBlockEntity(ORIGIN, EnergyStorageBlockEntity::class.java)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val battery = ItemStack(CoreItems.BATTERY.get())
-        requireNotNull(battery.getCapability(Capabilities.EnergyStorage.ITEM)).receiveEnergy(100, false)
+        transact { requireNotNull(battery.energyHandler).insert(100, it) }
         player.inventory.setItem(9, battery)
         val menu = EnergyStorageMachines.MENU.open(0, player.inventory, storage)
         menu.quickMoveStack(player, 2)
@@ -213,7 +219,7 @@ object MachineGameTests {
     @JvmStatic
     fun electricCompressorRejectsMismatchedOutput(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_COMPRESSOR.get())
-        val compressor = helper.getBlockEntity<ElectricCompressorBlockEntity>(ORIGIN)
+        val compressor = helper.getBlockEntity(ORIGIN, ElectricCompressorBlockEntity::class.java)
         compressor.energy.stored = compressor.energy.capacity
         compressor.inventory[3] = ItemStack(Items.IRON_INGOT, 2)
         compressor.inventory[7] = ItemStack(Items.IRON_INGOT, 2)
@@ -229,22 +235,22 @@ object MachineGameTests {
     @JvmStatic
     fun sneakWrenchMovesPowerSideAndSavesIt(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
-        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        val furnace = helper.getBlockEntity(ORIGIN, ElectricFurnaceBlockEntity::class.java)
         val oldSide = requireNotNull(furnace.powerInputFace).of(furnace.facing)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         player.isShiftKeyDown = true
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(CoreItems.STANDARD_WRENCH.get()))
         helper.useBlock(ORIGIN, player)
         val newSide = requireNotNull(furnace.powerInputFace).of(furnace.facing)
-        helper.assertTrue(newSide != oldSide && furnace.energyFor(oldSide) == null && furnace.energyFor(newSide)?.canReceive() == true,
+        helper.assertTrue(newSide != oldSide && furnace.energyFor(oldSide) == null && furnace.energyFor(newSide).receives(),
             "Sneak wrench must move the input capability")
         val saved = furnace.saveWithoutMetadata(helper.level.registryAccess())
         val restored = ElectricFurnaceBlockEntity(furnace.blockPos, furnace.blockState, arc = false)
-        restored.loadWithComponents(saved, helper.level.registryAccess())
-        helper.assertTrue(restored.powerInputFace == furnace.powerInputFace && restored.energyFor(newSide)?.canReceive() == true,
+        restored.loadWithComponents(helper.input(saved))
+        helper.assertTrue(restored.powerInputFace == furnace.powerInputFace && restored.energyFor(newSide).receives(),
             "Power input must survive save and load")
         helper.setBlock(BlockPos(4, 1, 0), CoreMachines.ENERGY_STORAGE_MODULE.get())
-        val storage = helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(4, 1, 0))
+        val storage = helper.getBlockEntity(BlockPos(4, 1, 0), EnergyStorageBlockEntity::class.java)
         val original = storage.powerInputFace to storage.powerOutputFace
         val configurations = mutableSetOf(original)
         repeat(5) { storage.cyclePowerSides(); configurations += storage.powerInputFace to storage.powerOutputFace }
@@ -257,16 +263,16 @@ object MachineGameTests {
     @JvmStatic
     fun takingFurnaceOutputAwardsSmeltingExperience(helper: GameTestHelper) {
         val player = FakePlayer(helper.level, GameProfile(UUID.randomUUID(), "furnace-test"))
-        player.moveTo(helper.absoluteVec(Vec3(8.0, 2.0, 8.0)))
+        player.snapTo(helper.absoluteVec(Vec3(8.0, 2.0, 8.0)))
         for ((index, block) in listOf(CoreMachines.ELECTRIC_FURNACE.get(), CoreMachines.ELECTRIC_ARC_FURNACE.get()).withIndex()) {
-            player.moveTo(helper.absoluteVec(Vec3(4.0 + index * 7, 2.0, 8.0)))
+            player.snapTo(helper.absoluteVec(Vec3(4.0 + index * 7, 2.0, 8.0)))
             val furnace = helper.poweredFurnace(BlockPos(index * 2, 1, 0), block)
             furnace.inventory[1] = ItemStack(Items.RAW_GOLD)
             furnace.progress = furnace.processTime - 1
             furnace.serverTick()
             helper.assertTrue(furnace.inventory[2].`is`(Items.GOLD_INGOT), "Furnace must smelt before awarding experience")
             val saved = furnace.saveWithoutMetadata(helper.level.registryAccess())
-            furnace.loadWithComponents(saved, helper.level.registryAccess())
+            furnace.loadWithComponents(helper.input(saved))
             val menu = (if (furnace.arc) Furnaces.ARC_FURNACE_MENU else Furnaces.ELECTRIC_FURNACE_MENU).open(0, player.inventory, furnace)
             if (furnace.arc) menu.quickMoveStack(player, 2)
             else menu.getSlot(2).let { it.onTake(player, it.remove(64)) }
@@ -295,7 +301,7 @@ object MachineGameTests {
     @JvmStatic
     fun compressorCompressesIron(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.COMPRESSOR.get())
-        val compressor = helper.getBlockEntity<CompressorBlockEntity>(ORIGIN)
+        val compressor = helper.getBlockEntity(ORIGIN, CompressorBlockEntity::class.java)
         compressor.inventory[0] = ItemStack(Items.COAL)
         compressor.inventory[2] = ItemStack(Items.IRON_INGOT)
         compressor.inventory[6] = ItemStack(Items.IRON_INGOT)
@@ -309,16 +315,17 @@ object MachineGameTests {
     @JvmStatic
     fun compressorAutomationBalancesIngredientsAndUsesBottomForOutput(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.COMPRESSOR.get())
-        val compressor = helper.getBlockEntity<CompressorBlockEntity>(ORIGIN)
+        val compressor = helper.getBlockEntity(ORIGIN, CompressorBlockEntity::class.java)
         compressor.inventory[2] = ItemStack(Items.IRON_INGOT, 5)
         compressor.inventory[6] = ItemStack(Items.IRON_INGOT)
         val input = requireNotNull(compressor.itemsFor(Direction.UP))
-        val target = (0 until input.slots).first { input.getStackInSlot(it).`is`(Items.IRON_INGOT) }
-        input.insertItem(target, ItemStack(Items.IRON_INGOT), false)
+        val iron = ItemResource.of(Items.IRON_INGOT)
+        val target = (0 until input.size()).first { input.getResource(it) == iron }
+        transact { input.insert(target, iron, 1, it) }
         helper.assertTrue(compressor.inventory[2].count == 5 && compressor.inventory[6].count == 2,
             "Automation must top up the least-filled matching ingredient")
         val output = requireNotNull(compressor.itemsFor(Direction.DOWN))
-        helper.assertTrue(output.slots == 1 && output.insertItem(0, ItemStack(Items.COAL), false).count == 1,
+        helper.assertTrue(output.size() == 1 && transact { output.insert(0, ItemResource.of(Items.COAL), 1, it) } == 0,
             "The bottom must expose only the output")
         helper.succeed()
     }
@@ -327,14 +334,14 @@ object MachineGameTests {
     @JvmStatic
     fun outsideChangesMarkTheChunkAndRecipesFollowTheInput(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
-        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        val furnace = helper.getBlockEntity(ORIGIN, ElectricFurnaceBlockEntity::class.java)
         val chunk = helper.level.getChunkAt(furnace.blockPos)
-        chunk.isUnsaved = false
-        furnace.energy.receiveEnergy(100, false)
+        chunk.tryMarkSaved()
+        transact { furnace.energy.insert(100, it) }
         helper.assertTrue(chunk.isUnsaved, "Energy received outside the machine's tick must mark its chunk")
         val input = requireNotNull(furnace.itemsFor(Direction.UP))
-        helper.assertTrue(input.isItemValid(1, ItemStack(Items.RAW_IRON)) && !input.isItemValid(1, ItemStack(Items.DIRT)) &&
-            input.isItemValid(1, ItemStack(Items.RAW_GOLD)), "Automation must follow each offered item's smelting recipe")
+        helper.assertTrue(input.isValid(1, ItemResource.of(Items.RAW_IRON)) && !input.isValid(1, ItemResource.of(Items.DIRT)) &&
+            input.isValid(1, ItemResource.of(Items.RAW_GOLD)), "Automation must follow each offered item's smelting recipe")
         helper.succeed()
     }
 
@@ -353,7 +360,7 @@ object MachineGameTests {
     @JvmStatic
     fun shiftClickFollowsSlotRules(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
-        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        val furnace = helper.getBlockEntity(ORIGIN, ElectricFurnaceBlockEntity::class.java)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         player.inventory.setItem(9, ItemStack(CoreItems.BATTERY.get()))
         player.inventory.setItem(10, ItemStack(Items.RAW_IRON, 3))
@@ -374,10 +381,10 @@ object MachineGameTests {
     @JvmStatic
     fun shiftClickOntoAMachineStackMarksItChanged(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
-        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(ORIGIN)
+        val furnace = helper.getBlockEntity(ORIGIN, ElectricFurnaceBlockEntity::class.java)
         furnace.inventory[1] = ItemStack(Items.RAW_IRON)
         val chunk = helper.level.getChunkAt(furnace.blockPos)
-        chunk.isUnsaved = false
+        chunk.tryMarkSaved()
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         player.inventory.setItem(9, ItemStack(Items.RAW_IRON, 3))
         Furnaces.ELECTRIC_FURNACE_MENU.open(0, player.inventory, furnace).quickMoveStack(player, 3)
@@ -385,9 +392,13 @@ object MachineGameTests {
         helper.succeed()
     }
 
+    private fun GameTestHelper.input(tag: CompoundTag) = TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), tag)
+
+    private fun EnergyHandler?.receives() = this != null && simulate { insert(1, it) } > 0
+
     private fun GameTestHelper.poweredFurnace(pos: BlockPos, block: Block): ElectricFurnaceBlockEntity {
         setBlock(pos, block)
-        return getBlockEntity<ElectricFurnaceBlockEntity>(pos).apply {
+        return getBlockEntity(pos, ElectricFurnaceBlockEntity::class.java).apply {
             energy.stored = energy.capacity
             inventory[1] = ItemStack(Items.RAW_IRON)
         }

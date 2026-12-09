@@ -12,11 +12,11 @@ import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.batterySlot
 import host.bisquit.foundation.machine.holdsEnergy
 import host.bisquit.foundation.machine.outputSlot
+import com.mojang.serialization.Codec
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.resources.Identifier
+import net.minecraft.resources.ResourceKey
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.ExperienceOrb
@@ -24,11 +24,13 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.AbstractCookingRecipe
+import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.item.crafting.RecipeManager
 import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.item.crafting.SingleRecipeInput
-import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.event.EventHooks
 
@@ -71,7 +73,7 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
     private var processing by saved(false)
 
     private val smelting = RecipeManager.createCheck(RecipeType.SMELTING)
-    private val recipesUsed = mutableMapOf<Identifier, Int>()
+    private val recipesUsed = mutableMapOf<ResourceKey<Recipe<*>>, Int>()
     private var cached: Cached? = null
 
     /** The last [result]: it depends only on the input's item and components, and on the loaded recipes. */
@@ -103,11 +105,11 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
             }
             processing = true
             if (++progress >= processTime) {
-                level?.let { smelting.getRecipeFor(SingleRecipeInput(inventory[1]), it).ifPresent { recipe ->
+                (level as? ServerLevel)?.let { smelting.getRecipeFor(SingleRecipeInput(inventory[1]), it).ifPresent { recipe ->
                     recipesUsed.merge(recipe.id(), 1, Int::plus)
                 } }
                 inventory.output(outputs, result(inventory[1]))
-                inventory.extractItem(1, 1, false)
+                inventory.take(1)
                 progress = 0
                 processing = canProcess()
             }
@@ -120,11 +122,11 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
 
     fun takeOutput(player: Player, stack: ItemStack) {
         if (player !is ServerPlayer) return
-        val level = player.serverLevel()
+        val level = player.level()
         val recipes = recipesUsed.mapNotNull { (id, count) ->
-            val recipe = level.recipeManager.byKey(id).orElse(null) ?: return@mapNotNull null
+            val recipe = level.recipeAccess().byKey(id).orElse(null) ?: return@mapNotNull null
             val cooking = recipe.value() as? AbstractCookingRecipe ?: return@mapNotNull null
-            val exact = count * cooking.experience
+            val exact = count * cooking.experience()
             val amount = Mth.floor(exact) + if (level.random.nextFloat() < Mth.frac(exact)) 1 else 0
             ExperienceOrb.award(level, player.position(), amount)
             recipe
@@ -132,35 +134,36 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
         player.awardRecipes(recipes)
         recipes.forEach { player.triggerRecipeCrafted(it, listOf(inventory[1])) }
         recipesUsed.clear()
-        stack.onCraftedBy(level, player, stack.count)
-        EventHooks.firePlayerSmeltedEvent(player, stack)
+        stack.onCraftedBy(player, stack.count)
+        EventHooks.firePlayerSmeltedEvent(player, stack, stack.count)
         setChanged()
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.put("RecipesUsed", CompoundTag().apply { recipesUsed.forEach { (id, count) -> putInt(id.toString(), count) } })
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.store("RecipesUsed", RECIPES_USED, recipesUsed)
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        recipesUsed.clear()
-        val recipes = tag.getCompound("RecipesUsed")
-        recipes.allKeys.forEach { id -> Identifier.tryParse(id)?.let { recipesUsed[it] = recipes.getInt(id) } }
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        input.read("RecipesUsed", RECIPES_USED).ifPresent {
+            recipesUsed.clear()
+            recipesUsed += it
+        }
     }
 
     private fun result(input: ItemStack): ItemStack {
-        val level = level ?: return ItemStack.EMPTY
+        val level = level as? ServerLevel ?: return ItemStack.EMPTY
         if (input.isEmpty) return ItemStack.EMPTY
-        cached?.takeIf { it.recipes === level.recipeManager && ItemStack.isSameItemSameComponents(it.input, input) }?.let { return it.result }
-        return smelt(input, level).also { cached = Cached(input.copyWithCount(1), level.recipeManager, it) }
+        cached?.takeIf { it.recipes === level.recipeAccess() && ItemStack.isSameItemSameComponents(it.input, input) }?.let { return it.result }
+        return smelt(input, level).also { cached = Cached(input.copyWithCount(1), level.recipeAccess(), it) }
     }
 
-    private fun smelt(input: ItemStack, level: Level): ItemStack {
+    private fun smelt(input: ItemStack, level: ServerLevel): ItemStack {
         val recipeInput = SingleRecipeInput(input)
-        val smelted = smelting.getRecipeFor(recipeInput, level).map { it.value().assemble(recipeInput, level.registryAccess()) }.orElse(ItemStack.EMPTY)
+        val smelted = smelting.getRecipeFor(recipeInput, level).map { it.value().assemble(recipeInput) }.orElse(ItemStack.EMPTY)
         return when {
-            smelted.isEmpty -> if (input.getBurnTime(RecipeType.SMELTING) in 200 until 400) CARBON.defaultInstance else ItemStack.EMPTY
+            smelted.isEmpty -> if (fuelTime(input) in 200 until 400) CARBON.defaultInstance else ItemStack.EMPTY
             arc && doubles(input, smelted) -> smelted.copyWithCount(smelted.count * 2)
             else -> smelted
         }
@@ -174,6 +177,7 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
 
     companion object {
         const val PROCESS_TIME = 130
+        private val RECIPES_USED: Codec<Map<ResourceKey<Recipe<*>>, Int>> = Codec.unboundedMap(Recipe.KEY_CODEC, Codec.INT)
         private val CARBON get() = BuiltInRegistries.ITEM.getValue(Foundation.id("carbon_fragments"))
     }
 }

@@ -4,16 +4,21 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.NbtOps
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 import net.neoforged.neoforge.network.PacketDistributor
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.TransferPreconditions
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.transaction.TransactionContext
 import kotlin.math.roundToInt
 
 class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FluidPipes.PIPE.get(), pos, state) {
@@ -30,19 +35,25 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
     var renderFraction = 0f
     private var sentFluid: FluidStack = FluidStack.EMPTY
     private var sentLevel = -1
-    private val neighbors = arrayOfNulls<BlockCapabilityCache<IFluidHandler, *>>(Direction.entries.size)
+    private val neighbors = arrayOfNulls<BlockCapabilityCache<ResourceHandler<FluidResource>, Direction?>>(Direction.entries.size)
     val color get() = blockState.getValue(FluidPipeBlock.COLOR)
     val pull get() = (blockState.block as FluidPipeBlock).pull
     val network get() = FluidNetwork.find(this)
 
-    val handler = object : IFluidHandler {
-        override fun getTanks() = 1
-        override fun getFluidInTank(tank: Int) = if (tank == 0 && !isRemoved) network.contents else FluidStack.EMPTY
-        override fun getTankCapacity(tank: Int) = if (tank == 0 && !isRemoved) network.capacity else 0
-        override fun isFluidValid(tank: Int, stack: FluidStack) = tank == 0
-        override fun fill(resource: FluidStack, action: FluidAction) = if (isRemoved) 0 else network.fill(resource, action)
-        override fun drain(resource: FluidStack, action: FluidAction) = FluidStack.EMPTY
-        override fun drain(maxDrain: Int, action: FluidAction) = FluidStack.EMPTY
+    /** The whole network's buffer, which anything may fill and nothing may drain. */
+    val handler = object : ResourceHandler<FluidResource> {
+        override fun size() = 1
+        override fun getResource(index: Int): FluidResource = if (index == 0 && !isRemoved) FluidResource.of(network.contents) else FluidResource.EMPTY
+        override fun getAmountAsLong(index: Int) = if (index == 0 && !isRemoved) network.contents.amount.toLong() else 0L
+        override fun getCapacityAsLong(index: Int, resource: FluidResource) = if (index == 0 && !isRemoved) network.capacity.toLong() else 0L
+        override fun isValid(index: Int, resource: FluidResource) = index == 0
+
+        override fun insert(index: Int, resource: FluidResource, amount: Int, transaction: TransactionContext): Int {
+            TransferPreconditions.checkNonEmptyNonNegative(resource, amount)
+            return if (index != 0 || isRemoved) 0 else network.fill(resource, amount, transaction)
+        }
+
+        override fun extract(index: Int, resource: FluidResource, amount: Int, transaction: TransactionContext) = 0
     }
 
     fun connects(side: Direction): Boolean {
@@ -51,7 +62,7 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         if (!world.hasChunkAt(pos)) return false
         val adjacent = world.getBlockEntity(pos)
         return if (adjacent is FluidPipeBlockEntity) color.connects(adjacent.color)
-        else world.getCapability(Capabilities.FluidHandler.BLOCK, pos, side.opposite) != null
+        else world.getCapability(Capabilities.Fluid.BLOCK, pos, side.opposite) != null
     }
 
     /** Sets the saved share and returns whether it changed. */
@@ -63,9 +74,9 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
     }
 
     /** The handler on [side]; the network only asks for sides that held no pipe when it was built. */
-    internal fun neighborFluid(side: Direction): IFluidHandler? {
+    internal fun neighborFluid(side: Direction): ResourceHandler<FluidResource>? {
         val world = level as? ServerLevel ?: return null
-        val cache = neighbors[side.ordinal] ?: BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, world, blockPos.relative(side), side.opposite)
+        val cache = neighbors[side.ordinal] ?: BlockCapabilityCache.create(Capabilities.Fluid.BLOCK, world, blockPos.relative(side), side.opposite)
             .also { neighbors[side.ordinal] = it }
         return cache.capability
     }
@@ -88,7 +99,7 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         sentFluid = visual
         sentLevel = level
         renderFluid = visual
-        PacketDistributor.sendToPlayersTrackingChunk(world, ChunkPos(blockPos),
+        PacketDistributor.sendToPlayersTrackingChunk(world, ChunkPos.containing(blockPos),
             FluidContentsPayload(blockPos, visual, renderFraction))
     }
 
@@ -110,6 +121,10 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         }
     }
 
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        network.remove(this)
+    }
+
     override fun setRemoved() {
         cachedNetwork?.invalidate()
         neighbors.fill(null)
@@ -121,17 +136,17 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         super.onChunkUnloaded()
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.put("Buffer", buffer.saveOptional(registries))
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.store("Buffer", FluidStack.OPTIONAL_CODEC, buffer)
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
         cachedNetwork?.invalidate()
-        saved = FluidStack.parseOptional(registries, tag.getCompound("Buffer"))
-        renderFluid = FluidStack.parseOptional(registries, tag.getCompound("RenderFluid"))
-        renderFraction = tag.getFloat("Fraction")
+        saved = input.read("Buffer", FluidStack.OPTIONAL_CODEC).orElse(FluidStack.EMPTY)
+        renderFluid = input.read("RenderFluid", FluidStack.OPTIONAL_CODEC).orElse(FluidStack.EMPTY)
+        renderFraction = input.getFloatOr("Fraction", 0f)
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag {
@@ -139,7 +154,8 @@ class FluidPipeBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Fluid
         val fluid = if (stored.isEmpty) renderFluid else stored
         val fraction = if (stored.isEmpty) renderFraction else stored.amount.toFloat() / network.capacity
         return super.getUpdateTag(registries).apply {
-            put("RenderFluid", fluid.copyWithAmount(if (fluid.isEmpty) 0 else 1).saveOptional(registries))
+            store("RenderFluid", FluidStack.OPTIONAL_CODEC, registries.createSerializationContext(NbtOps.INSTANCE),
+                fluid.copyWithAmount(if (fluid.isEmpty) 0 else 1))
             putFloat("Fraction", fraction.coerceIn(0f, 1f))
         }
     }

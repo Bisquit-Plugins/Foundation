@@ -10,7 +10,6 @@ import net.minecraft.network.codec.StreamCodec
 import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.item.crafting.RecipeSerializer
 import net.minecraft.world.item.crafting.RecipeType
-import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.bus.api.IEventBus
@@ -23,7 +22,7 @@ import net.neoforged.neoforge.registries.DeferredRegister
 /**
  * The registrations of one family of machines: block entity types, menus and recipe types. Subclass it as an
  * `object` in the family's package and list it in [MachineFeature.families]. Every block entity type registered
- * here gets the FE and item capabilities of [MachineBlockEntity] on its sides.
+ * here gets the energy and item capabilities of [MachineBlockEntity] on its sides.
  */
 abstract class MachineFamily {
     private val blockEntityTypes = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Foundation.ID)
@@ -38,16 +37,15 @@ abstract class MachineFamily {
         factory: (BlockPos, BlockState) -> T,
         vararg blocks: String = arrayOf(id),
     ): DeferredHolder<BlockEntityType<*>, BlockEntityType<T>> {
-        @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
         val holder = blockEntityTypes.register(id) { ->
             val valid = blocks.map { block ->
-                BuiltInRegistries.BLOCK.getValue(Foundation.id(block)).also { check(it !== Blocks.AIR) { "No block $block for $id" } }
+                BuiltInRegistries.BLOCK.getOptional(Foundation.id(block)).orElseThrow { IllegalStateException("No block $block for $id") }
             }
-            BlockEntityType.Builder.of(factory, *valid.toTypedArray()).build(null)
+            BlockEntityType(factory, valid.toSet())
         }
         capabilities += { event ->
-            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, holder.get()) { machine, side -> machine.energyFor(side) }
-            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, holder.get()) { machine, side -> machine.itemsFor(side) }
+            event.registerBlockEntity(Capabilities.Energy.BLOCK, holder.get()) { machine, side -> machine.energyFor(side) }
+            event.registerBlockEntity(Capabilities.Item.BLOCK, holder.get()) { machine, side -> machine.itemsFor(side) }
         }
         return holder
     }
@@ -65,16 +63,12 @@ abstract class MachineFamily {
     protected fun <R : Recipe<*>> recipeType(id: String): DeferredHolder<RecipeType<*>, RecipeType<R>> =
         recipeTypes.register(id) { -> RecipeType.simple(Foundation.id(id)) }
 
+    /** A serializer reading recipes of class [R] from JSON with [codec]; [streamCodec] is what vanilla still asks for. */
     protected fun <R : Recipe<*>> recipeSerializer(
         id: String,
         codec: MapCodec<R>,
         streamCodec: StreamCodec<RegistryFriendlyByteBuf, R>,
-    ): DeferredHolder<RecipeSerializer<*>, RecipeSerializer<R>> = recipeSerializers.register(id) { ->
-        object : RecipeSerializer<R> {
-            override fun codec() = codec
-            override fun streamCodec() = streamCodec
-        }
-    }
+    ): DeferredHolder<RecipeSerializer<*>, RecipeSerializer<R>> = recipeSerializers.register(id) { -> RecipeSerializer(codec, streamCodec) }
 
     fun register(bus: IEventBus) {
         listOf(blockEntityTypes, menuTypes, recipeTypes, recipeSerializers).forEach { it.register(bus) }

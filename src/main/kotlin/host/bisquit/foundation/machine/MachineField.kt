@@ -1,11 +1,13 @@
 package host.bisquit.foundation.machine
 
-import net.minecraft.nbt.CompoundTag
+import com.mojang.serialization.Codec
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
 /** A `by saved(...)` property of a [MachineBlockEntity]: saved under its name and synced to open screens as 32 bits. */
-sealed class MachineField<T>(initial: T) : ReadWriteProperty<MachineBlockEntity, T> {
+sealed class MachineField<T : Any>(initial: T, private val codec: Codec<T>) : ReadWriteProperty<MachineBlockEntity, T> {
     var value = initial
     lateinit var name: String
     internal var changed: () -> Unit = {}
@@ -19,44 +21,31 @@ sealed class MachineField<T>(initial: T) : ReadWriteProperty<MachineBlockEntity,
     }
 
     abstract var bits: Int
-    abstract fun save(tag: CompoundTag)
-    protected abstract fun read(tag: CompoundTag)
 
-    fun load(tag: CompoundTag) {
-        if (tag.contains(name)) read(tag)
+    fun save(output: ValueOutput) = output.store(name, codec, value)
+
+    /** Reads the value if [input] holds it, so partial update packets leave other fields alone. */
+    fun load(input: ValueInput) {
+        input.read(name, codec).ifPresent { value = it }
     }
 
-    class IntField(initial: Int) : MachineField<Int>(initial) {
+    class IntField(initial: Int) : MachineField<Int>(initial, Codec.INT) {
         override var bits by ::value
-        override fun save(tag: CompoundTag) = tag.putInt(name, value)
-        override fun read(tag: CompoundTag) {
-            value = tag.getInt(name)
-        }
     }
 
-    class FloatField(initial: Float) : MachineField<Float>(initial) {
+    class FloatField(initial: Float) : MachineField<Float>(initial, Codec.FLOAT) {
         override var bits: Int
             get() = value.toRawBits()
             set(bits) {
                 value = Float.fromBits(bits)
             }
-
-        override fun save(tag: CompoundTag) = tag.putFloat(name, value)
-        override fun read(tag: CompoundTag) {
-            value = tag.getFloat(name)
-        }
     }
 
-    class BooleanField(initial: Boolean) : MachineField<Boolean>(initial) {
+    class BooleanField(initial: Boolean) : MachineField<Boolean>(initial, Codec.BOOL) {
         override var bits: Int
             get() = if (value) 1 else 0
             set(bits) {
                 value = bits != 0
             }
-
-        override fun save(tag: CompoundTag) = tag.putBoolean(name, value)
-        override fun read(tag: CompoundTag) {
-            value = tag.getBoolean(name)
-        }
     }
 }

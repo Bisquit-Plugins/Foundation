@@ -1,6 +1,7 @@
 package host.bisquit.foundation.machine.storage
 
 import host.bisquit.foundation.energy.EnergyBuffer
+import host.bisquit.foundation.energy.energyHandler
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.machine.Face
 import host.bisquit.foundation.machine.MachineBlock
@@ -15,7 +16,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.IntegerProperty
-import net.neoforged.neoforge.capabilities.Capabilities
 import java.util.function.Supplier
 
 object EnergyStorageMachines : MachineFamily() {
@@ -56,7 +56,7 @@ class EnergyStorageBlockEntity(pos: BlockPos, state: BlockState, private val clu
     private var lastEnergy by saved(0)
 
     override fun insertionOrder(stack: ItemStack) =
-        if ((stack.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored ?: 0) > 0) listOf(1, 0) else listOf(0, 1)
+        if ((stack.energyHandler?.amountAsLong ?: 0L) > 0L) listOf(1, 0) else listOf(0, 1)
 
     override fun tick() {
         val now = energy.stored

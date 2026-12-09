@@ -21,28 +21,32 @@ object FluidData {
             Component.literal("Foundation fluids"), PackSource.BUILT_IN, true, Pack.Position.TOP)
     }
 
-    fun gather(event: GatherDataEvent) {
-        event.generator.addProvider(event.includeClient(), BucketModels(event.generator.packOutput))
-        event.generator.addProvider(event.includeClient(), FluidAtlas(event.generator.packOutput))
-        event.generator.addProvider(event.includeServer(), AcidDamageType(event.generator.packOutput))
+    fun gather(event: GatherDataEvent.Client) {
+        event.createProvider(::BucketModels)
+        event.createProvider(::FluidAtlas)
+        event.createProvider(::AcidDamageType)
     }
 
+    /** The client items of the buckets registered here: NeoForge's fluid container model, a bucket showing its fluid. */
     private class BucketModels(output: PackOutput) : DataProvider {
-        private val models = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models/item")
+        private val items = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "items")
 
         override fun run(cache: CachedOutput): CompletableFuture<*> {
             val tasks = SpaceFluids.all.filter { it.bucket != null }.map { fluid ->
                 val model = JsonObject().apply {
-                    addProperty("parent", "neoforge:item/bucket")
-                    addProperty("loader", "neoforge:fluid_container")
+                    addProperty("type", "neoforge:fluid_container")
+                    add("textures", JsonObject().apply {
+                        addProperty("base", "minecraft:item/bucket")
+                        addProperty("fluid", "neoforge:item/mask/bucket_fluid")
+                    })
                     addProperty("fluid", "foundation:${fluid.id}")
                 }
-                DataProvider.saveStable(cache, model, models.json(Foundation.id(requireNotNull(fluid.bucketId))))
+                DataProvider.saveStable(cache, JsonObject().apply { add("model", model) }, items.json(Foundation.id(requireNotNull(fluid.bucketId))))
             }
             return CompletableFuture.allOf(*tasks.toTypedArray())
         }
 
-        override fun getName() = "Fluid bucket models"
+        override fun getName() = "Fluid bucket items"
     }
 
     /** Extends the shared block atlas through an additive built-in pack. */
@@ -59,9 +63,11 @@ object FluidData {
             }
             val atlas = JsonObject().apply { add("sources", sources) }
             val metadata = JsonObject().apply {
+                val format = SharedConstants.getCurrentVersion().packVersion(PackType.CLIENT_RESOURCES)
                 add("pack", JsonObject().apply {
                     addProperty("description", "Foundation fluid textures")
-                    addProperty("pack_format", SharedConstants.getCurrentVersion().getPackVersion(PackType.CLIENT_RESOURCES))
+                    add("min_format", JsonArray().apply { add(format.major); add(format.minor) })
+                    add("max_format", JsonArray().apply { add(format.major); add(format.minor) })
                 })
             }
             return CompletableFuture.allOf(

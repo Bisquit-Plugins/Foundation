@@ -12,10 +12,9 @@ import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.effect.MobEffects
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.item.BucketItem
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -24,8 +23,16 @@ import net.minecraft.world.level.block.BaseFireBlock
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.minecraft.core.NonNullList
+import net.minecraft.nbt.NbtOps
+import net.minecraft.world.entity.InsideBlockEffectApplier
+import net.neoforged.neoforge.transfer.access.ItemAccess
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler
+import net.neoforged.neoforge.transfer.item.ItemUtil
+import host.bisquit.foundation.fluid.fluidHandler
+import host.bisquit.foundation.machine.simulate
+import host.bisquit.foundation.machine.transact
 import java.nio.file.Files
 import java.nio.file.Path
 
@@ -86,7 +93,7 @@ object FluidGameTests {
             val absolute = helper.absolutePos(source)
             val gas = entry.source.get()
             helper.setBlock(source, gas.getSource(false).createLegacyBlock())
-            repeat(8) { gas.tick(helper.level, absolute, helper.level.getFluidState(absolute)) }
+            repeat(8) { gas.tick(helper.level, absolute, helper.level.getBlockState(absolute), helper.level.getFluidState(absolute)) }
             helper.assertTrue(helper.level.getFluidState(absolute).isSource, "Zero-quanta gas must retain its source")
             Direction.entries.forEach {
                 helper.assertTrue(helper.level.getFluidState(absolute.relative(it)).isEmpty, "${entry.id} must not spread in any direction")
@@ -105,12 +112,12 @@ object FluidGameTests {
         for (x in 0..15) for (z in 0..15) helper.setBlock(x, 5, z, Blocks.STONE)
         helper.setBlock(source, entry.source.get().getSource(false).createLegacyBlock())
         repeat(8) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas.isSame(state.type)) gas.tickClassic(helper.level, pos,
-            state) } }
+            helper.level.getBlockState(pos), state) } }
         helper.assertTrue(cells.count { gas.isSame(helper.level.getFluidState(it).type) } > 1, "Classic gas must spread beneath a ceiling")
         helper.assertTrue(!helper.level.getFluidState(helper.absolutePos(source.west(7))).isEmpty, "Eight quanta must reach seven cells sideways")
         helper.setBlock(source, Blocks.AIR)
         repeat(16) { cells.forEach { pos -> val state = helper.level.getFluidState(pos); if (gas.isSame(state.type)) gas.tickClassic(helper.level, pos,
-            state) } }
+            helper.level.getBlockState(pos), state) } }
         helper.assertTrue(cells.none { gas.isSame(helper.level.getFluidState(it).type) }, "Every unfed classic gas cell must decay")
         helper.succeed()
     }
@@ -157,32 +164,31 @@ object FluidGameTests {
     @JvmStatic
     fun canistersFillDrainAndBecomeEmptyOilCanisters(helper: GameTestHelper) {
         SpaceFluids.all.filter { it.canisterId != null }.forEach { entry ->
-            val handler = requireNotNull(CanisterItem.emptyCanister().getCapability(Capabilities.FluidHandler.ITEM))
-            val fluid = FluidStack(entry.source.get(), 1400)
-            helper.assertTrue(handler.fill(fluid, FluidAction.SIMULATE) == 1000, "${entry.id}: simulated fill amount")
-            helper.assertTrue(handler.getFluidInTank(0).isEmpty, "Simulation must not fill canister")
-            helper.assertTrue(handler.fill(fluid, FluidAction.EXECUTE) == 1000, "Canister capacity must be 1000 mB")
-            helper.assertTrue(handler.container.item === BuiltInRegistries.ITEM.getValue(Foundation.id(requireNotNull(entry.canisterId))),
+            val held = Held(CanisterItem.emptyCanister())
+            val fluid = FluidResource.of(entry.source.get())
+            helper.assertTrue(simulate { held.handler.insert(fluid, 1400, it) } == 1000, "${entry.id}: simulated fill amount")
+            helper.assertTrue(held.handler.getAmountAsInt(0) == 0, "Simulation must not fill canister")
+            helper.assertTrue(transact { held.handler.insert(fluid, 1400, it) } == 1000, "Canister capacity must be 1000 mB")
+            helper.assertTrue(held.stack.item === BuiltInRegistries.ITEM.getValue(Foundation.id(requireNotNull(entry.canisterId))),
                 "Empty canister must change to ${entry.canisterId}")
-            helper.assertTrue(handler.fill(fluid, FluidAction.EXECUTE) == 0, "Full canister must reject overflow")
-            helper.assertTrue(handler.drain(375, FluidAction.SIMULATE).amount == 375 && handler.getFluidInTank(0).amount == 1000,
+            helper.assertTrue(transact { held.handler.insert(fluid, 1400, it) } == 0, "Full canister must reject overflow")
+            helper.assertTrue(simulate { held.handler.extract(fluid, 375, it) } == 375 && held.handler.getAmountAsInt(0) == 1000,
                 "Drain simulation must preserve contents")
-            helper.assertTrue(handler.drain(375, FluidAction.EXECUTE).amount == 375 && handler.getFluidInTank(0).amount == 625,
+            helper.assertTrue(transact { held.handler.extract(fluid, 375, it) } == 375 && held.handler.getAmountAsInt(0) == 625,
                 "Partial drain must retain 625 mB")
-            val saved = handler.container.save(helper.level.registryAccess())
-            require(saved is CompoundTag)
-            val restored = ItemStack.parseOptional(helper.level.registryAccess(), saved)
-            val resumed = requireNotNull(restored.getCapability(Capabilities.FluidHandler.ITEM))
-            helper.assertTrue(resumed.getFluidInTank(0).amount == 625, "Partial fluid contents must survive serialization")
+            val ops = helper.level.registryAccess().createSerializationContext(NbtOps.INSTANCE)
+            val restored = ItemStack.CODEC.parse(ops, ItemStack.CODEC.encodeStart(ops, held.stack).orThrow).orThrow
+            val resumed = Held(restored)
+            helper.assertTrue(resumed.handler.getAmountAsInt(0) == 625, "Partial fluid contents must survive serialization")
             val other = if (entry === SpaceFluids.FUEL) SpaceFluids.OIL else SpaceFluids.FUEL
-            helper.assertTrue(resumed.fill(FluidStack(other.source.get(), 100), FluidAction.EXECUTE) == 0, "Canister must reject mixed fluids")
-            val drained = resumed.drain(2000, FluidAction.EXECUTE)
-            helper.assertTrue(drained.amount == 625 && drained.fluid === entry.source.get(), "Final drain must return remaining fluid")
-            helper.assertTrue(resumed.container.item === BuiltInRegistries.ITEM.getValue(Foundation.id("oil_canister")),
+            helper.assertTrue(transact { resumed.handler.insert(FluidResource.of(other.source.get()), 100, it) } == 0, "Canister must reject mixed fluids")
+            helper.assertTrue(resumed.handler.getResource(0) == fluid && transact { resumed.handler.extract(fluid, 2000, it) } == 625,
+                "Final drain must return remaining fluid")
+            helper.assertTrue(resumed.stack.item === BuiltInRegistries.ITEM.getValue(Foundation.id("oil_canister")),
                 "Emptied canister must become an oil_canister")
-            val empty = requireNotNull(resumed.container.getCapability(Capabilities.FluidHandler.ITEM))
-            helper.assertTrue(empty.getFluidInTank(0).isEmpty && CanisterItem.fillFraction(resumed.container) == 0f, "Empty canister must contain no fluid")
-            helper.assertTrue(empty.fill(FluidStack(SpaceFluids.FUEL.source.get(), 1), FluidAction.EXECUTE) == 1, "Empty canister must accept another fluid")
+            helper.assertTrue(resumed.handler.getResource(0).isEmpty && CanisterItem.fillFraction(resumed.stack) == 0f, "Empty canister must contain no fluid")
+            helper.assertTrue(transact { resumed.handler.insert(FluidResource.of(SpaceFluids.FUEL.source.get()), 1, it) } == 1,
+                "Empty canister must accept another fluid")
         }
         helper.succeed()
     }
@@ -191,9 +197,9 @@ object FluidGameTests {
     @JvmStatic
     fun legacyOilAndFuelFillCurrentCanisters(helper: GameTestHelper) {
         listOf(SpaceFluids.OIL_GC to SpaceFluids.OIL, SpaceFluids.FUEL_GC to SpaceFluids.FUEL).forEach { (legacy, current) ->
-            val handler = requireNotNull(CanisterItem.emptyCanister().getCapability(Capabilities.FluidHandler.ITEM))
-            helper.assertTrue(handler.fill(FluidStack(legacy.source.get(), 1000), FluidAction.EXECUTE) == 1000, "Legacy fluid must fill canister")
-            helper.assertTrue(handler.drain(1000, FluidAction.EXECUTE).fluid === current.source.get(), "Legacy fluid must normalize to current fluid")
+            val held = Held(CanisterItem.emptyCanister())
+            helper.assertTrue(transact { held.handler.insert(FluidResource.of(legacy.source.get()), 1000, it) } == 1000, "Legacy fluid must fill canister")
+            helper.assertTrue(held.handler.getResource(0).fluid === current.source.get(), "Legacy fluid must normalize to current fluid")
         }
         helper.succeed()
     }
@@ -202,32 +208,39 @@ object FluidGameTests {
     @JvmStatic
     fun bucketsExposeFluidHandlers(helper: GameTestHelper) {
         SpaceFluids.all.filter { it.bucketId != null && it !== SpaceFluids.BACTERIAL_SLUDGE }.forEach { entry ->
-            val stack = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(requireNotNull(entry.bucketId))))
-            val handler = requireNotNull(stack.getCapability(Capabilities.FluidHandler.ITEM))
-            helper.assertTrue(handler.drain(999, FluidAction.EXECUTE).isEmpty, "Buckets must drain one full bucket at a time")
-            val drained = handler.drain(1000, FluidAction.EXECUTE)
-            helper.assertTrue(drained.amount == 1000 && drained.fluid === entry.source.get(), "Bucket must expose ${entry.id}")
-            helper.assertTrue(handler.container.item === Items.BUCKET, "Drained bucket must return an empty bucket")
+            val held = Held(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(requireNotNull(entry.bucketId)))))
+            val fluid = held.handler.getResource(0)
+            helper.assertTrue(fluid.fluid === entry.source.get(), "Bucket must expose ${entry.id}")
+            helper.assertTrue(transact { held.handler.extract(fluid, 999, it) } == 0, "Buckets must drain one full bucket at a time")
+            helper.assertTrue(transact { held.handler.extract(fluid, 1000, it) } == 1000, "Bucket must drain ${entry.id}")
+            helper.assertTrue(held.stack.item === Items.BUCKET, "Drained bucket must return an empty bucket")
         }
         helper.succeed()
+    }
+
+    /** An item alone in a one-slot inventory, so filling or draining it may turn it into another item. */
+    private class Held(stack: ItemStack) {
+        private val slot = ItemStacksResourceHandler(NonNullList.of(ItemStack.EMPTY, stack))
+        val handler get() = requireNotNull(ItemAccess.forHandlerIndexStrict(slot, 0).getCapability(Capabilities.Fluid.ITEM))
+        val stack: ItemStack get() = ItemUtil.getStack(slot, 0)
     }
 
     @GameTest
     @JvmStatic
     fun acidAndCryogenicFluidDamageEntities(helper: GameTestHelper) {
         val pos = helper.absolutePos(BlockPos.ZERO)
-        val victim = helper.spawn(EntityType.COW, BlockPos.ZERO)
+        val victim = helper.spawn(EntityTypes.COW, BlockPos.ZERO)
         victim.tickCount = 1
         val acid = requireNotNull(SpaceFluids.SULPHURIC_ACID.block).get().defaultBlockState()
         val before = victim.health
-        acid.entityInside(helper.level, pos, victim)
+        acid.entityInside(helper.level, pos, victim, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(victim.health == before - 3f, "Acid must deal 3 damage")
         victim.invulnerableTime = 0
         victim.tickCount = 2
-        acid.entityInside(helper.level, pos, victim)
+        acid.entityInside(helper.level, pos, victim, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(victim.health == before - 3f, "Acid must damage only once per second")
         val cryogenic = requireNotNull(SpaceFluids.LIQUID_ETHANE_METHANE.block).get().defaultBlockState()
-        cryogenic.entityInside(helper.level, pos, victim)
+        cryogenic.entityInside(helper.level, pos, victim, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(victim.health == before - 3.5f, "Liquid ethane-methane must deal half a point of damage")
         helper.succeed()
     }
@@ -238,10 +251,10 @@ object FluidGameTests {
         val gas = requireNotNull(SpaceFluids.NATURAL_GAS.block).get().defaultBlockState()
         val pos = helper.absolutePos(BlockPos.ZERO)
         val survival = helper.makeMockPlayer(GameType.SURVIVAL)
-        gas.entityInside(helper.level, pos, survival)
+        gas.entityInside(helper.level, pos, survival, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(survival.hasEffect(MobEffects.BLINDNESS) && survival.hasEffect(MobEffects.POISON), "Natural gas must blind and poison")
         val creative = helper.makeMockPlayer(GameType.CREATIVE)
-        gas.entityInside(helper.level, pos, creative)
+        gas.entityInside(helper.level, pos, creative, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(!creative.hasEffect(MobEffects.BLINDNESS) && !creative.hasEffect(MobEffects.POISON), "Creative players must be immune to natural gas")
         helper.succeed()
     }
@@ -257,7 +270,7 @@ object FluidGameTests {
         val tank = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("light_oxygen_tank")))
         tank.damageValue = tank.maxDamage
         gear[GearSlot.LEFT_TANK] = tank
-        gas.entityInside(helper.level, helper.absolutePos(BlockPos.ZERO), player)
+        gas.entityInside(helper.level, helper.absolutePos(BlockPos.ZERO), player, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(player.hasEffect(MobEffects.BLINDNESS) && !player.hasEffect(MobEffects.POISON),
             "Complete oxygen gear protects against gas poison even with an empty tank")
         helper.succeed()
@@ -271,15 +284,14 @@ object FluidGameTests {
         player.setPos(pos.x + 0.5, pos.y + 2.0, pos.z + 0.5)
         player.xRot = 90f
         player.yRot = 0f
-        var stack = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("liquid_nitrogen_canister")))
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("liquid_nitrogen_canister"))))
         listOf(Blocks.WATER to Blocks.ICE, Blocks.LAVA to Blocks.OBSIDIAN).forEach { (fluid, frozen) ->
             helper.level.setBlockAndUpdate(pos, fluid.defaultBlockState())
-            player.setItemInHand(InteractionHand.MAIN_HAND, stack)
-            stack = stack.use(helper.level, player, InteractionHand.MAIN_HAND).`object`
+            player.getItemInHand(InteractionHand.MAIN_HAND).use(helper.level, player, InteractionHand.MAIN_HAND)
             helper.assertTrue(helper.level.getBlockState(pos).`is`(frozen), "Nitrogen must freeze $fluid")
         }
-        val handler = requireNotNull(stack.getCapability(Capabilities.FluidHandler.ITEM))
-        helper.assertTrue(handler.getFluidInTank(0).amount == 750, "Each freeze must consume 125 mB")
+        val handler = requireNotNull(player.getItemInHand(InteractionHand.MAIN_HAND).fluidHandler)
+        helper.assertTrue(handler.getAmountAsInt(0) == 750, "Each freeze must consume 125 mB")
         helper.succeed()
     }
 
@@ -291,7 +303,7 @@ object FluidGameTests {
         for (x in 6..8) helper.setBlock(x, 8, 7, fuel)
         helper.setBlock(9, 8, 7, Blocks.STONE)
         val ignited = helper.absolutePos(BlockPos(7, 8, 7))
-        helper.level.getBlockState(ignited).onCaughtFire(helper.level, ignited, null, null)
+        helper.level.getBlockState(ignited).onCaughtFire(helper.level, ignited, null, null, ItemStack.EMPTY)
         helper.assertBlockNotPresent(Blocks.STONE, BlockPos(9, 8, 7))
         helper.succeed()
     }

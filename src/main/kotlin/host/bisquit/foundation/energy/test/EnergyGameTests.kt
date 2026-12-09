@@ -6,10 +6,13 @@ import host.bisquit.foundation.content.core.items.CoreItems
 import host.bisquit.foundation.core.block.FacingBlock
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.energy.EnergyBuffer
+import host.bisquit.foundation.energy.energyHandler
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.energy.wire.WireBlock
 import host.bisquit.foundation.energy.wire.WireGrid
 import host.bisquit.foundation.machine.furnace.ElectricFurnaceBlockEntity
+import host.bisquit.foundation.machine.simulate
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.machine.generator.CoalGeneratorBlockEntity
 import host.bisquit.foundation.machine.storage.EnergyStorageBlockEntity
 import net.minecraft.core.BlockPos
@@ -31,15 +34,16 @@ object EnergyGameTests {
         val input = buffer.input
         val output = buffer.output
         buffer.stored = 1000
-        output.extractEnergy(100, false)
+        transact { output.extract(100, it) }
         buffer.maxExtract = 200
-        helper.assertTrue(output.extractEnergy(1000, true) == 200 && input.receiveEnergy(1000, true) == 500,
+        helper.assertTrue(simulate { output.extract(1000, it) } == 200 && simulate { input.insert(1000, it) } == 500,
             "Changing draw must refresh output allowance and the existing input's 2.5x limit")
         buffer.maxExtract = 40
-        helper.assertTrue(output.extractEnergy(1000, true) == 40 && input.receiveEnergy(1000, true) == 100,
+        helper.assertTrue(simulate { output.extract(1000, it) } == 40 && simulate { input.insert(1000, it) } == 100,
             "Lower limits must affect existing capability views immediately")
         buffer.maxReceive = 25
-        helper.assertTrue(input.receiveEnergy(1000, true) == 25, "Explicit receive overrides must remain available")
+        helper.assertTrue(simulate { input.insert(1000, it) } == 25, "Explicit receive overrides must remain available")
+        helper.assertTrue(simulate { input.extract(10, it) } == 0 && simulate { output.insert(10, it) } == 0, "Each side view must only go one way")
         helper.succeed()
     }
 
@@ -47,10 +51,10 @@ object EnergyGameTests {
     @JvmStatic
     fun infiniteBatteryNeverDrains(helper: GameTestHelper) {
         val stack = ItemStack(CoreItems.INFINITE_BATTERY.get())
-        val storage = requireNotNull(stack.getCapability(Capabilities.EnergyStorage.ITEM))
-        helper.assertTrue(storage.energyStored == storage.maxEnergyStored && storage.energyStored > 0, "The infinite battery must report full charge")
-        repeat(3) { helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, false) == Int.MAX_VALUE, "The infinite battery must supply the requested charge") }
-        helper.assertTrue(storage.energyStored == storage.maxEnergyStored && storage.receiveEnergy(100, false) == 0,
+        val storage = requireNotNull(stack.energyHandler)
+        helper.assertTrue(storage.amountAsLong == storage.capacityAsLong && storage.amountAsLong > 0, "The infinite battery must report full charge")
+        repeat(3) { helper.assertTrue(transact { storage.extract(Int.MAX_VALUE, it) } == Int.MAX_VALUE, "The infinite battery must supply the requested charge") }
+        helper.assertTrue(storage.amountAsLong == storage.capacityAsLong && transact { storage.insert(100, it) } == 0,
             "An infinite battery never drains or accepts charge")
         helper.succeed()
     }
@@ -74,10 +78,10 @@ object EnergyGameTests {
         helper.place(BlockPos(1, 1, 0), CoreMachines.ALUMINUM_WIRE.get())
         helper.place(BlockPos(2, 1, 0), CoreMachines.ALUMINUM_WIRE.get())
         helper.place(BlockPos(3, 1, 0), CoreMachines.ELECTRIC_FURNACE.get(), Direction.SOUTH)
-        val generator = helper.getBlockEntity<CoalGeneratorBlockEntity>(BlockPos(0, 1, 0))
+        val generator = helper.getBlockEntity(BlockPos(0, 1, 0), CoalGeneratorBlockEntity::class.java)
         generator.heat = CoalGeneratorBlockEntity.MAX_HEAT
         generator.inventory[0] = ItemStack(Items.COAL, 4)
-        val furnace = helper.getBlockEntity<ElectricFurnaceBlockEntity>(BlockPos(3, 1, 0))
+        val furnace = helper.getBlockEntity(BlockPos(3, 1, 0), ElectricFurnaceBlockEntity::class.java)
         helper.succeedWhen {
             helper.assertTrue(furnace.energy.stored > 0, "the furnace should get power from the generator")
             helper.assertTrue(generator.inventory[0].count < 4, "the generator should burn coal")
@@ -143,7 +147,7 @@ object EnergyGameTests {
                 oldCharge = old.stored
                 helper.setBlock(BlockPos(2, 1, 0), Blocks.AIR)
                 helper.place(BlockPos(2, 1, 0), CoreMachines.ENERGY_STORAGE_MODULE.get())
-                replacement = helper.getBlockEntity(BlockPos(2, 1, 0))
+                replacement = helper.getBlockEntity(BlockPos(2, 1, 0), EnergyStorageBlockEntity::class.java)
             }
             .thenExecuteAfter(3) {
                 helper.assertTrue((replacement?.energy?.stored ?: 0) > 0, "Demand must follow the replacement receiver")
@@ -188,13 +192,13 @@ object EnergyGameTests {
     @JvmStatic
     fun powerDividesEvenly(helper: GameTestHelper) {
         helper.place(BlockPos(0, 1, 1), CoreMachines.ENERGY_STORAGE_CLUSTER.get())
-        helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(0, 1, 1)).energy.let { it.stored = it.capacity }
+        helper.getBlockEntity(BlockPos(0, 1, 1), EnergyStorageBlockEntity::class.java).energy.let { it.stored = it.capacity }
         helper.place(BlockPos(1, 1, 1), CoreMachines.ALUMINUM_WIRE.get())
         helper.place(BlockPos(2, 1, 1), CoreMachines.ALUMINUM_WIRE.get())
         helper.place(BlockPos(2, 1, 0), CoreMachines.ENERGY_STORAGE_MODULE.get(), Direction.WEST)
         helper.place(BlockPos(2, 1, 2), CoreMachines.ENERGY_STORAGE_MODULE.get(), Direction.EAST)
-        val a = helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(2, 1, 0)).energy
-        val b = helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(2, 1, 2)).energy
+        val a = helper.getBlockEntity(BlockPos(2, 1, 0), EnergyStorageBlockEntity::class.java).energy
+        val b = helper.getBlockEntity(BlockPos(2, 1, 2), EnergyStorageBlockEntity::class.java).energy
         helper.runAfterDelay(10) {
             val total = a.stored + b.stored
             helper.assertTrue(a.stored > 0 && b.stored > 0, "both modules should get power: ${a.stored}, ${b.stored}")
@@ -208,12 +212,13 @@ object EnergyGameTests {
     fun wiresTakeOnlyWhatReceiversAccept(helper: GameTestHelper) {
         helper.place(BlockPos(1, 1, 0), CoreMachines.ALUMINUM_WIRE.get())
         helper.place(BlockPos(2, 1, 0), CoreMachines.ENERGY_STORAGE_CLUSTER.get())
-        val sink = helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(2, 1, 0)).energy
-        val wire = requireNotNull(helper.level.getCapability(Capabilities.EnergyStorage.BLOCK, helper.absolutePos(BlockPos(1, 1, 0)), Direction.WEST))
-        val taken = wire.receiveEnergy(gj(1000), false)
+        val sink = helper.getBlockEntity(BlockPos(2, 1, 0), EnergyStorageBlockEntity::class.java).energy
+        val wire = requireNotNull(helper.level.getCapability(Capabilities.Energy.BLOCK, helper.absolutePos(BlockPos(1, 1, 0)), Direction.WEST))
+        helper.assertTrue(simulate { wire.insert(gj(1000), it) } > 0 && sink.stored == 0, "A simulated offer must leave the receiver as it was")
+        val taken = transact { wire.insert(gj(1000), it) }
         helper.assertTrue(taken > 0 && sink.stored == taken, "What the wire takes must already be in the receiver: $taken, ${sink.stored}")
         helper.setBlock(BlockPos(2, 1, 0), Blocks.AIR)
-        helper.assertTrue(wire.receiveEnergy(gj(1000), false) == 0, "A wire whose receiver is gone must take nothing")
+        helper.assertTrue(transact { wire.insert(gj(1000), it) } == 0, "A wire whose receiver is gone must take nothing")
         helper.succeed()
     }
 
@@ -228,9 +233,9 @@ object EnergyGameTests {
      */
     private fun GameTestHelper.clusterLine(z: Int, wire: Block, length: Int = 1) = run {
         place(BlockPos(0, 1, z), CoreMachines.ENERGY_STORAGE_CLUSTER.get())
-        getBlockEntity<EnergyStorageBlockEntity>(BlockPos(0, 1, z)).energy.let { it.stored = it.capacity }
+        getBlockEntity(BlockPos(0, 1, z), EnergyStorageBlockEntity::class.java).energy.let { it.stored = it.capacity }
         for (x in 1..length) place(BlockPos(x, 1, z), wire)
         place(BlockPos(length + 1, 1, z), CoreMachines.ENERGY_STORAGE_CLUSTER.get())
-        getBlockEntity<EnergyStorageBlockEntity>(BlockPos(length + 1, 1, z)).energy
+        getBlockEntity(BlockPos(length + 1, 1, z), EnergyStorageBlockEntity::class.java).energy
     }
 }

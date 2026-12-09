@@ -6,7 +6,7 @@ import host.bisquit.foundation.machine.client.guiTexture
 import host.bisquit.foundation.machine.furnace.ElectricFurnaceBlockEntity
 import host.bisquit.foundation.machine.gui
 import net.minecraft.ChatFormatting
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.player.Inventory
 
@@ -25,8 +25,8 @@ class ElectricFurnaceScreen(menu: MachineMenu<ElectricFurnaceBlockEntity>, inven
         titleLabelX = 45
     }
 
-    override fun renderLabels(graphics: GuiGraphics, mouseX: Int, mouseY: Int) {
-        super.renderLabels(graphics, mouseX, mouseY)
+    override fun extractLabels(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+        super.extractLabels(graphics, mouseX, mouseY)
         val active = if (machine.progress > 0) gui("status.running").withStyle(ChatFormatting.GREEN)
         else gui("status.idle").withStyle(ChatFormatting.GOLD)
         graphics.text(gui("status").append(": "), 97, 52)

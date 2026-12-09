@@ -18,14 +18,12 @@ import net.neoforged.neoforge.registries.DeferredRegister
 
 object FluidPipes {
     private val types = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Foundation.ID)
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val PIPE = types.register("fluid_pipe") { ->
-        BlockEntityType.Builder.of(::FluidPipeBlockEntity, *(listOf("fluid_pipe", "pull_fluid_pipe", "sealable_fluid_pipe") + decoratedSealablePipes)
-            .map { BuiltInRegistries.BLOCK.getValue(Foundation.id(it)) }.toTypedArray()).build(null)
+        BlockEntityType(::FluidPipeBlockEntity, (listOf("fluid_pipe", "pull_fluid_pipe", "sealable_fluid_pipe") + decoratedSealablePipes)
+            .map { BuiltInRegistries.BLOCK.getValue(Foundation.id(it)) }.toSet())
     }
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val TANK = types.register("fluid_tank") { ->
-        BlockEntityType.Builder.of(::FluidTankBlockEntity, BuiltInRegistries.BLOCK.getValue(Foundation.id("fluid_tank"))).build(null)
+        BlockEntityType(::FluidTankBlockEntity, setOf(BuiltInRegistries.BLOCK.getValue(Foundation.id("fluid_tank"))))
     }
 
     fun register(bus: IEventBus) {
@@ -40,9 +38,9 @@ object FluidPipes {
     }
 
     private fun capabilities(event: RegisterCapabilitiesEvent) {
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PIPE.get()) { pipe, side ->
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, PIPE.get()) { pipe, side ->
             if (side == null || pipe.connects(side)) pipe.handler else null
         }
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, TANK.get()) { tank, _ -> tank }
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, TANK.get()) { tank, _ -> tank }
     }
 }

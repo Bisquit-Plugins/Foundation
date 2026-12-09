@@ -3,26 +3,30 @@ package host.bisquit.foundation.machine.client
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.energy.EnergyBuffer
 import host.bisquit.foundation.energy.formatEnergy
+import host.bisquit.foundation.fluid.client.FluidClient
 import host.bisquit.foundation.machine.MachineBlockEntity
 import host.bisquit.foundation.machine.MachineMenu
+import host.bisquit.foundation.machine.MachineTank
 import host.bisquit.foundation.machine.gui
 import net.minecraft.ChatFormatting
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
+import net.minecraft.util.ARGB
 import net.minecraft.world.entity.player.Inventory
-import host.bisquit.foundation.machine.MachineTank
-import net.minecraft.client.Minecraft
-import net.minecraft.world.inventory.InventoryMenu
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions
 
 fun guiTexture(name: String): Identifier = Foundation.id("textures/gui/$name.png")
 
+/** Draws the [width] x [height] part at ([u], [v]) of a 256 x 256 GUI [texture] at ([x], [y]). */
+fun GuiGraphicsExtractor.blitGui(texture: Identifier, x: Int, y: Int, u: Int, v: Int, width: Int, height: Int) =
+    blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u.toFloat(), v.toFloat(), width, height, 256, 256)
+
 /** Something on a machine screen, placed relative to the screen's top-left corner. */
 interface ScreenElement {
-    fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {}
+    fun draw(graphics: GuiGraphicsExtractor, texture: Identifier, left: Int, top: Int) {}
     fun tooltip(x: Int, y: Int): List<Component>? = null
 }
 
@@ -33,11 +37,11 @@ class Gauge(
     private val x: Int, private val y: Int, private val u: Int, private val v: Int, private val width: Int, private val height: Int,
     private val fill: Fill = Fill.RIGHT, private val fraction: () -> Float,
 ) : ScreenElement {
-    override fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {
+    override fun draw(graphics: GuiGraphicsExtractor, texture: Identifier, left: Int, top: Int) {
         val amount = fraction().coerceIn(0f, 1f)
         when (fill) {
-            Fill.RIGHT -> (width * amount).toInt().let { if (it > 0) graphics.blit(texture, left + x, top + y, u, v, it, height) }
-            Fill.UP -> (height * amount).toInt().let { if (it > 0) graphics.blit(texture, left + x, top + y + height - it, u, v + height - it, width, it) }
+            Fill.RIGHT -> (width * amount).toInt().let { if (it > 0) graphics.blitGui(texture, left + x, top + y, u, v, it, height) }
+            Fill.UP -> (height * amount).toInt().let { if (it > 0) graphics.blitGui(texture, left + x, top + y + height - it, u, v + height - it, width, it) }
         }
     }
 }
@@ -47,8 +51,8 @@ class Sprite(
     private val x: Int, private val y: Int, private val u: Int, private val v: Int, private val width: Int, private val height: Int,
     private val visible: () -> Boolean,
 ) : ScreenElement {
-    override fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {
-        if (visible()) graphics.blit(texture, left + x, top + y, u, v, width, height)
+    override fun draw(graphics: GuiGraphicsExtractor, texture: Identifier, left: Int, top: Int) {
+        if (visible()) graphics.blitGui(texture, left + x, top + y, u, v, width, height)
     }
 }
 
@@ -61,21 +65,16 @@ class InfoRegion(private val x: Int, private val y: Int, private val width: Int,
 /**
  * Base for machine screens. Draws [texture] at the size of the 1.12 GUI, [textureY] pixels down as some 1.12 GUIs
  * did, and the elements added in the subclass's `init` block, at the 1.12 pixel positions. Text goes in
- * [renderLabels] with [text] and [centered]; the title and the inventory label are placed with `titleLabelX`,
+ * [extractLabels] with [text] and [centered]; the title and the inventory label are placed with `titleLabelX`,
  * `titleLabelY` and `inventoryLabelY`.
  */
 abstract class MachineScreen<T : MachineBlockEntity>(
     menu: MachineMenu<T>, inventory: Inventory, title: Component, private val texture: Identifier, height: Int = 166,
     private val textureY: Int = 0,
-) : AbstractContainerScreen<MachineMenu<T>>(menu, inventory, title) {
+) : AbstractContainerScreen<MachineMenu<T>>(menu, inventory, title, 176, height) {
     protected val machine: T get() = menu.machine
     private val elements = mutableListOf<ScreenElement>()
     private val menuButtons = mutableListOf<MenuButton>()
-
-    init {
-        imageHeight = height
-        inventoryLabelY = height - 94
-    }
 
     protected fun <E : ScreenElement> add(element: E) = element.also { elements += it }
 
@@ -103,20 +102,15 @@ abstract class MachineScreen<T : MachineBlockEntity>(
         val gaugeX = x
         val gaugeY = y
         add(object : ScreenElement {
-            override fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {
+            override fun draw(graphics: GuiGraphicsExtractor, texture: Identifier, left: Int, top: Int) {
                 val fluid = tank.fluid
                 if (fluid.isEmpty) return
-                val extension = IClientFluidTypeExtensions.of(fluid.fluid)
-                val still = extension.getStillTexture(fluid) ?: return
-                val sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(still)
-                val tint = extension.getTintColor(fluid)
+                val (sprite, tint) = FluidClient.still(fluid)
                 val fraction = (fluid.amount.toFloat() / tank.capacity).coerceIn(0f, 1f)
                 val filledWidth = if (fill == Fill.RIGHT) (width * fraction).toInt() else width
                 val filledHeight = if (fill == Fill.UP) (height * fraction).toInt() else height
                 if (filledWidth == 0 || filledHeight == 0) return
-                graphics.setColor((tint shr 16 and 255) / 255f, (tint shr 8 and 255) / 255f, (tint and 255) / 255f, (tint ushr 24) / 255f)
-                graphics.blit(left + x, top + y + height - filledHeight, 0, filledWidth, filledHeight, sprite)
-                graphics.setColor(1f, 1f, 1f, 1f)
+                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, left + x, top + y + height - filledHeight, filledWidth, filledHeight, tint)
             }
 
             override fun tooltip(x: Int, y: Int): List<Component>? =
@@ -141,35 +135,38 @@ abstract class MachineScreen<T : MachineBlockEntity>(
         super.init()
         for (spec in menuButtons) {
             spec.button = addRenderableWidget(
-                Button.builder(spec.label()) { minecraft?.gameMode?.handleInventoryButtonClick(menu.containerId, spec.id) }
+                Button.builder(spec.label()) { minecraft.gameMode?.handleInventoryButtonClick(menu.containerId, spec.id) }
                     .bounds(leftPos + spec.x, topPos + spec.y, spec.width, spec.height).build(),
             )
         }
     }
 
-    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         menuButtons.forEach { spec -> spec.button?.message = spec.label() }
-        super.render(graphics, mouseX, mouseY, partialTick)
-        renderTooltip(graphics, mouseX, mouseY)
+        super.extractRenderState(graphics, mouseX, mouseY, a)
         if (!menu.carried.isEmpty || hoveredSlot?.hasItem() == true) return
-        elements.firstNotNullOfOrNull { it.tooltip(mouseX - leftPos, mouseY - topPos) }?.let { graphics.renderComponentTooltip(font, it, mouseX, mouseY) }
+        elements.firstNotNullOfOrNull { it.tooltip(mouseX - leftPos, mouseY - topPos) }
+            ?.let { graphics.setComponentTooltipForNextFrame(font, it, mouseX, mouseY) }
     }
 
-    override fun renderBg(graphics: GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {
-        graphics.blit(texture, leftPos, topPos + textureY, 0, 0, imageWidth, imageHeight)
+    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        super.extractBackground(graphics, mouseX, mouseY, a)
+        graphics.blitGui(texture, leftPos, topPos + textureY, 0, 0, imageWidth, imageHeight)
         elements.forEach { it.draw(graphics, texture, leftPos, topPos) }
     }
 
-    protected fun GuiGraphics.text(text: Component, x: Int, y: Int, color: Int = TEXT_COLOR) = drawString(font, text, x, y, color, false)
+    /** Draws [text] without a shadow; a [color] without alpha is drawn opaque. */
+    protected fun GuiGraphicsExtractor.text(text: Component, x: Int, y: Int, color: Int = TEXT_COLOR) =
+        text(font, text, x, y, ARGB.opaque(color), false)
 
-    protected fun GuiGraphics.centered(text: Component, x: Int, y: Int, color: Int = TEXT_COLOR) = text(text, x - font.width(text) / 2, y, color)
+    protected fun GuiGraphicsExtractor.centered(text: Component, x: Int, y: Int, color: Int = TEXT_COLOR) = text(text, x - font.width(text) / 2, y, color)
 
     private class MenuButton(val x: Int, val y: Int, val width: Int, val height: Int, val id: Int, val label: () -> Component) {
         var button: Button? = null
     }
 
     companion object {
-        const val TEXT_COLOR = 0x404040
+        const val TEXT_COLOR = 0xFF404040.toInt()
 
         fun energyTooltip(energy: EnergyBuffer): List<Component> = listOf(
             gui("energy_storage"),

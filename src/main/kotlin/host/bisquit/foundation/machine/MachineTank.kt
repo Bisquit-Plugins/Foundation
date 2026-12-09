@@ -3,74 +3,101 @@ package host.bisquit.foundation.machine
 import host.bisquit.foundation.Foundation
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
+import net.neoforged.neoforge.transfer.DelegatingResourceHandler
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.StacksResourceHandler
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.transaction.TransactionContext
 
 /** One saved tank and the sides through which it can be filled, drained, or pushed. */
 data class MachineFluidPort(val tank: MachineTank, val inputs: Set<Face> = emptySet(), val outputs: Set<Face> = emptySet(), val outputRate: Int = 0)
 
-/** Combines single-tank views without mixing fluids when a caller drains by amount. */
-internal class MachineFluidHandler(private val handlers: List<IFluidHandler>) : IFluidHandler {
-    override fun getTanks() = handlers.size
-    override fun getFluidInTank(tank: Int) = handlers[tank].getFluidInTank(0)
-    override fun getTankCapacity(tank: Int) = handlers[tank].getTankCapacity(0)
-    override fun isFluidValid(tank: Int, stack: FluidStack) = handlers[tank].isFluidValid(0, stack)
-    override fun fill(resource: FluidStack, action: FluidAction): Int {
-        var remaining = resource.amount
-        for (handler in handlers) {
-            if (remaining <= 0) break
-            remaining -= handler.fill(resource.copyWithAmount(remaining), action)
+/**
+ * A machine's single tank. It is a one-index fluid [ResourceHandler]: other blocks fill and drain it through [insert]
+ * and [extract] in a transaction, usually through a side [view]. The machine itself reads [fluid] and changes the
+ * contents at once with [fill], [drain] and by assigning [fluid]; [room] says how much a [fill] would take.
+ */
+open class MachineTank(val capacity: Int, private val accepts: (FluidStack) -> Boolean, private val changed: () -> Unit) :
+    StacksResourceHandler<FluidStack, FluidResource>(1, FluidStack.EMPTY, FluidStack.OPTIONAL_CODEC) {
+    override fun getResourceFrom(stack: FluidStack): FluidResource = FluidResource.of(stack)
+    override fun getAmountFrom(stack: FluidStack) = stack.amount
+    override fun getStackFrom(resource: FluidResource, amount: Int): FluidStack = resource.toStack(amount)
+    override fun copyOf(stack: FluidStack): FluidStack = stack.copy()
+    override fun matches(stack: FluidStack, resource: FluidResource) = resource.matches(stack)
+    override fun getCapacity(index: Int, resource: FluidResource) = capacity
+
+    /** The contents. Assigning clamps to the capacity and empties the tank for a fluid it does not accept. */
+    var fluid: FluidStack
+        get() = stacks[0]
+        set(stack) {
+            val next = if (stack.isEmpty || !accepts(stack)) FluidStack.EMPTY else stack.copyWithAmount(minOf(stack.amount, capacity))
+            if (!FluidStack.matches(stacks[0], next)) set(0, FluidResource.of(next), next.amount)
         }
-        return resource.amount - remaining
-    }
-    override fun drain(resource: FluidStack, action: FluidAction): FluidStack {
-        var remaining = resource.amount
-        for (handler in handlers) {
-            if (remaining <= 0) break
-            remaining -= handler.drain(resource.copyWithAmount(remaining), action).amount
-        }
-        return resource.copyWithAmount(resource.amount - remaining)
-    }
-    override fun drain(maxDrain: Int, action: FluidAction): FluidStack {
-        val fluid = handlers.firstNotNullOfOrNull { it.drain(maxDrain, FluidAction.SIMULATE).takeUnless(FluidStack::isEmpty) } ?: return FluidStack.EMPTY
-        return drain(fluid.copyWithAmount(maxDrain), action)
-    }
-}
 
-/** A machine's tank, with read-only, input-only and output-only capability views over the same contents. */
-open class MachineTank(capacity: Int, accepts: (FluidStack) -> Boolean, private val changed: () -> Unit) : FluidTank(capacity, accepts) {
-    override fun onContentsChanged() = changed()
-
-    override fun setFluid(stack: FluidStack) {
-        val next = if (stack.isEmpty || !isFluidValid(stack)) FluidStack.EMPTY else stack.copyWithAmount(minOf(stack.amount, capacity))
-        if (FluidStack.matches(fluid, next)) return
-        super.setFluid(next)
-        onContentsChanged()
+    /** Sets the contents read from a save or update packet, without reporting a change. */
+    internal fun load(stack: FluidStack) {
+        stacks[0] = stack.copyWithAmount(minOf(stack.amount, capacity))
     }
 
-    fun view(input: Boolean, output: Boolean): IFluidHandler = object : IFluidHandler {
-        override fun getTanks() = 1
-        override fun getFluidInTank(tank: Int) = this@MachineTank.getFluidInTank(tank)
-        override fun getTankCapacity(tank: Int) = capacity
-        override fun isFluidValid(tank: Int, stack: FluidStack) = input && this@MachineTank.isFluidValid(tank, stack)
-        override fun fill(resource: FluidStack, action: FluidAction) = if (input) this@MachineTank.fill(resource, action) else 0
-        override fun drain(resource: FluidStack, action: FluidAction) = if (output) this@MachineTank.drain(resource, action) else FluidStack.EMPTY
-        override fun drain(maxDrain: Int, action: FluidAction) = if (output) this@MachineTank.drain(maxDrain, action) else FluidStack.EMPTY
+    val fluidAmount get() = fluid.amount
+    val space get() = capacity - fluidAmount
+    val isEmpty get() = fluid.isEmpty
+
+    override fun isValid(index: Int, resource: FluidResource) = resource.test(accepts)
+
+    override fun onContentsChanged(index: Int, previousContents: FluidStack) = changed()
+
+    /** How much of [stack] a [fill] would take now. */
+    fun room(stack: FluidStack): Int = when {
+        stack.isEmpty || !accepts(stack) -> 0
+        isEmpty || FluidStack.isSameFluidSameComponents(fluid, stack) -> minOf(stack.amount, space)
+        else -> 0
+    }
+
+    /** Adds as much of [stack] as fits and returns the amount added. */
+    fun fill(stack: FluidStack): Int {
+        val added = room(stack)
+        if (added > 0) fluid = stack.copyWithAmount(fluidAmount + added)
+        return added
+    }
+
+    /** Removes up to [amount] of whatever the tank holds and returns it. */
+    fun drain(amount: Int): FluidStack {
+        val stored = fluid
+        val drained = minOf(amount, stored.amount)
+        if (drained <= 0) return FluidStack.EMPTY
+        fluid = stored.copyWithAmount(stored.amount - drained)
+        return stored.copyWithAmount(drained)
+    }
+
+    /** Removes up to [stack]'s amount of its fluid and returns it; nothing if the tank holds another fluid. */
+    fun drain(stack: FluidStack): FluidStack =
+        if (FluidStack.isSameFluidSameComponents(fluid, stack)) drain(stack.amount) else FluidStack.EMPTY
+
+    /** This tank as other blocks see it from a side: fillable if [input], drainable if [output]. */
+    fun view(input: Boolean, output: Boolean): ResourceHandler<FluidResource> = object : DelegatingResourceHandler<FluidResource>(this) {
+        override fun isValid(index: Int, resource: FluidResource) = input && super.isValid(index, resource)
+
+        override fun insert(index: Int, resource: FluidResource, amount: Int, transaction: TransactionContext) =
+            if (input) super.insert(index, resource, amount, transaction) else 0
+
+        override fun extract(index: Int, resource: FluidResource, amount: Int, transaction: TransactionContext) =
+            if (output) super.extract(index, resource, amount, transaction) else 0
     }
 
     companion object {
         /** Register once alongside machine families; all [MachineBlock]s receive their tank capability. */
         fun register(bus: IEventBus) {
             bus.addListener { event: RegisterCapabilitiesEvent ->
-                event.registerBlock(Capabilities.FluidHandler.BLOCK, { _, _, _, entity, side ->
+                event.registerBlock(Capabilities.Fluid.BLOCK, { _, _, _, entity, side ->
                     (entity as? MachineBlockEntity)?.fluidsFor(side)
                 }, *BuiltInRegistries.BLOCK.filterIsInstance<MachineBlock>().toTypedArray())
             }
@@ -90,15 +117,11 @@ internal data class MachineTankPayload(val menu: Int, val tank: Int, val fluid: 
 
     companion object {
         val TYPE = CustomPacketPayload.Type<MachineTankPayload>(Foundation.id("machine_tank"))
-        val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, MachineTankPayload> {
-            override fun encode(buffer: RegistryFriendlyByteBuf, value: MachineTankPayload) {
-                buffer.writeVarInt(value.menu)
-                buffer.writeVarInt(value.tank)
-                FluidStack.OPTIONAL_STREAM_CODEC.encode(buffer, value.fluid)
-            }
-
-            override fun decode(buffer: RegistryFriendlyByteBuf) = MachineTankPayload(buffer.readVarInt(), buffer.readVarInt(),
-                FluidStack.OPTIONAL_STREAM_CODEC.decode(buffer))
-        }
+        val CODEC: StreamCodec<RegistryFriendlyByteBuf, MachineTankPayload> = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, MachineTankPayload::menu,
+            ByteBufCodecs.VAR_INT, MachineTankPayload::tank,
+            FluidStack.OPTIONAL_STREAM_CODEC, MachineTankPayload::fluid,
+            ::MachineTankPayload,
+        )
     }
 }

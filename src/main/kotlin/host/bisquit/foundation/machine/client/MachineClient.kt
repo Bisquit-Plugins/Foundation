@@ -10,17 +10,18 @@ import host.bisquit.foundation.machine.generator.Generators
 import host.bisquit.foundation.machine.generator.client.CoalGeneratorScreen
 import host.bisquit.foundation.machine.storage.EnergyStorageMachines
 import host.bisquit.foundation.machine.storage.client.EnergyStorageScreen
+import net.minecraft.client.color.block.BlockTintSource
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent
 
 internal object MachineClient {
+    /** The arc furnace's tint; its item model applies the same color as a `minecraft:constant` tint. */
+    private const val ARC_FURNACE_TINT = 0xFF8CA9D5.toInt()
+
     fun register(modBus: IEventBus) {
-        modBus.addListener { event: RegisterColorHandlersEvent.Block ->
-            event.register({ _, _, _, _ -> 0xFF8CA9D5.toInt() }, CoreMachines.ELECTRIC_ARC_FURNACE.get())
-        }
-        modBus.addListener { event: RegisterColorHandlersEvent.Item ->
-            event.register({ _, _ -> 0xFF8CA9D5.toInt() }, CoreMachines.ELECTRIC_ARC_FURNACE.get())
+        modBus.addListener { event: RegisterColorHandlersEvent.BlockTintSources ->
+            event.register(listOf(BlockTintSource { ARC_FURNACE_TINT }), CoreMachines.ELECTRIC_ARC_FURNACE.get())
         }
         modBus.addListener { event: RegisterMenuScreensEvent ->
             event.register(Generators.COAL_GENERATOR_MENU.get(), ::CoalGeneratorScreen)

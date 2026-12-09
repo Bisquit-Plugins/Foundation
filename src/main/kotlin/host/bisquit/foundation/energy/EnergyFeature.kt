@@ -35,14 +35,15 @@ object EnergyFeature : Feature {
 
     private fun registerCapabilities(event: RegisterCapabilitiesEvent) {
         event.registerBlock(
-            Capabilities.EnergyStorage.BLOCK,
+            Capabilities.Energy.BLOCK,
             { level, pos, state, _, side -> WireBlock.energy(level, pos, state, side) },
             *BuiltInRegistries.BLOCK.filterIsInstance<WireBlock>().toTypedArray(),
         )
-        val batteries = BuiltInRegistries.ITEM.filterIsInstance<BatteryItem>()
-        batteries.forEach { battery -> event.registerItem(Capabilities.EnergyStorage.ITEM, { stack, _ -> battery.storage(stack) }, battery) }
+        BuiltInRegistries.ITEM.filterIsInstance<BatteryItem>().forEach { battery ->
+            event.registerItem(Capabilities.Energy.ITEM, { _, access -> battery.storage(access) }, battery)
+        }
         BuiltInRegistries.ITEM.filterIsInstance<InfiniteBatteryItem>().forEach { battery ->
-            event.registerItem(Capabilities.EnergyStorage.ITEM, { _, _ -> battery.storage }, battery)
+            event.registerItem(Capabilities.Energy.ITEM, { _, _ -> battery.storage }, battery)
         }
     }
 
