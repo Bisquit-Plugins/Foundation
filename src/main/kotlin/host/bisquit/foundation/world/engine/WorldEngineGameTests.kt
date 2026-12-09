@@ -6,8 +6,8 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.test.CoreGameTests
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
-import net.minecraft.gametest.framework.GameTestAssertException
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.network.chat.Component
 import net.minecraft.resources.RegistryOps
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.Identifier
@@ -68,7 +68,7 @@ object WorldEngineGameTests {
         surfaces.forEach { (name, expected) ->
             val terrain = terrain(helper, name)
             expected.forEach { (biome, block) ->
-                val (x, z) = findBiome(terrain, biome) ?: throw GameTestAssertException("$name: biome $biome never appears")
+                val (x, z) = findBiome(terrain, biome) ?: throw helper.assertionException(Component.literal("$name: biome $biome never appears"))
                 val primer = terrain.generate(x shr 4, z shr 4)
                 val columns = (0 until 16).flatMap { cx -> (0 until 16).map { cz -> cx to cz } }
                     .filter { (cx, cz) -> isBiome(terrain, (x and 15.inv()) + cx, (z and 15.inv()) + cz, biome) }
@@ -133,7 +133,7 @@ object WorldEngineGameTests {
     }
 
     private fun planet(helper: GameTestHelper, name: String) =
-        helper.level.registryAccess().registryOrThrow(WorldEngine.PLANETS).getOrThrow(ResourceKey.create(WorldEngine.PLANETS, Foundation.id(name)))
+        helper.level.registryAccess().lookupOrThrow(WorldEngine.PLANETS).getValueOrThrow(ResourceKey.create(WorldEngine.PLANETS, Foundation.id(name)))
 
     private fun terrain(helper: GameTestHelper, name: String) = PlanetTerrain(planet(helper, name), SEED)
 

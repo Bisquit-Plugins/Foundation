@@ -4,12 +4,11 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.block.FacingBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
@@ -19,7 +18,8 @@ import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MoverType
-import net.minecraft.world.entity.animal.Cat
+import net.minecraft.world.damagesource.DamageSource
+import net.minecraft.world.entity.animal.feline.Cat
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.context.BlockPlaceContext
@@ -33,6 +33,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.EnumProperty
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
@@ -54,22 +56,25 @@ class Parachest(type: EntityType<Parachest>, level: Level) : Entity(type, level)
         builder.define(COLOR, DyeColor.WHITE.id.toByte())
     }
 
+    override fun hurtServer(level: ServerLevel, source: DamageSource, amount: Float) = false
+
     override fun tick() {
         super.tick()
-        if (onGround() && !level().isClientSide) {
-            land()
+        val level = level()
+        if (onGround() && level is ServerLevel) {
+            land(level)
             return
         }
         deltaMovement = Vec3(0.0, -0.35, 0.0)
         move(MoverType.SELF, deltaMovement)
     }
 
-    private fun land() {
+    private fun land(level: ServerLevel) {
         val base = blockPosition()
         val spots = (0 until 100).asSequence().map { base.above(it) } + (1..4).asSequence().flatMap { size ->
             sequence { for (x in -size..size) for (y in -size..size) for (z in -size..size) yield(base.offset(x, y, z)) }
         }
-        if (spots.none(::placeAt)) hold.items.removeAllItems().forEach { spawnAtLocation(it) }
+        if (spots.none(::placeAt)) hold.items.removeAllItems().forEach { spawnAtLocation(level, it) }
         discard()
     }
 
@@ -81,14 +86,14 @@ class Parachest(type: EntityType<Parachest>, level: Level) : Entity(type, level)
         return true
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        hold.load(tag.getCompound("Hold"), registryAccess())
-        color = DyeColor.byId(tag.getInt("Color"))
+    override fun readAdditionalSaveData(input: ValueInput) {
+        hold.load(input.childOrEmpty("Hold"))
+        color = DyeColor.byId(input.getIntOr("Color", 0))
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        tag.put("Hold", CompoundTag().also { hold.save(it, registryAccess()) })
-        tag.putInt("Color", color.id)
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        hold.save(output.child("Hold"))
+        output.putInt("Color", color.id)
     }
 
     companion object {
@@ -121,11 +126,6 @@ class ParachestBlock(properties: Properties) : FacingBlock(properties), EntityBl
         return InteractionResult.CONSUME
     }
 
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, movedByPiston: Boolean) {
-        if (!state.`is`(newState.block)) (level.getBlockEntity(pos) as? ParachestBlockEntity)?.let { Containers.dropContents(level, pos, it.hold.items) }
-        super.onRemove(state, level, pos, newState, movedByPiston)
-    }
-
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = ParachestBlockEntity(pos, state)
 
     override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =
@@ -151,13 +151,17 @@ class ParachestBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Trave
         sound?.let { level?.playSound(null, blockPos, it, SoundSource.BLOCKS, 0.5f, (level?.random?.nextFloat() ?: 0f) * 0.1f + 0.9f) }
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        hold.save(tag, registries)
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        level?.let { Containers.dropContents(it, pos, hold.items) }
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        hold.load(tag, registries)
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        hold.save(output)
+    }
+
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        hold.load(input)
     }
 }

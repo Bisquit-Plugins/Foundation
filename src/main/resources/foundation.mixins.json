@@ -6,9 +6,6 @@
   "mixins": [
     "EntityGravityMixin",
     "LivingEntityGasJumpMixin",
-    "LevelDayLengthMixin",
-    "ServerLevelDayTimeMixin",
-    "TimeCommandMixin",
     "ServerLevelWeatherMixin",
     "BlockPropertiesIdMixin",
     "ItemPropertiesIdMixin"
@@ -18,6 +15,7 @@
     "ModelBlockRendererShadeMixin",
     "WorldOpenFlowsMixin",
     "HumanoidModelFreefallMixin",
+    "ClientInputFreefallMixin",
     "CameraCryogenicMixin",
     "LivingEntityRendererCryogenicMixin",
     "CapeLayerCryogenicMixin"

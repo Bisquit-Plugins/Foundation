@@ -103,6 +103,21 @@ object SpaceGameTests {
 
     @GameTest
     @JvmStatic
+    fun everyBodyWithADayKeepsItsOwnClockOfThatLength(helper: GameTestHelper) {
+        val wrong = helper.level.server.allLevels.filter { level ->
+            val id = level.dimension().identifier()
+            val length = level.celestialBody?.value()?.environment?.dayLength ?: 0L
+            val type = level.dimensionType()
+            val clock = type.defaultClock().orElse(null)
+            id.namespace == Foundation.ID && length > 0 && (clock?.`is`(id) != true ||
+                type.timelines().none { it.value().clock() == clock && it.value().periodTicks().orElse(0).toLong() == length })
+        }.map { it.dimension().identifier() }
+        helper.assertTrue(wrong.isEmpty(), "Dimensions without a clock of their own running the body's day: $wrong")
+        helper.succeed()
+    }
+
+    @GameTest
+    @JvmStatic
     fun everyIconExists(helper: GameTestHelper) {
         val missing = helper.bodies().mapNotNull(CelestialBody::icon)
             .filter { SpaceGameTests::class.java.getResource("/assets/${it.namespace}/${it.path}") == null }

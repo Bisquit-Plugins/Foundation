@@ -19,7 +19,8 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.level.portal.DimensionTransition
+import net.minecraft.world.entity.EntitySpawnReason
+import net.minecraft.world.level.portal.TeleportTransition
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.entity.EntityMountEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
@@ -61,7 +62,7 @@ object Journeys {
         val rocket = (player.vehicle as? RocketEntity)?.takeIf { it.isAlive && it.phase == RocketEntity.Phase.EXITED } ?: return
         val landing = when (val station = event.station) {
             null -> event.body.value().destination?.let { destination ->
-                player.server.getLevel(destination.dimension)?.let { Arrivals.of(event.body.key()).landing(it, rocket.position(), player.random) }
+                player.level().server.getLevel(destination.dimension)?.let { Arrivals.of(event.body.key()).landing(it, rocket.position(), player.random) }
             }
             else -> stations.landing(player, event.body, station)
         }
@@ -85,14 +86,14 @@ object Journeys {
         val level = landing.level
         level.getChunkAt(BlockPos.containing(landing.position))
         player.abilities.flying = false
-        val transition = DimensionTransition(level, landing.position, Vec3.ZERO, player.yRot, player.xRot, DimensionTransition.DO_NOTHING)
-        if (player.changeDimension(transition) == null) {
-            dropChest(player.serverLevel(), player.position(), cargo, player)
+        val transition = TeleportTransition(level, landing.position, Vec3.ZERO, player.yRot, player.xRot, TeleportTransition.DO_NOTHING)
+        if (player.teleport(transition) == null) {
+            dropChest(player.level(), player.position(), cargo, player)
             return
         }
         player.onUpdateAbilities()
         val vehicle = landing.vehicle?.create(level, cargo, landing.position)
-        if (vehicle != null && level.addFreshEntity(vehicle)) player.startRiding(vehicle, true)
+        if (vehicle != null && level.addFreshEntity(vehicle)) player.startRiding(vehicle, true, true)
         else dropChest(level, landing.chest ?: landing.position, cargo, player)
         player.setData(Travel.parachute, vehicle == null && landing.parachute && GearSlot.PARACHUTE.accepts(parachuteOf(player)))
     }
@@ -100,10 +101,10 @@ object Journeys {
     private fun dropChest(level: ServerLevel, at: Vec3, cargo: RocketCargo, player: ServerPlayer) {
         if (cargo.fuel <= 0 && cargo.items.all { it.isEmpty }) return
         level.getChunkAt(BlockPos.containing(at))
-        val chest = Travel.parachest.get().create(level) ?: return
+        val chest = Travel.parachest.get().create(level, EntitySpawnReason.EVENT) ?: return
         chest.hold.load(cargo)
         chest.color = parachuteColor(parachuteOf(player))
-        chest.moveTo(at.x, at.y, at.z, 0f, 0f)
+        chest.snapTo(at, 0f, 0f)
         level.addFreshEntity(chest)
     }
 

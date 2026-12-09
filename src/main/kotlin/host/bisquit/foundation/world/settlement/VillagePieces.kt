@@ -51,7 +51,7 @@ internal class VillageField(data: PieceData) : SettlementPiece("moon_field", dat
 }
 internal class VillageField2(data: PieceData) : SettlementPiece("moon_field_2", data) {
     override val groundOffset get() = 3
-    override fun build(p: Placement) { if (ground(p)) p.field(true, data.details.getIntArray("Crops")) }
+    override fun build(p: Placement) { if (ground(p)) p.field(true, data.details.getIntArray("Crops").orElseGet { IntArray(0) }) }
 }
 private fun Placement.field(crops: Boolean, types: IntArray) {
     air(0, 1, 0, 12, 4, 8)
@@ -77,7 +77,7 @@ internal class VillageTorch(data: PieceData) : SettlementPiece("moon_torch", dat
         with(p) {
             air(0, 0, 0, 2, 3, 1)
             fill(1, 0, 0, 1, 2, 0, Blocks.DARK_OAK_FENCE.defaultBlockState())
-            put(Blocks.BLACK_WOOL.defaultBlockState(), 1, 3, 0)
+            put(Blocks.WOOL.black().defaultBlockState(), 1, 3, 0)
             put(glowstoneTorch(Direction.EAST), 2, 3, 0)
             put(glowstoneTorch(Direction.SOUTH), 1, 3, 1)
             put(glowstoneTorch(Direction.WEST), 0, 3, 0)

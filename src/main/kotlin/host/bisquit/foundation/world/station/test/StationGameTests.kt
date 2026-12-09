@@ -1,6 +1,5 @@
 package host.bisquit.foundation.world.station.test
 
-import com.mojang.authlib.GameProfile
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.test.AdminGameTests
 import host.bisquit.foundation.core.test.CoreGameTests
@@ -13,10 +12,12 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
+import com.mojang.authlib.GameProfile
+import net.minecraft.nbt.NbtOps
 import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ClientInformation
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.server.players.NameAndId
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
@@ -46,7 +47,7 @@ object StationGameTests {
             helper.assertTrue(gap > 32 * 16, "Stations ${a.id} and ${b.id} are within view distance of each other")
         }
 
-        val loaded = StationBook.load(book.save(CompoundTag(), helper.level.registryAccess()), helper.level.registryAccess())
+        val loaded = StationBook.CODEC.parse(NbtOps.INSTANCE, StationBook.CODEC.encodeStart(NbtOps.INSTANCE, book).getOrThrow()).getOrThrow()
         helper.assertTrue(loaded.all.toList() == book.all.toList(), "Stations changed across a save and load")
         val next = loaded.open(StationOrbit.MARS, profile("late"))
         helper.assertTrue(book.all.none { it.id == next.id }, "A reloaded book reused station id ${next.id}")
@@ -89,10 +90,10 @@ object StationGameTests {
         val owner = player(helper, "owner")
         val guest = player(helper, "guest")
         val stranger = player(helper, "stranger")
-        val station = book.open(StationOrbit.VENUS, owner.gameProfile)
+        val station = book.open(StationOrbit.VENUS, owner.nameAndId())
         helper.assertTrue(book.visible(owner, StationOrbit.VENUS) == listOf(station), "The owner must see their station")
         helper.assertTrue(book.visible(owner, StationOrbit.OVERWORLD).isEmpty(), "A Venus station is not around the Overworld")
-        book.invite(owner.uuid, guest.gameProfile)
+        book.invite(owner.uuid, guest.nameAndId())
         helper.assertTrue(book.visible(guest, StationOrbit.VENUS).map { it.id } == listOf(station.id), "An invited player must see the station")
         helper.assertTrue(book.visible(stranger, StationOrbit.VENUS).isEmpty(), "A stranger saw the station")
         book.setOpenToAll(owner.uuid, true)
@@ -150,7 +151,7 @@ object StationGameTests {
     fun buildCommandIsRefusedOutsideCreative(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
         val book = ServerStations.book(helper.level.server)
-        fun run(command: String) = player.server.commands.dispatcher.execute(command, player.createCommandSourceStack().withSuppressedOutput())
+        fun run(command: String) = player.level().server.commands.dispatcher.execute(command, player.createCommandSourceStack().withSuppressedOutput())
         give(player, "tin_ingot" to 32, "aluminum_ingot" to 16, "minecraft:iron_ingot" to 24, "advanced_wafer" to 1)
         helper.assertTrue(run("ssbuild overworld") == 0 && book.ownedBy(player.uuid).isEmpty(), "Built a station outside creative")
         helper.assertTrue(count(player, "tin_ingot") == 32, "A refused command took materials")
@@ -159,7 +160,7 @@ object StationGameTests {
         helper.succeed()
     }
 
-    private fun profile(name: String) = GameProfile(UUID.nameUUIDFromBytes(name.toByteArray()), name)
+    private fun profile(name: String) = NameAndId(UUID.nameUUIDFromBytes(name.toByteArray()), name)
 
     private fun player(helper: GameTestHelper, name: String) =
         ServerPlayer(helper.level.server, helper.level, GameProfile(UUID.randomUUID(), name), ClientInformation.createDefault())

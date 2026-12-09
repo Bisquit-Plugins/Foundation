@@ -5,21 +5,21 @@ import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
-import net.minecraft.resources.RegistryFileCodec
+import net.minecraft.core.registries.codec.RegistryCodecs
 import net.minecraft.server.level.WorldGenRegion
 import net.minecraft.world.level.LevelHeightAccessor
 import net.minecraft.world.level.NoiseColumn
 import net.minecraft.world.level.StructureManager
+import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.level.biome.BiomeManager
 import net.minecraft.world.level.biome.BiomeSource
-import net.minecraft.world.level.biome.Climate
 import net.minecraft.world.level.chunk.ChunkAccess
 import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState
-import net.minecraft.world.level.levelgen.GenerationStep
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext
 import net.minecraft.world.level.levelgen.structure.StructureSet
 import java.util.concurrent.CompletableFuture
 
@@ -46,39 +46,34 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
     }
 
     /** A generator for an explicit seed, taking biomes from this dimension's biome source. */
-    fun terrainGenerator(seed: Long, sampler: Climate.Sampler): TerrainGenerator {
+    fun terrainGenerator(seed: Long, randomState: RandomState): TerrainGenerator {
         val source = biomeSource
         return if (source is ZoomedBiomeSource) {
             TerrainGenerator(terrain.value(), seed, { x, z -> source.biomeAtBlock(seed, x, z) }) { x, z -> source.biomeAt(seed, x, z) }
         } else {
-            TerrainGenerator(terrain.value(), seed) { x, z -> source.getNoiseBiome(x, 0, z, sampler) }
+            val resolver = source.createUncachedResolver(randomState)
+            TerrainGenerator(terrain.value(), seed) { x, z -> resolver.getNoiseBiome(x, 0, z) }
         }
     }
 
     private fun seeded(state: RandomState): Seeded = cached?.takeIf { it.state === state }
-        ?: Seeded(state, terrainGenerator(worldSeed, state.sampler())).also { cached = it }
+        ?: Seeded(state, terrainGenerator(worldSeed, state)).also { cached = it }
 
     override fun codec() = CODEC
 
-    override fun fillFromNoise(blender: Blender, randomState: RandomState, structureManager: StructureManager,
-        chunk: ChunkAccess): CompletableFuture<ChunkAccess> = fillChunkAsync(chunk) {
-        val primer = seeded(randomState).generator.generate(chunk.pos.x, chunk.pos.z)
-        val minY = chunk.minBuildHeight.coerceAtLeast(0)
-        val maxY = chunk.maxBuildHeight.coerceAtMost(Primer.HEIGHT)
-        for (y in minY until maxY) {
-            val section = chunk.getSection(chunk.getSectionIndex(y))
-            for (x in 0..15) for (z in 0..15) {
-                val state = primer[x, y, z]
-                if (state.isAir) continue
-                section.setBlockState(x, y and 15, z, state, false)
+    override fun buildTerrain(chunk: ChunkAccess, blender: Blender, randomState: RandomState, structureManager: StructureManager,
+        biomeManager: BiomeManager, carverBiomeRegion: WorldGenRegion?, possibleBiomes: Set<Holder<Biome>>): CompletableFuture<ChunkAccess> =
+        fillChunkAsync(chunk) {
+            val primer = seeded(randomState).generator.generate(chunk.pos.x, chunk.pos.z)
+            for (y in chunk.minY.coerceAtLeast(0)..chunk.maxY.coerceAtMost(Primer.HEIGHT - 1)) {
+                val section = chunk.getSection(chunk.getSectionIndex(y))
+                for (x in 0..15) for (z in 0..15) {
+                    val state = primer[x, y, z]
+                    if (state.isAir) continue
+                    section.setBlockState(x, y and 15, z, state, false)
+                }
             }
         }
-    }
-
-    override fun applyCarvers(region: WorldGenRegion, seed: Long, randomState: RandomState, biomeManager: BiomeManager, structureManager: StructureManager,
-        chunk: ChunkAccess, step: GenerationStep.Carving) {}
-
-    override fun buildSurface(region: WorldGenRegion, structureManager: StructureManager, randomState: RandomState, chunk: ChunkAccess) {}
 
     override fun spawnOriginalMobs(region: WorldGenRegion) {}
 
@@ -100,13 +95,13 @@ class SurfaceChunkGenerator(biomeSource: BiomeSource, val terrain: Holder<Terrai
 
     private fun columns(x: Int, z: Int, randomState: RandomState) = seeded(randomState).columns[x shr 4, z shr 4]
 
-    override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos) {}
+    override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos, samplerContext: SamplerContext) {}
 
     companion object {
         val CODEC: MapCodec<SurfaceChunkGenerator> = RecordCodecBuilder.mapCodec { i ->
             i.group(
                 BiomeSource.CODEC.fieldOf("biome_source").forGetter(SurfaceChunkGenerator::getBiomeSource),
-                RegistryFileCodec.create(SurfaceWorlds.TERRAIN, Terrain.CODEC).fieldOf("terrain").forGetter(SurfaceChunkGenerator::terrain),
+                RegistryCodecs.holder(SurfaceWorlds.TERRAIN, Terrain.CODEC).fieldOf("terrain").forGetter(SurfaceChunkGenerator::terrain),
             ).apply(i, ::SurfaceChunkGenerator)
         }
     }

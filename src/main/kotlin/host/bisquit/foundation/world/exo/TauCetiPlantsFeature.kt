@@ -1,21 +1,20 @@
 package host.bisquit.foundation.world.exo
 
 import net.minecraft.core.BlockPos
+import net.minecraft.util.RandomSource
 import net.minecraft.world.level.WorldGenLevel
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
+import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.levelgen.feature.Feature
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 
 internal enum class TauCetiPlants(val id: String) { SHELF("shelf"), ALGAE("algae"), DEEP("deep") }
 
 /** The three active Tau Ceti decorators, including full-column scans and segmented algae. */
-internal class TauCetiPlantsFeature(private val kind: TauCetiPlants) : Feature<VegetationConfig>(VegetationConfig.CODEC) {
-    override fun place(context: FeaturePlaceContext<VegetationConfig>): Boolean {
-        val level = context.level()
-        val random = context.random()
-        val origin = context.origin()
-        val attempts = context.config()
+internal class TauCetiPlantsFeature(private val kind: TauCetiPlants, private val attempts: VegetationConfig) : Feature {
+    override fun codec() = CODECS.getValue(kind)
+
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean {
         val stone = exoState("tauceti_f_stone")
         fun scan(count: Int, action: (BlockPos) -> Boolean) {
             repeat(count) {
@@ -69,5 +68,9 @@ internal class TauCetiPlantsFeature(private val kind: TauCetiPlants) : Feature<V
 
     private fun putPlant(level: WorldGenLevel, pos: BlockPos, name: String) {
         level.setBlock(pos, exoState("tauceti_f_$name").setValue(BlockStateProperties.WATERLOGGED, true), 3)
+    }
+
+    companion object {
+        val CODECS = VegetationConfig.codecs(TauCetiPlants.entries, ::TauCetiPlantsFeature) { it.attempts }
     }
 }

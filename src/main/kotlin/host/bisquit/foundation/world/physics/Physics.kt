@@ -17,7 +17,7 @@ object Physics : Feature {
 
     /** Whether a player keeps Overworld gravity on every body, set with `/gravity earth`; synced so their client stops drifting. */
     val earthGravity = attachments.register("earth_gravity") { ->
-        AttachmentType.builder { -> false }.serialize(Codec.BOOL).sync(ByteBufCodecs.BOOL).copyOnDeath().build()
+        AttachmentType.builder { -> false }.serialize(Codec.BOOL.fieldOf("earth_gravity")).sync(ByteBufCodecs.BOOL).copyOnDeath().build()
     }
 
     override fun register(modBus: IEventBus) {

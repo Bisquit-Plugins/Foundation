@@ -4,7 +4,6 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.rocket.RocketFeature
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
@@ -15,6 +14,8 @@ import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.Pose
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.levelgen.Heightmap
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
 import kotlin.math.abs
 import kotlin.math.cos
@@ -153,14 +154,14 @@ class Lander(type: EntityType<Lander>, level: Level) : ArrivalVehicle(type, leve
         }
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        tier = tag.getInt("Tier")
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        tier = input.getIntOr("Tier", 1)
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        tag.putInt("Tier", tier)
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        output.putInt("Tier", tier)
     }
 
     /** A tier's hitbox and where its rider sits, in model space with the front at -z. */
@@ -210,7 +211,7 @@ class LandingBalloons(type: EntityType<LandingBalloons>, level: Level) : Arrival
         xRot = (xRot + spinPitch) % 360
         yRot = (yRot + spinYaw) % 360
         deltaMovement = when {
-            groundHits == 0 -> deltaMovement.with(Direction.Axis.Y, -(y - level().minBuildHeight) / 50)
+            groundHits == 0 -> deltaMovement.with(Direction.Axis.Y, -(y - level().minY) / 50)
             groundHits < BOUNCES || shouldMove() -> deltaMovement.with(Direction.Axis.Y, deltaMovement.y * 0.95 - 0.08)
             else -> {
                 spinPitch = 0f
@@ -230,14 +231,14 @@ class LandingBalloons(type: EntityType<LandingBalloons>, level: Level) : Arrival
         return if (tickCount < HOLD_TICKS + 5) deltaMovement.with(Direction.Axis.Y, 0.0) else deltaMovement
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        groundHits = tag.getInt("GroundHits")
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        groundHits = input.getIntOr("GroundHits", 0)
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        tag.putInt("GroundHits", groundHits)
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        output.putInt("GroundHits", groundHits)
     }
 
     companion object {
@@ -288,14 +289,14 @@ class EntryPod(type: EntityType<EntryPod>, level: Level) : ArrivalVehicle(type, 
             level().setBlockAndUpdate(light, BuiltInRegistries.BLOCK.getValue(BRIGHT_AIR).defaultBlockState())
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        groundY?.let { tag.putInt("GroundY", it) }
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        groundY?.let { output.putInt("GroundY", it) }
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        entityData.set(GROUND_Y, if (tag.contains("GroundY")) tag.getInt("GroundY") else Int.MIN_VALUE)
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        entityData.set(GROUND_Y, input.getIntOr("GroundY", Int.MIN_VALUE))
     }
 
     companion object {

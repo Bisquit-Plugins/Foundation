@@ -10,15 +10,16 @@ import net.minecraft.server.level.WorldGenRegion
 import net.minecraft.world.level.LevelHeightAccessor
 import net.minecraft.world.level.NoiseColumn
 import net.minecraft.world.level.StructureManager
+import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.level.biome.BiomeManager
 import net.minecraft.world.level.biome.FixedBiomeSource
 import net.minecraft.world.level.chunk.ChunkAccess
 import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState
-import net.minecraft.world.level.levelgen.GenerationStep
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext
 import net.minecraft.world.level.levelgen.structure.StructureSet
 import java.util.concurrent.CompletableFuture
 
@@ -47,10 +48,11 @@ class AsteroidFieldGenerator(val field: Holder<AsteroidField>) : ChunkGenerator(
         return super.createState(structureSets, randomState, seed)
     }
 
-    override fun fillFromNoise(blender: Blender, randomState: RandomState, structures: StructureManager, chunk: ChunkAccess): CompletableFuture<ChunkAccess> =
+    override fun buildTerrain(chunk: ChunkAccess, blender: Blender, randomState: RandomState, structures: StructureManager, biomeManager: BiomeManager,
+        carverBiomeRegion: WorldGenRegion?, possibleBiomes: Set<Holder<Biome>>): CompletableFuture<ChunkAccess> =
         fillChunkAsync(chunk) {
             val volume = seeded.terrain.generate(chunk.pos.x, chunk.pos.z)
-            for (y in maxOf(chunk.minBuildHeight, 0) until minOf(chunk.maxBuildHeight, 256)) {
+            for (y in maxOf(chunk.minY, 0)..minOf(chunk.maxY, 255)) {
                 val section = chunk.getSection(chunk.getSectionIndex(y))
                 for (x in 0 until 16) for (z in 0 until 16) section.setBlockState(x, y and 15, z, volume[volume.minX + x, y, volume.minZ + z], false)
             }
@@ -58,20 +60,17 @@ class AsteroidFieldGenerator(val field: Holder<AsteroidField>) : ChunkGenerator(
 
     override fun getBaseColumn(x: Int, z: Int, level: LevelHeightAccessor, randomState: RandomState): NoiseColumn {
         val volume = volume(x shr 4, z shr 4)
-        return NoiseColumn(level.minBuildHeight, Array(level.height) { volume[x, level.minBuildHeight + it, z] })
+        return NoiseColumn(level.minY, Array(level.height) { volume[x, level.minY + it, z] })
     }
 
     override fun getBaseHeight(x: Int, z: Int, type: Heightmap.Types, level: LevelHeightAccessor, randomState: RandomState): Int {
         val volume = volume(x shr 4, z shr 4)
-        return (minOf(level.maxBuildHeight, 256) - 1 downTo maxOf(level.minBuildHeight, 0))
-            .firstOrNull { type.isOpaque().test(volume[x, it, z]) }?.plus(1) ?: level.minBuildHeight
+        return (minOf(level.maxY, 255) downTo maxOf(level.minY, 0))
+            .firstOrNull { type.isOpaque().test(volume[x, it, z]) }?.plus(1) ?: level.minY
     }
 
-    override fun applyCarvers(region: WorldGenRegion, seed: Long, randomState: RandomState, biomeManager: BiomeManager, structures: StructureManager,
-        chunk: ChunkAccess, step: GenerationStep.Carving) {}
-    override fun buildSurface(region: WorldGenRegion, structures: StructureManager, randomState: RandomState, chunk: ChunkAccess) {}
     override fun spawnOriginalMobs(region: WorldGenRegion) {}
-    override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos) {}
+    override fun addDebugScreenInfo(info: MutableList<String>, randomState: RandomState, pos: BlockPos, samplerContext: SamplerContext) {}
     override fun getGenDepth() = 256
     override fun getSeaLevel() = 0
     override fun getMinY() = 0

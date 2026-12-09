@@ -6,7 +6,7 @@ import net.minecraft.core.Registry
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.neoforged.bus.api.IEventBus
-import net.neoforged.neoforge.registries.DataPackRegistryEvent
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 
 /**
@@ -18,18 +18,18 @@ object WorldEngine : Feature {
 
     private val generators = DeferredRegister.create(Registries.CHUNK_GENERATOR, Foundation.ID)
     private val biomeSources = DeferredRegister.create(Registries.BIOME_SOURCE, Foundation.ID)
-    private val features = DeferredRegister.create(Registries.FEATURE, Foundation.ID)
+    private val features = DeferredRegister.create(Registries.FEATURE_TYPE, Foundation.ID)
 
     override fun register(modBus: IEventBus) {
         generators.register("world_engine") { -> WorldEngineGenerator.CODEC }
         biomeSources.register("world_engine") { -> PlanetBiomeSource.CODEC }
         generators.register(modBus)
         biomeSources.register(modBus)
-        features.register("enceladus_crystal") { -> EnceladusCrystalFeature(clustered = false) }
-        features.register("enceladus_crystal_cluster") { -> EnceladusCrystalFeature(clustered = true) }
-        features.register("triton_striped_geyser") { -> TritonStripedGeyserFeature }
+        features.register("enceladus_crystal") { -> EnceladusCrystalFeature.SINGLE.codec() }
+        features.register("enceladus_crystal_cluster") { -> EnceladusCrystalFeature.CLUSTER.codec() }
+        features.register("triton_striped_geyser") { -> TritonStripedGeyserFeature.CODEC }
         features.register(modBus)
-        modBus.addListener { event: DataPackRegistryEvent.NewRegistry -> event.dataPackRegistry(PLANETS, Planet.CODEC) }
+        modBus.addListener { event: NewDatapackRegistryEvent -> event.worldRegistry(PLANETS, Planet.CODEC) }
     }
 
     override val gameTests: List<Class<*>> get() = listOf(WorldEngineGameTests::class.java)

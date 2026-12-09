@@ -11,7 +11,7 @@ import net.neoforged.neoforge.registries.DeferredRegister
 /** The exoplanet dimensions (Proxima b, Barnarda C and C1, Tau Ceti f) and their trees and other vegetation features. */
 object ExoWorlds : Feature {
     override val gameTests: List<Class<*>> get() = listOf(ExoTerrainGameTests::class.java, ExoVegetationGameTests::class.java)
-    private val features = DeferredRegister.create(Registries.FEATURE, Foundation.ID)
+    private val features = DeferredRegister.create(Registries.FEATURE_TYPE, Foundation.ID)
 
     internal val forest = MatrixTreeFeature(TreeMatrices.FOREST, "barnarda_c_test_log", "barnarda_c_leaves", barnardaSoil)
     internal val forest2 = MatrixTreeFeature(TreeMatrices.FOREST_2, "barnarda_c_test_log", "barnarda_c_leaves", barnardaSoil)
@@ -35,12 +35,12 @@ object ExoWorlds : Feature {
             "proxima_b_burnt_tree" to burntTree, "proxima_b_burnt_tree_2" to burntTree2,
             "proxima_b_ice_tree" to iceTree, "proxima_b_frozen_tree" to FrozenTreeFeature(),
             "proxima_b_mushroom" to mushroom, "barnarda_c1_icy_dripstone" to dripstone,
-        ).forEach { (name, feature) -> features.register(name) { -> feature } }
-        ProximaPlants.entries.forEach { kind -> features.register("proxima_b_${kind.id}_plants") { -> ProximaPlantsFeature(kind) } }
-        BarnardaPlants.entries.forEach { kind -> features.register("barnarda_c_${kind.id}_plants") { -> BarnardaPlantsFeature(kind) } }
-        C1Plants.entries.forEach { kind -> features.register("barnarda_c1_${kind.id}_plants") { -> C1PlantsFeature(kind) } }
-        TauCetiPlants.entries.forEach { kind -> features.register("tauceti_f_${kind.id}_plants") { -> TauCetiPlantsFeature(kind) } }
-        features.register("barnarda_c_mountain_snow") { -> MountainSnowFeature() }
+        ).forEach { (name, feature) -> features.register(name) { -> feature.codec() } }
+        ProximaPlantsFeature.CODECS.forEach { (kind, codec) -> features.register("proxima_b_${kind.id}_plants") { -> codec } }
+        BarnardaPlantsFeature.CODECS.forEach { (kind, codec) -> features.register("barnarda_c_${kind.id}_plants") { -> codec } }
+        C1PlantsFeature.CODECS.forEach { (kind, codec) -> features.register("barnarda_c1_${kind.id}_plants") { -> codec } }
+        TauCetiPlantsFeature.CODECS.forEach { (kind, codec) -> features.register("tauceti_f_${kind.id}_plants") { -> codec } }
+        features.register("barnarda_c_mountain_snow") { -> MountainSnowFeature().codec() }
         features.register(modBus)
     }
 }

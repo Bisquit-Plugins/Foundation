@@ -2,8 +2,6 @@ package host.bisquit.foundation.world.travel
 
 import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.rocket.RocketEntity
-import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.Container
@@ -15,10 +13,17 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.ContainerData
 import net.minecraft.world.inventory.Slot
+import net.minecraft.world.entity.ContainerUser
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
+import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.FluidUtil
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil
+import net.neoforged.neoforge.transfer.access.ItemAccess
+import net.neoforged.neoforge.transfer.fluid.FluidResource
+import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper
 
 /**
  * What a rocket hands back where it lands, in order: its cargo, the pads it launched from, the rocket itself; its fuel in
@@ -42,22 +47,18 @@ class CargoHold(private val changed: () -> Unit = {}, private val viewers: (Int)
 
     var items: SimpleContainer = container(3)
         private set
-    val fuel = object : FluidTank(CAPACITY) {
-        override fun onContentsChanged() {
-            refill = true
-            changed()
-        }
-
-        override fun setFluid(stack: FluidStack) {
-            if (FluidStack.matches(fluid, stack)) return
-            super.setFluid(stack)
+    /** One tank of fuel. It holds at most [CAPACITY] once landed, but a falling chest keeps everything its rocket had. */
+    val fuel = object : FluidStacksResourceHandler(1, CAPACITY) {
+        override fun onContentsChanged(index: Int, previousContents: FluidStack) {
             refill = true
             changed()
         }
     }
 
+    val fuelAmount get() = fuel.getAmountAsInt(0)
+
     val fuelData = object : ContainerData {
-        override fun get(index: Int) = fuel.fluidAmount
+        override fun get(index: Int) = fuelAmount
         override fun set(index: Int, value: Int) {}
         override fun getCount() = 1
     }
@@ -66,37 +67,40 @@ class CargoHold(private val changed: () -> Unit = {}, private val viewers: (Int)
         items = container(validSize(cargo.items.size + 1))
         refill = true
         cargo.items.forEachIndexed { slot, stack -> items.setItem(slot, stack.copy()) }
-        fuel.fluid = if (cargo.fuel > 0) FluidStack(SpaceFluids.FUEL.source.get(), cargo.fuel) else FluidStack.EMPTY
+        setFuel(if (cargo.fuel > 0) FluidResource.of(SpaceFluids.FUEL.source.get()) else FluidResource.EMPTY, cargo.fuel)
     }
 
     fun copyFrom(other: CargoHold) {
         items = container(other.items.containerSize)
         refill = true
         other.items.items.forEachIndexed { slot, stack -> items.setItem(slot, stack.copy()) }
-        fuel.fluid = other.fuel.fluid.copyWithAmount(other.fuel.fluidAmount.coerceAtMost(CAPACITY))
+        setFuel(other.fuel.getResource(0), other.fuelAmount.coerceAtMost(CAPACITY))
     }
+
+    private fun setFuel(resource: FluidResource, amount: Int) =
+        if (resource.isEmpty || amount <= 0) fuel.set(0, FluidResource.EMPTY, 0) else fuel.set(0, resource, amount)
 
     /** Fills a fuel canister in the last slot from the tank; called every tick, it retries only after something changed. */
     fun fillCanister() {
         if (!refill) return
         val slot = items.containerSize - 1
         val canister = items.getItem(slot)
-        if (canister.count != 1 || fuel.isEmpty) return
-        val result = FluidUtil.tryFillContainer(canister, fuel, Int.MAX_VALUE, null, true)
-        if (result.isSuccess) items.setItem(slot, result.result) else refill = false
+        if (canister.count != 1 || fuelAmount <= 0) return
+        val tank = ItemAccess.forHandlerIndex(VanillaContainerWrapper.of(items), slot).getCapability(Capabilities.Fluid.ITEM)
+        if (ResourceHandlerUtil.move(fuel, tank, { true }, Int.MAX_VALUE, null) == 0) refill = false
     }
 
-    fun save(tag: CompoundTag, registries: HolderLookup.Provider) {
-        tag.putInt("Size", items.containerSize)
-        ContainerHelper.saveAllItems(tag, items.items, registries)
-        tag.put("Fuel", fuel.writeToNBT(registries, CompoundTag()))
+    fun save(output: ValueOutput) {
+        output.putInt("Size", items.containerSize)
+        ContainerHelper.saveAllItems(output, items.items)
+        fuel.serialize(output.child("Fuel"))
     }
 
-    fun load(tag: CompoundTag, registries: HolderLookup.Provider) {
-        items = container(validSize(tag.getInt("Size")))
+    fun load(input: ValueInput) {
+        items = container(validSize(input.getIntOr("Size", 0)))
         refill = true
-        ContainerHelper.loadAllItems(tag, items.items, registries)
-        fuel.readFromNBT(registries, tag.getCompound("Fuel"))
+        ContainerHelper.loadAllItems(input, items.items)
+        fuel.deserialize(input.childOrEmpty("Fuel"))
     }
 
     private fun container(size: Int) = object : SimpleContainer(size) {
@@ -106,8 +110,8 @@ class CargoHold(private val changed: () -> Unit = {}, private val viewers: (Int)
             changed()
         }
 
-        override fun startOpen(player: Player) = viewers(1)
-        override fun stopOpen(player: Player) = viewers(-1)
+        override fun startOpen(user: ContainerUser) = viewers(1)
+        override fun stopOpen(user: ContainerUser) = viewers(-1)
     }
 
     companion object {

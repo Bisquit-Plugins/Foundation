@@ -1,7 +1,8 @@
 package host.bisquit.foundation.world.zerog.client
 
+import host.bisquit.foundation.mixin.ClientInputFreefallMixin
 import host.bisquit.foundation.world.physics.LIVING_GRAVITY
-import host.bisquit.foundation.world.physics.GravityArmor
+import host.bisquit.foundation.world.physics.gravityArmorOverride
 import host.bisquit.foundation.world.physics.livingGravityMultiplier
 import host.bisquit.foundation.world.zerog.Body
 import host.bisquit.foundation.world.zerog.Controls
@@ -13,6 +14,7 @@ import host.bisquit.foundation.world.zerog.weightless
 import net.minecraft.client.player.LocalPlayer
 import net.minecraft.core.Direction
 import net.minecraft.world.entity.MoverType
+import net.minecraft.world.entity.player.Input
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
@@ -35,7 +37,8 @@ internal object FreefallClient {
         }
         val state = freefall ?: Freefall().also { freefall = it }
         val input = event.input
-        controls = Controls(input.forwardImpulse, input.jumping, input.shiftKeyDown)
+        val keys = input.keyPresses
+        controls = Controls((if (keys.forward) 1f else 0f) - (if (keys.backward) 1f else 0f), keys.jump, keys.shift)
         val level = player.level()
         val floor = floorUnder(player.boundingBox, level::loadedBlock) { pos, found -> found.getShape(level, pos).max(Direction.Axis.Y) }
         val standing = floor != null
@@ -44,13 +47,9 @@ internal object FreefallClient {
             if (player.boundingBox.minY > floor || !level.noCollision(player, player.boundingBox)) player.setPos(player.x, floor, player.z)
         }
         state.before(player.deltaMovement, player.onGround(), standing)
-        if (state.landingTicks > 0) {
-            input.forwardImpulse *= 0.5f
-            input.leftImpulse *= 0.5f
-        }
+        if (state.landingTicks > 0) (input as ClientInputFreefallMixin).`foundation$setMoveVector`(input.moveVector.scale(0.5f))
         if (player.abilities.flying) return
-        input.jumping = false
-        input.shiftKeyDown = controls.sneak && !state.inFreefall
+        input.keyPresses = Input(keys.forward, keys.backward, keys.left, keys.right, false, controls.sneak && !state.inFreefall, keys.sprint)
     }
 
     fun onTick(event: PlayerTickEvent.Post) {
@@ -59,11 +58,7 @@ internal object FreefallClient {
         val environment = player.weightless ?: return
         val free = state.freefall(controls) { reachesSurface(player.boundingBox, player.yRot, player.level()::loadedBlock) }
         val abilities = player.abilities
-        val armorOverride = player.armorSlots.sumOf { stack ->
-            val armor = stack.item as? GravityArmor ?: return@sumOf 0
-            if (environment.gravity < 1f) armor.gravityOverrideIfLow(player) else armor.gravityOverrideIfHigh(player)
-        }
-        val gravity = LIVING_GRAVITY * livingGravityMultiplier(environment, armorOverride = armorOverride)
+        val gravity = LIVING_GRAVITY * livingGravityMultiplier(environment, armorOverride = gravityArmorOverride(player, environment))
         val body = Body(player.onGround(), player.yRot, player.xRot, abilities.instabuild, abilities.flying, gravity)
         val step = state.after(player.deltaMovement, controls, body, free)
         if (step.fly && !abilities.flying) {

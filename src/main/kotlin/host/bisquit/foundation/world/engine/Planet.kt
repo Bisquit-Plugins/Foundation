@@ -6,7 +6,7 @@ import com.mojang.serialization.DataResult
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.resources.RegistryFileCodec
+import net.minecraft.core.registries.codec.RegistryCodecs
 import net.minecraft.util.ExtraCodecs
 import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.level.block.Block
@@ -60,7 +60,7 @@ data class Planet(
         }
 
         /** A planet by id from the registry, or written inline. */
-        val HOLDER_CODEC: Codec<Holder<Planet>> = RegistryFileCodec.create(WorldEngine.PLANETS, CODEC)
+        val HOLDER_CODEC: Codec<Holder<Planet>> = RegistryCodecs.holder(WorldEngine.PLANETS, CODEC)
     }
 }
 

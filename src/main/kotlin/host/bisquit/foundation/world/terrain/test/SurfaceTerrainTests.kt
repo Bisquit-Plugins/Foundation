@@ -14,7 +14,6 @@ import net.minecraft.core.registries.Registries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.RegistryOps
-import net.minecraft.world.level.biome.Climate
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.dimension.LevelStem
 
@@ -30,7 +29,7 @@ object SurfaceTerrainTests {
         val randomState = helper.level.chunkSource.randomState()
         for (seed in listOf(SEED, SEED + 1, SEED)) {
             generator.createState(helper.level.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET), randomState, seed)
-            val expected = generator.terrain(seed).generate(0, 0, withCaves = false)
+            val expected = generator.terrain(helper, seed).generate(0, 0, withCaves = false)
             for (x in 0..1) {
                 val column = generator.getBaseColumn(x, 0, helper.level, randomState)
                 helper.assertTrue((0 until Primer.HEIGHT).all { column.getBlock(it) == expected[x, it, 0] },
@@ -69,7 +68,7 @@ object SurfaceTerrainTests {
         return generator
     }
 
-    private fun SurfaceChunkGenerator.terrain(seed: Long = SEED) = terrainGenerator(seed, Climate.empty())
+    private fun SurfaceChunkGenerator.terrain(helper: GameTestHelper, seed: Long = SEED) = terrainGenerator(seed, helper.level.chunkSource.randomState())
 
     @GameTest
     @JvmStatic
@@ -91,7 +90,8 @@ object SurfaceTerrainTests {
         heights.forEach { (body, range) ->
             val generator = helper.generator(body)
             val terrain = generator.terrain.value()
-            val terrainGenerator = generator.terrain()
+            val terrainGenerator = generator.terrain(helper)
+            val resolver = generator.biomeSource.createUncachedResolver(helper.level.chunkSource.randomState())
             val extras = terrain.layers.map { it.state } + listOfNotNull(terrain.seaFluid, terrain.craters?.floor?.state)
             var columns = 0
             var surfaced = 0
@@ -109,7 +109,7 @@ object SurfaceTerrainTests {
                     val bz = chunkZ * 16 + z
                     val source = generator.biomeSource
                     val biome = if (source is ZoomedBiomeSource) source.biomeAtBlock(SEED, bx, bz)
-                        else source.getNoiseBiome(bx shr 2, 0, bz shr 2, Climate.empty())
+                        else resolver.getNoiseBiome(bx shr 2, 0, bz shr 2)
                     val palette = terrain.palette(biome)
                     val expected = when {
                         y >= terrain.surface.topMinY -> palette.top
@@ -132,7 +132,7 @@ object SurfaceTerrainTests {
     fun generationDependsOnlyOnTheSeed(helper: GameTestHelper) {
         heights.keys.forEach { body ->
             val generator = helper.generator(body)
-            fun blocks(seed: Long) = generator.terrain(seed).generate(3, -2).let { primer ->
+            fun blocks(seed: Long) = generator.terrain(helper, seed).generate(3, -2).let { primer ->
                 List(16 * 16 * Primer.HEIGHT) { primer[it / (16 * Primer.HEIGHT), it % Primer.HEIGHT, it / Primer.HEIGHT % 16] }
             }
             helper.assertTrue(blocks(SEED) == blocks(SEED), "$body: the same seed generated different blocks")
@@ -148,8 +148,9 @@ object SurfaceTerrainTests {
             val generator = helper.generator(body)
             val terrain = generator.terrain.value()
             if (terrain.craters == null) return@forEach
-            val withCraters = generator.terrain()
-            val without = TerrainGenerator(terrain.copy(craters = null), SEED) { x, z -> generator.biomeSource.getNoiseBiome(x, 0, z, Climate.empty()) }
+            val withCraters = generator.terrain(helper)
+            val resolver = generator.biomeSource.createUncachedResolver(helper.level.chunkSource.randomState())
+            val without = TerrainGenerator(terrain.copy(craters = null), SEED) { x, z -> resolver.getNoiseBiome(x, 0, z) }
             var lowered = 0
             var deepest = 0
             for (chunkX in 0..7) for (chunkZ in 0..7) {
@@ -173,7 +174,7 @@ object SurfaceTerrainTests {
         heights.keys.forEach { body ->
             val generator = helper.generator(body)
             if (generator.terrain.value().caves.isEmpty()) return@forEach
-            val terrainGenerator = generator.terrain()
+            val terrainGenerator = generator.terrain(helper)
             var carved = 0
             var lava = 0
             for (chunkX in 0..5) for (chunkZ in 0..5) {

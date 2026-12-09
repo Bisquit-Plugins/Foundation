@@ -7,11 +7,15 @@ import host.bisquit.foundation.world.spawning.Spawning
 import host.bisquit.foundation.world.spawning.meteorInterval
 import host.bisquit.foundation.world.spawning.meteorPath
 import net.minecraft.core.BlockPos
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.util.random.WeightedRandomList
-import net.minecraft.world.entity.EntityType
+import net.minecraft.util.random.Weighted
+import net.minecraft.util.random.WeightedList
+import net.minecraft.util.valueproviders.ConstantInt
+import net.minecraft.world.attribute.EnvironmentAttributes
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.MobCategory
 import net.minecraft.world.level.biome.MobSpawnSettings
 import net.minecraft.world.level.block.Blocks
@@ -25,15 +29,15 @@ object SpawningGameTests {
     @GameTest
     @JvmStatic
     fun jungleOcelotsCompeteWithHostileSpawns(helper: GameTestHelper) {
-        val entry = MobSpawnSettings.SpawnerData(EntityType.OCELOT, 2, 1, 1)
+        val entry = Weighted(MobSpawnSettings.SpawnerData(EntityTypes.OCELOT, ConstantInt.of(1)), 2)
         val creatures = LevelEvent.PotentialSpawns(helper.level,
-            MobCategory.CREATURE, helper.absolutePos(BlockPos(4, 2, 4)), WeightedRandomList.create(entry))
+            MobCategory.CREATURE, helper.absolutePos(BlockPos(4, 2, 4)), WeightedList.of(entry))
         Spawning.jungleSpawns(creatures)
         helper.assertTrue(creatures.spawnerDataList.isEmpty(), "Jungle ocelots must not participate in passive spawn selection")
         val monsters = LevelEvent.PotentialSpawns(helper.level,
-            MobCategory.MONSTER, helper.absolutePos(BlockPos(4, 2, 4)), WeightedRandomList.create())
+            MobCategory.MONSTER, helper.absolutePos(BlockPos(4, 2, 4)), WeightedList.of())
         Spawning.jungleSpawns(monsters)
-        helper.assertTrue(monsters.spawnerDataList.single().type == EntityType.OCELOT, "Jungle ocelots must participate in hostile spawn selection")
+        helper.assertTrue(monsters.spawnerDataList.single().value().type == EntityTypes.OCELOT, "Jungle ocelots must participate in hostile spawn selection")
         helper.succeed()
     }
 
@@ -41,25 +45,24 @@ object SpawningGameTests {
     @JvmStatic
     fun modifiersReferenceRegisteredBiomesAndEntities(helper: GameTestHelper) {
         val registries = helper.level.registryAccess()
-        val biomes = registries.registryOrThrow(Registries.BIOME)
-        val entities = registries.registryOrThrow(Registries.ENTITY_TYPE)
-        val modifiers = registries.registryOrThrow(NeoForgeRegistries.Keys.BIOME_MODIFIERS)
+        val biomes = registries.lookupOrThrow(Registries.BIOME)
+        val entities = registries.lookupOrThrow(Registries.ENTITY_TYPE)
+        val modifiers = registries.lookupOrThrow(NeoForgeRegistries.Keys.BIOME_MODIFIERS)
         val found = mutableSetOf<String>()
         for ((key, modifier) in modifiers.entrySet()) {
             if (key.identifier().namespace != Foundation.ID || modifier !is BiomeModifiers.AddSpawnsBiomeModifier) continue
             helper.assertTrue(modifier.biomes().size() > 0, "Modifier $key must name biomes")
-            helper.assertTrue(modifier.spawners().isNotEmpty(), "Modifier $key must name entities")
+            helper.assertTrue(!modifier.spawners().isEmpty, "Modifier $key must name entities")
             for (biome in modifier.biomes()) {
                 val biomeKey = biomes.getResourceKey(biome.value()).orElseThrow()
                 helper.assertTrue(biomes.containsKey(biomeKey), "Missing biome $biomeKey")
                 found.add(biomeKey.identifier().path)
-                for (spawn in modifier.spawners()) {
-                    helper.assertTrue(entities.getResourceKey(spawn.type).isPresent, "Missing entity in $key")
-                    val applied = biome.value().mobSettings.getMobs(spawn.type.category).unwrap()
-                    helper.assertTrue(applied.any {
-                        it.type == spawn.type && it.minCount == spawn.minCount && it.maxCount == spawn.maxCount &&
-                            it.weight.asInt() == spawn.weight.asInt()
-                    }, "Modifier $key must apply its spawn list to $biomeKey")
+                for (spawn in modifier.spawners().unwrap()) {
+                    val type = spawn.value().type
+                    helper.assertTrue(entities.getResourceKey(type).isPresent, "Missing entity in $key")
+                    val applied = biome.value().modifiedEnvironmentAttributes
+                        .applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY).getMobsToSpawn(type.category).unwrap()
+                    helper.assertTrue(applied.any { it == spawn }, "Modifier $key must apply its spawn list to $biomeKey")
                 }
             }
         }
@@ -74,7 +77,7 @@ object SpawningGameTests {
     @JvmStatic
     fun meteorRatesFollowBodyFrequency(helper: GameTestHelper) {
         helper.assertTrue(meteorInterval(0f) == 0, "Frequency zero disables meteors")
-        val moon = helper.level.registryAccess().registryOrThrow(CelestialBodies.REGISTRY).get(Foundation.id("moon"))
+        val moon = helper.level.registryAccess().lookupOrThrow(CelestialBodies.REGISTRY).getValue(Foundation.id("moon"))
         val frequency = requireNotNull(moon?.environment).meteorFrequency
         helper.assertTrue(frequency == 5f, "Moon frequency must retain its old value")
         helper.assertTrue(meteorInterval(frequency) == 3750, "Small Moon meteors roll once in 3750 ticks")
@@ -93,7 +96,7 @@ object SpawningGameTests {
         helper.succeedWhen {
             helper.assertTrue(meteor.isRemoved, "Meteor must collide with the floor")
             helper.assertTrue(helper.getBlockState(BlockPos(8, 3, 8)).block ==
-                helper.level.registryAccess().registryOrThrow(Registries.BLOCK).get(Foundation.id("fallen_meteor")),
+                BuiltInRegistries.BLOCK.getValue(Foundation.id("fallen_meteor")),
                 "Meteor must leave a fallen meteor above the impact")
         }
     }
@@ -110,7 +113,7 @@ object SpawningGameTests {
         helper.succeedWhen {
             helper.assertTrue(meteor.isRemoved, "Meteor must collide with the floor")
             helper.assertTrue(helper.getBlockState(BlockPos(8, 3, 8)).block ==
-                helper.level.registryAccess().registryOrThrow(Registries.BLOCK).get(Foundation.id("fallen_meteor")),
+                BuiltInRegistries.BLOCK.getValue(Foundation.id("fallen_meteor")),
                 "A meteor crossing a floor in one tick must land on it")
         }
     }

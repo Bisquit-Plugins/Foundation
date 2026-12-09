@@ -1,11 +1,11 @@
 package host.bisquit.foundation.world.structure.dungeon
 
+import host.bisquit.foundation.dungeon.DungeonChestBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.NbtOps
 import net.minecraft.resources.ResourceKey
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.ChunkPos
@@ -22,7 +22,6 @@ import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.minecraft.world.level.levelgen.structure.StructurePiece
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext
-import host.bisquit.foundation.dungeon.DungeonChestBlockEntity
 
 abstract class DungeonPiece(val configuration: DungeonConfiguration, val room: DungeonRoom) :
     StructurePiece(DungeonStructures.type(room.kind), 0, pieceBounds(configuration, room)) {
@@ -34,7 +33,7 @@ abstract class DungeonPiece(val configuration: DungeonConfiguration, val room: D
     protected val air get() = Blocks.AIR.defaultBlockState()
 
     override fun addAdditionalSaveData(context: StructurePieceSerializationContext, tag: CompoundTag) {
-        tag.put("Configuration", DungeonConfiguration.CODEC.encodeStart(NbtOps.INSTANCE, configuration).orThrow)
+        tag.store("Configuration", DungeonConfiguration.CODEC, configuration)
         room.save(tag)
     }
 
@@ -51,7 +50,7 @@ abstract class DungeonPiece(val configuration: DungeonConfiguration, val room: D
         level.setBlock(pos, state, 2)
         if (!state.fluidState.isEmpty) level.scheduleTick(pos, state.fluidState.type, 0)
         if (state.`is`(Blocks.IRON_BARS) || state.hasProperty(BlockStateProperties.HORIZONTAL_FACING) && state.block !is ChestBlock) {
-            level.getChunk(pos).markPosForPostprocessing(pos)
+            level.getChunk(pos).markPosForPostProcessing(pos)
         }
     }
 
@@ -107,7 +106,7 @@ abstract class DungeonPiece(val configuration: DungeonConfiguration, val room: D
     }
 
     companion object {
-        fun configuration(tag: CompoundTag): DungeonConfiguration = DungeonConfiguration.CODEC.parse(NbtOps.INSTANCE, tag.getCompound("Configuration")).orThrow
+        fun configuration(tag: CompoundTag): DungeonConfiguration = tag.read("Configuration", DungeonConfiguration.CODEC).orElseThrow()
 
         private fun pieceBounds(configuration: DungeonConfiguration, room: DungeonRoom): BoundingBox {
             if (room.kind != DungeonPieceKind.ENTRANCE || room.crater || configuration.layout.entrance == EntranceStyle.CRATER) {

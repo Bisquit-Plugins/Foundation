@@ -8,7 +8,6 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.world.flag.FeatureFlags
 import net.minecraft.world.inventory.MenuType
 import net.minecraft.world.level.block.entity.BlockEntityType
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType
 import net.minecraft.world.level.levelgen.structure.StructureType
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType
 import net.neoforged.bus.api.IEventBus
@@ -19,19 +18,16 @@ import net.neoforged.neoforge.registries.DeferredRegister
 object Settlements : Feature {
     private val structures = DeferredRegister.create(Registries.STRUCTURE_TYPE, Foundation.ID)
     private val pieces = DeferredRegister.create(Registries.STRUCTURE_PIECE, Foundation.ID)
-    private val features = DeferredRegister.create(Registries.FEATURE, Foundation.ID)
+    private val features = DeferredRegister.create(Registries.FEATURE_TYPE, Foundation.ID)
     private val blockEntities = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Foundation.ID)
     private val menus = DeferredRegister.create(Registries.MENU, Foundation.ID)
     private val placements = DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, Foundation.ID)
     private val entities = DeferredRegister.create(Registries.ENTITY_TYPE, Foundation.ID)
-    val PROBE_CHANCE = placements.register("crashed_probe_chance") { -> PlacementModifierType { CrashedProbeChance.CODEC } }
+    val PROBE_CHANCE = placements.register("crashed_probe_chance") { -> CrashedProbeChance.CODEC }
     internal val MOON_VILLAGE = structures.register("moon_village") { -> StructureType { MoonVillage.CODEC } }
     internal val ABANDONED_BASE = structures.register("abandoned_base") { -> StructureType { AbandonedBase.CODEC } }
-    val PROBE_FEATURE = features.register("venus_crashed_probe", ::CrashedProbeFeature)
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
-    val PROBE = blockEntities.register("crashed_probe") { ->
-        BlockEntityType.Builder.of(::CrashedProbeBlockEntity, settlementBlock("venus_crashed_probe")).build(null)
-    }
+    val PROBE_FEATURE = features.register("venus_crashed_probe") { -> CrashedProbeFeature.CODEC }
+    val PROBE = blockEntities.register("crashed_probe") { -> BlockEntityType(::CrashedProbeBlockEntity, settlementBlock("venus_crashed_probe")) }
     val PROBE_MENU = menus.register("crashed_probe") { -> MenuType(::CrashedProbeMenu, FeatureFlags.VANILLA_SET) }
     internal val pieceTypes = mapOf<String, (PieceData) -> SettlementPiece>(
         "moon_start" to ::VillageStart, "moon_well" to { VillageWell(it) },

@@ -1,13 +1,18 @@
 package host.bisquit.foundation.world.terrain
 
 import host.bisquit.foundation.Foundation
-import net.minecraft.world.level.block.Blocks
+import com.mojang.serialization.MapCodec
+import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.util.RandomSource
+import net.minecraft.world.level.WorldGenLevel
+import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.levelgen.feature.Feature
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 
-object NickelDepositFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
+object NickelDepositFeature : Feature {
+    val CODEC: MapCodec<NickelDepositFeature> = MapCodec.unit(this)
+
     private val matrix = listOf(
         listOf("0000", "0110", "0110", "0000"),
         listOf("0110", "1221", "1321", "0110"),
@@ -15,13 +20,13 @@ object NickelDepositFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfi
         listOf("0100", "1110", "0100", "0000"),
     )
 
-    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
-        val random = context.random()
+    override fun codec() = CODEC
+
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean {
         if (random.nextInt(100) >= 85) return false
         val rock = BuiltInRegistries.BLOCK.getValue(Foundation.id("asteroid_rock")).defaultBlockState()
         val nickel = BuiltInRegistries.BLOCK.getValue(Foundation.id("nickel_ore")).defaultBlockState()
         val copper = Blocks.COPPER_ORE.defaultBlockState()
-        val level = context.level()
         for (y in matrix.indices) for (x in 0..3) for (z in 0..3) {
             val cell = when (random.nextInt(4)) {
                 0 -> matrix[y][x][z]
@@ -30,8 +35,8 @@ object NickelDepositFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfi
                 else -> matrix[y][3 - z][x]
             }
             val mixed = if (random.nextBoolean()) copper else nickel
-            val pos = context.origin().offset(x + 6, y, z + 6)
-            if (!level.getBlockState(pos).isSolidRender(level, pos)) continue
+            val pos = origin.offset(x + 6, y, z + 6)
+            if (!level.getBlockState(pos).isSolidRender) continue
             val block = when (cell) {
                 '1' -> rock
                 '2' -> nickel

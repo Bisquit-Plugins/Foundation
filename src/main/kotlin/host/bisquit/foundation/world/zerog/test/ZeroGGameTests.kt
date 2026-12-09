@@ -20,7 +20,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
@@ -148,14 +148,14 @@ object ZeroGGameTests {
     @GameTest
     @JvmStatic
     fun thingsFloatAwayFromSurfaces(helper: GameTestHelper) {
-        val floating = helper.spawn(EntityType.ITEM, Vec3(8.0, 8.0, 8.0))
+        val floating = helper.spawn(EntityTypes.ITEM, Vec3(8.0, 8.0, 8.0))
         floating.deltaMovement = Vec3(0.1 * 0.98, 0.0, 0.0)
         floating.setOnGround(false)
         drift(floating, orbit)
         close(helper, floating.deltaMovement, Vec3(0.1, 0.0, 0.0), "An item away from everything must keep its velocity")
 
         helper.setBlock(BlockPos(3, 5, 3), Blocks.STONE)
-        val resting = helper.spawn(EntityType.ITEM, Vec3(3.5, 6.05, 3.5))
+        val resting = helper.spawn(EntityTypes.ITEM, Vec3(3.5, 6.05, 3.5))
         resting.deltaMovement = Vec3(0.0, -0.005, 0.0)
         resting.setOnGround(false)
         drift(resting, orbit)

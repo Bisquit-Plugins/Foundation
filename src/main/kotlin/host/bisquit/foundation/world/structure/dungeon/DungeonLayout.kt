@@ -5,6 +5,7 @@ import net.minecraft.core.Direction
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.levelgen.structure.BoundingBox
+import kotlin.jvm.optionals.getOrNull
 import kotlin.math.max
 import kotlin.math.pow
 
@@ -44,11 +45,11 @@ data class DungeonRoom(
 
     companion object {
         fun load(tag: CompoundTag) = DungeonRoom(
-            DungeonPieceKind.valueOf(tag.getString("Kind")), tag.getInt("X"), tag.getInt("Y"), tag.getInt("Z"),
-            tag.getInt("SizeX"), tag.getInt("SizeY"), tag.getInt("SizeZ"), Direction.from2DDataValue(tag.getInt("Direction")),
-            tag.getBoolean("Crater"), if (tag.contains("Exit")) Direction.from2DDataValue(tag.getInt("Exit")) else null,
-            if (tag.contains("Chest")) BlockPos.of(tag.getLong("Chest")) else null,
-            tag.getInt("SurfaceTop"),
+            DungeonPieceKind.valueOf(tag.getStringOr("Kind", "")), tag.getIntOr("X", 0), tag.getIntOr("Y", 0), tag.getIntOr("Z", 0),
+            tag.getIntOr("SizeX", 0), tag.getIntOr("SizeY", 0), tag.getIntOr("SizeZ", 0), Direction.from2DDataValue(tag.getIntOr("Direction", 0)),
+            tag.getBooleanOr("Crater", false), tag.getInt("Exit").map(Direction::from2DDataValue).getOrNull(),
+            tag.getLong("Chest").map(BlockPos::of).getOrNull(),
+            tag.getIntOr("SurfaceTop", 150),
         )
     }
 }

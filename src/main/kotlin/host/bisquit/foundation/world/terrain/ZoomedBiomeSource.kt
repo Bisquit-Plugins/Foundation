@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.Holder
 import net.minecraft.world.level.biome.Biome
+import net.minecraft.world.level.biome.BiomeResolver
 import net.minecraft.world.level.biome.BiomeSource
 import net.minecraft.world.level.biome.Climate
 import net.neoforged.neoforge.server.ServerLifecycleHooks
@@ -13,7 +14,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks
  * The multi-biome bodies' layout: a random biome per cell, then [zooms] fuzzy zooms that each halve the
  * cell size, at quart (4 block) resolution. Four zooms make patches about 64 blocks across, five about 128.
  *
- * Biome sources get no seed in 1.21, so this one reads the running server's world seed, the seed every dimension uses.
+ * Biome sources get no seed, so this one reads the running server's world seed, the seed every dimension uses.
  */
 class ZoomedBiomeSource(val biomes: List<Holder<Biome>>, val zooms: Int) : BiomeSource() {
     @Volatile
@@ -23,10 +24,8 @@ class ZoomedBiomeSource(val biomes: List<Holder<Biome>>, val zooms: Int) : Biome
 
     override fun collectPossibleBiomes() = biomes.stream()
 
-    override fun getNoiseBiome(x: Int, y: Int, z: Int, sampler: Climate.Sampler): Holder<Biome> {
-        val seed = ServerLifecycleHooks.getCurrentServer()?.worldData?.worldGenOptions()?.seed() ?: 0L
-        val layers = layers(seed)
-        return biomes[layers.at(x, z)]
+    override fun createResolver(sampler: Climate.Sampler) = BiomeResolver { x, _, z ->
+        biomes[layers(ServerLifecycleHooks.getCurrentServer()?.worldGenSettings?.options()?.seed() ?: 0L).at(x, z)]
     }
 
     /** The biome at a quart position for an explicit world seed. */

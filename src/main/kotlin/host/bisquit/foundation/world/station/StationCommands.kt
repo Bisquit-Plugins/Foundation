@@ -34,7 +34,7 @@ internal object StationCommands {
             ),
         )
         event.dispatcher.register(
-            Commands.literal("ssnewowner").requires { it.hasPermission(2) }.then(
+            Commands.literal("ssnewowner").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(
                 Commands.argument("station", IntegerArgumentType.integer(1))
                     .then(Commands.argument("player", GameProfileArgument.gameProfile()).executes(::changeOwner)),
             ),

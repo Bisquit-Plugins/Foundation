@@ -4,7 +4,9 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.world.asteroids.AsteroidFields
 import host.bisquit.foundation.world.engine.WorldEngine
+import host.bisquit.foundation.world.terrain.OreVeinFeature
 import host.bisquit.foundation.world.terrain.SurfaceWorlds
+import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import host.bisquit.foundation.core.test.GameTest
@@ -13,7 +15,6 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.Identifier
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.Blocks
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration
 
 object WorldgenParityTests {
     @GameTest
@@ -21,9 +22,9 @@ object WorldgenParityTests {
     fun overworldCopperUsesOnlyVanillaGeneration(helper: GameTestHelper) {
         val access = helper.level.registryAccess()
         val oldId = Foundation.id("overworld_copper")
-        helper.assertTrue(!access.registryOrThrow(Registries.CONFIGURED_FEATURE).containsKey(oldId), "Extra copper configuration must be removed")
-        helper.assertTrue(!access.registryOrThrow(Registries.PLACED_FEATURE).containsKey(oldId), "Extra copper placement must be removed")
-        val plains = access.registryOrThrow(Registries.BIOME).get(Identifier.withDefaultNamespace("plains"))
+        helper.assertTrue(!access.lookupOrThrow(Registries.FEATURE).containsKey(oldId), "Extra copper configuration must be removed")
+        helper.assertTrue(!access.lookupOrThrow(Registries.PLACED_FEATURE).containsKey(oldId), "Extra copper placement must be removed")
+        val plains = access.lookupOrThrow(Registries.BIOME).getValue(Identifier.withDefaultNamespace("plains"))
         val features = plains?.generationSettings?.features()?.flatMap { it.toList() }?.map { it.registeredName }.orEmpty()
         helper.assertTrue("minecraft:ore_copper" in features, "Vanilla copper generation must remain")
         helper.succeed()
@@ -56,13 +57,13 @@ object WorldgenParityTests {
     @JvmStatic
     fun everyBiomeRetainsItsProviderOres(helper: GameTestHelper) {
         val access = helper.level.registryAccess()
-        val terrain = access.registryOrThrow(SurfaceWorlds.TERRAIN)
-        val planets = access.registryOrThrow(WorldEngine.PLANETS)
-        val biomes = access.registryOrThrow(Registries.BIOME)
+        val terrain = access.lookupOrThrow(SurfaceWorlds.TERRAIN)
+        val planets = access.lookupOrThrow(WorldEngine.PLANETS)
+        val biomes = access.lookupOrThrow(Registries.BIOME)
         for ((body, minerals) in ores) {
             val id = Foundation.id(body)
-            val holders = terrain.get(id)?.biomes?.map { biomes.getHolderOrThrow(it.biome) }
-                ?: planets.getOrThrow(ResourceKey.create(WorldEngine.PLANETS, id)).biomes.map { it.biome }
+            val holders = terrain.getValue(id)?.biomes?.map { biomes.getOrThrow(it.biome) }
+                ?: planets.getValueOrThrow(ResourceKey.create(WorldEngine.PLANETS, id)).biomes.map { it.biome }
             val expected = minerals.split(' ').filter(String::isNotEmpty).map { "${body}_${it}_ore" }.toSet()
             holders.forEach { holder ->
                 val actual = holder.value().generationSettings.features().flatMap { it.toList() }
@@ -76,20 +77,20 @@ object WorldgenParityTests {
     @GameTest
     @JvmStatic
     fun clumpsKeepTheirSizeAndReplacementBlock(helper: GameTestHelper) {
-        val features = helper.level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
+        val features = helper.level.registryAccess().lookupOrThrow(Registries.FEATURE)
         for ((id, size, stone) in listOf(
             Triple("moon_copper_ore", 4, "moon_rock"), Triple("mercury_iron_ore", 5, "mercury_stone"),
             Triple("mars_desh_ore", 6, "mars_stone"), Triple("titan_coal_ore", 16, "titan_stone"),
         )) {
-            val feature = features.getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, Foundation.id(id)))
-            val config = feature.config()
-            helper.assertTrue(BuiltInRegistries.FEATURE.getKey(feature.feature()) == Foundation.id("clump_ore"), "$id uses the wrong volume")
-            helper.assertTrue(config is OreConfiguration && config.size == size, "$id lost vein size $size")
-            if (config is OreConfiguration) {
-                val target = config.targetStates.single().target
+            val feature = features.getValueOrThrow(ResourceKey.create(Registries.FEATURE, Foundation.id(id)))
+            helper.assertTrue(BuiltInRegistries.FEATURE_TYPE.getKey(feature.codec()) == Foundation.id("clump_ore"), "$id uses the wrong volume")
+            helper.assertTrue(feature is OreVeinFeature && feature.size == size, "$id lost vein size $size")
+            if (feature is OreVeinFeature) {
+                val target = feature.targets.single().target()
                 val random = RandomSource.create(1)
-                helper.assertTrue(target.test(BuiltInRegistries.BLOCK.getValue(Foundation.id(stone)).defaultBlockState(), random), "$id rejects $stone")
-                helper.assertTrue(!target.test(Blocks.BEDROCK.defaultBlockState(), random), "$id replaces bedrock")
+                val stoneState = BuiltInRegistries.BLOCK.getValue(Foundation.id(stone)).defaultBlockState()
+                helper.assertTrue(target.test(stoneState, BlockPos.ZERO, random), "$id rejects $stone")
+                helper.assertTrue(!target.test(Blocks.BEDROCK.defaultBlockState(), BlockPos.ZERO, random), "$id replaces bedrock")
             }
         }
         helper.succeed()
@@ -98,9 +99,9 @@ object WorldgenParityTests {
     @GameTest
     @JvmStatic
     fun asteroidCoresContainOnlyLegacyMaterials(helper: GameTestHelper) {
-        val fields = helper.level.registryAccess().registryOrThrow(AsteroidFields.FIELDS)
-        val asteroids = fields.getOrThrow(ResourceKey.create(AsteroidFields.FIELDS, Foundation.id("asteroids")))
-        val kuiper = fields.getOrThrow(ResourceKey.create(AsteroidFields.FIELDS, Foundation.id("kuiper_belt")))
+        val fields = helper.level.registryAccess().lookupOrThrow(AsteroidFields.FIELDS)
+        val asteroids = fields.getValueOrThrow(ResourceKey.create(AsteroidFields.FIELDS, Foundation.id("asteroids")))
+        val kuiper = fields.getValueOrThrow(ResourceKey.create(AsteroidFields.FIELDS, Foundation.id("kuiper_belt")))
         helper.assertTrue(asteroids.cores.size == 9 && asteroids.cores.sumOf { it.weight } == 40, "Asteroid core table changed")
         helper.assertTrue(asteroids.cores.none { it.block.isAir }, "Solid asteroids must not select an air core")
         helper.assertTrue(kuiper.cores.size == 7 && kuiper.cores.sumOf { it.weight } == 31, "Kuiper core table changed")

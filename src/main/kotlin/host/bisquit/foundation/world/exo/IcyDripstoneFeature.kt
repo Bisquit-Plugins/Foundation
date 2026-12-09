@@ -4,15 +4,13 @@ import host.bisquit.foundation.content.gs.exo.IcicleBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.WorldGenLevel
-import net.minecraft.world.level.levelgen.feature.Feature
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
+import net.minecraft.world.level.chunk.ChunkGenerator
 import kotlin.math.abs
 
 /** Independent ceiling and floor scans with a five-piece dripstone taper. */
-internal class IcyDripstoneFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC) {
-    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean =
-        generate(context.level(), context.random(), context.origin())
+internal class IcyDripstoneFeature : FixedFeature() {
+    override fun place(level: WorldGenLevel, chunkGenerator: ChunkGenerator, random: RandomSource, origin: BlockPos): Boolean =
+        generate(level, random, origin)
 
     fun generate(level: WorldGenLevel, random: RandomSource, chunkPos: BlockPos): Boolean {
         val x = chunkPos.x + random.nextInt(16) + 8
@@ -42,7 +40,7 @@ internal class IcyDripstoneFeature : Feature<NoneFeatureConfiguration>(NoneFeatu
     private fun spike(level: WorldGenLevel, random: RandomSource, pos: BlockPos, up: Boolean): Boolean {
         var gap = 0
         fun offset(length: Int) = if (up) pos.above(length) else pos.below(length)
-        while (offset(gap + 1).y in level.minBuildHeight until level.maxBuildHeight && level.isEmptyBlock(offset(gap + 1))) gap++
+        while (offset(gap + 1).y in level.minY..level.maxY && level.isEmptyBlock(offset(gap + 1))) gap++
         val length = minOf(15, abs(gap - random.nextInt(gap + 1)))
         if (length < 3) return false
         level.setBlock(pos, exoState("barnarda_c1_icy_subsurface"), 2)

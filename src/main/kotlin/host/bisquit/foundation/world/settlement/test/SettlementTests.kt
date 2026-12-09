@@ -1,7 +1,7 @@
 package host.bisquit.foundation.world.settlement.test
 
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.core.test.CoreGameTests
+import host.bisquit.foundation.core.test.GameTest
 import host.bisquit.foundation.gadget.GadgetFeature
 import host.bisquit.foundation.logistics.CargoMachine
 import host.bisquit.foundation.utility.MagneticCraftingBlockEntity
@@ -9,7 +9,6 @@ import host.bisquit.foundation.world.settlement.*
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.util.RandomSource
 import net.minecraft.world.SimpleContainer
@@ -18,11 +17,8 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.entity.BrewingStandBlockEntity
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext
-import java.util.Optional
 
 object SettlementTests {
     @GameTest
@@ -218,9 +214,8 @@ object SettlementTests {
         val groundY = 90
         for (x in 0..15) for (z in 0..15) for (y in groundY - 9..groundY) helper.setBlock(x, y, z, settlementBlock("venus_soft_rock"))
         val seed = (0L..1000L).map { it * 341873128712L }.first { 5 + RandomSource.create(it).nextInt(4) <= 6 }
-        val feature = CrashedProbeFeature()
-        val result = feature.place(FeaturePlaceContext(Optional.empty(), helper.level, helper.level.chunkSource.generator,
-            RandomSource.create(seed), helper.absolutePos(BlockPos(16, groundY + 1, 16)), NoneFeatureConfiguration.INSTANCE))
+        val result = CrashedProbeFeature.place(helper.level, helper.level.chunkSource.generator, RandomSource.create(seed),
+            helper.absolutePos(BlockPos(16, groundY + 1, 16)))
         helper.assertTrue(result, "Probe feature refused flat ground")
         val radius = 5 + RandomSource.create(seed).nextInt(4)
         val pos = helper.absolutePos(BlockPos(8, groundY + 1 - radius, 8))
@@ -254,7 +249,7 @@ object SettlementTests {
 
     private fun placement(helper: GameTestHelper, piece: SettlementPiece): Placement {
         val min = helper.absolutePos(BlockPos.ZERO)
-        return Placement(helper.level, RandomSource.create(1234), BoundingBox(min.x, helper.level.minBuildHeight, min.z, min.x + 15,
-            helper.level.maxBuildHeight - 1, min.z + 15), piece)
+        return Placement(helper.level, RandomSource.create(1234), BoundingBox(min.x, helper.level.minY, min.z, min.x + 15,
+            helper.level.maxY, min.z + 15), piece)
     }
 }

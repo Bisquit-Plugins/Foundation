@@ -1,5 +1,6 @@
 package host.bisquit.foundation.world.engine
 
+import host.bisquit.foundation.world.terrain.LegacyMath
 import net.minecraft.util.Mth
 import net.minecraft.world.level.levelgen.RandomSupport
 import java.util.Random
@@ -44,7 +45,7 @@ class EngineNoise(seed: Long) {
 
     private fun dot(cellX: Long, cellZ: Long, dx: Double, dz: Double): Double {
         val angle = (hash(cellX, cellZ) * PI).toFloat()
-        return Mth.cos(angle) * dx + Mth.sin(angle) * dz
+        return LegacyMath.cos(angle) * dx + LegacyMath.sin(angle) * dz
     }
 
     private fun hash(x: Long, z: Long): Double {
