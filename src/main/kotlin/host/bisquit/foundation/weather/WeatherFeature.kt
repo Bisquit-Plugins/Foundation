@@ -9,11 +9,12 @@ import host.bisquit.foundation.world.spawning.Spawning
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntitySpawnReason
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.level.GameRules
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.gamerules.GameRules
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
@@ -33,7 +34,7 @@ object WeatherFeature : Feature {
     override val gameTests = listOf(WeatherGameTests::class.java)
 
     override fun register(modBus: IEventBus) {
-        ModLoadingContext.get().activeContainer.registerConfig(ModConfig.Type.SERVER, WeatherConfig.SPEC, "foundation-weather-server.toml")
+        ModLoadingContext.get().activeContainer.registerConfig(ModConfig.Type.SYNCED, WeatherConfig.SPEC, "foundation-weather-server.toml")
         modBus.addListener(WeatherPayload::register)
         NeoForge.EVENT_BUS.addListener(WeatherCommands::register)
         NeoForge.EVENT_BUS.addListener(::beforeLevelTick)
@@ -58,7 +59,7 @@ object WeatherFeature : Feature {
         val profile = weatherProfile(level) ?: return
         if (profile.vanilla) return
         val data = WeatherState.of(level)
-        val cycle = level.gameRules.getBoolean(GameRules.RULE_WEATHER_CYCLE)
+        val cycle = level.gameRules.get(GameRules.ADVANCE_WEATHER)
         val before = seen(profile, data.snapshot)
         if (level.players().isNotEmpty()) {
             val descriptions = profile.weather.filter { !profile.extraWeather || WeatherConfig.extraWeather.get() }
@@ -71,7 +72,7 @@ object WeatherFeature : Feature {
         driveWeather(level, storms)
         if (cycle != lastCycle[level] || before != seen(profile, data.snapshot)) sync(level)
         if (level.players().isEmpty()) return
-        val meteorsActive = storms[WeatherKind.METEORIC_RAIN]?.active == true && level.gameRules.getBoolean(GameRules.RULE_WEATHER_CYCLE)
+        val meteorsActive = storms[WeatherKind.METEORIC_RAIN]?.active == true && level.gameRules.get(GameRules.ADVANCE_WEATHER)
         val lightning = profile.lightning
         if (!meteorsActive && lightning == null) return
         for (player in level.players()) {
@@ -91,7 +92,7 @@ object WeatherFeature : Feature {
             repeat(strikes) {
                 val pos = BlockPos.containing(player.x + level.random.nextInt(81) - 40, player.y, player.z + level.random.nextInt(81) - 40)
                 if (level.hasChunkAt(pos)) {
-                    EntityType.LIGHTNING_BOLT.create(level)?.let { bolt ->
+                    EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT)?.let { bolt ->
                         val top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos)
                         bolt.setPos(top.x.toDouble(), top.y.toDouble(), top.z.toDouble())
                         level.addFreshEntity(bolt)
@@ -121,7 +122,7 @@ object WeatherFeature : Feature {
 
     private fun sendInitial(player: ServerPlayer?) {
         if (player == null) return
-        val level = player.serverLevel()
+        val level = player.level()
         val profile = weatherProfile(level) ?: return
         if (profile.vanilla) return
         profile.weather.forEach { WeatherState.of(level).initialise(it, level.random) }
@@ -141,7 +142,7 @@ object WeatherFeature : Feature {
     }
 
     private fun payload(level: ServerLevel, profile: BodyWeather): WeatherPayload {
-        val cycle = level.gameRules.getBoolean(GameRules.RULE_WEATHER_CYCLE).also { lastCycle[level] = it }
+        val cycle = level.gameRules.get(GameRules.ADVANCE_WEATHER).also { lastCycle[level] = it }
         return WeatherPayload(level.dimension().identifier(), effectiveStorms(profile, WeatherState.of(level).snapshot), cycle)
     }
 }

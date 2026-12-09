@@ -1,24 +1,38 @@
 package host.bisquit.foundation.player.client.render
 
-import net.minecraft.client.renderer.entity.player.PlayerRenderer
+import host.bisquit.foundation.Foundation
+import net.minecraft.client.entity.ClientAvatarEntity
+import net.minecraft.client.player.AbstractClientPlayer
+import net.minecraft.client.renderer.entity.player.AvatarRenderer
+import net.minecraft.client.renderer.entity.state.AvatarRenderState
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener
+import net.minecraft.world.entity.Avatar
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent
+import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent
 
 internal object GearRenderers {
     fun register(modBus: IEventBus) {
         modBus.addListener(GearModels::register)
         modBus.addListener(::addLayers)
-        modBus.addListener { event: RegisterClientReloadListenersEvent ->
-            event.registerReloadListener(ResourceManagerReloadListener { GearObjModels.clear() })
+        modBus.addListener { event: RegisterRenderStateModifiersEvent ->
+            event.registerAvatarEntityModifier(object : AvatarRenderStateModifier() {
+                override fun <T> accept(avatar: T, renderState: AvatarRenderState) where T : Avatar, T : ClientAvatarEntity {
+                    if (avatar is AbstractClientPlayer) renderState.setRenderData(GearState.KEY, GearState.of(avatar))
+                }
+            })
+        }
+        modBus.addListener { event: AddClientReloadListenersEvent ->
+            event.addListener(Foundation.id("gear_obj_models"), ResourceManagerReloadListener { GearObjModels.clear() })
         }
     }
 
     private fun addLayers(event: EntityRenderersEvent.AddLayers) {
+        val models = event.entityModels
         for (skin in event.skins) {
-            val renderer = event.getSkin<PlayerRenderer>(skin) ?: continue
-            val models = event.entityModels
+            val renderer = event.getPlayerRenderer<AvatarRenderer<AbstractClientPlayer>>(skin) ?: continue
             renderer.addLayer(LayerOxygenTanks(renderer, models))
             renderer.addLayer(LayerGalaxyOxygenTank(renderer, models))
             renderer.addLayer(LayerOxygenGear(renderer, models))

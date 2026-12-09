@@ -7,12 +7,12 @@ import host.bisquit.foundation.space.CelestialBodies
 import host.bisquit.foundation.space.Environment
 import host.bisquit.foundation.space.celestialBody
 import net.minecraft.ChatFormatting
+import net.minecraft.core.component.DataComponents
 import net.minecraft.network.chat.Component
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.item.ArmorItem
 import net.minecraft.world.item.ItemStack
 
 internal object PressureRules {
@@ -23,9 +23,9 @@ internal object PressureRules {
         if (cancelled || !AdminConfig.pressureEnabled.get() || environment == null || player.tickCount % INTERVAL != 0 || exempt(player) ||
             protectedFromPressure(player)) return
         val pressure = environment.atmosphere.pressure
-        if (pressure > 10) player.addEffect(MobEffectInstance(MobEffects.CONFUSION, 200))
+        if (pressure > 10) player.addEffect(MobEffectInstance(MobEffects.NAUSEA, 200))
         if (pressure > 35) player.addEffect(MobEffectInstance(MobEffects.BLINDNESS, 200))
-        if (pressure > 25) player.addEffect(MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 280, 4))
+        if (pressure > 25) player.addEffect(MobEffectInstance(MobEffects.SLOWNESS, 280, 4))
         if (pressure > 45) player.hurt(HazardDamage.PRESSURE, 2.5f * AdminConfig.pressureDamageMultiplier.get().toFloat())
     }
 }
@@ -53,7 +53,7 @@ internal object RadiationRules {
         if (player.tickCount % INTERVAL != 0) return state
         val level = player.level()
         val next = when {
-            radiation < MAX && level.isDay && level.canSeeSky(player.blockPosition()) -> radiation + 1
+            radiation < MAX && level.isBrightOutside && level.canSeeSky(player.blockPosition()) -> radiation + 1
             radiation > WARNING -> radiation - 1
             else -> radiation
         }
@@ -79,7 +79,7 @@ internal object CorrosionRules {
         if (player.tickCount % INTERVAL != 0) return
         EquipmentSlot.entries.filter { it.type == EquipmentSlot.Type.HUMANOID_ARMOR }.forEach { slot ->
             val armor = player.getItemBySlot(slot)
-            if (armor.item is ArmorItem && !armor.`is`(Protection.CORROSION_RESISTANT)) armor.hurtAndBreak(1, player, slot)
+            if (armor.get(DataComponents.EQUIPPABLE)?.slot() == slot && !armor.`is`(Protection.CORROSION_RESISTANT)) armor.hurtAndBreak(1, player, slot)
         }
     }
 

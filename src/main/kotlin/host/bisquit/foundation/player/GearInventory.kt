@@ -1,13 +1,12 @@
 package host.bisquit.foundation.player
 
-import net.minecraft.core.HolderLookup
 import net.minecraft.core.component.DataComponents
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.ListTag
-import net.minecraft.nbt.Tag
+import net.minecraft.world.ItemStackWithSlot
 import net.minecraft.world.SimpleContainer
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.neoforged.bus.api.Event
 import net.neoforged.neoforge.attachment.IAttachmentHolder
 import net.neoforged.neoforge.attachment.IAttachmentSerializer
@@ -53,35 +52,23 @@ class GearInventory internal constructor(private val owner: Player? = null) : Si
     /** The stack as other players see it: oxygen use and recharging change only its damage. */
     private fun worn(stack: ItemStack) = stack.copy().apply { remove(DataComponents.DAMAGE) }.let { it.item to it.componentsPatch }
 
-    private fun load(tag: CompoundTag, provider: HolderLookup.Provider) {
+    private fun load(input: ValueInput) {
         loading = true
-        val items = tag.getList("Items", Tag.TAG_COMPOUND.toInt())
-        for (i in 0 until items.size) {
-            val entry = items.getCompound(i)
-            val index = entry.getByte("Slot").toInt()
-            if (index in GearSlot.entries.indices) {
-                super.setItem(index, ItemStack.parseOptional(provider, entry.getCompound("Stack")))
-            }
+        for (item in input.listOrEmpty("Items", ItemStackWithSlot.CODEC)) {
+            if (item.isValidInContainer(containerSize)) super.setItem(item.slot(), item.stack())
         }
         previous = GearSlot.entries.map { this[it].copy() }
         loading = false
     }
 
-    internal object Serializer : IAttachmentSerializer<CompoundTag, GearInventory> {
-        override fun write(attachment: GearInventory, provider: HolderLookup.Provider) = CompoundTag().apply {
-            put("Items", ListTag().apply {
-                GearSlot.entries.forEach { slot ->
-                    val stack = attachment[slot]
-                    if (!stack.isEmpty) add(CompoundTag().apply {
-                        putByte("Slot", slot.ordinal.toByte())
-                        put("Stack", stack.saveOptional(provider))
-                    })
-                }
-            })
+    internal object Serializer : IAttachmentSerializer<GearInventory> {
+        override fun write(attachment: GearInventory, output: ValueOutput): Boolean {
+            val items = output.list("Items", ItemStackWithSlot.CODEC)
+            GearSlot.entries.filter { !attachment[it].isEmpty }.forEach { items.add(ItemStackWithSlot(it.ordinal, attachment[it])) }
+            return true
         }
 
-        override fun read(holder: IAttachmentHolder, tag: CompoundTag, provider: HolderLookup.Provider) =
-            GearInventory(holder as? Player).apply { load(tag, provider) }
+        override fun read(holder: IAttachmentHolder, input: ValueInput) = GearInventory(holder as? Player).apply { load(input) }
     }
 }
 

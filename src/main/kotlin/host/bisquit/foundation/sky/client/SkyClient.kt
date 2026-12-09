@@ -1,43 +1,94 @@
 package host.bisquit.foundation.sky.client
 
-import com.mojang.blaze3d.shaders.FogShape
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.fluid.client.FluidClient
+import host.bisquit.foundation.sky.Clouds
 import host.bisquit.foundation.sky.FogDensity
 import host.bisquit.foundation.sky.SkyData
+import host.bisquit.foundation.sky.SkyProfile
+import host.bisquit.foundation.sky.Weather
+import net.minecraft.client.Camera
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.GameRenderer
+import net.minecraft.util.context.ContextKey
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.LightLayer
 import net.minecraft.world.level.material.FogType
 import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
-import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent
+import net.neoforged.neoforge.client.CustomSkyboxRenderer
+import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent
+import net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent
 import net.neoforged.neoforge.client.event.ViewportEvent
 import net.neoforged.neoforge.common.NeoForge
 import kotlin.math.PI
 import kotlin.math.cos
 
+/** A skybox drawn from a [SkyState] of its [profile]; [SkyClient] extracts a [SkyFrame] for it every frame. */
+interface ProfileSkybox : CustomSkyboxRenderer {
+    val profile: SkyProfile
+}
+
+/** A sky's state for this frame; [skyVisible] is false where fog, fluid or blindness hides the sky. */
+class SkyFrame(val state: SkyState, val skyVisible: Boolean) {
+    companion object {
+        val KEY = ContextKey<SkyFrame>(Foundation.id("sky"))
+    }
+}
+
+/**
+ * The skies, clouds and weather of the bodies, each registered under the body's id for its dimension type's
+ * `neoforge:custom_skybox`, `custom_clouds` and `custom_weather_effects` attributes, and the Overworld's sky.
+ */
 object SkyClient {
+    /**
+     * The Overworld sky of the old combined game: AsmodeusCore replaced it at every height with its SkyProviderOverworld,
+     * which also took the place of Galacticraft's sky for a rocket climb. Clouds, weather and fog stay vanilla.
+     */
+    private val overworld = SpaceSkyRenderer(SkyData.overworld)
+
     fun register(modBus: IEventBus) {
         modBus.addListener(StarField::onConfigReload)
-        modBus.addListener { event: RegisterDimensionSpecialEffectsEvent ->
-            SkyData.profiles.forEach { (id, profile) -> event.register(Foundation.id(id), SpaceEffects(profile)) }
-        }
+        modBus.addListener(SkyPipelines::register)
+        modBus.addListener(::registerRenderers)
+        NeoForge.EVENT_BUS.addListener(::extract)
         NeoForge.EVENT_BUS.addListener(::fogColor)
         NeoForge.EVENT_BUS.addListener(::fogDistance)
-        NeoForge.EVENT_BUS.addListener { _: ClientPlayerNetworkEvent.LoggingOut -> SkyGeometry.release() }
-        OverworldSky.register(modBus)
+    }
+
+    private fun registerRenderers(event: RegisterCustomEnvironmentEffectRendererEvent) {
+        for ((name, profile) in SkyData.profiles) {
+            val id = Foundation.id(name)
+            event.registerSkyboxRenderer(id, SpaceSkyRenderer(profile))
+            if (profile.clouds == Clouds.BASE || profile.clouds == Clouds.LAYERED) event.registerCloudRenderer(id, SpaceCloudRenderer(profile))
+            if (profile.weather != Weather.VANILLA) event.registerWeatherEffectRenderer(id, SpaceWeatherRenderer(profile.weather))
+        }
+    }
+
+    /** Reads this frame's sky from the level for whichever of our skies is drawn here. */
+    private fun extract(event: ExtractLevelRenderStateEvent) {
+        val renderState = event.renderState
+        val level = event.level
+        if (renderState.customSkyboxRenderer == null && level.dimension() == Level.OVERWORLD) renderState.customSkyboxRenderer = overworld
+        val sky = renderState.customSkyboxRenderer as? ProfileSkybox ?: return
+        val camera = event.camera
+        val state = SkyState(level, sky.profile, renderState.worldPartialTicks, camera.position())
+        renderState.setRenderData(SkyFrame.KEY, SkyFrame(state, skyVisible(camera)))
+        (renderState.customWeatherEffectRenderer as? SpaceWeatherRenderer)?.extract(level, state, renderState)
+    }
+
+    private fun skyVisible(camera: Camera): Boolean {
+        val entity = camera.entity()
+        return !Minecraft.getInstance().gui.hud.bossOverlay.shouldCreateWorldFog() && camera.fluidInCamera == FogType.NONE &&
+            !FluidClient.submerged(camera) && !(entity is LivingEntity && (entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS)))
     }
 
     private fun state(event: ViewportEvent): SkyState? {
         val level = Minecraft.getInstance().level ?: return null
-        val effects = level.dimensionType().effectsLocation()
-        if (effects.namespace != Foundation.ID) return null
-        val profile = SkyData.profiles[effects.path] ?: return null
-        return SkyState(level, profile, event.partialTick.toFloat(), event.camera.position)
+        val profile = SkyData.profile(level) ?: return null
+        return SkyState(level, profile, event.partialTick, event.camera.position())
     }
 
     /** Mars dust storms and Barnarda C1's frozen storms grey the fog toward 40% of its color as they strengthen. */
@@ -52,12 +103,12 @@ object SkyClient {
         }
         if (state.profile.density != FogDensity.NONE) {
             val daylight = (cos(state.angle * PI * 2).toFloat() * 2f + .5f).coerceIn(0f, 1f)
-            val thunder = 1f - state.level.getThunderLevel(state.partialTick) * .5f
+            val thunder = 1f - state.thunder * .5f
             color = color.multiply(
                 ((daylight * .94f + .06f) * (1f - state.rain * .5f) * thunder).toDouble(),
                 ((daylight * .94f + .06f) * (1f - state.rain * .5f) * thunder).toDouble(),
                 ((daylight * .91f + .09f) * (1f - state.rain * .4f) * thunder).toDouble())
-            val entity = event.camera.entity
+            val entity = event.camera.entity()
             if (entity is LivingEntity) {
                 val blindness = entity.getEffect(MobEffects.BLINDNESS)
                 if (blindness != null) {
@@ -65,7 +116,7 @@ object SkyClient {
                     color = color.scale((scale * scale).toDouble())
                 }
                 if (entity.hasEffect(MobEffects.NIGHT_VISION)) {
-                    val brightness = GameRenderer.getNightVisionScale(entity, state.partialTick)
+                    val brightness = GameRenderer.nightVisionScale(entity, state.partialTick)
                     val maximum = maxOf(color.x, color.y, color.z)
                     if (maximum > 0.0) color = color.scale(1.0 - brightness + brightness / maximum)
                 }
@@ -78,23 +129,30 @@ object SkyClient {
     }
 
     /**
-     * Approximates the old exponential fog with Minecraft's smoothstep fog: running it from half the e-folding
-     * distance before the camera to 2.5 times past it keeps the two curves within about 13% of each other. Like the
-     * old fog it replaces vanilla's at every density, for sky and terrain alike, even where vanilla's short fade at the
+     * Approximates the old exponential fog with Minecraft's linear fog: running it from half the e-folding distance
+     * before the camera to 2.5 times past it keeps the two curves within about 13% of each other. Like the old fog it
+     * replaces vanilla's at every density, for sky, clouds and terrain alike, even where vanilla's short fade at the
      * render distance would come first.
      */
     private fun fogDistance(event: ViewportEvent.RenderFog) {
-        if (event.type != FogType.NONE || FluidClient.submerged(event.camera)) return
+        if (event.type != FogType.ATMOSPHERIC || FluidClient.submerged(event.camera)) return
         val state = state(event) ?: return
         if (state.profile.density == FogDensity.NONE) return
         var density = 1f - state.density()
         if (density <= 0f) return
-        val light = state.level.getBrightness(LightLayer.SKY, event.camera.blockPosition.above())
+        val level = Minecraft.getInstance().level ?: return
+        val light = level.getBrightness(LightLayer.SKY, event.camera.blockPosition().above())
         if (light < 12) density = if (light == 0) .001f else density / ((12 - light) * 2)
         if (state.camera.y > 0.0) density /= (state.camera.y / 30.0).toFloat()
-        event.nearPlaneDistance = -.5f / density
-        event.farPlaneDistance = 2.5f / density
-        event.fogShape = FogShape.SPHERE
-        event.isCanceled = true
+        val near = -.5f / density
+        val far = 2.5f / density
+        event.nearPlaneDistance = near
+        event.farPlaneDistance = far
+        with(event.fogData) {
+            renderDistanceStart = near
+            renderDistanceEnd = far
+            skyEnd = far
+            cloudEnd = far
+        }
     }
 }

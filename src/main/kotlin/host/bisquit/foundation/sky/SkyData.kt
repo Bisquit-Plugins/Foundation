@@ -2,6 +2,8 @@ package host.bisquit.foundation.sky
 
 import host.bisquit.foundation.Foundation
 import net.minecraft.resources.Identifier
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.MoonPhase
 
 data class SkyColor(val red: Float, val green: Float, val blue: Float)
 data class ColorCurve(
@@ -16,7 +18,7 @@ data class ColorCurve(
 data class Stars(val amplitude: Float = .5f, val base: Float = .3f, val count: Int = 1000, val layers: Int = 5)
 data class Sun(
     val size: Float,
-    val texture: Identifier = Identifier.withDefaultNamespace("textures/environment/sun.png"),
+    val texture: Identifier = Identifier.withDefaultNamespace("textures/environment/celestial/sun.png"),
     val aura: SkyColor? = rgb(150, 150, 150),
     val expandAura: Float = 0f,
     val smooth: Boolean = true,
@@ -86,8 +88,6 @@ data class SkyProfile(
     val clouds: Clouds = Clouds.NONE,
     val cloudHeight: Float = Float.NaN,
     val cloudLayers: CloudLayers = CloudLayers(),
-    val sunrise: Boolean = false,
-    val skyColored: Boolean = false,
     val weather: Weather = Weather.NONE,
     val density: FogDensity = FogDensity.NONE,
     val special: SpecialDrawing = SpecialDrawing.NONE,
@@ -129,12 +129,12 @@ object SkyData {
                 body("phobos", 3.5f, listOf(scale(.8f), dayZ(), z(80f), x(40f)), light = ImageLight.STORM, blend = Blend.ADDITIVE),
                 body("deimos", 1.5f, listOf(scale(.8f), dayZ(), z(80f), x(40f), scale(.8f), x(-80f), z(140f)), light = ImageLight.STORM,
                     blend = Blend.ADDITIVE)),
-            sunrise = true, density = FogDensity.MARS, weather = Weather.DUST,
+            density = FogDensity.MARS, weather = Weather.DUST,
             atmosphere = Atmosphere(801f, rgb(160, 120, 120), ImageLight.SUN, -.2f)),
         "venus" to profile("Venus", Sun(30f / .745f, texture("gui/planets/atmosphericsun.png"), rgb(255, 194, 180), smooth = false),
             sky = ColorCurve(rgb(255, 207, 81), night = rgb(118, 89, 21)),
             fog = ColorCurve(rgb(203, 147, 0), night = rgb(131, 108, 46)), stars = Stars(.75f, 0f, 35000, 1),
-            backgrounds = false, planetBelow = false, skyColored = true, clouds = Clouds.LAYERED, cloudHeight = 128f,
+            backgrounds = false, planetBelow = false, clouds = Clouds.LAYERED, cloudHeight = 128f,
             cloudLayers = CloudLayers(listOf(1f, 4f, 8f), rgb(81, 61, 0), 3f), weather = Weather.VENUS, special = SpecialDrawing.VENUS,
             skyClass = "micdoodle8.mods.galacticraft.planets.venus.client.SkyProviderVenus"),
         "mercury" to profile("Mercury", Sun(20.5f, blankSun, expandAura = 32f, darken = 1.25f),
@@ -190,7 +190,7 @@ object SkyData {
                 body("saturn", 20f, listOf(scale(.6f), x(240f), z(330f), dayY(-1f)), light = ImageLight.TITAN, blend = Blend.NORMAL),
                 SkyImage(texture("gui/celestialbodies/sol/saturn_rings.png"), 50f,
                     listOf(scale(.6f), x(240f), z(330f), dayY(-1f)), body = "saturn", light = ImageLight.TITAN, blend = Blend.NORMAL)),
-            clouds = Clouds.VANILLA, cloudHeight = 180f, skyColored = true, weather = Weather.TITAN, density = FogDensity.TITAN),
+            clouds = Clouds.VANILLA, cloudHeight = 180f, weather = Weather.TITAN, density = FogDensity.TITAN),
         "miranda" to profile("Miranda", Sun(3.5f, blankSun, darken = 1.25f, daylight = 1.2f, multiplier = .35f, minimum = 0f, weatherDimming = false),
             images = listOf(
             body("uranus", 40f, listOf(x(100f)), atmosphere = Atmosphere(34f, rgb(120, 160, 180, .9f))),
@@ -201,17 +201,17 @@ object SkyData {
                 atmosphere = Atmosphere(8.5f, rgb(120, 160, 180, .9f)))), special = SpecialDrawing.TRITON),
         "asteroids" to profile("Asteroids", Sun(4.5f, whiteSun), stars = Stars(0f, 1f), planetBelow = false,
             images = listOf(body("ceres", 4.5f, listOf(scale(.6f), rotate(-170f, 50f, 1f, 0f), rotate(90f, 190f, 50f, 0f), y(80f)))),
-            skyClass = "asmodeuscore.core.astronomy.sky.galacticraft.SkyProviderAsteroids", skyColored = true, fixedAngle = .25f, sideSun = true),
+            skyClass = "asmodeuscore.core.astronomy.sky.galacticraft.SkyProviderAsteroids", fixedAngle = .25f, sideSun = true),
         "kuiper_belt" to profile("KuiperBelt", Sun(.4f, blankSun, expandAura = -4f, darken = 1.25f, daylight = 1.2f, multiplier = 1f, minimum = 0f,
             weatherDimming = false),
-            planetBelow = false, skyColored = true, fixedAngle = .22f),
+            planetBelow = false, fixedAngle = .22f),
         "proxima_b" to profile("Proxima_B", Sun(8.5f, texture("gui/celestialbodies/proxima/proxima.png"), rgb(255, 121, 0), 25f,
             smooth = false, daylight = 1.2f, minimum = 0f, weatherDimming = false, hiddenInRain = true),
             sky = ColorCurve(rgb(226, 145, 90), .5f), fog = ColorCurve(rgb(226, 145, 90), .7f), stars = Stars(.1f, .1f),
             images = listOf(
                 body("centauri_a", 1.2f, listOf(dayZ(), y(-90f), x(182f), z(60f)), light = ImageLight.SUN, clearWeatherOnly = true),
                 body("centauri_b", 1f, listOf(dayZ(), y(-90f), x(180f), z(69f)), light = ImageLight.SUN, clearWeatherOnly = true)),
-            clouds = Clouds.VANILLA, cloudHeight = 180f, sunrise = true, skyColored = true, weather = Weather.VANILLA,
+            clouds = Clouds.VANILLA, cloudHeight = 180f, weather = Weather.VANILLA,
             density = FogDensity.PROXIMA, special = SpecialDrawing.PROXIMA),
         "barnarda_c" to barnarda(false),
         "barnarda_c1" to barnarda(true),
@@ -219,8 +219,15 @@ object SkyData {
             daylight = 1.2f, minimum = 0f, weatherDimming = false),
             sky = ColorCurve(rgb(101, 146, 205), .8f, rainyColor = rgb(47, 47, 47)), fog = ColorCurve(rgb(140, 167, 207)), stars = Stars(.5f, 0f),
             atmosphere = Atmosphere(801f, rgb(120, 120, 160), ImageLight.SUN, .2f), clouds = Clouds.LAYERED, cloudHeight = 180f,
-            sunrise = true, skyColored = true, weather = Weather.VANILLA, density = FogDensity.TAUCETI_F),
+            weather = Weather.VANILLA, density = FogDensity.TAUCETI_F),
     )
+
+    /** Vanilla's moon in [phase]. */
+    fun moonTexture(phase: MoonPhase): Identifier =
+        Identifier.withDefaultNamespace("textures/environment/celestial/moon/${phase.serializedName}.png")
+
+    /** The sky of [level], a body dimension named like its profile, or null for dimensions with skies of their own. */
+    fun profile(level: Level): SkyProfile? = level.dimension().identifier().takeIf { it.namespace == Foundation.ID }?.let { profiles[it.path] }
 
     /** AsmodeusCore's SkyProviderOverworld, which drew the Overworld sky at every height: vanilla colors, a smaller sun without auras, the moon, the galaxy at night and the Earth below. */
     val overworld = SkyProfile("asmodeuscore.core.astronomy.sky.galacticraft.SkyProviderOverworld", "WorldProviderSurface",
@@ -241,19 +248,19 @@ object SkyData {
                 atmosphere = Atmosphere(if (moon) 15.2f else 5.2f, if (moon) rgb(61, 86, 175, .9f) else rgb(120, 160, 180, .9f)))),
         atmosphere = Atmosphere(801f, if (moon) rgb(161, 146, 175) else rgb(61, 86, 175), ImageLight.STARS, .5f),
         clouds = if (moon) Clouds.NONE else Clouds.BASE, cloudHeight = if (moon) Float.NaN else 180f,
-        sunrise = true, skyColored = true, weather = if (moon) Weather.NONE else Weather.VANILLA,
+        weather = if (moon) Weather.NONE else Weather.VANILLA,
         density = if (moon) FogDensity.BARNARDA_C1 else FogDensity.NONE)
 
     private fun profile(
         name: String, sun: Sun, sky: ColorCurve = ColorCurve(), fog: ColorCurve = ColorCurve(), stars: Stars = Stars(),
         images: List<SkyImage> = emptyList(), backgrounds: Boolean = true, alwaysLitBackgrounds: Boolean = false,
         planetBelow: Boolean = true, atmosphere: Atmosphere? = null, clouds: Clouds = Clouds.NONE, cloudHeight: Float = Float.NaN,
-        cloudLayers: CloudLayers = CloudLayers(), sunrise: Boolean = false, skyColored: Boolean = false, weather: Weather = Weather.NONE, density: FogDensity = FogDensity.NONE,
+        cloudLayers: CloudLayers = CloudLayers(), weather: Weather = Weather.NONE, density: FogDensity = FogDensity.NONE,
         special: SpecialDrawing = SpecialDrawing.NONE, skyClass: String = "SkyProvider$name", fixedAngle: Float? = null, sideSun: Boolean = false,
     ) = SkyProfile(skyClass, "WorldProvider$name" + if (name in setOf("Mars", "Haumea", "Europa", "Enceladus", "Triton", "Proxima_B", "Barnarda_C",
         "Barnarda_C1", "TauCeti_F")) "_WE" else "",
         sun, sky, fog, stars, images, backgrounds, alwaysLitBackgrounds,
-        planetBelow, atmosphere, clouds, cloudHeight, cloudLayers, sunrise, skyColored, weather, density, special, fixedAngle, sideSun = sideSun)
+        planetBelow, atmosphere, clouds, cloudHeight, cloudLayers, weather, density, special, fixedAngle, sideSun = sideSun)
 
     private fun body(id: String, size: Float, transforms: List<SkyTransform>, alpha: Float = 1f, light: ImageLight = ImageLight.CONSTANT,
         tint: Float = 1f, shadow: Float = 0f, atmosphere: Atmosphere? = null, clearWeatherOnly: Boolean = false, blend: Blend = Blend.OPAQUE) =

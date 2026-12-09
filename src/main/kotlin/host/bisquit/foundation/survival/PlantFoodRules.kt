@@ -51,10 +51,10 @@ internal object PlantFoodRules {
 
     fun register() {
         NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Load ->
-            (event.level as? ServerLevel)?.let { chunks.getOrPut(it, ::Chunks).loaded.add(event.chunk.pos.toLong()) }
+            (event.level as? ServerLevel)?.let { chunks.getOrPut(it, ::Chunks).loaded.add(event.chunk.pos.pack()) }
         }
         NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload ->
-            (event.level as? ServerLevel)?.let { chunks[it]?.loaded?.remove(event.chunk.pos.toLong()) }
+            (event.level as? ServerLevel)?.let { chunks[it]?.loaded?.remove(event.chunk.pos.pack()) }
         }
         NeoForge.EVENT_BUS.addListener { event: LevelEvent.Unload -> chunks.remove(event.level) }
         NeoForge.EVENT_BUS.addListener { event: PlayerInteractEvent.RightClickItem ->

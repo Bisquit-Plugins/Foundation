@@ -1,12 +1,6 @@
 package host.bisquit.foundation.survival.client
 
 import host.bisquit.foundation.admin.AdminConfig
-import com.mojang.blaze3d.systems.RenderSystem
-import com.mojang.blaze3d.vertex.BufferBuilder
-import com.mojang.blaze3d.vertex.BufferUploader
-import com.mojang.blaze3d.vertex.DefaultVertexFormat
-import com.mojang.blaze3d.vertex.Tesselator
-import com.mojang.blaze3d.vertex.VertexFormat
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.oxygen.Air
 import host.bisquit.foundation.oxygen.environment
@@ -22,11 +16,12 @@ import host.bisquit.foundation.survival.displayedTemperature
 import host.bisquit.foundation.survival.protectedFromPressure
 import host.bisquit.foundation.survival.thermalModifier
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
-import net.minecraft.client.gui.LayeredDraw
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.render.TextureSetup
 import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.client.player.LocalPlayer
-import net.minecraft.client.renderer.GameRenderer
+import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.state.gui.BlitRenderState
 import net.minecraft.core.Direction
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
@@ -36,8 +31,9 @@ import net.minecraft.world.level.Level
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+import net.neoforged.neoforge.client.gui.GuiLayer
 import net.neoforged.neoforge.common.NeoForge
-import org.joml.Matrix4f
+import org.joml.Matrix3x2f
 import kotlin.math.abs
 import kotlin.math.sin
 
@@ -64,23 +60,23 @@ internal object SurvivalHud {
         }
     }
 
-    private class View(val graphics: GuiGraphics, val player: LocalPlayer, val environment: Environment) {
+    private class View(val graphics: GuiGraphicsExtractor, val player: LocalPlayer, val environment: Environment) {
         val minecraft: Minecraft = Minecraft.getInstance()
         val state: SurvivalState = player.getData(SurvivalFeature.state)
         val width = graphics.guiWidth()
         val height = graphics.guiHeight()
         val vacuum = Atmosphere.Gas.OXYGEN !in environment.atmosphere.gases && !environment.atmosphere.breathable
-        val inGame = minecraft.screen == null
+        val inGame = minecraft.gui.screen() == null
     }
 
     /** A layer that draws only in space outside the Overworld, with the HUD shown and no screen but chat open. */
-    private fun layer(draw: (View) -> Unit) = LayeredDraw.Layer { graphics, _ ->
+    private fun layer(draw: (View) -> Unit) = GuiLayer { graphics, _ ->
         val minecraft = Minecraft.getInstance()
-        val player = minecraft.player ?: return@Layer
-        val environment = player.level().environment ?: return@Layer
-        val screen = minecraft.screen
-        if (player.level().dimension() == Level.OVERWORLD || player.isSpectator || minecraft.options.hideGui) return@Layer
-        if (minecraft.debugOverlay.showDebugScreen() || screen != null && screen !is ChatScreen) return@Layer
+        val player = minecraft.player ?: return@GuiLayer
+        val environment = player.level().environment ?: return@GuiLayer
+        val screen = minecraft.gui.screen()
+        if (player.level().dimension() == Level.OVERWORLD || player.isSpectator || minecraft.gui.hud.isHidden) return@GuiLayer
+        if (minecraft.debugOverlay.showDebugScreen() || screen != null && screen !is ChatScreen) return@GuiLayer
         draw(View(graphics, player, environment))
     }
 
@@ -110,7 +106,7 @@ internal object SurvivalHud {
         if (invalid) {
             val text = Component.translatable("hud.foundation.invalid_thermal")
             val font = minecraft.font
-            graphics.drawString(font, text, left.toInt() - 18 - font.width(text), bottom.toInt() - scaled - font.lineHeight / 2 - 1, WARNING_RED, false)
+            graphics.text(font, text, left.toInt() - 18 - font.width(text), bottom.toInt() - scaled - font.lineHeight / 2 - 1, WARNING_RED, false)
         }
     }
 
@@ -134,11 +130,11 @@ internal object SurvivalHud {
         val warning = Component.translatable("hud.foundation.warning")
         val invalid = Component.translatable("hud.foundation.oxygen_invalid")
         val alpha = (200 * (sin(player.tickCount / 1.5f) * 0.5f + 0.5f)).toInt() + 5
-        graphics.pose().pushPose()
-        graphics.pose().scale(2f, 2f, 1f)
-        graphics.drawString(font, warning, width / 4 - font.width(warning) / 2, height / 8 - 20, RED, false)
-        graphics.drawString(font, invalid, width / 4 - font.width(invalid) / 2, height / 8, (alpha shl 24) or 0xFF0000, false)
-        graphics.pose().popPose()
+        graphics.pose().pushMatrix()
+        graphics.pose().scale(2f, 2f)
+        graphics.text(font, warning, width / 4 - font.width(warning) / 2, height / 8 - 20, RED, false)
+        graphics.text(font, invalid, width / 4 - font.width(invalid) / 2, height / 8, (alpha shl 24) or 0xFF0000, false)
+        graphics.pose().popMatrix()
     }
 
     private fun View.detectors() {
@@ -194,7 +190,7 @@ internal object SurvivalHud {
         if (!player.isInWater || (level.environment?.waterPressure ?: 0f) <= 0f) return 0
         val pos = player.blockPosition().mutable()
         var blocks = 0
-        while (pos.y < level.maxBuildHeight && !level.getBlockState(pos).isAir) {
+        while (pos.y <= level.maxY && !level.getBlockState(pos).isAir) {
             blocks++
             pos.move(Direction.UP)
         }
@@ -213,10 +209,10 @@ internal object SurvivalHud {
         }
         val font = minecraft.font
         if (comfortable) {
-            graphics.drawString(font, "20.0${if (AdminConfig.enableRenderDegreeSymbol.get()) "°" else ""}C", x.toInt() + 10, y.toInt() + 10,
+            graphics.text(font, "20.0${if (AdminConfig.enableRenderDegreeSymbol.get()) "°" else ""}C", x.toInt() + 10, y.toInt() + 10,
                 0xFF00FF00.toInt(), false)
         } else {
-            graphics.drawString(font, ("%.1f${if (AdminConfig.enableRenderDegreeSymbol.get()) "°" else ""}C").format(displayedTemperature(modifier)),
+            graphics.text(font, ("%.1f${if (AdminConfig.enableRenderDegreeSymbol.get()) "°" else ""}C").format(displayedTemperature(modifier)),
                 x.toInt() + 5, y.toInt() + 10, WHITE, false)
         }
     }
@@ -225,27 +221,21 @@ internal object SurvivalHud {
     private fun View.warning(key: String, right: Int, centre: Int, color: Int) {
         val text = Component.translatable(key)
         val font = minecraft.font
-        graphics.drawString(font, text, right - font.width(text), centre - font.lineHeight / 2 - 1, color, false)
+        graphics.text(font, text, right - font.width(text), centre - font.lineHeight / 2 - 1, color, false)
     }
 
-    /** Quads of one 256-unit-square texture, drawn together; (u0, v0)-(u1, v1) maps onto (x0, y0)-(x1, y1), swapped coordinates flip it. */
-    private class Quads(private val buffer: BufferBuilder, private val matrix: Matrix4f) {
+    /** Quads of one 256-unit-square texture; (u0, v0)-(u1, v1) maps onto (x0, y0)-(x1, y1), swapped coordinates flip it. */
+    private class Quads(private val graphics: GuiGraphicsExtractor, private val texture: TextureSetup) {
         fun quad(x0: Float, y0: Float, x1: Float, y1: Float, u0: Float, v0: Float, u1: Float, v1: Float, color: Int = WHITE) {
-            buffer.addVertex(matrix, x0, y0, 0f).setUv(u0 / 256, v0 / 256).setColor(color)
-            buffer.addVertex(matrix, x0, y1, 0f).setUv(u0 / 256, v1 / 256).setColor(color)
-            buffer.addVertex(matrix, x1, y1, 0f).setUv(u1 / 256, v1 / 256).setColor(color)
-            buffer.addVertex(matrix, x1, y0, 0f).setUv(u1 / 256, v0 / 256).setColor(color)
+            val pose = Matrix3x2f(graphics.pose()).translate(x0, y0).scale(x1 - x0, y1 - y0)
+            graphics.submitGuiElementRenderState(BlitRenderState(RenderPipelines.GUI_TEXTURED, texture, pose, 0, 0, 1, 1,
+                u0 / 256, u1 / 256, v0 / 256, v1 / 256, color, graphics.peekScissorStack()))
         }
     }
 
-    /** Draws every quad [draw] adds in one call, in the order added; text drawn afterwards lands on top as before. */
-    private inline fun GuiGraphics.quads(texture: Identifier, draw: Quads.() -> Unit) {
-        RenderSystem.setShaderTexture(0, texture)
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader)
-        RenderSystem.enableBlend()
-        RenderSystem.defaultBlendFunc()
-        val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR)
-        Quads(buffer, pose().last().pose()).draw()
-        buffer.build()?.let(BufferUploader::drawWithShader)
+    /** Draws the quads [draw] adds in the order added; text drawn afterwards lands on top. */
+    private inline fun GuiGraphicsExtractor.quads(texture: Identifier, draw: Quads.() -> Unit) {
+        val loaded = Minecraft.getInstance().textureManager.getTexture(texture)
+        Quads(this, TextureSetup.singleTexture(loaded.textureView, loaded.sampler)).draw()
     }
 }

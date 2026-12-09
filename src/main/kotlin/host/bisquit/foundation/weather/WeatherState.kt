@@ -1,10 +1,12 @@
 package host.bisquit.foundation.weather
 
-import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
+import com.mojang.serialization.Codec
+import com.mojang.serialization.codecs.RecordCodecBuilder
+import host.bisquit.foundation.Foundation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.saveddata.SavedData
+import net.minecraft.world.level.saveddata.SavedDataType
 
 data class StormState(
     val active: Boolean = false,
@@ -14,20 +16,17 @@ data class StormState(
     val targetIntensity: Float = 0f,
     val targetRemaining: Int = 100,
 ) {
-    fun save() = CompoundTag().also {
-        it.putBoolean("active", active)
-        it.putInt("remaining", remaining)
-        it.putInt("until_next", untilNext)
-        it.putFloat("intensity", intensity)
-        it.putFloat("target_intensity", targetIntensity)
-        it.putInt("target_remaining", targetRemaining)
-    }
-
     companion object {
-        fun load(tag: CompoundTag) = StormState(
-            tag.getBoolean("active"), tag.getInt("remaining"), tag.getInt("until_next"),
-            tag.getFloat("intensity"), tag.getFloat("target_intensity"), tag.getInt("target_remaining"),
-        )
+        val CODEC: Codec<StormState> = RecordCodecBuilder.create { i ->
+            i.group(
+                Codec.BOOL.optionalFieldOf("active", false).forGetter(StormState::active),
+                Codec.INT.optionalFieldOf("remaining", 0).forGetter(StormState::remaining),
+                Codec.INT.optionalFieldOf("until_next", 0).forGetter(StormState::untilNext),
+                Codec.FLOAT.optionalFieldOf("intensity", 0f).forGetter(StormState::intensity),
+                Codec.FLOAT.optionalFieldOf("target_intensity", 0f).forGetter(StormState::targetIntensity),
+                Codec.INT.optionalFieldOf("target_remaining", 100).forGetter(StormState::targetRemaining),
+            ).apply(i, ::StormState)
+        }
     }
 }
 
@@ -95,18 +94,11 @@ class WeatherState : SavedData() {
     fun initialise(description: WeatherDescription, random: RandomSource): StormState = storms[description.kind]
         ?: description.initialState(random).also { this[description.kind] = it }
 
-    override fun save(tag: CompoundTag, registries: HolderLookup.Provider): CompoundTag {
-        storms.forEach { (kind, state) -> tag.put(kind.name, state.save()) }
-        return tag
-    }
-
     companion object {
-        val FACTORY = Factory(::WeatherState, { tag, _ -> load(tag) })
+        internal val CODEC: Codec<WeatherState> = Codec.unboundedMap(Codec.STRING.xmap(WeatherKind::valueOf, WeatherKind::name), StormState.CODEC)
+            .xmap({ saved -> WeatherState().apply { storms.putAll(saved) } }, { it.storms })
+        private val TYPE = SavedDataType(Foundation.id("weather"), ::WeatherState, CODEC)
 
-        fun load(tag: CompoundTag) = WeatherState().apply {
-            WeatherKind.entries.filter { tag.contains(it.name) }.forEach { storms[it] = StormState.load(tag.getCompound(it.name)) }
-        }
-
-        fun of(level: ServerLevel): WeatherState = level.dataStorage.computeIfAbsent(FACTORY, "foundation_weather")
+        fun of(level: ServerLevel): WeatherState = level.dataStorage.computeIfAbsent(TYPE)
     }
 }

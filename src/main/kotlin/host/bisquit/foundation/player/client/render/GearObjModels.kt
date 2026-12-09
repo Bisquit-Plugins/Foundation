@@ -2,53 +2,59 @@ package host.bisquit.foundation.player.client.render
 
 import com.mojang.blaze3d.vertex.PoseStack
 import host.bisquit.foundation.Foundation
-import it.unimi.dsi.fastutil.objects.Object2BooleanOpenHashMap
-import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
-import net.minecraft.client.renderer.block.model.BakedQuad
-import net.minecraft.client.renderer.block.model.ItemOverrides
+import net.minecraft.client.Minecraft
+import net.minecraft.client.renderer.SubmitNodeCollector
+import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.OverlayTexture
-import net.minecraft.client.resources.model.BlockModelRotation
-import net.minecraft.util.FastColor
-import net.minecraft.util.RandomSource
-import net.neoforged.neoforge.client.model.geometry.StandaloneGeometryBakingContext
-import net.neoforged.neoforge.client.model.data.ModelData
-import net.neoforged.neoforge.client.model.obj.ObjLoader
-import net.neoforged.neoforge.client.model.obj.ObjModel
-import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite
 
+/**
+ * The gear's OBJ models: triangles with positions, texture coordinates and normals, grouped by object, read once per
+ * resource reload. Their textures are whole images, so they are drawn directly rather than baked into an atlas.
+ */
 internal object GearObjModels {
-    private val parts = mutableMapOf<Pair<String, String>, List<BakedQuad>>()
+    private class Vertex(val x: Float, val y: Float, val z: Float, val u: Float, val v: Float, val nx: Float, val ny: Float, val nz: Float)
 
-    fun clear() = parts.clear()
+    private val models = mutableMapOf<String, Map<String, List<Vertex>>>()
 
-    fun draw(model: String, group: String, pose: PoseStack, buffers: MultiBufferSource, light: Int, color: Int = -1) {
-        val texture = Foundation.id(when (model) {
-            "frequency_module" -> "textures/model/frequency_module.png"
-            else -> "textures/model/armor/$model.png"
-        })
-        val consumer = buffers.getBuffer(RenderType.entityTranslucent(texture))
-        val brightness = floatArrayOf(1f, 1f, 1f, 1f)
-        val lighting = intArrayOf(light, light, light, light)
-        val red = FastColor.ARGB32.red(color) / 255f
-        val green = FastColor.ARGB32.green(color) / 255f
-        val blue = FastColor.ARGB32.blue(color) / 255f
-        val alpha = FastColor.ARGB32.alpha(color) / 255f
-        for (quad in parts.getOrPut(model to group) { bake(model, group) }) {
-            consumer.putBulkData(pose.last(), quad, brightness, red, green, blue, alpha, lighting, OverlayTexture.NO_OVERLAY, true)
+    fun clear() = models.clear()
+
+    fun draw(model: String, group: String, pose: PoseStack, collector: SubmitNodeCollector, light: Int, color: Int = -1) {
+        val triangles = models.getOrPut(model) { load(model) }[group] ?: error("Missing OBJ group $group in $model")
+        val texture = Foundation.id(if (model == "frequency_module") "textures/model/frequency_module.png" else "textures/model/armor/$model.png")
+        collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(texture)) { last, buffer ->
+            for (first in triangles.indices step 3) for (corner in 0..3) {
+                val vertex = triangles[first + minOf(corner, 2)]
+                buffer.addVertex(last, vertex.x, vertex.y, vertex.z).setColor(color).setUv(vertex.u, vertex.v)
+                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(last, vertex.nx, vertex.ny, vertex.nz)
+            }
         }
     }
 
-    /** OBJ geometry has no parent models; its bake method never uses the ModelBaker argument. */
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
-    private fun bake(name: String, group: String): List<BakedQuad> {
-        val location = Foundation.id("models/obj/$name.obj")
-        val model = ObjLoader.INSTANCE.loadModel(ObjModel.ModelSettings(location, false, true, true, false, null))
-        require(group in model.configurableComponentNames) { "Missing OBJ group $group in $location" }
-        val visible = Object2BooleanOpenHashMap<String>()
-        model.configurableComponentNames.forEach { visible.put(it, it == group) }
-        val context = StandaloneGeometryBakingContext.builder().withVisibleComponents(visible).build(location)
-        val baked = model.bake(context, null, { UnitTextureAtlasSprite.INSTANCE }, BlockModelRotation.X0_Y0, ItemOverrides.EMPTY)
-        return baked.getQuads(null, null, RandomSource.create(0), ModelData.EMPTY, null)
+    /** Reads `v`, `vt`, `vn`, `o` and triangle `f v/vt/vn` lines; texture coordinates are flipped vertically as the OBJ loader did. */
+    private fun load(model: String): Map<String, List<Vertex>> {
+        val positions = mutableListOf<FloatArray>()
+        val uvs = mutableListOf<FloatArray>()
+        val normals = mutableListOf<FloatArray>()
+        val objects = mutableMapOf<String, MutableList<Vertex>>()
+        var current = objects.getOrPut("") { mutableListOf() }
+        val resource = Minecraft.getInstance().resourceManager.getResourceOrThrow(Foundation.id("models/obj/$model.obj"))
+        resource.openAsReader().useLines { lines ->
+            for (line in lines) {
+                val parts = line.trim().split(Regex("\\s+"))
+                when (parts[0]) {
+                    "v", "vn" -> (if (parts[0] == "v") positions else normals) += FloatArray(3) { parts[it + 1].toFloat() }
+                    "vt" -> uvs += floatArrayOf(parts[1].toFloat(), 1f - parts[2].toFloat())
+                    "o", "g" -> current = objects.getOrPut(parts.getOrElse(1) { "" }) { mutableListOf() }
+                    "f" -> for (corner in parts.subList(1, 4)) {
+                        val (p, t, n) = corner.split('/').map { it.toInt() - 1 }
+                        val (x, y, z) = positions[p].toList()
+                        val (u, v) = uvs[t].toList()
+                        val (nx, ny, nz) = normals[n].toList()
+                        current += Vertex(x, y, z, u, v, nx, ny, nz)
+                    }
+                }
+            }
+        }
+        return objects
     }
 }

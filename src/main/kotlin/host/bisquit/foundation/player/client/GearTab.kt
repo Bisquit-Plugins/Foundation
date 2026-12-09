@@ -2,12 +2,14 @@ package host.bisquit.foundation.player.client
 
 import host.bisquit.foundation.Foundation
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.AbstractButton
 import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
+import net.minecraft.client.input.InputWithModifiers
+import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
@@ -15,7 +17,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 
 internal class GearTab(private val screen: AbstractContainerScreen<*>, private val gear: Boolean) : AbstractButton(
-    screen.guiLeft + if (gear) 28 else 0, screen.guiTop - 28, 28, 32,
+    screen.leftPos + if (gear) 28 else 0, screen.topPos - 28, 28, 32,
     Component.translatable(if (gear) "tab.foundation.player_gear" else "tab.foundation.inventory"),
 ) {
     private val selected = (screen is GearScreen) == gear
@@ -26,24 +28,24 @@ internal class GearTab(private val screen: AbstractContainerScreen<*>, private v
 
     init {
         active = !selected
-        tooltip = Tooltip.create(message)
+        setTooltip(Tooltip.create(message))
     }
 
-    override fun renderWidget(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        x = screen.guiLeft + if (gear) 28 else 0
-        y = screen.guiTop - 28
-        graphics.blitSprite(sprite, x, y + if (selected) 0 else 3, 28, if (selected) 32 else 25)
-        graphics.renderItem(icon, x + 6, y + 8)
+    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        x = screen.leftPos + if (gear) 28 else 0
+        y = screen.topPos - 28
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y + if (selected) 0 else 3, 28, if (selected) 32 else 25)
+        graphics.item(icon, x + 6, y + 8)
     }
 
-    override fun onPress() {
+    override fun onPress(input: InputWithModifiers) {
         if (gear) {
             GearClient.open()
         } else {
             val minecraft = Minecraft.getInstance()
             val player = minecraft.player ?: return
             player.closeContainer()
-            minecraft.setScreen(InventoryScreen(player))
+            minecraft.gui.setScreen(InventoryScreen(player))
         }
     }
 

@@ -1,6 +1,7 @@
 package host.bisquit.foundation.player.client
 
 import com.mojang.blaze3d.platform.InputConstants
+import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.player.OpenGearPayload
 import host.bisquit.foundation.player.PlayerFeature
 import host.bisquit.foundation.player.client.render.GearRenderers
@@ -13,21 +14,27 @@ import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
 import net.neoforged.neoforge.client.event.ScreenEvent
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.client.settings.KeyConflictContext
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent
-import net.neoforged.neoforge.network.PacketDistributor
-import org.lwjgl.glfw.GLFW
+
+/** The Controls screen's Foundation category, shared by every feature's key mappings and registered with the gear key. */
+object FoundationKeys {
+    val CATEGORY = KeyMapping.Category(Foundation.id("main"))
+}
 
 internal object GearClient {
     private val openKey = KeyMapping(
-        "key.foundation.player_gear", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
-        GLFW.GLFW_KEY_R, "key.categories.foundation",
+        "key.foundation.player_gear", KeyConflictContext.IN_GAME, InputConstants.Type.KEYBOARD, InputConstants.KEY_R, FoundationKeys.CATEGORY,
     )
 
     fun register(modBus: IEventBus) {
         GearRenderers.register(modBus)
-        modBus.addListener { event: RegisterKeyMappingsEvent -> event.register(openKey) }
+        modBus.addListener { event: RegisterKeyMappingsEvent ->
+            event.registerCategory(FoundationKeys.CATEGORY)
+            event.register(openKey)
+        }
         modBus.addListener { event: RegisterMenuScreensEvent -> event.register(PlayerFeature.menu.get(), ::GearScreen) }
         NeoForge.EVENT_BUS.addListener(::onInit)
         NeoForge.EVENT_BUS.addListener(::onTick)
@@ -40,18 +47,16 @@ internal object GearClient {
     private fun onTick(event: ClientTickEvent.Post) {
         val minecraft = Minecraft.getInstance()
         while (openKey.consumeClick()) {
-            if (minecraft.player != null && minecraft.screen == null) open()
+            if (minecraft.player != null && minecraft.gui.screen() == null) open()
         }
     }
 
     private fun onInit(event: ScreenEvent.Init.Post) {
         val screen = event.screen
-        if (screen is InventoryScreen || screen is GearScreen) {
-            val inventory = screen
-            event.addListener(GearTab(inventory, false))
-            event.addListener(GearTab(inventory, true))
-        }
+        if (screen !is InventoryScreen && screen !is GearScreen) return
+        event.addListener(GearTab(screen, false))
+        event.addListener(GearTab(screen, true))
     }
 
-    fun open() = PacketDistributor.sendToServer(OpenGearPayload)
+    fun open() = ClientPacketDistributor.sendToServer(OpenGearPayload)
 }

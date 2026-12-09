@@ -46,7 +46,7 @@ internal object OxygenRules {
 
     /** Cheap checks that rule out [tickMob] for this tick before anything looks at the level. */
     fun mobMayChoke(entity: LivingEntity) = entity !is Player && entity.tickCount % SUFFOCATION_INTERVAL == 0 &&
-        !entity.type.`is`(Protection.BREATHLESS) && (entity as? Breathless)?.canBreatheWithoutOxygen != true
+        !entity.`is`(Protection.BREATHLESS) && (entity as? Breathless)?.canBreatheWithoutOxygen != true
 
     /** Mobs that are neither [Breathless] nor tagged [Protection.BREATHLESS] lose one health every [SUFFOCATION_INTERVAL] ticks outside breathable air. */
     fun tickMob(entity: LivingEntity, environment: Environment?) {

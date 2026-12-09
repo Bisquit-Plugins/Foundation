@@ -47,9 +47,9 @@ object Protection {
 
     fun wearsFullSet(player: Player, tag: TagKey<Item>) = ARMOR.all { player.getItemBySlot(it).`is`(tag) }
 
-    fun lifeSupported(player: Player) = player.vehicle?.type?.`is`(LIFE_SUPPORT) == true
+    fun lifeSupported(player: Player) = player.vehicle?.`is`(LIFE_SUPPORT) == true
 
-    fun thermalStrength(stack: ItemStack): Int = stack.itemHolder.getData(THERMAL_PADDING) ?: 0
+    fun thermalStrength(stack: ItemStack): Int = stack.item.builtInRegistryHolder().getData(THERMAL_PADDING) ?: 0
 
     fun hasOxygen(tank: ItemStack) = !tank.isEmpty && (tank.`is`(INFINITE_OXYGEN) || tank.damageValue < tank.maxDamage)
 
