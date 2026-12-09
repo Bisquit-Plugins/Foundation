@@ -2,14 +2,15 @@ package host.bisquit.foundation.utility
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
+import net.minecraft.world.level.redstone.Orientation
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
 
 /** A cube arc lamp for the top of a post. It lights the ground around and below it; a redstone signal turns it off. */
@@ -20,7 +21,7 @@ class CubeArcLampBlock(properties: Properties) : UtilityBlock(properties, Utilit
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState =
         defaultBlockState().setValue(POWERED, context.level.hasNeighborSignal(context.clickedPos))
 
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, from: BlockPos, moving: Boolean) {
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?, moving: Boolean) {
         if (level.isClientSide) return
         level.setBlock(pos, state.setValue(POWERED, level.hasNeighborSignal(pos)), UPDATE_CLIENTS)
         (level.getBlockEntity(pos) as? CubeArcLampBlockEntity)?.requestLight()
@@ -74,13 +75,13 @@ class CubeArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEnt
     }
 
     override fun broken() { level?.let(lights::clear) }
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        lights.save(tag)
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        lights.save(output)
     }
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        lights.load(tag)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        lights.load(input)
     }
 
     companion object {

@@ -1,14 +1,14 @@
 package host.bisquit.foundation.beam
 
+import com.mojang.serialization.Codec
+import com.mojang.serialization.codecs.RecordCodecBuilder
+import host.bisquit.foundation.Foundation
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.ListTag
-import net.minecraft.nbt.Tag
 import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.saveddata.SavedData
+import net.minecraft.world.level.saveddata.SavedDataType
 
 /** Addresses are unique across dimensions. Looking up an address never requests a chunk. */
 class TelepadAddresses : SavedData() {
@@ -31,32 +31,21 @@ class TelepadAddresses : SavedData() {
         }
     }
 
-    override fun save(tag: CompoundTag, registries: HolderLookup.Provider): CompoundTag {
-        tag.put("Pads", ListTag().also { list ->
-            addresses.forEach { (address, entry) ->
-                list.add(CompoundTag().also {
-                    it.putInt("Address", address)
-                    it.putLong("Pos", entry.pos.asLong())
-                    it.putBoolean("Enabled", entry.enabled)
-                    it.putString("Dimension", entry.dimension.toString())
-                })
-            }
-        })
-        return tag
-    }
-
     companion object {
-        internal val FACTORY = Factory(::TelepadAddresses, { tag, _ ->
-            TelepadAddresses().apply {
-                val list = tag.getList("Pads", Tag.TAG_COMPOUND.toInt())
-                for (index in list.indices) {
-                    val entry = list.getCompound(index)
-                    addresses[entry.getInt("Address")] = Entry(BlockPos.of(entry.getLong("Pos")), entry.getBoolean("Enabled"),
-                        Identifier.tryParse(entry.getString("Dimension")) ?: Level.OVERWORLD.identifier())
-                }
-            }
-        })
+        private val PAD: Codec<Pair<Int, Entry>> = RecordCodecBuilder.create { instance ->
+            instance.group(
+                Codec.INT.fieldOf("Address").forGetter { it.first },
+                BlockPos.CODEC.fieldOf("Pos").forGetter { it.second.pos },
+                Codec.BOOL.fieldOf("Enabled").forGetter { it.second.enabled },
+                Identifier.CODEC.optionalFieldOf("Dimension", Level.OVERWORLD.identifier()).forGetter { it.second.dimension },
+            ).apply(instance) { address, pos, enabled, dimension -> address to Entry(pos, enabled, dimension) }
+        }
 
-        fun of(level: ServerLevel): TelepadAddresses = level.server.overworld().dataStorage.computeIfAbsent(FACTORY, "foundation_telepads")
+        val CODEC: Codec<TelepadAddresses> = PAD.listOf().fieldOf("Pads").codec()
+            .xmap({ pads -> TelepadAddresses().apply { addresses.putAll(pads) } }, { it.addresses.toList() })
+
+        val TYPE = SavedDataType(Foundation.id("telepads"), ::TelepadAddresses, CODEC)
+
+        fun of(level: ServerLevel): TelepadAddresses = level.server.dataStorage.computeIfAbsent(TYPE)
     }
 }

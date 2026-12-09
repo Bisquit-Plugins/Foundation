@@ -7,16 +7,14 @@ import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.player.PlayerGear
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.InteractionResultHolder
-import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
@@ -34,10 +32,13 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.BooleanProperty
+import net.minecraft.world.level.redstone.Orientation
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
-import net.neoforged.neoforge.items.ItemHandlerHelper
+import net.minecraft.util.Prediction
 
 class EmergencyPostBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.EMERGENCY_POST), PartialSealableBlock {
     init { registerDefaultState(stateDefinition.any().setValue(KIT, false).setValue(POWERED, false)) }
@@ -47,7 +48,7 @@ class EmergencyPostBlock(properties: Properties) : UtilityBlock(properties, Util
     override fun setPlacedBy(level: Level, pos: BlockPos, state: BlockState, placer: LivingEntity?, stack: ItemStack) {
         if (state.getValue(POWERED)) (level.getBlockEntity(pos) as? EmergencyPostBlockEntity)?.powered(true)
     }
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, from: BlockPos, moving: Boolean) {
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?, moving: Boolean) {
         val powered = level.hasNeighborSignal(pos)
         if (level.isClientSide || powered == state.getValue(POWERED)) return
         level.setBlock(pos, state.setValue(POWERED, powered), Block.UPDATE_CLIENTS)
@@ -56,17 +57,16 @@ class EmergencyPostBlock(properties: Properties) : UtilityBlock(properties, Util
     override fun isSealed(level: BlockGetter, pos: BlockPos, state: BlockState, face: Direction) = face.axis.isVertical
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? EmergencyPostBlockEntity)?.click(player, hit.direction, InteractionHand.MAIN_HAND)
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
-        hit: BlockHitResult): ItemInteractionResult {
+        hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? EmergencyPostBlockEntity)?.click(player, hit.direction, hand)
-        return ItemInteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     private fun stack(state: BlockState) = if (state.getValue(KIT)) filledStack() else ItemStack(this)
-    @Suppress("OVERRIDE_DEPRECATION")
-    override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState) = stack(state)
+    override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState, includeData: Boolean) = stack(state)
     override fun getDrops(state: BlockState, params: LootParams.Builder) = listOf(stack(state))
 
     companion object {
@@ -135,7 +135,7 @@ class EmergencyPostBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockE
         if (open and bit != 0 && cooldown == 0) {
             if (blockState.getValue(EmergencyPostBlock.KIT)) {
                 level.setBlockAndUpdate(worldPosition, blockState.setValue(EmergencyPostBlock.KIT, false))
-                ItemHandlerHelper.giveItemToPlayer(player, utilityItem("emergency_kit"), 0)
+                player.inventory.placeItemBackInInventory(utilityItem("emergency_kit"), Prediction.SERVER_ONLY)
                 sync()
                 return
             }
@@ -160,33 +160,33 @@ class EmergencyPostBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockE
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putInt("Open", open) }
 
     override fun broken() { level?.let(lights::clear) }
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.putInt("Open", open)
-        lights.save(tag)
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putInt("Open", open)
+        lights.save(output)
     }
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        open = tag.getInt("Open") and 15
-        lights.load(tag)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        open = input.getIntOr("Open", 0) and 15
+        lights.load(input)
     }
 
     companion object { val SIDES = listOf(Direction.NORTH, Direction.WEST, Direction.SOUTH, Direction.EAST) }
 }
 
 class EmergencyKitItem(properties: Properties) : Item(properties) {
-    override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
+    override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResult {
         val held = player.getItemInHand(hand)
         if (player is ServerPlayer) {
             val gear = PlayerGear.inventory(player)
             for (stack in contents()) {
                 val slot = listOf(GearSlot.MASK, GearSlot.GEAR, GearSlot.LEFT_TANK, GearSlot.RIGHT_TANK, GearSlot.PARACHUTE)
                     .firstOrNull { it.accepts(stack) && gear[it].isEmpty }
-                if (slot != null) gear[slot] = stack else ItemHandlerHelper.giveItemToPlayer(player, stack, 0)
+                if (slot != null) gear[slot] = stack else player.inventory.placeItemBackInInventory(stack, Prediction.SERVER_ONLY)
             }
             held.shrink(1)
         }
-        return InteractionResultHolder.sidedSuccess(held, level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     companion object {

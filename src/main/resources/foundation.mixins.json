@@ -16,9 +16,7 @@
     "WorldOpenFlowsMixin",
     "HumanoidModelFreefallMixin",
     "ClientInputFreefallMixin",
-    "CameraCryogenicMixin",
-    "LivingEntityRendererCryogenicMixin",
-    "CapeLayerCryogenicMixin"
+    "CameraCryogenicMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -3,19 +3,22 @@ package host.bisquit.foundation.beam
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.energy.wire.WireBlock
 import host.bisquit.foundation.machine.MachineBlockEntity
+import host.bisquit.foundation.machine.simulate
+import host.bisquit.foundation.machine.transact
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache
 import net.neoforged.neoforge.capabilities.Capabilities
-import net.neoforged.neoforge.energy.IEnergyStorage
+import net.neoforged.neoforge.transfer.energy.EnergyHandler
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
@@ -32,7 +35,7 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         private set
     private var lastFlow = Long.MIN_VALUE
     private var buffered by saved(0)
-    private var attached: BlockCapabilityCache<IEnergyStorage, *>? = null
+    private var attached: BlockCapabilityCache<EnergyHandler, Direction?>? = null
     private var searchDelay = SEARCH_DELAY
     private var nextSearch = 0L
     private var searched = -1
@@ -53,24 +56,29 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         return point.add(-sin(yaw) * 0.15, 0.0, -cos(yaw) * 0.15)
     }
 
-    fun attachedEnergy(): IEnergyStorage? {
+    fun attachedEnergy(): EnergyHandler? {
         val world = level ?: return null
         val pos = worldPosition.relative(attachment)
         if (world !is ServerLevel) return world.takeIf { it.hasChunkAt(pos) }
-            ?.getCapability(Capabilities.EnergyStorage.BLOCK, pos, attachment.opposite)
+            ?.getCapability(Capabilities.Energy.BLOCK, pos, attachment.opposite)
         val cache = attached?.takeIf { it.pos() == pos }
-            ?: BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, world, pos, attachment.opposite).also { attached = it }
+            ?: BlockCapabilityCache.create(Capabilities.Energy.BLOCK, world, pos, attachment.opposite).also { attached = it }
         return cache.capability
     }
 
+    /**
+     * Receives when the attached storage takes power, extracts when it gives power. A storage that can do neither
+     * right now, such as a full machine or an empty generator, keeps its mode.
+     */
     fun updateMode() {
         if (!receiver) return
         val storage = attachedEnergy()
         val next = when {
-            storage?.canReceive() == true -> ReceiverMode.RECEIVE
-            storage?.canExtract() == true -> ReceiverMode.EXTRACT
-            else -> ReceiverMode.UNDEFINED
-        }.ordinal
+            storage == null -> ReceiverMode.UNDEFINED.ordinal
+            simulate { storage.insert(1, it) } > 0 -> ReceiverMode.RECEIVE.ordinal
+            simulate { storage.extract(1, it) } > 0 -> ReceiverMode.EXTRACT.ordinal
+            else -> mode
+        }
         if (mode != next) {
             mode = next
             changed()
@@ -144,7 +152,8 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         val level = level ?: return
         updateMode()
         if (receiver && mode == ReceiverMode.RECEIVE.ordinal && buffered > 0) {
-            buffered -= attachedEnergy()?.receiveEnergy(minOf(buffered, gj(1500 * 5)), false) ?: 0
+            val storage = attachedEnergy()
+            if (storage != null) buffered -= transact { storage.insert(minOf(buffered, gj(1500 * 5)), it) }
         }
         if (target == null && ticks >= nextSearch && searched != topology) {
             cycleTarget()
@@ -155,13 +164,13 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         val source = if (receiver && mode == ReceiverMode.EXTRACT.ordinal) attachedEnergy() else null
         if (source != null) {
             val sourceMachine = level.getBlockEntity(worldPosition.relative(attachment)) as? MachineBlockEntity
-            val offer = source.extractEnergy(sourceMachine?.energy?.maxExtract ?: gj(1500), true)
+            val offer = simulate { source.extract(sourceMachine?.energy?.maxExtract ?: gj(1500), it) }
             val path = if (offer > 0) route() else null
             if (path != null) {
                 val destination = path.last()
                 val wanted = destination.receiveBeam(offer, true)
                 if (wanted > 0) {
-                    val sent = destination.receiveBeam(source.extractEnergy(wanted, false), false)
+                    val sent = destination.receiveBeam(transact { source.extract(wanted, it) }, false)
                     if (sent > 0) {
                         path.forEach { it.flow(level.gameTime) }
                     }
@@ -209,14 +218,14 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        target?.let { tag.putLong("Target", it.asLong()) }
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        target?.let { output.putLong("Target", it.asLong()) }
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        target = if (tag.contains("Target")) BlockPos.of(tag.getLong("Target")) else null
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        target = input.getLong("Target").map(BlockPos::of).orElse(null)
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
@@ -224,9 +233,9 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         putBoolean("active", active)
         putInt("mode", mode)
     }
-    override fun handleUpdateTag(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.handleUpdateTag(tag, registries)
-        target = if (tag.contains("Target")) BlockPos.of(tag.getLong("Target")) else null
+    override fun handleUpdateTag(input: ValueInput) {
+        super.handleUpdateTag(input)
+        target = input.getLong("Target").map(BlockPos::of).orElse(null)
     }
     override fun getUpdatePacket() = updatePacketIfChanged()
 
@@ -247,8 +256,7 @@ class BeamNode(val receiver: Boolean, pos: BlockPos, state: BlockState) :
         fun canAttach(level: Level, pos: BlockPos, side: Direction): Boolean {
             val attached = pos.relative(side)
             if (!level.hasChunkAt(attached) || level.getBlockState(attached).block is WireBlock) return false
-            val energy = level.getCapability(Capabilities.EnergyStorage.BLOCK, attached, side.opposite)
-            return energy != null && (energy.canReceive() || energy.canExtract())
+            return level.getCapability(Capabilities.Energy.BLOCK, attached, side.opposite) != null
         }
     }
 }

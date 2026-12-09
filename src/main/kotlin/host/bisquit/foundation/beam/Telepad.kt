@@ -7,8 +7,10 @@ import host.bisquit.foundation.machine.Face
 import host.bisquit.foundation.machine.MachineBlockEntity
 import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.holdsEnergy
+import com.mojang.serialization.Codec
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.UUIDUtil
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
@@ -17,6 +19,8 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
 import java.util.UUID
 
@@ -71,7 +75,8 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
         sync()
     }
 
-    fun forgetAddress() {
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        super.preRemoveSideEffects(pos, state)
         (level as? ServerLevel)?.let { TelepadAddresses.of(it).remove(address, worldPosition, it.dimension().identifier()) }
     }
 
@@ -144,14 +149,15 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
         level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        owner?.let { tag.putUUID("Owner", it) }
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.storeNullable("Owner", UUIDUtil.CODEC, owner)
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        owner = if (tag.hasUUID("Owner")) tag.getUUID("Owner") else null
+    /** An `Owner` that is not a UUID, as menu packets send for no owner, clears it. */
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        owner = input.read("Owner", UUIDUtil.CODEC).orElse(null)
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
@@ -160,9 +166,9 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
         putInt("teleportTime", teleportTime)
         putBoolean("HasTeleportEnergy", energy.stored >= COST)
     }
-    override fun handleUpdateTag(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.handleUpdateTag(tag, registries)
-        if (tag.contains("HasTeleportEnergy")) hasTeleportEnergy = tag.getBoolean("HasTeleportEnergy")
+    override fun handleUpdateTag(input: ValueInput) {
+        super.handleUpdateTag(input)
+        input.read("HasTeleportEnergy", Codec.BOOL).ifPresent { hasTeleportEnergy = it }
     }
     override fun getUpdatePacket() = updatePacketIfChanged()
 

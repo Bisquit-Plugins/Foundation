@@ -9,7 +9,7 @@ import host.bisquit.foundation.player.PlayerGear
 import host.bisquit.foundation.rocket.RocketEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
+import net.minecraft.core.UUIDUtil
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -21,7 +21,6 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
@@ -33,34 +32,37 @@ import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Rotation
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import java.util.UUID
+import kotlin.jvm.optionals.getOrNull
 
 class TelemetryBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.TELEMETRY) {
     init { registerDefaultState(stateDefinition.any().setValue(FacingBlock.FACING, Direction.NORTH)) }
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) { builder.add(FacingBlock.FACING) }
     override fun getStateForPlacement(context: BlockPlaceContext) = defaultBlockState().setValue(FacingBlock.FACING, context.horizontalDirection.opposite)
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
-        hit: BlockHitResult): ItemInteractionResult {
+        hit: BlockHitResult): InteractionResult {
         if (MachineBlock.isWrench(stack)) {
             if (!level.isClientSide) {
                 level.setBlockAndUpdate(pos, state.setValue(FacingBlock.FACING, Rotation.CLOCKWISE_90.rotate(state.getValue(FacingBlock.FACING))))
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide)
+            return InteractionResult.SUCCESS
         }
-        if (!isModule(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        if (!isModule(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND
         if (!level.isClientSide) {
             val data = stack.get(DataComponents.CUSTOM_DATA)?.copyTag() ?: CompoundTag()
-            val linked = data.hasUUID("TelemetryEntity")
-            if (linked) (level.getBlockEntity(pos) as? TelemetryBlockEntity)?.link(data.getUUID("TelemetryEntity"))
-            player.sendSystemMessage(telemetryMessage(if (linked) "succeed" else "fail"))
+            val linked = data.read("TelemetryEntity", UUIDUtil.CODEC).getOrNull()
+            if (linked != null) (level.getBlockEntity(pos) as? TelemetryBlockEntity)?.link(linked)
+            player.sendSystemMessage(telemetryMessage(if (linked != null) "succeed" else "fail"))
             data.putLong("TelemetryPosition", pos.asLong())
             data.putString("TelemetryDimension", level.dimension().identifier().toString())
             CustomData.set(DataComponents.CUSTOM_DATA, stack, data)
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
@@ -70,7 +72,7 @@ class TelemetryBlock(properties: Properties) : UtilityBlock(properties, UtilityR
             if (data?.contains("TelemetryDimension") != true) player.sendSystemMessage(telemetryMessage(if (
                 wearing.isEmpty) "fail_no_frequency_module" else "fail_wearing_it"))
         }
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 }
 
@@ -104,7 +106,7 @@ class TelemetryBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
     fun sample() {
         val level = level as? ServerLevel ?: return
         val id = linkedId ?: run { data = TelemetryData(unitPresent = true); return }
-        val entity = level.server.allLevels.firstNotNullOfOrNull { it.getEntity(id) }
+        val entity = level.getEntityInAnyDimension(id)
         if (entity == null || !entity.isAlive) { data = TelemetryData(unitPresent = true); return }
         val motion = entity.deltaMovement
         val corrected = if (entity is LivingEntity) motion.add(0.0, 0.078, 0.0) else motion
@@ -134,17 +136,17 @@ class TelemetryBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntit
             rocket?.fuelPercent ?: -1, rocket?.countdown ?: -1, unitPresent = true)
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        linkedId?.let { tag.putUUID("Entity", it) }
-        tag.putInt("Pulse", pulse)
-        tag.put("Data", data.save())
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.storeNullable("Entity", UUIDUtil.CODEC, linkedId)
+        output.putInt("Pulse", pulse)
+        output.store("Data", CompoundTag.CODEC, data.save())
     }
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        linkedId = if (tag.hasUUID("Entity")) tag.getUUID("Entity") else null
-        pulse = if (tag.contains("Pulse")) tag.getInt("Pulse") else 400
-        data = TelemetryData.load(tag.getCompound("Data"))
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        linkedId = input.read("Entity", UUIDUtil.CODEC).getOrNull()
+        pulse = input.getIntOr("Pulse", 400)
+        data = TelemetryData.load(input.read("Data", CompoundTag.CODEC).orElseGet(::CompoundTag))
     }
 }
 
@@ -164,10 +166,11 @@ data class TelemetryData(
         putBoolean("UnitPresent", unitPresent)
     }
     companion object {
-        fun load(tag: CompoundTag) = if (!tag.contains("Name")) TelemetryData() else TelemetryData(tag.getString("Name"), Vec3(tag.getDouble("X"),
-            tag.getDouble("Y"), tag.getDouble("Z")),
-            tag.getDouble("Speed"), tag.getFloat("Health"), tag.getFloat("MaxHealth"), tag.getInt("Hurt"), tag.getInt("Pulse"), tag.getInt("Food"),
-                tag.getInt("OxygenLeft"), tag.getInt("OxygenRight"), tag.getInt("Fuel"), tag.getInt("Countdown"), tag.getBoolean("UnitPresent"))
+        fun load(tag: CompoundTag) = if (!tag.contains("Name")) TelemetryData() else TelemetryData(tag.getStringOr("Name", ""),
+            Vec3(tag.getDoubleOr("X", 0.0), tag.getDoubleOr("Y", 0.0), tag.getDoubleOr("Z", 0.0)), tag.getDoubleOr("Speed", 0.0),
+            tag.getFloatOr("Health", -1f), tag.getFloatOr("MaxHealth", -1f), tag.getIntOr("Hurt", -1), tag.getIntOr("Pulse", -1),
+            tag.getIntOr("Food", -1), tag.getIntOr("OxygenLeft", -1), tag.getIntOr("OxygenRight", -1), tag.getIntOr("Fuel", -1),
+            tag.getIntOr("Countdown", -1), tag.getBooleanOr("UnitPresent", false))
     }
 }
 
@@ -178,9 +181,9 @@ internal object TelemetryLinks {
     fun onEntityClick(event: PlayerInteractEvent.EntityInteract) {
         val stack = event.itemStack
         if (!isModule(stack)) return
-        if (!event.level.isClientSide) CustomData.update(DataComponents.CUSTOM_DATA, stack) { it.putUUID("TelemetryEntity", event.target.uuid) }
+        if (!event.level.isClientSide) CustomData.update(DataComponents.CUSTOM_DATA, stack) { it.store("TelemetryEntity", UUIDUtil.CODEC, event.target.uuid) }
         event.isCanceled = true
-        event.cancellationResult = InteractionResult.sidedSuccess(event.level.isClientSide)
+        event.cancellationResult = InteractionResult.SUCCESS
     }
 
     fun onGearChanged(event: GearSlotChangedEvent) {
@@ -193,9 +196,9 @@ internal object TelemetryLinks {
     private fun linked(stack: ItemStack, player: ServerPlayer): TelemetryBlockEntity? {
         val data = stack.get(DataComponents.CUSTOM_DATA)?.copyTag() ?: return null
         if (!data.contains("TelemetryDimension")) return null
-        val dimension = Identifier.tryParse(data.getString("TelemetryDimension")) ?: return null
-        val level = player.server.getLevel(ResourceKey.create(Registries.DIMENSION, dimension)) ?: return null
-        val pos = BlockPos.of(data.getLong("TelemetryPosition"))
+        val dimension = data.getString("TelemetryDimension").getOrNull()?.let(Identifier::tryParse) ?: return null
+        val level = player.level().server.getLevel(ResourceKey.create(Registries.DIMENSION, dimension)) ?: return null
+        val pos = BlockPos.of(data.getLongOr("TelemetryPosition", 0L))
         return if (level.hasChunkAt(pos)) level.getBlockEntity(pos) as? TelemetryBlockEntity else null
     }
 }

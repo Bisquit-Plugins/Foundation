@@ -9,16 +9,14 @@ import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.holdsEnergy
 import host.bisquit.foundation.race.SpaceRaces
 import host.bisquit.foundation.world.spawning.Meteor
+import com.mojang.serialization.Codec
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
-import net.minecraft.server.level.ServerLevel
+import net.minecraft.core.UUIDUtil
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.ListTag
-import net.minecraft.nbt.StringTag
-import net.minecraft.nbt.Tag
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.resources.Identifier
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
@@ -27,6 +25,8 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
@@ -73,15 +73,16 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
     fun canConfigure(player: Player) = owner == null || owner == player.uuid
 
     fun shouldTarget(entity: Entity): Boolean {
-        val level = level ?: return false
-        if (!entity.isAlive || entity.isSpectator || entity.isInvulnerableTo(level.damageSources().source(BeamDamage.LASER))) return false
+        val level = level as? ServerLevel ?: return false
+        if (!entity.isAlive || entity.isSpectator) return false
+        if (entity is LivingEntity && entity.isInvulnerableTo(level, level.damageSources().source(BeamDamage.LASER))) return false
         val listed = when (entity) {
             is Player -> {
                 if (ignoreTeam && (entity.uuid == owner || owner?.let { SpaceRaces.sameTeam(it, entity.uuid, level) } == true)) return false
-                players.any { it.equals(entity.gameProfile.name, ignoreCase = true) }
+                players.any { it.equals(entity.nameAndId().name(), ignoreCase = true) }
             }
             is TamableAnimal -> {
-                val petOwner = entity.ownerUUID
+                val petOwner = entity.ownerReference?.uuid
                 if (petOwner != null) {
                     if (petOwner == owner || ignoreTeam && owner?.let { SpaceRaces.sameTeam(it, petOwner, level) } == true) return false
                     false
@@ -147,7 +148,7 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         targetId = target?.id ?: -1
         if (chargeLevel == 22) level.playSound(null as Player?, worldPosition.above(), ModSounds.LASER_CHARGE.get(), SoundSource.BLOCKS, 1f, 1f)
         if (powered && chargeLevel >= 60 && target != null && targetId != -1) {
-            if (target is LivingEntity) target.hurt(level.damageSources().source(BeamDamage.LASER), 1.5f)
+            if (target is LivingEntity && level is ServerLevel) target.hurtServer(level, level.damageSources().source(BeamDamage.LASER), 1.5f)
             else if (target is Meteor) target.discard()
             shotX = target.eyePosition.x.toFloat()
             shotY = target.eyePosition.y.toFloat()
@@ -174,24 +175,25 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        owner?.let { tag.putUUID("Owner", it) }
-        tag.putString("OwnerName", ownerName)
-        targetUuid?.let { tag.putUUID("TargetUuid", it) }
-        tag.put("Players", ListTag().also { list -> players.forEach { list.add(StringTag.valueOf(it)) } })
-        tag.put("Entities", ListTag().also { list -> entities.forEach { list.add(StringTag.valueOf(it.toString())) } })
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.storeNullable("Owner", UUIDUtil.CODEC, owner)
+        output.putString("OwnerName", ownerName)
+        output.storeNullable("TargetUuid", UUIDUtil.CODEC, targetUuid)
+        output.store("Players", Codec.STRING.listOf(), players.toList())
+        output.store("Entities", Codec.STRING.listOf(), entities.map { it.toString() })
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        owner = if (tag.hasUUID("Owner")) tag.getUUID("Owner") else null
-        ownerName = tag.getString("OwnerName")
-        targetUuid = if (tag.hasUUID("TargetUuid")) tag.getUUID("TargetUuid") else null
+    /** An `Owner` that is not a UUID, as menu packets send for no owner, clears it. */
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        owner = input.read("Owner", UUIDUtil.CODEC).orElse(null)
+        ownerName = input.getStringOr("OwnerName", "")
+        targetUuid = input.read("TargetUuid", UUIDUtil.CODEC).orElse(null)
         players.clear()
-        tag.getList("Players", Tag.TAG_STRING.toInt()).forEach { players += it.asString }
+        input.read("Players", Codec.STRING.listOf()).ifPresent { players += it }
         entities.clear()
-        tag.getList("Entities", Tag.TAG_STRING.toInt()).forEach { entry -> Identifier.tryParse(entry.asString)?.let(entities::add) }
+        input.read("Entities", Codec.STRING.listOf()).ifPresent { list -> list.mapNotNullTo(entities, Identifier::tryParse) }
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
