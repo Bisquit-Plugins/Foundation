@@ -3,18 +3,21 @@ package host.bisquit.foundation.dungeon
 import host.bisquit.foundation.boss.Boss
 import host.bisquit.foundation.boss.BossSpawner
 import net.minecraft.core.BlockPos
-import net.minecraft.core.HolderLookup
+import com.mojang.serialization.Codec
+import net.minecraft.core.UUIDUtil
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundSource
-import net.minecraft.world.entity.MobSpawnType
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.EventHooks
 import java.util.UUID
 
@@ -50,7 +53,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
             val linked = chestPos
             if (linked != null && !server.hasChunkAt(linked)) return
             val chest = linked?.let { server.getBlockEntity(it) as? DungeonChestBlockEntity }?.takeIf { it.tier == tier }
-                ?: DungeonChestBlockEntity.findClosest(server, worldPosition.center, tier.number)
+                ?: DungeonChestBlockEntity.findClosest(server, Vec3.atCenterOf(worldPosition), tier.number)
             chest?.receiveTreasure(treasure)
             pendingTreasure = null
             setChanged()
@@ -71,7 +74,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
             if (active.isAlive && !occupied) active.abandonRoom()
             return
         }
-        if (bossId != null && bossPos?.let { !server.hasChunkAt(it) || !server.areEntitiesLoaded(ChunkPos.asLong(it)) } == true) return
+        if (bossId != null && bossPos?.let { !server.hasChunkAt(it) || !server.areEntitiesLoaded(ChunkPos.pack(it)) } == true) return
         if (bossId != null) {
             bossId = null
             bossPos = null
@@ -80,10 +83,10 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         }
         if (recoverBoss && recoverBoss(server)) return
         if (!entered || System.currentTimeMillis() < cooldownUntil) return
-        val boss = tier.bossType.create(server) as? Boss ?: return
+        val boss = tier.bossType.create(server, EntitySpawnReason.SPAWNER) as? Boss ?: return
         boss.setPos(worldPosition.x + 0.5, worldPosition.y + 1.0, worldPosition.z + 0.5)
         boss.linkSpawner(worldPosition)
-        EventHooks.finalizeMobSpawn(boss, server, server.getCurrentDifficultyAt(boss.blockPosition()), MobSpawnType.SPAWNER, null)
+        EventHooks.finalizeMobSpawn(boss, server, server.getCurrentDifficultyAt(boss.blockPosition()), EntitySpawnReason.SPAWNER, null)
         if (!server.addFreshEntity(boss)) return
         track(boss)
         tier.spawnSound?.let { server.playSound(null, boss.x, boss.y, boss.z, it, SoundSource.AMBIENT, 9f, 1.4f) }
@@ -96,7 +99,7 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
     private fun recoverBoss(server: ServerLevel): Boolean {
         val bounds = roomBounds
         for (x in (bounds.minX.toInt() shr 4)..(bounds.maxX.toInt() shr 4)) for (z in (bounds.minZ.toInt() shr 4)..(bounds.maxZ.toInt() shr 4)) {
-            if (!server.areEntitiesLoaded(ChunkPos.asLong(x, z))) return false
+            if (!server.areEntitiesLoaded(ChunkPos.pack(x, z))) return false
         }
         recoverBoss = false
         val existing = server.getEntitiesOfClass(Boss::class.java, bounds)
@@ -141,32 +144,37 @@ class DungeonSpawnerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(
         setChanged()
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.putDouble("RoomMinX", roomBounds.minX)
-        tag.putDouble("RoomMinY", roomBounds.minY)
-        tag.putDouble("RoomMinZ", roomBounds.minZ)
-        tag.putDouble("RoomMaxX", roomBounds.maxX)
-        tag.putDouble("RoomMaxY", roomBounds.maxY)
-        tag.putDouble("RoomMaxZ", roomBounds.maxZ)
-        chestPos?.let { tag.putLong("Chest", it.asLong()) }
-        bossId?.let { tag.putUUID("Boss", it) }
-        bossPos?.let { tag.putLong("BossPos", it.asLong()) }
-        tag.putLong("CooldownUntil", cooldownUntil)
-        tag.putBoolean("LastOccupied", lastOccupied)
-        pendingTreasure?.let { tag.put("PendingTreasure", it.saveOptional(registries)) }
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putDouble("RoomMinX", roomBounds.minX)
+        output.putDouble("RoomMinY", roomBounds.minY)
+        output.putDouble("RoomMinZ", roomBounds.minZ)
+        output.putDouble("RoomMaxX", roomBounds.maxX)
+        output.putDouble("RoomMaxY", roomBounds.maxY)
+        output.putDouble("RoomMaxZ", roomBounds.maxZ)
+        chestPos?.let { output.putLong("Chest", it.asLong()) }
+        output.storeNullable("Boss", UUIDUtil.CODEC, bossId)
+        bossPos?.let { output.putLong("BossPos", it.asLong()) }
+        output.putLong("CooldownUntil", cooldownUntil)
+        output.putBoolean("LastOccupied", lastOccupied)
+        output.storeNullable("PendingTreasure", ItemStack.CODEC, pendingTreasure)
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        roomBounds = if (tag.contains("RoomMinX")) AABB(tag.getDouble("RoomMinX"), tag.getDouble("RoomMinY"), tag.getDouble("RoomMinZ"),
-            tag.getDouble("RoomMaxX"), tag.getDouble("RoomMaxY"), tag.getDouble("RoomMaxZ")) else tier.defaultRoom(worldPosition)
-        chestPos = if (tag.contains("Chest")) BlockPos.of(tag.getLong("Chest")) else null
-        bossId = if (tag.hasUUID("Boss")) tag.getUUID("Boss") else null
-        bossPos = if (tag.contains("BossPos")) BlockPos.of(tag.getLong("BossPos")) else null
-        cooldownUntil = tag.getLong("CooldownUntil")
-        lastOccupied = tag.getBoolean("LastOccupied")
-        pendingTreasure = if (tag.contains("PendingTreasure")) ItemStack.parseOptional(registries, tag.getCompound("PendingTreasure")) else null
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        roomBounds = room(input)
+        chestPos = input.getLong("Chest").map(BlockPos::of).orElse(null)
+        bossId = input.read("Boss", UUIDUtil.CODEC).orElse(null)
+        bossPos = input.getLong("BossPos").map(BlockPos::of).orElse(null)
+        cooldownUntil = input.getLongOr("CooldownUntil", 0)
+        lastOccupied = input.getBooleanOr("LastOccupied", false)
+        pendingTreasure = input.read("PendingTreasure", ItemStack.CODEC).orElse(null)
+    }
+
+    private fun room(input: ValueInput): AABB {
+        val minX = input.read("RoomMinX", Codec.DOUBLE).orElse(null) ?: return tier.defaultRoom(worldPosition)
+        return AABB(minX, input.getDoubleOr("RoomMinY", 0.0), input.getDoubleOr("RoomMinZ", 0.0),
+            input.getDoubleOr("RoomMaxX", 0.0), input.getDoubleOr("RoomMaxY", 0.0), input.getDoubleOr("RoomMaxZ", 0.0))
     }
 
     companion object {

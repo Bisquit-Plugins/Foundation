@@ -6,6 +6,7 @@ import host.bisquit.foundation.cutscene.client.CutsceneClient
 import host.bisquit.foundation.cutscene.test.CutsceneGameTests
 import io.netty.buffer.ByteBuf
 import net.minecraft.commands.CommandSourceStack
+import net.minecraft.commands.Commands
 import net.minecraft.commands.Commands.argument
 import net.minecraft.commands.Commands.literal
 import net.minecraft.commands.arguments.EntityArgument
@@ -65,6 +66,7 @@ object CutsceneFeature : Feature {
     override val gameTests = listOf(CutsceneGameTests::class.java)
 
     override fun register(modBus: IEventBus) {
+        if (FMLEnvironment.getDist().isClient) CutsceneClient.register(modBus)
         modBus.addListener { event: RegisterPayloadHandlersEvent ->
             val registrar = event.registrar("1")
             registrar.playToClient(PlayCutscenePayload.TYPE, PlayCutscenePayload.CODEC) { payload, _ ->
@@ -86,10 +88,10 @@ object CutsceneFeature : Feature {
     /** Plays [cutscene] for [player] and keeps them floating until it ends. */
     fun play(player: ServerPlayer, cutscene: Cutscene) {
         val floated = viewers[player.uuid]?.floated ?: player.isNoGravity
-        viewers[player.uuid] = Viewing(player.server.tickCount + MAX_TICKS, floated)
+        viewers[player.uuid] = Viewing(player.level().server.tickCount + MAX_TICKS, floated)
         player.isNoGravity = true
         player.deltaMovement = Vec3.ZERO
-        player.hurtMarked = true
+        player.needsSync = true
         PacketDistributor.sendToPlayer(player, PlayCutscenePayload(cutscene))
     }
 
@@ -102,7 +104,7 @@ object CutsceneFeature : Feature {
     }
 
     private fun commands(event: RegisterCommandsEvent) {
-        val root = literal("cutscene").requires { it.hasPermission(2) }
+        val root = literal("cutscene").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
         Cutscene.entries.forEach { cutscene ->
             root.then(literal(cutscene.id)
                 .executes { play(it.source, listOf(it.source.playerOrException), cutscene) }

@@ -1,26 +1,28 @@
 package host.bisquit.foundation.creature.client
 
-import host.bisquit.foundation.creature.AlienVillager
-import net.minecraft.client.model.HierarchicalModel
+import net.minecraft.client.model.EntityModel
 import net.minecraft.client.model.geom.ModelPart
 import net.minecraft.client.model.geom.PartPose
 import net.minecraft.client.model.geom.builders.CubeDeformation
 import net.minecraft.client.model.geom.builders.CubeListBuilder
 import net.minecraft.client.model.geom.builders.LayerDefinition
 import net.minecraft.client.model.geom.builders.MeshDefinition
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState
 import net.minecraft.util.Mth
+import kotlin.math.cos
+import kotlin.math.sin
 
-internal class AlienVillagerModel(private val root: ModelPart) : HierarchicalModel<AlienVillager>() {
+internal class AlienVillagerModel(root: ModelPart) : EntityModel<LivingEntityRenderState>(root) {
     private val head = root.getChild("head")
     private val rightLeg = root.getChild("right_leg")
     private val leftLeg = root.getChild("left_leg")
-    override fun root() = root
 
-    override fun setupAnim(entity: AlienVillager, swing: Float, amount: Float, age: Float, yaw: Float, pitch: Float) {
-        head.yRot = yaw * Mth.DEG_TO_RAD
-        head.xRot = pitch * Mth.DEG_TO_RAD
-        rightLeg.xRot = Mth.cos(swing * 0.6662f) * 1.4f * amount * 0.5f
-        leftLeg.xRot = Mth.cos(swing * 0.6662f + Mth.PI) * 1.4f * amount * 0.5f
+    override fun setupAnim(state: LivingEntityRenderState) {
+        super.setupAnim(state)
+        head.yRot = state.yRot * Mth.DEG_TO_RAD
+        head.xRot = state.xRot * Mth.DEG_TO_RAD
+        rightLeg.xRot = cos(state.walkAnimationPos * 0.6662f) * 1.4f * state.walkAnimationSpeed * 0.5f
+        leftLeg.xRot = cos(state.walkAnimationPos * 0.6662f + Mth.PI) * 1.4f * state.walkAnimationSpeed * 0.5f
     }
 
     companion object {

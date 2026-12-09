@@ -5,11 +5,14 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.boss.Boss
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.dungeon.*
+import host.bisquit.foundation.mob.test.loadTag
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
+import net.minecraft.nbt.NbtOps
 import net.minecraft.world.InteractionHand
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -47,7 +50,7 @@ object DungeonGameTests {
         helper.assertTrue(spawner.bossId == first.uuid, "An occupied room must not spawn another boss")
         val saved = spawner.saveWithoutMetadata(helper.level.registryAccess())
         val restored = DungeonSpawnerBlockEntity(spawner.blockPos, spawner.blockState)
-        restored.loadWithComponents(saved, helper.level.registryAccess())
+        restored.loadTag(saved, helper.level.registryAccess())
         helper.assertTrue(restored.bossId == first.uuid && restored.roomBounds == spawner.roomBounds, "Active boss and room must survive saving")
         first.discard()
         helper.assertTrue(spawner.bossId == null && spawner.cooldownUntil == 0L, "Removal must reset without a death cooldown")
@@ -85,7 +88,7 @@ object DungeonGameTests {
         val boss = helper.level.getEntity(requireNotNull(spawner.bossId) { "No boss spawned" }) as Boss
         boss.isNoAi = true
         boss.isNoGravity = true
-        boss.kill()
+        boss.kill(helper.level)
         helper.runAfterDelay(100) {
             helper.assertTrue(chest.isEmpty && spawner.cooldownUntil == 0L, "Rewards must wait for the death animation")
             spawner.serverTick()
@@ -99,21 +102,21 @@ object DungeonGameTests {
             helper.assertTrue(remaining <= DungeonSpawnerBlockEntity.COOLDOWN_MILLIS && remaining > DungeonSpawnerBlockEntity.COOLDOWN_MILLIS - 10000,
                 "Cooldown must last fifteen minutes")
             val restored = DungeonSpawnerBlockEntity(spawner.blockPos, spawner.blockState)
-            restored.loadWithComponents(spawner.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
+            restored.loadTag(spawner.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
             helper.assertTrue(restored.cooldownUntil == spawner.cooldownUntil && restored.chestPos == chest.blockPos,
                 "Cooldown and chest link must survive saving")
             spawner.serverTick()
             helper.assertTrue(spawner.bossId == null, "Cooldown must prevent a new fight")
             val chestCopy = DungeonChestBlockEntity(chest.blockPos, chest.blockState)
             chestCopy.setLevel(helper.level)
-            chestCopy.loadWithComponents(chest.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
+            chestCopy.loadTag(chest.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
             helper.assertTrue(chestCopy.locked && !chestCopy.lootPending && contents(chestCopy).any { ItemStack.matches(it, reward) },
                 "Locked generated treasure must survive saving")
             helper.assertTrue(chest.tryUnlock(player, ItemStack(tier.key)), "The dropped tier's key must unlock the reward")
             helper.assertTrue(contents(chest).any { ItemStack.matches(it, reward) }, "Generating chest loot must preserve the guaranteed reward")
             val expired = spawner.saveWithoutMetadata(helper.level.registryAccess())
             expired.putLong("CooldownUntil", System.currentTimeMillis() - 1)
-            spawner.loadWithComponents(expired, helper.level.registryAccess())
+            spawner.loadTag(expired, helper.level.registryAccess())
             spawner.serverTick()
             helper.assertTrue(spawner.bossId == null, "An expired cooldown still requires entering the room again")
             player.discard()
@@ -159,7 +162,7 @@ object DungeonGameTests {
         helper.assertTrue(key.count == 1 && contents(chest).zip(loot).all { (a, b) -> ItemStack.matches(a, b) },
             "Opening again must neither consume a key nor reroll loot")
         val restored = DungeonChestBlockEntity(chest.blockPos, chest.blockState)
-        restored.loadWithComponents(chest.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
+        restored.loadTag(chest.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
         helper.assertTrue(!restored.locked && !restored.lootPending && contents(restored).zip(loot).all { (a, b) -> ItemStack.matches(a, b) },
             "Unlocked contents must survive saving")
         val offered = ItemStack(Items.DIAMOND)
@@ -198,14 +201,14 @@ object DungeonGameTests {
     @JvmStatic
     fun loadedSpawnerAdoptsItsBossOnce(helper: GameTestHelper) {
         val spawner = placeSpawner(helper, DungeonTier.MOON)
-        val boss = DungeonTier.MOON.bossType.create(helper.level) as Boss
+        val boss = DungeonTier.MOON.bossType.create(helper.level, EntitySpawnReason.LOAD) as Boss
         boss.setPos(spawner.blockPos.x + 0.5, spawner.blockPos.y + 1.0, spawner.blockPos.z + 0.5)
         boss.isNoAi = true
         helper.level.addFreshEntity(boss)
         spawner.serverTick()
         helper.assertTrue(spawner.bossId == boss.uuid && boss.spawnerPos == spawner.blockPos, "A loaded spawner must adopt the boss already in its room")
         boss.discard()
-        val stray = DungeonTier.MOON.bossType.create(helper.level) as Boss
+        val stray = DungeonTier.MOON.bossType.create(helper.level, EntitySpawnReason.LOAD) as Boss
         stray.setPos(spawner.blockPos.x + 0.5, spawner.blockPos.y + 1.0, spawner.blockPos.z + 0.5)
         stray.isNoAi = true
         helper.level.addFreshEntity(stray)
@@ -222,9 +225,9 @@ object DungeonGameTests {
         val chest = placeChest(helper, DungeonTier.MOON)
         chest.onLoad()
         val registries = helper.level.registryAccess()
-        spawner.loadWithComponents(spawner.saveWithoutMetadata(registries).apply {
+        spawner.loadTag(spawner.saveWithoutMetadata(registries).apply {
             putLong("Chest", helper.absolutePos(BlockPos(0, 20, 5)).asLong())
-            put("PendingTreasure", ItemStack(Items.DIAMOND).save(registries))
+            put("PendingTreasure", ItemStack.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), ItemStack(Items.DIAMOND)).orThrow)
         }, registries)
         spawner.serverTick()
         helper.assertTrue(contents(chest).any { it.`is`(Items.DIAMOND) }, "Treasure waiting for a missing chest must go to the nearest chest of its tier")
@@ -252,7 +255,7 @@ object DungeonGameTests {
         val player = FakePlayerFactory.get(helper.level, GameProfile(UUID.randomUUID(), "dungeon-test")).apply { setGameMode(type) }
         val pos = helper.absolutePos(BlockPos(0, 21, 0))
         player.setPos(pos.x + 0.5, pos.y.toDouble(), pos.z + 0.5)
-        player.isInvulnerable = true
+        player.setPermanentlyInvulnerable(true)
         player.isNoGravity = true
         helper.level.addFreshEntity(player)
         return player

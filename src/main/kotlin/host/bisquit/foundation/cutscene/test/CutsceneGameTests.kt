@@ -7,11 +7,11 @@ import host.bisquit.foundation.cutscene.Cutscene
 import host.bisquit.foundation.cutscene.CutsceneFeature
 import host.bisquit.foundation.world.travel.ArrivalVehicle
 import host.bisquit.foundation.world.travel.Travel
+import io.netty.channel.ChannelFutureListener
 import io.netty.channel.embedded.EmbeddedChannel
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.network.Connection
-import net.minecraft.network.PacketSendListener
 import net.minecraft.network.protocol.Packet
 import net.minecraft.network.protocol.PacketFlow
 import net.minecraft.server.level.ClientInformation
@@ -19,6 +19,7 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.network.CommonListenerCookie
 import net.minecraft.server.network.ServerGamePacketListenerImpl
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.phys.Vec3
 import java.util.UUID
 
@@ -29,9 +30,9 @@ object CutsceneGameTests {
         val player = ServerPlayer(level.server, level, profile, ClientInformation.createDefault())
         val connection = Connection(PacketFlow.SERVERBOUND).also { EmbeddedChannel(it) }
         object : ServerGamePacketListenerImpl(level.server, connection, player, CommonListenerCookie.createInitial(profile, false)) {
-            override fun send(packet: Packet<*>, listener: PacketSendListener?) {}
+            override fun send(packet: Packet<*>, listener: ChannelFutureListener?) {}
         }
-        player.moveTo(helper.absoluteVec(Vec3(8.5, 8.0, 8.5)))
+        player.snapTo(helper.absoluteVec(Vec3(8.5, 8.0, 8.5)))
         level.addNewPlayer(player)
         return player
     }
@@ -39,17 +40,17 @@ object CutsceneGameTests {
     private fun leave(player: ServerPlayer) {
         CutsceneFeature.finish(player)
         player.stopRiding()
-        player.serverLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED)
+        player.level().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED)
     }
 
     @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun landerHoldsWhileItsRiderWatches(helper: GameTestHelper) {
         val player = viewer(helper)
-        val lander = requireNotNull(Travel.lander.get().create(helper.level))
-        lander.moveTo(player.position())
+        val lander = requireNotNull(Travel.lander.get().create(helper.level, EntitySpawnReason.TRIGGERED))
+        lander.snapTo(player.position())
         helper.level.addFreshEntity(lander)
-        player.startRiding(lander, true)
+        player.startRiding(lander, true, true)
         CutsceneFeature.play(player, Cutscene.MOON_FLIGHT)
         val start = lander.y
         helper.startSequence()

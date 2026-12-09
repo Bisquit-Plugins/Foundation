@@ -1,14 +1,18 @@
 package host.bisquit.foundation.mob
 
 import host.bisquit.foundation.core.registry.ContentModule
+import host.bisquit.foundation.core.registry.ItemEntry
 import host.bisquit.foundation.core.registry.Tab
+import net.minecraft.client.data.models.BlockModelGenerators
+import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.Mob
-import net.minecraft.world.item.Item
-import net.neoforged.neoforge.common.DeferredSpawnEggItem
+import net.minecraft.world.item.SpawnEggItem
 import java.util.function.Supplier
 
 object MobEggs : ContentModule("mob_eggs") {
+    private val colors = mutableMapOf<ItemEntry<SpawnEggItem>, Pair<Int, Int>>()
+
     val EVOLVED_ZOMBIE = egg("evolved_zombie", MobEntities.EVOLVED_ZOMBIE, 44975, 7969893)
     val EVOLVED_SKELETON = egg("evolved_skeleton", MobEntities.EVOLVED_SKELETON, 12698049, 4802889)
     val EVOLVED_SPIDER = egg("evolved_spider", MobEntities.EVOLVED_SPIDER, 3419431, 11013646)
@@ -21,8 +25,13 @@ object MobEggs : ContentModule("mob_eggs") {
 
     val all = listOf(EVOLVED_ZOMBIE, EVOLVED_SKELETON, EVOLVED_SPIDER, EVOLVED_CREEPER, EVOLVED_ENDERMAN, EVOLVED_WITCH, SLUDGELING, JUICER, EVOLVED_COLD_BLAZE)
 
-    private fun egg(id: String, type: Supplier<out EntityType<out Mob>>, background: Int, foreground: Int) =
-        item("${id}_spawn_egg", Tab.ITEMS) { DeferredSpawnEggItem(type, background, foreground, Item.Properties()) }
+    private fun egg(id: String, type: Supplier<out EntityType<out Mob>>, shell: Int, spots: Int) =
+        item("${id}_spawn_egg", Tab.ITEMS) { SpawnEggs.item(type) }.also { colors[it] = shell to spots }
+
+    override fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {
+        SpawnEggs.model(items)
+        colors.forEach { (egg, tint) -> SpawnEggs.tint(items, egg.get(), tint.first, tint.second) }
+    }
 }
 
 val mobModules = listOf(MobEggs)

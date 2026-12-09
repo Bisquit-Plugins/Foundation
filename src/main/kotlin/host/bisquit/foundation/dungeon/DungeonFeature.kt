@@ -12,13 +12,11 @@ import net.neoforged.neoforge.registries.DeferredRegister
 
 object DungeonFeature : Feature {
     private val entities = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Foundation.ID)
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val SPAWNER = entities.register("dungeon_spawner") { ->
-        BlockEntityType.Builder.of(::DungeonSpawnerBlockEntity, *DungeonTier.entries.map { it.spawnerBlock }.toTypedArray()).build(null)
+        BlockEntityType(::DungeonSpawnerBlockEntity, DungeonTier.entries.mapTo(mutableSetOf()) { it.spawnerBlock })
     }
-    @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val CHEST = entities.register("dungeon_treasure_chest") { ->
-        BlockEntityType.Builder.of(::DungeonChestBlockEntity, *DungeonTier.entries.map { it.chestBlock }.toTypedArray()).build(null)
+        BlockEntityType(::DungeonChestBlockEntity, DungeonTier.entries.mapTo(mutableSetOf()) { it.chestBlock })
     }
     override val gameTests = listOf(DungeonGameTests::class.java)
 

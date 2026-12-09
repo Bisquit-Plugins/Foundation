@@ -8,8 +8,8 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
+import net.minecraft.network.protocol.game.ClientboundSoundPacket
 import net.minecraft.server.level.ServerBossEvent
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
@@ -31,8 +31,11 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.enchantment.EnchantmentHelper
 import net.minecraft.world.item.enchantment.Enchantments
-import net.minecraft.world.level.GameRules
+import net.minecraft.util.Mth
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.gamerules.GameRules
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
@@ -47,7 +50,7 @@ abstract class Boss(
     color: BossEvent.BossBarColor,
 ) : Monster(type, level), Breathless {
     override val canBreatheWithoutOxygen = true
-    val bossEvent = ServerBossEvent(displayName ?: name, color, BossEvent.BossBarOverlay.PROGRESS)
+    val bossEvent = ServerBossEvent(Mth.createInsecureUUID(random), displayName ?: name, color, BossEvent.BossBarOverlay.PROGRESS)
     var spawnerPos: BlockPos? = null
         private set
     val spawner: BossSpawner? get() = spawnerPos?.takeIf { level().hasChunkAt(it) }?.let { level().getBlockEntity(it) as? BossSpawner }
@@ -92,20 +95,22 @@ abstract class Boss(
     }
 
     override fun removeWhenFarAway(distance: Double) = false
-    override fun kill() {
+    override fun kill(level: ServerLevel) {
         health = 0f
         die(damageSources().genericKill())
     }
     override fun isPushable() = false
-    override fun knockback(strength: Double, x: Double, z: Double) {}
+    override fun knockback(power: Double, xd: Double, zd: Double, source: DamageSource, damage: Float, comesFromEffect: Boolean) {}
 
-    override fun spawnAtLocation(stack: ItemStack, offset: Float): ItemEntity? =
-        super.spawnAtLocation(stack, offset)?.also { it.deltaMovement = Vec3(0.0, -2.0, 0.0) }
+    override fun spawnAtLocation(level: ServerLevel, stack: ItemStack, offset: Vec3): ItemEntity? =
+        super.spawnAtLocation(level, stack, offset)?.also { it.deltaMovement = Vec3(0.0, -2.0, 0.0) }
 
+    /** Plays [sound] to each player within 40 blocks, at their own position, as 1.12's notify sounds did. */
     protected fun broadcastBossSound(sound: SoundEvent, pitch: Float) {
         val server = level() as? ServerLevel ?: return
+        val holder = BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound)
         server.getPlayers { it.distanceToSqr(this) <= 1600 }.forEach {
-            it.playNotifySound(sound, SoundSource.HOSTILE, 10f, pitch)
+            it.connection.send(ClientboundSoundPacket(holder, SoundSource.HOSTILE, it.x, it.y, it.z, 10f, pitch, random.nextLong()))
         }
     }
 
@@ -121,12 +126,12 @@ abstract class Boss(
 
     override fun dropAllDeathLoot(level: ServerLevel, source: DamageSource) {
         deathSource = source
-        killedByPlayer = lastHurtByPlayerTime > 0
+        killedByPlayer = lastHurtByPlayerMemoryTime > 0
         val attacker = source.entity as? LivingEntity
         lootLevel = if (attacker != null) EnchantmentHelper.getEnchantmentLevel(
             registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING), attacker,
         ) else 0
-        if (level.gameRules.getBoolean(GameRules.RULE_DOMOBLOOT)) dropExtraLoot(level, source)
+        if (level.gameRules.get(GameRules.MOB_DROPS)) dropExtraLoot(level, source)
     }
 
     override fun tickDeath() {
@@ -144,7 +149,7 @@ abstract class Boss(
         if (deathTime == 200 && !defeated) {
             ExperienceOrb.award(server, position(), 20)
             val treasure = guaranteedLoot(server)
-            spawnAtLocation(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(keyId))), 0.5f)
+            spawnAtLocation(server, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(keyId))), 0.5f)
             val linked = spawner
             defeated = true
             if (linked != null) linked.bossDefeated(this, treasure)
@@ -155,6 +160,7 @@ abstract class Boss(
 
     /** The entity table contains the uniformly chosen dungeon treasure; the key is always dropped. */
     private fun guaranteedLoot(server: ServerLevel): ItemStack {
+        val table = lootTable.orElse(null) ?: return ItemStack.EMPTY
         val source = deathSource ?: damageSources().generic()
         val params = LootParams.Builder(server)
             .withParameter(LootContextParams.THIS_ENTITY, this)
@@ -163,7 +169,7 @@ abstract class Boss(
             .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, source.entity)
             .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, source.directEntity)
             .create(LootContextParamSets.ENTITY)
-        return server.server.reloadableRegistries().getLootTable(lootTable).getRandomItems(params, random)
+        return server.server.reloadableRegistries().getLootTable(table).getRandomItems(params, random)
             .firstOrNull() ?: ItemStack.EMPTY
     }
 
@@ -177,7 +183,7 @@ abstract class Boss(
         val drop = if (lootLevel > 0) EnchantmentHelper.enchantItem(random, bow, 5, level.registryAccess(),
             Optional.of(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
                 .getOrThrow(EnchantmentTags.IN_ENCHANTING_TABLE))) else bow
-        spawnAtLocation(drop)
+        spawnAtLocation(level, drop)
     }
 
     override fun remove(reason: Entity.RemovalReason) {
@@ -186,24 +192,24 @@ abstract class Boss(
         super.remove(reason)
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        spawnerPos?.let { tag.putLong("BossSpawner", it.asLong()) }
-        tag.putInt("BossDeathTime", deathTime)
-        tag.putBoolean("BossDefeated", defeated)
-        tag.putBoolean("RoomOccupied", roomOccupied)
-        tag.putInt("LootLevel", lootLevel)
-        tag.putBoolean("KilledByPlayer", killedByPlayer)
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        spawnerPos?.let { output.putLong("BossSpawner", it.asLong()) }
+        output.putInt("BossDeathTime", deathTime)
+        output.putBoolean("BossDefeated", defeated)
+        output.putBoolean("RoomOccupied", roomOccupied)
+        output.putInt("LootLevel", lootLevel)
+        output.putBoolean("KilledByPlayer", killedByPlayer)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        spawnerPos = if (tag.contains("BossSpawner")) BlockPos.of(tag.getLong("BossSpawner")) else null
-        deathTime = tag.getInt("BossDeathTime")
-        defeated = tag.getBoolean("BossDefeated")
-        roomOccupied = tag.getBoolean("RoomOccupied")
-        lootLevel = tag.getInt("LootLevel")
-        killedByPlayer = tag.getBoolean("KilledByPlayer")
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        spawnerPos = input.getLong("BossSpawner").map(BlockPos::of).orElse(null)
+        deathTime = input.getIntOr("BossDeathTime", 0)
+        defeated = input.getBooleanOr("BossDefeated", false)
+        roomOccupied = input.getBooleanOr("RoomOccupied", false)
+        lootLevel = input.getIntOr("LootLevel", 0)
+        killedByPlayer = input.getBooleanOr("KilledByPlayer", false)
     }
 
     companion object {

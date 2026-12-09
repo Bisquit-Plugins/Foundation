@@ -1,20 +1,29 @@
 package host.bisquit.foundation.dungeon.client
 
+import net.minecraft.client.model.Model
 import net.minecraft.client.model.geom.ModelPart
 import net.minecraft.client.model.geom.PartPose
 import net.minecraft.client.model.geom.builders.CubeListBuilder
 import net.minecraft.client.model.geom.builders.LayerDefinition
 import net.minecraft.client.model.geom.builders.MeshDefinition
+import net.minecraft.client.renderer.rendertype.RenderTypes
 import kotlin.math.PI
 
-class TreasureChestModel(val root: ModelPart) {
-    fun animate(openness: Float, locked: Boolean) {
-        val closed = 1f - openness
+class TreasureChestModel(root: ModelPart) : Model<TreasureChestRenderState>(root, RenderTypes::entityCutout) {
+    private val lid = root.getChild("lid")
+    private val lock = root.getChild("lock")
+    private val keyhole = root.getChild("keyhole")
+    private val key = List(5) { root.getChild("key$it") }
+
+    override fun setupAnim(state: TreasureChestRenderState) {
+        super.setupAnim(state)
+        val closed = 1f - state.openness
         val angle = -(1f - closed * closed * closed) * PI.toFloat() / 4f
-        root.getChild("lid").xRot = angle
-        root.getChild("lock").apply { xRot = angle; visible = locked }
-        root.getChild("keyhole").visible = locked
-        repeat(5) { root.getChild("key$it").apply { xRot = -angle; visible = !locked } }
+        lid.xRot = angle
+        lock.xRot = angle
+        lock.visible = state.locked
+        keyhole.visible = state.locked
+        key.forEach { it.xRot = -angle; it.visible = !state.locked }
     }
 
     companion object {

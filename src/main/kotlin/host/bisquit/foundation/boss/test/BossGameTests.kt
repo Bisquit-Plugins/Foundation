@@ -4,24 +4,27 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.boss.*
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.mob.MobEntities
+import host.bisquit.foundation.mob.test.loadTag
+import host.bisquit.foundation.mob.test.savedTag
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
+
 import net.minecraft.tags.EntityTypeTags
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.item.ItemEntity
-import net.minecraft.world.entity.projectile.LargeFireball
+import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.entity.BlockEntity
-import net.minecraft.world.level.block.entity.BlockEntityType
+import net.minecraft.world.level.block.entity.BlockEntityTypes
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.tick.EntityTickEvent
@@ -31,12 +34,12 @@ object BossGameTests {
     @GameTest
     @JvmStatic
     fun ghastFireballLaunchSurvivesReload(helper: GameTestHelper) {
-        val fireball = LargeFireball(EntityType.FIREBALL, helper.level)
+        val fireball = LargeFireball(EntityTypes.FIREBALL, helper.level)
         val origin = helper.absoluteVec(Vec3(4.0, 10.0, 4.0))
         fireball.setPos(origin)
         prepareBossFireball(fireball, Vec3(1.0, 0.0, 0.0))
-        val restored = LargeFireball(EntityType.FIREBALL, helper.level)
-        restored.load(fireball.saveWithoutId(CompoundTag()))
+        val restored = LargeFireball(EntityTypes.FIREBALL, helper.level)
+        restored.loadTag(fireball.savedTag())
         restored.tick()
         finishBossFireballLaunch(EntityTickEvent.Post(restored))
         helper.assertTrue(restored.position() == origin && abs(restored.deltaMovement.x - 0.095) < 1e-6,
@@ -54,9 +57,9 @@ object BossGameTests {
         projectile.tick()
         helper.assertTrue(projectile.position() == origin && projectile.deltaMovement.length() > 0.09,
             "The first tick must accelerate without advancing the projectile")
-        val tag = projectile.saveWithoutId(CompoundTag())
+        val tag = projectile.savedTag()
         val restored = TntProjectile(BossFeature.TNT.get(), helper.level)
-        restored.load(tag)
+        restored.loadTag(tag)
         projectile.tick()
         val expected = projectile.deltaMovement
         projectile.discard()
@@ -103,9 +106,7 @@ object BossGameTests {
         helper.level.setBlockEntity(spawner)
         val boss = helper.spawnWithNoFreeWill(type, 0, 2, 0)
         boss.linkSpawner(pos)
-        val saved = CompoundTag()
-        boss.addAdditionalSaveData(saved)
-        boss.readAdditionalSaveData(saved)
+        boss.loadTag(boss.savedTag())
         helper.assertTrue(boss.spawnerPos == pos && boss.spawner === spawner, "Spawner link must survive saving")
         boss.health = 0f
         boss.die(boss.damageSources().genericKill())
@@ -140,7 +141,7 @@ object BossGameTests {
     @GameTest
     @JvmStatic
     fun tntDamagesTarget(helper: GameTestHelper) {
-        val target = helper.spawnWithNoFreeWill(EntityType.PIG, 2, 20, 2)
+        val target = helper.spawnWithNoFreeWill(EntityTypes.PIG, 2, 20, 2)
         target.isNoGravity = true
         val projectile = helper.spawn(BossFeature.TNT.get(), Vec3(1.0, 20.3, 2.5))
         projectile.deltaMovement = Vec3(1.0, 0.0, 0.0)
@@ -153,7 +154,7 @@ object BossGameTests {
     @GameTest
     @JvmStatic
     fun iceSpikeDamagesTarget(helper: GameTestHelper) {
-        val target = helper.spawnWithNoFreeWill(EntityType.COW, 2, 20, 2)
+        val target = helper.spawnWithNoFreeWill(EntityTypes.COW, 2, 20, 2)
         target.isNoGravity = true
         val projectile = helper.spawn(MobEntities.ICE_SPIKE.get(), Vec3(1.0, 20.3, 2.5))
         projectile.deltaMovement = Vec3(1.0, 0.0, 0.0)
@@ -163,12 +164,12 @@ object BossGameTests {
     @GameTest
     @JvmStatic
     fun webSlowsTargetWithoutDamage(helper: GameTestHelper) {
-        val target = helper.spawnWithNoFreeWill(EntityType.COW, 2, 20, 2)
+        val target = helper.spawnWithNoFreeWill(EntityTypes.COW, 2, 20, 2)
         target.isNoGravity = true
         val projectile = helper.spawn(BossFeature.WEB.get(), Vec3(1.0, 20.3, 2.5))
         projectile.deltaMovement = Vec3(1.0, 0.0, 0.0)
         helper.succeedWhen {
-            val effect = target.getEffect(MobEffects.MOVEMENT_SLOWDOWN)
+            val effect = target.getEffect(MobEffects.SLOWNESS)
             helper.assertTrue(effect != null && effect.amplifier == 2 && effect.duration > 0, "Web must inflict slowness III")
             helper.assertTrue(target.health == target.maxHealth, "Legacy webs impair movement without dealing damage")
             helper.assertTrue(projectile.isRemoved, "Web must disappear on a living target")
@@ -179,9 +180,10 @@ object BossGameTests {
     @JvmStatic
     fun creeperOnlyTakesFireballDamage(helper: GameTestHelper) {
         val creeper = helper.spawnWithNoFreeWill(BossFeature.CREEPER.get(), 0, 20, 0)
-        helper.assertTrue(!creeper.hurt(creeper.damageSources().generic(), 20f), "Creeper must reject ordinary damage")
+        helper.assertTrue(!creeper.hurtServer(helper.level, creeper.damageSources().generic(), 20f), "Creeper must reject ordinary damage")
         val tnt = TntProjectile(BossFeature.TNT.get(), helper.level)
-        helper.assertTrue(creeper.hurt(creeper.damageSources().fireball(tnt, null), 20f), "Creeper must accept fireball damage despite fire immunity")
+        helper.assertTrue(creeper.hurtServer(helper.level, creeper.damageSources().fireball(tnt, null), 20f),
+            "Creeper must accept fireball damage despite fire immunity")
         helper.assertTrue(creeper.health == 180f, "Fireball damage must reduce health")
         creeper.discard()
         helper.succeed()
@@ -195,9 +197,10 @@ object BossGameTests {
         player.xRot = 0f
         val tnt = TntProjectile(BossFeature.TNT.get(), helper.level)
         tnt.deltaMovement = Vec3(1.0, 0.0, 0.0)
-        helper.assertTrue(tnt.hurt(tnt.damageSources().playerAttack(player), 1f), "Player must be able to reflect TNT")
-        helper.assertTrue(tnt.owner === player && tnt.deltaMovement.z > 0.99, "Reflected TNT must belong to and follow its attacker")
-        helper.assertTrue(BossFeature.TNT.get().`is`(EntityTypeTags.REDIRECTABLE_PROJECTILE), "TNT must support vanilla melee deflection")
+        helper.assertTrue(tnt.hurtServer(helper.level, tnt.damageSources().playerAttack(player), 1f), "Player must be able to reflect TNT")
+        helper.assertTrue(tnt.getOwner() === player && tnt.deltaMovement.z > 0.99, "Reflected TNT must belong to and follow its attacker")
+        helper.assertTrue(BossFeature.TNT.get().builtInRegistryHolder().`is`(EntityTypeTags.REDIRECTABLE_PROJECTILE),
+            "TNT must support vanilla melee deflection")
         helper.succeed()
     }
 
@@ -206,9 +209,9 @@ object BossGameTests {
     fun blazeCapsSwordDamageAndRejectsBareHands(helper: GameTestHelper) {
         val blaze = helper.spawnWithNoFreeWill(BossFeature.BLAZE.get(), 0, 20, 0)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        helper.assertTrue(!blaze.hurt(blaze.damageSources().playerAttack(player), 10f), "Blaze must reject bare hands")
+        helper.assertTrue(!blaze.hurtServer(helper.level, blaze.damageSources().playerAttack(player), 10f), "Blaze must reject bare hands")
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(Items.WOODEN_SWORD))
-        helper.assertTrue(blaze.hurt(blaze.damageSources().playerAttack(player), 2f), "Sword hits must damage blaze")
+        helper.assertTrue(blaze.hurtServer(helper.level, blaze.damageSources().playerAttack(player), 2f), "Sword hits must damage blaze")
         helper.assertTrue(blaze.health == 197f, "Every sword hit must deal exactly 3 damage")
         blaze.discard()
         helper.succeed()
@@ -218,20 +221,20 @@ object BossGameTests {
     @JvmStatic
     fun queenEvadesAtHealthThresholdAndResistsPoison(helper: GameTestHelper) {
         val queen = helper.spawnWithNoFreeWill(BossFeature.QUEEN.get(), 0, 20, 0)
-        queen.hurt(queen.damageSources().generic(), 51f)
+        queen.hurtServer(helper.level, queen.damageSources().generic(), 51f)
         helper.assertTrue(queen.shouldEvade, "Crossing two thirds health must start the queen's ceiling phase")
         queen.isNoAi = false
         queen.tick()
         helper.assertTrue(!queen.shouldEvade, "A queen without a spawner has no ceiling to evade to and must keep fighting")
         queen.isNoAi = true
         helper.assertTrue(!queen.addEffect(MobEffectInstance(MobEffects.POISON, 100)), "Queen must resist poison")
-        helper.assertTrue(queen.type.`is`(EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS), "Queen must retain arthropod weakness")
+        helper.assertTrue(queen.type.builtInRegistryHolder().`is`(EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS), "Queen must retain arthropod weakness")
         queen.discard()
         helper.succeed()
     }
 
     private class FakeSpawner(pos: BlockPos) :
-        BlockEntity(BlockEntityType.STRUCTURE_BLOCK, pos, Blocks.STRUCTURE_BLOCK.defaultBlockState()), BossSpawner {
+        BlockEntity(BlockEntityTypes.STRUCTURE_BLOCK, pos, Blocks.STRUCTURE_BLOCK.defaultBlockState()), BossSpawner {
         override val roomBounds = AABB(pos).inflate(8.0)
         var defeats = 0
         var removals = 0

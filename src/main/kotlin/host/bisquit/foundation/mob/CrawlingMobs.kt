@@ -4,7 +4,6 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.boss.QueenMinion
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.sounds.SoundEvents
@@ -22,6 +21,8 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForgeMod
@@ -34,7 +35,7 @@ class Sludgeling(type: EntityType<out Sludgeling>, level: Level) : Monster(type,
     override fun registerGoals() {
         goalSelector.addGoal(1, MeleeAttackGoal(this, 0.25, true))
         targetSelector.addGoal(1, NearestAttackableTargetGoal(this, Player::class.java, 10, false, true, null))
-        targetSelector.addGoal(2, NearestAttackableTargetGoal(this, LivingEntity::class.java, 10, false, true) {
+        targetSelector.addGoal(2, NearestAttackableTargetGoal(this, LivingEntity::class.java, 10, false, true) { it, _ ->
             it is EvolvedZombie || it is EvolvedSkeleton || it is EvolvedSpider || it is EvolvedCreeper
         })
     }
@@ -146,19 +147,19 @@ class Juicer(type: EntityType<out Juicer>, level: Level) : Monster(type, level),
         } else hanging = false
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        tag.putInt("JumpCooldown", jumpCooldown)
-        tag.putBoolean("Hanging", hanging)
-        jumpTarget?.let { tag.putLong("JumpTarget", it.asLong()) }
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        output.putInt("JumpCooldown", jumpCooldown)
+        output.putBoolean("Hanging", hanging)
+        jumpTarget?.let { output.putLong("JumpTarget", it.asLong()) }
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        jumpCooldown = tag.getInt("JumpCooldown")
-        hanging = tag.getBoolean("Hanging")
-        jumpTarget = if (tag.contains("JumpTarget")) BlockPos.of(tag.getLong("JumpTarget")) else null
-        falling = jumpTarget != null || tag.getBoolean("Hanging")
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        jumpCooldown = input.getIntOr("JumpCooldown", 0)
+        hanging = input.getBooleanOr("Hanging", false)
+        jumpTarget = input.getLong("JumpTarget").map(BlockPos::of).orElse(null)
+        falling = jumpTarget != null || hanging
     }
 
     companion object {

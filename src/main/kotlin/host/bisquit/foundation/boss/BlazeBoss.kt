@@ -5,13 +5,14 @@ import host.bisquit.foundation.mob.IceSpike
 import host.bisquit.foundation.mob.MobEntities
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.nbt.CompoundTag
+
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.DamageTypeTags
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.goal.Goal
@@ -23,6 +24,8 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import java.util.EnumSet
 
 class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
@@ -39,13 +42,13 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
         targetSelector.addGoal(2, NearestAttackableTargetGoal(this, Player::class.java, true))
     }
 
-    override fun hurt(source: DamageSource, amount: Float): Boolean {
-        if (source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount)
+    override fun hurtServer(level: ServerLevel, source: DamageSource, amount: Float): Boolean {
+        if (source.`is`(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurtServer(level, source, amount)
         if (isInvulnerable) return false
         val player = source.entity as? Player
         if (player != null && player.mainHandItem.isEmpty) return false
         val damage = if (player?.mainHandItem?.`is`(ItemTags.SWORDS) == true || amount > 3) 3f else 0f
-        return super.hurt(source, damage)
+        return super.hurtServer(level, source, damage)
     }
 
     override fun isInWater() = false
@@ -65,7 +68,8 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
         } else if (isAlive && health <= maxHealth / 2 && !summoned) {
             summoned = true
             repeat(4) {
-                val minion = BuiltInRegistries.ENTITY_TYPE.getOptional(Foundation.id("evolved_cold_blaze")).orElse(null)?.create(level())
+                val minion = BuiltInRegistries.ENTITY_TYPE.getOptional(Foundation.id("evolved_cold_blaze")).orElse(null)
+                    ?.create(level(), EntitySpawnReason.MOB_SUMMONED)
                 if (minion != null) {
                     minion.setPos(x + random.nextFloat(), y, z + random.nextFloat())
                     level().addFreshEntity(minion)
@@ -79,7 +83,7 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
 
     fun fireSpike(pitch: Float = xRot, yaw: Float = yHeadRot, height: Double = 1.6, pitchOffset: Float = 1f) {
         val spike = IceSpike(MobEntities.ICE_SPIKE.get(), level())
-        spike.owner = this
+        spike.setOwner(this)
         spike.setPos(x, y + bbHeight / 2 + height, z)
         spike.shootFromRotation(this, pitch, yaw, pitchOffset, 0.8f, 1f)
         level().addFreshEntity(spike)
@@ -93,14 +97,14 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
         }
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        tag.putBoolean("Summoned", summoned)
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        output.putBoolean("Summoned", summoned)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        summoned = tag.getBoolean("Summoned")
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        summoned = input.getBooleanOr("Summoned", false)
     }
 
     private inner class IceAttackGoal : Goal() {
@@ -118,7 +122,7 @@ class BlazeBoss(type: EntityType<out BlazeBoss>, level: Level) :
             if (distance < 4) {
                 if (cooldown <= 0) {
                     cooldown = 20
-                    doHurtTarget(victim)
+                    doHurtTarget(getServerLevel(level()), victim)
                 }
                 moveControl.setWantedPosition(victim.x, victim.y, victim.z, 1.0)
             } else if (distance < getAttributeValue(Attributes.FOLLOW_RANGE).let { it * it }) {

@@ -11,7 +11,8 @@ import net.minecraft.world.entity.ai.control.MoveControl
 import net.minecraft.world.entity.ai.goal.Goal
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.entity.projectile.LargeFireball
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
 import java.util.EnumSet
@@ -38,14 +39,14 @@ class GhastBoss(type: EntityType<out GhastBoss>, level: Level) :
         targetSelector.addGoal(1, NearestAttackableTargetGoal(this, Player::class.java, 10, true, false, null))
     }
 
-    override fun hurt(source: DamageSource, amount: Float): Boolean {
+    override fun hurtServer(level: ServerLevel, source: DamageSource, amount: Float): Boolean {
         val reflected = source.directEntity is LargeFireball && source.entity is Player
-        return super.hurt(source, if (reflected) 5f else amount)
+        return super.hurtServer(level, source, if (reflected) 5f else amount)
     }
 
-    override fun isInvulnerableTo(source: DamageSource): Boolean {
+    override fun isInvulnerableTo(level: ServerLevel, source: DamageSource): Boolean {
         if (source.directEntity is LargeFireball && source.entity is Player) return isInvulnerable
-        return super.isInvulnerableTo(source)
+        return super.isInvulnerableTo(level, source)
     }
 
     override fun getAmbientSound() = SoundEvents.GHAST_AMBIENT
@@ -120,7 +121,7 @@ class GhastBoss(type: EntityType<out GhastBoss>, level: Level) :
         }
     }
 
-    private inner class FlightControl : MoveControl(this) {
+    private inner class FlightControl : MoveControl<GhastBoss>(this@GhastBoss) {
         private var cooldown = 0
         override fun tick() {
             if (operation != Operation.MOVE_TO || cooldown-- > 0) return

@@ -12,8 +12,7 @@ object MobFeature : Feature {
 
     override fun register(modBus: IEventBus) {
         MobEntities.register.register(modBus)
-        MobLoot.register.register(modBus)
-        MobLoot.entries.register(modBus)
+        MobLoot.register(modBus)
         if (MobEggs !in Modules.all) MobEggs.register(modBus)
         modBus.addListener(MobEntities::attributes)
         modBus.addListener(MobEntities::spawnPlacements)

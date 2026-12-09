@@ -1,13 +1,8 @@
 package host.bisquit.foundation.cutscene.client
 
 import com.mojang.blaze3d.platform.NativeImage
-import com.mojang.blaze3d.vertex.PoseStack
-import com.mojang.blaze3d.vertex.VertexConsumer
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.vehicle.client.VehicleObjModels
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.LightTexture
-import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.resources.Identifier
 import org.joml.Vector3f
 import java.util.Random
@@ -48,8 +43,8 @@ internal object Props {
 
     /** RGB of an image pixel, 0 to 1. */
     private fun NativeImage.rgb(x: Int, y: Int): FloatArray {
-        val abgr = getPixelRGBA(x, y)
-        return floatArrayOf((abgr and 0xFF) / 255f, (abgr shr 8 and 0xFF) / 255f, (abgr shr 16 and 0xFF) / 255f)
+        val argb = getPixel(x, y)
+        return floatArrayOf((argb shr 16 and 0xFF) / 255f, (argb shr 8 and 0xFF) / 255f, (argb and 0xFF) / 255f)
     }
 
     /**
@@ -148,51 +143,48 @@ internal object Props {
         return mesh.build()
     }
 
-    /** Collects model vertices drawn through vanilla renderers, as quads in the films' space (Minecraft x, -z, y). */
-    private class Recorder(val mesh: MeshBuilder, val shaded: Boolean, val keep: (List<Vector3f>) -> Boolean = { true }) : VertexConsumer {
-        private val corners = ArrayList<Vector3f>(4)
-        private val uvs = ArrayList<Float>(8)
-        private var normal = Vector3f()
-
-        override fun addVertex(x: Float, y: Float, z: Float): VertexConsumer {
-            corners += Vector3f(x, y, z)
-            return this
-        }
-
-        override fun setColor(red: Int, green: Int, blue: Int, alpha: Int) = this
-        override fun setUv1(u: Int, v: Int) = this
-        override fun setUv2(u: Int, v: Int) = this
-
-        override fun setUv(u: Float, v: Float): VertexConsumer {
-            uvs += u
-            uvs += v
-            return this
-        }
-
-        override fun setNormal(x: Float, y: Float, z: Float): VertexConsumer {
-            normal = Vector3f(x, -z, y)
-            if (corners.size == 4) flush()
-            return this
-        }
-
-        private fun flush() {
-            if (keep(corners)) {
-                val shade = if (shaded) blockShade(normal.x, normal.y, normal.z) else 1f
-                corners.forEachIndexed { n, c -> mesh.vertex(c.x, -c.z, c.y, uvs[2 * n], uvs[2 * n + 1], shade, shade, shade) }
-            }
-            corners.clear()
-            uvs.clear()
-        }
-    }
-
     private const val ROCKET = "rocket_tier_1"
     private const val LANDER = "lander_t1"
     private val rocketTexture: Identifier = Foundation.id("textures/model/$ROCKET.png")
 
+    /**
+     * Adds the faces of the OBJ [group] of `models/obj/<model>.obj` that [keep] accepts, as quads in the films' space
+     * (Minecraft x, -z, y). Triangles repeat their last corner; V is flipped as the in-game OBJ models flip it.
+     */
     private fun obj(mesh: MeshBuilder, group: String, shaded: Boolean, model: String = ROCKET, keep: (List<Vector3f>) -> Boolean = { true }) {
-        val recorder = Recorder(mesh, shaded, keep)
-        VehicleObjModels.draw(model, group, PoseStack(), MultiBufferSource { recorder }, LightTexture.FULL_BRIGHT)
+        val positions = mutableListOf<Vector3f>()
+        val uvs = mutableListOf<FloatArray>()
+        val normals = mutableListOf<Vector3f>()
+        var current = ""
+        Minecraft.getInstance().resourceManager.open(Foundation.id("models/obj/$model.obj")).bufferedReader().useLines { lines ->
+            for (line in lines) {
+                val parts = line.trim().split(WHITESPACE)
+                when (parts[0]) {
+                    "v" -> positions += Vector3f(parts[1].toFloat(), parts[2].toFloat(), parts[3].toFloat())
+                    "vt" -> uvs += floatArrayOf(parts[1].toFloat(), 1 - parts[2].toFloat())
+                    "vn" -> normals += Vector3f(parts[1].toFloat(), parts[2].toFloat(), parts[3].toFloat())
+                    "o", "g" -> current = parts.getOrElse(1) { "" }
+                    "f" -> if (current == group) face(mesh, parts.drop(1).map { it.split('/') }, positions, uvs, normals, shaded, keep)
+                }
+            }
+        }
     }
+
+    private fun face(mesh: MeshBuilder, corners: List<List<String>>, positions: List<Vector3f>, uvs: List<FloatArray>, normals: List<Vector3f>,
+        shaded: Boolean, keep: (List<Vector3f>) -> Boolean) {
+        val quad = if (corners.size == 3) corners + listOf(corners[2]) else corners.take(4)
+        val points = quad.map { positions[it[0].toInt() - 1] }
+        if (!keep(points)) return
+        val normal = quad.last().getOrNull(2)?.takeIf(String::isNotEmpty)?.let { normals[it.toInt() - 1] } ?: Vector3f(0f, 1f, 0f)
+        val shade = if (shaded) blockShade(normal.x, -normal.z, normal.y) else 1f
+        quad.forEachIndexed { index, corner ->
+            val uv = corner.getOrNull(1)?.takeIf(String::isNotEmpty)?.let { uvs[it.toInt() - 1] } ?: floatArrayOf(0f, 0f)
+            val p = points[index]
+            mesh.vertex(p.x, -p.z, p.y, uv[0], uv[1], shade, shade, shade)
+        }
+    }
+
+    private val WHITESPACE = Regex("\\s+")
 
     /** The tier 1 rocket standing on the origin, nose up: its body shaded, the burn and beacon glowing. */
     fun rocket(): Pair<Mesh, Mesh> {

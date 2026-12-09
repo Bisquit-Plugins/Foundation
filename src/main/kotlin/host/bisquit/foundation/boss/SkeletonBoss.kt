@@ -2,11 +2,10 @@ package host.bisquit.foundation.boss
 
 import host.bisquit.foundation.core.registry.ModSounds
 import host.bisquit.foundation.progress.ProgressTriggers
-import net.minecraft.nbt.CompoundTag
+import net.minecraft.core.UUIDUtil
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.BossEvent
 import net.minecraft.world.damagesource.DamageSource
@@ -22,10 +21,12 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
 import net.minecraft.world.entity.monster.RangedAttackMob
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.entity.projectile.Arrow
+import net.minecraft.world.entity.projectile.arrow.Arrow
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
 import kotlin.math.cos
 import kotlin.math.sin
@@ -64,11 +65,8 @@ class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
     override fun isInWater() = false
     @Suppress("OVERRIDE_DEPRECATION")
     override fun isPushedByFluid() = false
-    override fun getDeathSound() = null
-    override fun getHurtSound(source: DamageSource): SoundEvent? {
-        playSound(ModSounds.ENTITY_OOH.get(), soundVolume, voicePitch + 1f)
-        return null
-    }
+    override fun getDeathSound() = SoundEvents.EMPTY
+    override fun playHurtSound(source: DamageSource) = playSound(ModSounds.ENTITY_OOH.get(), soundVolume, voicePitch + 1f)
 
     override fun aiStep() {
         super.aiStep()
@@ -87,14 +85,14 @@ class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
                 if (away.lengthSqr() < 0.0001) away = Vec3(random.nextDouble() - 0.5, 0.0, random.nextDouble() - 0.5)
                 val motion = passenger.deltaMovement.scale(0.5).add(away.normalize().scale(2.4)).add(0.0, 0.48, 0.0)
                 passenger.deltaMovement = Vec3(motion.x, motion.y.coerceAtMost(0.4), motion.z)
-                passenger.hurtMarked = true
+                passenger.needsSync = true
                 broadcastBossSound(SoundEvents.ARROW_SHOOT, 0.2f)
             }
             thrownId = null
         }
         if (throwTimer == 0 && postThrowDelay == 0 && !isVehicle) {
             val player = target as? Player ?: return
-            if (boundingBox.inflate(0.2).intersects(player.boundingBox) && player.startRiding(this, true)) {
+            if (boundingBox.inflate(0.2).intersects(player.boundingBox) && player.startRiding(this, true, true)) {
                 throwTimer = 40
                 broadcastBossSound(ModSounds.ENTITY_BOSSLAUGH.get(), 0.2f)
             }
@@ -121,18 +119,18 @@ class SkeletonBoss(type: EntityType<out SkeletonBoss>, level: Level) :
         dropBow(level)
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        tag.putInt("ThrowTimer", throwTimer)
-        tag.putInt("ThrowDelay", postThrowDelay)
-        thrownId?.let { tag.putUUID("Thrown", it) }
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        output.putInt("ThrowTimer", throwTimer)
+        output.putInt("ThrowDelay", postThrowDelay)
+        output.storeNullable("Thrown", UUIDUtil.CODEC, thrownId)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        throwTimer = tag.getInt("ThrowTimer")
-        postThrowDelay = tag.getInt("ThrowDelay")
-        thrownId = if (tag.hasUUID("Thrown")) tag.getUUID("Thrown") else null
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        throwTimer = input.getIntOr("ThrowTimer", 0)
+        postThrowDelay = input.getIntOr("ThrowDelay", 0)
+        thrownId = input.read("Thrown", UUIDUtil.CODEC).orElse(null)
     }
 
     companion object {

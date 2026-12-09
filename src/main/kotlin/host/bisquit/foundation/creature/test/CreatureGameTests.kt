@@ -5,6 +5,8 @@ import host.bisquit.foundation.creature.*
 import host.bisquit.foundation.energy.EnergyFeature
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.mob.MobEntities
+import host.bisquit.foundation.mob.test.loadTag
+import host.bisquit.foundation.mob.test.savedTag
 import host.bisquit.foundation.oxygen.environment
 import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.player.PlayerFeature
@@ -14,11 +16,12 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
+
 import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.effect.MobEffects
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntitySpawnReason
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameType
@@ -32,14 +35,14 @@ object CreatureGameTests {
     fun alienRequiresCommunicationGearAndConvertsInLightning(helper: GameTestHelper) {
         val villager = helper.spawnWithNoFreeWill(CreatureFeature.alienVillager.get(), 4, 2, 4)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        villager.interact(player, InteractionHand.MAIN_HAND)
+        villager.interact(player, InteractionHand.MAIN_HAND, villager.position())
         helper.assertTrue(!villager.isTrading, "Alien trading requires an equipped frequency module")
         player.getData(PlayerFeature.gear)[GearSlot.FREQUENCY_MODULE] = ItemStack(creatureItem("frequency_module"))
-        villager.interact(player, InteractionHand.MAIN_HAND)
+        villager.interact(player, InteractionHand.MAIN_HAND, villager.position())
         helper.assertTrue(villager.tradingPlayer === player, "Frequency gear must allow communication")
         villager.customName = Component.literal("Test alien")
         villager.isNoAi = true
-        val lightning = requireNotNull(EntityType.LIGHTNING_BOLT.create(helper.level))
+        val lightning = requireNotNull(EntityTypes.LIGHTNING_BOLT.create(helper.level, EntitySpawnReason.TRIGGERED))
         villager.thunderHit(helper.level, lightning)
         val witch = helper.getEntities(MobEntities.EVOLVED_WITCH.get(), BlockPos(4, 2, 4), 2.0).single()
         helper.assertTrue(villager.isRemoved && witch.isNoAi && witch.customName?.string == "Test alien",
@@ -61,7 +64,7 @@ object CreatureGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(Items.BEEF, 2))
         wolf.mobInteract(player, InteractionHand.MAIN_HAND)
         helper.assertTrue(wolf.health == 13f && player.mainHandItem.count == 1, "Raw beef must heal the old three health")
-        val environment = requireNotNull(helper.level.registryAccess().celestialBodies.getHolderOrThrow(CelestialBodies.MOON).value().environment)
+        val environment = requireNotNull(helper.level.registryAccess().celestialBodies.getOrThrow(CelestialBodies.MOON).value().environment)
             .copy(temperature = 2f, thermalSwing = 0f)
         wolf.gear.setItem(0, ItemStack(creatureItem("oxygen_mask")))
         wolf.gear.setItem(2, ItemStack(creatureItem("light_oxygen_tank")))
@@ -110,7 +113,7 @@ object CreatureGameTests {
         val home = VillageDoor(helper.absolutePos(BlockPos(8, 2, 8)), Direction.SOUTH)
         helper.succeedWhen {
             helper.assertTrue(villager.village?.doors == listOf(home), "The door's roofed south side must be its inside: ${villager.village?.doors}")
-            helper.assertTrue(villager.hasRestriction() && villager.restrictCenter == home.pos, "The villager must keep to its village")
+            helper.assertTrue(villager.hasHome() && villager.homePosition == home.pos, "The villager must keep to its village")
         }
     }
 
@@ -139,8 +142,8 @@ object CreatureGameTests {
                 offers[6].result.getOrDefault(EnergyFeature.ENERGY, 0) > 0,
             "Equipment trades must preserve the old charge levels")
         helper.assertTrue(offers[11].costA.count == 2 && offers[12].costA.count == 2, "Compressed metals cost two ingots")
-        val restored = requireNotNull(CreatureFeature.alienVillager.get().create(helper.level))
-        restored.load(villager.saveWithoutId(CompoundTag()))
+        val restored = requireNotNull(CreatureFeature.alienVillager.get().create(helper.level, EntitySpawnReason.LOAD))
+        restored.loadTag(villager.savedTag())
         helper.assertTrue(restored.getOffers().size == offers.size, "Trades must survive save/load")
         helper.succeed()
     }
@@ -168,8 +171,8 @@ object CreatureGameTests {
         helper.assertTrue(!wolf.canBreatheWithoutOxygen, "Empty tank must not provide oxygen")
         wolf.gear.setItem(2, ItemStack(creatureItem("infinite_oxygen")))
         helper.assertTrue(wolf.canBreatheWithoutOxygen, "Infinite oxygen must be usable")
-        val restored = requireNotNull(CreatureFeature.astroWolf.get().create(helper.level))
-        restored.load(wolf.saveWithoutId(CompoundTag()))
+        val restored = requireNotNull(CreatureFeature.astroWolf.get().create(helper.level, EntitySpawnReason.LOAD))
+        restored.loadTag(wolf.savedTag())
         helper.assertTrue(restored.canBreatheWithoutOxygen && restored.maxHealth == 35f, "Wolf equipment and health must survive save/load")
         helper.succeed()
     }

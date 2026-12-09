@@ -6,12 +6,12 @@ import host.bisquit.foundation.mob.*
 import net.minecraft.core.BlockPos
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
+
 import net.minecraft.tags.EntityTypeTags
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.EntityType
-import net.minecraft.world.entity.MobSpawnType
+import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.item.Items
@@ -28,9 +28,7 @@ object MobGameTests {
         val zombie = helper.spawn(MobEntities.EVOLVED_ZOMBIE.get(), 4, 2, 4)
         zombie.isNoAi = true
         zombie.setNoGravity(true)
-        val tag = zombie.saveWithoutId(CompoundTag())
-        tag.putInt("InWaterTime", 599)
-        zombie.load(tag)
+        zombie.setInWaterTime(599)
         BlockPos.betweenClosed(3, 1, 3, 5, 5, 5).forEach { helper.setBlock(it, Blocks.WATER) }
         helper.runAfterDelay(60) {
             helper.assertTrue(zombie.isAlive && !zombie.isUnderWaterConverting, "An evolved zombie must retain its oxygen gear underwater")
@@ -46,9 +44,9 @@ object MobGameTests {
         juicer.isNoAi = true
         juicer.setNoGravity(true)
         val destination = helper.absolutePos(BlockPos(4, 6, 4))
-        val tag = juicer.saveWithoutId(CompoundTag())
+        val tag = juicer.savedTag()
         tag.putLong("JumpTarget", destination.asLong())
-        juicer.load(tag)
+        juicer.loadTag(tag)
         helper.assertTrue(juicer.hanging && juicer.falling, "A saved jump must restore the shared hanging/falling flag")
         juicer.setPos(destination.x + 0.3, destination.y - 2.0, destination.z + 0.3)
         juicer.deltaMovement = Vec3.ZERO
@@ -65,7 +63,7 @@ object MobGameTests {
         helper.assertTrue(mob.getAttributeValue(Attributes.ATTACK_DAMAGE) == attack,
             "$type attack damage: ${mob.getAttributeValue(Attributes.ATTACK_DAMAGE)}, expected $attack")
         helper.assertTrue((mob as? Breathless)?.canBreatheWithoutOxygen == true, "$type requires oxygen")
-        val table = helper.level.server.reloadableRegistries().getLootTable(mob.lootTable)
+        val table = helper.level.server.reloadableRegistries().getLootTable(mob.lootTable.orElseThrow())
         helper.assertTrue(table !== LootTable.EMPTY, "$type loot table did not load")
         helper.assertTrue(table.getPool("main") != null, "$type loot table has no pools")
         mob.discard()
@@ -112,16 +110,15 @@ object MobGameTests {
     @JvmStatic
     fun creeperExplosionAndBaby(helper: GameTestHelper) {
         val creeper = helper.spawn(MobEntities.EVOLVED_CREEPER.get(), 0, 1, 0)
-        val tag = creeper.saveWithoutId(CompoundTag())
-        helper.assertTrue(tag.getByte("ExplosionRadius").toInt() == 3, "Evolved creeper explosion radius must be 3")
+        helper.assertTrue(creeper.savedTag().getByteOr("ExplosionRadius", 0).toInt() == 3, "Evolved creeper explosion radius must be 3")
         val speed = creeper.getAttributeValue(Attributes.MOVEMENT_SPEED)
         creeper.setBaby(true)
         helper.assertTrue(creeper.isBaby && abs(creeper.bbWidth - 0.35f) < 0.0001f, "Baby creeper must be half size")
         helper.assertTrue(abs(creeper.getAttributeValue(Attributes.MOVEMENT_SPEED) - speed * 1.5) < 0.0001, "Baby creeper must move 50% faster")
-        val restored = MobEntities.EVOLVED_CREEPER.get().create(helper.level)
+        val restored = MobEntities.EVOLVED_CREEPER.get().create(helper.level, EntitySpawnReason.LOAD)
         helper.assertTrue(restored != null, "Could not create evolved creeper")
         restored?.let {
-            it.load(creeper.saveWithoutId(CompoundTag()))
+            it.loadTag(creeper.savedTag())
             helper.assertTrue(it.isBaby, "Baby creeper state must survive saving")
         }
         creeper.discard()
@@ -132,7 +129,7 @@ object MobGameTests {
     @JvmStatic
     fun skeletonSpawnsWithBow(helper: GameTestHelper) {
         val skeleton = helper.spawn(MobEntities.EVOLVED_SKELETON.get(), 0, 1, 0)
-        skeleton.finalizeSpawn(helper.level, helper.level.getCurrentDifficultyAt(skeleton.blockPosition()), MobSpawnType.SPAWN_EGG, null)
+        skeleton.finalizeSpawn(helper.level, helper.level.getCurrentDifficultyAt(skeleton.blockPosition()), EntitySpawnReason.SPAWN_ITEM_USE, null)
         helper.assertTrue(skeleton.mainHandItem.`is`(Items.BOW), "Evolved skeleton must spawn holding a bow")
         skeleton.discard()
         helper.succeed()
@@ -149,7 +146,7 @@ object MobGameTests {
             mob.discard()
         }
         listOf(MobEntities.EVOLVED_SPIDER.get(), MobEntities.SLUDGELING.get(), MobEntities.JUICER.get()).forEach { type ->
-            helper.assertTrue(type.`is`(EntityTypeTags.ARTHROPOD), "$type must be an arthropod")
+            helper.assertTrue(type.builtInRegistryHolder().`is`(EntityTypeTags.ARTHROPOD), "$type must be an arthropod")
         }
         listOf(MobEntities.SLUDGELING.get(), MobEntities.JUICER.get()).forEach { type ->
             val mob = helper.spawn(type, 0, 1, 0)
