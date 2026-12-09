@@ -36,7 +36,7 @@ object Workbenches : MachineFamily() {
         if (!UnlockedSchematics.of(player).canOpen(page)) return false
         if (!player.level().isClientSide) player.openMenu(
             SimpleMenuProvider({ id, inventory, _ -> menuFor(id, inventory, pos, page) }, page.title),
-            { buffer -> buffer.writeBlockPos(pos); buffer.writeResourceLocation(page.id) },
+            { buffer -> buffer.writeBlockPos(pos); buffer.writeIdentifier(page.id) },
         )
         return true
     }
@@ -47,7 +47,7 @@ object Workbenches : MachineFamily() {
             (event.level.getBlockEntity(event.pos.subtract(offset)) as? WorkbenchBlockEntity)?.takeIf { !it.compact }
         } ?: return
         open(event.entity, main.blockPos)
-        event.cancellationResult = InteractionResult.sidedSuccess(event.level.isClientSide)
+        event.cancellationResult = InteractionResult.SUCCESS
         event.isCanceled = true
     }
 
@@ -65,17 +65,12 @@ object Workbenches : MachineFamily() {
 class WorkbenchBlock(properties: Properties, val compact: Boolean) : MachineBlock(properties, Workbenches.BLOCK_ENTITY) {
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         Workbenches.open(player, pos)
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     override fun setPlacedBy(level: Level, pos: BlockPos, state: BlockState, placer: LivingEntity?, stack: ItemStack) {
         super.setPlacedBy(level, pos, state, placer, stack)
         if (!level.isClientSide) (level.getBlockEntity(pos) as? WorkbenchBlockEntity)?.createParts()
-    }
-
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!state.`is`(newState.block)) (level.getBlockEntity(pos) as? WorkbenchBlockEntity)?.removeParts()
-        super.onRemove(state, level, pos, newState, moving)
     }
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape =
@@ -103,10 +98,10 @@ class WorkbenchBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
         assembled = true
     }
 
-    internal fun removeParts() {
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        super.preRemoveSideEffects(pos, state)
         val level = level ?: return
-        if (!assembled || compact) return
-        PowerMultiblock.clear(level, worldPosition, Workbenches.offsets.map { PowerPart(worldPosition.offset(it), MultiblockType.ROCKET_ASSEMBLER) })
+        if (assembled && !compact) PowerMultiblock.clear(level, pos, Workbenches.offsets.map { PowerPart(pos.offset(it), MultiblockType.ROCKET_ASSEMBLER) })
     }
 
     private var validated = false

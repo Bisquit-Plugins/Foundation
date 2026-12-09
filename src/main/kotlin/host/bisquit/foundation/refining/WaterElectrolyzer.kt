@@ -9,15 +9,13 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.level.material.Fluids
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
 class WaterElectrolyzer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.ELECTROLYZER.get(), pos, state,
     if (AdminConfig.hardMode.get()) 150 else 120) {
     override val tier = 2
     override val energyInput = Face.BOTTOM
-    override val fluidTank = tank(4000) { it.fluid.isSame(Fluids.WATER) }
+    override val fluidTank = tank(4000, ::isWater)
     val waterTank get() = fluidTank
     val oxygenTank = tank(4000) { it.fluid.isSame(SpaceFluids.OXYGEN.source.get()) }
     val hydrogenTank = tank(4000) { it.fluid.isSame(SpaceFluids.HYDROGEN.source.get()) }
@@ -27,7 +25,7 @@ class WaterElectrolyzer(pos: BlockPos, state: BlockState) : FluidMachine(Refinin
         MachineFluidPort(hydrogenTank, outputs = setOf(Face.RIGHT), outputRate = 500),
     )
     override val inventory = slots(
-        processingBatterySlot(), fluidContainer({ waterTank.isFluidValid(it) }),
+        processingBatterySlot(), fluidContainer(::isWater),
         MachineSlot(::isValve, insert = null, limit = 1), MachineSlot(::isValve, insert = null, limit = 1),
     )
     override val menuType = RefiningMachines.ELECTROLYZER_MENU
@@ -40,12 +38,12 @@ class WaterElectrolyzer(pos: BlockPos, state: BlockState) : FluidMachine(Refinin
 
     override fun tick() {
         emptyContainer(1, waterTank)
-        if (isValve(inventory[2])) oxygenTank.drain(VENT_AMOUNT, FluidAction.EXECUTE)
-        if (isValve(inventory[3])) hydrogenTank.drain(VENT_AMOUNT, FluidAction.EXECUTE)
+        if (isValve(inventory[2])) oxygenTank.drain(VENT_AMOUNT)
+        if (isValve(inventory[3])) hydrogenTank.drain(VENT_AMOUNT)
         process(cycleTicks(energy.poweredByTier)) {
-            oxygenTank.fill(FluidStack(SpaceFluids.OXYGEN.source, OXYGEN_OUTPUT), FluidAction.EXECUTE)
-            hydrogenTank.fill(FluidStack(SpaceFluids.HYDROGEN.source, HYDROGEN_OUTPUT), FluidAction.EXECUTE)
-            waterTank.drain(WATER_INPUT, FluidAction.EXECUTE)
+            oxygenTank.fill(FluidStack(SpaceFluids.OXYGEN.source, OXYGEN_OUTPUT))
+            hydrogenTank.fill(FluidStack(SpaceFluids.HYDROGEN.source, HYDROGEN_OUTPUT))
+            waterTank.drain(WATER_INPUT)
         }
     }
 

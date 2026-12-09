@@ -19,13 +19,13 @@ object CraftingFeature : Feature {
     private val attachments = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Foundation.ID)
     private val menus = DeferredRegister.create(Registries.MENU, Foundation.ID)
     val schematics = attachments.register("unlocked_schematics") { ->
-        AttachmentType.builder { -> UnlockedSchematics() }.serialize(UnlockedSchematics.Serializer).copyOnDeath()
+        AttachmentType.builder { -> UnlockedSchematics() }.serialize(UnlockedSchematics.CODEC).copyOnDeath()
             .sync({ holder, player -> holder === player }, UnlockedSchematics.STREAM_CODEC).build()
     }
     val workbenchMenu = menus.register("rocket_assembler") { ->
         IMenuTypeExtension.create { id, inventory, buffer ->
             val pos = buffer.readBlockPos()
-            val page = requireNotNull(SchematicPages.find(buffer.readResourceLocation()))
+            val page = requireNotNull(SchematicPages.find(buffer.readIdentifier()))
             WorkbenchMenu(id, inventory, pos, page)
         }
     }
@@ -37,8 +37,7 @@ object CraftingFeature : Feature {
         menus.register(modBus)
         modBus.addListener { event: RegisterCapabilitiesEvent ->
             listOf(Fabricators.BASIC, Fabricators.ADVANCED).forEach { type ->
-                event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get()) { machine, side -> machine.sidedItems(side) }
-                event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type.get()) { machine, side -> machine.powerFor(side) }
+                event.registerBlockEntity(Capabilities.Energy.BLOCK, type.get()) { machine, side -> machine.powerFor(side) }
             }
             families.forEach { it.registerCapabilities(event) }
         }

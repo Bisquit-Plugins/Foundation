@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import host.bisquit.foundation.machine.MachineRecipe
-import net.minecraft.core.NonNullList
 import net.minecraft.core.component.DataComponents
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
@@ -23,18 +22,16 @@ data class CircuitInput(val stacks: List<ItemStack>) : RecipeInput {
 class CircuitFabricatingRecipe(val inputs: List<Ingredient>, result: ItemStack) : MachineRecipe<CircuitInput>(result) {
     init { require(inputs.size == 5) { "A circuit fabricating recipe needs five ingredients" } }
 
+    /** Plain ingredients refuse stacks with extra components, except the NoPlacing-only custom data LevelUp left behind. */
     override fun matches(input: CircuitInput, level: Level) = input.size() == 5 && inputs.indices.all { index ->
         val ingredient = inputs[index]
         val stack = input.getItem(index)
-        if (!ingredient.test(stack)) false
-        else if (ingredient.isCustom || stack.isEmpty) true
-        else {
-            val candidate = stack.copy()
-            if (candidate.get(DataComponents.CUSTOM_DATA)?.copyTag()?.allKeys == setOf("NoPlacing")) candidate.remove(DataComponents.CUSTOM_DATA)
-            ingredient.items.any { ItemStack.isSameItemSameComponents(it, candidate) }
-        }
+        ingredient.test(stack) && (ingredient.isCustom || stack.isEmpty || stack.copy().apply {
+            if (get(DataComponents.CUSTOM_DATA)?.copyTag()?.keySet() == setOf("NoPlacing")) remove(DataComponents.CUSTOM_DATA)
+        }.isComponentsPatchEmpty)
     }
-    override fun getIngredients() = NonNullList.of(Ingredient.EMPTY, *inputs.toTypedArray())
+
+    override val ingredients get() = inputs
     override fun getType() = Fabricators.RECIPES.get()
     override fun getSerializer() = Fabricators.SERIALIZER.get()
 
@@ -42,7 +39,7 @@ class CircuitFabricatingRecipe(val inputs: List<Ingredient>, result: ItemStack) 
         val CODEC: MapCodec<CircuitFabricatingRecipe> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
                 Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(CircuitFabricatingRecipe::inputs),
-                ItemStack.STRICT_CODEC.fieldOf("result").forGetter(CircuitFabricatingRecipe::result),
+                MachineRecipe.RESULT_CODEC.fieldOf("result").forGetter(CircuitFabricatingRecipe::result),
             ).apply(instance, ::CircuitFabricatingRecipe)
         }
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, CircuitFabricatingRecipe> = StreamCodec.composite(
@@ -67,9 +64,9 @@ class RocketAssemblerRecipe(val page: Identifier, val inputs: Map<Int, Ingredien
 
     override fun matches(input: WorkbenchInput, level: Level) = page == input.page &&
         inputs.keys.all { it < input.size() } &&
-        (1 until input.size()).all { (inputs[it] ?: Ingredient.EMPTY).test(input.getItem(it)) }
+        (1 until input.size()).all { slot -> inputs[slot]?.test(input.getItem(slot)) ?: input.getItem(slot).isEmpty }
 
-    override fun getIngredients() = NonNullList.of(Ingredient.EMPTY, *inputs.toSortedMap().values.toTypedArray())
+    override val ingredients get() = inputs.toSortedMap().values.toList()
     override fun getType() = Workbenches.RECIPES.get()
     override fun getSerializer() = Workbenches.SERIALIZER.get()
 
@@ -82,29 +79,15 @@ class RocketAssemblerRecipe(val page: Identifier, val inputs: Map<Int, Ingredien
             instance.group(
                 Identifier.CODEC.fieldOf("page").forGetter(RocketAssemblerRecipe::page),
                 INPUTS.fieldOf("ingredients").forGetter(RocketAssemblerRecipe::inputs),
-                ItemStack.STRICT_CODEC.fieldOf("result").forGetter(RocketAssemblerRecipe::result),
+                MachineRecipe.RESULT_CODEC.fieldOf("result").forGetter(RocketAssemblerRecipe::result),
             ).apply(instance, ::RocketAssemblerRecipe)
         }
-        val STREAM_CODEC = object : StreamCodec<RegistryFriendlyByteBuf, RocketAssemblerRecipe> {
-            override fun decode(buffer: RegistryFriendlyByteBuf): RocketAssemblerRecipe {
-                val page = buffer.readResourceLocation()
-                val size = buffer.readVarInt()
-                require(size in 1..25)
-                val inputs = buildMap {
-                    repeat(size) { put(buffer.readVarInt(), Ingredient.CONTENTS_STREAM_CODEC.decode(buffer)) }
-                }
-                return RocketAssemblerRecipe(page, inputs, ItemStack.STREAM_CODEC.decode(buffer))
-            }
-
-            override fun encode(buffer: RegistryFriendlyByteBuf, value: RocketAssemblerRecipe) {
-                buffer.writeResourceLocation(value.page)
-                buffer.writeVarInt(value.inputs.size)
-                value.inputs.forEach { (slot, ingredient) ->
-                    buffer.writeVarInt(slot)
-                    Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, ingredient)
-                }
-                ItemStack.STREAM_CODEC.encode(buffer, value.result)
-            }
-        }
+        val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, RocketAssemblerRecipe> = StreamCodec.composite(
+            Identifier.STREAM_CODEC, RocketAssemblerRecipe::page,
+            ByteBufCodecs.map<RegistryFriendlyByteBuf, Int, Ingredient, Map<Int, Ingredient>>(::HashMap, ByteBufCodecs.VAR_INT,
+                Ingredient.CONTENTS_STREAM_CODEC, 25), RocketAssemblerRecipe::inputs,
+            ItemStack.STREAM_CODEC, RocketAssemblerRecipe::result,
+            ::RocketAssemblerRecipe,
+        )
     }
 }

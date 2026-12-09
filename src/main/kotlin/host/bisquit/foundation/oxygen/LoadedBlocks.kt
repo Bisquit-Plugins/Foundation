@@ -6,8 +6,8 @@ import net.minecraft.world.level.block.state.BlockState
 
 /** Visits matching blocks in loaded sections only. The callback must not retain the mutable position. */
 internal fun forEachLoadedBlock(level: ServerLevel, min: BlockPos, max: BlockPos, matches: (BlockState) -> Boolean, visit: (BlockPos) -> Unit) {
-    val bottom = maxOf(min.y, level.minBuildHeight)
-    val top = minOf(max.y, level.maxBuildHeight - 1)
+    val bottom = maxOf(min.y, level.minY)
+    val top = minOf(max.y, level.maxY)
     if (bottom > top) return
     val pos = BlockPos.MutableBlockPos()
     for (cx in (min.x shr 4)..(max.x shr 4)) for (cz in (min.z shr 4)..(max.z shr 4)) {

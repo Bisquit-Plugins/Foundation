@@ -1,9 +1,10 @@
 package host.bisquit.foundation.crafting
 
-import host.bisquit.foundation.recipe.recipesOf
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.util.Prediction
 import net.minecraft.world.Container
 import net.minecraft.world.SimpleContainer
 import net.minecraft.world.entity.player.Inventory
@@ -21,6 +22,11 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
     private val player get() = playerInventory.player
     val matrix = object : SimpleContainer(page.matrixSize) {
         override fun getMaxStackSize() = if (page.result == null) 64 else 1
+
+        override fun setChanged() {
+            super.setChanged()
+            slotsChanged(this)
+        }
     }
     private val result = SimpleContainer(1)
     private var consuming = false
@@ -31,7 +37,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         resultIndex = page.result?.let { location ->
             addSlot(object : Slot(result, 0, location.x, location.y) {
                 override fun mayPlace(stack: ItemStack) = false
-                override fun mayPickup(player: Player) = allowed(player) && currentRecipe() != null
+                override fun mayPickup(player: Player) = allowed(player) && (player.level().isClientSide || currentRecipe() != null)
                 override fun onTake(player: Player, stack: ItemStack) = consume(player, stack)
             })
             0
@@ -46,13 +52,16 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
             addSlot(Slot(playerInventory, 9 + column + row * 9, page.inventoryX + column * 18, page.inventoryY + row * 18))
         } }
         repeat(9) { addSlot(Slot(playerInventory, it, page.inventoryX + it * 18, page.hotbarY)) }
-        matrix.addListener { slotsChanged(it) }
         updateResult()
     }
 
     private fun input() = WorkbenchInput(page.id, List(matrix.containerSize) { matrix.getItem(it) })
 
-    private fun currentRecipe() = player.level().recipeManager.getRecipeFor(Workbenches.RECIPES.get(), input(), player.level()).orElse(null)?.value()
+    /** Recipes live on the server only; the client leaves matching to it. */
+    private val serverLevel get() = player.level() as? ServerLevel
+
+    private fun currentRecipe() =
+        serverLevel?.let { level -> level.recipeAccess().getRecipeFor(Workbenches.RECIPES.get(), input(), level).orElse(null)?.value() }
 
     private fun allowed(player: Player) = UnlockedSchematics.of(player).canOpen(page)
 
@@ -62,8 +71,8 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
             return id.namespace == Foundation.ID &&
                 (SchematicPages.all.any { it.schematic == id.path } || id.path == "schematic_port_nuclear_reactor")
         }
-        return player.level().recipeManager.recipesOf(Workbenches.RECIPES.get())
-            .any { it.value().page == page.id && it.value().inputs[index]?.test(stack) == true }
+        return serverLevel?.recipeAccess()?.recipeMap()?.byType(Workbenches.RECIPES.get())
+            ?.any { it.value().page == page.id && it.value().inputs[index]?.test(stack) == true } ?: true
     }
 
     override fun slotsChanged(container: Container) {
@@ -86,14 +95,14 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         for (location in page.slots) {
             val ingredient = matrix.getItem(location.index)
             if (ingredient.isEmpty) continue
-            val remainder = if (ingredient.item is CanisterItem) ItemStack.EMPTY else ingredient.craftingRemainingItem
+            val remainder = if (ingredient.item is CanisterItem) ItemStack.EMPTY else ingredient.craftingRemainder?.create() ?: ItemStack.EMPTY
             matrix.removeItem(location.index, 1)
             if (!remainder.isEmpty && !player.inventory.add(remainder)) {
-                if (matrix.getItem(location.index).isEmpty) matrix.setItem(location.index, remainder) else player.drop(remainder, false)
+                if (matrix.getItem(location.index).isEmpty) matrix.setItem(location.index, remainder) else player.drop(remainder, false, Prediction.SERVER_ONLY)
             }
         }
         consuming = false
-        stack.onCraftedBy(player.level(), player, stack.count)
+        stack.onCraftedBy(player, stack.count)
         updateResult()
     }
 
@@ -119,7 +128,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         if (stack.count == original.count) return ItemStack.EMPTY
         if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
         slot.onTake(player, original.copyWithCount(original.count - stack.count))
-        if (index == resultIndex && !stack.isEmpty) player.drop(stack, false)
+        if (index == resultIndex && !stack.isEmpty) player.drop(stack, false, Prediction.SERVER_ONLY)
         return original
     }
 
@@ -144,7 +153,7 @@ class WorkbenchMenu(id: Int, val playerInventory: Inventory, val pos: BlockPos, 
         super.removed(player)
         if (!player.level().isClientSide) for (index in 0 until matrix.containerSize) {
             val stack = matrix.removeItemNoUpdate(index)
-            if (!stack.isEmpty) player.drop(stack, false)
+            if (!stack.isEmpty) player.drop(stack, false, Prediction.SERVER_ONLY)
         }
     }
 

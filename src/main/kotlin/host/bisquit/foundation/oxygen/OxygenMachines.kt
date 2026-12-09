@@ -2,15 +2,18 @@ package host.bisquit.foundation.oxygen
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.energy.EnergyBuffer
+import host.bisquit.foundation.energy.energyHandler
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.fluid.SpaceFluids
+import host.bisquit.foundation.fluid.fluidHandler
 import host.bisquit.foundation.machine.Face
 import host.bisquit.foundation.machine.MachineBlockEntity
 import host.bisquit.foundation.machine.MachineFamily
 import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.gui
 import host.bisquit.foundation.machine.holdsEnergy
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.space.Atmosphere
 import host.bisquit.foundation.survival.Protection
@@ -23,9 +26,9 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.CropBlock
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
-import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil
+import net.neoforged.neoforge.transfer.fluid.FluidResource
 
 object OxygenMachines : MachineFamily() {
     val COLLECTOR = blockEntity("oxygen_collector", ::OxygenCollector)
@@ -56,8 +59,8 @@ abstract class OxygenMachine(type: BlockEntityType<*>, pos: BlockPos, state: Blo
     override val fluidInputs = setOf(Face.RIGHT)
     val oxygen get() = fluidTank.fluidAmount
 
-    protected fun addOxygen(amount: Int) = fluidTank.fill(FluidStack(SpaceFluids.OXYGEN.source, amount), FluidAction.EXECUTE)
-    protected fun useOxygen(amount: Int) = fluidTank.drain(amount, FluidAction.EXECUTE).amount
+    protected fun addOxygen(amount: Int) = fluidTank.fill(FluidStack(SpaceFluids.OXYGEN.source, amount))
+    protected fun useOxygen(amount: Int) = fluidTank.drain(amount).amount
 
     protected fun supply(slot: Int, rate: Int) {
         val inventory = inventory ?: return
@@ -68,12 +71,9 @@ abstract class OxygenMachine(type: BlockEntityType<*>, pos: BlockPos, state: Blo
             addOxygen(amount)
             return
         }
-        val handler = stack.getCapability(Capabilities.FluidHandler.ITEM) ?: return
-        val liquid = handler.drain(FluidStack(SpaceFluids.LIQUID_OXYGEN.source, (amount * LOX_RATIO).toInt()), FluidAction.EXECUTE)
-        if (!liquid.isEmpty) {
-            addOxygen((liquid.amount / LOX_RATIO).toInt())
-            inventory[slot] = handler.container
-        }
+        val handler = inventory.fluidAt(slot) ?: return
+        val liquid = transact { handler.extract(FluidResource.of(SpaceFluids.LIQUID_OXYGEN.source), (amount * LOX_RATIO).toInt(), it) }
+        if (liquid > 0) addOxygen((liquid / LOX_RATIO).toInt())
     }
 
     companion object {
@@ -84,13 +84,11 @@ abstract class OxygenMachine(type: BlockEntityType<*>, pos: BlockPos, state: Blo
             return stack.`is`(Protection.INFINITE_OXYGEN) || item is CanisterItem && item.fluid === SpaceFluids.LIQUID_OXYGEN
         }
         fun supplySlot() = MachineSlot(::isSupply, insert = { isSupply(it) && !emptySupply(it) }, extract = true, limit = 1, canExtract = ::emptySupply)
-        private fun emptySupply(stack: ItemStack) = stack.getCapability(Capabilities.FluidHandler.ITEM)?.let { handler ->
-            (0 until handler.tanks).all { handler.getFluidInTank(it).isEmpty }
-        } == true
+        private fun emptySupply(stack: ItemStack) = stack.fluidHandler?.let { ResourceHandlerUtil.isEmpty(it) } == true
         fun oxygenBatterySlot() = MachineSlot(::holdsEnergy,
-            insert = { (it.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored ?: 0) > 0 },
+            insert = { (it.energyHandler?.amountAsInt ?: 0) > 0 },
             extract = true, limit = 1,
-            canExtract = { it.getCapability(Capabilities.EnergyStorage.ITEM)?.energyStored == 0 })
+            canExtract = { it.energyHandler?.amountAsInt == 0 })
     }
 }
 

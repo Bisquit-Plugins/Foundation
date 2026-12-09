@@ -6,29 +6,30 @@ import host.bisquit.foundation.machine.Face
 import host.bisquit.foundation.machine.gui
 import host.bisquit.foundation.machine.inputSlot
 import net.minecraft.core.BlockPos
+import com.mojang.serialization.Codec
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Blocks
-import net.minecraft.world.level.block.BushBlock
 import net.minecraft.world.level.block.SaplingBlock
+import net.minecraft.world.level.block.VegetationBlock
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.level.material.Fluids
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
+import net.minecraft.world.phys.Vec3
 
 class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.TERRAFORMER.get(), pos, state, if (AdminConfig.hardMode.get()) 60 else 30) {
     override val energyInput = Face.LEFT
     override val batterySlot = 1
-    override val fluidTank = tank(2000) { it.fluid.isSame(Fluids.WATER) }
+    override val fluidTank = tank(2000, ::isWater)
     override val fluidInputs = Face.entries.filterTo(mutableSetOf()) { it != Face.LEFT }
     override val inventory = slots(
-        fluidContainer({ fluidTank.isFluidValid(it) }), processingBatterySlot(),
+        fluidContainer(::isWater), processingBatterySlot(),
         *Array(4) { inputSlot { it.`is`(Items.BONE_MEAL) } },
-        *Array(4) { inputSlot { (it.item as? BlockItem)?.block is BushBlock } },
+        *Array(4) { inputSlot { (it.item as? BlockItem)?.block is VegetationBlock } },
         *Array(4) { inputSlot { it.`is`(Items.WHEAT_SEEDS) } },
     )
     override val menuType = RefiningMachines.TERRAFORMER_MENU
@@ -53,15 +54,15 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         controlCooldown = 10
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.putLongArray("GrownTrees", grownTrees.map(BlockPos::asLong))
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.store("GrownTrees", Codec.LONG_STREAM, grownTrees.stream().mapToLong(BlockPos::asLong))
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
         grownTrees.clear()
-        grownTrees.addAll(tag.getLongArray("GrownTrees").map(BlockPos::of))
+        input.read("GrownTrees", Codec.LONG_STREAM).ifPresent { trees -> trees.forEach { grownTrees += BlockPos.of(it) } }
         terrain.clear()
         grass.clear()
         scan = null
@@ -93,11 +94,11 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
                     world.hasChunkAt(neighbor) && world.getBlockState(neighbor).isCollisionShapeFullBlock(world, neighbor)
                 }
                 world.setBlockAndUpdate(pos, if (water) Blocks.WATER.defaultBlockState() else Blocks.GRASS_BLOCK.defaultBlockState())
-                if (water) fluidTank.drain(50, FluidAction.EXECUTE)
+                if (water) fluidTank.drain(50)
                 else {
                     grassUses++
-                    fluidTank.drain(1, FluidAction.EXECUTE)
-                    if (grassUses % 4 == 0) first(10..13)?.let { inventory.extractItem(it, 1, false) }
+                    fluidTank.drain(1)
+                    if (grassUses % 4 == 0) first(10..13)?.let { inventory.take(it) }
                 }
                 useBonemeal()
             }
@@ -114,7 +115,7 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         if (!world.hasChunkAt(pos)) return false
         val id = BuiltInRegistries.BLOCK.getKey(world.getBlockState(pos).block)
         val above = world.getBlockState(pos.above())
-        return if (id == MARS_REGOLITH) !above.isSolidRender(world, pos.above())
+        return if (id == MARS_REGOLITH) !above.isSolidRender
         else id in AIR_EXPOSED_TERRAIN && above.isAir
     }
 
@@ -131,7 +132,7 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
     private fun scanSlice(world: ServerLevel, scan: Scan) {
         val extent = MAX_RADIUS.toInt()
         val x = scan.slice - extent
-        val center = worldPosition.center
+        val center = Vec3.atCenterOf(worldPosition)
         for (pos in BlockPos.betweenClosed(worldPosition.offset(x, -extent, -extent), worldPosition.offset(x, extent - 1, extent - 1))) {
             if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || center.distanceToSqr(pos.x.toDouble(), pos.y.toDouble(),
                 pos.z.toDouble()) >= radius * radius) continue
@@ -158,7 +159,7 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
         if (block is SaplingBlock && world.getMaxLocalRawBrightness(pos) >= 9) {
             block.advanceTree(world, pos, world.getBlockState(pos).setValue(SaplingBlock.STAGE, 1), world.random)
             grownTrees += pos
-        } else if (block is BushBlock && world.getMaxLocalRawBrightness(pos) >= 5) {
+        } else if (block is VegetationBlock && world.getMaxLocalRawBrightness(pos) >= 5) {
             repeat(12) {
                 val state = world.getBlockState(pos)
                 if (state.`is`(block)) state.randomTick(world, pos, world.random)
@@ -166,13 +167,13 @@ class Terraformer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachi
             if (!world.getBlockState(pos).`is`(block)) grownTrees += pos
         }
         treeUses++
-        fluidTank.drain(50, FluidAction.EXECUTE)
-        inventory.extractItem(slot, 1, false)
+        fluidTank.drain(50)
+        inventory.take(slot)
         useBonemeal()
     }
 
     private fun useBonemeal() {
-        if ((grassUses + treeUses) % 4 == 0) first(2..5)?.let { inventory.extractItem(it, 1, false) }
+        if ((grassUses + treeUses) % 4 == 0) first(2..5)?.let { inventory.take(it) }
     }
 
     fun terraformingStatus() = status(gui("refining.terraforming"), when {

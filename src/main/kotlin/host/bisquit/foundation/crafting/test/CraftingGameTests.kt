@@ -20,14 +20,21 @@ import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
+import net.minecraft.util.ProblemReporter
 import net.minecraft.network.chat.Component
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.item.component.CustomData
+import net.minecraft.world.item.crafting.Ingredient
+import net.minecraft.world.level.storage.TagValueInput
+import net.minecraft.world.level.storage.TagValueOutput
 import net.minecraft.world.level.GameType
 import net.neoforged.neoforge.attachment.AttachmentHolder
+import host.bisquit.foundation.machine.transact
 import net.neoforged.neoforge.capabilities.Capabilities
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient
+import net.neoforged.neoforge.transfer.item.ItemResource
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 
@@ -67,8 +74,8 @@ object CraftingGameTests {
     @GameTest
     @JvmStatic
     fun circuitRecipesMatchLegacyTags(helper: GameTestHelper) {
-        val recipe = helper.level.recipeManager.getAllRecipesFor(Fabricators.RECIPES.get())
-            .first { it.id().path == "circuit_fabricating/basic_wafer" }.value()
+        val recipe = helper.level.recipeAccess().recipeMap().byType(Fabricators.RECIPES.get())
+            .first { it.id().identifier().path == "circuit_fabricating/basic_wafer" }.value()
         val inputs = listOf(ItemStack(Items.DIAMOND), stack("raw_silicon"), stack("raw_silicon"), ItemStack(Items.REDSTONE), ItemStack(Items.REDSTONE_TORCH))
         helper.assertTrue(recipe.matches(CircuitInput(inputs), helper.level), "Ordinary ingredients must match")
         inputs[0].set(DataComponents.CUSTOM_NAME, Component.literal("Named diamond"))
@@ -83,7 +90,7 @@ object CraftingGameTests {
     @JvmStatic
     fun fabricatorRematchesWhenAMissGetsItsLastInput(helper: GameTestHelper) {
         helper.setBlock(POS, BuiltInRegistries.BLOCK.getValue(Foundation.id("circuit_fabricator")))
-        val machine = helper.getBlockEntity<CircuitFabricatorBlockEntity>(POS)
+        val machine = helper.getBlockEntity(POS, CircuitFabricatorBlockEntity::class.java)
         machine.energy.stored = machine.energy.capacity
         machine.inventory[1] = ItemStack(Items.DIAMOND)
         machine.inventory[2] = stack("raw_silicon")
@@ -101,7 +108,7 @@ object CraftingGameTests {
         val machines = listOf("circuit_fabricator", "advanced_circuit_fabricator").mapIndexed { index, id ->
             val pos = POS.offset(index * 2, 0, 0)
             helper.setBlock(pos, BuiltInRegistries.BLOCK.getValue(Foundation.id(id)))
-            helper.getBlockEntity<CircuitFabricatorBlockEntity>(pos).apply {
+            helper.getBlockEntity(pos, CircuitFabricatorBlockEntity::class.java).apply {
                 energy.stored = energy.capacity
                 inventory[1] = ItemStack(Items.DIAMOND)
                 inventory[2] = stack("raw_silicon")
@@ -125,23 +132,21 @@ object CraftingGameTests {
     @GameTest
     @JvmStatic
     fun everyCraftingRecipeLoads(helper: GameTestHelper) {
-        val manager = helper.level.recipeManager
-        val circuits = manager.getAllRecipesFor(Fabricators.RECIPES.get()).map { it.id().path }.toSet()
-        val workbench = manager.getAllRecipesFor(Workbenches.RECIPES.get()).map { it.id().path }.toSet()
+        val recipes = helper.level.recipeAccess().recipeMap()
+        val circuits = recipes.byType(Fabricators.RECIPES.get()).map { it.id().identifier().path }.toSet()
+        val workbench = recipes.byType(Workbenches.RECIPES.get()).map { it.id().identifier().path }.toSet()
         helper.assertTrue(circuits == CraftingRecipeIds.CIRCUIT_FABRICATING.toSet(),
             "Missing or unexpected circuit recipes: ${CraftingRecipeIds.CIRCUIT_FABRICATING.toSet() - circuits}")
         helper.assertTrue(workbench == CraftingRecipeIds.ROCKET_ASSEMBLER.toSet(),
             "Missing or unexpected workbench recipes: ${CraftingRecipeIds.ROCKET_ASSEMBLER.toSet() - workbench}")
         helper.assertTrue(circuits.size == 6 && workbench.size == 31, "All six circuit and 31 workbench recipes must load")
-        manager.getAllRecipesFor(Workbenches.RECIPES.get()).forEach { holder ->
+        recipes.byType(Workbenches.RECIPES.get()).forEach { holder ->
             val recipe = holder.value()
             val page = SchematicPages.find(recipe.page)
             helper.assertTrue(page != null && recipe.inputs.keys.all { index -> page.slots.any { it.index == index } },
                 "${holder.id()} uses an unknown page or slot")
             helper.assertTrue(!recipe.result.isEmpty && recipe.inputs.values.all { !it.isEmpty }, "${holder.id()} contains a missing item")
-            val input = WorkbenchInput(recipe.page, List(checkNotNull(page).matrixSize) { index ->
-                recipe.inputs[index]?.items?.firstOrNull()?.copy() ?: ItemStack.EMPTY
-            })
+            val input = WorkbenchInput(recipe.page, List(checkNotNull(page).matrixSize) { index -> recipe.inputs[index]?.let(::example) ?: ItemStack.EMPTY })
             helper.assertTrue(recipe.matches(input, helper.level), "${holder.id()} must match its declared ingredients and components")
         }
         helper.succeed()
@@ -202,11 +207,12 @@ object CraftingGameTests {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val tierTwo = checkNotNull(SchematicPages.find(Foundation.id("tier_2_rocket")))
         UnlockedSchematics.unlock(player, tierTwo)
-        val saved = player.saveWithoutId(CompoundTag())
-        helper.assertTrue(saved.getCompound(AttachmentHolder.ATTACHMENTS_NBT_KEY).contains("foundation:unlocked_schematics"),
+        val registries = helper.level.registryAccess()
+        val saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries).also(player::saveWithoutId).buildResult()
+        helper.assertTrue(saved.getCompoundOrEmpty(AttachmentHolder.ATTACHMENTS_NBT_KEY).contains("foundation:unlocked_schematics"),
             "The earned schematic list must be saved on the player")
         val loaded = helper.makeMockPlayer(GameType.SURVIVAL)
-        loaded.load(saved)
+        loaded.load(TagValueInput.create(ProblemReporter.DISCARDING, registries, saved))
         helper.assertTrue(UnlockedSchematics.of(loaded).canOpen(tierTwo), "Loading the attachment must restore earned pages")
         val respawned = helper.makeMockPlayer(GameType.SURVIVAL)
         NeoForge.EVENT_BUS.post(PlayerEvent.Clone(respawned, loaded, true))
@@ -220,13 +226,14 @@ object CraftingGameTests {
     @JvmStatic
     fun fabricatorAutomationBalancesSilicon(helper: GameTestHelper) {
         helper.setBlock(POS, BuiltInRegistries.BLOCK.getValue(Foundation.id("circuit_fabricator")))
-        val capability = checkNotNull(helper.level.getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(POS), Direction.UP))
-        val machine = helper.getBlockEntity<CircuitFabricatorBlockEntity>(POS)
+        val capability = checkNotNull(helper.level.getCapability(Capabilities.Item.BLOCK, helper.absolutePos(POS), Direction.UP))
+        val machine = helper.getBlockEntity(POS, CircuitFabricatorBlockEntity::class.java)
         machine.inventory[2] = stack("raw_silicon").copyWithCount(4)
-        helper.assertTrue(!capability.insertItem(2, stack("raw_silicon"), false).isEmpty, "Automation must fill the emptier silicon slot")
-        helper.assertTrue(capability.insertItem(3, stack("raw_silicon"), false).isEmpty, "The emptier silicon slot must accept silicon")
-        val bottom = checkNotNull(helper.level.getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(POS), Direction.DOWN))
-        helper.assertTrue(!bottom.insertItem(1, ItemStack(Items.DIAMOND), false).isEmpty, "The bottom must only expose output")
+        val silicon = ItemResource.of(stack("raw_silicon"))
+        helper.assertTrue(transact { capability.insert(2, silicon, 1, it) } == 1 && machine.inventory[3].count == 1 && machine.inventory[2].count == 4,
+            "Automation must fill the emptier silicon slot")
+        val bottom = checkNotNull(helper.level.getCapability(Capabilities.Item.BLOCK, helper.absolutePos(POS), Direction.DOWN))
+        helper.assertTrue(transact { bottom.insert(ItemResource.of(Items.DIAMOND), 1, it) } == 0, "The bottom must only expose output")
         helper.succeed()
     }
 
@@ -234,7 +241,7 @@ object CraftingGameTests {
     @JvmStatic
     fun workbenchPartsFollowMainBlock(helper: GameTestHelper) {
         helper.setBlock(POS, BuiltInRegistries.BLOCK.getValue(Foundation.id("rocket_assembler")))
-        val machine = helper.getBlockEntity<WorkbenchBlockEntity>(POS)
+        val machine = helper.getBlockEntity(POS, WorkbenchBlockEntity::class.java)
         machine.createParts()
         helper.assertTrue(Workbenches.offsets.all { Workbenches.isPart(helper.level.getBlockState(helper.absolutePos(POS.offset(it)))) },
             "The full workbench must place all eleven old fake parts")
@@ -245,4 +252,11 @@ object CraftingGameTests {
     }
 
     private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
+
+    /** A stack an ingredient accepts: its first item, with the components a component ingredient asks for. */
+    private fun example(ingredient: Ingredient): ItemStack? {
+        val custom = ingredient.customIngredient as? DataComponentIngredient
+        val item = ingredient.items().findFirst().orElse(null) ?: return null
+        return ItemStack(item).apply { custom?.let { applyComponents(it.components()) } }
+    }
 }

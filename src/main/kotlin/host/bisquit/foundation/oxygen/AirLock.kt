@@ -1,14 +1,13 @@
 package host.bisquit.foundation.oxygen
 
+import com.mojang.serialization.Codec
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.core.blocks.SealConnection
 import host.bisquit.foundation.machine.MachineBlock
 import host.bisquit.foundation.machine.MachineBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.entity.LivingEntity
@@ -21,40 +20,42 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.EnumProperty
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import java.util.WeakHashMap
 
 class AirLockFrameBlock(properties: Properties) : Block(properties) {
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
         super.onPlace(state, level, pos, oldState, moving)
-        AirLockController.framesChanged(level, state, oldState)
+        if (!oldState.`is`(this)) AirLockController.framesChanged(level)
     }
 
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        AirLockController.framesChanged(level, state, newState)
-        super.onRemove(state, level, pos, newState, moving)
+    override fun affectNeighborsAfterRemoval(state: BlockState, level: ServerLevel, pos: BlockPos, moving: Boolean) {
+        AirLockController.framesChanged(level)
+        super.affectNeighborsAfterRemoval(state, level, pos, moving)
     }
 }
 
 class AirLockControllerBlock(properties: Properties) : MachineBlock(properties, OxygenMachines.AIR_LOCK) {
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, oldState: BlockState, moving: Boolean) {
         super.onPlace(state, level, pos, oldState, moving)
-        AirLockController.framesChanged(level, state, oldState)
+        if (!oldState.`is`(this)) AirLockController.framesChanged(level)
     }
 
     override fun setPlacedBy(level: Level, pos: BlockPos, state: BlockState, placer: LivingEntity?, stack: ItemStack) {
         super.setPlacedBy(level, pos, state, placer, stack)
         if (placer is Player) (level.getBlockEntity(pos) as? AirLockController)?.apply {
-            owner = placer.gameProfile.name
+            owner = placer.plainTextName
             sync()
         }
     }
 
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!state.`is`(newState.block) && !level.isClientSide) (level.getBlockEntity(pos) as? AirLockController)?.clearOpening()
-        AirLockController.framesChanged(level, state, newState)
-        super.onRemove(state, level, pos, newState, moving)
+    override fun affectNeighborsAfterRemoval(state: BlockState, level: ServerLevel, pos: BlockPos, moving: Boolean) {
+        AirLockController.framesChanged(level)
+        super.affectNeighborsAfterRemoval(state, level, pos, moving)
     }
 }
 
@@ -91,10 +92,10 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
         var condition = redstoneActivation && world.hasNeighborSignal(blockPos)
         if ((condition || !redstoneActivation) && playerDistanceActivation) {
             val distance = DISTANCES[playerDistanceSelection.coerceIn(DISTANCES.indices)]
-            val center = blockPos.center
+            val center = Vec3.atCenterOf(blockPos)
             val players = world.getEntitiesOfClass(Player::class.java, AABB(center.add(-distance, -distance, -distance), center.add(distance, distance,
                 distance)))
-            condition = players.any { !playerNameMatches || it.gameProfile.name.equals(playerToOpenFor, ignoreCase = true) }
+            condition = players.any { !playerNameMatches || it.plainTextName.equals(playerToOpenFor, ignoreCase = true) }
         }
         val close = if (invertSelection) condition else !condition
         val opening = opening()
@@ -209,21 +210,25 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
         level?.sendBlockUpdated(blockPos, blockState, blockState, 2)
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.putString("Owner", owner)
-        tag.putString("Player", playerToOpenFor)
-        tag.putLongArray("Seals", seals.map(BlockPos::asLong))
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        clearOpening()
+        super.preRemoveSideEffects(pos, state)
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        owner = tag.getString("Owner")
-        playerToOpenFor = tag.getString("Player")
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putString("Owner", owner)
+        output.putString("Player", playerToOpenFor)
+        output.store("Seals", Codec.LONG_STREAM, seals.stream().mapToLong(BlockPos::asLong))
+    }
+
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        owner = input.getStringOr("Owner", "")
+        playerToOpenFor = input.getStringOr("Player", "")
         seals.clear()
-        tag.getLongArray("Seals").forEach { seals.add(BlockPos.of(it)) }
+        input.read("Seals", Codec.LONG_STREAM).ifPresent { saved -> saved.forEach { seals.add(BlockPos.of(it)) } }
     }
-
 
     companion object {
         val DISTANCES = listOf(1.0, 2.0, 5.0, 10.0)
@@ -231,8 +236,8 @@ class AirLockController(pos: BlockPos, state: BlockState) : MachineBlockEntity(O
         /** Bumped whenever a frame or controller block appears or disappears in a server level; cached openings compare against it. */
         private val frameVersions = WeakHashMap<Level, Long>()
 
-        fun framesChanged(level: Level, state: BlockState, other: BlockState) {
-            if (!level.isClientSide && !state.`is`(other.block)) frameVersions.merge(level, 1L, Long::plus)
+        fun framesChanged(level: Level) {
+            if (!level.isClientSide) frameVersions.merge(level, 1L, Long::plus)
         }
         private val OPEN_SOUND = SoundEvent.createVariableRangeEvent(Foundation.id("player.openairlock"))
         private val CLOSE_SOUND = SoundEvent.createVariableRangeEvent(Foundation.id("player.closeairlock"))

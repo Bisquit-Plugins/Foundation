@@ -6,7 +6,7 @@ import host.bisquit.foundation.tool.SensorGlassesItem
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.particle.PortalParticle
-import net.minecraft.client.renderer.texture.TextureAtlas
+import net.minecraft.data.AtlasIds
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.EquipmentSlot
@@ -41,33 +41,22 @@ object LeakTrace {
         val route = payload.route.drop(1)
         for (i in route.indices.reversed()) {
             if (i == 1) continue
-            val current = route[i].center
-            val target = if (i > 1) route[i - 2 - if (i > 2 && level.random.nextInt(3) == 0) 1 else 0].center else current.add(0.0, -2.0, 0.0)
+            val current = Vec3.atCenterOf(route[i])
+            val target = if (i > 1) Vec3.atCenterOf(route[i - 2 - if (i > 2 && level.random.nextInt(3) == 0) 1 else 0]) else current.add(0.0, -2.0, 0.0)
             val jitter = Vec3(level.random.nextDouble() / 2 - 0.25, level.random.nextDouble() / 2 - 0.25, level.random.nextDouble() / 2 - 0.25)
             minecraft.particleEngine.add(LeakOxygenParticle(level, current.add(jitter), target.subtract(current)))
         }
     }
 }
 
-/** Oxygen follows the legacy portal trajectory and pale-blue color without a registered particle type. */
-private class LeakOxygenParticle(level: ClientLevel, private val start: Vec3, private val motion: Vec3) :
-    PortalParticle(level, start.x, start.y, start.z, motion.x, motion.y, motion.z) {
+/** Oxygen follows the portal trajectory in the legacy pale-blue color, without a registered particle type. */
+private class LeakOxygenParticle(level: ClientLevel, start: Vec3, motion: Vec3) : PortalParticle(level, start.x, start.y, start.z, motion.x,
+    motion.y, motion.z, Minecraft.getInstance().atlasManager.getAtlasOrThrow(AtlasIds.PARTICLES)
+        .getSprite(Identifier.withDefaultNamespace("generic_${level.random.nextInt(8)}"))) {
     init {
-        val atlas = Minecraft.getInstance().textureManager.getTexture(TextureAtlas.LOCATION_PARTICLES) as TextureAtlas
-        setSprite(atlas.getSprite(Identifier.withDefaultNamespace("generic_${random.nextInt(8)}")))
         setColor(0.7f, 0.7f, 1f)
         quadSize = 0.1f
         lifetime = 40 + random.nextInt(10)
         hasPhysics = false
-    }
-
-    override fun tick() {
-        xo = x
-        yo = y
-        zo = z
-        val progress = age.toDouble() / lifetime
-        val distance = 1 - (-progress + progress * progress * 2)
-        setPos(start.x + motion.x * distance, start.y + motion.y * distance + 1 - progress, start.z + motion.z * distance)
-        if (age++ >= lifetime) remove()
     }
 }

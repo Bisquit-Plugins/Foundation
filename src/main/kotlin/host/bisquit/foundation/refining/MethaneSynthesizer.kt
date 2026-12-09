@@ -14,8 +14,8 @@ import net.minecraft.core.BlockPos
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
 
 class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(RefiningMachines.SYNTHESIZER.get(), pos, state,
     if (AdminConfig.hardMode.get()) 90 else 45) {
@@ -48,23 +48,23 @@ class MethaneSynthesizer(pos: BlockPos, state: BlockState) : FluidMachine(Refini
         val world = level ?: return
         if (!hasCarbonDioxide()) carbonDioxideTank.fluid = FluidStack.EMPTY
         else if (carbonDioxideTank.space > 0 && isValve(inventory[2]) && openAir(world)) {
-            carbonDioxideTank.fill(FluidStack(SpaceFluids.CARBON_DIOXIDE.source, ATMOSPHERIC_INPUT), FluidAction.EXECUTE)
+            carbonDioxideTank.fill(FluidStack(SpaceFluids.CARBON_DIOXIDE.source, ATMOSPHERIC_INPUT))
         }
         fillContainer(4, methaneTank)
         process(cycleTicks(energy.poweredByTier), -8) {
             val output = methaneOutput()
             if (carbonPartial > 0 || !inventory[3].isEmpty) {
-                if (carbonPartial == 0) inventory.extractItem(3, CARBON_FRAGMENT_INPUT, false)
+                if (carbonPartial == 0) inventory.take(3, CARBON_FRAGMENT_INPUT)
                 carbonPartial = (carbonPartial + 1) % CARBON_FRAGMENT_CYCLES
-            } else carbonDioxideTank.drain(CARBON_DIOXIDE_INPUT, FluidAction.EXECUTE)
-            val made = methaneTank.fill(FluidStack(SpaceFluids.METHANE.source, output), FluidAction.EXECUTE)
-            hydrogenTank.drain(made * HYDROGEN_PER_METHANE, FluidAction.EXECUTE)
+            } else carbonDioxideTank.drain(CARBON_DIOXIDE_INPUT)
+            val made = methaneTank.fill(FluidStack(SpaceFluids.METHANE.source, output))
+            hydrogenTank.drain(made * HYDROGEN_PER_METHANE)
         }
     }
 
     private fun openAir(world: Level): Boolean {
         val above = world.getBlockState(worldPosition.above())
-        return above.isAir && above.block !is OxygenAirBlock && !OxygenBubbles.contains(world, worldPosition.center.add(0.0, .5, 0.0))
+        return above.isAir && above.block !is OxygenAirBlock && !OxygenBubbles.contains(world, Vec3.atCenterOf(worldPosition).add(0.0, .5, 0.0))
     }
 
     fun synthesizingStatus() = fluidStatus(missing = if (!hasCarbon()) "needs_carbon" else null)
