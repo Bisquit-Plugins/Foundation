@@ -27,7 +27,7 @@ object LogisticsFeature : Feature {
         modBus.addListener { event: RegisterTicketControllersEvent -> event.register(tickets) }
         modBus.addListener(LogisticsNetwork::register)
         NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, AutomatedFlight::leaveAtmosphere)
-        if (FMLEnvironment.dist.isClient) LogisticsClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) LogisticsClient.register(modBus)
     }
 
     override val gameTests = listOf(LogisticsTests::class.java)

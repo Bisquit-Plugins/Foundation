@@ -14,20 +14,16 @@ import host.bisquit.foundation.race.RaceData
 import host.bisquit.foundation.race.RaceTeam
 import host.bisquit.foundation.race.SpaceRaces
 import host.bisquit.foundation.space.CelestialBodies
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ClientInformation
 import net.minecraft.server.level.ServerPlayer
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object RaceGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun repeatedRaceMutationsAreIgnored(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
@@ -41,7 +37,7 @@ object RaceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun offlineSchematicsAndWelcomeStateSurviveSaving(helper: GameTestHelper) {
         val data = RaceData()
@@ -64,7 +60,7 @@ object RaceGameTests {
     private val flag = FlagDesign(48, 32, List(48 * 32) { if (it % 48 < 24) 0xff0000 else 0x0000ff })
     private val color = RaceColor(0.25, 0.5, 1.0)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun creatingStoresAppearanceAndAllowsDuplicateNames(helper: GameTestHelper) {
         val data = RaceData()
@@ -77,7 +73,7 @@ object RaceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun invitationsAreRequiredAndConsumed(helper: GameTestHelper) {
         val data = RaceData()
@@ -96,7 +92,7 @@ object RaceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun membersCannotEditOrRemove(helper: GameTestHelper) {
         val data = RaceData()
@@ -116,7 +112,7 @@ object RaceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun leavePreservesOtherMembersAndTransfersOwnership(helper: GameTestHelper) {
         val data = RaceData()
@@ -132,7 +128,7 @@ object RaceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun rejectsInvalidAppearance(helper: GameTestHelper) {
         val data = RaceData()
@@ -153,7 +149,7 @@ object RaceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun survivesSavingAndLoading(helper: GameTestHelper) {
         val data = RaceData()
@@ -165,7 +161,7 @@ object RaceGameTests {
         data.accept(member, "Member", team.id)
         data.invite(owner, team.id, invited)
         data.tick(setOf(member))
-        data.arrive(member, CelestialBodies.MOON.location())
+        data.arrive(member, CelestialBodies.MOON.identifier())
         val saved = data.save(CompoundTag(), helper.level.registryAccess())
         val restored = RaceData.load(saved, helper.level.registryAccess())
         helper.assertTrue(restored.all == data.all, "All appearance, ownership, members, elapsed time and arrivals must survive NBT")
@@ -180,7 +176,7 @@ object RaceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun teamFlagAndFriendship(helper: GameTestHelper) {
         val owner = player(helper, "race-owner")
@@ -197,7 +193,7 @@ object RaceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun arrivalEventRecordsOnlyFirstTime(helper: GameTestHelper) {
         val player = player(helper, "race-arrival")
@@ -207,16 +203,16 @@ object RaceGameTests {
         val moon = requireNotNull(player.registryAccess().registryOrThrow(CelestialBodies.REGISTRY).get(CelestialBodies.MOON)).destination
         val dimension = requireNotNull(moon).dimension
         SpaceRaces.changedDimension(PlayerEvent.PlayerChangedDimensionEvent(player, helper.level.dimension(), dimension))
-        val first = data.team(team.id)?.reached?.get(CelestialBodies.MOON.location())
+        val first = data.team(team.id)?.reached?.get(CelestialBodies.MOON.identifier())
         helper.assertTrue(first != null, "A dimension arrival must record the body")
         data.tick(setOf(player.uuid))
         SpaceRaces.changedDimension(PlayerEvent.PlayerChangedDimensionEvent(player, helper.level.dimension(), dimension))
-        helper.assertTrue(data.team(team.id)?.reached?.get(CelestialBodies.MOON.location()) == first,
+        helper.assertTrue(data.team(team.id)?.reached?.get(CelestialBodies.MOON.identifier()) == first,
             "A second arrival must preserve the original elapsed time")
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun timerPausesWhenEveryoneIsOffline(helper: GameTestHelper) {
         val data = RaceData()

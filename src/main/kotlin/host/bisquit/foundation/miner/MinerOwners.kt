@@ -10,7 +10,7 @@ import net.minecraft.nbt.ListTag
 import net.minecraft.nbt.NbtUtils
 import net.minecraft.nbt.Tag
 import net.minecraft.resources.ResourceKey
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.saveddata.SavedData
@@ -22,7 +22,7 @@ import net.neoforged.neoforge.registries.DeferredRegister
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import java.util.UUID
 
-data class OwnedMiner(val dimension: ResourceLocation, val chunk: Long, val creative: Boolean)
+data class OwnedMiner(val dimension: Identifier, val chunk: Long, val creative: Boolean)
 
 class MinerOwnerData : INBTSerializable<CompoundTag> {
     val miners = linkedMapOf<UUID, OwnedMiner>()
@@ -43,7 +43,7 @@ class MinerOwnerData : INBTSerializable<CompoundTag> {
         miners.clear()
         for (entry in tag.getList("Miners", 10)) {
             val data = entry as? CompoundTag ?: continue
-            val dimension = ResourceLocation.tryParse(data.getString("Dimension")) ?: continue
+            val dimension = Identifier.tryParse(data.getString("Dimension")) ?: continue
             if (data.hasUUID("Id")) miners[data.getUUID("Id")] = OwnedMiner(dimension, data.getLong("Chunk"), data.getBoolean("Creative"))
         }
     }
@@ -87,7 +87,7 @@ object MinerOwners {
 
     fun remember(player: ServerPlayer, miner: AstroMiner) {
         val miners = player.getData(DATA).miners
-        val record = OwnedMiner(miner.level().dimension().location(), miner.chunkPosition().toLong(), miner.spawnedInCreative)
+        val record = OwnedMiner(miner.level().dimension().identifier(), miner.chunkPosition().toLong(), miner.spawnedInCreative)
         if (miners[miner.uuid] != record) miners[miner.uuid] = record
     }
 

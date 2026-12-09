@@ -174,7 +174,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
         if (phase == Phase.LAUNCHED || phase == Phase.LANDING) move(MoverType.SELF, deltaMovement)
 
         if (level().isClientSide) {
-            if (FMLEnvironment.dist.isClient) RocketClient.tick(this)
+            if (FMLEnvironment.getDist().isClient) RocketClient.tick(this)
             return
         }
         if (launchCooldown > 0) launchCooldown--
@@ -246,7 +246,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
      * warns. Returns whether the countdown started.
      */
     fun ignite(player: Player): Boolean {
-        if (level().dimension().location().toString() in AdminConfig.disableRocketLaunchDimensions.get()) return false
+        if (level().dimension().identifier().toString() in AdminConfig.disableRocketLaunchDimensions.get()) return false
         if (unmanned) return false
         if (phase != Phase.IDLE) return false
         if (fuel <= 0) {
@@ -319,7 +319,7 @@ class RocketEntity(type: EntityType<RocketEntity>, level: Level) : Entity(type, 
 
     private fun tickAutomation() {
         val condition = autoLaunch ?: return
-        if (level().dimension().location().toString() in AdminConfig.disableRocketLaunchDimensions.get() ||
+        if (level().dimension().identifier().toString() in AdminConfig.disableRocketLaunchDimensions.get() ||
             destination?.dimension == Level.OVERWORLD && AdminConfig.disableRocketsToOverworld.get()) return
         if (!unmanned && passengers.isEmpty() && condition != AutoLaunch.REDSTONE_SIGNAL) return
         val ready = when (condition) {

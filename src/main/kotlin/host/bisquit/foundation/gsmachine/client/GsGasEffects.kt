@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.texture.TextureAtlas
 import net.minecraft.core.particles.DustParticleOptions
 import net.minecraft.core.particles.ParticleTypes
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.phys.Vec3
 import java.util.WeakHashMap
 
@@ -66,7 +66,7 @@ private class CollectedGasParticle(level: ClientLevel, private val origin: Vec3,
         hasPhysics = false
         setColor(0.8f, 0.7f, 0.6f)
         val particles = Minecraft.getInstance().textureManager.getTexture(TextureAtlas.LOCATION_PARTICLES) as TextureAtlas
-        setSprite(particles.getSprite(ResourceLocation.withDefaultNamespace("generic_${random.nextInt(8)}")))
+        setSprite(particles.getSprite(Identifier.withDefaultNamespace("generic_${random.nextInt(8)}")))
     }
 
     override fun tick() {

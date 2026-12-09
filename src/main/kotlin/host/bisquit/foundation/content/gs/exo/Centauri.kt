@@ -43,7 +43,7 @@ object Centauri : ContentModule("gs_exo_centauri") {
         ExoGrassBlock(MUD, TALLGRASS_2, null, Properties.of().mapColor(MapColor.GRASS).strength(0.8f).sound(SoundType.GRAVEL).randomTicks())
     }.shovel().drops(host.bisquit.foundation.content.core.blocks.mineralDrop(MUD))
     private val soil = soilOf(GRASS)
-    private val grassSoil = soilOf(GRASS, Supplier { BuiltInRegistries.BLOCK.get(Foundation.id("proxima_b_surface")) })
+    private val grassSoil = soilOf(GRASS, Supplier { BuiltInRegistries.BLOCK.getValue(Foundation.id("proxima_b_surface")) })
     val TALLGRASS = block("proxima_b_tallgrass") { ExoPlantBlock(grassSoil, plantProperties().replaceable()) }.dropsNothing()
     val TALLGRASS_2: BlockEntry<ExoPlantBlock> = block("proxima_b_tallgrass_2") { ExoPlantBlock(soil, plantProperties().replaceable()) }.dropsNothing()
 

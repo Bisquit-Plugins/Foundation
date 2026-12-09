@@ -1,11 +1,11 @@
 # Foundation
 
-A NeoForge 1.21.1 mod written in Kotlin that recreates three Forge 1.12.2 mods as one: Galacticraft
+A NeoForge 26.3 mod written in Kotlin (Java 25) that recreates three Forge 1.12.2 mods as one: Galacticraft
 (core and planets), GalaxySpace, and the AsmodeusCore library GalaxySpace depends on. Mod id
 `foundation`, package `host.bisquit.foundation`.
 
 Do not translate data structures or APIs one to one. Read the old code to learn what a thing is and
-does, then write the simplest 1.21.1 implementation of that.
+does, then write the simplest 26.3 implementation of that. The `1.21.1` branch keeps the 1.21.1 version of the mod.
 
 ## Where things are
 
@@ -18,9 +18,9 @@ absolute paths:
 - `/Users/yolki/IdeaProjects/BisquitSpace/GalaxySpace` - GalaxySpace 1.12.2. Code in
   `src/main/java/galaxyspace`, assets in `src/main/resources/assets/galaxyspace`.
 - `/Users/yolki/IdeaProjects/BisquitSpace/AsmodeusCore-src` and `AsmodeusCore-decompiled` - the library.
-- `/Users/yolki/IdeaProjects/BisquitSpace/mc-sources` - decompiled Minecraft 1.21.1 and NeoForge
-  21.1.265 sources. Grep here to confirm a class, method or signature instead of guessing. Vanilla
-  JSON assets are in `build/moddev/artifacts/neoforge-21.1.265-client-extra-aka-minecraft-resources.jar`.
+- `/Users/yolki/IdeaProjects/BisquitSpace/mc-sources-26.3` - Minecraft 26.3 and NeoForge 26.3.0.119 sources, with
+  the vanilla `assets` and `data` JSON. Grep here to confirm a class, method or signature instead of guessing.
+  `mc-sources` holds the 1.21.1 sources the `1.21.1` branch builds against.
 
 In this repository:
 
@@ -88,8 +88,9 @@ Then add the object to your group's list (for example `coreBlockModules` in
 yours; `content/Modules.kt` already includes every group.
 
 - Loot tables and block and item tags are generated from the entries. Default loot is "drops itself".
-- Recipes, and blockstates or models you prefer to generate, go in the module's `recipes`,
-  `blockStates` and `itemModels` overrides. Hand-written or converted JSON under
+- Recipes, and blockstates or models you prefer to generate, go in the module's `recipes` and
+  `models` overrides. Every item gets a client item (`items/<id>.json`) showing `item/<id>` unless `models` describes it
+  or a hand-written one exists. Hand-written or converted JSON under
   `src/main/resources` is equally fine; use whichever is less work for the block at hand.
 - Creative tabs and JEI are sorted by `core/registry/TabOrder.kt`, which groups entries by id and class. When you add
   blocks or items, check where they land among their neighbours (an id such as `music_disc_sulfur_rain` can match

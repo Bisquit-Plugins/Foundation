@@ -21,9 +21,9 @@ import org.joml.Matrix4f
 internal object StationClient {
     fun register(modBus: IEventBus) {
         modBus.addListener { event: RegisterDimensionSpecialEffectsEvent ->
-            event.register(StationOrbit.OVERWORLD.body.location(), StationEffects(OrbitSky))
-            event.register(StationOrbit.MARS.body.location(), StationEffects(PlanetStationSky.MARS))
-            event.register(StationOrbit.VENUS.body.location(), StationEffects(PlanetStationSky.VENUS))
+            event.register(StationOrbit.OVERWORLD.body.identifier(), StationEffects(OrbitSky))
+            event.register(StationOrbit.MARS.body.identifier(), StationEffects(PlanetStationSky.MARS))
+            event.register(StationOrbit.VENUS.body.identifier(), StationEffects(PlanetStationSky.VENUS))
         }
         NeoForge.EVENT_BUS.addListener(::venusFog)
     }
@@ -31,7 +31,7 @@ internal object StationClient {
     /** `WorldProviderVenusSS.getFogColor`: amber by day, near black by night. */
     private fun venusFog(event: ViewportEvent.ComputeFogColor) {
         val level = Minecraft.getInstance().level ?: return
-        if (level.dimensionType().effectsLocation() != StationOrbit.VENUS.body.location() ||
+        if (level.dimensionType().effectsLocation() != StationOrbit.VENUS.body.identifier() ||
             event.camera.fluidInCamera != FogType.NONE || FluidClient.submerged(event.camera)) return
         val night = SkyState(level, PlanetStationSky.VENUS.profile, event.partialTick.toFloat(), event.camera.position).stars
         val day = 1f - night

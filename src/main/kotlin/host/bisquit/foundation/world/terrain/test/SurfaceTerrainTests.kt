@@ -11,23 +11,19 @@ import host.bisquit.foundation.world.terrain.SurfaceChunkGenerator
 import host.bisquit.foundation.world.terrain.TerrainGenerator
 import host.bisquit.foundation.world.terrain.ZoomedBiomeSource
 import net.minecraft.core.registries.Registries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.RegistryOps
 import net.minecraft.world.level.biome.Climate
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.dimension.LevelStem
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
 /**
  * The game test server loads no datapack dimensions, so these decode each body's dimension file and run its
  * generator directly on sample chunks.
  */
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object SurfaceTerrainTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun baseColumnsRefreshWhenWorldSeedChanges(helper: GameTestHelper) {
         val generator = helper.generator("venus")
@@ -75,7 +71,7 @@ object SurfaceTerrainTests {
 
     private fun SurfaceChunkGenerator.terrain(seed: Long = SEED) = terrainGenerator(seed, Climate.empty())
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyBodyDimensionDecodesWithAPaletteForEachBiome(helper: GameTestHelper) {
         heights.keys.forEach { body ->
@@ -89,7 +85,7 @@ object SurfaceTerrainTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun columnsHaveBedrockTheirSurfaceAndHeight(helper: GameTestHelper) {
         heights.forEach { (body, range) ->
@@ -131,7 +127,7 @@ object SurfaceTerrainTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun generationDependsOnlyOnTheSeed(helper: GameTestHelper) {
         heights.keys.forEach { body ->
@@ -145,7 +141,7 @@ object SurfaceTerrainTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun cratersPockTheSurface(helper: GameTestHelper) {
         heights.keys.forEach { body ->
@@ -171,7 +167,7 @@ object SurfaceTerrainTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun cavesCarveAndMercuryCavesFloodWithLava(helper: GameTestHelper) {
         heights.keys.forEach { body ->
@@ -195,7 +191,7 @@ object SurfaceTerrainTests {
     }
 
     /** Venus's lava tubes are rare, so they are tested on solid stone where every tube system is kept. */
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun lavaTubesFillWithLavaInsideTheirShell(helper: GameTestHelper) {
         val stone = Blocks.STONE.defaultBlockState()
@@ -219,7 +215,7 @@ object SurfaceTerrainTests {
     }
 
     /** Fraction of side-by-side quarts with different biomes: about one over the patch width in quarts. */
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun biomePatchesKeepTheOldSizes(helper: GameTestHelper) {
         val edges = heights.keys.mapNotNull { body ->

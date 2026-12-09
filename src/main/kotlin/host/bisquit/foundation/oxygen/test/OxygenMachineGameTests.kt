@@ -32,7 +32,7 @@ import host.bisquit.foundation.oxygen.OxygenStorageBlock
 import host.bisquit.foundation.oxygen.SealableBlocks
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.item.ItemStack
@@ -46,13 +46,9 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object OxygenMachineGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun fluidOutputFollowsReplacedStorage(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)
@@ -79,7 +75,7 @@ object OxygenMachineGameTests {
             .thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun collectorRescansChangedSectionPalette(helper: GameTestHelper) {
         val pos = BlockPos(7, 7, 7)
@@ -95,7 +91,7 @@ object OxygenMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun airLockRejectsForgedValuesAndSpectators(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
@@ -118,7 +114,7 @@ object OxygenMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun collectorAreaTogglesFromItsMenu(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
@@ -137,7 +133,7 @@ object OxygenMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun porousBlocksNeverSeal(helper: GameTestHelper) {
         val pos = BlockPos(3, 2, 3)
@@ -149,7 +145,7 @@ object OxygenMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun compressorAutomationWaitsForCompletedTank(helper: GameTestHelper) {
         val pos = BlockPos(3, 2, 3)
@@ -163,7 +159,7 @@ object OxygenMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun poweredCollectorCollectsBesideLeaves(helper: GameTestHelper) {
         val pos = BlockPos(5, 2, 5)
@@ -182,7 +178,7 @@ object OxygenMachineGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun compressorAndDecompressorUseTankDurability(helper: GameTestHelper) {
         val compressorPos = BlockPos(2, 2, 2)
@@ -208,7 +204,7 @@ object OxygenMachineGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun machineTanksPersistAndRestrictSides(helper: GameTestHelper) {
         val pos = BlockPos(3, 2, 3)
@@ -237,7 +233,7 @@ object OxygenMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 300)
+    @GameTest(timeoutTicks = 300)
     @JvmStatic
     fun storagePushesOxygenThroughPipes(helper: GameTestHelper) {
         helper.setBlock(3, 2, 3, CoreMachines.OXYGEN_STORAGE_MODULE.get())
@@ -250,7 +246,7 @@ object OxygenMachineGameTests {
         helper.succeedWhen { helper.assertTrue(compressor.oxygen > 0 && storage.oxygen < 2000, "Storage must supply an oxygen machine through a fluid pipe") }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun advancedStorageShowsFill(helper: GameTestHelper) {
         val pos = BlockPos(3, 2, 3)
@@ -263,7 +259,7 @@ object OxygenMachineGameTests {
             "Full advanced storage must display its full texture") }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 700)
+    @GameTest(timeoutTicks = 700)
     @JvmStatic
     fun distributorBubbleProvidesOnlyItsSphere(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)
@@ -284,7 +280,7 @@ object OxygenMachineGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 1600)
+    @GameTest(timeoutTicks = 1600)
     @JvmStatic
     fun stoneRoomLeaksAndReseals(helper: GameTestHelper) {
         helper.room(BlockPos(2, 1, 2), BlockPos(6, 5, 6))
@@ -316,7 +312,7 @@ object OxygenMachineGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 1200)
+    @GameTest(timeoutTicks = 1200)
     @JvmStatic
     fun glassPaneSealsButDoorwayLeaks(helper: GameTestHelper) {
         helper.room(BlockPos(2, 1, 2), BlockPos(6, 5, 6))
@@ -334,7 +330,7 @@ object OxygenMachineGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 1800)
+    @GameTest(timeoutTicks = 1800)
     @JvmStatic
     fun sealersShareTheirBudget(helper: GameTestHelper) {
         helper.room(BlockPos(1, 1, 1), BlockPos(12, 12, 12))
@@ -350,7 +346,7 @@ object OxygenMachineGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun partialSealsUseTheSideOfTheBlock(helper: GameTestHelper) {
         val bottom = BlockPos(3, 2, 3)
@@ -371,7 +367,7 @@ object OxygenMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun restoredUnpoweredSealerClearsPressure(helper: GameTestHelper) {
         helper.room(BlockPos(2, 1, 2), BlockPos(6, 5, 6))
@@ -389,7 +385,7 @@ object OxygenMachineGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun detectorSignalsOnlyBesideBreathableAir(helper: GameTestHelper) {
         val pos = BlockPos(5, 3, 5)
@@ -408,7 +404,7 @@ object OxygenMachineGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun detectorScreenInvertsTheSignal(helper: GameTestHelper) {
         val pos = BlockPos(5, 3, 5)
@@ -429,7 +425,7 @@ object OxygenMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun airLockOpensAndClosesOnRedstone(helper: GameTestHelper) {
         for (x in 3..7) for (y in 2..6) if (x == 3 || x == 7 || y == 2 || y == 6) helper.setBlock(x, y, 5, CoreMachines.AIR_LOCK_FRAME.get())
@@ -449,7 +445,7 @@ object OxygenMachineGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun airLockOpensWhenItsFrameBreaks(helper: GameTestHelper) {
         for (x in 3..7) for (y in 2..6) if (x == 3 || x == 7 || y == 2 || y == 6) helper.setBlock(x, y, 5, CoreMachines.AIR_LOCK_FRAME.get())
@@ -464,7 +460,7 @@ object OxygenMachineGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun horizontalAirLockSurvivesReloadAndClearsOnBreak(helper: GameTestHelper) {
         for (x in 3..7) for (z in 3..7) if (x == 3 || x == 7 || z == 3 || z == 7) helper.setBlock(x, 3, z, CoreMachines.AIR_LOCK_FRAME.get())

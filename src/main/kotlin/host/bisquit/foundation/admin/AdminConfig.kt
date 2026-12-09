@@ -1,6 +1,6 @@
 package host.bisquit.foundation.admin
 
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.neoforged.neoforge.common.ModConfigSpec
 
 /** Gameplay values sync with the server; generation policy loads through COMMON before worlds are generated. */
@@ -55,7 +55,7 @@ object AdminConfig {
     val disableRocketLaunchDimensions = server.comment("IDs of dimensions where rockets should not launch - this should always include the Nether.")
         .translation("config.foundation.dimensions.disableRocketLaunchDimensions")
         .defineListAllowEmpty("dimensions.disableRocketLaunchDimensions", listOf("minecraft:the_end", "minecraft:the_nether"),
-            { "minecraft:the_nether" }) { it is String && ResourceLocation.tryParse(it) != null }
+            { "minecraft:the_nether" }) { it is String && Identifier.tryParse(it) != null }
     val disableRocketsToOverworld = server.comment("If true, rockets will be unable to reach the Overworld (only use this in special modpacks!)")
         .translation("config.foundation.dimensions.disableRocketsToOverworld")
         .define("dimensions.disableRocketsToOverworld", false)

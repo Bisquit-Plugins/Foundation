@@ -12,20 +12,16 @@ import host.bisquit.foundation.power.PowerPartBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.capabilities.Capabilities
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object PowerGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun legacySolarFormulas(helper: GameTestHelper) {
         for ((modern, solarWind, expected) in listOf(Triple(false, false, 45), Triple(true, false, 180), Triple(false, true, 90))) {
@@ -53,7 +49,7 @@ object PowerGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun legacyWindAndGeothermalFormulas(helper: GameTestHelper) {
         for (advanced in listOf(false, true)) {
@@ -72,7 +68,7 @@ object PowerGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun breakingAnyPartDropsTheMainOnce(helper: GameTestHelper) {
         val pos = BlockPos(5, 1, 5)
@@ -91,7 +87,7 @@ object PowerGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun geothermalNeedsAnActiveSpout(helper: GameTestHelper) {
         val valid = BlockPos(4, 3, 4)
@@ -114,7 +110,7 @@ object PowerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun threeLitArrayModulesTripleTheOutput(helper: GameTestHelper) {
         helper.setDayTime(6000)
@@ -129,7 +125,7 @@ object PowerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun arrayControllerFollowsPlacedAndRemovedModules(helper: GameTestHelper) {
         helper.setDayTime(6000)
@@ -147,7 +143,7 @@ object PowerGameTests {
             .thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun panelControllerCollectsSinglesAndModernSingles(helper: GameTestHelper) {
         helper.setDayTime(6000)
@@ -162,7 +158,7 @@ object PowerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, batch = "night")
+    @GameTest(batch = "night")
     @JvmStatic
     fun panelControllerMenuShowsPanelsAtNight(helper: GameTestHelper) {
         helper.setDayTime(18000)
@@ -185,13 +181,13 @@ object PowerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun menusChargeBatteriesAndRestrictFanSlots(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
         helper.setBlock(pos, block(PowerKind.WIND.id))
         val machine = helper.getBlockEntity<PowerBlockEntity>(pos)
-        val iron = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("iron_fan")))
+        val iron = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("iron_fan")))
         val inventory = requireNotNull(machine.inventory)
         helper.assertTrue(inventory.isItemValid(1, iron) && !inventory.isItemValid(1, ItemStack(Blocks.STONE)), "only fan items belong in the turbine slot")
         helper.assertTrue(inventory.automation.insertItem(1, iron, true).count == 1 && inventory.automation.extractItem(1, 1, true).isEmpty,
@@ -199,7 +195,7 @@ object PowerGameTests {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val menu = PowerMachines.menus.getValue(PowerKind.WIND).open(0, player.inventory, machine)
         helper.assertTrue(menu.slots.size == 38, "wind menus need a battery, a fan, and the player inventory")
-        val battery = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("battery")))
+        val battery = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("battery")))
         inventory[0] = battery
         requireNotNull(machine.energy).stored = gj(200)
         helper.succeedWhen {
@@ -209,5 +205,5 @@ object PowerGameTests {
         }
     }
 
-    private fun block(id: String): Block = BuiltInRegistries.BLOCK.get(Foundation.id(id))
+    private fun block(id: String): Block = BuiltInRegistries.BLOCK.getValue(Foundation.id(id))
 }

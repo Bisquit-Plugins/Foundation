@@ -1,7 +1,7 @@
 package host.bisquit.foundation.weather
 
 import host.bisquit.foundation.Foundation
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.RandomSource
 
 enum class WeatherKind { DUST_STORM, FROZEN_STORM, METEORIC_RAIN, RAIN, ACID_RAIN, LIGHTNING_STORM }
@@ -51,7 +51,7 @@ object WeatherTable {
         startBoundary = 1, stopBoundary = 1, variableIntensity = true,
     )
 
-    val bodies: Map<ResourceLocation, BodyWeather> = buildMap {
+    val bodies: Map<Identifier, BodyWeather> = buildMap {
         for (id in listOf(
             "sol_system", "sun", "overworld_station", "moon", "mars_station", "venus_station", "asteroids",
             "mercury", "jupiter", "saturn", "uranus", "neptune", "pluto", "haumea", "kuiper_belt",

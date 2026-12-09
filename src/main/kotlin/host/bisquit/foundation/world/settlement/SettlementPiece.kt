@@ -26,7 +26,7 @@ private val settlementBlocks = ConcurrentHashMap<String, Block>()
 
 /** A block of this mod by id, remembered once registered; pieces look the same few up for every block they place. */
 internal fun settlementBlock(id: String): Block = settlementBlocks[id]
-    ?: BuiltInRegistries.BLOCK.get(Foundation.id(id)).also { if (it !== Blocks.AIR) settlementBlocks[id] = it }
+    ?: BuiltInRegistries.BLOCK.getValue(Foundation.id(id)).also { if (it !== Blocks.AIR) settlementBlocks[id] = it }
 internal fun state(id: String) = settlementBlock(id).defaultBlockState()
 
 internal data class PieceData(
@@ -148,7 +148,7 @@ internal class Placement(val level: WorldGenLevel, val random: RandomSource, val
         while (piece.villagersSpawned < count) {
             val pos = piece.position(x + piece.villagersSpawned, y, z).offset(random.nextInt(3) - 1, 0, random.nextInt(3) - 1)
             if (!bounds.isInside(pos)) break
-            val entity = BuiltInRegistries.ENTITY_TYPE.get(Foundation.id("alien_villager")).create(level.level) ?: return
+            val entity = BuiltInRegistries.ENTITY_TYPE.getValue(Foundation.id("alien_villager")).create(level.level) ?: return
             entity.moveTo(pos.x + 0.5, pos.y.toDouble(), pos.z + 0.5, 0f, 0f)
             if (entity is Mob) entity.setPersistenceRequired()
             level.addFreshEntity(entity)

@@ -87,7 +87,7 @@ object SpaceFluids {
         private fun properties(dropOff: Int) = BaseFlowingFluid.Properties(type, { source.get() }, { flowing.get() })
             .levelDecreasePerBlock(dropOff).tickRate(5).apply {
                 block?.let { block(it) }
-                bucketId?.let { id -> bucket { BuiltInRegistries.ITEM.get(Foundation.id(id)) } }
+                bucketId?.let { id -> bucket { BuiltInRegistries.ITEM.getValue(Foundation.id(id)) } }
             }
     }
 

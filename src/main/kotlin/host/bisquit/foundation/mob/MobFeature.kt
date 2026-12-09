@@ -18,6 +18,6 @@ object MobFeature : Feature {
         modBus.addListener(MobEntities::attributes)
         modBus.addListener(MobEntities::spawnPlacements)
         MobData.registerTags()
-        if (FMLEnvironment.dist.isClient) MobClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) MobClient.register(modBus)
     }
 }

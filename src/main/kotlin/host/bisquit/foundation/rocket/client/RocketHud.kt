@@ -22,7 +22,7 @@ internal object RocketHud {
         val rocket = player.vehicle as? RocketEntity ?: return
         if (client.options.hideGui || client.options.cameraType.isFirstPerson || client.screen != null) return
         val height = graphics.guiHeight()
-        val body = client.level?.celestialBody?.key()?.location()?.path?.takeIf { it in BARS } ?: "overworld"
+        val body = client.level?.celestialBody?.key()?.identifier()?.path?.takeIf { it in BARS } ?: "overworld"
         graphics.blit(Foundation.id("textures/gui/${body}_rocket_gui.png"), 0, height / 2 - 85, 13, 157, 0f, 0f, 20, 242, 20, 242)
 
         val marker = height / 2 + 60 - floor(player.y / 10.5).toInt()

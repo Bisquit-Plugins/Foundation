@@ -10,7 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.RecipeInput
@@ -72,7 +72,7 @@ data class RecyclingOutput(val stack: ItemStack, val chance: Int) {
 }
 
 data class RecyclingFluid(val id: String, val amount: Int) {
-    fun stack() = if (amount <= 0) FluidStack.EMPTY else FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(id)), amount)
+    fun stack() = if (amount <= 0) FluidStack.EMPTY else FluidStack(BuiltInRegistries.FLUID.getValue(Identifier.parse(id)), amount)
     companion object {
         val EMPTY = RecyclingFluid("", 0)
         val CODEC: Codec<RecyclingFluid> = RecordCodecBuilder.create { instance ->

@@ -19,7 +19,7 @@ import io.netty.buffer.Unpooled
 import net.minecraft.core.BlockPos
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.RegistryFriendlyByteBuf
@@ -35,15 +35,11 @@ import net.neoforged.neoforge.attachment.AttachmentHolder
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import net.neoforged.neoforge.network.connection.ConnectionType
 import java.util.UUID
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object GearGameTests {
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun glassPaletteStaysWithPlayerOutsidePainterRangeAndAcrossReloads(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)
@@ -75,7 +71,7 @@ object GearGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun gearSnapshotsDoNotExposeTelemetryLinks(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
@@ -96,7 +92,7 @@ object GearGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun maskSlotRules(helper: GameTestHelper) {
         val gear = GearInventory()
@@ -111,7 +107,7 @@ object GearGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun attachmentSaveAndLoad(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
@@ -133,7 +129,7 @@ object GearGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun deathAndEndReturn(helper: GameTestHelper) {
         val rules = helper.level.gameRules
@@ -160,7 +156,7 @@ object GearGameTests {
                     respawned.getData(PlayerFeature.gear).clearContent()
                     helper.assertTrue(!gear.isEmpty, "Respawn must copy the gear inventory")
                 } else {
-                    helper.assertTrue(drops.any { it.item.`is`(BuiltInRegistries.ITEM.get(Foundation.id("oxygen_mask"))) }, "Dropped mask is missing")
+                    helper.assertTrue(drops.any { it.item.`is`(BuiltInRegistries.ITEM.getValue(Foundation.id("oxygen_mask"))) }, "Dropped mask is missing")
                 }
             }
             keepInventory.set(false, helper.level.server)
@@ -177,7 +173,7 @@ object GearGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun shiftClickGear(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
@@ -200,7 +196,7 @@ object GearGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun installedTankModuleRechargesOnlyEquippedTanks(helper: GameTestHelper) {
         val player = ServerPlayer(helper.level.server, helper.level,
@@ -224,5 +220,5 @@ object GearGameTests {
         helper.succeed()
     }
 
-    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))
+    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
 }

@@ -13,7 +13,7 @@ import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.player.Inventory
 import net.neoforged.neoforge.network.PacketDistributor
 
@@ -29,7 +29,7 @@ abstract class GsScreen<T : MachineBlockEntity>(menu: MachineMenu<T>, inventory:
         inventoryLabelX = 15
         inventoryLabelY = legacyHeight - 85
         add(object : ScreenElement {
-            override fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
+            override fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {
                 fun blit(x: Int, y: Int, u: Int, v: Int, width: Int, height: Int) = graphics.blit(texture, left + x, top + y, u, v, width, height)
                 fun stretch(x: Int, y: Int, width: Int, height: Int, u: Float, v: Float, sourceWidth: Int, sourceHeight: Int) =
                     graphics.blit(texture, left + x, top + y, width, height, u, v, sourceWidth, sourceHeight, 256, 256)
@@ -90,11 +90,11 @@ class AssemblyScreen(menu: MachineMenu<AssemblyBlockEntity>, inventory: Inventor
             inventoryLabelX = 32
             inventoryLabelY = 165
             add(object : ScreenElement {
-                override fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) = drawRocketSlots(graphics, texture, left, top)
+                override fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) = drawRocketSlots(graphics, texture, left, top)
             })
             sprite(100, 91, 204, 96, 52, 9) { true }
             add(object : ScreenElement {
-                override fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
+                override fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {
                     graphics.setColor(0f, 1f, 0f, 1f)
                     Gauge(101, 92, 206, 230, 50, 7) { machine.progress.toFloat() / machine.processTime }.draw(graphics, texture, left, top)
                     graphics.setColor(1f, 1f, 1f, 1f)
@@ -106,7 +106,7 @@ class AssemblyScreen(menu: MachineMenu<AssemblyBlockEntity>, inventory: Inventor
             batteryInfo(183, 142)
         } else {
             add(object : ScreenElement {
-                override fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
+                override fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {
                     drawAssemblerBase(graphics, texture, left, top)
                 }
             })
@@ -119,7 +119,7 @@ class AssemblyScreen(menu: MachineMenu<AssemblyBlockEntity>, inventory: Inventor
     }
 
     /** Slot backgrounds and the colored frames of the rocket parts, the output and the upgrade slots, as GalaxySpace drew them. */
-    private fun drawRocketSlots(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
+    private fun drawRocketSlots(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {
         for (slot in menu.slots) {
             val x = left + slot.x
             val y = top + slot.y
@@ -143,7 +143,7 @@ class AssemblyScreen(menu: MachineMenu<AssemblyBlockEntity>, inventory: Inventor
         }
     }
 
-    private fun drawAssemblerBase(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
+    private fun drawAssemblerBase(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {
         graphics.blit(texture, left, top, 0, 0, 176, 12)
         graphics.blit(texture, left, top + 12, 176, 91, 0f, 12f, 176, 12, 256, 256)
         graphics.blit(texture, left, top + 102, 0, 231, 176, 13)

@@ -81,7 +81,7 @@ class LightingPanelBlock(properties: Properties, val light: Int) : Block(propert
 
 class LightingPanelEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureEntities.PANEL.get(), pos, state) {
     var color = 0xF0F0E0
-    var base: BlockState = BuiltInRegistries.BLOCK.get(Foundation.id("steel_decoration_block")).defaultBlockState()
+    var base: BlockState = BuiltInRegistries.BLOCK.getValue(Foundation.id("steel_decoration_block")).defaultBlockState()
         private set
 
     init { if (base.isAir) base = Blocks.IRON_BLOCK.defaultBlockState() }

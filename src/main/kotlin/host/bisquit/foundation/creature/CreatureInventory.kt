@@ -8,7 +8,7 @@ import net.minecraft.nbt.ListTag
 import net.minecraft.world.SimpleContainer
 import net.minecraft.world.item.ItemStack
 
-internal fun creatureItem(id: String) = BuiltInRegistries.ITEM.get(Foundation.id(id))
+internal fun creatureItem(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
 
 /** Saves explicit slot indices so equipment and sparse cargo survive a round trip. */
 open class CreatureInventory(size: Int) : SimpleContainer(size) {

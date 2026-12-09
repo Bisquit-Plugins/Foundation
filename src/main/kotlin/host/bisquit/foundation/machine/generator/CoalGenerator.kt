@@ -8,7 +8,7 @@ import host.bisquit.foundation.machine.MachineFamily
 import host.bisquit.foundation.machine.MachineSlot
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
@@ -64,7 +64,7 @@ class CoalGeneratorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
         private val COAL_DUSTS = tag("dusts/coal")
         private val CHARCOAL_DUSTS = tag("dusts/charcoal")
 
-        private fun tag(path: String): TagKey<Item> = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path))
+        private fun tag(path: String): TagKey<Item> = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", path))
 
         /** Ticks one item of [stack] burns for, or 0 if it is not coal. */
         fun burnTime(stack: ItemStack) = when {

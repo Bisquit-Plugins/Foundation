@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 
 internal class SchematicRenderer(context: EntityRendererProvider.Context) : EntityRenderer<HangingSchematic>(context) {
     override fun getTextureLocation(entity: HangingSchematic) = TEXTURES[BuiltInRegistries.ITEM.getKey(entity.item.item).path] ?: DEFAULT_TEXTURE
@@ -33,7 +33,7 @@ internal class SchematicRenderer(context: EntityRendererProvider.Context) : Enti
 
     private companion object {
         val TEXTURES = Schematics.items.mapValues { (_, texture) -> Foundation.id("textures/item/$texture.png") }
-        val DEFAULT_TEXTURE: ResourceLocation = Foundation.id("textures/item/schematic_buggy.png")
+        val DEFAULT_TEXTURE: Identifier = Foundation.id("textures/item/schematic_buggy.png")
         const val STRIDE = 8
 
         /** Four 16-unit tiles of a one-unit-thick board: x, y, z, u, v and the face normal per vertex. */

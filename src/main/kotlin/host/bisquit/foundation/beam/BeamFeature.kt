@@ -21,11 +21,11 @@ object BeamFeature : Feature {
                 val main = (entity as? PowerPartBlockEntity)?.main
                 val pad = main?.takeIf { level.hasChunkAt(it) }?.let { level.getBlockEntity(it) as? Telepad }
                 if (pad != null && pos == main.above(2) && side == Direction.UP) pad.energy.input else null
-            }, BuiltInRegistries.BLOCK.get(Foundation.id("multiblock_part")))
+            }, BuiltInRegistries.BLOCK.getValue(Foundation.id("multiblock_part")))
         }
         modBus.addListener(BeamNetwork::register)
         modBus.addListener(BeamDamage::generate)
-        if (FMLEnvironment.dist.isClient) BeamClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) BeamClient.register(modBus)
     }
 
     override val gameTests = listOf(BeamGameTests::class.java)

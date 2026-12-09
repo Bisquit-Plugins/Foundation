@@ -11,7 +11,7 @@ object PowerFeature : Feature {
     override fun register(modBus: IEventBus) {
         PowerMachines.register(modBus)
         modBus.addListener { event: RegisterCapabilitiesEvent -> PowerMachines.registerCapabilities(event) }
-        if (FMLEnvironment.dist.isClient) PowerClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) PowerClient.register(modBus)
     }
 
     override val gameTests = listOf(PowerGameTests::class.java)

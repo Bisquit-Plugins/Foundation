@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.ChunkPos
@@ -43,7 +43,7 @@ object OxygenNetwork {
     const val MAX_ROUTE = 90
     var receiveTrace: (LeakTracePayload) -> Unit = {}
     /** The trace each player's client holds; clients keep a trace until replaced, so unchanged ones are not resent. */
-    private val sentTraces = WeakHashMap<ServerPlayer, Pair<ResourceLocation, LeakTracePayload>>()
+    private val sentTraces = WeakHashMap<ServerPlayer, Pair<Identifier, LeakTracePayload>>()
 
     fun register(event: RegisterPayloadHandlersEvent) {
         event.registrar("1").playToClient(LeakTracePayload.TYPE, LeakTracePayload.CODEC) { payload, _ -> receiveTrace(payload) }
@@ -57,7 +57,7 @@ object OxygenNetwork {
                 ?.takeIf { player in level.chunkSource.chunkMap.getPlayers(ChunkPos(it.blockPos), false) }
             val payload = if (nearest != null) LeakTracePayload(nearest.blockPos, if (nearest.sealed) emptyList() else nearest.leakTrace.take(MAX_ROUTE))
                 else sentTraces[player]?.second?.copy(route = emptyList()) ?: continue
-            val snapshot = level.dimension().location() to payload
+            val snapshot = level.dimension().identifier() to payload
             if (sentTraces.put(player, snapshot) != snapshot) PacketDistributor.sendToPlayer(player, payload)
         }
     }

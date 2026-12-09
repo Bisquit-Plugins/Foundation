@@ -24,6 +24,6 @@ object DungeonFeature : Feature {
 
     override fun register(modBus: IEventBus) {
         entities.register(modBus)
-        if (FMLEnvironment.dist.isClient) DungeonClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) DungeonClient.register(modBus)
     }
 }

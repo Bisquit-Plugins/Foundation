@@ -1,8 +1,8 @@
 #!/bin/sh
-# Runs ./gradlew with JDK 21, without a lingering daemon, and at most 3 Gradle builds at once across all
+# Runs ./gradlew with JDK 25, without a lingering daemon, and at most 3 Gradle builds at once across all
 # checkouts of this project (several agents share one machine). Use this instead of ./gradlew.
 cd "$(dirname "$0")/.."
-export JAVA_HOME="${JAVA_HOME_21:-/Users/yolki/Library/Java/JavaVirtualMachines/temurin-21.0.11/Contents/Home}"
+export JAVA_HOME="${JAVA_HOME_25:-/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home}"
 LOCKS=/tmp/bisquitspace-gradle-slots
 mkdir -p "$LOCKS"
 slot=""

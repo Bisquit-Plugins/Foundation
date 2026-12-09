@@ -4,7 +4,7 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.mob.*
 import net.minecraft.core.BlockPos
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.tags.EntityTypeTags
@@ -19,14 +19,10 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForgeMod
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object MobGameTests {
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun evolvedZombieDoesNotConvertUnderwater(helper: GameTestHelper) {
         val zombie = helper.spawn(MobEntities.EVOLVED_ZOMBIE.get(), 4, 2, 4)
@@ -43,7 +39,7 @@ object MobGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun juicerApproachesJumpTarget(helper: GameTestHelper) {
         val juicer = helper.spawn(MobEntities.JUICER.get(), 4, 3, 4)
@@ -76,43 +72,43 @@ object MobGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun evolvedZombie(helper: GameTestHelper) = checkMob(helper, MobEntities.EVOLVED_ZOMBIE.get(), 30.0, 3.0 + helper.level.mobDifficulty)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun evolvedSkeleton(helper: GameTestHelper) = checkMob(helper, MobEntities.EVOLVED_SKELETON.get(), 25.0, 2.0)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun evolvedSpider(helper: GameTestHelper) = checkMob(helper, MobEntities.EVOLVED_SPIDER.get(), 22.0, 2.0 + helper.level.mobDifficulty)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun evolvedCreeper(helper: GameTestHelper) = checkMob(helper, MobEntities.EVOLVED_CREEPER.get(), 25.0, 2.0)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun evolvedEnderman(helper: GameTestHelper) = checkMob(helper, MobEntities.EVOLVED_ENDERMAN.get(), 40.0, 7.0)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun evolvedWitch(helper: GameTestHelper) = checkMob(helper, MobEntities.EVOLVED_WITCH.get(), 26.0, 2.0)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun sludgeling(helper: GameTestHelper) = checkMob(helper, MobEntities.SLUDGELING.get(), 7.0, 2.0)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun juicer(helper: GameTestHelper) = checkMob(helper, MobEntities.JUICER.get(), 20.0, 2.0)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun evolvedColdBlaze(helper: GameTestHelper) = checkMob(helper, MobEntities.EVOLVED_COLD_BLAZE.get(), 20.0, 6.0)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun creeperExplosionAndBaby(helper: GameTestHelper) {
         val creeper = helper.spawn(MobEntities.EVOLVED_CREEPER.get(), 0, 1, 0)
@@ -132,7 +128,7 @@ object MobGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun skeletonSpawnsWithBow(helper: GameTestHelper) {
         val skeleton = helper.spawn(MobEntities.EVOLVED_SKELETON.get(), 0, 1, 0)
@@ -142,7 +138,7 @@ object MobGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun undeadAndArthropodTraits(helper: GameTestHelper) {
         listOf(MobEntities.EVOLVED_ZOMBIE.get(), MobEntities.EVOLVED_SKELETON.get()).forEach { type ->

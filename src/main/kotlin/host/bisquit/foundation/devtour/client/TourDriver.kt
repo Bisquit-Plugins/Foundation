@@ -33,7 +33,7 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.inventory.ClickType
@@ -85,7 +85,7 @@ internal object TourDriver {
     private var next = 0
     private var waiting = 0
     private var settling = 0
-    private var arriving: ResourceLocation? = null
+    private var arriving: Identifier? = null
     private var arrivingTicks = 0
     private var timing: Long? = null
     private var timingTicks = 0
@@ -117,7 +117,7 @@ internal object TourDriver {
         if (pendingShot != null) return
         if (waiting > 0) return run { waiting-- }
         arriving?.let { target ->
-            if (minecraft.level?.dimension()?.location() != target && arrivingTicks++ < 1200) return
+            if (minecraft.level?.dimension()?.identifier() != target && arrivingTicks++ < 1200) return
             if (arrivingTicks > 1200) log.warn("tour: never arrived in {}", target)
             arriving = null
         }
@@ -153,11 +153,11 @@ internal object TourDriver {
             "wait" -> waiting = args[0].toInt() - 1
             "settle" -> settling = args.getOrNull(0)?.toInt() ?: 400
             "arrive" -> {
-                arriving = ResourceLocation.parse(args[0])
+                arriving = Identifier.parse(args[0])
                 arrivingTicks = 0
             }
             "log" -> log.info("tour: {}", rest)
-            "state" -> log.info("tour: in {} at {} yaw {} pitch {} holding {} screen {} hit {}", player.level().dimension().location(), player.position(),
+            "state" -> log.info("tour: in {} at {} yaw {} pitch {} holding {} screen {} hit {}", player.level().dimension().identifier(), player.position(),
                 player.yRot, player.xRot, player.mainHandItem, screen?.javaClass?.simpleName, minecraft.hitResult?.location)
             "quit" -> minecraft.stop()
             "server" -> onServer(minecraft, rest) { server, serverPlayer ->
@@ -182,7 +182,7 @@ internal object TourDriver {
             }
             "quick" -> {
                 val container = checkNotNull(screen as? AbstractContainerScreen<*>) { "no container screen open" }
-                val item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(args[0]))
+                val item = BuiltInRegistries.ITEM.getValue(Identifier.parse(args[0]))
                 val slot = checkNotNull(container.menu.slots.find { it.container is Inventory && it.item.`is`(item) }) { "no ${args[0]} in the inventory" }
                 checkNotNull(minecraft.gameMode).handleInventoryMouseClick(container.menu.containerId, slot.index, 0, ClickType.QUICK_MOVE, player)
             }
@@ -236,7 +236,7 @@ internal object TourDriver {
                 checkNotNull(minecraft.gameMode).useItemOn(player, InteractionHand.MAIN_HAND, hit)
             }
             "useentity" -> {
-                val type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(args[0]))
+                val type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(args[0]))
                 val target = checkNotNull(
                     minecraft.level?.getEntities(player, player.boundingBox.inflate(8.0)) { it.type == type }?.minByOrNull { it.distanceToSqr(player) },
                 ) { "no ${args[0]} nearby" }
@@ -292,15 +292,15 @@ internal object TourDriver {
             } else args.drop(1).map(String::toInt)
             "chat" -> minecraft.gui.chat.clearMessages(false)
             "creative" -> if (args[0] == "each") {
-                insert(BuiltInRegistries.CREATIVE_MODE_TAB.entrySet().filter { it.key.location().namespace == Foundation.ID }.flatMap { (key, tab) ->
+                insert(BuiltInRegistries.CREATIVE_MODE_TAB.entrySet().filter { it.key.identifier().namespace == Foundation.ID }.flatMap { (key, tab) ->
                     val pages = (tab.displayItems.size + 44) / 45
-                    log.info("tour: tab {} items {}", key.location(), tab.displayItems.mapIndexed { i,
+                    log.info("tour: tab {} items {}", key.identifier(), tab.displayItems.mapIndexed { i,
                         stack -> "$i=${BuiltInRegistries.ITEM.getKey(stack.item).path}" })
-                    listOf("open creative", "wait 5", "creative ${key.location()}", "wait 5", "mouse 0 0") +
-                        (0 until pages).flatMap { listOf("shot creative_${key.location().path}_$it", "scroll 0 0 -5", "wait 3") } + listOf("close", "wait 2")
+                    listOf("open creative", "wait 5", "creative ${key.identifier()}", "wait 5", "mouse 0 0") +
+                        (0 until pages).flatMap { listOf("shot creative_${key.identifier().path}_$it", "scroll 0 0 -5", "wait 3") } + listOf("close", "wait 2")
                 })
             } else {
-                val tab = checkNotNull(BuiltInRegistries.CREATIVE_MODE_TAB.get(ResourceLocation.parse(args[0])))
+                val tab = checkNotNull(BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.parse(args[0])))
                 selectTab.invoke(checkNotNull(screen as? CreativeModeInventoryScreen) { "creative screen not open" }, tab)
             }
             else -> error("unknown tour command $command")

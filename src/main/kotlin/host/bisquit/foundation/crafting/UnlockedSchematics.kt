@@ -8,20 +8,20 @@ import net.minecraft.nbt.Tag
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.player.Player
 import net.neoforged.neoforge.attachment.IAttachmentHolder
 import net.neoforged.neoforge.attachment.IAttachmentSerializer
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 
 /** Only earned pages are stored. The two initial pages come from their descriptions. */
-data class UnlockedSchematics(val pages: Set<ResourceLocation> = emptySet()) {
+data class UnlockedSchematics(val pages: Set<Identifier> = emptySet()) {
     fun canOpen(page: SchematicPage) = page.enabled && (page.unlockedInitially || page.id in pages)
     val available get() = SchematicPages.enabled.filter(::canOpen)
 
     companion object {
         val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, UnlockedSchematics> =
-            ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list()).map({ UnlockedSchematics(it.toSet()) }, { it.pages.toList() }).cast()
+            Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()).map({ UnlockedSchematics(it.toSet()) }, { it.pages.toList() }).cast()
 
         fun of(player: Player): UnlockedSchematics = player.getData(CraftingFeature.schematics)
 
@@ -48,7 +48,7 @@ data class UnlockedSchematics(val pages: Set<ResourceLocation> = emptySet()) {
         }
 
         override fun read(holder: IAttachmentHolder, tag: CompoundTag, provider: HolderLookup.Provider) = UnlockedSchematics(
-            tag.getList("Pages", Tag.TAG_STRING.toInt()).mapNotNull { ResourceLocation.tryParse(it.asString) }.toSet(),
+            tag.getList("Pages", Tag.TAG_STRING.toInt()).mapNotNull { Identifier.tryParse(it.asString) }.toSet(),
         )
     }
 }

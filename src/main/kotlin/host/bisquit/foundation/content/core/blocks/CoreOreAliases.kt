@@ -2,7 +2,7 @@ package host.bisquit.foundation.content.core.blocks
 
 import host.bisquit.foundation.Foundation
 import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.registries.RegisterEvent
@@ -13,7 +13,7 @@ object CoreOreAliases {
     @SubscribeEvent
     fun register(event: RegisterEvent) {
         if (event.registryKey == Registries.BLOCK || event.registryKey == Registries.ITEM) {
-            event.registry.addAlias(Foundation.id("copper_ore"), ResourceLocation.withDefaultNamespace("copper_ore"))
+            event.registry.addAlias(Foundation.id("copper_ore"), Identifier.withDefaultNamespace("copper_ore"))
         }
     }
 }

@@ -52,7 +52,7 @@ internal object GearNetwork {
             if (player is ServerPlayer && player.isAlive && !player.isSpectator && player.containerMenu !is GearMenu) PlayerGear.open(player)
         }
         registrar.playToClient(GearPayload.TYPE, GearPayload.CODEC) { payload, _ ->
-            if (FMLEnvironment.dist.isClient) ClientGear.update(payload)
+            if (FMLEnvironment.getDist().isClient) ClientGear.update(payload)
         }
     }
 }

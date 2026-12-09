@@ -63,7 +63,7 @@ internal object Footprints {
         levels.getOrPut(level, ::mutableMapOf).getOrPut(chunk.toLong(), ::mutableListOf).add(print)
         step.right = !step.right
         step.distance = 0.0
-        send(level, chunk, FootprintsPayload(level.dimension().location(), chunk.toLong(), listOf(print)))
+        send(level, chunk, FootprintsPayload(level.dimension().identifier(), chunk.toLong(), listOf(print)))
     }
 
     private fun fitToSurface(level: ServerLevel, start: Vec3, rotation: Float, playerGround: BlockPos): Vec3 {
@@ -84,7 +84,7 @@ internal object Footprints {
             position.z.coerceIn(floor(position.z) + halfDepth, floor(position.z) + 1 - halfDepth))
     }
 
-    private val turf by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("moon_turf")) }
+    private val turf by lazy { BuiltInRegistries.BLOCK.getValue(Foundation.id("moon_turf")) }
     private fun isSurface(level: ServerLevel, pos: BlockPos) = level.getBlockState(pos).`is`(turf)
 
     fun expire(level: ServerLevel, time: Long = level.gameTime) {
@@ -110,7 +110,7 @@ internal object Footprints {
     /** Sends a chunk's prints once when a player starts watching it; the client drops them on its own chunk unload. */
     fun onChunkSent(event: ChunkWatchEvent.Sent) {
         val prints = levels[event.level]?.get(event.pos.toLong())?.takeIf { it.isNotEmpty() } ?: return
-        PacketDistributor.sendToPlayer(event.player, FootprintsPayload(event.level.dimension().location(), event.pos.toLong(), prints.toList(), replace = true))
+        PacketDistributor.sendToPlayer(event.player, FootprintsPayload(event.level.dimension().identifier(), event.pos.toLong(), prints.toList(), replace = true))
     }
 
     fun onBlockChanged(event: BlockEvent.NeighborNotifyEvent) {
@@ -123,7 +123,7 @@ internal object Footprints {
     }
 
     private fun removed(level: ServerLevel, chunk: ChunkPos, grounds: List<BlockPos>) =
-        send(level, chunk, FootprintsPayload(level.dimension().location(), chunk.toLong(), emptyList(), grounds))
+        send(level, chunk, FootprintsPayload(level.dimension().identifier(), chunk.toLong(), emptyList(), grounds))
 
     private fun send(level: ServerLevel, chunk: ChunkPos, payload: FootprintsPayload) = PacketDistributor.sendToPlayersTrackingChunk(level, chunk, payload)
 }

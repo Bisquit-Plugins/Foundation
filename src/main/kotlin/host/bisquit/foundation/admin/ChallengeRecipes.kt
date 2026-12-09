@@ -4,7 +4,7 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.machine.compressor.ShapedCompressingRecipe
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 
 internal object ChallengeRecipes {
-    private val steel = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ingots/steel"))
+    private val steel = TagKey.create(Registries.ITEM, Identifier.parse("c:ingots/steel"))
     private val shaped by lazy {
         listOf(
             ShapedCompressingRecipe(ShapedRecipePattern.of(mapOf('X' to Ingredient.of(Blocks.COBBLESTONE)), "XXX", "XXX", "XXX"), ItemStack(Blocks.GRAVEL, 9)),

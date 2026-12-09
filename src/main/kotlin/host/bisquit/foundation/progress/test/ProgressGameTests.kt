@@ -4,18 +4,14 @@ import com.mojang.authlib.GameProfile
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.progress.ProgressTriggers
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.server.level.ClientInformation
 import net.minecraft.server.level.ServerPlayer
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object ProgressGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyConvertedAdvancementLoadsWithItsParent(helper: GameTestHelper) {
         val manager = helper.level.server.advancements
@@ -31,7 +27,7 @@ object ProgressGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun customTriggersGrantTheirAdvancements(helper: GameTestHelper) {
         val manager = helper.level.server.advancements

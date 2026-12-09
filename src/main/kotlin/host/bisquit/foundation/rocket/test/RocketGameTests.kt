@@ -18,7 +18,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionHand
@@ -35,15 +35,11 @@ import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.function.Consumer
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object RocketGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun steeringRejectsNonFiniteAndNonPilotInput(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
@@ -68,7 +64,7 @@ object RocketGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun cargoLaunchValidatesFuelAndRouteBeforeCountdown(helper: GameTestHelper) {
         val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item("tier_1_cargo_rocket"))))
@@ -85,7 +81,7 @@ object RocketGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun destinationSurvivesSaveAndStaysAbsentWhenUnset(helper: GameTestHelper) {
         fun reloaded(rocket: RocketEntity) = requireNotNull(RocketFeature.rocket.get().create(helper.level)).apply {
@@ -99,7 +95,7 @@ object RocketGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun cargoOnlyTwinsKeepTheirTierButTakeNoCrew(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
@@ -117,7 +113,7 @@ object RocketGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun tierSixSublightAppliesBothLegacySpeedMultipliers(helper: GameTestHelper) {
         fun rocket(engine: RocketEngine): RocketEntity {
@@ -139,7 +135,7 @@ object RocketGameTests {
 
     private const val EMPTY = "empty"
 
-    private fun item(id: String) = BuiltInRegistries.ITEM.get(Foundation.id(id))
+    private fun item(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
 
     /** Lays a square of single pads of [kind] centered on [center] (relative), which merges as the last one lands. */
     private fun pad(helper: GameTestHelper, kind: PadKind, center: BlockPos): BlockPos {
@@ -158,7 +154,7 @@ object RocketGameTests {
     private fun fuel(rocket: RocketEntity, amount: Int) =
         rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), amount), IFluidHandler.FluidAction.EXECUTE)
 
-    @GameTest(template = EMPTY)
+    @GameTest
     @JvmStatic
     fun padsMergeAndSplit(helper: GameTestHelper) {
         val center = pad(helper, PadKind.STANDARD, BlockPos(1, 2, 1))
@@ -176,7 +172,7 @@ object RocketGameTests {
         }
     }
 
-    @GameTest(template = EMPTY)
+    @GameTest
     @JvmStatic
     fun rocketsNeedTheirPad(helper: GameTestHelper) {
         val standard = pad(helper, PadKind.STANDARD, BlockPos(1, 2, 1))
@@ -193,7 +189,7 @@ object RocketGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = EMPTY)
+    @GameTest
     @JvmStatic
     fun padFuelsDockedRocket(helper: GameTestHelper) {
         val center = pad(helper, PadKind.STANDARD, BlockPos(1, 2, 1))
@@ -207,7 +203,7 @@ object RocketGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = EMPTY)
+    @GameTest
     @JvmStatic
     fun noFuelNoLaunch(helper: GameTestHelper) {
         val center = pad(helper, PadKind.STANDARD, BlockPos(1, 2, 1))
@@ -220,7 +216,7 @@ object RocketGameTests {
         }
     }
 
-    @GameTest(template = EMPTY, timeoutTicks = 700, skyAccess = true)
+    @GameTest(timeoutTicks = 700, skyAccess = true)
     @JvmStatic
     fun countdownLaunchAndClimb(helper: GameTestHelper) {
         val center = pad(helper, PadKind.STANDARD, BlockPos(1, 2, 1))
@@ -241,7 +237,7 @@ object RocketGameTests {
         }
     }
 
-    @GameTest(template = EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun exitEventAtExitHeight(helper: GameTestHelper) {
         val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item("tier_3_rocket"))))
@@ -262,7 +258,7 @@ object RocketGameTests {
         }
     }
 
-    @GameTest(template = EMPTY)
+    @GameTest
     @JvmStatic
     fun brokenRocketDropsFuelledRocketAndLooseCargo(helper: GameTestHelper) {
         val center = pad(helper, PadKind.STANDARD, BlockPos(1, 2, 1))
@@ -281,7 +277,7 @@ object RocketGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = EMPTY)
+    @GameTest
     @JvmStatic
     fun captureAndRecreate(helper: GameTestHelper) {
         val rocket = requireNotNull(RocketItem.create(helper.level, ItemStack(item("tier_4_cargo_rocket"))))

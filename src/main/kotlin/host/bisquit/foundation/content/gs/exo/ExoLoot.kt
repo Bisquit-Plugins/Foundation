@@ -17,7 +17,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition
 import java.util.function.Supplier
 
-val RAW_SILICON = Supplier { BuiltInRegistries.ITEM.get(Foundation.id("raw_silicon")) }
+val RAW_SILICON = Supplier { BuiltInRegistries.ITEM.getValue(Foundation.id("raw_silicon")) }
 
 private fun table(condition: LootItemCondition.Builder, item: ItemLike) =
     LootTable.lootTable().withPool(LootPool.lootPool().add(LootItem.lootTableItem(item).`when`(condition)).`when`(ExplosionCondition.survivesExplosion()))

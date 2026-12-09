@@ -9,16 +9,12 @@ import host.bisquit.foundation.space.celestialBodies
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.space.forDimension
 import host.bisquit.foundation.space.parentOf
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.resources.ResourceLocation
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
+import net.minecraft.resources.Identifier
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object SpaceGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun bodyLookupStaysScopedToEachServerLevel(helper: GameTestHelper) {
         repeat(2) {
@@ -42,18 +38,18 @@ object SpaceGameTests {
 
     private fun GameTestHelper.bodies() = level.registryAccess().celestialBodies
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyBodyFileLoads(helper: GameTestHelper) {
         val files = helper.level.server.resourceManager.listResources(DIRECTORY) { it.path.endsWith(".json") }.keys
-            .map { ResourceLocation.fromNamespaceAndPath(it.namespace, it.path.removePrefix("$DIRECTORY/").removeSuffix(".json")) }
+            .map { Identifier.fromNamespaceAndPath(it.namespace, it.path.removePrefix("$DIRECTORY/").removeSuffix(".json")) }
             .toSet()
         val loaded = helper.bodies().keySet()
         helper.assertTrue(files.isNotEmpty() && files == loaded, "Body files not loaded: ${files - loaded}")
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyParentResolvesToTheRightKind(helper: GameTestHelper) {
         val registry = helper.bodies()
@@ -63,49 +59,49 @@ object SpaceGameTests {
                 Kind.SYSTEM -> body.parent == null
                 else -> parent != null && parent.kind in allowedParents.getValue(body.kind)
             }
-            key.location().takeUnless { ok }
+            key.identifier().takeUnless { ok }
         }
         helper.assertTrue(broken.isEmpty(), "Bodies with a missing or wrong parent: $broken")
         val cyclic = registry.entrySet().filter { (_, body) ->
             generateSequence(body) { registry.parentOf(it)?.value() }.take(registry.size() + 1).count() > registry.size()
-        }.map { it.key.location() }
+        }.map { it.key.identifier() }
         helper.assertTrue(cyclic.isEmpty(), "Bodies whose parents form a cycle: $cyclic")
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyReachableBodyHasATier(helper: GameTestHelper) {
-        val bodies = helper.bodies().entrySet().map { it.key.location() to it.value }
+        val bodies = helper.bodies().entrySet().map { it.key.identifier() to it.value }
         val untiered = bodies.filter { (_, body) -> body.reachable && body.tier !in 1..Int.MAX_VALUE }.map { it.first }
         helper.assertTrue(untiered.isEmpty(), "Reachable bodies without a rocket tier: $untiered")
         helper.assertTrue(bodies.count { it.second.reachable } > 1, "No reachable bodies loaded")
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun noTwoBodiesShareADimension(helper: GameTestHelper) {
         val shared = helper.bodies().entrySet()
-            .groupBy({ it.value.destination?.dimension }, { it.key.location() })
+            .groupBy({ it.value.destination?.dimension }, { it.key.identifier() })
             .filter { (dimension, bodies) -> dimension != null && bodies.size > 1 }
         helper.assertTrue(shared.isEmpty(), "Dimensions claimed by several bodies: $shared")
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun namedBodiesExistAndTheOverworldIsFound(helper: GameTestHelper) {
         val registry = helper.bodies()
         val named = with(CelestialBodies) { listOf(SOL_SYSTEM, SUN, OVERWORLD, OVERWORLD_STATION, MOON, MARS, MARS_STATION, VENUS, VENUS_STATION, ASTEROIDS) }
-        val missing = named.filterNot(registry::containsKey).map { it.location() }
+        val missing = named.filterNot(registry::containsKey).map { it.identifier() }
         helper.assertTrue(missing.isEmpty(), "Named bodies missing from data: $missing")
         val overworld = helper.level.server.overworld().celestialBody
         helper.assertTrue(overworld?.`is`(CelestialBodies.OVERWORLD) == true, "The Overworld level maps to ${overworld?.key()}")
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyIconExists(helper: GameTestHelper) {
         val missing = helper.bodies().mapNotNull(CelestialBody::icon)

@@ -46,7 +46,7 @@ class CrashedProbeBlock : FacingBlock(Properties.of().mapColor(MapColor.METAL).s
             if (probe != null) {
                 Containers.dropContents(level, pos, probe)
                 if (probe.dropCore && !level.isClientSide)
-                    popResource(level, pos, ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("radioisotope_core"))))
+                    popResource(level, pos, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("radioisotope_core"))))
             }
         }
         super.onRemove(state, level, pos, replacement, moving)

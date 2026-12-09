@@ -42,7 +42,7 @@ object PlayerFeature : Feature {
         NeoForge.EVENT_BUS.addListener(PlayerGear::onTracking)
         NeoForge.EVENT_BUS.addListener(PlayerGear::onRespawn)
         NeoForge.EVENT_BUS.addListener(PlayerGear::onDimensionChange)
-        if (FMLEnvironment.dist.isClient) GearClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) GearClient.register(modBus)
     }
 
     override val gameTests = listOf(GearGameTests::class.java, GearRenderGameTests::class.java)

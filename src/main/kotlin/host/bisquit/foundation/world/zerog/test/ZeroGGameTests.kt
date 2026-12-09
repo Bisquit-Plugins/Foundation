@@ -18,18 +18,14 @@ import host.bisquit.foundation.world.zerog.floorUnder
 import host.bisquit.foundation.world.zerog.reachesSurface
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object ZeroGGameTests {
     private const val ORBIT_GRAVITY = 0.005
 
@@ -60,7 +56,7 @@ object ZeroGGameTests {
         atmosphere = Atmosphere(emptyList(), false, 0f, false, false, 0f, 0f),
     )
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun driftKeepsVelocityAndSurfacesDamp(helper: GameTestHelper) {
         val drifting = Vec3(0.1, 0.05, -0.2)
@@ -78,7 +74,7 @@ object ZeroGGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun thrustAndPushOff(helper: GameTestHelper) {
         close(helper, Sim().tick(Controls(forward = 1f), body = Body(false, 90f, 0f)).motion, Vec3(-DRIFT_THRUST, 0.0, 0.0),
@@ -102,11 +98,11 @@ object ZeroGGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun enteringAndLeavingFreefall(helper: GameTestHelper) {
         val stone = Blocks.STONE.defaultBlockState()
-        val breathable = BuiltInRegistries.BLOCK.get(Foundation.id("breathable_air")).defaultBlockState()
+        val breathable = BuiltInRegistries.BLOCK.getValue(Foundation.id("breathable_air")).defaultBlockState()
         fun world(vararg blocks: Pair<BlockPos, BlockState>): (BlockPos) -> BlockState =
             blocks.toMap().let { map -> { pos: BlockPos -> map[pos] ?: Blocks.AIR.defaultBlockState() } }
         val player = AABB(0.2, 1.0, 0.2, 0.8, 2.8, 0.8)
@@ -116,7 +112,7 @@ object ZeroGGameTests {
         helper.assertTrue(!reachesSurface(player.move(0.0, 0.0, -0.1), 0f, world(BlockPos(0, 1, 1) to stone)),
             "A block 0.3 ahead is out of reach")
         helper.assertTrue(reachesSurface(player, 0f, world(BlockPos(0, 2, 0) to breathable)), "Breathable air counts as something to hold")
-        val bright = BuiltInRegistries.BLOCK.get(Foundation.id("bright_air")).defaultBlockState()
+        val bright = BuiltInRegistries.BLOCK.getValue(Foundation.id("bright_air")).defaultBlockState()
         helper.assertTrue(!reachesSurface(player, 0f, world(BlockPos(0, 2, 0) to bright)), "Bright air does not stop player freefall")
         helper.assertTrue(!entityFloats(player, world(BlockPos(0, 2, 0) to bright)), "Bright air stops non-player freefall")
 
@@ -149,7 +145,7 @@ object ZeroGGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun thingsFloatAwayFromSurfaces(helper: GameTestHelper) {
         val floating = helper.spawn(EntityType.ITEM, Vec3(8.0, 8.0, 8.0))

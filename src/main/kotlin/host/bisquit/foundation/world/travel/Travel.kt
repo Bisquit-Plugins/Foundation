@@ -44,7 +44,7 @@ object Travel : Feature {
     }
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val parachestBlock = blockEntities.register("parachest") { ->
-        BlockEntityType.Builder.of(::ParachestBlockEntity, BuiltInRegistries.BLOCK.get(Foundation.id("parachest"))).build(null)
+        BlockEntityType.Builder.of(::ParachestBlockEntity, BuiltInRegistries.BLOCK.getValue(Foundation.id("parachest"))).build(null)
     }
     val cargoMenu = menus.register("cargo") { ->
         IMenuTypeExtension.create { id, inventory, buffer -> CargoMenu(id, inventory, SimpleContainer(buffer.readVarInt()), SimpleContainerData(1)) { true } }
@@ -91,7 +91,7 @@ object Travel : Feature {
         NeoForge.EVENT_BUS.addListener(Respawns::onBedUse)
         NeoForge.EVENT_BUS.addListener(Respawns::onSleep)
         NeoForge.EVENT_BUS.addListener(Respawns::onPlayerTick)
-        if (FMLEnvironment.dist.isClient) TravelClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) TravelClient.register(modBus)
     }
 
     override val gameTests = listOf(TravelGameTests::class.java)

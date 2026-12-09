@@ -46,7 +46,7 @@ object Spawning : Feature {
                 event.level.getBiome(event.pos).`is`(JUNGLE)) jungleSpawns(event)
         }
         NeoForge.EVENT_BUS.addListener(::shadedMonsters)
-        if (FMLEnvironment.dist.isClient) MeteorClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) MeteorClient.register(modBus)
     }
 
     /** Under a side sun, natural monsters spawn only in the shade of something to their west. */

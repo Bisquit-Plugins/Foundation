@@ -2,7 +2,7 @@ package host.bisquit.foundation.cutscene.client
 
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.cutscene.Cutscene
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import org.joml.Matrix3f
 import org.joml.Matrix4f
 import org.joml.Quaternionf
@@ -487,5 +487,5 @@ internal class EarthReturn : Film() {
     }
 }
 
-internal val Cutscene.sound: ResourceLocation get() = Foundation.id("cutscene.$id")
+internal val Cutscene.sound: Identifier get() = Foundation.id("cutscene.$id")
 

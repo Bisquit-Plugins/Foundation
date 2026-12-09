@@ -9,7 +9,7 @@ import host.bisquit.foundation.world.settlement.*
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.util.RandomSource
 import net.minecraft.world.SimpleContainer
@@ -22,14 +22,10 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
 import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.Optional
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object SettlementTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun controlRoomEntranceUsesAsteroidDecoration(helper: GameTestHelper) {
         val config = BaseConfiguration.random(148, RandomSource.create(1)).copy(hangar = false, baseType = BaseType.HUMANOID)
@@ -43,7 +39,7 @@ object SettlementTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun probeShiftClickRoutesBatteriesAndPlayerInventory(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
@@ -52,14 +48,14 @@ object SettlementTests {
         player.inventory.setItem(9, ItemStack(Items.DIRT, 4))
         menu.quickMoveStack(player, 6)
         helper.assertTrue(probe.isEmpty && player.inventory.getItem(0).count == 4, "Ordinary shift-clicked items must move between player inventory and hotbar")
-        player.inventory.setItem(10, ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("battery"))))
+        player.inventory.setItem(10, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("battery"))))
         menu.quickMoveStack(player, 7)
-        helper.assertTrue(probe.getItem(0).`is`(BuiltInRegistries.ITEM.get(Foundation.id("battery"))),
+        helper.assertTrue(probe.getItem(0).`is`(BuiltInRegistries.ITEM.getValue(Foundation.id("battery"))),
             "Shift-clicked batteries must enter the first probe slot")
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun medicalRoomContainsLegacyCraftingMatrices(helper: GameTestHelper) {
         val config = BaseConfiguration.random(148, RandomSource.create(1)).copy(hangar = false, baseType = BaseType.HUMANOID)
@@ -84,7 +80,7 @@ object SettlementTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun storeRoomContainsLegacyCargo(helper: GameTestHelper) {
         val config = BaseConfiguration.random(148, RandomSource.create(1)).copy(hangar = false, baseType = BaseType.HUMANOID)
@@ -107,7 +103,7 @@ object SettlementTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun villageLayoutIsDeterministicAndBounded(helper: GameTestHelper) {
         for (seed in 0L..63L) {
@@ -122,7 +118,7 @@ object SettlementTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun baseLayoutAndConfigurationFollowLegacyRanges(helper: GameTestHelper) {
         for (seed in 0L..63L) {
@@ -153,7 +149,7 @@ object SettlementTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true)
+    @GameTest(skyAccess = true)
     @JvmStatic
     fun villageHousePlacesItsDomeAndFourVillagers(helper: GameTestHelper) {
         val origin = helper.absolutePos(BlockPos(0, 9, 0))
@@ -163,12 +159,12 @@ object SettlementTests {
         helper.assertBlockPresent(settlementBlock("tin_decoration_block_1"), 8, 9, 8)
         helper.assertBlockPresent(Blocks.GLASS, 8, 18, 8)
         helper.assertTrue(house.villagersSpawned == 4, "House did not spawn four villagers")
-        helper.assertTrue(helper.getEntities(BuiltInRegistries.ENTITY_TYPE.get(Foundation.id("alien_villager"))).size == 4,
+        helper.assertTrue(helper.getEntities(BuiltInRegistries.ENTITY_TYPE.getValue(Foundation.id("alien_villager"))).size == 4,
             "Villagers escaped the house test")
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun baseCrewRoomPlacesWallsAndStockedBrewingStands(helper: GameTestHelper) {
         val random = RandomSource.create(1)
@@ -184,7 +180,7 @@ object SettlementTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun engineeringRoomPlacesWorkbenchPartsAndSchematics(helper: GameTestHelper) {
         val config = BaseConfiguration.random(148, RandomSource.create(3)).copy(hangar = false, baseType = BaseType.HUMANOID)
@@ -199,7 +195,7 @@ object SettlementTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun baseRoomPalettesSupportEverySpeciesAndOrientation(helper: GameTestHelper) {
         val origin = helper.absolutePos(BlockPos(3, 2, 3))
@@ -216,7 +212,7 @@ object SettlementTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true)
+    @GameTest(skyAccess = true)
     @JvmStatic
     fun probeCarvesACraterAndUnpacksItsLoot(helper: GameTestHelper) {
         val groundY = 90
@@ -238,7 +234,7 @@ object SettlementTests {
 
     private fun signature(pieces: List<SettlementPiece>) = pieces.map { listOf(it.kind, it.boundingBox.toString(), it.direction.toString(),
         it.data.details.toString()) }
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun villageLampTorchesHangOnTheLampInEveryDirection(helper: GameTestHelper) {
         val torch = settlementBlock("glowstone_wall_torch")

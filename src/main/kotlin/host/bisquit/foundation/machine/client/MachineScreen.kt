@@ -11,18 +11,18 @@ import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.player.Inventory
 import host.bisquit.foundation.machine.MachineTank
 import net.minecraft.client.Minecraft
 import net.minecraft.world.inventory.InventoryMenu
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions
 
-fun guiTexture(name: String): ResourceLocation = Foundation.id("textures/gui/$name.png")
+fun guiTexture(name: String): Identifier = Foundation.id("textures/gui/$name.png")
 
 /** Something on a machine screen, placed relative to the screen's top-left corner. */
 interface ScreenElement {
-    fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {}
+    fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {}
     fun tooltip(x: Int, y: Int): List<Component>? = null
 }
 
@@ -33,7 +33,7 @@ class Gauge(
     private val x: Int, private val y: Int, private val u: Int, private val v: Int, private val width: Int, private val height: Int,
     private val fill: Fill = Fill.RIGHT, private val fraction: () -> Float,
 ) : ScreenElement {
-    override fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
+    override fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {
         val amount = fraction().coerceIn(0f, 1f)
         when (fill) {
             Fill.RIGHT -> (width * amount).toInt().let { if (it > 0) graphics.blit(texture, left + x, top + y, u, v, it, height) }
@@ -47,7 +47,7 @@ class Sprite(
     private val x: Int, private val y: Int, private val u: Int, private val v: Int, private val width: Int, private val height: Int,
     private val visible: () -> Boolean,
 ) : ScreenElement {
-    override fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
+    override fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {
         if (visible()) graphics.blit(texture, left + x, top + y, u, v, width, height)
     }
 }
@@ -65,7 +65,7 @@ class InfoRegion(private val x: Int, private val y: Int, private val width: Int,
  * `titleLabelY` and `inventoryLabelY`.
  */
 abstract class MachineScreen<T : MachineBlockEntity>(
-    menu: MachineMenu<T>, inventory: Inventory, title: Component, private val texture: ResourceLocation, height: Int = 166,
+    menu: MachineMenu<T>, inventory: Inventory, title: Component, private val texture: Identifier, height: Int = 166,
     private val textureY: Int = 0,
 ) : AbstractContainerScreen<MachineMenu<T>>(menu, inventory, title) {
     protected val machine: T get() = menu.machine
@@ -103,7 +103,7 @@ abstract class MachineScreen<T : MachineBlockEntity>(
         val gaugeX = x
         val gaugeY = y
         add(object : ScreenElement {
-            override fun draw(graphics: GuiGraphics, texture: ResourceLocation, left: Int, top: Int) {
+            override fun draw(graphics: GuiGraphics, texture: Identifier, left: Int, top: Int) {
                 val fluid = tank.fluid
                 if (fluid.isEmpty) return
                 val extension = IClientFluidTypeExtensions.of(fluid.fluid)

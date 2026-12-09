@@ -216,11 +216,11 @@ abstract class GroundVehicle(type: EntityType<out GroundVehicle>, level: Level, 
         return true
     }
 
-    fun vehicleItem() = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(kind.itemId))).also { stack ->
+    fun vehicleItem() = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(kind.itemId))).also { stack ->
         CustomData.update(DataComponents.CUSTOM_DATA, stack) { it.putInt("BuggyFuel", fuelAmount) }
     }
 
-    override fun getPickResult() = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(kind.itemId)))
+    override fun getPickResult() = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(kind.itemId)))
 
     override fun addAdditionalSaveData(tag: CompoundTag) {
         tag.put("fuelTank", fuelTank.writeToNBT(registryAccess(), CompoundTag()))

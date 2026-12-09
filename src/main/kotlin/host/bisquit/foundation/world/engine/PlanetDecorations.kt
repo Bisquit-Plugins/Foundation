@@ -45,4 +45,4 @@ object TritonStripedGeyserFeature : Feature<NoneFeatureConfiguration>(NoneFeatur
     }
 }
 
-private fun planetBlock(name: String) = BuiltInRegistries.BLOCK.get(Foundation.id(name))
+private fun planetBlock(name: String) = BuiltInRegistries.BLOCK.getValue(Foundation.id(name))

@@ -43,7 +43,7 @@ internal object TelemetryPreview {
         val entity = if (cached != null && cached.source.type == source.type && cached.source.id == source.id
             && cached.source.baby == source.baby) cached.entity
         else {
-            val type = BuiltInRegistries.ENTITY_TYPE.get(source.type)
+            val type = BuiltInRegistries.ENTITY_TYPE.getValue(source.type)
             val created = if (type === EntityType.PLAYER) RemotePlayer(world, GameProfile(source.id, screen.telemetry.name)) else type.create(world)
                 ?: return false
             if (created is Mob) created.setBaby(source.baby)

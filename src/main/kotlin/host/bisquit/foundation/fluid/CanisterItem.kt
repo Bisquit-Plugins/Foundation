@@ -72,7 +72,7 @@ class CanisterItem(val fluid: SpaceFluids.Entry, properties: Properties) : Item(
 
         override fun setFluid(fluid: FluidStack) {
             val target = SpaceFluids.forCanister(fluid.fluid) ?: return
-            val item = BuiltInRegistries.ITEM.get(Foundation.id(requireNotNull(target.canisterId)))
+            val item = BuiltInRegistries.ITEM.getValue(Foundation.id(requireNotNull(target.canisterId)))
             if (container.item != item) container = container.transmuteCopy(item)
             super.setFluid(fluid)
         }
@@ -93,11 +93,11 @@ class CanisterItem(val fluid: SpaceFluids.Entry, properties: Properties) : Item(
 
         fun fillFraction(stack: ItemStack) = stack.getOrDefault(CONTENTS, SimpleFluidContent.EMPTY).amount.toFloat() / CAPACITY
 
-        fun emptyCanister() = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("oil_canister"))).apply { remove(CONTENTS) }
+        fun emptyCanister() = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("oil_canister"))).apply { remove(CONTENTS) }
 
         fun registerCapabilities(event: RegisterCapabilitiesEvent) {
             SpaceFluids.all.mapNotNull { it.canisterId }.forEach { id ->
-                event.registerItem(Capabilities.FluidHandler.ITEM, { stack, _ -> Handler(stack) }, BuiltInRegistries.ITEM.get(Foundation.id(id)))
+                event.registerItem(Capabilities.FluidHandler.ITEM, { stack, _ -> Handler(stack) }, BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
             }
         }
     }

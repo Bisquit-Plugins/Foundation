@@ -75,7 +75,7 @@ object SurvivalFeature : Feature {
                 OxygenRules.tickMob(entity, entity.level().environment)
             }
         }
-        if (FMLEnvironment.dist.isClient) SurvivalHud.register(modBus)
+        if (FMLEnvironment.getDist().isClient) SurvivalHud.register(modBus)
     }
 
     /**

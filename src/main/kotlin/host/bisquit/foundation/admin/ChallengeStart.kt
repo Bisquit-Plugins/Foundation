@@ -42,5 +42,5 @@ internal object ChallengeStart {
         item("cryogenic_chamber"), item("tier_3_rocket"),
     )
 
-    private fun item(id: String, count: Int = 1) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)), count)
+    private fun item(id: String, count: Int = 1) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)), count)
 }

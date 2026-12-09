@@ -4,7 +4,7 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.test.CoreGameTests
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.item.ItemStack
@@ -15,18 +15,14 @@ import net.minecraft.world.level.block.FarmBlock
 import net.minecraft.world.level.block.RotatedPillarBlock
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object ExoGameTests {
     private val GROUND = BlockPos(0, 1, 0)
     private val ABOVE = GROUND.above()
 
     private fun GameTestHelper.hit(pos: BlockPos) = absolutePos(pos).let { BlockHitResult(Vec3.atCenterOf(it), Direction.UP, it, false) }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun axeCutsGlowingLogIntoVioletLogAndJuice(helper: GameTestHelper) {
         helper.setBlock(GROUND, Barnards.GLOWING_LOG.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X))
@@ -38,7 +34,7 @@ object ExoGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun reedFruitIsPickedByHand(helper: GameTestHelper) {
         helper.setBlock(GROUND, Barnards.GRASS.get())
@@ -49,7 +45,7 @@ object ExoGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun dryFarmlandTurnsBackIntoBarnardaDirt(helper: GameTestHelper) {
         helper.setBlock(GROUND, Barnards.FARMLAND.get().defaultBlockState().setValue(FarmBlock.MOISTURE, 0))
@@ -58,7 +54,7 @@ object ExoGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun coveredGrassTurnsIntoItsPlanetsDirt(helper: GameTestHelper) {
         helper.setBlock(GROUND, Centauri.GRASS.get())

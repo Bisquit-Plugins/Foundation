@@ -90,7 +90,7 @@ class BeamNodeBlock(properties: Properties, private val receiver: Boolean) : Blo
 class BeamMachineBlock(properties: Properties, private val telepad: Boolean) :
     MachineBlock(properties, if (telepad) BeamMachines.TELEPAD else BeamMachines.TURRET) {
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {
-        if (telepad && level.isClientSide && FMLEnvironment.dist.isClient) TelepadParticle.spawn(level, pos, random)
+        if (telepad && level.isClientSide && FMLEnvironment.getDist().isClient) TelepadParticle.spawn(level, pos, random)
     }
 
     fun parts(pos: BlockPos): List<PowerPart> = if (telepad) buildList {

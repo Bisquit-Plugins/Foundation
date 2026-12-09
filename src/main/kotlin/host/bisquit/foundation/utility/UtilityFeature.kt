@@ -40,7 +40,7 @@ object UtilityFeature : Feature {
         }
         modBus.addListener(UtilityNetwork::register)
         modBus.addListener { event: BuildCreativeModeTabContentsEvent ->
-            if (event.tabKey.location() == Foundation.id("machines")) event.accept(EmergencyPostBlock.filledStack())
+            if (event.tabKey.identifier() == Foundation.id("machines")) event.accept(EmergencyPostBlock.filledStack())
         }
         NeoForge.EVENT_BUS.addListener(CryogenicSleep::onTick)
         NeoForge.EVENT_BUS.addListener(CryogenicSleep::onContinue)
@@ -52,7 +52,7 @@ object UtilityFeature : Feature {
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerLoggedInEvent -> UtilityNetwork.syncPaint(event.entity) }
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerRespawnEvent -> UtilityNetwork.syncPaint(event.entity) }
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerChangedDimensionEvent -> UtilityNetwork.syncPaint(event.entity) }
-        if (FMLEnvironment.dist.isClient) UtilityClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) UtilityClient.register(modBus)
     }
 
     override val gameTests = listOf(UtilityGameTests::class.java)

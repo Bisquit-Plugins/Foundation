@@ -60,7 +60,7 @@ object VehicleFeature : Feature {
         NeoForge.EVENT_BUS.addListener { event: BlockEvent.BreakEvent ->
             if (event.player.vehicle is MarsRover) event.isCanceled = true
         }
-        if (FMLEnvironment.dist.isClient) VehicleClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) VehicleClient.register(modBus)
     }
 
     override val gameTests = listOf(VehicleGameTests::class.java)

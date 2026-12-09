@@ -10,7 +10,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 
@@ -19,8 +19,8 @@ internal class GearTab(private val screen: AbstractContainerScreen<*>, private v
     Component.translatable(if (gear) "tab.foundation.player_gear" else "tab.foundation.inventory"),
 ) {
     private val selected = (screen is GearScreen) == gear
-    private val icon = if (gear) ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("oxygen_mask"))) else ItemStack(Items.CRAFTING_TABLE)
-    private val sprite = ResourceLocation.withDefaultNamespace(
+    private val icon = if (gear) ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("oxygen_mask"))) else ItemStack(Items.CRAFTING_TABLE)
+    private val sprite = Identifier.withDefaultNamespace(
         "container/creative_inventory/tab_top_${if (selected) "selected" else "unselected"}_${if (gear) 2 else 1}",
     )
 

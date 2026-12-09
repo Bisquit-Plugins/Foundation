@@ -84,7 +84,7 @@ object FluidClient {
                 ItemBlockRenderTypes.setRenderLayer(fluid.source.get(), RenderType.translucent())
                 ItemBlockRenderTypes.setRenderLayer(fluid.flowing.get(), RenderType.translucent())
                 fluid.canisterId?.let { id ->
-                    ItemProperties.register(BuiltInRegistries.ITEM.get(Foundation.id(id)), Foundation.id("fill")) { stack, _, _,
+                    ItemProperties.register(BuiltInRegistries.ITEM.getValue(Foundation.id(id)), Foundation.id("fill")) { stack, _, _,
                         _ -> CanisterItem.fillFraction(stack) }
                 }
             }

@@ -33,7 +33,7 @@ object FixtureTorches {
         val wall = state.block is WallTorchBlock
         val atmospheric = Breathability.atmosphereBreathable(level, pos.center)
         val target = if (lit && atmospheric) { if (wall) Blocks.WALL_TORCH else Blocks.TORCH }
-        else BuiltInRegistries.BLOCK.get(Foundation.id("unlit_${if (wall) "wall_" else ""}torch${if (lit) "_lit" else ""}"))
+        else BuiltInRegistries.BLOCK.getValue(Foundation.id("unlit_${if (wall) "wall_" else ""}torch${if (lit) "_lit" else ""}"))
         val next = target.withPropertiesOf(state)
         if (next != state) level.setBlock(pos, next, Block.UPDATE_CLIENTS)
     }

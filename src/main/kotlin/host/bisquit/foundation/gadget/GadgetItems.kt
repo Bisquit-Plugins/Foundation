@@ -34,7 +34,7 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-internal fun gadgetItem(id: String): Item = BuiltInRegistries.ITEM.get(Foundation.id(id))
+internal fun gadgetItem(id: String): Item = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
 
 class FlagItem(properties: Properties) : Item(properties) {
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {

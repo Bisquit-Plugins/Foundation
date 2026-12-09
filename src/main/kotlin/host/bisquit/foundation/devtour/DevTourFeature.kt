@@ -17,6 +17,6 @@ object DevTourFeature : Feature {
     override fun register(modBus: IEventBus) {
         if (System.getProperty("foundation.tourCommands") == "true") NeoForge.EVENT_BUS.addListener(TourServer::register)
         val script = System.getProperty("foundation.tour") ?: return
-        if (FMLEnvironment.dist.isClient) TourDriver.start(Path.of(script), Path.of(System.getProperty("foundation.tour.out", "tour")))
+        if (FMLEnvironment.getDist().isClient) TourDriver.start(Path.of(script), Path.of(System.getProperty("foundation.tour.out", "tour")))
     }
 }

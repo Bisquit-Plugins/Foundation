@@ -17,7 +17,7 @@ import host.bisquit.foundation.world.structure.dungeon.DungeonRoom
 import host.bisquit.foundation.world.structure.dungeon.DungeonStructures
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.Blocks
@@ -25,25 +25,21 @@ import net.minecraft.world.level.block.ChestBlock
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity
 import net.minecraft.world.level.levelgen.structure.BoundingBox
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object DungeonStructureGameTests {
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true) @JvmStatic
+    @GameTest(skyAccess = true) @JvmStatic
     fun moonDungeon(helper: GameTestHelper) = verify(helper, DungeonTier.MOON)
 
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true) @JvmStatic
+    @GameTest(skyAccess = true) @JvmStatic
     fun marsDungeon(helper: GameTestHelper) = verify(helper, DungeonTier.MARS)
 
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true) @JvmStatic
+    @GameTest(skyAccess = true) @JvmStatic
     fun venusDungeon(helper: GameTestHelper) = verify(helper, DungeonTier.VENUS)
 
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true) @JvmStatic
+    @GameTest(skyAccess = true) @JvmStatic
     fun ceresDungeon(helper: GameTestHelper) = verify(helper, DungeonTier.CERES)
 
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true) @JvmStatic
+    @GameTest(skyAccess = true) @JvmStatic
     fun ioDungeon(helper: GameTestHelper) = verify(helper, DungeonTier.IO)
 
     private fun configuration(tier: DungeonTier): DungeonConfiguration {

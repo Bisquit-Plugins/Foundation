@@ -17,7 +17,7 @@ import host.bisquit.foundation.miner.cube
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtUtils
@@ -34,17 +34,13 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.util.FakePlayerFactory
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object MinerGameTests {
     private val MAIN = BlockPos(7, 3, 9)
-    private fun block(id: String) = BuiltInRegistries.BLOCK.get(Foundation.id(id))
+    private fun block(id: String) = BuiltInRegistries.BLOCK.getValue(Foundation.id(id))
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun eightBlocksMergeAndDropWhenPartBreaks(helper: GameTestHelper) {
         cube(MAIN).forEach { helper.setBlock(it, block("miner_base")) }
@@ -61,7 +57,7 @@ object MinerGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun breakingMasterDropsEightAndPortsMatchDockFace(helper: GameTestHelper) {
         val base = helper.base()
@@ -80,12 +76,12 @@ object MinerGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun itemRequiresCompletePoweredUnlinkedBase(helper: GameTestHelper) {
         val base = helper.base(powered = false)
         val player = helper.player()
-        val item = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("astro_miner")))
+        val item = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("astro_miner")))
         val context = UseOnContext(helper.level, player, InteractionHand.MAIN_HAND, item,
             BlockHitResult(Vec3.atCenterOf(base.blockPos), Direction.UP, base.blockPos, false))
         helper.assertTrue(item.item.onItemUseFirst(item, context) == InteractionResult.FAIL, "an unpowered base must reject deployment")
@@ -103,14 +99,14 @@ object MinerGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun sixMinerLimitAndCreativeExemption(helper: GameTestHelper) {
         val base = helper.base()
         val player = helper.player()
         val owners = player.getData(MinerOwners.DATA)
-        repeat(MinerOwners.LIMIT) { owners.miners[UUID.randomUUID()] = OwnedMiner(helper.level.dimension().location(), base.blockPos.asLong(), false) }
-        val stack = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("astro_miner")))
+        repeat(MinerOwners.LIMIT) { owners.miners[UUID.randomUUID()] = OwnedMiner(helper.level.dimension().identifier(), base.blockPos.asLong(), false) }
+        val stack = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("astro_miner")))
         val context = UseOnContext(helper.level, player, InteractionHand.MAIN_HAND, stack,
             BlockHitResult(Vec3.atCenterOf(base.blockPos), Direction.UP, base.blockPos, false))
         helper.assertTrue(stack.item.onItemUseFirst(stack, context) == InteractionResult.FAIL && base.linkedMinerId == null,
@@ -122,14 +118,14 @@ object MinerGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun minerDestroyedWhileOwnerOfflineLeavesTheLimit(helper: GameTestHelper) {
         val base = helper.base()
         val player = helper.player()
         val miner = AstroMiner.docked(base, player)
         val owners = player.getData(MinerOwners.DATA)
-        owners.miners[miner.uuid] = OwnedMiner(helper.level.dimension().location(), miner.chunkPosition().toLong(), false)
+        owners.miners[miner.uuid] = OwnedMiner(helper.level.dimension().identifier(), miner.chunkPosition().toLong(), false)
         miner.serverTick(null)
         miner.discard()
         MinerOwners.login(PlayerEvent.PlayerLoggedInEvent(player))
@@ -137,7 +133,7 @@ object MinerGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun offlineResumesRouteAndStuckMinerRetries(helper: GameTestHelper) {
         val base = helper.base()
@@ -163,7 +159,7 @@ object MinerGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun minesStoneThreeBlocksAheadAndUsesEnergy(helper: GameTestHelper) {
         val (base, miner) = helper.miner()
@@ -183,7 +179,7 @@ object MinerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun immuneBlocksAndBlockEntitiesSurviveMining(helper: GameTestHelper) {
         val (_, miner) = helper.miner()
@@ -202,7 +198,7 @@ object MinerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 2000)
+    @GameTest(timeoutTicks = 2000)
     @JvmStatic
     fun spilledCargoReturnsAndUnloadsAllCargo(helper: GameTestHelper) {
         val (base, miner) = helper.miner()
@@ -224,7 +220,7 @@ object MinerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun fullDockResumesUnloadingOnceEmptied(helper: GameTestHelper) {
         val (base, miner) = helper.miner()
@@ -240,7 +236,7 @@ object MinerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun fullHoldWaitsForElevenSpilledBlocksBeforeReturning(helper: GameTestHelper) {
         val (_, miner) = helper.miner()
@@ -256,7 +252,7 @@ object MinerGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun missingBaseWarnsButAllowsMiningToContinue(helper: GameTestHelper) {
         val (_, miner) = helper.miner()
@@ -269,7 +265,7 @@ object MinerGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun missingBaseStopsDockedMinerAndReleasesTickets(helper: GameTestHelper) {
         val (_, miner) = helper.miner()
@@ -284,7 +280,7 @@ object MinerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun minerBaseAndOwnershipSurviveSerialization(helper: GameTestHelper) {
         val (base, miner) = helper.miner()
@@ -316,7 +312,7 @@ object MinerGameTests {
             loaded.spawnedInCreative == miner.spawnedInCreative,
             "the remaining old saved fields must persist")
         val owners = MinerOwnerData()
-        repeat(MinerOwners.LIMIT) { owners.miners[UUID.randomUUID()] = OwnedMiner(helper.level.dimension().location(), miner.chunkPosition().toLong(), false) }
+        repeat(MinerOwners.LIMIT) { owners.miners[UUID.randomUUID()] = OwnedMiner(helper.level.dimension().identifier(), miner.chunkPosition().toLong(), false) }
         val restored = MinerOwnerData()
         restored.deserializeNBT(helper.level.registryAccess(), owners.serializeNBT(helper.level.registryAccess()))
         helper.assertTrue(restored.count == MinerOwners.LIMIT, "the six-miner player limit must survive serialization")
@@ -324,7 +320,7 @@ object MinerGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 600)
+    @GameTest(timeoutTicks = 600)
     @JvmStatic
     fun activeTicketsPersistAndAreReleasedOnDocking(helper: GameTestHelper) {
         val (_, miner) = helper.miner()
@@ -356,7 +352,7 @@ object MinerGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun lavaAndPlantRulesMatchLegacy(helper: GameTestHelper) {
         val (_, miner) = helper.miner()

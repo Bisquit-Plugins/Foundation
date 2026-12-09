@@ -8,7 +8,7 @@ import net.minecraft.Util
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec2
@@ -34,7 +34,7 @@ data class CelestialBody(
     val galaxyPosition: Vec3?,
     /** Map size relative to the Overworld. */
     val size: Float,
-    val icon: ResourceLocation?,
+    val icon: Identifier?,
     /** RGB color of the orbit ring on the map. */
     val ringColor: Int,
     val star: Star?,
@@ -58,7 +58,7 @@ data class CelestialBody(
                 Orbit.CODEC.nullableField("orbit", CelestialBody::orbit),
                 Vec3.CODEC.nullableField("galaxy_position", CelestialBody::galaxyPosition),
                 Codec.FLOAT.optionalFieldOf("size", 1f).forGetter(CelestialBody::size),
-                ResourceLocation.CODEC.nullableField("icon", CelestialBody::icon),
+                Identifier.CODEC.nullableField("icon", CelestialBody::icon),
                 HEX_COLOR.optionalFieldOf("ring_color", 0xFFFFFF).forGetter(CelestialBody::ringColor),
                 Star.CODEC.nullableField("star", CelestialBody::star),
                 Destination.CODEC.nullableField("destination", CelestialBody::destination),

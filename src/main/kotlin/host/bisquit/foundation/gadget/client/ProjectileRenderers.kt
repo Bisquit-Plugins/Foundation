@@ -49,7 +49,7 @@ internal class MeteorChunkRenderer(context: EntityRendererProvider.Context) : En
 }
 
 internal class SmallAsteroidRenderer(context: EntityRendererProvider.Context) : EntityRenderer<SmallAsteroid>(context) {
-    private val rock by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("asteroid_rock")).defaultBlockState() }
+    private val rock by lazy { BuiltInRegistries.BLOCK.getValue(Foundation.id("asteroid_rock")).defaultBlockState() }
     override fun getTextureLocation(entity: SmallAsteroid) = InventoryMenu.BLOCK_ATLAS
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     override fun render(entity: SmallAsteroid, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {

@@ -17,17 +17,17 @@ object FluidFeature : Feature {
     override fun register(modBus: IEventBus) {
         SpaceFluids.register(modBus)
         FluidPipes.register(modBus)
-        if (FMLEnvironment.dist.isClient) FluidStorageClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) FluidStorageClient.register(modBus)
         CanisterItem.components.register(modBus)
         modBus.addListener(CanisterItem::registerCapabilities)
         modBus.addListener(FluidData::gather)
         modBus.addListener(FluidData::packs)
         modBus.addListener(::creativeContents)
-        if (FMLEnvironment.dist.isClient) FluidClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) FluidClient.register(modBus)
     }
 
     private fun creativeContents(event: BuildCreativeModeTabContentsEvent) {
-        if (event.tabKey.location() != Foundation.id("items")) return
+        if (event.tabKey.identifier() != Foundation.id("items")) return
         event.accept(CanisterItem.emptyCanister())
         SpaceFluids.all.mapNotNull { it.bucket }.forEach { event.accept(it.get()) }
     }

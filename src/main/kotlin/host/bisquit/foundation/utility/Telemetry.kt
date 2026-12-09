@@ -16,7 +16,7 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
@@ -57,7 +57,7 @@ class TelemetryBlock(properties: Properties) : UtilityBlock(properties, UtilityR
             if (linked) (level.getBlockEntity(pos) as? TelemetryBlockEntity)?.link(data.getUUID("TelemetryEntity"))
             player.sendSystemMessage(telemetryMessage(if (linked) "succeed" else "fail"))
             data.putLong("TelemetryPosition", pos.asLong())
-            data.putString("TelemetryDimension", level.dimension().location().toString())
+            data.putString("TelemetryDimension", level.dimension().identifier().toString())
             CustomData.set(DataComponents.CUSTOM_DATA, stack, data)
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide)
@@ -193,7 +193,7 @@ internal object TelemetryLinks {
     private fun linked(stack: ItemStack, player: ServerPlayer): TelemetryBlockEntity? {
         val data = stack.get(DataComponents.CUSTOM_DATA)?.copyTag() ?: return null
         if (!data.contains("TelemetryDimension")) return null
-        val dimension = ResourceLocation.tryParse(data.getString("TelemetryDimension")) ?: return null
+        val dimension = Identifier.tryParse(data.getString("TelemetryDimension")) ?: return null
         val level = player.server.getLevel(ResourceKey.create(Registries.DIMENSION, dimension)) ?: return null
         val pos = BlockPos.of(data.getLong("TelemetryPosition"))
         return if (level.hasChunkAt(pos)) level.getBlockEntity(pos) as? TelemetryBlockEntity else null

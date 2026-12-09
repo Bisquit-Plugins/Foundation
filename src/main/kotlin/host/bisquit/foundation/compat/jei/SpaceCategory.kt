@@ -13,7 +13,7 @@ import mezz.jei.api.recipe.RecipeType
 import mezz.jei.api.recipe.category.IRecipeCategory
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.neoforged.neoforge.fluids.FluidStack
 
 internal class SpaceCategory<T : Any>(
@@ -23,7 +23,7 @@ internal class SpaceCategory<T : Any>(
     private val icon: IDrawable,
     private val layout: (IRecipeLayoutBuilder, T) -> Unit,
     private val extras: (GuiGraphics, T) -> Unit = { _, _ -> },
-    private val recipeId: (T) -> ResourceLocation? = { null },
+    private val recipeId: (T) -> Identifier? = { null },
 ) : IRecipeCategory<T> {
     override fun getRecipeType() = type
     override fun getTitle() = title

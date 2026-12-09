@@ -2,7 +2,7 @@ package host.bisquit.foundation.world.structure.dungeon
 
 import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.state.BlockState
 
@@ -158,8 +158,8 @@ data class BossRoomRules(val size: DungeonRange, val height: DungeonRange, val f
 data class DungeonContents(
     val spawner: BlockState,
     val treasure: BlockState,
-    val loot: ResourceLocation,
-    val mobs: List<ResourceLocation>,
+    val loot: Identifier,
+    val mobs: List<Identifier>,
     val cobwebChance: Float,
     val corridorStyle: CorridorStyle,
     val lightInterval: Int,
@@ -172,8 +172,8 @@ data class DungeonContents(
             instance.group(
                 BlockState.CODEC.fieldOf("spawner").forGetter(DungeonContents::spawner),
                 BlockState.CODEC.fieldOf("treasure").forGetter(DungeonContents::treasure),
-                ResourceLocation.CODEC.fieldOf("loot").forGetter(DungeonContents::loot),
-                ResourceLocation.CODEC.listOf().fieldOf("mobs").forGetter(DungeonContents::mobs),
+                Identifier.CODEC.fieldOf("loot").forGetter(DungeonContents::loot),
+                Identifier.CODEC.listOf().fieldOf("mobs").forGetter(DungeonContents::mobs),
                 Codec.FLOAT.fieldOf("cobweb_chance").forGetter(DungeonContents::cobwebChance),
                 Codec.STRING.xmap(CorridorStyle::valueOf, CorridorStyle::name).fieldOf("corridor_style").forGetter(DungeonContents::corridorStyle),
                 Codec.INT.fieldOf("light_interval").forGetter(DungeonContents::lightInterval),

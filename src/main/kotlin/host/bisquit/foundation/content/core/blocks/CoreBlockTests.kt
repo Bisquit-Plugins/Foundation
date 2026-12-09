@@ -7,7 +7,7 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtUtils
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -18,13 +18,9 @@ import net.minecraft.world.level.block.PipeBlock
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object CoreBlockTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun oldCopperOreLoadsAsVanillaCopper(helper: GameTestHelper) {
         val oldId = Foundation.id("copper_ore")
@@ -39,7 +35,7 @@ object CoreBlockTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun oreCountsRespectTheirIndividualFortuneRules(helper: GameTestHelper) {
         var tool = ItemStack(Items.DIAMOND_PICKAXE)
@@ -63,7 +59,7 @@ object CoreBlockTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun conduitsJoinOnlyTheirOwnNetwork(helper: GameTestHelper) {
         val wire = BlockPos(0, 1, 0)
@@ -76,7 +72,7 @@ object CoreBlockTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun stackedFluidTanksJoin(helper: GameTestHelper) {
         val bottom = BlockPos(0, 1, 0)

@@ -6,7 +6,7 @@ import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.mob.MobEntities
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.tags.EntityTypeTags
@@ -25,14 +25,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.tick.EntityTickEvent
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object BossGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun ghastFireballLaunchSurvivesReload(helper: GameTestHelper) {
         val fireball = LargeFireball(EntityType.FIREBALL, helper.level)
@@ -48,7 +44,7 @@ object BossGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun tntLaunchStartsAtRestAndPreservesAcceleration(helper: GameTestHelper) {
         val projectile = helper.spawn(BossFeature.TNT.get(), Vec3(4.0, 10.0, 4.0))
@@ -69,7 +65,7 @@ object BossGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun bossesBreatheWithoutOxygen(helper: GameTestHelper) {
         listOf(BossFeature.SKELETON, BossFeature.CREEPER, BossFeature.QUEEN, BossFeature.BLAZE, BossFeature.GHAST).forEachIndexed { index, type ->
@@ -80,23 +76,23 @@ object BossGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 230)
+    @GameTest(timeoutTicks = 230)
     @JvmStatic
     fun skeletonDefeat(helper: GameTestHelper) = defeat(helper, BossFeature.SKELETON.get(), "tier_1_dungeon_key")
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 230)
+    @GameTest(timeoutTicks = 230)
     @JvmStatic
     fun creeperDefeat(helper: GameTestHelper) = defeat(helper, BossFeature.CREEPER.get(), "tier_2_dungeon_key")
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 230)
+    @GameTest(timeoutTicks = 230)
     @JvmStatic
     fun queenDefeat(helper: GameTestHelper) = defeat(helper, BossFeature.QUEEN.get(), "tier_3_dungeon_key")
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 230)
+    @GameTest(timeoutTicks = 230)
     @JvmStatic
     fun blazeDefeat(helper: GameTestHelper) = defeat(helper, BossFeature.BLAZE.get(), "dungeon_key_tier_4")
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 230)
+    @GameTest(timeoutTicks = 230)
     @JvmStatic
     fun ghastDefeat(helper: GameTestHelper) = defeat(helper, BossFeature.GHAST.get(), "dungeon_key_tier_5")
 
@@ -119,7 +115,7 @@ object BossGameTests {
         helper.runAfterDelay(205) {
             helper.assertTrue(spawner.defeats == 1 && spawner.removals == 0, "Death must notify the linked spawner exactly once")
             helper.assertTrue(!spawner.treasure.isEmpty, "Dungeon treasure must resolve to a real item")
-            val item = BuiltInRegistries.ITEM.get(Foundation.id(key))
+            val item = BuiltInRegistries.ITEM.getValue(Foundation.id(key))
             val drops = helper.level.getEntitiesOfClass(ItemEntity::class.java, AABB(pos).inflate(5.0))
             helper.assertTrue(drops.any { it.item.`is`(item) }, "Boss must drop $key")
             helper.assertTrue(boss.isRemoved, "Boss must be removed after the death animation")
@@ -127,7 +123,7 @@ object BossGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun removalDoesNotDefeatBoss(helper: GameTestHelper) {
         val pos = helper.absolutePos(BlockPos.ZERO)
@@ -141,7 +137,7 @@ object BossGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun tntDamagesTarget(helper: GameTestHelper) {
         val target = helper.spawnWithNoFreeWill(EntityType.PIG, 2, 20, 2)
@@ -154,7 +150,7 @@ object BossGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun iceSpikeDamagesTarget(helper: GameTestHelper) {
         val target = helper.spawnWithNoFreeWill(EntityType.COW, 2, 20, 2)
@@ -164,7 +160,7 @@ object BossGameTests {
         helper.succeedWhen { helper.assertTrue(target.health < target.maxHealth, "Ice spike impact must deal 10 damage") }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun webSlowsTargetWithoutDamage(helper: GameTestHelper) {
         val target = helper.spawnWithNoFreeWill(EntityType.COW, 2, 20, 2)
@@ -179,7 +175,7 @@ object BossGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun creeperOnlyTakesFireballDamage(helper: GameTestHelper) {
         val creeper = helper.spawnWithNoFreeWill(BossFeature.CREEPER.get(), 0, 20, 0)
@@ -191,7 +187,7 @@ object BossGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun tntReflectsTowardAttackerAim(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
@@ -205,7 +201,7 @@ object BossGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun blazeCapsSwordDamageAndRejectsBareHands(helper: GameTestHelper) {
         val blaze = helper.spawnWithNoFreeWill(BossFeature.BLAZE.get(), 0, 20, 0)
@@ -218,7 +214,7 @@ object BossGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun queenEvadesAtHealthThresholdAndResistsPoison(helper: GameTestHelper) {
         val queen = helper.spawnWithNoFreeWill(BossFeature.QUEEN.get(), 0, 20, 0)

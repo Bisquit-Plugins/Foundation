@@ -48,9 +48,9 @@ object DecorationSealables : GalacticraftBlocks("decoration_sealables") {
     }
 
     override fun recipes(output: RecipeOutput) = entries.forEach { (base, conduit, entry) ->
-        val decoration = BuiltInRegistries.ITEM.get(Foundation.id(base))
+        val decoration = BuiltInRegistries.ITEM.getValue(Foundation.id(base))
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, entry).pattern("XYX")
-            .define('X', decoration).define('Y', BuiltInRegistries.ITEM.get(Foundation.id(conduit.core)))
+            .define('X', decoration).define('Y', BuiltInRegistries.ITEM.getValue(Foundation.id(conduit.core)))
             .unlockedBy("has_$base", InventoryChangeTrigger.TriggerInstance.hasItems(decoration)).save(output)
     }
 

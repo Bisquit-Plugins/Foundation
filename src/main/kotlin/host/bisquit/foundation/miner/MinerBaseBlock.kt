@@ -31,7 +31,7 @@ class MinerBaseSingleBlock(properties: Properties) : Block(properties) {
         for (x in -1..0) for (y in -1..0) for (z in -1..0) {
             val main = pos.offset(x, y, z)
             if (!cube(main).all { level.hasChunkAt(it) && level.getBlockState(it).`is`(this) }) continue
-            level.setBlockAndUpdate(main, BuiltInRegistries.BLOCK.get(Foundation.id("miner_base_full")).defaultBlockState())
+            level.setBlockAndUpdate(main, BuiltInRegistries.BLOCK.getValue(Foundation.id("miner_base_full")).defaultBlockState())
             PowerMultiblock.place(level, main, parts(main))
             (level.getBlockEntity(main) as? MinerBase)?.setChanged()
             return
@@ -44,7 +44,7 @@ class MinerBaseBlock(properties: Properties) : MachineBlock(properties, MinerMac
 
     override fun getDrops(state: BlockState, builder: LootParams.Builder): List<ItemStack> =
         if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) is MinerBase)
-            listOf(ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("miner_base")), 8))
+            listOf(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("miner_base")), 8))
         else super.getDrops(state, builder)
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,

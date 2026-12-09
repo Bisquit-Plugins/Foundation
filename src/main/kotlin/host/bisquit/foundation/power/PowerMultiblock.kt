@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
@@ -39,7 +39,7 @@ object PowerMultiblock {
     }
 
     fun place(level: Level, main: BlockPos, parts: List<PowerPart>) {
-        val block = BuiltInRegistries.BLOCK.get(Foundation.id("multiblock_part"))
+        val block = BuiltInRegistries.BLOCK.getValue(Foundation.id("multiblock_part"))
         val owner = level.getBlockState(main).block
         for (part in parts) {
             level.setBlock(part.pos, block.defaultBlockState().setValue(MultiblockPartBlock.TYPE, part.type), Block.UPDATE_ALL)
@@ -110,7 +110,7 @@ class PowerPartBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntit
     override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
         super.loadAdditional(tag, registries)
         main = if (tag.contains("Main")) BlockPos.of(tag.getLong("Main")) else null
-        mainBlock = if (tag.contains("MainBlock")) BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(tag.getString("MainBlock"))).orElse(null)
+        mainBlock = if (tag.contains("MainBlock")) BuiltInRegistries.BLOCK.getOptional(Identifier.parse(tag.getString("MainBlock"))).orElse(null)
             else null
     }
 

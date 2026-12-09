@@ -3,13 +3,13 @@ package host.bisquit.foundation.compat.jei
 import host.bisquit.foundation.oxygen.OxygenMachine
 import host.bisquit.foundation.recipe.OxygenRefillRecipe
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.level.Level
 
 internal data class OxygenCompression(val empty: ItemStack, val full: ItemStack)
-internal data class OxygenRefill(val id: ResourceLocation, val supply: ItemStack, val tank: ItemStack, val result: ItemStack, val remainder: ItemStack)
+internal data class OxygenRefill(val id: Identifier, val supply: ItemStack, val tank: ItemStack, val result: ItemStack, val remainder: ItemStack)
 
 /** Builds display snapshots through the same public tank capacities and crafting implementation used by the server. */
 internal object OxygenRecipes {

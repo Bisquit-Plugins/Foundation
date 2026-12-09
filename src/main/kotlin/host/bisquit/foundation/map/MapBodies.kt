@@ -38,7 +38,7 @@ class MapBodies(registry: Registry<CelestialBody>) {
         .mapValues { (_, bodies) -> bodies.sortedBy { it.body.orbit?.distance ?: 0f } }
 
     val all: Collection<MapBody> get() = byKey.values
-    val systems = all.filter { it.role == MapRole.SYSTEM }.sortedBy { it.key.location().toString() }
+    val systems = all.filter { it.role == MapRole.SYSTEM }.sortedBy { it.key.identifier().toString() }
 
     operator fun get(key: ResourceKey<CelestialBody>) = byKey[key]
 

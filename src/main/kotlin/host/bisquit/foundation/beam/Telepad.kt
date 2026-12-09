@@ -57,9 +57,9 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
     fun claimAddress(value: Int): Boolean {
         val level = level as? ServerLevel ?: return false
         val book = TelepadAddresses.of(level)
-        if (value != address) book.remove(address, worldPosition, level.dimension().location())
+        if (value != address) book.remove(address, worldPosition, level.dimension().identifier())
         address = value
-        addressValid = book.claim(value, worldPosition, !disabled, level.dimension().location())
+        addressValid = book.claim(value, worldPosition, !disabled, level.dimension().identifier())
         registeredAddress = if (addressValid) value else -1
         sync()
         return addressValid
@@ -72,7 +72,7 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
     }
 
     fun forgetAddress() {
-        (level as? ServerLevel)?.let { TelepadAddresses.of(it).remove(address, worldPosition, it.dimension().location()) }
+        (level as? ServerLevel)?.let { TelepadAddresses.of(it).remove(address, worldPosition, it.dimension().identifier()) }
     }
 
     override fun shouldUseEnergy() = !disabled
@@ -87,7 +87,7 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
 
     private fun destination(level: ServerLevel): Pair<TelepadStatus, Telepad?> {
         val entry = TelepadAddresses.of(level)[targetAddress] ?: return TelepadStatus.NOT_FOUND to null
-        if (entry.dimension != level.dimension().location()) return TelepadStatus.WRONG_DIM to null
+        if (entry.dimension != level.dimension().identifier()) return TelepadStatus.WRONG_DIM to null
         if (worldPosition.distSqr(entry.pos) >= RANGE * RANGE) return TelepadStatus.TOO_FAR to null
         if (!entry.enabled) return TelepadStatus.TARGET_DISABLED to null
         if (!level.hasChunkAt(entry.pos)) return TelepadStatus.TARGET_UNLOADED to null
@@ -103,8 +103,8 @@ class Telepad(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMachine
     override fun tick() {
         val level = level as? ServerLevel ?: return
         val book = TelepadAddresses.of(level)
-        if (registeredAddress != address) book.remove(registeredAddress, worldPosition, level.dimension().location())
-        addressValid = book.claim(address, worldPosition, !disabled, level.dimension().location())
+        if (registeredAddress != address) book.remove(registeredAddress, worldPosition, level.dimension().identifier())
+        addressValid = book.claim(address, worldPosition, !disabled, level.dimension().identifier())
         registeredAddress = if (addressValid) address else -1
         receivingStatus = receiveStatus().ordinal
         val (result, destination) = destination(level)

@@ -10,7 +10,7 @@ import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.space.forDimension
 import net.minecraft.network.chat.ClickEvent
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
@@ -27,12 +27,12 @@ object SpaceRaces {
 
     fun sameTeam(a: UUID, b: UUID, level: Level): Boolean {
         if (level is ServerLevel) return data(level).teamOf(a)?.members?.containsKey(b) == true
-        return FMLEnvironment.dist.isClient && RaceClient.sameTeam(a, b)
+        return FMLEnvironment.getDist().isClient && RaceClient.sameTeam(a, b)
     }
 
     fun flagFor(player: Player) = when (val level = player.level()) {
         is ServerLevel -> data(level).teamOf(player.uuid)?.flag
-        else -> if (FMLEnvironment.dist.isClient) RaceClient.flagFor(player.uuid) else null
+        else -> if (FMLEnvironment.getDist().isClient) RaceClient.flagFor(player.uuid) else null
     }
 
     internal fun login(event: PlayerEvent.PlayerLoggedInEvent) {
@@ -49,7 +49,7 @@ object SpaceRaces {
     internal fun changedDimension(event: PlayerEvent.PlayerChangedDimensionEvent) {
         val player = event.entity as? ServerPlayer ?: return
         val body = player.registryAccess().celestialBodies.forDimension(event.to) ?: return
-        recordArrival(player, body.key().location())
+        recordArrival(player, body.key().identifier())
     }
 
     internal fun respawned(event: PlayerEvent.PlayerRespawnEvent) {
@@ -58,10 +58,10 @@ object SpaceRaces {
 
     internal fun arrival(player: ServerPlayer) {
         val body = player.level().celestialBody ?: return
-        recordArrival(player, body.key().location())
+        recordArrival(player, body.key().identifier())
     }
 
-    private fun recordArrival(player: ServerPlayer, body: ResourceLocation) {
+    private fun recordArrival(player: ServerPlayer, body: Identifier) {
         val data = data(player.serverLevel())
         if (!data.arrive(player.uuid, body)) return
         data.teamOf(player.uuid)?.let { syncTeam(player.server, it) }

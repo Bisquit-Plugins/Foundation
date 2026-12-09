@@ -22,7 +22,7 @@ object MachineFeature : Feature {
     override fun register(modBus: IEventBus) {
         families.forEach { it.register(modBus) }
         modBus.addListener { event: RegisterCapabilitiesEvent -> families.forEach { it.registerCapabilities(event) } }
-        if (FMLEnvironment.dist.isClient) MachineClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) MachineClient.register(modBus)
     }
 
     override val gameTests = listOf(MachineGameTests::class.java)

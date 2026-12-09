@@ -13,7 +13,7 @@ import host.bisquit.foundation.rocket.RocketEngine
 import host.bisquit.foundation.rocket.RocketFeature
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.EquipmentSlot
@@ -30,14 +30,10 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object GsMachineGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun processingUpgradeChangesRefreshTransferLimits(helper: GameTestHelper) {
         val machines = listOf(
@@ -83,7 +79,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun spectatorCannotRefundSuitModules(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.MODIFICATION_TABLE.get())
@@ -106,7 +102,7 @@ object GsMachineGameTests {
 
     private val POS = BlockPos(7, 1, 7)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun assemblerRepairsTwoMatchingTools(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.ASSEMBLY_MACHINE.get())
@@ -121,7 +117,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyLegacyMachineRecipeLoads(helper: GameTestHelper) {
         for (id in machineRecipeIds) {
@@ -140,7 +136,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun assemblerConsumesIngredientsAndEnergy(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.ASSEMBLY_MACHINE.get())
@@ -155,7 +151,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun assemblerShiftClickRoutesBatteryAndUpgradeBeforeGrid(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.ASSEMBLY_MACHINE.get())
@@ -173,7 +169,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun recyclerProducesItemsAndRetainsFluidRecipeData(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.UNIVERSAL_RECYCLER.get())
@@ -189,7 +185,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun rocketAssemblerUsesItsComponentGrid(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.ADVANCED_ROCKET_ASSEMBLER.get())
@@ -208,7 +204,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun modernStorageReceivesAndSuppliesThroughItsSides(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.MODERN_STORAGE_MODULE.get())
@@ -223,7 +219,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun energyPadChargesPlayersButNotMobs(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.ENERGY_PAD.get())
@@ -245,7 +241,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun modificationTableInstallsRemovesAndRejectsWrongModules(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.MODIFICATION_TABLE.get())
@@ -263,7 +259,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun stackedHydroponicFarmGrowsAndHarvests(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.HYDROPONIC_BASE.get())
@@ -283,7 +279,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun eachHydroponicTimerHarvestsOnlyItsFarm(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.HYDROPONIC_BASE.get())
@@ -302,7 +298,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun hydroponicsNeverOverfillOrOvergrow(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.HYDROPONIC_BASE.get())
@@ -328,7 +324,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun gravitationModuleLeavesVanillaDimensionsUnchanged(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GRAVITATION_MODULE.get())
@@ -346,7 +342,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun gravitationDoesNotOverrideAnOverworldZeroMultiplier(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GRAVITATION_MODULE.get())
@@ -365,7 +361,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun recipeLookupsAreRememberedUntilAnInputChanges(helper: GameTestHelper) {
         val memo = RecipeMemo<AssemblyRecipe>()
@@ -383,7 +379,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun radiationProtectionContractsWithItsBubbleAfterPowerStops(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.RADIATION_STABILISER.get())
@@ -401,7 +397,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun modificationTableRejectsConflictsInEitherOrderAndUpgradesExtractor(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.MODIFICATION_TABLE.get())
@@ -426,7 +422,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun modificationTableInstallsTankAndRocketModules(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.MODIFICATION_TABLE.get())
@@ -454,7 +450,7 @@ object GsMachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun planetShieldInterceptsFallingMeteors(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.PLANET_SHIELD.get())
@@ -463,7 +459,7 @@ object GsMachineGameTests {
         shield.serverTick()
         shield.bubbleSize = 10f
         val meteor = FallingBlockEntity.fall(helper.level, helper.absolutePos(POS.above(7)),
-            BuiltInRegistries.BLOCK.get(Foundation.id("fallen_meteor")).defaultBlockState())
+            BuiltInRegistries.BLOCK.getValue(Foundation.id("fallen_meteor")).defaultBlockState())
         helper.succeedWhen { helper.assertTrue(meteor.isRemoved, "A powered planet shield must intercept a falling meteor before impact") }
     }
 }

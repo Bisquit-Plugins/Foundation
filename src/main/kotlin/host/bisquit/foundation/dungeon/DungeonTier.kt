@@ -23,10 +23,10 @@ enum class DungeonTier(
     IO("io_boss_spawner", "io_treasure_chest", "ghast_boss", "dungeon_key_tier_5", "treasure_io");
 
     val number get() = ordinal + 1
-    val bossType get() = BuiltInRegistries.ENTITY_TYPE.get(Foundation.id(bossId))
-    val key get() = BuiltInRegistries.ITEM.get(Foundation.id(keyId))
-    val spawnerBlock get() = BuiltInRegistries.BLOCK.get(Foundation.id(spawnerId))
-    val chestBlock get() = BuiltInRegistries.BLOCK.get(Foundation.id(chestId))
+    val bossType get() = BuiltInRegistries.ENTITY_TYPE.getValue(Foundation.id(bossId))
+    val key get() = BuiltInRegistries.ITEM.getValue(Foundation.id(keyId))
+    val spawnerBlock get() = BuiltInRegistries.BLOCK.getValue(Foundation.id(spawnerId))
+    val chestBlock get() = BuiltInRegistries.BLOCK.getValue(Foundation.id(chestId))
     val spawnSound get() = if (this == MOON) null else ModSounds.AMBIENCE_SCARYSCAPE.get()
     val lootTable: ResourceKey<LootTable> get() = ResourceKey.create(Registries.LOOT_TABLE, Foundation.id("chests/dungeon_tier_$number"))
 

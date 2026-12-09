@@ -26,8 +26,8 @@ internal object TerrainParity {
         output.bufferedWriter().use { writer ->
             writer.appendLine("body,x,z,height,stone,fluid,biome,radius,center_y,raw_height")
             val planets = registries.registryOrThrow(WorldEngine.PLANETS)
-            for (entry in planets.entrySet().sortedBy { it.key.location().path }) {
-                val name = entry.key.location().path
+            for (entry in planets.entrySet().sortedBy { it.key.identifier().path }) {
+                val name = entry.key.identifier().path
                 if (selected != null && name !in selected) continue
                 val planet = entry.value
                 val terrain = PlanetTerrain(planet, SEED)
@@ -43,7 +43,7 @@ internal object TerrainParity {
                         val stone = (255 downTo 0).firstOrNull { primer[x and 15, it, z and 15] == planet.stone } ?: -1
                         val top = (255 downTo 0).firstOrNull { !primer[x and 15, it, z and 15].isAir } ?: 0
                         val fluid = !primer[x and 15, top, z and 15].fluidState.isEmpty
-                        val biome = terrain.biomeAt(x, z).biome.unwrapKey().orElseThrow().location().path
+                        val biome = terrain.biomeAt(x, z).biome.unwrapKey().orElseThrow().identifier().path
                         writer.appendLine("$name,$x,$z,${primer.surface(x and 15, z and 15)},$stone,$fluid,$biome,,,${heights[i].coerceIn(1, 255)}")
                     }
                 }
@@ -51,8 +51,8 @@ internal object TerrainParity {
                 println("Terrain parity sampled $name")
             }
             val terrains = registries.registryOrThrow(SurfaceWorlds.TERRAIN)
-            for (entry in terrains.entrySet().sortedBy { it.key.location().path }) {
-                val name = entry.key.location().path
+            for (entry in terrains.entrySet().sortedBy { it.key.identifier().path }) {
+                val name = entry.key.identifier().path
                 if (selected != null && name !in selected) continue
                 val terrain = entry.value
                 val zooms = if (name in setOf("pluto", "miranda")) 5 else 4
@@ -74,7 +74,7 @@ internal object TerrainParity {
                             val stone = (255 downTo 0).firstOrNull { !shaped[lx, it, lz].isAir && shaped[lx, it, lz].fluidState.isEmpty } ?: -1
                             val top = shaped.height(lx, lz) - 1
                             val fluid = top >= 0 && !shaped[lx, top, lz].fluidState.isEmpty
-                            val biome = layout.biomeAtBlock(SEED, x, z).unwrapKey().orElseThrow().location().path
+                            val biome = layout.biomeAtBlock(SEED, x, z).unwrapKey().orElseThrow().identifier().path
                             writer.appendLine("$name,$x,$z,$stone,$stone,$fluid,$biome,,,${primer.height(lx, lz) - 1}")
                         }
                     }
@@ -83,8 +83,8 @@ internal object TerrainParity {
                 println("Terrain parity sampled $name")
             }
             val fields = registries.registryOrThrow(AsteroidFields.FIELDS)
-            for (entry in fields.entrySet().sortedBy { it.key.location().path }) {
-                val name = entry.key.location().path
+            for (entry in fields.entrySet().sortedBy { it.key.identifier().path }) {
+                val name = entry.key.identifier().path
                 if (selected != null && name !in selected) continue
                 val terrain = AsteroidTerrain(entry.value, SEED)
                 for (cx in -32..31) for (cz in -32..31) {

@@ -8,7 +8,7 @@ import host.bisquit.foundation.vehicle.client.VehicleObjModels
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.LightTexture
 import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import org.joml.Vector3f
 import java.util.Random
 import kotlin.math.abs
@@ -187,7 +187,7 @@ internal object Props {
 
     private const val ROCKET = "rocket_tier_1"
     private const val LANDER = "lander_t1"
-    private val rocketTexture: ResourceLocation = Foundation.id("textures/model/$ROCKET.png")
+    private val rocketTexture: Identifier = Foundation.id("textures/model/$ROCKET.png")
 
     private fun obj(mesh: MeshBuilder, group: String, shaded: Boolean, model: String = ROCKET, keep: (List<Vector3f>) -> Boolean = { true }) {
         val recorder = Recorder(mesh, shaded, keep)

@@ -7,14 +7,14 @@ import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.particle.ParticleRenderType
 import net.minecraft.client.particle.TextureSheetParticle
 import net.minecraft.client.renderer.texture.TextureAtlas
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import kotlin.math.max
 import com.mojang.blaze3d.vertex.VertexConsumer
 
 internal class GeyserGasParticle(level: ClientLevel, x: Double, y: Double, z: Double, dx: Double, dy: Double, dz: Double, private val options: GeyserParticle) :
     TextureSheetParticle(level, x, y, z, 0.0, 0.0, 0.0) {
     private val initialSize: Float
-    private val triton = level.dimension().location().path.endsWith("triton")
+    private val triton = level.dimension().identifier().path.endsWith("triton")
     private var textureIndex = -1
 
     init {
@@ -90,9 +90,9 @@ internal class GeyserGasParticle(level: ClientLevel, x: Double, y: Double, z: Do
     override fun getRenderType() = ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT
 
     private companion object {
-        val SPLASH: ResourceLocation = ResourceLocation.withDefaultNamespace("splash_0")
-        val BUBBLE: ResourceLocation = ResourceLocation.withDefaultNamespace("bubble")
-        val FLAME: ResourceLocation = ResourceLocation.withDefaultNamespace("flame")
-        val GENERIC = Array(8) { ResourceLocation.withDefaultNamespace("generic_$it") }
+        val SPLASH: Identifier = Identifier.withDefaultNamespace("splash_0")
+        val BUBBLE: Identifier = Identifier.withDefaultNamespace("bubble")
+        val FLAME: Identifier = Identifier.withDefaultNamespace("flame")
+        val GENERIC = Array(8) { Identifier.withDefaultNamespace("generic_$it") }
     }
 }

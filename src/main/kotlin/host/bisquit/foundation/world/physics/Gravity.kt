@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.ai.attributes.AttributeInstance
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.Attributes
@@ -118,7 +118,7 @@ internal fun applyGravity(entity: LivingEntity, environment: Environment?, chick
     }, AttributeModifier.Operation.ADD_VALUE)
 }
 
-private fun AttributeInstance.setModifier(id: ResourceLocation, amount: Double?, operation: AttributeModifier.Operation) {
+private fun AttributeInstance.setModifier(id: Identifier, amount: Double?, operation: AttributeModifier.Operation) {
     if (amount == null) removeModifier(id)
     else if (getModifier(id)?.let { it.amount() == amount && it.operation() == operation } != true) {
         addOrUpdateTransientModifier(AttributeModifier(id, amount, operation))

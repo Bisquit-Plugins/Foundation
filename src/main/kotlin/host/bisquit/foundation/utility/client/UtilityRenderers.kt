@@ -27,7 +27,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.resources.model.BlockModelRotation
 import net.minecraft.client.resources.model.ModelResourceLocation
 import net.minecraft.core.Direction
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.RandomSource
 import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.phys.AABB
@@ -41,7 +41,7 @@ internal object UtilityObj {
     private val models = mutableMapOf<String, List<BakedQuad>>()
     fun clear() = models.clear()
 
-    fun draw(name: String, texture: ResourceLocation, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
+    fun draw(name: String, texture: Identifier, pose: PoseStack, buffers: MultiBufferSource, light: Int, overlay: Int) {
         val consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture))
         for (quad in models.getOrPut(name) { bake(name) }) consumer.putBulkData(pose.last(), quad, 1f, 1f, 1f, 1f, light, overlay)
     }

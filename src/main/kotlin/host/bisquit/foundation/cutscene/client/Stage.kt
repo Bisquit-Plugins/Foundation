@@ -9,7 +9,7 @@ import com.mojang.blaze3d.vertex.VertexBuffer
 import com.mojang.blaze3d.vertex.VertexFormat
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.GameRenderer
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import org.joml.Matrix4f
 import org.joml.Vector3f
 import org.lwjgl.opengl.GL11
@@ -21,7 +21,7 @@ import kotlin.math.tan
  * them out) and uploaded once: quads, each corner with a position, a texture coordinate when [texture] is set, and
  * a color that already holds the block face shade.
  */
-internal class MeshBuilder(val texture: ResourceLocation? = null) {
+internal class MeshBuilder(val texture: Identifier? = null) {
     private var data = FloatArray(4096)
     private var size = 0
     val vertices get() = size / STRIDE
@@ -80,7 +80,7 @@ internal class Mesh(val source: MeshBuilder, usage: VertexBuffer.Usage) : AutoCl
 }
 
 /** Geometry rebuilt every frame, such as particles: fill [builder], then [Stage.draw] it. */
-internal class Dynamic(texture: ResourceLocation? = null) : AutoCloseable {
+internal class Dynamic(texture: Identifier? = null) : AutoCloseable {
     val builder = MeshBuilder(texture)
     val mesh = Mesh(builder, VertexBuffer.Usage.DYNAMIC)
 

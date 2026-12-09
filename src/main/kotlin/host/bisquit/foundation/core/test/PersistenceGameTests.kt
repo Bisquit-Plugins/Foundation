@@ -62,7 +62,6 @@ import host.bisquit.foundation.world.travel.*
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestGenerator
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.gametest.framework.TestFunction
@@ -88,24 +87,20 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.SimpleFluidContent
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import host.bisquit.foundation.space.SpaceFeature
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import java.lang.reflect.Modifier
 import java.util.UUID
 
 /** Registry-generated tests keep new registrations in the audit, including types sharing an implementation. */
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object PersistenceGameTests {
     @GameTestGenerator
     @JvmStatic
     fun registeredTypes(): Collection<TestFunction> = buildList {
-        BuiltInRegistries.BLOCK_ENTITY_TYPE.entrySet().filter { it.key.location().namespace == Foundation.ID }.forEach { (key, type) ->
-            add(TestFunction("persistence", "persistence.block.${key.location().path}", "foundation:empty", 100, 0, true) { helper ->
+        BuiltInRegistries.BLOCK_ENTITY_TYPE.entrySet().filter { it.key.identifier().namespace == Foundation.ID }.forEach { (key, type) ->
+            add(TestFunction("persistence", "persistence.block.${key.identifier().path}", "foundation:empty", 100, 0, true) { helper ->
                 val default = type.validBlocks.sortedBy { BuiltInRegistries.BLOCK.getKey(it).toString() }.first().defaultBlockState()
-                val state = if (key.location().path == "beam_receiver") default.setValue(BeamNodeBlock.ATTACHED, Direction.WEST) else default
+                val state = if (key.identifier().path == "beam_receiver") default.setValue(BeamNodeBlock.ATTACHED, Direction.WEST) else default
                 val firstPos = helper.absolutePos(BlockPos(4, 2, 4))
                 val secondPos = helper.absolutePos(BlockPos(11, 2, 11))
                 helper.level.setBlock(firstPos, state, 2)
@@ -119,24 +114,24 @@ object PersistenceGameTests {
                 helper.level.setBlockEntity(second)
                 second.loadWithComponents(saved.copy(), registries)
                 helper.assertTrue(saved == second.saveWithoutMetadata(registries),
-                    "${key.location()} lost state: $saved -> ${second.saveWithoutMetadata(registries)}")
+                    "${key.identifier()} lost state: $saved -> ${second.saveWithoutMetadata(registries)}")
                 if (first is MachineBlockEntity && second is MachineBlockEntity) {
                     helper.assertTrue(saved.getLong("Ticks") > 0, "A machine's fuel and work phase must be serialized")
                     helper.assertTrue(first.energy?.poweredByTier == second.energy?.poweredByTier, "Stored power must retain its supplied tier")
                 }
-                inventory("block", key.location().path, first.javaClass)
+                inventory("block", key.identifier().path, first.javaClass)
                 helper.succeed()
             })
         }
-        BuiltInRegistries.ENTITY_TYPE.entrySet().filter { it.key.location().namespace == Foundation.ID }.forEach { (key, type) ->
-            add(TestFunction("persistence", "persistence.entity.${key.location().path}", "foundation:empty", 100, 0, true) { helper ->
+        BuiltInRegistries.ENTITY_TYPE.entrySet().filter { it.key.identifier().namespace == Foundation.ID }.forEach { (key, type) ->
+            add(TestFunction("persistence", "persistence.entity.${key.identifier().path}", "foundation:empty", 100, 0, true) { helper ->
                 val first = requireNotNull(type.create(helper.level))
                 first.moveTo(helper.absoluteVec(Vec3(7.5, 3.0, 7.5)))
                 seedEntity(helper, first)
                 val saved = savedEntity(first)
                 val second = requireNotNull(type.create(helper.level))
                 second.load(saved.copy())
-                helper.assertTrue(saved == savedEntity(second), "${key.location()} lost state: $saved -> ${savedEntity(second)}")
+                helper.assertTrue(saved == savedEntity(second), "${key.identifier()} lost state: $saved -> ${savedEntity(second)}")
                 if (first is ArrivalVehicle) helper.assertTrue(first.tickCount == second.tickCount, "Arrival descent must resume at its saved flight age")
                 if (first is EntryPod && second is EntryPod) helper.assertTrue(first.groundY == second.groundY, "The pod's braking altitude must survive")
                 if (first is RocketEntity && second is RocketEntity) {
@@ -144,7 +139,7 @@ object PersistenceGameTests {
                         "The accepted cargo launch request must survive")
                 }
                 if (first is Flag) helper.assertTrue(saved.getFloat("Damage") == 10f, "Accumulated flag damage must be saved")
-                inventory("entity", key.location().path, first.javaClass)
+                inventory("entity", key.identifier().path, first.javaClass)
                 helper.succeed()
             })
         }
@@ -331,7 +326,7 @@ object PersistenceGameTests {
         if (entity is EntryPod && entity.venus) entity.tick()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun machinesDirtyExternalChangesAndKeepOptionsOnLoad(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)
@@ -360,7 +355,7 @@ object PersistenceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun pipeRebuildsReleaseUnloadedMembersWithoutLosingFluid(helper: GameTestHelper) {
         val firstPos = BlockPos(6, 2, 7)
@@ -391,7 +386,7 @@ object PersistenceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun addressedCargoWaitsForAnUnloadedDestination(helper: GameTestHelper) {
         val item = BuiltInRegistries.ITEM.filterIsInstance<RocketItem>().first { it.cargoOnly }
@@ -414,7 +409,7 @@ object PersistenceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun dungeonRewardsWaitAndSurviveAnotherSave(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -446,7 +441,7 @@ object PersistenceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun queenDistinguishesUnloadedMinionsFromDefeatedMinions(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)
@@ -478,7 +473,7 @@ object PersistenceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun savedDataFactoriesKeepEveryRecord(helper: GameTestHelper) {
         val owner = GameProfile(UUID.randomUUID(), "persistence")
@@ -533,7 +528,7 @@ object PersistenceGameTests {
         inventory("saved_data", data.javaClass.simpleName, data.javaClass)
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun attachmentsSurviveSaveAndClone(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
@@ -580,7 +575,7 @@ object PersistenceGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun itemComponentsSurviveStackSerialization(helper: GameTestHelper) {
         val original = ItemStack(Items.DIAMOND).apply {
@@ -600,6 +595,6 @@ object PersistenceGameTests {
         helper.succeed()
     }
 
-    private fun block(id: String) = BuiltInRegistries.BLOCK.get(Foundation.id(id))
-    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))
+    private fun block(id: String) = BuiltInRegistries.BLOCK.getValue(Foundation.id(id))
+    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
 }

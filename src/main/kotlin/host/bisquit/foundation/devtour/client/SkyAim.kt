@@ -24,8 +24,8 @@ internal object SkyAim {
         val effects = level.dimensionType().effectsLocation()
         return when (effects) {
             BuiltinDimensionTypes.OVERWORLD_EFFECTS -> SkyData.overworld
-            StationOrbit.MARS.body.location() -> PlanetStationSky.MARS.profile
-            StationOrbit.VENUS.body.location() -> PlanetStationSky.VENUS.profile
+            StationOrbit.MARS.body.identifier() -> PlanetStationSky.MARS.profile
+            StationOrbit.VENUS.body.identifier() -> PlanetStationSky.VENUS.profile
             else -> SkyData.profiles[effects.path]?.takeIf { effects.namespace == Foundation.ID }
         }
     }

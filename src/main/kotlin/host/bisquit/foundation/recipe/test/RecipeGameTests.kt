@@ -5,19 +5,15 @@ import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.recipe.OxygenRefillRecipe
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.CraftingInput
 import net.neoforged.neoforge.fluids.SimpleFluidContent
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object RecipeGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun oxygenMaskMakesAstroWolfGearUsableInSurvival(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL)
@@ -25,7 +21,7 @@ object RecipeGameTests {
         wolf.tame(player)
         wolf.health = 6f
         wolf.isOrderedToSit = true
-        val mask = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("oxygen_mask")), 2)
+        val mask = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("oxygen_mask")), 2)
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, mask)
         val event = net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract(player, net.minecraft.world.InteractionHand.MAIN_HAND, wolf)
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event)
@@ -34,12 +30,12 @@ object RecipeGameTests {
         helper.assertTrue(pet.ownerUUID == player.uuid && pet.isTame && pet.isOrderedToSit && pet.health == 6f && pet.maxHealth == 30f,
             "Conversion must preserve the owner, sitting state and health, with the legacy conversion maximum")
         helper.assertTrue(mask.count == 2, "The legacy conversion does not consume the mask")
-        helper.assertTrue(pet.gear.canPlaceItem(1, ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("wolf_thermal_suit")))),
+        helper.assertTrue(pet.gear.canPlaceItem(1, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("wolf_thermal_suit")))),
             "The converted wolf must accept the survival-crafted suit")
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyLoadedRecipeHasResolvableIngredients(helper: GameTestHelper) {
         val broken = helper.level.recipeManager.recipes.filter { holder ->
@@ -51,11 +47,11 @@ object RecipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun liquidOxygenRefillRetainsTheLegacyRemainder(helper: GameTestHelper) {
         val recipe = helper.level.recipeManager.byKey(Foundation.id("oxygen_refill")).orElseThrow().value() as OxygenRefillRecipe
-        fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))
+        fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
         fun check(amount: Int, damage: Int, resultDamage: Int, remainder: Int) {
             val handler = CanisterItem.Handler(stack("liquid_oxygen_canister"))
             handler.drain(1000 - amount, IFluidHandler.FluidAction.EXECUTE)
@@ -69,7 +65,7 @@ object RecipeGameTests {
             val left = recipe.getRemainingItems(input)[0]
             helper.assertTrue(left.getOrDefault(CanisterItem.CONTENTS, SimpleFluidContent.EMPTY).amount == remainder,
                 "Refill must return $remainder mB of LOX")
-            if (remainder == 0) helper.assertTrue(left.`is`(BuiltInRegistries.ITEM.get(Foundation.id("oil_canister"))),
+            if (remainder == 0) helper.assertTrue(left.`is`(BuiltInRegistries.ITEM.getValue(Foundation.id("oil_canister"))),
                 "Exhausted LOX must return an empty canister")
             helper.assertTrue(supply.getOrDefault(CanisterItem.CONTENTS, SimpleFluidContent.EMPTY).amount == amount, "Recipe preview must not consume LOX")
         }
@@ -87,7 +83,7 @@ object RecipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyConvertedRecipeLoads(helper: GameTestHelper) {
         val manager = helper.level.recipeManager

@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.Tesselator
 import com.mojang.blaze3d.vertex.VertexFormat
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.renderer.GameRenderer
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.FastColor
 import org.joml.Vector2f
 import kotlin.math.sqrt
@@ -20,7 +20,7 @@ internal fun rgba(r: Float, g: Float, b: Float, a: Float = 1f) =
 internal class MapCanvas(val graphics: GuiGraphics) {
     /** Draws the texture region at ([u], [v]) sized [uw] x [vh] texels into the rectangle, optionally mirrored. */
     fun sprite(
-        texture: ResourceLocation, x: Float, y: Float, w: Float, h: Float, u: Float, v: Float, uw: Float, vh: Float,
+        texture: Identifier, x: Float, y: Float, w: Float, h: Float, u: Float, v: Float, uw: Float, vh: Float,
         color: Int = WHITE, flipX: Boolean = false, flipY: Boolean = false, texW: Float = 512f, texH: Float = 512f,
     ) {
         val u0 = (u + if (flipX) uw else 0f) / texW
@@ -40,12 +40,12 @@ internal class MapCanvas(val graphics: GuiGraphics) {
         BufferUploader.drawWithShader(buffer.buildOrThrow())
     }
 
-    fun sprite(texture: ResourceLocation, x: Int, y: Int, w: Int, h: Int, u: Int, v: Int, uw: Int, vh: Int, color: Int = WHITE,
+    fun sprite(texture: Identifier, x: Int, y: Int, w: Int, h: Int, u: Int, v: Int, uw: Int, vh: Int, color: Int = WHITE,
         flipX: Boolean = false, flipY: Boolean = false) =
         sprite(texture, x.toFloat(), y.toFloat(), w.toFloat(), h.toFloat(), u.toFloat(), v.toFloat(), uw.toFloat(), vh.toFloat(), color, flipX, flipY)
 
     /** The whole of [texture] stretched over the rectangle. */
-    fun image(texture: ResourceLocation, x: Float, y: Float, w: Float, h: Float, color: Int = WHITE) =
+    fun image(texture: Identifier, x: Float, y: Float, w: Float, h: Float, color: Int = WHITE) =
         sprite(texture, x, y, w, h, 0f, 0f, 1f, 1f, color, texW = 1f, texH = 1f)
 
     /** A closed loop through [points], [width] units wide. */

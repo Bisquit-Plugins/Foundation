@@ -24,7 +24,7 @@ import java.util.concurrent.ConcurrentHashMap
 private val items = ConcurrentHashMap<String, Item>()
 
 /** The mod's item [id], remembered once registered since upgrade and slot checks ask every tick. */
-internal fun item(id: String): Item = items[id] ?: BuiltInRegistries.ITEM.get(Foundation.id(id)).also { if (it !== Items.AIR) items[id] = it }
+internal fun item(id: String): Item = items[id] ?: BuiltInRegistries.ITEM.getValue(Foundation.id(id)).also { if (it !== Items.AIR) items[id] = it }
 internal fun ItemStack.isItem(id: String) = !isEmpty && item === item(id)
 internal fun machinePower(normal: Int, hard: Int) = gj(if (AdminConfig.hardMode.get()) hard else normal)
 

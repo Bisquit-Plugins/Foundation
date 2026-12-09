@@ -26,7 +26,7 @@ import net.minecraft.commands.SharedSuggestionProvider
 import net.minecraft.commands.arguments.ResourceLocationArgument
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
@@ -119,7 +119,7 @@ internal object AdminCommands {
     /** Ids of bodies with a loaded destination dimension, without the `foundation:` prefix unless [full]. */
     private fun reachableBodies(source: CommandSourceStack, full: Boolean) = source.registryAccess().celestialBodies.entrySet()
         .filter { (_, body) -> body.destination?.let { source.server.getLevel(it.dimension) } != null }
-        .map { (key, _) -> key.location().let { if (!full && it.namespace == Foundation.ID) it.path else it.toString() } }
+        .map { (key, _) -> key.identifier().let { if (!full && it.namespace == Foundation.ID) it.path else it.toString() } }
 
     /**
      * Sends [player] to the body of the command's `body` argument: onto a station in its orbit, else straight onto its
@@ -131,7 +131,7 @@ internal object AdminCommands {
         val id = ResourceLocationArgument.getId(context, "body")
         val bodies = source.registryAccess().celestialBodies
         val body = bodies.getHolder(id).orElse(null)
-            ?: if (id.namespace == ResourceLocation.DEFAULT_NAMESPACE) bodies.getHolder(Foundation.id(id.path)).orElse(null) else null
+            ?: if (id.namespace == Identifier.DEFAULT_NAMESPACE) bodies.getHolder(Foundation.id(id.path)).orElse(null) else null
         val destination = body?.value()?.destination ?: throw unavailable.create(id)
         val level = source.server.getLevel(destination.dimension) ?: throw unavailable.create(id)
         val landing = StationOrbit.forDimension(destination.dimension)?.let { ServerStations.landing(player, it) ?: throw noStation.create(it.planet.displayName) }
@@ -142,7 +142,7 @@ internal object AdminCommands {
     }
 
     private fun kit(source: CommandSourceStack, player: ServerPlayer): Int {
-        val kit = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("emergency_kit")))
+        val kit = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("emergency_kit")))
         if (!player.addItem(kit)) player.drop(kit, false)
         source.sendSuccess({ Component.translatable("commands.emergencykit", player.scoreboardName) }, true)
         return 1

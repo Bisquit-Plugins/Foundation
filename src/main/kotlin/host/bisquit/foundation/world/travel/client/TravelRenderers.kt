@@ -21,7 +21,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.client.resources.model.ModelResourceLocation
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.Mth
 import net.minecraft.world.inventory.InventoryMenu
 import net.minecraft.world.item.DyeColor
@@ -32,11 +32,11 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
-private val standaloneModels = HashMap<ResourceLocation, ModelResourceLocation>()
+private val standaloneModels = HashMap<Identifier, ModelResourceLocation>()
 
 /** Draws one of the standalone OBJ models of [TravelModels], tinted by [shade]. Render thread only. */
 @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
-private fun drawObj(id: ResourceLocation, pose: PoseStack, buffer: VertexConsumer, light: Int, shade: Float = 1f) {
+private fun drawObj(id: Identifier, pose: PoseStack, buffer: VertexConsumer, light: Int, shade: Float = 1f) {
     val minecraft = Minecraft.getInstance()
     val model = minecraft.modelManager.getModel(standaloneModels.getOrPut(id) { ModelResourceLocation.standalone(id) })
     minecraft.blockRenderer.modelRenderer.renderModel(pose.last(), buffer, null, model, shade, shade, shade, light, OverlayTexture.NO_OVERLAY,
@@ -72,7 +72,7 @@ internal class LanderRenderer(context: EntityRendererProvider.Context) : EntityR
         super.render(lander, yaw, partialTick, pose, buffers, light)
     }
 
-    override fun getTextureLocation(lander: Lander): ResourceLocation = Foundation.id("textures/model/${lander.model}.png")
+    override fun getTextureLocation(lander: Lander): Identifier = Foundation.id("textures/model/${lander.model}.png")
 
     private companion object {
         const val PIVOT = 1.5
@@ -107,7 +107,7 @@ internal class BalloonsRenderer(context: EntityRendererProvider.Context) : Entit
         super.render(balloons, yaw, partialTick, pose, buffers, light)
     }
 
-    override fun getTextureLocation(balloons: LandingBalloons): ResourceLocation = InventoryMenu.BLOCK_ATLAS
+    override fun getTextureLocation(balloons: LandingBalloons): Identifier = InventoryMenu.BLOCK_ATLAS
 }
 
 /** `RenderEntryPod` and `RenderEntryPodVenus`: the pod, and for Venus its entry flame high up and parachute near the ground. */
@@ -154,7 +154,7 @@ internal class EntryPodRenderer(context: EntityRendererProvider.Context) : Entit
         pose.popPose()
     }
 
-    override fun getTextureLocation(pod: EntryPod): ResourceLocation = InventoryMenu.BLOCK_ATLAS
+    override fun getTextureLocation(pod: EntryPod): Identifier = InventoryMenu.BLOCK_ATLAS
 
     private companion object {
         const val FULL_BRIGHT = 0xF000F0
@@ -176,7 +176,7 @@ internal class ParachestRenderer(context: EntityRendererProvider.Context) : Enti
         pose.translate(-0.5, 0.0, 0.0)
         canopy.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(TravelModels.chuteTexture(chest.color))), light, OverlayTexture.NO_OVERLAY)
         pose.translate(1 / 16.0, -2 / 16.0, -7 / 16.0)
-        val block = chestStates.getOrPut(chest.color) { BuiltInRegistries.BLOCK.get(ParachestBlock.ID).defaultBlockState().setValue(ParachestBlock.COLOR, chest.color) }
+        val block = chestStates.getOrPut(chest.color) { BuiltInRegistries.BLOCK.getValue(ParachestBlock.ID).defaultBlockState().setValue(ParachestBlock.COLOR, chest.color) }
         Minecraft.getInstance().blockRenderer.renderSingleBlock(block, pose, buffers, light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null)
         pose.popPose()
         super.render(chest, yaw, partialTick, pose, buffers, light)

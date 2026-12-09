@@ -36,7 +36,7 @@ object Stations : Feature {
         }
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerRespawnEvent -> StationBounds.forget(event) }
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerLoggedOutEvent -> StationBounds.forget(event) }
-        if (FMLEnvironment.dist.isClient) StationClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) StationClient.register(modBus)
     }
 
     override val gameTests = listOf(StationGameTests::class.java)

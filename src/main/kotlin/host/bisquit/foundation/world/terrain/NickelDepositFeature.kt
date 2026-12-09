@@ -18,8 +18,8 @@ object NickelDepositFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfi
     override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
         val random = context.random()
         if (random.nextInt(100) >= 85) return false
-        val rock = BuiltInRegistries.BLOCK.get(Foundation.id("asteroid_rock")).defaultBlockState()
-        val nickel = BuiltInRegistries.BLOCK.get(Foundation.id("nickel_ore")).defaultBlockState()
+        val rock = BuiltInRegistries.BLOCK.getValue(Foundation.id("asteroid_rock")).defaultBlockState()
+        val nickel = BuiltInRegistries.BLOCK.getValue(Foundation.id("nickel_ore")).defaultBlockState()
         val copper = Blocks.COPPER_ORE.defaultBlockState()
         val level = context.level()
         for (y in matrix.indices) for (x in 0..3) for (z in 0..3) {

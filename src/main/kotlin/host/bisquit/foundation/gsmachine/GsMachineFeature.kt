@@ -6,7 +6,7 @@ import host.bisquit.foundation.gsmachine.client.GsMachineClient
 import host.bisquit.foundation.gsmachine.test.GsFluidGameTests
 import host.bisquit.foundation.gsmachine.test.GsMachineGameTests
 import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.loading.FMLEnvironment
@@ -19,7 +19,7 @@ object GsMachineFeature : Feature {
     private val families = listOf(GsRecipes, GsProcessing, GsUtility, GsAreas, GsHydroponics, GsModification, GsFluidRecipes, GsFluidMachines)
 
     override fun register(modBus: IEventBus) {
-        ExtraTags.item(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/coal")), "foundation:compressed_coal")
+        ExtraTags.item(TagKey.create(Registries.ITEM, Identifier.parse("c:plates/coal")), "foundation:compressed_coal")
         families.forEach { it.register(modBus) }
         GsModification.components.register(modBus)
         modBus.addListener { event: RegisterCapabilitiesEvent ->
@@ -34,6 +34,6 @@ object GsMachineFeature : Feature {
         modBus.addListener(MachineAction::register)
         NeoForge.EVENT_BUS.addListener(AreaEffects::entityTick)
         NeoForge.EVENT_BUS.addListener(AreaEffects::unload)
-        if (FMLEnvironment.dist.isClient) GsMachineClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) GsMachineClient.register(modBus)
     }
 }

@@ -9,7 +9,7 @@ import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.recipes.ShapedRecipeBuilder
 import net.minecraft.data.recipes.SingleItemRecipeBuilder
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.packs.PackType
 import net.minecraft.tags.BlockTags
 import net.minecraft.tags.ItemTags
@@ -42,10 +42,10 @@ fun ladderOf(base: BlockEntry<*>) =
  * Blockstates and block and item models for slabs, stairs and walls textured like the full block whose model is [baseModel],
  * read from its `north`, `down` and `up` textures (or `all`). Walls use the Galacticraft wall shape with distinct top and bottom.
  */
-fun BlockStateProvider.decorationShapes(baseModel: ResourceLocation, vararg shapes: BlockEntry<*>) {
+fun BlockStateProvider.decorationShapes(baseModel: Identifier, vararg shapes: BlockEntry<*>) {
     val textures = models().existingFileHelper.getResource(baseModel, PackType.CLIENT_RESOURCES, ".json", "models").openAsReader()
         .use { JsonParser.parseReader(it).asJsonObject.getAsJsonObject("textures") }
-    fun texture(key: String) = ResourceLocation.parse((textures[key] ?: textures["all"]).asString)
+    fun texture(key: String) = Identifier.parse((textures[key] ?: textures["all"]).asString)
     val (side, bottom, top) = listOf("north", "down", "up").map(::texture)
     shapes.forEach { entry ->
         val name = entry.id.path

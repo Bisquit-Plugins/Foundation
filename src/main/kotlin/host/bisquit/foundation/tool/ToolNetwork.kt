@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.phys.Vec3
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
@@ -31,7 +31,7 @@ internal data class ChecklistPayload(val state: ChecklistState, val open: Boolea
     }
 }
 
-internal data class DungeonTargetPayload(val dimension: ResourceLocation, val target: BlockPos?) : CustomPacketPayload {
+internal data class DungeonTargetPayload(val dimension: Identifier, val target: BlockPos?) : CustomPacketPayload {
     override fun type() = TYPE
     companion object {
         val TYPE = CustomPacketPayload.Type<DungeonTargetPayload>(Foundation.id("dungeon_target"))
@@ -49,7 +49,7 @@ internal data class DungeonTargetPayload(val dimension: ResourceLocation, val ta
 
 /** Prints to append to a chunk (or to replace its list when [replace]), and grounds whose prints were removed. */
 internal data class FootprintsPayload(
-    val dimension: ResourceLocation,
+    val dimension: Identifier,
     val chunk: Long,
     val prints: List<Footprint>,
     val removed: List<BlockPos> = emptyList(),
@@ -97,7 +97,7 @@ internal fun registerToolPayloads(event: RegisterPayloadHandlersEvent) {
     registrar.playBidirectional(ChecklistPayload.TYPE, ChecklistPayload.CODEC) { payload, context ->
         val player = context.player()
         if (player.level().isClientSide) {
-            if (FMLEnvironment.dist.isClient) ToolClient.checklist(payload)
+            if (FMLEnvironment.getDist().isClient) ToolClient.checklist(payload)
         } else if (player.isAlive && !player.isSpectator && payload.state.checked.size <= 256 &&
             payload.state.checked.all { it.length <= 128 } &&
             (player.mainHandItem.item is PrelaunchChecklistItem || player.offhandItem.item is PrelaunchChecklistItem)) {
@@ -107,9 +107,9 @@ internal fun registerToolPayloads(event: RegisterPayloadHandlersEvent) {
         }
     }
     registrar.playToClient(DungeonTargetPayload.TYPE, DungeonTargetPayload.CODEC) { payload, _ ->
-        if (FMLEnvironment.dist.isClient) ToolClient.dungeon(payload)
+        if (FMLEnvironment.getDist().isClient) ToolClient.dungeon(payload)
     }
     registrar.playToClient(FootprintsPayload.TYPE, FootprintsPayload.CODEC) { payload, _ ->
-        if (FMLEnvironment.dist.isClient) ToolClient.footprints(payload)
+        if (FMLEnvironment.getDist().isClient) ToolClient.footprints(payload)
     }
 }

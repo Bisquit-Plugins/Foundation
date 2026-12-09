@@ -39,7 +39,7 @@ object UtilityClient {
         }
         bus.addListener { event: FMLClientSetupEvent ->
             event.enqueueWork {
-                ItemProperties.register(BuiltInRegistries.ITEM.get(Foundation.id("emergency_post")), Foundation.id("kit")) { stack, _, _, _ ->
+                ItemProperties.register(BuiltInRegistries.ITEM.getValue(Foundation.id("emergency_post")), Foundation.id("kit")) { stack, _, _, _ ->
                     if (stack.get(DataComponents.BLOCK_STATE)?.get(EmergencyPostBlock.KIT) == true) 1f else 0f
                 }
             }

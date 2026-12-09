@@ -49,7 +49,7 @@ object CreatureFeature : Feature {
                 .add(Attributes.ATTACK_DAMAGE, 4.0).add(Attributes.MOVEMENT_SPEED, 0.3).build())
         }
         NeoForge.EVENT_BUS.addListener(::convertWolf)
-        if (FMLEnvironment.dist.isClient) CreatureClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) CreatureClient.register(modBus)
     }
 
     override val gameTests = listOf(CreatureGameTests::class.java)
@@ -57,7 +57,7 @@ object CreatureFeature : Feature {
     private fun convertWolf(event: PlayerInteractEvent.EntityInteract) {
         val wolf = event.target as? Wolf ?: return
         if (wolf is AstroWolf || !wolf.isTame || event.level.isClientSide ||
-            !event.itemStack.`is`(BuiltInRegistries.ITEM.get(Foundation.id("oxygen_mask")))) return
+            !event.itemStack.`is`(BuiltInRegistries.ITEM.getValue(Foundation.id("oxygen_mask")))) return
         val pet = astroWolf.get().create(event.level) ?: return
         pet.ownerUUID = wolf.ownerUUID
         pet.setTame(true, false)

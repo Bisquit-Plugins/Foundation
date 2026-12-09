@@ -8,7 +8,7 @@ import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.particle.PortalParticle
 import net.minecraft.client.renderer.texture.TextureAtlas
 import net.minecraft.resources.ResourceKey
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
@@ -54,7 +54,7 @@ private class LeakOxygenParticle(level: ClientLevel, private val start: Vec3, pr
     PortalParticle(level, start.x, start.y, start.z, motion.x, motion.y, motion.z) {
     init {
         val atlas = Minecraft.getInstance().textureManager.getTexture(TextureAtlas.LOCATION_PARTICLES) as TextureAtlas
-        setSprite(atlas.getSprite(ResourceLocation.withDefaultNamespace("generic_${random.nextInt(8)}")))
+        setSprite(atlas.getSprite(Identifier.withDefaultNamespace("generic_${random.nextInt(8)}")))
         setColor(0.7f, 0.7f, 1f)
         quadSize = 0.1f
         lifetime = 40 + random.nextInt(10)

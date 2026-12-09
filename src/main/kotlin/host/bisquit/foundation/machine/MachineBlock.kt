@@ -5,7 +5,7 @@ import host.bisquit.foundation.core.block.FacingBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
@@ -65,7 +65,7 @@ open class MachineBlock(properties: Properties, private val entity: Supplier<out
     }
 
     companion object {
-        private val WRENCHES: TagKey<Item> = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "tools/wrench"))
+        private val WRENCHES: TagKey<Item> = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "tools/wrench"))
         private val STANDARD_WRENCH = Foundation.id("standard_wrench")
 
         fun isWrench(stack: ItemStack) = stack.`is`(WRENCHES) || BuiltInRegistries.ITEM.getKey(stack.item) == STANDARD_WRENCH

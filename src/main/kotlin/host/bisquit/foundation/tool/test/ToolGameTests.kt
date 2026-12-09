@@ -19,7 +19,7 @@ import host.bisquit.foundation.tool.soundVolume
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionHand
@@ -34,15 +34,11 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.util.FakePlayerFactory
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object ToolGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun finderCacheFollowsStructureSpacing(helper: GameTestHelper) {
         val spacing = 44
@@ -57,13 +53,13 @@ object ToolGameTests {
         helper.succeed()
     }
 
-    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))
+    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
     private fun player(helper: GameTestHelper) = FakePlayerFactory.get(helper.level, GameProfile(UUID.randomUUID(), "tool-test")).apply {
         setGameMode(GameType.SURVIVAL)
         moveTo(Vec3.atCenterOf(helper.absolutePos(BlockPos(8, 3, 8))))
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun volcanicPickaxeBreaksOnlyItsPlane(helper: GameTestHelper) {
         val player = player(helper)
@@ -84,12 +80,12 @@ object ToolGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun stickyDeshCollectsCreeperEgg(helper: GameTestHelper) {
         val player = player(helper)
         val pos = helper.absolutePos(BlockPos(6, 2, 6))
-        val creeperEgg = BuiltInRegistries.BLOCK.get(Foundation.id("mars_creeper_egg")).defaultBlockState()
+        val creeperEgg = BuiltInRegistries.BLOCK.getValue(Foundation.id("mars_creeper_egg")).defaultBlockState()
         player.setItemSlot(EquipmentSlot.MAINHAND, stack("desh_pickaxe"))
         helper.assertTrue(!creeperEgg.canHarvestBlock(helper.level, pos, player), "Plain desh must not collect a creeper egg")
         player.setItemSlot(EquipmentSlot.MAINHAND, stack("sticky_desh_pickaxe"))
@@ -97,7 +93,7 @@ object ToolGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun atomicBatteryAlwaysReportsEnergyAndLimitsOutput(helper: GameTestHelper) {
         val battery = stack("atomic_battery")
@@ -111,7 +107,7 @@ object ToolGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun wrenchRotatesFurnaceAndWears(helper: GameTestHelper) {
         val player = player(helper)
@@ -136,7 +132,7 @@ object ToolGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun checklistBelongsToItsBookAndSurvivesPlayerSave(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
@@ -153,7 +149,7 @@ object ToolGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun dungeonDirectionTracksPositionAndYaw(helper: GameTestHelper) {
         val position = Vec3(8.5, 4.0, 8.5)
@@ -163,7 +159,7 @@ object ToolGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun atmosphereAndFrequencyModuleControlSoundVolume(helper: GameTestHelper) {
         val moon = helper.level.registryAccess().celestialBodies.getOrThrow(CelestialBodies.MOON)
@@ -175,11 +171,11 @@ object ToolGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun moonSurfaceRecordsFootprintsAndExpires(helper: GameTestHelper) {
         val player = player(helper)
-        val turf = BuiltInRegistries.BLOCK.get(Foundation.id("moon_turf"))
+        val turf = BuiltInRegistries.BLOCK.getValue(Foundation.id("moon_turf"))
         for (x in 3..12) for (z in 3..12) helper.setBlock(BlockPos(x, 1, z), turf)
         val start = helper.absolutePos(BlockPos(7, 2, 7))
         val direction = if (start.x and 15 < 8) 1 else -1

@@ -21,11 +21,11 @@ object FluidPipes {
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val PIPE = types.register("fluid_pipe") { ->
         BlockEntityType.Builder.of(::FluidPipeBlockEntity, *(listOf("fluid_pipe", "pull_fluid_pipe", "sealable_fluid_pipe") + decoratedSealablePipes)
-            .map { BuiltInRegistries.BLOCK.get(Foundation.id(it)) }.toTypedArray()).build(null)
+            .map { BuiltInRegistries.BLOCK.getValue(Foundation.id(it)) }.toTypedArray()).build(null)
     }
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val TANK = types.register("fluid_tank") { ->
-        BlockEntityType.Builder.of(::FluidTankBlockEntity, BuiltInRegistries.BLOCK.get(Foundation.id("fluid_tank"))).build(null)
+        BlockEntityType.Builder.of(::FluidTankBlockEntity, BuiltInRegistries.BLOCK.getValue(Foundation.id("fluid_tank"))).build(null)
     }
 
     fun register(bus: IEventBus) {

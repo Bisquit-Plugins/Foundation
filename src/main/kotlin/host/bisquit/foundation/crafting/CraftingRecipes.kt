@@ -9,7 +9,7 @@ import net.minecraft.core.component.DataComponents
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.RecipeInput
@@ -53,13 +53,13 @@ class CircuitFabricatingRecipe(val inputs: List<Ingredient>, result: ItemStack) 
     }
 }
 
-data class WorkbenchInput(val page: ResourceLocation, val stacks: List<ItemStack>) : RecipeInput {
+data class WorkbenchInput(val page: Identifier, val stacks: List<ItemStack>) : RecipeInput {
     override fun getItem(index: Int) = stacks[index]
     override fun size() = stacks.size
 }
 
 /** Slot numbers are the workbench matrix numbers, starting at one. Unspecified slots must be empty. */
-class RocketAssemblerRecipe(val page: ResourceLocation, val inputs: Map<Int, Ingredient>, result: ItemStack) :
+class RocketAssemblerRecipe(val page: Identifier, val inputs: Map<Int, Ingredient>, result: ItemStack) :
     MachineRecipe<WorkbenchInput>(result) {
     init {
         require(inputs.isNotEmpty() && inputs.keys.all { it in 1..25 }) { "Invalid workbench slot numbers" }
@@ -80,7 +80,7 @@ class RocketAssemblerRecipe(val page: ResourceLocation, val inputs: Map<Int, Ing
         )
         val CODEC: MapCodec<RocketAssemblerRecipe> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
-                ResourceLocation.CODEC.fieldOf("page").forGetter(RocketAssemblerRecipe::page),
+                Identifier.CODEC.fieldOf("page").forGetter(RocketAssemblerRecipe::page),
                 INPUTS.fieldOf("ingredients").forGetter(RocketAssemblerRecipe::inputs),
                 ItemStack.STRICT_CODEC.fieldOf("result").forGetter(RocketAssemblerRecipe::result),
             ).apply(instance, ::RocketAssemblerRecipe)

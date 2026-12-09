@@ -18,7 +18,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionHand
@@ -36,12 +36,8 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.level.BlockEvent
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object VehicleGameTests {
     private fun fuel(amount: Int) = FluidStack(SpaceFluids.FUEL.source.get(), amount)
 
@@ -50,7 +46,7 @@ object VehicleGameTests {
         return requireNotNull(helper.level.getBlockEntity(helper.absolutePos(BlockPos(1, 0, 1))) as? BuggyFuelingPadEntity)
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun breakingAnyPadPartRemovesTheWholePad(helper: GameTestHelper) {
         for (brokenX in 0..2) for (brokenZ in 0..2) {
@@ -72,7 +68,7 @@ object VehicleGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(timeoutTicks = 40)
     @JvmStatic
     fun padsAssembleOnTheirServerTick(helper: GameTestHelper) {
         val center = pads(helper)
@@ -82,7 +78,7 @@ object VehicleGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun fuelledBuggyDrivesForwardUnderItsRider(helper: GameTestHelper) {
         for (x in 1..14) for (z in 1..14) helper.setBlock(BlockPos(x, 1, z), Blocks.STONE)
@@ -101,7 +97,7 @@ object VehicleGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun buggyAndRoverPlaceFromTheirItems(helper: GameTestHelper) {
         for (x in 0..3) for (y in 0..3) for (z in 0..3) helper.setBlock(BlockPos(x, y, z), Blocks.AIR)
@@ -111,7 +107,7 @@ object VehicleGameTests {
         for (id in listOf("buggy", "mars_rover")) {
             player.setPos(support.x + 0.5, support.y + 1.0, support.z + 0.5)
             player.xRot = 90f
-            val item = BuiltInRegistries.ITEM.get(Foundation.id(id)) as VehicleItem
+            val item = BuiltInRegistries.ITEM.getValue(Foundation.id(id)) as VehicleItem
             val stack = ItemStack(item)
             CustomData.update(DataComponents.CUSTOM_DATA, stack) { it.putInt("BuggyFuel", 321) }
             player.setItemInHand(InteractionHand.MAIN_HAND, stack)
@@ -130,7 +126,7 @@ object VehicleGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun placementRefusesBlockedSpaceAndCreativeKeepsItem(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.CREATIVE)
@@ -139,7 +135,7 @@ object VehicleGameTests {
         helper.setBlock(BlockPos(1, 0, 1), Blocks.STONE)
         val support = helper.absolutePos(BlockPos(1, 0, 1))
         for (kind in VehicleKind.entries) {
-            val item = BuiltInRegistries.ITEM.get(Foundation.id(kind.itemId)) as VehicleItem
+            val item = BuiltInRegistries.ITEM.getValue(Foundation.id(kind.itemId)) as VehicleItem
             val stack = ItemStack(item)
             helper.setBlock(BlockPos(1, 1, 1), Blocks.STONE)
             helper.assertTrue(!item.place(helper.level, player, stack, support) && stack.count == 1, "Solid space must reject placement")
@@ -150,7 +146,7 @@ object VehicleGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun padCapabilityFuelsOnlyParkedBuggiesAndInvalidatesOnSplit(helper: GameTestHelper) {
         val center = pads(helper)
@@ -173,7 +169,7 @@ object VehicleGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun roverUsesTheAdvancedDockContractAndNotTheBuggyPad(helper: GameTestHelper) {
         val center = pads(helper)
@@ -194,7 +190,7 @@ object VehicleGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun forwardInputDrivesAndConsumesFuelButEmptyVehiclesStayStill(helper: GameTestHelper) {
         for (type in listOf(VehicleFeature.buggy.get(), VehicleFeature.rover.get())) {
@@ -216,7 +212,7 @@ object VehicleGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun prefueledRoverPlacesWithAFullTank(helper: GameTestHelper) {
         for (x in 0..3) for (y in 0..3) for (z in 0..3) helper.setBlock(BlockPos(x, y, z), Blocks.AIR)
@@ -225,7 +221,7 @@ object VehicleGameTests {
         val player = helper.makeMockPlayer(GameType.CREATIVE)
         player.setPos(support.x + 0.5, support.y + 1.0, support.z + 0.5)
         player.xRot = 90f
-        val item = BuiltInRegistries.ITEM.get(Foundation.id("mars_rover_prefueled")) as VehicleItem
+        val item = BuiltInRegistries.ITEM.getValue(Foundation.id("mars_rover_prefueled")) as VehicleItem
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(item))
         item.use(helper.level, player, InteractionHand.MAIN_HAND)
         val rover = helper.level.getEntitiesOfClass(GroundVehicle::class.java, AABB(support).inflate(2.0)) { it.isAlive }.single()
@@ -234,7 +230,7 @@ object VehicleGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun savingAndBreakingKeepFuelAndSeparateCargoDrops(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
@@ -250,7 +246,7 @@ object VehicleGameTests {
         val buggyBounds = buggy.boundingBox.inflate(2.0)
         buggy.hurt(helper.level.damageSources().playerAttack(player), 1f)
         val drops = helper.level.getEntitiesOfClass(ItemEntity::class.java, buggyBounds) { it.isAlive }
-        val item = drops.single { it.item.item === BuiltInRegistries.ITEM.get(Foundation.id("buggy")) }.item
+        val item = drops.single { it.item.item === BuiltInRegistries.ITEM.getValue(Foundation.id("buggy")) }.item
         helper.assertTrue(buggy.isRemoved && item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 543,
             "Broken buggy item must keep its fuel")
         helper.assertTrue(drops.filter { it.item.`is`(Items.DIAMOND) }.sumOf { it.item.count } == 7, "Cargo must drop separately, once")
@@ -260,13 +256,13 @@ object VehicleGameTests {
         val roverBounds = rover.boundingBox.inflate(2.0)
         rover.hurt(helper.level.damageSources().playerAttack(player), 1f)
         val roverItem = helper.level.getEntitiesOfClass(ItemEntity::class.java,
-            roverBounds) { it.item.`is`(BuiltInRegistries.ITEM.get(Foundation.id("mars_rover"))) }.single().item
+            roverBounds) { it.item.`is`(BuiltInRegistries.ITEM.getValue(Foundation.id("mars_rover"))) }.single().item
         helper.assertTrue(roverItem.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("BuggyFuel") == 2345,
             "A broken rover drops a rover item carrying its remaining fuel")
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun accelerationBrakingTurningStepsAndSeatsKeepTheirVehicleValues(helper: GameTestHelper) {
         for (type in listOf(VehicleFeature.buggy.get(), VehicleFeature.rover.get())) {
@@ -291,7 +287,7 @@ object VehicleGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun cactusAndMobAttacksDoNotDestroyVehicles(helper: GameTestHelper) {
         for (type in listOf(VehicleFeature.buggy.get(), VehicleFeature.rover.get())) {
@@ -306,7 +302,7 @@ object VehicleGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun brakeStopsAMovingVehicle(helper: GameTestHelper) {
         for (x in 1..14) for (z in 1..14) helper.setBlock(BlockPos(x, 1, z), Blocks.STONE)
@@ -327,7 +323,7 @@ object VehicleGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun roverRidersCannotBreakBlocksButBuggyRidersCan(helper: GameTestHelper) {
         for ((type, breaks) in listOf(VehicleFeature.rover.get() to false, VehicleFeature.buggy.get() to true)) {

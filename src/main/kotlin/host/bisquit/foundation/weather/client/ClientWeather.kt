@@ -30,7 +30,7 @@ object ClientWeather {
 
     fun update(payload: WeatherPayload) {
         val level = Minecraft.getInstance().level ?: return
-        if (level.dimension().location() != payload.dimension) return
+        if (level.dimension().identifier() != payload.dimension) return
         states[level] = payload
         driveWeather(level, payload.storms)
     }

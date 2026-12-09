@@ -134,7 +134,7 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
                 val pos = position(x, y, maxZ - 1)
                 if (p.bounds.isInside(pos) && spawned.add(pos.asLong())) {
                     val facing = if (direction.axis == Direction.Axis.X) direction.opposite else direction
-                    val item = BuiltInRegistries.ITEM.get(Foundation.id(if (x == 3) "buggy_schematic" else "tier_2_rocket_schematic"))
+                    val item = BuiltInRegistries.ITEM.getValue(Foundation.id(if (x == 3) "buggy_schematic" else "tier_2_rocket_schematic"))
                     val schematic = HangingSchematic(GadgetFeature.hangingSchematic.get(), p.level.level)
                     schematic.place(pos, facing, ItemStack(item))
                     p.level.addFreshEntity(schematic)
@@ -171,7 +171,7 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
                 entity.locked = true
                 repeat(4) { entity.addCargo(ItemStack(Items.POISONOUS_POTATO, 64)) }
                 entity.addCargo(ItemStack(Items.ROTTEN_FLESH, 64))
-                fun cargo(id: String, count: Int = 1) = entity.addCargo(ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)), count))
+                fun cargo(id: String, count: Int = 1) = entity.addCargo(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)), count))
                 cargo("steel_pole", semi % 31 + 2)
                 cargo("thermal_cloth", semi % 23 + 41)
                 repeat(5) { entity.addCargo(CanisterItem.emptyCanister()) }
@@ -194,7 +194,7 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
                 entity.setItem(slot, ItemStack(Items.POTION).apply { set(DataComponents.POTION_CONTENTS, PotionContents(potion)) })
             }
             is EnergyStorageBlockEntity -> if (semi % 3 == 1) entity.inventory.setStackInSlot(1,
-                ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("battery"))))
+                ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("battery"))))
         }
     }
 }

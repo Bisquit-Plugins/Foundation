@@ -12,7 +12,7 @@ import host.bisquit.foundation.space.CelestialBodies
 import host.bisquit.foundation.space.celestialBodies
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
@@ -25,13 +25,9 @@ import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.DoorBlock
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object CreatureGameTests {
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun alienRequiresCommunicationGearAndConvertsInLightning(helper: GameTestHelper) {
         val villager = helper.spawnWithNoFreeWill(CreatureFeature.alienVillager.get(), 4, 2, 4)
@@ -52,7 +48,7 @@ object CreatureGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun astroWolfConsumesAirAndFood(helper: GameTestHelper) {
         val wolf = helper.spawnWithNoFreeWill(CreatureFeature.astroWolf.get(), 4, 2, 4)
@@ -83,7 +79,7 @@ object CreatureGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun alienRestockingRetainsUsesAndRegenerates(helper: GameTestHelper) {
         val villager = helper.spawnWithNoFreeWill(CreatureFeature.alienVillager.get(), 4, 2, 4)
@@ -102,7 +98,7 @@ object CreatureGameTests {
         }
     }
 
-    @GameTest(template = "empty", skyAccess = true, timeoutTicks = 300)
+    @GameTest(skyAccess = true, timeoutTicks = 300)
     @JvmStatic
     fun roofedWoodenDoorBecomesTheVillagersHome(helper: GameTestHelper) {
         for (x in 0..15) for (z in 0..15) helper.setBlock(x, 1, z, Blocks.STONE)
@@ -118,7 +114,7 @@ object CreatureGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun galaxySpaceTrades(helper: GameTestHelper) {
         val villager = helper.spawn(CreatureFeature.alienVillager.get(), 1, 2, 1)
@@ -149,7 +145,7 @@ object CreatureGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun wolfGearSlots(helper: GameTestHelper) {
         val wolf = helper.spawn(CreatureFeature.astroWolf.get(), 1, 2, 1)
@@ -178,7 +174,7 @@ object CreatureGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun wolfGearEquipsByRightClick(helper: GameTestHelper) {
         val wolf = helper.spawnWithNoFreeWill(CreatureFeature.astroWolf.get(), 4, 2, 4)

@@ -320,11 +320,11 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
     }
     override fun getUpdatePacket() = renderUpdatePacket()
     override fun setRemoved() {
-        if (FMLEnvironment.dist.isClient && level?.isClientSide == true) DisplayClient.release(this)
+        if (FMLEnvironment.getDist().isClient && level?.isClientSide == true) DisplayClient.release(this)
         super.setRemoved()
     }
     override fun onChunkUnloaded() {
-        if (FMLEnvironment.dist.isClient && level?.isClientSide == true) DisplayClient.release(this)
+        if (FMLEnvironment.getDist().isClient && level?.isClientSide == true) DisplayClient.release(this)
         super.onChunkUnloaded()
     }
 

@@ -7,27 +7,23 @@ import host.bisquit.foundation.world.engine.WorldEngine
 import host.bisquit.foundation.world.terrain.SurfaceWorlds
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.ResourceKey
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object WorldgenParityTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun overworldCopperUsesOnlyVanillaGeneration(helper: GameTestHelper) {
         val access = helper.level.registryAccess()
         val oldId = Foundation.id("overworld_copper")
         helper.assertTrue(!access.registryOrThrow(Registries.CONFIGURED_FEATURE).containsKey(oldId), "Extra copper configuration must be removed")
         helper.assertTrue(!access.registryOrThrow(Registries.PLACED_FEATURE).containsKey(oldId), "Extra copper placement must be removed")
-        val plains = access.registryOrThrow(Registries.BIOME).get(ResourceLocation.withDefaultNamespace("plains"))
+        val plains = access.registryOrThrow(Registries.BIOME).get(Identifier.withDefaultNamespace("plains"))
         val features = plains?.generationSettings?.features()?.flatMap { it.toList() }?.map { it.registeredName }.orEmpty()
         helper.assertTrue("minecraft:ore_copper" in features, "Vanilla copper generation must remain")
         helper.succeed()
@@ -56,7 +52,7 @@ object WorldgenParityTests {
         "tauceti_f" to "",
     )
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyBiomeRetainsItsProviderOres(helper: GameTestHelper) {
         val access = helper.level.registryAccess()
@@ -77,7 +73,7 @@ object WorldgenParityTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun clumpsKeepTheirSizeAndReplacementBlock(helper: GameTestHelper) {
         val features = helper.level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
@@ -92,14 +88,14 @@ object WorldgenParityTests {
             if (config is OreConfiguration) {
                 val target = config.targetStates.single().target
                 val random = RandomSource.create(1)
-                helper.assertTrue(target.test(BuiltInRegistries.BLOCK.get(Foundation.id(stone)).defaultBlockState(), random), "$id rejects $stone")
+                helper.assertTrue(target.test(BuiltInRegistries.BLOCK.getValue(Foundation.id(stone)).defaultBlockState(), random), "$id rejects $stone")
                 helper.assertTrue(!target.test(Blocks.BEDROCK.defaultBlockState(), random), "$id replaces bedrock")
             }
         }
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun asteroidCoresContainOnlyLegacyMaterials(helper: GameTestHelper) {
         val fields = helper.level.registryAccess().registryOrThrow(AsteroidFields.FIELDS)

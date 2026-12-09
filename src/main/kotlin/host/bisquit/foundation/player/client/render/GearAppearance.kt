@@ -3,14 +3,14 @@ package host.bisquit.foundation.player.client.render
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.player.GearSlot
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
 
 internal val playerGearTexture = Foundation.id("textures/model/player.png")
 internal val thermalGlowTexture = Foundation.id("textures/misc/thermal_padding_0.png")
 internal val shieldTexture = Foundation.id("textures/misc/shield.png")
 
-internal data class TankAppearance(val texture: ResourceLocation, val textureU: Int, val galaxySpace: Boolean = false)
+internal data class TankAppearance(val texture: Identifier, val textureU: Int, val galaxySpace: Boolean = false)
 
 internal fun tankAppearance(stack: ItemStack): TankAppearance? = when (itemId(stack)) {
     "light_oxygen_tank" -> TankAppearance(playerGearTexture, 4)
@@ -45,7 +45,7 @@ internal fun parachuteTexture(stack: ItemStack) = parachuteColor(stack)?.let {
     Foundation.id("textures/model/parachute/$it.png")
 }
 
-internal fun thermalTexture(stack: ItemStack): ResourceLocation? = when (itemId(stack)) {
+internal fun thermalTexture(stack: ItemStack): Identifier? = when (itemId(stack)) {
     "thermal_padding_helmet", "thermal_padding_chestplate", "thermal_padding_leggings", "thermal_padding_boots" ->
         Foundation.id("textures/misc/thermal_padding_1.png")
     "isothermal_helmet", "isothermal_chestplate", "isothermal_leggings", "isothermal_boots" ->
@@ -57,7 +57,7 @@ internal fun thermalTexture(stack: ItemStack): ResourceLocation? = when (itemId(
     else -> null
 }
 
-internal fun gearTexture(slot: GearSlot, stack: ItemStack): ResourceLocation? = when (slot) {
+internal fun gearTexture(slot: GearSlot, stack: ItemStack): Identifier? = when (slot) {
     GearSlot.MASK -> if (itemId(stack) == "oxygen_mask") Foundation.id("textures/model/oxygen.png") else null
     GearSlot.GEAR -> if (itemId(stack) == "oxygen_gear") playerGearTexture else null
     GearSlot.FREQUENCY_MODULE -> if (itemId(stack) == "frequency_module") Foundation.id("textures/model/frequency_module.png") else null
@@ -68,7 +68,7 @@ internal fun gearTexture(slot: GearSlot, stack: ItemStack): ResourceLocation? = 
     else -> thermalTexture(stack)
 }
 
-internal data class ThermalPiece(val slot: GearSlot, val texture: ResourceLocation, val galaxySpace: Boolean)
+internal data class ThermalPiece(val slot: GearSlot, val texture: Identifier, val galaxySpace: Boolean)
 
 /** What the gear layers draw for one equipment snapshot, worked out once when the snapshot arrives. */
 internal class GearLook(private val stacks: List<ItemStack>) {

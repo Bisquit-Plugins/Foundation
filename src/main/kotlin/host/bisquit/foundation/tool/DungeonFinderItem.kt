@@ -59,7 +59,7 @@ class DungeonFinderItem(properties: Properties) : Item(properties) {
             cache.lastSearch = now
             Located(region, dungeon?.let { nearestStart(serverLevel, it, origin) }).also { cache.dimensions[level.dimension()] = it }
         }
-        val payload = DungeonTargetPayload(level.dimension().location(), located?.target)
+        val payload = DungeonTargetPayload(level.dimension().identifier(), located?.target)
         if (cache.sent != payload) {
             PacketDistributor.sendToPlayer(player, payload)
             cache.sent = payload
@@ -67,7 +67,7 @@ class DungeonFinderItem(properties: Properties) : Item(properties) {
     }
 
     private fun dungeon(level: ServerLevel): Dungeon? {
-        val body = level.celestialBody?.key()?.location()?.path ?: return null
+        val body = level.celestialBody?.key()?.identifier()?.path ?: return null
         val structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
             .getHolder(ResourceKey.create(Registries.STRUCTURE, Foundation.id("${body}_dungeon"))).getOrNull() ?: return null
         val placement = level.chunkSource.generatorState.getPlacementsForStructure(structure).singleOrNull() as? RandomSpreadStructurePlacement

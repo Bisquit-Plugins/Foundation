@@ -18,7 +18,7 @@ object RaceFeature : Feature {
         NeoForge.EVENT_BUS.addListener(SpaceRaces::respawned)
         NeoForge.EVENT_BUS.addListener(SpaceRaces::tick)
         NeoForge.EVENT_BUS.addListener(::commands)
-        if (FMLEnvironment.dist.isClient) RaceClient.register()
+        if (FMLEnvironment.getDist().isClient) RaceClient.register()
     }
 
     private fun commands(event: RegisterCommandsEvent) {

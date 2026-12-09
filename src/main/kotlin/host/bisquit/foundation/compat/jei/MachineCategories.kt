@@ -19,8 +19,8 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.item.crafting.RecipeHolder
 
-internal fun item(id: String) = BuiltInRegistries.ITEM.get(Foundation.id(id))
-internal fun block(id: String) = BuiltInRegistries.BLOCK.get(Foundation.id(id)).defaultBlockState()
+internal fun item(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
+internal fun block(id: String) = BuiltInRegistries.BLOCK.getValue(Foundation.id(id)).defaultBlockState()
 internal fun <R : Recipe<*>> holderType(id: String) = RecipeType.createRecipeHolderType<R>(Foundation.id(id))
 
 internal class MachineCategories(gui: IGuiHelper) {

@@ -16,7 +16,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.ExperienceOrb
@@ -71,7 +71,7 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
     private var processing by saved(false)
 
     private val smelting = RecipeManager.createCheck(RecipeType.SMELTING)
-    private val recipesUsed = mutableMapOf<ResourceLocation, Int>()
+    private val recipesUsed = mutableMapOf<Identifier, Int>()
     private var cached: Cached? = null
 
     /** The last [result]: it depends only on the input's item and components, and on the loaded recipes. */
@@ -146,7 +146,7 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
         super.loadAdditional(tag, registries)
         recipesUsed.clear()
         val recipes = tag.getCompound("RecipesUsed")
-        recipes.allKeys.forEach { id -> ResourceLocation.tryParse(id)?.let { recipesUsed[it] = recipes.getInt(id) } }
+        recipes.allKeys.forEach { id -> Identifier.tryParse(id)?.let { recipesUsed[it] = recipes.getInt(id) } }
     }
 
     private fun result(input: ItemStack): ItemStack {
@@ -174,6 +174,6 @@ class ElectricFurnaceBlockEntity(pos: BlockPos, state: BlockState, val arc: Bool
 
     companion object {
         const val PROCESS_TIME = 130
-        private val CARBON get() = BuiltInRegistries.ITEM.get(Foundation.id("carbon_fragments"))
+        private val CARBON get() = BuiltInRegistries.ITEM.getValue(Foundation.id("carbon_fragments"))
     }
 }

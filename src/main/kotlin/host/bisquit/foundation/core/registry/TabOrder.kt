@@ -4,13 +4,11 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.dungeon.DungeonChestBlock
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.world.item.ArmorItem
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.BucketItem
 import net.minecraft.world.item.CreativeModeTab.TabVisibility
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.SpawnEggItem
-import net.minecraft.world.item.TieredItem
 import net.minecraft.world.level.block.BushBlock
 import net.minecraft.world.level.block.CactusBlock
 import net.minecraft.world.level.block.LadderBlock
@@ -35,7 +33,7 @@ internal object TabOrder {
     }
 
     fun sort(event: BuildCreativeModeTabContentsEvent) {
-        val key = event.tabKey.location()
+        val key = event.tabKey.identifier()
         if (key.namespace != Foundation.ID) return
         val tab = Tab.entries.find { it.name.lowercase() == key.path } ?: return
         val parent = event.parentEntries
@@ -207,8 +205,8 @@ internal object TabOrder {
             }
             Tab.GEAR -> when {
                 id.has("oxygen") -> Kind.OXYGEN_GEAR
-                item is TieredItem || id.has("pickaxe", "axe", "shovel", "spade", "hoe", "sword") -> Kind.TOOL
-                item is ArmorItem || id.has("helm", "chestplate", "leggings", "boots") -> Kind.ARMOR
+                stack.has(DataComponents.TOOL) || id.has("pickaxe", "axe", "shovel", "spade", "hoe", "sword") -> Kind.TOOL
+                stack.get(DataComponents.EQUIPPABLE)?.slot()?.isArmor == true || id.has("helm", "chestplate", "leggings", "boots") -> Kind.ARMOR
                 id.has("rocket") -> Kind.ROCKET
                 id.has("buggy", "rover", "astro_miner") -> Kind.VEHICLE
                 id.has("parachute") -> Kind.PARACHUTE
@@ -216,7 +214,7 @@ internal object TabOrder {
             }
             Tab.WIP -> when {
                 item is BlockItem -> Kind.TERRAIN
-                item is TieredItem -> Kind.TOOL
+                stack.has(DataComponents.TOOL) -> Kind.TOOL
                 id.startsWith("music_disc_") -> Kind.MUSIC_DISC
                 else -> Kind.OTHER_ITEM
             }

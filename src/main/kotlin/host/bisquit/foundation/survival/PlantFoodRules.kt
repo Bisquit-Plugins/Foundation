@@ -129,7 +129,7 @@ internal object PlantFoodRules {
         if (!decays(state)) return
         val air = Breathability.sourcedAir(world, AABB(pos))
         if (air == Air.CONDITIONED || !thermal && air == Air.BREATHABLE) return
-        val replacement = if (state.`is`(BlockTags.LEAVES)) BuiltInRegistries.BLOCK.get(Foundation.id("dry_leaves"))
+        val replacement = if (state.`is`(BlockTags.LEAVES)) BuiltInRegistries.BLOCK.getValue(Foundation.id("dry_leaves"))
             else if (world.getBlockState(pos.below()).isCollisionShapeFullBlock(world, pos.below())) Blocks.DEAD_BUSH else Blocks.AIR
         world.setBlockAndUpdate(pos, replacement.defaultBlockState())
     }

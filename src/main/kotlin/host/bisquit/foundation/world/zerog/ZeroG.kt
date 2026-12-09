@@ -14,7 +14,7 @@ object ZeroG : Feature {
     override fun register(modBus: IEventBus) {
         NeoForge.EVENT_BUS.addListener(::afterEntityTick)
         NeoForge.EVENT_BUS.addListener(::breakSpeed)
-        if (FMLEnvironment.dist.isClient) ZeroGClient.register()
+        if (FMLEnvironment.getDist().isClient) ZeroGClient.register()
     }
 
     /** Off the ground in zero gravity, slow digging is sped back up to the speed it has on the ground. */

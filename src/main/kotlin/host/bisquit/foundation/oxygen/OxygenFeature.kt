@@ -49,7 +49,7 @@ object OxygenFeature : Feature {
         }
         NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Load -> RoomSealing.chunkChanged(event.level, event.chunk.pos) }
         NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload -> RoomSealing.chunkChanged(event.level, event.chunk.pos) }
-        if (FMLEnvironment.dist.isClient) OxygenClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) OxygenClient.register(modBus)
     }
 
     override val gameTests = listOf(BreathabilityGameTests::class.java, OxygenMachineGameTests::class.java)

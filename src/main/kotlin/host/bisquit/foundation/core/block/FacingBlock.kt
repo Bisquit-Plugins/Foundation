@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Rotation
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
-import net.minecraft.world.level.block.state.properties.DirectionProperty
+import net.minecraft.world.level.block.state.properties.EnumProperty
 
 /** A block with a horizontal facing that looks at the player when placed, like a furnace. Base for machines. */
 open class FacingBlock(properties: Properties) : Block(properties) {
@@ -30,6 +30,6 @@ open class FacingBlock(properties: Properties) : Block(properties) {
         state.rotate(mirror.getRotation(state.getValue(FACING)))
 
     companion object {
-        val FACING: DirectionProperty = BlockStateProperties.HORIZONTAL_FACING
+        val FACING: EnumProperty<Direction> = BlockStateProperties.HORIZONTAL_FACING
     }
 }

@@ -3,19 +3,15 @@ package host.bisquit.foundation.content.asteroids
 import host.bisquit.foundation.Foundation
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.block.Block
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object AsteroidGameTests {
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun ilmeniteDropsBothShardsAndSilkTouchPreservesOre(helper: GameTestHelper) {
         val ore = AsteroidContent.ASTEROID_ILMENITE_ORE.get()
@@ -38,7 +34,7 @@ object AsteroidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun assembledMinerBaseDropsEightComponents(helper: GameTestHelper) {
         val drops = Block.getDrops(AsteroidContent.MINER_BASE_FULL.get().defaultBlockState(), helper.level,

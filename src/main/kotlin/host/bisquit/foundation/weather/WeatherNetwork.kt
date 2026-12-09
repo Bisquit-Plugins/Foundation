@@ -5,11 +5,11 @@ import host.bisquit.foundation.weather.client.ClientWeather
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 
-data class WeatherPayload(val dimension: ResourceLocation, val storms: Map<WeatherKind, StormState>, val cycle: Boolean) : CustomPacketPayload {
+data class WeatherPayload(val dimension: Identifier, val storms: Map<WeatherKind, StormState>, val cycle: Boolean) : CustomPacketPayload {
     override fun type() = TYPE
 
     companion object {
@@ -47,7 +47,7 @@ data class WeatherPayload(val dimension: ResourceLocation, val storms: Map<Weath
 
         fun register(event: RegisterPayloadHandlersEvent) {
             event.registrar("1").playToClient(TYPE, CODEC) { payload, _ ->
-                if (FMLEnvironment.dist.isClient) ClientWeather.update(payload)
+                if (FMLEnvironment.getDist().isClient) ClientWeather.update(payload)
             }
         }
     }

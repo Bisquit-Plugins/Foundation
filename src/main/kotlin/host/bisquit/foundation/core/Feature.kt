@@ -8,7 +8,7 @@ import net.neoforged.bus.api.IEventBus
  * registries, event listeners, payloads, attachments and data generators.
  *
  * Client-only classes go in the feature's `client` package and must only be referenced from code
- * guarded by `FMLEnvironment.dist.isClient`, so a dedicated server never loads them.
+ * guarded by `FMLEnvironment.getDist().isClient`, so a dedicated server never loads them.
  */
 interface Feature {
     fun register(modBus: IEventBus)

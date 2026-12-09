@@ -11,11 +11,11 @@ import com.mojang.blaze3d.vertex.VertexFormat
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.sky.SkyColor
 import net.minecraft.client.renderer.GameRenderer
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import org.joml.Matrix4f
 
 internal object SkyGeometry {
-    fun image(matrix: Matrix4f, texture: ResourceLocation, size: Float, alpha: Float = 1f, tint: Float = 1f,
+    fun image(matrix: Matrix4f, texture: Identifier, size: Float, alpha: Float = 1f, tint: Float = 1f,
         height: Float = -100f, minX: Float = -size, maxX: Float = size, minU: Float = 0f, maxU: Float = 1f, minV: Float = 0f, maxV: Float = 1f) {
         RenderSystem.setShader(GameRenderer::getPositionTexShader)
         RenderSystem.setShaderTexture(0, texture)

@@ -9,19 +9,15 @@ import host.bisquit.foundation.world.engine.PlanetTerrain
 import host.bisquit.foundation.world.engine.WorldEngine
 import host.bisquit.foundation.world.engine.WorldEngineGenerator
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.RegistryOps
 import net.minecraft.resources.ResourceKey
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.dimension.LevelStem
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
 /** Terrain is generated from the loaded planet registry, including isolated samples of narrow biome intervals. */
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object ExoTerrainGameTests {
     private const val SEED = 8_675_309L
     private val surfaces = mapOf(
@@ -35,7 +31,7 @@ object ExoTerrainGameTests {
         "tauceti_f" to List(4) { "tauceti_f_stone" },
     )
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun exoplanetDimensionsUseTheirData(helper: GameTestHelper) {
         val server = helper.level.server
@@ -52,19 +48,19 @@ object ExoTerrainGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun proximaTerrain(helper: GameTestHelper) = verify(helper, "proxima_b", 45..120)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun barnardaTerrain(helper: GameTestHelper) = verify(helper, "barnarda_c", 25..225)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun barnardaMoonTerrain(helper: GameTestHelper) = verify(helper, "barnarda_c1", 45..255)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun tauCetiTerrain(helper: GameTestHelper) = verify(helper, "tauceti_f", 20..110)
 
@@ -128,5 +124,5 @@ object ExoTerrainGameTests {
     private fun planet(helper: GameTestHelper, name: String): Planet =
         helper.level.registryAccess().registryOrThrow(WorldEngine.PLANETS).getOrThrow(ResourceKey.create(WorldEngine.PLANETS, Foundation.id(name)))
 
-    private fun block(name: String) = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(if (':' in name) name else "${Foundation.ID}:$name"))
+    private fun block(name: String) = BuiltInRegistries.BLOCK.getValue(Identifier.parse(if (':' in name) name else "${Foundation.ID}:$name"))
 }

@@ -5,7 +5,7 @@ import host.bisquit.foundation.core.registry.Drops
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -55,7 +55,7 @@ class SolarDropBlock(
         } else {
             base + if (randomBonus > 0) random.nextInt(randomBonus + 1) else bonus
         }
-        val item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(drop))
+        val item = BuiltInRegistries.ITEM.getValue(Identifier.parse(drop))
         return if (item == Items.AIR) emptyList() else listOf(ItemStack(item, count))
     }
 }

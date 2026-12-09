@@ -7,7 +7,7 @@ import host.bisquit.foundation.display.DisplayMapPayload
 import host.bisquit.foundation.display.RequestDisplayMap
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.texture.DynamicTexture
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.network.PacketDistributor
 
 internal object DisplayClient {
-    private class CachedMap(val width: Int, val height: Int, var texture: ResourceLocation? = null, var image: DynamicTexture? = null,
+    private class CachedMap(val width: Int, val height: Int, var texture: Identifier? = null, var image: DynamicTexture? = null,
         var requested: Long? = null)
     private val maps = mutableMapOf<DisplayBlockEntity, CachedMap>()
 
@@ -32,7 +32,7 @@ internal object DisplayClient {
         TelemetryPreview.register()
     }
 
-    fun map(screen: DisplayBlockEntity): ResourceLocation? {
+    fun map(screen: DisplayBlockEntity): Identifier? {
         val cached = maps.getOrPut(screen) { CachedMap(screen.width, screen.height) }
         val now = screen.level?.gameTime ?: return null
         if (cached.texture == null && (cached.requested == null || now - (cached.requested ?: now) >= DisplayBlockEntity.MAP_INTERVAL)) {
@@ -45,7 +45,7 @@ internal object DisplayClient {
     fun receive(payload: DisplayMapPayload) {
         val client = Minecraft.getInstance()
         val world = client.level ?: return
-        if (world.dimension().location() != payload.dimension || !payload.valid) return
+        if (world.dimension().identifier() != payload.dimension || !payload.valid) return
         val screen = world.getBlockEntity(payload.pos) as? DisplayBlockEntity ?: return
         if (!screen.isCorner || screen.channel != 1 || screen.width != payload.width || screen.height != payload.height) return
         val cached = maps[screen]?.takeIf { it.width == screen.width && it.height == screen.height }

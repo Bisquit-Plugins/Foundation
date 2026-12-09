@@ -30,7 +30,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.NonNullList
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.ResourceKey
 import net.minecraft.util.RandomSource
@@ -47,15 +47,11 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object ConfigGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun bossSchematicBoxesFollowLiveAdvancedCraftingOption(helper: GameTestHelper) {
         val original = AdminConfig.enableAdvancedRocketCraft.get()
@@ -84,7 +80,7 @@ object ConfigGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun rocketRestrictionsApplyToIgnitionAndStaleMapOffers(helper: GameTestHelper) {
         val dimensions = AdminConfig.disableRocketLaunchDimensions.get()
@@ -95,7 +91,7 @@ object ConfigGameTests {
         rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), 100), IFluidHandler.FluidAction.EXECUTE)
         PlayerGear.inventory(player)[GearSlot.PARACHUTE] = stack("parachute")
         try {
-            AdminConfig.disableRocketLaunchDimensions.set(listOf(helper.level.dimension().location().toString()))
+            AdminConfig.disableRocketLaunchDimensions.set(listOf(helper.level.dimension().identifier().toString()))
             helper.assertTrue(!rocket.ignite(player), "A blocked source dimension must refuse ignition even with fuel and a parachute")
             AdminConfig.disableRocketLaunchDimensions.set(emptyList())
             helper.assertTrue(rocket.ignite(player), "Removing the source restriction must permit ignition")
@@ -113,7 +109,7 @@ object ConfigGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun stationConfigurationChangesAccessAndCreation(helper: GameTestHelper) {
         val permissions = AdminConfig.spaceStationsRequirePermission.get()
@@ -136,7 +132,7 @@ object ConfigGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun worldBordersConstrainLandingCoordinates(helper: GameTestHelper) {
         val border = AdminConfig.otherPlanetWorldBorders.get()
@@ -150,7 +146,7 @@ object ConfigGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun tankCapacitiesApplyToActualItemStacks(helper: GameTestHelper) {
         val tanks = listOf(AdminConfig.storageOxygenTankTier4 to "oxygen_tank_4", AdminConfig.storageOxygenTankTier5 to "oxygen_tank_5",
@@ -167,7 +163,7 @@ object ConfigGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun generatorFactorsScaleProductionAndKeepLegacyLimits(helper: GameTestHelper) {
         val solar = AdminConfig.coefficientSolarPanel.get()
@@ -202,7 +198,7 @@ object ConfigGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun modesChangeCompressionSuffocationAndFreefall(helper: GameTestHelper) {
         val quick = AdminConfig.quickMode.get()
@@ -240,7 +236,7 @@ object ConfigGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun gasAndGratingOptionsChangeBlockBehavior(helper: GameTestHelper) {
         val gas = AdminConfig.enableGasExplosion.get()
@@ -254,7 +250,7 @@ object ConfigGameTests {
             block.defaultBlockState().tick(helper.level, helper.absolutePos(pos), helper.level.random)
             helper.assertTrue(helper.getBlockState(pos).`is`(block), "Disabled gas explosions must leave ignited natural gas in place")
             AdminConfig.allowLiquidGratings.set(false)
-            val grate = BuiltInRegistries.BLOCK.get(Foundation.id("grating")) as GratingBlock
+            val grate = BuiltInRegistries.BLOCK.getValue(Foundation.id("grating")) as GratingBlock
             helper.assertTrue(!grate.canPlaceLiquid(null, helper.level, helper.absolutePos(pos), grate.defaultBlockState(), Fluids.WATER),
                 "Disabled liquid gratings must reject water")
         } finally {
@@ -265,5 +261,5 @@ object ConfigGameTests {
         helper.succeed()
     }
 
-    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))
+    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
 }

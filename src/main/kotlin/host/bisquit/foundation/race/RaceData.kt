@@ -6,7 +6,7 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
 import net.minecraft.nbt.StringTag
 import net.minecraft.nbt.Tag
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.level.saveddata.SavedData
 import java.util.UUID
 
@@ -27,10 +27,10 @@ data class RaceTeam(
     val owner: UUID,
     val members: Map<UUID, String>,
     val ticks: Long = 0,
-    val reached: Map<ResourceLocation, Long> = emptyMap(),
+    val reached: Map<Identifier, Long> = emptyMap(),
     val publicOwnerName: String = "",
     val publicMemberCount: Int = 0,
-    val pendingSchematics: Map<UUID, Set<ResourceLocation>> = emptyMap(),
+    val pendingSchematics: Map<UUID, Set<Identifier>> = emptyMap(),
 ) {
     val ownerName get() = members[owner] ?: publicOwnerName
     val memberCount get() = if (members.isEmpty()) publicMemberCount else members.size
@@ -89,13 +89,13 @@ data class RaceTeam(
             val owner = if (tag.hasUUID("Owner")) tag.getUUID("Owner") else UUID(0, 0)
             if (members.isNotEmpty() && owner !in members) return null
             val reached = tag.getCompound("Reached").let { bodies ->
-                bodies.allKeys.mapNotNull { key -> ResourceLocation.tryParse(key)?.let { it to bodies.getLong(key).coerceAtLeast(0) } }.toMap()
+                bodies.allKeys.mapNotNull { key -> Identifier.tryParse(key)?.let { it to bodies.getLong(key).coerceAtLeast(0) } }.toMap()
             }
             return RaceTeam(tag.getInt("Id"), name, color, flag, owner, members, tag.getLong("Ticks").coerceAtLeast(0), reached,
                 if (members.isEmpty()) tag.getString("OwnerName") else "", if (members.isEmpty()) tag.getInt("MemberCount") else 0,
                 tag.getCompound("Schematics").let { pending -> pending.allKeys.mapNotNull { key ->
                     val member = runCatching { UUID.fromString(key) }.getOrNull()?.takeIf { it in members } ?: return@mapNotNull null
-                    member to pending.getList(key, Tag.TAG_STRING.toInt()).mapNotNull { ResourceLocation.tryParse(it.asString) }.toSet()
+                    member to pending.getList(key, Tag.TAG_STRING.toInt()).mapNotNull { Identifier.tryParse(it.asString) }.toSet()
                 }.toMap() })
         }
     }
@@ -117,14 +117,14 @@ class RaceData : SavedData() {
     fun hasSeenWelcome(player: UUID) = player in welcomed
     fun markWelcomeSeen(player: UUID) { if (welcomed.add(player)) setDirty() }
 
-    fun shareSchematic(sender: UUID, page: ResourceLocation) {
+    fun shareSchematic(sender: UUID, page: Identifier) {
         val team = teamOf(sender) ?: return
         teams[team.id] = team.copy(pendingSchematics = team.pendingSchematics + team.members.keys.filter { it != sender }
             .associateWith { team.pendingSchematics[it].orEmpty() + page })
         setDirty()
     }
 
-    fun takeSchematics(player: UUID): Set<ResourceLocation> {
+    fun takeSchematics(player: UUID): Set<Identifier> {
         val team = teamOf(player) ?: return emptySet()
         val pages = team.pendingSchematics[player] ?: return emptySet()
         teams[team.id] = team.copy(pendingSchematics = team.pendingSchematics - player)
@@ -222,7 +222,7 @@ class RaceData : SavedData() {
         }
     }
 
-    fun arrive(player: UUID, body: ResourceLocation): Boolean {
+    fun arrive(player: UUID, body: Identifier): Boolean {
         val team = teamOf(player) ?: return false
         if (body in team.reached) return false
         teams[team.id] = team.copy(reached = team.reached + (body to team.ticks))

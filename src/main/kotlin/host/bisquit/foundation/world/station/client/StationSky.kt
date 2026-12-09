@@ -30,7 +30,7 @@ import net.minecraft.client.Camera
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.renderer.FogRenderer
 import net.minecraft.client.renderer.GameRenderer
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.level.material.FogType
@@ -70,7 +70,7 @@ private val black = SkyColor(0f, 0f, 0f)
 /** 1.12's `SkyProviderOrbit` over the Overworld: a fixed star field, the orbital sun, the moon and Earth below. */
 internal object OrbitSky : StationSky {
     private val sun = Foundation.id("textures/gui/planets/orbitalsun.png")
-    private val moon = ResourceLocation.withDefaultNamespace("textures/environment/moon_phases.png")
+    private val moon = Identifier.withDefaultNamespace("textures/environment/moon_phases.png")
     private val earth = SkyData.bodyTexture("overworld")
     private val stars by lazy(::starField)
 
@@ -117,7 +117,7 @@ internal object OrbitSky : StationSky {
     }
 
     /** A textured square of half-width [size] at [height]; the u and v values belong to its -x, +x, -z and +z edges. */
-    private fun quad(matrix: Matrix4f, texture: ResourceLocation, size: Float, height: Float, uWest: Float, uEast: Float, vNorth: Float, vSouth: Float) {
+    private fun quad(matrix: Matrix4f, texture: Identifier, size: Float, height: Float, uWest: Float, uEast: Float, vNorth: Float, vSouth: Float) {
         RenderSystem.setShader(GameRenderer::getPositionTexShader)
         RenderSystem.setShaderTexture(0, texture)
         val buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX)

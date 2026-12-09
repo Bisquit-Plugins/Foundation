@@ -69,7 +69,7 @@ class SmallAsteroid(type: EntityType<out SmallAsteroid>, level: Level) : Entity(
 internal object AsteroidSpawning {
     fun onTick(event: LevelTickEvent.Post) {
         val level = event.level as? ServerLevel ?: return
-        if (level.dimension().location() != Foundation.id("asteroids") || AdminConfig.disableSmallAsteroids.get()) return
+        if (level.dimension().identifier() != Foundation.id("asteroids") || AdminConfig.disableSmallAsteroids.get()) return
         val random = level.random
         for (player in level.players()) {
             if (random.nextInt(50) != 0 || player.y >= 260) continue

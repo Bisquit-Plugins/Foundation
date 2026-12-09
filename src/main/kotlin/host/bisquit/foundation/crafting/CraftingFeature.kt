@@ -46,7 +46,7 @@ object CraftingFeature : Feature {
         NeoForge.EVENT_BUS.addListener(UnlockedSchematics::onLogin)
         NeoForge.EVENT_BUS.addListener(UnlockedSchematics::onRespawn)
         NeoForge.EVENT_BUS.addListener(UnlockedSchematics::onDimensionChange)
-        if (FMLEnvironment.dist.isClient) CraftingClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) CraftingClient.register(modBus)
     }
 
     override val gameTests = listOf(CraftingGameTests::class.java)

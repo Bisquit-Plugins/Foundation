@@ -284,8 +284,8 @@ class EntryPod(type: EntityType<EntryPod>, level: Level) : ArrivalVehicle(type, 
     /** Kuiper Belt pods place bright air above their landing spot. */
     override fun landed(speed: Double) {
         val light = blockPosition().above(2)
-        if (level().dimension().location() == KUIPER_BELT && level().getBlockState(light).isAir)
-            level().setBlockAndUpdate(light, BuiltInRegistries.BLOCK.get(BRIGHT_AIR).defaultBlockState())
+        if (level().dimension().identifier() == KUIPER_BELT && level().getBlockState(light).isAir)
+            level().setBlockAndUpdate(light, BuiltInRegistries.BLOCK.getValue(BRIGHT_AIR).defaultBlockState())
     }
 
     override fun addAdditionalSaveData(tag: CompoundTag) {

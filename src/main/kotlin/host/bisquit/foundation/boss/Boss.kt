@@ -144,7 +144,7 @@ abstract class Boss(
         if (deathTime == 200 && !defeated) {
             ExperienceOrb.award(server, position(), 20)
             val treasure = guaranteedLoot(server)
-            spawnAtLocation(ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(keyId))), 0.5f)
+            spawnAtLocation(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(keyId))), 0.5f)
             val linked = spawner
             defeated = true
             if (linked != null) linked.bossDefeated(this, treasure)

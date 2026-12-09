@@ -38,7 +38,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.network.Connection
 import net.minecraft.network.PacketSendListener
@@ -61,15 +61,11 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object TravelGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun landerRejectsForgedKeyMasksAndInactiveRiders(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
@@ -90,7 +86,7 @@ object TravelGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun arrivalVehicleIgnoresCactusDamage(helper: GameTestHelper) {
         val lander = requireNotNull(Travel.lander.get().create(helper.level))
@@ -102,7 +98,7 @@ object TravelGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun landedChestClampsReturnedFuelToItsTank(helper: GameTestHelper) {
         val falling = CargoHold().apply { load(cargo().copy(fuel = CargoHold.CAPACITY + 1000)) }
@@ -113,7 +109,7 @@ object TravelGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun emptyCargoGetsTheSmallestHold(helper: GameTestHelper) {
         val hold = CargoHold().apply { load(RocketCargo(emptyList(), 0)) }
@@ -125,7 +121,7 @@ object TravelGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun emptyJourneyDoesNotDropParachest(helper: GameTestHelper) {
         val player = traveller(helper)
@@ -143,7 +139,7 @@ object TravelGameTests {
 
     private const val ROCKET = "tier_1_rocket"
 
-    private fun item(id: String) = BuiltInRegistries.ITEM.get(Foundation.id(id))
+    private fun item(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
 
     /** An 18-slot hold, as an arrival vehicle hands it back: five diamonds in slot 3, a launch pad, a rocket, 300 mB of fuel. */
     private fun cargo() = RocketCargo(
@@ -204,19 +200,19 @@ object TravelGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun arrivesInLander(helper: GameTestHelper) = arrivesIn(helper, Vehicle.LANDER)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun arrivesInBalloons(helper: GameTestHelper) = arrivesIn(helper, Vehicle.BALLOONS)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun arrivesInEntryPod(helper: GameTestHelper) = arrivesIn(helper, Vehicle.ENTRY_POD)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun arrivesInVenusEntryPod(helper: GameTestHelper) = arrivesIn(helper, Vehicle.VENUS_ENTRY_POD)
 
@@ -224,7 +220,7 @@ object TravelGameTests {
      * The parachest appears once its Nether chunk has generated, which is slow on a busy test server, and may already
      * have landed as a block when the test looks.
      */
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 1200)
+    @GameTest(timeoutTicks = 1200)
     @JvmStatic
     fun arrivesUnderParachuteWithParachest(helper: GameTestHelper) {
         val player = traveller(helper)
@@ -262,7 +258,7 @@ object TravelGameTests {
         return rocket
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun choiceIsHonouredOnce(helper: GameTestHelper) {
         val player = traveller(helper)
@@ -294,7 +290,7 @@ object TravelGameTests {
             .thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun refusedStationKeepsPlayerInRocket(helper: GameTestHelper) {
         val player = traveller(helper)
@@ -331,7 +327,7 @@ object TravelGameTests {
         return vehicle
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun landerBrakesToOneMeterASecondAndSurvivesFive(helper: GameTestHelper) {
         floor(helper)
@@ -354,7 +350,7 @@ object TravelGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun balloonsLandAndOpen(helper: GameTestHelper) {
         floor(helper)
@@ -367,7 +363,7 @@ object TravelGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun landerTakesTheRocketsTier(helper: GameTestHelper) {
         val at = helper.absoluteVec(Vec3(8.5, 2.0, 8.5))
@@ -380,19 +376,19 @@ object TravelGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun entryPodLandsWithoutLightingItsSpot(helper: GameTestHelper) {
         floor(helper)
         val pod = falling(helper, Travel.entryPod.get(), Vec3(8.5, 12.0, 8.5), 0.5)
         helper.succeedWhen {
             helper.assertTrue(pod.onGround() && pod.y == helper.absoluteVec(Vec3(0.0, 2.0, 0.0)).y, "The pod lands on the floor")
-            helper.assertBlockNotPresent(BuiltInRegistries.BLOCK.get(Foundation.id("bright_air")), BlockPos(8, 4, 8))
+            helper.assertBlockNotPresent(BuiltInRegistries.BLOCK.getValue(Foundation.id("bright_air")), BlockPos(8, 4, 8))
             pod.discard()
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun venusEntryPodLands(helper: GameTestHelper) {
         floor(helper)
@@ -404,7 +400,7 @@ object TravelGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun parachestLandsAsChest(helper: GameTestHelper) {
         floor(helper)
@@ -422,7 +418,7 @@ object TravelGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun landerKeepsItsRiderInTheAir(helper: GameTestHelper) = withTraveller(helper) { player ->
         val lander: Lander = falling(helper, Travel.lander.get(), Vec3(8.5, 10.0, 8.5), 0.1)

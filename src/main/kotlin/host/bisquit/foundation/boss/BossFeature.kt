@@ -70,6 +70,6 @@ object BossFeature : Feature {
             val skeleton = event.entityBeingMounted as? SkeletonBoss
             if (event.isDismounting && skeleton != null && skeleton.throwTimer > 0 && skeleton.isAlive) event.isCanceled = true
         }
-        if (FMLEnvironment.dist.isClient) BossClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) BossClient.register(modBus)
     }
 }

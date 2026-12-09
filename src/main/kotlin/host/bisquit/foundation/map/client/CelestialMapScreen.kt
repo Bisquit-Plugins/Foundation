@@ -428,7 +428,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
                 val corner = (-width / 2).toFloat() + nudge
                 canvas.image(icon, corner, corner, width.toFloat(), width.toFloat())
             }
-            RINGS[body.key.location().path]?.draw(width)
+            RINGS[body.key.identifier().path]?.draw(width)
             pose.popPose()
             val half = 2f * scale * (if (body.role == MapRole.STAR) 2f else 1f) * (if (body == selected) 1.5f else 1f)
             hits += Hit(body, p.x, p.y, half)
@@ -466,7 +466,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     }
 
     private fun spin(body: MapBody): Float? = when {
-        body.key.location().path == "haumea" -> (Util.getMillis() / 1000 % 360).toFloat()
+        body.key.identifier().path == "haumea" -> (Util.getMillis() / 1000 % 360).toFloat()
         body.body.ringColor == 0xFF0000 -> (Util.getMillis() / 10 % 360).toFloat()
         else -> null
     }

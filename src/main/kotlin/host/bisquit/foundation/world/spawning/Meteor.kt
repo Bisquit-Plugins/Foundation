@@ -83,7 +83,7 @@ class Meteor(type: EntityType<out Meteor>, level: Level) : Entity(type, level) {
                 level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, (hit as? EntityHitResult)?.entity?.blockPosition() ?: blockPosition())
             }
             if (leavesBlock && level().getBlockState(at).isAir) {
-                level().setBlockAndUpdate(at, BuiltInRegistries.BLOCK.get(Foundation.id("fallen_meteor")).defaultBlockState())
+                level().setBlockAndUpdate(at, BuiltInRegistries.BLOCK.getValue(Foundation.id("fallen_meteor")).defaultBlockState())
             }
             if (hit is EntityHitResult) hit.entity.hurt(damageSources().thrown(this, null), if (AdminConfig.hardMode.get()) 12f else 6f)
         }

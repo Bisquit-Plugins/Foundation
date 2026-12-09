@@ -152,7 +152,7 @@ internal data class ScanResult(val lines: List<Component>, val icons: List<ItemS
         )
         fun register(event: RegisterPayloadHandlersEvent) {
             event.registrar("1").playToClient(TYPE, CODEC) { payload, _ ->
-                if (FMLEnvironment.dist.isClient) SuitClient.scan(payload)
+                if (FMLEnvironment.getDist().isClient) SuitClient.scan(payload)
             }
         }
     }

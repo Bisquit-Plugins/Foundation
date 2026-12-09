@@ -93,7 +93,7 @@ class AlienVillager(type: EntityType<out AlienVillager>, level: Level) : Abstrac
 
     override fun updateTrades() {
         val trades = offers ?: return
-        fun item(id: String) = BuiltInRegistries.ITEM.get(Foundation.id(id))
+        fun item(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
         fun price(min: Int, max: Int) = min + random.nextInt(max - min + 1)
         fun sell(id: String, min: Int, max: Int, damage: Int = 0) {
             val result = ItemStack(item(id)).apply {

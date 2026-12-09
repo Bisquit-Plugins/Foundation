@@ -223,4 +223,4 @@ class OxygenProcessor(pos: BlockPos, state: BlockState, val decompress: Boolean)
     })
 }
 
-internal fun oxygenBlock(id: String) = BuiltInRegistries.BLOCK.get(Foundation.id(id))
+internal fun oxygenBlock(id: String) = BuiltInRegistries.BLOCK.getValue(Foundation.id(id))

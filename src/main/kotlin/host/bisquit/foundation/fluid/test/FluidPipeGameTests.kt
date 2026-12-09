@@ -12,7 +12,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.item.ItemStack
@@ -26,14 +26,10 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object FluidPipeGameTests {
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun pipeCachesFollowFillsAndReplacedEndpoints(helper: GameTestHelper) {
         place(helper, 1, "fluid_pipe")
@@ -62,7 +58,7 @@ object FluidPipeGameTests {
     }
 
     private fun place(helper: GameTestHelper, x: Int, id: String, y: Int = 0) {
-        helper.setBlock(BlockPos(x, y, 0), BuiltInRegistries.BLOCK.get(Foundation.id(id)))
+        helper.setBlock(BlockPos(x, y, 0), BuiltInRegistries.BLOCK.getValue(Foundation.id(id)))
     }
 
     private fun pipe(helper: GameTestHelper, x: Int) = requireNotNull(helper.level.getBlockEntity(helper.absolutePos(BlockPos(x, 0,
@@ -71,7 +67,7 @@ object FluidPipeGameTests {
         0))) as? FluidTankBlockEntity)
     private fun fuel(amount: Int) = FluidStack(SpaceFluids.FUEL.source.get(), amount)
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun tanksTransferThroughThreePipesAndConserveFluid(helper: GameTestHelper) {
         place(helper, 0, "fluid_tank")
@@ -88,7 +84,7 @@ object FluidPipeGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun mergingAndSplittingFullNetworksConservesFluid(helper: GameTestHelper) {
         listOf(0, 1, 3, 4).forEach { place(helper, it, "fluid_pipe") }
@@ -106,10 +102,10 @@ object FluidPipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun differentColorsDisconnectAndUncoloredBridgesBoth(helper: GameTestHelper) {
-        val block = BuiltInRegistries.BLOCK.get(Foundation.id("fluid_pipe"))
+        val block = BuiltInRegistries.BLOCK.getValue(Foundation.id("fluid_pipe"))
         helper.setBlock(BlockPos.ZERO, block.defaultBlockState().setValue(FluidPipeBlock.COLOR, PipeColor.RED))
         helper.setBlock(BlockPos(1, 0, 0), block.defaultBlockState().setValue(FluidPipeBlock.COLOR, PipeColor.BLUE))
         helper.assertTrue(!pipe(helper, 0).connects(Direction.EAST), "Red must not connect directly to blue")
@@ -130,7 +126,7 @@ object FluidPipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun pullPipeDrawsOneHundredFromPassiveTank(helper: GameTestHelper) {
         place(helper, 0, "fluid_tank")
@@ -147,7 +143,7 @@ object FluidPipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun stackedTanksSettleAllFluidsDownAndDrainTheBottom(helper: GameTestHelper) {
         place(helper, 0, "fluid_tank")
@@ -165,7 +161,7 @@ object FluidPipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun fuelNetworkRefusesOilAndRebuildsSavedShares(helper: GameTestHelper) {
         (0..2).forEach { place(helper, it, "fluid_pipe") }
@@ -186,14 +182,14 @@ object FluidPipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun wrenchAndLastPipeDropKeepTheBuffer(helper: GameTestHelper) {
         place(helper, 0, "fluid_pipe")
         pipe(helper, 0).handler.fill(fuel(137), FluidAction.EXECUTE)
         val pos = helper.absolutePos(BlockPos.ZERO)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        val wrench = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("standard_wrench")))
+        val wrench = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("standard_wrench")))
         player.setItemInHand(InteractionHand.MAIN_HAND, wrench)
         val state = helper.level.getBlockState(pos)
         repeat(10) { pipe(helper, 0).tick() }
@@ -210,7 +206,7 @@ object FluidPipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun mergingUnlikeFluidsKeepsTheLargerBuffer(helper: GameTestHelper) {
         place(helper, 0, "fluid_pipe")
@@ -225,7 +221,7 @@ object FluidPipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun networkSplitsCannotRepeatPullInTheSameTick(helper: GameTestHelper) {
         place(helper, 0, "fluid_tank")
@@ -241,7 +237,7 @@ object FluidPipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun outputIsEvenAndMovingFluidRemainsVisible(helper: GameTestHelper) {
         place(helper, 0, "fluid_tank")
@@ -259,7 +255,7 @@ object FluidPipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun unrelatedNeighborsAndTankFillsKeepTheNetwork(helper: GameTestHelper) {
         place(helper, 0, "fluid_pipe")
@@ -276,7 +272,7 @@ object FluidPipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun tankColumnsFollowPlacedAndRemovedTanks(helper: GameTestHelper) {
         place(helper, 0, "fluid_tank")
@@ -290,7 +286,7 @@ object FluidPipeGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun tankBucketsAndCanistersTransferByHand(helper: GameTestHelper) {
         place(helper, 0, "fluid_tank")
@@ -303,14 +299,14 @@ object FluidPipeGameTests {
             helper.assertTrue(state.useItemOn(stack, helper.level, player, InteractionHand.MAIN_HAND, hit).consumesAction(),
                 "Fluid container interaction must succeed")
         }
-        use(ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("fuel_bucket"))))
+        use(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("fuel_bucket"))))
         helper.assertTrue(tank(helper, 0).contents.amount == 1000 && player.mainHandItem.item == Items.BUCKET, "Filled bucket must empty into tank")
         use(CanisterItem.emptyCanister())
         helper.assertTrue(tank(helper, 0).contents.isEmpty && CanisterItem.fillFraction(player.mainHandItem) == 1f, "Canister must fill from tank")
         use(player.mainHandItem)
         helper.assertTrue(tank(helper, 0).contents.amount == 1000, "Filled canister must empty into tank")
         use(ItemStack(Items.BUCKET))
-        helper.assertTrue(tank(helper, 0).contents.isEmpty && player.mainHandItem.item == BuiltInRegistries.ITEM.get(Foundation.id("fuel_bucket")),
+        helper.assertTrue(tank(helper, 0).contents.isEmpty && player.mainHandItem.item == BuiltInRegistries.ITEM.getValue(Foundation.id("fuel_bucket")),
             "Empty bucket must fill from tank")
         helper.succeed()
     }

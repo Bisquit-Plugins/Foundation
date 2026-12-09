@@ -18,7 +18,7 @@ import host.bisquit.foundation.rocket.RocketLeftAtmosphereEvent
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.Connection
@@ -45,20 +45,16 @@ import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object LogisticsTests {
     private val SOURCE = BlockPos(3, 2, 3)
     private val TARGET = BlockPos(11, 2, 11)
 
-    private fun item(id: String) = BuiltInRegistries.ITEM.get(Foundation.id(id))
-    private fun block(id: String) = BuiltInRegistries.BLOCK.get(Foundation.id(id))
+    private fun item(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
+    private fun block(id: String) = BuiltInRegistries.BLOCK.getValue(Foundation.id(id))
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun cargoLocksSurviveReloadAndDiscardContentsOnBreak(helper: GameTestHelper) {
         helper.setBlock(SOURCE, block("cargo_loader"))
@@ -84,7 +80,7 @@ object LogisticsTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun cargoAutomationAvoidsPowerSide(helper: GameTestHelper) {
         for ((index, id) in listOf("cargo_loader", "cargo_unloader").withIndex()) {
@@ -138,7 +134,7 @@ object LogisticsTests {
         return rocket to first
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun cargoVariantsPlaceUncrewedRockets(helper: GameTestHelper) {
         val center = pad(helper, SOURCE)
@@ -153,7 +149,7 @@ object LogisticsTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun loaderFillsRocketAndReportsFull(helper: GameTestHelper) {
         val center = pad(helper, SOURCE)
@@ -171,7 +167,7 @@ object LogisticsTests {
         }
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun unloaderEmptiesRocket(helper: GameTestHelper) {
         val center = pad(helper, SOURCE)
@@ -187,7 +183,7 @@ object LogisticsTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun frequenciesAreUniqueAndSaved(helper: GameTestHelper) {
         val first = controller(helper, BlockPos(2, 2, 2))
@@ -209,7 +205,7 @@ object LogisticsTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun controllerPushesDestination(helper: GameTestHelper) {
         val (rocket, controller) = route(helper)
@@ -224,7 +220,7 @@ object LogisticsTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200, skyAccess = true)
+    @GameTest(timeoutTicks = 200, skyAccess = true)
     @JvmStatic
     fun instantLaunchRequiresMinimumFuel(helper: GameTestHelper) {
         val (rocket, controller) = route(helper)
@@ -240,7 +236,7 @@ object LogisticsTests {
         }
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200, skyAccess = true)
+    @GameTest(timeoutTicks = 200, skyAccess = true)
     @JvmStatic
     fun cargoFullLaunchWaitsForCargo(helper: GameTestHelper) {
         val (rocket, controller) = route(helper, AutoLaunch.CARGO_IS_FULL)
@@ -254,7 +250,7 @@ object LogisticsTests {
         }
     }
 
-    @GameTest(template = "empty", timeoutTicks = 1600, skyAccess = true)
+    @GameTest(timeoutTicks = 1600, skyAccess = true)
     @JvmStatic
     fun automatedFlightLandsWithFuelAndCargo(helper: GameTestHelper) {
         val (rocket, _) = route(helper)
@@ -273,7 +269,7 @@ object LogisticsTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun missingDestinationDestroysRocket(helper: GameTestHelper) {
         val (rocket, _) = route(helper)
@@ -285,7 +281,7 @@ object LogisticsTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty", skyAccess = true)
+    @GameTest(skyAccess = true)
     @JvmStatic
     fun missingCrewedDestinationFallsWithoutFuel(helper: GameTestHelper) {
         val (rocket, _) = route(helper, rocketItem = "tier_1_rocket")
@@ -299,7 +295,7 @@ object LogisticsTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty", skyAccess = true)
+    @GameTest(skyAccess = true)
     @JvmStatic
     fun crewedControllerFlightRejectsNonCelestialDimensions(helper: GameTestHelper) {
         val (rocket, controller) = route(helper, rocketItem = "tier_1_rocket")

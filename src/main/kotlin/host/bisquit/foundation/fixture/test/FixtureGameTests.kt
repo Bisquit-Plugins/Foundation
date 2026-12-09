@@ -16,7 +16,7 @@ import host.bisquit.foundation.mob.EvolvedCreeper
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.EntityType
@@ -33,13 +33,9 @@ import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object FixtureGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun unframedGlassCornersKeepTheirNarrowCollision(helper: GameTestHelper) {
         val pos = BlockPos(5, 4, 5)
@@ -51,7 +47,7 @@ object FixtureGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun glassSharesFramesAndLeavesALonePaneFramed(helper: GameTestHelper) {
         val a = BlockPos(3, 2, 3)
@@ -71,7 +67,7 @@ object FixtureGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 160)
+    @GameTest(timeoutTicks = 160)
     @JvmStatic
     fun enclosedAndWalkwayWiresCarryGeneratorPower(helper: GameTestHelper) {
         val sinks = listOf("sealable_aluminum_wire", "sealable_heavy_aluminum_wire", "heavy_aluminum_wire_walkway").mapIndexed { index, id ->
@@ -91,7 +87,7 @@ object FixtureGameTests {
         helper.succeedWhen { helper.assertTrue(sinks.all { it.energy.stored > 0 }, "Each fixture wire must power its consumer") }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun walkwayPipeJoinsThePipeNetworkBetweenTanks(helper: GameTestHelper) {
         val start = BlockPos(3, 3, 3)
@@ -108,7 +104,7 @@ object FixtureGameTests {
             "Water must pass from the source tank through the walkway to the destination") }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun meteorFallsRetainsItsHeatAndBurnsOnContact(helper: GameTestHelper) {
         val bottom = BlockPos(4, 2, 4)
@@ -127,7 +123,7 @@ object FixtureGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun panelsCopyBlocksSaveTheirLookAndSwitchOffUnderRedstone(helper: GameTestHelper) {
         val pos = BlockPos(4, 3, 4)
@@ -152,7 +148,7 @@ object FixtureGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun advancedCompressorRejectsAMismatchedOutputAndRespectsItemSides(helper: GameTestHelper) {
         val pos = BlockPos(4, 3, 4)
@@ -174,13 +170,13 @@ object FixtureGameTests {
         helper.assertFalse(up.isItemValid(1, ItemStack(Items.COPPER_INGOT)), "Repeated shapeless ingredients must spread into empty slots first")
         helper.assertTrue(up.isItemValid(2, ItemStack(Items.COPPER_INGOT)), "The second copper ingredient must fit an empty cell")
         machine.inventory[3] = ItemStack.EMPTY
-        val bronze = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("compressed_bronze")))
+        val bronze = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("compressed_bronze")))
         helper.assertFalse(up.isItemValid(1, bronze), "Shaped ingredients must not enter the wrong cell")
         helper.assertTrue(up.isItemValid(3, bronze), "The bronze column of heavy plating must accept compressed bronze")
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun advancedCompressorCompletesBeforeTheElectricTier(helper: GameTestHelper) {
         val a = BlockPos(4, 3, 4)
@@ -203,7 +199,7 @@ object FixtureGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun torchExtinguishesAndRelightsWithBreathability(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -217,7 +213,7 @@ object FixtureGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun europaGeyserLiftsAMob(helper: GameTestHelper) {
         val pos = BlockPos(4, 3, 4)
@@ -236,7 +232,7 @@ object FixtureGameTests {
         }.thenWaitUntil { helper.assertTrue(cow.y > height, "The eruption must lift the cow off the geyser") }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun eggIgnoresHitsAndHatchesOnlyInAnExplosion(helper: GameTestHelper) {
         val pos = BlockPos(5, 2, 5)
@@ -251,7 +247,7 @@ object FixtureGameTests {
         helper.assertTrue(helper.getBlockState(pos) == state, "Hits and use must leave the egg in place")
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(Items.IRON_PICKAXE))
         helper.assertTrue(!egg.canHarvestBlock(state, helper.level, absolute, player), "A normal pickaxe cannot harvest the egg")
-        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("sticky_desh_pickaxe"))))
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("sticky_desh_pickaxe"))))
         helper.assertTrue(egg.canHarvestBlock(state, helper.level, absolute, player) && state.getDestroyProgress(player, helper.level, absolute) == 0.2f,
             "The sticky desh pickaxe must harvest at the old speed")
         val explosion = Explosion(helper.level, null, absolute.x + 0.5, absolute.y.toDouble(), absolute.z + 0.5, 1f, false, Explosion.BlockInteraction.DESTROY)
@@ -261,7 +257,7 @@ object FixtureGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun gratingRetainsWaterAndLavaAndSupportsDroppedItems(helper: GameTestHelper) {
         val grating = block("grating") as GratingBlock
@@ -284,7 +280,7 @@ object FixtureGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 300)
+    @GameTest(timeoutTicks = 300)
     @JvmStatic
     fun settledGratingStopsTickingUntilANeighborChanges(helper: GameTestHelper) {
         val pos = BlockPos(7, 3, 7)
@@ -301,7 +297,7 @@ object FixtureGameTests {
             }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 300)
+    @GameTest(timeoutTicks = 300)
     @JvmStatic
     fun oilFlowsIntoAndThroughGrating(helper: GameTestHelper) {
         val pos = BlockPos(7, 5, 7)
@@ -320,7 +316,7 @@ object FixtureGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun gratingSupportsWorldLiquidsAndHonorsTheConfig(helper: GameTestHelper) {
         val pos = BlockPos(7, 5, 7)
@@ -354,9 +350,9 @@ object FixtureGameTests {
         helper.succeed()
     }
 
-    private fun block(id: String) = BuiltInRegistries.BLOCK.get(Foundation.id(id))
+    private fun block(id: String) = BuiltInRegistries.BLOCK.getValue(Foundation.id(id))
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun denseIceMeltsIntoWaterInTheOverworld(helper: GameTestHelper) {
         val pos = BlockPos(5, 3, 5)
@@ -371,7 +367,7 @@ object FixtureGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun denseIceKeepsInTheLightOfAsteroidBrightAir(helper: GameTestHelper) {
         val pos = BlockPos(5, 3, 5)
@@ -387,7 +383,7 @@ object FixtureGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun dishPartsBreakWithTheirBaseAndWebStringsNeedSupport(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)

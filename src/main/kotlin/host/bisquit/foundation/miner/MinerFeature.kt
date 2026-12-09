@@ -34,7 +34,7 @@ object MinerFeature : Feature {
         MinerRules.registerTags()
         NeoForge.EVENT_BUS.addListener(MinerOwners::login)
         NeoForge.EVENT_BUS.addListener(MinerOwners::logout)
-        if (FMLEnvironment.dist.isClient) MinerClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) MinerClient.register(modBus)
     }
 
     override val gameTests = listOf(MinerGameTests::class.java)

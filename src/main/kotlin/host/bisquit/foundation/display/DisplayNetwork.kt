@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.ChunkPos
@@ -16,7 +16,7 @@ import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 
 /** RGB of one changed [region] of the map image; a full image is 371,712 bytes, below the 1,048,576-byte payload limit. */
-internal data class DisplayMapPayload(val dimension: ResourceLocation, val pos: BlockPos, val width: Int, val height: Int,
+internal data class DisplayMapPayload(val dimension: Identifier, val pos: BlockPos, val width: Int, val height: Int,
     val region: MapRegion, val rgb: ByteArray) : CustomPacketPayload {
     override fun type() = TYPE
     val valid get() = region.x >= 0 && region.y >= 0 && region.width > 0 && region.height > 0 &&
@@ -55,7 +55,7 @@ internal object DisplayNetwork {
     fun register(event: RegisterPayloadHandlersEvent) {
         val registrar = event.registrar("1")
         registrar.playToClient(DisplayMapPayload.TYPE, DisplayMapPayload.CODEC) { payload, _ ->
-            if (FMLEnvironment.dist.isClient) DisplayClient.receive(payload)
+            if (FMLEnvironment.getDist().isClient) DisplayClient.receive(payload)
         }
         registrar.playToServer(RequestDisplayMap.TYPE, RequestDisplayMap.CODEC) { payload, context ->
             val player = context.player() as? ServerPlayer ?: return@playToServer
@@ -76,7 +76,7 @@ internal object DisplayNetwork {
     fun sendMap(screen: DisplayBlockEntity, player: ServerPlayer? = null, region: MapRegion = DisplayMap.FULL) {
         val level = screen.level as? ServerLevel ?: return
         val pixels = screen.mapPixels ?: return
-        val payload = DisplayMapPayload(level.dimension().location(), screen.blockPos, screen.width, screen.height, region,
+        val payload = DisplayMapPayload(level.dimension().identifier(), screen.blockPos, screen.width, screen.height, region,
             DisplayMap.encode(pixels, region))
         if (player == null) PacketDistributor.sendToPlayersTrackingChunk(level, ChunkPos(screen.blockPos), payload)
         else PacketDistributor.sendToPlayer(player, payload)

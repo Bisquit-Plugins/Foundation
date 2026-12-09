@@ -17,20 +17,16 @@ import host.bisquit.foundation.world.physics.gravityScale
 import host.bisquit.foundation.world.physics.livingGravityMultiplier
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.level.block.Blocks
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import kotlin.math.abs
 import kotlin.math.ceil
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object GravityGameTests {
     private val moon = Environment(
         gravity = 0.225f,
@@ -48,7 +44,7 @@ object GravityGameTests {
         atmosphere = Atmosphere(emptyList(), false, 0f, false, false, 0f, 0.05f),
     )
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun moonGravityAndFallDistance(helper: GameTestHelper) {
         close(helper, 0.08 * gravityMultiplier(moon, GravityKind.LIVING), 0.018, "Living acceleration")
@@ -60,7 +56,7 @@ object GravityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun zeroGravityRetainsNaturalAcceleration(helper: GameTestHelper) {
         val orbit = moon.copy(gravity = 0.0625f, zeroGravity = true)
@@ -73,7 +69,7 @@ object GravityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun vanillaGravityAndItemMinimum(helper: GameTestHelper) {
         val overworld = moon.copy(gravity = 1f, arrowGravity = 1f, fallDamage = 1f)
@@ -90,7 +86,7 @@ object GravityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun livingExemptions(helper: GameTestHelper) {
         close(helper, livingGravityMultiplier(null, antiGravity = true), 0.0, "Anti-gravity outside celestial dimensions")
@@ -104,7 +100,7 @@ object GravityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun gravityCommandSwitchesEarthGravity(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
@@ -120,7 +116,7 @@ object GravityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun livingModifierUpdatesAndRemoves(helper: GameTestHelper) {
         val zombie = helper.spawn(EntityType.ZOMBIE, 0, 1, 0)
@@ -145,7 +141,7 @@ object GravityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun gravityModuleOverridesZeroGravityWithoutResync(helper: GameTestHelper) {
         val zombie = helper.spawn(EntityType.ZOMBIE, 0, 1, 0)
@@ -164,12 +160,12 @@ object GravityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun chickenOxygenReachesThroughPermeableBlocks(helper: GameTestHelper) {
         val chicken = helper.spawn(EntityType.CHICKEN, 8, 2, 8)
         helper.setBlock(BlockPos(8, 2, 8), Blocks.COBWEB)
-        helper.setBlock(BlockPos(9, 2, 8), BuiltInRegistries.BLOCK.get(Foundation.id("breathable_air")))
+        helper.setBlock(BlockPos(9, 2, 8), BuiltInRegistries.BLOCK.getValue(Foundation.id("breathable_air")))
         helper.assertTrue(chickenHasAir(chicken), "Oxygen must reach a chicken through its permeable block")
         applyGravity(chicken, moon.copy(zeroGravity = true), chickenHasAir(chicken))
         close(helper, chicken.getAttributeValue(Attributes.GRAVITY), 0.018, "Supplied oxygen preserves weak gravity even in zero-g")
@@ -178,7 +174,7 @@ object GravityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun itemGravityMixinIsApplied(helper: GameTestHelper) {
         helper.assertTrue(Entity::class.java.declaredMethods.any { it.name.endsWith("foundation\$gravity") },

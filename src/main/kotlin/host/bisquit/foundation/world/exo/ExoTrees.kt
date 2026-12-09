@@ -26,7 +26,7 @@ private val exoStates = ConcurrentHashMap<String, BlockState>()
 
 /** A block of this mod by id, remembered once registered; features look the same few up for every block they place. */
 internal fun exoState(name: String): BlockState = exoStates[name]
-    ?: BuiltInRegistries.BLOCK.get(Foundation.id(name)).defaultBlockState().also { if (!it.isAir) exoStates[name] = it }
+    ?: BuiltInRegistries.BLOCK.getValue(Foundation.id(name)).defaultBlockState().also { if (!it.isAir) exoStates[name] = it }
 
 internal val barnardaSoil = setOf("barnarda_c_grass", "barnarda_c_dirt", "barnarda_c_dirt_1")
 

@@ -10,7 +10,7 @@ import host.bisquit.foundation.player.PlayerFeature
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionHand
@@ -26,15 +26,11 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.nio.file.Files
 import java.nio.file.Path
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object FluidGameTests {
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun finiteGasSpreadsUnderCeilingWithoutCreatingGas(helper: GameTestHelper) {
         val gas = SpaceFluids.NATURAL_GAS.source.get()
@@ -51,7 +47,7 @@ object FluidGameTests {
         }
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun gasOverheadDoesNotPinJumpersToTheFloor(helper: GameTestHelper) {
         val gas = SpaceFluids.NATURAL_GAS.source.get().getSource(false).createLegacyBlock()
@@ -68,7 +64,7 @@ object FluidGameTests {
         helper.succeedWhen { helper.assertTrue(player.y > floor.y + 0.5, "A grounded player with gas above their feet must still jump") }
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun finiteGasRisesInTheOpen(helper: GameTestHelper) {
         val gas = SpaceFluids.NATURAL_GAS.source.get()
@@ -82,7 +78,7 @@ object FluidGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun zeroQuantaGasesStayPut(helper: GameTestHelper) {
         for ((index, entry) in listOf(SpaceFluids.HELIUM_3, SpaceFluids.ETHANE).withIndex()) {
@@ -99,7 +95,7 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun classicGasFlowDecaysWhenUnfed(helper: GameTestHelper) {
         val entry = SpaceFluids.NATURAL_GAS
@@ -119,7 +115,7 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun everyManifestFluidIsRegistered(helper: GameTestHelper) {
         val root = generateSequence(Path.of("").toAbsolutePath()) { it.parent }
@@ -131,7 +127,7 @@ object FluidGameTests {
             val id = entry.get("id").asString
             helper.assertTrue(BuiltInRegistries.FLUID.containsKey(Foundation.id(id)), "Missing source $id")
             helper.assertTrue(BuiltInRegistries.FLUID.containsKey(Foundation.id("flowing_$id")), "Missing flowing $id")
-            val source = BuiltInRegistries.FLUID.get(Foundation.id(id))
+            val source = BuiltInRegistries.FLUID.getValue(Foundation.id(id))
             val catalog = SpaceFluids.all.first { it.id == id }
             helper.assertTrue(catalog.type.get().gaseous == entry.get("gaseous").asBoolean, "Wrong gaseous flag for $id")
             helper.assertTrue((catalog.block != null) == entry.get("block").asBoolean, "Wrong block availability for $id")
@@ -140,12 +136,12 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun fuelBucketPlacesAndPicksUpSource(helper: GameTestHelper) {
         val pos = helper.absolutePos(BlockPos.ZERO)
         helper.level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())
-        val bucket = BuiltInRegistries.ITEM.get(Foundation.id("fuel_bucket"))
+        val bucket = BuiltInRegistries.ITEM.getValue(Foundation.id("fuel_bucket"))
         helper.assertTrue(bucket is BucketItem, "Fuel bucket must be a BucketItem")
         require(bucket is BucketItem)
         helper.assertTrue(bucket.emptyContents(null, helper.level, pos, null, ItemStack(bucket)), "Bucket should place fuel")
@@ -157,7 +153,7 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun canistersFillDrainAndBecomeEmptyOilCanisters(helper: GameTestHelper) {
         SpaceFluids.all.filter { it.canisterId != null }.forEach { entry ->
@@ -166,7 +162,7 @@ object FluidGameTests {
             helper.assertTrue(handler.fill(fluid, FluidAction.SIMULATE) == 1000, "${entry.id}: simulated fill amount")
             helper.assertTrue(handler.getFluidInTank(0).isEmpty, "Simulation must not fill canister")
             helper.assertTrue(handler.fill(fluid, FluidAction.EXECUTE) == 1000, "Canister capacity must be 1000 mB")
-            helper.assertTrue(handler.container.item === BuiltInRegistries.ITEM.get(Foundation.id(requireNotNull(entry.canisterId))),
+            helper.assertTrue(handler.container.item === BuiltInRegistries.ITEM.getValue(Foundation.id(requireNotNull(entry.canisterId))),
                 "Empty canister must change to ${entry.canisterId}")
             helper.assertTrue(handler.fill(fluid, FluidAction.EXECUTE) == 0, "Full canister must reject overflow")
             helper.assertTrue(handler.drain(375, FluidAction.SIMULATE).amount == 375 && handler.getFluidInTank(0).amount == 1000,
@@ -182,7 +178,7 @@ object FluidGameTests {
             helper.assertTrue(resumed.fill(FluidStack(other.source.get(), 100), FluidAction.EXECUTE) == 0, "Canister must reject mixed fluids")
             val drained = resumed.drain(2000, FluidAction.EXECUTE)
             helper.assertTrue(drained.amount == 625 && drained.fluid === entry.source.get(), "Final drain must return remaining fluid")
-            helper.assertTrue(resumed.container.item === BuiltInRegistries.ITEM.get(Foundation.id("oil_canister")),
+            helper.assertTrue(resumed.container.item === BuiltInRegistries.ITEM.getValue(Foundation.id("oil_canister")),
                 "Emptied canister must become an oil_canister")
             val empty = requireNotNull(resumed.container.getCapability(Capabilities.FluidHandler.ITEM))
             helper.assertTrue(empty.getFluidInTank(0).isEmpty && CanisterItem.fillFraction(resumed.container) == 0f, "Empty canister must contain no fluid")
@@ -191,7 +187,7 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun legacyOilAndFuelFillCurrentCanisters(helper: GameTestHelper) {
         listOf(SpaceFluids.OIL_GC to SpaceFluids.OIL, SpaceFluids.FUEL_GC to SpaceFluids.FUEL).forEach { (legacy, current) ->
@@ -202,11 +198,11 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun bucketsExposeFluidHandlers(helper: GameTestHelper) {
         SpaceFluids.all.filter { it.bucketId != null && it !== SpaceFluids.BACTERIAL_SLUDGE }.forEach { entry ->
-            val stack = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(requireNotNull(entry.bucketId))))
+            val stack = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(requireNotNull(entry.bucketId))))
             val handler = requireNotNull(stack.getCapability(Capabilities.FluidHandler.ITEM))
             helper.assertTrue(handler.drain(999, FluidAction.EXECUTE).isEmpty, "Buckets must drain one full bucket at a time")
             val drained = handler.drain(1000, FluidAction.EXECUTE)
@@ -216,7 +212,7 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun acidAndCryogenicFluidDamageEntities(helper: GameTestHelper) {
         val pos = helper.absolutePos(BlockPos.ZERO)
@@ -236,7 +232,7 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun naturalGasPoisonsSurvivalPlayers(helper: GameTestHelper) {
         val gas = requireNotNull(SpaceFluids.NATURAL_GAS.block).get().defaultBlockState()
@@ -250,15 +246,15 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun naturalGasAcceptsCompleteGearWithEmptyTanks(helper: GameTestHelper) {
         val gas = requireNotNull(SpaceFluids.NATURAL_GAS.block).get().defaultBlockState()
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val gear = player.getData(PlayerFeature.gear)
-        gear[GearSlot.MASK] = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("oxygen_mask")))
-        gear[GearSlot.GEAR] = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("oxygen_gear")))
-        val tank = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("light_oxygen_tank")))
+        gear[GearSlot.MASK] = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("oxygen_mask")))
+        gear[GearSlot.GEAR] = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("oxygen_gear")))
+        val tank = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("light_oxygen_tank")))
         tank.damageValue = tank.maxDamage
         gear[GearSlot.LEFT_TANK] = tank
         gas.entityInside(helper.level, helper.absolutePos(BlockPos.ZERO), player)
@@ -267,7 +263,7 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty", skyAccess = true)
+    @GameTest(skyAccess = true)
     @JvmStatic
     fun liquidNitrogenFreezesWaterAndLava(helper: GameTestHelper) {
         val pos = helper.absolutePos(BlockPos.ZERO)
@@ -275,7 +271,7 @@ object FluidGameTests {
         player.setPos(pos.x + 0.5, pos.y + 2.0, pos.z + 0.5)
         player.xRot = 90f
         player.yRot = 0f
-        var stack = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("liquid_nitrogen_canister")))
+        var stack = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("liquid_nitrogen_canister")))
         listOf(Blocks.WATER to Blocks.ICE, Blocks.LAVA to Blocks.OBSIDIAN).forEach { (fluid, frozen) ->
             helper.level.setBlockAndUpdate(pos, fluid.defaultBlockState())
             player.setItemInHand(InteractionHand.MAIN_HAND, stack)
@@ -287,7 +283,7 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun fuelBlastBreaksBlocksThroughTheFuelAroundIt(helper: GameTestHelper) {
         for (x in 5..9) for (y in 7..9) for (z in 6..8) helper.setBlock(x, y, z, Blocks.OBSIDIAN)
@@ -300,7 +296,7 @@ object FluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty", timeoutTicks = 900)
+    @GameTest(timeoutTicks = 900)
     @JvmStatic
     fun oilFireSpreadsOverThePoolAndBurnsItAway(helper: GameTestHelper) {
         val oil = requireNotNull(SpaceFluids.OIL.block).get()
@@ -320,7 +316,7 @@ object FluidGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = "empty", timeoutTicks = 1200)
+    @GameTest(timeoutTicks = 1200)
     @JvmStatic
     fun burningOilStreamBurnsUpItsCoveredSourceButNotTheOilBelow(helper: GameTestHelper) {
         val oil = requireNotNull(SpaceFluids.OIL.block).get()
@@ -347,7 +343,7 @@ object FluidGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun oilStreamFlowsOnThroughFireAndItsOwnFlames(helper: GameTestHelper) {
         val oil = requireNotNull(SpaceFluids.OIL.block).get()

@@ -44,7 +44,7 @@ object GsGeneralItems : ContentModule("gs_general_items") {
     private val light = armorMaterials.register("space_suit_light", Supplier { armorMaterial(3, 6, 7, 3, 0) })
     private val armorCobalt = armorMaterials.register("cobalt", Supplier {
         armorMaterial(2, 5, 6, 2, 9, listOf(ArmorMaterial.Layer(Foundation.id("cobalt")))) {
-            Ingredient.of(BuiltInRegistries.ITEM.get(Foundation.id("compressed_steel")))
+            Ingredient.of(BuiltInRegistries.ITEM.getValue(Foundation.id("compressed_steel")))
         }
     })
     private val cobaltTier = SimpleTier(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6f, 2f, 14) { Ingredient.EMPTY }

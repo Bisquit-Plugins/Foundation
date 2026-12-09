@@ -8,7 +8,7 @@ import net.neoforged.fml.loading.FMLEnvironment
 
 object SkyFeature : Feature {
     override fun register(modBus: IEventBus) {
-        if (FMLEnvironment.dist.isClient) SkyClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) SkyClient.register(modBus)
     }
 
     override val gameTests = listOf(SkyGameTests::class.java)

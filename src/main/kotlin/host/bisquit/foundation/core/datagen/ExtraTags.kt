@@ -1,7 +1,7 @@
 package host.bisquit.foundation.core.datagen
 
 import host.bisquit.foundation.Foundation
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.item.Item
@@ -14,9 +14,9 @@ import net.minecraft.world.level.block.Block
  * a tag JSON that these could also produce.
  */
 object ExtraTags {
-    internal val items = linkedMapOf<TagKey<Item>, MutableSet<ResourceLocation>>()
-    internal val blocks = linkedMapOf<TagKey<Block>, MutableSet<ResourceLocation>>()
-    internal val entities = linkedMapOf<TagKey<EntityType<*>>, MutableSet<ResourceLocation>>()
+    internal val items = linkedMapOf<TagKey<Item>, MutableSet<Identifier>>()
+    internal val blocks = linkedMapOf<TagKey<Block>, MutableSet<Identifier>>()
+    internal val entities = linkedMapOf<TagKey<EntityType<*>>, MutableSet<Identifier>>()
 
     /** [ids] are paths in this mod's namespace, or full ids containing a colon. */
     fun item(tag: TagKey<Item>, vararg ids: String) {
@@ -32,5 +32,5 @@ object ExtraTags {
         entities.getOrPut(tag, ::linkedSetOf) += ids.map(::resolve)
     }
 
-    private fun resolve(id: String) = if (':' in id) ResourceLocation.parse(id) else Foundation.id(id)
+    private fun resolve(id: String) = if (':' in id) Identifier.parse(id) else Foundation.id(id)
 }

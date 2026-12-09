@@ -14,9 +14,8 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.CraftingInput
@@ -28,13 +27,9 @@ import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.SimpleFluidContent
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object GapsGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun craftedTanksBatteriesAndCanistersStartEmpty(helper: GameTestHelper) {
         val tank = craft(helper, "light_oxygen_tank", 1, 3, listOf("minecraft:lime_wool", "tin_canister", "compressed_copper"))
@@ -53,7 +48,7 @@ object GapsGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun refillRequiresTheListedTankAndCanisterStates(helper: GameTestHelper) {
         val tank = stack("heavy_oxygen_tank").apply { damageValue = 2700 }
@@ -73,7 +68,7 @@ object GapsGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun storageRecipeRejectsChargedBatteries(helper: GameTestHelper) {
         val grid = List(9) { stack(if (it in 3..5) "battery" else "compressed_steel") }
@@ -85,7 +80,7 @@ object GapsGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun glassMetadataOneBecomesTheTinFramedBlock(helper: GameTestHelper) {
         for (glass in listOf("vacuum_glass", "clear_vacuum_glass", "strong_vacuum_glass")) {
@@ -95,7 +90,7 @@ object GapsGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun advancedPadFuelsRoverAndPrefersRocket(helper: GameTestHelper) {
         val center = BlockPos(5, 1, 5)
@@ -120,7 +115,7 @@ object GapsGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun naturalGasPoisonsOnlyPlayersWithoutTankOxygen(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
@@ -136,8 +131,8 @@ object GapsGameTests {
         helper.succeed()
     }
 
-    private fun stack(id: String) = if (id.isEmpty()) ItemStack.EMPTY else ItemStack(BuiltInRegistries.ITEM.get(
-        if (':' in id) ResourceLocation.parse(id) else Foundation.id(id),
+    private fun stack(id: String) = if (id.isEmpty()) ItemStack.EMPTY else ItemStack(BuiltInRegistries.ITEM.getValue(
+        if (':' in id) Identifier.parse(id) else Foundation.id(id),
     ))
 
     private fun craft(helper: GameTestHelper, id: String, width: Int, height: Int, grid: List<String>): ItemStack {

@@ -240,9 +240,9 @@ internal class BrightAir {
     fun load(tag: CompoundTag) { positions.clear(); tag.getLongArray("BrightAir").mapTo(positions, BlockPos::of) }
 
     companion object {
-        private val brightAir: Block by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("bright_air")) }
-        private val breathableAir: Block by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("breathable_air")) }
-        private val brightBreathableAir: Block by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("bright_breathable_air")) }
+        private val brightAir: Block by lazy { BuiltInRegistries.BLOCK.getValue(Foundation.id("bright_air")) }
+        private val breathableAir: Block by lazy { BuiltInRegistries.BLOCK.getValue(Foundation.id("breathable_air")) }
+        private val brightBreathableAir: Block by lazy { BuiltInRegistries.BLOCK.getValue(Foundation.id("bright_breathable_air")) }
         fun isAir(state: BlockState) = state.`is`(brightAir) || state.`is`(breathableAir) || state.`is`(brightBreathableAir)
     }
 }

@@ -65,7 +65,7 @@ object SuitFeature : Feature {
         NeoForge.EVENT_BUS.addListener(::incomingDamage)
         NeoForge.EVENT_BUS.addListener(::protectionDamage)
         NeoForge.EVENT_BUS.addListener(::fillIceBucket)
-        if (FMLEnvironment.dist.isClient) SuitClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) SuitClient.register(modBus)
     }
 
     fun tick(player: Player) {

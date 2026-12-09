@@ -1,7 +1,7 @@
 package host.bisquit.foundation.core.registry
 
-import net.minecraft.core.HolderLookup
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.data.loot.LootTableSubProvider
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.BlockTags
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.BlockItem
@@ -32,7 +32,7 @@ sealed interface Drops {
     data object Nothing : Drops
 
     /** Drops [item] with fortune applied, or the block itself under silk touch. */
-    class Ore(val item: Supplier<out ItemLike>, val min: Float = 1f, val max: Float = 1f) : Drops
+    class Ore(val item: Supplier<out ItemLike>, val min: Int = 1, val max: Int = 1) : Drops
 
     /** Drops another item or block instead of itself. */
     class Other(val item: Supplier<out ItemLike>) : Drops
@@ -43,7 +43,7 @@ sealed interface Drops {
     class Custom(val table: (Block) -> LootTable.Builder) : Drops
 
     /** Like [Custom], with registry access for enchantment and other holder lookups. */
-    class WithLookup(val table: (Block, HolderLookup.Provider) -> LootTable.Builder) : Drops
+    class WithLookup(val table: (Block, LootTableSubProvider.Context) -> LootTable.Builder) : Drops
 }
 
 /**
@@ -56,14 +56,14 @@ class BlockEntry<T : Block>(val holder: DeferredBlock<T>, val item: DeferredItem
     val tags = mutableListOf<TagKey<Block>>()
     val itemTags = mutableListOf<TagKey<Item>>()
 
-    val id: ResourceLocation get() = holder.id
+    val id: Identifier get() = holder.id
 
     override fun get(): T = holder.get()
     override fun asItem(): Item = holder.asItem()
 
     fun drops(drops: Drops) = apply { this.drops = drops }
     fun dropsNothing() = drops(Drops.Nothing)
-    fun dropsOre(item: Supplier<out ItemLike>, min: Float = 1f, max: Float = 1f) = drops(Drops.Ore(item, min, max))
+    fun dropsOre(item: Supplier<out ItemLike>, min: Int = 1, max: Int = 1) = drops(Drops.Ore(item, min, max))
     fun dropsOther(item: Supplier<out ItemLike>) = drops(Drops.Other(item))
     fun dropsWithSilkTouch() = drops(Drops.SilkTouchOnly)
 
@@ -85,7 +85,7 @@ class BlockEntry<T : Block>(val holder: DeferredBlock<T>, val item: DeferredItem
 class ItemEntry<T : Item>(val holder: DeferredItem<T>) : Supplier<T>, ItemLike {
     val tags = mutableListOf<TagKey<Item>>()
 
-    val id: ResourceLocation get() = holder.id
+    val id: Identifier get() = holder.id
 
     override fun get(): T = holder.get()
     override fun asItem(): Item = holder.get()

@@ -26,7 +26,7 @@ object RocketData {
                 addProperty("message_id", "spaceship_crash")
                 addProperty("scaling", "never")
                 addProperty("exhaustion", 0f)
-            }, types.json(RocketEntity.CRASH.location())))
+            }, types.json(RocketEntity.CRASH.identifier())))
         })
     }
 

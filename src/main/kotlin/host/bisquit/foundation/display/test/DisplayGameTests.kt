@@ -15,7 +15,7 @@ import host.bisquit.foundation.utility.TelemetryData
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionHand
@@ -23,11 +23,7 @@ import net.minecraft.world.entity.EntityType
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object DisplayGameTests {
     private val START = BlockPos(2, 4, 7)
 
@@ -47,7 +43,7 @@ object DisplayGameTests {
         return (0 until width).flatMap { x -> listOf(screen(helper, START.east(x)), screen(helper, START.east(x).below())) }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun wallJoinsAndSharesChannel(helper: GameTestHelper) {
         val tiles = wall(helper, 3)
@@ -66,7 +62,7 @@ object DisplayGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun brokenMiddleSplitsIntoPairsAndSingle(helper: GameTestHelper) {
         wall(helper, 3)
@@ -82,7 +78,7 @@ object DisplayGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun maximumAndThinStripsAreRefused(helper: GameTestHelper) {
         val tiles = wall(helper, 10)
@@ -99,7 +95,7 @@ object DisplayGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun tallAssemblyJoinsUpToMaxHeight(helper: GameTestHelper) {
         val start = BlockPos(3, 13, 7)
@@ -116,7 +112,7 @@ object DisplayGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun wrenchSplitsAndRotatedScreenStillWorks(helper: GameTestHelper) {
         wall(helper, 3)
@@ -131,7 +127,7 @@ object DisplayGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun screenStateSurvivesSaving(helper: GameTestHelper) {
         val tiles = wall(helper, 3)
@@ -145,7 +141,7 @@ object DisplayGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true)
+    @GameTest(skyAccess = true)
     @JvmStatic
     fun mapSamplesKnownBlocksAndTintsHeights(helper: GameTestHelper) {
         val origin = BlockPos(5, 20, 5)
@@ -179,7 +175,7 @@ object DisplayGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun telemetryZombieAndNoLinkLines(helper: GameTestHelper) {
         val pos = BlockPos(7, 4, 7)

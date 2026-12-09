@@ -82,7 +82,7 @@ object FluidData {
                 addProperty("scaling", "never")
                 addProperty("exhaustion", 0.1f)
             }
-            return DataProvider.saveStable(cache, type, types.json(SpaceLiquidBlock.ACID_DAMAGE.location()))
+            return DataProvider.saveStable(cache, type, types.json(SpaceLiquidBlock.ACID_DAMAGE.identifier()))
         }
 
         override fun getName() = "Sulphuric acid damage type"

@@ -70,13 +70,13 @@ object RocketFeature : Feature {
         modBus.addListener(RocketData::gather)
         NeoForge.EVENT_BUS.addListener(::keepPilots)
         NeoForge.EVENT_BUS.addListener(::protectPilots)
-        if (FMLEnvironment.dist.isClient) RocketClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) RocketClient.register(modBus)
     }
 
     /** The full pad and its parts hand the docked rocket's fuel tank to whatever fills them. */
     private fun registerCapabilities(event: RegisterCapabilitiesEvent) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, landingPad.get()) { pad, _ -> pad.fuel }
-        val parts = listOf("multiblock_part", "advanced_landing_pad_part").map { BuiltInRegistries.BLOCK.get(Foundation.id(it)) }
+        val parts = listOf("multiblock_part", "advanced_landing_pad_part").map { BuiltInRegistries.BLOCK.getValue(Foundation.id(it)) }
         event.registerBlock(Capabilities.FluidHandler.BLOCK, { level, pos, state, _, _ ->
             PadKind.entries.firstOrNull { it.isPart(state) }?.centerOf(level, pos)?.let { (level.getBlockEntity(it) as? LandingPadBlockEntity)?.fuel }
         }, *parts.toTypedArray())

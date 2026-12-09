@@ -1,5 +1,5 @@
 modLoader = "kotlinforforge"
-loaderVersion = "[5,)"
+loaderVersion = "[6,)"
 license = "All Rights Reserved"
 
 [[mods]]
@@ -15,20 +15,20 @@ config = "foundation.mixins.json"
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.1,)"
+versionRange = "[26.3,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.1]"
+versionRange = "[26.3]"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "jei"
 type = "optional"
-versionRange = "[19,)"
+versionRange = "[31,)"
 ordering = "NONE"
 side = "CLIENT"

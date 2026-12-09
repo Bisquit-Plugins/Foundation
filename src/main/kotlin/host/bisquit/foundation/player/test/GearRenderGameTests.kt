@@ -10,17 +10,13 @@ import host.bisquit.foundation.player.client.render.suitAppearance
 import host.bisquit.foundation.player.client.render.tankAppearance
 import host.bisquit.foundation.player.client.render.thermalTexture
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object GearRenderGameTests {
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun tankModelsAndTextures(helper: GameTestHelper) {
         for ((id, u) in mapOf("light_oxygen_tank" to 4, "medium_oxygen_tank" to 16, "heavy_oxygen_tank" to 28, "infinite_oxygen" to 28)) {
@@ -36,7 +32,7 @@ object GearRenderGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun parachuteColors(helper: GameTestHelper) {
         val colors = mapOf(
@@ -54,7 +50,7 @@ object GearRenderGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun thermalPaddingTiers(helper: GameTestHelper) {
         val tiers = mapOf(
@@ -72,7 +68,7 @@ object GearRenderGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun otherGearAndEmptySlots(helper: GameTestHelper) {
         for ((slot, id, texture) in listOf(
@@ -99,7 +95,7 @@ object GearRenderGameTests {
     }
 
     private fun stack(id: String): ItemStack {
-        val item = BuiltInRegistries.ITEM.get(Foundation.id(id))
+        val item = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
         check(item != Items.AIR) { "Missing gear item $id" }
         return ItemStack(item)
     }

@@ -10,14 +10,14 @@ import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
 /** Drawing in screen-local block units, clipped to the inside of the bezel. */
 internal class ScreenCanvas(val pose: PoseStack, val buffers: MultiBufferSource, val width: Float, val height: Float) {
-    fun image(texture: ResourceLocation, x: Float, y: Float, w: Float, h: Float, color: Int = -1,
+    fun image(texture: Identifier, x: Float, y: Float, w: Float, h: Float, color: Int = -1,
               u0: Float = 0f, v0: Float = 0f, u1: Float = 1f, v1: Float = 1f, depth: Float = 0f) {
         if (w <= 0 || h <= 0) return
         val left = max(x, BORDER)

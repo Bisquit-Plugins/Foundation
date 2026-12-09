@@ -3,7 +3,7 @@ package host.bisquit.foundation.content.gs.solar
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.core.items.CoreItems
 import net.minecraft.core.registries.Registries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -12,13 +12,9 @@ import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object SolarGameTests {
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun oreBonusesAndSilkTouch(helper: GameTestHelper) {
         var tool = ItemStack(Items.DIAMOND_PICKAXE)

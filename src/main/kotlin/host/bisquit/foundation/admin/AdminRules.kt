@@ -19,7 +19,7 @@ internal object AdminRules {
 
     fun onSpawns(event: LevelEvent.PotentialSpawns) {
         if (!AdminConfig.challenge(2) || event.mobCategory != MobCategory.MONSTER ||
-            event.level.getBiome(event.pos).unwrapKey().orElse(null)?.location() != Foundation.id("asteroids")) return
+            event.level.getBiome(event.pos).unwrapKey().orElse(null)?.identifier() != Foundation.id("asteroids")) return
         if (event.spawnerDataList.none { it.type == MobEntities.EVOLVED_ENDERMAN.get() })
             event.addSpawnerData(MobSpawnSettings.SpawnerData(MobEntities.EVOLVED_ENDERMAN.get(), 250, 1, 1))
     }

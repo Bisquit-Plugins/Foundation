@@ -8,14 +8,14 @@ import host.bisquit.foundation.sky.ImageLight
 import host.bisquit.foundation.sky.SkyColor
 import host.bisquit.foundation.sky.SpecialDrawing
 import host.bisquit.foundation.sky.rgb
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import kotlin.math.abs
 import kotlin.math.sin
 
 /** Stateful draw order and moving masks used by the legacy moon sky providers. */
 internal class BodySkyDrawing {
     private companion object {
-        val MOON: ResourceLocation = ResourceLocation.withDefaultNamespace("textures/environment/moon_phases.png")
+        val MOON: Identifier = Identifier.withDefaultNamespace("textures/environment/moon_phases.png")
     }
 
     private var behind = false

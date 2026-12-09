@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.culling.Frustum
 import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.Mth
 import org.joml.Vector3f
 
@@ -20,7 +20,7 @@ import org.joml.Vector3f
  * from tools/rockets/rocketkit.py: the beacon blinks, and the engines' glow shows while they run.
  */
 internal class RocketRenderer(context: EntityRendererProvider.Context) : EntityRenderer<RocketEntity>(context) {
-    override fun getTextureLocation(rocket: RocketEntity): ResourceLocation = Foundation.id("textures/model/${rocket.model}.png")
+    override fun getTextureLocation(rocket: RocketEntity): Identifier = Foundation.id("textures/model/${rocket.model}.png")
 
     /** Boosters, fins and legs reach past the hitbox. */
     override fun shouldRender(rocket: RocketEntity, camera: Frustum, x: Double, y: Double, z: Double) =

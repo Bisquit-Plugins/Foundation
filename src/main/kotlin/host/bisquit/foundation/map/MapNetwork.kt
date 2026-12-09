@@ -95,7 +95,7 @@ internal object MapNetwork {
             context.serverPlayer(CelestialMap::screenClosed)
         }
         registrar.playToClient(OpenMapPayload.TYPE, OpenMapPayload.CODEC) { payload, _ ->
-            if (FMLEnvironment.dist.isClient) MapClient.openTravel(payload)
+            if (FMLEnvironment.getDist().isClient) MapClient.openTravel(payload)
         }
         registrar.playToServer(ChooseDestinationPayload.TYPE, ChooseDestinationPayload.CODEC) { payload, context ->
             context.serverPlayer { CelestialMap.choose(it, payload.body, payload.station) }

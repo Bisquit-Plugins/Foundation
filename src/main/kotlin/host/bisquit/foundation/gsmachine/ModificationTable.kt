@@ -17,7 +17,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ArmorItem
@@ -75,7 +75,7 @@ enum class SuitModule(val key: String, private val ingredient: String, private v
         else -> emptySet()
     }
 
-    fun material() = ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(ingredient)), count).also {
+    fun material() = ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(ingredient)), count).also {
         if (this == NIGHTVISION) it.set(DataComponents.POTION_CONTENTS, PotionContents(Potions.LONG_NIGHT_VISION))
         if (this == EPP) it.damageValue = it.maxDamage
     }

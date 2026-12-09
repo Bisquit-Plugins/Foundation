@@ -16,7 +16,7 @@ import host.bisquit.foundation.world.station.StationPlatform
 import net.minecraft.commands.Commands
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.TamableAnimal
 import net.minecraft.world.item.ItemStack
@@ -39,7 +39,7 @@ object TourServer {
                 val gear = PlayerGear.inventory(player)
                 for ((slot, item) in args.drop(1).map { pair -> pair.split('=').also { require(it.size == 2) { "expected <slot>=<item>: $pair" } } }) {
                     gear[GearSlot.valueOf(slot.uppercase())] =
-                        if (item == "empty") ItemStack.EMPTY else ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)))
+                        if (item == "empty") ItemStack.EMPTY else ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(item)))
                 }
             }
             "storm" -> {
@@ -49,7 +49,7 @@ object TourServer {
                 WeatherFeature.sync(level)
             }
             "tame" -> {
-                val type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(arg(1)))
+                val type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(arg(1)))
                 player.serverLevel().getEntitiesOfClass(TamableAnimal::class.java, player.boundingBox.inflate(16.0)) { it.type == type }
                     .minByOrNull { it.distanceToSqr(player) }?.tame(player) ?: Foundation.LOGGER.warn("tour: no {} to tame", arg(1))
             }

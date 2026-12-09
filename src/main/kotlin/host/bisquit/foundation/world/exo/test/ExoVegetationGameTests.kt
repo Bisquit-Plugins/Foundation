@@ -6,18 +6,14 @@ import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.world.exo.exoState
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.ResourceKey
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.LeavesBlock
 import net.minecraft.world.level.block.SaplingBlock
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object ExoVegetationGameTests {
     private data class Tree(val ground: String, val trunk: String, val leaves: String?)
 
@@ -37,7 +33,7 @@ object ExoVegetationGameTests {
         "proxima_b_mushroom" to Tree("proxima_b_rocky_surface", "proxima_b_mushroom_log", "proxima_b_mushroom_skin"),
     )
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun everyTreeGrowsOnlyOnItsGround(helper: GameTestHelper) {
         val level = helper.level
@@ -66,7 +62,7 @@ object ExoVegetationGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun violetSaplingUsesPortedForestTrees(helper: GameTestHelper) {
         val level = helper.level

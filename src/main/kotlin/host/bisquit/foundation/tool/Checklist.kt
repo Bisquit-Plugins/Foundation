@@ -39,7 +39,7 @@ internal fun saveChecklist(stack: ItemStack, state: ChecklistState) {
 
 internal fun checklistSections(level: Level) = level.registryAccess().celestialBodies.holders()
     .filter { it.value().reachable }.toList().sortedBy { it.value().tier }.map { body ->
-        val id = body.key().location().path
+        val id = body.key().identifier().path
         val entries = when (id) {
             "overworld" -> listOf("equip_parachute")
             "moon" -> listOf("equip_oxygen_suit")

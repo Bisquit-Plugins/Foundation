@@ -5,26 +5,26 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
 import net.minecraft.nbt.Tag
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.saveddata.SavedData
 
 /** Addresses are unique across dimensions. Looking up an address never requests a chunk. */
 class TelepadAddresses : SavedData() {
-    data class Entry(val pos: BlockPos, val enabled: Boolean, val dimension: ResourceLocation = Level.OVERWORLD.location())
+    data class Entry(val pos: BlockPos, val enabled: Boolean, val dimension: Identifier = Level.OVERWORLD.identifier())
     private val addresses = mutableMapOf<Int, Entry>()
 
     operator fun get(address: Int) = addresses[address]
 
-    fun claim(address: Int, pos: BlockPos, enabled: Boolean, dimension: ResourceLocation = Level.OVERWORLD.location()): Boolean {
+    fun claim(address: Int, pos: BlockPos, enabled: Boolean, dimension: Identifier = Level.OVERWORLD.identifier()): Boolean {
         if (address < 0 || addresses[address]?.let { it.pos != pos || it.dimension != dimension } == true) return false
         val entry = Entry(pos.immutable(), enabled, dimension)
         if (addresses.put(address, entry) != entry) setDirty()
         return true
     }
 
-    fun remove(address: Int, pos: BlockPos, dimension: ResourceLocation = Level.OVERWORLD.location()) {
+    fun remove(address: Int, pos: BlockPos, dimension: Identifier = Level.OVERWORLD.identifier()) {
         if (addresses[address]?.let { it.pos == pos && it.dimension == dimension } == true) {
             addresses.remove(address)
             setDirty()
@@ -52,7 +52,7 @@ class TelepadAddresses : SavedData() {
                 for (index in list.indices) {
                     val entry = list.getCompound(index)
                     addresses[entry.getInt("Address")] = Entry(BlockPos.of(entry.getLong("Pos")), entry.getBoolean("Enabled"),
-                        ResourceLocation.tryParse(entry.getString("Dimension")) ?: Level.OVERWORLD.location())
+                        Identifier.tryParse(entry.getString("Dimension")) ?: Level.OVERWORLD.identifier())
                 }
             }
         })

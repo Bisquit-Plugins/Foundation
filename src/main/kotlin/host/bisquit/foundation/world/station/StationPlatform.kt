@@ -26,7 +26,7 @@ object StationPlatform {
     )
 
     fun place(level: LevelAccessor, base: BlockPos, orbit: StationOrbit) {
-        level.setBlock(base, BuiltInRegistries.BLOCK.get(Foundation.id("space_station_base")).defaultBlockState(), Block.UPDATE_CLIENTS)
+        level.setBlock(base, BuiltInRegistries.BLOCK.getValue(Foundation.id("space_station_base")).defaultBlockState(), Block.UPDATE_CLIENTS)
         val hull = orbit.hull.defaultBlockState()
         cells(base, '#').forEach { level.setBlock(it, hull, Block.UPDATE_CLIENTS) }
         val window = orbit.window.defaultBlockState()

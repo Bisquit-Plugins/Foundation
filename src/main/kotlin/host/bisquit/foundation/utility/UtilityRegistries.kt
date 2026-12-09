@@ -24,6 +24,6 @@ object UtilityRegistries {
 
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     private fun <T : UtilityBlockEntity> entity(id: String, factory: (BlockPos, BlockState) -> T) = entities.register(id) { ->
-        BlockEntityType.Builder.of(factory, BuiltInRegistries.BLOCK.get(Foundation.id(id))).build(null)
+        BlockEntityType.Builder.of(factory, BuiltInRegistries.BLOCK.getValue(Foundation.id(id))).build(null)
     }
 }

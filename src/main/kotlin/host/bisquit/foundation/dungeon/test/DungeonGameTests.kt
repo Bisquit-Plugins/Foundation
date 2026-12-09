@@ -7,7 +7,7 @@ import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.dungeon.*
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.item.ItemEntity
@@ -18,22 +18,18 @@ import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.entity.HopperBlockEntity
 import net.minecraft.world.phys.AABB
 import net.neoforged.neoforge.common.util.FakePlayerFactory
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object DungeonGameTests {
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun moonSpawner(helper: GameTestHelper) = spawner(helper, DungeonTier.MOON)
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun marsSpawner(helper: GameTestHelper) = spawner(helper, DungeonTier.MARS)
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun venusSpawner(helper: GameTestHelper) = spawner(helper, DungeonTier.VENUS)
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun ceresSpawner(helper: GameTestHelper) = spawner(helper, DungeonTier.CERES)
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun ioSpawner(helper: GameTestHelper) = spawner(helper, DungeonTier.IO)
 
     private fun spawner(helper: GameTestHelper, tier: DungeonTier) {
@@ -69,15 +65,15 @@ object DungeonGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 230) @JvmStatic
+    @GameTest(timeoutTicks = 230) @JvmStatic
     fun moonDefeat(helper: GameTestHelper) = defeat(helper, DungeonTier.MOON)
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 230) @JvmStatic
+    @GameTest(timeoutTicks = 230) @JvmStatic
     fun marsDefeat(helper: GameTestHelper) = defeat(helper, DungeonTier.MARS)
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 230) @JvmStatic
+    @GameTest(timeoutTicks = 230) @JvmStatic
     fun venusDefeat(helper: GameTestHelper) = defeat(helper, DungeonTier.VENUS)
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 230) @JvmStatic
+    @GameTest(timeoutTicks = 230) @JvmStatic
     fun ceresDefeat(helper: GameTestHelper) = defeat(helper, DungeonTier.CERES)
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 230) @JvmStatic
+    @GameTest(timeoutTicks = 230) @JvmStatic
     fun ioDefeat(helper: GameTestHelper) = defeat(helper, DungeonTier.IO)
 
     private fun defeat(helper: GameTestHelper, tier: DungeonTier) {
@@ -131,15 +127,15 @@ object DungeonGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun moonChest(helper: GameTestHelper) = chest(helper, DungeonTier.MOON)
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun marsChest(helper: GameTestHelper) = chest(helper, DungeonTier.MARS)
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun venusChest(helper: GameTestHelper) = chest(helper, DungeonTier.VENUS)
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun ceresChest(helper: GameTestHelper) = chest(helper, DungeonTier.CERES)
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun ioChest(helper: GameTestHelper) = chest(helper, DungeonTier.IO)
 
     private fun chest(helper: GameTestHelper, tier: DungeonTier) {
@@ -176,7 +172,7 @@ object DungeonGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun unlinkedTreasureFindsNearestChest(helper: GameTestHelper) {
         for (tier in DungeonTier.entries) {
@@ -198,7 +194,7 @@ object DungeonGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun loadedSpawnerAdoptsItsBossOnce(helper: GameTestHelper) {
         val spawner = placeSpawner(helper, DungeonTier.MOON)
@@ -219,7 +215,7 @@ object DungeonGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun pendingTreasureFallsBackWhenLinkedChestIsGone(helper: GameTestHelper) {
         val spawner = placeSpawner(helper, DungeonTier.MOON)

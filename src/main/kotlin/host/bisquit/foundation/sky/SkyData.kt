@@ -1,7 +1,7 @@
 package host.bisquit.foundation.sky
 
 import host.bisquit.foundation.Foundation
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 
 data class SkyColor(val red: Float, val green: Float, val blue: Float)
 data class ColorCurve(
@@ -16,7 +16,7 @@ data class ColorCurve(
 data class Stars(val amplitude: Float = .5f, val base: Float = .3f, val count: Int = 1000, val layers: Int = 5)
 data class Sun(
     val size: Float,
-    val texture: ResourceLocation = ResourceLocation.withDefaultNamespace("textures/environment/sun.png"),
+    val texture: Identifier = Identifier.withDefaultNamespace("textures/environment/sun.png"),
     val aura: SkyColor? = rgb(150, 150, 150),
     val expandAura: Float = 0f,
     val smooth: Boolean = true,
@@ -52,7 +52,7 @@ enum class Blend { OPAQUE, ADDITIVE, NORMAL }
 enum class SpecialDrawing { NONE, PHOBOS, EUROPA, GANYMEDE, CALLISTO, ENCELADUS, TRITON, PROXIMA, VENUS, OVERWORLD }
 data class Atmosphere(val size: Float, val color: SkyColor, val light: ImageLight = ImageLight.CONSTANT, val offset: Float = 0f)
 data class SkyImage(
-    val texture: ResourceLocation,
+    val texture: Identifier,
     val size: Float,
     val transforms: List<SkyTransform>,
     val body: String? = null,
@@ -102,7 +102,7 @@ object SkyData {
     val blankSun = texture("gui/celestialbodies/sun_blank.png")
     val whiteSun = texture("gui/celestialbodies/white.png")
     val pumpkinSun = texture("environment/pumkinsun.png")
-    val cloudTexture = ResourceLocation.withDefaultNamespace("textures/environment/clouds.png")
+    val cloudTexture = Identifier.withDefaultNamespace("textures/environment/clouds.png")
     val rainTexture = texture("misc/rain_venus.png")
     val dustTexture = texture("environment/dust_particles.png")
 
@@ -259,7 +259,7 @@ object SkyData {
         tint: Float = 1f, shadow: Float = 0f, atmosphere: Atmosphere? = null, clearWeatherOnly: Boolean = false, blend: Blend = Blend.OPAQUE) =
         SkyImage(bodyTexture(id), size, transforms, id, alpha, light, tint, shadow, atmosphere, clearWeatherOnly, blend)
 
-    fun bodyTexture(id: String): ResourceLocation = texture("gui/celestialbodies/" + when (id) {
+    fun bodyTexture(id: String): Identifier = texture("gui/celestialbodies/" + when (id) {
         "overworld" -> "earth"
         "sun", "moon", "mars", "venus", "saturn", "uranus", "neptune" -> id
         "centauri_a", "centauri_b" -> "acentauri/$id"

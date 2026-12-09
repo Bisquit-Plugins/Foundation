@@ -35,9 +35,9 @@ object FixtureFeature : Feature {
             FixtureMachines.registerCapabilities(event)
         }
         modBus.addListener { event: BlockEntityTypeAddBlocksEvent -> event.modify(FluidPipes.PIPE.get(),
-            BuiltInRegistries.BLOCK.get(Foundation.id("fluid_pipe_walkway"))) }
+            BuiltInRegistries.BLOCK.getValue(Foundation.id("fluid_pipe_walkway"))) }
         NeoForge.EVENT_BUS.addListener(FixtureTorches::placed)
-        if (FMLEnvironment.dist.isClient) FixtureClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) FixtureClient.register(modBus)
     }
 }
 
@@ -52,6 +52,6 @@ object FixtureEntities {
     val SPOUT = types.register("venus_vapor_spout") { -> BlockEntityType.Builder.of(::VaporSpoutEntity, block("venus_vapor_spout")).build(null) }
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val CRYSTAL = types.register("enceladus_crystal") { -> BlockEntityType.Builder.of(::CrystalBlockEntity, block("enceladus_crystal")).build(null) }
-    private fun block(id: String) = BuiltInRegistries.BLOCK.get(Foundation.id(id))
+    private fun block(id: String) = BuiltInRegistries.BLOCK.getValue(Foundation.id(id))
     fun register(bus: IEventBus) = types.register(bus)
 }

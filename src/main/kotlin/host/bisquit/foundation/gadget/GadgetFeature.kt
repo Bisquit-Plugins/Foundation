@@ -53,7 +53,7 @@ object GadgetFeature : Feature {
                 }
             }
         }
-        if (FMLEnvironment.dist.isClient) GadgetClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) GadgetClient.register(modBus)
     }
 
     override val gameTests = listOf(GadgetGameTests::class.java)

@@ -127,7 +127,7 @@ class GeyserBlock(properties: Properties, val kind: GeyserKind) : Block(properti
     private fun acid(state: BlockState) = state.`is`(sulphuricAcid)
 }
 
-private val sulphuricAcid by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("sulphuric_acid")) }
+private val sulphuricAcid by lazy { BuiltInRegistries.BLOCK.getValue(Foundation.id("sulphuric_acid")) }
 
 /**
  * Client-side set of continuously venting geysers near the player, found through [GeyserBlock.animateTick] and ticked by the
@@ -177,7 +177,7 @@ class EnceladusCrystalBlock(properties: Properties) : FacingBlock(properties), E
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = CrystalBlockEntity(pos, state)
     override fun getRenderShape(state: BlockState) = RenderShape.INVISIBLE
     override fun getDrops(state: BlockState, params: LootParams.Builder): MutableList<ItemStack> =
-        mutableListOf(ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("unknow_crystal"))))
+        mutableListOf(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("unknow_crystal"))))
 }
 
 class CrystalBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureEntities.CRYSTAL.get(), pos, state)

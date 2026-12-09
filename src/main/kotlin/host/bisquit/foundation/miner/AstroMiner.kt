@@ -116,7 +116,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
     private fun onlineOwner() = ownerId?.let { (level() as? ServerLevel)?.server?.playerList?.getPlayer(it) }
     private fun owner() = controllingPlayer ?: onlineOwner()
     private fun base() = if (level().hasChunkAt(posBase)) level().getBlockEntity(posBase) as? MinerBase else null
-    val inAsteroids get() = level().dimension().location() == Foundation.id("asteroids")
+    val inAsteroids get() = level().dimension().identifier() == Foundation.id("asteroids")
 
     override fun tick() {
         super.tick()
@@ -547,7 +547,7 @@ class AstroMiner(type: EntityType<out AstroMiner>, level: Level) : Entity(type, 
         if (owner() == null || attacker is LivingEntity && attacker !is Player || isInvulnerableTo(source)) return false
         shipDamage += amount * if (attacker is Player) 31 else 10
         if (shipDamage > 90) {
-            spawnAtLocation(ItemStack(BuiltInRegistries.ITEM.get(Foundation.id("astro_miner"))))
+            spawnAtLocation(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("astro_miner"))))
             dropCargo()
             discard()
         }

@@ -53,7 +53,7 @@ internal object UtilityNetwork {
             if (payload.direction == -1 || payload.direction == 1) PlatformBlockEntity.under(player)?.start(player, payload.direction)
         }
         registrar.playToClient(PanelColorPayload.TYPE, PanelColorPayload.CODEC) { payload, _ ->
-            if (FMLEnvironment.dist.isClient) PainterColors.setPanelColor(payload.color)
+            if (FMLEnvironment.getDist().isClient) PainterColors.setPanelColor(payload.color)
         }
     }
 }

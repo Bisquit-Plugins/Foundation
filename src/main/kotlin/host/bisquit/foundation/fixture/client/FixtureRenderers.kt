@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
 import org.joml.Vector2f
@@ -129,7 +129,7 @@ internal class DishRenderer : BlockEntityRenderer<DishBlockEntity> {
 /** The dish OBJs have no material library. Their UVs refer directly to their individual model textures. */
 internal object DishMeshes {
     private data class Vertex(val position: Vector3f, val uv: Vector2f, val normal: Vector3f)
-    private class Mesh(val texture: ResourceLocation, val vertices: List<Vertex>)
+    private class Mesh(val texture: Identifier, val vertices: List<Vertex>)
     private val meshes = mutableMapOf<String, Mesh>()
     fun clear() = meshes.clear()
 

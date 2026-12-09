@@ -31,7 +31,7 @@ internal fun finderRenderer(event: RegisterClientExtensionsEvent) {
     event.registerItem(object : IClientItemExtensions {
         private val renderer by lazy { DungeonFinderRenderer() }
         override fun getCustomRenderer() = renderer
-    }, BuiltInRegistries.ITEM.get(Foundation.id("dungeon_finder")))
+    }, BuiltInRegistries.ITEM.getValue(Foundation.id("dungeon_finder")))
 }
 
 /** Selects a compass frame from the original strip without replacing the item's model or display transforms. */

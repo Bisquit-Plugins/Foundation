@@ -30,7 +30,7 @@ import host.bisquit.foundation.utility.UtilityMachines
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
@@ -45,13 +45,9 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object UtilityGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun painterShiftClickMovesOnePaintableAndLeavesDyesInPlayerInventory(helper: GameTestHelper) {
         val pos = BlockPos(5, 2, 5)
@@ -72,7 +68,7 @@ object UtilityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun deconstructorShiftClickNeverFillsOutputs(helper: GameTestHelper) {
         val pos = BlockPos(5, 2, 5)
@@ -92,7 +88,7 @@ object UtilityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun partialShiftCraftKeepsEveryOutput(helper: GameTestHelper) {
         helper.setBlock(POS, CoreMachines.MAGNETIC_CRAFTING_TABLE.get())
@@ -115,7 +111,7 @@ object UtilityGameTests {
 
     private val POS = BlockPos(7, 2, 7)
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun lampRestoresAirWhenBroken(helper: GameTestHelper) {
         val lamp = lamp(helper)
@@ -125,7 +121,7 @@ object UtilityGameTests {
             .thenWaitUntil { helper.assertBlockPresent(Blocks.AIR, bright) }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun redstoneTurnsLampOff(helper: GameTestHelper) {
         val lamp = lamp(helper)
@@ -138,7 +134,7 @@ object UtilityGameTests {
             }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun placedLampAimsWhereThePlayerLooks(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)
@@ -161,7 +157,7 @@ object UtilityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun cubeLampLightsTheGroundAroundItsPostUntilPowered(helper: GameTestHelper) {
         for (x in 1..14) for (z in 1..14) helper.setBlock(BlockPos(x, 1, z), Blocks.STONE)
@@ -188,7 +184,7 @@ object UtilityGameTests {
         return pos
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun emergencyPostGivesKitOnce(helper: GameTestHelper) {
         helper.setBlock(POS, CoreMachines.EMERGENCY_POST.get().defaultBlockState().setValue(EmergencyPostBlock.KIT, true))
@@ -206,7 +202,7 @@ object UtilityGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun emergencyPostOpensOnRedstone(helper: GameTestHelper) {
         helper.setBlock(POS, CoreMachines.EMERGENCY_POST.get())
@@ -220,7 +216,7 @@ object UtilityGameTests {
             .thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun fourPlatformsCarryPlayerUp(helper: GameTestHelper) {
         val lower = BlockPos(5, 2, 5)
@@ -240,7 +236,7 @@ object UtilityGameTests {
             }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun liftRejectsBlockedShaft(helper: GameTestHelper) {
         val lower = BlockPos(5, 2, 5)
@@ -257,7 +253,7 @@ object UtilityGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 350)
+    @GameTest(timeoutTicks = 350)
     @JvmStatic
     fun deconstructorSalvagesAndUsesPower(helper: GameTestHelper) {
         helper.setBlock(POS, CoreMachines.DECONSTRUCTOR.get())
@@ -280,7 +276,7 @@ object UtilityGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun deconstructorRejectsMultiOutputRecipes(helper: GameTestHelper) {
         helper.setBlock(POS, CoreMachines.DECONSTRUCTOR.get())
@@ -294,7 +290,7 @@ object UtilityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun painterAppliesMixedColor(helper: GameTestHelper) {
         helper.setBlock(POS, CoreMachines.CHROMATIC_APPLICATOR.get())
@@ -315,7 +311,7 @@ object UtilityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun craftingTableKeepsGridAndHopperRecipe(helper: GameTestHelper) {
         helper.setBlock(POS, CoreMachines.MAGNETIC_CRAFTING_TABLE.get())
@@ -336,7 +332,7 @@ object UtilityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 150)
+    @GameTest(timeoutTicks = 150)
     @JvmStatic
     fun detectorStopsPowerForPlayersInFront(helper: GameTestHelper) {
         val pos = BlockPos(7, 7, 14)
@@ -360,7 +356,7 @@ object UtilityGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun concealedWireCarriesAndLosesSignal(helper: GameTestHelper) {
         val start = BlockPos(3, 3, 7)
@@ -374,7 +370,7 @@ object UtilityGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun concealedRepeaterWorksWithoutSupport(helper: GameTestHelper) {
         helper.setBlock(POS, CoreBlocks.CONCEALED_REPEATER.get().defaultBlockState().setValue(RepeaterBlock.FACING, Direction.WEST))
@@ -385,7 +381,7 @@ object UtilityGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun chamberPlacesAndRemovesUpperParts(helper: GameTestHelper) {
         helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
@@ -398,7 +394,7 @@ object UtilityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun chamberUpperPartsSurviveReloadAndActivateTheChamber(helper: GameTestHelper) {
         helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
@@ -421,7 +417,7 @@ object UtilityGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun chamberReloadRestoresMissingUpperParts(helper: GameTestHelper) {
         helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
@@ -436,7 +432,7 @@ object UtilityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun chamberHealsAndEnforcesCooldown(helper: GameTestHelper) {
         helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
@@ -451,7 +447,7 @@ object UtilityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun chamberIgnoresCooldownInCreativeMode(helper: GameTestHelper) {
         helper.setBlock(POS, MarsBlocks.CRYOGENIC_CHAMBER.get())
@@ -469,7 +465,7 @@ object UtilityGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun telemetryLinksAndPersistsHealth(helper: GameTestHelper) {
         helper.setBlock(POS, CoreMachines.TELEMETRY_UNIT.get())

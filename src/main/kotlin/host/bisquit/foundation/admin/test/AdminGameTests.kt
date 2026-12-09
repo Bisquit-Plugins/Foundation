@@ -24,7 +24,7 @@ import host.bisquit.foundation.world.spawning.meteorInterval
 import io.netty.channel.embedded.EmbeddedChannel
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.Connection
@@ -45,14 +45,10 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object AdminGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun inventoryCommandsPreserveGearAndComponents(helper: GameTestHelper) = withPlayer(helper) { player ->
         val gear = PlayerGear.inventory(player)
@@ -77,7 +73,7 @@ object AdminGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun kitAndOperatorPermissions(helper: GameTestHelper) = withPlayer(helper) { player ->
         run(player, "emergencykit")
@@ -92,7 +88,7 @@ object AdminGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true)
+    @GameTest(skyAccess = true)
     @JvmStatic
     fun teleportRefusesUnreachableBodies(helper: GameTestHelper) = withPlayer(helper) { player ->
         val before = player.position()
@@ -112,7 +108,7 @@ object AdminGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun teleportWithLanderArrivesFromTheSky(helper: GameTestHelper) = withPlayer(helper) { player ->
         helper.assertTrue(run(player, "dimensiontp overworld lander_enabled") == 1 && player.y == 250.0,
@@ -128,7 +124,7 @@ object AdminGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun houstonConfirmsBeforeReturningHome(helper: GameTestHelper) = withPlayer(helper) { player ->
         player.setGameMode(GameType.CREATIVE)
@@ -142,12 +138,12 @@ object AdminGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun minerCommandChangesTheCountUsedByTheLimit(helper: GameTestHelper) = withPlayer(helper) { player ->
         val owners = player.getData(MinerOwners.DATA)
         val id = UUID.randomUUID()
-        owners.miners[id] = OwnedMiner(helper.level.dimension().location(), player.chunkPosition().toLong(), false)
+        owners.miners[id] = OwnedMiner(helper.level.dimension().identifier(), player.chunkPosition().toLong(), false)
         val previous = AdminConfig.minerLimit.get()
         try {
             AdminConfig.minerLimit.set(3)
@@ -171,7 +167,7 @@ object AdminGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun configChangesDamageMeteorFrequencyAndRocketFuel(helper: GameTestHelper) {
         val damage = AdminConfig.suffocationDamage.get()
@@ -206,7 +202,7 @@ object AdminGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun bossConfigScalesNewBossesOnce(helper: GameTestHelper) {
         val previous = AdminConfig.bossHealthMultiplier.get()
@@ -251,5 +247,5 @@ object AdminGameTests {
         }
     }
 
-    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))
+    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
 }

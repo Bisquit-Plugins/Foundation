@@ -18,7 +18,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.texture.DynamicTexture
 import net.minecraft.client.renderer.texture.OverlayTexture
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import kotlin.math.sin
 
 internal class FlagRenderer(context: EntityRendererProvider.Context) : EntityRenderer<Flag>(context) {
@@ -74,7 +74,7 @@ internal class FlagRenderer(context: EntityRendererProvider.Context) : EntityRen
     }
 
     private companion object {
-        val TEXTURE: ResourceLocation = Foundation.id("textures/model/flag.png")
+        val TEXTURE: Identifier = Foundation.id("textures/model/flag.png")
         val MODEL_TYPE: RenderType = RenderType.entityCutoutNoCull(TEXTURE)
     }
 }
@@ -84,12 +84,12 @@ internal class FlagRenderer(context: EntityRendererProvider.Context) : EntityRen
  * Locations are reused so the memoized render types stay bounded by the number of flags in view at once.
  */
 internal object FlagTextures {
-    private class Entry(val design: FlagDesign, val location: ResourceLocation)
+    private class Entry(val design: FlagDesign, val location: Identifier)
     private val entries = HashMap<Flag, Entry>()
-    private val free = ArrayDeque<ResourceLocation>()
+    private val free = ArrayDeque<Identifier>()
     private var created = 0
 
-    fun texture(flag: Flag, design: FlagDesign): ResourceLocation {
+    fun texture(flag: Flag, design: FlagDesign): Identifier {
         entries[flag]?.let { if (it.design === design) return it.location }
         release(flag)
         val image = NativeImage(design.width, design.height, false)

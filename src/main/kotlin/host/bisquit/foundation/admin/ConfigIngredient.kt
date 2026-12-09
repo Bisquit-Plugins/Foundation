@@ -32,7 +32,7 @@ data class ConfigIngredient(val ingredient: Ingredient, val option: String, val 
             val enabled = if (AdminConfig.SERVER_SPEC.isLoaded) AdminConfig.enableAdvancedRocketCraft.get() else AdminConfig.enableAdvancedRocketCraft.default
             if (enabled) return
             for (id in listOf("schematic_cone", "schematic_body", "schematic_engine", "schematic_booster", "schematic_stabiliser")) {
-                event.remove(ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id))), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)
+                event.remove(ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id))), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)
             }
         }
 

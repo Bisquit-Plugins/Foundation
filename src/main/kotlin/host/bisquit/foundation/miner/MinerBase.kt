@@ -103,7 +103,7 @@ class MinerBase(pos: BlockPos, state: BlockState) : MachineBlockEntity(MinerMach
         targetPoints.clear()
         val main = worldPosition
         val generator = world.chunkSource.generator as? AsteroidFieldGenerator
-        if (generator != null && world.dimension().location() == Foundation.id("asteroids")) {
+        if (generator != null && world.dimension().identifier() == Foundation.id("asteroids")) {
             val terrain = AsteroidTerrain(generator.field.value(), world.seed)
             val targets = sortedMapOf<Int, BlockPos>()
             for (cx in ((main.x - 512) shr 4)..((main.x + 512) shr 4)) for (cz in ((main.z - 512) shr 4)..((main.z + 512) shr 4)) {

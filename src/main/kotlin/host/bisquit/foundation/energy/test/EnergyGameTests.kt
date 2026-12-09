@@ -14,21 +14,17 @@ import host.bisquit.foundation.machine.generator.CoalGeneratorBlockEntity
 import host.bisquit.foundation.machine.storage.EnergyStorageBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.capabilities.Capabilities
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object EnergyGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun transferLimitsCanChangeThroughExistingViews(helper: GameTestHelper) {
         val buffer = EnergyBuffer(10000, 100)
@@ -47,7 +43,7 @@ object EnergyGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun infiniteBatteryNeverDrains(helper: GameTestHelper) {
         val stack = ItemStack(CoreItems.INFINITE_BATTERY.get())
@@ -59,7 +55,7 @@ object EnergyGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun wireTierDoesNotLimitThroughput(helper: GameTestHelper) {
         val light = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get())
@@ -71,7 +67,7 @@ object EnergyGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun coalGeneratorPowersMachineThroughWires(helper: GameTestHelper) {
         helper.place(BlockPos(0, 1, 0), CoreMachines.COAL_GENERATOR.get())
@@ -88,7 +84,7 @@ object EnergyGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun breakingWireSplitsAndReplacingRejoins(helper: GameTestHelper) {
         val sink = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get(), length = 3)
@@ -114,7 +110,7 @@ object EnergyGameTests {
             .thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun switchableWireCutsUnderRedstone(helper: GameTestHelper) {
         val sink = helper.clusterLine(0, CoreMachines.SWITCHABLE_ALUMINUM_WIRE.get())
@@ -135,7 +131,7 @@ object EnergyGameTests {
             .thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun replacingReceiverRefreshesNetworkDemand(helper: GameTestHelper) {
         val old = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get())
@@ -156,7 +152,7 @@ object EnergyGameTests {
             .thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun bothReceiversKeepPowerAfterNetworksJoinAndSplit(helper: GameTestHelper) {
         val a = helper.clusterLine(0, CoreMachines.ALUMINUM_WIRE.get(), length = 3)
@@ -188,7 +184,7 @@ object EnergyGameTests {
     }
 
     /** One producer shares its output between two equal storage modules. */
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun powerDividesEvenly(helper: GameTestHelper) {
         helper.place(BlockPos(0, 1, 1), CoreMachines.ENERGY_STORAGE_CLUSTER.get())
@@ -207,7 +203,7 @@ object EnergyGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun wiresTakeOnlyWhatReceiversAccept(helper: GameTestHelper) {
         helper.place(BlockPos(1, 1, 0), CoreMachines.ALUMINUM_WIRE.get())

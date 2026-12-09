@@ -50,7 +50,7 @@ object Settlements : Feature {
         menus.register(modBus)
         placements.register(modBus)
         entities.register(modBus)
-        if (FMLEnvironment.dist.isClient) SettlementClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) SettlementClient.register(modBus)
     }
 
     override val gameTests = listOf(SettlementTests::class.java)

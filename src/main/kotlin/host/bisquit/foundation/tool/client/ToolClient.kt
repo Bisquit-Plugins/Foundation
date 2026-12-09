@@ -23,7 +23,7 @@ import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.resources.sounds.SoundInstance
 import net.minecraft.client.resources.sounds.TickableSoundInstance
 import net.minecraft.core.BlockPos
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.sounds.Music
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.InteractionResult
@@ -56,7 +56,7 @@ internal object ToolClient {
     internal val finderFrame get() = ((compassAngle / (Math.PI * 2) + 1.5) * 32).toInt().mod(32)
     private var tick = 0
     internal val prints = HashMap<Long, ChunkPrints>()
-    private var dimension: ResourceLocation? = null
+    private var dimension: Identifier? = null
     private val sensorKey = KeyMapping(
         "key.foundation.sensor_toggle", KeyConflictContext.IN_GAME,
         InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.foundation",
@@ -107,7 +107,7 @@ internal object ToolClient {
     fun dungeon(payload: DungeonTargetPayload) { target = payload }
 
     fun footprints(payload: FootprintsPayload) {
-        if (Minecraft.getInstance().level?.dimension()?.location() != payload.dimension) return
+        if (Minecraft.getInstance().level?.dimension()?.identifier() != payload.dimension) return
         if (dimension != payload.dimension) {
             prints.clear()
             dimension = payload.dimension
@@ -118,7 +118,7 @@ internal object ToolClient {
     private fun selectMusic(event: SelectMusicEvent) {
         val level = Minecraft.getInstance().level ?: return
         val destination = level.celestialBody?.value()?.destination ?: return
-        if (level.dimension().location().namespace == Foundation.ID)
+        if (level.dimension().identifier().namespace == Foundation.ID)
             event.music = Music(destination.music ?: ModSounds.MUSIC_SPACE, 12000, 24000, true)
     }
 
@@ -142,9 +142,9 @@ internal object ToolClient {
         val minecraft = Minecraft.getInstance()
         val player = minecraft.player ?: return
         val level = minecraft.level ?: return
-        if (dimension != level.dimension().location()) {
+        if (dimension != level.dimension().identifier()) {
             clear()
-            dimension = level.dimension().location()
+            dimension = level.dimension().identifier()
         }
         while (sensorKey.consumeClick()) advancedSensor = !advancedSensor
         if (minecraft.isPaused) return
@@ -159,7 +159,7 @@ internal object ToolClient {
                 }
             }
         }
-        val destination = target?.takeIf { it.dimension == level.dimension().location() }?.target
+        val destination = target?.takeIf { it.dimension == level.dimension().identifier() }?.target
         val desired = if (destination != null) dungeonDirection(player.position(), destination, player.yRot) else Math.random() * Math.PI * 2.0
         var difference = (desired - compassAngle) % (Math.PI * 2)
         if (difference < -Math.PI) difference += Math.PI * 2

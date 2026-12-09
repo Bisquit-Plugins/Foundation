@@ -64,7 +64,7 @@ internal object RefiningRecipes {
     fun canister(fluid: FluidStack): ItemStack {
         val entry = SpaceFluids.forCanister(fluid.fluid) ?: return ItemStack.EMPTY
         val id = entry.canisterId ?: return ItemStack.EMPTY
-        return ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id))).apply {
+        return ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id))).apply {
             set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(entry.source, fluid.amount)))
         }
     }

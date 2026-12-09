@@ -162,8 +162,8 @@ class CircuitFabricatorBlockEntity(pos: BlockPos, state: BlockState, val advance
     private companion object {
         val OUTPUT = listOf(6)
         val BASIC_ITEMS = setOf("basic_wafer", "advanced_wafer", "solar_wafer")
-        val SPEED_MODULE: Item by lazy { BuiltInRegistries.ITEM.get(Foundation.id("module_speed")) }
-        val ENERGY_MODULE: Item by lazy { BuiltInRegistries.ITEM.get(Foundation.id("module_energy")) }
+        val SPEED_MODULE: Item by lazy { BuiltInRegistries.ITEM.getValue(Foundation.id("module_speed")) }
+        val ENERGY_MODULE: Item by lazy { BuiltInRegistries.ITEM.getValue(Foundation.id("module_energy")) }
         fun isUpgrade(stack: ItemStack) = !stack.isEmpty && (stack.`is`(SPEED_MODULE) || stack.`is`(ENERGY_MODULE))
     }
 }

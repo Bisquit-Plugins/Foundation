@@ -6,7 +6,7 @@ import host.bisquit.foundation.core.Feature
 import host.bisquit.foundation.core.datagen.ExtraTags
 import host.bisquit.foundation.recipe.test.RecipeGameTests
 import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer
 import net.neoforged.bus.api.IEventBus
@@ -21,63 +21,63 @@ object RecipeFeature : Feature {
         serializers.register(modBus)
         ContentTags.register()
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("foundation:food_cheese")),
+            TagKey.create(Registries.ITEM, Identifier.parse("foundation:food_cheese")),
             "foundation:cheese_curd",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("foundation:item_silicon")),
+            TagKey.create(Registries.ITEM, Identifier.parse("foundation:item_silicon")),
             "foundation:raw_silicon",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("foundation:wafer_advanced")),
+            TagKey.create(Registries.ITEM, Identifier.parse("foundation:wafer_advanced")),
             "foundation:advanced_wafer",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("foundation:wafer_basic")),
+            TagKey.create(Registries.ITEM, Identifier.parse("foundation:wafer_basic")),
             "foundation:basic_wafer",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("foundation:wafer_solar")),
+            TagKey.create(Registries.ITEM, Identifier.parse("foundation:wafer_solar")),
             "foundation:solar_wafer",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("foundation:wafer_solar_thin")),
+            TagKey.create(Registries.ITEM, Identifier.parse("foundation:wafer_solar_thin")),
             "foundation:thin_solar_wafer",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ingots/aluminum")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ingots/aluminum")),
             "foundation:aluminum_ingot",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ingots/cobalt")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ingots/cobalt")),
             "foundation:cobaltum_ingot",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ingots/copper")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ingots/copper")),
             "foundation:copper_ingot",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ingots/lead")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ingots/lead")),
             "foundation:lead_ingot",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ingots/magnesium")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ingots/magnesium")),
             "foundation:magnesium_ingot",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ingots/nickel")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ingots/nickel")),
             "foundation:nickel_ingot",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ingots/tin")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ingots/tin")),
             "foundation:tin_ingot",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores/cheese")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ores/cheese")),
             "foundation:moon_cheese_ore",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores/coal")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ores/coal")),
             "foundation:barnarda_c_coal_ore",
             "foundation:enceladus_coal_ore",
             "foundation:mars_coal_ore",
@@ -85,12 +85,12 @@ object RecipeFeature : Feature {
             "foundation:titan_coal_ore",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores/desh")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ores/desh")),
             "foundation:mars_desh_ore",
             "foundation:phobos_desh_ore",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores/diamond")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ores/diamond")),
             "foundation:barnarda_c_diamond_ore",
             "foundation:mars_diamond_ore",
             "foundation:miranda_diamond_ore",
@@ -98,90 +98,90 @@ object RecipeFeature : Feature {
             "foundation:titan_diamond_ore",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores/gold")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ores/gold")),
             "foundation:barnarda_c_gold_ore",
             "foundation:mars_gold_ore",
             "foundation:proxima_b_gold_ore",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores/ilmenite")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ores/ilmenite")),
             "foundation:asteroid_ilmenite_ore",
             "foundation:ganymede_titanium_ore",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores/lapis")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ores/lapis")),
             "foundation:barnarda_c_lapis_ore",
             "foundation:titan_lapis_ore",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores/redstone")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:ores/redstone")),
             "foundation:barnarda_c_redstone_ore",
             "foundation:mars_redstone_ore",
             "foundation:titan_redstone_ore",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/aluminum")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/aluminum")),
             "foundation:compressed_aluminum",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/bronze")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/bronze")),
             "foundation:compressed_bronze",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/cobalt")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/cobalt")),
             "foundation:compressed_cobaltum",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/copper")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/copper")),
             "foundation:compressed_copper",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/desh")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/desh")),
             "foundation:compressed_desh",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/iron")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/iron")),
             "foundation:compressed_iron",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/magnesium")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/magnesium")),
             "foundation:compressed_magnesium",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/meteoric_iron")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/meteoric_iron")),
             "foundation:compressed_meteoric_iron",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/nickel")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/nickel")),
             "foundation:compressed_nickel",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/steel")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/steel")),
             "foundation:compressed_steel",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/tin")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/tin")),
             "foundation:compressed_tin",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:plates/titanium")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:plates/titanium")),
             "foundation:compressed_titanium",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:slime_balls")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:slime_balls")),
             "foundation:barnarda_c_tree_juice",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:stones")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:stones")),
             "foundation:barnarda_c1_stone",
             "foundation:barnarda_c_stone",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:storage_blocks/copper")),
+            TagKey.create(Registries.ITEM, Identifier.parse("c:storage_blocks/copper")),
             "foundation:copper_block",
         )
         ExtraTags.item(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("minecraft:dirt")),
+            TagKey.create(Registries.ITEM, Identifier.parse("minecraft:dirt")),
             "foundation:barnarda_c_dirt",
             "foundation:barnarda_c_dirt_1",
         )

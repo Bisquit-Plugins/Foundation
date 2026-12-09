@@ -5,25 +5,21 @@ import com.mojang.serialization.JsonOps
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.test.CoreGameTests
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestAssertException
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.RegistryOps
 import net.minecraft.resources.ResourceKey
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.dimension.LevelStem
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
 /**
  * The game test server loads no datapack dimensions, so these generate terrain straight from each planet's
  * data and check what would otherwise only show up in a running world.
  */
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object WorldEngineGameTests {
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 20000)
+    @GameTest(timeoutTicks = 20000)
     @JvmStatic
     fun exportTerrainParity(helper: GameTestHelper) {
         TerrainParity.write(helper)
@@ -50,7 +46,7 @@ object WorldEngineGameTests {
     /** Surface heights the terrain parameters allow, craters included; cave mouths may dip below. */
     private val heights = mapOf("mars" to 60..210, "haumea" to 40..130, "europa" to 60..160, "enceladus" to 50..140, "triton" to 55..160)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun dimensionsUseTheirPlanets(helper: GameTestHelper) {
         val server = helper.level.server
@@ -66,7 +62,7 @@ object WorldEngineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyBiomeGetsItsSurfaceBlock(helper: GameTestHelper) {
         surfaces.forEach { (name, expected) ->
@@ -83,7 +79,7 @@ object WorldEngineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun terrainHasBedrockAndStaysInRange(helper: GameTestHelper) {
         heights.forEach { (name, range) ->
@@ -105,7 +101,7 @@ object WorldEngineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun sameSeedSameChunk(helper: GameTestHelper) {
         surfaces.keys.forEach { name ->
@@ -118,7 +114,7 @@ object WorldEngineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun cavesCutThroughStone(helper: GameTestHelper) {
         surfaces.keys.forEach { name ->
@@ -141,7 +137,7 @@ object WorldEngineGameTests {
 
     private fun terrain(helper: GameTestHelper, name: String) = PlanetTerrain(planet(helper, name), SEED)
 
-    private fun block(id: String) = BuiltInRegistries.BLOCK.get(if (':' in id) ResourceLocation.parse(id) else Foundation.id(id))
+    private fun block(id: String) = BuiltInRegistries.BLOCK.getValue(if (':' in id) Identifier.parse(id) else Foundation.id(id))
 
     private fun isBiome(terrain: PlanetTerrain, x: Int, z: Int, biome: String) = terrain.biomeAt(x, z).biome.`is`(Foundation.id(biome))
 

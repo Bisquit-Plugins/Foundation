@@ -12,7 +12,7 @@ object MapFeature : Feature {
     override fun register(modBus: IEventBus) {
         modBus.addListener(MapNetwork::register)
         NeoForge.EVENT_BUS.addListener { event: PlayerEvent.PlayerLoggedOutEvent -> CelestialMap.forget(event.entity.uuid) }
-        if (FMLEnvironment.dist.isClient) MapClient.register(modBus)
+        if (FMLEnvironment.getDist().isClient) MapClient.register(modBus)
     }
 
     override val gameTests = listOf(MapGameTests::class.java)

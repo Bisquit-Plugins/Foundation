@@ -175,13 +175,13 @@ internal object RaceNetwork {
             }
         }
         registrar.playToClient(RaceTeamPayload.TYPE, RaceTeamPayload.CODEC) { payload, _ ->
-            if (FMLEnvironment.dist.isClient) RaceClient.receive(payload)
+            if (FMLEnvironment.getDist().isClient) RaceClient.receive(payload)
         }
         registrar.playToClient(RemoveRaceSyncPayload.TYPE, RemoveRaceSyncPayload.CODEC) { payload, _ ->
-            if (FMLEnvironment.dist.isClient) RaceClient.remove(payload.team)
+            if (FMLEnvironment.getDist().isClient) RaceClient.remove(payload.team)
         }
         registrar.playToClient(RaceStatusPayload.TYPE, RaceStatusPayload.CODEC) { payload, _ ->
-            if (FMLEnvironment.dist.isClient) RaceClient.receive(payload)
+            if (FMLEnvironment.getDist().isClient) RaceClient.receive(payload)
         }
     }
 

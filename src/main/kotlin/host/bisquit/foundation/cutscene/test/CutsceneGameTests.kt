@@ -8,7 +8,7 @@ import host.bisquit.foundation.cutscene.CutsceneFeature
 import host.bisquit.foundation.world.travel.ArrivalVehicle
 import host.bisquit.foundation.world.travel.Travel
 import io.netty.channel.embedded.EmbeddedChannel
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.network.Connection
 import net.minecraft.network.PacketSendListener
@@ -20,12 +20,8 @@ import net.minecraft.server.network.CommonListenerCookie
 import net.minecraft.server.network.ServerGamePacketListenerImpl
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object CutsceneGameTests {
     private fun viewer(helper: GameTestHelper): ServerPlayer {
         val level = helper.level
@@ -46,7 +42,7 @@ object CutsceneGameTests {
         player.serverLevel().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED)
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun landerHoldsWhileItsRiderWatches(helper: GameTestHelper) {
         val player = viewer(helper)
@@ -73,7 +69,7 @@ object CutsceneGameTests {
             .thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun viewerKeepsTheirOwnWeightlessness(helper: GameTestHelper) {
         val player = viewer(helper)

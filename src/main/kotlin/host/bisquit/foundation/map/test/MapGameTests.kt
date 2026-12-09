@@ -21,7 +21,7 @@ import host.bisquit.foundation.space.CelestialBodies
 import host.bisquit.foundation.space.CelestialBody
 import host.bisquit.foundation.space.celestialBodies
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.network.Connection
 import net.minecraft.network.PacketSendListener
@@ -38,16 +38,12 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.common.crafting.SizedIngredient
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 import java.util.function.Consumer
 import io.netty.channel.embedded.EmbeddedChannel
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object MapGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun unchangedMapDataWaitsUntilScreenCloses(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
@@ -64,7 +60,7 @@ object MapGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun staleTravelOfferCannotCreateAStation(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
@@ -85,7 +81,7 @@ object MapGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun mapRoutesConsumeFuelAndRequireInterstellarEngines(helper: GameTestHelper) {
         val bodies = MapBodies(helper.level.registryAccess().celestialBodies)
@@ -104,10 +100,10 @@ object MapGameTests {
 
     private val SATURN = ResourceKey.create(CelestialBodies.REGISTRY, Foundation.id("saturn"))
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun flightOffersUseDistanceRatherThanProviderTier(helper: GameTestHelper) = withPlayer(helper) { player, _ ->
-        val item = BuiltInRegistries.ITEM.get(Foundation.id("tier_2_rocket"))
+        val item = BuiltInRegistries.ITEM.getValue(Foundation.id("tier_2_rocket"))
         val rocket = checkNotNull(RocketItem.create(helper.level, ItemStack(item)))
         rocket.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
         rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), 1000), IFluidHandler.FluidAction.EXECUTE)
@@ -123,7 +119,7 @@ object MapGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun bodiesOfferedForEachTier(helper: GameTestHelper) {
         val registry = helper.level.registryAccess().celestialBodies
@@ -140,7 +136,7 @@ object MapGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun bodyNotOfferedIsRejected(helper: GameTestHelper) = withPlayer(helper) { player, chosen ->
         CelestialMap.offer(player, 1, false)
@@ -152,7 +148,7 @@ object MapGameTests {
         helper.assertFalse(CelestialMap.choose(player, CelestialBodies.MOON, null), "Choosing without an open map")
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun unreachableBodyIsRejected(helper: GameTestHelper) = withPlayer(helper) { player, chosen ->
         CelestialMap.offers[player.uuid] = TravelOffer(Int.MAX_VALUE, setOf(SATURN, CelestialBodies.SUN), false)
@@ -161,7 +157,7 @@ object MapGameTests {
         helper.assertTrue(chosen.isEmpty(), "An unreachable body posted an event")
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun validChoicePostsEvent(helper: GameTestHelper) = withPlayer(helper) { player, chosen ->
         CelestialMap.offer(player, 2, false)
@@ -172,7 +168,7 @@ object MapGameTests {
         helper.assertFalse(CelestialMap.choose(player, CelestialBodies.MARS, null), "An offer is used up by one choice")
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun stationsComeFromTheProvider(helper: GameTestHelper) = withPlayer(helper) { player, chosen ->
         val previous = CelestialMap.stations

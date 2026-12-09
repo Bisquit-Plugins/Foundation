@@ -16,7 +16,7 @@ import net.minecraft.client.resources.language.I18n
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.FormattedCharSequence
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.ShapedRecipe
@@ -39,7 +39,7 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
     private class PageView(val page: GuidePage, val title: Component, val lines: List<FormattedCharSequence>, val textX: Int, val textY: Int,
         val recipe: RecipeView?)
     private class RecipeView(val width: Int, val inputs: List<ItemStack>, val result: ItemStack)
-    private class BodyView(val key: ResourceKey<CelestialBody>, val title: Component, val icon: ResourceLocation?, val description: Component,
+    private class BodyView(val key: ResourceKey<CelestialBody>, val title: Component, val icon: Identifier?, val description: Component,
         val resources: List<ItemStack>)
 
     /** Drops resolved pages, for a new layout or changed recipes. */
@@ -49,7 +49,7 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
     }
 
     private fun title(page: GuidePage): Component = when {
-        page.item != null -> BuiltInRegistries.ITEM.get(Foundation.id(page.item)).description
+        page.item != null -> BuiltInRegistries.ITEM.getValue(Foundation.id(page.item)).description
         page.system != null -> ResourceKey.create(CelestialBodies.REGISTRY, Foundation.id(page.system)).displayName
         else -> Component.translatableWithFallback("tool.foundation.${page.title}", page.id.replace('_', ' '))
     }
@@ -137,7 +137,7 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
 
     private fun recipeView(page: GuidePage): RecipeView? {
         val level = minecraft?.level ?: return null
-        val item = BuiltInRegistries.ITEM.get(Foundation.id(page.item ?: return null))
+        val item = BuiltInRegistries.ITEM.getValue(Foundation.id(page.item ?: return null))
         val recipe = level.recipeManager.recipes.firstOrNull {
             BuiltInRegistries.RECIPE_TYPE.getKey(it.value().type).toString() == page.recipeType && it.value().getResultItem(level.registryAccess()).`is`(item)
         }?.value() ?: return null
@@ -184,9 +184,9 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
         bodyView?.takeIf { it.key == selected }?.let { return it }
         val value = registry.get(selected) ?: return null
         val prefix = when (page.system) { "sol_system" -> "sol"; "barnards_system" -> "barnards"; "proxima_system" -> "proxima"; else -> "tauceti" }
-        val oldId = selected.location().path
+        val oldId = selected.identifier().path
         val description = legacyText(if (value.kind == CelestialBody.Kind.STAR) "book.page.star.$oldId.desc" else "book.page.solarsystem.$prefix.$oldId")
-        val resources = guideResources[oldId].orEmpty().map { ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(it))) }
+        val resources = guideResources[oldId].orEmpty().map { ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(it))) }
         return BodyView(selected, selected.displayName, value.icon, Component.literal(description), resources).also { bodyView = it }
     }
 

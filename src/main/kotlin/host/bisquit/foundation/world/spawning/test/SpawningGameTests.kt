@@ -8,7 +8,7 @@ import host.bisquit.foundation.world.spawning.meteorInterval
 import host.bisquit.foundation.world.spawning.meteorPath
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.util.random.WeightedRandomList
 import net.minecraft.world.entity.EntityType
@@ -18,15 +18,11 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.world.BiomeModifiers
 import net.neoforged.neoforge.event.level.LevelEvent
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import net.neoforged.neoforge.registries.NeoForgeRegistries
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object SpawningGameTests {
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun jungleOcelotsCompeteWithHostileSpawns(helper: GameTestHelper) {
         val entry = MobSpawnSettings.SpawnerData(EntityType.OCELOT, 2, 1, 1)
@@ -41,7 +37,7 @@ object SpawningGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun modifiersReferenceRegisteredBiomesAndEntities(helper: GameTestHelper) {
         val registries = helper.level.registryAccess()
@@ -50,13 +46,13 @@ object SpawningGameTests {
         val modifiers = registries.registryOrThrow(NeoForgeRegistries.Keys.BIOME_MODIFIERS)
         val found = mutableSetOf<String>()
         for ((key, modifier) in modifiers.entrySet()) {
-            if (key.location().namespace != Foundation.ID || modifier !is BiomeModifiers.AddSpawnsBiomeModifier) continue
+            if (key.identifier().namespace != Foundation.ID || modifier !is BiomeModifiers.AddSpawnsBiomeModifier) continue
             helper.assertTrue(modifier.biomes().size() > 0, "Modifier $key must name biomes")
             helper.assertTrue(modifier.spawners().isNotEmpty(), "Modifier $key must name entities")
             for (biome in modifier.biomes()) {
                 val biomeKey = biomes.getResourceKey(biome.value()).orElseThrow()
                 helper.assertTrue(biomes.containsKey(biomeKey), "Missing biome $biomeKey")
-                found.add(biomeKey.location().path)
+                found.add(biomeKey.identifier().path)
                 for (spawn in modifier.spawners()) {
                     helper.assertTrue(entities.getResourceKey(spawn.type).isPresent, "Missing entity in $key")
                     val applied = biome.value().mobSettings.getMobs(spawn.type.category).unwrap()
@@ -74,7 +70,7 @@ object SpawningGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun meteorRatesFollowBodyFrequency(helper: GameTestHelper) {
         helper.assertTrue(meteorInterval(0f) == 0, "Frequency zero disables meteors")
@@ -86,7 +82,7 @@ object SpawningGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty", timeoutTicks = 80)
+    @GameTest(timeoutTicks = 80)
     @JvmStatic
     fun meteorLeavesFallenMeteor(helper: GameTestHelper) {
         for (x in 4..11) for (z in 4..11) helper.setBlock(x, 2, z, Blocks.BEDROCK)
@@ -102,7 +98,7 @@ object SpawningGameTests {
         }
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(timeoutTicks = 40)
     @JvmStatic
     fun fastMeteorStopsAtTheFirstBlockInItsPath(helper: GameTestHelper) {
         for (x in 6..10) for (z in 6..10) helper.setBlock(x, 2, z, Blocks.BEDROCK)
@@ -119,7 +115,7 @@ object SpawningGameTests {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun meteorPathStaysWithinSimulationDistance(helper: GameTestHelper) {
         val offset = Vec3(179.0, 0.0, 9.0)

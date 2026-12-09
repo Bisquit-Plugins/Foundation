@@ -7,24 +7,20 @@ import host.bisquit.foundation.sky.SkyData
 import host.bisquit.foundation.sky.Weather
 import host.bisquit.foundation.space.celestialBodies
 import net.minecraft.core.BlockPos
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.level.block.Blocks
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.nio.file.Files
 import java.nio.file.Path
 import java.util.zip.ZipFile
 import kotlin.io.path.name
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object SkyGameTests {
     private val expected = setOf("moon", "mars", "venus", "mercury", "ceres", "pluto", "haumea", "phobos", "io",
         "europa", "ganymede", "callisto", "enceladus", "titan", "miranda", "triton", "asteroids", "kuiper_belt",
         "proxima_b", "barnarda_c", "barnarda_c1", "tauceti_f")
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun everyDimensionHasSkyData(helper: GameTestHelper) {
         helper.assertTrue(SkyData.profiles.keys == expected,
@@ -34,7 +30,7 @@ object SkyGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun everySkyTextureExists(helper: GameTestHelper) {
         val textures = buildSet {
@@ -72,7 +68,7 @@ object SkyGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun everyDrawnBodyIsRegistered(helper: GameTestHelper) {
         val registry = helper.level.registryAccess().celestialBodies
@@ -83,7 +79,7 @@ object SkyGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun sideSunLightsOnlyAsteroidsAndIsBlockedByWalls(helper: GameTestHelper) {
         helper.assertTrue(SkyData.profiles.filterValues { it.sideSun }.keys == setOf("asteroids"), "Only the asteroid field has a side sun")

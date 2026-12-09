@@ -61,7 +61,7 @@ internal object VenusContent : ContentModule("venus") {
     val VENUS_QUARTZ_ORE = rareBlock("venus_quartz_ore") { DropExperienceBlock(UniformInt.of(2, 5), Properties.of().mapColor(MapColor.STONE).strength(5f,
         3f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.ANY).drops(Drops.WithLookup { block, lookup -> VenusLoot(lookup).mineral(block, Items.QUARTZ) })
     val VENUS_SILICON_ORE = rareBlock("venus_silicon_ore") { DropExperienceBlock(UniformInt.of(2, 5), Properties.of().mapColor(MapColor.STONE).strength(5f,
-        3f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.ANY).dropsOre(Supplier { BuiltInRegistries.ITEM.get(Foundation.id("raw_silicon")) })
+        3f).requiresCorrectToolForDrops()) }.pickaxe(ToolLevel.ANY).dropsOre(Supplier { BuiltInRegistries.ITEM.getValue(Foundation.id("raw_silicon")) })
     val VENUS_TIN_ORE = rareBlock("venus_tin_ore", Properties.of().mapColor(MapColor.STONE).strength(5f,
         3f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY).dropsRaw()
     val LEAD_BLOCK = rareBlock("lead_block", Properties.of().mapColor(MapColor.STONE).strength(2.2f, 0.5f).requiresCorrectToolForDrops()).pickaxe(ToolLevel.ANY)

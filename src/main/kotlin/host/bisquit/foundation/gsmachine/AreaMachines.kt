@@ -166,8 +166,8 @@ internal fun areaGravity(entity: LivingEntity): Double? {
 
 internal object AreaEffects {
     private val machines = WeakHashMap<Level, Map<AreaKind, MutableSet<AreaBlockEntity>>>()
-    private val meteor by lazy { BuiltInRegistries.ENTITY_TYPE.get(Foundation.id("meteor")) }
-    private val fallenMeteor by lazy { BuiltInRegistries.BLOCK.get(Foundation.id("fallen_meteor")) }
+    private val meteor by lazy { BuiltInRegistries.ENTITY_TYPE.getValue(Foundation.id("meteor")) }
+    private val fallenMeteor by lazy { BuiltInRegistries.BLOCK.getValue(Foundation.id("fallen_meteor")) }
 
     fun has(level: Level, kind: AreaKind) = machinesOf(level, kind).isNotEmpty()
 

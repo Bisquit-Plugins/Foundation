@@ -70,7 +70,7 @@ enum class PadKind(val radius: Int, private val singleId: String, private val fu
         (level !is LevelReader || level.hasChunkAt(it)) && level.getBlockState(it).`is`(full)
     }
 
-    private fun block(id: String) = BuiltInRegistries.BLOCK.get(Foundation.id(id))
+    private fun block(id: String) = BuiltInRegistries.BLOCK.getValue(Foundation.id(id))
 
     companion object {
         private val SHAPE: VoxelShape = Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0)

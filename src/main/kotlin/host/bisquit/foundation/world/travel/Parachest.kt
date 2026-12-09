@@ -75,7 +75,7 @@ class Parachest(type: EntityType<Parachest>, level: Level) : Entity(type, level)
 
     private fun placeAt(pos: BlockPos): Boolean {
         if (!level().getBlockState(pos).canBeReplaced()) return false
-        val block = BuiltInRegistries.BLOCK.get(ParachestBlock.ID)
+        val block = BuiltInRegistries.BLOCK.getValue(ParachestBlock.ID)
         if (!level().setBlockAndUpdate(pos, block.defaultBlockState().setValue(ParachestBlock.COLOR, color))) return false
         (level().getBlockEntity(pos) as? ParachestBlockEntity)?.hold?.copyFrom(hold)
         return true

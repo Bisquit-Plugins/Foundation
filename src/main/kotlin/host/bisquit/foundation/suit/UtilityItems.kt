@@ -11,7 +11,7 @@ import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.Mth
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
@@ -36,7 +36,7 @@ import net.minecraft.world.phys.HitResult
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import kotlin.math.roundToInt
 
-internal fun item(id: String) = BuiltInRegistries.ITEM.get(Foundation.id(id))
+internal fun item(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))
 internal fun stack(id: String) = ItemStack(item(id))
 internal fun data(stack: ItemStack) = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag()
 internal fun update(stack: ItemStack, change: (CompoundTag) -> Unit) = CustomData.update(DataComponents.CUSTOM_DATA, stack, change)
@@ -134,7 +134,7 @@ class EmergencyTeleportItem : Item(Properties().stacksTo(1)) {
                 if (pad.addressValid && pad.energy.stored >= pad.energyUsage && !pad.disabled) {
                     update(stack) {
                         it.putLong("suit_teleport_pos", pad.blockPos.asLong())
-                        it.putString("suit_teleport_dimension", level.dimension().location().toString())
+                        it.putString("suit_teleport_dimension", level.dimension().identifier().toString())
                     }
                 } else player.sendSystemMessage(suitText("message.invalid_teleport_conf"))
             } else update(stack) { it.putBoolean("suit_teleport_enabled", !it.getBoolean("suit_teleport_enabled")) }
@@ -157,7 +157,7 @@ internal fun tickEmergencyTeleport(player: Player) {
     val stack = player.inventory.items.firstOrNull { it.item is EmergencyTeleportItem } ?: return
     val tag = data(stack)
     if (!tag.getBoolean("suit_teleport_enabled") || !tag.contains("suit_teleport_pos") ||
-        tag.getString("suit_teleport_dimension") != player.level().dimension().location().toString()) return
+        tag.getString("suit_teleport_dimension") != player.level().dimension().identifier().toString()) return
     val pos = BlockPos.of(tag.getLong("suit_teleport_pos"))
     player.sendSystemMessage(suitText("message.emergency_teleport").append(" X:${pos.x} Y:${pos.y} Z:${pos.z}"))
     player.teleportTo(pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble())
@@ -198,8 +198,8 @@ class AnimalCageItem : Item(Properties().durability(64)) {
     override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
         tooltip += suitText("animal_cage.desc")
         val entity = data(stack).getCompound("entityData")
-        val id = ResourceLocation.tryParse(entity.getString("id")) ?: return
-        val line = suitText("animal_cage_stored.desc").append(" ").append(BuiltInRegistries.ENTITY_TYPE.get(id).description)
+        val id = Identifier.tryParse(entity.getString("id")) ?: return
+        val line = suitText("animal_cage_stored.desc").append(" ").append(BuiltInRegistries.ENTITY_TYPE.getValue(id).description)
         val name = context.registries()?.let { registries ->
             entity.getString("CustomName").takeIf(String::isNotEmpty)?.let { Component.Serializer.fromJson(it, registries) }
         }

@@ -111,4 +111,4 @@ internal fun fluidContainer(accepts: (FluidStack) -> Boolean, output: Boolean = 
 private val VALVE by lazy { refiningItem("atmospheric_valve") }
 
 internal fun isValve(stack: ItemStack) = stack.`is`(VALVE)
-internal fun refiningItem(id: String) = BuiltInRegistries.ITEM.get(Foundation.id(id))
+internal fun refiningItem(id: String) = BuiltInRegistries.ITEM.getValue(Foundation.id(id))

@@ -68,7 +68,7 @@ object CutsceneFeature : Feature {
         modBus.addListener { event: RegisterPayloadHandlersEvent ->
             val registrar = event.registrar("1")
             registrar.playToClient(PlayCutscenePayload.TYPE, PlayCutscenePayload.CODEC) { payload, _ ->
-                if (FMLEnvironment.dist.isClient) CutsceneClient.play(payload.cutscene)
+                if (FMLEnvironment.getDist().isClient) CutsceneClient.play(payload.cutscene)
             }
             registrar.playToServer(CutsceneFinishedPayload.TYPE, CutsceneFinishedPayload.CODEC) { _, context ->
                 (context.player() as? ServerPlayer)?.let(::finish)

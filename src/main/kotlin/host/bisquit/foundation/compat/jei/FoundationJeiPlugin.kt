@@ -40,7 +40,7 @@ import mezz.jei.api.registration.*
 import mezz.jei.api.runtime.IJeiRuntime
 import net.minecraft.client.Minecraft
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.inventory.MenuType
 import net.minecraft.world.inventory.CraftingMenu
 import net.minecraft.world.item.ItemStack
@@ -57,7 +57,7 @@ class FoundationJeiPlugin : IModPlugin {
     private lateinit var refining: RefiningCategories
     private var workbenches = emptyList<WorkbenchCategory>()
 
-    override fun getPluginUid(): ResourceLocation = ResourceLocation.fromNamespaceAndPath(Foundation.ID, "jei")
+    override fun getPluginUid(): Identifier = Identifier.fromNamespaceAndPath(Foundation.ID, "jei")
 
     override fun onRuntimeAvailable(jeiRuntime: IJeiRuntime) {
         JeiTour.runtime = jeiRuntime

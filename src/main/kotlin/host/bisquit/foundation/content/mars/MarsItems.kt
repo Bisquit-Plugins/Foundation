@@ -11,7 +11,7 @@ import host.bisquit.foundation.rocket.RocketTier
 import host.bisquit.foundation.tool.DeshPickaxeItem
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.BlockTags
 import net.minecraft.world.entity.Entity
@@ -90,7 +90,7 @@ object MarsItems : ContentModule("mars_items") {
     private fun armor(id: String, type: ArmorItem.Type, durability: Int) = item(id, Tab.GEAR) {
         object : ArmorItem(DESH_MATERIAL, type, spaceItem().durability(durability)) {
             override fun getArmorTexture(stack: ItemStack, entity: Entity, slot: EquipmentSlot, layer: ArmorMaterial.Layer,
-                innerModel: Boolean): ResourceLocation = deshArmorTextures[when (slot) { EquipmentSlot.HEAD -> 0; EquipmentSlot.LEGS -> 2; else -> 1 }]
+                innerModel: Boolean): Identifier = deshArmorTextures[when (slot) { EquipmentSlot.HEAD -> 0; EquipmentSlot.LEGS -> 2; else -> 1 }]
         }
     }
 

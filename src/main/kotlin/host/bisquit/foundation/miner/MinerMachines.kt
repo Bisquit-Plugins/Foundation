@@ -16,7 +16,7 @@ object MinerMachines : MachineFamily() {
     val types = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Foundation.ID)
     @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
     val BASE = types.register("miner_base") { ->
-        BlockEntityType.Builder.of(::MinerBase, BuiltInRegistries.BLOCK.get(Foundation.id("miner_base_full"))).build(null)
+        BlockEntityType.Builder.of(::MinerBase, BuiltInRegistries.BLOCK.getValue(Foundation.id("miner_base_full"))).build(null)
     }
     val MENU = menu<MinerBase>("miner_base") {
         slot(0, 230, 108)
@@ -32,7 +32,7 @@ object MinerMachines : MachineFamily() {
 
     /** The docking face is closed to pipes; the seven multiblock parts share their master's ports. */
     fun registerDockCapabilities(event: RegisterCapabilitiesEvent) {
-        val blocks = arrayOf("miner_base_full", "multiblock_part").map { BuiltInRegistries.BLOCK.get(Foundation.id(it)) }.toTypedArray()
+        val blocks = arrayOf("miner_base_full", "multiblock_part").map { BuiltInRegistries.BLOCK.getValue(Foundation.id(it)) }.toTypedArray()
         event.registerBlock(Capabilities.EnergyStorage.BLOCK, { level, pos, _, _, side ->
             base(level, pos)?.takeIf { it.complete }?.let { if (side == null || side == it.facing.opposite) it.energy.input else null }
         }, *blocks)

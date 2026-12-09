@@ -20,7 +20,7 @@ import host.bisquit.foundation.rocket.RocketFeature
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -29,13 +29,9 @@ import net.minecraft.world.level.material.Fluids
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object RefiningGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun loaderWaitsForScanAndChargesForPreviousLoad(helper: GameTestHelper) {
         val center = BlockPos(7, 2, 7)
@@ -63,7 +59,7 @@ object RefiningGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun refineryCombinesOilAliases(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -82,7 +78,7 @@ object RefiningGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun loaderCyclesAndSavesFluidAndEnergySides(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -102,7 +98,7 @@ object RefiningGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun refineryDrainsCanisterAndRefinesOnPower(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -118,7 +114,7 @@ object RefiningGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun loaderFuelsRocketThroughAssembledPad(helper: GameTestHelper) {
         val center = BlockPos(7, 2, 7)
@@ -140,7 +136,7 @@ object RefiningGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun liquefierCondensesMethane(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -156,7 +152,7 @@ object RefiningGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun liquefierKeepsOneAtmosphericProductAtATime(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -175,7 +171,7 @@ object RefiningGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun liquefierTopAcceptsOnlyBatteryAndShiftClickRoutesContainers(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -191,7 +187,7 @@ object RefiningGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun liquefierDispensesMethaneCondensateIntoFuelCanister(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -207,7 +203,7 @@ object RefiningGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun synthesizerUsesHydrogenAndCarbonFragments(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -224,7 +220,7 @@ object RefiningGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun electrolyzerSplitsWaterAndSeparatesOutputSides(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -245,7 +241,7 @@ object RefiningGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun terraformerGrowsBubbleAndGreensMarsSurface(helper: GameTestHelper) {
         val pos = BlockPos(7, 3, 7)
@@ -265,7 +261,7 @@ object RefiningGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun multipleTanksPersistAndRestrictCapabilities(helper: GameTestHelper) {
         val pos = BlockPos(4, 2, 4)
@@ -289,5 +285,5 @@ object RefiningGameTests {
         helper.succeed()
     }
 
-    private fun item(id: String) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))
+    private fun item(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
 }

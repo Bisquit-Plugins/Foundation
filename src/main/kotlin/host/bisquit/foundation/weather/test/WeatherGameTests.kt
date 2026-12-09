@@ -2,7 +2,7 @@ package host.bisquit.foundation.weather.test
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.RegistryFriendlyByteBuf
@@ -13,8 +13,6 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import net.neoforged.neoforge.network.connection.ConnectionType
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.test.CoreGameTests
@@ -25,10 +23,8 @@ import host.bisquit.foundation.space.celestialBodies
 import host.bisquit.foundation.weather.*
 import io.netty.buffer.Unpooled
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object WeatherGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun weatherSnapshotRefreshesAfterStormChanges(helper: GameTestHelper) {
         val data = WeatherState()
@@ -43,7 +39,7 @@ object WeatherGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun timersStartStopAndRepeatWithinTheirBounds(helper: GameTestHelper) {
         val random = RandomSource.create(78L)
@@ -72,7 +68,7 @@ object WeatherGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun emptyDimensionsAndDisabledCyclesPauseTimers(helper: GameTestHelper) {
         val state = StormState(active = true, remaining = 123, untilNext = 67, intensity = .4f)
@@ -88,7 +84,7 @@ object WeatherGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun variableIntensitySettlesOnItsTarget(helper: GameTestHelper) {
         var state = StormState(active = true, remaining = 500, intensity = .3f, targetIntensity = .302f, targetRemaining = 100)
@@ -97,7 +93,7 @@ object WeatherGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun saveLoadAndPayloadPreserveEveryTimer(helper: GameTestHelper) {
         val data = WeatherState()
@@ -120,7 +116,7 @@ object WeatherGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun dustHurtsOnlyExposedPlayersAtTheOldRate(helper: GameTestHelper) {
         val exposed = player(helper)
@@ -138,7 +134,7 @@ object WeatherGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true)
+    @GameTest(skyAccess = true)
     @JvmStatic
     fun roofsAndSuppliedAirShelterPlayers(helper: GameTestHelper) {
         val player = player(helper)
@@ -151,7 +147,7 @@ object WeatherGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun titanRainRespectsProtectiveArmorAndItsInterval(helper: GameTestHelper) {
         val bare = player(helper)
@@ -161,7 +157,7 @@ object WeatherGameTests {
         listOf(
             EquipmentSlot.HEAD to "space_suit_head", EquipmentSlot.CHEST to "space_suit_chestplate",
             EquipmentSlot.LEGS to "space_suit_leggings", EquipmentSlot.FEET to "space_suit_feet",
-        ).forEach { (slot, id) -> armored.setItemSlot(slot, ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))) }
+        ).forEach { (slot, id) -> armored.setItemSlot(slot, ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))) }
         applyWeatherEffects(armored, WeatherKind.ACID_RAIN, true, 15, true, true, 1f)
         helper.assertTrue(armored.health == 20f, "A complete protective suit must stop toxic rain")
         helper.assertTrue(weatherDamage(WeatherKind.DUST_STORM, true, 20, true, true, true, 1f) == .5f, "The suit must not prevent dust damage")
@@ -172,7 +168,7 @@ object WeatherGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun meteoricRainRequestsMeteorsAtOneInTwelve(helper: GameTestHelper) {
         val random = RandomSource.create(631L)
@@ -194,7 +190,7 @@ object WeatherGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun eachToggleCommandStartsAndStopsItsStorm(helper: GameTestHelper) {
         val random = RandomSource.create(17L)
@@ -218,7 +214,7 @@ object WeatherGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun weatherTableCoversBodiesAndLightningConditions(helper: GameTestHelper) {
         val bodies = helper.level.registryAccess().celestialBodies.keySet()

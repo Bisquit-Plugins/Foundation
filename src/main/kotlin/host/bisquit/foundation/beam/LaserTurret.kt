@@ -18,7 +18,7 @@ import net.minecraft.nbt.ListTag
 import net.minecraft.nbt.StringTag
 import net.minecraft.nbt.Tag
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
@@ -66,7 +66,7 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
     var owner: UUID? = null
     var ownerName = ""
     val players = mutableSetOf<String>()
-    val entities = mutableSetOf<ResourceLocation>()
+    val entities = mutableSetOf<Identifier>()
     val muzzle: Vec3 get() = Vec3.atBottomCenterOf(worldPosition).add(0.0, 1.78, 0.0)
     val powered get() = energy.stored > SHOT_COST && !disabled && !redstoneOff
 
@@ -191,7 +191,7 @@ class LaserTurret(pos: BlockPos, state: BlockState) : MachineBlockEntity(BeamMac
         players.clear()
         tag.getList("Players", Tag.TAG_STRING.toInt()).forEach { players += it.asString }
         entities.clear()
-        tag.getList("Entities", Tag.TAG_STRING.toInt()).forEach { entry -> ResourceLocation.tryParse(entry.asString)?.let(entities::add) }
+        tag.getList("Entities", Tag.TAG_STRING.toInt()).forEach { entry -> Identifier.tryParse(entry.asString)?.let(entities::add) }
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {

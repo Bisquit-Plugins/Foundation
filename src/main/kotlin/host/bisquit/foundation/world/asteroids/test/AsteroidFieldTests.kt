@@ -13,7 +13,7 @@ import host.bisquit.foundation.world.asteroids.nearestAsteroid
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.Registries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.RegistryOps
 import net.minecraft.resources.ResourceKey
@@ -25,13 +25,9 @@ import net.minecraft.world.level.chunk.UpgradeData
 import net.minecraft.world.level.dimension.LevelStem
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.blending.Blender
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object AsteroidFieldTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun baseColumnsRefreshAfterReseeding(helper: GameTestHelper) {
         val holder = field(helper, "asteroids")
@@ -55,7 +51,7 @@ object AsteroidFieldTests {
     private const val SEED = 8_675_309L
     private val dimensions = listOf("asteroids", "kuiper_belt")
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun dimensionsDecodeAndGenerateSparseFields(helper: GameTestHelper) {
         val level = helper.level
@@ -104,7 +100,7 @@ object AsteroidFieldTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun bordersAndRepeatedSeedsAgree(helper: GameTestHelper) {
         dimensions.forEach { name ->
@@ -133,7 +129,7 @@ object AsteroidFieldTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun centerQueriesMatchTerrain(helper: GameTestHelper) {
         dimensions.forEach { name ->
@@ -161,7 +157,7 @@ object AsteroidFieldTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun hollowAsteroidsKeepTheirInteriors(helper: GameTestHelper) {
         dimensions.forEach { name ->

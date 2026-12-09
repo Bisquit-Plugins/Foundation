@@ -21,7 +21,7 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.data.recipes.RecipeCategory
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.data.recipes.ShapedRecipeBuilder
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.level.block.Block
@@ -74,7 +74,7 @@ object MarsTerrain : MarsBlockModule("mars_terrain") {
     override fun recipes(output: RecipeOutput) {
         DESH_DECORATION_BLOCKS.zip(deshRecipePatterns).forEach { (base, pattern) ->
             ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, base, 4)
-                .define('X', Tags.Items.STONES).define('Y', TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "plates/desh")))
+                .define('X', Tags.Items.STONES).define('Y', TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "plates/desh")))
                 .apply { pattern.forEach(::pattern) }
                 .unlockedBy("has_desh", InventoryChangeTrigger.TriggerInstance.hasItems(MarsItems.COMPRESSED_DESH)).save(output)
         }

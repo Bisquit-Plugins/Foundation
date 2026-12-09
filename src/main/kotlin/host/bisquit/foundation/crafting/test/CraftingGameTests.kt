@@ -18,7 +18,7 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
@@ -30,16 +30,12 @@ import net.neoforged.neoforge.attachment.AttachmentHolder
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object CraftingGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun unopenedSchematicMenuCannotUnlock(helper: GameTestHelper) {
-        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("compact_rocket_assembler")))
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.getValue(Foundation.id("compact_rocket_assembler")))
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val pos = helper.absolutePos(POS)
         player.setPos(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5)
@@ -52,7 +48,7 @@ object CraftingGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun rocketCraftingModesSelectCompletePageSets(helper: GameTestHelper) {
         fun page(name: String) = checkNotNull(SchematicPages.find(Foundation.id(name)))
@@ -68,7 +64,7 @@ object CraftingGameTests {
 
     private val POS = BlockPos(3, 1, 3)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun circuitRecipesMatchLegacyTags(helper: GameTestHelper) {
         val recipe = helper.level.recipeManager.getAllRecipesFor(Fabricators.RECIPES.get())
@@ -83,10 +79,10 @@ object CraftingGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 100)
+    @GameTest(timeoutTicks = 100)
     @JvmStatic
     fun fabricatorRematchesWhenAMissGetsItsLastInput(helper: GameTestHelper) {
-        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("circuit_fabricator")))
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.getValue(Foundation.id("circuit_fabricator")))
         val machine = helper.getBlockEntity<CircuitFabricatorBlockEntity>(POS)
         machine.energy.stored = machine.energy.capacity
         machine.inventory[1] = ItemStack(Items.DIAMOND)
@@ -99,12 +95,12 @@ object CraftingGameTests {
         }.thenWaitUntil { helper.assertTrue(machine.progress > 0, "Adding the last ingredient must start fabricating") }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 400)
+    @GameTest(timeoutTicks = 400)
     @JvmStatic
     fun fabricatorsMakeWafersAndUseEnergy(helper: GameTestHelper) {
         val machines = listOf("circuit_fabricator", "advanced_circuit_fabricator").mapIndexed { index, id ->
             val pos = POS.offset(index * 2, 0, 0)
-            helper.setBlock(pos, BuiltInRegistries.BLOCK.get(Foundation.id(id)))
+            helper.setBlock(pos, BuiltInRegistries.BLOCK.getValue(Foundation.id(id)))
             helper.getBlockEntity<CircuitFabricatorBlockEntity>(pos).apply {
                 energy.stored = energy.capacity
                 inventory[1] = ItemStack(Items.DIAMOND)
@@ -126,7 +122,7 @@ object CraftingGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyCraftingRecipeLoads(helper: GameTestHelper) {
         val manager = helper.level.recipeManager
@@ -151,10 +147,10 @@ object CraftingGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun tierOneRocketCargoAndConsumption(helper: GameTestHelper) {
-        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("compact_rocket_assembler")))
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.getValue(Foundation.id("compact_rocket_assembler")))
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val pos = helper.absolutePos(POS)
         player.setPos(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5)
@@ -176,10 +172,10 @@ object CraftingGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun schematicUnlockGatesTierTwo(helper: GameTestHelper) {
-        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("compact_rocket_assembler")))
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.getValue(Foundation.id("compact_rocket_assembler")))
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
         val pos = helper.absolutePos(POS)
         player.setPos(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5)
@@ -200,7 +196,7 @@ object CraftingGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun schematicsSurviveSavingAndDeath(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
@@ -220,10 +216,10 @@ object CraftingGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun fabricatorAutomationBalancesSilicon(helper: GameTestHelper) {
-        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("circuit_fabricator")))
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.getValue(Foundation.id("circuit_fabricator")))
         val capability = checkNotNull(helper.level.getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(POS), Direction.UP))
         val machine = helper.getBlockEntity<CircuitFabricatorBlockEntity>(POS)
         machine.inventory[2] = stack("raw_silicon").copyWithCount(4)
@@ -234,10 +230,10 @@ object CraftingGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun workbenchPartsFollowMainBlock(helper: GameTestHelper) {
-        helper.setBlock(POS, BuiltInRegistries.BLOCK.get(Foundation.id("rocket_assembler")))
+        helper.setBlock(POS, BuiltInRegistries.BLOCK.getValue(Foundation.id("rocket_assembler")))
         val machine = helper.getBlockEntity<WorkbenchBlockEntity>(POS)
         machine.createParts()
         helper.assertTrue(Workbenches.offsets.all { Workbenches.isPart(helper.level.getBlockState(helper.absolutePos(POS.offset(it)))) },
@@ -248,5 +244,5 @@ object CraftingGameTests {
         helper.succeed()
     }
 
-    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))
+    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
 }

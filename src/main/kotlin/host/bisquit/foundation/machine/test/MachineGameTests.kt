@@ -18,7 +18,7 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.level.block.EntityBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.network.ConnectionProtocol
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket
@@ -34,8 +34,6 @@ import net.minecraft.world.level.block.Block
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.util.FakePlayer
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import net.neoforged.neoforge.network.registration.ChannelAttributes
 import net.neoforged.neoforge.network.registration.NetworkChannel
 import net.neoforged.neoforge.network.registration.NetworkPayloadSetup
@@ -43,10 +41,8 @@ import net.neoforged.neoforge.network.registration.NetworkRegistry
 import com.mojang.authlib.GameProfile
 import java.util.UUID
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object MachineGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun worldUpdatesExcludeInventoryAndEnergy(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
@@ -63,7 +59,7 @@ object MachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun bubbleUpdatesContainOnlyChangedRenderState(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.OXYGEN_DISTRIBUTOR.get())
@@ -83,44 +79,44 @@ object MachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun powerRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "PowerBlockEntity", emptySet(),
         setOf("currentAngle", "targetAngle", "bladeAngle", "windBoost", "fan", "raining", "showArea"))
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun terraformerRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "Terraformer", setOf("radius", "bubbleVisible"))
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun collectorRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "OxygenCollector", setOf("areaVisible"))
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun areaRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "AreaBlockEntity", setOf("bubbleSize", "visible"), setOf("active", "radius"))
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun telepadRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "Telepad", setOf("addressValid", "targetStatus", "teleportTime", "HasTeleportEnergy"))
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun turretRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "LaserTurret", setOf("targetId", "chargeLevel", "shotTicks", "shotX", "shotY", "shotZ"))
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun beamRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "BeamNode", setOf("active", "mode"), setOf("Target"))
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun hydroponicRenderTags(helper: GameTestHelper) {
         verifyRenderTags(helper, "HydroponicBaseBlockEntity", emptySet(), finish = false)
         verifyRenderTags(helper, "HydroponicFarmBlockEntity", setOf("crop", "progress"))
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun gasRenderTags(helper: GameTestHelper) {
         verifyRenderTags(helper, "GasCollectorBlockEntity", setOf("active", "visible", "RenderRadius"), finish = false)
         verifyRenderTags(helper, "GasBurnerBlockEntity", setOf("active"))
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun painterRenderTags(helper: GameTestHelper) = verifyRenderTags(helper, "PainterBlockEntity", setOf("glass", "clearGlass", "strongGlass"))
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun utilityRenderTags(helper: GameTestHelper) {
         verifyRenderTags(helper, "ArcLampBlockEntity", setOf("Rotation"), finish = false)
         verifyRenderTags(helper, "EmergencyPostBlockEntity", setOf("Open"), finish = false)
@@ -130,19 +126,19 @@ object MachineGameTests {
         verifyRenderTags(helper, "CryogenicBlockEntity", emptySet())
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun minerAndAirlockRenderTags(helper: GameTestHelper) {
         verifyRenderTags(helper, "MinerBase", emptySet(), finish = false)
         verifyRenderTags(helper, "AirLockController", emptySet())
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun displayAndStorageRenderTags(helper: GameTestHelper) {
         verifyRenderTags(helper, "DisplayBlockEntity", setOf("Channel", "Connections"), finish = false)
         verifyRenderTags(helper, "FluidTankBlockEntity", setOf("Fluid"))
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun fixtureAndPartRenderTags(helper: GameTestHelper) {
         verifyRenderTags(helper, "LightingPanelEntity", setOf("Base", "Color"), finish = false)
         verifyRenderTags(helper, "MeteorBlockEntity", setOf("Heat"), finish = false)
@@ -178,7 +174,7 @@ object MachineGameTests {
             ServerboundCustomPayloadPacket(payload))
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun forgedMachineButtonsAndIndexesDoNothing(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
@@ -198,7 +194,7 @@ object MachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun storageShiftClickDrainsChargedBatteries(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ENERGY_STORAGE_MODULE.get())
@@ -213,7 +209,7 @@ object MachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun electricCompressorRejectsMismatchedOutput(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_COMPRESSOR.get())
@@ -229,7 +225,7 @@ object MachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun sneakWrenchMovesPowerSideAndSavesIt(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
@@ -257,7 +253,7 @@ object MachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun takingFurnaceOutputAwardsSmeltingExperience(helper: GameTestHelper) {
         val player = FakePlayer(helper.level, GameProfile(UUID.randomUUID(), "furnace-test"))
@@ -282,7 +278,7 @@ object MachineGameTests {
 
     private val ORIGIN = BlockPos(0, 1, 0)
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun electricFurnacesSmeltOnPower(helper: GameTestHelper) {
         val furnace = helper.poweredFurnace(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
@@ -295,7 +291,7 @@ object MachineGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 300)
+    @GameTest(timeoutTicks = 300)
     @JvmStatic
     fun compressorCompressesIron(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.COMPRESSOR.get())
@@ -309,7 +305,7 @@ object MachineGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun compressorAutomationBalancesIngredientsAndUsesBottomForOutput(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.COMPRESSOR.get())
@@ -327,7 +323,7 @@ object MachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun outsideChangesMarkTheChunkAndRecipesFollowTheInput(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
@@ -342,7 +338,7 @@ object MachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun brokenMachineDropsContents(helper: GameTestHelper) {
         val furnace = helper.poweredFurnace(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
@@ -353,7 +349,7 @@ object MachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun shiftClickFollowsSlotRules(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())
@@ -374,7 +370,7 @@ object MachineGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun shiftClickOntoAMachineStackMarksItChanged(helper: GameTestHelper) {
         helper.setBlock(ORIGIN, CoreMachines.ELECTRIC_FURNACE.get())

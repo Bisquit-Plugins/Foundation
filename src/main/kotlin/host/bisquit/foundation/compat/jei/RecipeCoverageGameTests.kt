@@ -12,16 +12,12 @@ import host.bisquit.foundation.refining.Refinery
 import host.bisquit.foundation.refining.WaterElectrolyzer
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
 /** Kept independent of the plugin and JEI so a dedicated server can verify category recipe coverage. */
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object RecipeCoverageGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun categoriesHaveRecipes(helper: GameTestHelper) {
         val types = setOf("compressing", "circuit_fabricating", "rocket_assembler", "assembling", "recycling", "rocket_assembling",
@@ -40,7 +36,7 @@ object RecipeCoverageGameTests {
         val compression = OxygenRecipes.compression()
         val refills = OxygenRecipes.refill(helper.level)
         helper.assertTrue(compression.isNotEmpty() && refills.isNotEmpty(), "Oxygen display recipes must include the registered tanks and supplies")
-        val refinery = Refinery(BlockPos.ZERO, BuiltInRegistries.BLOCK.get(Foundation.id("refinery")).defaultBlockState())
+        val refinery = Refinery(BlockPos.ZERO, BuiltInRegistries.BLOCK.getValue(Foundation.id("refinery")).defaultBlockState())
         val refining = RefiningRecipes.refining()
         helper.assertTrue(refining.isNotEmpty() && refining.all { recipe ->
             recipe.oils.isNotEmpty() && recipe.oils.all { refinery.oilTank.isFluidValid(0, it) } && refinery.fuelTank.isFluidValid(0, recipe.fuel)

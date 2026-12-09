@@ -14,7 +14,7 @@ import host.bisquit.foundation.suit.*
 import host.bisquit.foundation.survival.*
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionHand
@@ -36,13 +36,9 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object SuitGameTests {
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun advancedBattery(helper: GameTestHelper) = battery(helper, "advanced_battery", 60000)
 
     private fun battery(helper: GameTestHelper, id: String, capacity: Int) {
@@ -61,7 +57,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun nightvisionUsesInstalledComponentAndStopsWithoutEnergy(helper: GameTestHelper) {
         val player = player(helper)
         val helmet = module("space_suit_head", "nightvision")
@@ -77,7 +73,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun conflictingAndWrongSlotModulesCannotRun(helper: GameTestHelper) {
         val helmet = module("space_suit_head", "sensor", "nightvision", "speed")
         helper.assertTrue(modules(helmet).count { it == SuitModule.SENSOR || it == SuitModule.NIGHTVISION } == 1,
@@ -90,7 +86,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun heavySuitPassesSurvivalChecks(helper: GameTestHelper) {
         val player = player(helper)
         suitSlots.zip(listOf("head", "chest", "legs", "feet")).forEach { (slot, id) -> player.setItemSlot(slot, stack("space_suit_$id")) }
@@ -104,7 +100,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun jetpackRequiresHeldJumpAndEnergy(helper: GameTestHelper) {
         val player = player(helper)
         val jetpack = stack("jetpack")
@@ -126,7 +122,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun tabletsTreatRadiationWithoutImmediatelyRemovingSickness(helper: GameTestHelper) {
         val player = player(helper)
         val tablets = stack("antiradiation_tablets")
@@ -142,7 +138,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun passiveModulesWorkWithoutChargingDisabledSuit(helper: GameTestHelper) {
         val player = player(helper)
         val helmet = module("space_suit_head", "autofeeding")
@@ -158,7 +154,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun schematicBoxAndEmergencyKitsUnpackTheirOldContents(helper: GameTestHelper) {
         for ((id, kit) in listOf("schematic_box" to Kit.SCHEMATICS, "advanced_emergency_kit" to Kit.EMERGENCY, "colonist_kit" to Kit.COLONIST)) {
             val player = player(helper)
@@ -173,7 +169,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun cagePreservesAndReleasesAnAnimal(helper: GameTestHelper) {
         val player = player(helper)
         val cage = stack("animal_cage")
@@ -195,7 +191,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun creativeCageKeepsTheAnimal(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.CREATIVE)
         val cage = stack("animal_cage")
@@ -209,7 +205,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun gasExtractorFillsCanisterAndRemovesGas(helper: GameTestHelper) {
         val player = player(helper)
         val extractor = stack("gas_extractor")
@@ -224,7 +220,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun scannerCountsBlocksAndConsumesEnergy(helper: GameTestHelper) {
         val player = player(helper)
         val scanner = stack("geo_scanner")
@@ -243,7 +239,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun bucketCollectsIce(helper: GameTestHelper) {
         val player = player(helper)
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(Items.BUCKET))
@@ -256,7 +252,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun plasmaToolCoolsAndConsumesAReplacementCell(helper: GameTestHelper) {
         val player = player(helper)
         val pickaxe = stack("plasma_pickaxe")
@@ -271,7 +267,7 @@ object SuitGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY) @JvmStatic
+    @GameTest @JvmStatic
     fun wolfThermalSuitPreventsExtremeTemperatureDamage(helper: GameTestHelper) {
         val bare = helper.spawnWithNoFreeWill(CreatureFeature.astroWolf.get(), BlockPos(6, 2, 6))
         val suited = helper.spawnWithNoFreeWill(CreatureFeature.astroWolf.get(), BlockPos(8, 2, 8))

@@ -54,7 +54,7 @@ abstract class GalacticraftBlocks(name: String) : ContentModule(name) {
 }
 
 /** An item owned by another group, looked up by id when it is first needed. */
-internal fun foreignItem(id: String) = Supplier<Item> { BuiltInRegistries.ITEM.get(Foundation.id(id)) }
+internal fun foreignItem(id: String) = Supplier<Item> { BuiltInRegistries.ITEM.getValue(Foundation.id(id)) }
 
 /** Stone-like block that needs a pickaxe to drop anything. */
 internal fun rock(hardness: Float, resistance: Float): Properties =

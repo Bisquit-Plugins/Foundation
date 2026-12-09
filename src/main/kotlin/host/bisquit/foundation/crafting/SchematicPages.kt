@@ -4,7 +4,7 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
 
 data class PageSlot(val index: Int, val x: Int, val y: Int)
@@ -48,7 +48,7 @@ object SchematicPages {
     val first get() = enabled.first()
     val add get() = enabled.last()
 
-    fun find(id: ResourceLocation) = all.find { it.id == id }
+    fun find(id: Identifier) = all.find { it.id == id }
     fun forItem(stack: ItemStack) = enabled.find { it.schematic == BuiltInRegistries.ITEM.getKey(stack.item).path &&
         BuiltInRegistries.ITEM.getKey(stack.item).namespace == Foundation.ID }
 }

@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.block.model.BakedQuad
 import net.minecraft.client.renderer.block.model.ItemOverrides
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.client.resources.model.BlockModelRotation
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.RandomSource
 import net.neoforged.neoforge.client.model.data.ModelData
 import net.neoforged.neoforge.client.model.geometry.StandaloneGeometryBakingContext
@@ -23,11 +23,11 @@ import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite
 internal object MinerModels {
     private class Part(val quads: List<BakedQuad>, val type: RenderType)
     private val parts = mutableMapOf<String, MutableMap<String, Part>>()
-    private val effects = mutableMapOf<ResourceLocation, RenderType>()
+    private val effects = mutableMapOf<Identifier, RenderType>()
     fun clear() { parts.clear(); effects.clear() }
 
     @Suppress("INFERRED_INVISIBLE_RETURN_TYPE_WARNING")
-    fun effect(texture: ResourceLocation): RenderType = effects.getOrPut(texture) {
+    fun effect(texture: Identifier): RenderType = effects.getOrPut(texture) {
         RenderType.create("astro_miner_effect", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, RenderType.TRANSIENT_BUFFER_SIZE, false, true,
             RenderType.CompositeState.builder()
                 .setShaderState(RenderStateShard.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)

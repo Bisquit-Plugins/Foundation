@@ -8,7 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 
 internal enum class BeamAction { ADDRESS, TARGET_ADDRESS, LIST_MODE, METEORS, TEAM, PLAYER, ENTITY, CLOSEST, LOW_HEALTH, HIGH_HEALTH, POWER_SIDE }
@@ -60,7 +60,7 @@ internal object BeamNetwork {
                                     else if (machine.players.size < 256) machine.players.add(name)
                                 }
                             }
-                            BeamAction.ENTITY -> ResourceLocation.tryParse(payload.value)?.let {
+                            BeamAction.ENTITY -> Identifier.tryParse(payload.value)?.let {
                                 if (it in machine.entities) machine.entities.remove(it)
                                 else if (machine.entities.size < 256 && BuiltInRegistries.ENTITY_TYPE.containsKey(it)) machine.entities.add(it)
                             }

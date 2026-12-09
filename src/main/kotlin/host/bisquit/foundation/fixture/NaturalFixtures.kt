@@ -79,7 +79,7 @@ class FallenMeteorBlock(properties: Properties) : Block(properties), EntityBlock
 
     override fun getDrops(state: BlockState, params: LootParams.Builder): MutableList<ItemStack> {
         val drops = super.getDrops(state, params)
-        drops.filter { it.`is`(BuiltInRegistries.ITEM.get(Foundation.id("raw_meteoric_iron"))) }
+        drops.filter { it.`is`(BuiltInRegistries.ITEM.getValue(Foundation.id("raw_meteoric_iron"))) }
             .forEach { it.count = 1 + (params.level.random.nextFloat() + 0.75f).toInt() }
         return drops
     }
@@ -123,7 +123,7 @@ class MeteorBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(FixtureE
 class DenseIceBlock(properties: Properties) : HalfTransparentBlock(properties.randomTicks()) {
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
         if (level.getBrightness(LightLayer.BLOCK, pos) <= 13 - state.getLightBlock(level, pos)) return
-        val brightAir = BuiltInRegistries.BLOCK.get(Foundation.id("bright_air"))
+        val brightAir = BuiltInRegistries.BLOCK.getValue(Foundation.id("bright_air"))
         if (BlockPos.withinManhattan(pos, 2, 2, 2).none { level.getBlockState(it).`is`(brightAir) }) melt(level, pos)
     }
 

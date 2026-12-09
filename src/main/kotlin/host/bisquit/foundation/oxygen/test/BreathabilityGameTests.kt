@@ -7,11 +7,9 @@ import host.bisquit.foundation.oxygen.Breathability
 import host.bisquit.foundation.oxygen.BreathableSource
 import host.bisquit.foundation.space.Atmosphere
 import host.bisquit.foundation.space.Environment
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
 /** Conditions for rule tests, so they need no planet dimension. Defaults are an airless, Overworld-like body. */
 fun testEnvironment(
@@ -36,10 +34,8 @@ fun <T> withSource(source: BreathableSource, block: () -> T): T {
     }
 }
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object BreathabilityGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun registeredSourceMakesVacuumBreathable(helper: GameTestHelper) {
         val vacuum = testEnvironment()

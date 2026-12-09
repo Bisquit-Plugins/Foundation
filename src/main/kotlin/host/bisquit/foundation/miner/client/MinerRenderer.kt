@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.core.Direction
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.Mth
 import net.minecraft.world.phys.Vec3
 import java.util.Random
@@ -154,7 +154,7 @@ internal class MinerRenderer(context: EntityRendererProvider.Context) : EntityRe
         }
     }
 
-    override fun getTextureLocation(miner: AstroMiner): ResourceLocation = Foundation.id("textures/block/astro_miner.png")
+    override fun getTextureLocation(miner: AstroMiner): Identifier = Foundation.id("textures/block/astro_miner.png")
 
     companion object {
         private val SCAN = Foundation.id("textures/misc/gradient.png")

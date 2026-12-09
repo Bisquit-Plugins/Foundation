@@ -20,7 +20,7 @@ import net.neoforged.neoforge.network.connection.ConnectionType
 import host.bisquit.foundation.survival.gear
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.EntityType
@@ -33,15 +33,11 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.util.FakePlayer
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object SurvivalGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun hudSyncIgnoresServerSuffocationCountdown(helper: GameTestHelper) {
         val buffer = RegistryFriendlyByteBuf(Unpooled.buffer(), helper.level.registryAccess(), ConnectionType.OTHER)
@@ -72,7 +68,7 @@ object SurvivalGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun nativeEppTanksRechargeOnlyInOverworldOrSuppliedOxygen(helper: GameTestHelper) {
         val alien = FakePlayer(requireNotNull(helper.level.server.getLevel(Level.NETHER)), GameProfile(UUID.randomUUID(), "epp-test"))
@@ -94,7 +90,7 @@ object SurvivalGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun vacuumFoodRequiresAirExceptForSpaceFood(helper: GameTestHelper) {
         val player = player(helper)
@@ -107,7 +103,7 @@ object SurvivalGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun cannedFoodDoublesItsFoodKeepsEffectsAndReturnsTheCanister(helper: GameTestHelper) {
         val player = player(helper)
@@ -117,11 +113,11 @@ object SurvivalGameTests {
         val left = canned.finishUsingItem(helper.level, player)
         helper.assertTrue(player.foodData.foodLevel == 8, "A canned golden apple must feed twice a golden apple")
         helper.assertTrue(player.hasEffect(MobEffects.ABSORPTION), "Canned food must keep the effects of its food")
-        helper.assertTrue(left.`is`(BuiltInRegistries.ITEM.get(Foundation.id("tin_canister"))), "Eating canned food must return the tin canister")
+        helper.assertTrue(left.`is`(BuiltInRegistries.ITEM.getValue(Foundation.id("tin_canister"))), "Eating canned food must return the tin canister")
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun extremePlantsRequireConditionedAir(helper: GameTestHelper) {
         val pos = BlockPos(5, 2, 5)
@@ -129,7 +125,7 @@ object SurvivalGameTests {
         withSource(BreathableSource { _, _ -> Air.BREATHABLE }) {
             PlantFoodRules.decayPlant(helper.level, helper.absolutePos(pos), true)
         }
-        helper.assertTrue(helper.getBlockState(pos).`is`(BuiltInRegistries.BLOCK.get(Foundation.id("dry_leaves"))),
+        helper.assertTrue(helper.getBlockState(pos).`is`(BuiltInRegistries.BLOCK.getValue(Foundation.id("dry_leaves"))),
             "Ordinary oxygen must not protect leaves in extreme temperatures")
         helper.setBlock(pos, Blocks.OAK_LEAVES)
         withSource(BreathableSource { _, _ -> Air.CONDITIONED }) {
@@ -143,7 +139,7 @@ object SurvivalGameTests {
     private val TIER_2 = listOf("isothermal_helmet", "isothermal_chestplate", "isothermal_leggings", "isothermal_boots")
     private val PADDING = listOf(GearSlot.THERMAL_HELMET, GearSlot.THERMAL_CHESTPLATE, GearSlot.THERMAL_LEGGINGS, GearSlot.THERMAL_BOOTS)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun noGearSuffocatesOnlyInVacuum(helper: GameTestHelper) {
         val inVacuum = player(helper).also { it.live(testEnvironment(), 1) }
@@ -154,7 +150,7 @@ object SurvivalGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun fullSetupDrainsTheTankThenSuffocates(helper: GameTestHelper) {
         val player = player(helper)
@@ -173,7 +169,7 @@ object SurvivalGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun breathableSourceProtectsThePlayer(helper: GameTestHelper) {
         val player = player(helper)
@@ -184,7 +180,7 @@ object SurvivalGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun thermalLevelDriftsInTheCold(helper: GameTestHelper) {
         val cold = testEnvironment(temperature = -2f, breathable = true)
@@ -195,7 +191,7 @@ object SurvivalGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun thermalSlownessEndsWithTheCold(helper: GameTestHelper) {
         val player = player(helper).also { it.live(testEnvironment(temperature = -2f, breathable = true), 1000) }
@@ -205,7 +201,7 @@ object SurvivalGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun venusHeatNeedsTierTwoPadding(helper: GameTestHelper) {
         val venus = testEnvironment(temperature = 5f, breathable = true)
@@ -216,7 +212,7 @@ object SurvivalGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun galaxySpaceCancelsRadiationForNonAndroidPlayers(helper: GameTestHelper) {
         val sunny = testEnvironment(breathable = true, radiation = true)
@@ -233,7 +229,7 @@ object SurvivalGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun mobsSuffocateInVacuum(helper: GameTestHelper) {
         val zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, Vec3(0.5, 1.0, 0.5))
@@ -263,5 +259,5 @@ object SurvivalGameTests {
 
     private fun Player.thermalLevel() = getData(SurvivalFeature.state).thermalLevel
 
-    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))
+    private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
 }

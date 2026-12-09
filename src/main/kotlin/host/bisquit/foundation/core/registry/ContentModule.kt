@@ -1,7 +1,10 @@
 package host.bisquit.foundation.core.registry
 
 import host.bisquit.foundation.Foundation
+import net.minecraft.client.data.models.BlockModelGenerators
+import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.core.Registry
+import net.minecraft.core.registries.Registries
 import net.minecraft.data.recipes.RecipeOutput
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.BlockItem
@@ -10,8 +13,6 @@ import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockBehaviour
 import net.neoforged.bus.api.IEventBus
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider
-import net.neoforged.neoforge.client.model.generators.ItemModelProvider
 import net.neoforged.neoforge.registries.DeferredRegister
 import java.util.EnumMap
 
@@ -45,8 +46,12 @@ abstract class ContentModule(val name: String) {
         blockItem: ((T, Item.Properties) -> BlockItem)? = ::BlockItem,
         factory: () -> T,
     ): BlockEntry<T> {
-        val holder = blockRegister.register(id, factory)
-        val item = blockItem?.let { create -> itemRegister.register(id) { -> create(holder.get(), Item.Properties()) } }
+        val holder = blockRegister.register(id) { key -> PendingId.block(ResourceKey.create(Registries.BLOCK, key), factory) }
+        val item = blockItem?.let { create ->
+            itemRegister.register(id) { key ->
+                PendingId.item(ResourceKey.create(Registries.ITEM, key)) { create(holder.get(), Item.Properties().useBlockDescriptionPrefix()) }
+            }
+        }
         val entry = BlockEntry(holder, item)
         _blocks += entry
         if (item != null && tab != null) tabContents.getOrPut(tab, ::mutableListOf) += entry
@@ -57,7 +62,7 @@ abstract class ContentModule(val name: String) {
         block(id, tab) { Block(properties) }
 
     protected fun <T : Item> item(id: String, tab: Tab? = Tab.ITEMS, factory: () -> T): ItemEntry<T> {
-        val entry = ItemEntry(itemRegister.register(id, factory))
+        val entry = ItemEntry(itemRegister.register(id) { key -> PendingId.item(ResourceKey.create(Registries.ITEM, key), factory) })
         _items += entry
         if (tab != null) tabContents.getOrPut(tab, ::mutableListOf) += entry
         return entry
@@ -79,8 +84,9 @@ abstract class ContentModule(val name: String) {
 
     open fun recipes(output: RecipeOutput) {}
 
-    /** For blockstates and block models that are simpler to generate than to hand-write. */
-    open fun blockStates(provider: BlockStateProvider) {}
-
-    open fun itemModels(provider: ItemModelProvider) {}
+    /**
+     * For block states, models and client items that are simpler to generate than to hand-write. Items left out
+     * get a client item showing `item/<id>` unless `assets/foundation/items/<id>.json` exists.
+     */
+    open fun models(blocks: BlockModelGenerators, items: ItemModelGenerators) {}
 }

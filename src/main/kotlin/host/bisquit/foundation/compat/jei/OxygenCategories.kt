@@ -7,7 +7,7 @@ import mezz.jei.api.helpers.IGuiHelper
 import mezz.jei.api.recipe.RecipeIngredientRole.INPUT
 import mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT
 import mezz.jei.api.recipe.RecipeType
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.item.Items
 import net.neoforged.neoforge.fluids.FluidStack
 
@@ -33,7 +33,7 @@ internal class OxygenCategories(gui: IGuiHelper) {
 
     val refill = SpaceCategory(
         RecipeType.create("foundation", "oxygen_refill", OxygenRefill::class.java), jeiText("category.oxygen_refill"),
-        gui.createDrawable(ResourceLocation.withDefaultNamespace("textures/gui/container/crafting_table.png"), 29, 16, 116, 54),
+        gui.createDrawable(Identifier.withDefaultNamespace("textures/gui/container/crafting_table.png"), 29, 16, 116, 54),
         gui.createDrawableItemLike(Items.CRAFTING_TABLE),
         layout = { builder, recipe ->
             builder.addInputSlot(1, 1).addItemStack(recipe.supply)

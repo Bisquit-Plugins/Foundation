@@ -56,7 +56,7 @@ object FixtureClient {
                 val heat = if (level != null && pos != null) (level.getBlockEntity(pos) as? MeteorBlockEntity)?.heat ?: 0 else 0
                 val cold = 200 - heat * 200 / MeteorBlockEntity.MAX_HEAT
                 (255 shl 24) or ((198 + cold).coerceAtMost(255) shl 16) or ((108 + cold).coerceAtMost(255) shl 8) or (58 + cold).coerceAtMost(255)
-            }, BuiltInRegistries.BLOCK.get(Foundation.id("fallen_meteor")))
+            }, BuiltInRegistries.BLOCK.getValue(Foundation.id("fallen_meteor")))
         }
         bus.addListener { event: RegisterColorHandlersEvent.Item ->
             event.register({ stack, _ -> stack.get(DataComponents.DYED_COLOR)?.rgb() ?: 0xFFFFFF },

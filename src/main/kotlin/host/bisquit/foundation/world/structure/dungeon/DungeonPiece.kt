@@ -59,7 +59,7 @@ abstract class DungeonPiece(val configuration: DungeonConfiguration, val room: D
         val mob = configuration.contents.mobs[random.nextInt(configuration.contents.mobs.size)]
         put(level, clip, Blocks.SPAWNER.defaultBlockState(), x, y, z)
         val pos = position(x, y, z)
-        if (clip.isInside(pos)) (level.getBlockEntity(pos) as? SpawnerBlockEntity)?.setEntityId(BuiltInRegistries.ENTITY_TYPE.get(mob), random)
+        if (clip.isInside(pos)) (level.getBlockEntity(pos) as? SpawnerBlockEntity)?.setEntityId(BuiltInRegistries.ENTITY_TYPE.getValue(mob), random)
     }
 
     protected fun chest(level: WorldGenLevel, random: RandomSource, clip: BoundingBox, treasure: Boolean, y: Int) {

@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.block.model.BakedQuad
 import net.minecraft.client.renderer.block.model.ItemOverrides
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.client.resources.model.BlockModelRotation
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.RandomSource
 import net.neoforged.neoforge.client.model.data.ModelData
 import net.neoforged.neoforge.client.model.geometry.StandaloneGeometryBakingContext
@@ -19,7 +19,7 @@ import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite
 
 /** OBJ models drawn group by group with their own texture, `textures/model/<model>.png` unless the buggy says otherwise. */
 internal object VehicleObjModels {
-    private class Part(val quads: List<BakedQuad>, val texture: ResourceLocation)
+    private class Part(val quads: List<BakedQuad>, val texture: Identifier)
     private val parts = mutableMapOf<String, MutableMap<String, Part>>()
     private val models = mutableMapOf<String, ObjModel>()
     private val white = floatArrayOf(1f, 1f, 1f, 1f)

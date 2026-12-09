@@ -3,19 +3,15 @@ package host.bisquit.foundation.content.venus
 import host.bisquit.foundation.Foundation
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.block.Block
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object VenusGameTests {
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun webStringsRequireShears(helper: GameTestHelper) {
         listOf(VenusContent.VENUS_WEB_STRING, VenusContent.VENUS_GLOWING_WEB_STRING).forEach { entry ->
@@ -29,7 +25,7 @@ object VenusGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun fortuneDoesNotMultiplyQuartzOrSolarDust(helper: GameTestHelper) {
         val pickaxe = ItemStack(Items.DIAMOND_PICKAXE)

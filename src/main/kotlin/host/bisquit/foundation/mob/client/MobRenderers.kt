@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.entity.*
 import net.minecraft.client.renderer.entity.layers.EnergySwirlLayer
 import net.minecraft.client.renderer.entity.layers.EyesLayer
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.Mob
 import net.minecraft.world.phys.Vec3
@@ -69,7 +69,7 @@ internal class EvolvedCreeperRenderer(context: EntityRendererProvider.Context) :
         val power = EvolvedCreeperModel(context.bakeLayer(MobClient.CREEPER_POWER))
         addLayer(object : EnergySwirlLayer<EvolvedCreeper, EvolvedCreeperModel>(this) {
             override fun xOffset(age: Float) = age * 0.01f
-            override fun getTextureLocation() = ResourceLocation.withDefaultNamespace("textures/entity/creeper/creeper_armor.png")
+            override fun getTextureLocation() = Identifier.withDefaultNamespace("textures/entity/creeper/creeper_armor.png")
             override fun model() = power
         })
     }

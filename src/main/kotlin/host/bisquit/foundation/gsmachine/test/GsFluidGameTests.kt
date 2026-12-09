@@ -11,7 +11,7 @@ import host.bisquit.foundation.machine.Face
 import host.bisquit.foundation.machine.MachineTank
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -20,15 +20,11 @@ import net.minecraft.world.level.material.Fluids
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.*
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object GsFluidGameTests {
     private val POS = BlockPos(7, 2, 7)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun generatorsUsePreviousHeatAndTileTickFuelPhase(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.FUEL_GENERATOR.get())
@@ -58,7 +54,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun everyLegacyFluidRecipeLoads(helper: GameTestHelper) {
         for (id in fluidRecipeIds) {
@@ -73,7 +69,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun fuelGeneratorBurnsListedFuelAndRejectsWater(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.FUEL_GENERATOR.get())
@@ -94,7 +90,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun gasGeneratorBurnsListedGasAndRejectsOxygen(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GAS_GENERATOR.get())
@@ -115,7 +111,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun collectorPumpsGasBlocksInsteadOfManufacturingAtmosphere(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GAS_COLLECTOR.get())
@@ -130,7 +126,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun collectorScansPastLiquidsAndTakesOnlyWholeSources(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GAS_COLLECTOR.get())
@@ -149,7 +145,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun collectorNeedsPowerValveAndClearIntake(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GAS_COLLECTOR.get())
@@ -174,7 +170,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun extractorScansBelowAndFillsABucket(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.LIQUID_EXTRACTOR.get())
@@ -193,7 +189,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun extractorUsesRenewableBlockRecipesAndFillsRemainingSpace(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.LIQUID_EXTRACTOR.get())
@@ -209,7 +205,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun separatorSplitsAndRecombinesOnTheCorrectSides(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.LIQUID_SEPARATOR.get())
@@ -235,7 +231,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun separatorPreservesAllTanksAndWaitsForBothOutputs(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.LIQUID_SEPARATOR.get())
@@ -259,7 +255,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun recyclerStoresItsFluidResultAndWaitsForTankSpace(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.UNIVERSAL_RECYCLER.get())
@@ -277,7 +273,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun recyclerPacksOxygenIntoItsLegacyCanister(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.UNIVERSAL_RECYCLER.get())
@@ -295,7 +291,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun hydroponicsConsumesWaterAndStopsWithoutIt(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.HYDROPONIC_BASE.get())
@@ -317,7 +313,7 @@ object GsFluidGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun burnerConsumesGasAndPowerToIgniteAbove(helper: GameTestHelper) {
         helper.setBlock(POS, GsMachines.GAS_BURNER.get())

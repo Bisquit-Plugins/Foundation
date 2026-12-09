@@ -29,7 +29,7 @@ import net.minecraft.client.player.LocalPlayer
 import net.minecraft.client.renderer.GameRenderer
 import net.minecraft.core.Direction
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.util.Mth
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
@@ -239,7 +239,7 @@ internal object SurvivalHud {
     }
 
     /** Draws every quad [draw] adds in one call, in the order added; text drawn afterwards lands on top as before. */
-    private inline fun GuiGraphics.quads(texture: ResourceLocation, draw: Quads.() -> Unit) {
+    private inline fun GuiGraphics.quads(texture: Identifier, draw: Quads.() -> Unit) {
         RenderSystem.setShaderTexture(0, texture)
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader)
         RenderSystem.enableBlend()

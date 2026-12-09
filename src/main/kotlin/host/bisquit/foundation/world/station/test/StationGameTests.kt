@@ -11,24 +11,20 @@ import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.station.StationPlatform
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ClientInformation
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 import kotlin.math.abs
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object StationGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun regionsNeverOverlapAndSurviveReload(helper: GameTestHelper) {
         val book = StationBook()
@@ -58,7 +54,7 @@ object StationGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun stationCostsItsMaterialsOncePerOrbit(helper: GameTestHelper) {
         val book = StationBook()
@@ -86,7 +82,7 @@ object StationGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun onlyInvitedPlayersSeeAStation(helper: GameTestHelper) {
         val book = StationBook()
@@ -104,7 +100,7 @@ object StationGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun commandsChangeWhoIsInvited(helper: GameTestHelper) {
         val book = StationBook()
@@ -130,13 +126,13 @@ object StationGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun platformKeepsTheOldShape(helper: GameTestHelper) {
         val base = helper.absolutePos(BlockPos(11, 3, 4))
         StationPlatform.place(helper.level, base, StationOrbit.OVERWORLD)
-        val hull = BuiltInRegistries.BLOCK.get(Foundation.id("tin_decoration_block_2"))
-        helper.assertTrue(helper.level.getBlockState(base).`is`(BuiltInRegistries.BLOCK.get(Foundation.id("space_station_base"))), "No arrival block")
+        val hull = BuiltInRegistries.BLOCK.getValue(Foundation.id("tin_decoration_block_2"))
+        helper.assertTrue(helper.level.getBlockState(base).`is`(BuiltInRegistries.BLOCK.getValue(Foundation.id("space_station_base"))), "No arrival block")
         helper.assertTrue(helper.level.getBlockState(base.above()).isAir && helper.level.getBlockState(base.above(2)).isAir, "No room to arrive")
         helper.assertTrue(helper.level.getBlockState(base.below()).`is`(hull), "The arrival block must stand on the hall floor")
         helper.assertTrue(helper.level.getBlockState(base.offset(-10, -2, 0)).`is`(hull), "The deck floor is missing")
@@ -149,7 +145,7 @@ object StationGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun buildCommandIsRefusedOutsideCreative(helper: GameTestHelper) {
         val player = AdminGameTests.mockPlayer(helper)
@@ -168,7 +164,7 @@ object StationGameTests {
     private fun player(helper: GameTestHelper, name: String) =
         ServerPlayer(helper.level.server, helper.level, GameProfile(UUID.randomUUID(), name), ClientInformation.createDefault())
 
-    private fun item(id: String) = BuiltInRegistries.ITEM.get(if (':' in id) ResourceLocation.parse(id) else Foundation.id(id))
+    private fun item(id: String) = BuiltInRegistries.ITEM.getValue(if (':' in id) Identifier.parse(id) else Foundation.id(id))
 
     private fun give(player: ServerPlayer, vararg stacks: Pair<String, Int>) =
         stacks.forEach { (id, count) -> player.inventory.add(ItemStack(item(id), count)) }

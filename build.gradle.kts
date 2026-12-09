@@ -2,8 +2,8 @@ import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
 plugins {
-    kotlin("jvm") version "2.4.0"
-    id("net.neoforged.moddev") version "2.0.148"
+    kotlin("jvm") version "2.4.21"
+    id("net.neoforged.moddev") version "2.0.150"
 }
 
 val modId: String by project.extra { property("mod_id") as String }
@@ -13,7 +13,7 @@ group = "host.bisquit"
 version = modVersion
 base.archivesName = modId
 
-kotlin.jvmToolchain(21)
+kotlin.jvmToolchain(25)
 
 repositories {
     mavenCentral()
@@ -58,7 +58,7 @@ neoForge {
             findProperty("gameTests")?.let { systemProperty("foundation.gameTests", it.toString()) }
         }
         create("data") {
-            data()
+            clientData()
             programArguments.addAll(
                 "--mod", modId, "--all",
                 "--output", file("src/generated/resources").absolutePath,
@@ -78,8 +78,8 @@ neoForge {
 dependencies {
     implementation("thedarkcolour:kotlinforforge-neoforge:${property("kff_version")}")
     // JEI is optional: the plugin compiles against its API, and it is present in development runs only.
-    compileOnly("mezz.jei:jei-1.21.1-neoforge-api:${property("jei_version")}")
-    runtimeOnly("mezz.jei:jei-1.21.1-neoforge:${property("jei_version")}")
+    compileOnly("mezz.jei:jei-26.3-neoforge-api:${property("jei_version")}")
+    runtimeOnly("mezz.jei:jei-26.3-neoforge:${property("jei_version")}")
 }
 
 // Language files are authored as fragments in src/main/lang/<module>/<locale>.json so that

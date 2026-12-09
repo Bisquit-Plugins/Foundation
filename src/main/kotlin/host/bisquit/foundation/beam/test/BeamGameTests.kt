@@ -17,7 +17,7 @@ import host.bisquit.foundation.machine.test.MachineGameTests
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.entity.EntityType
@@ -26,14 +26,10 @@ import net.minecraft.world.level.GameType
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.Vec3
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object BeamGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun receiverCapabilityFollowsNeighborReplacement(helper: GameTestHelper) {
         val pos = BlockPos(7, 2, 7)
@@ -49,7 +45,7 @@ object BeamGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun nonOwnersCannotDisableTurrets(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
@@ -66,7 +62,7 @@ object BeamGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun turretPacketsRejectUnknownEntitiesAndStaleMenus(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
@@ -91,7 +87,7 @@ object BeamGameTests {
         helper.succeed()
     }
 
-    private fun block(id: String) = BuiltInRegistries.BLOCK.get(Foundation.id(id))
+    private fun block(id: String) = BuiltInRegistries.BLOCK.getValue(Foundation.id(id))
 
     private fun beamCircuit(helper: GameTestHelper): EnergyStorageBlockEntity {
         helper.setBlock(BlockPos(2, 2, 3), block("energy_storage_module"))
@@ -110,7 +106,7 @@ object BeamGameTests {
         return helper.getBlockEntity(BlockPos(12, 2, 3))
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 200)
+    @GameTest(timeoutTicks = 200)
     @JvmStatic
     fun beamTransfersThroughReflectorAndOpaqueBlocks(helper: GameTestHelper) {
         val destination = beamCircuit(helper)
@@ -128,7 +124,7 @@ object BeamGameTests {
         }.thenSucceed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true)
+    @GameTest(skyAccess = true)
     @JvmStatic
     fun beamDiscoveryConnectsAcrossVerticalChunkSections(helper: GameTestHelper) {
         helper.setBlock(BlockPos(5, 2, 5), block("beam_reflector"))
@@ -165,7 +161,7 @@ object BeamGameTests {
         return player
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 260)
+    @GameTest(timeoutTicks = 260)
     @JvmStatic
     fun unaddressedTelepadMovesAPlayerAndChargesBothPads(helper: GameTestHelper) {
         val source = pad(helper, BlockPos(4, 2, 4), 31001)
@@ -187,7 +183,7 @@ object BeamGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 240)
+    @GameTest(timeoutTicks = 240)
     @JvmStatic
     fun missingTargetCannotTeleport(helper: GameTestHelper) {
         val source = pad(helper, BlockPos(4, 2, 4), 31003)
@@ -202,7 +198,7 @@ object BeamGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun telepadAddressesAreUniqueAndSaved(helper: GameTestHelper) {
         val first = pad(helper, BlockPos(4, 2, 4), 31004)
@@ -219,13 +215,13 @@ object BeamGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun telepadAddressCannotBeClaimedByAnotherDimension(helper: GameTestHelper) {
         val book = TelepadAddresses()
         val pos = BlockPos(4, 2, 4)
-        val first = Level.OVERWORLD.location()
-        val second = Level.NETHER.location()
+        val first = Level.OVERWORLD.identifier()
+        val second = Level.NETHER.identifier()
         helper.assertTrue(book.claim(42, pos, true, first), "The first dimension must claim the address")
         helper.assertFalse(book.claim(42, pos, true, second), "The same coordinates in another dimension must not reuse an address")
         book.remove(42, pos, second)
@@ -233,7 +229,7 @@ object BeamGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 160)
+    @GameTest(timeoutTicks = 160)
     @JvmStatic
     fun poweredTurretDamagesZombieAndIgnoresAllowedPlayer(helper: GameTestHelper) {
         helper.setBlock(BlockPos(4, 2, 4), block("laser_turret"))
@@ -256,7 +252,7 @@ object BeamGameTests {
         }
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 160)
+    @GameTest(timeoutTicks = 160)
     @JvmStatic
     fun turretTreatsOwnedPetsSeparatelyFromEntityLists(helper: GameTestHelper) {
         helper.setBlock(BlockPos(4, 2, 4), block("laser_turret"))
@@ -275,7 +271,7 @@ object BeamGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, timeoutTicks = 160)
+    @GameTest(timeoutTicks = 160)
     @JvmStatic
     fun unpoweredTurretCannotFire(helper: GameTestHelper) {
         helper.setBlock(BlockPos(4, 2, 4), block("laser_turret"))

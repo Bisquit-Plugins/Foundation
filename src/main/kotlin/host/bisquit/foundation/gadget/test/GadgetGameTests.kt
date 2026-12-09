@@ -11,7 +11,7 @@ import host.bisquit.foundation.race.SpaceRaces
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
@@ -26,14 +26,10 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 import java.util.UUID
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object GadgetGameTests {
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun plantedFlagFollowsItsOwnersUpdatedTeamDesign(helper: GameTestHelper) {
         val owner = UUID.randomUUID()
@@ -51,7 +47,7 @@ object GadgetGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun flagPlacementAndDrop(helper: GameTestHelper) {
         helper.setBlock(4, 1, 4, Blocks.STONE)
@@ -74,7 +70,7 @@ object GadgetGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun schematicWallPlacementAndDrop(helper: GameTestHelper) {
         for (x in 4..8) for (y in 2..6) helper.setBlock(x, y, 5, Blocks.STONE)
@@ -101,11 +97,11 @@ object GadgetGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun meteorItemDamagesOnImpact(helper: GameTestHelper) = meteorImpact(helper, false)
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun hotMeteorItemBurnsOnImpact(helper: GameTestHelper) = meteorImpact(helper, true)
 
@@ -126,7 +122,7 @@ object GadgetGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun grappleItemSticksAndAttachesShooter(helper: GameTestHelper) {
         for (y in 1..7) for (z in 3..7) helper.setBlock(10, y, z, Blocks.STONE)
@@ -148,7 +144,7 @@ object GadgetGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY, skyAccess = true)
+    @GameTest(skyAccess = true)
     @JvmStatic
     fun smallAsteroidIsHarmless(helper: GameTestHelper) {
         val height = maxOf(3.0, -helper.absolutePos(BlockPos.ZERO).y.toDouble())
@@ -163,7 +159,7 @@ object GadgetGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = CoreGameTests.EMPTY)
+    @GameTest
     @JvmStatic
     fun meteorCoolingAndGroundPickup(helper: GameTestHelper) {
         val player = helper.makeMockPlayer(GameType.SURVIVAL)

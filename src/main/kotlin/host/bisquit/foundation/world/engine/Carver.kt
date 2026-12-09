@@ -237,14 +237,14 @@ internal class Carver(private val primer: Primer, private val chunkX: Int, priva
                     val dy = (by + 0.5 - y) / caverns.height
                     if (dy <= -0.7 || dx * dx + dy * dy + dz * dz >= 1.0 || !primer[bx, by, bz].isAir) continue
                     if (primer[bx, by + 1, bz].block in caverns.replace && random.nextInt(200) == 0) {
-                        val vine = BuiltInRegistries.BLOCK.get(Foundation.id("mars_cavernous_vine")).defaultBlockState()
+                        val vine = BuiltInRegistries.BLOCK.getValue(Foundation.id("mars_cavernous_vine")).defaultBlockState()
                         var length = 0
                         while (by - length > 0 && primer[bx, by - length, bz].isAir) {
                             primer[bx, by - length, bz] = vine.setValue(CavernousVineBlock.SEGMENT, length % 3)
                             length++
                         }
                     } else if (primer[bx, by - 1, bz].block in caverns.replace && random.nextInt(200) == 0) {
-                        primer[bx, by, bz] = BuiltInRegistries.BLOCK.get(Foundation.id("bacterial_sludge")).defaultBlockState()
+                        primer[bx, by, bz] = BuiltInRegistries.BLOCK.getValue(Foundation.id("bacterial_sludge")).defaultBlockState()
                     }
                 }
             }

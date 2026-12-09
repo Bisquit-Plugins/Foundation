@@ -49,10 +49,10 @@ internal object BodyInfo {
     }
 
     private fun solarWind(body: MapBody, bodies: MapBodies): Float? {
-        if (body.isStation || body.key.location().path in setOf("moon", "venus", "asteroids")) return null
+        if (body.isStation || body.key.identifier().path in setOf("moon", "venus", "asteroids")) return null
         val planet = if (body.body.kind == Kind.MOON) bodies.parentOf(body) ?: return null else body
         val distance = planet.body.orbit?.distance ?: return null
-        val size = when (body.key.location().path) {
+        val size = when (body.key.identifier().path) {
             "proxima_b" -> 0.3f
             "tauceti_f" -> 1.5f
             else -> 1f

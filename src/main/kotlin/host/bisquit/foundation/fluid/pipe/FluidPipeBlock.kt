@@ -107,7 +107,7 @@ open class FluidPipeBlock(properties: Properties, val pull: Boolean = false, val
                 if (pipe != null && pipe.ticks < 10) return ItemInteractionResult.CONSUME
                 pipe?.cachedNetwork?.invalidate()
                 val saved = pipe?.saveWithoutMetadata(level.registryAccess())
-                val target = BuiltInRegistries.BLOCK.get(Foundation.id(if (pull) "fluid_pipe" else "pull_fluid_pipe"))
+                val target = BuiltInRegistries.BLOCK.getValue(Foundation.id(if (pull) "fluid_pipe" else "pull_fluid_pipe"))
                 pipe?.store(FluidStack.EMPTY)
                 level.setBlockAndUpdate(pos, target.withPropertiesOf(state))
                 if (saved != null) (level.getBlockEntity(pos) as? FluidPipeBlockEntity)?.loadWithComponents(saved, level.registryAccess())

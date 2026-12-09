@@ -199,4 +199,4 @@ class EmergencyKitItem(properties: Properties) : Item(properties) {
     }
 }
 
-internal fun utilityItem(id: String) = ItemStack(BuiltInRegistries.ITEM.get(Foundation.id(id)))
+internal fun utilityItem(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))

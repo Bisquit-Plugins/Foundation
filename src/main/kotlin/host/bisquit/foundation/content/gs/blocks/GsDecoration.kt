@@ -20,7 +20,7 @@ import host.bisquit.foundation.core.registry.Tab
 import host.bisquit.foundation.core.registry.ToolLevel
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.data.recipes.RecipeOutput
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.tags.BlockTags
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.item.Items
@@ -49,8 +49,8 @@ object GsDecoration : ContentModule("gs_decoration") {
     private fun rock(hardness: Float, sound: SoundType = SoundType.STONE) = Properties.of().mapColor(MapColor.STONE)
         .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(hardness).sound(sound)
 
-    private fun gsItem(id: String) = Supplier { BuiltInRegistries.ITEM.get(Foundation.id(id)) }
-    private fun common(path: String) = ResourceLocation.fromNamespaceAndPath("c", path)
+    private fun gsItem(id: String) = Supplier { BuiltInRegistries.ITEM.getValue(Foundation.id(id)) }
+    private fun common(path: String) = Identifier.fromNamespaceAndPath("c", path)
 
     private fun ore(id: String, metal: String) = block(id, rock(2f)).pickaxe(ToolLevel.IRON)
         .tag(Tags.Blocks.ORES, BlockTags.create(common("ores/$metal")))

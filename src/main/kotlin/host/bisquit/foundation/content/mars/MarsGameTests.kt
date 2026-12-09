@@ -3,20 +3,16 @@ package host.bisquit.foundation.content.mars
 import host.bisquit.foundation.Foundation
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
-import net.minecraft.gametest.framework.GameTest
+import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.enchantment.Enchantments
 import net.minecraft.world.level.ItemLike
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
-import net.neoforged.neoforge.gametest.GameTestHolder
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate
 
-@GameTestHolder(Foundation.ID)
-@PrefixGameTestTemplate(false)
 object MarsGameTests {
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun vineLightFollowsLengthInLightingChunk(helper: GameTestHelper) {
         val vine = MarsBlocks.CAVERNOUS_VINE.get()
@@ -35,7 +31,7 @@ object MarsGameTests {
         helper.succeed()
     }
 
-    @GameTest(template = "empty")
+    @GameTest
     @JvmStatic
     fun silkTouchAndDeshFortune(helper: GameTestHelper) {
         val enchantments = helper.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)

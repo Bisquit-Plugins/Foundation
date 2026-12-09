@@ -41,7 +41,7 @@ abstract class MachineFamily {
         @Suppress("TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
         val holder = blockEntityTypes.register(id) { ->
             val valid = blocks.map { block ->
-                BuiltInRegistries.BLOCK.get(Foundation.id(block)).also { check(it !== Blocks.AIR) { "No block $block for $id" } }
+                BuiltInRegistries.BLOCK.getValue(Foundation.id(block)).also { check(it !== Blocks.AIR) { "No block $block for $id" } }
             }
             BlockEntityType.Builder.of(factory, *valid.toTypedArray()).build(null)
         }
