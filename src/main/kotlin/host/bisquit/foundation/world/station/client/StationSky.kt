@@ -176,7 +176,7 @@ internal class PlanetStationSky(val profile: SkyProfile, private val below: SkyP
          * grows back from 1440 until [growEnd] with its edge at [edge], and covers everything after that.
          */
         private fun SkyPainter.nightSide(pose: PoseStack, state: SkyState, alpha: Float, growEnd: Float, edge: (Float) -> Float) {
-            val k = (state.level.defaultClockTime % 24000L / 8L).toFloat()
+            val k = (state.dayTime % 24000L / 8L).toFloat()
             val size = 180f
             val (near, far) = when {
                 k <= size * 2 -> -size to size - k

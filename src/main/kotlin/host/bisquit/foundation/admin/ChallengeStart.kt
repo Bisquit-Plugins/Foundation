@@ -20,10 +20,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent
 internal object ChallengeStart {
     fun onLogin(event: PlayerEvent.PlayerLoggedInEvent) {
         val player = event.entity as? ServerPlayer ?: return
-        if (!AdminConfig.challenge(8) || player.persistentData.getBoolean("foundation:challenge_started") ||
+        if (!AdminConfig.challenge(8) || player.persistentData.getBooleanOr("foundation:challenge_started", false) ||
             UnlockedSchematics.of(player).pages.isNotEmpty()) return
-        val destination = player.registryAccess().celestialBodies.getHolderOrThrow(CelestialBodies.ASTEROIDS).value().destination ?: return
-        val level = player.server.getLevel(destination.dimension) ?: return
+        val destination = player.registryAccess().celestialBodies.getValueOrThrow(CelestialBodies.ASTEROIDS).destination ?: return
+        val level = player.level().server.getLevel(destination.dimension) ?: return
         val landing = Arrivals.of(CelestialBodies.ASTEROIDS).landing(level, player.position(), player.random)
         player.persistentData.putBoolean("foundation:challenge_started", true)
         val pages = setOf("tier_2_rocket", "tier_2_rocket_gc", "tier_3_rocket_gc", "astro_miner").map(Foundation::id).toSet()

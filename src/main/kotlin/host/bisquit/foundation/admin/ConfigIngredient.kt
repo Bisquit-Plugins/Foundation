@@ -23,7 +23,7 @@ data class ConfigIngredient(val ingredient: Ingredient, val option: String, val 
         return (if (AdminConfig.SERVER_SPEC.isLoaded) config.get() else config.default) == value && ingredient.test(stack)
     }
 
-    override fun getItems() = ingredient.items.asList().stream()
+    override fun items() = ingredient.items()
     override fun isSimple() = false
     override fun getType() = TYPE.get()
 

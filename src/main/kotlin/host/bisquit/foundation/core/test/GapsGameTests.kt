@@ -4,6 +4,8 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.energy.EnergyFeature
 import host.bisquit.foundation.fluid.CanisterItem
 import host.bisquit.foundation.fluid.SpaceFluids
+import host.bisquit.foundation.machine.simulate
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.player.GearSlot
 import host.bisquit.foundation.player.PlayerFeature
 import host.bisquit.foundation.rocket.LandingPadBlockEntity
@@ -14,9 +16,12 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.resources.Identifier
+import net.minecraft.resources.ResourceKey
 import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.InsideBlockEffectApplier
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.item.crafting.RecipeType
@@ -26,7 +31,7 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.fluids.FluidStack
 import net.neoforged.neoforge.fluids.SimpleFluidContent
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.fluid.FluidResource
 
 object GapsGameTests {
     @GameTest
@@ -56,9 +61,9 @@ object GapsGameTests {
             set(CanisterItem.CONTENTS, SimpleFluidContent.copyOf(FluidStack(SpaceFluids.LIQUID_OXYGEN.source.get(), 250)))
         }
         val input = CraftingInput.of(2, 1, listOf(canister, tank))
-        val holder = helper.level.recipeManager.getRecipeFor(RecipeType.CRAFTING, input, helper.level).orElseThrow()
-        helper.assertTrue(holder.id() == Foundation.id("heavy_oxygen_tank_2"), "Listed LOX and empty tank must match the refill recipe")
-        helper.assertTrue(holder.value().assemble(input, helper.level.registryAccess()).get(DataComponents.DAMAGE) == 0,
+        val holder = helper.level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, helper.level).orElseThrow()
+        helper.assertTrue(holder.id().identifier() == Foundation.id("heavy_oxygen_tank_2"), "Listed LOX and empty tank must match the refill recipe")
+        helper.assertTrue(holder.value().assemble(input).get(DataComponents.DAMAGE) == 0,
             "Refill must produce a full oxygen tank")
         tank.damageValue = 2699
         helper.assertTrue(!holder.value().matches(input, helper.level), "Refill must reject a different tank state")
@@ -73,8 +78,8 @@ object GapsGameTests {
     fun storageRecipeRejectsChargedBatteries(helper: GameTestHelper) {
         val grid = List(9) { stack(if (it in 3..5) "battery" else "compressed_steel") }
         val input = CraftingInput.of(3, 3, grid)
-        val holder = helper.level.recipeManager.getRecipeFor(RecipeType.CRAFTING, input, helper.level).orElseThrow()
-        helper.assertTrue(holder.id() == Foundation.id("energy_storage_module"), "Empty batteries must craft storage")
+        val holder = helper.level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, helper.level).orElseThrow()
+        helper.assertTrue(holder.id().identifier() == Foundation.id("energy_storage_module"), "Empty batteries must craft storage")
         grid[4].set(EnergyFeature.ENERGY, 1)
         helper.assertTrue(!holder.value().matches(input, helper.level), "Charged batteries must not match an empty battery ingredient")
         helper.succeed()
@@ -97,20 +102,19 @@ object GapsGameTests {
         PadKind.ADVANCED.area(center).forEach { helper.setBlock(it, PadKind.ADVANCED.single) }
         val absolute = helper.absolutePos(center)
         val pad = helper.level.getBlockEntity(absolute) as LandingPadBlockEntity
-        val handler = requireNotNull(helper.level.getCapability(Capabilities.FluidHandler.BLOCK, absolute.west(2), Direction.WEST))
+        val handler = requireNotNull(helper.level.getCapability(Capabilities.Fluid.BLOCK, absolute.west(2), Direction.WEST))
         val rover = helper.spawn(VehicleFeature.rover.get(), Vec3(5.5, 1.1875, 5.5))
         helper.assertTrue(pad.dockedVehicle === rover && pad.accepts(rover), "Advanced pad must dock the parked rover")
-        val fuel = FluidStack(SpaceFluids.FUEL.source.get(), 3000)
-        helper.assertTrue(handler.fill(fuel, FluidAction.SIMULATE) == 3000 && rover.fuelAmount == 0, "Pad must simulate filling the rover")
-        helper.assertTrue(handler.fill(fuel, FluidAction.EXECUTE) == 3000 && rover.fuelAmount == 3000, "Fuel through a pad part must reach the rover")
+        val fuel = FluidResource.of(SpaceFluids.FUEL.source.get())
+        helper.assertTrue(simulate { handler.insert(fuel, 3000, it) } == 3000 && rover.fuelAmount == 0, "Pad must simulate filling the rover")
+        helper.assertTrue(transact { handler.insert(fuel, 3000, it) } == 3000 && rover.fuelAmount == 3000, "Fuel through a pad part must reach the rover")
         val rocket = helper.spawn(RocketFeature.rocket.get(), Vec3(5.5, 1.1875, 5.5))
         rocket.load(stack("rocket_tier_5"))
-        helper.assertTrue(handler.fill(FluidStack(SpaceFluids.FUEL.source.get(), 100), FluidAction.EXECUTE) == 100 && rocket.fuel == 100,
-            "Rocket tank must take priority over the rover")
+        helper.assertTrue(transact { handler.insert(fuel, 100, it) } == 100 && rocket.fuel == 100, "Rocket tank must take priority over the rover")
         rocket.discard()
-        rover.fuelTank.drain(1, FluidAction.EXECUTE)
+        rover.fuelTank.fluidAmount -= 1
         helper.setBlock(center.offset(2, 0, 2), Blocks.AIR)
-        helper.assertTrue(handler.fill(fuel, FluidAction.EXECUTE) == 0, "Cached handler must stop filling after the pad splits")
+        helper.assertTrue(transact { handler.insert(fuel, 3000, it) } == 0, "Cached handler must stop filling after the pad splits")
         rover.discard()
         helper.succeed()
     }
@@ -122,11 +126,11 @@ object GapsGameTests {
         val gas = requireNotNull(SpaceFluids.NATURAL_GAS.block).get()
         val tank = stack("light_oxygen_tank")
         player.getData(PlayerFeature.gear)[GearSlot.LEFT_TANK] = tank
-        gas.defaultBlockState().entityInside(helper.level, helper.absolutePos(BlockPos(5, 1, 5)), player)
+        gas.defaultBlockState().entityInside(helper.level, helper.absolutePos(BlockPos(5, 1, 5)), player, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(player.hasEffect(MobEffects.BLINDNESS) && !player.hasEffect(MobEffects.POISON) && tank.damageValue == 1,
             "Tank oxygen must prevent gas poisoning and consume one unit every ten ticks")
         tank.damageValue = tank.maxDamage
-        gas.defaultBlockState().entityInside(helper.level, helper.absolutePos(BlockPos(5, 1, 5)), player)
+        gas.defaultBlockState().entityInside(helper.level, helper.absolutePos(BlockPos(5, 1, 5)), player, InsideBlockEffectApplier.NOOP, true)
         helper.assertTrue(player.hasEffect(MobEffects.POISON), "Empty oxygen tanks must not protect from gas")
         helper.succeed()
     }
@@ -137,8 +141,9 @@ object GapsGameTests {
 
     private fun craft(helper: GameTestHelper, id: String, width: Int, height: Int, grid: List<String>): ItemStack {
         val input = CraftingInput.of(width, height, grid.map(::stack))
-        val holder = helper.level.recipeManager.getRecipeFor(RecipeType.CRAFTING, input, helper.level, Foundation.id(id)).orElseThrow()
-        helper.assertTrue(holder.id() == Foundation.id(id), "Expected recipe $id, matched ${holder.id()}")
-        return holder.value().assemble(input, helper.level.registryAccess())
+        val key = ResourceKey.create(Registries.RECIPE, Foundation.id(id))
+        val holder = helper.level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, helper.level, key).orElseThrow()
+        helper.assertTrue(holder.id() == key, "Expected recipe $id, matched ${holder.id().identifier()}")
+        return holder.value().assemble(input)
     }
 }

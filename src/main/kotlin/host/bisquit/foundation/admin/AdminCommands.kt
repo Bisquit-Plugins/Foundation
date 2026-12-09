@@ -20,17 +20,18 @@ import host.bisquit.foundation.world.travel.Journeys
 import host.bisquit.foundation.world.travel.Lander
 import host.bisquit.foundation.world.travel.RocketCargo
 import net.minecraft.commands.CommandSourceStack
+import net.minecraft.commands.Commands
 import net.minecraft.commands.Commands.argument
 import net.minecraft.commands.Commands.literal
 import net.minecraft.commands.SharedSuggestionProvider
-import net.minecraft.commands.arguments.ResourceLocationArgument
+import net.minecraft.commands.arguments.IdentifierArgument
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.portal.DimensionTransition
+import net.minecraft.world.level.portal.TeleportTransition
 import net.neoforged.neoforge.event.RegisterCommandsEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import java.util.Locale
@@ -46,8 +47,8 @@ internal object AdminCommands {
 
     fun register(event: RegisterCommandsEvent) {
         val dispatcher = event.dispatcher
-        dispatcher.register(literal("dimensiontp").requires { it.hasPermission(2) }
-            .then(argument("body", ResourceLocationArgument.id())
+        dispatcher.register(literal("dimensiontp").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .then(argument("body", IdentifierArgument.id())
                 .suggests { context, builder -> SharedSuggestionProvider.suggest(reachableBodies(context.source, ':' in builder.remaining), builder) }
                 .executes { teleport(it, it.source.playerOrException) }
                 .then(landerOption({ context, tier -> teleport(context, context.source.playerOrException, lander = true, tier) }) { tier ->
@@ -56,11 +57,11 @@ internal object AdminCommands {
                 .then(playerArgument().executes { teleport(it, named(it)) }
                     .then(landerOption({ context, tier -> teleport(context, named(context), lander = true, tier) })))))
 
-        dispatcher.register(literal("emergencykit").requires { it.hasPermission(2) }
+        dispatcher.register(literal("emergencykit").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             .executes { kit(it.source, it.source.playerOrException) }
             .then(playerArgument().executes { kit(it.source, target(it.source, StringArgumentType.getString(it, "player"))) }))
 
-        val inventory = literal("gcinv").requires { it.hasPermission(2) }
+        val inventory = literal("gcinv").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
         for (operation in listOf("save", "restore", "drop", "clear")) {
             inventory.then(literal(operation).then(playerArgument().executes {
                 inventory(it.source, operation, StringArgumentType.getString(it, "player"))
@@ -69,11 +70,11 @@ internal object AdminCommands {
         dispatcher.register(inventory)
 
         dispatcher.register(literal("houston").executes { houston(it.source, it.source.playerOrException, confirm = true) }
-            .then(playerArgument().requires { it.hasPermission(2) }.executes {
+            .then(playerArgument().requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes {
                 houston(it.source, target(it.source, StringArgumentType.getString(it, "player")), confirm = false)
             }))
 
-        val miner = literal("astrominer").requires { it.hasPermission(2) }
+        val miner = literal("astrominer").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
         for (operation in listOf("show", "reset")) {
             miner.then(literal(operation).executes { miner(it.source, it.source.playerOrException, if (operation == "reset") 0 else null) }
                 .then(playerArgument().executes { miner(it.source, target(it.source, StringArgumentType.getString(it, "player")),
@@ -128,10 +129,10 @@ internal object AdminCommands {
      */
     private fun teleport(context: CommandContext<CommandSourceStack>, player: ServerPlayer, lander: Boolean = false, tier: Int? = null): Int {
         val source = context.source
-        val id = ResourceLocationArgument.getId(context, "body")
+        val id = IdentifierArgument.getId(context, "body")
         val bodies = source.registryAccess().celestialBodies
-        val body = bodies.getHolder(id).orElse(null)
-            ?: if (id.namespace == Identifier.DEFAULT_NAMESPACE) bodies.getHolder(Foundation.id(id.path)).orElse(null) else null
+        val body = bodies.get(id).orElse(null)
+            ?: if (id.namespace == Identifier.DEFAULT_NAMESPACE) bodies.get(Foundation.id(id.path)).orElse(null) else null
         val destination = body?.value()?.destination ?: throw unavailable.create(id)
         val level = source.server.getLevel(destination.dimension) ?: throw unavailable.create(id)
         val landing = StationOrbit.forDimension(destination.dimension)?.let { ServerStations.landing(player, it) ?: throw noStation.create(it.planet.displayName) }
@@ -143,7 +144,7 @@ internal object AdminCommands {
 
     private fun kit(source: CommandSourceStack, player: ServerPlayer): Int {
         val kit = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("emergency_kit")))
-        if (!player.addItem(kit)) player.drop(kit, false)
+        if (!player.addItem(kit)) player.createItemStackToDrop(kit, false, false)?.let { player.level().addFreshEntity(it) }
         source.sendSuccess({ Component.translatable("commands.emergencykit", player.scoreboardName) }, true)
         return 1
     }
@@ -168,8 +169,8 @@ internal object AdminCommands {
                 "save" -> saves.save(player)
                 "drop" -> {
                     for (slot in 0 until gear.containerSize) {
-                        val stack = gear.removeItemNoUpdate(slot)
-                        if (!stack.isEmpty) player.drop(stack, true, false)
+                        val drop = player.createItemStackToDrop(gear.removeItemNoUpdate(slot), true, false) ?: continue
+                        player.captureDrops()?.add(drop) ?: player.level().addFreshEntity(drop)
                     }
                     gear.setChanged()
                 }
@@ -197,12 +198,13 @@ internal object AdminCommands {
             }
         }
         confirmation.remove(player.uuid)
-        val home = if (player.respawnDimension == Level.OVERWORLD) player.findRespawnPositionAndUseSpawnBlock(true, DimensionTransition.DO_NOTHING)
-            else DimensionTransition(source.server.overworld(), player, DimensionTransition.DO_NOTHING)
+        val home = if (ServerPlayer.RespawnConfig.getDimensionOrDefault(player.respawnConfig) == Level.OVERWORLD)
+            player.findRespawnPositionAndUseSpawnBlock(true, TeleportTransition.DO_NOTHING)
+        else TeleportTransition.createDefault(player, TeleportTransition.DO_NOTHING)
         player.stopRiding()
         player.closeContainer()
         CelestialMap.forget(player.uuid)
-        player.changeDimension(home)
+        player.teleport(home)
         source.sendSuccess({ Component.translatable("commands.houston.success", player.scoreboardName) }, true)
         return 1
     }

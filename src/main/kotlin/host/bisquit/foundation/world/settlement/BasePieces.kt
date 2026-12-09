@@ -10,6 +10,7 @@ import host.bisquit.foundation.gadget.GadgetFeature
 import host.bisquit.foundation.gadget.HangingSchematic
 import host.bisquit.foundation.logistics.CargoMachine
 import host.bisquit.foundation.machine.storage.EnergyStorageBlockEntity
+import host.bisquit.foundation.machine.transact
 import host.bisquit.foundation.utility.MagneticCraftingBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -21,8 +22,7 @@ import net.minecraft.world.item.alchemy.PotionContents
 import net.minecraft.world.item.alchemy.Potions
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.entity.BrewingStandBlockEntity
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction
+import net.neoforged.neoforge.transfer.fluid.FluidResource
 
 internal abstract class BasePiece(kind: String, data: PieceData) : SettlementPiece(kind, data) {
     val configuration = BaseConfiguration.load(data.details.getCompoundOrEmpty("Config"))
@@ -189,12 +189,12 @@ internal class BaseRoom(data: PieceData) : BasePiece("base_room", data) {
                     listOf(4, 7).forEach { entity.grid.setItem(it, ItemStack(Items.STICK)) }
                 }
             }
-            is FluidTankBlockEntity -> entity.fill(FluidStack(SpaceFluids.BACTERIAL_SLUDGE.source.get(), 16000), FluidAction.EXECUTE)
+            is FluidTankBlockEntity -> transact { entity.insert(FluidResource.of(SpaceFluids.BACTERIAL_SLUDGE.source.get()), 16000, it) }
             is BrewingStandBlockEntity -> listOf(Potions.POISON, Potions.WEAKNESS, Potions.HARMING).forEachIndexed { slot, potion ->
                 entity.setItem(slot, ItemStack(Items.POTION).apply { set(DataComponents.POTION_CONTENTS, PotionContents(potion)) })
             }
-            is EnergyStorageBlockEntity -> if (semi % 3 == 1) entity.inventory.setStackInSlot(1,
-                ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("battery"))))
+            is EnergyStorageBlockEntity -> if (semi % 3 == 1) entity.inventory[1] =
+                ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id("battery")))
         }
     }
 }

@@ -31,7 +31,7 @@ internal object ChallengeRecipes {
 
     fun find(input: CraftingInput, level: Level): ItemStack {
         if (!AdminConfig.challenge(1)) return ItemStack.EMPTY
-        shaped.firstOrNull { it.matches(input, level) }?.let { return it.assemble(input, level.registryAccess()) }
+        shaped.firstOrNull { it.matches(input, level) }?.let { return it.assemble(input) }
         val items = input.items().filterNot(ItemStack::isEmpty)
         if (items.size == 3 && items.count { it.`is`(Items.CHARCOAL) } == 2 && items.count {
             BuiltInRegistries.ITEM.getKey(it.item) in ASTEROID_ROCK
@@ -40,7 +40,7 @@ internal object ChallengeRecipes {
     }
 
     fun allowSteel(input: CraftingInput, result: ItemStack) = !AdminConfig.hardMode.get() || AdminConfig.challenge(1) ||
-        Ingredient.of(steel).hasNoItems() || BuiltInRegistries.ITEM.getKey(result.item) != Foundation.id("compressed_steel") ||
+        BuiltInRegistries.ITEM.getTagOrEmpty(steel).none() || BuiltInRegistries.ITEM.getKey(result.item) != Foundation.id("compressed_steel") ||
         input.items().none { it.`is`(Items.COAL) }
 
     private val ASTEROID_ROCK = setOf("asteroid_rock", "asteroid_rock_1", "asteroid_rock_2").map(Foundation::id).toSet()
