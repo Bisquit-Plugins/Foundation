@@ -8,7 +8,7 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.InteractionResultHolder
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
@@ -27,8 +27,8 @@ data class ChecklistState(val checked: Set<String> = emptySet()) {
 internal data class ChecklistSection(val id: String, val title: Component, val entries: List<String>)
 
 internal fun checklistState(stack: ItemStack): ChecklistState {
-    val tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getCompound("checklistData")
-    return ChecklistState(tag.allKeys.filterTo(mutableSetOf(), tag::getBoolean))
+    val tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getCompoundOrEmpty("checklistData")
+    return ChecklistState(tag.keySet().filterTo(mutableSetOf()) { tag.getBooleanOr(it, false) })
 }
 
 internal fun saveChecklist(stack: ItemStack, state: ChecklistState) {
@@ -37,7 +37,7 @@ internal fun saveChecklist(stack: ItemStack, state: ChecklistState) {
     }
 }
 
-internal fun checklistSections(level: Level) = level.registryAccess().celestialBodies.holders()
+internal fun checklistSections(level: Level) = level.registryAccess().celestialBodies.listElements()
     .filter { it.value().reachable }.toList().sortedBy { it.value().tier }.map { body ->
         val id = body.key().identifier().path
         val entries = when (id) {
@@ -54,9 +54,8 @@ internal fun checklistSections(level: Level) = level.registryAccess().celestialB
     }
 
 class PrelaunchChecklistItem(properties: Properties) : Item(properties) {
-    override fun isEnchantable(stack: ItemStack) = false
-    override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
+    override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResult {
         if (player is ServerPlayer) PacketDistributor.sendToPlayer(player, ChecklistPayload(checklistState(player.getItemInHand(hand)), true))
-        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 }

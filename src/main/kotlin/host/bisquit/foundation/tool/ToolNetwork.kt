@@ -36,10 +36,10 @@ internal data class DungeonTargetPayload(val dimension: Identifier, val target: 
     companion object {
         val TYPE = CustomPacketPayload.Type<DungeonTargetPayload>(Foundation.id("dungeon_target"))
         val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, DungeonTargetPayload> {
-            override fun decode(buffer: RegistryFriendlyByteBuf) = DungeonTargetPayload(buffer.readResourceLocation(),
+            override fun decode(buffer: RegistryFriendlyByteBuf) = DungeonTargetPayload(buffer.readIdentifier(),
                 if (buffer.readBoolean()) buffer.readBlockPos() else null)
             override fun encode(buffer: RegistryFriendlyByteBuf, value: DungeonTargetPayload) {
-                buffer.writeResourceLocation(value.dimension)
+                buffer.writeIdentifier(value.dimension)
                 buffer.writeBoolean(value.target != null)
                 value.target?.let(buffer::writeBlockPos)
             }
@@ -60,7 +60,7 @@ internal data class FootprintsPayload(
         val TYPE = CustomPacketPayload.Type<FootprintsPayload>(Foundation.id("footprints"))
         val CODEC = object : StreamCodec<RegistryFriendlyByteBuf, FootprintsPayload> {
             override fun decode(buffer: RegistryFriendlyByteBuf): FootprintsPayload {
-                val dimension = buffer.readResourceLocation()
+                val dimension = buffer.readIdentifier()
                 val chunk = buffer.readLong()
                 val replace = buffer.readBoolean()
                 val count = buffer.readVarInt()
@@ -73,7 +73,7 @@ internal data class FootprintsPayload(
                 return FootprintsPayload(dimension, chunk, prints, List(removedCount) { buffer.readBlockPos() }, replace)
             }
             override fun encode(buffer: RegistryFriendlyByteBuf, value: FootprintsPayload) {
-                buffer.writeResourceLocation(value.dimension)
+                buffer.writeIdentifier(value.dimension)
                 buffer.writeLong(value.chunk)
                 buffer.writeBoolean(value.replace)
                 buffer.writeVarInt(value.prints.size)

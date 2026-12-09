@@ -3,7 +3,6 @@ package host.bisquit.foundation.race
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.gadget.FlagDesign
 import host.bisquit.foundation.race.client.RaceClient
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
@@ -12,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 import java.util.UUID
+import kotlin.jvm.optionals.getOrNull
 
 /** Keeps malformed dimensions representable until server validation, without allocating from untrusted dimensions. */
 internal data class RaceAppearance(val name: String, val color: RaceColor, val width: Int, val height: Int, val pixels: List<Int>) {
@@ -100,11 +100,11 @@ internal data class RequestRacePayload(val open: Int) : CustomPacketPayload {
     }
 }
 
-internal data class RaceTeamPayload(val team: CompoundTag) : CustomPacketPayload {
+internal data class RaceTeamPayload(val team: RaceTeam) : CustomPacketPayload {
     override fun type() = TYPE
     companion object {
         val TYPE = CustomPacketPayload.Type<RaceTeamPayload>(Foundation.id("race_team"))
-        val CODEC: StreamCodec<RegistryFriendlyByteBuf, RaceTeamPayload> = ByteBufCodecs.COMPOUND_TAG.map(::RaceTeamPayload, RaceTeamPayload::team).cast()
+        val CODEC: StreamCodec<RegistryFriendlyByteBuf, RaceTeamPayload> = ByteBufCodecs.fromCodecWithRegistries(RaceTeam.CODEC).map(::RaceTeamPayload, RaceTeamPayload::team)
     }
 }
 
@@ -137,14 +137,14 @@ internal object RaceNetwork {
         registrar.playToServer(CreateRacePayload.TYPE, CreateRacePayload.CODEC) { payload, context ->
             (context.player() as? ServerPlayer)?.let { player -> mutate(player) {
                 val appearance = payload.appearance
-                appearance.flag()?.let { data -> SpaceRaces.data(player.serverLevel()).create(player.uuid, player.gameProfile.name, appearance.name,
+                appearance.flag()?.let { data -> SpaceRaces.data(player.level()).create(player.uuid, player.gameProfile.name, appearance.name,
                     appearance.color, data) } != null
             } }
         }
         registrar.playToServer(EditRacePayload.TYPE, EditRacePayload.CODEC) { payload, context ->
             (context.player() as? ServerPlayer)?.let { player -> mutate(player) {
                 val appearance = payload.appearance
-                appearance.flag()?.let { SpaceRaces.data(player.serverLevel()).edit(player.uuid, payload.team, appearance.name, appearance.color, it) } == true
+                appearance.flag()?.let { SpaceRaces.data(player.level()).edit(player.uuid, payload.team, appearance.name, appearance.color, it) } == true
             } }
         }
         registrar.playToServer(InviteRacePayload.TYPE, InviteRacePayload.CODEC) { payload, context ->
@@ -157,14 +157,14 @@ internal object RaceNetwork {
             (context.player() as? ServerPlayer)?.let { player -> mutate(player) { SpaceRaces.remove(player, payload) } }
         }
         registrar.playToServer(LeaveRacePayload.TYPE, LeaveRacePayload.CODEC) { _, context ->
-            (context.player() as? ServerPlayer)?.let { player -> mutate(player) { SpaceRaces.data(player.serverLevel()).leave(player.uuid) } }
+            (context.player() as? ServerPlayer)?.let { player -> mutate(player) { SpaceRaces.data(player.level()).leave(player.uuid) } }
         }
         registrar.playToServer(RequestRacePayload.TYPE, RequestRacePayload.CODEC) { payload, context ->
             (context.player() as? ServerPlayer)?.let { player ->
                 if (player.isAlive && !player.isSpectator && payload.open in RaceStatusPayload.NONE..RaceStatusPayload.JOIN) {
                     val key = "foundation:race_request"
-                    val now = player.server.overworld().gameTime
-                    if (player.persistentData.contains(key) && now - player.persistentData.getLong(key) < 20) return@playToServer
+                    val now = player.level().server.overworld().gameTime
+                    if (player.persistentData.getLong(key).getOrNull()?.let { now - it < 20 } == true) return@playToServer
                     player.persistentData.putLong(key, now)
                     if (payload.open == RaceStatusPayload.NONE) SpaceRaces.refresh(player)
                     else {
@@ -188,10 +188,10 @@ internal object RaceNetwork {
     private fun mutate(player: ServerPlayer, action: () -> Boolean) {
         if (!player.isAlive || player.isSpectator) return
         val key = "foundation:race_mutation"
-        val now = player.server.overworld().gameTime
-        if (player.persistentData.contains(key) && now - player.persistentData.getLong(key) < 20) return
+        val now = player.level().server.overworld().gameTime
+        if (player.persistentData.getLong(key).getOrNull()?.let { now - it < 20 } == true) return
         player.persistentData.putLong(key, now)
-        val change = SpaceRaces.Change(player.server)
+        val change = SpaceRaces.Change(player.level().server)
         if (action()) {
             SpaceRaces.arrival(player)
             change.publish()

@@ -8,14 +8,16 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.properties.BooleanProperty
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.neoforged.fml.loading.FMLEnvironment
+import kotlin.jvm.optionals.getOrNull
 
 internal enum class Edge(val property: BooleanProperty) {
     UP(DisplayBlock.UP), DOWN(DisplayBlock.DOWN), LEFT(DisplayBlock.LEFT), RIGHT(DisplayBlock.RIGHT);
@@ -213,6 +215,11 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
         breaking = false
     }
 
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        breakScreen()
+        super.preRemoveSideEffects(pos, state)
+    }
+
     fun tick() {
         val world = level as? ServerLevel ?: return
         if (validateOnTick) {
@@ -223,7 +230,7 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
             }
         }
         if (!isCorner) return
-        if (channel == 1 && world.chunkSource.chunkMap.getPlayers(ChunkPos(blockPos), false).isNotEmpty()) tickMap(world)
+        if (channel == 1 && world.chunkSource.chunkMap.getPlayers(ChunkPos.containing(blockPos), false).isNotEmpty()) tickMap(world)
         if (channel == 4 && world.gameTime % 2L == 0L) tickTelemetry(world)
     }
 
@@ -292,22 +299,22 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
         world.sendBlockUpdated(blockPos, next, next, Block.UPDATE_CLIENTS)
     }
 
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.putInt("Channel", channel)
-        tag.putIntArray("Connections", distances)
-        tag.put("Telemetry", telemetry.save())
-        portrait?.let { tag.put("Portrait", it.save()) }
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putInt("Channel", channel)
+        output.putIntArray("Connections", distances)
+        output.store("Telemetry", CompoundTag.CODEC, telemetry.save())
+        output.storeNullable("Portrait", TelemetryPortrait.CODEC, portrait)
     }
 
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        val next = tag.getIntArray("Connections")
-        if (next.size == distances.size) next.forEachIndexed { index, value -> distances[index] = value.coerceIn(0, MAX_SIZE - 1) }
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        input.getIntArray("Connections").filter { it.size == distances.size }
+            .ifPresent { next -> next.forEachIndexed { index, value -> distances[index] = value.coerceIn(0, MAX_SIZE - 1) } }
         Edge.entries.forEach { set(it, distance(it) > 0) }
-        channel = tag.getInt("Channel").coerceIn(0, CHANNELS - 1)
-        telemetry = TelemetryData.load(tag.getCompound("Telemetry"))
-        portrait = TelemetryPortrait.load(tag.getCompound("Portrait"))
+        channel = input.getIntOr("Channel", 0).coerceIn(0, CHANNELS - 1)
+        telemetry = TelemetryData.load(input.read("Telemetry", CompoundTag.CODEC).orElseGet(::CompoundTag))
+        portrait = input.read("Portrait", TelemetryPortrait.CODEC).getOrNull()
     }
 
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
@@ -315,7 +322,7 @@ class DisplayBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Display
         putIntArray("Connections", distances)
         if (channel == 4) {
             put("Telemetry", telemetry.save())
-            portrait?.let { put("Portrait", it.save()) }
+            storeNullable("Portrait", TelemetryPortrait.CODEC, portrait)
         }
     }
     override fun getUpdatePacket() = renderUpdatePacket()

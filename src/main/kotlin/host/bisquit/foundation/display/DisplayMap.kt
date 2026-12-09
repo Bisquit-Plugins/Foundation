@@ -47,7 +47,7 @@ internal object DisplayMap {
                 var y = loaded.getHeight(Heightmap.Types.WORLD_SURFACE, worldX and 15, worldZ and 15)
                 pos.set(worldX, y, worldZ)
                 var color = loaded.getBlockState(pos).getMapColor(world, pos)
-                while (color == MapColor.NONE && y > world.minBuildHeight) {
+                while (color == MapColor.NONE && y > world.minY) {
                     y--
                     pos.setY(y)
                     color = loaded.getBlockState(pos).getMapColor(world, pos)

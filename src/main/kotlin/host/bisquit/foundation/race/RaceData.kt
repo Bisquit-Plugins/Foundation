@@ -1,13 +1,16 @@
 package host.bisquit.foundation.race
 
+import com.mojang.datafixers.util.Pair
+import com.mojang.serialization.Codec
+import com.mojang.serialization.DataResult
+import com.mojang.serialization.MapCodec
+import com.mojang.serialization.codecs.RecordCodecBuilder
+import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.gadget.FlagDesign
-import net.minecraft.core.HolderLookup
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.ListTag
-import net.minecraft.nbt.StringTag
-import net.minecraft.nbt.Tag
+import net.minecraft.core.UUIDUtil
 import net.minecraft.resources.Identifier
 import net.minecraft.world.level.saveddata.SavedData
+import net.minecraft.world.level.saveddata.SavedDataType
 import java.util.UUID
 
 data class RaceColor(val red: Double, val green: Double, val blue: Double) {
@@ -16,9 +19,17 @@ data class RaceColor(val red: Double, val green: Double, val blue: Double) {
 
     companion object {
         val WHITE = RaceColor(1.0, 1.0, 1.0)
+        internal val MAP_CODEC: MapCodec<RaceColor> = RecordCodecBuilder.mapCodec { instance ->
+            instance.group(
+                Codec.DOUBLE.fieldOf("Red").forGetter(RaceColor::red),
+                Codec.DOUBLE.fieldOf("Green").forGetter(RaceColor::green),
+                Codec.DOUBLE.fieldOf("Blue").forGetter(RaceColor::blue),
+            ).apply(instance, ::RaceColor)
+        }
     }
 }
 
+/** A team; a copy without [members] is the public view an invited player sees, keeping only the owner's name and member count. */
 data class RaceTeam(
     val id: Int,
     val name: String,
@@ -35,30 +46,7 @@ data class RaceTeam(
     val ownerName get() = members[owner] ?: publicOwnerName
     val memberCount get() = if (members.isEmpty()) publicMemberCount else members.size
 
-    internal fun save(full: Boolean = true) = CompoundTag().apply {
-        putInt("Id", this@RaceTeam.id)
-        putString("Name", name)
-        putDouble("Red", color.red)
-        putDouble("Green", color.green)
-        putDouble("Blue", color.blue)
-        put("Flag", flag.save())
-        putUUID("Owner", owner)
-        putString("OwnerName", ownerName)
-        putInt("MemberCount", memberCount)
-        if (full) {
-            putLong("Ticks", ticks)
-            put("Members", ListTag().apply {
-                members.forEach { (uuid, name) -> add(CompoundTag().apply {
-                    putUUID("Uuid", uuid)
-                    putString("Name", name)
-                }) }
-            })
-            put("Reached", CompoundTag().apply { reached.forEach { (body, ticks) -> putLong(body.toString(), ticks) } })
-            put("Schematics", CompoundTag().apply { pendingSchematics.forEach { (member, pages) ->
-                put(member.toString(), ListTag().apply { pages.forEach { add(StringTag.valueOf(it.toString())) } })
-            } })
-        }
-    }
+    fun publicView() = RaceTeam(id, name, color, flag, owner, emptyMap(), publicOwnerName = ownerName, publicMemberCount = memberCount)
 
     companion object {
         const val DEFAULT_NAME = "gui.space_race.unnamed"
@@ -66,42 +54,60 @@ data class RaceTeam(
         const val FLAG_WIDTH = 48
         const val FLAG_HEIGHT = 32
 
-        fun validDesign(flag: FlagDesign) = flag.width == FLAG_WIDTH && flag.height == FLAG_HEIGHT &&
-            flag.colors.size == FLAG_WIDTH * FLAG_HEIGHT && flag.colors.all { it in 0..0xffffff }
+        fun validDesign(flag: FlagDesign) = validDesign(flag.width, flag.height, flag.colors)
+
+        private fun validDesign(width: Int, height: Int, colors: List<Int>) = width == FLAG_WIDTH && height == FLAG_HEIGHT &&
+            colors.size == FLAG_WIDTH * FLAG_HEIGHT && colors.all { it in 0..0xffffff }
 
         fun validName(name: String) = name.length <= MAX_NAME_LENGTH && name.none { it.isISOControl() || it == '§' }
 
-        internal fun load(tag: CompoundTag): RaceTeam? {
-            val members = tag.getList("Members", Tag.TAG_COMPOUND.toInt()).let { list ->
-                (0 until list.size).associate { index ->
-                    val member = list.getCompound(index)
-                    if (!member.hasUUID("Uuid")) return null
-                    member.getUUID("Uuid") to member.getString("Name")
-                }
+        private val FLAG_CODEC: Codec<FlagDesign> = RecordCodecBuilder.create<Triple<Int, Int, List<Int>>> { instance ->
+            instance.group(
+                Codec.INT.fieldOf("Width").forGetter { it.first },
+                Codec.INT.fieldOf("Height").forGetter { it.second },
+                Codec.INT.listOf().fieldOf("Colors").forGetter { it.third },
+            ).apply(instance, ::Triple)
+        }.comapFlatMap({ (width, height, colors) ->
+            if (validDesign(width, height, colors)) DataResult.success(FlagDesign(width, height, colors))
+            else DataResult.error { "Invalid race flag" }
+        }, { Triple(it.width, it.height, it.colors) })
+
+        /** Members keep their order, which decides the next owner when the owner leaves. */
+        private val MEMBERS_CODEC: Codec<Map<UUID, String>> =
+            Codec.mapPair(UUIDUtil.CODEC.fieldOf("Uuid"), Codec.STRING.fieldOf("Name")).codec().listOf().xmap(
+                { pairs -> pairs.associateTo(linkedMapOf<UUID, String>()) { it.first to it.second } },
+                { members -> members.map { (uuid, name) -> Pair(uuid, name) } },
+            )
+
+        private val SCHEMATICS_CODEC: Codec<Map<UUID, Set<Identifier>>> =
+            Codec.unboundedMap(UUIDUtil.STRING_CODEC, Identifier.CODEC.listOf().xmap({ it.toSet() }, { it.toList() }))
+
+        val CODEC: Codec<RaceTeam> = RecordCodecBuilder.create<RaceTeam> { instance ->
+            instance.group(
+                Codec.INT.fieldOf("Id").forGetter(RaceTeam::id),
+                Codec.STRING.fieldOf("Name").forGetter(RaceTeam::name),
+                RaceColor.MAP_CODEC.forGetter(RaceTeam::color),
+                FLAG_CODEC.fieldOf("Flag").forGetter(RaceTeam::flag),
+                UUIDUtil.CODEC.fieldOf("Owner").forGetter(RaceTeam::owner),
+                MEMBERS_CODEC.optionalFieldOf("Members", emptyMap()).forGetter(RaceTeam::members),
+                Codec.LONG.optionalFieldOf("Ticks", 0L).forGetter(RaceTeam::ticks),
+                Codec.unboundedMap(Identifier.CODEC, Codec.LONG).optionalFieldOf("Reached", emptyMap()).forGetter(RaceTeam::reached),
+                Codec.STRING.optionalFieldOf("OwnerName", "").forGetter(RaceTeam::ownerName),
+                Codec.INT.optionalFieldOf("MemberCount", 0).forGetter(RaceTeam::memberCount),
+                SCHEMATICS_CODEC.optionalFieldOf("Schematics", emptyMap()).forGetter(RaceTeam::pendingSchematics),
+            ).apply(instance) { id, name, color, flag, owner, members, ticks, reached, ownerName, memberCount, schematics ->
+                RaceTeam(id, name, color, flag, owner, members, ticks.coerceAtLeast(0), reached.mapValues { it.value.coerceAtLeast(0) },
+                    if (members.isEmpty()) ownerName else "", if (members.isEmpty()) memberCount else 0,
+                    schematics.filterKeys { it in members })
             }
-            val color = RaceColor(tag.getDouble("Red"), tag.getDouble("Green"), tag.getDouble("Blue"))
-            val flagTag = tag.getCompound("Flag")
-            if (flagTag.getInt("Width") != FLAG_WIDTH || flagTag.getInt("Height") != FLAG_HEIGHT ||
-                flagTag.getIntArray("Colors").size != FLAG_WIDTH * FLAG_HEIGHT) return null
-            val flag = FlagDesign.load(flagTag)
-            val name = tag.getString("Name")
-            if (!color.valid || !validDesign(flag) || !validName(name) || tag.getInt("Id") <= 0) return null
-            val owner = if (tag.hasUUID("Owner")) tag.getUUID("Owner") else UUID(0, 0)
-            if (members.isNotEmpty() && owner !in members) return null
-            val reached = tag.getCompound("Reached").let { bodies ->
-                bodies.allKeys.mapNotNull { key -> Identifier.tryParse(key)?.let { it to bodies.getLong(key).coerceAtLeast(0) } }.toMap()
-            }
-            return RaceTeam(tag.getInt("Id"), name, color, flag, owner, members, tag.getLong("Ticks").coerceAtLeast(0), reached,
-                if (members.isEmpty()) tag.getString("OwnerName") else "", if (members.isEmpty()) tag.getInt("MemberCount") else 0,
-                tag.getCompound("Schematics").let { pending -> pending.allKeys.mapNotNull { key ->
-                    val member = runCatching { UUID.fromString(key) }.getOrNull()?.takeIf { it in members } ?: return@mapNotNull null
-                    member to pending.getList(key, Tag.TAG_STRING.toInt()).mapNotNull { Identifier.tryParse(it.asString) }.toSet()
-                }.toMap() })
+        }.validate { team ->
+            if (team.color.valid && validName(team.name) && team.id > 0 && (team.members.isEmpty() || team.owner in team.members))
+                DataResult.success(team) else DataResult.error { "Invalid race team ${team.id}" }
         }
     }
 }
 
-/** Overworld-owned teams. Mutations replace immutable snapshots so packets and callers cannot change saved state. */
+/** Server-wide teams. Mutations replace immutable snapshots so packets and callers cannot change saved state. */
 class RaceData : SavedData() {
     private val teams = linkedMapOf<Int, RaceTeam>()
     private val memberTeams = hashMapOf<UUID, Int>()
@@ -230,33 +236,24 @@ class RaceData : SavedData() {
         return true
     }
 
-    override fun save(tag: CompoundTag, registries: HolderLookup.Provider): CompoundTag = tag.apply {
-        putInt("NextId", nextId)
-        put("Welcomed", ListTag().apply { welcomed.forEach { add(CompoundTag().apply { putUUID("Player", it) }) } })
-        put("Teams", ListTag().apply { all.forEach { add(it.save()) } })
-        put("Invitations", ListTag().apply {
-            invitations.forEach { (player, id) -> add(CompoundTag().apply { putUUID("Player", player); putInt("Team", id) }) }
-        })
-    }
-
     companion object {
-        val FACTORY = Factory(::RaceData, ::load)
-
-        fun load(tag: CompoundTag, registries: HolderLookup.Provider) = RaceData().apply {
-            val list = tag.getList("Teams", Tag.TAG_COMPOUND.toInt())
-            val welcome = tag.getList("Welcomed", Tag.TAG_COMPOUND.toInt())
-            for (index in 0 until welcome.size) welcome.getCompound(index).let { if (it.hasUUID("Player")) welcomed.add(it.getUUID("Player")) }
-            for (index in 0 until list.size) {
-                val team = RaceTeam.load(list.getCompound(index)) ?: continue
-                if (team.members.isEmpty() || team.members.keys.any { teamOf(it) != null }) continue
-                store(team)
-            }
-            nextId = maxOf(tag.getInt("NextId"), (teams.keys.maxOrNull() ?: 0) + 1)
-            val invites = tag.getList("Invitations", Tag.TAG_COMPOUND.toInt())
-            for (index in 0 until invites.size) {
-                val invite = invites.getCompound(index)
-                if (invite.hasUUID("Player") && invite.getInt("Team") in teams) invitations[invite.getUUID("Player")] = invite.getInt("Team")
+        /** Invalid teams fail alone and are dropped from the partial result, as are teams claiming a member already placed. */
+        val CODEC: Codec<RaceData> = RecordCodecBuilder.create { instance ->
+            instance.group(
+                Codec.INT.optionalFieldOf("NextId", 1).forGetter { it.nextId },
+                UUIDUtil.CODEC.listOf().optionalFieldOf("Welcomed", emptyList()).forGetter { it.welcomed.toList() },
+                RaceTeam.CODEC.listOf().optionalFieldOf("Teams", emptyList()).forGetter { it.all },
+                Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT).optionalFieldOf("Invitations", emptyMap()).forGetter { it.invitations },
+            ).apply(instance) { nextId, welcomed, teams, invitations ->
+                RaceData().apply {
+                    this.welcomed += welcomed
+                    for (team in teams) if (team.members.isNotEmpty() && team.members.keys.none { teamOf(it) != null }) store(team)
+                    this.nextId = maxOf(nextId, (this.teams.keys.maxOrNull() ?: 0) + 1)
+                    invitations.filterTo(this.invitations) { it.value in this.teams }
+                }
             }
         }
+
+        val TYPE = SavedDataType(Foundation.id("races"), ::RaceData, CODEC)
     }
 }

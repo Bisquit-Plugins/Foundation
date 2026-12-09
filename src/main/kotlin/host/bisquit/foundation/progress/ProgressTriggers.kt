@@ -1,7 +1,7 @@
 package host.bisquit.foundation.progress
 
 import host.bisquit.foundation.Foundation
-import net.minecraft.advancements.critereon.PlayerTrigger
+import net.minecraft.advancements.triggers.PlayerTrigger
 import net.minecraft.core.registries.Registries
 import net.minecraft.server.level.ServerPlayer
 import net.neoforged.bus.api.IEventBus

@@ -103,8 +103,8 @@ internal object MapNetwork {
         registrar.playToServer(CreateStationPayload.TYPE, CreateStationPayload.CODEC) { payload, context ->
             context.serverPlayer { player ->
                 val key = "foundation:station_create"
-                val now = player.server.overworld().gameTime
-                if (!player.persistentData.contains(key) || now - player.persistentData.getLong(key) >= 20) {
+                val now = player.level().server.overworld().gameTime
+                if (player.persistentData.getLong(key).map { now - it >= 20 }.orElse(true)) {
                     player.persistentData.putLong(key, now)
                     CelestialMap.createStation(player, payload.planet)
                 }

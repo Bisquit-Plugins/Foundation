@@ -2,16 +2,19 @@ package host.bisquit.foundation.tool.client
 
 import host.bisquit.foundation.Foundation
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.AbstractButton
 import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.PlainTextButton
+import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.gui.screens.TitleScreen
-import net.minecraft.client.renderer.CubeMap
-import net.minecraft.client.renderer.PanoramaRenderer
+import net.minecraft.client.input.InputWithModifiers
+import net.minecraft.client.renderer.texture.CubeMapTexture
+import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.contents.TranslatableContents
+import net.minecraft.resources.Identifier
 import net.neoforged.fml.ModList
 import net.neoforged.neoforge.common.ModConfigSpec
 
@@ -25,10 +28,10 @@ internal object ToolClientConfig {
 
 /**
  * The space panorama with the menu buttons in a dock above a footer bar holding the version lines and the copyright,
- * retaining vanilla's buttons, their actions and multiplayer restrictions.
+ * retaining vanilla's buttons, their actions and multiplayer restrictions. The space panorama takes the vanilla cube map's
+ * place while this screen is open.
  */
 internal class GalaxyMainMenu : TitleScreen() {
-    private val panorama = PanoramaRenderer(CubeMap(Foundation.id("textures/gui/backgrounds/panorama/panorama")))
     private val version = "v" + ModList.get().getModFileById(Foundation.ID).versionString()
     private var dock = Dock(0, 0, 0, 0)
 
@@ -66,14 +69,26 @@ internal class GalaxyMainMenu : TitleScreen() {
         }
     }
 
-    override fun renderPanorama(graphics: GuiGraphics, partialTick: Float) {
-        panorama.render(graphics, width, height, 1f, partialTick)
+    override fun added() {
+        super.added()
+        showPanorama(PANORAMA)
+    }
+
+    override fun removed() {
+        super.removed()
+        showPanorama(VANILLA_PANORAMA)
+    }
+
+    private fun showPanorama(source: Identifier) = minecraft.textureManager.registerAndLoad(VANILLA_PANORAMA, CubeMapTexture(source))
+
+    override fun extractPanorama(graphics: GuiGraphicsExtractor, a: Float) {
+        super.extractPanorama(graphics, a)
         with(dock) {
             graphics.fill(x, y, x + width, y + DOCK_HEIGHT, 0xDB06101E.toInt())
-            graphics.renderOutline(x, y, width, DOCK_HEIGHT, 0xB21FA8FF.toInt())
+            graphics.outline(x, y, width, DOCK_HEIGHT, 0xB21FA8FF.toInt())
             if (wordmark > 0) {
-                graphics.drawString(font, NAME, x + 8, y + 9, 0x6FD0FF, false)
-                graphics.drawString(font, version, x + 8, y + 20, 0x9FBCD3, false)
+                graphics.text(font, NAME, x + 8, y + 9, 0xFF6FD0FF.toInt(), false)
+                graphics.text(font, version, x + 8, y + 20, 0xFF9FBCD3.toInt(), false)
                 graphics.fill(x + 8 + wordmark - 7, y + 7, x + 8 + wordmark - 6, y + DOCK_HEIGHT - 7, 0x4D6FD0FF)
             }
         }
@@ -85,18 +100,30 @@ internal class GalaxyMainMenu : TitleScreen() {
         AbstractButton(x, y, width, 24, target.message) {
         init {
             active = target.active
-            tooltip = target.tooltip
+            if (key == MULTIPLAYER && !active) setTooltip(Tooltip.create(multiplayerDisabledReason()))
         }
 
-        override fun onPress() {
+        override fun onPress(input: InputWithModifiers) {
             if (key == SINGLEPLAYER || key == MULTIPLAYER) with(ToolClientConfig.lastMultiplayer) {
                 set(key == MULTIPLAYER)
                 save()
             }
-            target.onPress()
+            target.onPress(input)
         }
 
-        override fun renderWidget(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+        /** The reason the title screen gives, in a tooltip it keeps private, for its disabled multiplayer button. */
+        private fun multiplayerDisabledReason(): Component {
+            val minecraft = Minecraft.getInstance()
+            val ban = minecraft.multiplayerBan()
+            return Component.translatable(when {
+                minecraft.isNameBanned -> "title.multiplayer.disabled.banned.name"
+                ban != null && ban.expires() != null -> "title.multiplayer.disabled.banned.temporary"
+                ban != null -> "title.multiplayer.disabled.banned.permanent"
+                else -> "title.multiplayer.disabled"
+            })
+        }
+
+        override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
             val lit = active && isHoveredOrFocused
             val fill = when {
                 primary -> if (lit) 0xFF35A4F0 else 0xFF1F8FDB
@@ -109,9 +136,9 @@ internal class GalaxyMainMenu : TitleScreen() {
                 else -> 0x806FD0FF
             }
             graphics.fill(x, y, x + width, y + height, faded(fill))
-            graphics.renderOutline(x, y, width, height, faded(border))
+            graphics.outline(x, y, width, height, faded(border))
             val text = if (active) 0xFFFFFFFF else 0xFFA0A0A0
-            graphics.drawCenteredString(Minecraft.getInstance().font, message, x + width / 2, y + (height - 8) / 2, faded(text))
+            graphics.centeredText(Minecraft.getInstance().font, message, x + width / 2, y + (height - 8) / 2, faded(text))
         }
 
         private fun faded(color: Long) = ((color ushr 24) * alpha).toInt().coerceAtLeast(4) shl 24 or (color and 0xFFFFFF).toInt()
@@ -127,5 +154,7 @@ internal class GalaxyMainMenu : TitleScreen() {
         const val SINGLEPLAYER = "menu.singleplayer"
         const val MULTIPLAYER = "menu.multiplayer"
         val ORDER = listOf(SINGLEPLAYER, MULTIPLAYER, "fml.menu.mods", "menu.options", "menu.quit")
+        val PANORAMA = Foundation.id("textures/gui/backgrounds/panorama/panorama")
+        val VANILLA_PANORAMA: Identifier = Identifier.withDefaultNamespace("textures/gui/title/background/panorama")
     }
 }

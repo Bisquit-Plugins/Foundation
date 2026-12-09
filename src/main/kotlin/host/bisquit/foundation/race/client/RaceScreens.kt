@@ -11,12 +11,13 @@ import host.bisquit.foundation.race.RaceTeam
 import host.bisquit.foundation.race.RemoveRacePayload
 import host.bisquit.foundation.race.RequestRacePayload
 import host.bisquit.foundation.race.SpaceRaces
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.PauseScreen
 import net.minecraft.network.chat.Component
-import net.neoforged.neoforge.network.PacketDistributor
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import java.util.UUID
 
 internal abstract class RaceScreen(private val parent: Screen?, title: Component) : Screen(title) {
@@ -25,8 +26,8 @@ internal abstract class RaceScreen(private val parent: Screen?, title: Component
     protected val top get() = height / 2 - height / 3
     protected val bottom get() = height / 2 + height / 3
     override fun isPauseScreen() = false
-    override fun onClose() { minecraft?.setScreen(parent?.takeUnless { it is PauseScreen }) }
-    override fun renderBackground(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun onClose() { minecraft.gui.setScreen(parent?.takeUnless { it is PauseScreen }) }
+    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         graphics.fillGradient(left, top, right, bottom, -1072689136, -804253680)
     }
     protected fun button(x: Int, y: Int, width: Int, height: Int, key: String, action: () -> Unit) =
@@ -46,7 +47,7 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
     private var actionButton: GradientButton? = null
     private var invitedId = RaceClient.invitedId
     private val recentlyInvited = mutableMapOf<UUID, Int>()
-    private val editable get() = minecraft?.player?.uuid == team.owner
+    private val editable get() = minecraft.player?.uuid == team.owner
     private val flagX get() = width / 2 - 81 / 2
     private val flagY get() = top + 10
     private val colorX get() = flagX + 81 + 10
@@ -72,7 +73,7 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
         rename.value = if (name == RaceTeam.DEFAULT_NAME) Component.translatable(name).string else name
         rename.setEditable(editable)
         rename.setResponder { name = it; dirty = true }
-        rename.tooltip = Tooltip.create(Component.translatable("gui.space_race.create.rename.name"))
+        rename.setTooltip(Tooltip.create(Component.translatable("gui.space_race.create.rename.name")))
         val row = rename.y + height / 10
         if (editable) {
             button(width / 2 - 120, row, 100, height / 10, "gui.space_race.create.add_players.name") { show(Panel.ADD_PLAYER) }
@@ -80,21 +81,21 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
         }
         button(width / 2 + if (editable) 20 else -50, row, 100, height / 10, "gui.space_race.create.server_stats.name") {
             save()
-            minecraft?.setScreen(RaceProgressScreen(this, RaceClient.ownTeam ?: team))
+            minecraft.gui.setScreen(RaceProgressScreen(this, RaceClient.ownTeam ?: team))
         }
         button(width / 2 + if (editable) 20 else -50, row + height / 10 + height / 50, 100, height / 10,
             "gui.space_race.create.global_stats.name") {}.apply {
             active = false
-            tooltip = Tooltip.create(Component.translatable("gui.space_race.coming_soon"))
+            setTooltip(Tooltip.create(Component.translatable("gui.space_race.coming_soon")))
         }
         button(left + 7, bottom + 3, 64, 15, "race.leave") {
             dirty = false
-            PacketDistributor.sendToServer(LeaveRacePayload)
+            ClientPacketDistributor.sendToServer(LeaveRacePayload)
             super.onClose()
         }
         if (RaceClient.invitedTeam != null) button(right - 100 - 7, bottom + 3, 100, 15, "gui.space_race.join.title.name") {
             save()
-            RaceClient.invitedTeam?.let { minecraft?.setScreen(JoinSpaceRaceScreen(this, it)) }
+            RaceClient.invitedTeam?.let { minecraft.gui.setScreen(JoinSpaceRaceScreen(this, it)) }
         }
     }
 
@@ -108,9 +109,9 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
             list?.selected?.let { selected ->
                 save()
                 if (adding) {
-                    PacketDistributor.sendToServer(InviteRacePayload(team.id, selected))
+                    ClientPacketDistributor.sendToServer(InviteRacePayload(team.id, selected))
                     recentlyInvited[selected] = 20 * 60
-                } else PacketDistributor.sendToServer(RemoveRacePayload(team.id, selected))
+                } else ClientPacketDistributor.sendToServer(RemoveRacePayload(team.id, selected))
             }
         }
         updateList()
@@ -182,7 +183,7 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
 
     private fun save() {
         if (!dirty || !editable) return
-        PacketDistributor.sendToServer(EditRacePayload(team.id, RaceAppearance(name, color, editor.design)))
+        ClientPacketDistributor.sendToServer(EditRacePayload(team.id, RaceAppearance(name, color, editor.design)))
         dirty = false
     }
 
@@ -223,14 +224,14 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
         }
         if (ticks % 20 == 0) updateList()
         if (ticks % 100 == 0) {
-            if (dirty) save() else PacketDistributor.sendToServer(RequestRacePayload(RaceStatusPayload.NONE))
+            if (dirty) save() else ClientPacketDistributor.sendToServer(RequestRacePayload(RaceStatusPayload.NONE))
         }
     }
 
     private fun updateList() {
         val entries = when (panel) {
             Panel.ADD_PLAYER -> {
-                val player = minecraft?.player
+                val player = minecraft.player
                 player?.level()?.players()?.filter { it.uuid !in team.members && it.distanceToSqr(player) <= 25 * 25 }?.map {
                     RaceListEntry(it.uuid, it.gameProfile.name, if (it.uuid in recentlyInvited) 0xfa7800 else 0xbebebe)
                 }.orEmpty()
@@ -242,20 +243,22 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
         actionButton?.active = editable && list?.selected != null && (panel != Panel.ADD_PLAYER || list?.selected !in recentlyInvited)
     }
 
-    override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
-        if (button == 0 && panel == Panel.MAIN && editable) {
+    override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
+        val mouseX = event.x
+        val mouseY = event.y
+        if (event.button() == 0 && panel == Panel.MAIN && editable) {
             if (mouseX >= flagX && mouseX < flagX + 81 && mouseY >= flagY && mouseY < flagY + 58) { show(Panel.DESIGN_FLAG); return true }
             if (mouseX >= colorX && mouseX < colorX + 45 && mouseY >= flagY + 58 / 2 - 45 / 2
                 && mouseY < flagY + 58 / 2 + 45 / 2) { show(Panel.TEAM_COLOR); return true }
         }
         if (panel == Panel.DESIGN_FLAG && editor.tool == FlagTool.SELECT && children().none { it.isMouseOver(mouseX, mouseY) }) editor.selection = null
-        val handled = super.mouseClicked(mouseX, mouseY, button)
+        val handled = super.mouseClicked(event, doubleClick)
         if (panel == Panel.ADD_PLAYER || panel == Panel.REMOVE_PLAYER) updateList()
         return handled
     }
 
-    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        super.render(graphics, mouseX, mouseY, partialTick)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        super.extractRenderState(graphics, mouseX, mouseY, a)
         val titleKey = when (panel) {
             Panel.MAIN -> "gui.space_race.create.title.name"
             Panel.ADD_PLAYER -> "gui.space_race.create.invite_player.name"
@@ -263,19 +266,19 @@ internal class NewSpaceRaceScreen(parent: Screen?, initial: RaceTeam) : RaceScre
             Panel.DESIGN_FLAG -> "gui.space_race.create.customize.name"
             Panel.TEAM_COLOR -> "race.team_color"
         }
-        graphics.drawCenteredString(font, Component.translatable(titleKey), width / 2, top - 15, -1)
+        graphics.centeredText(font, Component.translatable(titleKey), width / 2, top - 15, -1)
         when (panel) {
             Panel.MAIN -> {
                 drawFlag(graphics, editor.design, flagX + 2, flagY + 2, 77, 54)
-                graphics.renderOutline(flagX, flagY, 81, 58, 0xff000000.toInt())
+                graphics.outline(flagX, flagY, 81, 58, 0xff000000.toInt())
                 graphics.fill(colorX + 2, flagY + 58 / 2 - 45 / 2 + 2, colorX + 43, flagY + 58 / 2 + 45 / 2 - 2, color.rgb or 0xff000000.toInt())
                 if (editable && mouseX >= flagX && mouseX < flagX + 81 && mouseY >= flagY && mouseY < flagY + 58)
-                    graphics.renderTooltip(font, Component.translatable("gui.space_race.create.customize.name"), mouseX, mouseY)
+                    graphics.setTooltipForNextFrame(font, Component.translatable("gui.space_race.create.customize.name"), mouseX, mouseY)
                 if (mouseX >= colorX && mouseX < colorX + 45 && mouseY >= flagY && mouseY < flagY + 58)
-                    graphics.renderTooltip(font, Component.translatable("race.team_color"), mouseX, mouseY)
+                    graphics.setTooltipForNextFrame(font, Component.translatable("race.team_color"), mouseX, mouseY)
             }
-            Panel.ADD_PLAYER -> graphics.drawCenteredString(font, Component.translatable("gui.space_race.create.player_radius.name"), width / 2,
-                bottom + 3, 0xb42828)
+            Panel.ADD_PLAYER -> graphics.centeredText(font, Component.translatable("gui.space_race.create.player_radius.name"), width / 2,
+                bottom + 3, 0xffb42828.toInt())
             Panel.DESIGN_FLAG -> {
                 val x = width / 2 + (RaceTeam.FLAG_WIDTH * width / 130.0).toInt() / 2 + 10
                 val size = right - 10 - x
@@ -296,20 +299,20 @@ internal class JoinSpaceRaceScreen(parent: Screen?, private val team: RaceTeam) 
         button(left + 15, height / 2 - height / 4 - 15, 50, 15, "gui.space_race.create.close.name") { onClose() }
         val buttonWidth = (width - width / 4) / 2
         button(width / 2 - buttonWidth / 2, top + 10 + 58 + 60, buttonWidth, 20, "gui.space_race.join.name") {
-            PacketDistributor.sendToServer(AcceptRacePayload(team.id))
-            minecraft?.setScreen(null)
+            ClientPacketDistributor.sendToServer(AcceptRacePayload(team.id))
+            minecraft.gui.setScreen(null)
         }
     }
 
-    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        super.render(graphics, mouseX, mouseY, partialTick)
-        graphics.drawCenteredString(font, title, width / 2, top - 15, -1)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        super.extractRenderState(graphics, mouseX, mouseY, a)
+        graphics.centeredText(font, title, width / 2, top - 15, -1)
         drawFlag(graphics, team.flag, width / 2 - 81 / 2, top + 10, 81, 58)
-        graphics.drawCenteredString(font, SpaceRaces.teamTitle(team), width / 2, top + 10 + 58 + 5, team.color.rgb)
-        graphics.drawCenteredString(font, Component.translatable("gui.space_race.join.owner.name").append(": ${team.ownerName}"), width / 2,
-            top + 10 + 58 + 25, 0x969696)
-        graphics.drawCenteredString(font, Component.translatable("gui.space_race.join.member_count.name", team.memberCount), width / 2,
-            top + 10 + 58 + 40, 0x969696)
+        graphics.centeredText(font, SpaceRaces.teamTitle(team), width / 2, top + 10 + 58 + 5, team.color.rgb or 0xff000000.toInt())
+        graphics.centeredText(font, Component.translatable("gui.space_race.join.owner.name").append(": ${team.ownerName}"), width / 2,
+            top + 10 + 58 + 25, 0xff969696.toInt())
+        graphics.centeredText(font, Component.translatable("gui.space_race.join.member_count.name", team.memberCount), width / 2,
+            top + 10 + 58 + 40, 0xff969696.toInt())
     }
 }
 
@@ -321,13 +324,13 @@ internal class RaceProgressScreen(parent: Screen, private val team: RaceTeam) : 
         offset = (offset - scrollY.toInt()).coerceIn(0, (team.reached.size - (bottom - top - 58) / 20).coerceAtLeast(0))
         return true
     }
-    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        super.render(graphics, mouseX, mouseY, partialTick)
-        graphics.drawCenteredString(font, SpaceRaces.teamTitle(team), width / 2, top + 10, -1)
-        graphics.drawCenteredString(font, Component.translatable("race.elapsed", team.ticks), width / 2, top + 25, -1)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        super.extractRenderState(graphics, mouseX, mouseY, a)
+        graphics.centeredText(font, SpaceRaces.teamTitle(team), width / 2, top + 10, -1)
+        graphics.centeredText(font, Component.translatable("race.elapsed", team.ticks), width / 2, top + 25, -1)
         team.reached.entries.drop(offset).take((bottom - top - 58) / 20).forEachIndexed { index, (body, ticks) ->
-            graphics.drawString(font, Component.translatable(body.toLanguageKey("celestial_body")), left + 15, top + 45 + index * 20, -1)
-            graphics.drawString(font, Component.translatable("race.time", ticks), width / 2 + 20, top + 45 + index * 20, -1)
+            graphics.text(font, Component.translatable(body.toLanguageKey("celestial_body")), left + 15, top + 45 + index * 20, -1)
+            graphics.text(font, Component.translatable("race.time", ticks), width / 2 + 20, top + 45 + index * 20, -1)
         }
     }
 }

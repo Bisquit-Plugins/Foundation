@@ -1,7 +1,6 @@
 package host.bisquit.foundation.gadget.test
 
-import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.core.test.CoreGameTests
+import host.bisquit.foundation.core.test.GameTest
 import host.bisquit.foundation.gadget.FlagDesign
 import host.bisquit.foundation.gadget.GadgetFeature
 import host.bisquit.foundation.gadget.MeteorChunkItem
@@ -11,17 +10,21 @@ import host.bisquit.foundation.race.SpaceRaces
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.component.DataComponents
-import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
+import net.minecraft.util.ProblemReporter
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntitySpawnReason
+import net.minecraft.world.entity.EntityTypes
+import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
-import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.storage.TagValueInput
+import net.minecraft.world.level.storage.TagValueOutput
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForge
@@ -29,6 +32,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import java.util.UUID
 
 object GadgetGameTests {
+    private fun GameTestHelper.saved(entity: Entity): CompoundTag =
+        TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess()).also(entity::saveWithoutId).buildResult()
+
+    private fun GameTestHelper.reload(tag: CompoundTag) = TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), tag)
+
     @GameTest
     @JvmStatic
     fun plantedFlagFollowsItsOwnersUpdatedTeamDesign(helper: GameTestHelper) {
@@ -52,7 +60,7 @@ object GadgetGameTests {
     fun flagPlacementAndDrop(helper: GameTestHelper) {
         helper.setBlock(4, 1, 4, Blocks.STONE)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        player.moveTo(helper.absoluteVec(Vec3(4.5, 3.0, 4.5)), 0f, 90f)
+        player.snapTo(helper.absoluteVec(Vec3(4.5, 3.0, 4.5)), 0f, 90f)
         val stack = ItemStack(gadgetItem("flag"))
         player.setItemInHand(InteractionHand.MAIN_HAND, stack)
         stack.item.use(helper.level, player, InteractionHand.MAIN_HAND)
@@ -61,12 +69,12 @@ object GadgetGameTests {
         helper.assertTrue(!helper.level.noCollision(player, flag.boundingBox), "Planted flags must block entity movement")
         helper.assertTrue(flag.ownerName == player.gameProfile.name && flag.design == FlagDesign.DEFAULT, "Flag must carry its owner's default design")
         flag.design = FlagDesign(2, 1, listOf(0xff0000, 0x0000ff))
-        val restored = requireNotNull(GadgetFeature.flag.get().create(helper.level))
-        restored.load(flag.saveWithoutId(CompoundTag()))
+        val restored = requireNotNull(GadgetFeature.flag.get().create(helper.level, EntitySpawnReason.LOAD))
+        restored.load(helper.reload(helper.saved(flag)))
         helper.assertTrue(restored.design == flag.design && restored.facingAngle == flag.facingAngle, "Flag colors and facing must survive saving")
-        flag.hurt(helper.level.damageSources().playerAttack(player), 5f)
+        flag.hurtServer(helper.level, helper.level.damageSources().playerAttack(player), 5f)
         helper.assertTrue(flag.isRemoved, "Breaking must remove the flag")
-        helper.assertTrue(helper.getEntities(EntityType.ITEM).any { it.item.`is`(gadgetItem("flag")) }, "Broken flag must return its item")
+        helper.assertTrue(helper.getEntities(EntityTypes.ITEM).any { it.item.`is`(gadgetItem("flag")) }, "Broken flag must return its item")
         helper.succeed()
     }
 
@@ -75,7 +83,7 @@ object GadgetGameTests {
     fun schematicWallPlacementAndDrop(helper: GameTestHelper) {
         for (x in 4..8) for (y in 2..6) helper.setBlock(x, y, 5, Blocks.STONE)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        player.moveTo(helper.absoluteVec(Vec3(5.5, 3.0, 8.5)), 180f, 0f)
+        player.snapTo(helper.absoluteVec(Vec3(5.5, 3.0, 8.5)), 180f, 0f)
         val stack = ItemStack(gadgetItem("buggy_schematic"))
         stack.set(DataComponents.CUSTOM_NAME, Component.literal("Wall plan"))
         val expected = stack.copy()
@@ -87,12 +95,12 @@ object GadgetGameTests {
         val schematic = helper.getEntities(GadgetFeature.hangingSchematic.get()).single()
         helper.assertTrue(event.isCanceled && stack.isEmpty, "Using a schematic on a wall must hang and consume it")
         helper.assertTrue(ItemStack.matches(schematic.item, expected), "Hanging entity must keep the exact item and its components")
-        val restored = requireNotNull(GadgetFeature.hangingSchematic.get().create(helper.level))
-        restored.load(schematic.saveWithoutId(CompoundTag()))
+        val restored = requireNotNull(GadgetFeature.hangingSchematic.get().create(helper.level, EntitySpawnReason.LOAD))
+        restored.load(helper.reload(helper.saved(schematic)))
         helper.assertTrue(ItemStack.matches(restored.item, expected) && restored.boundingBox == schematic.boundingBox &&
             restored.direction == schematic.direction, "Schematic item and wall attachment must survive saving")
-        schematic.hurt(helper.level.damageSources().playerAttack(player), 1f)
-        helper.assertTrue(schematic.isRemoved && helper.getEntities(EntityType.ITEM).any { ItemStack.matches(it.item, expected) },
+        schematic.hurtServer(helper.level, helper.level.damageSources().playerAttack(player), 1f)
+        helper.assertTrue(schematic.isRemoved && helper.getEntities(EntityTypes.ITEM).any { ItemStack.matches(it.item, expected) },
             "Breaking must return the original schematic")
         helper.succeed()
     }
@@ -106,12 +114,12 @@ object GadgetGameTests {
     fun hotMeteorItemBurnsOnImpact(helper: GameTestHelper) = meteorImpact(helper, true)
 
     private fun meteorImpact(helper: GameTestHelper, hot: Boolean) {
-        val target = helper.spawn(EntityType.IRON_GOLEM, Vec3(8.5, 3.0, 5.5))
+        val target = helper.spawn(EntityTypes.IRON_GOLEM, Vec3(8.5, 3.0, 5.5))
         target.isNoAi = true
         target.setNoGravity(true)
         val health = target.health
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        player.moveTo(helper.absoluteVec(Vec3(3.5, 3.0, 5.5)), -90f, 0f)
+        player.snapTo(helper.absoluteVec(Vec3(3.5, 3.0, 5.5)), -90f, 0f)
         val stack = ItemStack(gadgetItem(if (hot) "hot_meteor_chunk" else "meteor_chunk"))
         player.setItemInHand(InteractionHand.MAIN_HAND, stack)
         stack.item.use(helper.level, player, InteractionHand.MAIN_HAND)
@@ -127,7 +135,7 @@ object GadgetGameTests {
     fun grappleItemSticksAndAttachesShooter(helper: GameTestHelper) {
         for (y in 1..7) for (z in 3..7) helper.setBlock(10, y, z, Blocks.STONE)
         val player = helper.makeMockPlayer(GameType.SURVIVAL)
-        player.moveTo(helper.absoluteVec(Vec3(3.5, 3.0, 5.5)), -90f, 0f)
+        player.snapTo(helper.absoluteVec(Vec3(3.5, 3.0, 5.5)), -90f, 0f)
         val stack = ItemStack(gadgetItem("grapple"))
         player.setItemInHand(InteractionHand.MAIN_HAND, stack)
         player.inventory.setItem(1, ItemStack(Items.STRING, 2))
@@ -148,7 +156,7 @@ object GadgetGameTests {
     @JvmStatic
     fun smallAsteroidIsHarmless(helper: GameTestHelper) {
         val height = maxOf(3.0, -helper.absolutePos(BlockPos.ZERO).y.toDouble())
-        val target = helper.spawn(EntityType.IRON_GOLEM, Vec3(8.5, height, 5.5))
+        val target = helper.spawn(EntityTypes.IRON_GOLEM, Vec3(8.5, height, 5.5))
         target.isNoAi = true
         target.setNoGravity(true)
         val health = target.health
@@ -166,13 +174,13 @@ object GadgetGameTests {
         val hot = ItemStack(gadgetItem("hot_meteor_chunk"), 2)
         hot.set(DataComponents.CUSTOM_NAME, Component.literal("Cooling stones"))
         player.setItemInHand(InteractionHand.OFF_HAND, hot)
-        hot.item.inventoryTick(hot, helper.level, player, 40, false)
+        hot.item.inventoryTick(hot, helper.level, player, EquipmentSlot.OFFHAND)
         helper.assertTrue(player.offhandItem === hot && MeteorChunkItem.coolsAt(hot) == helper.level.gameTime + MeteorChunkItem.COOLING_TICKS,
             "A hot chunk must start a 1800-tick cooling deadline on its first inventory tick")
-        hot.item.inventoryTick(hot, helper.level, player, 40, false)
+        hot.item.inventoryTick(hot, helper.level, player, EquipmentSlot.OFFHAND)
         helper.assertTrue(player.offhandItem === hot, "A hot chunk must stay hot before its deadline")
-        CustomData.update(DataComponents.CUSTOM_DATA, hot) { it.putLong("MeteorCoolsAt", helper.level.gameTime) }
-        hot.item.inventoryTick(hot, helper.level, player, 40, false)
+        hot.set(GadgetFeature.coolsAt, helper.level.gameTime)
+        hot.item.inventoryTick(hot, helper.level, player, EquipmentSlot.OFFHAND)
         val cooled = player.offhandItem
         helper.assertTrue(cooled.`is`(gadgetItem("meteor_chunk")) && cooled.count == 2 &&
             cooled.get(DataComponents.CUSTOM_NAME) == hot.get(DataComponents.CUSTOM_NAME) && MeteorChunkItem.coolsAt(cooled) == null,
@@ -184,9 +192,9 @@ object GadgetGameTests {
         meteor.deltaMovement = Vec3(1.5, 0.0, 0.0)
         repeat(3) { meteor.tick() }
         helper.assertTrue(meteor.stuck, "Meteor must embed in the block")
-        val saved = meteor.saveWithoutId(CompoundTag())
+        val saved = helper.saved(meteor)
         saved.putInt("Age", 400)
-        meteor.load(saved)
+        meteor.load(helper.reload(saved))
         meteor.tick()
         helper.assertTrue(!meteor.hot, "Thrown hot chunks must cool after their burning lifetime")
         meteor.playerTouch(player)

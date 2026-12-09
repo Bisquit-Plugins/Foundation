@@ -6,13 +6,13 @@ import host.bisquit.foundation.tool.FootprintsPayload
 import host.bisquit.foundation.tool.SensorGlassesItem
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.renderer.LevelRenderer
-import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.OverlayTexture
+import net.minecraft.util.LightCoordsUtil
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.phys.AABB
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -31,7 +31,7 @@ internal class ClientFootprint(val print: Footprint) {
 
     fun light(level: ClientLevel): Int {
         if (lightTick != level.gameTime) {
-            light = LevelRenderer.getLightColor(level, lightPos)
+            light = LightCoordsUtil.getLightCoords(level, lightPos)
             lightTick = level.gameTime
         }
         return light
@@ -76,30 +76,28 @@ private val CORNER_ANGLES = intArrayOf(45, 135, 225, 315)
 private val CORNER_U = floatArrayOf(1f, 1f, 0f, 0f)
 private val CORNER_V = floatArrayOf(1f, 0f, 0f, 1f)
 private val FOOTPRINT_TEXTURE = Foundation.id("textures/misc/footprint.png")
-private val FOOTPRINT_TYPE = RenderType.entityTranslucent(FOOTPRINT_TEXTURE)
+private val FOOTPRINT_TYPE = RenderTypes.entityTranslucent(FOOTPRINT_TEXTURE)
 
-internal fun renderFootprints(event: RenderLevelStageEvent) {
-    if (event.stage != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return
+internal fun renderFootprints(event: SubmitCustomGeometryEvent) {
     if (ToolClient.prints.isEmpty()) return
     val minecraft = Minecraft.getInstance()
     val level = minecraft.level ?: return
-    val frustum = event.frustum
-    val camera = event.camera.position
-    val pose = event.poseStack.last()
-    val buffers = minecraft.renderBuffers().bufferSource()
+    val state = event.levelRenderState
+    val frustum = state.cameraRenderState.cullFrustum
+    val camera = state.cameraRenderState.pos
     val time = level.gameTime
-    val partial = event.partialTick.getGameTimeDeltaPartialTick(false)
+    val partial = state.worldPartialTicks
     val glasses = minecraft.player?.getItemBySlot(EquipmentSlot.HEAD)?.item is SensorGlassesItem
-    var drawn = false
-    for ((key, chunk) in ToolClient.prints) {
-        if (chunk.prints.isEmpty() || !frustum.isVisible(chunk.bounds) || !level.hasChunk(ChunkPos.getX(key), ChunkPos.getZ(key))) continue
-        val buffer = buffers.getBuffer(FOOTPRINT_TYPE)
-        drawn = true
-        for (client in chunk.prints) {
+    val visible = ToolClient.prints.filter { (key, chunk) ->
+        chunk.prints.isNotEmpty() && frustum.isVisible(chunk.bounds) && level.hasChunk(ChunkPos.getX(key), ChunkPos.getZ(key))
+    }.values
+    if (visible.isEmpty()) return
+    event.submitNodeCollector.submitCustomGeometry(event.poseStack, FOOTPRINT_TYPE) { pose, buffer ->
+        for (chunk in visible) for (client in chunk.prints) {
             val print = client.print
             if (print.expired(time)) continue
+            val light = if (glasses) LightCoordsUtil.FULL_BRIGHT else client.light(level)
             val fade = (1f - (time - print.created + partial) / Footprint.MAX_AGE).coerceIn(0f, 1f)
-            val light = if (glasses) FULL_BRIGHT else client.light(level)
             val x = (print.position.x - camera.x).toFloat()
             val y = (print.position.y - camera.y).toFloat()
             val z = (print.position.z - camera.z).toFloat()
@@ -110,7 +108,4 @@ internal fun renderFootprints(event: RenderLevelStageEvent) {
             }
         }
     }
-    if (drawn) buffers.endBatch(FOOTPRINT_TYPE)
 }
-
-private const val FULL_BRIGHT = 15728880

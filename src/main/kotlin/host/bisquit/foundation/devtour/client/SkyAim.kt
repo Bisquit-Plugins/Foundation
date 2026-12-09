@@ -2,17 +2,17 @@ package host.bisquit.foundation.devtour.client
 
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
-import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.sky.SkyData
 import host.bisquit.foundation.sky.SkyProfile
 import host.bisquit.foundation.sky.SpecialDrawing
 import host.bisquit.foundation.sky.client.SkyState
 import host.bisquit.foundation.sky.client.SpaceSkyRenderer
+import host.bisquit.foundation.space.CelestialBodies
 import host.bisquit.foundation.space.celestialBody
 import host.bisquit.foundation.world.station.StationOrbit
 import host.bisquit.foundation.world.station.client.PlanetStationSky
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.world.level.dimension.BuiltinDimensionTypes
+import net.minecraft.world.attribute.EnvironmentAttributes
 import net.minecraft.world.phys.Vec3
 import org.joml.Vector3f
 import kotlin.math.atan2
@@ -20,24 +20,22 @@ import kotlin.math.hypot
 
 /** Where the sky draws its sun and images, so tours can look straight at them. */
 internal object SkyAim {
-    private fun profile(level: ClientLevel): SkyProfile? {
-        val effects = level.dimensionType().effectsLocation()
-        return when (effects) {
-            BuiltinDimensionTypes.OVERWORLD_EFFECTS -> SkyData.overworld
-            StationOrbit.MARS.body.identifier() -> PlanetStationSky.MARS.profile
-            StationOrbit.VENUS.body.identifier() -> PlanetStationSky.VENUS.profile
-            else -> SkyData.profiles[effects.path]?.takeIf { effects.namespace == Foundation.ID }
-        }
+    private fun profile(level: ClientLevel): SkyProfile? = when (val body = level.celestialBody?.key()) {
+        null -> null
+        CelestialBodies.OVERWORLD -> SkyData.overworld
+        StationOrbit.MARS.body -> PlanetStationSky.MARS.profile
+        StationOrbit.VENUS.body -> PlanetStationSky.VENUS.profile
+        else -> SkyData.profiles[body.identifier().path]
     }
 
     /** The sky direction of `sun`, `moon` (opposite it) or of the profile image with index [target] at [dayTime]. */
-    private fun direction(level: ClientLevel, camera: Vec3, target: String, dayTime: Long = level.dayTime): Vector3f {
+    private fun direction(level: ClientLevel, camera: Vec3, target: String, dayTime: Long = level.defaultClockTime): Vector3f {
         val profile = profile(level)
         val pose = PoseStack()
         val point = if (target == "sun" || target == "moon") {
-            val angle = profile?.let { SkyState(level, it, 0f, camera, dayTime).angle } ?: level.getTimeOfDay(0f)
-            pose.mulPose(Axis.YP.rotationDegrees(-90f))
-            pose.mulPose(Axis.XP.rotationDegrees(angle * 360f * if (profile?.special == SpecialDrawing.VENUS) -1f else 1f))
+            val angle = profile?.let { SkyState(level, it, 0f, camera, dayTime).angle } ?: level.environmentAttributes().getDimensionValue(EnvironmentAttributes.SUN_ANGLE) / 360f
+            pose.rotateDegrees(Axis.YP, -90f)
+            pose.rotateDegrees(Axis.XP, angle * 360f * if (profile?.special == SpecialDrawing.VENUS) -1f else 1f)
             Vector3f(0f, if (target == "sun") 100f else -100f, 0f)
         } else {
             val sky = checkNotNull(profile) { "no sky profile here" }

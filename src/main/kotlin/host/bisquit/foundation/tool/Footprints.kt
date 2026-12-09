@@ -30,7 +30,7 @@ internal object Footprints {
     private val steps = WeakHashMap<ServerPlayer, Steps>()
     private val levels = WeakHashMap<ServerLevel, MutableMap<Long, MutableList<Footprint>>>()
 
-    fun inChunk(level: ServerLevel, chunk: ChunkPos): List<Footprint> = levels[level]?.get(chunk.toLong()).orEmpty()
+    fun inChunk(level: ServerLevel, chunk: ChunkPos): List<Footprint> = levels[level]?.get(chunk.pack()).orEmpty()
 
     fun onPlayerTick(event: PlayerTickEvent.Post) {
         val player = event.entity as? ServerPlayer ?: return
@@ -44,7 +44,7 @@ internal object Footprints {
         val motionSquared = movement.x * movement.x + movement.z * movement.z
         if (motionSquared <= 0.001 || player.abilities.flying || player.isSpectator) return
         val ground = BlockPos.containing(player.x, player.y - 0.05, player.z)
-        val level = player.serverLevel()
+        val level = player.level()
         if (!isSurface(level, ground)) return
         if (step.distance <= 0.35) {
             step.distance += motionSquared
@@ -54,16 +54,16 @@ internal object Footprints {
         val rotation = player.yRot - 180f
         val position = fitToSurface(level, Vec3(
             player.x + sin(side) * 0.25,
-            ground.y + 1.001 + level.random.nextFloat() / 100.0,
+            ground.y + 1.001 + level.getRandom().nextFloat() / 100.0,
             player.z + cos(side) * 0.25,
         ), rotation, ground)
         val support = BlockPos.containing(position.x, ground.y.toDouble(), position.z)
         val print = Footprint(position, rotation, level.gameTime, support)
-        val chunk = ChunkPos(support)
-        levels.getOrPut(level, ::mutableMapOf).getOrPut(chunk.toLong(), ::mutableListOf).add(print)
+        val chunk = ChunkPos.containing(support)
+        levels.getOrPut(level, ::mutableMapOf).getOrPut(chunk.pack(), ::mutableListOf).add(print)
         step.right = !step.right
         step.distance = 0.0
-        send(level, chunk, FootprintsPayload(level.dimension().identifier(), chunk.toLong(), listOf(print)))
+        send(level, chunk, FootprintsPayload(level.dimension().identifier(), chunk.pack(), listOf(print)))
     }
 
     private fun fitToSurface(level: ServerLevel, start: Vec3, rotation: Float, playerGround: BlockPos): Vec3 {
@@ -96,7 +96,7 @@ internal object Footprints {
             val lost = prints.filter { level.hasChunkAt(it.ground) && !isSurface(level, it.ground) }
             if (lost.isNotEmpty()) {
                 prints.removeAll(lost)
-                removed(level, ChunkPos(key), lost.map { it.ground }.distinct())
+                removed(level, ChunkPos.unpack(key), lost.map { it.ground }.distinct())
             }
             if (prints.isEmpty()) iterator.remove()
         }
@@ -109,21 +109,21 @@ internal object Footprints {
 
     /** Sends a chunk's prints once when a player starts watching it; the client drops them on its own chunk unload. */
     fun onChunkSent(event: ChunkWatchEvent.Sent) {
-        val prints = levels[event.level]?.get(event.pos.toLong())?.takeIf { it.isNotEmpty() } ?: return
-        PacketDistributor.sendToPlayer(event.player, FootprintsPayload(event.level.dimension().identifier(), event.pos.toLong(), prints.toList(), replace = true))
+        val prints = levels[event.level]?.get(event.pos.pack())?.takeIf { it.isNotEmpty() } ?: return
+        PacketDistributor.sendToPlayer(event.player, FootprintsPayload(event.level.dimension().identifier(), event.pos.pack(), prints.toList(), replace = true))
     }
 
     fun onBlockChanged(event: BlockEvent.NeighborNotifyEvent) {
         val level = event.level as? ServerLevel ?: return
         val chunks = levels[level] ?: return
-        val chunk = ChunkPos(event.pos)
-        val prints = chunks[chunk.toLong()] ?: return
+        val chunk = ChunkPos.containing(event.pos)
+        val prints = chunks[chunk.pack()] ?: return
         if (event.state.`is`(turf)) return
         if (prints.removeAll { it.ground == event.pos }) removed(level, chunk, listOf(event.pos.immutable()))
     }
 
     private fun removed(level: ServerLevel, chunk: ChunkPos, grounds: List<BlockPos>) =
-        send(level, chunk, FootprintsPayload(level.dimension().identifier(), chunk.toLong(), emptyList(), grounds))
+        send(level, chunk, FootprintsPayload(level.dimension().identifier(), chunk.pack(), emptyList(), grounds))
 
     private fun send(level: ServerLevel, chunk: ChunkPos, payload: FootprintsPayload) = PacketDistributor.sendToPlayersTrackingChunk(level, chunk, payload)
 }

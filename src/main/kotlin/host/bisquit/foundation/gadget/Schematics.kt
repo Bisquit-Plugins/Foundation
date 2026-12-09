@@ -4,11 +4,11 @@ import host.bisquit.foundation.Foundation
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.Registries
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerEntity
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.TagKey
@@ -18,8 +18,10 @@ import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.decoration.HangingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.level.GameRules
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.gamerules.GameRules
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
@@ -49,12 +51,11 @@ internal object Schematics {
             }
         }
         event.isCanceled = true
-        event.cancellationResult = InteractionResult.sidedSuccess(event.level.isClientSide)
+        event.cancellationResult = InteractionResult.SUCCESS
     }
 }
 
 class HangingSchematic(type: EntityType<out HangingSchematic>, level: Level) : HangingEntity(type, level) {
-    private var surfaceTicks = 0
     val item: ItemStack get() = entityData.get(ITEM)
 
     init { pos = BlockPos.ZERO }
@@ -66,6 +67,7 @@ class HangingSchematic(type: EntityType<out HangingSchematic>, level: Level) : H
     }
 
     override fun defineSynchedData(builder: SynchedEntityData.Builder) {
+        super.defineSynchedData(builder)
         builder.define(ITEM, ItemStack.EMPTY)
     }
 
@@ -76,20 +78,10 @@ class HangingSchematic(type: EntityType<out HangingSchematic>, level: Level) : H
             2.0, if (face.axis == Direction.Axis.Z) 0.0625 else 2.0)
     }
 
-    override fun tick() {
-        if (!level().isClientSide && surfaceTicks++ == 100) {
-            surfaceTicks = 0
-            if (!isRemoved && !survives()) {
-                discard()
-                dropItem(null)
-            }
-        }
-    }
-
-    override fun dropItem(breaker: Entity?) {
-        if (!level().gameRules.getBoolean(GameRules.RULE_DOENTITYDROPS)) return
-        if (breaker is Player && breaker.abilities.instabuild) return
-        spawnAtLocation(item.copy(), 0f)
+    override fun dropItem(level: ServerLevel, breaker: Entity?) {
+        if (!level.gameRules.get(GameRules.ENTITY_DROPS)) return
+        if (breaker is Player && breaker.hasInfiniteMaterials()) return
+        spawnAtLocation(level, item.copy(), 0f)
     }
 
     override fun playPlacementSound() = playSound(SoundEvents.PAINTING_PLACE, 1f, 1f)
@@ -103,16 +95,16 @@ class HangingSchematic(type: EntityType<out HangingSchematic>, level: Level) : H
         setDirection(Direction.from3DDataValue(packet.data))
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        tag.putByte("Facing", direction.get2DDataValue().toByte())
-        tag.put("Item", item.saveOptional(registryAccess()))
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        output.store("Facing", Direction.LEGACY_ID_CODEC_2D, direction)
+        if (!item.isEmpty) output.store("Item", ItemStack.CODEC, item)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        entityData.set(ITEM, ItemStack.parseOptional(registryAccess(), tag.getCompound("Item")))
-        setDirection(Direction.from2DDataValue(tag.getByte("Facing").toInt()))
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        entityData.set(ITEM, input.read("Item", ItemStack.CODEC).orElse(ItemStack.EMPTY))
+        setDirection(input.read("Facing", Direction.LEGACY_ID_CODEC_2D).orElse(Direction.SOUTH))
     }
 
     companion object {

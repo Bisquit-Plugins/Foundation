@@ -13,7 +13,7 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
 import net.neoforged.bus.api.Event
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil
 import net.neoforged.neoforge.network.PacketDistributor
 import java.util.UUID
 import java.util.WeakHashMap
@@ -61,7 +61,7 @@ object CelestialMap {
     /** Posts [DestinationChosenEvent] if [player] was offered [key] (and, for a station body, can see [station]). */
     internal fun choose(player: ServerPlayer, key: ResourceKey<CelestialBody>, station: Int?): Boolean {
         val offer = offers[player.uuid] ?: return false
-        val holder = player.registryAccess().celestialBodies.getHolder(key).getOrNull() ?: return false
+        val holder = player.registryAccess().celestialBodies.get(key).getOrNull() ?: return false
         val body = holder.value()
         val rocket = player.vehicle as? RocketEntity
         val map = MapBodies(player.registryAccess().celestialBodies)
@@ -76,7 +76,7 @@ object CelestialMap {
             else -> station == null
         }
         if (!valid) return false
-        if (rocket != null && route != null) rocket.fuelTank.drain((rocket.fuel - route.fuel).coerceAtLeast(0), IFluidHandler.FluidAction.EXECUTE)
+        if (rocket != null && route != null) ResourceHandlerUtil.extractFirst(rocket.fuelTank, { true }, (rocket.fuel - route.fuel).coerceAtLeast(0), null)
         forget(player.uuid)
         NeoForge.EVENT_BUS.post(DestinationChosenEvent(player, holder, station))
         return true

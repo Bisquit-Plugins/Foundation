@@ -43,30 +43,31 @@ object TourServer {
                 }
             }
             "storm" -> {
-                val level = player.serverLevel()
+                val level = player.level()
                 WeatherState.of(level)[WeatherKind.valueOf(arg(1).uppercase())] =
                     if (arg(2) == "on") StormState(active = true, remaining = 100000, intensity = 1f, targetIntensity = 1f) else StormState(untilNext = 100000)
                 WeatherFeature.sync(level)
             }
             "tame" -> {
                 val type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(arg(1)))
-                player.serverLevel().getEntitiesOfClass(TamableAnimal::class.java, player.boundingBox.inflate(16.0)) { it.type == type }
+                player.level().getEntitiesOfClass(TamableAnimal::class.java, player.boundingBox.inflate(16.0)) { it.type == type }
                     .minByOrNull { it.distanceToSqr(player) }?.tame(player) ?: Foundation.LOGGER.warn("tour: no {} to tame", arg(1))
             }
             "schematics" -> SchematicPages.enabled.forEach { UnlockedSchematics.unlock(player, it) }
             "station" -> {
                 val orbit = StationOrbit.valueOf(arg(1).uppercase())
-                val level = checkNotNull(player.server.getLevel(orbit.dimension))
-                val station = ServerStations.book(player.server).open(orbit, player.gameProfile)
+                val server = player.level().server
+                val level = checkNotNull(server.getLevel(orbit.dimension))
+                val station = ServerStations.book(server).open(orbit, player.gameProfile)
                 StationPlatform.place(level, station.center, orbit)
-                player.teleportTo(level, station.center.x + .5, station.center.y + 30.0, station.center.z + .5, 0f, 0f)
+                player.teleportTo(level, station.center.x + .5, station.center.y + 30.0, station.center.z + .5, emptySet(), 0f, 0f, true)
             }
             else -> throw IllegalArgumentException("unknown tour server command $command")
         }
     }
 
     fun register(event: RegisterCommandsEvent) {
-        event.dispatcher.register(Commands.literal("tour").requires { it.hasPermission(2) }
+        event.dispatcher.register(Commands.literal("tour").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             .then(Commands.argument("line", StringArgumentType.greedyString()).executes {
                 val player = it.source.playerOrException
                 try {

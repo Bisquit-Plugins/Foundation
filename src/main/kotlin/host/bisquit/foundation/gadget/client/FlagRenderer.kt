@@ -10,72 +10,91 @@ import host.bisquit.foundation.gadget.FlagDesign
 import host.bisquit.foundation.space.celestialBody
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.renderer.LightTexture
-import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
-import net.minecraft.client.renderer.culling.Frustum
+import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
+import net.minecraft.client.renderer.entity.state.EntityRenderState
+import net.minecraft.client.renderer.rendertype.RenderType
+import net.minecraft.client.renderer.rendertype.RenderTypes
+import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.client.renderer.texture.DynamicTexture
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.resources.Identifier
+import net.minecraft.util.LightCoordsUtil
+import net.minecraft.world.phys.AABB
 import kotlin.math.sin
 
-internal class FlagRenderer(context: EntityRendererProvider.Context) : EntityRenderer<Flag>(context) {
+internal class FlagRenderState : EntityRenderState() {
+    var id = 0
+    var facingAngle = 0
+    var design = FlagDesign.DEFAULT
+    var texture: Identifier = FlagTextures.BLANK
+    var wind = 1f
+}
+
+internal class FlagRenderer(context: EntityRendererProvider.Context) : EntityRenderer<Flag, FlagRenderState>(context) {
     private val model = context.bakeLayer(GadgetClient.FLAG)
     init { shadowRadius = 0f }
-    override fun getTextureLocation(entity: Flag) = TEXTURE
 
-    override fun shouldRender(entity: Flag, camera: Frustum, x: Double, y: Double, z: Double) =
-        entity.shouldRender(x, y, z) && camera.isVisible(entity.boundingBox.inflate(1.0, 2.0, 1.0))
+    override fun createRenderState() = FlagRenderState()
+    override fun getBoundingBoxForCulling(entity: Flag, partialTicks: Float): AABB = entity.boundingBox.inflate(1.0, 2.0, 1.0)
+
+    override fun extractRenderState(entity: Flag, state: FlagRenderState, partialTicks: Float) {
+        super.extractRenderState(entity, state, partialTicks)
+        state.id = entity.id
+        state.facingAngle = entity.facingAngle
+        state.design = entity.design
+        state.texture = FlagTextures.texture(entity, state.design)
+        state.wind = entity.level().celestialBody?.value()?.environment?.atmosphere?.wind ?: 1f
+    }
 
     /** The cloth is one strip per design column, each edge waving with its column as the per-pixel quads did. */
-    override fun render(entity: Flag, yaw: Float, partialTick: Float, pose: PoseStack, buffers: MultiBufferSource, light: Int) {
+    override fun submit(state: FlagRenderState, pose: PoseStack, collector: SubmitNodeCollector, camera: CameraRenderState) {
         pose.pushPose()
-        var seed = entity.id * 493286711L
+        var seed = state.id * 493286711L
         seed = seed * seed * 4392167121L + seed * 98761L
         fun jitter(shift: Int) = (((seed shr shift and 7L) + 0.5) / 8.0 - 0.5) * 0.004
         pose.translate(jitter(16), jitter(20) + 1.5, jitter(24))
-        pose.mulPose(Axis.YP.rotationDegrees(180f - entity.facingAngle))
+        pose.rotateDegrees(Axis.YP, 180f - state.facingAngle)
         pose.scale(-1f, -1f, 1f)
-        model.render(pose, buffers.getBuffer(MODEL_TYPE), light, OverlayTexture.NO_OVERLAY)
+        collector.submitModelPart(model, pose, MODEL_TYPE, state.lightCoords, OverlayTexture.NO_OVERLAY, null)
         pose.scale(0.5f, 0.5f, 0.5f)
         pose.translate(0f, -2.1f, 0f)
-        val design = entity.design
-        val wind = entity.level().celestialBody?.value()?.environment?.atmosphere?.wind ?: 1f
-        val ticks = entity.tickCount + partialTick
-        val consumer = buffers.getBuffer(RenderType.text(FlagTextures.texture(entity, design)))
-        val transform = pose.last()
-        val top = design.height / 24f
-        fun offset(column: Int) = (sin(ticks / 2.0 + column * 50 + 3) / 25 * column / 30 * wind).toFloat()
-        var offset = offset(0)
-        for (x in 0 until design.width) {
-            val ahead = offset(x + 1)
-            val left = x / 24f
-            val right = (x + 1) / 24f
-            val u0 = x / design.width.toFloat()
-            val u1 = (x + 1) / design.width.toFloat()
-            vertex(consumer, transform, left, offset, offset, u0, 0f)
-            vertex(consumer, transform, left, top + offset, offset, u0, 1f)
-            vertex(consumer, transform, right, top + ahead, ahead, u1, 1f)
-            vertex(consumer, transform, right, ahead, ahead, u1, 0f)
-            vertex(consumer, transform, right, ahead, ahead, u1, 0f)
-            vertex(consumer, transform, right, top + ahead, ahead, u1, 1f)
-            vertex(consumer, transform, left, top + offset, offset, u0, 1f)
-            vertex(consumer, transform, left, offset, offset, u0, 0f)
-            offset = ahead
+        val design = state.design
+        val ticks = state.ageInTicks
+        val wind = state.wind
+        collector.submitCustomGeometry(pose, RenderTypes.text(state.texture)) { transform, consumer ->
+            val top = design.height / 24f
+            fun offset(column: Int) = (sin(ticks / 2.0 + column * 50 + 3) / 25 * column / 30 * wind).toFloat()
+            var offset = offset(0)
+            for (x in 0 until design.width) {
+                val ahead = offset(x + 1)
+                val left = x / 24f
+                val right = (x + 1) / 24f
+                val u0 = x / design.width.toFloat()
+                val u1 = (x + 1) / design.width.toFloat()
+                vertex(consumer, transform, left, offset, offset, u0, 0f)
+                vertex(consumer, transform, left, top + offset, offset, u0, 1f)
+                vertex(consumer, transform, right, top + ahead, ahead, u1, 1f)
+                vertex(consumer, transform, right, ahead, ahead, u1, 0f)
+                vertex(consumer, transform, right, ahead, ahead, u1, 0f)
+                vertex(consumer, transform, right, top + ahead, ahead, u1, 1f)
+                vertex(consumer, transform, left, top + offset, offset, u0, 1f)
+                vertex(consumer, transform, left, offset, offset, u0, 0f)
+                offset = ahead
+            }
         }
         pose.popPose()
-        super.render(entity, yaw, partialTick, pose, buffers, light)
+        super.submit(state, pose, collector, camera)
     }
 
     private fun vertex(consumer: VertexConsumer, pose: PoseStack.Pose, x: Float, y: Float, z: Float, u: Float, v: Float) {
-        consumer.addVertex(pose, x, y, z).setColor(-1).setUv(u, v).setLight(LightTexture.FULL_BRIGHT)
+        consumer.addVertex(pose, x, y, z).setColor(-1).setUv(u, v).setLight(LightCoordsUtil.FULL_BRIGHT)
     }
 
     private companion object {
         val TEXTURE: Identifier = Foundation.id("textures/model/flag.png")
-        val MODEL_TYPE: RenderType = RenderType.entityCutoutNoCull(TEXTURE)
+        val MODEL_TYPE: RenderType = RenderTypes.entityCutout(TEXTURE)
     }
 }
 
@@ -84,6 +103,7 @@ internal class FlagRenderer(context: EntityRendererProvider.Context) : EntityRen
  * Locations are reused so the memoized render types stay bounded by the number of flags in view at once.
  */
 internal object FlagTextures {
+    val BLANK: Identifier = Foundation.id("textures/model/flag.png")
     private class Entry(val design: FlagDesign, val location: Identifier)
     private val entries = HashMap<Flag, Entry>()
     private val free = ArrayDeque<Identifier>()
@@ -96,10 +116,10 @@ internal object FlagTextures {
         for (y in 0 until design.height) for (x in 0 until design.width) {
             val color = design.colors[y * design.width + x]
             fun channel(shift: Int) = ((color shr shift and 255) * 255 + 128) / 256
-            image.setPixelRGBA(x, y, (0xFF shl 24) or (channel(0) shl 16) or (channel(8) shl 8) or channel(16))
+            image.setPixel(x, y, (0xFF shl 24) or (channel(16) shl 16) or (channel(8) shl 8) or channel(0))
         }
         val location = free.removeLastOrNull() ?: Foundation.id("dynamic/flag_${created++}")
-        Minecraft.getInstance().textureManager.register(location, DynamicTexture(image))
+        Minecraft.getInstance().textureManager.register(location, DynamicTexture(location::toString, image))
         entries[flag] = Entry(design, location)
         return location
     }

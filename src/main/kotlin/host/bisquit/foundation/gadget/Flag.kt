@@ -1,7 +1,6 @@
 package host.bisquit.foundation.gadget
 
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.network.syncher.EntityDataAccessor
+import host.bisquit.foundation.race.SpaceRaces
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
@@ -16,7 +15,9 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.SoundType
-import host.bisquit.foundation.race.SpaceRaces
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
+import net.minecraft.world.phys.Vec3
 
 class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
     var ownerName: String
@@ -25,22 +26,16 @@ class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
     var facingAngle: Int
         get() = entityData.get(ANGLE)
         set(value) { entityData.set(ANGLE, value) }
-    private var decoded: FlagDesign? = null
     var design: FlagDesign
-        get() = decoded ?: FlagDesign.load(entityData.get(DESIGN)).also { decoded = it }
-        set(value) { entityData.set(DESIGN, value.save()) }
+        get() = entityData.get(DESIGN)
+        set(value) { entityData.set(DESIGN, value) }
     var indestructible = false
 
     override fun defineSynchedData(builder: SynchedEntityData.Builder) {
         builder.define(OWNER, "")
         builder.define(ANGLE, -1)
         builder.define(DAMAGE, 0f)
-        builder.define(DESIGN, FlagDesign.DEFAULT.save())
-    }
-
-    override fun onSyncedDataUpdated(key: EntityDataAccessor<*>) {
-        super.onSyncedDataUpdated(key)
-        if (key == DESIGN) decoded = null
+        builder.define(DESIGN, FlagDesign.DEFAULT)
     }
 
     override fun tick() {
@@ -56,21 +51,23 @@ class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
     }
 
     override fun isPickable() = true
-    override fun canBeCollidedWith() = true
+    override fun canBeCollidedWith(other: Entity?) = true
     override fun isPushable() = false
     override fun getMovementEmission() = MovementEmission.NONE
     override fun getPickResult() = ItemStack(gadgetItem("flag"))
     override fun broadcastToPlayer(player: ServerPlayer) =
         super.broadcastToPlayer(player) && player.position().subtract(position()).horizontalDistanceSqr() <= 150.0 * 150
 
-    override fun interact(player: Player, hand: InteractionHand): InteractionResult {
+    override fun interact(player: Player, hand: InteractionHand, location: Vec3): InteractionResult {
         if (!level().isClientSide) facingAngle += 3
-        return InteractionResult.sidedSuccess(level().isClientSide)
+        return InteractionResult.SUCCESS
     }
 
-    override fun hurt(source: DamageSource, amount: Float): Boolean {
-        if (isInvulnerableTo(source)) return false
-        if (level().isClientSide || isRemoved || indestructible) return true
+    override fun hurtClient(source: DamageSource) = true
+
+    override fun hurtServer(level: ServerLevel, source: DamageSource, amount: Float): Boolean {
+        if (isInvulnerableToBase(source)) return false
+        if (isRemoved || indestructible) return true
         markHurt()
         val damage = entityData.get(DAMAGE) + amount * 10
         entityData.set(DAMAGE, damage)
@@ -79,31 +76,31 @@ class Flag(type: EntityType<out Flag>, level: Level) : Entity(type, level) {
         if (creative || damage > 40f) {
             ejectPassengers()
             discard()
-            if (!creative) spawnAtLocation(pickResult)
+            if (!creative) spawnAtLocation(level, pickResult)
         }
         return true
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        tag.putString("Owner", ownerName)
-        tag.putInt("Angle", facingAngle)
-        tag.putBoolean("Indestructible", indestructible)
-        tag.put("Design", entityData.get(DESIGN))
-        tag.putFloat("Damage", entityData.get(DAMAGE))
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        output.putString("Owner", ownerName)
+        output.putInt("Angle", facingAngle)
+        output.putBoolean("Indestructible", indestructible)
+        output.store("Design", FlagDesign.CODEC, design)
+        output.putFloat("Damage", entityData.get(DAMAGE))
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        ownerName = tag.getString("Owner")
-        facingAngle = tag.getInt("Angle")
-        indestructible = tag.getBoolean("Indestructible")
-        design = FlagDesign.load(tag.getCompound("Design"))
-        entityData.set(DAMAGE, tag.getFloat("Damage"))
+    override fun readAdditionalSaveData(input: ValueInput) {
+        ownerName = input.getStringOr("Owner", "")
+        facingAngle = input.getIntOr("Angle", -1)
+        indestructible = input.getBooleanOr("Indestructible", false)
+        design = input.read("Design", FlagDesign.CODEC).orElse(FlagDesign.DEFAULT)
+        entityData.set(DAMAGE, input.getFloatOr("Damage", 0f))
     }
 
     companion object {
         private val OWNER = SynchedEntityData.defineId(Flag::class.java, EntityDataSerializers.STRING)
         private val ANGLE = SynchedEntityData.defineId(Flag::class.java, EntityDataSerializers.INT)
         private val DAMAGE = SynchedEntityData.defineId(Flag::class.java, EntityDataSerializers.FLOAT)
-        private val DESIGN = SynchedEntityData.defineId(Flag::class.java, EntityDataSerializers.COMPOUND_TAG)
+        private val DESIGN = SynchedEntityData.defineId(Flag::class.java, FlagDesign.SERIALIZER)
     }
 }

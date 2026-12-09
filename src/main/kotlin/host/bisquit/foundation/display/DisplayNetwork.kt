@@ -14,6 +14,7 @@ import net.minecraft.world.level.ChunkPos
 import net.neoforged.fml.loading.FMLEnvironment
 import net.neoforged.neoforge.network.PacketDistributor
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
+import kotlin.jvm.optionals.getOrNull
 
 /** RGB of one changed [region] of the map image; a full image is 371,712 bytes, below the 1,048,576-byte payload limit. */
 internal data class DisplayMapPayload(val dimension: Identifier, val pos: BlockPos, val width: Int, val height: Int,
@@ -26,7 +27,7 @@ internal data class DisplayMapPayload(val dimension: Identifier, val pos: BlockP
         val TYPE = CustomPacketPayload.Type<DisplayMapPayload>(Foundation.id("display_map"))
         val CODEC: StreamCodec<FriendlyByteBuf, DisplayMapPayload> = StreamCodec.of(
             { buffer, data ->
-                buffer.writeResourceLocation(data.dimension)
+                buffer.writeIdentifier(data.dimension)
                 buffer.writeBlockPos(data.pos)
                 buffer.writeVarInt(data.width)
                 buffer.writeVarInt(data.height)
@@ -36,7 +37,7 @@ internal data class DisplayMapPayload(val dimension: Identifier, val pos: BlockP
                 buffer.writeVarInt(data.region.height)
                 buffer.writeByteArray(data.rgb)
             },
-            { buffer -> DisplayMapPayload(buffer.readResourceLocation(), buffer.readBlockPos(), buffer.readVarInt(), buffer.readVarInt(),
+            { buffer -> DisplayMapPayload(buffer.readIdentifier(), buffer.readBlockPos(), buffer.readVarInt(), buffer.readVarInt(),
                 MapRegion(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt()),
                 buffer.readByteArray(DisplayMap.IMAGE_BYTES)) },
         )
@@ -59,14 +60,14 @@ internal object DisplayNetwork {
         }
         registrar.playToServer(RequestDisplayMap.TYPE, RequestDisplayMap.CODEC) { payload, context ->
             val player = context.player() as? ServerPlayer ?: return@playToServer
-            val level = player.serverLevel()
+            val level = player.level()
             if (!player.isAlive || !level.isLoaded(payload.pos) || !payload.pos.closerToCenterThan(player.position(), (DisplayBlockEntity.VIEW_DISTANCE + DisplayBlockEntity.MAX_SIZE).toDouble())) return@playToServer
-            if (player !in level.chunkSource.chunkMap.getPlayers(ChunkPos(payload.pos), false)) return@playToServer
+            if (player !in level.chunkSource.chunkMap.getPlayers(ChunkPos.containing(payload.pos), false)) return@playToServer
             val screen = level.getBlockEntity(payload.pos) as? DisplayBlockEntity ?: return@playToServer
             if (screen.isCorner && screen.channel == 1 && screen.mapPixels != null) {
                 val key = "foundation:display_request"
-                val now = player.server.overworld().gameTime
-                if (player.persistentData.contains(key) && now - player.persistentData.getLong(key) < 20) return@playToServer
+                val now = level.server.overworld().gameTime
+                if (player.persistentData.getLong(key).getOrNull()?.let { now - it < 20 } == true) return@playToServer
                 player.persistentData.putLong(key, now)
                 sendMap(screen, player)
             }
@@ -78,7 +79,7 @@ internal object DisplayNetwork {
         val pixels = screen.mapPixels ?: return
         val payload = DisplayMapPayload(level.dimension().identifier(), screen.blockPos, screen.width, screen.height, region,
             DisplayMap.encode(pixels, region))
-        if (player == null) PacketDistributor.sendToPlayersTrackingChunk(level, ChunkPos(screen.blockPos), payload)
+        if (player == null) PacketDistributor.sendToPlayersTrackingChunk(level, ChunkPos.containing(screen.blockPos), payload)
         else PacketDistributor.sendToPlayer(player, payload)
     }
 }

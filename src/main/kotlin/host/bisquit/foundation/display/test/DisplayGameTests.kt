@@ -1,9 +1,7 @@
 package host.bisquit.foundation.display.test
 
-import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.content.core.blocks.CoreMachines
 import host.bisquit.foundation.content.core.items.CoreItems
-import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.display.DisplayBlock
 import host.bisquit.foundation.display.DisplayBlockEntity
 import host.bisquit.foundation.display.DisplayMap
@@ -19,15 +17,24 @@ import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.entity.EntityType
+import net.minecraft.world.entity.EntityTypes
+import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.storage.TagValueInput
+import net.minecraft.util.ProblemReporter
 
 object DisplayGameTests {
     private val START = BlockPos(2, 4, 7)
 
-    private fun screen(helper: GameTestHelper, pos: BlockPos) = helper.getBlockEntity<DisplayBlockEntity>(pos)
+    private fun screen(helper: GameTestHelper, pos: BlockPos) = helper.getBlockEntity(pos, DisplayBlockEntity::class.java)
+    private fun savedCopy(helper: GameTestHelper, original: DisplayBlockEntity) =
+        DisplayBlockEntity(original.blockPos, original.blockState).apply {
+            loadCustomOnly(TagValueInput.create(ProblemReporter.DISCARDING, helper.level.registryAccess(),
+                original.saveWithoutMetadata(helper.level.registryAccess())))
+        }
+
     private fun place(helper: GameTestHelper, pos: BlockPos, facing: Direction = Direction.NORTH) {
         helper.setBlock(pos, CoreMachines.DISPLAY_SCREEN.get().defaultBlockState().setValue(DisplayBlock.FACING, facing))
     }
@@ -132,8 +139,7 @@ object DisplayGameTests {
     fun screenStateSurvivesSaving(helper: GameTestHelper) {
         val tiles = wall(helper, 3)
         for (original in tiles) {
-            val copy = DisplayBlockEntity(original.blockPos, original.blockState)
-            copy.loadCustomOnly(original.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
+            val copy = savedCopy(helper, original)
             helper.assertTrue(copy.channel == original.channel && copy.width == 3 && copy.height == 2 && copy.corner == original.corner &&
                 copy.isCorner == original.isCorner,
                 "channel, dimensions, offsets and corner must survive saving")
@@ -145,13 +151,13 @@ object DisplayGameTests {
     @JvmStatic
     fun mapSamplesKnownBlocksAndTintsHeights(helper: GameTestHelper) {
         val origin = BlockPos(5, 20, 5)
-        helper.setBlock(origin, Blocks.RED_CONCRETE)
-        helper.setBlock(origin.east(), Blocks.BLUE_CONCRETE)
+        helper.setBlock(origin, Blocks.CONCRETE.pick(DyeColor.RED))
+        helper.setBlock(origin.east(), Blocks.CONCRETE.pick(DyeColor.BLUE))
         helper.setBlock(origin.south(), Blocks.SNOW_BLOCK)
         helper.setBlock(origin.south().east().above(2), Blocks.GRASS_BLOCK)
         val samples = MapSamples(2, 2)
         DisplayMap.sampleRows(helper.level, helper.absolutePos(origin), samples, 1, 0, 2)
-        val blocks = listOf(Blocks.RED_CONCRETE, Blocks.BLUE_CONCRETE, Blocks.SNOW_BLOCK, Blocks.GRASS_BLOCK)
+        val blocks = listOf(Blocks.CONCRETE.pick(DyeColor.RED), Blocks.CONCRETE.pick(DyeColor.BLUE), Blocks.SNOW_BLOCK, Blocks.GRASS_BLOCK)
         val positions = listOf(origin, origin.east(), origin.south(), origin.south().east().above(2))
         positions.forEachIndexed { index, position ->
             val pos = helper.absolutePos(position)
@@ -180,11 +186,11 @@ object DisplayGameTests {
     fun telemetryZombieAndNoLinkLines(helper: GameTestHelper) {
         val pos = BlockPos(7, 4, 7)
         helper.setBlock(pos, CoreMachines.TELEMETRY_UNIT.get())
-        val unit = helper.getBlockEntity<TelemetryBlockEntity>(pos)
-        val zombie = helper.spawn(EntityType.ZOMBIE, pos.east(2))
+        val unit = helper.getBlockEntity(pos, TelemetryBlockEntity::class.java)
+        val zombie = helper.spawn(EntityTypes.ZOMBIE, pos.east(2))
         zombie.isNoAi = true
         zombie.setNoGravity(true)
-        zombie.isInvulnerable = true
+        zombie.setPermanentlyInvulnerable(true)
         zombie.health = zombie.maxHealth / 2
         unit.link(zombie)
         val lines = TelemetryText.lines(unit.data)
@@ -205,11 +211,10 @@ object DisplayGameTests {
         val display = screen(helper, pos.south(5))
         helper.startSequence().thenWaitUntil {
             helper.assertTrue(display.telemetry.healthPercent == 50, "The display must find a nonadjacent telemetry unit within 32 blocks")
-            helper.assertTrue(display.portrait?.id == zombie.uuid && display.portrait?.type == BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.ZOMBIE),
+            helper.assertTrue(display.portrait?.id == zombie.uuid && display.portrait?.type == BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.ZOMBIE),
                 "the display should supply the entity identity missing from the unit's data")
         }.thenExecute {
-            val copy = DisplayBlockEntity(display.blockPos, display.blockState)
-            copy.loadCustomOnly(display.saveWithoutMetadata(helper.level.registryAccess()), helper.level.registryAccess())
+            val copy = savedCopy(helper, display)
             helper.assertTrue(copy.telemetry == display.telemetry && copy.portrait == display.portrait,
                 "the telemetry snapshot and preview identity should survive saving")
             unit.link(null)

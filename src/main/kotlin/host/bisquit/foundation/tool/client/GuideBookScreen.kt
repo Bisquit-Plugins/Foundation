@@ -9,17 +9,22 @@ import host.bisquit.foundation.space.displayName
 import host.bisquit.foundation.tool.GuidePage
 import host.bisquit.foundation.tool.guidePages
 import host.bisquit.foundation.tool.toolText
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.input.MouseButtonEvent
+import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.resources.language.I18n
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.locale.Language
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.Identifier
+import net.minecraft.resources.ResourceKey
 import net.minecraft.util.FormattedCharSequence
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.crafting.ShapedRecipe
+import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay
+import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay
+import net.minecraft.world.item.crafting.display.SlotDisplayContext
 import kotlin.math.max
 import kotlin.math.min
 
@@ -49,7 +54,7 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
     }
 
     private fun title(page: GuidePage): Component = when {
-        page.item != null -> BuiltInRegistries.ITEM.getValue(Foundation.id(page.item)).description
+        page.item != null -> ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(page.item))).hoverName
         page.system != null -> ResourceKey.create(CelestialBodies.REGISTRY, Foundation.id(page.system)).displayName
         else -> Component.translatableWithFallback("tool.foundation.${page.title}", page.id.replace('_', ' '))
     }
@@ -89,7 +94,7 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
                 }.bounds(40, 43 + index * 22, 355, 20).build())
             }
         } else if (page.system != null) {
-            val level = minecraft?.level ?: return
+            val level = minecraft.level ?: return
             val registry = level.registryAccess().celestialBodies
             val systemKey = ResourceKey.create(CelestialBodies.REGISTRY, Foundation.id(page.system))
             val root = body ?: systemKey
@@ -106,24 +111,24 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
         }
     }
 
-    override fun renderBackground(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {}
+    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {}
 
-    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        graphics.pose().pushPose()
-        graphics.pose().translate(left, top, 0f)
-        graphics.pose().scale(scale, scale, 1f)
-        graphics.blit(TABLET, 0, 0, 450, 250, 0f, 0f, 400, 256, 512, 256)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        graphics.pose().pushMatrix()
+        graphics.pose().translate(left, top)
+        graphics.pose().scale(scale, scale)
+        graphics.blit(RenderPipelines.GUI_TEXTURED, TABLET, 0, 0, 0f, 0f, 450, 250, 400, 256, 512, 256)
         val mx = ((mouseX - left) / scale).toInt()
         val my = ((mouseY - top) / scale).toInt()
-        super.render(graphics, mx, my, partialTick)
+        super.extractRenderState(graphics, mx, my, a)
         val page = selected
         if (page != null) {
             if (page.system != null) {
-                graphics.drawCenteredString(font, title(page), 250, 22, -1)
+                graphics.centeredText(font, title(page), 250, 22, -1)
                 renderBody(graphics, page)
-            } else renderPage(graphics, page, mx, my)
+            } else renderPage(graphics, page, mx, my, mouseX, mouseY)
         }
-        graphics.pose().popPose()
+        graphics.pose().popMatrix()
     }
 
     private fun pageView(page: GuidePage): PageView {
@@ -135,28 +140,37 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
         return PageView(page, title(page), font.split(Component.literal(text), textWidth), textX, textY, recipeView(page)).also { pageView = it }
     }
 
+    /** The first synced crafting-grid recipe of the page's type that makes its item, as shown by its recipe display. */
     private fun recipeView(page: GuidePage): RecipeView? {
-        val level = minecraft?.level ?: return null
+        val level = minecraft.level ?: return null
         val item = BuiltInRegistries.ITEM.getValue(Foundation.id(page.item ?: return null))
-        val recipe = level.recipeManager.recipes.firstOrNull {
-            BuiltInRegistries.RECIPE_TYPE.getKey(it.value().type).toString() == page.recipeType && it.value().getResultItem(level.registryAccess()).`is`(item)
-        }?.value() ?: return null
-        return RecipeView((recipe as? ShapedRecipe)?.width ?: 3, recipe.ingredients.take(9).map { it.items.firstOrNull() ?: ItemStack.EMPTY },
-            ItemStack(item))
+        val context = SlotDisplayContext.fromLevel(level)
+        val displays = ToolClient.recipes.values().asSequence()
+            .filter { BuiltInRegistries.RECIPE_TYPE.getKey(it.value().type).toString() == page.recipeType }
+            .flatMap { it.value().display() }
+            .filter { it.result().resolveForFirstStack(context).`is`(item) }
+        return displays.firstNotNullOfOrNull { display ->
+            when (display) {
+                is ShapedCraftingRecipeDisplay -> display.width() to display.ingredients()
+                is ShapelessCraftingRecipeDisplay -> 3 to display.ingredients()
+                else -> null
+            }
+        }?.let { (width, ingredients) -> RecipeView(width, ingredients.take(9).map { it.resolveForFirstStack(context) }, ItemStack(item)) }
     }
 
-    private fun renderPage(graphics: GuiGraphics, page: GuidePage, mouseX: Int, mouseY: Int) {
+    /** Draws in the tablet's coordinates; [screenX] and [screenY] are the mouse on screen, for tooltips drawn after the frame. */
+    private fun renderPage(graphics: GuiGraphicsExtractor, page: GuidePage, mouseX: Int, mouseY: Int, screenX: Int, screenY: Int) {
         val view = pageView(page)
-        graphics.drawCenteredString(font, view.title, 250, 22, -1)
+        graphics.centeredText(font, view.title, 250, 22, -1)
         when (page.picture) {
             null -> {}
-            "about_addon" -> graphics.blit(MENU, 100, 44, 180, 50, 250f, 5f, 180, 50, 512, 512)
+            "about_addon" -> graphics.blit(RenderPipelines.GUI_TEXTURED, MENU, 100, 44, 250f, 5f, 180, 50, 180, 50, 512, 512)
             else -> {
-                graphics.blit(STAR_BACKGROUND, 40, 50, 70, 90, 0f, 0f, 256, 256, 256, 256)
+                graphics.blit(RenderPipelines.GUI_TEXTURED, STAR_BACKGROUND, 40, 50, 0f, 0f, 70, 90, 256, 256, 256, 256)
                 when (page.picture) {
-                    "solar_radiation" -> graphics.blit(GUI, 65, 60, 16, 61, 65f, 0f, 16, 56, 256, 256)
-                    "atmosphere_pressure" -> graphics.blit(GUI, 45, 70, 60, 16, 0f, 0f, 64, 16, 256, 256)
-                    "temp_on_planet" -> graphics.blit(GUI, 45, 65, 60, 28, 0f, 16f, 64, 28, 256, 256)
+                    "solar_radiation" -> graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, 65, 60, 65f, 0f, 16, 61, 16, 56, 256, 256)
+                    "atmosphere_pressure" -> graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, 45, 70, 0f, 0f, 60, 16, 64, 16, 256, 256)
+                    "temp_on_planet" -> graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, 45, 65, 0f, 16f, 60, 28, 64, 28, 256, 256)
                 }
             }
         }
@@ -164,25 +178,25 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
         maxScroll = max(0, view.lines.size - visible)
         scroll = scroll.coerceIn(0, maxScroll)
         for (index in 0 until min(visible, view.lines.size - scroll)) {
-            graphics.drawString(font, view.lines[scroll + index], view.textX, view.textY + index * (font.lineHeight + 2), -1, false)
+            graphics.text(font, view.lines[scroll + index], view.textX, view.textY + index * (font.lineHeight + 2), -1, false)
         }
         val recipe = view.recipe ?: return
         recipe.inputs.forEachIndexed { index, stack ->
             val x = 285 + index % recipe.width * 25
             val y = 80 + index / recipe.width * 25
-            graphics.blit(TABLET, x - 2, y - 2, 20, 20, 452f, 94f, 20, 20, 576, 250)
-            graphics.renderItem(stack, x, y)
-            if (!stack.isEmpty && mouseX in x..x + 16 && mouseY in y..y + 16) graphics.renderTooltip(font, stack, mouseX, mouseY)
+            graphics.blit(RenderPipelines.GUI_TEXTURED, TABLET, x - 2, y - 2, 452f, 94f, 20, 20, 20, 20, 576, 250)
+            graphics.item(stack, x, y)
+            if (!stack.isEmpty && mouseX in x..x + 16 && mouseY in y..y + 16) graphics.setTooltipForNextFrame(font, stack, screenX, screenY)
         }
-        graphics.renderItem(recipe.result, 310, 170)
+        graphics.item(recipe.result, 310, 170)
     }
 
     private fun bodyView(page: GuidePage): BodyView? {
-        val registry = minecraft?.level?.registryAccess()?.celestialBodies ?: return null
+        val registry = minecraft.level?.registryAccess()?.celestialBodies ?: return null
         val selected = body ?: registry.childrenOf(ResourceKey.create(CelestialBodies.REGISTRY, Foundation.id(page.system
             ?: return null))).firstOrNull()?.key() ?: return null
         bodyView?.takeIf { it.key == selected }?.let { return it }
-        val value = registry.get(selected) ?: return null
+        val value = registry.getValue(selected) ?: return null
         val prefix = when (page.system) { "sol_system" -> "sol"; "barnards_system" -> "barnards"; "proxima_system" -> "proxima"; else -> "tauceti" }
         val oldId = selected.identifier().path
         val description = legacyText(if (value.kind == CelestialBody.Kind.STAR) "book.page.star.$oldId.desc" else "book.page.solarsystem.$prefix.$oldId")
@@ -190,16 +204,17 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
         return BodyView(selected, selected.displayName, value.icon, Component.literal(description), resources).also { bodyView = it }
     }
 
-    private fun renderBody(graphics: GuiGraphics, page: GuidePage) {
+    private fun renderBody(graphics: GuiGraphicsExtractor, page: GuidePage) {
         val view = bodyView(page) ?: return
-        view.icon?.let { graphics.blit(it, 250, 50, 70, 70, 0f, 0f, 16, 16, 16, 16) }
-        graphics.drawCenteredString(font, view.title, 290, 126, -1)
-        graphics.drawWordWrap(font, view.description, 215, 145, 180, -1)
-        view.resources.forEachIndexed { index, stack -> graphics.renderItem(stack, 215 + index % 9 * 20, 190 + index / 9 * 20) }
+        view.icon?.let { graphics.blit(RenderPipelines.GUI_TEXTURED, it, 250, 50, 0f, 0f, 70, 70, 16, 16, 16, 16) }
+        graphics.centeredText(font, view.title, 290, 126, -1)
+        graphics.textWithWordWrap(font, view.description, 215, 145, 180, -1, false)
+        view.resources.forEachIndexed { index, stack -> graphics.item(stack, 215 + index % 9 * 20, 190 + index / 9 * 20) }
     }
 
-    override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int) = super.mouseClicked((mouseX - left) / scale, (mouseY - top) / scale, button)
-    override fun mouseReleased(mouseX: Double, mouseY: Double, button: Int) = super.mouseReleased((mouseX - left) / scale, (mouseY - top) / scale, button)
+    private fun onTablet(event: MouseButtonEvent) = MouseButtonEvent((event.x - left) / scale, (event.y - top) / scale, event.buttonInfo())
+    override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean) = super.mouseClicked(onTablet(event), doubleClick)
+    override fun mouseReleased(event: MouseButtonEvent) = super.mouseReleased(onTablet(event))
     override fun mouseScrolled(mouseX: Double, mouseY: Double, scrollX: Double, scrollY: Double): Boolean {
         scroll = (scroll - scrollY.toInt()).coerceIn(0, maxScroll)
         if (selected == null || selected?.system != null) rebuildWidgets()
@@ -208,7 +223,7 @@ internal class GuideBookScreen : Screen(Component.translatable("item.foundation.
 
     private fun legacyText(key: String): String {
         val translated = "tool.foundation.$key"
-        if (!I18n.exists(translated)) return ""
+        if (!Language.getInstance().has(translated)) return ""
         return I18n.get(translated).replace("!n", "\n").replace("!c_o", "§6").replace("!c_w", "§f").replace("!c_r", "§c").replace("!c_y",
             "§e").replace("!c_g", "§a")
     }
