@@ -11,17 +11,9 @@
     "XBX"
   ],
   "key": {
-    "B": {
-      "item": "foundation:energy_storage_module"
-    },
-    "C": {
-      "item": "minecraft:chest"
-    },
-    "W": {
-      "item": "foundation:beam_core"
-    },
-    "X": {
-      "item": "foundation:compressed_desh"
-    }
+    "B": "foundation:energy_storage_module",
+    "C": "minecraft:chest",
+    "W": "foundation:beam_core",
+    "X": "foundation:compressed_desh"
   }
 }

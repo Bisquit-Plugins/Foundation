@@ -1,7 +1,7 @@
 {
   "container.foundation.player_gear": "우주 장비",
   "key.foundation.player_gear": "우주 장비 보관함 열기",
-  "key.categories.foundation": "Foundation",
+  "key.category.foundation.main": "Foundation",
   "tab.foundation.inventory": "보관함",
   "tab.foundation.player_gear": "우주 장비"
 }

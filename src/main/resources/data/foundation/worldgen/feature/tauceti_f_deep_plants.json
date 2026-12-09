@@ -1,0 +1,8 @@
+{
+  "type": "foundation:tauceti_f_deep_plants",
+  "attempts": {
+    "dirt_discs": 1,
+    "algae": 2,
+    "thick_algae": 50
+  }
+}

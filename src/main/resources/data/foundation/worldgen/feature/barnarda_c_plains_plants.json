@@ -1,0 +1,8 @@
+{
+  "type": "foundation:barnarda_c_plains_plants",
+  "attempts": {
+    "water_lake_chance": 8,
+    "grass": 180,
+    "tree_chance": 5
+  }
+}

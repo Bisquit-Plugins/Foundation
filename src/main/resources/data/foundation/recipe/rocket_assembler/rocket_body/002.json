@@ -2,78 +2,30 @@
   "type": "foundation:rocket_assembler",
   "page": "foundation:rocket_body",
   "ingredients": {
-    "1": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "2": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "3": {
-      "item": "foundation:rcs_thruster"
-    },
-    "4": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "5": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "6": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "7": {
-      "item": "foundation:ambient_thermal_controller"
-    },
-    "8": {
-      "item": "foundation:frequency_module"
-    },
-    "9": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "10": {
-      "item": "foundation:module_small_fuelcanister"
-    },
-    "11": {
-      "item": "foundation:module_small_fuelcanister"
-    },
-    "12": {
-      "item": "foundation:tier_3_rocket_engine"
-    },
-    "13": {
-      "item": "foundation:advanced_wafer"
-    },
-    "14": {
-      "item": "foundation:oxygen_concentrator"
-    },
-    "15": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "16": {
-      "item": "foundation:module_small_fuelcanister"
-    },
-    "17": {
-      "item": "foundation:module_small_fuelcanister"
-    },
-    "18": {
-      "item": "foundation:tier_3_rocket_engine"
-    },
-    "19": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "20": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "21": {
-      "item": "foundation:rcs_thruster"
-    },
-    "22": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "23": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "24": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    }
+    "1": "foundation:heavy_duty_plate_tier_5",
+    "2": "foundation:heavy_duty_plate_tier_5",
+    "3": "foundation:rcs_thruster",
+    "4": "foundation:heavy_duty_plate_tier_5",
+    "5": "foundation:heavy_duty_plate_tier_5",
+    "6": "foundation:heavy_duty_plate_tier_5",
+    "7": "foundation:ambient_thermal_controller",
+    "8": "foundation:frequency_module",
+    "9": "foundation:heavy_duty_plate_tier_5",
+    "10": "foundation:module_small_fuelcanister",
+    "11": "foundation:module_small_fuelcanister",
+    "12": "foundation:tier_3_rocket_engine",
+    "13": "foundation:advanced_wafer",
+    "14": "foundation:oxygen_concentrator",
+    "15": "foundation:heavy_duty_plate_tier_5",
+    "16": "foundation:module_small_fuelcanister",
+    "17": "foundation:module_small_fuelcanister",
+    "18": "foundation:tier_3_rocket_engine",
+    "19": "foundation:heavy_duty_plate_tier_5",
+    "20": "foundation:heavy_duty_plate_tier_5",
+    "21": "foundation:rcs_thruster",
+    "22": "foundation:heavy_duty_plate_tier_5",
+    "23": "foundation:heavy_duty_plate_tier_5",
+    "24": "foundation:heavy_duty_plate_tier_5"
   },
   "result": {
     "id": "foundation:rocket_body_tier_5",

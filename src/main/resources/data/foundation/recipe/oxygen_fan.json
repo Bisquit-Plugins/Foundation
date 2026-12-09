@@ -11,14 +11,8 @@
     "ZXZ"
   ],
   "key": {
-    "X": {
-      "tag": "c:dusts/redstone"
-    },
-    "Y": {
-      "tag": "foundation:wafer_basic"
-    },
-    "Z": {
-      "tag": "c:plates/steel"
-    }
+    "X": "#c:dusts/redstone",
+    "Y": "#foundation:wafer_basic",
+    "Z": "#c:plates/steel"
   }
 }

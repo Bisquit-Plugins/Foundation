@@ -11,11 +11,7 @@
     "XYX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:glowstone_torch"
-    },
-    "Y": {
-      "item": "foundation:compressed_tin"
-    }
+    "X": "foundation:glowstone_torch",
+    "Y": "foundation:compressed_tin"
   }
 }

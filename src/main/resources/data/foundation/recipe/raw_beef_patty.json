@@ -6,8 +6,6 @@
     "count": 2
   },
   "ingredients": [
-    {
-      "item": "minecraft:beef"
-    }
+    "minecraft:beef"
   ]
 }

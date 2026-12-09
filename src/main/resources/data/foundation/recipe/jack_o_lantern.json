@@ -11,11 +11,7 @@
     "   "
   ],
   "key": {
-    "P": {
-      "item": "minecraft:pumpkin"
-    },
-    "T": {
-      "item": "foundation:unlit_torch"
-    }
+    "P": "minecraft:pumpkin",
+    "T": "foundation:unlit_torch"
   }
 }

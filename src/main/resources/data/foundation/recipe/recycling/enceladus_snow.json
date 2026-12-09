@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:enceladus_snow"
-  },
+  "ingredient": "foundation:enceladus_snow",
   "count": 1,
   "outputs": [
     {

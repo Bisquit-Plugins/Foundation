@@ -2,6 +2,5 @@
   "parent": "block/tinted_cross",
   "textures": {
     "cross": "foundation:block/taucetisystem/tauceti_f/sponge_coral"
-  },
-  "render_type": "minecraft:cutout"
+  }
 }

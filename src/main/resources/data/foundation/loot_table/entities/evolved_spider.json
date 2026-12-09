@@ -8,58 +8,55 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:string",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "foundation:mob_drop_count",
-                "roll": "STRING"
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "foundation:mob_drop_count",
+              "roll": "STRING"
             }
-          ]
+          }
         }
       ]
     },
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:killed_by_player"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:killed_by_player"
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:spider_eye",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "foundation:mob_drop_count",
-                "roll": "SPIDER_EYE"
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "foundation:mob_drop_count",
+              "roll": "SPIDER_EYE"
             }
-          ]
+          }
         }
       ]
     },
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:killed_by_player"
-        },
-        {
-          "condition": "minecraft:random_chance_with_enchanted_bonus",
-          "enchantment": "minecraft:looting",
-          "unenchanted_chance": 0.025,
-          "enchanted_chance": {
-            "type": "minecraft:linear",
-            "base": 0.045,
-            "per_level_above_first": 0.02
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:killed_by_player"
+          },
+          {
+            "type": "minecraft:random_chance_with_enchanted_bonus",
+            "enchantment": "minecraft:looting",
+            "unenchanted_chance": 0.025,
+            "enchanted_chance": {
+              "type": "minecraft:linear",
+              "base": 0.045,
+              "per_level_above_first": 0.02
+            }
           }
-        }
-      ],
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -75,15 +72,13 @@
           "type": "minecraft:item",
           "name": "foundation:medium_oxygen_tank",
           "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "type": "foundation:mob_drop_count",
-                "roll": "MEDIUM_TANK"
-              }
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "foundation:mob_drop_count",
+              "roll": "MEDIUM_TANK"
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
@@ -100,16 +95,14 @@
               "type": "minecraft:item",
               "name": "minecraft:nether_wart",
               "weight": 4,
-              "conditions": [
-                {
-                  "condition": "minecraft:value_check",
-                  "value": {
-                    "type": "foundation:mob_drop_count",
-                    "roll": "CHALLENGE"
-                  },
-                  "range": 1
-                }
-              ]
+              "condition": {
+                "type": "minecraft:int_value_check",
+                "value": {
+                  "type": "foundation:mob_drop_count",
+                  "roll": "CHALLENGE"
+                },
+                "test": 1
+              }
             },
             {
               "type": "minecraft:empty",

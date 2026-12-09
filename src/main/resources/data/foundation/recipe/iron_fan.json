@@ -11,14 +11,8 @@
     "XYX"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/iron"
-    },
-    "Y": {
-      "item": "minecraft:redstone"
-    },
-    "Z": {
-      "item": "foundation:basic_wafer"
-    }
+    "X": "#c:plates/iron",
+    "Y": "minecraft:redstone",
+    "Z": "foundation:basic_wafer"
   }
 }

@@ -5,15 +5,9 @@
     "XYZ"
   ],
   "key": {
-    "X": {
-      "item": "foundation:compressed_steel"
-    },
-    "Y": {
-      "item": "foundation:compressed_aluminum"
-    },
-    "Z": {
-      "item": "foundation:compressed_bronze"
-    }
+    "X": "foundation:compressed_steel",
+    "Y": "foundation:compressed_aluminum",
+    "Z": "foundation:compressed_bronze"
   },
   "result": {
     "id": "foundation:heavy_plating",

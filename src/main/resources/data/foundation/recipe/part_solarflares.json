@@ -11,17 +11,9 @@
     "VZX"
   ],
   "key": {
-    "Y": {
-      "tag": "c:plates/steel"
-    },
-    "X": {
-      "item": "foundation:steel_pole"
-    },
-    "V": {
-      "item": "foundation:single_solar_module"
-    },
-    "Z": {
-      "tag": "c:plates/iron"
-    }
+    "Y": "#c:plates/steel",
+    "X": "foundation:steel_pole",
+    "V": "foundation:single_solar_module",
+    "Z": "#c:plates/iron"
   }
 }

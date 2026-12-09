@@ -2,8 +2,8 @@
 # Ceres meteors, and a lander burning its engine on the way down to the Moon.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
+server gamerule advance_time false
+server gamerule spawn_mobs false
 server time set 6000
 wait 40
 close
@@ -52,7 +52,7 @@ wait 100
 shot tauceti_f_storm
 storm rain off
 storm lightning_storm off
-server gamerule doWeatherCycle true
+server gamerule advance_weather true
 server execute in foundation:ceres run spreadplayers 0 0 0 5 false @s
 arrive foundation:ceres
 settle 300
@@ -63,7 +63,7 @@ shot ceres_meteors
 wait 300
 shot ceres_meteors2
 storm meteoric_rain off
-server gamerule doWeatherCycle false
+server gamerule advance_weather false
 server execute in foundation:moon run forceload add -16 -16 15 15
 server execute in foundation:moon run tp @s 0.5 152 0.5
 arrive foundation:moon

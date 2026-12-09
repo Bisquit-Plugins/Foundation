@@ -6,6 +6,5 @@
     "top": "foundation:block/taucetisystem/tauceti_f/grass_top",
     "side": "foundation:block/taucetisystem/tauceti_f/grass_side",
     "overlay": "foundation:block/taucetisystem/tauceti_f/grass_side_overlay"
-  },
-  "render_type": "minecraft:cutout_mipped"
+  }
 }

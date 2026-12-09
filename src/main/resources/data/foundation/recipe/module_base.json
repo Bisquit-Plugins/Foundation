@@ -11,20 +11,10 @@
     "XBX"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/tin"
-    },
-    "Y": {
-      "item": "minecraft:gold_ingot"
-    },
-    "Z": {
-      "item": "foundation:compressed_cobaltum"
-    },
-    "C": {
-      "item": "minecraft:redstone"
-    },
-    "B": {
-      "item": "foundation:basic_wafer"
-    }
+    "X": "#c:plates/tin",
+    "Y": "minecraft:gold_ingot",
+    "Z": "foundation:compressed_cobaltum",
+    "C": "minecraft:redstone",
+    "B": "foundation:basic_wafer"
   }
 }

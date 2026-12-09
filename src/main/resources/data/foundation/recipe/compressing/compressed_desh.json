@@ -1,9 +1,7 @@
 {
   "type": "foundation:compressing_shapeless",
   "ingredients": [
-    {
-      "item": "foundation:desh_ingot"
-    }
+    "foundation:desh_ingot"
   ],
   "result": {
     "id": "foundation:compressed_desh",

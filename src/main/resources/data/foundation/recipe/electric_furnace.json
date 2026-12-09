@@ -11,17 +11,9 @@
     "WYW"
   ],
   "key": {
-    "W": {
-      "tag": "c:plates/aluminum"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "tag": "foundation:wafer_basic"
-    },
-    "Z": {
-      "item": "minecraft:furnace"
-    }
+    "W": "#c:plates/aluminum",
+    "X": "#c:plates/steel",
+    "Y": "#foundation:wafer_basic",
+    "Z": "minecraft:furnace"
   }
 }

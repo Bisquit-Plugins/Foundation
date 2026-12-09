@@ -1,8 +1,8 @@
 guiscale 4
 server gamemode creative
 server difficulty peaceful
-server gamerule doDaylightCycle false
-server gamerule doWeatherCycle false
+server gamerule advance_time false
+server gamerule advance_weather false
 wait 40
 close
 chat clear
@@ -23,7 +23,7 @@ server time query daytime
 server time query day
 server execute in minecraft:overworld run time query daytime
 server execute in minecraft:overworld run time query day
-server gamerule doDaylightCycle true
+server gamerule advance_time true
 look 0 38
 wait 10
 state
@@ -45,7 +45,7 @@ wait 60
 log after rejoin: moon daytime, moon day
 server time query daytime
 server time query day
-server gamerule doDaylightCycle false
+server gamerule advance_time false
 server execute in foundation:europa run tp @s 8.5 200 8.5 0 0
 arrive foundation:europa
 settle 300
@@ -61,7 +61,7 @@ wait 40
 log before bed: europa daytime, europa day
 server time query daytime
 server time query day
-server gamerule doDaylightCycle true
+server gamerule advance_time true
 look 0 38
 wait 10
 state

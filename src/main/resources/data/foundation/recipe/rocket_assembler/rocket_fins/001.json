@@ -2,42 +2,18 @@
   "type": "foundation:rocket_assembler",
   "page": "foundation:rocket_fins",
   "ingredients": {
-    "1": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "2": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "3": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "4": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "5": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "6": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "7": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "8": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "9": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "10": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "11": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    "12": {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    }
+    "1": "foundation:heavy_duty_plate_tier_4",
+    "2": "foundation:heavy_duty_plate_tier_4",
+    "3": "foundation:heavy_duty_plate_tier_4",
+    "4": "foundation:heavy_duty_plate_tier_4",
+    "5": "foundation:heavy_duty_plate_tier_4",
+    "6": "foundation:heavy_duty_plate_tier_4",
+    "7": "foundation:heavy_duty_plate_tier_4",
+    "8": "foundation:heavy_duty_plate_tier_4",
+    "9": "foundation:heavy_duty_plate_tier_4",
+    "10": "foundation:heavy_duty_plate_tier_4",
+    "11": "foundation:heavy_duty_plate_tier_4",
+    "12": "foundation:heavy_duty_plate_tier_4"
   },
   "result": {
     "id": "foundation:rocket_stabiliser_tier_4",

@@ -11,14 +11,8 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/iron"
-    },
-    "C": {
-      "item": "foundation:tin_canister"
-    },
-    "Y": {
-      "item": "minecraft:milk_bucket"
-    }
+    "X": "#c:plates/iron",
+    "C": "foundation:tin_canister",
+    "Y": "minecraft:milk_bucket"
   }
 }

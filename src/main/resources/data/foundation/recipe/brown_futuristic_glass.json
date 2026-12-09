@@ -11,11 +11,7 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:futuristic_glass"
-    },
-    "W": {
-      "item": "minecraft:cocoa_beans"
-    }
+    "X": "foundation:futuristic_glass",
+    "W": "minecraft:cocoa_beans"
   }
 }

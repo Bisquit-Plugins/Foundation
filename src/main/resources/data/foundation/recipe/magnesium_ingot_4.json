@@ -5,9 +5,7 @@
     "id": "foundation:magnesium_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:mercury_magnesium_ore"
-  },
+  "ingredient": "foundation:mercury_magnesium_ore",
   "experience": 1.0,
   "cookingtime": 100
 }

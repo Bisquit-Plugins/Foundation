@@ -3,9 +3,9 @@
 # then leaving and joining again.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
-server gamerule doImmediateRespawn false
+server gamerule advance_time false
+server gamerule spawn_mobs false
+server gamerule immediate_respawn false
 server time set 6000
 gear mask=foundation:oxygen_mask gear=foundation:oxygen_gear left_tank=foundation:heavy_oxygen_tank right_tank=foundation:heavy_oxygen_tank thermal_helmet=foundation:thermal_padding_helmet thermal_chestplate=foundation:thermal_padding_chestplate thermal_leggings=foundation:thermal_padding_leggings thermal_boots=foundation:thermal_padding_boots
 server execute in foundation:moon run forceload add 0 0 31 31

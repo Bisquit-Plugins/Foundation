@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "foundation:item/clear_vacuum_glass",
+    "tints": [
+      {
+        "type": "foundation:painter"
+      }
+    ]
+  }
+}

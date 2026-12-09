@@ -9,8 +9,6 @@
     "X"
   ],
   "key": {
-    "X": {
-      "item": "foundation:titanium_block"
-    }
+    "X": "foundation:titanium_block"
   }
 }

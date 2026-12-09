@@ -1,5 +1,4 @@
 {
   "parent": "foundation:block/asteroids/walkway_nesw",
-  "display": {},
-  "render_type": "minecraft:cutout"
+  "display": {}
 }

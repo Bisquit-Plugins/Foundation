@@ -10,8 +10,6 @@
     "X X"
   ],
   "key": {
-    "X": {
-      "item": "foundation:compressed_titanium"
-    }
+    "X": "foundation:compressed_titanium"
   }
 }

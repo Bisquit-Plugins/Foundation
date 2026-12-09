@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "foundation:raw_beef_patty"
-    },
-    {
-      "item": "foundation:raw_beef_patty"
-    }
+    "foundation:tin_canister",
+    "foundation:raw_beef_patty",
+    "foundation:raw_beef_patty"
   ]
 }

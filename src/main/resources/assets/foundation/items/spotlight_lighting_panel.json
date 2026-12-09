@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "foundation:item/spotlight_lighting_panel",
+    "tints": [
+      {
+        "type": "foundation:painter"
+      }
+    ]
+  }
+}

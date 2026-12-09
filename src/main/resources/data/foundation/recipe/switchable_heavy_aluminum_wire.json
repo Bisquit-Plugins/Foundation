@@ -6,11 +6,7 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    {
-      "item": "minecraft:repeater"
-    }
+    "foundation:heavy_aluminum_wire",
+    "minecraft:repeater"
   ]
 }

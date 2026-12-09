@@ -11,14 +11,8 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/aluminum"
-    },
-    "Y": {
-      "tag": "c:plates/steel"
-    },
-    "Z": {
-      "item": "foundation:oxygen_concentrator"
-    }
+    "X": "#c:plates/aluminum",
+    "Y": "#c:plates/steel",
+    "Z": "foundation:oxygen_concentrator"
   }
 }

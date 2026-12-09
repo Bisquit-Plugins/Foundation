@@ -17,7 +17,7 @@ GC = REF / "Galacticraft-Legacy/src/main/java"
 GS = REF / "GalaxySpace/src/main/java"
 AC = REF / "AsmodeusCore-src"
 DE = REF / "AsmodeusCore-decompiled"
-JDK = Path(os.environ.get("JAVA_HOME_21", "/Users/yolki/Library/Java/JavaVirtualMachines/temurin-21.0.11/Contents/Home"))
+JDK = Path(os.environ.get("JAVA_HOME_25", "/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home"))
 provenance = []
 
 

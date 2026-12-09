@@ -11,23 +11,11 @@
     "VBV"
   ],
   "key": {
-    "V": {
-      "tag": "c:plates/bronze"
-    },
-    "X": {
-      "item": "foundation:advanced_wafer"
-    },
-    "B": {
-      "item": "foundation:wafer_modern"
-    },
-    "C": {
-      "item": "foundation:basic_machine_frame"
-    },
-    "Z": {
-      "item": "minecraft:redstone"
-    },
-    "Y": {
-      "tag": "c:plates/cobalt"
-    }
+    "V": "#c:plates/bronze",
+    "X": "foundation:advanced_wafer",
+    "B": "foundation:wafer_modern",
+    "C": "foundation:basic_machine_frame",
+    "Z": "minecraft:redstone",
+    "Y": "#c:plates/cobalt"
   }
 }

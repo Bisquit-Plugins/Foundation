@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:oxygen_ice"
-  },
+  "ingredient": "foundation:oxygen_ice",
   "count": 1,
   "outputs": [],
   "fluid": {

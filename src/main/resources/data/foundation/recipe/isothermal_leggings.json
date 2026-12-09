@@ -11,8 +11,6 @@
     "X X"
   ],
   "key": {
-    "X": {
-      "item": "foundation:thermal_fabric"
-    }
+    "X": "foundation:thermal_fabric"
   }
 }

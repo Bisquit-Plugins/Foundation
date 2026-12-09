@@ -1,7 +1,7 @@
 guiscale 4
 server gamemode creative
 server difficulty peaceful
-server gamerule doDaylightCycle false
+server gamerule advance_time false
 wait 40
 close
 chat clear

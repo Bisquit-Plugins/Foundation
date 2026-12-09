@@ -11,11 +11,7 @@
     "YYY"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:milk_bucket"
-    },
-    "Y": {
-      "tag": "foundation:food_cheese"
-    }
+    "X": "minecraft:milk_bucket",
+    "Y": "#foundation:food_cheese"
   }
 }

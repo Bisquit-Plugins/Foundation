@@ -1,7 +1,7 @@
 {
   "container.foundation.player_gear": "Űrfelszerelés",
   "key.foundation.player_gear": "Űrfelszerelés leltárának megnyitása",
-  "key.categories.foundation": "Foundation",
+  "key.category.foundation.main": "Foundation",
   "tab.foundation.inventory": "Leltár",
   "tab.foundation.player_gear": "Űrfelszerelés"
 }

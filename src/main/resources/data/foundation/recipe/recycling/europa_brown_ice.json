@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:europa_brown_ice"
-  },
+  "ingredient": "foundation:europa_brown_ice",
   "count": 1,
   "outputs": [
     {

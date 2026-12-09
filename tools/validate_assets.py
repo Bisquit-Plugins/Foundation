@@ -1,34 +1,28 @@
 #!/usr/bin/env python3
 """Checks that every registered block and item has what it needs to show up correctly in game:
-a blockstate, models that resolve, textures that exist, an item model, an en_us name and a loot table.
+a blockstate, models that resolve, textures that exist, a client item (items/<id>.json) whose models resolve, an
+en_us name and a loot table.
 
 usage: validate_assets.py [module ...]     (no arguments: all modules)
 
-Reads src/generated/content-report.json, so run `./gradlew runData` first. Exits 1 if anything is missing."""
+Reads src/generated/content-report.json, so run `tools/gradle.sh runData` first. Exits 1 if anything is missing."""
 import json
 import sys
-import zipfile
-from pathlib import Path
 
-from assetlib import MOD_ID, REFERENCE, ROOT
+from assetlib import MOD_ID, ROOT, VANILLA
 
 RESOURCE_ROOTS = [ROOT / "src/main/resources", ROOT / "src/generated/resources"]
-VANILLA_JAR = "build/moddev/artifacts/neoforge-21.1.265-client-extra-aka-minecraft-resources.jar"
-
-_vanilla = None
-_vanilla_jar = next((root / VANILLA_JAR for root in (ROOT, REFERENCE) if (root / VANILLA_JAR).is_file()), None)
+VANILLA_ASSETS = VANILLA / "assets/minecraft"
 
 
 def vanilla_has(relative):
     """Whether a file exists in the vanilla client resources, so 1.12 texture and model names that were renamed are caught."""
-    global _vanilla
-    if _vanilla is None:
-        _vanilla = set(zipfile.ZipFile(_vanilla_jar).namelist()) if _vanilla_jar else set()
-    return not _vanilla or f"assets/minecraft/{relative}" in _vanilla
+    return not VANILLA_ASSETS.is_dir() or (VANILLA_ASSETS / relative).is_file()
 
 
 def vanilla_json(relative):
-    return json.loads(zipfile.ZipFile(_vanilla_jar).read(f"assets/minecraft/{relative}")) if _vanilla_jar else None
+    file = VANILLA_ASSETS / relative
+    return json.loads(file.read_text()) if file.is_file() else None
 
 
 def stair_piece(ref, seen=()):
@@ -90,6 +84,7 @@ def check_model(ref, problems, seen):
         if obj_namespace == MOD_ID and find(f"assets/{MOD_ID}/{obj_path}") is None:
             problems.append(f"missing obj {model['model']} (from {ref})")
     for texture in model.get("textures", {}).values():
+        texture = texture["sprite"] if isinstance(texture, dict) else texture
         texture_namespace, texture_path = split(texture)
         if texture.startswith("#"):
             continue
@@ -97,10 +92,35 @@ def check_model(ref, problems, seen):
             problems.append(f"missing texture {texture} (from {ref})")
         if texture_namespace == "minecraft" and not vanilla_has(f"textures/{texture_path}.png"):
             problems.append(f"missing vanilla texture {texture} (from {ref}); it was probably renamed since 1.12")
+    if "overrides" in model:
+        problems.append(f"model {ref} has overrides, which 26.3 ignores; select models in items/ instead")
     if "parent" in model:
         check_model(model["parent"], problems, seen)
-    for override in model.get("overrides", []):
-        check_model(override["model"], problems, seen)
+
+
+def item_models(node):
+    """The models a client item definition shows, following select, condition, range_dispatch and composite."""
+    if isinstance(node, list):
+        for child in node:
+            yield from item_models(child)
+    elif isinstance(node, dict):
+        if node.get("type", "").removeprefix("minecraft:") == "model":
+            yield node["model"]
+        elif node.get("type", "").removeprefix("minecraft:") == "special":
+            yield node["base"]
+        else:
+            for key, child in node.items():
+                if key in ("model", "on_true", "on_false", "fallback", "cases", "entries", "models"):
+                    yield from item_models(child)
+
+
+def check_item(name, problems):
+    file = find(f"assets/{MOD_ID}/items/{name}.json")
+    if file is None:
+        problems.append("missing client item items/" + name + ".json")
+        return
+    for model in item_models(json.loads(file.read_text())["model"]):
+        check_model(model, problems, set())
 
 
 def blockstate_models(state):
@@ -137,7 +157,7 @@ def main(wanted):
                 for model in blockstate_models(definition):
                     check_model(model, found, set())
             if block["item"]:
-                check_model(f"{MOD_ID}:item/{name}", found, set())
+                check_item(name, found)
             if f"block.{MOD_ID}.{name}" not in lang:
                 found.append("missing en_us name")
             if block["loot"] and find(f"data/{MOD_ID}/loot_table/blocks/{name}.json") is None:
@@ -145,7 +165,7 @@ def main(wanted):
             problems += [f"block {name}: {problem}" for problem in dict.fromkeys(found)]
         for name in content["items"]:
             found = []
-            check_model(f"{MOD_ID}:item/{name}", found, set())
+            check_item(name, found)
             if f"item.{MOD_ID}.{name}" not in lang:
                 found.append("missing en_us name")
             problems += [f"item {name}: {problem}" for problem in dict.fromkeys(found)]

@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:mutton"
-    },
-    {
-      "item": "minecraft:mutton"
-    }
+    "foundation:tin_canister",
+    "minecraft:mutton",
+    "minecraft:mutton"
   ]
 }

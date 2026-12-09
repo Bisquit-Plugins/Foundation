@@ -11,14 +11,8 @@
     "XYX"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:redstone"
-    },
-    "Y": {
-      "tag": "c:plates/iron"
-    },
-    "Z": {
-      "item": "minecraft:glass_pane"
-    }
+    "X": "minecraft:redstone",
+    "Y": "#c:plates/iron",
+    "Z": "minecraft:glass_pane"
   }
 }

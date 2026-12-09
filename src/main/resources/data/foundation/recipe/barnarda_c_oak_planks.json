@@ -9,8 +9,6 @@
     "X"
   ],
   "key": {
-    "X": {
-      "item": "foundation:barnarda_c_test_log"
-    }
+    "X": "foundation:barnarda_c_test_log"
   }
 }

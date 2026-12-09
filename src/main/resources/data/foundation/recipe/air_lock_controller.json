@@ -11,14 +11,8 @@
     "YYY"
   ],
   "key": {
-    "W": {
-      "item": "foundation:compressed_meteoric_iron"
-    },
-    "Y": {
-      "tag": "c:plates/steel"
-    },
-    "Z": {
-      "item": "foundation:basic_wafer"
-    }
+    "W": "foundation:compressed_meteoric_iron",
+    "Y": "#c:plates/steel",
+    "Z": "foundation:basic_wafer"
   }
 }

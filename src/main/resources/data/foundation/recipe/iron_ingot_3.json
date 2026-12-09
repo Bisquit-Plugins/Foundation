@@ -5,9 +5,7 @@
     "id": "minecraft:iron_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:asteroid_iron_ore"
-  },
+  "ingredient": "foundation:asteroid_iron_ore",
   "experience": 0.5,
   "cookingtime": 200
 }

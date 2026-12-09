@@ -11,14 +11,8 @@
     "XYX"
   ],
   "key": {
-    "G": {
-      "item": "minecraft:glass"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "tag": "foundation:wafer_basic"
-    }
+    "G": "minecraft:glass",
+    "X": "#c:plates/steel",
+    "Y": "#foundation:wafer_basic"
   }
 }

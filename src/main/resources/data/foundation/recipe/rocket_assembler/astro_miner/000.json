@@ -2,48 +2,20 @@
   "type": "foundation:rocket_assembler",
   "page": "foundation:astro_miner",
   "ingredients": {
-    "1": {
-      "item": "foundation:heavy_plating"
-    },
-    "2": {
-      "item": "foundation:orion_drive"
-    },
-    "3": {
-      "item": "foundation:heavy_plating"
-    },
-    "4": {
-      "item": "foundation:orion_drive"
-    },
-    "5": {
-      "item": "foundation:heavy_plating"
-    },
-    "6": {
-      "item": "foundation:advanced_wafer"
-    },
-    "7": {
-      "tag": "c:chests/wooden"
-    },
-    "8": {
-      "tag": "c:chests/wooden"
-    },
-    "9": {
-      "item": "foundation:orion_drive"
-    },
-    "10": {
-      "item": "foundation:orion_drive"
-    },
-    "11": {
-      "item": "foundation:heavy_plating"
-    },
-    "12": {
-      "item": "foundation:orion_drive"
-    },
-    "13": {
-      "item": "foundation:beam_core"
-    },
-    "14": {
-      "item": "foundation:steel_pole"
-    }
+    "1": "foundation:heavy_plating",
+    "2": "foundation:orion_drive",
+    "3": "foundation:heavy_plating",
+    "4": "foundation:orion_drive",
+    "5": "foundation:heavy_plating",
+    "6": "foundation:advanced_wafer",
+    "7": "#c:chests/wooden",
+    "8": "#c:chests/wooden",
+    "9": "foundation:orion_drive",
+    "10": "foundation:orion_drive",
+    "11": "foundation:heavy_plating",
+    "12": "foundation:orion_drive",
+    "13": "foundation:beam_core",
+    "14": "foundation:steel_pole"
   },
   "result": {
     "id": "foundation:astro_miner",

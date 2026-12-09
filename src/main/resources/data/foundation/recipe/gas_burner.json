@@ -11,23 +11,11 @@
     "VBV"
   ],
   "key": {
-    "V": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "X": {
-      "item": "foundation:fluid_tank"
-    },
-    "B": {
-      "item": "foundation:wafer_modern"
-    },
-    "C": {
-      "item": "foundation:basic_machine_frame"
-    },
-    "Z": {
-      "item": "minecraft:flint_and_steel"
-    },
-    "Y": {
-      "item": "foundation:oxygen_vent"
-    }
+    "V": "foundation:heavy_aluminum_wire",
+    "X": "foundation:fluid_tank",
+    "B": "foundation:wafer_modern",
+    "C": "foundation:basic_machine_frame",
+    "Z": "minecraft:flint_and_steel",
+    "Y": "foundation:oxygen_vent"
   }
 }

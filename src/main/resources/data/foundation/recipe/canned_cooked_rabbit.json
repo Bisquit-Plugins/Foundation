@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:cooked_rabbit"
-    },
-    {
-      "item": "minecraft:cooked_rabbit"
-    }
+    "foundation:tin_canister",
+    "minecraft:cooked_rabbit",
+    "minecraft:cooked_rabbit"
   ]
 }

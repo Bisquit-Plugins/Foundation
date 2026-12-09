@@ -11,23 +11,11 @@
     "VBV"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Z": {
-      "item": "foundation:fluid_tank"
-    },
-    "M": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "C": {
-      "item": "foundation:basic_machine_frame"
-    },
-    "V": {
-      "item": "foundation:advanced_wafer"
-    },
-    "B": {
-      "item": "foundation:fluid_pipe"
-    }
+    "X": "#c:plates/steel",
+    "Z": "foundation:fluid_tank",
+    "M": "foundation:heavy_aluminum_wire",
+    "C": "foundation:basic_machine_frame",
+    "V": "foundation:advanced_wafer",
+    "B": "foundation:fluid_pipe"
   }
 }

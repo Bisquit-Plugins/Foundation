@@ -1,15 +1,9 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
-    {
-      "tag": "c:plates/bronze"
-    },
-    {
-      "tag": "c:plates/coal"
-    },
-    {
-      "tag": "c:plates/aluminum"
-    }
+    "#c:plates/bronze",
+    "#c:plates/coal",
+    "#c:plates/aluminum"
   ],
   "shaped": false,
   "result": {

@@ -6,8 +6,6 @@
     "count": 4
   },
   "ingredients": [
-    {
-      "item": "minecraft:charcoal"
-    }
+    "minecraft:charcoal"
   ]
 }

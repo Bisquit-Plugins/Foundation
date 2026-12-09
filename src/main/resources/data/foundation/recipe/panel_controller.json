@@ -11,23 +11,11 @@
     "NBN"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/titanium"
-    },
-    "B": {
-      "item": "foundation:dolomite_crystal"
-    },
-    "C": {
-      "item": "foundation:modern_machine_frame"
-    },
-    "N": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "Z": {
-      "item": "foundation:wafer_modern"
-    },
-    "V": {
-      "item": "foundation:display_screen"
-    }
+    "X": "#c:plates/titanium",
+    "B": "foundation:dolomite_crystal",
+    "C": "foundation:modern_machine_frame",
+    "N": "foundation:heavy_aluminum_wire",
+    "Z": "foundation:wafer_modern",
+    "V": "foundation:display_screen"
   }
 }

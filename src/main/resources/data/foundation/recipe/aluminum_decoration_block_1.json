@@ -11,31 +11,15 @@
     "   "
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/aluminum"
-    },
+    "X": "#c:plates/aluminum",
     "Y": [
-      {
-        "item": "minecraft:andesite"
-      },
-      {
-        "item": "minecraft:diorite"
-      },
-      {
-        "item": "minecraft:granite"
-      },
-      {
-        "item": "minecraft:polished_andesite"
-      },
-      {
-        "item": "minecraft:polished_diorite"
-      },
-      {
-        "item": "minecraft:polished_granite"
-      },
-      {
-        "item": "minecraft:stone"
-      }
+      "minecraft:andesite",
+      "minecraft:diorite",
+      "minecraft:granite",
+      "minecraft:polished_andesite",
+      "minecraft:polished_diorite",
+      "minecraft:polished_granite",
+      "minecraft:stone"
     ]
   }
 }

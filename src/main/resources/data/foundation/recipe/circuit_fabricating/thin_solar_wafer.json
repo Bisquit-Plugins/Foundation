@@ -1,21 +1,11 @@
 {
   "type": "foundation:circuit_fabricating",
   "ingredients": [
-    {
-      "item": "minecraft:diamond"
-    },
-    {
-      "tag": "foundation:item_silicon"
-    },
-    {
-      "tag": "foundation:item_silicon"
-    },
-    {
-      "item": "minecraft:redstone"
-    },
-    {
-      "item": "foundation:solar_dust"
-    }
+    "minecraft:diamond",
+    "#foundation:item_silicon",
+    "#foundation:item_silicon",
+    "minecraft:redstone",
+    "foundation:solar_dust"
   ],
   "result": {
     "id": "foundation:thin_solar_wafer",

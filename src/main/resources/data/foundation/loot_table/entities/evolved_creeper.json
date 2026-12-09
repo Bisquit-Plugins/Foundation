@@ -11,39 +11,33 @@
             {
               "type": "minecraft:item",
               "name": "minecraft:blaze_rod",
-              "functions": [
-                {
-                  "function": "minecraft:set_count",
-                  "count": {
-                    "type": "foundation:mob_drop_count",
-                    "roll": "CREEPER"
+              "modifier": {
+                "type": "minecraft:set_count",
+                "count": {
+                  "type": "foundation:mob_drop_count",
+                  "roll": "CREEPER"
+                }
+              },
+              "condition": {
+                "type": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "minecraft:flags": {
+                    "is_on_fire": true
                   }
                 }
-              ],
-              "conditions": [
-                {
-                  "condition": "minecraft:entity_properties",
-                  "entity": "this",
-                  "predicate": {
-                    "flags": {
-                      "is_on_fire": true
-                    }
-                  }
-                }
-              ]
+              }
             },
             {
               "type": "minecraft:item",
               "name": "minecraft:redstone",
-              "functions": [
-                {
-                  "function": "minecraft:set_count",
-                  "count": {
-                    "type": "foundation:mob_drop_count",
-                    "roll": "CREEPER"
-                  }
+              "modifier": {
+                "type": "minecraft:set_count",
+                "count": {
+                  "type": "foundation:mob_drop_count",
+                  "roll": "CREEPER"
                 }
-              ]
+              }
             }
           ]
         }
@@ -51,21 +45,24 @@
     },
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:killed_by_player"
-        },
-        {
-          "condition": "minecraft:random_chance_with_enchanted_bonus",
-          "enchantment": "minecraft:looting",
-          "unenchanted_chance": 0.025,
-          "enchanted_chance": {
-            "type": "minecraft:linear",
-            "base": 0.045,
-            "per_level_above_first": 0.02
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:killed_by_player"
+          },
+          {
+            "type": "minecraft:random_chance_with_enchanted_bonus",
+            "enchantment": "minecraft:looting",
+            "unenchanted_chance": 0.025,
+            "enchanted_chance": {
+              "type": "minecraft:linear",
+              "base": 0.045,
+              "per_level_above_first": 0.02
+            }
           }
-        }
-      ],
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -76,15 +73,13 @@
           "type": "minecraft:item",
           "name": "foundation:medium_oxygen_tank",
           "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "type": "foundation:mob_drop_count",
-                "roll": "MEDIUM_TANK"
-              }
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "foundation:mob_drop_count",
+              "roll": "MEDIUM_TANK"
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
@@ -102,16 +97,14 @@
               "type": "minecraft:item",
               "name": "minecraft:sugar_cane",
               "weight": 3,
-              "conditions": [
-                {
-                  "condition": "minecraft:value_check",
-                  "value": {
-                    "type": "foundation:mob_drop_count",
-                    "roll": "CHALLENGE"
-                  },
-                  "range": 1
-                }
-              ]
+              "condition": {
+                "type": "minecraft:int_value_check",
+                "value": {
+                  "type": "foundation:mob_drop_count",
+                  "roll": "CHALLENGE"
+                },
+                "test": 1
+              }
             },
             {
               "type": "minecraft:empty",

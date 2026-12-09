@@ -5,9 +5,7 @@
     "id": "foundation:copper_ingot",
     "count": 3
   },
-  "ingredient": {
-    "item": "foundation:copper_canister"
-  },
+  "ingredient": "foundation:copper_canister",
   "experience": 1.0,
   "cookingtime": 200
 }

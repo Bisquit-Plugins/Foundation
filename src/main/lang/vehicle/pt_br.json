@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Buggy",
   "entity.foundation.mars_rover": "Rover de Marte",
   "key.foundation.vehicle_inventory": "Abrir Inventário da Nave ",
-  "key.categories.foundation.vehicle": "Galacticraft Itens",
+  "key.category.foundation.vehicle": "Galacticraft Itens",
   "vehicle.foundation.accelerate": "Acelerar",
   "vehicle.foundation.decelerate": "Desacelerar",
   "vehicle.foundation.fuel": "Combustível",

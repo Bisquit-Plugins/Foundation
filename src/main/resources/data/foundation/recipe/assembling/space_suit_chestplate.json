@@ -1,33 +1,15 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
-    {
-      "tag": "c:plates/desh"
-    },
-    {
-      "tag": "c:ingots/nickel"
-    },
-    {
-      "tag": "c:plates/desh"
-    },
-    {
-      "item": "foundation:compressed_sdhd120"
-    },
-    {
-      "item": "foundation:steel_chestplate"
-    },
-    {
-      "item": "foundation:compressed_sdhd120"
-    },
-    {
-      "tag": "c:plates/desh"
-    },
-    {
-      "item": "foundation:compressed_sdhd120"
-    },
-    {
-      "tag": "c:plates/desh"
-    }
+    "#c:plates/desh",
+    "#c:ingots/nickel",
+    "#c:plates/desh",
+    "foundation:compressed_sdhd120",
+    "foundation:steel_chestplate",
+    "foundation:compressed_sdhd120",
+    "#c:plates/desh",
+    "foundation:compressed_sdhd120",
+    "#c:plates/desh"
   ],
   "shaped": false,
   "result": {

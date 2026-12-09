@@ -11,17 +11,9 @@
     "WVW"
   ],
   "key": {
-    "V": {
-      "item": "foundation:oxygen_concentrator"
-    },
-    "W": {
-      "item": "foundation:compressed_desh"
-    },
-    "X": {
-      "item": "foundation:desh_ingot"
-    },
-    "Z": {
-      "item": "foundation:tin_canister"
-    }
+    "V": "foundation:oxygen_concentrator",
+    "W": "foundation:compressed_desh",
+    "X": "foundation:desh_ingot",
+    "Z": "foundation:tin_canister"
   }
 }

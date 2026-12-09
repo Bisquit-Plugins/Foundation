@@ -1,6 +1,8 @@
 {
   "feature": "foundation:overworld_oil",
   "placement": [
-    {"type": "minecraft:biome"}
+    {
+      "type": "minecraft:biome"
+    }
   ]
 }

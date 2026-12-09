@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "minecraft:packed_ice"
-  },
+  "ingredient": "minecraft:packed_ice",
   "count": 1,
   "outputs": [],
   "fluid": {

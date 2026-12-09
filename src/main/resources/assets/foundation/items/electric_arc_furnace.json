@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "foundation:item/electric_arc_furnace",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -7558699
+      }
+    ]
+  }
+}

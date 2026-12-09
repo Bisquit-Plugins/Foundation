@@ -6,17 +6,9 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "tag": "c:plates/tin"
-    },
-    {
-      "tag": "c:plates/tin"
-    },
-    {
-      "tag": "c:plates/tin"
-    },
-    {
-      "tag": "c:plates/steel"
-    }
+    "#c:plates/tin",
+    "#c:plates/tin",
+    "#c:plates/tin",
+    "#c:plates/steel"
   ]
 }

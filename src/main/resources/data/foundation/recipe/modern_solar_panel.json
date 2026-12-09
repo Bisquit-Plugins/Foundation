@@ -11,23 +11,11 @@
     "CZC"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:gold_ingot"
-    },
-    "Y": {
-      "item": "foundation:full_solar_panel"
-    },
-    "W": {
-      "item": "foundation:steel_pole"
-    },
-    "V": {
-      "item": "foundation:modern_machine_frame"
-    },
-    "Z": {
-      "item": "foundation:advanced_solar_panel"
-    },
-    "C": {
-      "item": "foundation:heavy_aluminum_wire"
-    }
+    "X": "minecraft:gold_ingot",
+    "Y": "foundation:full_solar_panel",
+    "W": "foundation:steel_pole",
+    "V": "foundation:modern_machine_frame",
+    "Z": "foundation:advanced_solar_panel",
+    "C": "foundation:heavy_aluminum_wire"
   }
 }

@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Багги",
   "entity.foundation.mars_rover": "Марсоход",
   "key.foundation.vehicle_inventory": "Открыть инвентарь космического корабля",
-  "key.categories.foundation.vehicle": "Galacticraft: Предметы",
+  "key.category.foundation.vehicle": "Galacticraft: Предметы",
   "vehicle.foundation.accelerate": "Ускориться",
   "vehicle.foundation.decelerate": "Замедлиться",
   "vehicle.foundation.fuel": "Топливо",

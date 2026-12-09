@@ -1,0 +1,9 @@
+{
+  "type": "foundation:proxima_b_burnt_plants",
+  "attempts": {
+    "trees": 1,
+    "grass": 80,
+    "curved_log_chance": 2,
+    "crooked_logs": 6
+  }
+}

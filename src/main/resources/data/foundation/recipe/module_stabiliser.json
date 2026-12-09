@@ -11,20 +11,10 @@
     "BCB"
   ],
   "key": {
-    "X": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "Y": {
-      "item": "foundation:module_base"
-    },
-    "Z": {
-      "item": "foundation:dolomite_crystal"
-    },
-    "C": {
-      "item": "foundation:unknow_crystal"
-    },
-    "B": {
-      "tag": "c:ingots/magnesium"
-    }
+    "X": "foundation:heavy_aluminum_wire",
+    "Y": "foundation:module_base",
+    "Z": "foundation:dolomite_crystal",
+    "C": "foundation:unknow_crystal",
+    "B": "#c:ingots/magnesium"
   }
 }

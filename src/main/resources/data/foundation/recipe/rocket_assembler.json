@@ -11,23 +11,11 @@
     "YVY"
   ],
   "key": {
-    "U": {
-      "item": "minecraft:lever"
-    },
-    "V": {
-      "item": "minecraft:redstone_torch"
-    },
-    "W": {
-      "tag": "foundation:wafer_advanced"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "tag": "c:plates/steel"
-    },
-    "Z": {
-      "item": "minecraft:crafting_table"
-    }
+    "U": "minecraft:lever",
+    "V": "minecraft:redstone_torch",
+    "W": "#foundation:wafer_advanced",
+    "X": "#c:plates/steel",
+    "Y": "#c:plates/steel",
+    "Z": "minecraft:crafting_table"
   }
 }

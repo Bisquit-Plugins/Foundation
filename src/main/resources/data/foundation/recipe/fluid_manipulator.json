@@ -11,17 +11,9 @@
     "MXM"
   ],
   "key": {
-    "S": {
-      "tag": "c:slime_balls"
-    },
-    "W": {
-      "item": "foundation:advanced_wafer"
-    },
-    "X": {
-      "item": "foundation:oxygen_fan"
-    },
-    "M": {
-      "item": "foundation:meteoric_iron_ingot"
-    }
+    "S": "#c:slime_balls",
+    "W": "foundation:advanced_wafer",
+    "X": "foundation:oxygen_fan",
+    "M": "foundation:meteoric_iron_ingot"
   }
 }

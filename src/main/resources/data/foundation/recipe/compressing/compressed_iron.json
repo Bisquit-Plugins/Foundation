@@ -1,11 +1,7 @@
 {
   "ingredients": [
-    {
-      "item": "minecraft:iron_ingot"
-    },
-    {
-      "item": "minecraft:iron_ingot"
-    }
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot"
   ],
   "type": "foundation:compressing_shapeless",
   "result": {

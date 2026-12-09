@@ -1,0 +1,25 @@
+{
+  "type": "foundation:overworld_ore",
+  "size": 7,
+  "discard_chance_on_air_exposure": 0,
+  "targets": [
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:stone"
+      },
+      "state": {
+        "Name": "foundation:tin_ore"
+      }
+    },
+    {
+      "target": {
+        "predicate_type": "minecraft:tag_match",
+        "tag": "minecraft:deepslate_ore_replaceables"
+      },
+      "state": {
+        "Name": "foundation:deepslate_tin_ore"
+      }
+    }
+  ]
+}

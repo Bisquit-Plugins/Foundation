@@ -1,7 +1,7 @@
 {
   "container.foundation.player_gear": "Equipo espacial",
   "key.foundation.player_gear": "Abrir inventario de equipo espacial",
-  "key.categories.foundation": "Foundation",
+  "key.category.foundation.main": "Foundation",
   "tab.foundation.inventory": "Inventario",
   "tab.foundation.player_gear": "Equipo espacial"
 }

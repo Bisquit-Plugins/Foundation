@@ -10,8 +10,6 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:moon_rock"
-    }
+    "X": "foundation:moon_rock"
   }
 }

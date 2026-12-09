@@ -103,13 +103,5 @@
         0.4
       ]
     }
-  },
-  "overrides": [
-    {
-      "predicate": {
-        "foundation:kit": 1
-      },
-      "model": "foundation:item/emergency_post_filled"
-    }
-  ]
+  }
 }

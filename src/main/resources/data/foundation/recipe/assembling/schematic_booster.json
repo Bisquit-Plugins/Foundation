@@ -1,12 +1,8 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
-    {
-      "item": "foundation:blank_schematic"
-    },
-    {
-      "item": "foundation:schematic_booster"
-    }
+    "foundation:blank_schematic",
+    "foundation:schematic_booster"
   ],
   "shaped": false,
   "result": {

@@ -11,17 +11,9 @@
     "XYX"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/magnesium"
-    },
-    "Y": {
-      "item": "foundation:wafer_modern"
-    },
-    "W": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "V": {
-      "item": "foundation:advanced_machine_frame"
-    }
+    "X": "#c:plates/magnesium",
+    "Y": "foundation:wafer_modern",
+    "W": "foundation:heavy_aluminum_wire",
+    "V": "foundation:advanced_machine_frame"
   }
 }

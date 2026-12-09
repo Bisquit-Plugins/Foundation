@@ -1,7 +1,7 @@
 {
   "type": "foundation:recycling",
   "ingredient": {
-    "type": "neoforge:components",
+    "neoforge:ingredient_type": "neoforge:components",
     "items": "foundation:oil_canister",
     "components": {
       "foundation:canister_contents": {

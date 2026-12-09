@@ -6,11 +6,7 @@
     "count": 2
   },
   "ingredients": [
-    {
-      "item": "foundation:asteroid_rock_1"
-    },
-    {
-      "item": "foundation:asteroid_rock_2"
-    }
+    "foundation:asteroid_rock_1",
+    "foundation:asteroid_rock_2"
   ]
 }

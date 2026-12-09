@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:venus_soft_rock"
-  },
+  "ingredient": "foundation:venus_soft_rock",
   "count": 20,
   "outputs": [
     {

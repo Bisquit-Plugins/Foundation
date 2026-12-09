@@ -11,20 +11,10 @@
     "CZC"
   ],
   "key": {
-    "X": {
-      "tag": "c:ingots/lead"
-    },
-    "Y": {
-      "item": "foundation:desh_stick"
-    },
-    "M": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "Z": {
-      "item": "foundation:advanced_machine_frame"
-    },
-    "C": {
-      "tag": "c:plates/desh"
-    }
+    "X": "#c:ingots/lead",
+    "Y": "foundation:desh_stick",
+    "M": "foundation:heavy_aluminum_wire",
+    "Z": "foundation:advanced_machine_frame",
+    "C": "#c:plates/desh"
   }
 }

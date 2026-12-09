@@ -1,11 +1,9 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
+    "foundation:blank_schematic",
     {
-      "item": "foundation:blank_schematic"
-    },
-    {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:schematic_oxygen_tank",
       "components": {
         "minecraft:damage": 5

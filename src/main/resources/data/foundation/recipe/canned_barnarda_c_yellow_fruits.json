@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "foundation:barnarda_c_yellow_fruits"
-    },
-    {
-      "item": "foundation:barnarda_c_yellow_fruits"
-    }
+    "foundation:tin_canister",
+    "foundation:barnarda_c_yellow_fruits",
+    "foundation:barnarda_c_yellow_fruits"
   ]
 }

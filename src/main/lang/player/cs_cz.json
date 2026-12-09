@@ -1,7 +1,7 @@
 {
   "container.foundation.player_gear": "Kosmická výbava",
   "key.foundation.player_gear": "Otevřít inventář kosmické výbavy",
-  "key.categories.foundation": "Foundation",
+  "key.category.foundation.main": "Foundation",
   "tab.foundation.inventory": "Inventář",
   "tab.foundation.player_gear": "Kosmická výbava"
 }

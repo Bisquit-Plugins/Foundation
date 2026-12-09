@@ -11,11 +11,7 @@
     "Y"
   ],
   "key": {
-    "X": {
-      "item": "foundation:desh_ingot"
-    },
-    "Y": {
-      "item": "foundation:desh_stick"
-    }
+    "X": "foundation:desh_ingot",
+    "Y": "foundation:desh_stick"
   }
 }

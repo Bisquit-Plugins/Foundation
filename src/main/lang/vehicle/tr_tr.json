@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Buggy",
   "entity.foundation.mars_rover": "Mars Gezgini",
   "key.foundation.vehicle_inventory": "Uzay Gemisinin Envanteri Açma Tuşu",
-  "key.categories.foundation.vehicle": "Galacticraft Itemları",
+  "key.category.foundation.vehicle": "Galacticraft Itemları",
   "vehicle.foundation.accelerate": "Hızlandırmak",
   "vehicle.foundation.decelerate": "Yavaşlatmak",
   "vehicle.foundation.fuel": "Yakıt",

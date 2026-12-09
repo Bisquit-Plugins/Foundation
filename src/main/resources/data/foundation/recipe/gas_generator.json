@@ -11,20 +11,10 @@
     "XVX"
   ],
   "key": {
-    "W": {
-      "item": "foundation:tin_canister"
-    },
-    "X": {
-      "item": "foundation:compressed_meteoric_iron"
-    },
-    "Y": {
-      "item": "foundation:clear_vacuum_glass"
-    },
-    "Z": {
-      "item": "foundation:fuel_generator"
-    },
-    "V": {
-      "item": "foundation:wafer_modern"
-    }
+    "W": "foundation:tin_canister",
+    "X": "foundation:compressed_meteoric_iron",
+    "Y": "foundation:clear_vacuum_glass",
+    "Z": "foundation:fuel_generator",
+    "V": "foundation:wafer_modern"
   }
 }

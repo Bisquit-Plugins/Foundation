@@ -11,11 +11,7 @@
     "X X"
   ],
   "key": {
-    "X": {
-      "item": "foundation:tier_3_heavy_duty_plate"
-    },
-    "Y": {
-      "item": "foundation:heavy_duty_plate_tier_2"
-    }
+    "X": "foundation:tier_3_heavy_duty_plate",
+    "Y": "foundation:heavy_duty_plate_tier_2"
   }
 }

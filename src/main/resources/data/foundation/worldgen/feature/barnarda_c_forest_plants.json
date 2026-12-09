@@ -1,0 +1,12 @@
+{
+  "type": "foundation:barnarda_c_forest_plants",
+  "attempts": {
+    "water_lake_chance": 6,
+    "lava_lake_chance": 100,
+    "grass": 40,
+    "hopper_chance": 5,
+    "trees": 105,
+    "hanging_plants": 2,
+    "light_balls": 40
+  }
+}

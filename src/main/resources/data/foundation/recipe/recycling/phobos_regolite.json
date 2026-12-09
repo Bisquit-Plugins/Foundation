@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:phobos_regolite"
-  },
+  "ingredient": "foundation:phobos_regolite",
   "count": 1,
   "outputs": [],
   "fluid": {

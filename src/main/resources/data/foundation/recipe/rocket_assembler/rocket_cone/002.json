@@ -2,80 +2,36 @@
   "type": "foundation:rocket_assembler",
   "page": "foundation:rocket_cone",
   "ingredients": {
-    "1": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "2": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "3": {
-      "item": "foundation:futuristic_glass"
-    },
-    "4": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "5": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "6": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "7": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "8": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "9": {
-      "item": "foundation:oxygen_vent"
-    },
-    "10": {
-      "item": "foundation:oxygen_fan"
-    },
-    "11": {
-      "item": "foundation:sealable_aluminum_wire"
-    },
-    "12": {
-      "item": "foundation:tier_1_rocket_engine"
-    },
-    "13": {
-      "item": "foundation:display_screen"
-    },
-    "14": {
-      "item": "foundation:buggy_seat"
-    },
+    "1": "foundation:heavy_duty_plate_tier_5",
+    "2": "foundation:heavy_duty_plate_tier_5",
+    "3": "foundation:futuristic_glass",
+    "4": "foundation:heavy_duty_plate_tier_5",
+    "5": "foundation:heavy_duty_plate_tier_5",
+    "6": "foundation:heavy_duty_plate_tier_5",
+    "7": "foundation:heavy_duty_plate_tier_5",
+    "8": "foundation:heavy_duty_plate_tier_5",
+    "9": "foundation:oxygen_vent",
+    "10": "foundation:oxygen_fan",
+    "11": "foundation:sealable_aluminum_wire",
+    "12": "foundation:tier_1_rocket_engine",
+    "13": "foundation:display_screen",
+    "14": "foundation:buggy_seat",
     "15": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:heavy_oxygen_tank",
       "components": {
         "minecraft:damage": 0
       },
       "strict": false
     },
-    "17": {
-      "item": "foundation:oxygen_vent"
-    },
-    "18": {
-      "item": "foundation:oxygen_fan"
-    },
-    "19": {
-      "item": "foundation:sealable_aluminum_wire"
-    },
-    "20": {
-      "item": "foundation:tier_1_rocket_engine"
-    },
-    "21": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "22": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "23": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    },
-    "24": {
-      "item": "foundation:heavy_duty_plate_tier_5"
-    }
+    "17": "foundation:oxygen_vent",
+    "18": "foundation:oxygen_fan",
+    "19": "foundation:sealable_aluminum_wire",
+    "20": "foundation:tier_1_rocket_engine",
+    "21": "foundation:heavy_duty_plate_tier_5",
+    "22": "foundation:heavy_duty_plate_tier_5",
+    "23": "foundation:heavy_duty_plate_tier_5",
+    "24": "foundation:heavy_duty_plate_tier_5"
   },
   "result": {
     "id": "foundation:rocket_cone_tier_5",

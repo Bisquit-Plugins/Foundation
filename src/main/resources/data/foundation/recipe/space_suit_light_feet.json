@@ -14,20 +14,12 @@
     "Y Y"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/aluminum"
-    },
-    "Y": {
-      "item": "foundation:canvas"
-    },
-    "Z": {
-      "item": "foundation:cobalt_boots"
-    },
-    "W": {
-      "tag": "c:plates/nickel"
-    },
+    "X": "#c:plates/aluminum",
+    "Y": "foundation:canvas",
+    "Z": "foundation:cobalt_boots",
+    "W": "#c:plates/nickel",
     "V": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:advanced_battery",
       "components": {},
       "strict": true

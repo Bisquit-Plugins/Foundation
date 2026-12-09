@@ -11,31 +11,19 @@
     "CXO"
   ],
   "key": {
-    "C": {
-      "item": "foundation:electric_furnace"
-    },
+    "C": "foundation:electric_furnace",
     "T": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:heavy_oxygen_tank",
       "components": {
         "minecraft:damage": 2700
       },
       "strict": false
     },
-    "V": {
-      "item": "foundation:oxygen_vent"
-    },
-    "F": {
-      "item": "foundation:fluid_pipe"
-    },
-    "W": {
-      "item": "foundation:fluid_manipulator"
-    },
-    "X": {
-      "item": "foundation:compressed_bronze"
-    },
-    "O": {
-      "item": "foundation:oxygen_compressor"
-    }
+    "V": "foundation:oxygen_vent",
+    "F": "foundation:fluid_pipe",
+    "W": "foundation:fluid_manipulator",
+    "X": "foundation:compressed_bronze",
+    "O": "foundation:oxygen_compressor"
   }
 }

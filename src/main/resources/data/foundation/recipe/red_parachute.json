@@ -6,11 +6,7 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "minecraft:red_dye"
-    },
-    {
-      "item": "foundation:parachute"
-    }
+    "minecraft:red_dye",
+    "foundation:parachute"
   ]
 }

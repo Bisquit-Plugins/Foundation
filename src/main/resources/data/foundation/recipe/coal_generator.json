@@ -11,17 +11,9 @@
     "XYX"
   ],
   "key": {
-    "W": {
-      "tag": "c:ingots/copper"
-    },
-    "X": {
-      "item": "minecraft:iron_ingot"
-    },
-    "Y": {
-      "item": "foundation:aluminum_wire"
-    },
-    "Z": {
-      "item": "minecraft:furnace"
-    }
+    "W": "#c:ingots/copper",
+    "X": "minecraft:iron_ingot",
+    "Y": "foundation:aluminum_wire",
+    "Z": "minecraft:furnace"
   }
 }

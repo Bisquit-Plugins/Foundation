@@ -5,9 +5,7 @@
     "id": "minecraft:iron_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:mars_iron_ore"
-  },
+  "ingredient": "foundation:mars_iron_ore",
   "experience": 0.2,
   "cookingtime": 100
 }

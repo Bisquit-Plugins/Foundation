@@ -2,8 +2,8 @@
 # sensor glasses and dungeon finder.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
+server gamerule advance_time false
+server gamerule spawn_mobs false
 server time set 6000
 wait 40
 close

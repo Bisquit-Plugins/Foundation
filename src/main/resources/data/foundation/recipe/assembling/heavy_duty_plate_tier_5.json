@@ -1,18 +1,10 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
-    {
-      "tag": "c:plates/cobalt"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    {
-      "tag": "c:plates/nickel"
-    },
-    {
-      "item": "foundation:dolomite_meal"
-    }
+    "#c:plates/cobalt",
+    "foundation:heavy_duty_plate_tier_4",
+    "#c:plates/nickel",
+    "foundation:dolomite_meal"
   ],
   "shaped": false,
   "result": {

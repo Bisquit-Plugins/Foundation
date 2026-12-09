@@ -11,17 +11,9 @@
     "WZW"
   ],
   "key": {
-    "W": {
-      "tag": "c:ingots/aluminum"
-    },
-    "X": {
-      "item": "minecraft:anvil"
-    },
-    "Y": {
-      "tag": "c:ingots/copper"
-    },
-    "Z": {
-      "tag": "foundation:wafer_basic"
-    }
+    "W": "#c:ingots/aluminum",
+    "X": "minecraft:anvil",
+    "Y": "#c:ingots/copper",
+    "Z": "#foundation:wafer_basic"
   }
 }

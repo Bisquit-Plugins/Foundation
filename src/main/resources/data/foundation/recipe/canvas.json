@@ -11,11 +11,7 @@
     "YX "
   ],
   "key": {
-    "X": {
-      "tag": "c:strings"
-    },
-    "Y": {
-      "tag": "c:rods/wooden"
-    }
+    "X": "#c:strings",
+    "Y": "#c:rods/wooden"
   }
 }

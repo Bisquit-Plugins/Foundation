@@ -8,9 +8,10 @@
       "type": "minecraft:in_square"
     },
     {
-      "type": "minecraft:random_offset",
-      "xz_spread": 8,
-      "y_spread": 0
+      "type": "minecraft:offset",
+      "x": 8,
+      "y": 0,
+      "z": 8
     },
     {
       "type": "minecraft:heightmap",

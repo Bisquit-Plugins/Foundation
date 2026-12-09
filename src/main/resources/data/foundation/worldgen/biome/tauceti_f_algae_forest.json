@@ -1,18 +1,16 @@
 {
-  "has_precipitation": true,
-  "temperature": 0.5,
+  "attributes": {
+    "minecraft:visual/fog_color": "#8ca7cf",
+    "minecraft:visual/sky_color": "#6592cd",
+    "minecraft:visual/water_fog_color": "#05331a"
+  },
+  "carvers": [],
   "downfall": 0.5,
   "effects": {
-    "sky_color": 6656717,
-    "fog_color": 9217999,
-    "water_color": 1179494,
-    "water_fog_color": 340762,
-    "grass_color": 65280,
-    "foliage_color": 65280
+    "foliage_color": "#00ff00",
+    "grass_color": "#00ff00",
+    "water_color": "#11ff66"
   },
-  "spawners": {},
-  "spawn_costs": {},
-  "carvers": {},
   "features": [
     [],
     [],
@@ -27,5 +25,7 @@
       "foundation:tauceti_f_algae_plants"
     ],
     []
-  ]
+  ],
+  "has_precipitation": true,
+  "temperature": 0.5
 }

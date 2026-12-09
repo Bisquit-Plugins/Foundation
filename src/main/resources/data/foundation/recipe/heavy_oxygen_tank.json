@@ -14,14 +14,8 @@
     "YYY"
   ],
   "key": {
-    "X": {
-      "item": "foundation:tin_canister"
-    },
-    "Y": {
-      "tag": "c:plates/steel"
-    },
-    "Z": {
-      "item": "minecraft:red_wool"
-    }
+    "X": "foundation:tin_canister",
+    "Y": "#c:plates/steel",
+    "Z": "minecraft:red_wool"
   }
 }

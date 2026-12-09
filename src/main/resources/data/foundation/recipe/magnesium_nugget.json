@@ -9,8 +9,6 @@
     "X"
   ],
   "key": {
-    "X": {
-      "item": "foundation:magnesium_ingot"
-    }
+    "X": "foundation:magnesium_ingot"
   }
 }

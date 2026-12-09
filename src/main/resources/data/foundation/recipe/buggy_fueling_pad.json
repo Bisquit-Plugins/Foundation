@@ -10,11 +10,7 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "tag": "c:storage_blocks/iron"
-    },
-    "Y": {
-      "tag": "c:plates/steel"
-    }
+    "X": "#c:storage_blocks/iron",
+    "Y": "#c:plates/steel"
   }
 }

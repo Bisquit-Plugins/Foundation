@@ -10,11 +10,7 @@
     "X"
   ],
   "key": {
-    "X": {
-      "tag": "c:rods/wooden"
-    },
-    "Y": {
-      "tag": "c:dusts/glowstone"
-    }
+    "X": "#c:rods/wooden",
+    "Y": "#c:dusts/glowstone"
   }
 }

@@ -1,23 +1,31 @@
 {
-  "ultrawarm": false,
-  "natural": true,
-  "coordinate_scale": 1,
-  "has_skylight": true,
-  "has_ceiling": false,
   "ambient_light": 0,
-  "piglin_safe": false,
-  "bed_works": true,
-  "respawn_anchor_works": false,
-  "has_raids": false,
+  "attributes": {
+    "minecraft:gameplay/can_start_raid": false,
+    "minecraft:gameplay/nether_portal_spawns_piglin": true,
+    "minecraft:visual/ambient_light_color": "#0a0a0a",
+    "minecraft:visual/cloud_color": "#ccffffff",
+    "minecraft:visual/cloud_height": 180.0,
+    "neoforge:custom_clouds": "foundation:proxima_b",
+    "neoforge:custom_skybox": "foundation:proxima_b",
+    "neoforge:custom_weather_effects": "foundation:proxima_b"
+  },
+  "coordinate_scale": 1,
+  "default_clock": "foundation:proxima_b",
+  "has_ceiling": false,
+  "has_ender_dragon_fight": false,
+  "has_skylight": true,
+  "height": 256,
+  "infiniburn": "#minecraft:infiniburn_overworld",
+  "logical_height": 256,
+  "min_y": 0,
+  "monster_spawn_block_light_limit": 0,
   "monster_spawn_light_level": {
     "type": "minecraft:uniform",
     "min_inclusive": 0,
     "max_inclusive": 7
   },
-  "monster_spawn_block_light_limit": 0,
-  "min_y": 0,
-  "height": 256,
-  "logical_height": 256,
-  "infiniburn": "#minecraft:infiniburn_overworld",
-  "effects": "foundation:proxima_b"
+  "timelines": [
+    "foundation:proxima_b"
+  ]
 }

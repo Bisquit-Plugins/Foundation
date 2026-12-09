@@ -11,11 +11,9 @@
     "XZX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:dolomite_meal"
-    },
+    "X": "foundation:dolomite_meal",
     "Y": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:liquid_nitrogen_canister",
       "components": {
         "foundation:canister_contents": {
@@ -25,11 +23,7 @@
       },
       "strict": false
     },
-    "Z": {
-      "item": "foundation:volcanic_stone"
-    },
-    "C": {
-      "item": "foundation:thermal_fabric"
-    }
+    "Z": "foundation:volcanic_stone",
+    "C": "foundation:thermal_fabric"
   }
 }

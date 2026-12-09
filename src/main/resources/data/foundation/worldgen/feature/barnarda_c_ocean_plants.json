@@ -1,0 +1,7 @@
+{
+  "type": "foundation:barnarda_c_ocean_plants",
+  "attempts": {
+    "clay_chance": 5,
+    "gravel_chance": 2
+  }
+}

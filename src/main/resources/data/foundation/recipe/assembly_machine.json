@@ -11,23 +11,11 @@
     "ZWC"
   ],
   "key": {
-    "V": {
-      "tag": "c:plates/steel"
-    },
-    "W": {
-      "item": "foundation:aluminum_wire"
-    },
-    "X": {
-      "item": "foundation:basic_wafer"
-    },
-    "Y": {
-      "item": "minecraft:crafting_table"
-    },
-    "Z": {
-      "item": "foundation:compressor"
-    },
-    "C": {
-      "item": "foundation:circuit_fabricator"
-    }
+    "V": "#c:plates/steel",
+    "W": "foundation:aluminum_wire",
+    "X": "foundation:basic_wafer",
+    "Y": "minecraft:crafting_table",
+    "Z": "foundation:compressor",
+    "C": "foundation:circuit_fabricator"
   }
 }

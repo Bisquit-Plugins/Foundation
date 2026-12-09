@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Rover",
   "entity.foundation.mars_rover": "Rover marziano",
   "key.foundation.vehicle_inventory": "Apri l'inventario del razzo",
-  "key.categories.foundation.vehicle": "Oggetti della Galacticraft",
+  "key.category.foundation.vehicle": "Oggetti della Galacticraft",
   "vehicle.foundation.accelerate": "Accelera",
   "vehicle.foundation.decelerate": "Decelera",
   "vehicle.foundation.fuel": "Benzina",

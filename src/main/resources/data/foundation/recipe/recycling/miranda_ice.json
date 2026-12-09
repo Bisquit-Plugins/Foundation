@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:miranda_ice"
-  },
+  "ingredient": "foundation:miranda_ice",
   "count": 1,
   "outputs": [
     {

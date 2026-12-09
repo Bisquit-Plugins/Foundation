@@ -11,11 +11,9 @@
     "XVX"
   ],
   "key": {
-    "V": {
-      "item": "foundation:oxygen_vent"
-    },
+    "V": "foundation:oxygen_vent",
     "W": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:fuel_canister",
       "components": {
         "foundation:canister_contents": {
@@ -25,14 +23,8 @@
       },
       "strict": false
     },
-    "X": {
-      "item": "foundation:heavy_plating"
-    },
-    "Y": {
-      "item": "minecraft:yellow_wool"
-    },
-    "Z": {
-      "item": "foundation:compressed_meteoric_iron"
-    }
+    "X": "foundation:heavy_plating",
+    "Y": "minecraft:yellow_wool",
+    "Z": "foundation:compressed_meteoric_iron"
   }
 }

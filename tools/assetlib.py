@@ -6,6 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # The 1.12.2 reference sources live next to the main checkout, not inside git worktrees.
 REFERENCE = Path("/Users/yolki/IdeaProjects/BisquitSpace")
+# Minecraft 26.3 with NeoForge: sources, and the vanilla assets/ and data/ the mod builds against.
+VANILLA = REFERENCE / "mc-sources-26.3"
 MOD_ID = "foundation"
 ASSETS = ROOT / "src/main/resources/assets" / MOD_ID
 ASSET_MAP = ROOT / "tools/asset_map.json"

@@ -11,17 +11,9 @@
     "XYX"
   ],
   "key": {
-    "W": {
-      "tag": "c:stones"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "item": "minecraft:furnace"
-    },
-    "Z": {
-      "item": "foundation:copper_canister"
-    }
+    "W": "#c:stones",
+    "X": "#c:plates/steel",
+    "Y": "minecraft:furnace",
+    "Z": "foundation:copper_canister"
   }
 }

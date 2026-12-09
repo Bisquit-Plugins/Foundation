@@ -9,8 +9,6 @@
     "X"
   ],
   "key": {
-    "X": {
-      "item": "foundation:nickel_ingot"
-    }
+    "X": "foundation:nickel_ingot"
   }
 }

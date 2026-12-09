@@ -11,14 +11,8 @@
     "ZXZ"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:glass_pane"
-    },
-    "Y": {
-      "item": "foundation:compressed_meteoric_iron"
-    },
-    "Z": {
-      "tag": "c:dusts/redstone"
-    }
+    "X": "minecraft:glass_pane",
+    "Y": "foundation:compressed_meteoric_iron",
+    "Z": "#c:dusts/redstone"
   }
 }

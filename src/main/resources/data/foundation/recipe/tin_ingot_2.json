@@ -6,12 +6,8 @@
     "count": 1
   },
   "ingredient": [
-    {
-      "item": "foundation:tin_ore"
-    },
-    {
-      "item": "foundation:deepslate_tin_ore"
-    }
+    "foundation:tin_ore",
+    "foundation:deepslate_tin_ore"
   ],
   "experience": 0.5,
   "cookingtime": 200

@@ -11,14 +11,8 @@
     "XZX"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:glass_pane"
-    },
-    "Y": {
-      "item": "foundation:glowstone_torch"
-    },
-    "Z": {
-      "tag": "c:plates/steel"
-    }
+    "X": "minecraft:glass_pane",
+    "Y": "foundation:glowstone_torch",
+    "Z": "#c:plates/steel"
   }
 }

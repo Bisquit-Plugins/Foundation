@@ -11,11 +11,7 @@
     " Y "
   ],
   "key": {
-    "X": {
-      "item": "foundation:canvas"
-    },
-    "Y": {
-      "tag": "c:strings"
-    }
+    "X": "foundation:canvas",
+    "Y": "#c:strings"
   }
 }

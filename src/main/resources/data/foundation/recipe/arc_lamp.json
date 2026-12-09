@@ -11,14 +11,10 @@
     "XYX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:desh_ingot"
-    },
-    "Y": {
-      "item": "minecraft:glowstone_dust"
-    },
+    "X": "foundation:desh_ingot",
+    "Y": "minecraft:glowstone_dust",
     "Z": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:battery",
       "components": {
         "foundation:energy": 9375

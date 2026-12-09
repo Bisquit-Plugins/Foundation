@@ -6,11 +6,7 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "minecraft:ink_sac"
-    },
-    {
-      "item": "foundation:parachute"
-    }
+    "minecraft:ink_sac",
+    "foundation:parachute"
   ]
 }

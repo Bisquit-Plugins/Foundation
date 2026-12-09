@@ -11,14 +11,10 @@
     "FGH"
   ],
   "key": {
-    "A": {
-      "item": "foundation:oxygen_mask"
-    },
-    "B": {
-      "item": "foundation:oxygen_gear"
-    },
+    "A": "foundation:oxygen_mask",
+    "B": "foundation:oxygen_gear",
     "C": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:light_oxygen_tank",
       "components": {
         "minecraft:damage": 0
@@ -26,21 +22,17 @@
       "strict": false
     },
     "D": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:light_oxygen_tank",
       "components": {
         "minecraft:damage": 0
       },
       "strict": false
     },
-    "E": {
-      "item": "foundation:steel_pickaxe"
-    },
-    "F": {
-      "item": "foundation:dehydrated_potato"
-    },
+    "E": "foundation:steel_pickaxe",
+    "F": "foundation:dehydrated_potato",
     "G": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "minecraft:potion",
       "components": {
         "minecraft:potion_contents": {
@@ -50,7 +42,7 @@
       "strict": true
     },
     "H": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "minecraft:potion",
       "components": {
         "minecraft:potion_contents": {
@@ -59,8 +51,6 @@
       },
       "strict": true
     },
-    "I": {
-      "item": "foundation:red_parachute"
-    }
+    "I": "foundation:red_parachute"
   }
 }

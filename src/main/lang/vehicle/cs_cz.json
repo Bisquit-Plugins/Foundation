@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Bugina",
   "entity.foundation.mars_rover": "Marsovské vozítko",
   "key.foundation.vehicle_inventory": "Otevření inventáře",
-  "key.categories.foundation.vehicle": "Galacticraft Předměty",
+  "key.category.foundation.vehicle": "Galacticraft Předměty",
   "vehicle.foundation.accelerate": "Zrychlení",
   "vehicle.foundation.decelerate": "Zpomelení",
   "vehicle.foundation.fuel": "Palivo",

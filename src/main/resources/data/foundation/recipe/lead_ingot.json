@@ -9,8 +9,6 @@
     "X"
   ],
   "key": {
-    "X": {
-      "item": "foundation:lead_block"
-    }
+    "X": "foundation:lead_block"
   }
 }

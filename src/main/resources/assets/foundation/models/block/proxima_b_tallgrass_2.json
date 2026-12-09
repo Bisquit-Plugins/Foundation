@@ -2,6 +2,5 @@
   "parent": "block/tinted_cross",
   "textures": {
     "cross": "foundation:block/proximasystem/proxima_b/tallgrass_2"
-  },
-  "render_type": "minecraft:cutout"
+  }
 }

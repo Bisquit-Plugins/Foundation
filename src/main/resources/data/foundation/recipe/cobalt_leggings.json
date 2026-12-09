@@ -11,8 +11,6 @@
     "X X"
   ],
   "key": {
-    "X": {
-      "tag": "c:ingots/cobalt"
-    }
+    "X": "#c:ingots/cobalt"
   }
 }

@@ -1,7 +1,7 @@
 {
   "container.foundation.player_gear": "Svemirska oprema",
   "key.foundation.player_gear": "Otvori inventar svemirske opreme",
-  "key.categories.foundation": "Foundation",
+  "key.category.foundation.main": "Foundation",
   "tab.foundation.inventory": "Inventar",
   "tab.foundation.player_gear": "Svemirska oprema"
 }

@@ -11,17 +11,9 @@
     "XYX"
   ],
   "key": {
-    "W": {
-      "tag": "c:plates/aluminum"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "tag": "c:plates/bronze"
-    },
-    "Z": {
-      "item": "foundation:oxygen_concentrator"
-    }
+    "W": "#c:plates/aluminum",
+    "X": "#c:plates/steel",
+    "Y": "#c:plates/bronze",
+    "Z": "foundation:oxygen_concentrator"
   }
 }

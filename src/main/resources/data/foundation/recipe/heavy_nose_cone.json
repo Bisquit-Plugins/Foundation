@@ -11,11 +11,7 @@
     "X X"
   ],
   "key": {
-    "X": {
-      "item": "foundation:tier_3_heavy_duty_plate"
-    },
-    "Y": {
-      "item": "minecraft:redstone_torch"
-    }
+    "X": "foundation:tier_3_heavy_duty_plate",
+    "Y": "minecraft:redstone_torch"
   }
 }

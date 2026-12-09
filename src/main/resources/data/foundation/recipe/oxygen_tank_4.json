@@ -14,17 +14,9 @@
     "ZZZ"
   ],
   "key": {
-    "X": {
-      "item": "minecraft:blue_wool"
-    },
-    "Y": {
-      "item": "foundation:fluid_pipe"
-    },
-    "C": {
-      "item": "foundation:heavy_oxygen_tank"
-    },
-    "Z": {
-      "item": "foundation:compressed_titanium"
-    }
+    "X": "minecraft:blue_wool",
+    "Y": "foundation:fluid_pipe",
+    "C": "foundation:heavy_oxygen_tank",
+    "Z": "foundation:compressed_titanium"
   }
 }

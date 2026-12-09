@@ -11,11 +11,7 @@
     " X "
   ],
   "key": {
-    "X": {
-      "item": "foundation:compressed_titanium"
-    },
-    "Y": {
-      "item": "foundation:beam_core"
-    }
+    "X": "foundation:compressed_titanium",
+    "Y": "foundation:beam_core"
   }
 }

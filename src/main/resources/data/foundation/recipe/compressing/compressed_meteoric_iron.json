@@ -1,9 +1,7 @@
 {
   "type": "foundation:compressing_shapeless",
   "ingredients": [
-    {
-      "item": "foundation:meteoric_iron_ingot"
-    }
+    "foundation:meteoric_iron_ingot"
   ],
   "result": {
     "id": "foundation:compressed_meteoric_iron",

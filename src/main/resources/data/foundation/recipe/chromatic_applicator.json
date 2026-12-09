@@ -11,32 +11,14 @@
     "GHI"
   ],
   "key": {
-    "A": {
-      "tag": "c:dyes/red"
-    },
-    "B": {
-      "tag": "c:dyes/magenta"
-    },
-    "C": {
-      "tag": "c:dyes/blue"
-    },
-    "D": {
-      "tag": "c:dyes/orange"
-    },
-    "E": {
-      "tag": "c:plates/steel"
-    },
-    "F": {
-      "tag": "c:dyes/cyan"
-    },
-    "G": {
-      "tag": "c:dyes/yellow"
-    },
-    "H": {
-      "tag": "c:dyes/lime"
-    },
-    "I": {
-      "tag": "c:dyes/green"
-    }
+    "A": "#c:dyes/red",
+    "B": "#c:dyes/magenta",
+    "C": "#c:dyes/blue",
+    "D": "#c:dyes/orange",
+    "E": "#c:plates/steel",
+    "F": "#c:dyes/cyan",
+    "G": "#c:dyes/yellow",
+    "H": "#c:dyes/lime",
+    "I": "#c:dyes/green"
   }
 }

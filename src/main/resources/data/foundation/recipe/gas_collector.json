@@ -11,23 +11,11 @@
     "XWX"
   ],
   "key": {
-    "W": {
-      "item": "foundation:tin_canister"
-    },
-    "Z": {
-      "item": "foundation:oxygen_fan"
-    },
-    "C": {
-      "item": "foundation:advanced_machine_frame"
-    },
-    "X": {
-      "tag": "c:plates/desh"
-    },
-    "Y": {
-      "item": "foundation:oxygen_vent"
-    },
-    "V": {
-      "item": "foundation:fluid_manipulator"
-    }
+    "W": "foundation:tin_canister",
+    "Z": "foundation:oxygen_fan",
+    "C": "foundation:advanced_machine_frame",
+    "X": "#c:plates/desh",
+    "Y": "foundation:oxygen_vent",
+    "V": "foundation:fluid_manipulator"
   }
 }

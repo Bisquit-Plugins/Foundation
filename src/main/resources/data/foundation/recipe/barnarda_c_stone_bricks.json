@@ -10,8 +10,6 @@
     "XX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:barnarda_c_stone"
-    }
+    "X": "foundation:barnarda_c_stone"
   }
 }

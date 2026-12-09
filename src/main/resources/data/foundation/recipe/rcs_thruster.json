@@ -11,14 +11,8 @@
     "SVS"
   ],
   "key": {
-    "S": {
-      "tag": "c:plates/steel"
-    },
-    "V": {
-      "item": "foundation:oxygen_vent"
-    },
-    "E": {
-      "item": "foundation:tier_1_rocket_engine"
-    }
+    "S": "#c:plates/steel",
+    "V": "foundation:oxygen_vent",
+    "E": "foundation:tier_1_rocket_engine"
   }
 }

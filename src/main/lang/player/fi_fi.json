@@ -1,7 +1,7 @@
 {
   "container.foundation.player_gear": "Avaruusvarusteet",
   "key.foundation.player_gear": "Avaa avaruusvarusteiden tavaraluettelo",
-  "key.categories.foundation": "Foundation",
+  "key.category.foundation.main": "Foundation",
   "tab.foundation.inventory": "Tavaraluettelo",
   "tab.foundation.player_gear": "Avaruusvarusteet"
 }

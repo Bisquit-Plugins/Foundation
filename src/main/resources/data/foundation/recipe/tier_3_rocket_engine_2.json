@@ -11,25 +11,13 @@
     "XZX"
   ],
   "key": {
-    "V": {
-      "item": "minecraft:stone_button"
-    },
+    "V": "minecraft:stone_button",
     "W": [
-      {
-        "item": "foundation:copper_canister"
-      },
-      {
-        "item": "foundation:tin_canister"
-      }
+      "foundation:copper_canister",
+      "foundation:tin_canister"
     ],
-    "X": {
-      "item": "foundation:tier_3_heavy_duty_plate"
-    },
-    "Y": {
-      "item": "minecraft:flint_and_steel"
-    },
-    "Z": {
-      "item": "foundation:oxygen_vent"
-    }
+    "X": "foundation:tier_3_heavy_duty_plate",
+    "Y": "minecraft:flint_and_steel",
+    "Z": "foundation:oxygen_vent"
   }
 }

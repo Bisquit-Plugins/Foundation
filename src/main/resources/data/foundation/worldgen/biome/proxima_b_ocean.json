@@ -1,18 +1,15 @@
 {
-  "has_precipitation": true,
-  "temperature": 0.5,
+  "attributes": {
+    "minecraft:visual/fog_color": "#e2915a",
+    "minecraft:visual/sky_color": "#e2915a"
+  },
+  "carvers": [],
   "downfall": 0.5,
   "effects": {
-    "sky_color": 14848346,
-    "fog_color": 14848346,
-    "water_color": 15654212,
-    "water_fog_color": 329011,
-    "grass_color": 65280,
-    "foliage_color": 65280
+    "foliage_color": "#00ff00",
+    "grass_color": "#00ff00",
+    "water_color": "#eedd44"
   },
-  "spawners": {},
-  "spawn_costs": {},
-  "carvers": {},
   "features": [
     [],
     [],
@@ -35,5 +32,7 @@
       "foundation:proxima_b_surface_plants"
     ],
     []
-  ]
+  ],
+  "has_precipitation": true,
+  "temperature": 0.5
 }

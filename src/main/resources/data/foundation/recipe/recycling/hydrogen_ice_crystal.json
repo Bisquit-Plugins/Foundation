@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:hydrogen_ice_crystal"
-  },
+  "ingredient": "foundation:hydrogen_ice_crystal",
   "count": 1,
   "outputs": [],
   "fluid": {

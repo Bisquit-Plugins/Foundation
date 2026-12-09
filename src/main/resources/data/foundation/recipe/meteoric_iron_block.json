@@ -11,8 +11,6 @@
     "YYY"
   ],
   "key": {
-    "Y": {
-      "item": "foundation:meteoric_iron_ingot"
-    }
+    "Y": "foundation:meteoric_iron_ingot"
   }
 }

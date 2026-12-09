@@ -3,9 +3,7 @@
   "category": "misc",
   "cookingtime": 200,
   "experience": 0.7,
-  "ingredient": {
-    "item": "foundation:raw_lead"
-  },
+  "ingredient": "foundation:raw_lead",
   "result": {
     "count": 1,
     "id": "foundation:lead_ingot"

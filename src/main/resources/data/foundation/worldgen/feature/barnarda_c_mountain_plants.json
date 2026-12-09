@@ -1,0 +1,8 @@
+{
+  "type": "foundation:barnarda_c_mountain_plants",
+  "attempts": {
+    "water_chance": 2,
+    "grass": 10,
+    "tree_chance": 10
+  }
+}

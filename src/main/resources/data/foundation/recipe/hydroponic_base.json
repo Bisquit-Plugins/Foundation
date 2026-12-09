@@ -11,23 +11,11 @@
     "DFD"
   ],
   "key": {
-    "A": {
-      "item": "foundation:ambient_thermal_controller"
-    },
-    "B": {
-      "item": "foundation:fluid_tank"
-    },
-    "C": {
-      "item": "foundation:oxygen_concentrator"
-    },
-    "D": {
-      "tag": "c:plates/steel"
-    },
-    "E": {
-      "item": "foundation:basic_machine_frame"
-    },
-    "F": {
-      "item": "foundation:heavy_aluminum_wire"
-    }
+    "A": "foundation:ambient_thermal_controller",
+    "B": "foundation:fluid_tank",
+    "C": "foundation:oxygen_concentrator",
+    "D": "#c:plates/steel",
+    "E": "foundation:basic_machine_frame",
+    "F": "foundation:heavy_aluminum_wire"
   }
 }

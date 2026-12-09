@@ -11,17 +11,9 @@
     "UZU"
   ],
   "key": {
-    "U": {
-      "tag": "c:plates/aluminum"
-    },
-    "X": {
-      "item": "foundation:oxygen_fan"
-    },
-    "Y": {
-      "item": "foundation:oxygen_vent"
-    },
-    "Z": {
-      "tag": "c:plates/steel"
-    }
+    "U": "#c:plates/aluminum",
+    "X": "foundation:oxygen_fan",
+    "Y": "foundation:oxygen_vent",
+    "Z": "#c:plates/steel"
   }
 }

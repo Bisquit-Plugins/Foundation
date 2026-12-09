@@ -11,20 +11,10 @@
     "WBW"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:anvil"
-    },
-    "B": {
-      "item": "minecraft:furnace"
-    },
-    "C": {
-      "item": "minecraft:shears"
-    },
-    "V": {
-      "item": "foundation:aluminum_wire"
-    },
-    "W": {
-      "tag": "c:plates/steel"
-    }
+    "A": "minecraft:anvil",
+    "B": "minecraft:furnace",
+    "C": "minecraft:shears",
+    "V": "foundation:aluminum_wire",
+    "W": "#c:plates/steel"
   }
 }

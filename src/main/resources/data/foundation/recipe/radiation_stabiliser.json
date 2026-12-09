@@ -11,20 +11,10 @@
     "XBX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:dolomite_crystal"
-    },
-    "B": {
-      "item": "foundation:wafer_modern"
-    },
-    "C": {
-      "item": "foundation:basic_machine_frame"
-    },
-    "Z": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "Y": {
-      "tag": "c:storage_blocks/copper"
-    }
+    "X": "foundation:dolomite_crystal",
+    "B": "foundation:wafer_modern",
+    "C": "foundation:basic_machine_frame",
+    "Z": "foundation:heavy_aluminum_wire",
+    "Y": "#c:storage_blocks/copper"
   }
 }

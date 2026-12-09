@@ -1,20 +1,21 @@
 {
-  "ultrawarm": false,
-  "natural": false,
-  "coordinate_scale": 1,
-  "has_skylight": false,
-  "has_ceiling": false,
   "ambient_light": 0,
-  "piglin_safe": false,
-  "bed_works": true,
-  "respawn_anchor_works": false,
-  "has_raids": false,
-  "monster_spawn_light_level": 0,
-  "monster_spawn_block_light_limit": 0,
-  "min_y": 0,
+  "attributes": {
+    "minecraft:gameplay/can_start_raid": false,
+    "minecraft:visual/ambient_light_color": "#0a0a0a",
+    "neoforge:custom_clouds": "foundation:kuiper_belt",
+    "neoforge:custom_skybox": "foundation:kuiper_belt",
+    "neoforge:custom_weather_effects": "foundation:kuiper_belt"
+  },
+  "coordinate_scale": 1,
+  "has_ceiling": false,
+  "has_ender_dragon_fight": false,
+  "has_fixed_time": true,
+  "has_skylight": false,
   "height": 256,
-  "logical_height": 256,
   "infiniburn": "#minecraft:infiniburn_overworld",
-  "effects": "foundation:kuiper_belt",
-  "fixed_time": 6000
+  "logical_height": 256,
+  "min_y": 0,
+  "monster_spawn_block_light_limit": 0,
+  "monster_spawn_light_level": 0
 }

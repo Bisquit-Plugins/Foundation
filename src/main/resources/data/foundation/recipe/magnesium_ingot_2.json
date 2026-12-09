@@ -5,9 +5,7 @@
     "id": "foundation:magnesium_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:ganymede_magnesium_ore"
-  },
+  "ingredient": "foundation:ganymede_magnesium_ore",
   "experience": 1.0,
   "cookingtime": 100
 }

@@ -3,7 +3,7 @@ guiscale 4
 hud off
 render 16
 server gamemode creative
-server gamerule doDaylightCycle false
+server gamerule advance_time false
 wait 40
 close
 chat clear

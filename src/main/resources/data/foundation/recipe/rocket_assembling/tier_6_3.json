@@ -1,42 +1,18 @@
 {
   "type": "foundation:rocket_assembling",
   "ingredients": [
-    {
-      "item": "foundation:rocket_cone_tier_6"
-    },
-    {
-      "item": "foundation:rocket_body_tier_6"
-    },
-    {
-      "item": "foundation:rocket_body_tier_6"
-    },
-    {
-      "item": "foundation:rocket_engine_tier_6"
-    },
-    {
-      "item": "foundation:rocket_booster_tier_6"
-    },
-    {
-      "item": "foundation:rocket_booster_tier_6"
-    },
-    {
-      "item": "foundation:rocket_stabiliser_tier_6"
-    },
-    {
-      "item": "foundation:rocket_stabiliser_tier_6"
-    },
-    {
-      "item": "foundation:license_t6"
-    },
-    {
-      "item": "minecraft:chest"
-    },
-    {
-      "item": "minecraft:chest"
-    },
-    {
-      "item": "minecraft:chest"
-    }
+    "foundation:rocket_cone_tier_6",
+    "foundation:rocket_body_tier_6",
+    "foundation:rocket_body_tier_6",
+    "foundation:rocket_engine_tier_6",
+    "foundation:rocket_booster_tier_6",
+    "foundation:rocket_booster_tier_6",
+    "foundation:rocket_stabiliser_tier_6",
+    "foundation:rocket_stabiliser_tier_6",
+    "foundation:license_t6",
+    "minecraft:chest",
+    "minecraft:chest",
+    "minecraft:chest"
   ],
   "result": {
     "id": "foundation:tier_6_cargo_rocket",

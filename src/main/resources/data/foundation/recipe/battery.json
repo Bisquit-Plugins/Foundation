@@ -14,14 +14,8 @@
     "TCT"
   ],
   "key": {
-    "R": {
-      "tag": "c:dusts/redstone"
-    },
-    "C": {
-      "item": "minecraft:coal"
-    },
-    "T": {
-      "tag": "c:plates/tin"
-    }
+    "R": "#c:dusts/redstone",
+    "C": "minecraft:coal",
+    "T": "#c:plates/tin"
   }
 }

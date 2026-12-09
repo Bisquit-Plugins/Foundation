@@ -11,20 +11,10 @@
     "XYX"
   ],
   "key": {
-    "V": {
-      "item": "foundation:oxygen_fan"
-    },
-    "W": {
-      "tag": "c:plates/aluminum"
-    },
-    "X": {
-      "tag": "c:plates/steel"
-    },
-    "Y": {
-      "item": "minecraft:redstone_torch"
-    },
-    "Z": {
-      "item": "foundation:oxygen_concentrator"
-    }
+    "V": "foundation:oxygen_fan",
+    "W": "#c:plates/aluminum",
+    "X": "#c:plates/steel",
+    "Y": "minecraft:redstone_torch",
+    "Z": "foundation:oxygen_concentrator"
   }
 }

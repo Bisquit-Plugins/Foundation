@@ -1,16 +1,13 @@
 {
-  "has_precipitation": true,
-  "temperature": 0.5,
+  "attributes": {
+    "minecraft:visual/fog_color": "#d2aa81",
+    "minecraft:visual/sky_color": "#b88656"
+  },
+  "carvers": [],
   "downfall": 0.5,
   "effects": {
-    "sky_color": 12093014,
-    "fog_color": 13806209,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_color": "#3f76e4"
   },
-  "spawners": {},
-  "spawn_costs": {},
-  "carvers": {},
   "features": [
     [],
     [],
@@ -32,5 +29,7 @@
       "foundation:mars_silicon_ore",
       "foundation:mars_aluminum_ore"
     ]
-  ]
+  ],
+  "has_precipitation": true,
+  "temperature": 0.5
 }

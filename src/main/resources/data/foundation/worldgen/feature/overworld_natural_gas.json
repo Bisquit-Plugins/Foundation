@@ -1,0 +1,16 @@
+{
+  "type": "foundation:overworld_ore",
+  "size": 45,
+  "discard_chance_on_air_exposure": 0,
+  "targets": [
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:stone"
+      },
+      "state": {
+        "Name": "foundation:natural_gas"
+      }
+    }
+  ]
+}

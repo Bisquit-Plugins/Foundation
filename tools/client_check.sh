@@ -14,7 +14,7 @@ sleep 15
 pkill -f "$(pwd)/build/moddev/clientRun" 2>/dev/null
 pkill -f "$(pwd)/.*runClient" 2>/dev/null
 wait 2>/dev/null
-PATTERN="Unable to load model|Missing textures in model|Using missing texture|Exception loading blockstate|Unable to resolve texture|Failed to load model|Couldn't parse|Missing model|Crash report saved|BUILD FAILED|Unable to bake model|Unknown blockstate property|missing sound|File .* does not exist, cannot add it to event"
+PATTERN="Missing textures in model|Missing texture references in model|Using missing texture|Exception loading blockstate|Failed to load (model|blockstate definition)|Failed to open item model|Couldn't parse|Missing (block |item )?model|Rejecting block model|Unable to bake (item )?model|Unknown blockstate property|Missing subtitle|Invalid sounds.json|File .* does not exist, cannot add it to event|Crash report saved|BUILD FAILED"
 count=$(grep -cE "$PATTERN" "$LOG")
 echo "$count resource problems"
 grep -E "$PATTERN" -A1 "$LOG" | cut -c1-260 | head -${1:-60}

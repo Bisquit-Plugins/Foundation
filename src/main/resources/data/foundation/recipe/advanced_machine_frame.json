@@ -11,17 +11,9 @@
     "XYX"
   ],
   "key": {
-    "X": {
-      "tag": "c:plates/titanium"
-    },
-    "Y": {
-      "item": "foundation:advanced_wafer"
-    },
-    "W": {
-      "item": "foundation:heavy_aluminum_wire"
-    },
-    "V": {
-      "item": "foundation:basic_machine_frame"
-    }
+    "X": "#c:plates/titanium",
+    "Y": "foundation:advanced_wafer",
+    "W": "foundation:heavy_aluminum_wire",
+    "V": "foundation:basic_machine_frame"
   }
 }

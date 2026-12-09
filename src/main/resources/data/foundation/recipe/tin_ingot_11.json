@@ -5,9 +5,7 @@
     "id": "foundation:tin_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:proxima_b_tin_ore"
-  },
+  "ingredient": "foundation:proxima_b_tin_ore",
   "experience": 1.0,
   "cookingtime": 200
 }

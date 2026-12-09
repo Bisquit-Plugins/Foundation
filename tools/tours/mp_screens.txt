@@ -3,8 +3,8 @@
 # typed values and the unlocked schematics are all still there.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
+server gamerule advance_time false
+server gamerule spawn_mobs false
 server execute in foundation:moon run forceload add 0 0 31 31
 wait 20
 server execute in foundation:moon run fill 0 150 0 31 150 31 minecraft:smooth_stone

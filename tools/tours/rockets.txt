@@ -1,9 +1,9 @@
 # Every rocket on its pad from both sides, the items, a rider in each crewed rocket, ignition, launch and landing.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
-server gamerule doWeatherCycle false
+server gamerule advance_time false
+server gamerule spawn_mobs false
+server gamerule advance_weather false
 server weather clear
 server time set 6000
 server forceload add -48 -48 47 47

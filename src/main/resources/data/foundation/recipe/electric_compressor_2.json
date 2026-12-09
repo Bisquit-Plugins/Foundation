@@ -11,20 +11,10 @@
     "VZV"
   ],
   "key": {
-    "V": {
-      "item": "foundation:aluminum_wire"
-    },
-    "W": {
-      "tag": "c:plates/steel"
-    },
-    "X": {
-      "tag": "c:plates/tin"
-    },
-    "Y": {
-      "item": "foundation:compressor"
-    },
-    "Z": {
-      "tag": "foundation:wafer_advanced"
-    }
+    "V": "foundation:aluminum_wire",
+    "W": "#c:plates/steel",
+    "X": "#c:plates/tin",
+    "Y": "foundation:compressor",
+    "Z": "#foundation:wafer_advanced"
   }
 }

@@ -1,8 +1,8 @@
 guiscale 4
 hud off
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doWeatherCycle false
+server gamerule advance_time false
+server gamerule advance_weather false
 wait 40
 close
 chat clear

@@ -1,16 +1,13 @@
 {
-  "has_precipitation": true,
-  "temperature": 0.5,
+  "attributes": {
+    "minecraft:visual/fog_color": "#000000",
+    "minecraft:visual/sky_color": "#000000"
+  },
+  "carvers": [],
   "downfall": 0.5,
   "effects": {
-    "sky_color": 0,
-    "fog_color": 0,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_color": "#3f76e4"
   },
-  "spawners": {},
-  "spawn_costs": {},
-  "carvers": {},
   "features": [
     [],
     [],
@@ -28,5 +25,7 @@
     [],
     [],
     []
-  ]
+  ],
+  "has_precipitation": true,
+  "temperature": 0.5
 }

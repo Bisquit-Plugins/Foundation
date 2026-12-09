@@ -1,7 +1,7 @@
 {
   "container.foundation.player_gear": "อุปกรณ์อวกาศ",
   "key.foundation.player_gear": "เปิดช่องเก็บอุปกรณ์อวกาศ",
-  "key.categories.foundation": "Foundation",
+  "key.category.foundation.main": "Foundation",
   "tab.foundation.inventory": "ช่องเก็บของ",
   "tab.foundation.player_gear": "อุปกรณ์อวกาศ"
 }

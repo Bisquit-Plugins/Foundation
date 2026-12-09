@@ -12,13 +12,11 @@
   ],
   "key": {
     "B": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:battery",
       "components": {},
       "strict": true
     },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "S": "#c:plates/steel"
   }
 }

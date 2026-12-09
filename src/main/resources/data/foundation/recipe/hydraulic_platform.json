@@ -11,17 +11,9 @@
     "PAP"
   ],
   "key": {
-    "X": {
-      "tag": "foundation:wafer_basic"
-    },
-    "A": {
-      "tag": "c:dusts/glowstone"
-    },
-    "B": {
-      "tag": "c:plates/steel"
-    },
-    "P": {
-      "item": "minecraft:piston"
-    }
+    "X": "#foundation:wafer_basic",
+    "A": "#c:dusts/glowstone",
+    "B": "#c:plates/steel",
+    "P": "minecraft:piston"
   }
 }

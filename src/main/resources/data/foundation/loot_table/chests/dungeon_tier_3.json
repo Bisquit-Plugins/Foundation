@@ -11,61 +11,53 @@
           "type": "minecraft:item",
           "name": "foundation:dehydrated_apple",
           "weight": 6,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "foundation:dehydrated_carrot",
           "weight": 6,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "foundation:dehydrated_melon",
           "weight": 6,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "foundation:dehydrated_potato",
           "weight": 6,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
@@ -111,16 +103,14 @@
           "type": "minecraft:item",
           "name": "minecraft:redstone",
           "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 7
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 2,
+              "max": 7
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
@@ -141,160 +131,150 @@
           "type": "minecraft:item",
           "name": "foundation:thermal_fabric",
           "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 7
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 2,
+              "max": 7
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:gold_nugget",
           "weight": 10,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 2,
+              "max": 4
             }
-          ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
           "weight": 8,
-          "functions": [
-            {
-              "function": "minecraft:enchant_with_levels",
-              "levels": 18,
-              "options": [
-                "minecraft:protection",
-                "minecraft:fire_protection",
-                "minecraft:feather_falling",
-                "minecraft:blast_protection",
-                "minecraft:projectile_protection",
-                "minecraft:respiration",
-                "minecraft:aqua_affinity",
-                "minecraft:thorns",
-                "minecraft:depth_strider",
-                "minecraft:frost_walker",
-                "minecraft:binding_curse",
-                "minecraft:sharpness",
-                "minecraft:smite",
-                "minecraft:bane_of_arthropods",
-                "minecraft:knockback",
-                "minecraft:fire_aspect",
-                "minecraft:looting",
-                "minecraft:sweeping_edge",
-                "minecraft:efficiency",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:fortune",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:luck_of_the_sea",
-                "minecraft:lure",
-                "minecraft:mending",
-                "minecraft:vanishing_curse"
-              ]
-            }
-          ]
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 18,
+            "options": [
+              "minecraft:protection",
+              "minecraft:fire_protection",
+              "minecraft:feather_falling",
+              "minecraft:blast_protection",
+              "minecraft:projectile_protection",
+              "minecraft:respiration",
+              "minecraft:aqua_affinity",
+              "minecraft:thorns",
+              "minecraft:depth_strider",
+              "minecraft:frost_walker",
+              "minecraft:binding_curse",
+              "minecraft:sharpness",
+              "minecraft:smite",
+              "minecraft:bane_of_arthropods",
+              "minecraft:knockback",
+              "minecraft:fire_aspect",
+              "minecraft:looting",
+              "minecraft:sweeping_edge",
+              "minecraft:efficiency",
+              "minecraft:silk_touch",
+              "minecraft:unbreaking",
+              "minecraft:fortune",
+              "minecraft:power",
+              "minecraft:punch",
+              "minecraft:flame",
+              "minecraft:infinity",
+              "minecraft:luck_of_the_sea",
+              "minecraft:lure",
+              "minecraft:mending",
+              "minecraft:vanishing_curse"
+            ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
           "weight": 8,
-          "functions": [
-            {
-              "function": "minecraft:enchant_with_levels",
-              "levels": 27,
-              "options": [
-                "minecraft:protection",
-                "minecraft:fire_protection",
-                "minecraft:feather_falling",
-                "minecraft:blast_protection",
-                "minecraft:projectile_protection",
-                "minecraft:respiration",
-                "minecraft:aqua_affinity",
-                "minecraft:thorns",
-                "minecraft:depth_strider",
-                "minecraft:frost_walker",
-                "minecraft:binding_curse",
-                "minecraft:sharpness",
-                "minecraft:smite",
-                "minecraft:bane_of_arthropods",
-                "minecraft:knockback",
-                "minecraft:fire_aspect",
-                "minecraft:looting",
-                "minecraft:sweeping_edge",
-                "minecraft:efficiency",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:fortune",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:luck_of_the_sea",
-                "minecraft:lure",
-                "minecraft:mending",
-                "minecraft:vanishing_curse"
-              ]
-            }
-          ]
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 27,
+            "options": [
+              "minecraft:protection",
+              "minecraft:fire_protection",
+              "minecraft:feather_falling",
+              "minecraft:blast_protection",
+              "minecraft:projectile_protection",
+              "minecraft:respiration",
+              "minecraft:aqua_affinity",
+              "minecraft:thorns",
+              "minecraft:depth_strider",
+              "minecraft:frost_walker",
+              "minecraft:binding_curse",
+              "minecraft:sharpness",
+              "minecraft:smite",
+              "minecraft:bane_of_arthropods",
+              "minecraft:knockback",
+              "minecraft:fire_aspect",
+              "minecraft:looting",
+              "minecraft:sweeping_edge",
+              "minecraft:efficiency",
+              "minecraft:silk_touch",
+              "minecraft:unbreaking",
+              "minecraft:fortune",
+              "minecraft:power",
+              "minecraft:punch",
+              "minecraft:flame",
+              "minecraft:infinity",
+              "minecraft:luck_of_the_sea",
+              "minecraft:lure",
+              "minecraft:mending",
+              "minecraft:vanishing_curse"
+            ]
+          }
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
           "weight": 8,
-          "functions": [
-            {
-              "function": "minecraft:enchant_with_levels",
-              "levels": 30,
-              "options": [
-                "minecraft:protection",
-                "minecraft:fire_protection",
-                "minecraft:feather_falling",
-                "minecraft:blast_protection",
-                "minecraft:projectile_protection",
-                "minecraft:respiration",
-                "minecraft:aqua_affinity",
-                "minecraft:thorns",
-                "minecraft:depth_strider",
-                "minecraft:frost_walker",
-                "minecraft:binding_curse",
-                "minecraft:sharpness",
-                "minecraft:smite",
-                "minecraft:bane_of_arthropods",
-                "minecraft:knockback",
-                "minecraft:fire_aspect",
-                "minecraft:looting",
-                "minecraft:sweeping_edge",
-                "minecraft:efficiency",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:fortune",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:luck_of_the_sea",
-                "minecraft:lure",
-                "minecraft:mending",
-                "minecraft:vanishing_curse"
-              ]
-            }
-          ]
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 30,
+            "options": [
+              "minecraft:protection",
+              "minecraft:fire_protection",
+              "minecraft:feather_falling",
+              "minecraft:blast_protection",
+              "minecraft:projectile_protection",
+              "minecraft:respiration",
+              "minecraft:aqua_affinity",
+              "minecraft:thorns",
+              "minecraft:depth_strider",
+              "minecraft:frost_walker",
+              "minecraft:binding_curse",
+              "minecraft:sharpness",
+              "minecraft:smite",
+              "minecraft:bane_of_arthropods",
+              "minecraft:knockback",
+              "minecraft:fire_aspect",
+              "minecraft:looting",
+              "minecraft:sweeping_edge",
+              "minecraft:efficiency",
+              "minecraft:silk_touch",
+              "minecraft:unbreaking",
+              "minecraft:fortune",
+              "minecraft:power",
+              "minecraft:punch",
+              "minecraft:flame",
+              "minecraft:infinity",
+              "minecraft:luck_of_the_sea",
+              "minecraft:lure",
+              "minecraft:mending",
+              "minecraft:vanishing_curse"
+            ]
+          }
         }
       ]
     }

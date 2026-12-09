@@ -11,20 +11,10 @@
     "XYX"
   ],
   "key": {
-    "V": {
-      "item": "foundation:atmospheric_valve"
-    },
-    "W": {
-      "item": "foundation:aluminum_wire"
-    },
-    "G": {
-      "item": "foundation:coal_generator"
-    },
-    "X": {
-      "tag": "c:plates/bronze"
-    },
-    "Y": {
-      "item": "foundation:lead_ingot"
-    }
+    "V": "foundation:atmospheric_valve",
+    "W": "foundation:aluminum_wire",
+    "G": "foundation:coal_generator",
+    "X": "#c:plates/bronze",
+    "Y": "foundation:lead_ingot"
   }
 }

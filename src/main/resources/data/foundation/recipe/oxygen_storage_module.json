@@ -12,15 +12,13 @@
   ],
   "key": {
     "B": {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:heavy_oxygen_tank",
       "components": {
         "minecraft:damage": 2700
       },
       "strict": false
     },
-    "S": {
-      "tag": "c:plates/steel"
-    }
+    "S": "#c:plates/steel"
   }
 }

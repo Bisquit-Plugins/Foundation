@@ -1,8 +1,6 @@
 {
   "type": "foundation:recycling",
-  "ingredient": {
-    "item": "foundation:moon_turf"
-  },
+  "ingredient": "foundation:moon_turf",
   "count": 1,
   "outputs": [
     {

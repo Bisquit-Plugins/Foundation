@@ -6,11 +6,7 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "minecraft:red_dye"
-    },
-    {
-      "item": "foundation:canvas"
-    }
+    "minecraft:red_dye",
+    "foundation:canvas"
   ]
 }

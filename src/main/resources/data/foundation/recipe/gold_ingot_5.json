@@ -5,9 +5,7 @@
     "id": "minecraft:gold_ingot",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:mars_gold_ore"
-  },
+  "ingredient": "foundation:mars_gold_ore",
   "experience": 1.0,
   "cookingtime": 200
 }

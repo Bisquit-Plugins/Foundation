@@ -424,20 +424,27 @@ class Converter:
         raise MissingId(stack.old_id)
 
     def ingredient(self, value):
+        """A 26.3 ingredient: an item id, `#tag`, a list of item ids, or a NeoForge custom ingredient."""
         if isinstance(value, list):
-            return [self.ingredient(v) for v in value]
+            parts = [self.ingredient(v) for v in value]
+            items = [i for p in parts for i in (p if isinstance(p, list) else [p])]
+            if len(parts) == 1:
+                return parts[0]
+            if all(isinstance(i, str) and not i.startswith('#') for i in items):
+                return items
+            return {'neoforge:ingredient_type': 'neoforge:compound', 'children': parts}
         if 'potion' in value:
-            return {'type': 'neoforge:components', 'items': 'minecraft:potion',
+            return {'neoforge:ingredient_type': 'neoforge:components', 'items': 'minecraft:potion',
                     'components': {'minecraft:potion_contents': {'potion': 'minecraft:' + value['potion']}},
                     'strict': True}
         if 'metal' in value:
             item, meta = ADVANCED_METALS[value['metal']]
-            return {'item': self.item(Stack(item, meta))}
+            return self.item(Stack(item, meta))
         if value.get('type') == 'galacticraftcore:item_silicon':
             value = {'ore': 'itemSilicon'}
         if 'ore' in value:
             self.used_ores.add(value['ore'])
-            return {'tag': ore_tag(value['ore'])}
+            return '#' + ore_tag(value['ore'])
         item, meta = value['item'], value.get('data', 0)
         if meta == 32767:
             choices = sorted({new for (old, _), new in self.ids.items() if old == item})
@@ -445,8 +452,8 @@ class Converter:
                 choices = [self.item(Stack(item))]
             if not choices:
                 raise MissingId(f'{item}:32767')
-            return {'item': choices[0]} if len(choices) == 1 else [{'item': choice} for choice in choices]
-        return {'item': self.item(Stack(item, meta))}
+            return choices[0] if len(choices) == 1 else choices
+        return self.item(Stack(item, meta))
 
     def recipe(self, old):
         data = {'type': 'minecraft:' + ('smelting' if old.kind == 'smelting' else 'crafting_' + old.kind),
@@ -516,7 +523,7 @@ def ore_members(symbols, converter):
                     stack = java_value(expr, symbols)
                 values = converter.ingredient(stack.ingredient())
                 for value in values if isinstance(values, list) else [values]:
-                    members[ore_tag(ore)].add(value['item'])
+                    members[ore_tag(ore)].add(value)
     names = (GC / 'core/items/ItemBasic.java').read_text().split('String[] names =', 1)[1].split('};', 1)[0]
     for meta, name in enumerate(re.findall(r'"([^"]+)"', names)):
         if any(word in name for word in ('ingot', 'compressed', 'wafer')):

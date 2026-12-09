@@ -3,37 +3,25 @@
   "ingredients": [
     [],
     {
-      "type": "foundation:config",
+      "neoforge:ingredient_type": "foundation:config",
       "option": "advanced_rocket_craft",
       "value": false,
-      "ingredient": {
-        "item": "foundation:heavy_duty_plate_tier_4"
-      }
+      "ingredient": "foundation:heavy_duty_plate_tier_4"
     },
     [],
+    "foundation:heavy_duty_plate_tier_4",
+    "foundation:buggy_seat",
+    "foundation:heavy_duty_plate_tier_4",
+    "foundation:sealable_aluminum_wire",
     {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    {
-      "item": "foundation:buggy_seat"
-    },
-    {
-      "item": "foundation:heavy_duty_plate_tier_4"
-    },
-    {
-      "item": "foundation:sealable_aluminum_wire"
-    },
-    {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:heavy_oxygen_tank",
       "components": {
         "minecraft:damage": 0
       },
       "strict": false
     },
-    {
-      "item": "foundation:sealable_aluminum_wire"
-    }
+    "foundation:sealable_aluminum_wire"
   ],
   "shaped": true,
   "result": {

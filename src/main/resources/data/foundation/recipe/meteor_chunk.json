@@ -6,8 +6,6 @@
     "count": 3
   },
   "ingredients": [
-    {
-      "item": "foundation:raw_meteoric_iron"
-    }
+    "foundation:raw_meteoric_iron"
   ]
 }

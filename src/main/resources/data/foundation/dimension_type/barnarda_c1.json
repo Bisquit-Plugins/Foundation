@@ -1,23 +1,29 @@
 {
-  "ultrawarm": false,
-  "natural": true,
-  "coordinate_scale": 1,
-  "has_skylight": true,
-  "has_ceiling": false,
   "ambient_light": 0,
-  "piglin_safe": false,
-  "bed_works": true,
-  "respawn_anchor_works": false,
-  "has_raids": false,
+  "attributes": {
+    "minecraft:gameplay/can_start_raid": false,
+    "minecraft:gameplay/nether_portal_spawns_piglin": true,
+    "minecraft:visual/ambient_light_color": "#0a0a0a",
+    "neoforge:custom_clouds": "foundation:barnarda_c1",
+    "neoforge:custom_skybox": "foundation:barnarda_c1",
+    "neoforge:custom_weather_effects": "foundation:barnarda_c1"
+  },
+  "coordinate_scale": 1,
+  "default_clock": "foundation:barnarda_c1",
+  "has_ceiling": false,
+  "has_ender_dragon_fight": false,
+  "has_skylight": true,
+  "height": 256,
+  "infiniburn": "#minecraft:infiniburn_overworld",
+  "logical_height": 256,
+  "min_y": 0,
+  "monster_spawn_block_light_limit": 0,
   "monster_spawn_light_level": {
     "type": "minecraft:uniform",
     "min_inclusive": 0,
     "max_inclusive": 7
   },
-  "monster_spawn_block_light_limit": 0,
-  "min_y": 0,
-  "height": 256,
-  "logical_height": 256,
-  "infiniburn": "#minecraft:infiniburn_overworld",
-  "effects": "foundation:barnarda_c1"
+  "timelines": [
+    "foundation:barnarda_c1"
+  ]
 }

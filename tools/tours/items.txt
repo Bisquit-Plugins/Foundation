@@ -1,8 +1,8 @@
 # OBJ items with 1.12 matrix transforms: in hand (first and third person), hotbar, dropped, framed; then the creative pages.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
-server gamerule doMobSpawning false
+server gamerule advance_time false
+server gamerule spawn_mobs false
 server time set 6000
 server execute in foundation:moon run forceload add -16 -16 15 15
 wait 10

@@ -11,11 +11,7 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:futuristic_glass"
-    },
-    "W": {
-      "item": "minecraft:lapis_lazuli"
-    }
+    "X": "foundation:futuristic_glass",
+    "W": "minecraft:lapis_lazuli"
   }
 }

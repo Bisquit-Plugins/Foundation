@@ -11,11 +11,7 @@
     "XXX"
   ],
   "key": {
-    "X": {
-      "item": "foundation:io_dungeon_bricks"
-    },
-    "Y": {
-      "item": "minecraft:lava_bucket"
-    }
+    "X": "foundation:io_dungeon_bricks",
+    "Y": "minecraft:lava_bucket"
   }
 }

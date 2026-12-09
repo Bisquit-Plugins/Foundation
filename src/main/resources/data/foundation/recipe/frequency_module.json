@@ -11,20 +11,10 @@
     "ZWZ"
   ],
   "key": {
-    "U": {
-      "item": "minecraft:repeater"
-    },
-    "W": {
-      "tag": "foundation:wafer_basic"
-    },
-    "X": {
-      "tag": "c:plates/aluminum"
-    },
-    "Y": {
-      "tag": "c:plates/iron"
-    },
-    "Z": {
-      "tag": "c:dusts/redstone"
-    }
+    "U": "minecraft:repeater",
+    "W": "#foundation:wafer_basic",
+    "X": "#c:plates/aluminum",
+    "Y": "#c:plates/iron",
+    "Z": "#c:dusts/redstone"
   }
 }

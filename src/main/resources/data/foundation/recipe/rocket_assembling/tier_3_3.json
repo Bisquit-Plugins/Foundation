@@ -2,43 +2,21 @@
   "type": "foundation:rocket_assembling",
   "ingredients": [
     {
-      "type": "foundation:config",
+      "neoforge:ingredient_type": "foundation:config",
       "option": "advanced_rocket_craft",
       "value": true,
-      "ingredient": {
-        "item": "foundation:rocket_cone_tier_3"
-      }
+      "ingredient": "foundation:rocket_cone_tier_3"
     },
-    {
-      "item": "foundation:rocket_body_tier_3"
-    },
-    {
-      "item": "foundation:rocket_body_tier_3"
-    },
-    {
-      "item": "foundation:rocket_engine_tier_3"
-    },
-    {
-      "item": "foundation:rocket_booster_tier_3"
-    },
-    {
-      "item": "foundation:rocket_booster_tier_3"
-    },
-    {
-      "item": "foundation:rocket_stabiliser_tier_3"
-    },
-    {
-      "item": "foundation:rocket_stabiliser_tier_3"
-    },
-    {
-      "item": "minecraft:chest"
-    },
-    {
-      "item": "minecraft:chest"
-    },
-    {
-      "item": "minecraft:chest"
-    }
+    "foundation:rocket_body_tier_3",
+    "foundation:rocket_body_tier_3",
+    "foundation:rocket_engine_tier_3",
+    "foundation:rocket_booster_tier_3",
+    "foundation:rocket_booster_tier_3",
+    "foundation:rocket_stabiliser_tier_3",
+    "foundation:rocket_stabiliser_tier_3",
+    "minecraft:chest",
+    "minecraft:chest",
+    "minecraft:chest"
   ],
   "result": {
     "id": "foundation:tier_3_cargo_rocket",

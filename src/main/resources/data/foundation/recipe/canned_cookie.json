@@ -6,14 +6,8 @@
     "count": 1
   },
   "ingredients": [
-    {
-      "item": "foundation:tin_canister"
-    },
-    {
-      "item": "minecraft:cookie"
-    },
-    {
-      "item": "minecraft:cookie"
-    }
+    "foundation:tin_canister",
+    "minecraft:cookie",
+    "minecraft:cookie"
   ]
 }

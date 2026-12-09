@@ -1,8 +1,0 @@
-{
-  "type": "foundation:lava_vent",
-  "config": {
-    "ground": "foundation:io_ash",
-    "vent": "foundation:io_lava_geyser",
-    "fluid": "minecraft:lava"
-  }
-}

@@ -2,7 +2,7 @@
   "entity.foundation.buggy": "Boghei",
   "entity.foundation.mars_rover": "Rover martien",
   "key.foundation.vehicle_inventory": "Ouvrir l'inventaire du vaisseau spatial",
-  "key.categories.foundation.vehicle": "Objets de Galacticraft",
+  "key.category.foundation.vehicle": "Objets de Galacticraft",
   "vehicle.foundation.accelerate": "Accélérer",
   "vehicle.foundation.decelerate": "Ralentir",
   "vehicle.foundation.fuel": "Carburant",

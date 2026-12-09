@@ -11,11 +11,7 @@
     "XXX"
   ],
   "key": {
-    "W": {
-      "item": "foundation:steel_pole"
-    },
-    "X": {
-      "item": "minecraft:glass"
-    }
+    "W": "foundation:steel_pole",
+    "X": "minecraft:glass"
   }
 }

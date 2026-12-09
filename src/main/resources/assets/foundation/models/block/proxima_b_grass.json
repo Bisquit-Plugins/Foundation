@@ -6,6 +6,5 @@
     "top": "foundation:block/proximasystem/proxima_b/grass_mud_top",
     "side": "foundation:block/proximasystem/proxima_b/mud",
     "overlay": "foundation:block/proximasystem/proxima_b/grass_mud_side_overlay"
-  },
-  "render_type": "minecraft:cutout_mipped"
+  }
 }

@@ -11,11 +11,7 @@
     "YYY"
   ],
   "key": {
-    "X": {
-      "item": "foundation:compressed_titanium"
-    },
-    "Y": {
-      "item": "foundation:heavy_aluminum_wire"
-    }
+    "X": "foundation:compressed_titanium",
+    "Y": "foundation:heavy_aluminum_wire"
   }
 }

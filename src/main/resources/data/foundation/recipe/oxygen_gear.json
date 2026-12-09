@@ -11,11 +11,7 @@
     "Y Y"
   ],
   "key": {
-    "X": {
-      "item": "foundation:oxygen_concentrator"
-    },
-    "Y": {
-      "item": "foundation:fluid_pipe"
-    }
+    "X": "foundation:oxygen_concentrator",
+    "Y": "foundation:fluid_pipe"
   }
 }

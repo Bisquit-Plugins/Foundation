@@ -1,7 +1,7 @@
 {
   "container.foundation.player_gear": "Uzay ekipmanı",
   "key.foundation.player_gear": "Uzay ekipmanı envanterini aç",
-  "key.categories.foundation": "Foundation",
+  "key.category.foundation.main": "Foundation",
   "tab.foundation.inventory": "Envanter",
   "tab.foundation.player_gear": "Uzay ekipmanı"
 }

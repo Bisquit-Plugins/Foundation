@@ -5,9 +5,7 @@
     "id": "minecraft:quartz",
     "count": 1
   },
-  "ingredient": {
-    "item": "foundation:venus_quartz_ore"
-  },
+  "ingredient": "foundation:venus_quartz_ore",
   "experience": 0.2,
   "cookingtime": 200
 }

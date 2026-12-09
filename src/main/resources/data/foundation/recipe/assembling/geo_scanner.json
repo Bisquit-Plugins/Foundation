@@ -1,36 +1,20 @@
 {
   "type": "foundation:assembling",
   "ingredients": [
+    "foundation:compressed_titanium",
+    "foundation:frequency_module",
+    "foundation:compressed_titanium",
+    "foundation:wafer_modern",
+    "foundation:clear_vacuum_glass",
+    "foundation:sensor_lens",
+    "foundation:compressed_titanium",
     {
-      "item": "foundation:compressed_titanium"
-    },
-    {
-      "item": "foundation:frequency_module"
-    },
-    {
-      "item": "foundation:compressed_titanium"
-    },
-    {
-      "item": "foundation:wafer_modern"
-    },
-    {
-      "item": "foundation:clear_vacuum_glass"
-    },
-    {
-      "item": "foundation:sensor_lens"
-    },
-    {
-      "item": "foundation:compressed_titanium"
-    },
-    {
-      "type": "neoforge:components",
+      "neoforge:ingredient_type": "neoforge:components",
       "items": "foundation:advanced_battery",
       "components": {},
       "strict": true
     },
-    {
-      "item": "foundation:compressed_titanium"
-    }
+    "foundation:compressed_titanium"
   ],
   "shaped": true,
   "result": {

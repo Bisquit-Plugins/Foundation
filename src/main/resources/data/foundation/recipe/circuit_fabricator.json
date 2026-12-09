@@ -11,23 +11,11 @@
     "VZV"
   ],
   "key": {
-    "U": {
-      "item": "minecraft:stone_button"
-    },
-    "V": {
-      "item": "foundation:aluminum_wire"
-    },
-    "W": {
-      "tag": "c:ingots/aluminum"
-    },
-    "X": {
-      "item": "minecraft:lever"
-    },
-    "Y": {
-      "item": "minecraft:furnace"
-    },
-    "Z": {
-      "item": "minecraft:redstone_torch"
-    }
+    "U": "minecraft:stone_button",
+    "V": "foundation:aluminum_wire",
+    "W": "#c:ingots/aluminum",
+    "X": "minecraft:lever",
+    "Y": "minecraft:furnace",
+    "Z": "minecraft:redstone_torch"
   }
 }

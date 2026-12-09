@@ -1,21 +1,11 @@
 {
   "type": "foundation:circuit_fabricating",
   "ingredients": [
-    {
-      "item": "minecraft:diamond"
-    },
-    {
-      "item": "foundation:barnarda_c1_onyx"
-    },
-    {
-      "item": "foundation:barnarda_c1_onyx"
-    },
-    {
-      "item": "minecraft:redstone"
-    },
-    {
-      "item": "foundation:advanced_wafer"
-    }
+    "minecraft:diamond",
+    "foundation:barnarda_c1_onyx",
+    "foundation:barnarda_c1_onyx",
+    "minecraft:redstone",
+    "foundation:advanced_wafer"
   ],
   "result": {
     "id": "foundation:wafer_modern",

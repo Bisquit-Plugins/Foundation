@@ -7,7 +7,7 @@ python3 tools/terrain_parity/compare.py --write-manifest
 tools/check.sh
 ```
 
-The comparison builds the old sampler with the same JDK 21 as `tools/gradle.sh`,
+The comparison builds the old sampler with the same JDK 25 as `tools/gradle.sh`,
 runs data generation and the opt-in new sampler, then compares both outputs.
 It exits unsuccessfully on any differing height, stone height, fluid top, biome
 or asteroid center. Every surface body has 12,288 columns: three 256 by 256 areas
@@ -18,7 +18,7 @@ four blocks apart, without connecting separate areas.
 
 All outputs, copied source and compiled classes live in `build/terrain_parity/`.
 The references are read-only. `BISQUIT_REFERENCE` can override their parent folder;
-`JAVA_HOME_21` overrides the JDK just as it does for the project wrapper.
+`JAVA_HOME_25` overrides the JDK just as it does for the project wrapper.
 
 ## What executes
 
@@ -61,7 +61,7 @@ python3 tools/terrain_parity/compare.py --skip-old --skip-new
 The old executable also accepts an optional file of arbitrary `x,z` columns:
 
 ```sh
-"${JAVA_HOME_21:-/Users/yolki/Library/Java/JavaVirtualMachines/temurin-21.0.11/Contents/Home}/bin/java" \
+"${JAVA_HOME_25:-/Library/Java/JavaVirtualMachines/zulu-25.jdk/Contents/Home}/bin/java" \
   -cp build/terrain_parity/old-classes OldMain mars 20261111 \
   mars_plains,mars_high_plains,mars_mountains,mars_high_plains,mars_highlands columns.csv
 ```

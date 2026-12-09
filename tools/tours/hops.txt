@@ -1,7 +1,7 @@
 # Point 8a: many dimension changes, then Mercury and Phobos from above, looking for black terrain.
 guiscale 4
 server gamemode creative
-server gamerule doDaylightCycle false
+server gamerule advance_time false
 server time set 6000
 wait 40
 close
