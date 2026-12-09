@@ -1,5 +1,6 @@
 package host.bisquit.foundation.display.client
 
+import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.display.DisplayBlockEntity
 import host.bisquit.foundation.display.DisplayFeature
 import host.bisquit.foundation.display.DisplayMap
@@ -12,12 +13,15 @@ import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.network.PacketDistributor
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
 
 internal object DisplayClient {
     private class CachedMap(val width: Int, val height: Int, var texture: Identifier? = null, var image: DynamicTexture? = null,
         var requested: Long? = null)
     private val maps = mutableMapOf<DisplayBlockEntity, CachedMap>()
+    /** Released locations are reused so the memoized render types stay bounded by the number of maps shown at once. */
+    private val free = ArrayDeque<Identifier>()
+    private var created = 0
 
     fun register(bus: IEventBus) {
         bus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
@@ -29,7 +33,6 @@ internal object DisplayClient {
                 || maps[it]?.height != it.height }.forEach(::release)
             TelemetryPreview.removeUnloaded(world)
         }
-        TelemetryPreview.register()
     }
 
     fun map(screen: DisplayBlockEntity): Identifier? {
@@ -37,7 +40,7 @@ internal object DisplayClient {
         val now = screen.level?.gameTime ?: return null
         if (cached.texture == null && (cached.requested == null || now - (cached.requested ?: now) >= DisplayBlockEntity.MAP_INTERVAL)) {
             cached.requested = now
-            PacketDistributor.sendToServer(RequestDisplayMap(screen.blockPos))
+            ClientPacketDistributor.sendToServer(RequestDisplayMap(screen.blockPos))
         }
         return cached.texture
     }
@@ -52,24 +55,23 @@ internal object DisplayClient {
         val existing = cached?.image
         val full = payload.region == DisplayMap.FULL
         if (existing == null && !full) return
-        val texture = existing ?: DynamicTexture(DisplayMap.SIZE, DisplayMap.SIZE, false)
-        val image = texture.pixels ?: return
-        DisplayMap.decode(payload.rgb, payload.region) { x, y, color ->
-            image.setPixelRGBA(x, y, (color and -0x1000000) or ((color and 255) shl 16) or (color and 0xFF00) or (color shr 16 and 255))
-        }
+        val texture = existing ?: DynamicTexture("foundation_display", DisplayMap.SIZE, DisplayMap.SIZE, false)
+        val image = texture.pixels
+        DisplayMap.decode(payload.rgb, payload.region) { x, y, color -> image.setPixel(x, y, color) }
+        texture.upload()
         if (existing == null) {
-            texture.upload()
             release(screen)
-            maps[screen] = CachedMap(screen.width, screen.height, client.textureManager.register("foundation_display", texture), texture)
-        } else {
-            texture.bind()
-            val region = payload.region
-            image.upload(0, region.x, region.y, region.x, region.y, region.width, region.height, false, false)
+            val location = free.removeLastOrNull() ?: Foundation.id("dynamic/display_${created++}")
+            client.textureManager.register(location, texture)
+            maps[screen] = CachedMap(screen.width, screen.height, location, texture)
         }
     }
 
     fun release(screen: DisplayBlockEntity) {
-        maps.remove(screen)?.texture?.let { Minecraft.getInstance().textureManager.release(it) }
+        maps.remove(screen)?.texture?.let {
+            Minecraft.getInstance().textureManager.release(it)
+            free += it
+        }
         TelemetryPreview.release(screen)
     }
 }

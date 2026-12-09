@@ -2,7 +2,7 @@ package host.bisquit.foundation.tool.test
 
 import com.mojang.authlib.GameProfile
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.core.test.CoreGameTests
+import host.bisquit.foundation.core.test.GameTest
 import host.bisquit.foundation.energy.EnergyFeature
 import host.bisquit.foundation.energy.gj
 import host.bisquit.foundation.space.CelestialBodies
@@ -19,9 +19,8 @@ import host.bisquit.foundation.tool.soundVolume
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
-import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
+import net.minecraft.util.ProblemReporter
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.item.ItemStack
@@ -30,10 +29,14 @@ import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
+import net.minecraft.world.level.storage.TagValueInput
+import net.minecraft.world.level.storage.TagValueOutput
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.common.util.FakePlayerFactory
+import net.neoforged.neoforge.transfer.access.ItemAccess
+import net.neoforged.neoforge.transfer.transaction.Transaction
 import java.util.UUID
 import kotlin.math.abs
 
@@ -56,7 +59,7 @@ object ToolGameTests {
     private fun stack(id: String) = ItemStack(BuiltInRegistries.ITEM.getValue(Foundation.id(id)))
     private fun player(helper: GameTestHelper) = FakePlayerFactory.get(helper.level, GameProfile(UUID.randomUUID(), "tool-test")).apply {
         setGameMode(GameType.SURVIVAL)
-        moveTo(Vec3.atCenterOf(helper.absolutePos(BlockPos(8, 3, 8))))
+        snapTo(Vec3.atCenterOf(helper.absolutePos(BlockPos(8, 3, 8))))
     }
 
     @GameTest
@@ -97,13 +100,18 @@ object ToolGameTests {
     @JvmStatic
     fun atomicBatteryAlwaysReportsEnergyAndLimitsOutput(helper: GameTestHelper) {
         val battery = stack("atomic_battery")
-        val storage = requireNotNull(battery.getCapability(Capabilities.EnergyStorage.ITEM))
-        helper.assertTrue(storage.energyStored == Int.MAX_VALUE && storage.maxEnergyStored == Int.MAX_VALUE,
+        val storage = requireNotNull(battery.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(battery)))
+        helper.assertTrue(storage.amountAsInt == Int.MAX_VALUE && storage.capacityAsInt == Int.MAX_VALUE,
             "An unticked atomic battery must report an inexhaustible supply")
-        helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, true) == gj(7), "Simulated atomic output must be capped at 7 gJ")
-        repeat(5) { helper.assertTrue(storage.extractEnergy(Int.MAX_VALUE, false) == gj(7), "Every request must receive atomic power without recharging") }
-        helper.assertTrue(storage.energyStored == Int.MAX_VALUE && !battery.has(EnergyFeature.ENERGY), "Discharge must not create a finite stored charge")
-        helper.assertTrue(storage.receiveEnergy(100, false) == 0, "Atomic batteries must reject charging")
+        Transaction.openRoot().use { helper.assertTrue(storage.extract(Int.MAX_VALUE, it) == gj(7), "Simulated atomic output must be capped at 7 gJ") }
+        repeat(5) {
+            Transaction.openRoot().use { transaction ->
+                helper.assertTrue(storage.extract(Int.MAX_VALUE, transaction) == gj(7), "Every request must receive atomic power without recharging")
+                transaction.commit()
+            }
+        }
+        helper.assertTrue(storage.amountAsInt == Int.MAX_VALUE && !battery.has(EnergyFeature.ENERGY), "Discharge must not create a finite stored charge")
+        Transaction.openRoot().use { helper.assertTrue(storage.insert(100, it) == 0, "Atomic batteries must reject charging") }
         helper.succeed()
     }
 
@@ -115,7 +123,7 @@ object ToolGameTests {
         player.setItemSlot(EquipmentSlot.MAINHAND, wrench)
         val pos = helper.absolutePos(BlockPos(5, 2, 5))
         helper.level.setBlockAndUpdate(pos, Blocks.FURNACE.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH))
-        val context = UseOnContext(player, InteractionHand.MAIN_HAND, BlockHitResult(pos.center, Direction.UP, pos, false))
+        val context = UseOnContext(player, InteractionHand.MAIN_HAND, BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false))
         wrench.item.onItemUseFirst(wrench, context)
         helper.assertTrue(helper.level.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.EAST,
             "Wrench must rotate a furnace clockwise")
@@ -141,9 +149,9 @@ object ToolGameTests {
         saveChecklist(book, expected)
         player.inventory.setItem(0, book)
         player.inventory.setItem(1, stack("prelaunch_checklist"))
-        val saved = player.saveWithoutId(CompoundTag())
+        val saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, helper.level.registryAccess()).also(player::saveWithoutId)
         val restored = helper.makeMockPlayer(GameType.SURVIVAL)
-        restored.load(saved)
+        restored.load(TagValueInput.create(ProblemReporter.DISCARDING, helper.level.registryAccess(), saved.buildResult()))
         helper.assertTrue(checklistState(restored.inventory.getItem(0)) == expected, "The book's checks must survive saving and loading")
         helper.assertTrue(checklistState(restored.inventory.getItem(1)).checked.isEmpty(), "A second checklist must have independent checks")
         helper.succeed()
@@ -162,7 +170,7 @@ object ToolGameTests {
     @GameTest
     @JvmStatic
     fun atmosphereAndFrequencyModuleControlSoundVolume(helper: GameTestHelper) {
-        val moon = helper.level.registryAccess().celestialBodies.getOrThrow(CelestialBodies.MOON)
+        val moon = helper.level.registryAccess().celestialBodies.getValueOrThrow(CelestialBodies.MOON)
         val volume = requireNotNull(moon.environment).atmosphere.soundVolume
         helper.assertTrue(soundVolume(0.8f, volume, false) == 0.8f * volume, "Normal sounds must use the body's transmission multiplier")
         helper.assertTrue(soundVolume(0.8f, volume, true) == 0.8f, "The wearer's frequency module must restore normal sound")
@@ -179,16 +187,16 @@ object ToolGameTests {
         for (x in 3..12) for (z in 3..12) helper.setBlock(BlockPos(x, 1, z), turf)
         val start = helper.absolutePos(BlockPos(7, 2, 7))
         val direction = if (start.x and 15 < 8) 1 else -1
-        player.moveTo(start.x + 0.5, start.y.toDouble(), start.z + 0.5)
+        player.snapTo(start.x + 0.5, start.y.toDouble(), start.z + 0.5)
         Footprints.walk(player)
         repeat(10) {
-            player.moveTo(player.x + direction * 0.1, player.y, player.z)
+            player.snapTo(player.x + direction * 0.1, player.y, player.z)
             Footprints.walk(player)
         }
-        val chunk = ChunkPos(start)
+        val chunk = ChunkPos.containing(start)
         val before = Footprints.inChunk(helper.level, chunk).size
         repeat(10) {
-            player.moveTo(player.x + direction * 0.2, player.y, player.z)
+            player.snapTo(player.x + direction * 0.2, player.y, player.z)
             Footprints.walk(player)
         }
         helper.assertTrue(Footprints.inChunk(helper.level, chunk).size > before, "Walking on moon turf must record a footprint")

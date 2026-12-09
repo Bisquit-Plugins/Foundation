@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.BlockPlaceContext
@@ -20,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.BooleanProperty
+import net.minecraft.world.level.redstone.Orientation
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
 import host.bisquit.foundation.machine.MachineBlock
@@ -48,27 +48,22 @@ class DisplayBlock(properties: Properties) : Block(properties), EntityBlock, Par
 
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? DisplayBlockEntity)?.changeChannel()
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
-        hit: BlockHitResult): ItemInteractionResult {
-        if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        hit: BlockHitResult): InteractionResult {
+        if (!MachineBlock.isWrench(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND
         if (!level.isClientSide) {
             val facing = state.getValue(FACING)
+            (level.getBlockEntity(pos) as? DisplayBlockEntity)?.breakScreen()
             level.setBlock(pos, defaultBlockState().setValue(FACING, if (facing.axis.isHorizontal) facing.clockWise else Direction.NORTH), Block.UPDATE_ALL)
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, from: BlockPos, moving: Boolean) {
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?, moving: Boolean) {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? DisplayBlockEntity)?.refreshConnections()
-    }
-
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, next: BlockState, moving: Boolean) {
-        if (!level.isClientSide && (!state.`is`(next.block) || state.getValue(FACING) != next.getValue(FACING)))
-            (level.getBlockEntity(pos) as? DisplayBlockEntity)?.breakScreen()
-        super.onRemove(state, level, pos, next, moving)
     }
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = SHAPES.getValue(state.getValue(FACING))

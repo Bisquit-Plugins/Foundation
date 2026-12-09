@@ -13,6 +13,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.core.Holder
 import net.minecraft.network.chat.Component
 import java.util.WeakHashMap
+import kotlin.jvm.optionals.getOrNull
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
@@ -21,13 +22,13 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 internal fun interface ScreenContent {
-    fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, ticks: Float)
+    fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, state: DisplayRenderState)
 }
 
 internal val SCREEN_CONTENTS: List<ScreenContent> = listOf(LogoContent, WorldMapContent, PlanetContent, SolarSystemContent, TelemetryContent)
 
 private object LogoContent : ScreenContent {
-    override fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, ticks: Float) {
+    override fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, state: DisplayRenderState) {
         canvas.fill(0xFF171717.toInt())
         val aspect = 256f / 140f
         val width = min(canvas.width - ScreenCanvas.BORDER * 2, (canvas.height - ScreenCanvas.BORDER * 2) * aspect)
@@ -37,7 +38,7 @@ private object LogoContent : ScreenContent {
 }
 
 private object WorldMapContent : ScreenContent {
-    override fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, ticks: Float) {
+    override fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, state: DisplayRenderState) {
         val texture = DisplayClient.map(screen) ?: return
         val u = if (canvas.width < canvas.height) (1 - canvas.width / canvas.height) / 2 else 0f
         val v = if (canvas.height < canvas.width) (1 - canvas.height / canvas.width) / 2 else 0f
@@ -47,23 +48,23 @@ private object WorldMapContent : ScreenContent {
 }
 
 private object PlanetContent : ScreenContent {
-    override fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, ticks: Float) {
+    override fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, state: DisplayRenderState) {
         val world = screen.level ?: return
         val bodies = world.registryAccess().celestialBodies
-        val body = world.celestialBody ?: bodies.getHolder(CelestialBodies.OVERWORLD).orElse(null) ?: return
+        val body = world.celestialBody ?: bodies.get(CelestialBodies.OVERWORLD).getOrNull() ?: return
         bodyIcon(canvas, body, canvas.width / 2, canvas.height / 2, 11f / 70 * (max(canvas.width, canvas.height) - 0.2f))
-        bodies.childrenOf(body.key()).forEach { orbit(canvas, it, ticks, planet = false) }
+        bodies.childrenOf(body.key()).forEach { orbit(canvas, it, state.ticks, planet = false) }
     }
 }
 
 private object SolarSystemContent : ScreenContent {
-    override fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, ticks: Float) {
+    override fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, state: DisplayRenderState) {
         val world = screen.level ?: return
         val bodies = world.registryAccess().celestialBodies
-        var star = world.celestialBody ?: bodies.getHolder(CelestialBodies.OVERWORLD).orElse(null) ?: return
+        var star = world.celestialBody ?: bodies.get(CelestialBodies.OVERWORLD).getOrNull() ?: return
         while (star.value().kind != CelestialBody.Kind.STAR) star = bodies.parentOf(star.value()) ?: return
         bodyIcon(canvas, star, canvas.width / 2, canvas.height / 2, 6f / 70 * (max(canvas.width, canvas.height) - 0.2f))
-        bodies.childrenOf(star.key()).forEach { orbit(canvas, it, ticks, planet = true) }
+        bodies.childrenOf(star.key()).forEach { orbit(canvas, it, state.ticks, planet = true) }
     }
 }
 
@@ -103,14 +104,15 @@ private object TelemetryContent : ScreenContent {
     private class Lines(val data: TelemetryData, val clock: Long, val rows: List<Component>, val widest: Int)
     private val lines = WeakHashMap<DisplayBlockEntity, Lines>()
 
-    override fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, ticks: Float) {
-        val entity = TelemetryPreview.draw(canvas, screen, ticks % 1)
+    override fun draw(canvas: ScreenCanvas, screen: DisplayBlockEntity, state: DisplayRenderState) {
+        val portrait = state.portrait
+        portrait?.let { TelemetryPreview.submit(canvas, it) }
         val data = screen.telemetry
-        val clock = if (data.name.isEmpty() && !data.unitPresent) screen.level?.dayTime ?: 0 else 0
+        val clock = if (data.name.isEmpty() && !data.unitPresent) screen.level?.defaultClockTime ?: 0L else 0L
         val cached = lines[screen]?.takeIf { it.data === data && it.clock == clock } ?: run {
             val rows = TelemetryText.lines(data, clock).filterIndexed { index, text -> index < 4 || text.string.isNotEmpty() }
             Lines(data, clock, rows, rows.maxOf(Minecraft.getInstance().font::width)).also { lines[screen] = it }
         }
-        canvas.text(cached.rows, cached.widest, TelemetryText.COLOR, reserveEntity = entity)
+        canvas.text(cached.rows, cached.widest, TelemetryText.COLOR, reserveEntity = portrait != null)
     }
 }

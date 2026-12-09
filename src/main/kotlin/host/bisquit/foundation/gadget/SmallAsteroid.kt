@@ -3,15 +3,17 @@ package host.bisquit.foundation.gadget
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
 import net.minecraft.core.BlockPos
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.MoverType
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 import kotlin.math.abs
@@ -46,17 +48,20 @@ class SmallAsteroid(type: EntityType<out SmallAsteroid>, level: Level) : Entity(
         move(MoverType.SELF, deltaMovement)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        spinPitch = tag.getFloat("SpinPitch")
-        spinYaw = tag.getFloat("SpinYaw")
-        tickCount = tag.getInt("Age")
+    override fun readAdditionalSaveData(input: ValueInput) {
+        spinPitch = input.getFloatOr("SpinPitch", 0f)
+        spinYaw = input.getFloatOr("SpinYaw", 0f)
+        tickCount = input.getIntOr("Age", 0)
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        tag.putFloat("SpinPitch", spinPitch)
-        tag.putFloat("SpinYaw", spinYaw)
-        tag.putInt("Age", tickCount)
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        output.putFloat("SpinPitch", spinPitch)
+        output.putFloat("SpinYaw", spinYaw)
+        output.putInt("Age", tickCount)
     }
+
+    override fun hurtServer(level: ServerLevel, source: DamageSource, amount: Float) = false
+
     override fun broadcastToPlayer(player: ServerPlayer) =
         super.broadcastToPlayer(player) && player.position().subtract(position()).horizontalDistanceSqr() <= 150.0 * 150
 

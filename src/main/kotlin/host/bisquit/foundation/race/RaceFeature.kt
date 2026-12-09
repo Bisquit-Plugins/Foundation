@@ -22,9 +22,9 @@ object RaceFeature : Feature {
     }
 
     private fun commands(event: RegisterCommandsEvent) {
-        val command = event.dispatcher.register(Commands.literal("joinspacerace").requires { it.hasPermission(0) }.executes { context ->
+        val command = event.dispatcher.register(Commands.literal("joinspacerace").executes { context ->
             val player = context.source.playerOrException
-            if (SpaceRaces.data(player.serverLevel()).invitation(player.uuid) == null) {
+            if (SpaceRaces.data(player.level()).invitation(player.uuid) == null) {
                 context.source.sendFailure(Component.translatable("race.chat.no_invite"))
                 0
             } else {

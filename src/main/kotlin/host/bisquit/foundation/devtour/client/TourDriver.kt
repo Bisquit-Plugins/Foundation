@@ -16,12 +16,17 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.MouseHandler
 import net.minecraft.client.Screenshot
 import net.minecraft.client.gui.screens.ConnectScreen
+import net.minecraft.client.gui.screens.LevelLoadingScreen
 import net.minecraft.client.gui.screens.PauseScreen
-import net.minecraft.client.gui.screens.ReceivingLevelScreen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
+import net.minecraft.client.input.CharacterEvent
+import net.minecraft.client.input.KeyEvent
+import net.minecraft.client.input.MouseButtonEvent
+import net.minecraft.client.input.MouseButtonInfo
+import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.multiplayer.resolver.ServerAddress
 import net.minecraft.client.tutorial.TutorialSteps
 import net.minecraft.commands.CommandSource
@@ -30,14 +35,16 @@ import net.minecraft.network.chat.Component
 import net.minecraft.network.protocol.game.ServerboundPlayerAbilitiesPacket
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.server.permissions.LevelBasedPermissionSet
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.Identifier
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.player.Inventory
-import net.minecraft.world.inventory.ClickType
+import net.minecraft.world.inventory.ContainerInput
 import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.EntityHitResult
 import net.minecraft.world.phys.Vec3
 import net.neoforged.fml.ModList
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent
@@ -90,6 +97,7 @@ internal object TourDriver {
     private var timing: Long? = null
     private var timingTicks = 0
     private var pendingShot: Pair<String, List<Int>>? = null
+    private var capturing = false
     private val held = mutableMapOf<KeyMapping, Int>()
     private val log = Foundation.LOGGER
 
@@ -122,13 +130,13 @@ internal object TourDriver {
             arriving = null
         }
         timing?.let { target ->
-            if (minecraft.level?.dayTime != target && timingTicks++ < 400) return
+            if (minecraft.level?.defaultClockTime != target && timingTicks++ < 400) return
             if (timingTicks > 400) log.warn("tour: the client never reached day time {}", target)
             timing = null
         }
         if (settling > 0) {
             settling--
-            if (minecraft.screen !is ReceivingLevelScreen && minecraft.levelRenderer.hasRenderedAllSections()) settling = 0
+            if (minecraft.gui.screen() !is LevelLoadingScreen && minecraft.levelRenderer.hasRenderedAllSections()) settling = 0
             return
         }
         if (next == 0) {
@@ -140,7 +148,7 @@ internal object TourDriver {
         val line = lines[next++]
         log.info("tour: {}", line)
         runCatching { run(minecraft, line) }.onFailure { log.error("tour: '{}' failed", line, it) }
-        minecraft.toasts.clear()
+        minecraft.gui.toastManager().clear()
     }
 
     private fun run(minecraft: Minecraft, line: String) {
@@ -148,7 +156,7 @@ internal object TourDriver {
         val rest = line.substringAfter(' ', "")
         val args = rest.split(' ').filter(String::isNotEmpty)
         val player = checkNotNull(minecraft.player)
-        val screen = minecraft.screen
+        val screen = minecraft.gui.screen()
         when (command) {
             "wait" -> waiting = args[0].toInt() - 1
             "settle" -> settling = args.getOrNull(0)?.toInt() ?: 400
@@ -161,20 +169,20 @@ internal object TourDriver {
                 player.yRot, player.xRot, player.mainHandItem, screen?.javaClass?.simpleName, minecraft.hitResult?.location)
             "quit" -> minecraft.stop()
             "server" -> onServer(minecraft, rest) { server, serverPlayer ->
-                server.commands.performPrefixedCommand(serverPlayer.createCommandSourceStack().withPermission(4).withSource(failures), rest)
+                server.commands.performPrefixedCommand(serverPlayer.createCommandSourceStack().withPermission(LevelBasedPermissionSet.OWNER).withSource(failures), rest)
             }
             in TourServer.commands -> onServer(minecraft, line) { _, serverPlayer -> TourServer.run(serverPlayer, line) }
             "rejoin" -> {
                 val server = checkNotNull(minecraft.currentServer) { "not connected to a server" }
                 minecraft.execute {
-                    minecraft.level?.disconnect()
-                    minecraft.disconnect()
+                    minecraft.level?.disconnect(ClientLevel.DEFAULT_QUIT_MESSAGE)
+                    minecraft.disconnectWithProgressScreen()
                     ConnectScreen.startConnecting(TitleScreen(), minecraft, ServerAddress.parseString(server.ip), server, false, null)
                 }
             }
             "respawn" -> {
                 player.respawn()
-                minecraft.setScreen(null)
+                minecraft.gui.setScreen(null)
             }
             "button" -> {
                 val container = checkNotNull(screen as? AbstractContainerScreen<*>) { "no container screen open" }
@@ -184,7 +192,7 @@ internal object TourDriver {
                 val container = checkNotNull(screen as? AbstractContainerScreen<*>) { "no container screen open" }
                 val item = BuiltInRegistries.ITEM.getValue(Identifier.parse(args[0]))
                 val slot = checkNotNull(container.menu.slots.find { it.container is Inventory && it.item.`is`(item) }) { "no ${args[0]} in the inventory" }
-                checkNotNull(minecraft.gameMode).handleInventoryMouseClick(container.menu.containerId, slot.index, 0, ClickType.QUICK_MOVE, player)
+                checkNotNull(minecraft.gameMode).handleContainerInput(container.menu.containerId, slot.index, 0, ContainerInput.QUICK_MOVE, player)
             }
             "camera" -> minecraft.options.cameraType = when (args[0]) {
                 "back" -> CameraType.THIRD_PERSON_BACK
@@ -222,13 +230,13 @@ internal object TourDriver {
                 is ModConfigSpec.IntValue -> option.set(args[1].toInt())
                 else -> error("no boolean or integer client option ${args[0]}")
             }
-            "hud" -> minecraft.options.hideGui = args[0] == "off"
+            "hud" -> if (minecraft.gui.hud.isHidden != (args[0] == "off")) minecraft.gui.hud.toggle()
             "guiscale" -> {
                 minecraft.options.guiScale().set(args[0].toInt())
-                minecraft.resizeDisplay()
+                minecraft.resizeGui()
             }
             "render" -> minecraft.options.renderDistance().set(args[0].toInt())
-            "select" -> player.inventory.selected = args[0].toInt()
+            "select" -> player.inventory.selectedSlot = args[0].toInt()
             "use" -> if (args.isEmpty()) KeyMapping.click(minecraft.options.keyUse.key) else {
                 val pos = BlockPos(args[0].toInt(), args[1].toInt(), args[2].toInt())
                 val face = args.getOrNull(3)?.let { Direction.byName(it) } ?: Direction.UP
@@ -240,28 +248,29 @@ internal object TourDriver {
                 val target = checkNotNull(
                     minecraft.level?.getEntities(player, player.boundingBox.inflate(8.0)) { it.type == type }?.minByOrNull { it.distanceToSqr(player) },
                 ) { "no ${args[0]} nearby" }
-                checkNotNull(minecraft.gameMode).interact(player, target, InteractionHand.MAIN_HAND)
+                checkNotNull(minecraft.gameMode).interact(player, target, EntityHitResult(target), InteractionHand.MAIN_HAND)
             }
             "press" -> KeyMapping.click(mapping(minecraft, args[0]).key)
             "hold" -> held[mapping(minecraft, args[0])] = args[1].toInt()
             "open" -> when (args[0]) {
                 "gear" -> GearClient.open()
-                "map" -> minecraft.setScreen(CelestialMapScreen(null))
-                "inventory" -> minecraft.setScreen(InventoryScreen(player))
-                "creative" -> minecraft.setScreen(
+                "map" -> minecraft.gui.setScreen(CelestialMapScreen(null))
+                "inventory" -> minecraft.gui.setScreen(InventoryScreen(player))
+                "creative" -> minecraft.gui.setScreen(
                     CreativeModeInventoryScreen(player, player.connection.enabledFeatures(), minecraft.options.operatorItemsTab().get()),
                 )
-                "guide" -> minecraft.setScreen(GuideBookScreen())
-                "pause" -> minecraft.setScreen(PauseScreen(true))
-                "title" -> minecraft.setScreen(TitleScreen())
+                "guide" -> minecraft.gui.setScreen(GuideBookScreen())
+                "pause" -> minecraft.gui.setScreen(PauseScreen(true))
+                "title" -> minecraft.gui.setScreen(TitleScreen())
                 else -> error("unknown screen ${args[0]}")
             }
             "close" -> screen?.onClose()
             "click", "rclick" -> {
                 val (x, y) = position(command == "rclick", args)
-                val button = args.getOrNull(2)?.toInt() ?: 0
-                checkNotNull(screen).mouseClicked(x, y, button)
-                screen.mouseReleased(x, y, button)
+                val button = MOUSE_BUTTONS[args.getOrNull(2)?.toInt() ?: 0]
+                val event = MouseButtonEvent(x, y, MouseButtonInfo(button, 0))
+                checkNotNull(screen).mouseClicked(event, false)
+                screen.mouseReleased(event)
             }
             "mouse", "rmouse" -> {
                 val (x, y) = position(command == "rmouse", args)
@@ -272,9 +281,9 @@ internal object TourDriver {
             "scroll" -> checkNotNull(screen).mouseScrolled(args[0].toDouble(), args[1].toDouble(), 0.0, args[2].toDouble())
             "key" -> {
                 val key = InputConstants.getKey("key.keyboard.${args[0]}")
-                if (screen != null) screen.keyPressed(key.value, 0, 0) else KeyMapping.click(key)
+                if (screen != null) screen.keyPressed(KeyEvent(key.value, 0, 0)) else KeyMapping.click(key)
             }
-            "type" -> rest.forEach { checkNotNull(screen).charTyped(it, 0) }
+            "type" -> rest.codePoints().forEach { checkNotNull(screen).charTyped(CharacterEvent(it)) }
             "jei" -> {
                 check(ModList.get().isLoaded("jei")) { "JEI is not loaded" }
                 when (args[0]) {
@@ -288,9 +297,9 @@ internal object TourDriver {
             "shot" -> pendingShot = args[0] to if (args.getOrNull(1) == "gui") {
                 val container = checkNotNull(screen as? AbstractContainerScreen<*>) { "no container screen open" }
                 val margin = args.getOrNull(2)?.toInt() ?: 4
-                listOf(container.guiLeft - margin, container.guiTop - margin, container.xSize + 2 * margin, container.ySize + 2 * margin)
+                listOf(container.leftPos - margin, container.topPos - margin, container.imageWidth + 2 * margin, container.imageHeight + 2 * margin)
             } else args.drop(1).map(String::toInt)
-            "chat" -> minecraft.gui.chat.clearMessages(false)
+            "chat" -> minecraft.gui.hud.chat.clearMessages(false)
             "creative" -> if (args[0] == "each") {
                 insert(BuiltInRegistries.CREATIVE_MODE_TAB.entrySet().filter { it.key.identifier().namespace == Foundation.ID }.flatMap { (key, tab) ->
                     val pages = (tab.displayItems.size + 44) / 45
@@ -327,9 +336,9 @@ internal object TourDriver {
     }
 
     private fun position(relative: Boolean, args: List<String>): Pair<Double, Double> {
-        val container = Minecraft.getInstance().screen as? AbstractContainerScreen<*>
-        val left = if (relative) checkNotNull(container) { "no container screen open" }.guiLeft else 0
-        val top = if (relative) container?.guiTop ?: 0 else 0
+        val container = Minecraft.getInstance().gui.screen() as? AbstractContainerScreen<*>
+        val left = if (relative) checkNotNull(container) { "no container screen open" }.leftPos else 0
+        val top = if (relative) container?.topPos ?: 0 else 0
         return args[0].toDouble() + left to args[1].toDouble() + top
     }
 
@@ -347,29 +356,48 @@ internal object TourDriver {
 
     private fun mapping(minecraft: Minecraft, name: String) = checkNotNull(minecraft.options.keyMappings.find { it.name == name }) { "no key mapping $name" }
 
+    /** Script buttons 0, 1 and 2 are left, right and middle, as in GLFW. */
+    private val MOUSE_BUTTONS = listOf(InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOUSE_BUTTON_RIGHT, InputConstants.MOUSE_BUTTON_MIDDLE)
+
     private val mouseX = MouseHandler::class.java.getDeclaredField("xpos").apply { isAccessible = true }
     private val mouseY = MouseHandler::class.java.getDeclaredField("ypos").apply { isAccessible = true }
 
+    /** Starts the pending shot; the script resumes once it is written. */
     private fun frame(event: RenderFrameEvent.Post) {
-        val (name, crop) = pendingShot ?: return
-        pendingShot = null
-        runCatching { save(name, crop) }.onFailure { log.error("tour: could not save {}", name, it) }
+        val (name, crop) = pendingShot.takeUnless { capturing } ?: return
+        capturing = true
+        runCatching { save(name, crop) }.onFailure {
+            log.error("tour: could not save {}", name, it)
+            finishShot()
+        }
     }
 
+    private fun finishShot() {
+        pendingShot = null
+        capturing = false
+    }
+
+    /** Copies this frame and writes it once the GPU has read it back, a frame or more later. */
     private fun save(name: String, crop: List<Int>) {
         val minecraft = Minecraft.getInstance()
-        Screenshot.takeScreenshot(minecraft.mainRenderTarget).use { frame ->
-            val file = out.resolve("$name.png")
-            if (crop.size < 4) return frame.writeToFile(file)
-            val scale = minecraft.window.guiScale
-            val (x, y, width, height) = crop.map { (it * scale).toInt().coerceAtLeast(0) }
-            val w = width.coerceAtMost(frame.width - x)
-            val h = height.coerceAtMost(frame.height - y)
-            NativeImage(w, h, false).use { part ->
-                frame.copyRect(part, x, y, 0, 0, w, h, false, false)
-                part.writeToFile(file)
-            }
+        val scale = minecraft.window.guiScale
+        Screenshot.takeScreenshot(minecraft.gameRenderer.mainRenderTarget()) { image ->
+            runCatching {
+                image.use { frame ->
+                    val file = out.resolve("$name.png")
+                    if (crop.size < 4) frame.writeToFile(file) else {
+                        val (x, y, width, height) = crop.map { (it * scale).coerceAtLeast(0) }
+                        val w = width.coerceAtMost(frame.width - x)
+                        val h = height.coerceAtMost(frame.height - y)
+                        NativeImage(w, h, false).use { part ->
+                            frame.copyRect(part, x, y, 0, 0, w, h, false, false)
+                            part.writeToFile(file)
+                        }
+                    }
+                }
+                log.info("tour: saved {}", name)
+            }.onFailure { log.error("tour: could not save {}", name, it) }
+            finishShot()
         }
-        log.info("tour: saved {}", name)
     }
 }

@@ -2,7 +2,6 @@ package host.bisquit.foundation.progress.test
 
 import com.mojang.authlib.GameProfile
 import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.progress.ProgressTriggers
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
@@ -48,7 +47,7 @@ object ProgressGameTests {
                 helper.assertTrue(player.advancements.getOrStartProgress(holder).isDone, "Custom trigger did not grant $id")
             }
         } finally {
-            player.advancements.stopListening()
+            player.advancements.clearTriggers()
         }
         helper.succeed()
     }

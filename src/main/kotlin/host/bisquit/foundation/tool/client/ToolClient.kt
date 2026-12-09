@@ -1,5 +1,6 @@
 package host.bisquit.foundation.tool.client
 
+import com.mojang.blaze3d.platform.InputConstants
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.core.registry.ModSounds
 import host.bisquit.foundation.oxygen.Breathability
@@ -16,24 +17,27 @@ import host.bisquit.foundation.tool.dungeonDirection
 import host.bisquit.foundation.tool.soundVolume
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
-import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.network.chat.Component
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.TitleScreen
+import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.resources.sounds.SoundInstance
 import net.minecraft.client.resources.sounds.TickableSoundInstance
 import net.minecraft.core.BlockPos
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.sounds.Music
 import net.minecraft.sounds.SoundSource
+import net.minecraft.util.ARGB
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.EquipmentSlot
+import net.minecraft.world.item.crafting.RecipeMap
 import net.minecraft.world.phys.Vec3
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
+import net.neoforged.neoforge.client.event.RecipesReceivedEvent
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
-import net.neoforged.neoforge.client.event.RecipesUpdatedEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.client.event.SelectMusicEvent
@@ -45,8 +49,6 @@ import net.neoforged.neoforge.event.level.ChunkEvent
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
-import com.mojang.blaze3d.platform.InputConstants
-import org.lwjgl.glfw.GLFW
 
 internal object ToolClient {
     private val ores = mutableListOf<BlockPos>()
@@ -59,9 +61,12 @@ internal object ToolClient {
     private var dimension: Identifier? = null
     private val sensorKey = KeyMapping(
         "key.foundation.sensor_toggle", KeyConflictContext.IN_GAME,
-        InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.foundation",
+        InputConstants.Type.KEYBOARD, InputConstants.KEY_K, KeyMapping.Category(Foundation.id("foundation")),
     )
     private var advancedSensor = false
+    /** Recipes the server syncs for the guide book's recipe grids. */
+    internal var recipes: RecipeMap = RecipeMap.EMPTY
+        private set
     private val hud = Foundation.id("textures/gui/hud.png")
     private val indicator = Foundation.id("textures/gui/indicator.png")
 
@@ -70,21 +75,23 @@ internal object ToolClient {
             delta -> renderHud(graphics, delta.getGameTimeDeltaPartialTick(false)) } }
         modBus.addListener(::sensorLayers)
         modBus.addListener { event: RegisterKeyMappingsEvent -> event.register(sensorKey) }
-        modBus.addListener(::finderModel)
         modBus.addListener(::finderRenderer)
         NeoForge.EVENT_BUS.addListener(::selectMusic)
         NeoForge.EVENT_BUS.addListener(::playSound)
         NeoForge.EVENT_BUS.addListener(::onTick)
         NeoForge.EVENT_BUS.addListener(::renderFootprints)
         NeoForge.EVENT_BUS.addListener { _: ClientPlayerNetworkEvent.LoggingOut -> clear() }
-        NeoForge.EVENT_BUS.addListener { _: RecipesUpdatedEvent -> (Minecraft.getInstance().screen as? GuideBookScreen)?.invalidate() }
-        NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload -> if (event.level.isClientSide) prints.remove(event.chunk.pos.toLong()) }
+        NeoForge.EVENT_BUS.addListener { event: RecipesReceivedEvent ->
+            recipes = event.recipeMap
+            (Minecraft.getInstance().gui.screen() as? GuideBookScreen)?.invalidate()
+        }
+        NeoForge.EVENT_BUS.addListener { event: ChunkEvent.Unload -> if (event.level.isClientSide) prints.remove(event.chunk.pos.pack()) }
         NeoForge.EVENT_BUS.addListener { event: ScreenEvent.Opening ->
             if (ToolClientConfig.newMenu.get() && event.newScreen is TitleScreen && event.newScreen !is GalaxyMainMenu) event.newScreen = GalaxyMainMenu()
         }
         NeoForge.EVENT_BUS.addListener { event: PlayerInteractEvent.RightClickItem ->
             if (event.level.isClientSide && BuiltInRegistries.ITEM.getKey(event.itemStack.item) == Foundation.id("guide_book")) {
-                Minecraft.getInstance().setScreen(GuideBookScreen())
+                Minecraft.getInstance().gui.setScreen(GuideBookScreen())
                 event.cancellationResult = InteractionResult.SUCCESS
                 event.isCanceled = true
             }
@@ -98,10 +105,11 @@ internal object ToolClient {
         dimension = null
         compassAngle = 0.0
         compassVelocity = 0.0
+        recipes = RecipeMap.EMPTY
     }
 
     fun checklist(payload: ChecklistPayload) {
-        if (payload.open) Minecraft.getInstance().setScreen(ChecklistScreen(payload.state))
+        if (payload.open) Minecraft.getInstance().gui.setScreen(ChecklistScreen(payload.state))
     }
 
     fun dungeon(payload: DungeonTargetPayload) { target = payload }
@@ -169,33 +177,32 @@ internal object ToolClient {
     }
 
     /** The visor swells at the original per-frame rate, taken as 60 frames a second. */
-    private fun renderHud(graphics: GuiGraphics, partialTick: Float) {
+    private fun renderHud(graphics: GuiGraphicsExtractor, partialTick: Float) {
         val minecraft = Minecraft.getInstance()
         val player = minecraft.player ?: return
-        if (minecraft.options.hideGui) return
+        if (minecraft.gui.hud.isHidden) return
         val width = graphics.guiWidth()
         val height = graphics.guiHeight()
         if (player.getItemBySlot(EquipmentSlot.HEAD).item is SensorGlassesItem) {
             val swell = sin((player.tickCount + partialTick) * 3f / 80f) * 0.1f + 0.1f
-            graphics.blit(hud, (width / 2 - height - swell * 80).toInt(), (-swell * 40).toInt(), (height * 2 + swell * 160).toInt(),
-                (height + swell * 80).toInt(), 0f, 0f, 256, 256, 256, 256)
+            graphics.blit(RenderPipelines.GUI_TEXTURED, hud, (width / 2 - height - swell * 80).toInt(), (-swell * 40).toInt(), 0f, 0f,
+                (height * 2 + swell * 160).toInt(), (height + swell * 80).toInt(), 256, 256, 256, 256)
             if (ores.isNotEmpty()) {
                 val mode = Component.translatable(if (advancedSensor) "gui.foundation.sensor.advanced_on" else "gui.foundation.sensor.advanced_off")
-                graphics.drawString(minecraft.font, Component.translatable("gui.foundation.sensor.advanced").append(": ").append(mode),
-                    width / 2 - 50, 4, 0x03b88f, false)
+                graphics.text(minecraft.font, Component.translatable("gui.foundation.sensor.advanced").append(": ").append(mode),
+                    width / 2 - 50, 4, 0xff03b88f.toInt(), false)
             }
             for (pos in ores) {
-                val delta = pos.center.subtract(player.position())
+                val delta = Vec3.atCenterOf(pos).subtract(player.position())
                 val distance = delta.length() * 0.5
                 if (distance >= 4.0) continue
                 val bearing = dungeonDirection(player.position(), pos, player.yRot)
                 val radius = if (advancedSensor) distance * 16 else sqrt(delta.x * delta.x + delta.z * delta.z) * 8
                 val x = width / 2 + sin(bearing) * radius
                 val y = height / 2 - cos(bearing) * radius
-                graphics.setColor(0f, 1f, 198f / 255f, ((distance - 1) * 0.1).coerceIn(0.2, 1.0).toFloat())
-                graphics.blit(indicator, x.toInt() - 4, y.toInt() - 4, 8, 8, 0f, 0f, 8, 8, 8, 8)
+                val color = ARGB.colorFromFloat(((distance - 1) * 0.1).coerceIn(0.2, 1.0).toFloat(), 0f, 1f, 198f / 255f)
+                graphics.blit(RenderPipelines.GUI_TEXTURED, indicator, x.toInt() - 4, y.toInt() - 4, 0f, 0f, 8, 8, 8, 8, color)
             }
-            graphics.setColor(1f, 1f, 1f, 1f)
         }
     }
 }

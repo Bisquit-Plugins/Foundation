@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.network.PacketDistributor
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import java.util.UUID
 
 internal object RaceClient {
@@ -28,7 +28,7 @@ internal object RaceClient {
     fun remove(id: Int) { teams.remove(id) }
 
     fun receive(payload: RaceTeamPayload) {
-        val team = RaceTeam.load(payload.team) ?: return
+        val team = payload.team
         teams[team.id] = team
     }
 
@@ -48,11 +48,11 @@ internal object RaceClient {
                 val mc = Minecraft.getInstance()
                 val team = ownTeam
                 if (team != null) {
-                    mc.setScreen(NewSpaceRaceScreen(screen, team))
-                    PacketDistributor.sendToServer(RequestRacePayload(RaceStatusPayload.NONE))
+                    mc.gui.setScreen(NewSpaceRaceScreen(screen, team))
+                    ClientPacketDistributor.sendToServer(RequestRacePayload(RaceStatusPayload.NONE))
                 } else {
-                    mc.setScreen(null)
-                    PacketDistributor.sendToServer(RequestRacePayload(RaceStatusPayload.EDITOR))
+                    mc.gui.setScreen(null)
+                    ClientPacketDistributor.sendToServer(RequestRacePayload(RaceStatusPayload.EDITOR))
                 }
             })
         }
@@ -64,11 +64,11 @@ internal object RaceClient {
         }
         NeoForge.EVENT_BUS.addListener { _: ClientTickEvent.Post ->
             val mc = Minecraft.getInstance()
-            if (pending != RaceStatusPayload.NONE && mc.player != null && (mc.screen == null || mc.screen is PauseScreen)) {
+            if (pending != RaceStatusPayload.NONE && mc.player != null && (mc.gui.screen() == null || mc.gui.screen() is PauseScreen)) {
                 val open = pending
                 pending = RaceStatusPayload.NONE
-                if (open == RaceStatusPayload.EDITOR) ownTeam?.let { mc.setScreen(NewSpaceRaceScreen(mc.screen, it)) }
-                else invitedTeam?.let { mc.setScreen(JoinSpaceRaceScreen(mc.screen, it)) }
+                if (open == RaceStatusPayload.EDITOR) ownTeam?.let { mc.gui.setScreen(NewSpaceRaceScreen(mc.gui.screen(), it)) }
+                else invitedTeam?.let { mc.gui.setScreen(JoinSpaceRaceScreen(mc.gui.screen(), it)) }
             }
         }
     }

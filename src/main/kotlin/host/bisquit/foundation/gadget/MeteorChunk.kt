@@ -2,18 +2,20 @@ package host.bisquit.foundation.gadget
 
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.world.physics.gravityScale
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.EntityDimensions
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Pose
-import net.minecraft.world.entity.monster.EnderMan
+import net.minecraft.world.entity.monster.Enderman
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.EntityHitResult
 
 class MeteorChunk(type: EntityType<out MeteorChunk>, level: Level) : EmbeddedProjectile(type, level) {
@@ -59,17 +61,17 @@ class MeteorChunk(type: EntityType<out MeteorChunk>, level: Level) : EmbeddedPro
         bubbles()
         deltaMovement = deltaMovement.scale(if (isInWater) 0.8 else 0.99)
             .add(0.0, -0.08 * gravityScale(level()), 0.0)
-        checkInsideBlocks()
+        applyEffectsFromBlocks()
     }
 
     override fun onHitEntity(hit: EntityHitResult) {
-        if (level().isClientSide) return
+        val level = level() as? ServerLevel ?: return
         val target = hit.entity
-        if (hot && target !is EnderMan) target.igniteForSeconds(2f)
-        if (target.hurt(damageSources().thrown(this, owner ?: this),
+        if (hot && target !is Enderman) target.igniteForSeconds(2f)
+        if (target.hurtServer(level, damageSources().thrown(this, getOwner() ?: this),
             Mth.ceil(deltaMovement.length() * if (AdminConfig.hardMode.get()) 3.2 else 1.6).toFloat())) {
             if (target is LivingEntity) target.arrowCount++
-            if (target !is EnderMan) discard()
+            if (target !is Enderman) discard()
         } else {
             deltaMovement = deltaMovement.scale(-0.10000000149011612)
             yRot += 180f
@@ -78,18 +80,18 @@ class MeteorChunk(type: EntityType<out MeteorChunk>, level: Level) : EmbeddedPro
         }
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        tag.putBoolean("Hot", hot)
-        tag.putBoolean("Thrown", thrown)
-        tag.putInt("Age", age)
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        output.putBoolean("Hot", hot)
+        output.putBoolean("Thrown", thrown)
+        output.putInt("Age", age)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        hot = tag.getBoolean("Hot")
-        thrown = tag.getBoolean("Thrown")
-        age = tag.getInt("Age")
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        hot = input.getBooleanOr("Hot", false)
+        thrown = input.getBooleanOr("Thrown", false)
+        age = input.getIntOr("Age", 0)
     }
 
     companion object {

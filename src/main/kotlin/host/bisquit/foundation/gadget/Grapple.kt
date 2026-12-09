@@ -1,7 +1,6 @@
 package host.bisquit.foundation.gadget
 
 import host.bisquit.foundation.Foundation
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.sounds.SoundEvents
@@ -11,11 +10,13 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.BlockHitResult
 import net.neoforged.neoforge.common.NeoForgeMod
 
 class Grapple(type: EntityType<out Grapple>, level: Level) : EmbeddedProjectile(type, level) {
-    val shooter: Player? get() = owner as? Player ?: level().getEntity(entityData.get(SHOOTER)) as? Player
+    val shooter: Player? get() = getOwner() as? Player ?: level().getEntity(entityData.get(SHOOTER)) as? Player
     val attached: Boolean get() = entityData.get(ATTACHED)
     var string: ItemStack
         get() = entityData.get(STRING)
@@ -70,8 +71,8 @@ class Grapple(type: EntityType<out Grapple>, level: Level) : EmbeddedProjectile(
                 if (attribute.getModifier(permission.id()) == null) attribute.addTransientModifier(permission)
             }
             player.deltaMovement = position().subtract(player.position()).scale(1.0 / 16.0)
-            player.fallDistance = 0f
-            player.hurtMarked = true
+            player.fallDistance = 0.0
+            player.syncVelocity = true
         }
     }
 
@@ -113,7 +114,7 @@ class Grapple(type: EntityType<out Grapple>, level: Level) : EmbeddedProjectile(
         updateRotation()
         bubbles()
         if (isInWaterOrRain) clearFire()
-        checkInsideBlocks()
+        applyEffectsFromBlocks()
     }
 
     override fun onHitBlock(hit: BlockHitResult) {
@@ -122,14 +123,14 @@ class Grapple(type: EntityType<out Grapple>, level: Level) : EmbeddedProjectile(
         shake = 7
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        tag.put("String", string.saveOptional(registryAccess()))
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        output.store("String", ItemStack.OPTIONAL_CODEC, string)
     }
 
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        string = ItemStack.parseOptional(registryAccess(), tag.getCompound("String"))
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        string = input.read("String", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY)
     }
 
     companion object {

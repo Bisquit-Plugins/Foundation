@@ -3,7 +3,6 @@ package host.bisquit.foundation.race.test
 import com.mojang.authlib.GameProfile
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.test.AdminGameTests
-import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.gadget.FlagDesign
 import host.bisquit.foundation.gadget.FlagDesigns
 import host.bisquit.foundation.machine.test.MachineGameTests
@@ -16,7 +15,7 @@ import host.bisquit.foundation.race.SpaceRaces
 import host.bisquit.foundation.space.CelestialBodies
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.NbtOps
 import net.minecraft.server.level.ClientInformation
 import net.minecraft.server.level.ServerPlayer
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
@@ -49,7 +48,7 @@ object RaceGameTests {
         val page = Foundation.id("moon_buggy")
         data.shareSchematic(owner, page)
         data.markWelcomeSeen(member)
-        val restored = RaceData.load(data.save(CompoundTag(), helper.level.registryAccess()), helper.level.registryAccess())
+        val restored = roundTrip(helper, data)
         helper.assertTrue(restored.hasSeenWelcome(member) && !restored.hasSeenWelcome(owner), "The welcome popup is remembered per player")
         helper.assertTrue(restored.takeSchematics(member) == setOf(page), "An offline teammate receives the saved schematic")
         helper.assertTrue(restored.takeSchematics(member).isEmpty() && restored.takeSchematics(owner).isEmpty(),
@@ -162,14 +161,13 @@ object RaceGameTests {
         data.invite(owner, team.id, invited)
         data.tick(setOf(member))
         data.arrive(member, CelestialBodies.MOON.identifier())
-        val saved = data.save(CompoundTag(), helper.level.registryAccess())
-        val restored = RaceData.load(saved, helper.level.registryAccess())
-        helper.assertTrue(restored.all == data.all, "All appearance, ownership, members, elapsed time and arrivals must survive NBT")
-        helper.assertTrue(restored.invitation(invited) == team.id, "Outstanding invites survive NBT")
+        val restored = roundTrip(helper, data)
+        helper.assertTrue(restored.all == data.all, "All appearance, ownership, members, elapsed time and arrivals must survive saving")
+        helper.assertTrue(restored.invitation(invited) == team.id, "Outstanding invites survive saving")
         helper.assertTrue(restored.teamOf(member)?.id == team.id && restored.teamOf(invited) == null, "Loaded teams are found by member")
         val fresh = restored.personal(UUID.randomUUID(), "Next")
         helper.assertTrue(fresh.id > team.id, "Team ids are not reused after loading")
-        val public = requireNotNull(RaceTeam.load(team.save(false)))
+        val public = RaceTeam.CODEC.parse(NbtOps.INSTANCE, RaceTeam.CODEC.encodeStart(NbtOps.INSTANCE, team.publicView()).orThrow).orThrow
         helper.assertTrue(public.flag == flag && public.members.isEmpty() && public.reached.isEmpty(),
             "Public sync includes the flag without private membership or progression")
         helper.assertTrue(public.ownerName == "Owner" && public.memberCount == 1, "Join previews retain owner and member count")
@@ -200,7 +198,7 @@ object RaceGameTests {
         val data = SpaceRaces.data(helper.level)
         val team = data.personal(player.uuid, player.gameProfile.name)
         data.tick(setOf(player.uuid))
-        val moon = requireNotNull(player.registryAccess().registryOrThrow(CelestialBodies.REGISTRY).get(CelestialBodies.MOON)).destination
+        val moon = requireNotNull(player.registryAccess().lookupOrThrow(CelestialBodies.REGISTRY).getValue(CelestialBodies.MOON)).destination
         val dimension = requireNotNull(moon).dimension
         SpaceRaces.changedDimension(PlayerEvent.PlayerChangedDimensionEvent(player, helper.level.dimension(), dimension))
         val first = data.team(team.id)?.reached?.get(CelestialBodies.MOON.identifier())
@@ -228,6 +226,11 @@ object RaceGameTests {
         helper.assertTrue(data.team(team.id)?.ticks == 1L, "Two online members advance the team only once per tick")
         helper.assertTrue(data.team(offline.id)?.ticks == 0L, "Teams without an online member keep their time")
         helper.succeed()
+    }
+
+    private fun roundTrip(helper: GameTestHelper, data: RaceData): RaceData {
+        val ops = helper.level.registryAccess().createSerializationContext(NbtOps.INSTANCE)
+        return RaceData.CODEC.parse(ops, RaceData.CODEC.encodeStart(ops, data).orThrow).orThrow
     }
 
     private fun player(helper: GameTestHelper, name: String) = ServerPlayer(helper.level.server, helper.level,

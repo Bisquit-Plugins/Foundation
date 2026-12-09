@@ -1,51 +1,37 @@
 package host.bisquit.foundation.tool
 
-import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.machine.MachineBlock
 import host.bisquit.foundation.utility.TelemetryBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.Holder
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.item.ArmorItem
-import net.minecraft.world.item.ArmorMaterial
-import net.minecraft.world.item.AxeItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.PickaxeItem
-import net.minecraft.world.item.SwordItem
-import net.minecraft.world.item.Tier
+import net.minecraft.world.item.ToolMaterial
 import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.BambooStalkBlock
-import net.minecraft.world.level.block.BushBlock
 import net.minecraft.world.level.block.GrowingPlantBlock
 import net.minecraft.world.level.block.SugarCaneBlock
+import net.minecraft.world.level.block.VegetationBlock
 import net.minecraft.world.level.block.VineBlock
 import net.minecraft.world.level.block.piston.MovingPistonBlock
 import net.minecraft.world.level.block.piston.PistonHeadBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.ChestType
-import net.minecraft.world.level.block.state.properties.DirectionProperty
+import net.minecraft.world.level.block.state.properties.Property
 import java.util.UUID
 
-class SensorGlassesItem(material: Holder<ArmorMaterial>, properties: Properties) : ArmorItem(material, Type.HELMET, properties) {
-    override fun isEnchantable(stack: ItemStack) = false
-    override fun getArmorTexture(stack: ItemStack, entity: Entity, slot: EquipmentSlot, layer: ArmorMaterial.Layer, innerModel: Boolean) = TEXTURE
+/** Shows ores, footprints, oxygen leaks and hidden mobs while worn; the armor itself comes from its properties. */
+class SensorGlassesItem(properties: Properties) : Item(properties)
 
-    private companion object {
-        val TEXTURE = Foundation.id("textures/model/armor/sensor_1.png")
-    }
-}
-
-class VolcanicPickaxeItem(tier: Tier, properties: Properties) : PickaxeItem(tier, properties) {
+class VolcanicPickaxeItem(properties: Properties) : Item(properties) {
     private val harvesting = mutableSetOf<UUID>()
 
     override fun mineBlock(stack: ItemStack, level: Level, state: BlockState, pos: BlockPos, entity: LivingEntity): Boolean {
@@ -84,9 +70,9 @@ class VolcanicPickaxeItem(tier: Tier, properties: Properties) : PickaxeItem(tier
     }
 }
 
-class DeshPickaxeItem(tier: Tier, properties: Properties, val sticky: Boolean = false) : PickaxeItem(tier, properties)
+class DeshPickaxeItem(properties: Properties, val sticky: Boolean = false) : Item(properties)
 
-class TitaniumSwordItem(tier: Tier, properties: Properties) : SwordItem(tier, properties) {
+class TitaniumSwordItem(properties: Properties) : Item(properties) {
     override fun mineBlock(stack: ItemStack, level: Level, state: BlockState, pos: BlockPos, entity: LivingEntity): Boolean {
         val hardness = state.getDestroySpeed(level, pos)
         if (!level.isClientSide && hardness > 0f) stack.hurtAndBreak(if (hardness > 0.2001f) 2 else 1, entity, EquipmentSlot.MAINHAND)
@@ -94,9 +80,10 @@ class TitaniumSwordItem(tier: Tier, properties: Properties) : SwordItem(tier, pr
     }
 }
 
-class TitaniumAxeItem(private val material: Tier, properties: Properties) : AxeItem(material, properties) {
+/** An axe that also cuts plants at full [material] speed. */
+class TitaniumAxeItem(private val material: ToolMaterial, properties: Properties) : Item(properties) {
     override fun getDestroySpeed(stack: ItemStack, state: BlockState): Float = when (state.block) {
-        is BushBlock,
+        is VegetationBlock,
         is VineBlock,
         is GrowingPlantBlock,
         is SugarCaneBlock,
@@ -115,7 +102,7 @@ class StandardWrenchItem(properties: Properties) : Item(properties) {
         if (state.block is MachineBlock || state.block is TelemetryBlock) return InteractionResult.PASS
         val rotated = rotate(state)?.takeIf { it.canSurvive(context.level, context.clickedPos) } ?: return InteractionResult.PASS
         context.level.setBlockAndUpdate(context.clickedPos, rotated)
-        stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.hand))
+        stack.hurtAndBreak(1, player, context.hand)
         return InteractionResult.SUCCESS
     }
 
@@ -125,12 +112,17 @@ class StandardWrenchItem(properties: Properties) : Item(properties) {
             if (state.block is PistonHeadBlock || state.block is MovingPistonBlock || state.getOptionalValue(BlockStateProperties.EXTENDED).orElse(false) ||
                 state.hasProperty(BlockStateProperties.BED_PART) || state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) ||
                 state.getOptionalValue(BlockStateProperties.CHEST_TYPE).orElse(ChestType.SINGLE) != ChestType.SINGLE) return null
-            val facing = state.properties.filterIsInstance<DirectionProperty>().firstOrNull { it.name == "facing" } ?: return null
-            val values = facing.possibleValues.toList()
-            val current = state.getValue(facing)
-            val next = if (values.size == 4 && Direction.UP !in values && Direction.DOWN !in values) current.clockWise
-                else values[(values.indexOf(current) + 1) % values.size]
-            return state.setValue(facing, next)
+            val facing = state.properties.firstOrNull { it.name == "facing" && it.valueClass == Direction::class.java } ?: return null
+            return withNextFacing(state, facing)
+        }
+
+        private fun <T : Comparable<T>> withNextFacing(state: BlockState, facing: Property<T>): BlockState {
+            val values = facing.possibleValues
+            val directions = values.filterIsInstance<Direction>()
+            val current = directions[values.indexOf(state.getValue(facing))]
+            val next = if (directions.size == 4 && Direction.UP !in directions && Direction.DOWN !in directions) current.clockWise
+                else directions[(directions.indexOf(current) + 1) % directions.size]
+            return state.setValue(facing, values[directions.indexOf(next)])
         }
     }
 }

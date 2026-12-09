@@ -10,9 +10,11 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.levelgen.structure.Structure
 import net.minecraft.world.level.levelgen.structure.StructureCheckResult
@@ -21,6 +23,7 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.network.PacketDistributor
 import java.util.Optional
 import java.util.WeakHashMap
+import java.util.function.Consumer
 import kotlin.jvm.optionals.getOrNull
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -40,20 +43,21 @@ class DungeonFinderItem(properties: Properties) : Item(properties) {
     private val locations = WeakHashMap<ServerPlayer, PlayerLocations>()
     private val dungeons = WeakHashMap<ServerLevel, Optional<Dungeon>>()
 
-    override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, flag: TooltipFlag) {
-        tooltip += Component.translatable("gui.foundation.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC)
+    override fun appendHoverText(stack: ItemStack, context: TooltipContext, display: TooltipDisplay, tooltip: Consumer<Component>,
+        flag: TooltipFlag) {
+        tooltip.accept(Component.translatable("gui.foundation.creative_only").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC))
     }
 
-    override fun inventoryTick(stack: ItemStack, level: Level, entity: Entity, slot: Int, selected: Boolean) {
+    override fun inventoryTick(stack: ItemStack, level: ServerLevel, entity: Entity, slot: EquipmentSlot?) {
         val player = entity as? ServerPlayer ?: return
-        if (player.tickCount % (if (selected) 10 else 30) != 0) return
-        val serverLevel = player.serverLevel()
+        if (player.tickCount % (if (slot == EquipmentSlot.MAINHAND) 10 else 30) != 0) return
+        val serverLevel = player.level()
         val cache = locations.getOrPut(player, ::PlayerLocations)
         val previous = cache.dimensions[level.dimension()]
         val origin = player.blockPosition()
         val dungeon = dungeons.getOrPut(serverLevel) { Optional.ofNullable(dungeon(serverLevel)) }.getOrNull()
         val region = finderRegion(origin, dungeon?.placement?.spacing() ?: 1)
-        val now = player.server.overworld().gameTime
+        val now = serverLevel.server.overworld().gameTime
         val located = if (previous != null && previous.region == region ||
             cache.lastSearch != Long.MIN_VALUE && now - cache.lastSearch < 20) previous else {
             cache.lastSearch = now
@@ -68,8 +72,8 @@ class DungeonFinderItem(properties: Properties) : Item(properties) {
 
     private fun dungeon(level: ServerLevel): Dungeon? {
         val body = level.celestialBody?.key()?.identifier()?.path ?: return null
-        val structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
-            .getHolder(ResourceKey.create(Registries.STRUCTURE, Foundation.id("${body}_dungeon"))).getOrNull() ?: return null
+        val structure = level.registryAccess().lookupOrThrow(Registries.STRUCTURE)
+            .get(ResourceKey.create(Registries.STRUCTURE, Foundation.id("${body}_dungeon"))).getOrNull() ?: return null
         val placement = level.chunkSource.generatorState.getPlacementsForStructure(structure).singleOrNull() as? RandomSpreadStructurePlacement
             ?: return null
         return Dungeon(structure.value(), placement)

@@ -3,7 +3,6 @@ package host.bisquit.foundation.map.test
 import com.mojang.authlib.GameProfile
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.test.AdminGameTests
-import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.fluid.SpaceFluids
 import host.bisquit.foundation.machine.test.MachineGameTests
 import host.bisquit.foundation.map.CelestialMap
@@ -24,7 +23,6 @@ import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
 import net.minecraft.network.Connection
-import net.minecraft.network.PacketSendListener
 import net.minecraft.network.protocol.Packet
 import net.minecraft.network.protocol.PacketFlow
 import net.minecraft.resources.ResourceKey
@@ -36,10 +34,11 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.common.crafting.SizedIngredient
-import net.neoforged.neoforge.fluids.FluidStack
-import net.neoforged.neoforge.fluids.capability.IFluidHandler
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil
+import net.neoforged.neoforge.transfer.fluid.FluidResource
 import java.util.UUID
 import java.util.function.Consumer
+import io.netty.channel.ChannelFutureListener
 import io.netty.channel.embedded.EmbeddedChannel
 
 object MapGameTests {
@@ -105,8 +104,8 @@ object MapGameTests {
     fun flightOffersUseDistanceRatherThanProviderTier(helper: GameTestHelper) = withPlayer(helper) { player, _ ->
         val item = BuiltInRegistries.ITEM.getValue(Foundation.id("tier_2_rocket"))
         val rocket = checkNotNull(RocketItem.create(helper.level, ItemStack(item)))
-        rocket.moveTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
-        rocket.fuelTank.fill(FluidStack(SpaceFluids.FUEL.source.get(), 1000), IFluidHandler.FluidAction.EXECUTE)
+        rocket.snapTo(helper.absoluteVec(Vec3(8.5, 2.0, 8.5)))
+        ResourceHandlerUtil.insertStacking(rocket.fuelTank, FluidResource.of(SpaceFluids.FUEL.source.get()), 1000, null)
         helper.assertTrue(player.startRiding(rocket), "The traveller must ride the test rocket")
         try {
             val offer = CelestialMap.offer(player, 2, false)
@@ -132,7 +131,7 @@ object MapGameTests {
             helper.assertTrue(SUN !in tier2 && SATURN !in CelestialMap.destinationsForTier(registry, Int.MAX_VALUE), "Unreachable bodies are never offered")
             helper.assertTrue(OVERWORLD_STATION !in CelestialMap.destinationsForTier(registry, Int.MAX_VALUE), "Station bodies depend on the player's stations")
         }
-        helper.assertTrue(tier1.all { registry.get(it)?.tier == 1 }, "Tier 1 offered a body above tier 1")
+        helper.assertTrue(tier1.all { registry.getValue(it)?.tier == 1 }, "Tier 1 offered a body above tier 1")
         helper.succeed()
     }
 
@@ -194,7 +193,7 @@ object MapGameTests {
         val player = ServerPlayer(helper.level.server, helper.level, GameProfile(UUID.randomUUID(), "map-test"), ClientInformation.createDefault())
         val connection = Connection(PacketFlow.SERVERBOUND).also { EmbeddedChannel(it) }
         object : ServerGamePacketListenerImpl(helper.level.server, connection, player, CommonListenerCookie.createInitial(player.gameProfile, false)) {
-            override fun send(packet: Packet<*>, listener: PacketSendListener?) {}
+            override fun send(packet: Packet<*>, listener: ChannelFutureListener?) {}
         }
         val chosen = mutableListOf<DestinationChosenEvent>()
         val listener = Consumer<DestinationChosenEvent> { if (it.player === player) chosen += it }

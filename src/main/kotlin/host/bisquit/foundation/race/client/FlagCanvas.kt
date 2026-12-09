@@ -3,7 +3,8 @@ package host.bisquit.foundation.race.client
 import host.bisquit.foundation.gadget.FlagDesign
 import host.bisquit.foundation.race.RaceColor
 import host.bisquit.foundation.race.RaceTeam
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.network.chat.Component
@@ -56,16 +57,17 @@ internal class FlagCanvas(
         (((mouseX - x) * RaceTeam.FLAG_WIDTH / width).toInt().coerceIn(0 until RaceTeam.FLAG_WIDTH)) to
             (((mouseY - y) * RaceTeam.FLAG_HEIGHT / height).toInt().coerceIn(0 until RaceTeam.FLAG_HEIGHT))
 
-    @Suppress("OVERRIDE_DEPRECATION")
-    override fun onClick(mouseX: Double, mouseY: Double) {
-        val (px, py) = point(mouseX, mouseY)
+    override fun onClick(event: MouseButtonEvent, doubleClick: Boolean) {
+        val (px, py) = point(event.x, event.y)
         if (editor.tool == FlagTool.SELECT) {
             selectionStart = px to py
             editor.selection = (px..px) to (py..py)
         } else apply(px, py)
     }
 
-    override fun onDrag(mouseX: Double, mouseY: Double, dragX: Double, dragY: Double) {
+    override fun onDrag(event: MouseButtonEvent, dragX: Double, dragY: Double) {
+        val mouseX = event.x
+        val mouseY = event.y
         if (editor.tool == FlagTool.SELECT) {
             val (px, py) = point(mouseX, mouseY)
             selectionStart?.let { (startX, startY) -> editor.selection = (min(startX, px)..max(startX, px)) to (min(startY, py)..max(startY, py)) }
@@ -87,7 +89,7 @@ internal class FlagCanvas(
     }
 
     override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
-    override fun renderWidget(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         drawFlag(graphics, editor.design, x, y, width, height)
         if (editor.grid) {
             for (px in 0..RaceTeam.FLAG_WIDTH) {
@@ -102,13 +104,13 @@ internal class FlagCanvas(
         editor.selection?.let { (xs, ys) ->
             val left = x + xs.first * width / RaceTeam.FLAG_WIDTH
             val top = y + ys.first * height / RaceTeam.FLAG_HEIGHT
-            graphics.renderOutline(left, top, x + (xs.last + 1) * width / RaceTeam.FLAG_WIDTH - left,
+            graphics.outline(left, top, x + (xs.last + 1) * width / RaceTeam.FLAG_WIDTH - left,
                 y + (ys.last + 1) * height / RaceTeam.FLAG_HEIGHT - top, 0xff555555.toInt())
         }
     }
 }
 
-internal fun drawFlag(graphics: GuiGraphics, design: FlagDesign, x: Int, y: Int, width: Int, height: Int) {
+internal fun drawFlag(graphics: GuiGraphicsExtractor, design: FlagDesign, x: Int, y: Int, width: Int, height: Int) {
     for (py in 0 until design.height) {
         var px = 0
         while (px < design.width) {

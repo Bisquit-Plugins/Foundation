@@ -1,7 +1,6 @@
 package host.bisquit.foundation.map.client
 
 import com.mojang.blaze3d.platform.InputConstants
-import com.mojang.math.Axis
 import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.admin.AdminConfig
 import host.bisquit.foundation.map.ChooseDestinationPayload
@@ -21,23 +20,27 @@ import host.bisquit.foundation.space.Orbit
 import host.bisquit.foundation.space.Star
 import host.bisquit.foundation.space.celestialBodies
 import host.bisquit.foundation.space.celestialBody
-import net.minecraft.Util
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
-import net.minecraft.client.gui.components.PlayerFaceRenderer
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.components.PlayerFaceExtractor
 import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.input.CharacterEvent
+import net.minecraft.client.input.KeyEvent
+import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
-import net.minecraft.util.FastColor
+import net.minecraft.util.ARGB
+import net.minecraft.util.Mth
 import net.minecraft.util.StringUtil
+import net.minecraft.util.Util
 import net.minecraft.world.item.ItemStack
 import net.neoforged.neoforge.common.crafting.SizedIngredient
-import net.neoforged.neoforge.network.PacketDistributor
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
+import org.joml.Matrix3x2f
 import org.joml.Matrix4f
 import org.joml.Vector2f
 import org.joml.Vector3f
-import org.lwjgl.glfw.GLFW
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -111,6 +114,8 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     private var border = 0
     private var edge = 0
     private var view = Matrix4f()
+    /** [view] as seen on the screen, for drawing in the map plane with the GUI's two-dimensional pose. */
+    private var flatView = Matrix3x2f()
     private val positions = HashMap<ResourceKey<CelestialBody>, Vector2f>()
     private val hits = mutableListOf<Hit>()
     private val ringPoints = List(RING_POINTS) { Vector2f() }
@@ -139,12 +144,12 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
 
     override fun removed() {
         super.removed()
-        if (!browsing && mc.connection != null) PacketDistributor.sendToServer(MapScreenClosed)
+        if (!browsing && mc.connection != null) ClientPacketDistributor.sendToServer(MapScreenClosed)
     }
 
-    override fun renderBackground(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {}
+    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {}
 
-    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         canvas = MapCanvas(graphics)
         advanceTime()
         drawBackdrop()
@@ -155,6 +160,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         view = Matrix4f().translate(width / 2f, (height / 2).toFloat(), 0f)
             .rotateX(Math.toRadians(55.0).toFloat()).rotateZ(Math.toRadians(-45.0).toFloat())
             .scale(1.1f + zoom).translate(-position.x, -position.y, 0f)
+        flatView = Matrix3x2f(view.m00(), view.m01(), view.m10(), view.m11(), view.m30(), view.m31())
         if (selected?.role == MapRole.STAR) drawDistanceRings()
         drawOrbits()
         drawVortices()
@@ -167,7 +173,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     override fun tick() {
         if (renaming == null && (selected == null || !zoomed)) {
             val options = mc.options
-            fun down(key: KeyMapping) = InputConstants.isKeyDown(mc.window.window, key.key.value)
+            fun down(key: KeyMapping) = InputConstants.isKeyDown(key.key.value)
             if (down(options.keyLeft)) pan(-2f, -2f, -1f, 0f)
             if (down(options.keyRight)) pan(2f, 2f, 1f, 0f)
             if (down(options.keyUp)) pan(2f, -2f, 0f, -1f)
@@ -192,7 +198,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         transit?.let { route ->
             transitProgress += route.speed * frameTime
             if (transitProgress >= route.duration) {
-                pendingDestination?.let { PacketDistributor.sendToServer(it) }
+                pendingDestination?.let { ClientPacketDistributor.sendToServer(it) }
                 transit = null
                 pendingDestination = null
                 onClose()
@@ -345,10 +351,10 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         val pose = canvas.graphics.pose()
         for (count in 1..8) {
             ring(center, 1000f * count)?.let { canvas.loop(it, rgba(0.2f, 0.2f, 0.2f, 0.5f), lineWidth()) }
-            pose.pushPose()
-            pose.mulPose(view)
-            canvas.graphics.drawString(font, "${count * 5} l.y.", (center.x + 1000f * count).toInt(), center.y.toInt(), WHITE, false)
-            pose.popPose()
+            pose.pushMatrix()
+            pose.mul(flatView)
+            canvas.graphics.text(font, "${count * 5} l.y.", (center.x + 1000f * count).toInt(), center.y.toInt(), WHITE, false)
+            pose.popMatrix()
         }
     }
 
@@ -385,9 +391,9 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     private fun drawZone(center: Vector2f, inner: Float, outer: Float, rgb: Int) {
         val outerRing = ring(center, outer) ?: return
         val innerRing = ring(center, inner, into = innerRingPoints, cull = false) ?: return
-        val r = FastColor.ARGB32.red(rgb) / 255f
-        val g = FastColor.ARGB32.green(rgb) / 255f
-        val b = FastColor.ARGB32.blue(rgb) / 255f
+        val r = ARGB.red(rgb) / 255f
+        val g = ARGB.green(rgb) / 255f
+        val b = ARGB.blue(rgb) / 255f
         canvas.loop(outerRing, rgba(r, g, b, 0.5f), lineWidth())
         canvas.loop(innerRing, rgba(r, g, b, 0.5f), lineWidth())
         canvas.band(innerRing, outerRing, rgba(r, g, b, 0.1f))
@@ -399,12 +405,12 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             if (body.role != MapRole.STAR || body.body.star?.type != Star.Type.BLACK_HOLE) continue
             val p = pos(body)
             val size = iconWidth(body) * 4f
-            pose.pushPose()
-            pose.mulPose(view)
-            pose.translate(p.x, p.y, 0f)
-            pose.mulPose(Axis.ZP.rotationDegrees(total % 360f * 2f))
+            pose.pushMatrix()
+            pose.mul(flatView)
+            pose.translate(p.x, p.y)
+            pose.rotate((total % 360f * 2f) * Mth.DEG_TO_RAD)
             canvas.image(VORTEX, -size / 2, -size / 2, size, size)
-            pose.popPose()
+            pose.popMatrix()
         }
     }
 
@@ -418,10 +424,10 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             val width = iconWidth(body)
             val extent = scale * max(GLOW_EXTENT * width, HIT_EXTENT)
             if (p.x + extent < 0f || p.x - extent > this.width || p.y + extent < 0f || p.y - extent > height) continue
-            pose.pushPose()
-            pose.translate(p.x, p.y, 0f)
-            pose.scale(scale, scale, 1f)
-            spin(body)?.let { pose.mulPose(Axis.ZP.rotationDegrees(it)) }
+            pose.pushMatrix()
+            pose.translate(p.x, p.y)
+            pose.scale(scale, scale)
+            spin(body)?.let { pose.rotate(it * Mth.DEG_TO_RAD) }
             body.body.star?.let { drawGlow(it, width) }
             body.body.icon?.let { icon ->
                 val nudge = if (width % 2 != 0 && body.body.size < 1f) -0.5f else 0f
@@ -429,7 +435,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
                 canvas.image(icon, corner, corner, width.toFloat(), width.toFloat())
             }
             RINGS[body.key.identifier().path]?.draw(width)
-            pose.popPose()
+            pose.popMatrix()
             val half = 2f * scale * (if (body.role == MapRole.STAR) 2f else 1f) * (if (body == selected) 1.5f else 1f)
             hits += Hit(body, p.x, p.y, half)
         }
@@ -440,15 +446,15 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             if (!(selection == Selection.UNSELECTED && !satellite) && !(zoomed && satellite)) continue
             val p = project(pos(body))
             val scale = bodyScale(body) * labelScale
-            pose.pushPose()
-            pose.translate(p.x, p.y, 0f)
-            pose.scale(scale, scale, 1f)
-            canvas.graphics.drawString(font, body.name, 4 + iconWidth(body), -5, if (body.role == MapRole.STAR) YELLOW else WHITE, false)
+            pose.pushMatrix()
+            pose.translate(p.x, p.y)
+            pose.scale(scale, scale)
+            canvas.graphics.text(font, body.name, 4 + iconWidth(body), -5, if (body.role == MapRole.STAR) YELLOW else WHITE, false)
             if (body == marked) mc.player?.let { player ->
-                pose.scale(0.25f, 0.25f, 1f)
-                PlayerFaceRenderer.draw(canvas.graphics, player.skin, 20 + font.width(body.name) * 5, -18, 32)
+                pose.scale(0.25f, 0.25f)
+                PlayerFaceExtractor.extractRenderState(canvas.graphics, player.skin, 20 + font.width(body.name) * 5, -18, 32)
             }
-            pose.popPose()
+            pose.popMatrix()
         }
     }
 
@@ -459,10 +465,10 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         val rgb = STAR_COLORS.getValue(star.color)
         val radius = width * 4f * min(2f - zoom / 2f, 2f)
         val pose = canvas.graphics.pose()
-        pose.pushPose()
-        pose.scale(radius, radius, 1f)
-        canvas.fan(ORIGIN, FastColor.ARGB32.color(178, rgb), GLOW_RIM, 0)
-        pose.popPose()
+        pose.pushMatrix()
+        pose.scale(radius, radius)
+        canvas.fan(ORIGIN, ARGB.color(178, rgb), GLOW_RIM, 0)
+        pose.popMatrix()
     }
 
     private fun spin(body: MapBody): Float? = when {
@@ -477,28 +483,28 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         val p = project(pos(sel))
         val scale = 1.1f + zoom
         val satellite = sel.role == MapRole.SATELLITE
-        pose.pushPose()
-        pose.translate(p.x, p.y, 0f)
+        pose.pushMatrix()
+        pose.translate(p.x, p.y)
         when (selection) {
             Selection.SELECTED -> {
-                pose.scale(scale / 15f, scale / 15f, 1f)
+                pose.scale(scale / 15f, scale / 15f)
                 val pulse = if (zoom < 4.9f) sin(sinceSelection / 2f) * 0.5f + 0.5f else 1f
                 val half = floor(iconWidth(sel) / 2.0 * if (satellite) 9.0 else 30.0).toFloat()
                 canvas.sprite(MAIN0, -half, -half, half * 2, half * 2, 266f, 29f, 100f, 100f, rgba(1f, 1f, 0f, pulse))
                 val nameScale = if (satellite) 2f else 12f
-                pose.scale(nameScale, nameScale, 1f)
-                canvas.graphics.drawString(font, sel.name, 4 + iconWidth(sel), -5, if (sel.role == MapRole.STAR) YELLOW else WHITE, false)
+                pose.scale(nameScale, nameScale)
+                canvas.graphics.text(font, sel.name, 4 + iconWidth(sel), -5, if (sel.role == MapRole.STAR) YELLOW else WHITE, false)
             }
             Selection.ZOOMED -> {
                 val shrink = max(0.3f, 1.5f / (max(sinceSelection, 0.01f) / 5f)) * 2f / (zoom + 1f - planetZoom)
-                pose.scale(scale * shrink, scale * shrink, 1f)
+                pose.scale(scale * shrink, scale * shrink)
                 val pulse = if (zoom < 4.9f) sin(sinceSelection) * 0.5f + 0.5f else 1f
                 val half = iconWidth(sel) * 13f
                 canvas.sprite(MAIN0, -half, -half, half * 2, half * 2, 266f, 29f, 100f, 100f, rgba(0.4f, 0.8f, 1f, pulse))
             }
             Selection.UNSELECTED -> {}
         }
-        pose.popPose()
+        pose.popMatrix()
     }
 
     private fun drawBorder() {
@@ -707,26 +713,23 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         var affordable = true
         var hovered: ItemStack? = null
         cost.forEachIndexed { i, ingredient ->
-            val items = ingredient.items
+            val items = ingredient.ingredient().items().map(::ItemStack).toList()
             if (items.isEmpty()) return@forEachIndexed
             val x = rhs - 95 + i % 4 * 93 / 4 + 5
             val y = top + 35 + createOffset + 24 * min(i / 4, 2)
             val stack = items[(sinceSelection / 20f).toInt() % items.size]
-            g.renderItem(stack, x, y)
+            g.item(stack, x, y)
             if (mouseX in x..x + 16 && mouseY in y..y + 16) hovered = stack
             val enough = amountHeld(ingredient) >= ingredient.count()
             affordable = affordable && enough
-            g.pose().pushPose()
-            g.pose().translate(0f, 0f, 200f)
             centered(Component.literal("${ingredient.count()}"), x + 8, y + 15, if (enough || creative) GREEN else RED)
-            g.pose().popPose()
         }
         createOffset += max(0, rows - 1) * 25 + 1
         canvas.sprite(MAIN1, rhs - 95, top + 62 + createOffset, 93, 12, 0, 174, 93, 12, if (affordable || creative) rgba(0f, 1f, 0.1f) else RED)
         val pulse = ((sin(sinceSelection / 5.0) * 0.5 + 0.5) * 255).toInt()
-        split(notice, rhs - 48, top + 18, 91, FastColor.ARGB32.color(255, pulse, 255, pulse))
+        split(notice, rhs - 48, top + 18, 91, ARGB.color(255, pulse, 255, pulse))
         split(upper("create_station"), rhs - 48, top + 65 + createOffset, 91, WHITE)
-        hovered?.let { g.renderTooltip(font, it, mouseX, mouseY) }
+        hovered?.let { g.setTooltipForNextFrame(font, it, mouseX, mouseY) }
     }
 
     private fun drawZoomHint(sel: MapBody, rhs: Int) {
@@ -762,10 +765,10 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         text(Component.literal(name + caret), cx - font.width(name) / 2, cy - 17, WHITE)
     }
 
-    override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
+    override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
         if (transit != null) return true
-        val x = mouseX.toInt()
-        val y = mouseY.toInt()
+        val x = event.x.toInt()
+        val y = event.y.toInt()
         val rhs = width - lhs
         val top = lhs
         val bot = height - lhs
@@ -801,7 +804,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             val cost = costOf(sel)
             if (cost != null) {
                 if (creative || cost.all { amountHeld(it) >= it.count() }) {
-                    PacketDistributor.sendToServer(CreateStationPayload(sel.key))
+                    ClientPacketDistributor.sendToServer(CreateStationPayload(sel.key))
                     if (!zoomed) {
                         selection = Selection.ZOOMED
                         preSelectZoom = zoom
@@ -835,7 +838,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             handled = true
         }
         if (!handled) handled = clickCatalog(x, y)
-        if (!handled) handled = clickMap(mouseX.toFloat(), mouseY.toFloat())
+        if (!handled) handled = clickMap(event.x.toFloat(), event.y.toFloat())
         if (!handled) {
             if (selected != null) {
                 when {
@@ -860,7 +863,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             if (y in cy + 21..cy + 33) {
                 if (x in cx - 73..cx - 1) {
                     selectedStation?.let { station ->
-                        PacketDistributor.sendToServer(RenameStationPayload(station.id, name))
+                        ClientPacketDistributor.sendToServer(RenameStationPayload(station.id, name))
                         selectedStation = station.copy(name = name)
                     }
                     renaming = null
@@ -1007,9 +1010,9 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         animateGrandchildren = 0f
     }
 
-    override fun mouseDragged(mouseX: Double, mouseY: Double, button: Int, dragX: Double, dragY: Double): Boolean {
+    override fun mouseDragged(event: MouseButtonEvent, dragX: Double, dragY: Double): Boolean {
         if (transit != null) return true
-        if (dragging && button == 0) {
+        if (dragging && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             val speed = when {
                 zoom >= 0.15f -> -0.25f
                 zoom >= -0.25f -> -0.2f
@@ -1024,7 +1027,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         return true
     }
 
-    override fun mouseReleased(mouseX: Double, mouseY: Double, button: Int): Boolean {
+    override fun mouseReleased(event: MouseButtonEvent): Boolean {
         dragging = false
         return true
     }
@@ -1044,28 +1047,28 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
         return true
     }
 
-    override fun keyPressed(keyCode: Int, scanCode: Int, modifiers: Int): Boolean {
+    override fun keyPressed(event: KeyEvent): Boolean {
         if (transit != null) return true
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (event.isEscape) {
             if (selected != null) unselect()
             if (browsing) onClose()
             return true
         }
         renaming?.let { name ->
-            if (keyCode == GLFW.GLFW_KEY_BACKSPACE) renaming = name.dropLast(1)
-            if (isPaste(keyCode)) renaming = (name + StringUtil.filterText(mc.keyboardHandler.clipboard)).take(Station.MAX_NAME_LENGTH)
+            if (event.key() == InputConstants.KEY_BACKSPACE) renaming = name.dropLast(1)
+            if (event.isPaste) renaming = (name + StringUtil.filterText(mc.keyboardHandler.clipboard)).take(Station.MAX_NAME_LENGTH)
             return true
         }
-        if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) {
+        if (event.isConfirmation) {
             launch()
             return true
         }
-        return super.keyPressed(keyCode, scanCode, modifiers)
+        return super.keyPressed(event)
     }
 
-    override fun charTyped(codePoint: Char, modifiers: Int): Boolean {
+    override fun charTyped(event: CharacterEvent): Boolean {
         val name = renaming ?: return false
-        if (StringUtil.isAllowedChatCharacter(codePoint)) renaming = (name + codePoint).take(Station.MAX_NAME_LENGTH)
+        if (event.isAllowedChatCharacter) renaming = (name + event.codepointAsString()).take(Station.MAX_NAME_LENGTH)
         return true
     }
 
@@ -1083,7 +1086,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
             creative) else null
         if (route != null && (!route.allowed || rocket != null && route.tier > rocket.tier.tier)) return
         if (creative || route == null) {
-            PacketDistributor.sendToServer(payload)
+            ClientPacketDistributor.sendToServer(payload)
             onClose()
         } else {
             pendingDestination = payload
@@ -1123,7 +1126,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     private fun upper(key: String): Component = Component.literal(mapText(key).string.uppercase())
 
     private fun text(text: Component, x: Int, y: Int, color: Int) {
-        canvas.graphics.drawString(font, text, x, y, color, false)
+        canvas.graphics.text(font, text, x, y, color, false)
     }
 
     private fun centered(text: Component, x: Int, y: Int, color: Int) = text(text, x - font.width(text) / 2, y, color)
@@ -1131,7 +1134,7 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     /** Wraps [text] to [width] and centers each line on [x]. */
     private fun split(text: Component, x: Int, y: Int, width: Int, color: Int) {
         font.split(text, width).forEachIndexed { i, line ->
-            canvas.graphics.drawString(font, line, x - font.width(line) / 2, y + i * font.lineHeight, color, false)
+            canvas.graphics.text(font, line, x - font.width(line) / 2, y + i * font.lineHeight, color, false)
         }
     }
 
@@ -1146,10 +1149,10 @@ internal class CelestialMapScreen(var travel: OpenMapPayload?) : Screen(Componen
     private fun Rings.draw(iconWidth: Int) {
         val size = iconWidth / divisor
         val pose = canvas.graphics.pose()
-        pose.pushPose()
-        if (rotation != 0f) pose.mulPose(Axis.ZP.rotationDegrees(rotation))
+        pose.pushMatrix()
+        if (rotation != 0f) pose.rotate(rotation * Mth.DEG_TO_RAD)
         canvas.sprite(texture, x * size, y * size, w * size, h * size, 0f, 0f, 1f, v, texW = 1f, texH = 1f)
-        pose.popPose()
+        pose.popMatrix()
     }
 
     private companion object {

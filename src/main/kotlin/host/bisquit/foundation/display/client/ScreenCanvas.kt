@@ -5,18 +5,30 @@ import com.mojang.blaze3d.vertex.VertexConsumer
 import host.bisquit.foundation.Foundation
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
-import net.minecraft.client.renderer.LightTexture
-import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.SubmitNodeCollector
+import net.minecraft.client.renderer.entity.state.EntityRenderState
+import net.minecraft.client.renderer.rendertype.RenderTypes
+import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
+import net.minecraft.util.LightCoordsUtil
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
-/** Drawing in screen-local block units, clipped to the inside of the bezel. */
-internal class ScreenCanvas(val pose: PoseStack, val buffers: MultiBufferSource, val width: Float, val height: Float) {
+/**
+ * Drawing in screen-local block units, clipped to the inside of the bezel. Untextured quads are collected and submitted
+ * together by [finish].
+ */
+internal class ScreenCanvas(
+    val pose: PoseStack, private val collector: SubmitNodeCollector, private val camera: CameraRenderState,
+    val width: Float, val height: Float,
+) {
+    private val white = mutableListOf<Quad>()
+
+    private class Quad(val x: FloatArray, val y: FloatArray, val depth: Float, val color: Int, val u: FloatArray, val v: FloatArray)
+
     fun image(texture: Identifier, x: Float, y: Float, w: Float, h: Float, color: Int = -1,
               u0: Float = 0f, v0: Float = 0f, u1: Float = 1f, v1: Float = 1f, depth: Float = 0f) {
         if (w <= 0 || h <= 0) return
@@ -29,17 +41,17 @@ internal class ScreenCanvas(val pose: PoseStack, val buffers: MultiBufferSource,
         val ur = u0 + (u1 - u0) * (right - x) / w
         val vt = v0 + (v1 - v0) * (top - y) / h
         val vb = v0 + (v1 - v0) * (bottom - y) / h
-        val buffer = buffers.getBuffer(if (texture == WHITE) WHITE_TYPE else RenderType.entityTranslucentEmissive(texture))
-        val last = pose.last()
-        vertex(buffer, last, left, top, depth, color, ul, vt)
-        vertex(buffer, last, left, bottom, depth, color, ul, vb)
-        vertex(buffer, last, right, bottom, depth, color, ur, vb)
-        vertex(buffer, last, right, top, depth, color, ur, vt)
+        val quad = Quad(floatArrayOf(left, left, right, right), floatArrayOf(top, bottom, bottom, top), depth, color,
+            floatArrayOf(ul, ul, ur, ur), floatArrayOf(vt, vb, vb, vt))
+        if (texture == WHITE) white += quad
+        else collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(texture)) { last, buffer -> quad.emit(buffer, last) }
     }
 
-    private fun vertex(buffer: VertexConsumer, last: PoseStack.Pose, x: Float, y: Float, z: Float, color: Int, u: Float, v: Float) {
-        buffer.addVertex(last, x, y, z).setColor(color).setUv(u, v)
-            .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(last, 0f, 0f, 1f)
+    private fun Quad.emit(buffer: VertexConsumer, last: PoseStack.Pose) {
+        for (i in 0 until 4) {
+            buffer.addVertex(last, x[i], y[i], depth).setColor(color).setUv(u[i], v[i])
+                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightCoordsUtil.FULL_BRIGHT).setNormal(last, 0f, 0f, 1f)
+        }
     }
 
     fun fill(color: Int) = image(WHITE, 0f, 0f, width, height, color, depth = -0.005f)
@@ -65,20 +77,14 @@ internal class ScreenCanvas(val pose: PoseStack, val buffers: MultiBufferSource,
         if (length == 0f) return
         val nx = -dy / length * thickness / 2
         val ny = dx / length * thickness / 2
-        val buffer = buffers.getBuffer(WHITE_TYPE)
-        val last = pose.last()
-        corner(buffer, last, ax + nx, ay + ny, color)
-        corner(buffer, last, ax - nx, ay - ny, color)
-        corner(buffer, last, bx - nx, by - ny, color)
-        corner(buffer, last, bx + nx, by + ny, color)
+        fun clampX(value: Float) = value.coerceIn(BORDER, width - BORDER)
+        fun clampY(value: Float) = value.coerceIn(BORDER, height - BORDER)
+        white += Quad(floatArrayOf(clampX(ax + nx), clampX(ax - nx), clampX(bx - nx), clampX(bx + nx)),
+            floatArrayOf(clampY(ay + ny), clampY(ay - ny), clampY(by - ny), clampY(by + ny)), 0f, color, CENTER, CENTER)
     }
-
-    private fun corner(buffer: VertexConsumer, last: PoseStack.Pose, x: Float, y: Float, color: Int) =
-        vertex(buffer, last, x.coerceIn(BORDER, width - BORDER), y.coerceIn(BORDER, height - BORDER), 0f, color, 0.5f, 0.5f)
 
     /** Draws rows top to bottom, centered and scaled to fit; [widest] is the font width of the widest row. */
     fun text(rows: List<Component>, widest: Int, color: Int, reserveEntity: Boolean = false) {
-        val font = Minecraft.getInstance().font
         val pixelsHigh = rows.size * 10
         val pixelsWide = max(155, widest * if (reserveEntity) 2 else 1)
         val availableWidth = width - BORDER * 2
@@ -90,14 +96,27 @@ internal class ScreenCanvas(val pose: PoseStack, val buffers: MultiBufferSource,
             BORDER + (availableHeight - pixelsHigh * scale) / 2 + scale, 0.0005f)
         pose.scale(scale, scale, 1f)
         rows.forEachIndexed { row, text ->
-            font.drawInBatch(text, 0f, row * 10f, color, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT)
+            collector.submitText(pose, 0f, row * 10f, text.visualOrderText, false, Font.DisplayMode.NORMAL, LightCoordsUtil.FULL_BRIGHT,
+                color, 0, 0)
         }
         pose.popPose()
+    }
+
+    fun entity(state: EntityRenderState) =
+        Minecraft.getInstance().entityRenderDispatcher.submit(state, camera, 0.0, 0.0, 0.0, pose, collector)
+
+    /** Submits the untextured quads gathered so far. */
+    fun finish() {
+        if (white.isEmpty()) return
+        val quads = white.toList()
+        white.clear()
+        collector.submitCustomGeometry(pose, WHITE_TYPE) { last, buffer -> quads.forEach { it.emit(buffer, last) } }
     }
 
     companion object {
         const val BORDER = 0.098f
         private val WHITE = Foundation.id("textures/misc/light.png")
-        private val WHITE_TYPE = RenderType.entityTranslucentEmissive(WHITE)
+        private val WHITE_TYPE = RenderTypes.entityTranslucentEmissive(WHITE)
+        private val CENTER = floatArrayOf(0.5f, 0.5f, 0.5f, 0.5f)
     }
 }

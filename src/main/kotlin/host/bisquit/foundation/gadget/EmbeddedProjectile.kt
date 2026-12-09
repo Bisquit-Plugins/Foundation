@@ -1,10 +1,8 @@
 package host.bisquit.foundation.gadget
 
+import com.mojang.serialization.Codec
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
-import net.minecraft.core.registries.Registries
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.NbtUtils
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.server.level.ServerPlayer
@@ -16,6 +14,8 @@ import net.minecraft.world.entity.projectile.ProjectileUtil
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
@@ -68,8 +68,8 @@ abstract class EmbeddedProjectile(type: EntityType<out EmbeddedProjectile>, leve
 
     protected fun traceFlight() {
         val hit = ProjectileUtil.getHitResultOnMoveVector(this) { target ->
-            target.isPickable && !target.isSpectator && (target != owner || airTicks >= 5) &&
-                (target !is Player || !target.abilities.invulnerable && (owner as? Player)?.canHarmPlayer(target) != false)
+            target.isPickable && !target.isSpectator && (target != getOwner() || airTicks >= 5) &&
+                (target !is Player || !target.abilities.invulnerable && (getOwner() as? Player)?.canHarmPlayer(target) != false)
         }
         if (hit.type != HitResult.Type.MISS && !EventHooks.onProjectileImpact(this, hit)) onHit(hit)
     }
@@ -82,7 +82,7 @@ abstract class EmbeddedProjectile(type: EntityType<out EmbeddedProjectile>, leve
         setPos(hit.location.subtract(motion.normalize().scale(0.05000000074505806)))
         deltaMovement = motion
         entityData.set(STUCK, true)
-        hasImpulse = true
+        needsSync = true
     }
 
     protected fun bubbles() {
@@ -112,35 +112,30 @@ abstract class EmbeddedProjectile(type: EntityType<out EmbeddedProjectile>, leve
         return distance < range * range
     }
 
-    override fun lerpTo(x: Double, y: Double, z: Double, yaw: Float, pitch: Float, steps: Int) {
-        setPos(x, y, z)
-        setRot(yaw, pitch)
+    override fun addAdditionalSaveData(output: ValueOutput) {
+        super.addAdditionalSaveData(output)
+        output.storeNullable("HitPos", PACKED_POS, hitPos)
+        output.storeNullable("HitState", BlockState.CODEC, hitState)
+        output.putBoolean("Stuck", stuck)
+        output.putInt("GroundTicks", groundTicks)
+        output.putInt("AirTicks", airTicks)
+        output.putInt("Pickup", pickup)
+        output.putInt("Shake", shake)
     }
 
-    override fun addAdditionalSaveData(tag: CompoundTag) {
-        super.addAdditionalSaveData(tag)
-        hitPos?.let { tag.putLong("HitPos", it.asLong()) }
-        hitState?.let { tag.put("HitState", NbtUtils.writeBlockState(it)) }
-        tag.putBoolean("Stuck", stuck)
-        tag.putInt("GroundTicks", groundTicks)
-        tag.putInt("AirTicks", airTicks)
-        tag.putInt("Pickup", pickup)
-        tag.putInt("Shake", shake)
-    }
-
-    override fun readAdditionalSaveData(tag: CompoundTag) {
-        super.readAdditionalSaveData(tag)
-        hitPos = if (tag.contains("HitPos")) BlockPos.of(tag.getLong("HitPos")) else null
-        hitState = if (tag.contains("HitState")) NbtUtils.readBlockState(registryAccess().lookupOrThrow(Registries.BLOCK),
-            tag.getCompound("HitState")) else null
-        entityData.set(STUCK, tag.getBoolean("Stuck"))
-        groundTicks = tag.getInt("GroundTicks")
-        airTicks = tag.getInt("AirTicks")
-        pickup = tag.getInt("Pickup")
-        shake = tag.getInt("Shake")
+    override fun readAdditionalSaveData(input: ValueInput) {
+        super.readAdditionalSaveData(input)
+        hitPos = input.read("HitPos", PACKED_POS).orElse(null)
+        hitState = input.read("HitState", BlockState.CODEC).orElse(null)
+        entityData.set(STUCK, input.getBooleanOr("Stuck", false))
+        groundTicks = input.getIntOr("GroundTicks", 0)
+        airTicks = input.getIntOr("AirTicks", 0)
+        pickup = input.getIntOr("Pickup", 0)
+        shake = input.getIntOr("Shake", 0)
     }
 
     companion object {
+        private val PACKED_POS: Codec<BlockPos> = Codec.LONG.xmap(BlockPos::of, BlockPos::asLong)
         private val STUCK = SynchedEntityData.defineId(EmbeddedProjectile::class.java, EntityDataSerializers.BOOLEAN)
     }
 }
