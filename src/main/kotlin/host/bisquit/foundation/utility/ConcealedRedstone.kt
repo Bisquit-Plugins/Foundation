@@ -3,6 +3,7 @@ package host.bisquit.foundation.utility
 import host.bisquit.foundation.core.block.FacingBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.BooleanProperty
+import net.minecraft.world.level.redstone.Orientation
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.shapes.CollisionContext
@@ -29,17 +31,15 @@ class ConcealedRedstoneBlock(properties: Properties) : Block(properties) {
     override fun isSignalSource(state: BlockState) = emitting
     override fun getSignal(state: BlockState, level: BlockGetter, pos: BlockPos, side: Direction) = if (emitting) state.getValue(POWER) else 0
     override fun getDirectSignal(state: BlockState, level: BlockGetter, pos: BlockPos, side: Direction) = getSignal(state, level, pos, side)
-    override fun canConnectRedstone(state: BlockState, level: BlockGetter, pos: BlockPos, side: Direction?) = true
-    override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
+    override fun shouldRedstoneWireConnectTo(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction?) = true
+    override fun getLightDampening(state: BlockState) = 0
 
     override fun onPlace(state: BlockState, level: Level, pos: BlockPos, old: BlockState, moving: Boolean) {
         if (!old.`is`(this)) update(level, pos)
     }
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, from: BlockPos, moving: Boolean) = update(level, pos)
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        super.onRemove(state, level, pos, newState, moving)
-        if (!newState.`is`(this) && !level.isClientSide) notify(level, pos)
-    }
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?, moving: Boolean) =
+        update(level, pos)
+    override fun affectNeighborsAfterRemoval(state: BlockState, level: ServerLevel, pos: BlockPos, moving: Boolean) = notify(level, pos)
 
     private fun update(level: Level, pos: BlockPos) {
         if (level.isClientSide || !level.getBlockState(pos).`is`(this)) return
@@ -77,7 +77,7 @@ class ConcealedRepeaterBlock(properties: Properties) : RepeaterBlock(properties)
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = Shapes.block()
     override fun canSurvive(state: BlockState, level: LevelReader, pos: BlockPos) = true
     override fun canSurviveOn(level: LevelReader, pos: BlockPos, state: BlockState) = true
-    override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
+    override fun getLightDampening(state: BlockState) = 0
     override fun animateTick(state: BlockState, level: Level, pos: BlockPos, random: RandomSource) {}
 }
 
@@ -88,7 +88,7 @@ class PlayerDetectorBlock(properties: Properties) : UtilityBlock(properties, Uti
     override fun isSignalSource(state: BlockState) = true
     override fun getSignal(state: BlockState, level: BlockGetter, pos: BlockPos, side: Direction) =
         if (!state.getValue(DETECTED) && (level !is Level || level.getDirectSignalTo(pos) == 0)) 15 else 0
-    override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos) = 0
+    override fun getLightDampening(state: BlockState) = 0
     override fun getDrops(state: BlockState, params: LootParams.Builder) = emptyList<ItemStack>()
 
     companion object {

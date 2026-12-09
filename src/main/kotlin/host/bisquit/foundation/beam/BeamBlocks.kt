@@ -6,10 +6,10 @@ import host.bisquit.foundation.power.PowerMultiblock
 import host.bisquit.foundation.power.PowerPart
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
+import net.minecraft.world.level.redstone.Orientation
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.neoforged.fml.loading.FMLEnvironment
@@ -48,7 +49,7 @@ class BeamNodeBlock(properties: Properties, private val receiver: Boolean) : Blo
         return defaultBlockState().setValue(ATTACHED, side)
     }
 
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, fromPos: BlockPos, moving: Boolean) {
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?, moving: Boolean) {
         if (!receiver || level.isClientSide) return
         val side = (listOf(state.getValue(ATTACHED)) + Direction.entries).distinct().firstOrNull { BeamNode.canAttach(level, pos, it) }
         if (side == null) level.destroyBlock(pos, true)
@@ -59,19 +60,19 @@ class BeamNodeBlock(properties: Properties, private val receiver: Boolean) : Blo
     }
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
-        hit: BlockHitResult): ItemInteractionResult {
-        if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        hit: BlockHitResult): InteractionResult {
+        if (!MachineBlock.isWrench(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND
         if (!level.isClientSide) {
             (level.getBlockEntity(pos) as? BeamNode)?.cycleTarget()
-            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand))
+            stack.hurtAndBreak(1, player, hand)
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!receiver && !player.isShiftKeyDown) return InteractionResult.PASS
         if (!level.isClientSide) (level.getBlockEntity(pos) as? BeamNode)?.cycleTarget()
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) =
@@ -115,18 +116,13 @@ class BeamMachineBlock(properties: Properties, private val telepad: Boolean) :
             is Telepad -> machine.owner = placer?.uuid
             is LaserTurret -> {
                 machine.owner = placer?.uuid
-                machine.ownerName = (placer as? Player)?.gameProfile?.name ?: ""
+                machine.ownerName = (placer as? Player)?.nameAndId()?.name() ?: ""
             }
         }
     }
 
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!level.isClientSide && !state.`is`(newState.block)) {
-            (level.getBlockEntity(pos) as? Telepad)?.forgetAddress()
-            PowerMultiblock.clear(level, pos, parts(pos))
-        }
-        super.onRemove(state, level, pos, newState, moving)
-    }
+    override fun affectNeighborsAfterRemoval(state: BlockState, level: ServerLevel, pos: BlockPos, moving: Boolean) =
+        PowerMultiblock.clear(level, pos, parts(pos))
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) =
         if (telepad) box(0.0, 0.0, 0.0, 16.0, 7.2, 16.0) else super.getShape(state, level, pos, context)

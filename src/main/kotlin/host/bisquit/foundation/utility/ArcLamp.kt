@@ -4,11 +4,12 @@ import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.machine.MachineBlock
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import com.mojang.serialization.Codec
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.ItemInteractionResult
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.util.DefaultRandomPos
@@ -24,6 +25,9 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
+import net.minecraft.world.level.redstone.Orientation
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
@@ -46,7 +50,7 @@ class ArcLampBlock(properties: Properties) : UtilityBlock(properties, UtilityReg
         return level.getBlockState(pos.relative(rear)).isFaceSturdy(level, pos.relative(rear), rear.opposite)
     }
 
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, from: BlockPos, moving: Boolean) {
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?, moving: Boolean) {
         if (level.isClientSide) return
         if (!canSurvive(state, level, pos)) level.destroyBlock(pos, true)
         else {
@@ -60,10 +64,10 @@ class ArcLampBlock(properties: Properties) : UtilityBlock(properties, UtilityReg
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) = COLLISION
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
-        hit: BlockHitResult): ItemInteractionResult {
-        if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        hit: BlockHitResult): InteractionResult {
+        if (!MachineBlock.isWrench(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND
         if (!level.isClientSide) (level.getBlockEntity(pos) as? ArcLampBlockEntity)?.rotateBeam()
-        return ItemInteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     companion object {
@@ -140,7 +144,7 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
         var layer = mutableSetOf(origin)
         val checked = mutableSetOf<BlockPos>()
         val lit = mutableSetOf<BlockPos>()
-        fun transparent(pos: BlockPos) = level.hasChunkAt(pos) && !level.isOutsideBuildHeight(pos) && level.getBlockState(pos).getLightBlock(level, pos) < 15
+        fun transparent(pos: BlockPos) = level.hasChunkAt(pos) && !level.isOutsideBuildHeight(pos) && level.getBlockState(pos).lightDampening < 15
         Direction.entries.filter { it.axis != rear.axis && it.axis != beam.axis }.forEach { direction ->
             origin.relative(direction).takeIf(::transparent)?.let(layer::add)
         }
@@ -170,7 +174,7 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
                     val state = level.getBlockState(neighbor)
                     val air = state.isAir || BrightAir.isAir(state)
                     if (!air) surface = true
-                    if (fresh && direction != rear && direction != beam.opposite && (air || state.getLightBlock(level, neighbor) == 0)) next.add(neighbor)
+                    if (fresh && direction != rear && direction != beam.opposite && (air || state.lightDampening == 0)) next.add(neighbor)
                 }
                 if (surface) lit.add(pos)
             }
@@ -182,15 +186,15 @@ class ArcLampBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply { putInt("Rotation", rotation) }
 
     override fun broken() { level?.let(lights::clear) }
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.putInt("Rotation", rotation)
-        lights.save(tag)
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putInt("Rotation", rotation)
+        lights.save(output)
     }
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
-        rotation = tag.getInt("Rotation").coerceIn(0, 3)
-        lights.load(tag)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        rotation = input.getIntOr("Rotation", 0).coerceIn(0, 3)
+        lights.load(input)
     }
 }
 
@@ -236,8 +240,11 @@ internal class BrightAir {
         level.setBlock(pos, dark.defaultBlockState(), Block.UPDATE_CLIENTS)
     }
 
-    fun save(tag: CompoundTag) = tag.putLongArray("BrightAir", positions.map(BlockPos::asLong))
-    fun load(tag: CompoundTag) { positions.clear(); tag.getLongArray("BrightAir").mapTo(positions, BlockPos::of) }
+    fun save(output: ValueOutput) = output.store("BrightAir", Codec.LONG_STREAM, positions.stream().mapToLong(BlockPos::asLong))
+    fun load(input: ValueInput) {
+        positions.clear()
+        input.read("BrightAir", Codec.LONG_STREAM).ifPresent { stream -> stream.forEach { positions.add(BlockPos.of(it)) } }
+    }
 
     companion object {
         private val brightAir: Block by lazy { BuiltInRegistries.BLOCK.getValue(Foundation.id("bright_air")) }

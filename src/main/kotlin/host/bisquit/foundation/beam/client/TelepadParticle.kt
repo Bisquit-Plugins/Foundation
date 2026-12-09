@@ -5,21 +5,18 @@ import host.bisquit.foundation.beam.TelepadStatus
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.particle.PortalParticle
-import net.minecraft.client.renderer.texture.TextureAtlas
+import net.minecraft.client.renderer.texture.TextureAtlasSprite
 import net.minecraft.core.BlockPos
+import net.minecraft.data.AtlasIds
 import net.minecraft.resources.Identifier
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
 
 /** Portal particles take their changing color from the telepad's sending or receiving status. */
-internal class TelepadParticle(level: ClientLevel, position: Vec3, motion: Vec3, private val pad: Telepad, private val sending: Boolean) :
-    PortalParticle(level, position.x, position.y, position.z, motion.x, motion.y, motion.z) {
-    init {
-        val particles = Minecraft.getInstance().textureManager.getTexture(TextureAtlas.LOCATION_PARTICLES) as TextureAtlas
-        setSprite(particles.getSprite(Identifier.withDefaultNamespace("generic_${random.nextInt(8)}")))
-        hasPhysics = false
-    }
+internal class TelepadParticle(level: ClientLevel, position: Vec3, motion: Vec3, sprite: TextureAtlasSprite, private val pad: Telepad,
+    private val sending: Boolean) : PortalParticle(level, position.x, position.y, position.z, motion.x, motion.y, motion.z, sprite) {
+    init { hasPhysics = false }
 
     override fun tick() {
         val f = random.nextFloat() * 0.6f + 0.4f
@@ -36,9 +33,11 @@ internal class TelepadParticle(level: ClientLevel, position: Vec3, motion: Vec3,
         fun spawn(level: Level, pos: BlockPos, random: RandomSource) {
             if (level !is ClientLevel) return
             val pad = level.getBlockEntity(pos) as? Telepad ?: return
-            val engine = Minecraft.getInstance().particleEngine
+            val client = Minecraft.getInstance()
+            val particles = client.atlasManager.getAtlasOrThrow(AtlasIds.PARTICLES)
             fun particle(x: Double, y: Double, z: Double, velocity: Double, sending: Boolean) {
-                engine.add(TelepadParticle(level, Vec3(pos.x + x, pos.y + y, pos.z + z), Vec3(0.0, velocity, 0.0), pad, sending))
+                val sprite = particles.getSprite(Identifier.withDefaultNamespace("generic_${random.nextInt(8)}"))
+                client.particleEngine.add(TelepadParticle(level, Vec3(pos.x + x, pos.y + y, pos.z + z), Vec3(0.0, velocity, 0.0), sprite, pad, sending))
             }
             repeat(6) {
                 repeat(4) { particle(0.2 + random.nextDouble() * 0.6, 0.1, 0.2 + random.nextDouble() * 0.6, 1.4, false) }

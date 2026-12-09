@@ -1,25 +1,19 @@
 package host.bisquit.foundation.utility.client
 
+import host.bisquit.foundation.Foundation
 import host.bisquit.foundation.utility.PlatformBlockEntity
 import host.bisquit.foundation.utility.PlatformMovePayload
 import host.bisquit.foundation.utility.UtilityMachines
 import host.bisquit.foundation.utility.UtilityRegistries
-import host.bisquit.foundation.Foundation
-import host.bisquit.foundation.utility.EmergencyPostBlock
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.item.ItemProperties
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
-import net.minecraft.core.component.DataComponents
-import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener
 import net.neoforged.bus.api.IEventBus
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.neoforged.neoforge.client.event.EntityRenderersEvent
-import net.neoforged.neoforge.client.event.ModelEvent
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent
+import net.neoforged.neoforge.client.network.ClientPacketDistributor
 import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.network.PacketDistributor
-import net.minecraft.server.packs.resources.ResourceManagerReloadListener
 
 object UtilityClient {
     private var jumpHeld = false
@@ -37,18 +31,13 @@ object UtilityClient {
             event.registerBlockEntityRenderer(UtilityRegistries.PLATFORM.get()) { PlatformRenderer() }
             event.registerBlockEntityRenderer(UtilityRegistries.CRYOGENIC_CHAMBER.get()) { CryogenicRenderer() }
         }
-        bus.addListener { event: FMLClientSetupEvent ->
-            event.enqueueWork {
-                ItemProperties.register(BuiltInRegistries.ITEM.getValue(Foundation.id("emergency_post")), Foundation.id("kit")) { stack, _, _, _ ->
-                    if (stack.get(DataComponents.BLOCK_STATE)?.get(EmergencyPostBlock.KIT) == true) 1f else 0f
-                }
-            }
+        bus.addListener(CryogenicRenderer.models::register)
+        bus.addListener(CryogenicView::register)
+        bus.addListener { event: AddClientReloadListenersEvent ->
+            event.addListener(Foundation.id("utility_obj_models"), ResourceManagerReloadListener { UtilityObj.clear() })
         }
-        bus.addListener { event: ModelEvent.RegisterAdditional -> CryogenicRenderer.models.forEach(event::register) }
-        bus.addListener { event: RegisterClientReloadListenersEvent -> event.registerReloadListener(ResourceManagerReloadListener { UtilityObj.clear() }) }
         PainterColors.register(bus)
         NeoForge.EVENT_BUS.addListener(::onTick)
-        NeoForge.EVENT_BUS.addListener(CryogenicView::onRenderPlayer)
     }
 
     private fun onTick(event: ClientTickEvent.Post) {
@@ -56,9 +45,9 @@ object UtilityClient {
         val player = client.player ?: return
         val jump = client.options.keyJump.isDown
         val sneak = client.options.keyShift.isDown
-        if (client.screen == null && PlatformBlockEntity.under(player) != null) {
-            if (sneak && !sneakHeld) PacketDistributor.sendToServer(PlatformMovePayload(-1))
-            else if (jump && !jumpHeld) PacketDistributor.sendToServer(PlatformMovePayload(1))
+        if (client.gui.screen() == null && PlatformBlockEntity.under(player) != null) {
+            if (sneak && !sneakHeld) ClientPacketDistributor.sendToServer(PlatformMovePayload(-1))
+            else if (jump && !jumpHeld) ClientPacketDistributor.sendToServer(PlatformMovePayload(1))
         }
         jumpHeld = jump
         sneakHeld = sneak

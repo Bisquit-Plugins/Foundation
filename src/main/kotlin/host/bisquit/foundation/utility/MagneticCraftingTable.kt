@@ -6,13 +6,14 @@ import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.NonNullList
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.NbtOps
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.Container
 import net.minecraft.world.ContainerHelper
 import net.minecraft.world.Containers
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.MenuProvider
 import net.minecraft.world.SimpleContainer
 import net.minecraft.world.entity.player.Inventory
@@ -25,6 +26,7 @@ import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.item.crafting.CraftingRecipe
 import net.minecraft.world.item.crafting.RecipeHolder
+import net.minecraft.world.item.crafting.RecipeMap
 import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
@@ -32,8 +34,15 @@ import net.minecraft.world.level.block.Rotation
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.BlockHitResult
-import net.neoforged.neoforge.items.IItemHandler
+import net.minecraft.util.Prediction
+import net.neoforged.neoforge.transfer.ResourceHandler
+import net.neoforged.neoforge.transfer.TransferPreconditions
+import net.neoforged.neoforge.transfer.item.ItemResource
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal
+import net.neoforged.neoforge.transfer.transaction.TransactionContext
 import kotlin.math.abs
 
 class MagneticCraftingBlock(properties: Properties) : UtilityBlock(properties, UtilityRegistries.CRAFTING_TABLE) {
@@ -54,11 +63,11 @@ class MagneticCraftingBlock(properties: Properties) : UtilityBlock(properties, U
     override fun rotate(state: BlockState, rotation: Rotation) = state.setValue(FACING, rotation.rotate(state.getValue(FACING)))
     override fun useWithoutItem(state: BlockState, level: Level, pos: BlockPos, player: Player, hit: BlockHitResult): InteractionResult {
         if (!level.isClientSide) (level.getBlockEntity(pos) as? MagneticCraftingBlockEntity)?.let { player.openMenu(it, pos) }
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand,
-        hit: BlockHitResult): ItemInteractionResult {
-        if (!MachineBlock.isWrench(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        hit: BlockHitResult): InteractionResult {
+        if (!MachineBlock.isWrench(stack)) return InteractionResult.TRY_WITH_EMPTY_HAND
         if (!level.isClientSide) {
             val facing = state.getValue(FACING)
             val next = when (facing) {
@@ -69,43 +78,57 @@ class MagneticCraftingBlock(properties: Properties) : UtilityBlock(properties, U
             }
             level.setBlockAndUpdate(pos, state.setValue(FACING, next))
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
     companion object { val FACING = BlockStateProperties.FACING }
 }
 
-/** The remembered matrix controls hopper insertion and extraction, even while no menu is open. */
-class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(UtilityRegistries.CRAFTING_TABLE.get(), pos, state), MenuProvider {
-    val grid = SimpleContainer(9)
+/**
+ * The remembered matrix controls hopper insertion and extraction, even while no menu is open. Recipes live on the
+ * server, so the client only knows the remembered result the server last sent.
+ */
+class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity(UtilityRegistries.CRAFTING_TABLE.get(), pos, state),
+    MenuProvider {
+    val grid = object : SimpleContainer(9) {
+        override fun setChanged() {
+            super.setChanged()
+            gridChanged()
+        }
+    }
     val memory: NonNullList<ItemStack> = NonNullList.withSize(9, ItemStack.EMPTY)
     var buffer: ItemStack = ItemStack.EMPTY
         private set
+
+    /** The remembered result and whether there is a memory, as the client shows them beside the grid. */
+    var shownMemory: ItemStack = ItemStack.EMPTY
+        private set
+    var remembers = false
+        private set
     private var consuming = false
     private val viewers = mutableSetOf<MagneticCraftingMenu>()
+    private val drops = mutableListOf<ItemStack>()
 
     /** A recipe lookup, hit or miss, valid until its stacks change or the recipe set is replaced. */
-    private class Match(val recipes: Collection<*>, val recipe: RecipeHolder<CraftingRecipe>?, val result: ItemStack)
+    private class Match(val recipes: RecipeMap, val recipe: RecipeHolder<CraftingRecipe>?, val result: ItemStack)
     private var current: Match? = null
     private var remembered: Match? = null
 
-    init {
-        grid.addListener {
-            current = null
-            setChanged()
-            if (!consuming) viewers.toList().forEach(MagneticCraftingMenu::updateResult)
-        }
+    private fun gridChanged() {
+        current = null
+        setChanged()
+        if (!consuming && !journal.isInTransaction) viewers.toList().forEach(MagneticCraftingMenu::updateResult)
     }
 
-    private fun input(stacks: List<ItemStack> = (0 until 9).map(grid::getItem)) = CraftingInput.ofPositioned(3, 3, stacks)
+    private fun input(stacks: List<ItemStack> = grid.items) = CraftingInput.ofPositioned(3, 3, stacks)
     private fun match(cached: Match?, stacks: List<ItemStack>): Match? {
-        val level = level ?: return null
-        val recipes = level.recipeManager.recipes
+        val level = level as? ServerLevel ?: return null
+        val recipes = level.recipeAccess().recipeMap()
         if (cached?.recipes === recipes) return cached
         val input = input(stacks).input()
-        val recipe = level.recipeManager.getRecipeFor(RecipeType.CRAFTING, input, level).orElse(null)
-        return Match(recipes, recipe, recipe?.value()?.assemble(input, level.registryAccess()) ?: ItemStack.EMPTY)
+        val recipe = level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, level).orElse(null)
+        return Match(recipes, recipe, recipe?.value()?.assemble(input) ?: ItemStack.EMPTY)
     }
-    private fun currentMatch() = match(current, (0 until 9).map(grid::getItem)).also { current = it }
+    private fun currentMatch() = match(current, grid.items).also { current = it }
     private val currentResult get() = currentMatch()?.result ?: ItemStack.EMPTY
     fun result(): ItemStack = currentResult.copy()
     fun rememberedResult(): ItemStack = match(remembered, memory).also { remembered = it }?.result ?: ItemStack.EMPTY
@@ -114,23 +137,24 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
     private fun overridden() = !currentResult.isEmpty && memory.indices.any { !grid.getItem(it).isEmpty && !ItemStack.isSameItemSameComponents(memory[it],
         grid.getItem(it)) }
 
-    fun transferTargets(stack: ItemStack) = if (overridden() && (0 until 9).any { ItemStack.isSameItemSameComponents(grid.getItem(it), stack) })
-        (0 until 9).map(grid::getItem) else memory
+    fun transferTargets(stack: ItemStack): List<ItemStack> =
+        if (overridden() && (0 until 9).any { ItemStack.isSameItemSameComponents(grid.getItem(it), stack) }) grid.items else memory
 
     private fun accepts(index: Int, stack: ItemStack): Boolean {
         if (index !in 0..8 || stack.isEmpty) return false
-        val targets = if (overridden()) (0 until 9).map(grid::getItem) else memory
+        val targets = if (overridden()) grid.items else memory
         if (targets[index].isEmpty || !ItemStack.isSameItemSameComponents(targets[index], stack)) return false
         val count = grid.getItem(index).count
         return targets.indices.none { it != index && ItemStack.isSameItemSameComponents(targets[it], stack) && grid.getItem(it).count < count }
     }
 
+    /** Crafts once from the grid. Without a [player], remainders that do not fit back are dropped above the table. */
     fun consume(player: Player? = null): Boolean {
         val level = level ?: return false
         val recipe = currentMatch()?.recipe ?: return false
         val positioned = input()
         val input = positioned.input()
-        val output = recipe.value().assemble(input, level.registryAccess())
+        val output = recipe.value().assemble(input)
         if (output.isEmpty) return false
         for (slot in memory.indices) memory[slot] = grid.getItem(slot).copyWithCount(1)
         remembered = null
@@ -149,44 +173,79 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
                         current.grow(remainder.count)
                         grid.setChanged()
                     }
-                    player != null -> if (!player.inventory.add(remainder)) player.drop(remainder, false)
-                    else -> Block.popResource(level, worldPosition.above(), remainder)
+                    player != null -> if (!player.inventory.add(remainder)) player.drop(remainder, false, Prediction.SERVER_ONLY)
+                    else -> drops += remainder
                 }
             }
             if (player != null) {
-                output.onCraftedBy(level, player, output.count)
+                output.onCraftedBy(player, output.count)
                 player.awardRecipes(listOf(recipe))
             }
         } finally { consuming = false }
-        sync()
-        viewers.toList().forEach(MagneticCraftingMenu::updateResult)
+        if (!journal.isInTransaction) crafted(level)
         return true
     }
 
-    val automation: IItemHandler = object : IItemHandler {
-        override fun getSlots() = 10
-        override fun getSlotLimit(slot: Int) = 64
-        override fun getStackInSlot(slot: Int): ItemStack = if (slot < 9) grid.getItem(slot) else if (!buffer.isEmpty) buffer else currentResult
-        override fun isItemValid(slot: Int, stack: ItemStack) = accepts(slot, stack)
-        override fun insertItem(slot: Int, stack: ItemStack, simulate: Boolean): ItemStack {
-            if (!accepts(slot, stack)) return stack
-            val current = grid.getItem(slot)
-            if (!current.isEmpty && !ItemStack.isSameItemSameComponents(current, stack)) return stack
-            val count = minOf(stack.count, stack.maxStackSize - current.count)
-            if (count <= 0) return stack
-            if (!simulate) grid.setItem(slot, stack.copyWithCount(current.count + count))
-            return stack.copyWithCount(stack.count - count)
+    /** What follows a committed craft: the dropped remainders, the client's remembered result and open menus. */
+    private fun crafted(level: Level) {
+        drops.forEach { Block.popResource(level, worldPosition.above(), it) }
+        drops.clear()
+        rememberChanged()
+        sync()
+        viewers.toList().forEach(MagneticCraftingMenu::updateResult)
+    }
+
+    private class Snapshot(val grid: List<ItemStack>, val memory: List<ItemStack>, val buffer: ItemStack, val drops: List<ItemStack>)
+
+    /** Lets hopper insertion and crafting extraction roll back with their transaction. */
+    private val journal = object : SnapshotJournal<Snapshot>() {
+        override fun createSnapshot() = Snapshot(grid.items.map(ItemStack::copy), memory.map(ItemStack::copy), buffer.copy(), drops.toList())
+
+        override fun revertToSnapshot(snapshot: Snapshot) {
+            consuming = true
+            try { snapshot.grid.forEachIndexed { slot, stack -> grid.setItem(slot, stack) } } finally { consuming = false }
+            snapshot.memory.forEachIndexed { slot, stack -> memory[slot] = stack }
+            buffer = snapshot.buffer
+            drops.clear()
+            drops += snapshot.drops
+            remembered = null
         }
-        override fun extractItem(slot: Int, amount: Int, simulate: Boolean): ItemStack {
-            if (slot != 9 || amount <= 0 || buffer.isEmpty && !matchesMemory()) return ItemStack.EMPTY
-            val output = getStackInSlot(9).copy()
-            if (output.isEmpty) return ItemStack.EMPTY
-            val taken = output.split(minOf(amount, output.count))
-            if (!simulate) {
-                if (buffer.isEmpty && !consume()) return ItemStack.EMPTY
-                buffer = output
-                setChanged()
-            }
+
+        override fun onRootCommit(originalState: Snapshot) {
+            setChanged()
+            level?.let(::crafted)
+        }
+    }
+
+    val automation: ResourceHandler<ItemResource> = object : ResourceHandler<ItemResource> {
+        private fun stack(index: Int): ItemStack = if (index < 9) grid.getItem(index) else if (!buffer.isEmpty) buffer else currentResult
+        override fun size() = 10
+        override fun getResource(index: Int): ItemResource = ItemResource.of(stack(index))
+        override fun getAmountAsLong(index: Int) = stack(index).count.toLong()
+        override fun getCapacityAsLong(index: Int, resource: ItemResource) = 64L
+        override fun isValid(index: Int, resource: ItemResource) = accepts(index, resource.toStack())
+
+        override fun insert(index: Int, resource: ItemResource, amount: Int, transaction: TransactionContext): Int {
+            TransferPreconditions.checkNonEmptyNonNegative(resource, amount)
+            if (!accepts(index, resource.toStack(amount))) return 0
+            val current = grid.getItem(index)
+            if (!current.isEmpty && !resource.matches(current)) return 0
+            val count = minOf(amount, resource.maxStackSize - current.count)
+            if (count <= 0) return 0
+            journal.updateSnapshots(transaction)
+            grid.setItem(index, resource.toStack(current.count + count))
+            return count
+        }
+
+        override fun extract(index: Int, resource: ItemResource, amount: Int, transaction: TransactionContext): Int {
+            TransferPreconditions.checkNonEmptyNonNegative(resource, amount)
+            if (index != 9 || buffer.isEmpty && !matchesMemory()) return 0
+            val output = stack(9).copy()
+            if (output.isEmpty || !resource.matches(output)) return 0
+            journal.updateSnapshots(transaction)
+            if (buffer.isEmpty && !consume()) return 0
+            val taken = minOf(amount, output.count)
+            buffer = output.copyWithCount(output.count - taken)
             return taken
         }
     }
@@ -202,21 +261,40 @@ class MagneticCraftingBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlo
         Containers.dropItemStack(level, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(), buffer)
         buffer = ItemStack.EMPTY
     }
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
+
+    private fun rememberChanged() {
+        shownMemory = rememberedResult()
+        remembers = memory.any { !it.isEmpty }
+    }
+
+    override fun onLoad() {
+        super.onLoad()
+        if (level is ServerLevel) rememberChanged()
+    }
+
+    override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag().apply {
+        store("Memory", ItemStack.OPTIONAL_CODEC, registries.createSerializationContext(NbtOps.INSTANCE), shownMemory)
+        putBoolean("Remembers", remembers)
+    }
+
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
         val items = NonNullList.withSize(18, ItemStack.EMPTY)
         for (i in 0 until 9) { items[i] = grid.getItem(i); items[i + 9] = memory[i] }
-        ContainerHelper.saveAllItems(tag, items, registries)
-        tag.put("Buffer", buffer.saveOptional(registries))
+        ContainerHelper.saveAllItems(output, items)
+        output.store("Buffer", ItemStack.OPTIONAL_CODEC, buffer)
     }
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        input.read("Memory", ItemStack.OPTIONAL_CODEC).ifPresent { shownMemory = it }
+        remembers = input.getBooleanOr("Remembers", remembers)
+        if (input.read("Buffer", ItemStack.OPTIONAL_CODEC).isEmpty) return
         val items = NonNullList.withSize(18, ItemStack.EMPTY)
-        ContainerHelper.loadAllItems(tag, items, registries)
+        ContainerHelper.loadAllItems(input, items)
         consuming = true
         try { for (i in 0 until 9) { grid.setItem(i, items[i]); memory[i] = items[i + 9] } } finally { consuming = false }
         remembered = null
-        buffer = ItemStack.parseOptional(registries, tag.getCompound("Buffer"))
+        buffer = input.read("Buffer", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY)
     }
 }
 
@@ -266,7 +344,7 @@ class MagneticCraftingMenu(id: Int, val inventory: Inventory,
         if (stack.count == original.count) return ItemStack.EMPTY
         if (stack.isEmpty) slot.setByPlayer(ItemStack.EMPTY) else slot.setChanged()
         slot.onTake(player, original.copyWithCount(original.count - stack.count))
-        if (index == 0 && !stack.isEmpty) player.drop(stack, false)
+        if (index == 0 && !stack.isEmpty) player.drop(stack, false, Prediction.SERVER_ONLY)
         return original
     }
 

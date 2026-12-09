@@ -11,7 +11,6 @@ import host.bisquit.foundation.beam.LaserTurret
 import host.bisquit.foundation.beam.ReceiverMode
 import host.bisquit.foundation.beam.Telepad
 import host.bisquit.foundation.beam.TelepadAddresses
-import host.bisquit.foundation.core.test.CoreGameTests
 import host.bisquit.foundation.machine.storage.EnergyStorageBlockEntity
 import host.bisquit.foundation.machine.test.MachineGameTests
 import net.minecraft.core.BlockPos
@@ -19,8 +18,9 @@ import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import host.bisquit.foundation.core.test.GameTest
 import net.minecraft.gametest.framework.GameTestHelper
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.world.entity.EntityType
+import net.minecraft.nbt.NbtOps
+import net.minecraft.world.entity.EntityReference
+import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.Level
@@ -35,7 +35,7 @@ object BeamGameTests {
         val pos = BlockPos(7, 2, 7)
         helper.setBlock(pos.west(), block("energy_storage_module"))
         helper.setBlock(pos, block("beam_receiver").defaultBlockState().setValue(BeamNodeBlock.ATTACHED, Direction.WEST))
-        val receiver = helper.getBlockEntity<BeamNode>(pos)
+        val receiver = helper.getBlockEntity(pos, BeamNode::class.java)
         val old = requireNotNull(receiver.attachedEnergy())
         helper.setBlock(pos.west(), Blocks.STONE)
         helper.assertTrue(receiver.attachedEnergy() == null, "Removing the neighbor must invalidate the capability")
@@ -50,7 +50,7 @@ object BeamGameTests {
     fun nonOwnersCannotDisableTurrets(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
         helper.setBlock(pos, block("laser_turret"))
-        val turret = helper.getBlockEntity<LaserTurret>(pos)
+        val turret = helper.getBlockEntity(pos, LaserTurret::class.java)
         turret.owner = UUID.randomUUID()
         val player = AdminGameTests.mockPlayer(helper)
         val menu = BeamMachines.TURRET_MENU.open(1, player.inventory, turret)
@@ -67,7 +67,7 @@ object BeamGameTests {
     fun turretPacketsRejectUnknownEntitiesAndStaleMenus(helper: GameTestHelper) {
         val pos = BlockPos(7, 1, 7)
         helper.setBlock(pos, block("laser_turret"))
-        val turret = helper.getBlockEntity<LaserTurret>(pos)
+        val turret = helper.getBlockEntity(pos, LaserTurret::class.java)
         val player = AdminGameTests.mockPlayer(helper)
         turret.owner = player.uuid
         val menu = BeamMachines.TURRET_MENU.open(1, player.inventory, turret)
@@ -95,15 +95,15 @@ object BeamGameTests {
         helper.setBlock(BlockPos(3, 2, 3), block("beam_receiver").defaultBlockState().setValue(BeamNodeBlock.ATTACHED, Direction.WEST))
         helper.setBlock(BlockPos(7, 2, 3), block("beam_reflector"))
         helper.setBlock(BlockPos(11, 2, 3), block("beam_receiver").defaultBlockState().setValue(BeamNodeBlock.ATTACHED, Direction.EAST))
-        val source = helper.getBlockEntity<EnergyStorageBlockEntity>(BlockPos(2, 2, 3))
+        val source = helper.getBlockEntity(BlockPos(2, 2, 3), EnergyStorageBlockEntity::class.java)
         source.energy.stored = source.energy.capacity
-        val sending = helper.getBlockEntity<BeamNode>(BlockPos(3, 2, 3))
-        val reflector = helper.getBlockEntity<BeamNode>(BlockPos(7, 2, 3))
-        val receiving = helper.getBlockEntity<BeamNode>(BlockPos(11, 2, 3))
+        val sending = helper.getBlockEntity(BlockPos(3, 2, 3), BeamNode::class.java)
+        val reflector = helper.getBlockEntity(BlockPos(7, 2, 3), BeamNode::class.java)
+        val receiving = helper.getBlockEntity(BlockPos(11, 2, 3), BeamNode::class.java)
         helper.assertTrue(sending.aimAt(reflector.blockPos) && reflector.aimAt(receiving.blockPos), "the three beam nodes must form a chain")
         helper.assertTrue(sending.mode == ReceiverMode.EXTRACT.ordinal && receiving.mode == ReceiverMode.RECEIVE.ordinal,
             "receiver modes must follow machine sides")
-        return helper.getBlockEntity(BlockPos(12, 2, 3))
+        return helper.getBlockEntity(BlockPos(12, 2, 3), EnergyStorageBlockEntity::class.java)
     }
 
     @GameTest(timeoutTicks = 200)
@@ -129,8 +129,8 @@ object BeamGameTests {
     fun beamDiscoveryConnectsAcrossVerticalChunkSections(helper: GameTestHelper) {
         helper.setBlock(BlockPos(5, 2, 5), block("beam_reflector"))
         helper.setBlock(BlockPos(5, 18, 5), block("beam_reflector"))
-        val lower = helper.getBlockEntity<BeamNode>(BlockPos(5, 2, 5))
-        val upper = helper.getBlockEntity<BeamNode>(BlockPos(5, 18, 5))
+        val lower = helper.getBlockEntity(BlockPos(5, 2, 5), BeamNode::class.java)
+        val upper = helper.getBlockEntity(BlockPos(5, 18, 5), BeamNode::class.java)
         helper.assertTrue(lower.aimAt(upper.blockPos) && upper.aimAt(lower.blockPos),
             "Signed legacy discovery must connect vertically separated nodes in the scanned chunks")
         helper.assertFalse(BeamNode.inRange(BlockPos.ZERO, BlockPos(64, 0, 0)), "Nodes outside the scanned chunks must remain out of range")
@@ -147,7 +147,7 @@ object BeamGameTests {
     private fun pad(helper: GameTestHelper, pos: BlockPos, firstAddress: Int): Telepad {
         helper.setBlock(pos, block("short_range_telepad"))
         val address = freeAddress(helper, firstAddress)
-        return helper.getBlockEntity<Telepad>(pos).also {
+        return helper.getBlockEntity(pos, Telepad::class.java).also {
             it.energy.stored = it.energy.capacity
             helper.assertTrue(it.claimAddress(address), "the pad must claim its address")
         }
@@ -204,11 +204,11 @@ object BeamGameTests {
         val first = pad(helper, BlockPos(4, 2, 4), 31004)
         val address = first.address
         helper.setBlock(BlockPos(11, 2, 11), block("short_range_telepad"))
-        val second = helper.getBlockEntity<Telepad>(BlockPos(11, 2, 11))
+        val second = helper.getBlockEntity(BlockPos(11, 2, 11), Telepad::class.java)
         helper.assertTrue(!second.claimAddress(first.address), "two pads must not claim the same address")
         helper.assertTrue(TelepadAddresses.of(helper.level)[first.address]?.pos == first.blockPos, "duplicate claims must preserve the first owner")
         val book = TelepadAddresses.of(helper.level)
-        val restored = TelepadAddresses.FACTORY.deserializer().apply(book.save(CompoundTag(), helper.level.registryAccess()), helper.level.registryAccess())
+        val restored = TelepadAddresses.CODEC.encodeStart(NbtOps.INSTANCE, book).flatMap { TelepadAddresses.CODEC.parse(NbtOps.INSTANCE, it) }.orThrow
         helper.assertTrue(restored[address] == book[address], "addresses and enabled state must survive saved-data serialization")
         helper.level.destroyBlock(first.blockPos, false)
         helper.assertTrue(second.claimAddress(address), "breaking a pad must free its address")
@@ -233,14 +233,14 @@ object BeamGameTests {
     @JvmStatic
     fun poweredTurretDamagesZombieAndIgnoresAllowedPlayer(helper: GameTestHelper) {
         helper.setBlock(BlockPos(4, 2, 4), block("laser_turret"))
-        val turret = helper.getBlockEntity<LaserTurret>(BlockPos(4, 2, 4))
+        val turret = helper.getBlockEntity(BlockPos(4, 2, 4), LaserTurret::class.java)
         turret.energy.stored = turret.energy.capacity
         val player = player(helper, BlockPos(5, 3, 5))
-        turret.players += player.gameProfile.name
+        turret.players += player.nameAndId().name()
         val health = player.health
-        val zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, BlockPos(9, 3, 4))
+        val zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, BlockPos(9, 3, 4))
         zombie.setNoGravity(true)
-        zombie.setInvulnerable(false)
+        zombie.isPermanentlyInvulnerable = false
         helper.setBlock(BlockPos(9, 6, 4), Blocks.STONE)
         val zombieHealth = zombie.health
         helper.assertTrue(!turret.shouldTarget(player), "an allowed player must never be selected")
@@ -256,15 +256,15 @@ object BeamGameTests {
     @JvmStatic
     fun turretTreatsOwnedPetsSeparatelyFromEntityLists(helper: GameTestHelper) {
         helper.setBlock(BlockPos(4, 2, 4), block("laser_turret"))
-        val turret = helper.getBlockEntity<LaserTurret>(BlockPos(4, 2, 4))
+        val turret = helper.getBlockEntity(BlockPos(4, 2, 4), LaserTurret::class.java)
         val owner = UUID.randomUUID()
         turret.owner = owner
-        val wolf = helper.spawn(EntityType.WOLF, BlockPos(8, 2, 4))
+        val wolf = helper.spawn(EntityTypes.WOLF, BlockPos(8, 2, 4))
         wolf.setTame(true, false)
-        wolf.ownerUUID = owner
+        wolf.setOwnerReference(EntityReference.of(owner))
         helper.assertFalse(turret.shouldTarget(wolf), "The owner's pet must always be protected")
-        wolf.ownerUUID = UUID.randomUUID()
-        turret.entities += BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.WOLF)
+        wolf.setOwnerReference(EntityReference.of(UUID.randomUUID()))
+        turret.entities += BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.WOLF)
         helper.assertTrue(turret.shouldTarget(wolf), "A stranger's pet must bypass the entity allow list")
         turret.blacklistMode = true
         helper.assertFalse(turret.shouldTarget(wolf), "A stranger's pet must bypass the entity target list")
@@ -275,8 +275,8 @@ object BeamGameTests {
     @JvmStatic
     fun unpoweredTurretCannotFire(helper: GameTestHelper) {
         helper.setBlock(BlockPos(4, 2, 4), block("laser_turret"))
-        val turret = helper.getBlockEntity<LaserTurret>(BlockPos(4, 2, 4))
-        val zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, BlockPos(9, 3, 4))
+        val turret = helper.getBlockEntity(BlockPos(4, 2, 4), LaserTurret::class.java)
+        val zombie = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, BlockPos(9, 3, 4))
         zombie.setNoGravity(true)
         helper.setBlock(BlockPos(9, 6, 4), Blocks.STONE)
         val health = zombie.health

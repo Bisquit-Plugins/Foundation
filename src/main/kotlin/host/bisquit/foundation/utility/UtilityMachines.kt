@@ -15,21 +15,22 @@ import host.bisquit.foundation.machine.MachineSlot
 import host.bisquit.foundation.machine.batterySlot
 import host.bisquit.foundation.machine.holdsEnergy
 import host.bisquit.foundation.machine.inputSlot
-import host.bisquit.foundation.recipe.recipesOf
 import java.util.Collections
 import java.util.WeakHashMap
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.RandomSource
 import net.minecraft.world.Containers
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.BlockItem
-import net.minecraft.world.item.DyeItem
+import net.minecraft.core.component.DataComponents
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.CraftingInput
 import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.item.crafting.ShapedRecipe
@@ -64,6 +65,11 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
     override val inventory = slots(batterySlot(), inputSlot(), *Array(9) { MachineSlot(insert = null, extract = true) })
     override val menuType = UtilityMachines.DECONSTRUCTOR_MENU
     override fun insertionOrder(stack: ItemStack) = listOf(if (holdsEnergy(stack)) 0 else 1)
+    override fun automationSlots(side: Direction?) = when (side) {
+        null -> inventory.indices
+        Direction.DOWN -> (2..10).toList()
+        else -> listOf(1)
+    }
     var progress by saved(0)
 
     override fun shouldUseEnergy() = progress > 0
@@ -81,7 +87,7 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
             if (!remaining.isEmpty) Containers.dropItemStack(level, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(),
                 remaining)
         }
-        inventory.extractItem(1, 1, false)
+        inventory.take(1)
     }
 
     internal fun rollSalvage(materials: List<ItemStack>, random: RandomSource): List<ItemStack> = materials.mapNotNull { stack ->
@@ -90,24 +96,19 @@ class DeconstructorBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockE
     }
 
     fun salvage(input: ItemStack): List<ItemStack> {
-        val level = level ?: return emptyList()
+        val recipes = (level as? ServerLevel)?.recipeAccess()?.recipeMap() ?: return emptyList()
+        fun makes(result: ItemStack, stack: ItemStack) =
+            result.count == 1 && ItemStack.isSameItem(result, stack) && result.damageValue == stack.damageValue
         fun ingredients(stack: ItemStack): List<Ingredient> {
-            val workbench = level.recipeManager.recipesOf(Workbenches.RECIPES.get()).firstOrNull {
-                val result = it.value().result
-                result.count == 1 && ItemStack.isSameItem(result, stack) && result.damageValue == stack.damageValue
-            }?.value()
-            if (workbench != null) return workbench.ingredients
-            return level.recipeManager.recipesOf(RecipeType.CRAFTING).firstOrNull {
-                val recipe = it.value()
-                val result = recipe.getResultItem(level.registryAccess())
-                (recipe is ShapedRecipe || recipe is ShapelessRecipe) && result.count == 1 && ItemStack.isSameItem(result,
-                    stack) && result.damageValue == stack.damageValue
-            }?.value()?.ingredients.orEmpty()
+            recipes.byType(Workbenches.RECIPES.get()).firstOrNull { makes(it.value().result, stack) }?.let { return it.value().ingredients }
+            return recipes.byType(RecipeType.CRAFTING).map { it.value() }.firstOrNull {
+                (it is ShapedRecipe || it is ShapelessRecipe) && makes(it.assemble(CraftingInput.EMPTY), stack)
+            }?.placementInfo()?.ingredients().orEmpty()
         }
         fun collect(stack: ItemStack, previous: ItemStack?, depth: Int): List<ItemStack> {
             if (depth > 10 || stack.isEmpty) return emptyList()
             if (isSalvage(stack)) return listOf(stack.copy())
-            return ingredients(stack).mapNotNull { it.items.firstOrNull()?.copy() }
+            return ingredients(stack).mapNotNull { ingredient -> ingredient.items().findFirst().map(::ItemStack).orElse(null) }
                 .filter { previous == null || !ItemStack.matches(it, previous) }
                 .flatMap { collect(it, stack, depth + 1) }
         }
@@ -146,14 +147,11 @@ class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(
             else -> return
         }
         setChanged()
-        level?.sendBlockUpdated(worldPosition, blockState, blockState, 2)
+        level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
-    private fun sample(stack: ItemStack): Int? = when (val item = stack.item) {
-        is DyeItem -> item.dyeColor.fireworkColor
-        is BlockItem -> level?.let { item.block.defaultBlockState().getMapColor(it, worldPosition).col }
-        else -> null
-    }
+    private fun sample(stack: ItemStack): Int? = stack.get(DataComponents.DYE)?.fireworkColor
+        ?: (stack.item as? BlockItem)?.let { item -> level?.let { item.block.defaultBlockState().getMapColor(it, worldPosition).col } }
 
     private fun paint(player: Player?) {
         val target = inventory[1]
@@ -161,10 +159,7 @@ class PainterBlockEntity(pos: BlockPos, state: BlockState) : MachineBlockEntity(
         val panel = (target.item as? BlockItem)?.block?.let(::isLightingPanel) == true
         if (type == null && !panel) return
         val paint = lighten(color)
-        if (panel && player != null) {
-            player.setData(UtilityFeature.panelColor, paint)
-            UtilityNetwork.syncPaint(player)
-        }
+        if (panel && player != null) player.setData(UtilityFeature.panelColor, paint)
         when (type) {
             0 -> glass = paint
             1 -> clearGlass = paint

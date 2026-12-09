@@ -1,10 +1,9 @@
 package host.bisquit.foundation.utility
 
+import host.bisquit.foundation.machine.renderUpdatePacket
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
-import host.bisquit.foundation.machine.renderUpdatePacket
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.EntityBlock
@@ -16,6 +15,8 @@ import java.util.function.Supplier
 
 abstract class UtilityBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: BlockState) : BlockEntity(type, pos, state) {
     open fun tick() {}
+
+    /** Runs on the server when the block is replaced by another block. */
     open fun broken() {}
 
     fun sync() {
@@ -23,6 +24,7 @@ abstract class UtilityBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state
         level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_CLIENTS)
     }
 
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) = broken()
     override fun getUpdateTag(registries: HolderLookup.Provider) = CompoundTag()
     override fun getUpdatePacket() = renderUpdatePacket()
 }
@@ -33,9 +35,4 @@ open class UtilityBlock(properties: Properties, private val type: Supplier<out B
 
     override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, type: BlockEntityType<T>): BlockEntityTicker<T>? =
         if (type !== this.type.get()) null else BlockEntityTicker { _, _, _, entity -> (entity as? UtilityBlockEntity)?.tick() }
-
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, moving: Boolean) {
-        if (!state.`is`(newState.block) && !level.isClientSide) (level.getBlockEntity(pos) as? UtilityBlockEntity)?.broken()
-        super.onRemove(state, level, pos, newState, moving)
-    }
 }

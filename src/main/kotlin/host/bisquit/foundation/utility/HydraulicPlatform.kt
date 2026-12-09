@@ -12,6 +12,9 @@ import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.EnumProperty
+import net.minecraft.world.level.redstone.Orientation
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
@@ -28,7 +31,7 @@ class HydraulicPlatformBlock(properties: Properties) : UtilityBlock(properties, 
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext) =
         if ((context as? EntityCollisionContext)?.entity.let { it is Player && !it.level().isClientSide && PlatformBlockEntity.riding(it) }) Shapes.empty()
         else SHAPE
-    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, from: BlockPos, moving: Boolean) {
+    override fun neighborChanged(state: BlockState, level: Level, pos: BlockPos, block: Block, orientation: Orientation?, moving: Boolean) {
         (level.getBlockEntity(pos) as? PlatformBlockEntity)?.revalidate()
     }
 
@@ -185,13 +188,13 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
         val step = if (abs(velocity) > abs(targetY - player.y)) targetY - player.y else velocity
         player.teleportTo(player.x, player.y + step, player.z)
         player.deltaMovement = Vec3.ZERO
-        player.fallDistance = 0f
+        player.fallDistance = 0.0
         movingY = (player.y - worldPosition.y - 0.875).toFloat()
         sync()
     }
 
     private fun stop() {
-        rider?.let { riders.remove(it); it.fallDistance = 0f }
+        rider?.let { riders.remove(it); it.fallDistance = 0.0 }
         rider = null
         destination = null
         moving = false
@@ -211,21 +214,21 @@ class PlatformBlockEntity(pos: BlockPos, state: BlockState) : UtilityBlockEntity
         if (level?.isClientSide == false) stop()
         super.setRemoved()
     }
-    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(tag, registries)
-        tag.putBoolean("Moving", moving)
-        tag.putFloat("MovingY", movingY)
-        tag.putBoolean("Lit", lit)
-        tag.putInt("Error", errorTicks)
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        output.putBoolean("Moving", moving)
+        output.putFloat("MovingY", movingY)
+        output.putBoolean("Lit", lit)
+        output.putInt("Error", errorTicks)
     }
-    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(tag, registries)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
         if (level?.isClientSide == true) {
-            moving = tag.getBoolean("Moving")
-            movingY = tag.getFloat("MovingY")
+            moving = input.getBooleanOr("Moving", false)
+            movingY = input.getFloatOr("MovingY", 0f)
         }
-        lit = tag.getBoolean("Lit")
-        errorTicks = tag.getInt("Error")
+        lit = input.getBooleanOr("Lit", false)
+        errorTicks = input.getIntOr("Error", 0)
     }
 
     companion object {
